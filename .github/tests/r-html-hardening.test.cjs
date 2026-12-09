@@ -18,13 +18,13 @@ const browser = [
 ].find((file) => file && fs.existsSync(file));
 
 function scripts(html) {
-  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((match) => !/\btype=["']application\/json["']/.test(match[1]))
     .map((match) => match[2]).filter((script) => script.trim());
 }
 
 function withoutPatchedBundles(html) {
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, (tag) =>
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (tag) =>
     /Bootstrap v3\.3\.5|jQuery UI -/.test(tag) ? '<script>VENDOR</script>' : tag);
 }
 
@@ -347,6 +347,11 @@ for (const [relative, variable, radio] of lessons) {
       'Content, navigation and source download must be unchanged outside the vendor bundles');
     assert.ok(normalize(hardenHtml(baseline, variable, radio)) === normalize(html),
       'Original output must produce exactly the checked-in hardened output');
+    const upperTags = html.replace(/<(\/?)script\b/gi, '<$1SCRIPT');
+    assert.equal(hardenHtml(upperTags, variable, radio), upperTags, 'Uppercase script tags must be recognized');
+    assert.equal(scripts(upperTags).length, scripts(html).length);
+    assert.equal(withoutPatchedBundles(upperTags).replace(/<(\/?)script\b/gi, '<$1script'),
+      withoutPatchedBundles(html).replace(/<(\/?)script\b/gi, '<$1script'));
     assert.throws(() => hardenHtml(html.replace('Bootstrap v3.3.5', 'Bootstrap v9.9.9'), variable, radio), /Expected exactly one/);
     assert.throws(() => hardenHtml(html.replace('c.VERSION="3.3.5"', 'c.VERSION="9.9.9"'), variable, radio), /Unexpected Bootstrap bundle/);
     assert.throws(() => hardenHtml(html.replace('_sanitizeSelector:function', '_unexpected:function'), variable, radio), /Unexpected vendor patch/);
