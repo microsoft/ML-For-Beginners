@@ -27,7 +27,7 @@
 </template>
 
 <script>
-import messages from "@/assets/translations";
+import { getQuizzes } from "@/assets/translations";
 
 export default {
   name: "QuizPage",
@@ -42,11 +42,10 @@ export default {
   },
   computed: {
     questions() {
-      return this.$t("quizzes");
+      return getQuizzes(this.$i18n.locale);
     },
   },
 
-  i18n: { messages },
   methods: {
     handleAnswerClick(isCorrect) {
       this.error = false;

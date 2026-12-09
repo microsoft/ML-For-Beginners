@@ -1,14 +1,15 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import App from './App.vue';
-Vue.config.productionTip = false;
 import router from './router';
+import { createI18n } from 'vue-i18n';
+import messages from './assets/translations';
 
-import VueI18n from 'vue-i18n';
-Vue.use(VueI18n);
-
-const i18n = new VueI18n({
+const i18n = createI18n({
+	legacy: false,
 	locale: 'en',
 	fallbackLocale: 'en',
+	messages,
 });
 
-new Vue({ i18n, router, render: (h) => h(App) }).$mount('#app');
+const app = createApp(App).use(router).use(i18n);
+router.isReady().then(() => app.mount('#app'));

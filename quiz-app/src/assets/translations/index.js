@@ -20,3 +20,7 @@ const messages = {
 };
 
 export default messages;
+
+export function getQuizzes(locale) {
+	return (Object.hasOwn(messages, locale) ? messages[locale] : messages.en).quizzes;
+}

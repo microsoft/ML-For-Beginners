@@ -15,23 +15,14 @@
     </nav>
     <div id="app">
       <h1>{{ $t("title") }}</h1>
-      <router-view>
-        <Quiz />
-      </router-view>
+      <router-view :key="$route.fullPath" />
     </div>
   </div>
 </template>
 
 <script>
-import Quiz from "@/components/Quiz.vue";
-import messages from "@/assets/translations";
-
 export default {
   name: "App",
-  i18n: { messages },
-  components: {
-    Quiz,
-  },
   data() {
     return {
       locale: "en",
