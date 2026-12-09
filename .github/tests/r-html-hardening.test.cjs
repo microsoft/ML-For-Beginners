@@ -18,13 +18,13 @@ const browser = [
 ].find((file) => file && fs.existsSync(file));
 
 function scripts(html) {
-  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  return [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)]
     .filter((match) => !/\btype=["']application\/json["']/.test(match[1]))
     .map((match) => match[2]).filter((script) => script.trim());
 }
 
 function withoutPatchedBundles(html) {
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (tag) =>
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, (tag) =>
     /Bootstrap v3\.3\.5|jQuery UI -/.test(tag) ? '<script>VENDOR</script>' : tag);
 }
 
@@ -352,6 +352,11 @@ for (const [relative, variable, radio] of lessons) {
     assert.equal(scripts(upperTags).length, scripts(html).length);
     assert.equal(withoutPatchedBundles(upperTags).replace(/<(\/?)script\b/gi, '<$1script'),
       withoutPatchedBundles(html).replace(/<(\/?)script\b/gi, '<$1script'));
+    const extendedCloseTags = html.replace(/<\/script>/gi, '</ScRiPt data-test="value" >');
+    assert.equal(hardenHtml(extendedCloseTags, variable, radio), extendedCloseTags);
+    assert.equal(scripts(extendedCloseTags).length, scripts(html).length);
+    assert.equal(withoutPatchedBundles(extendedCloseTags).replace(/<\/script\b[^>]*>/gi, '</script>'),
+      withoutPatchedBundles(html));
     assert.throws(() => hardenHtml(html.replace('Bootstrap v3.3.5', 'Bootstrap v9.9.9'), variable, radio), /Expected exactly one/);
     assert.throws(() => hardenHtml(html.replace('c.VERSION="3.3.5"', 'c.VERSION="9.9.9"'), variable, radio), /Unexpected Bootstrap bundle/);
     assert.throws(() => hardenHtml(html.replace('_sanitizeSelector:function', '_unexpected:function'), variable, radio), /Unexpected vendor patch/);

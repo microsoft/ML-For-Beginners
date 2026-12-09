@@ -85,7 +85,7 @@ function changesFor(variable, radio) {
 }
 
 function hardenHtml(html, variable, radio) {
-  const bundles = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+  const bundles = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)]
     .map((match) => match[1]).filter((script) => script.includes('Bootstrap v3.3.5'));
   if (bundles.length !== 1) throw new Error('Expected exactly one Bootstrap 3.3.5 bundle');
   // Recognize a previously hardened bundle by reversing only our exact changes.
