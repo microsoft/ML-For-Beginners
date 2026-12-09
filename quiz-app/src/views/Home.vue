@@ -15,7 +15,7 @@
 import messages from "@/assets/translations";
 
 export default {
-  name: "Home",
+  name: "HomePage",
   computed: {
     questions() {
       return this.$t("quizzes");
