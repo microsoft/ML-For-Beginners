@@ -14,3 +14,8 @@ instructions provided by the bot. You will only need to do this once across all 
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
 For more information see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
 or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+
+## Regenerating R lesson HTML
+
+After rendering an R Markdown lesson, follow the [R HTML hardening steps](docs/r-html-hardening.md)
+before submitting regenerated HTML.
