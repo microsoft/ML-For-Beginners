@@ -15,7 +15,7 @@ def load_data(data_dir):
     energy.index = energy['timestamp']
     energy = energy.reindex(pd.date_range(min(energy['timestamp']),
                                           max(energy['timestamp']),
-                                          freq='H'))
+                                          freq='h'))
     energy = energy.drop('timestamp', axis=1)
 
     return energy
@@ -54,11 +54,11 @@ class TimeSeriesTensor(UserDict):
              { 'tensor_name' : (range(max_backward_shift, max_forward_shift), [feature, feature, ...] ) }
              if features are non-sequential and should not be shifted, use the form
              { 'tensor_name' : (None, [feature, feature, ...])}
-       - **freq**: time series frequency (default 'H' - hourly)
+       - **freq**: time series frequency (default 'h' - hourly)
        - **drop_incomplete**: (Boolean) whether to drop incomplete samples (default True)
     """
     
-    def __init__(self, dataset, target, H, tensor_structure, freq='H', drop_incomplete=True):
+    def __init__(self, dataset, target, H, tensor_structure, freq='h', drop_incomplete=True):
         self.dataset = dataset
         self.target = target
         self.tensor_structure = tensor_structure
@@ -120,13 +120,13 @@ class TimeSeriesTensor(UserDict):
     
         inputs = {}
         y = dataframe['target']
-        y = y.as_matrix()
+        y = y.to_numpy()
         inputs['target'] = y
 
         for name, structure in self.tensor_structure.items():
             rng = structure[0]
             cols = structure[1]
-            tensor = dataframe[name][cols].as_matrix()
+            tensor = dataframe[name][cols].to_numpy()
             if rng is None:
                 tensor = tensor.reshape(tensor.shape[0], len(cols))
             else:
