@@ -225,7 +225,7 @@ Walk-forward validation is the gold standard of time series model evaluation and
     test_shifted = test.copy()
 
     for t in range(1, HORIZON+1):
-        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
+        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='h')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
