@@ -17,8 +17,7 @@
     "@vue/cli-plugin-babel": "~5.0.8",
     "@vue/cli-plugin-eslint": "~5.0.8",
     "@vue/cli-service": "~5.0.8",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^9.33.0",
+    "eslint": "^8.57.1",
     "eslint-plugin-vue": "^10.4.0",
     "vue-template-compiler": "^2.6.11"
   },
@@ -31,9 +30,6 @@
       "plugin:vue/essential",
       "eslint:recommended"
     ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
     "rules": {}
   },
   "browserslist": [

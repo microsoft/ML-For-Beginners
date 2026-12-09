@@ -30,7 +30,7 @@
 import messages from "@/assets/translations";
 
 export default {
-  name: "Quiz",
+  name: "QuizPage",
   data() {
     return {
       currentQuestion: 0,
