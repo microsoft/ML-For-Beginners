@@ -3,7 +3,7 @@
 ![Summary of responsible AI in Machine Learning in a sketchnote](../../sketchnotes/ml-fairness.png)
 > Sketchnote by [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Introduction
 
@@ -126,7 +126,7 @@ To prevent harms from being introduced in the first place, we should:
 
 Think about real-life scenarios where a model's untrustworthiness is evident in model-building and usage. What else should we consider? 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
 ## Review & Self Study 
  
@@ -142,7 +142,7 @@ Watch this workshop to dive deeper into the topics:
 
 Also, read: 
 
-- Microsoft’s RAI resource center: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsoft’s RAI resource center: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
 - Microsoft’s FATE research group: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 

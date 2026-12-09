@@ -14,9 +14,9 @@
   <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
 
     <form action="{{ url_for('predict')}}"method="post">
-    	<input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-      <input type="text" name="latitude" placeholder="Latitude" required="required" />
-		  <input type="text" name="longitude" placeholder="Longitude" required="required" />
+      <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+      <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+      <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
       <button type="submit" class="btn">Predict country where the UFO is seen</button>
     </form>
 

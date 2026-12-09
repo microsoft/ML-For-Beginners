@@ -11,7 +11,7 @@ We will continue our use of notebooks to clean data and train our model, but you
 
 To do this, you need to build a web app using Flask.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Building an app
 
@@ -153,6 +153,8 @@ print(model.predict([[50,44,-12]]))
 
 The model returns **'3'**, which is the country code for the UK. Wild! 👽
 
+Only load a pickle file you created yourself or obtained from a trusted source: loading a pickle can execute Python code. Train and save the model in the same Python environment you use for Flask so that the library versions match.
+
 ## Exercise - build a Flask app
 
 Now you can build a Flask app to call your model and return similar results, but in a more visually pleasing way.
@@ -171,6 +173,10 @@ Now you can build a Flask app to call your model and return similar results, but
     ```
 
     ✅ Refer to the solution folder for a view of the finished app
+
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
 
 1. The first file to create in _web-app_ folder is **requirements.txt** file. Like _package.json_ in a JavaScript app, this file lists dependencies required by the app. In **requirements.txt** add the lines:
 
@@ -252,9 +258,9 @@ Now you can build a Flask app to call your model and return similar results, but
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -275,13 +281,23 @@ Now you can build a Flask app to call your model and return similar results, but
 1. In `app.py` add:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +307,29 @@ Now you can build a Flask app to call your model and return similar results, but
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,10 +342,10 @@ Now you can build a Flask app to call your model and return similar results, but
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Tip: when you add [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) while running the web app using Flask, any changes you make to your application will be reflected immediately without the need to restart the server. Beware! Don't enable this mode in a production app.
+    > 💡 Tip: keep debug mode off for this example. Flask's built-in server is for local learning, not production hosting.
 
 If you run `python app.py` or `python3 app.py` - your web server starts up, locally, and you can fill out a short form to get an answer to your burning question about where UFOs have been sighted!
 
@@ -321,10 +357,13 @@ Before doing that, take a look at the parts of `app.py`:
 
 On the `/predict` route, several things happen when the form is posted:
 
-1. The form variables are gathered and converted to a numpy array. They are then sent to the model and a prediction is returned.
+1. The app checks that the form contains exactly one value for each named field. Seconds must be between 1 and 60, matching the training data; latitude must be between -90 and 90 degrees, and longitude between -180 and 180 degrees. Decimal values are accepted. Missing, extra, repeated, non-numeric, non-finite, or out-of-range values return the form with an explanation and HTTP status `400` (bad request).
+1. Valid values are placed in a one-row DataFrame with the same column names and order as the training data: `Seconds`, `Latitude`, `Longitude`. The submitted form order does not change the meaning of the features.
 2. The Countries that we want displayed are re-rendered as readable text from their predicted country code, and that value is sent back to index.html to be rendered in the template.
 
 Using a model this way, with Flask and a pickled model, is relatively straightforward. The hardest thing is to understand what shape the data is that must be sent to the model to get a prediction. That all depends on how the model was trained. This one has three data points to be input in order to get a prediction.
+
+To check the finished example, run `python -m unittest discover -s solution/web-app -p test_app.py -v` from this lesson directory. The tests execute the solution notebook's Python cells in a temporary copy, generate their own model, and check valid predictions, field ordering, invalid inputs, model location, and the debug setting. They do not overwrite your model or the notebook.
 
 In a professional setting, you can see how good communication is necessary between the folks who train the model and those who consume it in a web or mobile app. In our case, it's only one person, you!
 
@@ -334,7 +373,7 @@ In a professional setting, you can see how good communication is necessary betwe
 
 Instead of working in a notebook and importing the model to the Flask app, you could train the model right within the Flask app! Try converting your Python code in the notebook, perhaps after your data is cleaned, to train the model from within the app on a route called `train`. What are the pros and cons of pursuing this method?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
 ## Review & Self Study
 

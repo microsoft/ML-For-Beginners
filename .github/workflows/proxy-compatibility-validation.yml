@@ -1,0 +1,41 @@
+name: Proxy compatibility validation
+
+on:
+  pull_request:
+    paths:
+      - '.github/tests/proxy-regression.test.cjs'
+      - '.github/workflows/proxy-compatibility-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  proxy:
+    name: Proxy regression tests for PR 1089
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the test proposal
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the exact reviewed Dependabot revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: 05721587ea21be9d8a2b1fa1f9dc24f03f419906
+          path: under-test
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Verify the exact reviewed revision
+        working-directory: under-test
+        run: test "$(git rev-parse HEAD)" = "05721587ea21be9d8a2b1fa1f9dc24f03f419906"
+      - name: Install the exact quiz dependency graph
+        working-directory: under-test/quiz-app
+        run: npm ci --no-audit --fund=false
+      - name: Test HTTP bodies and WebSocket upgrade handling
+        env:
+          QUIZ_ROOT: ${{ github.workspace }}/under-test/quiz-app
+        run: node --test .github/tests/proxy-regression.test.cjs
