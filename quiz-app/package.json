@@ -3,42 +3,27 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "serve": "vite --port 8080",
+    "build": "vite build",
+    "lint": "eslint .",
+    "test": "node --test tests/quizzes.test.mjs",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "core-js": "^3.6.5",
-    "vue": "^3.5.12",
-    "vue-i18n": "^8.26.7",
-    "vue-router": "^3.5.3"
+    "vue": "^3.5.45",
+    "vue-i18n": "^11.4.25",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "~5.0.8",
-    "@vue/cli-plugin-eslint": "~5.0.8",
-    "@vue/cli-service": "~5.0.8",
-    "babel-eslint": "^10.1.0",
-    "eslint": "^9.33.0",
+    "@eslint/js": "^9.39.0",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/compiler-sfc": "^3.5.45",
+    "eslint": "^9.39.0",
     "eslint-plugin-vue": "^10.4.0",
-    "vue-template-compiler": "^2.6.11"
+    "vue-eslint-parser": "^10.0.0",
+    "vite": "^8.4.1"
   },
-  "eslintConfig": {
-    "root": true,
-    "env": {
-      "node": true
-    },
-    "extends": [
-      "plugin:vue/essential",
-      "eslint:recommended"
-    ],
-    "parserOptions": {
-      "parser": "babel-eslint"
-    },
-    "rules": {}
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }

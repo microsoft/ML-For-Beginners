@@ -6,7 +6,7 @@ In the previous lesson, you learned a bit about time series forecasting and load
 
 > 🎥 Click the image above for a video: A brief introduction to ARIMA models. The example is done in R, but the concepts are universal.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Introduction
 
@@ -225,7 +225,7 @@ Walk-forward validation is the gold standard of time series model evaluation and
     test_shifted = test.copy()
 
     for t in range(1, HORIZON+1):
-        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
+        test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='h')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
@@ -383,7 +383,7 @@ Check the accuracy of your model by testing its mean absolute percentage error (
 
 Dig into the ways to test the accuracy of a Time Series Model. We touch on MAPE in this lesson, but are there other methods you could use? Research them and annotate them. A helpful document can be found [here](https://otexts.com/fpp2/accuracy.html)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
 ## Review & Self Study
 

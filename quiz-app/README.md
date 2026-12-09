@@ -5,8 +5,11 @@ These quizzes are the pre- and post-lecture quizzes for the ML curriculum at htt
 ## Project setup
 
 ```
-npm install
+npm ci
 ```
+
+Use Node.js 22.12 or newer. The app uses Vue 3, Vue Router 4, Vue I18n 11,
+and Vite. Its production output remains in `dist`.
 
 ### Compiles and hot-reloads for development
 
@@ -20,15 +23,25 @@ npm run serve
 npm run build
 ```
 
-### Lints and fixes files
+### Lints files
 
 ```
 npm run lint
 ```
 
+Use `npm run lint -- --fix` to apply automatic fixes.
+
+### Checks quiz data and locale fallback
+
+```
+npm test
+```
+
 ### Customize configuration
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See the [Vite configuration reference](https://vite.dev/config/). For a deployment
+under a subdirectory, build with `npm run build -- --base=/your-path/` and configure
+your host to serve `index.html` for client-side routes such as `/quiz/1`.
 
 Credits: Thanks to the original version of this quiz app: https://github.com/arpan45/simple-quiz-vue
 

@@ -4,7 +4,7 @@
 
 Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
 > ### [This lesson is available in R!](./solution/R/lesson_2.html)
 
@@ -275,7 +275,7 @@ A common workflow is to reach for Seaborn to explore your data quickly, then dro
 
 Explore the different types of visualization that Matplotlib and Seaborn offer. Which types are most appropriate for regression problems?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
 ## Review & Self Study
 
