@@ -6,7 +6,7 @@ Le clustering est un type d’[Apprentissage Non Supervisé](https://wikipedia.o
 
 > 🎥 Cliquez sur l’image ci-dessus pour une vidéo. Pendant que vous étudiez l’apprentissage automatique avec le clustering, profitez de quelques morceaux de Dance Hall nigérian - c’est une chanson très appréciée de 2014 par PSquare.
 
-## [Quiz pré-conférence](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz préalable au cours](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introduction
 
@@ -319,7 +319,7 @@ En général, pour le clustering, vous pouvez utiliser des scatterplots pour mon
 
 En préparation de la prochaine leçon, réalisez un graphique sur les différents algorithmes de clustering que vous pourriez découvrir et utiliser en production. Quels types de problèmes le clustering cherche-t-il à résoudre ?
 
-## [Quiz post-conférence](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Revue et auto-apprentissage
 

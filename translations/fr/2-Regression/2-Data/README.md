@@ -4,7 +4,7 @@
 
 Infographie par [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Quiz avant la leçon](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
 > ### [Cette leçon est disponible en R !](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
@@ -276,7 +276,7 @@ Un flux de travail courant est d'utiliser Seaborn pour explorer rapidement vos d
 
 Explorez les différents types de visualisation que Matplotlib et Seaborn offrent. Quels types sont les plus adaptés aux problèmes de régression ?
 
-## [Quiz post-conférence](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
 ## Revue & Auto-apprentissage
 

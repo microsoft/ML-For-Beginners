@@ -2,7 +2,7 @@
 
 Le problème que nous avons résolu dans la leçon précédente peut sembler être un problème de jouet, pas vraiment applicable aux scénarios de la vie réelle. Ce n'est pas le cas, car de nombreux problèmes réels partagent également ce scénario - y compris jouer aux échecs ou au Go. Ils sont similaires, car nous avons aussi un plateau avec des règles données et un **état discret**.
 
-## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Introduction
 
@@ -330,7 +330,7 @@ Vous devriez voir quelque chose comme ceci :
 
 > **Tâche 4** : Ici, nous ne sélectionnions pas la meilleure action à chaque étape, mais plutôt un échantillonnage selon la distribution de probabilité correspondante. Ne serait-il pas plus logique de toujours sélectionner la meilleure action, avec la valeur la plus haute dans la Q-Table ? Cela peut se faire en utilisant la fonction `np.argmax` pour trouver le numéro de l'action correspondant à la valeur la plus élevée dans la Q-Table. Implémentez cette stratégie et voyez si cela améliore l'équilibre.
 
-## [Quiz après cours](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Devoir
 [Entraîner une Mountain Car](assignment.md)

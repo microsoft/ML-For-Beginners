@@ -4,7 +4,7 @@
 
 Infografía por [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Cuestionario antes de la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
 > ### [¡Esta lección está disponible en R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
@@ -276,7 +276,7 @@ Un flujo de trabajo común es usar Seaborn para explorar tus datos rápidamente 
 
 Explora los diferentes tipos de visualización que ofrecen Matplotlib y Seaborn. ¿Qué tipos son más apropiados para problemas de regresión?
 
-## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
 ## Repaso y estudio autónomo
 

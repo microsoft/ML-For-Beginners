@@ -1,49 +1,49 @@
 # Introduction to natural language processing
 
-This lesson provides a brief history and key concepts of *natural language processing*, a subfield of *computational linguistics*.
+This lesson covers a brief history and important concepts of *natural language processing*, a subfield of *computational linguistics*.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Introduction
 
-NLP, as it is commonly called, is one of the most prominent areas where machine learning has been applied and integrated into production software.
+NLP, as it is commonly known, is one of the best-known areas where machine learning has been applied and used in production software.
 
-✅ Can you think of software you use daily that likely incorporates NLP? Consider your word processing programs or mobile apps you use regularly.
+✅ Can you think of software that you use every day that probably has some NLP embedded? What about your word processing programs or mobile apps that you use regularly?
 
 You will learn about:
 
-- **The concept of languages**. How languages evolved and the major areas of study.
-- **Definitions and concepts**. You will also explore definitions and concepts related to how computers process text, including parsing, grammar, and identifying nouns and verbs. This lesson includes coding tasks and introduces several important concepts that you will learn to code in subsequent lessons.
+- **The idea of languages**. How languages developed and what the major areas of study have been.
+- **Definition and concepts**. You will also learn definitions and concepts about how computers process text, including parsing, grammar, and identifying nouns and verbs. There are some coding tasks in this lesson, and several important concepts are introduced that you will learn to code later on in the next lessons.
 
 ## Computational linguistics
 
-Computational linguistics is a field of research and development spanning decades, focused on how computers can work with, understand, translate, and communicate using languages. Natural language processing (NLP) is a related field that specifically examines how computers can process 'natural', or human, languages.
+Computational linguistics is an area of research and development over many decades that studies how computers can work with, and even understand, translate, and communicate with languages. Natural language processing (NLP) is a related field focused on how computers can process 'natural', or human, languages.
 
 ### Example - phone dictation
 
-If you've ever dictated to your phone instead of typing or asked a virtual assistant a question, your speech was converted into text and then processed or *parsed* from the language you spoke. The identified keywords were then processed into a format the phone or assistant could understand and act upon.
+If you have ever dictated to your phone instead of typing or asked a virtual assistant a question, your speech was converted into a text form and then processed or *parsed* from the language you spoke. The detected keywords were then processed into a format that the phone or assistant could understand and act on.
 
-![comprehension](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
+![comprehension](../../../../translated_images/en/comprehension.619708fc5959b0f6.webp)
 > Real linguistic comprehension is hard! Image by [Jen Looper](https://twitter.com/jenlooper)
 
 ### How is this technology made possible?
 
-This is possible because someone wrote a computer program to enable it. A few decades ago, science fiction writers predicted that people would primarily speak to their computers, and the computers would always understand exactly what they meant. Unfortunately, this turned out to be a much harder problem than many imagined. While the problem is better understood today, achieving 'perfect' natural language processing—especially when it comes to understanding the meaning of a sentence—remains a significant challenge. This is particularly difficult when trying to interpret humor or detect emotions like sarcasm in a sentence.
+This is possible because someone wrote a computer program to do this. A few decades ago, some science fiction writers predicted that people would mostly speak to their computers, and the computers would always understand exactly what they meant. Sadly, it turned out to be a harder problem that many imagined, and while it is a much better understood problem today, there are significant challenges in achieving 'perfect' natural language processing when it comes to understanding the meaning of a sentence. This is a particularly hard problem when it comes to understanding humour or detecting emotions such as sarcasm in a sentence.
 
-You might recall school lessons where teachers covered grammar components in a sentence. In some countries, grammar and linguistics are taught as a dedicated subject, while in others, these topics are integrated into language learning: either your first language in primary school (learning to read and write) or perhaps a second language in high school. Don't worry if you're not an expert at distinguishing nouns from verbs or adverbs from adjectives!
+At this point, you may be remembering school classes where the teacher covered the parts of grammar in a sentence. In some countries, students are taught grammar and linguistics as a dedicated subject, but in many, these topics are included as part of learning a language: either your first language in primary school (learning to read and write) and perhaps a second language in post-primary, or high school. Don't  worry if you are not an expert at differentiating nouns from verbs or adverbs from adjectives!
 
-If you struggle with the difference between the *simple present* and *present progressive*, you're not alone. This is challenging for many people, even native speakers of a language. The good news is that computers excel at applying formal rules, and you'll learn to write code that can *parse* a sentence as well as a human. The greater challenge you'll explore later is understanding the *meaning* and *sentiment* of a sentence.
+If you struggle with the difference between the *simple present* and *present progressive*, you are not alone. This is a challenging thing for many people, even native speakers of a language. The good news is that computers are really good at applying formal rules, and you will learn to write code that can *parse* a sentence as well as a human. The greater challenge you will examine later is understanding the *meaning*, and *sentiment*, of a sentence.
 
 ## Prerequisites
 
-For this lesson, the main prerequisite is being able to read and understand the language of this lesson. There are no math problems or equations to solve. While the original author wrote this lesson in English, it has been translated into other languages, so you might be reading a translation. Examples include several different languages (to compare grammar rules across languages). These examples are *not* translated, but the explanatory text is, so the meaning should be clear.
+For this lesson, the main prerequisite is being able to read and understand the language of this lesson. There are no math problems or equations to solve. While the original author wrote this lesson in English, it is also translated into other languages, so you could be reading a translation. There are examples where a number of different languages are used (to compare the different grammar rules of different languages). These are *not* translated, but the explanatory text is, so the meaning should be clear.
 
-For the coding tasks, you'll use Python, and the examples are based on Python 3.8.
+For the coding tasks, you will use Python and the examples are using Python 3.8.
 
-In this section, you will need and use:
+In this section, you will need, and use:
 
-- **Python 3 comprehension**. Understanding the Python 3 programming language, including input, loops, file reading, and arrays.
-- **Visual Studio Code + extension**. We'll use Visual Studio Code and its Python extension. You can also use a Python IDE of your choice.
+- **Python 3 comprehension**.  Programming language comprehension in Python 3, this lesson uses input, loops, file reading, arrays.
+- **Visual Studio Code + extension**. We will use Visual Studio Code and its Python extension. You can also use a Python IDE of your choice.
 - **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) is a simplified text processing library for Python. Follow the instructions on the TextBlob site to install it on your system (install the corpora as well, as shown below):
 
    ```bash
@@ -55,49 +55,49 @@ In this section, you will need and use:
 
 ## Talking to machines
 
-The history of trying to make computers understand human language spans decades, and one of the earliest scientists to explore natural language processing was *Alan Turing*.
+The history of trying to make computers understand human language goes back decades, and one of the earliest scientists to consider natural language processing was *Alan Turing*.
 
 ### The 'Turing test'
 
-When Turing researched *artificial intelligence* in the 1950s, he proposed a conversational test where a human and computer (via typed correspondence) would interact, and the human participant would try to determine whether they were conversing with another human or a computer.
+When Turing was researching *artificial intelligence* in the 1950's, he considered if a conversational test could be given to a human and computer (via typed correspondence) where the human in the conversation was not sure if they were conversing with another human or a computer.
 
-If, after a certain length of conversation, the human could not distinguish whether the responses came from a computer or another human, could the computer be said to be *thinking*?
+If, after a certain length of conversation, the human could not determine that the answers were from a computer or not, then could the computer be said to be *thinking*?
 
 ### The inspiration - 'the imitation game'
 
-This idea was inspired by a party game called *The Imitation Game*, where an interrogator in one room tries to determine which of two people (in another room) is male and which is female. The interrogator sends notes and attempts to ask questions that reveal the gender of the mystery person. Meanwhile, the players in the other room try to mislead or confuse the interrogator while appearing to answer honestly.
+The idea for this came from a party game called *The Imitation Game* where an interrogator is alone in a room and tasked with determining which of two people (in another room) are male and female respectively. The interrogator can send notes, and must try to think of questions where the written answers reveal the gender of the mystery person. Of course, the players in the other room are trying to trick the interrogator by answering questions in such as way as to mislead or confuse the interrogator, whilst also giving the appearance of answering honestly.
 
 ### Developing Eliza
 
-In the 1960s, an MIT scientist named *Joseph Weizenbaum* developed [*Eliza*](https://wikipedia.org/wiki/ELIZA), a computer 'therapist' that asked humans questions and gave the impression of understanding their answers. However, while Eliza could parse a sentence and identify certain grammatical constructs and keywords to provide reasonable responses, it could not truly *understand* the sentence. For example, if Eliza was presented with a sentence like "**I am** <u>sad</u>", it might rearrange and substitute words to form the response "How long have **you been** <u>sad</u>?"
+In the 1960's an MIT scientist called *Joseph Weizenbaum* developed [*Eliza*](https://wikipedia.org/wiki/ELIZA), a computer 'therapist' that would ask the human questions and give the appearance of understanding their answers. However, while Eliza could parse a sentence and identify certain grammatical constructs and keywords so as to give a reasonable answer, it could not be said to *understand* the sentence. If Eliza was presented with a sentence following the format "**I am** <u>sad</u>" it might rearrange and substitute words in the sentence to form the response "How long have **you been** <u>sad</u>". 
 
-This gave the impression that Eliza understood the statement and was asking a follow-up question, but in reality, it was simply changing the tense and adding some words. If Eliza couldn't identify a keyword it had a response for, it would provide a random response applicable to many different statements. Eliza could be easily tricked; for instance, if a user wrote "**You are** a <u>bicycle</u>", it might respond with "How long have **I been** a <u>bicycle</u>?" instead of a more logical reply.
+This gave the impression that Eliza understood the statement and was asking a follow-on question, whereas in reality, it was changing the tense and adding some words. If Eliza could not identify a keyword that it had a response for, it would instead give a random response that could be applicable to many different statements. Eliza could be easily tricked, for instance if a user wrote "**You are** a <u>bicycle</u>" it might respond with "How long have **I been** a <u>bicycle</u>?", instead of a more reasoned response.
 
 [![Chatting with Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Click the image above for a video about the original ELIZA program
+> 🎥 Click the image above for a video about original ELIZA program
 
-> Note: You can read the original description of [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) published in 1966 if you have an ACM account. Alternatively, read about Eliza on [Wikipedia](https://wikipedia.org/wiki/ELIZA).
+> Note: You can read the original description of [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) published in 1966 if you have an ACM account. Alternately, read about Eliza on [wikipedia](https://wikipedia.org/wiki/ELIZA)
 
 ## Exercise - coding a basic conversational bot
 
-A conversational bot, like Eliza, is a program that elicits user input and appears to understand and respond intelligently. Unlike Eliza, our bot will not have multiple rules to simulate intelligent conversation. Instead, it will have one simple ability: to keep the conversation going with random responses that could fit almost any trivial conversation.
+A conversational bot, like Eliza, is a program that elicits user input and seems to understand and respond intelligently. Unlike Eliza, our bot will not have several rules giving it the appearance of having an intelligent conversation. Instead, our bot will have one ability only, to keep the conversation going with random responses that might work in almost any trivial conversation.
 
 ### The plan
 
-Steps to build a conversational bot:
+Your steps when building a conversational bot:
 
-1. Print instructions advising the user how to interact with the bot.
-2. Start a loop:
-   1. Accept user input.
-   2. If the user asks to exit, then exit.
-   3. Process user input and determine a response (in this case, the response is a random choice from a list of generic responses).
-   4. Print the response.
-3. Loop back to step 2.
+1. Print instructions advising the user how to interact with the bot
+2. Start a loop
+   1. Accept user input
+   2. If user has asked to exit, then exit
+   3. Process user input and determine response (in this case, the response is a random choice from a list of possible generic responses)
+   4. Print response
+3. loop back to step 2
 
 ### Building the bot
 
-Let's create the bot. We'll start by defining some phrases.
+Let's create the bot next. We'll start by defining some phrases.
 
 1. Create this bot yourself in Python with the following random responses:
 
@@ -133,32 +133,32 @@ Let's create the bot. We'll start by defining some phrases.
     It was nice talking to you, goodbye!
     ```
 
-    One possible solution to the task is [here](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py).
+    One possible solution to the task is [here](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Stop and consider:
+    ✅ Stop and consider
 
-    1. Do you think the random responses would 'trick' someone into thinking the bot actually understood them?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
     2. What features would the bot need to be more effective?
-    3. If a bot could truly 'understand' the meaning of a sentence, would it also need to 'remember' the meaning of previous sentences in a conversation?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Challenge
 
-Choose one of the "stop and consider" elements above and either try to implement it in code or write a solution on paper using pseudocode.
+Choose one of the "stop and consider" elements above and either try to implement them in code or write a solution on paper using pseudocode.
 
-In the next lesson, you'll explore other approaches to parsing natural language and machine learning.
+In the next lesson, you'll learn about a number of other approaches to parsing natural language and machine learning.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
 ## Review & Self Study
 
-Explore the references below for further reading.
+Take a look at the references below as further reading opportunities.
 
 ### References
 
 1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010.
+2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
 ## Assignment 
 
@@ -166,5 +166,7 @@ Explore the references below for further reading.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

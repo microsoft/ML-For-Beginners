@@ -7,7 +7,7 @@ La regresión lineal se utiliza cuando queremos predecir un **valor numérico** 
 En esta lección, nos enfocamos en entender el concepto antes de explorar técnicas de regresión más avanzadas.
 ![Infografía de regresión lineal vs polinómica](../../../../translated_images/es/linear-polynomial.5523c7cb6576ccab.webp)
 > Infografía por [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
 > ### [¡Esta lección está disponible en R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
 ### Introducción 
@@ -389,7 +389,7 @@ Esto debería darnos el mejor coeficiente de determinación de casi 97% y RMSE=2
 
 Prueba con varias variables diferentes en este cuaderno para ver cómo la correlación se corresponde con la precisión del modelo.
 
-## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
 ## Repaso y Autoestudio
 
@@ -402,6 +402,6 @@ En esta lección aprendimos sobre Regresión Lineal. Hay otros tipos importantes
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la exactitud, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos responsabilizamos por ningún malentendido o interpretación errónea que surja del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

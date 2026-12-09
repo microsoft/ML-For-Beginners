@@ -2,7 +2,7 @@
 
 Dans cette deuxième leçon de classification, vous allez explorer davantage de façons de classer des données numériques. Vous apprendrez également les conséquences du choix d’un classificateur plutôt qu’un autre.
 
-## [Quiz pré-conférence](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### Prérequis
 
@@ -224,7 +224,7 @@ Cette méthode de Machine Learning « combine les prédictions de plusieurs esti
 
 Chacune de ces techniques possède un grand nombre de paramètres que vous pouvez modifier. Recherchez les paramètres par défaut de chacune et réfléchissez à ce que modifier ces paramètres signifierait pour la qualité du modèle.
 
-## [Quiz post-conférence](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
 ## Revue & Auto-apprentissage
 
@@ -237,6 +237,6 @@ Il y a beaucoup de jargon dans ces leçons, alors prenez un instant pour revoir 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source autoritaire. Pour des informations critiques, une traduction humaine professionnelle est recommandée. Nous ne sommes pas responsables des malentendus ou erreurs d’interprétation résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -3,7 +3,7 @@
 ![Summary of responsible AI in Machine Learning in a sketchnote](../../../../translated_images/en/ml-fairness.ef296ebec6afc98a.webp)
 > Sketchnote by [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Introduction
 
@@ -126,7 +126,7 @@ To prevent harms from being introduced in the first place, we should:
 
 Think about real-life scenarios where a model's untrustworthiness is evident in model-building and usage. What else should we consider? 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
 ## Review & Self Study 
  

@@ -1,148 +1,148 @@
 # Introducción al aprendizaje automático
 
-## [Cuestionario antes de la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML for beginners - Introducción al Aprendizaje Automático para Principiantes](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
+[![Aprendizaje automático para principiantes: introducción al aprendizaje automático para principiantes](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "Aprendizaje automático para principiantes: introducción al aprendizaje automático para principiantes")
 
-> 🎥 Haz clic en la imagen de arriba para un video corto que explica esta lección.
+> 🎥 Haz clic en la imagen de arriba para ver un breve video que explica esta lección.
 
-¡Bienvenido a este curso de aprendizaje automático clásico para principiantes! Ya seas completamente nuevo en este tema o un practicante experimentado de ML que desea repasar un área, ¡nos alegra que te unas a nosotros! Queremos crear un punto de lanzamiento amigable para tu estudio de ML y estaríamos encantados de evaluar, responder e incorporar tus [comentarios](https://github.com/microsoft/ML-For-Beginners/discussions).
+¡Te damos la bienvenida a este curso de aprendizaje automático clásico para principiantes! Tanto si eres completamente nuevo en este tema como si eres un profesional con experiencia en aprendizaje automático que quiere repasar algún área, ¡nos alegra que te unas a nosotros! Queremos crear un punto de partida acogedor para tus estudios de aprendizaje automático y estaremos encantados de evaluar, responder e incorporar tus [comentarios](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introducción al ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introducción al ML")
+[![Introducción al aprendizaje automático](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introducción al aprendizaje automático")
 
-> 🎥 Haz clic en la imagen de arriba para un video: John Guttag del MIT introduce el aprendizaje automático
+> 🎥 Haz clic en la imagen de arriba para ver un video: John Guttag, del MIT, presenta el aprendizaje automático
 
 ---
-## Comenzando con el aprendizaje automático
+## Cómo empezar con el aprendizaje automático
 
-Antes de empezar con este currículo, necesitas tener tu computadora configurada y lista para ejecutar cuadernos localmente.
+Antes de empezar con este plan de estudios, debes preparar tu computadora para poder ejecutar cuadernos localmente.
 
-- **Configura tu máquina con estos videos**. Usa los siguientes enlaces para aprender [cómo instalar Python](https://youtu.be/CXZYvNRIAKM) en tu sistema y [configurar un editor de texto](https://youtu.be/EU8eayHWoZg) para el desarrollo.
-- **Aprende Python**. También se recomienda tener un conocimiento básico de [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), un lenguaje de programación útil para científicos de datos que usaremos en este curso.
-- **Aprende Node.js y JavaScript**. También usamos JavaScript en algunas ocasiones en este curso para construir aplicaciones web, por lo que necesitarás tener instalado [node](https://nodejs.org) y [npm](https://www.npmjs.com/), así como tener disponible [Visual Studio Code](https://code.visualstudio.com/) para el desarrollo en Python y JavaScript.
-- **Crea una cuenta de GitHub**. Ya que nos encontraste aquí en [GitHub](https://github.com), probablemente ya tengas una cuenta, pero si no, crea una y luego haz un fork de este currículo para usarlo por tu cuenta. (También si quieres, danos una estrella 😊)
-- **Explora Scikit-learn**. Familiarízate con [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), un conjunto de bibliotecas ML que referenciamos en estas lecciones.
+- **Configura tu computadora con estos videos**. Usa los siguientes enlaces para aprender [cómo instalar Python](https://youtu.be/CXZYvNRIAKM) en tu sistema y [configurar un editor de texto](https://youtu.be/EU8eayHWoZg) para el desarrollo.
+- **Aprende Python**. También se recomienda tener conocimientos básicos de [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), un lenguaje de programación útil para los científicos de datos que usamos en este curso.
+- **Aprende Node.js y JavaScript**. También usamos JavaScript algunas veces en este curso al crear aplicaciones web, así que necesitarás tener [node](https://nodejs.org) y [npm](https://www.npmjs.com/) instalados, además de [Visual Studio Code](https://code.visualstudio.com/) disponible para desarrollar en Python y JavaScript.
+- **Crea una cuenta de GitHub**. Como nos encontraste aquí en [GitHub](https://github.com), quizá ya tengas una cuenta; si no, crea una y luego crea una bifurcación de este plan de estudios para usarlo por tu cuenta. (Si quieres, también puedes darnos una estrella 😊)
+- **Explora Scikit-learn**. Familiarízate con [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), un conjunto de bibliotecas de aprendizaje automático a las que hacemos referencia en estas lecciones.
 
 ---
 ## ¿Qué es el aprendizaje automático?
 
-El término 'aprendizaje automático' es uno de los términos más populares y frecuentemente usados hoy en día. Existe una posibilidad no trivial de que hayas escuchado este término al menos una vez si tienes cierta familiaridad con la tecnología, sin importar en qué dominio trabajes. Sin embargo, la mecánica del aprendizaje automático es un misterio para la mayoría de las personas. Para un principiante en aprendizaje automático, el tema puede a veces sentirse abrumador. Por lo tanto, es importante entender qué es realmente el aprendizaje automático y aprenderlo paso a paso, a través de ejemplos prácticos.
+El término «aprendizaje automático» es uno de los más populares y utilizados con mayor frecuencia en la actualidad. Existe una posibilidad considerable de que hayas oído este término al menos una vez si tienes algún tipo de familiaridad con la tecnología, sin importar el campo en el que trabajes. Sin embargo, los mecanismos del aprendizaje automático son un misterio para la mayoría de las personas. Para quienes empiezan a aprender sobre el tema, a veces puede parecer abrumador. Por eso es importante comprender qué es realmente el aprendizaje automático y aprenderlo paso a paso mediante ejemplos prácticos.
 
 ---
-## La curva de hype
+## La curva de expectación
 
-![curva de hype de ml](../../../../translated_images/es/hype.07183d711a17aafe.webp)
+![curva de expectación del aprendizaje automático](../../../../translated_images/es/hype.07183d711a17aafe.webp)
 
-> Google Trends muestra la reciente 'curva de hype' del término 'aprendizaje automático'
+> Google Trends muestra la reciente «curva de expectación» del término «aprendizaje automático»
 
 ---
 ## Un universo misterioso
 
-Vivimos en un universo lleno de misterios fascinantes. Grandes científicos como Stephen Hawking, Albert Einstein y muchos más han dedicado sus vidas a buscar información significativa que revele los misterios del mundo que nos rodea. Esta es la condición humana de aprender: un niño humano aprende cosas nuevas y descubre la estructura de su mundo año tras año mientras crece hasta la adultez.
+Vivimos en un universo lleno de misterios fascinantes. Grandes científicos como Stephen Hawking, Albert Einstein y muchos otros han dedicado sus vidas a buscar información significativa que revele los misterios del mundo que nos rodea. Esta es la condición humana del aprendizaje: un niño aprende cosas nuevas y descubre la estructura de su mundo año tras año a medida que crece hasta llegar a la edad adulta.
 
 ---
 ## El cerebro del niño
 
-El cerebro y los sentidos de un niño perciben los hechos de su entorno y gradualmente aprenden los patrones ocultos de la vida que ayudan al niño a construir reglas lógicas para identificar los patrones aprendidos. El proceso de aprendizaje del cerebro humano hace a los humanos la criatura más sofisticada de este mundo. Aprender continuamente descubriendo patrones ocultos y luego innovar sobre esos patrones nos permite mejorar cada vez más a lo largo de nuestra vida. Esta capacidad de aprendizaje y la capacidad evolutiva están relacionadas con un concepto llamado [plasticidad cerebral](https://www.simplypsychology.org/brain-plasticity.html). Superficialmente, podemos trazar algunas similitudes motivacionales entre el proceso de aprendizaje del cerebro humano y los conceptos del aprendizaje automático.
+El cerebro y los sentidos de un niño perciben los hechos de su entorno y aprenden gradualmente los patrones ocultos de la vida, que le ayudan a crear reglas lógicas para identificar los patrones aprendidos. El proceso de aprendizaje del cerebro humano convierte a los seres humanos en las criaturas vivientes más sofisticadas de este mundo. Aprender continuamente descubriendo patrones ocultos e innovando a partir de ellos nos permite mejorar cada vez más a lo largo de nuestras vidas. Esta capacidad de aprendizaje y evolución está relacionada con un concepto llamado [plasticidad cerebral](https://www.simplypsychology.org/brain-plasticity.html). A grandes rasgos, podemos trazar algunas similitudes motivadoras entre el proceso de aprendizaje del cerebro humano y los conceptos del aprendizaje automático.
 
 ---
 ## El cerebro humano
 
-El [cerebro humano](https://www.livescience.com/29365-human-brain.html) percibe cosas del mundo real, procesa la información percibida, toma decisiones racionales y realiza ciertas acciones basadas en las circunstancias. Esto es lo que llamamos comportamiento inteligente. Cuando programamos una réplica del proceso de comportamiento inteligente a una máquina, se llama inteligencia artificial (IA).
+El [cerebro humano](https://www.livescience.com/29365-human-brain.html) percibe cosas del mundo real, procesa la información percibida, toma decisiones racionales y realiza determinadas acciones según las circunstancias. A esto lo llamamos comportarse de manera inteligente. Cuando programamos en una máquina una imitación del proceso de comportamiento inteligente, se llama inteligencia artificial (IA).
 
 ---
 ## Algunos términos
 
-Aunque los términos pueden confundirse, el aprendizaje automático (ML) es un subconjunto importante de la inteligencia artificial. **ML se ocupa de utilizar algoritmos especializados para descubrir información significativa y encontrar patrones ocultos a partir de datos percibidos para corroborar el proceso de toma de decisiones racional.**
+Aunque los términos pueden confundirse, el aprendizaje automático (ML) es un subconjunto importante de la inteligencia artificial. **El aprendizaje automático consiste en usar algoritmos especializados para descubrir información significativa y encontrar patrones ocultos en los datos percibidos, con el fin de respaldar el proceso racional de toma de decisiones**.
 
 ---
-## IA, ML, Aprendizaje Profundo
+## IA, aprendizaje automático y aprendizaje profundo
 
-![IA, ML, aprendizaje profundo, ciencia de datos](../../../../translated_images/es/ai-ml-ds.537ea441b124ebf6.webp)
+![IA, aprendizaje automático, aprendizaje profundo, ciencia de datos](../../../../translated_images/es/ai-ml-ds.537ea441b124ebf6.webp)
 
-> Un diagrama que muestra las relaciones entre IA, ML, aprendizaje profundo y ciencia de datos. Infografía por [Jen Looper](https://twitter.com/jenlooper) inspirada por [este gráfico](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+> Diagrama que muestra las relaciones entre la IA, el aprendizaje automático, el aprendizaje profundo y la ciencia de datos. Infografía de [Jen Looper](https://twitter.com/jenlooper), inspirada en [este gráfico](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Conceptos a cubrir
+## Conceptos que abordaremos
 
-En este currículo, vamos a cubrir solo los conceptos centrales del aprendizaje automático que un principiante debe conocer. Cubrimos lo que llamamos 'aprendizaje automático clásico' principalmente usando Scikit-learn, una excelente biblioteca que muchos estudiantes usan para aprender lo básico. Para entender conceptos más amplios de inteligencia artificial o aprendizaje profundo, un conocimiento fundamental sólido de aprendizaje automático es indispensable, por lo que nos gustaría ofrecerlo aquí.
+En este plan de estudios, abordaremos solo los conceptos fundamentales de aprendizaje automático que toda persona principiante debe conocer. Cubriremos lo que llamamos «aprendizaje automático clásico», principalmente mediante Scikit-learn, una excelente biblioteca que muchos estudiantes usan para aprender los conceptos básicos. Para comprender conceptos más amplios de inteligencia artificial o aprendizaje profundo, es indispensable tener sólidos conocimientos fundamentales de aprendizaje automático, y por eso queremos ofrecerlos aquí.
 
 ---
 ## En este curso aprenderás:
 
-- conceptos centrales del aprendizaje automático
-- la historia del ML
-- ML y equidad
-- técnicas de ML de regresión
-- técnicas de ML de clasificación
-- técnicas de ML de agrupamiento
-- técnicas de ML para procesamiento de lenguaje natural
-- técnicas de ML para pronóstico de series temporales
+- conceptos fundamentales del aprendizaje automático
+- la historia del aprendizaje automático
+- aprendizaje automático y equidad
+- técnicas de regresión de aprendizaje automático
+- técnicas de clasificación de aprendizaje automático
+- técnicas de agrupamiento de aprendizaje automático
+- técnicas de procesamiento del lenguaje natural con aprendizaje automático
+- técnicas de pronóstico de series temporales con aprendizaje automático
 - aprendizaje por refuerzo
-- aplicaciones reales para ML
+- aplicaciones del aprendizaje automático en el mundo real
 
 ---
-## Lo que no cubriremos
+## Lo que no abordaremos
 
 - aprendizaje profundo
 - redes neuronales
 - IA
 
-Para una mejor experiencia de aprendizaje, evitaremos las complejidades de las redes neuronales, el 'aprendizaje profundo' —construcción de modelos con muchas capas usando redes neuronales— y la IA, que discutiremos en otro currículo diferente. También ofreceremos próximamente un currículo de ciencia de datos para enfocarnos en ese aspecto de este campo más amplio.
+Para ofrecer una mejor experiencia de aprendizaje, evitaremos la complejidad de las redes neuronales, el «aprendizaje profundo» —la creación de modelos de muchas capas mediante redes neuronales— y la IA, que abordaremos en otro plan de estudios. También ofreceremos próximamente un plan de estudios de ciencia de datos centrado en ese aspecto de este campo más amplio.
 
 ---
 ## ¿Por qué estudiar aprendizaje automático?
 
-El aprendizaje automático, desde una perspectiva de sistemas, se define como la creación de sistemas automatizados que pueden aprender patrones ocultos a partir de datos para ayudar en la toma de decisiones inteligentes.
+Desde la perspectiva de los sistemas, el aprendizaje automático se define como la creación de sistemas automatizados capaces de aprender patrones ocultos a partir de los datos para ayudar a tomar decisiones inteligentes.
 
-Esta motivación está vagamente inspirada en cómo el cerebro humano aprende ciertas cosas basadas en los datos que percibe del mundo exterior.
+Esta motivación se inspira, en términos generales, en cómo el cerebro humano aprende ciertas cosas a partir de los datos que percibe del mundo exterior.
 
-✅ Piensa por un minuto por qué un negocio querría intentar usar estrategias de aprendizaje automático frente a crear un motor basado en reglas codificadas rígidamente.
+✅ Piensa un minuto por qué una empresa querría intentar usar estrategias de aprendizaje automático en lugar de crear un motor de reglas codificadas de forma fija.
 
 ---
-## Por qué la calidad de los datos importa
+## Por qué importa la calidad de los datos
 
-Los datos de alta calidad mejoran el rendimiento del modelo. Datos pobres o ruidosos pueden llevar a predicciones inexactas, incluso usando algoritmos avanzados de aprendizaje automático.
+Los datos de alta calidad mejoran el rendimiento de los modelos. Los datos deficientes o ruidosos pueden provocar predicciones inexactas, incluso cuando se usan algoritmos avanzados de aprendizaje automático.
 
 ---
 ## Aplicaciones del aprendizaje automático
 
-Las aplicaciones del aprendizaje automático están casi en todas partes y son tan ubicuas como los datos que fluyen en nuestras sociedades, generados por nuestros teléfonos inteligentes, dispositivos conectados y otros sistemas. Considerando el inmenso potencial de los algoritmos de aprendizaje automático más avanzados, los investigadores han estado explorando su capacidad para resolver problemas reales multidimensionales y multidisciplinarios con grandes resultados positivos.
+Las aplicaciones del aprendizaje automático están ahora casi en todas partes y son tan ubicuas como los datos que circulan en nuestras sociedades, generados por nuestros teléfonos inteligentes, dispositivos conectados y otros sistemas. Considerando el inmenso potencial de los algoritmos de aprendizaje automático más avanzados, los investigadores han estado explorando su capacidad para resolver problemas multidimensionales e interdisciplinarios de la vida real, con resultados muy positivos.
 
 ---
-## Ejemplos de ML aplicado
+## Ejemplos de aprendizaje automático aplicado
 
 **Puedes usar el aprendizaje automático de muchas maneras**:
 
-- Para predecir la probabilidad de una enfermedad basándose en el historial médico o informes de un paciente.
-- Para aprovechar datos meteorológicos y predecir eventos climáticos.
-- Para entender el sentimiento de un texto.
-- Para detectar noticias falsas y detener la difusión de propaganda.
+- Para predecir la probabilidad de una enfermedad a partir del historial médico o los informes de un paciente.
+- Para aprovechar los datos meteorológicos con el fin de predecir fenómenos climáticos.
+- Para comprender el sentimiento de un texto.
+- Para detectar noticias falsas y detener la propagación de propaganda.
 
-Las finanzas, economía, ciencias de la Tierra, exploración espacial, ingeniería biomédica, ciencias cognitivas e incluso campos en las humanidades han adaptado el aprendizaje automático para resolver los arduos problemas de procesamiento de datos de su dominio.
+Las finanzas, la economía, las ciencias de la Tierra, la exploración espacial, la ingeniería biomédica, las ciencias cognitivas e incluso disciplinas de las humanidades han adoptado el aprendizaje automático para resolver los arduos problemas de sus respectivos campos, que requieren un procesamiento intensivo de datos.
 
 ---
 ## Conclusión
 
-El aprendizaje automático automatiza el proceso de descubrimiento de patrones encontrando perspectivas significativas a partir de datos reales o generados. Ha demostrado ser altamente valioso en negocios, salud y aplicaciones financieras, entre otras.
+El aprendizaje automático automatiza el proceso de descubrimiento de patrones al encontrar información significativa en datos del mundo real o generados. Ha demostrado ser muy valioso en aplicaciones empresariales, sanitarias y financieras, entre otras.
 
-En un futuro cercano, entender los fundamentos del aprendizaje automático será imprescindible para personas de cualquier dominio debido a su adopción generalizada.
-
----
-# 🚀 Desafío
-
-Haz un boceto, en papel o usando una aplicación en línea como [Excalidraw](https://excalidraw.com/), de tu comprensión de las diferencias entre IA, ML, aprendizaje profundo y ciencia de datos. Añade algunas ideas de problemas para los que cada una de estas técnicas es buena para resolver.
-
-# [Cuestionario después de la lección](https://ff-quizzes.netlify.app/en/ml/)
+En un futuro cercano, comprender los conceptos básicos del aprendizaje automático será imprescindible para personas de cualquier campo, debido a su amplia adopción.
 
 ---
-# Revisión y Autoestudio
+# 🚀 Reto
 
-Para aprender más sobre cómo puedes trabajar con algoritmos de ML en la nube, sigue esta [Ruta de Aprendizaje](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Haz un dibujo, en papel o con una aplicación en línea como [Excalidraw](https://excalidraw.com/), que represente lo que entiendes por las diferencias entre IA, aprendizaje automático, aprendizaje profundo y ciencia de datos. Añade algunas ideas de problemas que cada una de estas técnicas puede resolver bien.
 
-Realiza una [Ruta de Aprendizaje](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) sobre los conceptos básicos de ML.
+# [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/2)
+
+---
+# Repaso y estudio autónomo
+
+Para obtener más información sobre cómo trabajar con algoritmos de aprendizaje automático en la nube, sigue esta [ruta de aprendizaje](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+
+Sigue una [ruta de aprendizaje](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) sobre los conceptos básicos del aprendizaje automático.
 
 ---
 # Tarea

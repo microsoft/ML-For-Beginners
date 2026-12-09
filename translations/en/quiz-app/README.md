@@ -5,8 +5,11 @@ These quizzes are the pre- and post-lecture quizzes for the ML curriculum at htt
 ## Project setup
 
 ```
-npm install
+npm ci
 ```
+
+Use Node.js 22.12 or newer. The app uses Vue 3, Vue Router 4, Vue I18n 11,
+and Vite. Its production output remains in `dist`.
 
 ### Compiles and hot-reloads for development
 
@@ -20,15 +23,25 @@ npm run serve
 npm run build
 ```
 
-### Lints and fixes files
+### Lints files
 
 ```
 npm run lint
 ```
 
+Use `npm run lint -- --fix` to apply automatic fixes.
+
+### Checks quiz data and locale fallback
+
+```
+npm test
+```
+
 ### Customize configuration
 
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See the [Vite configuration reference](https://vite.dev/config/). For a deployment
+under a subdirectory, build with `npm run build -- --base=/your-path/` and configure
+your host to serve `index.html` for client-side routes such as `/quiz/1`.
 
 Credits: Thanks to the original version of this quiz app: https://github.com/arpan45/simple-quiz-vue
 
@@ -36,50 +49,49 @@ Credits: Thanks to the original version of this quiz app: https://github.com/arp
 
 Here’s a step-by-step guide to help you get started:
 
-1. Fork the GitHub Repository  
+1. Fork the a GitHub Repository
 Ensure your static web app code is in your GitHub repository. Fork this repository.
 
-2. Create an Azure Static Web App  
-- Create an [Azure account](http://azure.microsoft.com)  
-- Go to the [Azure portal](https://portal.azure.com)  
-- Click on “Create a resource” and search for “Static Web App”.  
-- Click “Create”.  
+2. Create an Azure Static Web App
+- Create and [Azure account](http://azure.microsoft.com)
+- Go to the [Azure portal](https://portal.azure.com) 
+- Click on “Create a resource” and search for “Static Web App”.
+- Click “Create”.
 
-3. Configure the Static Web App  
-- Basics:  
-  - Subscription: Select your Azure subscription.  
-  - Resource Group: Create a new resource group or use an existing one.  
-  - Name: Provide a name for your static web app.  
-  - Region: Choose the region closest to your users.  
+3. Configure the Static Web App
+- Basics: Subscription: Select your Azure subscription.
+- Resource Group: Create a new resource group or use an existing one.
+- Name: Provide a name for your static web app.
+- Region: Choose the region closest to your users.
 
-- #### Deployment Details:  
-  - Source: Select “GitHub”.  
-  - GitHub Account: Authorize Azure to access your GitHub account.  
-  - Organization: Select your GitHub organization.  
-  - Repository: Choose the repository containing your static web app.  
-  - Branch: Select the branch you want to deploy from.  
+- #### Deployment Details:
+- Source: Select “GitHub”.
+- GitHub Account: Authorize Azure to access your GitHub account.
+- Organization: Select your GitHub organization.
+- Repository: Choose the repository containing your static web app.
+- Branch: Select the branch you want to deploy from.
 
-- #### Build Details:  
-  - Build Presets: Choose the framework your app is built with (e.g., React, Angular, Vue, etc.).  
-  - App Location: Specify the folder containing your app code (e.g., / if it’s in the root).  
-  - API Location: If you have an API, specify its location (optional).  
-  - Output Location: Specify the folder where the build output is generated (e.g., build or dist).  
+- #### Build Details:
+- Build Presets: Choose the framework your app is built with (e.g., React, Angular, Vue, etc.).
+- App Location: Specify the folder containing your app code (e.g., / if it’s in the root).
+- API Location: If you have an API, specify its location (optional).
+- Output Location: Specify the folder where the build output is generated (e.g., build or dist).
 
-4. Review and Create  
-Review your settings and click “Create”. Azure will set up the necessary resources and create a GitHub Actions workflow in your repository.  
+4. Review and Create
+Review your settings and click “Create”. Azure will set up the necessary resources and create a GitHub Actions workflow in your repository.
 
-5. GitHub Actions Workflow  
-Azure will automatically create a GitHub Actions workflow file in your repository (.github/workflows/azure-static-web-apps-<name>.yml). This workflow will handle the build and deployment process.  
+5. GitHub Actions Workflow
+Azure will automatically create a GitHub Actions workflow file in your repository (.github/workflows/azure-static-web-apps-<name>.yml). This workflow will handle the build and deployment process.
 
-6. Monitor the Deployment  
-Go to the “Actions” tab in your GitHub repository.  
-You should see a workflow running. This workflow will build and deploy your static web app to Azure.  
-Once the workflow completes, your app will be live on the provided Azure URL.  
+6. Monitor the Deployment
+Go to the “Actions” tab in your GitHub repository.
+You should see a workflow running. This workflow will build and deploy your static web app to Azure.
+Once the workflow completes, your app will be live on the provided Azure URL.
 
 ### Example Workflow File
 
-Here’s an example of what the GitHub Actions workflow file might look like:  
-name: Azure Static Web Apps CI/CD  
+Here’s an example of what the GitHub Actions workflow file might look like:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +120,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Additional Resources  
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Additional Resources
+- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -8,7 +8,7 @@ It works by finding a straight line that best represents the relationship betwee
 In this lesson, we focus on understanding the concept before exploring more advanced regression techniques.  
 ![Linear vs polynomial regression infographic](../../../../translated_images/en/linear-polynomial.5523c7cb6576ccab.webp)  
 > Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
 > ### [This lesson is available in R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
 ### Introduction 
@@ -390,7 +390,7 @@ This should give us the best determination coefficient of almost 97%, and RMSE=2
 
 Test several different variables in this notebook to see how correlation corresponds to model accuracy.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
 ## Review & Self Study
 

@@ -11,7 +11,7 @@ En utilisant l'apprentissage par renforcement et un simulateur (le jeu), vous po
 
 > 🎥 Cliquez sur l'image ci-dessus pour écouter Dmitry parler de l'apprentissage par renforcement
 
-## [Quiz pré-lecture](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
 ## Prérequis et installation
 
@@ -315,7 +315,7 @@ Les apprentissages peuvent être résumés ainsi :
 
 Globalement, il est important de se rappeler que le succès et la qualité du processus d’apprentissage dépendent significativement des paramètres, tels que le taux d’apprentissage, la décroissance du taux d’apprentissage, et le facteur de remise. Ceux-ci sont souvent appelés **hyperparamètres**, pour les distinguer des **paramètres**, que nous optimisons pendant l’entraînement (par exemple, les coefficients de la Q-Table). Le processus de recherche des meilleures valeurs d’hyperparamètres s’appelle **optimisation des hyperparamètres**, et mérite un sujet à part entière.
 
-## [Quiz post-conférence](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Devoir
 [Un monde plus réaliste](assignment.md)
