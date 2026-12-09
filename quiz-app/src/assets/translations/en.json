@@ -29,7 +29,7 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "the use of neural networks",
+                "answerText": "deep learning uses neural networks with many layers",
                 "isCorrect": "true"
               },
               {
@@ -62,7 +62,7 @@
         "title": "Introduction to Machine Learning: Post-Lecture Quiz",
         "quiz": [
           {
-            "questionText": "Machine learning algorithms are meant to simulate",
+            "questionText": "Artificial neural networks were originally inspired by",
             "answerOptions": [
               {
                 "answerText": "intelligent machines",
@@ -82,7 +82,7 @@
             "questionText": "What is an example of a classical ML technique?",
             "answerOptions": [
               {
-                "answerText": "natural language processing",
+                "answerText": "decision trees",
                 "isCorrect": "true"
               },
               {
@@ -90,7 +90,7 @@
                 "isCorrect": "false"
               },
               {
-                "answerText": "Neural Networks",
+                "answerText": "hand-written rules with no learning from data",
                 "isCorrect": "false"
               }
             ]
