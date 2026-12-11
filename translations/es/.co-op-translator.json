@@ -54,8 +54,8 @@
     "language_code": "es"
   },
   "2-Regression/1-Tools/README.md": {
-    "original_hash": "1f4f6c95404d528041bcc36784771084",
-    "translation_date": "2026-11-06T16:37:13+00:00",
+    "original_hash": "311bb0fad7942023a11033e569c71511",
+    "translation_date": "2026-12-11T01:00:02+00:00",
     "source_file": "2-Regression/1-Tools/README.md",
     "language_code": "es"
   },
@@ -79,7 +79,7 @@
   },
   "2-Regression/2-Data/README.md": {
     "original_hash": "5ceb9e063a87b2fcd7fd6b6ed8e67f01",
-    "translation_date": "2026-12-09T23:06:45+00:00",
+    "translation_date": "2026-12-11T01:13:35+00:00",
     "source_file": "2-Regression/2-Data/README.md",
     "language_code": "es"
   },
@@ -103,7 +103,7 @@
   },
   "2-Regression/3-Linear/README.md": {
     "original_hash": "df2467e2ef49549034baffa48b925d80",
-    "translation_date": "2026-12-09T23:03:48+00:00",
+    "translation_date": "2026-12-11T01:14:04+00:00",
     "source_file": "2-Regression/3-Linear/README.md",
     "language_code": "es"
   },
@@ -132,8 +132,8 @@
     "language_code": "es"
   },
   "2-Regression/4-Logistic/README.md": {
-    "original_hash": "abf86d845c84330bce205a46b382ec88",
-    "translation_date": "2025-09-04T22:12:57+00:00",
+    "original_hash": "6eae22757baead9ae2ce495686d009a9",
+    "translation_date": "2026-12-11T01:00:45+00:00",
     "source_file": "2-Regression/4-Logistic/README.md",
     "language_code": "es"
   },
@@ -151,7 +151,7 @@
   },
   "2-Regression/4-Logistic/solution/R/lesson_4-R.ipynb": {
     "original_hash": "879bf159223956ac32e0c673fb3788b8",
-    "translation_date": "2026-12-09T22:07:39+00:00",
+    "translation_date": "2026-12-11T01:12:35+00:00",
     "source_file": "2-Regression/4-Logistic/solution/R/lesson_4-R.ipynb",
     "language_code": "es"
   },
@@ -162,8 +162,8 @@
     "language_code": "es"
   },
   "3-Web-App/1-Web-App/README.md": {
-    "original_hash": "e0b75f73e4a90d45181dc5581fe2ef5c",
-    "translation_date": "2025-09-04T22:22:36+00:00",
+    "original_hash": "2aa3992b64aa089e8bb8127dbf91b89f",
+    "translation_date": "2026-12-11T01:00:42+00:00",
     "source_file": "3-Web-App/1-Web-App/README.md",
     "language_code": "es"
   },
@@ -186,8 +186,8 @@
     "language_code": "es"
   },
   "4-Classification/1-Introduction/README.md": {
-    "original_hash": "aaf391d922bd6de5efba871d514c6d47",
-    "translation_date": "2025-09-04T22:24:24+00:00",
+    "original_hash": "43ea11cdff4e9fa9a592e64b02cf1906",
+    "translation_date": "2026-12-11T01:01:01+00:00",
     "source_file": "4-Classification/1-Introduction/README.md",
     "language_code": "es"
   },
@@ -205,7 +205,7 @@
   },
   "4-Classification/1-Introduction/solution/R/lesson_10-R.ipynb": {
     "original_hash": "c3531e37ed5e9f0b0cda2ff04d0000b2",
-    "translation_date": "2026-12-09T22:03:32+00:00",
+    "translation_date": "2026-12-11T01:12:48+00:00",
     "source_file": "4-Classification/1-Introduction/solution/R/lesson_10-R.ipynb",
     "language_code": "es"
   },
@@ -235,7 +235,7 @@
   },
   "4-Classification/3-Classifiers-2/README.md": {
     "original_hash": "fc11593ab706f6641045821c3edfc91b",
-    "translation_date": "2026-12-09T22:53:05+00:00",
+    "translation_date": "2026-12-11T01:12:18+00:00",
     "source_file": "4-Classification/3-Classifiers-2/README.md",
     "language_code": "es"
   },
@@ -270,8 +270,8 @@
     "language_code": "es"
   },
   "4-Classification/4-Applied/README.md": {
-    "original_hash": "61bdec27ed2da8b098cd9065405d9bb0",
-    "translation_date": "2025-09-04T22:23:45+00:00",
+    "original_hash": "4c2870767ef7745c9fc21e0093d3dae1",
+    "translation_date": "2026-12-11T01:01:06+00:00",
     "source_file": "4-Classification/4-Applied/README.md",
     "language_code": "es"
   },
@@ -318,8 +318,8 @@
     "language_code": "es"
   },
   "5-Clustering/2-K-Means/README.md": {
-    "original_hash": "7cdd17338d9bbd7e2171c2cd462eb081",
-    "translation_date": "2025-09-04T22:18:39+00:00",
+    "original_hash": "35bd5cb991b6ed616330c7de1e8929d5",
+    "translation_date": "2026-12-11T01:01:13+00:00",
     "source_file": "5-Clustering/2-K-Means/README.md",
     "language_code": "es"
   },
@@ -354,8 +354,8 @@
     "language_code": "es"
   },
   "6-NLP/1-Introduction-to-NLP/README.md": {
-    "original_hash": "1c2ec40cf55c98a028a359c27ef7e45a",
-    "translation_date": "2025-09-04T22:28:35+00:00",
+    "original_hash": "82f1751bf49a021d527c2e9f6fd8ae2d",
+    "translation_date": "2026-12-11T01:02:02+00:00",
     "source_file": "6-NLP/1-Introduction-to-NLP/README.md",
     "language_code": "es"
   },
@@ -403,7 +403,7 @@
   },
   "6-NLP/4-Hotel-Reviews-1/README.md": {
     "original_hash": "f827c81682c6c7527cde053a057d21ed",
-    "translation_date": "2026-12-09T23:00:04+00:00",
+    "translation_date": "2026-12-11T01:14:13+00:00",
     "source_file": "6-NLP/4-Hotel-Reviews-1/README.md",
     "language_code": "es"
   },
@@ -432,8 +432,8 @@
     "language_code": "es"
   },
   "6-NLP/5-Hotel-Reviews-2/README.md": {
-    "original_hash": "2c742993fe95d5bcbb2846eda3d442a1",
-    "translation_date": "2025-09-04T22:29:39+00:00",
+    "original_hash": "5449e382c4b04e05cfd398e7d35d7c25",
+    "translation_date": "2026-12-11T01:01:58+00:00",
     "source_file": "6-NLP/5-Hotel-Reviews-2/README.md",
     "language_code": "es"
   },
@@ -474,8 +474,8 @@
     "language_code": "es"
   },
   "7-TimeSeries/1-Introduction/README.md": {
-    "original_hash": "662b509c39eee205687726636d0a8455",
-    "translation_date": "2025-09-04T22:15:29+00:00",
+    "original_hash": "ee2d13ef51cd05d8b23cc5905b08e63c",
+    "translation_date": "2026-12-11T01:01:42+00:00",
     "source_file": "7-TimeSeries/1-Introduction/README.md",
     "language_code": "es"
   },
@@ -498,8 +498,8 @@
     "language_code": "es"
   },
   "7-TimeSeries/2-ARIMA/README.md": {
-    "original_hash": "917dbf890db71a322f306050cb284749",
-    "translation_date": "2025-09-04T22:14:48+00:00",
+    "original_hash": "82d93fcf6934dd90757ad0f7f070408b",
+    "translation_date": "2026-12-11T01:02:24+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/README.md",
     "language_code": "es"
   },
@@ -547,7 +547,7 @@
   },
   "8-Reinforcement/1-QLearning/README.md": {
     "original_hash": "0ae169b5bc42d4559df62d0462f68898",
-    "translation_date": "2026-12-09T22:49:57+00:00",
+    "translation_date": "2026-12-11T01:12:24+00:00",
     "source_file": "8-Reinforcement/1-QLearning/README.md",
     "language_code": "es"
   },
@@ -570,8 +570,8 @@
     "language_code": "es"
   },
   "8-Reinforcement/2-Gym/README.md": {
-    "original_hash": "107d5bb29da8a562e7ae72262d251a75",
-    "translation_date": "2025-09-04T22:26:14+00:00",
+    "original_hash": "83a3a9ee13d0b866eaf05eaaaeb04d2d",
+    "translation_date": "2026-12-11T01:02:57+00:00",
     "source_file": "8-Reinforcement/2-Gym/README.md",
     "language_code": "es"
   },
@@ -676,129 +676,6 @@
     "translation_date": "2025-10-03T12:35:27+00:00",
     "source_file": "TROUBLESHOOTING.md",
     "language_code": "es"
-  },
-  "__translation_failures__": {
-    "8-Reinforcement/2-Gym/README.md": {
-      "original_hash": "83a3a9ee13d0b866eaf05eaaaeb04d2d",
-      "source_file": "8-Reinforcement/2-Gym/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T22:51:32+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "5-Clustering/2-K-Means/README.md": {
-      "original_hash": "35bd5cb991b6ed616330c7de1e8929d5",
-      "source_file": "5-Clustering/2-K-Means/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T22:52:51+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "4-Classification/4-Applied/README.md": {
-      "original_hash": "4c2870767ef7745c9fc21e0093d3dae1",
-      "source_file": "4-Classification/4-Applied/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T22:54:26+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "4-Classification/1-Introduction/README.md": {
-      "original_hash": "43ea11cdff4e9fa9a592e64b02cf1906",
-      "source_file": "4-Classification/1-Introduction/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T22:55:59+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "6-NLP/1-Introduction-to-NLP/README.md": {
-      "original_hash": "82f1751bf49a021d527c2e9f6fd8ae2d",
-      "source_file": "6-NLP/1-Introduction-to-NLP/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T22:58:23+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "6-NLP/5-Hotel-Reviews-2/README.md": {
-      "original_hash": "5449e382c4b04e05cfd398e7d35d7c25",
-      "source_file": "6-NLP/5-Hotel-Reviews-2/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:03:37+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-Regression/4-Logistic/README.md": {
-      "original_hash": "6eae22757baead9ae2ce495686d009a9",
-      "source_file": "2-Regression/4-Logistic/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:05:10+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-Regression/1-Tools/README.md": {
-      "original_hash": "311bb0fad7942023a11033e569c71511",
-      "source_file": "2-Regression/1-Tools/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:06:38+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "3-Web-App/1-Web-App/README.md": {
-      "original_hash": "2aa3992b64aa089e8bb8127dbf91b89f",
-      "source_file": "3-Web-App/1-Web-App/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:08:15+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "7-TimeSeries/1-Introduction/README.md": {
-      "original_hash": "ee2d13ef51cd05d8b23cc5905b08e63c",
-      "source_file": "7-TimeSeries/1-Introduction/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:11:25+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "7-TimeSeries/2-ARIMA/README.md": {
-      "original_hash": "82d93fcf6934dd90757ad0f7f070408b",
-      "source_file": "7-TimeSeries/2-ARIMA/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:12:56+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery call limit reached for chunk 1 of 'README.md'.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "docs/_sidebar.md": {
     "original_hash": "68dd06c685f6ce840e0acfa313352e7c",

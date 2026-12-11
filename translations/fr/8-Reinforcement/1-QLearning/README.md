@@ -1,47 +1,47 @@
-# Introduction à l'apprentissage par renforcement et au Q-Learning
+# Introduction à l’apprentissage par renforcement et au Q-Learning
 
-![Résumé de l'apprentissage par renforcement en apprentissage automatique dans un sketchnote](../../../../translated_images/fr/ml-reinforcement.94024374d63348db.webp)
+![Résumé de l’apprentissage par renforcement en machine learning sous forme de sketchnote](../../../../translated_images/fr/ml-reinforcement.94024374d63348db.webp)
 > Sketchnote par [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-L'apprentissage par renforcement implique trois concepts importants : l'agent, certains états et un ensemble d'actions par état. En exécutant une action dans un état spécifié, l'agent reçoit une récompense. Imaginez encore le jeu vidéo Super Mario. Vous êtes Mario, vous êtes dans un niveau de jeu, debout au bord d'une falaise. Au-dessus de vous se trouve une pièce. Vous, en tant que Mario, dans un niveau de jeu, à une position spécifique... c'est votre état. Faire un pas vers la droite (une action) vous ferait tomber du bord, ce qui vous donnerait un score numérique faible. Cependant, appuyer sur le bouton de saut vous permettrait de marquer un point et de rester en vie. C'est un résultat positif qui devrait vous attribuer un score numérique positif.
+L’apprentissage par renforcement repose sur trois concepts importants : l’agent, un ensemble d’états et un ensemble d’actions pour chaque état. En exécutant une action dans un état donné, l’agent reçoit une récompense. Imaginez à nouveau le jeu vidéo Super Mario. Vous êtes Mario, dans un niveau du jeu, debout à côté du bord d’une falaise. Au-dessus de vous se trouve une pièce. Le fait que vous soyez Mario, dans un niveau de jeu et à une position précise… voilà votre état. Avancer d’un pas vers la droite (une action) vous fera tomber dans le vide et vous vaudra un faible score numérique. Cependant, appuyer sur le bouton de saut vous permettrait de gagner un point et de rester en vie. C’est un résultat positif, qui devrait donc vous valoir un score numérique positif.
 
-En utilisant l'apprentissage par renforcement et un simulateur (le jeu), vous pouvez apprendre à jouer afin de maximiser la récompense, qui est de rester en vie et de marquer autant de points que possible.
+En utilisant l’apprentissage par renforcement et un simulateur (du jeu), vous pouvez apprendre à jouer afin de maximiser la récompense, c’est-à-dire rester en vie et obtenir autant de points que possible.
 
-[![Introduction à l'apprentissage par renforcement](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Introduction à l’apprentissage par renforcement](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Cliquez sur l'image ci-dessus pour écouter Dmitry parler de l'apprentissage par renforcement
+> 🎥 Cliquez sur l’image ci-dessus pour écouter Dmitry parler de l’apprentissage par renforcement
 
 ## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Prérequis et installation
+## Prérequis et configuration
 
-Dans cette leçon, nous expérimenterons avec du code Python. Vous devriez pouvoir exécuter le code du Jupyter Notebook de cette leçon, soit sur votre ordinateur, soit dans le cloud.
+Dans cette leçon, nous allons expérimenter avec du code Python. Vous devriez pouvoir exécuter le code du notebook Jupyter de cette leçon, soit sur votre ordinateur, soit dans le cloud.
 
-Vous pouvez ouvrir [le notebook de la leçon](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) et suivre cette leçon pour construire.
+Vous pouvez ouvrir [le notebook de la leçon](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) et suivre cette leçon pour la mettre en pratique.
 
-> **Note :** Si vous ouvrez ce code depuis le cloud, vous devez également récupérer le fichier [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), qui est utilisé dans le code du notebook. Ajoutez-le dans le même répertoire que le notebook.
+> **Remarque:** Si vous ouvrez ce code depuis le cloud, vous devez également récupérer le [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) fichier, qui est utilisé dans le code du notebook. Placez-le dans le même répertoire que le notebook.
 
 ## Introduction
 
-Dans cette leçon, nous allons explorer le monde de **[Pierre et le Loup](https://fr.wikipedia.org/wiki/Pierre_et_le_loup)**, inspiré d'un conte musical du compositeur russe [Sergei Prokofiev](https://fr.wikipedia.org/wiki/Sergei_Prokofiev). Nous utiliserons l'**apprentissage par renforcement** pour permettre à Pierre d'explorer son environnement, de collecter de délicieuses pommes et d'éviter le loup.
+Dans cette leçon, nous allons explorer l’univers de **[Pierre et le Loup](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, inspiré d’un conte musical d’un compositeur russe, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Nous utiliserons **l’apprentissage par renforcement** pour permettre à Pierre d’explorer son environnement, de ramasser de délicieuses pommes et d’éviter de rencontrer le loup.
 
-L'**apprentissage par renforcement** (RL) est une technique d'apprentissage qui nous permet d'apprendre un comportement optimal d'un **agent** dans un **environnement** en réalisant de nombreuses expériences. Un agent dans cet environnement doit avoir un **objectif**, défini par une **fonction de récompense**.
+**L’apprentissage par renforcement** (RL) est une technique d’apprentissage qui nous permet d’apprendre le comportement optimal d’un **agent** dans un certain **environnement** en réalisant de nombreuses expériences. Un agent dans cet environnement doit avoir un **objectif**, défini par une **fonction de récompense**.
 
-## L'environnement
+## L’environnement
 
-Pour simplifier, considérons que le monde de Pierre est une grille carrée de taille `largeur` x `hauteur`, comme ceci :
+Pour simplifier, considérons que le monde de Pierre est un plateau carré de taille `width` x `height`, comme ceci :
 
 ![Environnement de Pierre](../../../../translated_images/fr/environment.40ba3cb66256c93f.webp)
 
-Chaque case de cette grille peut être :
+Chaque case de ce plateau peut être :
 
-* **sol**, sur lequel Pierre et d'autres créatures peuvent marcher.
-* **eau**, sur laquelle il est évidemment impossible de marcher.
-* un **arbre** ou de **l'herbe**, un endroit où vous pouvez vous reposer.
+* **du sol**, sur lequel Pierre et les autres créatures peuvent marcher.
+* **de l’eau**, sur laquelle, bien sûr, on ne peut pas marcher.
+* un **arbre** ou de **l’herbe**, un endroit où l’on peut se reposer.
 * une **pomme**, qui représente quelque chose que Pierre serait heureux de trouver pour se nourrir.
-* un **loup**, qui est dangereux et doit être évité.
+* un **loup**, qui est dangereux et qu’il faut éviter.
 
-Il existe un module Python séparé, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), qui contient le code pour travailler avec cet environnement. Comme ce code n'est pas important pour comprendre nos concepts, nous importerons le module et l'utiliserons pour créer la grille d'exemple (bloc de code 1) :
+Il existe un module Python distinct, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), qui contient le code permettant d’interagir avec cet environnement. Comme ce code n’est pas essentiel à la compréhension des concepts, nous allons importer le module et l’utiliser pour créer le plateau d’exemple (bloc de code 1):
 
 ```python
 from rlboard import *
@@ -52,30 +52,30 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Ce code devrait afficher une image de l'environnement similaire à celle ci-dessus.
+Ce code devrait afficher une image de l’environnement semblable à celle ci-dessus.
 
 ## Actions et politique
 
-Dans notre exemple, l'objectif de Pierre serait de trouver une pomme tout en évitant le loup et d'autres obstacles. Pour cela, il peut essentiellement se déplacer jusqu'à trouver une pomme.
+Dans notre exemple, l’objectif de Pierre serait de trouver une pomme tout en évitant le loup et les autres obstacles. Pour cela, il peut simplement se déplacer jusqu’à trouver une pomme.
 
-Ainsi, à n'importe quelle position, il peut choisir entre les actions suivantes : haut, bas, gauche et droite.
+Par conséquent, à chaque position, il peut choisir parmi les actions suivantes : haut, bas, gauche et droite.
 
-Nous définirons ces actions sous forme d'un dictionnaire, et les mapperons à des paires correspondant aux changements de coordonnées. Par exemple, aller à droite (`R`) correspondrait à une paire `(1,0)`. (bloc de code 2) :
+Nous définirons ces actions sous forme de dictionnaire et les associerons à des paires de changements de coordonnées correspondantes. Par exemple, se déplacer vers la droite (`R`) correspondrait à une paire `(1,0)`. (bloc de code 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-En résumé, la stratégie et l'objectif de ce scénario sont les suivants :
+Pour résumer, la stratégie et l’objectif de ce scénario sont les suivants :
 
-- **La stratégie**, de notre agent (Pierre) est définie par une **politique**. Une politique est une fonction qui retourne l'action à tout état donné. Dans notre cas, l'état du problème est représenté par la grille, incluant la position actuelle du joueur.
+- **La stratégie**, de notre agent (Pierre) est définie par ce que l’on appelle une **politique**. Une politique est une fonction qui renvoie l’action à effectuer pour un état donné. Dans notre cas, l’état du problème est représenté par le plateau, y compris la position actuelle du joueur.
 
-- **L'objectif**, de l'apprentissage par renforcement est d'apprendre finalement une bonne politique qui nous permettra de résoudre le problème efficacement. Cependant, comme référence, considérons la politique la plus simple appelée **marche aléatoire**.
+- **L’objectif**, de l’apprentissage par renforcement est de finir par apprendre une bonne politique qui nous permettra de résoudre efficacement le problème. Toutefois, comme référence, considérons la politique la plus simple, appelée **marche aléatoire**.
 
 ## Marche aléatoire
 
-Résolvons d'abord notre problème en implémentant une stratégie de marche aléatoire. Avec la marche aléatoire, nous choisirons de manière aléatoire la prochaine action parmi celles autorisées, jusqu'à atteindre la pomme (bloc de code 3).
+Commençons par résoudre notre problème en mettant en œuvre une stratégie de marche aléatoire. Avec cette stratégie, nous choisirons au hasard l’action suivante parmi les actions autorisées, jusqu’à atteindre la pomme (bloc de code 3).
 
 1. Implémentez la marche aléatoire avec le code ci-dessous :
 
@@ -84,31 +84,31 @@ Résolvons d'abord notre problème en implémentant une stratégie de marche al�
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # nombre de pas
-        # définir la position initiale
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # succès !
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # mangé par un loup ou noyé
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # faire le déplacement réel
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    L'appel à `walk` devrait retourner la longueur du chemin correspondant, qui peut varier d'une exécution à l'autre.
+    L’appel à `walk` devrait renvoyer la longueur du chemin correspondant, qui peut varier d’une exécution à l’autre. 
 
-1. Exécutez l'expérience de marche un certain nombre de fois (disons 100), et affichez les statistiques résultantes (bloc de code 4) :
+1. Exécutez l’expérience de marche plusieurs fois (par exemple, 100 fois), et affichez les statistiques obtenues (bloc de code 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Résolvons d'abord notre problème en implémentant une stratégie de marche al�
     print_statistics(random_policy)
     ```
 
-    Notez que la longueur moyenne d'un chemin est d'environ 30-40 pas, ce qui est assez long, étant donné que la distance moyenne à la pomme la plus proche est d'environ 5-6 pas.
+    Notez que la longueur moyenne d’un chemin est d’environ 30 à 40 étapes, ce qui est considérable, sachant que la distance moyenne jusqu’à la pomme la plus proche est d’environ 5 à 6 étapes.
 
-    Vous pouvez aussi voir à quoi ressemble le déplacement de Pierre durant la marche aléatoire :
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Marche aléatoire de Pierre](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Fonction de récompense
 
-Pour rendre notre politique plus intelligente, nous devons comprendre quels mouvements sont « meilleurs » que d’autres. Pour cela, nous devons définir notre objectif.
+Pour rendre notre politique plus intelligente, nous devons comprendre quels déplacements sont « meilleurs » que les autres. Pour cela, nous devons définir notre objectif.
 
-L'objectif peut être défini en termes de **fonction de récompense**, qui retournera une valeur de score pour chaque état. Plus ce nombre est élevé, meilleure est la fonction de récompense. (bloc de code 5)
+L’objectif peut être défini au moyen d’une **fonction de récompense**, qui renverra une valeur de score pour chaque état. Plus le nombre est élevé, meilleure est la récompense. (bloc de code 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Une chose intéressante au sujet des fonctions de récompense est que dans la plupart des cas, *une récompense substantielle ne nous est donnée qu'à la fin du jeu*. Cela signifie que notre algorithme doit d'une certaine façon mémoriser les « bonnes » étapes qui mènent à une récompense positive à la fin, et augmenter leur importance. De même, tous les mouvements qui mènent à de mauvais résultats doivent être découragés.
+Il est intéressant de noter que, dans la plupart des cas, *nous ne recevons une récompense substantielle qu’à la fin du jeu*. Cela signifie que notre algorithme doit d’une manière ou d’une autre mémoriser les bonnes étapes qui mènent à une récompense positive à la fin, et leur accorder davantage d’importance. De même, tous les déplacements qui mènent à de mauvais résultats doivent être découragés.
 
 ## Q-Learning
 
-Un algorithme que nous allons discuter ici s'appelle **Q-Learning**. Dans cet algorithme, la politique est définie par une fonction (ou une structure de données) appelée **Q-Table**. Elle enregistre la "bonté" de chacune des actions dans un état donné.
+Un algorithme que nous allons présenter ici s’appelle **Q-Learning**. Dans cet algorithme, la politique est définie par une fonction (ou une structure de données) appelée **table Q**. Elle enregistre la « qualité » de chacune des actions pour un état donné.
 
-Elle s'appelle Q-Table car il est souvent pratique de la représenter sous la forme d'un tableau, ou d'un tableau multidimensionnel. Puisque notre grille a des dimensions `largeur` x `hauteur`, nous pouvons représenter la Q-Table en utilisant un tableau numpy de forme `largeur` x `hauteur` x `len(actions)` : (bloc de code 6)
+On l’appelle une table Q, car il est souvent pratique de la représenter sous forme de tableau ou de tableau multidimensionnel. Comme notre plateau a pour dimensions `width` x `height`, nous pouvons représenter la table Q avec un tableau numpy de forme `width` x `height` x `len(actions)`: (bloc de code 6)
 
 ```python
 Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
 ```
 
-Notez que nous initialisons toutes les valeurs de la Q-Table avec une valeur égale, dans notre cas - 0,25. Cela correspond à la politique de la « marche aléatoire », car tous les mouvements à chaque état sont également bons. Nous pouvons passer la Q-Table à la fonction `plot` afin de visualiser le tableau sur la grille : `m.plot(Q)`.
+Notez que nous initialisons toutes les valeurs de la table Q avec la même valeur, dans notre cas - 0.25. Cela correspond à la politique de « marche aléatoire », car tous les déplacements sont aussi bons les uns que les autres dans chaque état. Nous pouvons transmettre la table Q à la `plot` fonction afin de visualiser le tableau sur le plateau : `m.plot(Q)`.
 
 ![Environnement de Pierre](../../../../translated_images/fr/env_init.04e8f26d2d60089e.webp)
 
-Au centre de chaque case, il y a une « flèche » qui indique la direction préférée du mouvement. Comme toutes les directions sont égales, un point est affiché.
+Au centre de chaque case se trouve une « flèche » indiquant la direction de déplacement privilégiée. Comme toutes les directions sont équivalentes, un point s’affiche.
 
-Maintenant, nous devons exécuter la simulation, explorer notre environnement, et apprendre une meilleure distribution des valeurs de la Q-Table, ce qui nous permettra de trouver le chemin vers la pomme beaucoup plus rapidement.
+Nous devons maintenant lancer la simulation, explorer notre environnement et apprendre une meilleure répartition des valeurs de la table Q, ce qui nous permettra de trouver beaucoup plus rapidement le chemin jusqu’à la pomme.
 
-## L'essence du Q-Learning : l'équation de Bellman
+## Principe du Q-Learning : équation de Bellman
 
-Une fois que nous commençons à bouger, chaque action aura une récompense correspondante, c’est-à-dire que nous pouvons théoriquement sélectionner la prochaine action selon la meilleure récompense immédiate. Cependant, dans la plupart des états, le mouvement n'atteindra pas notre objectif d'atteindre la pomme, et nous ne pouvons donc pas immédiatement décider quelle direction est meilleure.
+Lorsque nous commençons à nous déplacer, chaque action reçoit une récompense correspondante ; en théorie, nous pouvons donc choisir l’action suivante en fonction de la récompense immédiate la plus élevée. Cependant, dans la plupart des états, le déplacement ne nous permettra pas d’atteindre notre objectif, qui est de trouver la pomme, et nous ne pouvons donc pas décider immédiatement quelle direction est la meilleure.
 
-> Souvenez-vous que ce n’est pas le résultat immédiat qui compte, mais plutôt le résultat final que nous obtiendrons à la fin de la simulation.
+> N’oubliez pas que ce n’est pas le résultat immédiat qui compte, mais plutôt le résultat final que nous obtiendrons à la fin de la simulation.
 
-Pour prendre en compte cette récompense différée, nous devons utiliser les principes de **[programmation dynamique](https://fr.wikipedia.org/wiki/Programmation_dynamique)**, qui nous permettent de penser à notre problème de manière récursive.
+Pour tenir compte de cette récompense différée, nous devons utiliser les principes de la **[programmation dynamique](https://en.wikipedia.org/wiki/Dynamic_programming)**, qui nous permettent de raisonner sur notre problème de manière récursive.
 
-Supposons que nous soyons maintenant à l'état *s*, et que nous voulons aller à l'état suivant *s'*. En faisant cela, nous recevrons la récompense immédiate *r(s,a)*, définie par la fonction de récompense, plus une récompense future. Si nous supposons que notre Q-Table reflète correctement « l'attractivité » de chaque action, alors à l'état *s'* nous choisirons une action *a* correspondant à la valeur maximale de *Q(s',a')*. Ainsi, la meilleure récompense future possible à l'état *s* sera définie comme `max`<sub>a'</sub>*Q(s',a')* (le maximum ici est calculé sur toutes les actions possibles *a'* à l'état *s'*).
+Supposons que nous soyons actuellement dans l’état *s*, et que nous voulions passer à l’état suivant *s'*. Ce faisant, nous recevrons la récompense immédiate *r(s,a)*, définie par la fonction de récompense, ainsi qu’une certaine récompense future. Supposons que notre table Q reflète correctement l’« attrait » de chaque action ; alors, dans l’état *s'* nous choisirons une action *a* correspondant à la valeur maximale de *Q(s',a')*. Ainsi, la meilleure récompense future possible que nous pouvons obtenir dans l’état *s* sera définie comme `max`<sub>a'</sub>*Q(s',a')* (le maximum étant calculé sur toutes les actions possibles *a'* dans l’état *s'*).
 
-Cela donne la **formule de Bellman** pour calculer la valeur de la Q-Table à l'état *s*, pour une action donnée *a* :
+Cela nous donne la **formule de Bellman** permettant de calculer la valeur de la table Q dans l’état *s*, pour l’action *a*:
 
 <img src="../../../../translated_images/fr/bellman-equation.7c0c4c722e5a6b7c.webp"/>
 
-Ici γ est le facteur de **décote** qui détermine à quel point vous devriez préférer la récompense actuelle par rapport à la récompense future et inversement.
+Ici, γ est le facteur dit **d’actualisation** qui détermine dans quelle mesure il faut privilégier la récompense actuelle par rapport à la récompense future, et inversement.
 
-## Algorithme d'apprentissage
+## Algorithme d’apprentissage
 
-Avec l'équation ci-dessus, nous pouvons maintenant écrire un pseudo-code pour notre algorithme d'apprentissage :
+À partir de l’équation ci-dessus, nous pouvons maintenant écrire le pseudo-code de notre algorithme d’apprentissage :
 
-* Initialiser la Q-Table Q avec des nombres égaux pour tous les états et actions
-* Fixer le taux d'apprentissage α ← 1
-* Répéter la simulation plusieurs fois
+* Initialiser la table Q avec des nombres identiques pour tous les états et toutes les actions
+* Définir le taux d’apprentissage α ← 1
+* Répéter la simulation de nombreuses fois
    1. Commencer à une position aléatoire
    1. Répéter
-        1. Sélectionner une action *a* à l'état *s*
-        2. Effectuer l'action en allant à un nouvel état *s'*
-        3. Si la condition de fin de jeu est atteinte, ou si la récompense totale est trop faible - quitter la simulation  
-        4. Calculer la récompense *r* à ce nouvel état
-        5. Mettre à jour la fonction Q selon l'équation de Bellman : *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        1. Sélectionner une action *a* dans l’état *s*
+        2. Exécuter l’action en se déplaçant vers un nouvel état *s'*
+        3. Si nous rencontrons une condition de fin de partie, ou si la récompense totale est trop faible, quitter la simulation  
+        4. Calculer la récompense *r* dans le nouvel état
+        5. Mettre à jour la fonction Q selon l’équation de Bellman : *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
         7. Mettre à jour la récompense totale et diminuer α.
 
-## Exploiter vs. explorer
+## Exploitation ou exploration
 
-Dans l'algorithme ci-dessus, nous n'avons pas précisé comment choisir exactement une action à l'étape 2.1. Si nous choisissons l'action au hasard, nous **explorerons** aléatoirement l'environnement, et il est assez probable que nous mourions fréquemment ainsi que d’explorer des zones où nous n’irions pas normalement. Une autre approche serait d’**exploiter** les valeurs de la Q-Table que nous connaissons déjà, en choisissant ainsi la meilleure action (avec la plus haute valeur Q-Table) à l’état *s*. Cela, cependant, nous empêchera d’explorer d’autres états, et il est probable que nous ne trouvions pas la solution optimale.
+Dans l’algorithme ci-dessus, nous n’avons pas précisé comment choisir exactement une action à l’étape 2.1. Si nous choisissons l’action au hasard, nous allons explorer l’environnement de manière **aléatoire** et nous risquons fort de mourir souvent, tout en explorant des zones où nous n’irions normalement pas. Une autre approche consisterait à **exploiter** les valeurs de la table Q que nous connaissons déjà, et donc à choisir la meilleure action (ayant la valeur de table Q la plus élevée) dans l’état *s*. Cependant, cela nous empêcherait d’explorer d’autres états, et il est probable que nous ne trouvions pas la solution optimale.
 
-Ainsi, la meilleure approche est de trouver un équilibre entre exploration et exploitation. Cela peut se faire en choisissant l'action à l'état *s* avec des probabilités proportionnelles aux valeurs dans la Q-Table. Au début, lorsque toutes les valeurs de la Q-Table sont identiques, cela correspondrait à une sélection aléatoire, mais à mesure que nous en apprenons davantage sur notre environnement, nous serions plus susceptibles de suivre la route optimale tout en permettant à l'agent de choisir parfois un chemin inexploré.
+La meilleure approche consiste donc à trouver un équilibre entre exploration et exploitation. Pour cela, on peut choisir l’action dans l’état *s* avec des probabilités proportionnelles aux valeurs de la table Q. Au début, lorsque les valeurs de la table Q sont toutes identiques, cela revient à choisir au hasard ; mais à mesure que nous en apprenons davantage sur notre environnement, nous suivrons plus probablement le parcours optimal, tout en permettant à l’agent d’emprunter de temps en temps un chemin encore inexploré.
 
-## Implémentation Python
+## Implémentation en Python
 
-Nous sommes maintenant prêts à implémenter l'algorithme d'apprentissage. Avant cela, nous avons également besoin d'une fonction qui convertira des nombres arbitraires dans la Q-Table en un vecteur de probabilités pour les actions correspondantes.
+Nous sommes maintenant prêts à implémenter l’algorithme d’apprentissage. Avant cela, nous avons également besoin d’une fonction qui convertira les nombres quelconques de la table Q en un vecteur de probabilités correspondant aux actions.
 
-1. Créez une fonction `probs()` :
+1. Créer une fonction `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,16 +226,16 @@ Nous sommes maintenant prêts à implémenter l'algorithme d'apprentissage. Avan
         return v
     ```
 
-    Nous ajoutons quelques `eps` au vecteur original afin d'éviter une division par 0 dans le cas initial, lorsque tous les composants du vecteur sont identiques.
+    Nous ajoutons quelques `eps` à un vecteur initial afin d’éviter une division par zéro dans le cas initial, lorsque toutes les composantes du vecteur sont identiques.
 
-Exécutez l'algorithme d'apprentissage sur 5000 expériences, également appelées **époques** : (bloc de code 8)
+Exécutez l’algorithme d’apprentissage pendant 5 000 expériences, également appelées **époques**: (bloc de code 8)
 ```python
     for epoch in range(5000):
     
-        # Choisir le point initial
+        # Pick initial point
         m.random_start()
         
-        # Commencer à voyager
+        # Start travelling
         n=0
         cum_reward = 0
         while True:
@@ -243,7 +243,7 @@ Exécutez l'algorithme d'apprentissage sur 5000 expériences, également appelé
             v = probs(Q[x,y])
             a = random.choices(list(actions),weights=v)[0]
             dpos = actions[a]
-            m.move(dpos,check_correctness=False) # nous permettons au joueur de sortir du plateau, ce qui termine l'épisode
+            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
             r = reward(m)
             cum_reward += r
             if r==end_reward or cum_reward < -1000:
@@ -256,13 +256,13 @@ Exécutez l'algorithme d'apprentissage sur 5000 expériences, également appelé
             n+=1
 ```
 
-Après avoir exécuté cet algorithme, la Q-Table devrait être mise à jour avec des valeurs qui définissent l'attractivité des différentes actions à chaque étape. Nous pouvons essayer de visualiser la Q-Table en traçant un vecteur à chaque case qui pointera dans la direction souhaitée du mouvement. Par simplicité, nous dessinons un petit cercle au lieu d'une pointe de flèche.
+Après l’exécution de cet algorithme, la table Q devrait être mise à jour avec des valeurs qui définissent l’attrait des différentes actions à chaque étape. Nous pouvons essayer de visualiser la table Q en traçant, dans chaque case, un vecteur qui pointe dans la direction de déplacement souhaitée. Pour simplifier, nous dessinons un petit cercle plutôt que la pointe d’une flèche.
 
 <img src="../../../../translated_images/fr/learned.ed28bcd8484b5287.webp"/>
 
 ## Vérification de la politique
 
-Puisque la Q-Table liste l’« attractivité » de chaque action à chaque état, il est assez facile de l’utiliser pour définir une navigation efficace dans notre monde. Dans le cas le plus simple, nous pouvons sélectionner l’action correspondant à la valeur maximale de la Q-Table : (bloc de code 9)
+Comme la table Q répertorie l’« attrait » de chaque action dans chaque état, il est très facile de l’utiliser pour définir une navigation efficace dans notre monde. Dans le cas le plus simple, nous pouvons sélectionner l’action correspondant à la valeur de table Q la plus élevée : (bloc de code 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Si vous essayez le code ci-dessus plusieurs fois, vous remarquerez peut-être que parfois il « se bloque », et vous devez appuyer sur le bouton STOP dans le notebook pour l’interrompre. Cela arrive parce qu’il peut y avoir des situations où deux états se « pointent » mutuellement en termes de valeur Q optimale, auquel cas l’agent finit par se déplacer indéfiniment entre ces états.
+> Si vous essayez plusieurs fois le code ci-dessus, vous remarquerez peut-être qu’il se « bloque » parfois et que vous devez appuyer sur le bouton STOP du notebook pour l’interrompre. Cela se produit parce qu’il peut arriver que deux états se « pointent » mutuellement en termes de valeur Q optimale ; l’agent finit alors par se déplacer indéfiniment entre ces états.
 
 ## 🚀Défi
 
-> **Tâche 1 :** Modifiez la fonction `walk` pour limiter la longueur maximale du chemin à un certain nombre de pas (disons, 100), et observez que le code ci-dessus retourne cette valeur de temps en temps.
+> **Tâche 1:** Modifiez la `walk` fonction afin de limiter la longueur maximale du chemin à un certain nombre d’étapes (par exemple, 100), et observez le code ci-dessus renvoyer cette valeur de temps à autre.
 
-> **Tâche 2 :** Modifiez la fonction `walk` pour qu’elle ne retourne pas aux endroits où elle est déjà passée auparavant. Cela empêchera `walk` de boucler, cependant, l’agent peut toujours se retrouver « piégé » dans un endroit dont il ne peut pas s’échapper.
+> **Tâche 2:** Modifiez la `walk` fonction afin qu’elle ne revienne pas aux endroits où elle est déjà passée. Cela empêchera `walk` de tourner en boucle. Cependant, l’agent peut toujours se retrouver « piégé » dans un endroit dont il ne peut pas s’échapper.
 
 ## Navigation
 
-Une meilleure politique de navigation serait celle que nous avons utilisée pendant l’entraînement, qui combine exploitation et exploration. Dans cette politique, nous sélectionnerons chaque action avec une certaine probabilité, proportionnelle aux valeurs dans la Q-Table. Cette stratégie peut encore amener l’agent à retourner à une position qu’il a déjà explorée, mais, comme vous pouvez le voir dans le code ci-dessous, cela aboutit à un chemin moyen très court vers la localisation souhaitée (rappelez-vous que `print_statistics` exécute la simulation 100 fois) : (bloc de code 10)
+Une meilleure politique de navigation serait celle que nous avons utilisée pendant l’entraînement, qui combine l’exploitation et l’exploration. Avec cette politique, nous sélectionnerons chaque action avec une certaine probabilité, proportionnelle aux valeurs de la Q-Table. Cette stratégie peut encore conduire l’agent à revenir à une position qu’il a déjà explorée, mais, comme vous pouvez le voir dans le code ci-dessous, elle permet d’obtenir un chemin moyen très court jusqu’à l’emplacement souhaité (n’oubliez pas que `print_statistics` exécute la simulation 100 fois): (bloc de code 10)
 
 ```python
 def qpolicy(m):
@@ -297,27 +296,27 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Après avoir exécuté ce code, vous devriez obtenir une longueur moyenne de chemin beaucoup plus petite qu’auparavant, dans la plage de 3 à 6.
+Après avoir exécuté ce code, vous devriez obtenir une longueur moyenne de chemin bien inférieure à celle d’avant, de l’ordre de 3 à 6.
 
-## Étudier le processus d’apprentissage
+## Étude du processus d’apprentissage
 
-Comme nous l’avons mentionné, le processus d’apprentissage est un équilibre entre exploration et exploitation des connaissances acquises sur la structure de l’espace problème. Nous avons vu que les résultats de l’apprentissage (la capacité à aider un agent à trouver un chemin court vers l’objectif) se sont améliorés, mais il est aussi intéressant d’observer comment la longueur moyenne du chemin se comporte pendant le processus d’apprentissage :
+Comme nous l’avons mentionné, le processus d’apprentissage repose sur un équilibre entre l’exploration et l’exploitation des connaissances acquises sur la structure de l’espace du problème. Nous avons vu que les résultats de l’apprentissage (la capacité à aider un agent à trouver un chemin court jusqu’à l’objectif) se sont améliorés, mais il est également intéressant d’observer l’évolution de la longueur moyenne du chemin au cours du processus d’apprentissage :
 
 <img src="../../../../translated_images/fr/lpathlen1.0534784add58d4eb.webp"/>
 
-Les apprentissages peuvent être résumés ainsi :
+On peut résumer les résultats de l’apprentissage ainsi :
 
-- **La longueur moyenne du chemin augmente**. Ce que l’on voit ici est qu’au début, la longueur moyenne du chemin augmente. Cela est probablement dû au fait que lorsque nous ne connaissons rien de l’environnement, il est probable que nous soyons piégés dans de mauvais états, comme dans l’eau ou près du loup. À mesure que nous apprenons et commençons à utiliser cette connaissance, nous pouvons explorer l’environnement plus longtemps, mais nous ne savons toujours pas très bien où se trouvent les pommes.
+- **La longueur moyenne du chemin augmente**. Nous constatons ici que, dans un premier temps, la longueur moyenne du chemin augmente. Cela s’explique probablement par le fait que, lorsque nous ne savons rien de l’environnement, nous risquons de nous retrouver dans de mauvais états : l’eau ou le loup. À mesure que nous en apprenons davantage et commençons à utiliser ces connaissances, nous pouvons explorer l’environnement plus longtemps, mais nous ne savons toujours pas très bien où se trouvent les pommes.
 
-- **La longueur du chemin diminue à mesure que nous apprenons**. Une fois que nous avons suffisamment appris, il devient plus facile pour l’agent d’atteindre l’objectif, et la longueur du chemin commence à diminuer. Cependant, nous restons ouverts à l’exploration, donc nous nous écartons souvent du meilleur chemin et explorons de nouvelles options, ce qui rend le chemin plus long que l’optimal.
+- **La longueur du chemin diminue à mesure que nous en apprenons davantage**. Une fois que nous avons suffisamment appris, l’agent atteint plus facilement l’objectif et la longueur du chemin commence à diminuer. Cependant, nous continuons à explorer ; nous nous écartons donc souvent du meilleur chemin et découvrons de nouvelles possibilités, ce qui allonge le chemin par rapport à l’optimum.
 
-- **La longueur augmente brusquement**. Ce que nous observons aussi sur ce graphique est qu’à un moment donné, la longueur a augmenté brusquement. Cela indique la nature stochastique du processus et que nous pouvons à un moment donné « altérer » les coefficients de la Q-Table en les écrasant avec de nouvelles valeurs. Idéalement, cela devrait être minimisé en diminuant le taux d’apprentissage (par exemple, vers la fin de l’entraînement, nous ajustons les valeurs de la Q-Table par une petite valeur).
+- **La longueur augmente brusquement**. Nous observons également sur ce graphique qu’à un certain moment, la longueur a augmenté brusquement. Cela montre la nature stochastique du processus et le fait que nous pouvons parfois « détériorer » les coefficients de la Q-Table en les remplaçant par de nouvelles valeurs. Il faudrait idéalement réduire cet effet en diminuant le taux d’apprentissage (par exemple, vers la fin de l’entraînement, nous ne modifions les valeurs de la Q-Table que d’une faible quantité).
 
-Globalement, il est important de se rappeler que le succès et la qualité du processus d’apprentissage dépendent significativement des paramètres, tels que le taux d’apprentissage, la décroissance du taux d’apprentissage, et le facteur de remise. Ceux-ci sont souvent appelés **hyperparamètres**, pour les distinguer des **paramètres**, que nous optimisons pendant l’entraînement (par exemple, les coefficients de la Q-Table). Le processus de recherche des meilleures valeurs d’hyperparamètres s’appelle **optimisation des hyperparamètres**, et mérite un sujet à part entière.
+Dans l’ensemble, il est important de se rappeler que la réussite et la qualité du processus d’apprentissage dépendent fortement de paramètres tels que le taux d’apprentissage, la décroissance du taux d’apprentissage et le facteur d’actualisation. On appelle souvent ces éléments des **hyperparamètres**, pour les distinguer des **paramètres**, que nous optimisons pendant l’entraînement (par exemple, les coefficients de la Q-Table). Le processus de recherche des meilleures valeurs d’hyperparamètres s’appelle l’ **optimisation des hyperparamètres**, et mérite un sujet à part entière.
 
-## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/46)
+## [Quiz de fin de cours](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Devoir
+## Devoir 
 [Un monde plus réaliste](assignment.md)
 
 ---

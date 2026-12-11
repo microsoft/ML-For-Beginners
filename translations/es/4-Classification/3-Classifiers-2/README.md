@@ -68,7 +68,7 @@ Comienza creando un array de clasificadores. Los agregarás progresivamente a es
 
     ```python
     C = 10
-    # Crear diferentes clasificadores.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }

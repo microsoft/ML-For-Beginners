@@ -68,7 +68,7 @@ Commencez par créer un tableau de classificateurs. Vous ajouterez progressiveme
 
     ```python
     C = 10
-    # Créer différents classificateurs.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
