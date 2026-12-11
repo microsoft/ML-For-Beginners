@@ -4,7 +4,7 @@ En esta lección, usarás el conjunto de datos que guardaste de la lección ante
 
 Usarás este conjunto de datos con una variedad de clasificadores para _predecir una cocina nacional dada en base a un grupo de ingredientes_. Mientras lo haces, aprenderás más sobre algunas de las formas en que se pueden aprovechar los algoritmos para tareas de clasificación.
 
-## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Preparación
 
 Asumiendo que completaste la [Lección 1](../1-Introduction/README.md), asegúrate de que el archivo _cleaned_cuisines.csv_ exista en la carpeta raíz `/data` para estas cuatro lecciones.
@@ -230,7 +230,7 @@ Dado que estás usando el caso multiclase, necesitas elegir qué _esquema_ usar 
 
 En esta lección, usaste tus datos limpios para construir un modelo de aprendizaje automático que puede predecir una cocina nacional basada en una serie de ingredientes. Tómate un tiempo para leer las muchas opciones que Scikit-learn ofrece para clasificar datos. Profundiza en el concepto de 'solver' para entender qué sucede tras bambalinas.
 
-## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
 ## Revisión y estudio independiente
 
@@ -242,6 +242,6 @@ Profundiza un poco más en las matemáticas detrás de la regresión logística 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción AI [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No nos responsabilizamos por malentendidos o interpretaciones erróneas que surjan del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

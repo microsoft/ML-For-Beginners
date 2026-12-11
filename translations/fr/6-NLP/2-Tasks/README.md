@@ -1,46 +1,46 @@
-# Tâches et techniques courantes en traitement du langage naturel
+# Tâches et techniques courantes du traitement automatique du langage naturel
 
-Pour la plupart des tâches de *traitement du langage naturel*, le texte à traiter doit être décomposé, analysé, et les résultats doivent être stockés ou croisés avec des règles et des ensembles de données. Ces tâches permettent au programmeur de déduire le _sens_, l'_intention_ ou simplement la _fréquence_ des termes et des mots dans un texte.
+Pour la plupart des tâches de *traitement automatique du langage naturel*, le texte à traiter doit être décomposé, examiné, puis les résultats enregistrés ou recoupés avec des règles et des ensembles de données. Ces tâches permettent au programmeur de déduire le _sens_, l'_intention_ ou simplement la _fréquence_ des termes et des mots d'un texte.
 
-## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Découvrons les techniques courantes utilisées pour traiter le texte. Combinées avec l'apprentissage automatique, ces techniques vous aident à analyser efficacement de grandes quantités de texte. Avant d'appliquer l'IA à ces tâches, comprenons les problèmes rencontrés par un spécialiste du NLP.
+Découvrons les techniques couramment utilisées pour traiter du texte. Associées à l'apprentissage automatique, ces techniques vous aident à analyser efficacement de grandes quantités de texte. Cependant, avant d'appliquer l'apprentissage automatique à ces tâches, voyons quels problèmes rencontre un spécialiste du TAL.
 
-## Tâches courantes en NLP
+## Tâches courantes du TAL
 
-Il existe différentes façons d'analyser un texte sur lequel vous travaillez. Il y a des tâches que vous pouvez effectuer et, grâce à ces tâches, vous pouvez comprendre le texte et en tirer des conclusions. Ces tâches sont généralement réalisées dans un ordre précis.
+Il existe différentes façons d'analyser un texte sur lequel vous travaillez. Vous pouvez effectuer certaines tâches qui vous permettent d'en comprendre le texte et d'en tirer des conclusions. Vous effectuez généralement ces tâches dans un ordre précis.
 
 ### Tokenisation
 
-La première étape que la plupart des algorithmes de NLP doivent effectuer est probablement de diviser le texte en tokens, ou mots. Bien que cela semble simple, tenir compte de la ponctuation et des délimiteurs de mots et de phrases propres à chaque langue peut rendre cette tâche complexe. Vous pourriez avoir besoin de différentes méthodes pour déterminer les délimitations.
+La première chose que la plupart des algorithmes de TAL doivent probablement faire est de découper le texte en jetons, ou en mots. Cela semble simple, mais la prise en compte de la ponctuation et des délimiteurs de mots et de phrases propres aux différentes langues peut compliquer l'opération. Vous devrez peut-être utiliser diverses méthodes pour déterminer les séparations.
 
-![tokenisation](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenisation d'une phrase tirée de **Pride and Prejudice**. Infographie par [Jen Looper](https://twitter.com/jenlooper)
+![tokenisation](../../../../translated_images/fr/tokenization.1641a160c66cd2d9.webp)
+> Tokenisation d'une phrase tirée d'**Orgueil et Préjugés**. Infographie de [Jen Looper](https://twitter.com/jenlooper)
 
-### Embeddings
+### Plongements lexicaux
 
-[Les embeddings de mots](https://wikipedia.org/wiki/Word_embedding) sont une méthode pour convertir vos données textuelles en valeurs numériques. Les embeddings sont réalisés de manière à ce que les mots ayant un sens similaire ou utilisés ensemble se regroupent.
+Les [plongements lexicaux](https://wikipedia.org/wiki/Word_embedding) permettent de convertir numériquement vos données textuelles. Les plongements sont calculés de sorte que les mots de sens similaire, ou les mots utilisés ensemble, se regroupent.
 
-![embeddings de mots](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "I have the highest respect for your nerves, they are my old friends." - Embeddings de mots pour une phrase tirée de **Pride and Prejudice**. Infographie par [Jen Looper](https://twitter.com/jenlooper)
+![plongements lexicaux](../../../../translated_images/fr/embedding.2cf8953c4b3101d1.webp)
+> « J'ai le plus grand respect pour vos nerfs, ce sont mes vieux amis. » - Plongements lexicaux d'une phrase tirée d'**Orgueil et Préjugés**. Infographie de [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Essayez [cet outil intéressant](https://projector.tensorflow.org/) pour expérimenter avec les embeddings de mots. En cliquant sur un mot, vous verrez des regroupements de mots similaires : 'toy' se regroupe avec 'disney', 'lego', 'playstation', et 'console'.
+✅ Essayez [cet outil intéressant](https://projector.tensorflow.org/) pour expérimenter avec les plongements lexicaux. Cliquez sur un mot pour voir des groupes de mots similaires : « toy » se regroupe avec « disney », « lego », « playstation » et « console ».
 
-### Analyse syntaxique et étiquetage des parties du discours
+### Analyse syntaxique et étiquetage morphosyntaxique
 
-Chaque mot qui a été tokenisé peut être étiqueté comme une partie du discours - un nom, un verbe ou un adjectif. La phrase `the quick red fox jumped over the lazy brown dog` pourrait être étiquetée comme suit : fox = nom, jumped = verbe.
+Chaque mot tokenisé peut recevoir une étiquette de catégorie grammaticale : nom, verbe ou adjectif. La phrase `the quick red fox jumped over the lazy brown dog` pourrait par exemple être étiquetée comme suit : fox = nom, jumped = verbe.
 
-![analyse syntaxique](../../../../6-NLP/2-Tasks/images/parse.png)
+![analyse syntaxique](../../../../translated_images/fr/parse.d0c5bbe1106eae8f.webp)
 
-> Analyse syntaxique d'une phrase tirée de **Pride and Prejudice**. Infographie par [Jen Looper](https://twitter.com/jenlooper)
+> Analyse syntaxique d'une phrase tirée d'**Orgueil et Préjugés**. Infographie de [Jen Looper](https://twitter.com/jenlooper)
 
-L'analyse syntaxique consiste à reconnaître quels mots sont liés les uns aux autres dans une phrase - par exemple, `the quick red fox jumped` est une séquence adjectif-nom-verbe distincte de la séquence `lazy brown dog`.
+L'analyse syntaxique consiste à reconnaître les relations entre les mots d'une phrase. Par exemple, `the quick red fox jumped` est une séquence adjectif-nom-verbe, distincte de la séquence `lazy brown dog`.  
 
-### Fréquences des mots et des phrases
+### Fréquences des mots et des expressions
 
-Une procédure utile lors de l'analyse d'un grand corpus de texte est de construire un dictionnaire de chaque mot ou phrase d'intérêt et de la fréquence à laquelle il apparaît. La phrase `the quick red fox jumped over the lazy brown dog` a une fréquence de 2 pour le mot "the".
+Une méthode utile pour analyser un grand corpus de texte consiste à créer un dictionnaire répertoriant chaque mot ou expression pertinente et sa fréquence d'apparition. La fréquence du mot the dans l'expression `the quick red fox jumped over the lazy brown dog` est de 2.
 
-Prenons un exemple de texte où nous comptons la fréquence des mots. Le poème The Winners de Rudyard Kipling contient le vers suivant :
+Prenons un exemple de texte où nous comptons la fréquence des mots. Le poème de Rudyard Kipling, The Winners, contient le vers suivant :
 
 ```output
 What the moral? Who rides may read.
@@ -51,13 +51,13 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Comme les fréquences des phrases peuvent être sensibles ou non à la casse selon les besoins, la phrase `a friend` a une fréquence de 2, `the` a une fréquence de 6, et `travels` une fréquence de 2.
+Comme la fréquence des expressions peut être calculée sans tenir compte des majuscules ou en en tenant compte, selon les besoins, l'expression `a friend` a une fréquence de 2, `the` a une fréquence de 6 et `travels` a une fréquence de 2.
 
-### N-grams
+### N-grammes
 
-Un texte peut être divisé en séquences de mots d'une longueur définie : un seul mot (unigramme), deux mots (bigrammes), trois mots (trigrammes) ou tout autre nombre de mots (n-grams).
+Un texte peut être découpé en séquences de mots d'une longueur définie : un mot (unigramme), deux mots (bigramme), trois mots (trigramme) ou un nombre quelconque de mots (n-gramme).
 
-Par exemple, `the quick red fox jumped over the lazy brown dog` avec un score de n-gram de 2 produit les n-grams suivants :
+Par exemple, `the quick red fox jumped over the lazy brown dog` avec un score de n-gramme de 2 produit les n-grammes suivants :
 
 1. the quick 
 2. quick red 
@@ -69,7 +69,7 @@ Par exemple, `the quick red fox jumped over the lazy brown dog` avec un score de
 8. lazy brown 
 9. brown dog
 
-Il peut être plus facile de le visualiser comme une fenêtre glissante sur la phrase. Voici un exemple pour des n-grams de 3 mots, le n-gram est en gras dans chaque phrase :
+Il peut être plus facile de se le représenter comme une fenêtre qui glisse sur la phrase. Voici le résultat pour des n-grammes de 3 mots ; le n-gramme est en gras dans chaque phrase :
 
 1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
 2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
@@ -80,51 +80,51 @@ Il peut être plus facile de le visualiser comme une fenêtre glissante sur la p
 7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
 8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![fenêtre glissante des n-grams](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![fenêtre glissante des n-grammes](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> Valeur de n-gram de 3 : Infographie par [Jen Looper](https://twitter.com/jenlooper)
+> Valeur du n-gramme : 3. Infographie de [Jen Looper](https://twitter.com/jenlooper)
 
-### Extraction de syntagmes nominaux
+### Extraction de groupes nominaux
 
-Dans la plupart des phrases, il y a un nom qui est le sujet ou l'objet de la phrase. En anglais, il est souvent identifiable par la présence de 'a', 'an' ou 'the' avant lui. Identifier le sujet ou l'objet d'une phrase en "extrayant le syntagme nominal" est une tâche courante en NLP lorsqu'on tente de comprendre le sens d'une phrase.
+Dans la plupart des phrases, un nom en est le sujet ou le complément. En anglais, on peut souvent le repérer grâce à un « a », un « an » ou un « the » placé devant. L'identification du sujet ou du complément d'une phrase par « extraction du groupe nominal » est une tâche courante en TAL lorsqu'on cherche à en comprendre le sens.
 
-✅ Dans la phrase "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.", pouvez-vous identifier les syntagmes nominaux ?
+✅ Dans la phrase « I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun. », pouvez-vous identifier les groupes nominaux ?
 
-Dans la phrase `the quick red fox jumped over the lazy brown dog`, il y a 2 syntagmes nominaux : **quick red fox** et **lazy brown dog**.
+Dans la phrase `the quick red fox jumped over the lazy brown dog`, il y a 2 groupes nominaux : **quick red fox** et **lazy brown dog**.
 
-### Analyse de sentiment
+### Analyse des sentiments
 
-Une phrase ou un texte peut être analysé pour déterminer son sentiment, c'est-à-dire à quel point il est *positif* ou *négatif*. Le sentiment est mesuré en termes de *polarité* et d'*objectivité/subjectivité*. La polarité est mesurée de -1.0 à 1.0 (négatif à positif) et de 0.0 à 1.0 (le plus objectif au plus subjectif).
+Le sentiment exprimé dans une phrase ou un texte peut être analysé pour déterminer s'il est *positif* ou *négatif*. Le sentiment est mesuré en termes de *polarité* et d'*objectivité/subjectivité*. La polarité est mesurée de -1.0 à 1.0 (de négative à positive), et l'objectivité/subjectivité de 0.0 à 1.0 (de la plus objective à la plus subjective).
 
-✅ Plus tard, vous apprendrez qu'il existe différentes façons de déterminer le sentiment en utilisant l'apprentissage automatique, mais une méthode consiste à avoir une liste de mots et de phrases catégorisés comme positifs ou négatifs par un expert humain et à appliquer ce modèle au texte pour calculer un score de polarité. Pouvez-vous voir comment cela fonctionnerait dans certains cas et moins bien dans d'autres ?
+✅ Vous apprendrez plus tard qu'il existe différentes façons de déterminer le sentiment à l'aide de l'apprentissage automatique. L'une d'elles consiste à utiliser une liste de mots et d'expressions classés comme positifs ou négatifs par un expert humain, puis à appliquer ce modèle au texte pour calculer un score de polarité. Voyez-vous dans quels cas cela fonctionnerait, et dans quels cas cela fonctionnerait moins bien ?
 
-### Inflection
+### Flexion
 
-L'inflexion vous permet de prendre un mot et d'obtenir sa forme singulière ou plurielle.
+La flexion permet d'obtenir le singulier ou le pluriel d'un mot.
 
 ### Lemmatisation
 
-Un *lemme* est la racine ou le mot de base d'un ensemble de mots, par exemple *flew*, *flies*, *flying* ont pour lemme le verbe *fly*.
+Un *lemme* est la racine ou la forme de référence d'un groupe de mots. Par exemple, *flew*, *flies* et *flying* ont pour lemme le verbe *fly*.
 
-Il existe également des bases de données utiles pour les chercheurs en NLP, notamment :
+Il existe également des bases de données utiles aux chercheurs en TAL, notamment :
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) est une base de données de mots, synonymes, antonymes et de nombreux autres détails pour chaque mot dans de nombreuses langues différentes. Elle est incroyablement utile lorsqu'on tente de créer des traductions, des correcteurs orthographiques ou des outils linguistiques de tout type.
+[WordNet](https://wordnet.princeton.edu/) est une base de données qui regroupe des mots, des synonymes, des antonymes et de nombreuses autres informations sur chaque mot dans de nombreuses langues. Elle est extrêmement utile pour créer des traductions, des correcteurs orthographiques ou des outils linguistiques de tout type.
 
-## Bibliothèques NLP
+## Bibliothèques de TAL
 
-Heureusement, vous n'avez pas besoin de construire toutes ces techniques vous-même, car il existe d'excellentes bibliothèques Python qui rendent le NLP beaucoup plus accessible aux développeurs qui ne sont pas spécialisés en traitement du langage naturel ou en apprentissage automatique. Les prochaines leçons incluent davantage d'exemples, mais ici vous apprendrez quelques exemples utiles pour vous aider dans la prochaine tâche.
+Heureusement, vous n'avez pas besoin de créer vous-même toutes ces techniques : il existe d'excellentes bibliothèques Python qui les rendent beaucoup plus accessibles aux développeurs qui ne sont pas spécialisés en traitement automatique du langage naturel ou en apprentissage automatique. Les prochaines leçons en présenteront davantage d'exemples, mais vous découvrirez ici quelques exemples utiles pour vous aider dans la tâche suivante.
 
 ### Exercice - utiliser la bibliothèque `TextBlob`
 
-Utilisons une bibliothèque appelée TextBlob, car elle contient des API utiles pour aborder ces types de tâches. TextBlob "s'appuie sur les épaules des géants [NLTK](https://nltk.org) et [pattern](https://github.com/clips/pattern), et fonctionne bien avec les deux." Elle intègre une quantité considérable d'IA dans son API.
+Utilisons une bibliothèque appelée TextBlob, qui contient des API utiles pour réaliser ce type de tâches. TextBlob « s'appuie sur les épaules de géants que sont [NLTK](https://nltk.org) et [pattern](https://github.com/clips/pattern), et fonctionne harmonieusement avec les deux ». Son API intègre une quantité considérable d'apprentissage automatique.
 
-> Note : Un [guide de démarrage rapide](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) utile est disponible pour TextBlob et est recommandé pour les développeurs Python expérimentés.
+> Remarque : un [guide de démarrage rapide](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) utile est disponible pour TextBlob. Il est recommandé aux développeurs Python expérimentés 
 
-Lorsqu'on tente d'identifier des *syntagmes nominaux*, TextBlob offre plusieurs options d'extracteurs pour trouver ces syntagmes.
+Pour identifier les *groupes nominaux*, TextBlob propose plusieurs options d'extracteurs permettant de les trouver. 
 
-1. Regardez `ConllExtractor`.
+1. Examinez `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +138,24 @@ Lorsqu'on tente d'identifier des *syntagmes nominaux*, TextBlob offre plusieurs 
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Que se passe-t-il ici ? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) est "un extracteur de syntagmes nominaux qui utilise l'analyse par chunking entraînée avec le corpus d'entraînement ConLL-2000." ConLL-2000 fait référence à la Conférence de 2000 sur l'apprentissage automatique du langage naturel. Chaque année, la conférence organisait un atelier pour résoudre un problème complexe de NLP, et en 2000, il s'agissait du chunking des syntagmes nominaux. Un modèle a été entraîné sur le Wall Street Journal, avec "les sections 15-18 comme données d'entraînement (211727 tokens) et la section 20 comme données de test (47377 tokens)". Vous pouvez consulter les procédures utilisées [ici](https://www.clips.uantwerpen.be/conll2000/chunking/) et les [résultats](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Que se passe-t-il ici ? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) est « un extracteur de groupes nominaux qui utilise une analyse par segments entraînée sur le corpus d'entraînement ConLL-2000 ». ConLL-2000 fait référence à la conférence de 2000 sur l'apprentissage computationnel du langage naturel. Chaque année, la conférence accueillait un atelier consacré à un problème épineux du TAL ; en 2000, il s'agissait de l'analyse des groupes nominaux. Un modèle a été entraîné sur le Wall Street Journal, avec « les sections 15-18 comme données d'entraînement (211727 jetons) et la section 20 comme données de test (47377 jetons) ». Vous pouvez consulter [ici](https://www.clips.uantwerpen.be/conll2000/chunking/) les procédures utilisées et les [résultats](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Défi - améliorer votre bot avec le NLP
+### Défi - améliorer votre bot grâce au TAL
 
-Dans la leçon précédente, vous avez construit un bot de questions-réponses très simple. Maintenant, vous allez rendre Marvin un peu plus sympathique en analysant votre entrée pour le sentiment et en imprimant une réponse adaptée au sentiment. Vous devrez également identifier un `syntagme_nominal` et poser une question à ce sujet.
+Dans la leçon précédente, vous avez créé un bot de questions-réponses très simple. À présent, vous allez rendre Marvin un peu plus empathique en analysant le sentiment de votre saisie et en affichant une réponse adaptée. Vous devrez également identifier un `noun_phrase` et poser des questions à son sujet.
 
-Vos étapes pour construire un bot conversationnel amélioré :
+Voici les étapes à suivre pour créer un meilleur bot conversationnel :
 
-1. Imprimez des instructions conseillant à l'utilisateur comment interagir avec le bot
+1. Affichez des instructions indiquant à l'utilisateur comment interagir avec le bot
 2. Démarrez une boucle 
-   1. Acceptez l'entrée utilisateur
-   2. Si l'utilisateur demande à quitter, alors quittez
-   3. Traitez l'entrée utilisateur et déterminez une réponse sentimentale appropriée
-   4. Si un syntagme nominal est détecté dans le sentiment, mettez-le au pluriel et demandez plus d'informations à ce sujet
-   5. Imprimez la réponse
+   1. Acceptez la saisie de l'utilisateur
+   2. Si l'utilisateur demande à quitter, quittez
+   3. Traitez la saisie de l'utilisateur et déterminez la réponse adaptée au sentiment
+   4. Si un groupe nominal est détecté dans le sentiment, mettez-le au pluriel et demandez à l'utilisateur d'en dire plus sur ce sujet
+   5. Affichez la réponse
 3. Revenez à l'étape 2
 
-Voici un extrait de code pour déterminer le sentiment en utilisant TextBlob. Notez qu'il n'y a que quatre *gradients* de réponse sentimentale (vous pourriez en avoir plus si vous le souhaitez) :
+Voici l'extrait de code permettant de déterminer le sentiment avec TextBlob. Notez qu'il n'y a que quatre *degrés* de réponse au sentiment (vous pouvez en ajouter si vous le souhaitez) :
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +168,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Voici un exemple de sortie pour vous guider (l'entrée utilisateur est sur les lignes commençant par >) :
+Voici un exemple de résultat pour vous guider (la saisie de l'utilisateur apparaît sur les lignes commençant par >) :
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +187,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Une solution possible à la tâche est [ici](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Une solution possible à cette tâche est disponible [ici](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ Vérification des connaissances
 
-1. Pensez-vous que les réponses sympathiques pourraient "tromper" quelqu'un en lui faisant croire que le bot le comprend réellement ?
-2. Identifier le syntagme nominal rend-il le bot plus "crédible" ?
-3. Pourquoi l'extraction d'un "syntagme nominal" d'une phrase serait-elle utile ?
+1. Pensez-vous que les réponses empathiques pourraient « tromper » quelqu'un et lui faire croire que le bot l'a vraiment compris ?
+2. L'identification du groupe nominal rend-elle le bot plus « crédible » ?
+3. Pourquoi serait-il utile d'extraire un « groupe nominal » d'une phrase ?
 
 ---
 
-Implémentez le bot dans la vérification des connaissances précédente et testez-le sur un ami. Peut-il les tromper ? Pouvez-vous rendre votre bot plus "crédible" ?
+Implémentez le bot dans l'exercice de vérification des connaissances précédent et testez-le sur un ami. Peut-il le tromper ? Pouvez-vous rendre votre bot plus « crédible » ?
 
 ## 🚀Défi
 
-Prenez une tâche dans la vérification des connaissances précédente et essayez de l'implémenter. Testez le bot sur un ami. Peut-il les tromper ? Pouvez-vous rendre votre bot plus "crédible" ?
+Choisissez une tâche de l'exercice de vérification des connaissances précédent et essayez de l'implémenter. Testez le bot sur un ami. Peut-il le tromper ? Pouvez-vous rendre votre bot plus « crédible » ?
 
-## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Révision et auto-apprentissage
+## Révision et étude autonome
 
-Dans les prochaines leçons, vous en apprendrez davantage sur l'analyse de sentiment. Faites des recherches sur cette technique intéressante dans des articles tels que ceux sur [KDNuggets](https://www.kdnuggets.com/tag/nlp)
+Dans les prochaines leçons, vous en apprendrez davantage sur l'analyse des sentiments. Faites des recherches sur cette technique intéressante en lisant des articles comme ceux publiés sur [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Devoir 
 
-[Faire parler un bot](assignment.md)
+[Créez un bot qui vous répond](assignment.md)
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de faire appel à une traduction professionnelle humaine. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

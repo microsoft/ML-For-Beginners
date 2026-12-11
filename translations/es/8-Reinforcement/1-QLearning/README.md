@@ -11,7 +11,7 @@ Usando el aprendizaje por refuerzo y un simulador (el juego), puedes aprender c�
 
 > 🎥 Haz clic en la imagen de arriba para escuchar a Dmitry hablar sobre el Aprendizaje por Refuerzo
 
-## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
 ## Requisitos previos y configuración
 
@@ -84,22 +84,22 @@ Primero resolvamos nuestro problema implementando una estrategia de camino aleat
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # número de pasos
-        # establecer posición inicial
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # ¡éxito!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # comido por el lobo o ahogado
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # realizar el movimiento real
+                    m.move(a) # do the actual move
                     break
             n+=1
     
@@ -232,10 +232,10 @@ Ejecuta el algoritmo de aprendizaje a través de 5000 experimentos, también lla
 ```python
     for epoch in range(5000):
     
-        # Elegir punto inicial
+        # Pick initial point
         m.random_start()
         
-        # Comenzar a viajar
+        # Start travelling
         n=0
         cum_reward = 0
         while True:
@@ -243,7 +243,7 @@ Ejecuta el algoritmo de aprendizaje a través de 5000 experimentos, también lla
             v = probs(Q[x,y])
             a = random.choices(list(actions),weights=v)[0]
             dpos = actions[a]
-            m.move(dpos,check_correctness=False) # permitimos que el jugador se mueva fuera del tablero, lo que termina el episodio
+            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
             r = reward(m)
             cum_reward += r
             if r==end_reward or cum_reward < -1000:
@@ -315,7 +315,7 @@ Se pueden resumir las enseñanzas como:
 
 En general, es importante recordar que el éxito y la calidad del proceso de aprendizaje dependen significativamente de parámetros, tales como la tasa de aprendizaje, la disminución de la tasa de aprendizaje y el factor de descuento. Estos a menudo se llaman **hiperparámetros**, para distinguirlos de los **parámetros**, que optimizamos durante el entrenamiento (por ejemplo, los coeficientes de la tabla Q). El proceso de encontrar los mejores valores para los hiperparámetros se llama **optimización de hiperparámetros**, y merece un tema aparte.
 
-## [Cuestionario posterior a la conferencia](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Tarea  
 [Un mundo más realista](assignment.md)

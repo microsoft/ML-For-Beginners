@@ -6,7 +6,7 @@ El clustering es un tipo de [Aprendizaje No Supervisado](https://wikipedia.org/w
 
 > 🎥 Haz clic en la imagen de arriba para ver un video. Mientras estudias aprendizaje automático con clustering, disfruta de algunos temas de Dance Hall nigeriano; esta es una canción muy valorada de 2014 de PSquare.
 
-## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introducción
 
@@ -320,7 +320,7 @@ En general, para clustering, puedes usar diagramas de dispersión para mostrar c
 
 En preparación para la próxima lección, haz un gráfico sobre los distintos algoritmos de clustering que podrías descubrir y usar en un entorno productivo. ¿Qué tipos de problemas intenta abordar el clustering?
 
-## [Cuestionario post-lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Revisión y Autoestudio
 

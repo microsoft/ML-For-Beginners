@@ -1,118 +1,118 @@
-# Análisis de sentimientos con reseñas de hoteles - procesando los datos
+# Análisis de sentimientos con reseñas de hoteles: procesamiento de los datos
 
-En esta sección, utilizarás las técnicas de las lecciones anteriores para realizar un análisis exploratorio de datos en un conjunto de datos grande. Una vez que tengas una buena comprensión de la utilidad de las diferentes columnas, aprenderás:
+En esta sección usarás las técnicas de las lecciones anteriores para realizar un análisis exploratorio de datos de un conjunto de datos grande. Una vez que comprendas bien la utilidad de las distintas columnas, aprenderás: 
 
 - cómo eliminar las columnas innecesarias
-- cómo calcular nuevos datos basados en las columnas existentes
+- cómo calcular datos nuevos a partir de las columnas existentes
 - cómo guardar el conjunto de datos resultante para usarlo en el desafío final
 
-## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Introducción
 
-Hasta ahora has aprendido que los datos de texto son bastante diferentes de los datos numéricos. Si el texto fue escrito o hablado por un humano, puede analizarse para encontrar patrones, frecuencias, sentimientos y significados. Esta lección te lleva a un conjunto de datos real con un desafío real: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, que incluye una [licencia CC0: Dominio Público](https://creativecommons.org/publicdomain/zero/1.0/). Fue recopilado de Booking.com a partir de fuentes públicas. El creador del conjunto de datos es Jiashen Liu.
+Hasta ahora has aprendido que los datos de texto son bastante distintos de los datos numéricos. Si el texto fue escrito o pronunciado por una persona, se puede analizar para encontrar patrones y frecuencias, sentimientos y significados. En esta lección trabajarás con un conjunto de datos real y un desafío concreto: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** e incluye una licencia [CC0: Dominio público](https://creativecommons.org/publicdomain/zero/1.0/). Se extrajo de fuentes públicas de Booking.com. El creador del conjunto de datos fue Jiashen Liu.
 
 ### Preparación
 
 Necesitarás:
 
-* La capacidad de ejecutar notebooks .ipynb usando Python 3
+* La capacidad de ejecutar notebooks .ipynb con Python 3
 * pandas
-* NLTK, [que deberías instalar localmente](https://www.nltk.org/install.html)
-* El conjunto de datos disponible en Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Tiene un tamaño aproximado de 230 MB descomprimido. Descárgalo en la carpeta raíz `/data` asociada con estas lecciones de NLP.
+* NLTK, [que debes instalar localmente](https://www.nltk.org/install.html)
+* El conjunto de datos disponible en Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Descomprimido ocupa alrededor de 230 MB. Descárgalo en la carpeta raíz `/data` asociada a estas lecciones de PLN.
 
 ## Análisis exploratorio de datos
 
-Este desafío asume que estás construyendo un bot de recomendación de hoteles utilizando análisis de sentimientos y puntuaciones de reseñas de huéspedes. El conjunto de datos que usarás incluye reseñas de 1493 hoteles diferentes en 6 ciudades.
+Este desafío supone que estás creando un bot de recomendaciones de hoteles mediante el análisis de sentimientos y las puntuaciones de las reseñas de huéspedes. El conjunto de datos que usarás incluye reseñas de 1493 hoteles diferentes en 6 ciudades. 
 
-Usando Python, un conjunto de datos de reseñas de hoteles y el análisis de sentimientos de NLTK, podrías descubrir:
+Con Python, un conjunto de datos de reseñas de hoteles y el análisis de sentimientos de NLTK, podrías averiguar:
 
-* ¿Cuáles son las palabras y frases más utilizadas en las reseñas?
-* ¿Las *etiquetas* oficiales que describen un hotel se correlacionan con las puntuaciones de las reseñas (por ejemplo, hay reseñas más negativas para un hotel en particular por *Familia con niños pequeños* que por *Viajero solo*, lo que podría indicar que es mejor para *Viajeros solos*)?
-* ¿Las puntuaciones de sentimientos de NLTK "coinciden" con la puntuación numérica del revisor del hotel?
+* ¿Cuáles son las palabras y frases más frecuentes en las reseñas?
+* ¿Las *etiquetas* oficiales que describen un hotel se correlacionan con las puntuaciones de las reseñas (por ejemplo, ¿hay más reseñas negativas de un hotel en particular hechas por  *familias con niños pequeños* que por *viajeros en solitario*, lo que quizá indique que es mejor para *viajeros en solitario*?)
+* ¿Las puntuaciones de sentimientos de NLTK «coinciden» con la puntuación numérica del autor de la reseña del hotel?
 
 #### Conjunto de datos
 
-Exploremos el conjunto de datos que has descargado y guardado localmente. Abre el archivo en un editor como VS Code o incluso Excel.
+Exploremos el conjunto de datos que descargaste y guardaste localmente. Abre el archivo en un editor como VS Code o incluso Excel.
 
-Los encabezados en el conjunto de datos son los siguientes:
+Los encabezados del conjunto de datos son los siguientes:
 
-*Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
+*Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Etiquetas, days_since_review, lat, lng*
 
-Aquí están agrupados de una manera que podría ser más fácil de examinar: 
+Aquí están agrupados de una forma que quizá resulte más fácil de examinar: 
 ##### Columnas del hotel
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (latitud), `lng` (longitud)
-  * Usando *lat* y *lng* podrías trazar un mapa con Python mostrando las ubicaciones de los hoteles (quizás codificado por colores para reseñas negativas y positivas)
-  * Hotel_Address no parece ser útil para nosotros, y probablemente lo reemplazaremos con un país para facilitar la clasificación y búsqueda
+  * Con *lat* y *lng* podrías trazar un mapa con Python que muestre la ubicación de los hoteles (quizá codificado por colores para las reseñas negativas y positivas)
+  * Hotel_Address no nos resulta evidentemente útil, y probablemente lo reemplazaremos por un país para facilitar la ordenación y la búsqueda
 
-**Columnas de meta-reseñas del hotel**
+**Columnas de metarreseñas del hotel**
 
 * `Average_Score`
-  * Según el creador del conjunto de datos, esta columna es la *Puntuación promedio del hotel, calculada en base al último comentario del último año*. Esto parece una forma inusual de calcular la puntuación, pero es el dato recopilado, así que por ahora lo tomaremos como válido.
+  * Según el creador del conjunto de datos, esta columna es la *puntuación media del hotel, calculada a partir del comentario más reciente del último año*. Esta parece una forma poco habitual de calcular la puntuación, pero son los datos extraídos, así que por ahora podemos aceptarlos tal como están. 
   
-  ✅ Basándote en las otras columnas de este conjunto de datos, ¿puedes pensar en otra forma de calcular la puntuación promedio?
+  ✅ A partir de las otras columnas de estos datos, ¿se te ocurre otra forma de calcular la puntuación media?
 
 * `Total_Number_of_Reviews`
-  * El número total de reseñas que ha recibido este hotel - no está claro (sin escribir algo de código) si esto se refiere a las reseñas en el conjunto de datos.
+  * El número total de reseñas que ha recibido este hotel; no queda claro (sin escribir código) si se refiere a las reseñas del conjunto de datos.
 * `Additional_Number_of_Scoring`
-  * Esto significa que se dio una puntuación de reseña pero no se escribió una reseña positiva o negativa por parte del revisor.
+  * Esto significa que se dio una puntuación a la reseña, pero el autor no escribió una reseña positiva ni negativa
 
-**Columnas de reseñas**
+**Columnas de las reseñas**
 
 - `Reviewer_Score`
-  - Este es un valor numérico con un máximo de 1 decimal entre los valores mínimos y máximos 2.5 y 10
-  - No se explica por qué 2.5 es la puntuación más baja posible
+  - Es un valor numérico con un máximo de un decimal, entre los valores mínimo y máximo de 2.5 y 10
+  - No se explica por qué 2.5 es la puntuación mínima posible
 - `Negative_Review`
-  - Si un revisor no escribió nada, este campo tendrá "**No Negative**"
-  - Ten en cuenta que un revisor puede escribir una reseña positiva en la columna de reseña negativa (por ejemplo, "no hay nada malo en este hotel")
+  - Si el autor de una reseña no escribió nada, este campo tendrá el valor "**Sin aspectos negativos**"
+  - Ten en cuenta que un autor puede escribir una reseña positiva en la columna de reseñas negativas (por ejemplo, «no hay nada malo en este hotel»)
 - `Review_Total_Negative_Word_Counts`
-  - Un mayor conteo de palabras negativas indica una puntuación más baja (sin verificar la sentimentalidad)
+  - Un mayor recuento de palabras negativas indica una puntuación más baja (sin comprobar el sentimiento)
 - `Positive_Review`
-  - Si un revisor no escribió nada, este campo tendrá "**No Positive**"
-  - Ten en cuenta que un revisor puede escribir una reseña negativa en la columna de reseña positiva (por ejemplo, "no hay nada bueno en este hotel en absoluto")
+  - Si el autor de una reseña no escribió nada, este campo tendrá el valor "**Sin aspectos positivos**"
+  - Ten en cuenta que un autor puede escribir una reseña negativa en la columna de reseñas positivas (por ejemplo, «no hay nada bueno en este hotel»)
 - `Review_Total_Positive_Word_Counts`
-  - Un mayor conteo de palabras positivas indica una puntuación más alta (sin verificar la sentimentalidad)
+  - Un mayor recuento de palabras positivas indica una puntuación más alta (sin comprobar el sentimiento)
 - `Review_Date` y `days_since_review`
-  - Se podría aplicar una medida de frescura o antigüedad a una reseña (las reseñas más antiguas podrían no ser tan precisas como las más recientes debido a cambios en la gestión del hotel, renovaciones, adición de una piscina, etc.)
+  - Se podría aplicar una medida de actualidad o antigüedad a una reseña (las reseñas más antiguas quizá no sean tan precisas como las más recientes porque cambió la administración del hotel, se hicieron reformas o se añadió una piscina, etc.)
 - `Tags`
-  - Estas son descripciones breves que un revisor puede seleccionar para describir el tipo de huésped que era (por ejemplo, solo o en familia), el tipo de habitación que tenía, la duración de la estancia y cómo se envió la reseña.
-  - Desafortunadamente, usar estas etiquetas es problemático, consulta la sección a continuación que discute su utilidad.
+  - Son descriptores breves que un autor puede seleccionar para describir el tipo de huésped que fue (por ejemplo, una persona que viaja sola o una familia), el tipo de habitación que tuvieron, la duración de la estancia y cómo se envió la reseña. 
+  - Por desgracia, el uso de estas etiquetas es problemático; consulta la sección siguiente, donde se analiza su utilidad
 
-**Columnas del revisor**
+**Columnas de los autores de las reseñas**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Esto podría ser un factor en un modelo de recomendación, por ejemplo, si pudieras determinar que los revisores más prolíficos con cientos de reseñas eran más propensos a ser negativos que positivos. Sin embargo, el revisor de cualquier reseña en particular no está identificado con un código único, y por lo tanto no puede vincularse a un conjunto de reseñas. Hay 30 revisores con 100 o más reseñas, pero es difícil ver cómo esto puede ayudar al modelo de recomendación.
+  - Esto podría ser un factor en un modelo de recomendación; por ejemplo, si pudieras determinar que los autores más prolíficos, con cientos de reseñas, tienen más probabilidades de escribir reseñas negativas que positivas. Sin embargo, no se identifica al autor de ninguna reseña concreta con un código único y, por lo tanto, no se puede vincular con un conjunto de reseñas. Hay 30 autores con 100 reseñas o más, pero es difícil ver cómo esto podría ayudar al modelo de recomendación.
 - `Reviewer_Nationality`
-  - Algunas personas podrían pensar que ciertas nacionalidades son más propensas a dar una reseña positiva o negativa debido a una inclinación nacional. Ten cuidado al construir este tipo de puntos de vista anecdóticos en tus modelos. Estos son estereotipos nacionales (y a veces raciales), y cada revisor fue un individuo que escribió una reseña basada en su experiencia. Esta pudo haber sido filtrada a través de muchas perspectivas, como sus estancias previas en hoteles, la distancia recorrida y su temperamento personal. Pensar que su nacionalidad fue la razón de una puntuación de reseña es difícil de justificar.
+  - Algunas personas podrían pensar que ciertas nacionalidades tienen más probabilidades de dejar una reseña positiva o negativa debido a una inclinación nacional. Ten cuidado al incorporar este tipo de ideas anecdóticas en tus modelos. Son estereotipos nacionales (y, a veces, raciales) , y cada autor era una persona que escribió una reseña basándose en su experiencia. Esta pudo estar influida por muchos factores, como sus estancias anteriores en hoteles, la distancia recorrida y su temperamento personal. Es difícil justificar la idea de que su nacionalidad fuera el motivo de la puntuación de la reseña.
 
 ##### Ejemplos
 
-| Average  Score | Total Number   Reviews | Reviewer   Score | Negative <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive   Review                 | Tags                                                                                      |
+| Puntuación   media | Número total   de reseñas | Puntuación   del autor | Reseña <br />negativa                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Reseña   positiva                 | Etiquetas                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Este no es actualmente un hotel sino un sitio de construcción. Fui aterrorizado desde temprano en la mañana y todo el día con ruidos de construcción inaceptables mientras descansaba después de un largo viaje y trabajaba en la habitación. La gente trabajaba todo el día, es decir, con martillos neumáticos en las habitaciones adyacentes. Pedí un cambio de habitación pero no había ninguna habitación silenciosa disponible. Para empeorar las cosas, me cobraron de más. Me fui en la noche ya que tenía un vuelo muy temprano y recibí una factura adecuada. Un día después, el hotel hizo otro cargo sin mi consentimiento por encima del precio reservado. Es un lugar terrible. No te castigues reservando aquí. | Nada. Lugar terrible. Aléjate.   | Viaje de negocios. Pareja. Habitación doble estándar. Estancia de 2 noches.              |
+| 7.8            | 1945                   | 2.5              | Actualmente no es un hotel, sino una obra en construcción. Me aterrorizaron desde primera hora de la mañana y durante todo el día con un ruido de obras inaceptable, mientras descansaba después de un largo viaje y trabajaba en la habitación. La gente trabajó todo el día, por ejemplo con martillos neumáticos en las habitaciones contiguas. Pedí que me cambiaran de habitación, pero no había ninguna habitación silenciosa disponible. Para empeorar las cosas, me cobraron de más. Hice el registro de salida por la noche porque tenía que tomar un vuelo muy temprano y recibí una factura correcta. Un día después, el hotel hizo otro cargo sin mi consentimiento, por encima del precio reservado. Es un lugar terrible. No te castigues reservando aquí | Nada. Un lugar terrible. Aléjate | Viaje de negocios                                Pareja Habitación doble estándar  Estancia de 2 noches |
 
-Como puedes ver, este huésped no tuvo una estancia feliz en este hotel. El hotel tiene una buena puntuación promedio de 7.8 y 1945 reseñas, pero este revisor le dio un 2.5 y escribió 115 palabras sobre lo negativa que fue su estancia. Si no escribió nada en absoluto en la columna Positive_Review, podrías deducir que no hubo nada positivo, pero aún así escribió 7 palabras de advertencia. Si solo contáramos palabras en lugar del significado o sentimiento de las palabras, podríamos tener una visión sesgada de la intención del revisor. Curiosamente, su puntuación de 2.5 es confusa, porque si esa estancia en el hotel fue tan mala, ¿por qué darle algún punto? Al investigar el conjunto de datos de cerca, verás que la puntuación más baja posible es 2.5, no 0. La puntuación más alta posible es 10.
+Como puedes ver, este huésped no tuvo una estancia agradable en este hotel. El hotel tiene una buena puntuación media de 7.8 y 1945 reseñas, pero este autor le dio un 2.5 y escribió 115 palabras sobre lo negativa que fue su estancia. Si no hubiera escrito nada en la columna Positive_Review de reseñas positivas, podrías suponer que no hubo nada positivo, pero escribió 7 palabras de advertencia. Si solo contáramos las palabras en vez de su significado o sentimiento, podríamos tener una visión sesgada de la intención del autor de la reseña. Curiosamente, su puntuación de 2.5 resulta confusa, porque si esa estancia en el hotel fue tan mala, ¿por qué darle puntos? Si investigas el conjunto de datos detenidamente, verás que la puntuación mínima posible es 2.5, no 0. La puntuación máxima posible es 10.
 
-##### Tags
+##### Etiquetas
 
-Como se mencionó anteriormente, a primera vista, la idea de usar `Tags` para categorizar los datos tiene sentido. Desafortunadamente, estas etiquetas no están estandarizadas, lo que significa que en un hotel dado, las opciones podrían ser *Habitación individual*, *Habitación doble*, y *Habitación twin*, pero en el siguiente hotel, son *Habitación individual deluxe*, *Habitación clásica queen*, y *Habitación ejecutiva king*. Podrían ser lo mismo, pero hay tantas variaciones que la elección se convierte en:
+Como se mencionó anteriormente, a primera vista, la idea de usar `Tags` para categorizar los datos tiene sentido. Por desgracia, estas etiquetas no están estandarizadas, lo que significa que, en un hotel determinado, las opciones podrían ser *Habitación individual*, *Habitación con dos camas*, y *Habitación doble*, pero en el siguiente hotel podrían ser *Habitación individual de lujo*, *Habitación clásica con cama queen*, y *Habitación ejecutiva con cama king*. Quizá se refieran a lo mismo, pero hay tantas variaciones que las opciones son:
 
-1. Intentar cambiar todos los términos a un estándar único, lo cual es muy difícil, porque no está claro cuál sería el camino de conversión en cada caso (por ejemplo, *Habitación individual clásica* se mapea a *Habitación individual* pero *Habitación superior queen con vista al jardín del patio o a la ciudad* es mucho más difícil de mapear).
+1. Intentar convertir todos los términos a un único estándar, lo que resulta muy difícil porque no queda claro cuál sería la conversión en cada caso (por ejemplo, *habitación individual clásica* se corresponde con *habitación individual* pero *Habitación superior con cama queen y vistas al jardín interior o a la ciudad* es mucho más difícil de relacionar)
 
-1. Podemos tomar un enfoque de NLP y medir la frecuencia de ciertos términos como *Solo*, *Viajero de negocios*, o *Familia con niños pequeños* según se aplican a cada hotel, y factorizar eso en la recomendación.
+1. Podemos adoptar un enfoque de PLN y medir la frecuencia de ciertos términos, como *viajero solo*, *viajero de negocios*, o *familia con niños pequeños* en cada hotel, e incluirlo en la recomendación  
 
-Las etiquetas suelen ser (pero no siempre) un solo campo que contiene una lista de 5 a 6 valores separados por comas que se alinean con *Tipo de viaje*, *Tipo de huéspedes*, *Tipo de habitación*, *Número de noches*, y *Tipo de dispositivo en el que se envió la reseña*. Sin embargo, debido a que algunos revisores no completan cada campo (pueden dejar uno en blanco), los valores no siempre están en el mismo orden.
+Las etiquetas suelen ser (aunque no siempre) un solo campo que contiene una lista de 5 a 6 valores separados por comas, correspondientes a *Tipo de viaje*, *Tipo de huéspedes*, *Tipo de habitación*, *Número de noches*, y *Tipo de dispositivo desde el que se envió la reseña*. Sin embargo, como algunos autores no completan todos los campos (pueden dejar uno en blanco), los valores no siempre aparecen en el mismo orden.
 
-Como ejemplo, toma *Tipo de grupo*. Hay 1025 posibilidades únicas en este campo en la columna `Tags`, y desafortunadamente solo algunas de ellas se refieren a un grupo (algunas son el tipo de habitación, etc.). Si filtras solo las que mencionan familia, los resultados contienen muchos resultados del tipo *Habitación familiar*. Si incluyes el término *con*, es decir, cuentas los valores *Familia con*, los resultados son mejores, con más de 80,000 de los 515,000 resultados que contienen la frase "Familia con niños pequeños" o "Familia con niños mayores".
+Como ejemplo, toma *Tipo de grupo*. Hay 1025 posibilidades únicas en este campo de la `Tags` columna y, por desgracia, solo algunas de ellas se refieren a un grupo (algunas indican el tipo de habitación, etc.). Si filtras solo las que mencionan a una familia, los resultados incluyen muchos resultados del tipo *Habitación familiar* . Si incluyes el término *con*, es decir, cuentas los valores *Familia con* , los resultados mejoran: más de 80 000 de los 515 000 resultados contienen la frase «Familia con niños pequeños» o «Familia con niños mayores».
 
-Esto significa que la columna de etiquetas no es completamente inútil para nosotros, pero requerirá algo de trabajo para hacerla útil.
+Esto significa que la columna de etiquetas no nos resulta del todo inútil, pero hará falta trabajo para que sea útil.
 
-##### Puntuación promedio del hotel
+##### Puntuación media del hotel
 
-Hay una serie de rarezas o discrepancias con el conjunto de datos que no puedo resolver, pero se ilustran aquí para que estés al tanto de ellas al construir tus modelos. Si lo resuelves, por favor háznoslo saber en la sección de discusión.
+Hay varias anomalías o discrepancias en el conjunto de datos que no logro explicar, pero las muestro aquí para que las tengas en cuenta al crear tus modelos. Si encuentras la explicación, háznoslo saber en la sección de debate!
 
-El conjunto de datos tiene las siguientes columnas relacionadas con la puntuación promedio y el número de reseñas:
+El conjunto de datos tiene las siguientes columnas relacionadas con la puntuación media y el número de reseñas: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ El conjunto de datos tiene las siguientes columnas relacionadas con la puntuaci�
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-El único hotel con más reseñas en este conjunto de datos es *Britannia International Hotel Canary Wharf* con 4789 reseñas de 515,000. Pero si miramos el valor de `Total_Number_of_Reviews` para este hotel, es 9086. Podrías deducir que hay muchas más puntuaciones sin reseñas, así que tal vez deberíamos sumar el valor de la columna `Additional_Number_of_Scoring`. Ese valor es 2682, y sumándolo a 4789 obtenemos 7471, que aún está 1615 por debajo de `Total_Number_of_Reviews`.
+El hotel con más reseñas de este conjunto de datos es *Britannia International Hotel Canary Wharf* con 4789 reseñas de un total de 515 000. Pero si vemos el valor de `Total_Number_of_Reviews` para este hotel, es 9086. Podrías suponer que hay muchas más puntuaciones sin reseñas, así que quizá debamos sumar el valor de la columna `Additional_Number_of_Scoring` . Ese valor es 2682 y, al sumarlo a 4789, obtenemos 7471, que todavía es 1615 menos que el `Total_Number_of_Reviews`. 
 
-Si tomas la columna `Average_Score`, podrías deducir que es el promedio de las reseñas en el conjunto de datos, pero la descripción de Kaggle es "*Puntuación promedio del hotel, calculada en base al último comentario del último año*". Eso no parece muy útil, pero podemos calcular nuestro propio promedio basado en las puntuaciones de las reseñas en el conjunto de datos. Usando el mismo hotel como ejemplo, la puntuación promedio del hotel se da como 7.1 pero la puntuación calculada (promedio de las puntuaciones de los revisores *en* el conjunto de datos) es 6.8. Esto es cercano, pero no el mismo valor, y solo podemos suponer que las puntuaciones dadas en las reseñas de `Additional_Number_of_Scoring` aumentaron el promedio a 7.1. Desafortunadamente, sin forma de probar o demostrar esa afirmación, es difícil usar o confiar en `Average_Score`, `Additional_Number_of_Scoring` y `Total_Number_of_Reviews` cuando se basan en, o se refieren a, datos que no tenemos.
+Si tomas las `Average_Score` columnas, podrías suponer que es el promedio de las reseñas del conjunto de datos, pero la descripción de Kaggle es "*Puntuación media del hotel, calculada a partir del comentario más reciente del último año*". Eso no parece muy útil, pero podemos calcular nuestra propia media a partir de las puntuaciones de las reseñas del conjunto de datos. Si usamos el mismo hotel como ejemplo, la puntuación media del hotel figura como 7.1, pero la puntuación calculada (puntuación media de los autores de las reseñas *en* el conjunto de datos) es 6.8. Es un valor cercano, pero no es el mismo, y solo podemos suponer que las puntuaciones de las `Additional_Number_of_Scoring` reseñas elevaron el promedio a 7.1. Por desgracia, al no haber forma de comprobar o demostrar esa afirmación, es difícil usar o confiar en `Average_Score`, `Additional_Number_of_Scoring` y `Total_Number_of_Reviews` cuando se basan en datos que no tenemos, o hacen referencia a ellos.
 
-Para complicar aún más las cosas, el hotel con el segundo mayor número de reseñas tiene una puntuación promedio calculada de 8.12 y la `Average_Score` del conjunto de datos es 8.1. ¿Es esta puntuación correcta una coincidencia o es el primer hotel una discrepancia?
+Para complicar aún más las cosas, la puntuación media calculada del hotel con el segundo mayor número de reseñas es 8.12, y la del conjunto de datos `Average_Score` es 8.1. ¿Es correcta esta puntuación por casualidad o hay una discrepancia en el primer hotel? 
 
-En la posibilidad de que este hotel pueda ser un caso atípico, y que tal vez la mayoría de los valores coincidan (pero algunos no por alguna razón), escribiremos un programa corto a continuación para explorar los valores en el conjunto de datos y determinar el uso correcto (o no uso) de los valores.
-> 🚨 Una nota de precaución  
->  
-> Al trabajar con este conjunto de datos, escribirás código que calcula algo a partir del texto sin necesidad de leer o analizar el texto tú mismo. Esta es la esencia del procesamiento de lenguaje natural (NLP), interpretar el significado o el sentimiento sin que un humano tenga que hacerlo. Sin embargo, es posible que leas algunas de las reseñas negativas. Te recomendaría que no lo hagas, porque no es necesario. Algunas de ellas son absurdas o irrelevantes, como reseñas negativas de hoteles que dicen: "El clima no fue bueno", algo que está fuera del control del hotel, o de cualquier persona. Pero también hay un lado oscuro en algunas reseñas. A veces, las reseñas negativas son racistas, sexistas o discriminatorias por edad. Esto es desafortunado pero esperable en un conjunto de datos extraído de un sitio web público. Algunos usuarios dejan reseñas que podrían resultarte desagradables, incómodas o perturbadoras. Es mejor dejar que el código mida el sentimiento en lugar de leerlas tú mismo y sentirte afectado. Dicho esto, es una minoría la que escribe este tipo de cosas, pero existen de todos modos.
-## Ejercicio - Exploración de datos
+Ante la posibilidad de que estos hoteles sean valores atípicos y de que quizá la mayoría de los valores coincidan (pero algunos no lo hagan por algún motivo) a continuación escribiremos un breve programa para explorar los valores del conjunto de datos y determinar el uso correcto (o la falta de uso) de los valores.
+
+> 🚨 Una nota de precaución
+>
+> Al trabajar con este conjunto de datos, escribirás código que calcula algo a partir del texto sin tener que leerlo ni analizarlo tú mismo. Esta es la esencia del PLN: interpretar el significado o el sentimiento sin que tenga que hacerlo una persona. Sin embargo, es posible que leas algunas de las reseñas negativas. Te aconsejo que no lo hagas, porque no es necesario. Algunas son absurdas o negativas e irrelevantes, como «El tiempo no fue muy bueno», algo que escapa al control del hotel o, de hecho, de cualquiera. Pero algunas reseñas también tienen un lado oscuro. A veces son racistas, sexistas o discriminatorias por edad. Esto es lamentable, pero era de esperar en un conjunto de datos extraído de un sitio web público. Algunas personas dejan reseñas que podrían parecerte de mal gusto, incómodas o perturbadoras. Es mejor dejar que el código mida el sentimiento en vez de leerlas tú mismo y disgustarte. Dicho esto, son una minoría quienes escriben cosas así, pero existen. 
+
+## Ejercicio: exploración de datos
 ### Cargar los datos
 
-Ya basta de examinar los datos visualmente, ¡ahora escribirás algo de código y obtendrás respuestas! Esta sección utiliza la biblioteca pandas. Tu primera tarea es asegurarte de que puedes cargar y leer los datos en formato CSV. La biblioteca pandas tiene un cargador rápido de CSV, y el resultado se coloca en un dataframe, como en lecciones anteriores. El CSV que estamos cargando tiene más de medio millón de filas, pero solo 17 columnas. Pandas te ofrece muchas formas poderosas de interactuar con un dataframe, incluyendo la capacidad de realizar operaciones en cada fila.
+Ya basta de examinar visualmente los datos; ahora escribirás código y obtendrás algunas respuestas! En esta sección se utiliza la biblioteca pandas. Tu primera tarea es asegurarte de que puedes cargar y leer los datos CSV. La biblioteca pandas tiene un cargador rápido de CSV, y el resultado se coloca en un dataframe, como en lecciones anteriores. El archivo CSV que vamos a cargar tiene más de medio millón de filas, pero solo 17 columnas. Pandas ofrece muchas formas eficaces de interactuar con un dataframe, incluida la posibilidad de realizar operaciones en cada fila. 
 
-A partir de aquí, en esta lección, habrá fragmentos de código y algunas explicaciones del código, además de una discusión sobre lo que significan los resultados. Usa el archivo _notebook.ipynb_ incluido para tu código.
+A partir de aquí, en esta lección encontrarás fragmentos de código, algunas explicaciones sobre el código y comentarios sobre el significado de los resultados. Usa el _notebook.ipynb_ incluido para escribir tu código.
 
-Comencemos cargando el archivo de datos que usarás:
+Empecemos por cargar el archivo de datos que vas a usar:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Ahora que los datos están cargados, podemos realizar algunas operaciones sobre ellos. Mantén este código en la parte superior de tu programa para la siguiente parte.
+Ahora que los datos están cargados, podemos realizar algunas operaciones con ellos. Mantén este código al principio de tu programa para la siguiente parte.
 
 ## Explorar los datos
 
-En este caso, los datos ya están *limpios*, lo que significa que están listos para trabajar y no tienen caracteres en otros idiomas que puedan causar problemas a los algoritmos que esperan solo caracteres en inglés.
+En este caso, los datos ya están *limpios*, ; eso significa que están listos para trabajar con ellos y no contienen caracteres de otros idiomas que podrían confundir a los algoritmos que esperan únicamente caracteres en inglés. 
 
-✅ Es posible que tengas que trabajar con datos que requieran un procesamiento inicial para formatearlos antes de aplicar técnicas de NLP, pero no en esta ocasión. Si tuvieras que hacerlo, ¿cómo manejarías los caracteres que no están en inglés?
+✅ Puede que tengas que trabajar con datos que requieran un procesamiento inicial para darles formato antes de aplicar técnicas de PLN, pero esta vez no. Si tuvieras que hacerlo, ¿cómo manejarías los caracteres que no son ingleses?
 
-Tómate un momento para asegurarte de que, una vez cargados los datos, puedes explorarlos con código. Es muy fácil querer centrarse en las columnas `Negative_Review` y `Positive_Review`. Estas están llenas de texto natural para que tus algoritmos de NLP lo procesen. ¡Pero espera! Antes de sumergirte en el NLP y el análisis de sentimientos, deberías seguir el código a continuación para verificar si los valores dados en el conjunto de datos coinciden con los valores que calculas con pandas.
+Tómate un momento para asegurarte de que, una vez cargados los datos, puedes explorarlos con código. Es muy fácil querer centrarse en las columnas `Negative_Review` y `Positive_Review` . Están llenas de texto natural para que lo procesen tus algoritmos de PLN. Pero espera! Antes de pasar al PLN y al análisis de sentimiento, sigue el código que aparece a continuación para comprobar si los valores del conjunto de datos coinciden con los valores que calculas con pandas.
 
-## Operaciones con el dataframe
+## Operaciones con dataframes
 
-La primera tarea en esta lección es verificar si las siguientes afirmaciones son correctas escribiendo algo de código que examine el dataframe (sin modificarlo).
+La primera tarea de esta lección es comprobar si las siguientes afirmaciones son correctas escribiendo código que examine el dataframe (sin modificarlo).
 
-> Como en muchas tareas de programación, hay varias formas de completarlas, pero un buen consejo es hacerlo de la manera más simple y fácil posible, especialmente si será más fácil de entender cuando vuelvas a este código en el futuro. Con los dataframes, hay una API completa que a menudo tendrá una forma eficiente de hacer lo que necesitas.
+> Como ocurre con muchas tareas de programación, hay varias formas de completarla, pero un buen consejo es hacerlo de la manera más sencilla y fácil posible, sobre todo si así te resulta más fácil entender el código cuando vuelvas a él en el futuro. Los dataframes cuentan con una API completa que suele ofrecer una forma eficiente de hacer lo que necesitas.
 
-Trata las siguientes preguntas como tareas de codificación e intenta responderlas sin mirar la solución.
+Considera las siguientes preguntas como tareas de programación e intenta responderlas sin consultar la solución. 
 
-1. Imprime la *forma* del dataframe que acabas de cargar (la forma es el número de filas y columnas).
-2. Calcula el conteo de frecuencia para las nacionalidades de los revisores:
+1. Imprime la *dimensión* del dataframe que acabas de cargar (la dimensión corresponde al número de filas y columnas)
+2. Calcula la frecuencia de las nacionalidades de quienes escribieron las reseñas:
    1. ¿Cuántos valores distintos hay en la columna `Reviewer_Nationality` y cuáles son?
-   2. ¿Qué nacionalidad de revisor es la más común en el conjunto de datos (imprime el país y el número de reseñas)?
-   3. ¿Cuáles son las siguientes 10 nacionalidades más frecuentes y su conteo de frecuencia?
-3. ¿Cuál fue el hotel más reseñado para cada una de las 10 nacionalidades de revisores más frecuentes?
-4. ¿Cuántas reseñas hay por hotel (conteo de frecuencia de hotel) en el conjunto de datos?
-5. Aunque hay una columna `Average_Score` para cada hotel en el conjunto de datos, también puedes calcular un puntaje promedio (obteniendo el promedio de todos los puntajes de los revisores en el conjunto de datos para cada hotel). Agrega una nueva columna a tu dataframe con el encabezado `Calc_Average_Score` que contenga ese promedio calculado.
-6. ¿Hay hoteles que tengan el mismo `Average_Score` (redondeado a 1 decimal) y `Calc_Average_Score`?
-   1. Intenta escribir una función en Python que tome una Serie (fila) como argumento y compare los valores, imprimiendo un mensaje cuando los valores no sean iguales. Luego usa el método `.apply()` para procesar cada fila con la función.
-7. Calcula e imprime cuántas filas tienen valores de la columna `Negative_Review` iguales a "No Negative".
-8. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a "No Positive".
-9. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a "No Positive" **y** valores de la columna `Negative_Review` iguales a "No Negative".
+   2. ¿Qué nacionalidad de quienes escribieron las reseñas es la más común en el conjunto de datos (imprime el país y el número de reseñas)?
+   3. ¿Cuáles son las 10 nacionalidades más frecuentes que le siguen y cuál es la frecuencia de cada una?
+3. ¿Cuál fue el hotel con más reseñas para cada una de las 10 nacionalidades más comunes de quienes escribieron las reseñas?
+4. ¿Cuántas reseñas hay por hotel (frecuencia de hoteles) en el conjunto de datos?
+5. Aunque hay una columna `Average_Score` para cada hotel en el conjunto de datos, también puedes calcular una puntuación media (obteniendo el promedio de todas las puntuaciones de las reseñas del conjunto de datos para cada hotel). Añade una nueva columna al dataframe con el encabezado `Calc_Average_Score` que contenga ese promedio calculado. 
+6. ¿Hay hoteles con la misma (redondeada a 1 decimal) `Average_Score` y `Calc_Average_Score`?
+   1. Intenta escribir una función de Python que reciba una Serie (fila) como argumento y compare los valores, imprimiendo un mensaje cuando no sean iguales. Luego usa el método `.apply()` para procesar cada fila con la función.
+7. Calcula e imprime cuántas filas tienen valores de la columna `Negative_Review` iguales a «No Negative» 
+8. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a «No Positive»
+9. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a «No Positive» **y** `Negative_Review` valores iguales a «No Negative»
+### Respuestas de código
 
-### Respuestas en código
-
-1. Imprime la *forma* del dataframe que acabas de cargar (la forma es el número de filas y columnas).
+1. Imprime la *dimensión* del dataframe que acabas de cargar (la dimensión corresponde al número de filas y columnas)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Calcula el conteo de frecuencia para las nacionalidades de los revisores:
+2. Calcula la frecuencia de las nacionalidades de quienes escribieron las reseñas:
 
    1. ¿Cuántos valores distintos hay en la columna `Reviewer_Nationality` y cuáles son?
-   2. ¿Qué nacionalidad de revisor es la más común en el conjunto de datos (imprime el país y el número de reseñas)?
+   2. ¿Qué nacionalidad de quienes escribieron las reseñas es la más común en el conjunto de datos (imprime el país y el número de reseñas)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. ¿Cuáles son las siguientes 10 nacionalidades más frecuentes y su conteo de frecuencia?
+   3. ¿Cuáles son las 10 nacionalidades más frecuentes que le siguen y cuál es la frecuencia de cada una?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
        France                        7296
       ```
 
-3. ¿Cuál fue el hotel más reseñado para cada una de las 10 nacionalidades de revisores más frecuentes?
+3. ¿Cuál fue el hotel con más reseñas para cada una de las 10 nacionalidades más comunes de quienes escribieron las reseñas?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. ¿Cuántas reseñas hay por hotel (conteo de frecuencia de hotel) en el conjunto de datos?
+4. ¿Cuántas reseñas hay por hotel (frecuencia de hoteles) en el conjunto de datos?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -289,10 +290,10 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
    |       Mercure Paris Porte d Orleans        |           110           |         10          |
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
+   
+   Puede que observes que el *recuento en el conjunto de datos* no coincide con el valor de `Total_Number_of_Reviews`. No está claro si este valor del conjunto de datos representa el número total de reseñas que tenía el hotel, aunque no se hayan extraído todas, o si corresponde a algún otro cálculo. `Total_Number_of_Reviews` no se utiliza en el modelo debido a esta falta de claridad.
 
-   Puedes notar que los resultados *contados en el conjunto de datos* no coinciden con el valor en `Total_Number_of_Reviews`. No está claro si este valor en el conjunto de datos representa el número total de reseñas que tuvo el hotel, pero no todas fueron extraídas, o algún otro cálculo. `Total_Number_of_Reviews` no se utiliza en el modelo debido a esta falta de claridad.
-
-5. Aunque hay una columna `Average_Score` para cada hotel en el conjunto de datos, también puedes calcular un puntaje promedio (obteniendo el promedio de todos los puntajes de los revisores en el conjunto de datos para cada hotel). Agrega una nueva columna a tu dataframe con el encabezado `Calc_Average_Score` que contenga ese promedio calculado. Imprime las columnas `Hotel_Name`, `Average_Score` y `Calc_Average_Score`.
+5. Aunque hay una columna `Average_Score` para cada hotel en el conjunto de datos, también puedes calcular una puntuación media (obteniendo el promedio de todas las puntuaciones de las reseñas del conjunto de datos para cada hotel). Añade una nueva columna al dataframe con el encabezado `Calc_Average_Score` que contenga ese promedio calculado. Imprime las columnas `Hotel_Name`, `Average_Score`y `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   También puedes preguntarte sobre el valor de `Average_Score` y por qué a veces es diferente del puntaje promedio calculado. Como no podemos saber por qué algunos valores coinciden, pero otros tienen una diferencia, lo más seguro en este caso es usar los puntajes de las reseñas que tenemos para calcular el promedio nosotros mismos. Dicho esto, las diferencias suelen ser muy pequeñas, aquí están los hoteles con la mayor desviación entre el promedio del conjunto de datos y el promedio calculado:
+   También puede que te preguntes por el valor `Average_Score` y por qué a veces difiere de la puntuación media calculada. Como no podemos saber por qué algunos valores coinciden y otros difieren, lo más prudente en este caso es usar las puntuaciones de las reseñas disponibles para calcular el promedio nosotros mismos. Dicho esto, las diferencias suelen ser muy pequeñas. Estos son los hoteles con las mayores desviaciones entre el promedio del conjunto de datos y el promedio calculado:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Con solo 1 hotel teniendo una diferencia de puntaje mayor a 1, significa que probablemente podemos ignorar la diferencia y usar el puntaje promedio calculado.
+   Como solo hay 1 hotel con una diferencia de puntuación superior a 1, probablemente podamos ignorar la diferencia y usar la puntuación media calculada.
 
-6. Calcula e imprime cuántas filas tienen valores de la columna `Negative_Review` iguales a "No Negative".
+6. Calcula e imprime cuántas filas tienen valores de la columna `Negative_Review` iguales a «No Negative» 
 
-7. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a "No Positive".
+7. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a «No Positive»
 
-8. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a "No Positive" **y** valores de la columna `Negative_Review` iguales a "No Negative".
+8. Calcula e imprime cuántas filas tienen valores de la columna `Positive_Review` iguales a «No Positive» **y** `Negative_Review` valores iguales a «No Negative»
 
    ```python
    # with lambdas:
@@ -360,7 +361,7 @@ Trata las siguientes preguntas como tareas de codificación e intenta responderl
 
 ## Otra forma
 
-Otra forma de contar elementos sin Lambdas, y usar sum para contar las filas:
+Otra forma de contar elementos sin usar lambdas es utilizar sum para contar las filas:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Otra forma de contar elementos sin Lambdas, y usar sum para contar las filas:
    Sum took 0.19 seconds
    ```
 
-   Puede que hayas notado que hay 127 filas que tienen valores "No Negative" y "No Positive" en las columnas `Negative_Review` y `Positive_Review`, respectivamente. Esto significa que el revisor dio al hotel un puntaje numérico, pero se negó a escribir una reseña positiva o negativa. Afortunadamente, esta es una pequeña cantidad de filas (127 de 515738, o 0.02%), por lo que probablemente no sesgará nuestro modelo o resultados en ninguna dirección en particular, pero podrías no haber esperado que un conjunto de datos de reseñas tuviera filas sin reseñas, por lo que vale la pena explorar los datos para descubrir filas como esta.
+   Puede que hayas observado que hay 127 filas cuyos valores para las columnas `Negative_Review` y `Positive_Review` son «No Negative» y «No Positive», respectivamente. Esto significa que quien escribió la reseña dio al hotel una puntuación numérica, pero decidió no escribir ni una reseña positiva ni una negativa. Por suerte, esta es una cantidad pequeña de filas (127 de 515738, o el 0.02%), así que probablemente no sesgue nuestro modelo ni nuestros resultados en ninguna dirección en particular. Aun así, quizá no esperabas que un conjunto de datos de reseñas incluyera filas sin reseñas, así que vale la pena explorar los datos para descubrir casos como este.
 
-Ahora que has explorado el conjunto de datos, en la próxima lección filtrarás los datos y agregarás algo de análisis de sentimientos.
+Ahora que has explorado el conjunto de datos, en la siguiente lección filtrarás los datos y añadirás análisis de sentimiento.
 
 ---
-## 🚀Desafío
+## 🚀 Desafío
 
-Esta lección demuestra, como vimos en lecciones anteriores, lo críticamente importante que es entender tus datos y sus peculiaridades antes de realizar operaciones sobre ellos. Los datos basados en texto, en particular, requieren un escrutinio cuidadoso. Explora varios conjuntos de datos ricos en texto y ve si puedes descubrir áreas que podrían introducir sesgos o sentimientos distorsionados en un modelo.
+Esta lección demuestra, como vimos en lecciones anteriores, lo fundamental que es comprender los datos y sus particularidades antes de realizar operaciones con ellos. Los datos basados en texto, en particular, requieren un examen minucioso. Explora diversos conjuntos de datos con mucho texto y comprueba si puedes descubrir aspectos que podrían introducir sesgos o distorsionar el sentimiento de un modelo. 
 
-## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Revisión y autoestudio
+## Repaso y estudio autónomo
 
-Toma [este Learning Path sobre NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) para descubrir herramientas que puedes probar al construir modelos basados en texto y voz.
+Haz [esta ruta de aprendizaje sobre PLN](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) para descubrir herramientas que puedes probar al crear modelos basados en voz y texto.
 
 ## Tarea 
 
@@ -404,5 +405,7 @@ Toma [este Learning Path sobre NLP](https://docs.microsoft.com/learn/paths/explo
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

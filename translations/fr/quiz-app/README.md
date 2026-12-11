@@ -1,12 +1,15 @@
 # Quiz
 
-Ces quiz sont les quiz avant et après les cours pour le programme ML disponible sur https://aka.ms/ml-beginners
+Ces quiz sont les quiz précédant et suivant les cours du programme ML à https://aka.ms/ml-beginners
 
 ## Configuration du projet
 
 ```
-npm install
+npm ci
 ```
+
+Utilisez Node.js 22.12 ou une version ultérieure. L’application utilise Vue 3, Vue Router 4, Vue I18n 11,
+et Vite. Sa sortie de production reste dans `dist`.
 
 ### Compilation et rechargement à chaud pour le développement
 
@@ -20,66 +23,75 @@ npm run serve
 npm run build
 ```
 
-### Analyse et correction des fichiers
+### Vérification des fichiers
 
 ```
 npm run lint
 ```
 
-### Personnaliser la configuration
+Utilisez `npm run lint -- --fix` pour appliquer des corrections automatiques.
 
-Voir [Référence de configuration](https://cli.vuejs.org/config/).
+### Vérification des données des quiz et du recours à la langue de repli
 
-Crédits : Merci à la version originale de cette application de quiz : https://github.com/arpan45/simple-quiz-vue
+```
+npm test
+```
+
+### Personnalisation de la configuration
+
+Consultez la [référence de configuration de Vite](https://vite.dev/config/). Pour un déploiement
+dans un sous-répertoire, créez la version avec `npm run build -- --base=/your-path/` et configurez
+votre hôte pour servir `index.html` pour les routes côté client telles que `/quiz/1`.
+
+Remerciements : merci aux créateurs de la version originale de cette application de quiz : https://github.com/arpan45/simple-quiz-vue
 
 ## Déploiement sur Azure
 
 Voici un guide étape par étape pour vous aider à démarrer :
 
-1. Forker un dépôt GitHub  
+1. Forker un dépôt GitHub
 Assurez-vous que le code de votre application web statique se trouve dans votre dépôt GitHub. Forkez ce dépôt.
 
-2. Créer une application web statique Azure  
-- Créez un [compte Azure](http://azure.microsoft.com)  
-- Accédez au [portail Azure](https://portal.azure.com)  
-- Cliquez sur « Créer une ressource » et recherchez « Application Web Statique ».  
+2. Créer une application web statique Azure
+- Créez un [compte Azure](http://azure.microsoft.com)
+- Accédez au [portail Azure](https://portal.azure.com) 
+- Cliquez sur « Créer une ressource » et recherchez « Static Web App ».
 - Cliquez sur « Créer ».
 
-3. Configurer l'application web statique  
-- Bases :  
-  - Abonnement : Sélectionnez votre abonnement Azure.  
-  - Groupe de ressources : Créez un nouveau groupe de ressources ou utilisez-en un existant.  
-  - Nom : Donnez un nom à votre application web statique.  
-  - Région : Choisissez la région la plus proche de vos utilisateurs.
+3. Configurer l’application web statique
+- Informations de base : Abonnement : Sélectionnez votre abonnement Azure.
+- Groupe de ressources : Créez un groupe de ressources ou utilisez-en un existant.
+- Nom : Attribuez un nom à votre application web statique.
+- Région : Choisissez la région la plus proche de vos utilisateurs.
 
-- #### Détails du déploiement :  
-  - Source : Sélectionnez « GitHub ».  
-  - Compte GitHub : Autorisez Azure à accéder à votre compte GitHub.  
-  - Organisation : Sélectionnez votre organisation GitHub.  
-  - Dépôt : Choisissez le dépôt contenant votre application web statique.  
-  - Branche : Sélectionnez la branche à partir de laquelle vous souhaitez déployer.
+- #### Détails du déploiement :
+- Source : Sélectionnez « GitHub ».
+- Compte GitHub : Autorisez Azure à accéder à votre compte GitHub.
+- Organisation : Sélectionnez votre organisation GitHub.
+- Dépôt : Choisissez le dépôt contenant votre application web statique.
+- Branche : Sélectionnez la branche à partir de laquelle vous souhaitez effectuer le déploiement.
 
-- #### Détails de la construction :  
-  - Préréglages de construction : Choisissez le framework avec lequel votre application est construite (par exemple, React, Angular, Vue, etc.).  
-  - Emplacement de l'application : Spécifiez le dossier contenant le code de votre application (par exemple, / si c’est à la racine).  
-  - Emplacement de l'API : Si vous avez une API, spécifiez son emplacement (optionnel).  
-  - Emplacement de sortie : Spécifiez le dossier où la sortie de la construction est générée (par exemple, build ou dist).
+- #### Détails de la compilation :
+- Préréglages de compilation : Choisissez le framework utilisé pour créer votre application (par exemple, React, Angular, Vue, etc.).
+- Emplacement de l’application : Indiquez le dossier contenant le code de votre application (par exemple, / s’il se trouve à la racine).
+- Emplacement de l’API : Si vous avez une API, indiquez son emplacement (facultatif).
+- Emplacement de sortie : Indiquez le dossier dans lequel la sortie de compilation est générée (par exemple, build ou dist).
 
-4. Réviser et créer  
-Révisez vos paramètres et cliquez sur « Créer ». Azure configurera les ressources nécessaires et créera un workflow GitHub Actions dans votre dépôt.
+4. Vérifier et créer
+Vérifiez vos paramètres et cliquez sur « Créer ». Azure configure les ressources nécessaires et crée un workflow GitHub Actions dans votre dépôt.
 
-5. Workflow GitHub Actions  
-Azure créera automatiquement un fichier de workflow GitHub Actions dans votre dépôt (.github/workflows/azure-static-web-apps-<nom>.yml). Ce workflow gérera le processus de construction et de déploiement.
+5. Workflow GitHub Actions
+Azure crée automatiquement un fichier de workflow GitHub Actions dans votre dépôt (.github/workflows/azure-static-web-apps-<name>.yml). Ce workflow gère le processus de compilation et de déploiement.
 
-6. Surveiller le déploiement  
-Accédez à l’onglet « Actions » dans votre dépôt GitHub.  
-Vous devriez voir un workflow en cours d’exécution. Ce workflow construira et déploiera votre application web statique sur Azure.  
-Une fois le workflow terminé, votre application sera en ligne à l’URL Azure fournie.
+6. Surveiller le déploiement
+Accédez à l’onglet « Actions » de votre dépôt GitHub.
+Vous devriez voir un workflow en cours d’exécution. Celui-ci compile et déploie votre application web statique sur Azure.
+Une fois le workflow terminé, votre application sera accessible à l’URL Azure fournie.
 
 ### Exemple de fichier de workflow
 
-Voici un exemple de ce à quoi pourrait ressembler le fichier de workflow GitHub Actions :  
-name: Azure Static Web Apps CI/CD  
+Voici un exemple de ce à quoi pourrait ressembler le fichier de workflow GitHub Actions :
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +120,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Ressources supplémentaires  
-- [Documentation des applications web statiques Azure](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentation GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Ressources supplémentaires
+- [Documentation sur Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentation sur GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

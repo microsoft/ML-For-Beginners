@@ -1,35 +1,35 @@
-# മെഷീൻ ലേണിംഗിനുള്ള ക്ലസ്റ്ററിംഗ് മോഡലുകൾ
+# മെഷീൻ ലേണിംഗിനായുള്ള ക്ലസ്റ്ററിങ് മോഡലുകൾ
 
-ക്ലസ്റ്ററിംഗ് എന്നത് മെഷീൻ ലേണിംഗ് ടാസ്കാണ്, ഇതിൽ പരസ്പരം സമാനമായ വസ്തുക്കളെ കണ്ടെത്തി അവയെ ക്ലസ്റ്ററുകൾ എന്നറിയപ്പെടുന്ന ഗ്രൂപ്പുകളായി കൂട്ടിച്ചേർക്കാൻ ശ്രമിക്കുന്നു. മെഷീൻ ലേണിംഗിലെ മറ്റ് സമീപനങ്ങളിൽ നിന്ന് ക്ലസ്റ്ററിംഗ് വ്യത്യസ്തമാകുന്നത്, കാര്യങ്ങൾ സ്വയം സംഭവിക്കുന്നതാണ്, വാസ്തവത്തിൽ, ഇത് സൂപ്പർവൈസ്ഡ് ലേണിംഗിന്റെ എതിര്‍ഭാഗമാണെന്ന് പറയാം.
+പരസ്പരം സാമ്യമുള്ള വസ്തുക്കളെ കണ്ടെത്തി ക്ലസ്റ്ററുകൾ എന്നറിയപ്പെടുന്ന കൂട്ടങ്ങളായി തരംതിരിക്കുന്ന ഒരു മെഷീൻ ലേണിങ് ദൗത്യമാണ് ക്ലസ്റ്ററിങ്. മെഷീൻ ലേണിങ്ങിലെ മറ്റു സമീപനങ്ങളിൽ നിന്ന് ക്ലസ്റ്ററിങ്ങിനെ വ്യത്യസ്തമാക്കുന്നത് ഈ പ്രക്രിയ സ്വയമേവ നടക്കുന്നു എന്നതാണ്. വാസ്തവത്തിൽ, ഇത് സൂപ്പർവൈസ്ഡ് ലേണിങ്ങിന്റെ വിപരീതമാണെന്ന് പറയാം. 
 
-## പ്രാദേശിക വിഷയം: നൈജീരിയൻ പ്രേക്ഷകരുടെ സംഗീത രുചിക്കായി ക്ലസ്റ്ററിംഗ് മോഡലുകൾ 🎧
+## പ്രാദേശിക വിഷയം: നൈജീരിയൻ ശ്രോതാക്കളുടെ സംഗീതാഭിരുചിക്കായുള്ള ക്ലസ്റ്ററിങ് മോഡലുകൾ 🎧
 
-നൈജീരിയയുടെ വൈവിധ്യമാർന്ന പ്രേക്ഷകർക്ക് വൈവിധ്യമാർന്ന സംഗീത രുചികൾ ഉണ്ട്. Spotify-യിൽ നിന്നുള്ള ഡാറ്റ ഉപയോഗിച്ച് (ഈ ലേഖനം പ്രചോദനമായി [this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), നൈജീരിയയിൽ പ്രചാരത്തിലുള്ള ചില സംഗീതങ്ങൾ നോക്കാം. ഈ ഡാറ്റാസെറ്റിൽ വിവിധ പാട്ടുകളുടെ 'danceability' സ്കോർ, 'acousticness', ലൗഡ്നസ്, 'speechiness', ജനപ്രിയത, എനർജി എന്നിവയെക്കുറിച്ചുള്ള ഡാറ്റ ഉൾപ്പെടുന്നു. ഈ ഡാറ്റയിൽ പാറ്റേണുകൾ കണ്ടെത്തുന്നത് രസകരമായിരിക്കും!
+നൈജീരിയയിലെ വൈവിധ്യമാർന്ന ശ്രോതാക്കൾക്ക് വൈവിധ്യമാർന്ന സംഗീതാഭിരുചികളുണ്ട്. Spotify-യിൽ നിന്ന് ശേഖരിച്ച ഡാറ്റ ഉപയോഗിച്ച് (പ്രചോദനം: [ഈ ലേഖനം](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421), നൈജീരിയയിൽ ജനപ്രിയമായ ചില സംഗീതം നമുക്ക് പരിശോധിക്കാം. വിവിധ ഗാനങ്ങളുടെ 'നൃത്തയോഗ്യത' സ്‌കോർ, 'അക്കൗസ്റ്റിക്നെസ്', ശബ്ദതീവ്രത, 'സ്പീച്ചിനസ്', ജനപ്രീതി, ഊർജം എന്നിവയെക്കുറിച്ചുള്ള വിവരങ്ങൾ ഈ ഡാറ്റാസെറ്റിലുണ്ട്. ഈ ഡാറ്റയിലെ പാറ്റേണുകൾ കണ്ടെത്തുന്നത് രസകരമായിരിക്കും!
 
-![A turntable](../../../translated_images/ml/turntable.f2b86b13c53302dc.webp)
+![ഒരു ടേൺടേബിൾ](../../../translated_images/ml/turntable.f2b86b13c53302dc.webp)
 
-> ഫോട്ടോ <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> യുടെ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> ൽ നിന്നാണ്
+> ഫോട്ടോ എടുത്തത് <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> പ്രസിദ്ധീകരിച്ചത് <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-ഈ പാഠമാലയിൽ, ക്ലസ്റ്ററിംഗ് സാങ്കേതികവിദ്യകൾ ഉപയോഗിച്ച് ഡാറ്റ വിശകലനം ചെയ്യാനുള്ള പുതിയ മാർഗങ്ങൾ നിങ്ങൾ കണ്ടെത്തും. നിങ്ങളുടെ ഡാറ്റാസെറ്റിന് ലേബലുകൾ ഇല്ലാത്തപ്പോൾ ക്ലസ്റ്ററിംഗ് പ്രത്യേകിച്ച് പ്രയോജനകരമാണ്. ലേബലുകൾ ഉണ്ടെങ്കിൽ, മുമ്പത്തെ പാഠങ്ങളിൽ പഠിച്ച ക്ലാസിഫിക്കേഷൻ സാങ്കേതികവിദ്യകൾ കൂടുതൽ പ്രയോജനകരമായിരിക്കാം. എന്നാൽ ലേബൽ ഇല്ലാത്ത ഡാറ്റയെ ഗ്രൂപ്പുചെയ്യാൻ ശ്രമിക്കുന്ന സാഹചര്യങ്ങളിൽ, ക്ലസ്റ്ററിംഗ് പാറ്റേണുകൾ കണ്ടെത്താനുള്ള മികച്ച മാർഗമാണ്.
+ഈ പാഠപരമ്പരയിൽ, ക്ലസ്റ്ററിങ് സാങ്കേതികവിദ്യകൾ ഉപയോഗിച്ച് ഡാറ്റ വിശകലനം ചെയ്യാനുള്ള പുതിയ വഴികൾ നിങ്ങൾ കണ്ടെത്തും. നിങ്ങളുടെ ഡാറ്റാസെറ്റിൽ ലേബലുകൾ ഇല്ലാത്തപ്പോൾ ക്ലസ്റ്ററിങ് പ്രത്യേകിച്ചും ഉപയോഗപ്രദമാണ്. ലേബലുകൾ ഉണ്ടെങ്കിൽ, മുൻ പാഠങ്ങളിൽ പഠിച്ചവ പോലുള്ള ക്ലാസിഫിക്കേഷൻ സാങ്കേതികവിദ്യകളായിരിക്കാം കൂടുതൽ പ്രയോജനകരം. എന്നാൽ ലേബലുകളില്ലാത്ത ഡാറ്റയെ കൂട്ടങ്ങളാക്കേണ്ട സന്ദർഭങ്ങളിൽ, പാറ്റേണുകൾ കണ്ടെത്താനുള്ള മികച്ച മാർഗമാണ് ക്ലസ്റ്ററിങ്.
 
-> ക്ലസ്റ്ററിംഗ് മോഡലുകളുമായി പ്രവർത്തിക്കാൻ സഹായിക്കുന്ന കുറവ്-കോഡ് ഉപകരണങ്ങൾ ഉണ്ട്. ഈ ടാസ്കിനായി [Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott) പരീക്ഷിക്കുക
+> ക്ലസ്റ്ററിങ് മോഡലുകൾ ഉപയോഗിച്ച് പ്രവർത്തിക്കാൻ പഠിക്കാൻ സഹായിക്കുന്ന ഉപയോഗപ്രദമായ ലോ-കോഡ് ടൂളുകൾ ഉണ്ട്. പരീക്ഷിച്ചുനോക്കൂ: [ഈ ദൗത്യത്തിനായി Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## പാഠങ്ങൾ
 
-1. [ക്ലസ്റ്ററിംഗിലേക്ക് പരിചയം](1-Visualize/README.md)
-2. [കെ-മീൻസ് ക്ലസ്റ്ററിംഗ്](2-K-Means/README.md)
+1. [ക്ലസ്റ്ററിങ്ങിന് ഒരു ആമുഖം](1-Visualize/README.md)
+2. [K-Means ക്ലസ്റ്ററിങ്](2-K-Means/README.md)
 
-## ക്രെഡിറ്റുകൾ
+## കടപ്പാട്
 
-ഈ പാഠങ്ങൾ 🎶 [Jen Looper](https://www.twitter.com/jenlooper) എഴുതിയതാണ്, [Rishit Dagli](https://rishit_dagli) ഉം [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) ഉം നൽകിയ സഹായകരമായ അവലോകനങ്ങളോടെ.
+ഈ പാഠങ്ങൾ 🎶-ന്റെ അകമ്പടിയോടെ എഴുതിയത് [Jen Looper](https://www.twitter.com/jenlooper) ഉപയോഗപ്രദമായ അവലോകനങ്ങൾ നൽകിയത് [Rishit Dagli](https://rishit_dagli/) കൂടാതെ [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) ഡാറ്റാസെറ്റ് Spotify-യിൽ നിന്നു സ്ക്രാപ്പ് ചെയ്ത് Kaggle-ൽ നിന്നാണ് ലഭിച്ചത്.
+ഈ [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) ഡാറ്റാസെറ്റ് Spotify-യിൽ നിന്ന് ശേഖരിച്ച രൂപത്തിൽ Kaggle-ൽ നിന്ന് ലഭിച്ചതാണ്.
 
-ഈ പാഠം സൃഷ്ടിക്കാൻ സഹായിച്ച പ്രയോജനകരമായ കെ-മീൻസ് ഉദാഹരണങ്ങളിൽ ഈ [iris exploration](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ഈ [introductory notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), ഈ [hypothetical NGO example](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering) എന്നിവ ഉൾപ്പെടുന്നു.
+ഈ പാഠം തയ്യാറാക്കാൻ സഹായിച്ച ഉപയോഗപ്രദമായ K-Means ഉദാഹരണങ്ങളിൽ ഉൾപ്പെടുന്നവയാണ് ഈ [iris പര്യവേക്ഷണം](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ഈ [ആമുഖ നോട്ട്ബുക്ക്](https://www.kaggle.com/prashant111/k-means-clustering-with-python), കൂടാതെ ഈ [സാങ്കൽപ്പിക എൻജിഒ ഉദാഹരണം](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, യന്ത്രം ചെയ്ത വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ വ്യാഖ്യാനക്കേടുകൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
