@@ -37,7 +37,7 @@
 
 - Reinforcement Learning
   - [Q-Learning](../8-Reinforcement/1-QLearning/README.md)
-  - [Gym](../8-Reinforcement/2-Gym/README.md)
+  - [Gymnasium](../8-Reinforcement/2-Gym/README.md)
 
 - Real World ML
   - [Applications](../9-Real-World/1-Applications/README.md)
