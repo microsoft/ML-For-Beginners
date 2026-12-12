@@ -10,7 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "vue": "^3.5.45",
+    "vue": "^3.5.47",
     "vue-i18n": "^11.4.25",
     "vue-router": "^4.6.5"
   },
