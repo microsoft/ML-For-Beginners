@@ -29,6 +29,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Generated translations are never checked out by automated workflows.
+          sparse-checkout: |
+            /*
+            !/translations
+            !/translated_images
+            !**/translations/
+            !**/translated_images/
+          sparse-checkout-cone-mode: false
 
       # ========================================================
       #
