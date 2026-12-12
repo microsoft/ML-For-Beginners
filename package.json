@@ -28,6 +28,7 @@
 	},
 	"devDependencies": {
 		"marked": "^18.4.0",
+		"parse5": "^8.1.1",
 		"playwright-core": "^1.65.2"
 	}
 }

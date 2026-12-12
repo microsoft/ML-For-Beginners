@@ -3,13 +3,16 @@
 // Microsoft Edge, or a Chromium-based browser path in PDF_BROWSER_PATH.
 //
 // Generated translations (any `translations` or `translated_images` folder)
-// are never read, linked, loaded or requested. The browser only receives the
-// export page and local English images; every other request is blocked.
+// are never read, linked, loaded or requested. Lesson HTML is parsed with
+// parse5 and rebuilt without scripts, comments or other active content, and
+// the page runs with JavaScript disabled. The browser only receives the export
+// page and local English images; every other request is blocked.
 
 import { readFileSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Marked } from 'marked';
+import { defaultTreeAdapter as tree, html as htmlSpec, parseFragment, serialize } from 'parse5';
 
 export const REPO_ROOT = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_URL = 'https://github.com/microsoft/ML-For-Beginners';
@@ -40,13 +43,12 @@ const BLOCKED_TAGS = new Set([
   'audio', 'base', 'embed', 'frame', 'frameset', 'iframe', 'link', 'meta', 'noscript',
   'object', 'script', 'source', 'style', 'template', 'track', 'video',
 ]);
-const BLOCKED_ELEMENTS =
-  /<(audio|iframe|noscript|object|script|style|template|video)\b[\s\S]*?<\/\1\s*>/gi;
 const URL_ATTRIBUTES = new Set([
   'action', 'background', 'formaction', 'href', 'poster', 'src', 'srcset', 'xlink:href',
 ]);
-const TAG = /<([a-zA-Z][\w:-]*)((?:\s[^<>]*?)?)\s*(\/?)>/g;
-const ATTRIBUTE = /([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+// Names that a parser accepts but no real element or attribute uses, such as "scr<script".
+const SAFE_TAG_NAME = /^[a-z][a-z0-9-]*$/i;
+const SAFE_ATTRIBUTE_NAME = /^[a-z_][\w.:-]*$/i;
 const NAMED_ENTITIES = { amp: '&', apos: "'", gt: '>', lt: '<', nbsp: '\u00a0', quot: '"' };
 
 const STYLES = `
@@ -133,13 +135,24 @@ function encodeRepoPath(repoPath) {
   return repoPath.split('/').map(encodeURIComponent).join('/');
 }
 
-/** GitHub-style heading slug, used for in-document anchors. */
+/** GitHub-style heading slug from plain text, used for in-document anchors. */
 export function slugify(text) {
-  return decodeEntities(String(text).replace(/<[^>]*>/g, ''))
+  return decodeEntities(String(text))
     .trim()
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .replace(/\s/g, '-');
+}
+
+/** Plain heading text from marked inline tokens. Raw HTML and images add nothing. */
+function headingText(tokens = []) {
+  return tokens
+    .map((token) => {
+      if (token.type === 'html' || token.type === 'image') return '';
+      if (token.tokens?.length) return headingText(token.tokens);
+      return token.text ?? '';
+    })
+    .join('');
 }
 
 function lessonId(repoPath) {
@@ -227,53 +240,72 @@ export function rewriteImageSrc(raw, ctx) {
   return `${DOC_ORIGIN}${FILE_PREFIX}${encodeRepoPath(repoPath)}`;
 }
 
-function parseAttributes(source) {
-  return [...source.matchAll(ATTRIBUTE)].map((match) => {
-    const value = match[2] ?? match[3] ?? match[4];
-    return [match[1].toLowerCase(), value === undefined ? null : decodeEntities(value)];
-  });
+function imagePlaceholder(alt) {
+  const span = tree.createElement('span', htmlSpec.NS.HTML, [{ name: 'class', value: 'image-placeholder' }]);
+  tree.insertText(span, `[Image${alt ? `: ${alt}` : ''}]`);
+  return span;
 }
 
-function renderTag(name, attributes, selfClosing) {
-  const text = attributes
-    .map(([key, value]) => (value === null ? ` ${key}` : ` ${key}="${escapeHtml(value)}"`))
-    .join('');
-  return `<${name}${text}${selfClosing ? ' /' : ''}>`;
+function replaceNode(node, replacements) {
+  const parent = node.parentNode;
+  for (const item of replacements) {
+    tree.detachNode(item);
+    tree.insertBefore(parent, item, node);
+  }
+  tree.detachNode(node);
 }
 
-/** Rewrites links and images in rendered lesson HTML and removes active content. */
-export function rewriteHtml(html, ctx) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(BLOCKED_ELEMENTS, '')
-    .replace(TAG, (whole, rawName, rawAttributes, slash) => {
-      const name = rawName.toLowerCase();
-      if (BLOCKED_TAGS.has(name)) return '';
-      const attributes = parseAttributes(rawAttributes).filter(([key]) => !key.startsWith('on'));
-      if (name === 'img') {
-        const src = attributes.find(([key]) => key === 'src')?.[1];
-        const alt = attributes.find(([key]) => key === 'alt')?.[1] ?? '';
-        const local = src ? rewriteImageSrc(src, ctx) : null;
-        if (!local) {
-          ctx.stats.imagePlaceholders += 1;
-          return `<span class="image-placeholder">[Image${alt ? `: ${escapeHtml(alt)}` : ''}]</span>`;
-        }
-        ctx.stats.localImages += 1;
-        const kept = attributes.filter(([key]) => !URL_ATTRIBUTES.has(key));
-        return renderTag('img', [['src', local], ...kept], false);
+/** Removes active content from a parsed HTML tree and rewrites its links and images, in place. */
+function sanitizeChildren(parent, ctx) {
+  for (const node of [...parent.childNodes]) {
+    if (tree.isTextNode(node)) continue;
+    const name = node.tagName?.toLowerCase();
+    if (!name || BLOCKED_TAGS.has(name)) {
+      // Comments, document types and blocked elements are dropped with their content.
+      tree.detachNode(node);
+      continue;
+    }
+    sanitizeChildren(node, ctx);
+    if (!SAFE_TAG_NAME.test(name)) {
+      // A malformed element keeps its (already cleaned) content but not its tag.
+      replaceNode(node, [...node.childNodes]);
+      continue;
+    }
+    const attributes = node.attrs.filter(
+      (attr) => SAFE_ATTRIBUTE_NAME.test(attr.name) && !attr.name.toLowerCase().startsWith('on'),
+    );
+    if (name === 'img') {
+      const src = attributes.find((attr) => attr.name === 'src')?.value;
+      const alt = attributes.find((attr) => attr.name === 'alt')?.value ?? '';
+      const local = src ? rewriteImageSrc(src, ctx) : null;
+      if (!local) {
+        ctx.stats.imagePlaceholders += 1;
+        replaceNode(node, [imagePlaceholder(alt)]);
+        continue;
       }
-      const kept = [];
-      for (const [key, value] of attributes) {
-        if (!URL_ATTRIBUTES.has(key)) {
-          kept.push([key, value]);
-        } else if (name === 'a' && key === 'href') {
-          const href = value === null ? null : rewriteHref(value, ctx);
-          if (href === null) ctx.stats.unlinked += 1;
-          else kept.push([key, href]);
-        }
+      ctx.stats.localImages += 1;
+      node.attrs = [{ name: 'src', value: local }, ...attributes.filter((attr) => !URL_ATTRIBUTES.has(attr.name))];
+      continue;
+    }
+    node.attrs = attributes.filter((attr) => {
+      if (!URL_ATTRIBUTES.has(attr.name)) return true;
+      if (name !== 'a' || attr.name !== 'href') return false;
+      const href = rewriteHref(attr.value, ctx);
+      if (href === null) {
+        ctx.stats.unlinked += 1;
+        return false;
       }
-      return renderTag(name, kept, slash === '/');
+      attr.value = href;
+      return true;
     });
+  }
+}
+
+/** Parses rendered lesson HTML, removes active content and rewrites links and images. */
+export function rewriteHtml(html, ctx) {
+  const fragment = parseFragment(String(html));
+  sanitizeChildren(fragment, ctx);
+  return serialize(fragment);
 }
 
 function renderLesson(markdown, ctx) {
@@ -284,7 +316,7 @@ function renderLesson(markdown, ctx) {
       // Lesson headings move down one level so each part title stays the top level.
       heading({ tokens, depth }) {
         const inner = this.parser.parseInline(tokens);
-        let slug = slugify(inner) || 'section';
+        let slug = slugify(headingText(tokens)) || 'section';
         const count = used.get(slug) ?? 0;
         used.set(slug, count + 1);
         if (count) slug += `-${count}`;
@@ -442,7 +474,11 @@ export async function exportPdf({ repoRoot = REPO_ROOT, log = console.log } = {}
   const served = [];
   const { browser, label } = await launchBrowser(chromium);
   try {
-    const context = await browser.newContext({ viewport: CONFIG.viewport, serviceWorkers: 'block' });
+    const context = await browser.newContext({
+      viewport: CONFIG.viewport,
+      serviceWorkers: 'block',
+      javaScriptEnabled: false,
+    });
     await context.route('**/*', async (route) => {
       const url = route.request().url();
       const decision = resolveRequest(url, { repoRoot });

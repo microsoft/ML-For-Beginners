@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
 
+import { parseFragment } from 'parse5';
+
 import {
   DOC_ORIGIN,
   buildDocument,
   createReader,
   parseSidebar,
   resolveRequest,
+  rewriteHtml,
 } from '../../export-pdf.mjs';
 
 // In-memory English sources only. Translation paths appear as strings so the
@@ -96,10 +99,75 @@ test('the export page reads only English sources and rewrites links and images',
   assert.match(html, /<a href="https:\/\/youtu\.be\/x"><span class="image-placeholder">\[Image: Video\]<\/span><\/a>/);
 
   // Code keeps its formatting, and active content is removed.
-  assert.match(html, /<pre><code class="language-html">&lt;script src=&quot;https:\/\/cdn\.example\.com\/x\.js&quot;&gt;&lt;\/script&gt;/);
+  assert.match(html, /<pre><code class="language-html">&lt;script src="https:\/\/cdn\.example\.com\/x\.js"&gt;&lt;\/script&gt;/);
   assert.doesNotMatch(html, /<script|onerror|javascript:|translations\/|translated_images\//i);
 
   assert.deepEqual(stats, { parts: 2, lessons: 2, localImages: 2, imagePlaceholders: 2, unlinked: 2 });
+});
+
+test('lesson HTML is parsed, so split, nested or commented-out active content cannot survive', () => {
+  const stats = { localImages: 0, imagePlaceholders: 0, unlinked: 0 };
+  const ctx = { fromFile: '1-Introduction/README.md', currentId: 'lesson-x', included: new Map(), stats };
+  const tricky = [
+    '<scr<script>ipt>alert(1)</script>',
+    '<<script>script>alert(2)</script>',
+    '<!--<script>alert(3)</script>-->',
+    '<!-- closed with an exclamation mark --!><script>alert(4)</script>',
+    '<p title="<script>" onclick="alert(5)" data-<x="y">Keep this text</p>',
+    '<svg><script>alert(6)</script><a xlink:href="javascript:alert(7)">SVG link</a></svg>',
+    '<a href="java&#115;cript:alert(8)">Encoded link</a>',
+    '<template><script>alert(9)</script></template><iframe src="https://example.com"></iframe>',
+    '<style>body { display: none }</style><noscript><img src=x onerror=alert(10)></noscript>',
+    '<!-- unterminated <script>alert(11)</script>',
+  ].join('\n');
+
+  const output = rewriteHtml(tricky, ctx);
+
+  const elements = [];
+  const attributes = [];
+  let comments = 0;
+  const walk = (node) => {
+    for (const child of node.childNodes ?? []) {
+      if (child.nodeName === '#comment') comments += 1;
+      if (child.tagName) {
+        elements.push(child.tagName);
+        attributes.push(...child.attrs.map((attr) => `${attr.name}=${attr.value}`));
+      }
+      walk(child);
+    }
+  };
+  walk(parseFragment(output));
+
+  assert.doesNotMatch(output, /<script|<!--|onclick|onerror|javascript:/i);
+  assert.equal(comments, 0);
+  assert.deepEqual([...new Set(elements)].sort(), ['a', 'p', 'svg']);
+  assert.deepEqual(attributes, ['title=<script>']);
+  for (const text of ['Keep this text', 'SVG link', 'Encoded link']) assert.ok(output.includes(text), text);
+  assert.deepEqual(stats, { localImages: 0, imagePlaceholders: 0, unlinked: 2 });
+  // Cleaning the output again changes nothing: it re-parses to the same safe tree.
+  assert.equal(rewriteHtml(output, { ...ctx, stats: { localImages: 0, imagePlaceholders: 0, unlinked: 0 } }), output);
+});
+
+test('heading anchors come from the heading text, not its HTML', () => {
+  const lesson = [
+    '# Lesson',
+    '## Use `<script>` tags & <span class="note">HTML</span>',
+    '## <a name="setup"></a>Set up ![icon](images/icon.png)',
+    '## Set up',
+    '[Jump](#use-script-tags--html)',
+  ].join('\n\n');
+  const files = { 'docs/_sidebar.md': '- Part\n  - [Lesson](../lesson/README.md)', 'lesson/README.md': lesson };
+  const { html } = buildDocument({ read: (repoPath) => files[repoPath] });
+
+  const ids = [...html.matchAll(/<h\d id="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(ids, [
+    'contents',
+    'lesson-lesson-lesson',
+    'lesson-lesson-use-script-tags--html',
+    'lesson-lesson-set-up',
+    'lesson-lesson-set-up-1',
+  ]);
+  assert.match(html, /<a href="#lesson-lesson-use-script-tags--html">Jump<\/a>/);
 });
 
 test('the file reader refuses translation paths before touching the file system', () => {
