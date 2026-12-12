@@ -24,8 +24,8 @@
     "language_code": "es"
   },
   "1-Introduction/3-fairness/README.md": {
-    "original_hash": "fed6ace194549d1c0d8a97ca932ebb74",
-    "translation_date": "2026-12-09T23:13:47+00:00",
+    "original_hash": "1f1f837fdb036157e8d63f30b15f4c82",
+    "translation_date": "2026-12-12T00:01:19+00:00",
     "source_file": "1-Introduction/3-fairness/README.md",
     "language_code": "es"
   },
@@ -186,8 +186,8 @@
     "language_code": "es"
   },
   "4-Classification/1-Introduction/README.md": {
-    "original_hash": "43ea11cdff4e9fa9a592e64b02cf1906",
-    "translation_date": "2026-12-11T01:01:01+00:00",
+    "original_hash": "5fdc9fee38f797310fb05f982ebdcfbf",
+    "translation_date": "2026-12-11T23:58:31+00:00",
     "source_file": "4-Classification/1-Introduction/README.md",
     "language_code": "es"
   },
@@ -209,9 +209,15 @@
     "source_file": "4-Classification/1-Introduction/solution/R/lesson_10-R.ipynb",
     "language_code": "es"
   },
+  "4-Classification/1-Introduction/solution/notebook.ipynb": {
+    "original_hash": "11e4a9806c309057a15be36050d42910",
+    "translation_date": "2026-12-11T23:45:27+00:00",
+    "source_file": "4-Classification/1-Introduction/solution/notebook.ipynb",
+    "language_code": "es"
+  },
   "4-Classification/2-Classifiers-1/README.md": {
-    "original_hash": "ec66aace3c20384852bd5c90a6189dbe",
-    "translation_date": "2026-12-09T22:53:12+00:00",
+    "original_hash": "9d96756e7f526d7237e84803d7f7a908",
+    "translation_date": "2026-12-11T23:57:37+00:00",
     "source_file": "4-Classification/2-Classifiers-1/README.md",
     "language_code": "es"
   },
@@ -233,9 +239,15 @@
     "source_file": "4-Classification/2-Classifiers-1/solution/R/lesson_11-R.ipynb",
     "language_code": "es"
   },
+  "4-Classification/2-Classifiers-1/solution/notebook.ipynb": {
+    "original_hash": "299c09bce5ab0c57593ecfe5ab857de6",
+    "translation_date": "2026-12-11T23:45:02+00:00",
+    "source_file": "4-Classification/2-Classifiers-1/solution/notebook.ipynb",
+    "language_code": "es"
+  },
   "4-Classification/3-Classifiers-2/README.md": {
-    "original_hash": "fc11593ab706f6641045821c3edfc91b",
-    "translation_date": "2026-12-11T01:12:18+00:00",
+    "original_hash": "2e809d01132fd0b01b31d2c12cfefac6",
+    "translation_date": "2026-12-11T23:56:28+00:00",
     "source_file": "4-Classification/3-Classifiers-2/README.md",
     "language_code": "es"
   },
@@ -264,14 +276,14 @@
     "language_code": "es"
   },
   "4-Classification/3-Classifiers-2/solution/notebook.ipynb": {
-    "original_hash": "382c1f542f31fcc58137ce6d14751413",
-    "translation_date": "2026-04-26T18:30:59+00:00",
+    "original_hash": "15c0bf13837fdbe340f8177b68c764d3",
+    "translation_date": "2026-12-11T23:44:59+00:00",
     "source_file": "4-Classification/3-Classifiers-2/solution/notebook.ipynb",
     "language_code": "es"
   },
   "4-Classification/4-Applied/README.md": {
-    "original_hash": "4c2870767ef7745c9fc21e0093d3dae1",
-    "translation_date": "2026-12-11T01:01:06+00:00",
+    "original_hash": "27d7427c05843271a3b317ae03c7247b",
+    "translation_date": "2026-12-11T23:58:03+00:00",
     "source_file": "4-Classification/4-Applied/README.md",
     "language_code": "es"
   },
@@ -279,6 +291,12 @@
     "original_hash": "799ed651e2af0a7cad17c6268db11578",
     "translation_date": "2025-09-03T23:57:33+00:00",
     "source_file": "4-Classification/4-Applied/assignment.md",
+    "language_code": "es"
+  },
+  "4-Classification/4-Applied/solution/notebook.ipynb": {
+    "original_hash": "109f7d6859863e17b0eac484064083ff",
+    "translation_date": "2026-12-11T23:45:04+00:00",
+    "source_file": "4-Classification/4-Applied/solution/notebook.ipynb",
     "language_code": "es"
   },
   "4-Classification/README.md": {
@@ -378,8 +396,8 @@
     "language_code": "es"
   },
   "6-NLP/3-Translation-Sentiment/README.md": {
-    "original_hash": "2e10a52a044b74ef09be43edd9016d37",
-    "translation_date": "2026-12-09T23:01:40+00:00",
+    "original_hash": "758cd33a7cc21924bf71e02eff1d4e82",
+    "translation_date": "2026-12-11T23:59:10+00:00",
     "source_file": "6-NLP/3-Translation-Sentiment/README.md",
     "language_code": "es"
   },
@@ -498,8 +516,8 @@
     "language_code": "es"
   },
   "7-TimeSeries/2-ARIMA/README.md": {
-    "original_hash": "82d93fcf6934dd90757ad0f7f070408b",
-    "translation_date": "2026-12-11T01:02:24+00:00",
+    "original_hash": "a01f48436ba6d9700282b31997e6eb75",
+    "translation_date": "2026-12-12T00:00:39+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/README.md",
     "language_code": "es"
   },
@@ -522,8 +540,8 @@
     "language_code": "es"
   },
   "7-TimeSeries/2-ARIMA/solution/notebook.ipynb": {
-    "original_hash": "86c8922a5b353732de10d101f88eeaea",
-    "translation_date": "2026-12-09T22:08:11+00:00",
+    "original_hash": "d1cc48d45d21e39fccd6db789ad1faab",
+    "translation_date": "2026-12-11T23:46:07+00:00",
     "source_file": "7-TimeSeries/2-ARIMA/solution/notebook.ipynb",
     "language_code": "es"
   },
@@ -612,8 +630,8 @@
     "language_code": "es"
   },
   "9-Real-World/2-Debugging-ML-Models/README.md": {
-    "original_hash": "df2b538e8fbb3e91cf0419ae2f858675",
-    "translation_date": "2025-09-04T22:19:52+00:00",
+    "original_hash": "50d8a191aaa986a4382314aaff786a71",
+    "translation_date": "2026-12-11T23:59:56+00:00",
     "source_file": "9-Real-World/2-Debugging-ML-Models/README.md",
     "language_code": "es"
   },
@@ -642,8 +660,8 @@
     "language_code": "es"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "977ec5266dfd78ad1ce2bd8d46fccbda",
-    "translation_date": "2025-09-03T22:11:55+00:00",
+    "original_hash": "841c6d91bae267f8e8f58908dc061928",
+    "translation_date": "2026-12-11T23:56:01+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "es"
   },
@@ -681,6 +699,12 @@
     "original_hash": "68dd06c685f6ce840e0acfa313352e7c",
     "translation_date": "2025-09-03T23:13:58+00:00",
     "source_file": "docs/_sidebar.md",
+    "language_code": "es"
+  },
+  "docs/r-html-hardening.md": {
+    "original_hash": "eac1edcf53e687ef440c7351dc7c9784",
+    "translation_date": "2026-12-12T00:03:48+00:00",
+    "source_file": "docs/r-html-hardening.md",
     "language_code": "es"
   },
   "for-teachers.md": {

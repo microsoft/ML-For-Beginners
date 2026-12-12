@@ -1,176 +1,178 @@
 # Postscript: Model Debugging in Machine Learning using Responsible AI dashboard components
+ 
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
+ 
 ## Introduction
 
-Machine learning plays a significant role in our daily lives. AI is increasingly integrated into critical systems that impact individuals and society, such as healthcare, finance, education, and employment. For example, models are used in decision-making tasks like diagnosing health conditions or detecting fraud. However, as AI advances and adoption accelerates, societal expectations and regulations are evolving in response. We often encounter situations where AI systems fail to meet expectations, reveal new challenges, or face regulatory scrutiny. Therefore, it is crucial to analyze these models to ensure they deliver fair, reliable, inclusive, transparent, and accountable outcomes for everyone.
+Machine learning impacts our everyday lives. AI is finding its way into some of the most important systems that affect us as individuals as well as our society, from healthcare, finance, education, and employment. For instance, systems and models are involved in daily decision-making tasks, such as health care diagnoses or detecting fraud. Consequentially, the advancements in AI along with the accelerated adoption are being met with evolving societal expectations and growing regulation in response. We constantly see areas where AI systems continue to miss expectations; they expose new challenges; and governments are starting to regulate AI solutions. So, it is important that these models are analyzed to provide fair, reliable, inclusive, transparent, and accountable outcomes for everyone.
 
-In this curriculum, we will explore practical tools to assess whether a model has responsible AI issues. Traditional machine learning debugging techniques often rely on quantitative metrics like aggregated accuracy or average error loss. But what happens when the data used to build these models lacks representation of certain demographics, such as race, gender, political views, or religion—or disproportionately represents them? What if the model's output favors one demographic over another? This can lead to over- or under-representation of sensitive feature groups, resulting in fairness, inclusiveness, or reliability issues. Additionally, machine learning models are often considered "black boxes," making it difficult to understand and explain their predictions. These are challenges faced by data scientists and AI developers when they lack adequate tools to debug and assess a model's fairness or trustworthiness.
+In this curriculum, we will look at practical tools that can be used to assess if a model has responsible AI issues. Traditional machine learning debugging techniques tend to be based on quantitative calculations such as aggregated accuracy or average error loss. Imagine what can happen when the data you are using to build these models lacks certain demographics, such as race, gender, political view, religion, or disproportionally represents such demographics. What about when the model's output is interpreted to favor some demographic? This can introduce an over or under representation of these sensitive feature groups resulting in fairness, inclusiveness, or reliability issues from the model. Another factor is, machine learning models are considered black boxes, which makes it hard to understand and explain what drives a model’s prediction. All of these are challenges data scientists and AI developers face when they do not have adequate tools to debug and assess the fairness or trustworthiness of a model.
 
-In this lesson, you will learn how to debug your models using:
+In this lesson, you will learn about debugging your models using:
 
-- **Error Analysis**: Identify areas in your data distribution where the model has high error rates.
-- **Model Overview**: Compare performance metrics across different data cohorts to uncover disparities.
-- **Data Analysis**: Investigate over- or under-representation in your data that may skew the model to favor certain demographics.
-- **Feature Importance**: Understand which features drive your model’s predictions at both global and local levels.
+-	**Error Analysis**: identify where in your data distribution the model has high error rates.
+-	**Model Overview**: perform comparative analysis across different data cohorts to discover disparities in your model’s performance metrics.
+-	**Data Analysis**: investigate where there could be over or under representation of your data that can skew your model to favor one data demographic vs another.
+-	**Feature Importance**: understand which features are driving your model’s predictions on a global level or local level.
 
 ## Prerequisite
 
-Before starting, review [Responsible AI tools for developers](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard).
+As a prerequisite, please take the review [Responsible AI tools for developers](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
 > ![Gif on Responsible AI Tools](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Error Analysis
 
-Traditional model performance metrics, such as accuracy, are often based on correct versus incorrect predictions. For instance, a model with 89% accuracy and an error loss of 0.001 might seem to perform well. However, errors are not always evenly distributed across the dataset. While the model may achieve 89% accuracy overall, certain regions of the data might have a failure rate of 42%. These failure patterns can lead to fairness or reliability issues, especially if they affect important data demographics. Understanding where the model performs well or poorly is essential. High error rates in specific data regions may highlight critical demographic groups.
+Traditional model performance metrics used for measuring accuracy are mostly calculations based on correct vs incorrect predictions. For example, determining that a model is accurate 89% of time with an error loss of 0.001 can be considered a good performance. Errors are often not distributed uniformly in your underlying dataset. You may get an 89% model accuracy score but discover that there are different regions of your data for which the model is failing 42% of the time. The consequence of these failure patterns with certain data groups can lead to fairness or reliability issues. It is essential to understand areas where the model is performing well or not. The data regions where there are a high number of inaccuracies in your model may turn out to be an important data demographic.  
 
-![Analyze and debug model errors](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analyze and debug model errors](../../../../translated_images/en/ea-error-distribution.117452e1177c1dd8.webp)
 
-The Error Analysis component in the RAI dashboard visualizes how model errors are distributed across various cohorts using a tree diagram. This helps identify features or areas with high error rates in your dataset. By pinpointing where most inaccuracies occur, you can investigate the root causes. You can also create data cohorts to analyze why the model performs well in one cohort but poorly in another.
+The Error Analysis component on the RAI dashboard illustrates how model failure is distributed across various cohorts with a tree visualization. This is useful in identifying features or areas where there is a high error rate with your dataset. By seeing where most of the model’s inaccuracies are coming from, you can start investigating the root cause. You can also create cohorts of data to perform analysis on. These data cohorts help in the debugging process to determine why the model performance is good in one cohort, but erroneous in another.   
 
-![Error Analysis](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Error Analysis](../../../../translated_images/en/ea-error-cohort.6886209ea5d438c4.webp)
 
-The tree map uses visual indicators to quickly locate problem areas. For example, darker red nodes indicate higher error rates.
+The visual indicators on the tree map help in locating the problem areas quicker. For instance, the darker shade of red color a tree node has, the higher the error rate.  
 
-A heat map is another visualization tool that allows users to investigate error rates using one or two features, helping identify contributors to model errors across the dataset or specific cohorts.
+Heat map is another visualization functionality that users can use in investigating the error rate using one or two features to find a contributor to the model errors across an entire dataset or cohorts.
 
-![Error Analysis Heatmap](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Error Analysis Heatmap](../../../../translated_images/en/ea-heatmap.8d27185e28cee383.webp)
 
-Use error analysis to:
+Use error analysis when you need to:
 
-- Gain a deeper understanding of how model errors are distributed across the dataset and feature dimensions.
-- Break down aggregate performance metrics to automatically discover erroneous cohorts and inform targeted mitigation strategies.
+* Gain a deep understanding of how model failures are distributed across a dataset and across several input and feature dimensions.
+* Break down the aggregate performance metrics to automatically discover erroneous cohorts to inform your targeted mitigation steps.
 
 ## Model Overview
 
-Evaluating a machine learning model’s performance requires a comprehensive understanding of its behavior. This involves reviewing multiple metrics, such as error rate, accuracy, recall, precision, or MAE (Mean Absolute Error), to identify disparities. A single metric may appear strong, but weaknesses can be revealed in others. Comparing metrics across the entire dataset or specific cohorts can highlight areas where the model performs well or poorly. This is particularly important for sensitive features (e.g., race, gender, or age) to uncover potential fairness issues. For example, higher error rates in cohorts with sensitive features may indicate bias.
+Evaluating the performance of a machine learning model requires getting a holistic understanding of its behavior. This can be achieved by reviewing more than one metric such as error rate, accuracy, recall, precision, or MAE (Mean Absolute Err) to find disparities among performance metrics. One performance metric may look great, but inaccuracies can be exposed in another metric. In addition, comparing the metrics for disparities across the entire dataset or cohorts helps shed light on where the model is performing well or not. This is especially important in seeing the model’s performance among sensitive vs insensitive features (e.g., patient race, gender, or age) to uncover potential unfairness the model may have. For example, discovering that the model is more erroneous in a cohort that has sensitive features can reveal potential unfairness the model may have.
 
-The Model Overview component in the RAI dashboard enables users to analyze performance metrics for data representation in cohorts and compare the model’s behavior across different groups.
+The Model Overview component of the RAI dashboard helps not just in analyzing the performance metrics of the data representation in a cohort, but it gives users the ability to compare the model’s behavior across different cohorts.
 
-![Dataset cohorts - model overview in RAI dashboard](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Dataset cohorts - model overview in RAI dashboard](../../../../translated_images/en/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-The feature-based analysis functionality allows users to focus on specific data subgroups within a feature to identify anomalies at a granular level. For instance, the dashboard can automatically generate cohorts for a user-selected feature (e.g., *"time_in_hospital < 3"* or *"time_in_hospital >= 7"*), enabling users to isolate features and determine their influence on erroneous outcomes.
+The component's feature-based analysis functionality allows users to narrow down data subgroups within a particular feature to identify anomalies on a granular level. For example, the dashboard has built-in intelligence to automatically generate cohorts for a user-selected feature (eg., *"time_in_hospital < 3"* or *"time_in_hospital >= 7"*). This enables a user to isolate a particular feature from a larger data group to see if it is a key influencer of the model's erroneous outcomes.
 
-![Feature cohorts - model overview in RAI dashboard](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Feature cohorts - model overview in RAI dashboard](../../../../translated_images/en/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-The Model Overview component supports two types of disparity metrics:
+The Model Overview component supports two classes of disparity metrics:
 
-**Disparity in model performance**: These metrics calculate differences in performance values across data subgroups. Examples include:
+**Disparity in model performance**: These sets of metrics calculate the disparity (difference) in the values of the selected performance metric across subgroups of data. Here are a few examples:
 
-- Disparity in accuracy rate
-- Disparity in error rate
-- Disparity in precision
-- Disparity in recall
-- Disparity in mean absolute error (MAE)
+* Disparity in accuracy rate
+* Disparity in error rate
+* Disparity in precision
+* Disparity in recall
+* Disparity in mean absolute error (MAE)
 
-**Disparity in selection rate**: This metric measures differences in favorable predictions among subgroups. For example, disparity in loan approval rates. Selection rate refers to the fraction of data points classified as 1 (in binary classification) or the distribution of prediction values (in regression).
+**Disparity in selection rate**: This metric contains the difference in selection rate (favorable prediction) among subgroups. An example of this is the disparity in loan approval rates. Selection rate means the fraction of data points in each class classified as 1 (in binary classification) or distribution of prediction values (in regression).
 
 ## Data Analysis
 
 > "If you torture the data long enough, it will confess to anything" - Ronald Coase
 
-This statement may sound extreme, but data can indeed be manipulated to support any conclusion—sometimes unintentionally. As humans, we all have biases, and it can be difficult to recognize when bias is introduced into data. Ensuring fairness in AI and machine learning remains a complex challenge.
+This statement sounds extreme, but it is true that data can be manipulated to support any conclusion. Such manipulation can sometimes happen unintentionally. As humans, we all have bias, and it is often difficult to consciously know when you are introducing bias in data. Guaranteeing fairness in AI and machine learning remains a complex challenge. 
 
-Traditional model performance metrics often overlook data bias. High accuracy scores do not necessarily reflect underlying biases in the dataset. For example, if a dataset contains 27% women and 73% men in executive positions, a job advertising AI model trained on this data may disproportionately target men for senior-level positions. This imbalance skews the model’s predictions, revealing a fairness issue and gender bias.
+Data is a huge blind spot for traditional model performance metrics. You may have high accuracy scores, but this does not always reflect the underlining data bias that could be in your dataset. For example, if a dataset of employees has 27% of women in executive positions in a company and 73% of men at the same level, a job advertising AI model trained on this data may target mostly a male audience for senior level job positions. Having this imbalance in data skewed the model’s prediction to favor one gender. This reveals a fairness issue where there is a gender bias in the AI model.  
 
-The Data Analysis component in the RAI dashboard helps identify over- and under-representation in datasets. It allows users to diagnose errors and fairness issues caused by data imbalances or lack of representation. Users can visualize datasets based on predicted and actual outcomes, error groups, and specific features. Discovering underrepresented data groups can also reveal that the model is not learning effectively, leading to inaccuracies. Data bias not only raises fairness concerns but also indicates that the model lacks inclusiveness and reliability.
+The Data Analysis component on the RAI dashboard helps to identify areas where there’s an over- and under-representation in the dataset. It helps users diagnose the root cause of errors and fairness issues introduced from data imbalances or lack of representation of a particular data group. This gives users the ability to visualize datasets based on predicted and actual outcomes, error groups, and specific features. Sometimes discovering an underrepresented data group can also uncover that the model is not learning well, hence the high inaccuracies. Having a model that has data bias is not just a fairness issue but shows that the model is not inclusive or reliable.
 
-![Data Analysis component on RAI Dashboard](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Data Analysis component on RAI Dashboard](../../../../translated_images/en/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Use data analysis to:
 
-- Explore dataset statistics by applying filters to slice data into different dimensions (cohorts).
-- Understand dataset distribution across cohorts and feature groups.
-- Determine whether fairness, error analysis, and causality findings (from other dashboard components) are influenced by dataset distribution.
-- Identify areas where additional data collection is needed to address representation issues, label noise, feature noise, label bias, and similar factors.
+Use data analysis when you need to:
+
+* Explore your dataset statistics by selecting different filters to slice your data into different dimensions (also known as cohorts).
+* Understand the distribution of your dataset across different cohorts and feature groups.
+* Determine whether your findings related to fairness, error analysis, and causality (derived from other dashboard components) are a result of your dataset's distribution.
+* Decide in which areas to collect more data to mitigate errors that come from representation issues, label noise, feature noise, label bias, and similar factors.
 
 ## Model Interpretability
 
-Machine learning models are often "black boxes," making it challenging to understand which features drive predictions. Transparency is essential to explain why a model makes certain predictions. For example, if an AI system predicts that a diabetic patient is at risk of readmission within 30 days, it should provide supporting data for its prediction. Transparency helps clinicians and hospitals make informed decisions and ensures accountability with health regulations. When machine learning models impact people’s lives, understanding and explaining their behavior is crucial. Model interpretability addresses questions such as:
+Machine learning models tend to be black boxes. Understanding which key data features drive a model’s prediction can be challenging. It is important to provide transparency as to why a model makes a certain prediction. For example, if an AI system predicts that a diabetic patient is at risk of being readmitted back to a hospital in less than 30 days, it should be able to provide supporting data that led to its prediction. Having supporting data indicators brings transparency to help clinicians or hospitals to be able to make well-informed decisions. In addition, being able to explain why a model made a prediction for an individual patient enables accountability with health regulations. When you are using machine learning models in ways that affect people’s lives, it is crucial to understand and explain what influences the behavior of a model. Model explainability and interpretability helps answer questions in scenarios such as:
 
-- Model debugging: Why did my model make this mistake? How can I improve it?
-- Human-AI collaboration: How can I understand and trust the model’s decisions?
-- Regulatory compliance: Does my model meet legal requirements?
+* Model debugging: Why did my model make this mistake? How can I improve my model?
+* Human-AI collaboration: How can I understand and trust the model’s decisions?
+* Regulatory compliance: Does my model satisfy legal requirements?
 
-The Feature Importance component in the RAI dashboard helps debug and understand how a model makes predictions. It is a valuable tool for machine learning professionals and decision-makers to explain features influencing a model’s behavior for regulatory compliance. Users can explore global and local explanations to validate which features drive predictions. Global explanations identify top features affecting overall predictions, while local explanations focus on features influencing individual cases. Local explanations are particularly useful for debugging or auditing specific cases to understand why a model made accurate or inaccurate predictions.
+The Feature Importance component of the RAI dashboard helps you to debug and get a comprehensive understanding of how a model makes predictions. It is also a useful tool for machine learning professionals and decision-makers to explain and show evidence of features influencing a model's behavior for regulatory compliance. Next, users can explore both global and local explanations validate which features drive a model’s prediction. Global explanations lists the top features that affected a model’s overall prediction. Local explanations display which features led to a model’s prediction for an individual case. The ability to evaluate local explanations is also helpful in debugging or auditing a specific case to better understand and interpret why a model made an accurate or inaccurate prediction. 
 
-![Feature Importance component of the RAI dashboard](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Feature Importance component of the RAI dashboard](../../../../translated_images/en/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-- Global explanations: For example, what features influence the overall behavior of a diabetes hospital readmission model?
-- Local explanations: For example, why was a diabetic patient over 60 years old with prior hospitalizations predicted to be readmitted or not readmitted within 30 days?
+* Global explanations: For example, what features affect the overall behavior of a diabetes hospital readmission model?
+* Local explanations: For example, why was a diabetic patient over 60 years old with prior hospitalizations predicted to be readmitted or not readmitted within 30 days back to a hospital?
 
-In debugging a model’s performance across cohorts, Feature Importance reveals the impact of features on predictions. It helps identify anomalies by comparing feature influence on erroneous predictions. The component can show which feature values positively or negatively influenced outcomes. For instance, if a model made an inaccurate prediction, the component allows users to drill down and pinpoint the features responsible. This level of detail aids debugging, provides transparency, and ensures accountability in audits. Additionally, it can help identify fairness issues. For example, if sensitive features like ethnicity or gender significantly influence predictions, this may indicate bias.
+In the debugging process of examining a model’s performance across different cohorts, Feature Importance shows what level of impact a feature has across the cohorts. It helps reveal anomalies when comparing the level of influence the feature has in driving a model’s erroneous predictions. The Feature Importance component can show which values in a feature positively or negatively influenced the model’s outcome. For instance, if a model made an inaccurate prediction, the component gives you the ability to drill down and pinpoint what features or feature values drove the prediction. This level of detail helps not just in debugging but provides transparency and accountability in auditing situations. Finally, the component can help you to identify fairness issues. To illustrate, if a sensitive feature such as ethnicity or gender is highly influential in driving a model’s prediction, this could be a sign of race or gender bias in the model.
 
-![Feature importance](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Feature importance](../../../../translated_images/en/9-features-influence.3ead3d3f68a84029.webp)
 
-Use interpretability to:
+Use interpretability when you need to:
 
-- Assess the trustworthiness of AI predictions by understanding key features driving outcomes.
-- Debug models by identifying whether they rely on meaningful features or false correlations.
-- Detect potential fairness issues by examining whether predictions are based on sensitive features or features correlated with them.
-- Build user trust by generating local explanations to illustrate outcomes.
-- Conduct regulatory audits to validate models and monitor their impact on humans.
+* Determine how trustworthy your AI system’s predictions are by understanding what features are most important for the predictions.
+* Approach the debugging of your model by understanding it first and identifying whether the model is using healthy features or merely false correlations.
+* Uncover potential sources of unfairness by understanding whether the model is basing predictions on sensitive features or on features that are highly correlated with them.
+* Build user trust in your model’s decisions by generating local explanations to illustrate their outcomes.
+* Complete a regulatory audit of an AI system to validate models and monitor the impact of model decisions on humans.
 
 ## Conclusion
 
-The RAI dashboard components are practical tools for building machine learning models that are less harmful and more trustworthy. They help prevent threats to human rights, discrimination, exclusion from opportunities, and risks of physical or psychological harm. Additionally, they foster trust in model decisions by generating local explanations to illustrate outcomes. Potential harms can be categorized as:
+All the RAI dashboard components are practical tools to help you build machine learning models that are less harmful and more trustworthy to society. It improves the prevention of treats to human rights; discriminating or excluding certain groups to life opportunities; and the risk of physical or psychological injury. It also helps to build trust in your model’s decisions by generating local explanations to illustrate their outcomes. Some of the potential harms can be classified as:
 
-- **Allocation**: Favoring one gender or ethnicity over another.
-- **Quality of service**: Training data for a specific scenario while neglecting real-world complexity, leading to poor service performance.
-- **Stereotyping**: Associating a group with predefined attributes.
-- **Denigration**: Unfairly criticizing or labeling something or someone.
-- **Over- or under-representation**. This concept refers to situations where certain groups are not visible in specific professions, and any service or function that continues to promote this imbalance contributes to harm.
+- **Allocation**, if a gender or ethnicity for example is favored over another.
+- **Quality of service**. If you train the data for one specific scenario but the reality is much more complex, it leads to a poor performing service.
+- **Stereotyping**. Associating a given group with pre-assigned attributes.
+- **Denigration**. To unfairly criticize and label something or someone.
+- **Over- or under- representation**. The idea is that a certain group is not seen in a certain profession, and any service or function that keeps promoting that is contributing to harm.
 
-### Azure RAI Dashboard
+### Azure RAI dashboard
+ 
+[Azure RAI dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) is built on open-source tools developed by the leading academic institutions and organizations including Microsoft are instrumental for data scientists and AI developers to better understand model behavior, discover and mitigate undesirable issues from AI models.
 
-[Azure RAI Dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) is built on open-source tools developed by leading academic institutions and organizations, including Microsoft. These tools are essential for data scientists and AI developers to better understand model behavior, identify and address undesirable issues in AI models.
+- Learn how to use the different components by checking out the RAI dashboard [docs.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Learn how to use the various components by reviewing the RAI dashboard [documentation.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Explore some RAI dashboard [sample notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) to debug more responsible AI scenarios in Azure Machine Learning.
-
+- Check out some RAI dashboard [sample notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) for debugging more responsible AI scenarios in Azure Machine Learning. 
+  
 ---
+## 🚀 Challenge 
+ 
+To prevent statistical or data biases from being introduced in the first place, we should: 
 
-## 🚀 Challenge
+- have a diversity of backgrounds and perspectives among the people working on systems 
+- invest in datasets that reflect the diversity of our society 
+- develop better methods for detecting and correcting bias when it occurs 
 
-To prevent statistical or data biases from being introduced in the first place, we should:
-
-- Ensure diversity in backgrounds and perspectives among the people working on systems.
-- Invest in datasets that represent the diversity of our society.
-- Develop better methods for detecting and correcting bias when it occurs.
-
-Consider real-world scenarios where unfairness is evident in model development and application. What additional factors should we take into account?
+Think about real-life scenarios where unfairness is evident in model-building and usage. What else should we consider? 
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## Review & Self Study 
+ 
+In this lesson, you have learned some of the practical tools of incorporating responsible AI in machine learning.  
 
-## Review & Self Study
+Watch this workshop to dive deeper into the topics: 
 
-In this lesson, you’ve learned about practical tools for incorporating responsible AI into machine learning.
+- Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice by Besmira Nushi and Mehrnoosh Sameki
 
-Watch this workshop to explore the topics further:
+[![Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Responsible AI Dashboard: A comprehensive solution for operationalizing RAI in practice by Besmira Nushi and Mehrnoosh Sameki
-
-[![Responsible AI Dashboard: A comprehensive solution for operationalizing RAI in practice](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: A comprehensive solution for operationalizing RAI in practice")
-
-> 🎥 Click the image above to watch the video: Responsible AI Dashboard: A comprehensive solution for operationalizing RAI in practice by Besmira Nushi and Mehrnoosh Sameki
-
-Refer to the following resources to learn more about responsible AI and how to create more trustworthy models:
+> 🎥 Click the image above for a video: Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice by Besmira Nushi and Mehrnoosh Sameki
+ 
+Reference the following materials to learn more about responsible AI and how to build more trustworthy models: 
 
 - Microsoft’s RAI dashboard tools for debugging ML models: [Responsible AI tools resources](https://aka.ms/rai-dashboard)
 
-- Explore the Responsible AI toolkit: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
+- Explore the Responsible AI toolkit: [Github](https://github.com/microsoft/responsible-ai-toolbox)
 
-- Microsoft’s RAI resource center: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+- Microsoft’s RAI resource center: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoft’s FATE research group: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Microsoft’s FATE research group: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Assignment
 
-[Explore RAI Dashboard](assignment.md)
+[Explore RAI dashboard](assignment.md)
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the definitive source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

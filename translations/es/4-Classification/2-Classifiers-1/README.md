@@ -1,6 +1,6 @@
 # Clasificadores de cocina 1
 
-En esta lección, usarás el conjunto de datos que guardaste de la lección anterior, lleno de datos equilibrados y limpios sobre cocinas.
+En esta lección, usarás el conjunto de datos que guardaste en la lección anterior, lleno de datos limpios y desequilibrados sobre cocinas de todo el mundo.
 
 Usarás este conjunto de datos con una variedad de clasificadores para _predecir una cocina nacional dada en base a un grupo de ingredientes_. Mientras lo haces, aprenderás más sobre algunas de las formas en que se pueden aprovechar los algoritmos para tareas de clasificación.
 
@@ -30,17 +30,18 @@ Asumiendo que completaste la [Lección 1](../1-Introduction/README.md), asegúra
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Ahora, importa varias bibliotecas más:
+1. Ahora, importa algunas bibliotecas más:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Divide las coordenadas X y y en dos dataframes para entrenamiento. `cuisine` puede ser el dataframe de etiquetas:
+1. Divide las coordenadas X e y en dos marcos de datos para el entrenamiento. `cuisine` puede ser el marco de datos de etiquetas:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,7 +59,7 @@ Asumiendo que completaste la [Lección 1](../1-Introduction/README.md), asegúra
     Name: cuisine, dtype: object
     ```
 
-1. Elimina esa columna `Unnamed: 0` y la columna `cuisine` usando `drop()`. Guarda el resto de los datos como características para entrenar:
+1. Elimina esa `Unnamed: 0` columna y la `cuisine` columna, y llama `drop()`. Guarda el resto de los datos como características para entrenar:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
@@ -116,21 +117,21 @@ Una mejor forma que adivinar al azar es seguir las ideas de esta descargable [ho
 
 Veamos si podemos razonar las diferentes opciones dadas las restricciones que tenemos:
 
-- **Las redes neuronales son muy pesadas**. Dado nuestro conjunto de datos limpio, pero mínimo, y el hecho de que estamos entrenando localmente a través de notebooks, las redes neuronales son demasiado pesadas para esta tarea.
-- **No hay clasificador de dos clases**. No usamos un clasificador de dos clases, por lo que se descarta one-vs-all.
-- **Podría funcionar un árbol de decisión o regresión logística**. Un árbol de decisión podría funcionar, o una regresión logística para datos multiclase.
-- **Los árboles de decisión potenciados multiclase resuelven un problema diferente**. El árbol de decisión potenciado multiclase es más adecuado para tareas no paramétricas, por ejemplo, tareas diseñadas para construir rankings, por lo que no nos es útil.
+- **Las redes neuronales son demasiado pesadas**. Dado que nuestro conjunto de datos es limpio, pero mínimo, y que ejecutamos el entrenamiento localmente mediante notebooks, las redes neuronales son demasiado pesadas para esta tarea.
+- **Un clasificador de dos clases necesita una estrategia multiclase**. Podemos usar la estrategia de uno contra el resto para entrenar un clasificador binario para cada cocina frente a todas las demás.
+- **Un árbol de decisión o una regresión logística podrían funcionar**. Un árbol de decisión podría funcionar, o una regresión logística para datos multiclase. 
+- **Los árboles de decisión potenciados multiclase resuelven un problema distinto**. El árbol de decisión potenciado multiclase es más adecuado para tareas no paramétricas, por ejemplo, tareas diseñadas para crear rankings, por lo que no nos resulta útil.
 
 ### Usando Scikit-learn
 
 Usaremos Scikit-learn para analizar nuestros datos. Sin embargo, hay muchas formas de usar la regresión logística en Scikit-learn. Echa un vistazo a los [parámetros para pasar](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Esencialmente hay dos parámetros importantes - `multi_class` y `solver` - que necesitamos especificar cuando pedimos a Scikit-learn que realice una regresión logística. El valor de `multi_class` aplica un comportamiento determinado. El valor del solver es el algoritmo a usar. No todos los solvers pueden combinarse con todos los valores `multi_class`.
+Necesitamos elegir una estrategia multiclase y un `solver` cuando le pedimos a Scikit-learn que realice una regresión logística. El solucionador determina qué algoritmo se utiliza para ajustar el modelo. El `multi_class` parámetro quedó obsoleto en Scikit-learn 1.5 y desde entonces se ha eliminado, así que usamos `OneVsRestClassifier` para seleccionar explícitamente la estrategia de uno contra el resto.
 
 Según la documentación, en el caso multiclase, el algoritmo de entrenamiento:
 
-- **Utiliza el esquema uno contra el resto (OvR)**, si la opción `multi_class` está configurada a `ovr`
-- **Utiliza la pérdida de entropía cruzada**, si la opción `multi_class` está configurada a `multinomial`. (Actualmente la opción `multinomial` es soportada únicamente por los solvers ‘lbfgs’, ‘sag’, ‘saga’ y ‘newton-cg’)."
+- **Utiliza el enfoque uno contra el resto (OvR) como estrategia** cuando `LogisticRegression` se envuelve en [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Esto entrena un clasificador binario por clase y nos permite utilizar el `liblinear` solucionador, que solo admite clasificación binaria.
+- **Utiliza la pérdida de entropía cruzada multinomial** cuando `LogisticRegression` se utiliza directamente con un solucionador que admite clasificación multiclase, como `lbfgs`, `sag`, `saga`, o `newton-cg`.
 
 > 🎓 El 'esquema' aquí puede ser 'ovr' (uno contra resto) o 'multinomial'. Dado que la regresión logística está realmente diseñada para soportar clasificación binaria, estos esquemas le permiten manejar mejor tareas de clasificación multiclase. [fuente](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
@@ -142,49 +143,60 @@ Scikit-learn ofrece esta tabla para explicar cómo los solvers manejan diferente
 
 ## Ejercicio - dividir los datos
 
-Podemos concentrarnos en regresión logística para nuestra primera prueba de entrenamiento ya que recientemente aprendiste sobre ella en una lección anterior.
-Divide tus datos en grupos de entrenamiento y prueba llamando a `train_test_split()`:
+Podemos centrarnos en la regresión logística para nuestro primer ensayo de entrenamiento, ya que aprendiste sobre esta última en una lección anterior.
+Divide tus datos en conjuntos de entrenamiento y prueba llamando a `train_test_split()`, preservando las proporciones de clase con `stratify`. Luego aplica SMOTE solo a los datos de entrenamiento:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
+
+Nunca vuelvas a muestrear el conjunto de prueba: debe contener únicamente recetas originales con su distribución natural de clases. Aplicar SMOTE antes de dividir los datos filtra información entre los conjuntos de entrenamiento y prueba y puede inflar las puntuaciones de evaluación.
 
 ## Ejercicio - aplicar regresión logística
 
-Dado que estás usando el caso multiclase, necesitas elegir qué _esquema_ usar y qué _solver_ configurar. Usa LogisticRegression con ajuste multiclase y el solver **liblinear** para entrenar.
+Dado que estás usando el caso multiclase, debes elegir qué _esquema_ usar y qué _solucionador_ configurar. Envuelve LogisticRegression en OneVsRestClassifier y usa el **liblinear** solucionador para entrenar.
 
-1. Crea una regresión logística con multi_class configurado a `ovr` y el solver configurado a `liblinear`:
+1. Crea una regresión logística de uno contra el resto con el solucionador configurado como `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Prueba un solver diferente como `lbfgs`, que a menudo se usa por defecto
+    ✅ Prueba otro solucionador, como `lbfgs`, que suele estar configurado de forma predeterminada
 
-    > Nota, usa la función [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) de Pandas para aplanar tus datos cuando sea necesario.
+    > Note, use Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) function to flatten your data when needed.
 
-    ¡La precisión es buena, superior al **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Puedes ver este modelo en acción probando una fila de datos (#50):
+1. Puedes ver este modelo en acción probándolo con una fila de datos (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    El resultado se imprime:
+    Se imprime el resultado:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Prueba un número de fila diferente y revisa los resultados
-1. Profundizando más, puedes comprobar la exactitud de esta predicción:
+   ✅ Prueba con otra fila y comprueba los resultados
+
+1. Para profundizar, puedes comprobar la precisión de esta predicción:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,35 +208,35 @@ Dado que estás usando el caso multiclase, necesitas elegir qué _esquema_ usar 
     topPrediction.head()
     ```
 
-    El resultado se imprime: la cocina india es su mejor suposición, con buena probabilidad:
+    Se imprime el resultado: la cocina coreana es su mejor conjetura, con una probabilidad alta:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ ¿Puedes explicar por qué el modelo está bastante seguro de que esta es una cocina india?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Obtén más detalle imprimiendo un informe de clasificación, como hiciste en las lecciones de regresión:
+1. Obtén más detalles imprimiendo un informe de clasificación, como hiciste en las lecciones de regresión:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | precisión | exhaustividad | puntuación F1 | soporte |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | chinese      | 0.72      | 0.71   | 0.72     | 133     |
+    | indian       | 0.92      | 0.95   | 0.94     | 179     |
+    | japanese     | 0.62      | 0.68   | 0.65     | 96      |
+    | korean       | 0.85      | 0.77   | 0.81     | 240     |
+    | thai         | 0.70      | 0.77   | 0.73     | 87      |
+    | precisión     |           |        | 0.79     | 735     |
+    | promedio macro    | 0.76      | 0.78   | 0.77     | 735     |
+    | promedio ponderado | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Desafío
 

@@ -2,7 +2,7 @@
 
 Dans cette deuxième leçon de classification, vous allez explorer davantage de façons de classer des données numériques. Vous apprendrez également les conséquences du choix d’un classificateur plutôt qu’un autre.
 
-## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/23)
+## [Quiz préalable au cours](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### Prérequis
 
@@ -50,11 +50,18 @@ En suivant ce chemin, nous devrions commencer par importer quelques bibliothèqu
     import numpy as np
     ```
 
-1. Divisez vos données d’entraînement et de test :
+1. Séparez vos données d’entraînement et de test :
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+Ne rééchantillonnez pas le jeu de test afin qu’il ne contienne que des recettes originales, avec leur distribution naturelle des classes. SMOTE doit être appliqué après la séparation, uniquement aux données d’entraînement, afin d’éviter toute fuite d’information dans l’évaluation. Les résultats ci-dessous sont des exemples ; les scores peuvent varier selon les versions des bibliothèques et le caractère aléatoire du classificateur.
 
 ## Classificateur Linear SVC
 
@@ -64,7 +71,7 @@ Le support-vector clustering (SVC) appartient à la famille des machines à vect
 
 Commencez par créer un tableau de classificateurs. Vous ajouterez progressivement à ce tableau au fur et à mesure de nos tests.
 
-1. Commencez par un Linear SVC :
+1. Commencez par un modèle Linear SVC :
 
     ```python
     C = 10
@@ -74,7 +81,7 @@ Commencez par créer un tableau de classificateurs. Vous ajouterez progressiveme
     }
     ```
 
-2. Entraînez votre modèle en utilisant le Linear SVC et affichez un rapport :
+2. Entraînez votre modèle à l’aide de Linear SVC et affichez un rapport :
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,25 +91,25 @@ Commencez par créer un tableau de classificateurs. Vous ajouterez progressiveme
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
-    Le résultat est assez bon :
+    Le résultat est plutôt bon :
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## Classificateur K-Neighbors
@@ -113,7 +120,7 @@ K-Neighbors fait partie de la famille des méthodes ML « voisins » ("neighbors
 
 Le classificateur précédent était bon, et a bien fonctionné avec les données, mais peut-être pouvons-nous obtenir une meilleure précision. Essayez un classificateur K-Neighbors.
 
-1. Ajoutez une ligne à votre tableau de classificateurs (ajoutez une virgule après l’élément Linear SVC) :
+1. Ajoutez une ligne à votre tableau de classificateurs (ajoutez une virgule après l’élément Linear SVC):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
@@ -122,21 +129,21 @@ Le classificateur précédent était bon, et a bien fonctionné avec les donnée
     Le résultat est un peu moins bon :
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ Découvrez [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ En savoir plus sur [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## Classificateur Support Vector
 
@@ -152,24 +159,24 @@ Essayons d’obtenir une précision un peu meilleure avec un classificateur Supp
     'SVC': SVC(),
     ```
 
-    Le résultat est assez bon !
+    Le résultat est plutôt bon!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ Découvrez les [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ En savoir plus sur [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
 ## Classificateurs en ensemble
 
@@ -180,34 +187,34 @@ Suivons le chemin jusqu’au bout, même si le test précédent était assez bon
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Le résultat est très bon, surtout pour Random Forest :
+Les résultats nous permettent de comparer Random Forest et AdaBoost sur les mêmes recettes de test d’origine :
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
 ✅ Découvrez les [classificateurs en ensemble](https://scikit-learn.org/stable/modules/ensemble.html)

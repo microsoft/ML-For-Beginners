@@ -1,174 +1,178 @@
-# Postscript : Débogage de modèles en apprentissage automatique avec les composants du tableau de bord AI responsable
+# Post-scriptum : débogage des modèles en apprentissage automatique à l’aide des composants du tableau de bord Responsible AI
+ 
 
-## [Quiz avant la leçon](https://ff-quizzes.netlify.app/en/ml/)
-
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/)
+ 
 ## Introduction
 
-L'apprentissage automatique influence notre vie quotidienne. L'IA s'intègre dans certains des systèmes les plus importants qui nous touchent en tant qu'individus et en tant que société, que ce soit dans les domaines de la santé, des finances, de l'éducation ou de l'emploi. Par exemple, des systèmes et modèles sont impliqués dans des tâches de prise de décision quotidienne, comme les diagnostics médicaux ou la détection de fraudes. En conséquence, les avancées de l'IA, combinées à son adoption accélérée, sont confrontées à des attentes sociétales en évolution et à une réglementation croissante. Nous observons constamment des domaines où les systèmes d'IA ne répondent pas aux attentes, exposent de nouveaux défis, et où les gouvernements commencent à réglementer les solutions d'IA. Il est donc essentiel d'analyser ces modèles pour garantir des résultats équitables, fiables, inclusifs, transparents et responsables pour tous.
+L’apprentissage automatique a des répercussions sur notre quotidien. L’IA s’intègre à certains des systèmes les plus importants qui nous concernent en tant qu’individus et qui touchent notre société, dans des domaines comme les soins de santé, la finance, l’éducation et l’emploi. Par exemple, des systèmes et des modèles interviennent dans les décisions prises au quotidien, notamment pour établir des diagnostics médicaux ou détecter des fraudes. Par conséquent, les progrès de l’IA et son adoption accélérée s’accompagnent d’attentes sociétales en évolution et d’une réglementation croissante. Nous constatons régulièrement que les systèmes d’IA ne répondent toujours pas aux attentes ; ils révèlent de nouveaux défis et les gouvernements commencent à réglementer les solutions d’IA. Il est donc important d’analyser ces modèles afin de produire des résultats équitables, fiables, inclusifs, transparents et responsables pour tous.
 
-Dans ce programme, nous examinerons des outils pratiques permettant d'évaluer si un modèle présente des problèmes liés à l'IA responsable. Les techniques traditionnelles de débogage en apprentissage automatique reposent souvent sur des calculs quantitatifs tels que la précision agrégée ou la perte moyenne d'erreur. Imaginez ce qui peut se produire lorsque les données utilisées pour construire ces modèles manquent de certaines caractéristiques démographiques, comme la race, le genre, les opinions politiques, la religion, ou représentent ces caractéristiques de manière disproportionnée. Que se passe-t-il lorsque les résultats du modèle favorisent certains groupes démographiques ? Cela peut entraîner une surreprésentation ou une sous-représentation de ces groupes sensibles, ce qui pose des problèmes d'équité, d'inclusivité ou de fiabilité. Un autre facteur est que les modèles d'apprentissage automatique sont souvent considérés comme des boîtes noires, ce qui rend difficile la compréhension et l'explication des raisons derrière leurs prédictions. Tous ces défis sont rencontrés par les data scientists et les développeurs d'IA lorsqu'ils ne disposent pas d'outils adéquats pour déboguer et évaluer l'équité ou la fiabilité d'un modèle.
+Dans ce programme, nous examinerons des outils pratiques qui peuvent servir à évaluer si un modèle présente des problèmes d’IA responsable. Les techniques traditionnelles de débogage de l’apprentissage automatique reposent généralement sur des calculs quantitatifs, comme la précision agrégée ou l’erreur moyenne. Imaginez ce qui peut arriver lorsque les données utilisées pour créer ces modèles ne représentent pas certains groupes démographiques, par exemple selon la race, le genre, les opinions politiques ou la religion, ou lorsqu’elles représentent ces groupes de manière disproportionnée. Que se passe-t-il lorsque les résultats du modèle sont interprétés de façon à favoriser un groupe démographique ? Cela peut entraîner une sous-représentation ou une surreprésentation de ces groupes définis par des caractéristiques sensibles, et ainsi engendrer des problèmes d’équité, d’inclusivité ou de fiabilité du modèle. Autre facteur : les modèles d’apprentissage automatique sont considérés comme des boîtes noires, ce qui rend difficile la compréhension et l’explication des facteurs qui déterminent leurs prédictions. Les scientifiques des données et les développeurs d’IA sont confrontés à tous ces défis lorsqu’ils ne disposent pas d’outils adéquats pour déboguer un modèle et évaluer son équité ou sa fiabilité.
 
-Dans cette leçon, vous apprendrez à déboguer vos modèles en utilisant :
+Dans cette leçon, vous apprendrez à déboguer vos modèles à l’aide des éléments suivants :
 
-- **Analyse des erreurs** : identifier les zones de votre distribution de données où le modèle présente des taux d'erreur élevés.
-- **Vue d'ensemble du modèle** : effectuer une analyse comparative entre différents groupes de données pour découvrir des disparités dans les métriques de performance de votre modèle.
-- **Analyse des données** : examiner les zones où il pourrait y avoir une surreprésentation ou une sous-représentation des données, ce qui pourrait biaiser votre modèle en faveur d'un groupe démographique par rapport à un autre.
-- **Importance des caractéristiques** : comprendre quelles caractéristiques influencent les prédictions de votre modèle à un niveau global ou local.
+-	**Analyse des erreurs**: repérer les régions de la distribution de vos données où le taux d’erreur du modèle est élevé.
+-	**Vue d’ensemble du modèle**: effectuer une analyse comparative de différentes cohortes de données afin de déceler des écarts dans les indicateurs de performance de votre modèle.
+-	**Analyse des données**: examiner les cas de sous-représentation ou de surreprésentation de vos données susceptibles d’inciter votre modèle à favoriser un groupe démographique plutôt qu’un autre.
+-	**Importance des caractéristiques**: comprendre quelles caractéristiques déterminent les prédictions de votre modèle, à l’échelle globale ou locale.
 
 ## Prérequis
 
-En guise de prérequis, veuillez consulter [les outils d'IA responsable pour les développeurs](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+En guise de prérequis, veuillez consulter la leçon de révision [Outils d’IA responsable pour les développeurs](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif sur les outils d'IA responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF sur les outils d’IA responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Analyse des erreurs
 
-Les métriques traditionnelles de performance des modèles utilisées pour mesurer la précision reposent principalement sur des calculs basés sur les prédictions correctes ou incorrectes. Par exemple, déterminer qu'un modèle est précis à 89 % avec une perte d'erreur de 0,001 peut être considéré comme une bonne performance. Cependant, les erreurs ne sont souvent pas réparties uniformément dans votre ensemble de données sous-jacent. Vous pourriez obtenir un score de précision de 89 %, mais découvrir que dans certaines régions de vos données, le modèle échoue 42 % du temps. Les conséquences de ces schémas d'échec pour certains groupes de données peuvent entraîner des problèmes d'équité ou de fiabilité. Il est essentiel de comprendre les zones où le modèle fonctionne bien ou non. Les régions de données où le modèle présente un grand nombre d'inexactitudes peuvent s'avérer être des groupes démographiques importants.
+Les indicateurs traditionnels de performance des modèles utilisés pour mesurer la précision sont principalement des calculs fondés sur les prédictions correctes et incorrectes. Par exemple, on peut considérer qu’un modèle offre de bonnes performances s’il atteint une précision de 89 % et une perte d’erreur de 0,001. Les erreurs ne sont souvent pas réparties uniformément dans votre jeu de données sous-jacent. Vous pouvez obtenir un score de précision de 89 % pour le modèle, tout en découvrant que celui-ci échoue dans 42 % des cas dans certaines régions de vos données. Ces schémas d’échec au sein de certains groupes de données peuvent entraîner des problèmes d’équité ou de fiabilité. Il est essentiel de comprendre les domaines dans lesquels le modèle fonctionne bien ou mal. Les régions de données où votre modèle commet de nombreuses erreurs peuvent correspondre à un groupe démographique important.  
 
-![Analyser et déboguer les erreurs du modèle](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analyser et déboguer les erreurs du modèle](../../../../translated_images/fr/ea-error-distribution.117452e1177c1dd8.webp)
 
-Le composant d'analyse des erreurs du tableau de bord RAI illustre comment les échecs du modèle sont répartis entre différents groupes avec une visualisation en arbre. Cela permet d'identifier les caractéristiques ou les zones où le taux d'erreur est élevé dans votre ensemble de données. En voyant d'où proviennent la plupart des inexactitudes du modèle, vous pouvez commencer à enquêter sur la cause profonde. Vous pouvez également créer des groupes de données pour effectuer des analyses. Ces groupes de données aident dans le processus de débogage à déterminer pourquoi la performance du modèle est bonne dans un groupe, mais erronée dans un autre.
+Le composant Analyse des erreurs du tableau de bord RAI illustre, à l’aide d’une visualisation arborescente, la répartition des échecs du modèle dans différentes cohortes. Cette fonctionnalité est utile pour repérer les caractéristiques ou les domaines de votre jeu de données où le taux d’erreur est élevé. En observant l’origine de la plupart des erreurs du modèle, vous pouvez commencer à en rechercher la cause fondamentale. Vous pouvez également créer des cohortes de données à analyser. Elles facilitent le débogage en aidant à déterminer pourquoi le modèle fonctionne bien dans une cohorte, mais commet des erreurs dans une autre.   
 
-![Analyse des erreurs](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Analyse des erreurs](../../../../translated_images/fr/ea-error-cohort.6886209ea5d438c4.webp)
 
-Les indicateurs visuels sur la carte en arbre permettent de localiser plus rapidement les zones problématiques. Par exemple, plus la couleur rouge d'un nœud d'arbre est foncée, plus le taux d'erreur est élevé.
+Les repères visuels de la carte arborescente aident à localiser plus rapidement les zones problématiques. Par exemple, plus la couleur rouge d’un nœud de l’arbre est foncée, plus son taux d’erreur est élevé.  
 
-La carte thermique est une autre fonctionnalité de visualisation que les utilisateurs peuvent utiliser pour enquêter sur le taux d'erreur en utilisant une ou deux caractéristiques afin de trouver un contributeur aux erreurs du modèle dans l'ensemble des données ou les groupes.
+La carte thermique est une autre fonctionnalité de visualisation que les utilisateurs peuvent exploiter pour examiner le taux d’erreur à l’aide d’une ou de deux caractéristiques et repérer les facteurs contribuant aux erreurs du modèle dans l’ensemble du jeu de données ou au sein de cohortes.
 
-![Carte thermique d'analyse des erreurs](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Carte thermique de l’analyse des erreurs](../../../../translated_images/fr/ea-heatmap.8d27185e28cee383.webp)
 
-Utilisez l'analyse des erreurs lorsque vous devez :
+Utilisez l’analyse des erreurs lorsque vous souhaitez :
 
-* Comprendre en profondeur comment les échecs du modèle sont répartis dans un ensemble de données et entre plusieurs dimensions d'entrée et de caractéristiques.
-* Décomposer les métriques de performance agrégées pour découvrir automatiquement des groupes erronés afin d'informer vos étapes de mitigation ciblées.
+* comprendre en profondeur la répartition des échecs du modèle dans un jeu de données, selon plusieurs dimensions d’entrée et de caractéristiques.
+* décomposer les indicateurs agrégés de performance afin de repérer automatiquement les cohortes présentant des erreurs et d’orienter vos mesures d’atténuation ciblées.
 
-## Vue d'ensemble du modèle
+## Vue d’ensemble du modèle
 
-Évaluer la performance d'un modèle d'apprentissage automatique nécessite une compréhension globale de son comportement. Cela peut être réalisé en examinant plusieurs métriques telles que le taux d'erreur, la précision, le rappel, la précision ou l'erreur absolue moyenne (MAE) pour identifier des disparités entre les métriques de performance. Une métrique de performance peut sembler excellente, mais des inexactitudes peuvent être révélées dans une autre métrique. De plus, comparer les métriques pour identifier des disparités dans l'ensemble des données ou les groupes permet de mettre en lumière les zones où le modèle fonctionne bien ou non. Cela est particulièrement important pour observer la performance du modèle entre des caractéristiques sensibles et non sensibles (par exemple, la race, le genre ou l'âge des patients) afin de découvrir des injustices potentielles dans le modèle. Par exemple, découvrir que le modèle est plus erroné dans un groupe contenant des caractéristiques sensibles peut révéler des injustices potentielles.
+Évaluer les performances d’un modèle d’apprentissage automatique nécessite d’en comprendre le comportement dans son ensemble. Pour cela, on peut examiner plusieurs indicateurs, comme le taux d’erreur, la précision, le rappel, la précision positive ou l’erreur absolue moyenne (Erreur absolue moyenne) afin de repérer les écarts entre les indicateurs de performance. Un indicateur peut sembler excellent, alors qu’un autre révèle des inexactitudes. De plus, comparer les indicateurs pour détecter les écarts dans l’ensemble du jeu de données ou entre les cohortes permet de mieux comprendre les domaines dans lesquels le modèle fonctionne bien ou mal. Cela est particulièrement important pour examiner les performances du modèle selon des caractéristiques sensibles ou non sensibles (par exemple, la race, le genre ou l’âge des patients) et déceler d’éventuels problèmes d’équité du modèle. Par exemple, découvrir que le modèle commet davantage d’erreurs dans une cohorte comportant des caractéristiques sensibles peut révéler des problèmes d’équité potentiels.
 
-Le composant Vue d'ensemble du modèle du tableau de bord RAI aide non seulement à analyser les métriques de performance de la représentation des données dans un groupe, mais il donne également aux utilisateurs la possibilité de comparer le comportement du modèle entre différents groupes.
+Le composant Vue d’ensemble du modèle du tableau de bord RAI ne sert pas seulement à analyser les indicateurs de performance des données représentées dans une cohorte ; il permet aussi aux utilisateurs de comparer le comportement du modèle entre différentes cohortes.
 
-![Groupes de données - vue d'ensemble du modèle dans le tableau de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Cohortes de jeux de données : vue d’ensemble du modèle dans le tableau de bord RAI](../../../../translated_images/fr/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-La fonctionnalité d'analyse basée sur les caractéristiques du composant permet aux utilisateurs de se concentrer sur des sous-groupes de données au sein d'une caractéristique particulière pour identifier des anomalies à un niveau granulaire. Par exemple, le tableau de bord dispose d'une intelligence intégrée pour générer automatiquement des groupes pour une caractéristique sélectionnée par l'utilisateur (par exemple, *"time_in_hospital < 3"* ou *"time_in_hospital >= 7"*). Cela permet à un utilisateur d'isoler une caractéristique particulière d'un groupe de données plus large pour voir si elle est un facteur clé des résultats erronés du modèle.
+La fonctionnalité d’analyse fondée sur les caractéristiques du composant permet aux utilisateurs d’examiner des sous-groupes de données au sein d’une caractéristique donnée afin de repérer des anomalies à un niveau détaillé. Par exemple, le tableau de bord peut générer automatiquement des cohortes pour une caractéristique sélectionnée par l’utilisateur (p. ex., *"time_in_hospital < 3"* ou *"time_in_hospital >= 7"*). Cela permet à l’utilisateur d’isoler une caractéristique particulière d’un groupe de données plus vaste pour vérifier si elle contribue de manière déterminante aux résultats erronés du modèle.
 
-![Groupes de caractéristiques - vue d'ensemble du modèle dans le tableau de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Cohortes de caractéristiques : vue d’ensemble du modèle dans le tableau de bord RAI](../../../../translated_images/fr/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Le composant Vue d'ensemble du modèle prend en charge deux classes de métriques de disparité :
+Le composant Vue d’ensemble du modèle prend en charge deux catégories d’indicateurs d’écart :
 
-**Disparité dans la performance du modèle** : Ces ensembles de métriques calculent la disparité (différence) dans les valeurs de la métrique de performance sélectionnée entre les sous-groupes de données. Voici quelques exemples :
+**Écart de performance du modèle**: Ces ensembles d’indicateurs calculent l’écart (la différence) entre les valeurs de l’indicateur de performance sélectionné pour différents sous-groupes de données. En voici quelques exemples :
 
-* Disparité dans le taux de précision
-* Disparité dans le taux d'erreur
-* Disparité dans la précision
-* Disparité dans le rappel
-* Disparité dans l'erreur absolue moyenne (MAE)
+* Écart du taux de précision
+* Écart du taux d’erreur
+* Écart de la précision positive
+* Écart du rappel
+* Écart de l’erreur absolue moyenne (MAE)
 
-**Disparité dans le taux de sélection** : Cette métrique contient la différence dans le taux de sélection (prédiction favorable) entre les sous-groupes. Un exemple de cela est la disparité dans les taux d'approbation de prêt. Le taux de sélection signifie la fraction de points de données dans chaque classe classée comme 1 (dans une classification binaire) ou la distribution des valeurs de prédiction (dans une régression).
+**Écart du taux de sélection**: Cet indicateur correspond à la différence entre les taux de sélection (prédiction favorable) des sous-groupes. L’écart des taux d’approbation des prêts en est un exemple. Le taux de sélection désigne la fraction des points de données de chaque classe classés comme 1 (dans une classification binaire) ou la distribution des valeurs prédites (en régression).
 
 ## Analyse des données
 
-> "Si vous torturez les données suffisamment longtemps, elles avoueront n'importe quoi" - Ronald Coase
+> « Si vous torturez suffisamment les données, elles finiront par avouer n’importe quoi. » — Ronald Coase
 
-Cette affirmation peut sembler extrême, mais il est vrai que les données peuvent être manipulées pour soutenir n'importe quelle conclusion. Une telle manipulation peut parfois se produire involontairement. En tant qu'humains, nous avons tous des biais, et il est souvent difficile de savoir consciemment quand nous introduisons des biais dans les données. Garantir l'équité dans l'IA et l'apprentissage automatique reste un défi complexe.
+Cette affirmation semble extrême, mais il est vrai que les données peuvent être manipulées pour étayer n’importe quelle conclusion. Une telle manipulation peut parfois se produire involontairement. En tant qu’êtres humains, nous avons tous des biais, et il est souvent difficile de savoir consciemment quand nous introduisons un biais dans les données. Garantir l’équité de l’IA et de l’apprentissage automatique reste un défi complexe. 
 
-Les données constituent un angle mort important pour les métriques traditionnelles de performance des modèles. Vous pouvez avoir des scores de précision élevés, mais cela ne reflète pas toujours les biais sous-jacents qui pourraient exister dans votre ensemble de données. Par exemple, si un ensemble de données sur les employés montre que 27 % des femmes occupent des postes de direction dans une entreprise contre 73 % d'hommes au même niveau, un modèle d'IA de publicité d'emploi formé sur ces données pourrait cibler principalement un public masculin pour des postes de direction. Ce déséquilibre dans les données a biaisé la prédiction du modèle en faveur d'un genre. Cela révèle un problème d'équité où il existe un biais de genre dans le modèle d'IA.
+Les données constituent un angle mort majeur des indicateurs traditionnels de performance des modèles. Vous pouvez obtenir des scores de précision élevés, sans que cela reflète nécessairement les biais sous-jacents présents dans votre jeu de données. Par exemple, si les femmes occupent 27 % des postes de direction d’une entreprise et les hommes 73 % de ces postes, un modèle d’IA publicitaire pour l’emploi entraîné sur ces données risque de cibler principalement un public masculin pour les postes de direction. Ce déséquilibre dans les données a biaisé les prédictions du modèle en faveur d’un genre. Cela révèle un problème d’équité : le modèle d’IA présente un biais lié au genre.  
 
-Le composant Analyse des données du tableau de bord RAI aide à identifier les zones où il y a une surreprésentation ou une sous-représentation dans l'ensemble de données. Il aide les utilisateurs à diagnostiquer la cause profonde des erreurs et des problèmes d'équité introduits par des déséquilibres ou un manque de représentation d'un groupe de données particulier. Cela donne aux utilisateurs la possibilité de visualiser les ensembles de données en fonction des résultats prédits et réels, des groupes d'erreurs et des caractéristiques spécifiques. Parfois, découvrir un groupe de données sous-représenté peut également révéler que le modèle n'apprend pas bien, d'où les nombreuses inexactitudes. Avoir un modèle avec des biais dans les données n'est pas seulement un problème d'équité, mais montre également que le modèle n'est pas inclusif ou fiable.
+Le composant Analyse des données du tableau de bord RAI permet de repérer les cas de surreprésentation et de sous-représentation dans le jeu de données. Il aide les utilisateurs à diagnostiquer les causes fondamentales des erreurs et des problèmes d’équité dus à des déséquilibres dans les données ou à l’absence de représentation d’un groupe de données particulier. Il permet de visualiser les jeux de données en fonction des résultats prédits et réels, des groupes d’erreurs et de caractéristiques spécifiques. La découverte d’un groupe de données sous-représenté peut aussi révéler que le modèle n’apprend pas correctement, ce qui explique le nombre élevé d’inexactitudes. Les biais dans les données d’un modèle ne constituent pas seulement un problème d’équité : ils montrent aussi que le modèle n’est ni inclusif ni fiable.
 
-![Composant Analyse des données sur le tableau de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Composant Analyse des données dans le tableau de bord RAI](../../../../translated_images/fr/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Utilisez l'analyse des données lorsque vous devez :
 
-* Explorer les statistiques de votre ensemble de données en sélectionnant différents filtres pour diviser vos données en différentes dimensions (également appelées groupes).
-* Comprendre la distribution de votre ensemble de données entre différents groupes et caractéristiques.
-* Déterminer si vos conclusions liées à l'équité, à l'analyse des erreurs et à la causalité (dérivées d'autres composants du tableau de bord) sont le résultat de la distribution de votre ensemble de données.
-* Décider dans quels domaines collecter davantage de données pour atténuer les erreurs provenant de problèmes de représentation, de bruit dans les étiquettes, de bruit dans les caractéristiques, de biais dans les étiquettes, et de facteurs similaires.
+Utilisez l’analyse des données lorsque vous souhaitez :
+
+* explorer les statistiques de votre jeu de données en sélectionnant différents filtres pour le répartir selon plusieurs dimensions (également appelées cohortes).
+* comprendre la répartition de votre jeu de données entre différentes cohortes et différents groupes de caractéristiques.
+* déterminer si les conclusions concernant l’équité, l’analyse des erreurs et la causalité (tirées d’autres composants du tableau de bord) s’expliquent par la répartition de votre jeu de données.
+* décider dans quels domaines collecter davantage de données pour atténuer les erreurs liées à des problèmes de représentation, au bruit des étiquettes, au bruit des caractéristiques, aux biais d’étiquetage et à des facteurs similaires.
 
 ## Interprétabilité du modèle
 
-Les modèles d'apprentissage automatique ont tendance à être des boîtes noires. Comprendre quelles caractéristiques clés des données influencent les prédictions d'un modèle peut être difficile. Il est important de fournir de la transparence sur les raisons pour lesquelles un modèle fait une certaine prédiction. Par exemple, si un système d'IA prédit qu'un patient diabétique risque d'être réadmis à l'hôpital dans moins de 30 jours, il devrait être en mesure de fournir des données justificatives qui ont conduit à sa prédiction. Avoir des indicateurs de données justificatifs apporte de la transparence pour aider les cliniciens ou les hôpitaux à prendre des décisions éclairées. De plus, être capable d'expliquer pourquoi un modèle a fait une prédiction pour un patient individuel permet de respecter les réglementations en matière de responsabilité. Lorsque vous utilisez des modèles d'apprentissage automatique de manière à affecter la vie des gens, il est crucial de comprendre et d'expliquer ce qui influence le comportement d'un modèle. L'explicabilité et l'interprétabilité des modèles aident à répondre à des questions dans des scénarios tels que :
+Les modèles d’apprentissage automatique sont souvent des boîtes noires. Il peut être difficile de comprendre quelles caractéristiques clés des données déterminent les prédictions d’un modèle. Il est important d’expliquer clairement pourquoi un modèle produit une prédiction donnée. Par exemple, si un système d’IA prédit qu’un patient diabétique risque d’être réadmis à l’hôpital dans moins de 30 jours, il devrait pouvoir fournir les données qui étayent cette prédiction. Ces éléments justificatifs assurent la transparence et aident les cliniciens ou les hôpitaux à prendre des décisions éclairées. De plus, pouvoir expliquer pourquoi un modèle a produit une prédiction pour un patient donné favorise la responsabilisation au regard des réglementations en matière de santé. Lorsque vous utilisez des modèles d’apprentissage automatique d’une manière qui affecte la vie des gens, il est essentiel de comprendre et d’expliquer les facteurs qui influencent le comportement du modèle. L’explicabilité et l’interprétabilité des modèles permettent de répondre à des questions dans des situations telles que les suivantes :
 
-* Débogage du modèle : Pourquoi mon modèle a-t-il fait cette erreur ? Comment puis-je améliorer mon modèle ?
-* Collaboration humain-IA : Comment puis-je comprendre et faire confiance aux décisions du modèle ?
-* Conformité réglementaire : Mon modèle satisfait-il aux exigences légales ?
+* Débogage du modèle : pourquoi mon modèle a-t-il commis cette erreur ? Comment puis-je l’améliorer ?
+* Collaboration entre l’humain et l’IA : comment comprendre les décisions du modèle et leur faire confiance ?
+* Conformité réglementaire : mon modèle respecte-t-il les exigences légales ?
 
-Le composant Importance des caractéristiques du tableau de bord RAI vous aide à déboguer et à obtenir une compréhension complète de la manière dont un modèle fait des prédictions. C'est également un outil utile pour les professionnels de l'apprentissage automatique et les décideurs afin d'expliquer et de montrer des preuves des caractéristiques influençant le comportement d'un modèle pour la conformité réglementaire. Ensuite, les utilisateurs peuvent explorer des explications globales et locales pour valider quelles caractéristiques influencent les prédictions d'un modèle. Les explications globales listent les principales caractéristiques qui ont affecté les prédictions globales d'un modèle. Les explications locales affichent les caractéristiques qui ont conduit à la prédiction d'un modèle pour un cas individuel. La capacité d'évaluer les explications locales est également utile pour déboguer ou auditer un cas spécifique afin de mieux comprendre et interpréter pourquoi un modèle a fait une prédiction correcte ou incorrecte.
+Le composant Importance des caractéristiques du tableau de bord RAI vous aide à déboguer un modèle et à comprendre en profondeur comment il produit ses prédictions. C’est aussi un outil utile aux professionnels de l’apprentissage automatique et aux décideurs pour expliquer et démontrer quelles caractéristiques influencent le comportement d’un modèle, notamment dans le cadre de la conformité réglementaire. Les utilisateurs peuvent ensuite examiner des explications globales et locales afin de vérifier quelles caractéristiques déterminent les prédictions du modèle. Les explications globales répertorient les principales caractéristiques qui ont influencé les prédictions générales du modèle. Les explications locales indiquent quelles caractéristiques ont déterminé la prédiction du modèle pour un cas individuel. L’évaluation des explications locales est également utile pour déboguer ou auditer un cas particulier, afin de mieux comprendre et interpréter pourquoi le modèle a produit une prédiction correcte ou incorrecte. 
 
-![Composant Importance des caractéristiques du tableau de bord RAI](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Composant Importance des caractéristiques du tableau de bord RAI](../../../../translated_images/fr/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Explications globales : Par exemple, quelles caractéristiques affectent le comportement global d'un modèle de réadmission à l'hôpital pour diabétiques ?
-* Explications locales : Par exemple, pourquoi un patient diabétique de plus de 60 ans avec des hospitalisations antérieures a-t-il été prédit comme étant réadmis ou non réadmis dans les 30 jours à l'hôpital ?
+* Explications globales : par exemple, quelles caractéristiques influencent le comportement général d’un modèle prédisant les réadmissions à l’hôpital de patients diabétiques ?
+* Explications locales : par exemple, pourquoi un patient diabétique de plus de 60 ans ayant déjà été hospitalisé risque-t-il, ou non, d’être réadmis à l’hôpital dans les 30 jours ?
 
-Dans le processus de débogage pour examiner la performance d'un modèle entre différents groupes, Importance des caractéristiques montre quel niveau d'impact une caractéristique a entre les groupes. Cela aide à révéler des anomalies en comparant le niveau d'influence qu'une caractéristique a dans les prédictions erronées d'un modèle. Le composant Importance des caractéristiques peut montrer quelles valeurs dans une caractéristique ont influencé positivement ou négativement le résultat du modèle. Par exemple, si un modèle a fait une prédiction incorrecte, le composant vous donne la possibilité d'examiner en détail quelles caractéristiques ou valeurs de caractéristiques ont conduit à la prédiction. Ce niveau de détail aide non seulement au débogage, mais fournit également de la transparence et de la responsabilité dans des situations d'audit. Enfin, le composant peut vous aider à identifier des problèmes d'équité. Par exemple, si une caractéristique sensible comme l'origine ethnique ou le genre est très influente dans les prédictions d'un modèle, cela pourrait être un signe de biais racial ou de genre dans le modèle.
+Lorsqu’on examine les performances d’un modèle entre différentes cohortes dans le cadre du débogage, Importance des caractéristiques indique le degré d’influence d’une caractéristique dans chacune d’elles. Cela aide à repérer les anomalies en comparant l’influence de la caractéristique sur les prédictions erronées du modèle. Le composant Importance des caractéristiques peut montrer quelles valeurs d’une caractéristique ont influencé positivement ou négativement le résultat du modèle. Par exemple, si un modèle produit une prédiction inexacte, ce composant permet d’approfondir l’analyse et de déterminer quelles caractéristiques ou valeurs de caractéristiques ont conduit à cette prédiction. Ce niveau de détail facilite le débogage et assure la transparence et la responsabilisation lors des audits. Enfin, ce composant peut aider à repérer des problèmes d’équité. Par exemple, si une caractéristique sensible comme l’origine ethnique ou le genre influence fortement les prédictions du modèle, cela peut signaler un biais racial ou sexiste.
 
-![Importance des caractéristiques](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Importance des caractéristiques](../../../../translated_images/fr/9-features-influence.3ead3d3f68a84029.webp)
 
-Utilisez l'interprétabilité lorsque vous devez :
+Utilisez l’interprétabilité lorsque vous souhaitez :
 
-* Déterminer dans quelle mesure les prédictions de votre système d'IA sont fiables en comprenant quelles caractéristiques sont les plus importantes pour les prédictions.
-* Approcher le débogage de votre modèle en le comprenant d'abord et en identifiant si le modèle utilise des caractéristiques pertinentes ou simplement des corrélations erronées.
-* Découvrir des sources potentielles d'injustice en comprenant si le modèle base ses prédictions sur des caractéristiques sensibles ou sur des caractéristiques fortement corrélées avec elles.
-* Renforcer la confiance des utilisateurs dans les décisions de votre modèle en générant des explications locales pour illustrer leurs résultats.
-* Réaliser un audit réglementaire d'un système d'IA pour valider les modèles et surveiller l'impact des décisions du modèle sur les humains.
+* déterminer la fiabilité des prédictions de votre système d’IA en comprenant quelles caractéristiques sont les plus importantes pour les produire.
+* aborder le débogage de votre modèle en commençant par le comprendre et en déterminant s’il s’appuie sur des caractéristiques pertinentes ou simplement sur de fausses corrélations.
+* déceler les sources potentielles d’iniquité en vérifiant si le modèle fonde ses prédictions sur des caractéristiques sensibles ou sur des caractéristiques fortement corrélées à celles-ci.
+* renforcer la confiance des utilisateurs dans les décisions de votre modèle en générant des explications locales qui illustrent ses résultats.
+* réaliser un audit réglementaire d’un système d’IA afin de valider les modèles et de surveiller l’impact de leurs décisions sur les personnes.
 
 ## Conclusion
 
-Tous les composants du tableau de bord RAI sont des outils pratiques pour vous aider à construire des modèles d'apprentissage automatique moins nuisibles et plus fiables pour la société. Ils améliorent la prévention des menaces aux droits humains, la discrimination ou l'exclusion de certains groupes des opportunités de vie, et le risque de préjudice physique ou psychologique. Ils aident également à renforcer la confiance dans les décisions de votre modèle en générant des explications locales pour illustrer leurs résultats. Certains des préjudices potentiels peuvent être classés comme :
+Tous les composants du tableau de bord RAI sont des outils pratiques qui vous aident à créer des modèles d’apprentissage automatique moins préjudiciables et plus dignes de confiance pour la société. Ils contribuent à mieux prévenir les menaces aux droits humains, la discrimination ou l’exclusion de certains groupes des possibilités offertes dans la vie, ainsi que les risques de préjudices physiques ou psychologiques. Ils contribuent également à renforcer la confiance dans les décisions de votre modèle en générant des explications locales qui illustrent ses résultats. Parmi les préjudices potentiels, on peut citer :
 
-- **Allocation**, si un genre ou une origine ethnique, par exemple, est favorisé par rapport à un autre.
-- **Qualité du service**. Si vous entraînez les données pour un scénario spécifique mais que la réalité est beaucoup plus complexe, cela conduit à un service de mauvaise qualité.
-- **Stéréotypage**. Associer un groupe donné à des attributs préassignés.
-- **Dénigrement**. Critiquer ou étiqueter injustement quelque chose ou quelqu'un.
-- **Sur- ou sous-représentation**. L'idée est qu'un certain groupe n'est pas visible dans une certaine profession, et tout service ou fonction qui continue de promouvoir cela contribue à causer des préjudices.
+- **Attribution**, par exemple, lorsqu’un genre ou un groupe ethnique est favorisé par rapport à un autre.
+- **Qualité de service**. Si vous entraînez les données pour un scénario précis alors que la réalité est bien plus complexe, le service obtenu risque d’être peu performant.
+- **Stéréotypage**. Associer un groupe donné à des attributs qui lui sont attribués d’avance.
+- **Dénigrement**. Critiquer et étiqueter injustement une chose ou une personne.
+- **Surreprésentation ou sous-représentation**. L’idée est qu’un groupe donné n’est pas représenté dans une profession donnée, et que tout service ou toute fonction qui contribue à perpétuer cette situation participe à un préjudice.
 
-### Tableau de bord Azure RAI
+### Tableau de bord RAI Azure
+ 
+[Tableau de bord RAI Azure](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) est fondé sur des outils open source développés par des établissements universitaires et des organisations de premier plan. Microsoft contribue à rendre ces outils essentiels aux spécialistes des données et aux développeurs d’IA, afin de mieux comprendre le comportement des modèles et de repérer et d’atténuer les problèmes indésirables liés aux modèles d’IA.
 
-[Tableau de bord Azure RAI](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) est basé sur des outils open-source développés par des institutions académiques et organisations de premier plan, y compris Microsoft. Ces outils sont essentiels pour les data scientists et les développeurs d'IA afin de mieux comprendre le comportement des modèles, identifier et atténuer les problèmes indésirables des modèles d'IA.
+- Découvrez comment utiliser les différents composants en consultant la [documentation](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Apprenez à utiliser les différents composants en consultant la [documentation du tableau de bord RAI.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Consultez quelques [notebooks d'exemples du tableau de bord RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) pour déboguer des scénarios d'IA plus responsables dans Azure Machine Learning.
-
+- Consultez quelques [notebooks d’exemple du tableau de bord RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) pour déboguer davantage de scénarios d’IA responsable dans Azure Machine Learning. 
+  
 ---
-## 🚀 Défi
+## 🚀 Défi 
+ 
+Pour éviter d’introduire des biais statistiques ou liés aux données dès le départ, nous devrions : 
 
-Pour éviter que des biais statistiques ou de données ne soient introduits dès le départ, nous devrions :
+- veiller à ce que les personnes qui travaillent sur les systèmes aient des parcours et des points de vue diversifiés 
+- investir dans des jeux de données qui reflètent la diversité de notre société 
+- concevoir de meilleures méthodes pour détecter et corriger les biais lorsqu’ils se produisent 
 
-- avoir une diversité de parcours et de perspectives parmi les personnes travaillant sur les systèmes
-- investir dans des ensembles de données qui reflètent la diversité de notre société
-- développer de meilleures méthodes pour détecter et corriger les biais lorsqu'ils surviennent
+Réfléchissez à des situations réelles où l’injustice est manifeste dans la création et l’utilisation de modèles. Quels autres éléments devrions-nous prendre en compte ? 
 
-Réfléchissez à des scénarios réels où l'injustice est évidente dans la construction et l'utilisation des modèles. Que devrions-nous considérer d'autre ?
+## [Quiz de fin de cours](https://ff-quizzes.netlify.app/en/ml/)
+## Révision et étude autonome 
+ 
+Dans cette leçon, vous avez découvert quelques outils pratiques permettant d’intégrer l’IA responsable au machine learning.  
 
-## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/)
-## Révision et auto-apprentissage
+Regardez cet atelier pour approfondir les sujets abordés : 
 
-Dans cette leçon, vous avez appris certains des outils pratiques pour intégrer l'IA responsable dans l'apprentissage automatique.
+- Tableau de bord de l’IA responsable : une solution tout-en-un pour mettre en pratique l’IA responsable, par Besmira Nushi et Mehrnoosh Sameki
 
-Regardez cet atelier pour approfondir les sujets :
+[![Tableau de bord de l’IA responsable : une solution tout-en-un pour mettre en pratique l’IA responsable](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Tableau de bord Responsible AI : Une solution complète pour opérationnaliser l'IA responsable en pratique par Besmira Nushi et Mehrnoosh Sameki
+> 🎥 Cliquez sur l’image ci-dessus pour regarder une vidéo : Tableau de bord de l’IA responsable : une solution tout-en-un pour mettre en pratique l’IA responsable, par Besmira Nushi et Mehrnoosh Sameki
+ 
+Consultez les ressources suivantes pour en savoir plus sur l’IA responsable et découvrir comment créer des modèles plus fiables : 
 
-[![Tableau de bord Responsible AI : Une solution complète pour opérationnaliser l'IA responsable en pratique](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Tableau de bord Responsible AI : Une solution complète pour opérationnaliser l'IA responsable en pratique")
+- Outils du tableau de bord RAI de Microsoft pour déboguer les modèles de ML : [Ressources sur les outils d’IA responsable](https://aka.ms/rai-dashboard)
 
-> 🎥 Cliquez sur l'image ci-dessus pour une vidéo : Tableau de bord Responsible AI : Une solution complète pour opérationnaliser l'IA responsable en pratique par Besmira Nushi et Mehrnoosh Sameki
+- Découvrez la boîte à outils d’IA responsable : [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-Consultez les matériaux suivants pour en savoir plus sur l'IA responsable et comment construire des modèles plus fiables :
+- Centre de ressources RAI de Microsoft : [Ressources sur l’IA responsable – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Outils du tableau de bord RAI de Microsoft pour déboguer les modèles ML : [Ressources sur les outils d'IA responsable](https://aka.ms/rai-dashboard)
-
-- Explorez la boîte à outils Responsible AI : [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Centre de ressources RAI de Microsoft : [Ressources sur l'IA responsable – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Groupe de recherche FATE de Microsoft : [FATE : Équité, Responsabilité, Transparence et Éthique dans l'IA - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Groupe de recherche FATE de Microsoft : [FATE : équité, responsabilité, transparence et éthique de l’IA - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Devoir
 
-[Explorez le tableau de bord RAI](assignment.md)
+[Découvrez le tableau de bord RAI](assignment.md)
 
 ---
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
