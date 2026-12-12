@@ -1,4 +1,4 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/ML-For-Beginners.svg)](https://github.com/microsoft/ML-For-Beginners/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/microsoft/ML-For-Beginners.svg)](https://github.com/microsoft/ML-For-Beginners/blob/main/LICENSE)
 [![GitHub contributors](https://img.shields.io/github/contributors/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/graphs/contributors/)
 [![GitHub issues](https://img.shields.io/github/issues/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/issues/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/pulls/)
@@ -40,10 +40,6 @@
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-We have a Discord learn with AI series ongoing, learn more and join us at [Learn with AI Series](https://aka.ms/learnwithai/discord) from 18 - 30 September, 2025. You will get tips and tricks of using GitHub Copilot for Data Science.
-
-![Learn with AI series](/images/3.png)
-
 # Machine Learning for Beginners - A Curriculum
 
 > 🌍 Travel around the world as we explore Machine Learning by means of world cultures 🌍
@@ -62,11 +58,34 @@ Travel with us around the world as we apply these classic techniques to data fro
 
 # Getting Started
 
-Follow these steps:
-1. **Fork the Repository**: Click on the "Fork" button at the top-right corner of this page.
-2. **Clone the Repository**:   `git clone https://github.com/microsoft/ML-For-Beginners.git`
+Start by forking and cloning the course. If you already have Python 3.11 or newer, the commands below create an isolated environment and install the course packages.
 
-> 💡 **Quick Start Tip:** Want to start in a browser without setting up Python locally? Use [GitHub Codespaces](https://github.com/features/codespaces) to create a cloud development environment for your fork. Open the green **Code** menu, select **Codespaces**, and create a codespace; install each lesson's required dependencies inside it as needed.
+1. **Fork the Repository**: Click on the "Fork" button at the top-right corner of this page.
+2. **Clone your fork**: Run `git clone https://github.com/<your-github-name>/ML-For-Beginners.git`, then `cd ML-For-Beginners`.
+3. **Create a Python environment** from the repository folder:
+
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell:
+   .venv\Scripts\Activate.ps1
+   # macOS or Linux:
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   ```
+
+   The environment keeps course packages separate from other Python projects. To open notebooks, start JupyterLab with `jupyter lab`. Individual lessons may also list extra data or packages in their README.
+
+For the R lessons, install R and run these commands from the repository root in an R console. The package list is shared with the R validation workflow:
+
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+RStudio includes Pandoc for rendering R Markdown. If you use another editor, install Pandoc from [the official instructions](https://pandoc.org/installing.html).
+
+> 💡 **Quick Start Tip:** Want to start in a browser? Use [GitHub Codespaces](https://github.com/features/codespaces) to create a cloud development environment for your fork. Open the green **Code** menu, select **Codespaces**, and create a codespace. In its terminal, run `python -m pip install -r requirements.txt`; individual lessons may list additional data or packages.
 
 > [find all additional resources for this course in our Microsoft Learn collection](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 
@@ -159,7 +178,7 @@ By ensuring that the content aligns with projects, the process is made more enga
 |      22       | ⚡️ World Power Usage ⚡️ - time series forecasting with ARIMA |        [Time series](7-TimeSeries/README.md)        | Time series forecasting with ARIMA                                                                                              |                                                 [Python](7-TimeSeries/2-ARIMA/README.md)                                                 |                      Francesca                       |
 |      23       |  ⚡️ World Power Usage ⚡️ - time series forecasting with SVR  |        [Time series](7-TimeSeries/README.md)        | Time series forecasting with Support Vector Regressor                                                                           |                                                  [Python](7-TimeSeries/3-SVR/README.md)                                                  |                       Anirban                        |
 |      24       |             Introduction to reinforcement learning             | [Reinforcement learning](8-Reinforcement/README.md) | Introduction to reinforcement learning with Q-Learning                                                                          |                                             [Python](8-Reinforcement/1-QLearning/README.md)                                              |                        Dmitry                        |
-|      25       |                 Help Peter avoid the wolf! 🐺                  | [Reinforcement learning](8-Reinforcement/README.md) | Reinforcement learning Gym                                                                                                      |                                                [Python](8-Reinforcement/2-Gym/README.md)                                                 |                        Dmitry                        |
+|      25       |                 Help Peter avoid the wolf! 🐺                  | [Reinforcement learning](8-Reinforcement/README.md) | Reinforcement learning with Gymnasium                                                                                           |                                                [Python](8-Reinforcement/2-Gym/README.md)                                                 |                        Dmitry                        |
 |  Postscript   |            Real-World ML scenarios and applications            |      [ML in the Wild](9-Real-World/README.md)       | Interesting and revealing real-world applications of classical ML                                                               |                                             [Lesson](9-Real-World/1-Applications/README.md)                                              |                         Team                         |
 |  Postscript   |            Model Debugging in ML using RAI dashboard            |      [ML in the Wild](9-Real-World/README.md)       | Model Debugging in Machine Learning using Responsible AI dashboard components                                                              |                                             [Lesson](9-Real-World/2-Debugging-ML-Models/README.md)                                              |                     Ruth Yakubu                      |
 
@@ -171,7 +190,16 @@ You can run this documentation offline by using [Docsify](https://docsify.js.org
 
 ## PDFs
 
-Find a pdf of the curriculum with links [here](https://microsoft.github.io/ML-For-Beginners/pdf/readme.pdf).
+Download the [curriculum as a PDF with links](https://microsoft.github.io/ML-For-Beginners/pdf/readme.pdf).
+
+To build your own copy of the English lessons, install [Node.js](https://nodejs.org/) 22 or newer and Google Chrome or Microsoft Edge. Then run these commands in the root folder of this repo:
+
+```bash
+npm ci
+npm run convert
+```
+
+The PDF is saved as `pdf/readme.pdf` and follows the lesson order in `docs/_sidebar.md`. To use a different Chromium-based browser, set the `PDF_BROWSER_PATH` environment variable to its program file.
 
 
 ## 🎒 Other Courses 
@@ -207,7 +235,7 @@ Our team produces other courses! Check out:
 [![AI for Beginners](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Cybersecurity for Beginners](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
 [![Web Dev for Beginners](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT for Beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![IoT for Beginners](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://github.com/microsoft/IoT-For-Beginners?WT.mc_id=academic-105485-koreyst)
 [![XR Development for Beginners](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---

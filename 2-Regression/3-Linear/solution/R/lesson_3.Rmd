@@ -78,13 +78,13 @@ We do so since we want to model a line that has the least cumulative distance fr
 >
 > `X` is the '`explanatory variable` or `predictor`'. `Y` is the '`dependent variable` or `outcome`'. The slope of the line is `b` and `a` is the y-intercept, which refers to the value of `Y` when `X = 0`.
 >
-> ![Infographic by Jen Looper](../../images/slope.png){width="400"}
+> ![Diagram showing slope as the change in y divided by the change in x](../../images/slope.png){width="400"}
 >
 > First, calculate the slope `b`.
 >
 > In other words, and referring to our pumpkin data's original question: "predict the price of a pumpkin per bushel by month", `X` would refer to the price and `Y` would refer to the month of sale.
 >
-![Infographic by Jen Looper](../../images/calculation.png)
+![Diagram illustrating how changes in x and y are used to calculate the regression-line slope](../../images/calculation.png)
 
 > Calculate the value of Y. If you're paying around \$4, it must be April!
 >

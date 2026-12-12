@@ -186,7 +186,7 @@ Suppose we are now at the state *s*, and we want to move to the next state *s'*.
 
 This gives the **Bellman formula** for calculating the value of the Q-Table at state *s*, given action *a*:
 
-<img src="images/bellman-equation.png"/>
+<img src="images/bellman-equation.png" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
 Here γ is the so-called **discount factor** that determines to which extent you should prefer the current reward over the future reward and vice versa.
 
@@ -258,7 +258,7 @@ for epoch in range(5000):
 
 After executing this algorithm, the Q-Table should be updated with values that define the attractiveness of different actions at each step. We can try to visualize the Q-Table by plotting a vector at each cell that will point in the desired direction of movement. For simplicity, we draw a small circle instead of an arrow head.
 
-<img src="images/learned.png"/>
+<img src="images/learned.png" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Checking the policy
 
@@ -302,7 +302,7 @@ After running this code, you should get a much smaller average path length than 
 
 As we have mentioned, the learning process is a balance between exploration and exploration of gained knowledge about the structure of problem space. We have seen that the results of learning (the ability to help an agent to find a short path to the goal) has improved, but it is also interesting to observe how the average path length behaves during the learning process:
 
-<img src="images/lpathlen1.png"/>
+<img src="images/lpathlen1.png" alt="Line chart showing average path length changing as the agent learns."/>
 
 The learnings can be summarized as:
 

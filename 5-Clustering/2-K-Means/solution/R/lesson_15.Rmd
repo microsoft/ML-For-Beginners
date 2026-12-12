@@ -384,9 +384,3 @@ Happy Learning,
 [Eric](https://twitter.com/ericntay), Gold Microsoft Learn Student Ambassador.
 
 ![Artwork by \@allison_horst](../../images/r_learners_sm.jpeg)
-
-```{r include=FALSE}
-library(here)
-library(rmd2jupyter)
-rmd2jupyter("lesson_14.Rmd")
-```

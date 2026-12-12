@@ -14,11 +14,13 @@ print(poems[0]["title"])
 print("\n".join(poems[0]["lines"]))
 ```
 
+After this one-time download, you can complete the numbered steps below offline. TextBlob, installed with the [course requirements](../../requirements.txt), scores the poems locally without extra data downloads.
+
 1. Choose three poems. Before scoring them, read each one and record whether you find its tone positive, negative, mixed, or neutral. Quote a line that supports your reading.
 2. Join each poem’s lines into a string and use the lesson’s `TextBlob(text).sentiment` to get its polarity and subjectivity. Record the two scores alongside the title and your interpretation.
 3. Compare your readings with the scores. Which words might explain a score? Where does the poem’s meaning depend on context the score misses?
 
-If you have access to Azure sentiment analysis, you can also submit the same poems and compare its predicted labels with your readings and TextBlob’s polarity.
+If you have access to Azure sentiment analysis, you can also submit the same poems and compare its predicted labels with your readings and TextBlob’s polarity. This optional step sends the poems to an external service, so submit only these published poems, never personal, private, or sensitive text.
 
 ## Rubric
 

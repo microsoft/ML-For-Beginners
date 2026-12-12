@@ -40,12 +40,16 @@ class PredictionTests(unittest.TestCase):
         cls.addClassCleanup(temporary.cleanup)
         cls.root = Path(temporary.name)
         solution = cls.root / "solution"
-        shutil.copytree(
-            lesson / "solution", solution,
-            ignore=shutil.ignore_patterns("*.pkl", "__pycache__"),
-        )
-        shutil.copytree(lesson / "data", cls.root / "data")
-        notebook = json.loads((solution / "notebook.ipynb").read_text())
+        for relative in (
+            "data/ufos.csv",
+            "solution/notebook.ipynb",
+            "solution/web-app/app.py",
+            "solution/web-app/templates/index.html",
+        ):
+            target = cls.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(lesson / relative, target)
+        notebook = json.loads((solution / "notebook.ipynb").read_text(encoding="utf-8"))
         namespace = {}
         # Execute the actual lesson cells, never the checked-in pickle.
         with working_directory(solution), contextlib.redirect_stdout(io.StringIO()):

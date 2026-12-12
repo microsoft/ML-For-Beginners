@@ -19,7 +19,7 @@ The finance sector offers many opportunities for machine learning. Many problems
 We learned about [k-means clustering](../../5-Clustering/2-K-Means/README.md) earlier in the course, but how can it be used to solve problems related to credit card fraud?
 
 K-means clustering comes in handy during a credit card fraud detection technique called **outlier detection**. Outliers, or deviations in observations about a set of data, can tell us if a credit card is being used in a normal capacity or if something unusual is going on. As shown in the paper linked below, you can sort credit card data using a k-means clustering algorithm and assign each transaction to a cluster based on how much of an outlier it appears to be. Then, you can evaluate the riskiest clusters for fraudulent versus legitimate transactions.
-[Reference](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+[Reference](https://ijariie.com/manuscript/4783)
 
 ### Wealth management
 
@@ -34,7 +34,7 @@ The educational sector is also a very interesting area where ML can be applied. 
 
 ### Predicting student behavior
 
-[Coursera](https://coursera.com), an online open course provider, has a great tech blog where they discuss many engineering decisions. In this case study, they plotted a regression line to try to explore any correlation between a low NPS (Net Promoter Score) rating and course retention or drop-off.
+[Coursera](https://www.coursera.org/), an online open course provider, has a great tech blog where they discuss many engineering decisions. In this case study, they plotted a regression line to try to explore any correlation between a low NPS (Net Promoter Score) rating and course retention or drop-off.
 [Reference](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
 ### Mitigating bias
@@ -72,8 +72,8 @@ Hospital care is costly, especially when patients have to be readmitted. This pa
 
 ### Disease management
 
-The recent pandemic has shone a bright light on the ways that machine learning can aid in stopping the spread of disease. In this article, you'll recognize the use of ARIMA, logistic curves, linear regression, and SARIMA. "This work is an attempt to calculate the rate of spread of this virus and thus to predict the deaths, recoveries, and confirmed cases, so that it may help us to prepare better and survive."
-[Reference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+During the COVID-19 pandemic, researchers compared SIR, linear regression, logistic-function, and ARIMA models to forecast cases.
+[Reference](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Ecology and Green Tech
 
@@ -96,7 +96,7 @@ Sensors to track movements of farm animals and IoT make use of this type of visu
 ### ⚡️ Energy Management
   
 In our lessons on [time series forecasting](../../7-TimeSeries/README.md), we invoked the concept of smart parking meters to generate revenue for a town based on understanding supply and demand. This article discusses in detail how clustering, regression and time series forecasting combined to help predict future energy use in Ireland, based off of smart metering.
-[Reference](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+[Reference](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Insurance
 
@@ -105,7 +105,7 @@ The insurance sector is another sector that uses ML to construct and optimize vi
 ### Volatility Management
 
 MetLife, a life insurance provider, is forthcoming with the way they analyze and mitigate volatility in their financial models. In this article you'll notice binary and ordinal classification visualizations. You'll also discover forecasting visualizations.
-[Reference](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+[Reference](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (archived copy)
 
 ## 🎨 Arts, Culture, and Literature
 
@@ -129,8 +129,7 @@ For example, the Art Institute of Chicago built models to predict what audiences
 
 ### Customer segmentation
 
-The most effective marketing strategies target customers in different ways based on various groupings. In this article, the uses of Clustering algorithms are discussed to support differentiated marketing. Differentiated marketing helps companies improve brand recognition, reach more customers, and make more money.
-[Reference](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+The most effective marketing strategies target customers in different ways based on various groupings. Cluster analysis can help identify customer groups for more targeted marketing. Learn more in this [overview of cluster analysis in marketing](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Challenge
 

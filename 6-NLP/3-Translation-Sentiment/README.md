@@ -53,9 +53,9 @@ For instance, when an English phrase such as `I have no money` is translated lit
 
 If an ML model has enough human translations to build a model on, it can improve the accuracy of translations by identifying common patterns in texts that have been previously translated by expert human speakers of both languages.
 
-### Exercise - translation
+### Optional exercise - machine translation
 
-`TextBlob.translate()` was removed in TextBlob 0.18.0. Use `GoogleTranslator` from the `deep-translator` library to translate sentences instead. Keep `TextBlob` for the sentiment analysis exercise below.
+`TextBlob.translate()` was removed in TextBlob 0.18.0. The local sentiment exercises below use `TextBlob` and do not need a translation service. If you want to explore machine translation, you can optionally use `GoogleTranslator` from the `deep-translator` library.
 
 Live translation is optional. If you have internet access and Google Translate is available, install the libraries in your active Python environment:
 
@@ -63,7 +63,7 @@ Live translation is optional. If you have internet access and Google Translate i
 python -m pip install deep-translator textblob
 ```
 
-Try the famous first line of **Pride and Prejudice**:
+Try the famous first line of **Pride and Prejudice**. Running this example sends the sentence to Google's external translation service, so use only this published Jane Austen text, never personal, private, or sensitive text:
 
 ```python
 from deep_translator import GoogleTranslator
@@ -118,7 +118,7 @@ Sentiment is measured in with a *polarity* of -1 to 1, meaning -1 is the most ne
 
 Take another look at Jane Austen's *Pride and Prejudice*. The text is available here at [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). The sample below shows a short program which analyses the sentiment of first and last sentences from the book and display its sentiment polarity and subjectivity/objectivity score.
 
-You should use the `TextBlob` library (described above) to determine `sentiment` (you do not have to write your own sentiment calculator) in the following task.
+This exercise runs locally with TextBlob, included in the [course requirements](../../requirements.txt). If you are doing just this exercise, install it with `python -m pip install textblob` in your active environment. You do not need the book download or `deep-translator` to score these two sentences.
 
 ```python
 from textblob import TextBlob
@@ -134,16 +134,7 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-You see the following output:
-
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
-
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
+Read the `polarity` and `subjectivity` values printed next to each sentence. Which sentence does TextBlob score as more positive? Compare its choice with your reading of the words *good fortune* and *warmest gratitude*.
 
 ## Challenge - check sentiment polarity
 
@@ -151,7 +142,7 @@ Your task is to determine, using sentiment polarity, if *Pride and Prejudice* ha
 
 **Steps:**
 
-1. Download a [copy of Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) from Project Gutenberg as a .txt file. Remove the metadata at the start and end of the file, leaving only the original text
+1. Choose **Plain Text UTF-8** on the [Project Gutenberg book page](https://www.gutenberg.org/ebooks/1342). Save it as `pride.txt` beside the notebook you will run. Remove the metadata at the start and end, leaving only the book text. For this whole-book exercise, TextBlob also needs NLTK's English sentence tokenizer: run `python -m nltk.downloader punkt_tab` once in your active environment.
 2. Open the file in Python and extract the contents as a string
 3. Create a TextBlob using the book string
 4. Analyse each sentence in the book in a loop
@@ -195,7 +186,7 @@ Can you make Marvin even better by extracting other features from the user input
 
 ## Review & Self Study
 
-There are many ways to extract sentiment from text. Think of the business applications that might make use of this technique. Think about how it can go awry. Read more about sophisticated enterprise-ready systems that analyze sentiment such as [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Test some of the Pride and Prejudice sentences above and see if it can detect nuance.
+There are many ways to estimate sentiment from text. Think of business applications that might use this technique and how they could go awry. Revisit the *Pride and Prejudice* examples above: what context or nuance does a word-based score miss?
 
 ## Assignment 
 

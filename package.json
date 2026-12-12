@@ -4,7 +4,7 @@
 	"description": "Machine Learning for Beginners - A Curriculum",
 	"main": "index.js",
 	"scripts": {
-		"convert": "node_modules/.bin/docsify-to-pdf"
+		"convert": "node export-pdf.mjs"
 	},
 	"repository": {
 		"type": "git",
@@ -23,7 +23,12 @@
 		"url": "https://github.com/microsoft/ML-For-Beginners/issues"
 	},
 	"homepage": "https://github.com/microsoft/ML-For-Beginners#readme",
+	"engines": {
+		"node": ">=22"
+	},
 	"devDependencies": {
-		"docsify-to-pdf": "0.0.5"
+		"marked": "^18.4.0",
+		"parse5": "^8.1.1",
+		"playwright-core": "^1.65.2"
 	}
 }

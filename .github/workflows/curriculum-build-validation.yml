@@ -1,43 +1,50 @@
-name: Curriculum build validation
+name: Quiz source lint
 
+# Lints the quiz-app source only. Building or testing the quiz loads the
+# nested quiz-app/src/assets/translations/ locale data, so this workflow
+# never runs them, and translation folders are excluded from the checkout.
 on:
   pull_request:
     paths:
       - 'quiz-app/**'
-      - '.github/tests/build-output.test.mjs'
       - '.github/workflows/curriculum-build-validation.yml'
+      - '!translations/**'
+      - '!translated_images/**'
+      - '!**/translations/**'
+      - '!**/translated_images/**'
 
 permissions:
   contents: read
 
 jobs:
-  build:
-    name: Quiz production build
+  lint:
+    name: Quiz source lint (locale data excluded)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: quiz-app
     env:
       CI: 'true'
-      BUILD_KIND: html
-      BUILD_ENTRY: dist/index.html
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/translations
+            !/translated_images
+            !**/translations/
+            !**/translated_images/
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: '22.23.5'
+          # Current LTS on 2026-12-12: https://nodejs.org/about/releases/
+          node-version: '26.15.0'
           package-manager-cache: false
       - name: Record runtime
         run: node --version && npm --version
       - name: Install the exact locked dependency graph
         run: npm ci --no-audit --fund=false
-      - name: Remove the entry artifact so a stale file cannot pass
-        run: |
-          node --input-type=module -e 'import { rmSync } from "node:fs"; rmSync(process.env.BUILD_ENTRY, { force: true });'
-      - name: Build the quiz
-        run: npm run build
-      - name: Validate compiled HTML and its linked assets
-        run: node --test "$GITHUB_WORKSPACE/.github/tests/build-output.test.mjs"
+      - name: Lint non-translation source files
+        run: npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'

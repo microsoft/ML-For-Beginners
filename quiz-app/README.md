@@ -37,6 +37,8 @@ Use `npm run lint -- --fix` to apply automatic fixes.
 npm test
 ```
 
+The GitHub Actions workflow uses Node 26.
+
 ### Customize configuration
 
 See the [Vite configuration reference](https://vite.dev/config/). For a deployment
@@ -53,7 +55,7 @@ Here’s a step-by-step guide to help you get started:
 Ensure your static web app code is in your GitHub repository. Fork this repository.
 
 2. Create an Azure Static Web App
-- Create and [Azure account](http://azure.microsoft.com)
+- Create an [Azure account](https://azure.microsoft.com/)
 - Go to the [Azure portal](https://portal.azure.com) 
 - Click on “Create a resource” and search for “Static Web App”.
 - Click “Create”.
