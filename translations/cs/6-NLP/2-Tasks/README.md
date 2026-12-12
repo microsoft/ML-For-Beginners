@@ -1,46 +1,46 @@
 # Běžné úlohy a techniky zpracování přirozeného jazyka
 
-Pro většinu úloh *zpracování přirozeného jazyka* je nutné text rozdělit, analyzovat a výsledky uložit nebo porovnat s pravidly a datovými sadami. Tyto úlohy umožňují programátorovi odvodit _význam_, _záměr_ nebo pouze _četnost_ termínů a slov v textu.
+U většiny *zpracování přirozeného jazyka* úloh musí být zpracovávaný text rozdělen, analyzován a výsledky uloženy nebo porovnány s pravidly a datovými sadami. Tyto úlohy umožňují programátorovi odvodit _význam_ nebo _záměr_ nebo jen _četnost_ výrazů a slov v textu.
 
-## [Kvíz před přednáškou](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Pojďme objevit běžné techniky používané při zpracování textu. V kombinaci se strojovým učením vám tyto techniky pomohou efektivně analyzovat velké množství textu. Než však tyto úlohy aplikujete na ML, je důležité pochopit problémy, se kterými se odborník na NLP setkává.
+Pojďme se seznámit s běžnými technikami používanými při zpracování textu. V kombinaci se strojovým učením vám tyto techniky pomohou efektivně analyzovat velké množství textu. Než však na tyto úlohy použijeme ML, pojďme pochopit problémy, se kterými se odborník na NLP setkává.
 
-## Běžné úlohy v NLP
+## Běžné úlohy NLP
 
-Existuje několik způsobů, jak analyzovat text, na kterém pracujete. Existují úlohy, které můžete provádět, a díky nim získáte porozumění textu a můžete vyvodit závěry. Tyto úlohy obvykle provádíte v určitém pořadí.
+Text, se kterým pracujete, lze analyzovat různými způsoby. Můžete provádět různé úlohy, které vám pomohou porozumět textu a vyvozovat závěry. Obvykle tyto úlohy provádíte v určitém pořadí.
 
 ### Tokenizace
 
-Pravděpodobně první věc, kterou většina algoritmů NLP musí udělat, je rozdělit text na tokeny, tedy slova. I když to zní jednoduše, zohlednění interpunkce a různých jazykových oddělovačů slov a vět může být složité. Možná budete muset použít různé metody k určení hranic.
+Pravděpodobně první věcí, kterou musí většina algoritmů NLP udělat, je rozdělit text na tokeny neboli slova. Ačkoli to zní jednoduše, zohlednění interpunkce a oddělovačů slov a vět v různých jazycích může být složité. Možná budete muset použít různé metody k určení hranic.
 
-![tokenizace](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenizace věty z **Pýchy a předsudku**. Infografika od [Jen Looper](https://twitter.com/jenlooper)
+![tokenizace](../../../../translated_images/cs/tokenization.1641a160c66cd2d9.webp)
+> Tokenizace věty z díla **Pýcha a předsudek**. Infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-### Vektorizace (Embeddings)
+### Vložení slov
 
-[Word embeddings](https://wikipedia.org/wiki/Word_embedding) jsou způsob, jak převést textová data na číselnou podobu. Vektorizace se provádí tak, aby slova s podobným významem nebo slova používaná společně byla seskupena.
+[Slovní embeddingy](https://wikipedia.org/wiki/Word_embedding) jsou způsobem, jak číselně reprezentovat textová data. Vektory se vytvářejí tak, aby se slova s podobným významem nebo slova používaná společně seskupovala.
 
-![word embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Mám nejvyšší respekt k vašim nervům, jsou to moji staří přátelé." - Vektorizace věty z **Pýchy a předsudku**. Infografika od [Jen Looper](https://twitter.com/jenlooper)
+![slovní embeddingy](../../../../translated_images/cs/embedding.2cf8953c4b3101d1.webp)
+> „Mám k vašim nervům nejvyšší úctu, jsou to moji staří přátelé.“ – Slovní embeddingy pro větu z díla **Pýcha a předsudek**. Infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Vyzkoušejte [tento zajímavý nástroj](https://projector.tensorflow.org/) pro experimentování s vektorizací slov. Kliknutím na jedno slovo zobrazíte shluky podobných slov: 'toy' se shlukuje s 'disney', 'lego', 'playstation' a 'console'.
+✅ Vyzkoušejte [tento zajímavý nástroj](https://projector.tensorflow.org/) a experimentujte se slovními embeddingy. Kliknutím na slovo zobrazíte skupiny podobných slov: „toy“ se seskupuje se slovy „disney“, „lego“, „playstation“ a „console“.
 
-### Syntaktická analýza a označování částí řeči
+### Syntaktická analýza a určování slovních druhů
 
-Každé slovo, které bylo tokenizováno, může být označeno jako část řeči - podstatné jméno, sloveso nebo přídavné jméno. Věta `rychlá červená liška přeskočila líného hnědého psa` může být označena jako liška = podstatné jméno, přeskočila = sloveso.
+Každému tokenizovanému slovu lze přiřadit slovní druh – podstatné jméno, sloveso nebo přídavné jméno. Věta `the quick red fox jumped over the lazy brown dog` by mohla být označena slovními druhy takto: fox = podstatné jméno, jumped = sloveso.
 
-![syntaktická analýza](../../../../6-NLP/2-Tasks/images/parse.png)
+![syntaktická analýza](../../../../translated_images/cs/parse.d0c5bbe1106eae8f.webp)
 
-> Syntaktická analýza věty z **Pýchy a předsudku**. Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> Syntaktická analýza věty z díla **Pýcha a předsudek**. Infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-Syntaktická analýza znamená rozpoznání, která slova jsou ve větě vzájemně propojena - například `rychlá červená liška přeskočila` je sekvence přídavné jméno-podstatné jméno-sloveso, která je oddělená od sekvence `líný hnědý pes`.
+Syntaktická analýza rozpoznává, která slova ve větě spolu souvisejí – například `the quick red fox jumped` je posloupnost přídavné jméno–podstatné jméno–sloveso, která se liší od `lazy brown dog` posloupnosti.  
 
 ### Četnost slov a frází
 
-Užitečným postupem při analýze velkého množství textu je vytvoření slovníku každého slova nebo fráze, která nás zajímá, a jak často se v textu objevuje. Fráze `rychlá červená liška přeskočila líného hnědého psa` má četnost slova "the" 2.
+Užitečným postupem při analýze rozsáhlého textu je sestavit slovník všech zajímavých slov nebo frází a zaznamenat, jak často se vyskytují. Fráze `the quick red fox jumped over the lazy brown dog` má četnost výskytu slova 2 pro člen „the“.
 
-Podívejme se na příklad textu, kde počítáme četnost slov. Báseň The Winners od Rudyarda Kiplinga obsahuje následující verš:
+Podívejme se na ukázkový text, ve kterém počítáme četnost slov. Báseň The Winners od Rudyarda Kiplinga obsahuje následující sloku:
 
 ```output
 What the moral? Who rides may read.
@@ -51,74 +51,80 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Protože četnost frází může být citlivá na velikost písmen nebo naopak, fráze `a friend` má četnost 2, `the` má četnost 6 a `travels` má četnost 2.
+Protože lze četnost frází podle potřeby rozlišovat podle velikosti písmen nebo ji počítat bez ohledu na velikost písmen, fráze `a friend` má četnost 2 a fráze `the` má četnost 6 a fráze `travels` má četnost 2.
 
 ### N-gramy
 
-Text může být rozdělen na sekvence slov určité délky, jedno slovo (unigram), dvě slova (bigramy), tři slova (trigramy) nebo libovolný počet slov (n-gramy).
+Text lze rozdělit na posloupnosti slov o pevné délce: jedno slovo (unigram)dvě slova (bigramy)tři slova (trigramy) nebo libovolný počet slov (n-gramy).
 
-Například `rychlá červená liška přeskočila líného hnědého psa` s n-gram skóre 2 vytvoří následující n-gramy:
+Například `the quick red fox jumped over the lazy brown dog` při skóre n-gramu 2 vzniknou následující n-gramy:
 
-1. rychlá červená  
-2. červená liška  
-3. liška přeskočila  
-4. přeskočila líného  
-5. líného hnědého  
-6. hnědého psa  
+1. the quick 
+2. quick red 
+3. red fox
+4. fox jumped 
+5. jumped over 
+6. over the 
+7. the lazy 
+8. lazy brown 
+9. brown dog
 
-Může být snazší si to představit jako posuvné okno nad větou. Zde je to pro n-gramy o 3 slovech, n-gram je tučně v každé větě:
+Snadněji si to představíte jako posuvné okénko nad větou. Zde je příklad pro n-gramy o 3 slovech; v každé větě je n-gram vyznačen tučně:
 
-1.   <u>**rychlá červená liška**</u> přeskočila líného hnědého psa  
-2.   rychlá **<u>červená liška přeskočila</u>** líného hnědého psa  
-3.   rychlá červená **<u>liška přeskočila líného</u>** hnědého psa  
-4.   rychlá červená liška **<u>přeskočila líného hnědého</u>** psa  
-5.   rychlá červená liška přeskočila **<u>líného hnědého psa</u>**  
+1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
+2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
+3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
+4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
+5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
+6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
+7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
+8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![posuvné okno n-gramů](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![posuvné okénko n-gramů](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram hodnota 3: Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> Hodnota n-gramu 3: infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-### Extrakce podstatných jmenných frází
+### Extrakce jmenných frází
 
-Většina vět obsahuje podstatné jméno, které je předmětem nebo objektem věty. V angličtině je často identifikovatelné díky předcházejícímu 'a', 'an' nebo 'the'. Identifikace předmětu nebo objektu věty pomocí 'extrakce podstatné jmenné fráze' je běžnou úlohou v NLP při pokusu o pochopení významu věty.
+Ve většině vět se nachází podstatné jméno, které je podmětem nebo předmětem věty. V angličtině ho často poznáte podle toho, že před ním stojí člen „a“, „an“ nebo „the“. Určování podmětu nebo předmětu věty „extrakcí jmenné fráze“ je běžnou úlohou NLP při snaze porozumět významu věty.
 
-✅ Ve větě "Nemohu si vzpomenout na hodinu, místo, pohled nebo slova, která položila základ. Je to příliš dávno. Byl jsem uprostřed, než jsem si uvědomil, že jsem začal." dokážete identifikovat podstatné jmenné fráze?
+✅ Dokážete ve větě „I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.“ určit jmenné fráze?
 
-Ve větě `rychlá červená liška přeskočila líného hnědého psa` jsou 2 podstatné jmenné fráze: **rychlá červená liška** a **líný hnědý pes**.
+Ve větě `the quick red fox jumped over the lazy brown dog` jsou 2 jmenné fráze: **quick red fox** a **lazy brown dog**.
 
 ### Analýza sentimentu
 
-Věta nebo text může být analyzován z hlediska sentimentu, tedy jak *pozitivní* nebo *negativní* je. Sentiment se měří pomocí *polarizace* a *objektivity/subjektivity*. Polarizace se měří od -1.0 do 1.0 (negativní až pozitivní) a 0.0 do 1.0 (nejvíce objektivní až nejvíce subjektivní).
+U věty nebo textu lze analyzovat sentiment, tedy to, jak je *pozitivní* nebo *negativní. Měří se pomocí* polarity *a* objektivity *subjektivity/Polarita se měří od -1,0 do 1,0*. od negativní po pozitivní (a hodnota od 0,0 do 1,0) od maximálně objektivního po maximálně subjektivní (✅ Později se dozvíte, že sentiment lze pomocí strojového učení určovat různými způsoby. Jednou možností je vytvořit seznam slov a frází, které lidský odborník označil jako pozitivní nebo negativní, a tento model použít na text k výpočtu skóre polarity. Napadá vás, kdy by to mohlo fungovat dobře a kdy méně dobře?).
 
-✅ Později se naučíte, že existují různé způsoby, jak určit sentiment pomocí strojového učení, ale jedním ze způsobů je mít seznam slov a frází, které jsou lidským expertem kategorizovány jako pozitivní nebo negativní, a aplikovat tento model na text k výpočtu skóre polarizace. Vidíte, jak by to mohlo fungovat v některých situacích a méně dobře v jiných?
+Ohýbání slov
 
-### Inflekce
+### Ohýbání slov umožňuje získat od slova jeho jednotné nebo množné číslo.
 
-Inflekce umožňuje vzít slovo a získat jeho jednotné nebo množné číslo.
+Lemmatizace
 
-### Lemmatizace
+### Lema
 
-*Lemma* je kořenové nebo základní slovo pro sadu slov, například *letěl*, *letí*, *létání* mají lemma slovesa *letět*.
+je kořenové slovo neboli základní tvar skupiny slov, například *flew* flies *flying*, *mají jako lemmu sloveso*, *fly* Pro výzkumníky v oblasti NLP jsou k dispozici také užitečné databáze, zejména: *WordNet*.
 
-Existují také užitečné databáze dostupné pro výzkumníka NLP, zejména:
+WordNet
 
-### WordNet
+### je databáze slov, synonym, antonym a mnoha dalších údajů o slovech v mnoha různých jazycích. Je nesmírně užitečná při vytváření překladačů, kontroly pravopisu nebo jazykových nástrojů jakéhokoli typu.
 
-[WordNet](https://wordnet.princeton.edu/) je databáze slov, synonym, antonym a mnoha dalších detailů pro každé slovo v mnoha různých jazycích. Je neuvěřitelně užitečná při pokusu o vytváření překladů, kontrolu pravopisu nebo jazykových nástrojů jakéhokoli typu.
+[Knihovny NLP](https://wordnet.princeton.edu/) Naštěstí nemusíte všechny tyto techniky vytvářet sami, protože existují vynikající knihovny Pythonu, díky nimž jsou mnohem dostupnější i vývojářům, kteří se nespecializují na zpracování přirozeného jazyka ani strojové učení. V dalších lekcích najdete další příklady, zde se však seznámíte s několika užitečnými ukázkami, které vám pomohou s následujícím úkolem.
 
-## Knihovny NLP
+## Cvičení – použití
 
-Naštěstí nemusíte všechny tyto techniky vytvářet sami, protože existují vynikající knihovny v Pythonu, které je zpřístupňují vývojářům, kteří nejsou specializovaní na zpracování přirozeného jazyka nebo strojové učení. V dalších lekcích najdete více příkladů, ale zde se naučíte několik užitečných příkladů, které vám pomohou s dalším úkolem.
+knihovny
 
-### Cvičení - použití knihovny `TextBlob`
+### Použijeme knihovnu TextBlob, která nabízí užitečná rozhraní API pro řešení těchto typů úloh. TextBlob „stojí na ramenou obrů: `TextBlob` NLTK
 
-Použijme knihovnu TextBlob, protože obsahuje užitečná API pro řešení těchto typů úloh. TextBlob "stojí na obrovských ramenou [NLTK](https://nltk.org) a [pattern](https://github.com/clips/pattern) a dobře spolupracuje s oběma." Má značné množství ML zabudované ve svém API.
+a [pattern](https://nltk.org) a dobře spolupracuje s oběma.“ Její API obsahuje značné množství strojového učení. [Poznámka: Užitečný](https://github.com/clips/pattern)stručný úvod
 
-> Poznámka: Doporučuje se [rychlý průvodce](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) pro TextBlob, který je určen pro zkušené vývojáře v Pythonu.
+> knihovny TextBlob je k dispozici a doporučujeme ho zkušeným vývojářům v Pythonu [Při určování](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) jmenných frází 
 
-Při pokusu o identifikaci *podstatných jmenných frází* nabízí TextBlob několik možností extraktorů pro nalezení podstatných jmenných frází.
+TextBlob nabízí několik možností extraktorů pro hledání jmenných frází. *Podívejte se na*, Co se tu děje? 
 
-1. Podívejte se na `ConllExtractor`.
+1. ConllExtractor `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -132,24 +138,24 @@ Při pokusu o identifikaci *podstatných jmenných frází* nabízí TextBlob n�
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Co se zde děje? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) je "extraktor podstatných jmenných frází, který používá chunk parsing trénovaný na korpusu ConLL-2000." ConLL-2000 odkazuje na konferenci o zpracování přirozeného jazyka z roku 2000. Každý rok konference pořádala workshop na řešení obtížného problému NLP, a v roce 2000 to bylo chunkování podstatných jmenných frází. Model byl trénován na Wall Street Journal, s "sekcemi 15-18 jako trénovací data (211727 tokenů) a sekcí 20 jako testovací data (47377 tokenů)". Postupy použité můžete najít [zde](https://www.clips.uantwerpen.be/conll2000/chunking/) a [výsledky](https://ifarm.nl/erikt/research/np-chunking.html).
+    > je „extraktor jmenných frází, který využívá analýzu chunků natrénovanou na trénovacím korpusu ConLL-2000“. ConLL-2000 označuje konferenci Computational Natural Language Learning z roku 2000. Každý rok se na konferenci konal workshop věnovaný náročnému problému NLP; v roce 2000 šlo o chunkování podstatných jmen. Model byl natrénován na Wall Street Journal, přičemž „části 15–18 sloužily jako trénovací data [211727 tokenů](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) a část 20 jako testovací data (47377 tokenů) “. S použitými postupy se můžete seznámit (zde)a prohlédnout si [výsledky](https://www.clips.uantwerpen.be/conll2000/chunking/) Výzva – vylepšete svého chatbota pomocí NLP [V předchozí lekci jste vytvořili velmi jednoduchého chatbota pro otázky a odpovědi. Nyní můžete Marvina trochu zlidštit: analyzujte sentiment uživatelského vstupu a vypište odpovídající odpověď. Také budete muset rozpoznat](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Výzva - zlepšení vašeho bota pomocí NLP
+### a zeptat se na ni.
 
-V předchozí lekci jste vytvořili velmi jednoduchého Q&A bota. Nyní uděláte Marvina trochu empatičtějšího tím, že analyzujete váš vstup na sentiment a vytisknete odpověď odpovídající sentimentu. Budete také muset identifikovat `noun_phrase` a zeptat se na ni.
+Při vytváření lepšího konverzačního chatbota postupujte takto: `noun_phrase` Vypište pokyny, které uživateli poradí, jak s chatbotem komunikovat
 
-Vaše kroky při vytváření lepšího konverzačního bota:
+Spusťte smyčku
 
-1. Vytiskněte instrukce, jak komunikovat s botem
-2. Spusťte smyčku 
-   1. Přijměte uživatelský vstup
-   2. Pokud uživatel požádal o ukončení, ukončete
-   3. Zpracujte uživatelský vstup a určete odpovídající odpověď na sentiment
-   4. Pokud je v sentimentu detekována podstatná jmenná fráze, vytvořte její množné číslo a požádejte o další vstup na toto téma
-   5. Vytiskněte odpověď
-3. Vraťte se zpět ke kroku 2
+1. Přijměte vstup od uživatele
+2. Pokud chce uživatel skončit, ukončete program 
+   1. Zpracujte vstup uživatele a určete vhodnou reakci podle sentimentu
+   2. Pokud se v textu se sentimentem objeví jmenná fráze, převeďte ji do množného čísla a požádejte o další informace k danému tématu
+   3. Vypište odpověď
+   4. Vraťte se ke kroku 2
+   5. Zde je ukázka kódu pro určení sentimentu pomocí TextBlob. Všimněte si, že jsou zde pouze čtyři
+3. stupně
 
-Zde je ukázka kódu pro určení sentimentu pomocí TextBlob. Všimněte si, že existují pouze čtyři *stupně* odpovědi na sentiment (můžete jich mít více, pokud chcete):
+reakce podle sentimentu *ale můžete jich použít více* Zde je ukázkový výstup pro představu (vstup uživatele je na řádcích začínajících znakem):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -162,7 +168,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Zde je ukázkový výstup, který vás může vést (uživatelský vstup je na řádcích začínajících >):
+Jedním z možných řešení úkolu je (zde >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -181,33 +187,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Jedno možné řešení úkolu je [zde](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+✅ Ověření znalostí [Myslíte, že by empatické odpovědi dokázaly někoho „obelstít“ a přimět ho myslet si, že mu chatbot skutečně rozumí?](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Kontrola znalostí
+Díky určování jmenné fráze působí chatbot „věrohodněji“?
 
-1. Myslíte si, že empatické odpovědi by mohly 'oklamat' někoho, aby si myslel, že bot skutečně rozumí?  
-2. Dělá identifikace podstatné jmenné fráze bota více 'uvěřitelným'?  
-3. Proč by extrakce 'podstatné jmenné fráze' z věty byla užitečná věc?  
-
----
-
-Implementujte bota z předchozí kontroly znalostí a otestujte ho na příteli. Dokáže je oklamat? Dokážete udělat svého bota více 'uvěřitelným'?
-
-## 🚀Výzva
-
-Vezměte úkol z předchozí kontroly znalostí a zkuste ho implementovat. Otestujte bota na příteli. Dokáže je oklamat? Dokážete udělat svého bota více 'uvěřitelným'?
-
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
-
-## Přehled & Samostudium
-
-V následujících lekcích se dozvíte více o analýze sentimentu. Prozkoumejte tuto zajímavou techniku v článcích, jako jsou tyto na [KDNuggets](https://www.kdnuggets.com/tag/nlp)
-
-## Úkol 
-
-[Nechte bota odpovídat](assignment.md)
+1. Proč je užitečné extrahovat z věty „jmennou frázi“?
+2. Implementujte chatbota z předchozího ověření znalostí a vyzkoušejte ho na kamarádovi. Dokáže ho obelstít? Dokážete svého chatbota udělat „věrohodnějším“?
+3. 🚀 Výzva
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+Vyberte úlohu z předchozího ověření znalostí a zkuste ji implementovat. Vyzkoušejte chatbota na kamarádovi. Dokáže ho obelstít? Dokážete svého chatbota udělat „věrohodnějším“?
+
+## Kvíz po lekci
+
+Opakování a samostudium
+
+## [V několika následujících lekcích se dozvíte více o analýze sentimentu. Prozkoumejte tuto zajímavou techniku v článcích, jako jsou tyto na](https://ff-quizzes.netlify.app/en/ml/quiz/34)
+
+## KDNuggets
+
+Úkol [Nechte chatbota odpovídat](https://www.kdnuggets.com/tag/nlp)
+
+## Make a bot talk back 
+
+[Make a bot talk back](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

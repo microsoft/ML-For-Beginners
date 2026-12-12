@@ -1,118 +1,118 @@
-# Analýza sentimentu pomocí recenzí hotelů - zpracování dat
+# Analýza sentimentu recenzí hotelů – zpracování dat
 
-V této části použijete techniky z předchozích lekcí k provedení průzkumné analýzy velkého datového souboru. Jakmile získáte dobré porozumění užitečnosti jednotlivých sloupců, naučíte se:
+V této části použijete postupy z předchozích lekcí k průzkumné analýze velkého souboru dat. Až dobře porozumíte užitečnosti jednotlivých sloupců, naučíte se: 
 
 - jak odstranit nepotřebné sloupce
-- jak vypočítat nová data na základě existujících sloupců
-- jak uložit výsledný datový soubor pro použití v závěrečné výzvě
+- jak vypočítat nová data na základě stávajících sloupců
+- jak uložit výsledný soubor dat pro použití v závěrečné výzvě
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Úvod
 
-Doposud jste se naučili, že textová data se výrazně liší od číselných typů dat. Pokud jde o text napsaný nebo vyslovený člověkem, lze jej analyzovat za účelem nalezení vzorců, frekvencí, sentimentu a významu. Tato lekce vás zavede do skutečného datového souboru s reálnou výzvou: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, který je dostupný pod [licencí CC0: Public Domain](https://creativecommons.org/publicdomain/zero/1.0/). Data byla získána z Booking.com z veřejných zdrojů. Tvůrcem datového souboru je Jiashen Liu.
+Dosud jste se naučili, že textová data se od číselných typů dat značně liší. Text napsaný nebo pronesený člověkem lze analyzovat a hledat v něm vzorce a četnosti, sentiment i význam. V této lekci se seznámíte se skutečným souborem dat a skutečnou výzvou: **[515 tisíc recenzí hotelů v Evropě](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** a je k dispozici pod licencí [CC0: volné dílo](https://creativecommons.org/publicdomain/zero/1.0/). Data byla získána z veřejných zdrojů na Booking.com. Autorem souboru dat je Jiashen Liu.
 
 ### Příprava
 
 Budete potřebovat:
 
-* Schopnost spouštět .ipynb notebooky pomocí Pythonu 3
+* možnost spouštět notebooky .ipynb v Pythonu 3
 * pandas
-* NLTK, [který byste měli nainstalovat lokálně](https://www.nltk.org/install.html)
-* Datový soubor, který je dostupný na Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Po rozbalení má přibližně 230 MB. Stáhněte jej do kořenové složky `/data` spojené s těmito lekcemi NLP.
+* NLTK, [který si nainstalujte lokálně](https://www.nltk.org/install.html)
+* soubor dat dostupný na Kaggle [515 tisíc recenzí hotelů v Evropě](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Po rozbalení má přibližně 230 MB. Stáhněte jej do kořenové `/data` složky této série lekcí o NLP.
 
 ## Průzkumná analýza dat
 
-Tato výzva předpokládá, že vytváříte doporučovacího bota pro hotely pomocí analýzy sentimentu a hodnocení hostů. Datový soubor, který budete používat, obsahuje recenze 1493 různých hotelů v 6 městech.
+Předpokládá se, že v této výzvě vytváříte hotelového doporučovacího robota využívajícího analýzu sentimentu a hodnocení hostů. Soubor dat, se kterým budete pracovat, obsahuje recenze 1493 různých hotelů v 6 městech. 
 
-Pomocí Pythonu, datového souboru recenzí hotelů a analýzy sentimentu NLTK můžete zjistit:
+Pomocí Pythonu, souboru dat s recenzemi hotelů a analýzy sentimentu v NLTK můžete zjistit:
 
-* Jaká jsou nejčastěji používaná slova a fráze v recenzích?
-* Korelují oficiální *tagy* popisující hotel s hodnocením recenzí (např. jsou negativnější recenze pro konkrétní hotel od *Rodiny s malými dětmi* než od *Samostatného cestovatele*, což by mohlo naznačovat, že je lepší pro *Samostatné cestovatele*)?
-* Souhlasí skóre sentimentu NLTK s číselným hodnocením recenzenta?
+* Jaká slova a fráze se v recenzích používají nejčastěji?
+* Odpovídají oficiální *štítky* popisující hotel hodnocení recenzí (například zda jsou negativnější recenze konkrétního hotelu od  *rodin s malými dětmi* než od *osamělých cestovatelů*, což by mohlo naznačovat, že je vhodnější pro *osamělé cestovatele*?)
+* „Souhlasí“ skóre sentimentu NLTK s číselným hodnocením recenzenta hotelu?
 
-#### Datový soubor
+#### Soubor dat
 
-Prozkoumejme datový soubor, který jste stáhli a uložili lokálně. Otevřete soubor v editoru, jako je VS Code nebo dokonce Excel.
+Prozkoumejme soubor dat, který jste stáhli a uložili lokálně. Otevřete jej v editoru, jako je VS Code, nebo třeba v Excelu.
 
-Hlavičky v datovém souboru jsou následující:
+Záhlaví v souboru dat jsou následující:
 
-*Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
+*Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, štítky, days_since_review, zeměpisná šířka, zeměpisná délka*
 
-Zde jsou seskupeny způsobem, který může být snazší prozkoumat: 
-##### Sloupce hotelu
+Zde jsou seskupena způsobem, který by mohl usnadnit jejich prohlížení: 
+##### Sloupce týkající se hotelů
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (zeměpisná šířka), `lng` (zeměpisná délka)
-  * Pomocí *lat* a *lng* můžete vytvořit mapu v Pythonu zobrazující polohy hotelů (možná barevně odlišené podle negativních a pozitivních recenzí)
-  * Hotel_Address pro nás není zjevně užitečný a pravděpodobně jej nahradíme zemí pro snazší třídění a vyhledávání
+  * Pomocí *lat* a *lng* byste mohli v Pythonu vykreslit mapu s polohami hotelů (případně barevně rozlišenými podle negativních a pozitivních recenzí)
+  * Hotel_Address nám zjevně příliš nepomáhá, a nejspíš ji nahradíme údajem o zemi, který usnadní řazení a vyhledávání
 
-**Sloupce meta-recenze hotelu**
+**Sloupce s metadaty hotelů**
 
 * `Average_Score`
-  * Podle tvůrce datového souboru tento sloupec představuje *Průměrné skóre hotelu, vypočítané na základě posledního komentáře za poslední rok*. To se zdá být neobvyklý způsob výpočtu skóre, ale jedná se o získaná data, takže je prozatím můžeme brát jako daná. 
+  * Podle autora souboru dat tento sloupec obsahuje *průměrné hodnocení hotelu vypočítané na základě nejnovějšího komentáře za poslední rok*. Takový způsob výpočtu hodnocení je neobvyklý, ale jde o data získaná z webu, takže je zatím můžeme přijmout tak, jak jsou. 
   
-  ✅ Na základě ostatních sloupců v těchto datech, dokážete vymyslet jiný způsob výpočtu průměrného skóre?
+  ✅ Dokážete na základě ostatních sloupců v těchto datech vymyslet jiný způsob výpočtu průměrného hodnocení?
 
 * `Total_Number_of_Reviews`
-  * Celkový počet recenzí, které hotel obdržel - není jasné (bez napsání nějakého kódu), zda se to týká recenzí v datovém souboru.
+  * Celkový počet recenzí, které hotel obdržel – není jasné, (aniž bychom napsali nějaký kód,) zda se to týká recenzí v tomto souboru dat.
 * `Additional_Number_of_Scoring`
-  * To znamená, že bylo uděleno hodnocení, ale recenzent nenapsal žádnou pozitivní ani negativní recenzi.
+  * To znamená, že bylo uděleno hodnocení, ale recenzent nenapsal pozitivní ani negativní recenzi
 
-**Sloupce recenzí**
+**Sloupce s recenzemi**
 
 - `Reviewer_Score`
-  - Jedná se o číselnou hodnotu s maximálně 1 desetinným místem mezi minimální a maximální hodnotou 2.5 a 10
-  - Není vysvětleno, proč je nejnižší možné skóre 2.5
+  - Jde o číselnou hodnotu s nejvýše jedním desetinným místem, v rozmezí od minimální hodnoty 2,5 do maximální hodnoty 10
+  - Není vysvětleno, proč je nejnižším možným hodnocením 2,5
 - `Negative_Review`
-  - Pokud recenzent nic nenapsal, toto pole bude obsahovat "**No Negative**"
-  - Všimněte si, že recenzent může napsat pozitivní recenzi do sloupce Negative review (např. "na tomto hotelu není nic špatného")
+  - Pokud recenzent nic nenapsal, bude toto pole obsahovat "**Žádné negativní**"
+  - Všimněte si, že recenzent může do sloupce negativní recenze napsat pozitivní recenzi (například „na tomto hotelu není nic špatného“)
 - `Review_Total_Negative_Word_Counts`
-  - Vyšší počet negativních slov naznačuje nižší skóre (bez kontroly sentimentu)
+  - Vyšší počet negativních slov znamená nižší hodnocení (pokud neověříme sentiment)
 - `Positive_Review`
-  - Pokud recenzent nic nenapsal, toto pole bude obsahovat "**No Positive**"
-  - Všimněte si, že recenzent může napsat negativní recenzi do sloupce Positive review (např. "na tomto hotelu není vůbec nic dobrého")
+  - Pokud recenzent nic nenapsal, bude toto pole obsahovat "**Žádné pozitivní**"
+  - Všimněte si, že recenzent může do sloupce pozitivní recenze napsat negativní recenzi (například „na tomto hotelu není vůbec nic dobrého“)
 - `Review_Total_Positive_Word_Counts`
-  - Vyšší počet pozitivních slov naznačuje vyšší skóre (bez kontroly sentimentu)
+  - Vyšší počet pozitivních slov znamená vyšší hodnocení (pokud neověříme sentiment)
 - `Review_Date` a `days_since_review`
-  - Na recenzi by mohl být aplikován ukazatel čerstvosti nebo zastaralosti (starší recenze nemusí být tak přesné jako novější, protože se změnilo vedení hotelu, proběhla renovace nebo byl přidán bazén atd.)
+  - U recenze by se mohla použít míra aktuálnosti nebo zastaralosti (starší recenze nemusejí být tak přesné jako novější, protože se změnilo vedení hotelu, proběhla rekonstrukce nebo přibyl bazén apod.)
 - `Tags`
-  - Jedná se o krátké popisné štítky, které si recenzent může vybrat k popisu typu hosta (např. samostatný nebo rodina), typu pokoje, délky pobytu a způsobu, jakým byla recenze odeslána. 
-  - Bohužel použití těchto štítků je problematické, viz níže uvedená část, která pojednává o jejich užitečnosti.
+  - Jde o stručné popisy, které si recenzent může vybrat, aby uvedl, jakým typem hosta byl (například zda cestoval sám nebo s rodinou), jaký měl pokoj, jak dlouho se zdržel a jakým způsobem recenzi odeslal. 
+  - Používání těchto štítků je bohužel problematické. Jejich užitečnost rozebírá následující část.
 
-**Sloupce recenzenta**
+**Sloupce týkající se recenzentů**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - To by mohlo být faktorem v doporučovacím modelu, například pokud byste mohli určit, že plodnější recenzenti se stovkami recenzí byli spíše negativní než pozitivní. Nicméně recenzent konkrétní recenze není identifikován jedinečným kódem, a proto nemůže být propojen se sadou recenzí. Existuje 30 recenzentů se 100 nebo více recenzemi, ale je těžké vidět, jak by to mohlo pomoci doporučovacímu modelu.
+  - To by mohlo být jedním z faktorů v doporučovacím modelu. Například byste mohli zjistit, zda recenzenti s mnoha stovkami recenzí častěji píší negativní než pozitivní hodnocení. Recenzent konkrétní recenze však není označen jedinečným kódem, a proto jej nelze propojit se souborem jeho recenzí. Třicet recenzentů napsalo alespoň 100 recenzí, ale těžko říct, jak by to mohlo doporučovacímu modelu pomoci.
 - `Reviewer_Nationality`
-  - Někteří lidé by si mohli myslet, že určité národnosti mají větší tendenci dávat pozitivní nebo negativní recenze kvůli národnímu sklonu. Buďte opatrní při začleňování takových anekdotických názorů do svých modelů. Jedná se o národní (a někdy rasové) stereotypy a každý recenzent byl jedinec, který napsal recenzi na základě své zkušenosti. Mohla být filtrována skrze mnoho hledisek, jako jsou jejich předchozí pobyty v hotelu, vzdálenost, kterou cestovali, a jejich osobní temperament. Myslet si, že jejich národnost byla důvodem hodnocení, je těžké ospravedlnit.
+  - Někteří lidé se mohou domnívat, že některé národnosti častěji píší pozitivní nebo negativní recenze kvůli sklonům daným národností. Při začleňování takových nepodložených představ do modelů buďte opatrní. Jde o národní (a někdy rasové) stereotypy a každý recenzent je jednotlivec, který napsal recenzi na základě své zkušenosti. Tu mohlo ovlivnit mnoho faktorů, například předchozí pobyty v hotelech, vzdálenost, kterou urazil, nebo jeho osobní povaha. Je těžké obhájit tvrzení, že důvodem hodnocení byla jeho národnost.
 
 ##### Příklady
 
-| Average  Score | Total Number   Reviews | Reviewer   Score | Negative <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive   Review                 | Tags                                                                                      |
+| Průměrné hodnocení | Celkový počet recenzí | Hodnocení recenzenta | Negativní <br />recenze                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Pozitivní recenze                 | Štítky                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Toto aktuálně není hotel, ale staveniště. Byl jsem terorizován od brzkého rána a celý den nepřijatelným stavebním hlukem, zatímco jsem odpočíval po dlouhé cestě a pracoval v pokoji. Lidé pracovali celý den, např. s bouracími kladivy v sousedních pokojích. Požádal jsem o změnu pokoje, ale žádný tichý pokoj nebyl k dispozici. Aby toho nebylo málo, byl jsem přeúčtován. Odhlásil jsem se večer, protože jsem měl velmi brzy let a obdržel jsem odpovídající účet. O den později hotel provedl další poplatek bez mého souhlasu nad rámec rezervované ceny. Je to hrozné místo. Nezničte si pobyt tím, že si zde rezervujete. | Nic. Hrozné místo. Držte se dál. | Služební cesta, Pár, Standardní dvoulůžkový pokoj, Pobyt na 2 noci |
+| 7.8            | 1945                   | 2.5              | V současnosti to není hotel, ale staveniště. Od časného rána a celý den mě při odpočinku po dlouhé cestě terorizoval nepřijatelný stavební hluk. Pracovalo se celý den, například se sbíječkami v sousedních pokojích. Požádal jsem o změnu pokoje, ale žádný tichý nebyl k dispozici. Aby toho nebylo málo, naúčtovali mi příliš vysokou cenu. Odhlásil jsem se večer, protože jsem musel odjet velmi brzy ráno na let, a dostal jsem odpovídající účet. O den později mi hotel bez mého souhlasu naúčtoval další částku převyšující cenu rezervace. Je to hrozné místo. Netrestejte se tím, že si ho rezervujete. | Nic. Hrozné místo. Držte se dál. | Služební cesta                                Pár Standardní dvoulůžkový pokoj  Pobyt na 2 noci |
 
-Jak vidíte, tento host neměl šťastný pobyt v tomto hotelu. Hotel má dobré průměrné skóre 7.8 a 1945 recenzí, ale tento recenzent mu dal 2.5 a napsal 115 slov o tom, jak negativní byl jeho pobyt. Pokud by nenapsal nic do sloupce Positive_Review, mohli byste usoudit, že nebylo nic pozitivního, ale přesto napsal 7 slov varování. Pokud bychom pouze počítali slova místo významu nebo sentimentu slov, mohli bychom mít zkreslený pohled na záměr recenzenta. Podivně je jejich skóre 2.5 matoucí, protože pokud byl pobyt v hotelu tak špatný, proč mu vůbec dát nějaké body? Při bližším zkoumání datového souboru zjistíte, že nejnižší možné skóre je 2.5, nikoli 0. Nejvyšší možné skóre je 10.
+Jak vidíte, tento host si pobyt v hotelu neužil. Průměrné hodnocení hotelu je dobrých 7,8 a má 1945 recenzí, ale tento recenzent mu udělil 2,5 a napsal 115 slov o tom, jak špatný jeho pobyt byl. Kdyby do sloupce Positive_Review nenapsal vůbec nic, mohli byste usoudit, že na pobytu nebylo nic pozitivního. Napsal však 7 varovných slov. Kdybychom pouze počítali slova, místo abychom zohlednili jejich význam či sentiment, mohli bychom si záměr recenzenta vyložit zkresleně. Je zvláštní, že jeho hodnocení 2,5 je matoucí: pokud byl pobyt v hotelu tak špatný, proč mu vůbec udělit nějaké body? Při podrobnějším zkoumání souboru dat zjistíte, že nejnižší možné hodnocení je 2,5, nikoli 0. Nejvyšší možné hodnocení je 10.
 
-##### Tagy
+##### Štítky
 
-Jak bylo uvedeno výše, na první pohled se zdá, že použití `Tags` k kategorizaci dat dává smysl. Bohužel tyto tagy nejsou standardizované, což znamená, že v daném hotelu mohou být možnosti *Jednolůžkový pokoj*, *Dvoulůžkový pokoj* a *Pokoj s manželskou postelí*, ale v dalším hotelu jsou to *Deluxe jednolůžkový pokoj*, *Klasický pokoj s královskou postelí* a *Pokoj Executive s královskou postelí*. Mohou to být stejné věci, ale existuje tolik variací, že volba se stává:
+Jak už bylo zmíněno, na první pohled dává použití `Tags` ke kategorizaci dat smysl. Tyto štítky bohužel nejsou standardizované, takže se v jednom hotelu mohou používat možnosti *Jednolůžkový pokoj*, *Pokoj se dvěma lůžky*, a *Dvoulůžkový pokoj*, zatímco v dalším hotelu to mohou být *Jednolůžkový pokoj Deluxe*, *Pokoj Classic Queen*, a *Pokoj Executive King*. Může jít o stejné typy pokojů, ale variant je tolik, že se nabízí následující volby:
 
-1. Pokusit se změnit všechny termíny na jeden standard, což je velmi obtížné, protože není jasné, jak by měl být převod proveden v každém případě (např. *Klasický jednolůžkový pokoj* mapuje na *Jednolůžkový pokoj*, ale *Superior Queen Room with Courtyard Garden or City View* je mnohem těžší mapovat)
+1. Pokusit se převést všechny výrazy na jednotný standard. To je velmi obtížné, protože není jasné, jak by se měl převod v jednotlivých případech provést. (např. *klasický jednolůžkový pokoj* se převede na *jednolůžkový pokoj* ale *pokoj Superior Queen s výhledem do zahrady ve vnitrobloku nebo na město* se převádí mnohem obtížněji)
 
-1. Můžeme použít přístup NLP a měřit frekvenci určitých termínů, jako je *Samostatný*, *Obchodní cestovatel* nebo *Rodina s malými dětmi*, jak se vztahují na každý hotel, a zahrnout to do doporučení  
+1. Můžeme použít přístup NLP a měřit četnost určitých výrazů, například *Samostatně*, *Služební cestující*, nebo *Rodina s malými dětmi* ve vztahu ke každému hotelu a zohlednit je při tvorbě doporučení  
 
-Tagy jsou obvykle (ale ne vždy) jedno pole obsahující seznam 5 až 6 hodnot oddělených čárkami odpovídajících *Typu cesty*, *Typu hostů*, *Typu pokoje*, *Počtu nocí* a *Typu zařízení, na kterém byla recenze odeslána*. Nicméně, protože někteří recenzenti nevyplní každé pole (mohou jedno pole nechat prázdné), hodnoty nejsou vždy ve stejném pořadí.
+Štítky obvykle (ale ne vždy) tvoří jedno pole se seznamem 5 až 6 hodnot oddělených čárkami, které odpovídají položkám *Typ cesty*, *Typ hostů*, *Typ pokoje*, *Počet nocí*, a *Typ zařízení, ze kterého byla recenze odeslána*. Protože však někteří recenzenti nevyplní všechna pole (mohou některá nechat prázdná), hodnoty nejsou vždy ve stejném pořadí.
 
-Například vezměte *Typ skupiny*. V tomto poli ve sloupci `Tags` je 1025 unikátních možností a bohužel pouze některé z nich se týkají skupiny (některé jsou typ pokoje atd.). Pokud filtrujete pouze ty, které zmiňují rodinu, výsledky obsahují mnoho typů *Rodinný pokoj*. Pokud zahrnete termín *s*, tj. počítáte hodnoty *Rodina s*, výsledky jsou lepší, s více než 80 000 z 515 000 výsledků obsahujících frázi "Rodina s malými dětmi" nebo "Rodina se staršími dětmi".
+Vezměme si jako příklad *Typ skupiny*. V tomto poli je 1025 jedinečných možností ve `Tags` sloupci a bohužel jen některé z nich označují skupinu (některé označují například typ pokoje). Pokud vyfiltrujete pouze položky obsahující slovo „rodina“, výsledky zahrnují mnoho *pokojů pro rodiny* . Pokud zahrnete výraz *s*, tedy budete počítat hodnoty *Rodina s* , výsledky budou lepší: ve více než 80 000 z 515 000 výsledků se vyskytuje fráze „Rodina s malými dětmi“ nebo „Rodina se staršími dětmi“.
 
-To znamená, že sloupec tagů pro nás není úplně zbytečný, ale bude vyžadovat určitou práci, aby byl užitečný.
+Sloupec se štítky tedy není úplně zbytečný, ale bude potřeba zapracovat na tom, aby byl užitečný.
 
-##### Průměrné skóre hotelu
+##### Průměrné hodnocení hotelu
 
-Existuje řada zvláštností nebo nesrovnalostí v datovém souboru, které nemohu vysvětlit, ale jsou zde ilustrovány, abyste si je byli vědomi při vytváření svých modelů. Pokud na to přijdete, dejte nám prosím vědět v diskusní sekci!
+V souboru dat je několik zvláštností nebo nesrovnalostí, které nedokážu vysvětlit. Uvádím je zde, abyste o nich věděli při vytváření modelů. Pokud na to přijdete, dejte nám prosím vědět v diskuzní části!
 
-Datový soubor má následující sloupce týkající se průměrného skóre a počtu recenzí: 
+Soubor dat obsahuje následující sloupce týkající se průměrného hodnocení a počtu recenzí: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Datový soubor má následující sloupce týkající se průměrného skóre a 
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Hotel s největším počtem recenzí v tomto datovém souboru je *Britannia International Hotel Canary Wharf* s 4789 recenzemi z 515 000. Ale pokud se podíváme na hodnotu `Total_Number_of_Reviews` pro tento hotel, je to 9086. Mohli byste usoudit, že existuje mnohem více skóre bez recenzí, takže bychom možná měli přidat hodnotu sloupce `Additional_Number_of_Scoring`. Tato hodnota je 2682 a přidáním k 4789 dostaneme 7471, což je stále o 1615 méně než `Total_Number_of_Reviews`. 
+Hotel s největším počtem recenzí v tomto souboru dat je *Britannia International Hotel Canary Wharf* s 4789 recenzemi z celkových 515 000. Pokud se ale podíváme na hodnotu `Total_Number_of_Reviews` u tohoto hotelu, činí 9086. Mohli bychom usuzovat, že existuje mnoho hodnocení bez recenzí, takže bychom možná měli přičíst hodnotu sloupce `Additional_Number_of_Scoring` . Ta je 2682 a po přičtení k 4789 dostaneme 7471, což je stále o 1615 méně než `Total_Number_of_Reviews`. 
 
-Pokud vezmete sloupec `Average_Score`, mohli byste usoudit, že se jedná o průměr recenzí v datovém souboru, ale popis z Kaggle je "*Průměrné skóre hotelu, vypočítané na základě posledního komentáře za poslední rok*". To se nezdá být příliš užitečné, ale můžeme vypočítat vlastní průměr na základě skóre recenzí v datovém souboru. Použitím stejného hotelu jako příkladu je průměrné skóre hotelu uvedeno jako 7.1, ale vypočítané skóre (průměrné skóre recenzenta *v* datovém souboru) je 6.8. To je blízko, ale ne stejná hodnota, a můžeme pouze hádat, že skóre uvedená v recenzích `Additional_Number_of_Scoring` zvýšila průměr na 7.1. Bohužel bez možnosti testování nebo ověření tohoto tvrzení je obtížné použít nebo důvěřovat `Average_Score`, `Additional_Number_of_Scoring` a `Total_Number_of_Reviews`, když jsou založeny na datech, která nemáme.
+Pokud se podíváte na `Average_Score` sloupce, mohli byste usuzovat, že jde o průměr recenzí v souboru dat. Popis na Kaggle ale zní: "*Průměrné hodnocení hotelu vypočítané na základě nejnovějšího komentáře za poslední rok*". To se nezdá příliš užitečné, ale můžeme vypočítat vlastní průměr na základě hodnocení recenzí v souboru dat. Vezmeme-li jako příklad stejný hotel, jeho průměrné hodnocení je uvedeno jako 7,1, ale vypočítané hodnocení (průměrné hodnocení recenzentů *v* souboru dat) je 6,8. Je to blízko, ale nejde o stejnou hodnotu. Můžeme jen hádat, že recenze v `Additional_Number_of_Scoring` zvýšily průměr na 7,1. Toto tvrzení však nelze nijak ověřit ani prokázat, takže je obtížné důvěřovat `Average_Score`, `Additional_Number_of_Scoring` a `Total_Number_of_Reviews` pokud vycházejí z dat, která nemáme, nebo se na ně odkazují.
 
-Aby to bylo ještě složitější, hotel s druhým nejvyšším počtem recenzí má vypočítané průměrné skóre 8.12 a průměrné skóre v datovém souboru je 8.1. Je toto správné skóre náhoda, nebo je první hotel nesrovnalostí? 
+Situaci ještě komplikuje fakt, že hotel s druhým nejvyšším počtem recenzí má vypočítané průměrné hodnocení 8,12 a v souboru dat je uvedeno `Average_Score` 8,1. Je toto správné hodnocení pouhá náhoda, nebo je v údajích o prvním hotelu nesrovnalost? 
 
-S možností, že tyto hotely mohou být odlehlé hodnoty, a že možná většina hodnot odpovídá (ale některé z nějakého důvodu ne), napíšeme krátký program, který prozkoumá hodnoty v datovém souboru a určí správné použití (nebo nepoužití) hodnot.
-> 🚨 Poznámka k opatrnosti
+Pokud připustíme, že by tyto hotely mohly být odlehlé hodnoty a že se možná většina údajů shoduje (a jen některé se z nějakého důvodu liší) v další části napíšeme krátký program, který prozkoumá hodnoty v souboru dat a určí, jak je správně používat (nebo nepoužívat) .
+
+> 🚨 Upozornění
 >
-> Při práci s touto datovou sadou budete psát kód, který něco vypočítá z textu, aniž byste museli text sami číst nebo analyzovat. To je podstata NLP, interpretace významu nebo sentimentu bez nutnosti lidského zásahu. Je však možné, že některé negativní recenze přečtete. Důrazně vás žádám, abyste to nedělali, protože to není nutné. Některé z nich jsou hloupé nebo irelevantní negativní recenze na hotely, například "Počasí nebylo skvělé", což je něco, co hotel, ani nikdo jiný, nemůže ovlivnit. Ale některé recenze mají i temnou stránku. Někdy jsou negativní recenze rasistické, sexistické nebo ageistické. To je nešťastné, ale očekávané u datové sady získané z veřejné webové stránky. Někteří recenzenti zanechávají recenze, které by vám mohly připadat odpudivé, nepříjemné nebo znepokojivé. Je lepší nechat kód měřit sentiment, než je číst sami a být znepokojeni. To znamená, že takové recenze píše menšina, ale přesto existují.
-## Cvičení - Průzkum dat
+> Při práci s touto datovou sadou budete psát kód, který z textu něco vypočítá, aniž byste jej museli sami číst nebo analyzovat. To je podstata NLP: interpretovat význam nebo sentiment bez nutnosti zapojit člověka. Je však možné, že si některé negativní recenze přečtete. Doporučuji vám to nedělat, protože nemusíte. Některé jsou pošetilé nebo se týkají nepodstatných negativních hodnocení hotelů, například „Počasí nebylo nic moc“ – což hotel, a vlastně nikdo jiný, nemůže ovlivnit. Některé recenze ale mají i svou temnou stránku. Negativní recenze jsou někdy rasistické, sexistické nebo diskriminační vůči starším lidem. Je to politováníhodné, ale u datové sady získané z veřejného webu se to dá očekávat. Někteří recenzenti píší věci, které by vám mohly připadat nevkusné, nepříjemné nebo znepokojivé. Lepší je nechat kód změřit sentiment, než si je sami číst a rozrušit se. To neznamená, že takové věci píše většina recenzentů, ale přesto se vyskytují. 
+
+## Cvičení – průzkum dat
 ### Načtení dat
 
-To bylo dost vizuálního zkoumání dat, teď napíšete nějaký kód a získáte odpovědi! Tato část využívá knihovnu pandas. Vaším úplně prvním úkolem je zajistit, že dokážete načíst a přečíst data z CSV souboru. Knihovna pandas má rychlý nástroj pro načítání CSV, jehož výsledek je uložen do dataframe, stejně jako v předchozích lekcích. CSV, které načítáme, obsahuje přes půl milionu řádků, ale pouze 17 sloupců. Pandas vám nabízí mnoho výkonných způsobů, jak pracovat s dataframe, včetně možnosti provádět operace na každém řádku.
+Dost bylo vizuálního zkoumání dat, teď napíšete nějaký kód a získáte odpovědi! Tato část používá knihovnu pandas. Vaším úplně prvním úkolem je ověřit, že dokážete načíst a přečíst data CSV. Knihovna pandas nabízí rychlé načítání souborů CSV a výsledek se uloží do datového rámce, stejně jako v předchozích lekcích. Načítaný soubor CSV má přes půl milionu řádků, ale pouze 17 sloupců. Pandas nabízí mnoho účinných způsobů práce s datovým rámcem, včetně možnosti provádět operace v každém řádku. 
 
-Od této chvíle v této lekci budou ukázky kódu, vysvětlení kódu a diskuze o tom, co výsledky znamenají. Použijte přiložený _notebook.ipynb_ pro svůj kód.
+Od této chvíle se v lekci budou objevovat úryvky kódu, jejich vysvětlení i komentáře k tomu, co výsledky znamenají. Použijte přiložený _notebook.ipynb_ pro svůj kód.
 
-Začněme načtením datového souboru, který budete používat:
+Začněme načtením datového souboru, se kterým budete pracovat:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Jakmile jsou data načtena, můžeme na nich provádět některé operace. Tento kód ponechte na začátku svého programu pro další část.
+Teď, když jsou data načtena, můžeme s nimi provádět různé operace. V další části ponechte tento kód na začátku programu.
 
-## Průzkum dat
+## Prozkoumání dat
 
-V tomto případě jsou data již *čistá*, což znamená, že jsou připravena k práci a neobsahují znaky v jiných jazycích, které by mohly způsobit problémy algoritmům očekávajícím pouze anglické znaky.
+V tomto případě jsou data již *vyčištěná*, to znamená, že jsou připravena k práci a neobsahují znaky v jiných jazycích, které by mohly zmást algoritmy očekávající pouze anglické znaky. 
 
-✅ Může se stát, že budete pracovat s daty, která vyžadují počáteční zpracování, aby byla připravena pro aplikaci NLP technik, ale tentokrát to není nutné. Pokud by to bylo potřeba, jak byste se vypořádali s neanglickými znaky?
+✅ Možná budete muset pracovat s daty, která před použitím technik NLP vyžadují počáteční zpracování a úpravu formátu, tentokrát to ale není potřeba. Jak byste postupovali, kdybyste museli zpracovávat znaky jiných jazyků?
 
-Ujistěte se, že jakmile jsou data načtena, můžete je prozkoumat pomocí kódu. Je velmi snadné zaměřit se na sloupce `Negative_Review` a `Positive_Review`. Tyto sloupce obsahují přirozený text, který vaše NLP algoritmy mohou zpracovat. Ale počkejte! Než se pustíte do NLP a analýzy sentimentu, měli byste podle níže uvedeného kódu ověřit, zda hodnoty uvedené v datasetu odpovídají hodnotám, které vypočítáte pomocí pandas.
+Chvíli se ujistěte, že po načtení můžete data prozkoumávat pomocí kódu. Je velmi snadné chtít zaměřit se na `Negative_Review` a `Positive_Review` sloupce. Jsou vyplněné přirozeným textem, který budou vaše algoritmy NLP zpracovávat. Ale počkat! Než se pustíte do NLP a analýzy sentimentu, měli byste podle níže uvedeného kódu ověřit, zda hodnoty uvedené v datové sadě odpovídají hodnotám vypočítaným pomocí pandas.
 
-## Operace s dataframe
+## Operace s datovým rámcem
 
-Prvním úkolem v této lekci je ověřit, zda následující tvrzení jsou správná, tím, že napíšete kód, který zkoumá dataframe (bez jeho změny).
+Prvním úkolem v této lekci je ověřit, zda jsou následující tvrzení správná. Napište kód, který prozkoumá datový rámec (aniž by ho změnil).
 
-> Stejně jako u mnoha programovacích úkolů existuje několik způsobů, jak to provést, ale dobrá rada je udělat to co nejjednodušším a nejpřehlednějším způsobem, zejména pokud bude snazší pochopit váš kód, když se k němu v budoucnu vrátíte. U dataframe existuje komplexní API, které často nabízí efektivní způsob, jak dosáhnout toho, co potřebujete.
+> Stejně jako u mnoha programátorských úkolů existuje několik způsobů, jak je splnit. Dobrou radou je zvolit co nejjednodušší postup, zvlášť pokud bude díky tomu kód srozumitelnější, až se k němu v budoucnu vrátíte. Datové rámce mají rozsáhlé API, které často nabízí efektivní způsob, jak dosáhnout požadovaného výsledku.
 
-Považujte následující otázky za programovací úkoly a pokuste se na ně odpovědět bez nahlížení do řešení.
+Následující otázky považujte za programátorské úkoly a pokuste se na ně odpovědět, aniž byste se dívali na řešení. 
 
-1. Vytiskněte *rozměry* dataframe, který jste právě načetli (rozměry jsou počet řádků a sloupců).
-2. Vypočítejte frekvenční počet pro národnosti recenzentů:
-   1. Kolik různých hodnot je ve sloupci `Reviewer_Nationality` a jaké jsou?
-   2. Která národnost recenzentů je v datasetu nejčastější (vytiskněte zemi a počet recenzí)?
-   3. Jakých je dalších 10 nejčastěji se vyskytujících národností a jejich frekvenční počet?
-3. Který hotel byl nejčastěji recenzován pro každou z 10 nejčastějších národností recenzentů?
-4. Kolik recenzí je na každý hotel (frekvenční počet hotelů) v datasetu?
-5. Ačkoli dataset obsahuje sloupec `Average_Score` pro každý hotel, můžete také vypočítat průměrné skóre (získáním průměru všech skóre recenzentů v datasetu pro každý hotel). Přidejte nový sloupec do svého dataframe s názvem `Calc_Average_Score`, který obsahuje tento vypočítaný průměr. 
-6. Mají některé hotely stejné (zaokrouhlené na 1 desetinné místo) hodnoty `Average_Score` a `Calc_Average_Score`?
-   1. Zkuste napsat Python funkci, která přijímá Series (řádek) jako argument a porovnává hodnoty, přičemž tiskne zprávu, když hodnoty nejsou stejné. Poté použijte metodu `.apply()` k zpracování každého řádku pomocí této funkce.
-7. Vypočítejte a vytiskněte, kolik řádků má ve sloupci `Negative_Review` hodnotu "No Negative".
-8. Vypočítejte a vytiskněte, kolik řádků má ve sloupci `Positive_Review` hodnotu "No Positive".
-9. Vypočítejte a vytiskněte, kolik řádků má ve sloupci `Positive_Review` hodnotu "No Positive" **a** ve sloupci `Negative_Review` hodnotu "No Negative".
+1. Vypište *tvar* právě načteného datového rámce (tvar udává počet řádků a sloupců)
+2. Vypočítejte četnost jednotlivých národností recenzentů:
+   1. Kolik různých hodnot obsahuje sloupec `Reviewer_Nationality` a jaké to jsou?
+   2. Která národnost recenzentů je v datové sadě nejčastější (vypište zemi a počet recenzí)?
+   3. Kterých dalších 10 národností se vyskytuje nejčastěji a jaká je jejich četnost?
+3. Který hotel měl nejvíce recenzí od příslušníků každé z 10 nejčastějších národností recenzentů?
+4. Kolik recenzí připadá na jednotlivé hotely (četnost hotelu) v datové sadě?
+5. Přestože existuje sloupec `Average_Score` pro každý hotel v datové sadě, můžete také vypočítat průměrné skóre (jako průměr skóre všech recenzentů daného hotelu v datové sadě). Přidejte do datového rámce nový sloupec s názvem `Calc_Average_Score` obsahující vypočítaný průměr. 
+6. Mají některé hotely stejné (zaokrouhlené na jedno desetinné místo) `Average_Score` ? `Calc_Average_Score`?
+   1. Zkuste napsat funkci Pythonu, která přijímá objekt Series (řádek) jako argument a porovnává hodnoty; pokud se neshodují, vypíše zprávu. Poté použijte metodu `.apply()` ke zpracování každého řádku pomocí této funkce.
+7. Vypočítejte a vypište počet řádků, jejichž hodnoty ve sloupci `Negative_Review` jsou „No Negative“ 
+8. Vypočítejte a vypište počet řádků, jejichž hodnoty ve sloupci `Positive_Review` jsou „No Positive“
+9. Vypočítejte a vypište počet řádků, jejichž hodnoty ve sloupci `Positive_Review` jsou „No Positive“ **a** `Negative_Review` „No Negative“
+### Řešení pomocí kódu
 
-### Odpovědi na kód
-
-1. Vytiskněte *rozměry* dataframe, který jste právě načetli (rozměry jsou počet řádků a sloupců).
+1. Vypište *tvar* právě načteného datového rámce (tvar udává počet řádků a sloupců)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Vypočítejte frekvenční počet pro národnosti recenzentů:
+2. Vypočítejte četnost jednotlivých národností recenzentů:
 
-   1. Kolik různých hodnot je ve sloupci `Reviewer_Nationality` a jaké jsou?
-   2. Která národnost recenzentů je v datasetu nejčastější (vytiskněte zemi a počet recenzí)?
+   1. Kolik různých hodnot obsahuje sloupec `Reviewer_Nationality` a jaké to jsou?
+   2. Která národnost recenzentů je v datové sadě nejčastější (vypište zemi a počet recenzí)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Jakých je dalších 10 nejčastěji se vyskytujících národností a jejich frekvenční počet?
+   3. Kterých dalších 10 národností se vyskytuje nejčastěji a jaká je jejich četnost?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
        France                        7296
       ```
 
-3. Který hotel byl nejčastěji recenzován pro každou z 10 nejčastějších národností recenzentů?
+3. Který hotel měl nejvíce recenzí od příslušníků každé z 10 nejčastějších národností recenzentů?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Kolik recenzí je na každý hotel (frekvenční počet hotelů) v datasetu?
+4. Kolik recenzí připadá na jednotlivé hotely (četnost hotelu) v datové sadě?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Můžete si všimnout, že výsledky *počítané v datasetu* neodpovídají hodnotě ve `Total_Number_of_Reviews`. Není jasné, zda tato hodnota v datasetu představovala celkový počet recenzí, které hotel měl, ale ne všechny byly získány, nebo nějaký jiný výpočet. `Total_Number_of_Reviews` není použit v modelu kvůli této nejasnosti.
+   Možná jste si všimli, že počet recenzí *uvedený v datové sadě* se neshoduje s hodnotou ve sloupci `Total_Number_of_Reviews`. Není jasné, zda tato hodnota v datové sadě představuje celkový počet recenzí hotelu, i když nebyly všechny staženy, nebo zda jde o jiný výpočet. `Total_Number_of_Reviews` kvůli této nejasnosti se v modelu nepoužívá.
 
-5. Ačkoli dataset obsahuje sloupec `Average_Score` pro každý hotel, můžete také vypočítat průměrné skóre (získáním průměru všech skóre recenzentů v datasetu pro každý hotel). Přidejte nový sloupec do svého dataframe s názvem `Calc_Average_Score`, který obsahuje tento vypočítaný průměr. Vytiskněte sloupce `Hotel_Name`, `Average_Score` a `Calc_Average_Score`.
+5. Přestože existuje sloupec `Average_Score` pro každý hotel v datové sadě, můžete také vypočítat průměrné skóre (jako průměr skóre všech recenzentů daného hotelu v datové sadě). Přidejte do datového rámce nový sloupec s názvem `Calc_Average_Score` obsahující vypočítaný průměr. Vypište sloupce `Hotel_Name`, `Average_Score`, a `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Můžete se také divit hodnotě `Average_Score` a proč se někdy liší od vypočítaného průměrného skóre. Jelikož nemůžeme vědět, proč některé hodnoty odpovídají, ale jiné mají rozdíl, je v tomto případě nejbezpečnější použít skóre recenzí, které máme, k výpočtu průměru sami. Nicméně rozdíly jsou obvykle velmi malé, zde jsou hotely s největší odchylkou od průměru datasetu a vypočítaného průměru:
+   Možná vás také zajímá hodnota `Average_Score` a proč se někdy liší od vypočítaného průměrného skóre. Nemůžeme vědět, proč se některé hodnoty shodují, zatímco jiné se liší. V tomto případě je proto nejbezpečnější vypočítat průměr sami z dostupných skóre recenzí. Rozdíly jsou obvykle velmi malé; zde jsou hotely s největší odchylkou mezi průměrem v datové sadě a vypočítaným průměrem:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Pouze 1 hotel má rozdíl skóre větší než 1, což znamená, že rozdíl můžeme pravděpodobně ignorovat a použít vypočítané průměrné skóre.
+   Rozdíl ve skóre větší než 1 má pouze jeden hotel, takže rozdíl můžeme pravděpodobně ignorovat a použít vypočítané průměrné skóre.
 
-6. Vypočítejte a vytiskněte, kolik řádků má ve sloupci `Negative_Review` hodnotu "No Negative".
+6. Vypočítejte a vypište počet řádků, jejichž hodnoty ve sloupci `Negative_Review` jsou „No Negative“ 
 
-7. Vypočítejte a vytiskněte, kolik řádků má ve sloupci `Positive_Review` hodnotu "No Positive".
+7. Vypočítejte a vypište počet řádků, jejichž hodnoty ve sloupci `Positive_Review` jsou „No Positive“
 
-8. Vypočítejte a vytiskněte, kolik řádků má ve sloupci `Positive_Review` hodnotu "No Positive" **a** ve sloupci `Negative_Review` hodnotu "No Negative".
+8. Vypočítejte a vypište počet řádků, jejichž hodnoty ve sloupci `Positive_Review` jsou „No Positive“ **a** `Negative_Review` „No Negative“
 
    ```python
    # with lambdas:
@@ -360,7 +361,7 @@ Považujte následující otázky za programovací úkoly a pokuste se na ně od
 
 ## Jiný způsob
 
-Jiný způsob, jak počítat položky bez použití Lambdas, a použít sum k počítání řádků:
+Další možností je spočítat položky bez použití lambda funkcí a k počítání řádků použít sum:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Jiný způsob, jak počítat položky bez použití Lambdas, a použít sum k po
    Sum took 0.19 seconds
    ```
 
-   Můžete si všimnout, že existuje 127 řádků, které mají hodnoty "No Negative" a "No Positive" ve sloupcích `Negative_Review` a `Positive_Review`. To znamená, že recenzent dal hotelu číselné skóre, ale odmítl napsat pozitivní nebo negativní recenzi. Naštěstí je to malý počet řádků (127 z 515738, tedy 0,02 %), takže to pravděpodobně neovlivní náš model nebo výsledky žádným konkrétním směrem, ale možná jste nečekali, že dataset recenzí bude obsahovat řádky bez recenzí, takže stojí za to prozkoumat data a objevit takové řádky.
+   Možná jste si všimli, že 127 řádků má ve sloupcích hodnoty „No Negative“ i „No Positive“ `Negative_Review` a `Positive_Review` v uvedeném pořadí. To znamená, že recenzent udělil hotelu číselné skóre, ale nenapsal ani pozitivní, ani negativní recenzi. Naštěstí jde o malý počet řádků (127 z 515738, tedy 0,02 %), takže to pravděpodobně neovlivní náš model ani výsledky žádným konkrétním směrem. Možná jste ale nečekali, že datová sada recenzí bude obsahovat řádky bez recenzí, proto se vyplatí data prozkoumat a takové řádky odhalit.
 
-Nyní, když jste prozkoumali dataset, v další lekci budete filtrovat data a přidávat analýzu sentimentu.
+Teď, když jste datovou sadu prozkoumali, budete v příští lekci data filtrovat a přidáte analýzu sentimentu.
 
 ---
-## 🚀Výzva
+## 🚀 Výzva
 
-Tato lekce ukazuje, jak je, jak jsme viděli v předchozích lekcích, kriticky důležité porozumět svým datům a jejich zvláštnostem před prováděním operací na nich. Textová data obzvláště vyžadují pečlivé zkoumání. Prozkoumejte různé datové sady bohaté na text a zjistěte, zda dokážete objevit oblasti, které by mohly zavést zkreslení nebo ovlivnit sentiment modelu.
+Tato lekce ukazuje, stejně jako ty předchozí, jak zásadní je porozumět svým datům a jejich specifikům ještě předtím, než s nimi začnete pracovat. Zvláštní pozornost vyžadují zejména textová data. Prozkoumejte různé datové sady s velkým množstvím textu a zkuste zjistit, zda neobsahují prvky, které by mohly do modelu vnést zkreslení nebo ovlivnit výsledky analýzy sentimentu. 
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Recenze & Samostudium
+## Opakování a samostudium
 
-Vezměte [tuto vzdělávací cestu o NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott), abyste objevili nástroje, které můžete vyzkoušet při vytváření modelů zaměřených na řeč a text.
+Projděte si [tuto studijní cestu o NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) a objevte nástroje, které můžete vyzkoušet při tvorbě modelů pracujících s řečí a velkým množstvím textu.
 
 ## Zadání 
 
@@ -404,5 +405,7 @@ Vezměte [tuto vzdělávací cestu o NLP](https://docs.microsoft.com/learn/paths
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

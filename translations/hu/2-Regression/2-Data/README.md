@@ -1,60 +1,60 @@
-# Regressziós modell építése Scikit-learn segítségével: adatok előkészítése és vizualizálása
+# Regressziós modell készítése Scikit-learnnel: adatok előkészítése és vizualizálása
 
 ![Adatvizualizációs infografika](../../../../translated_images/hu/data-visualization.54e56dded7c1a804.webp)
 
-Infografika készítője: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+Az infografikát készítette: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Ez a lecke elérhető R-ben is!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Ez a lecke R-ben is elérhető!!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Bevezetés
 
-Most, hogy készen állsz a szükséges eszközökkel a gépi tanulási modellek építésének elkezdéséhez Scikit-learn segítségével, ideje elkezdeni kérdéseket feltenni az adataidnak. Amint dolgozol az adatokkal és alkalmazod az ML megoldásokat, nagyon fontos megérteni, hogyan kell megfelelő kérdést feltenni az adatbázisod potenciáljának felszabadításához.
+Most, hogy beállítottad a Scikit-learnnel történő gépi tanulási modellek készítéséhez szükséges eszközöket, elkezdhetsz kérdéseket feltenni az adataidnak. Az adatokkal végzett munka és az ML-megoldások alkalmazása során nagyon fontos, hogy megértsd, hogyan kell feltenni a megfelelő kérdést, hogy megfelelően kiaknázhasd az adathalmazodban rejlő lehetőségeket.
 
 Ebben a leckében megtanulod:
 
 - Hogyan készítsd elő az adataidat a modellépítéshez.
-- Hogyan használd a Matplotlib-et az adatok vizualizációjához.
-- Hogyan használd a Seaborn-t kifejezőbb adatvizualizációhoz.
+- Hogyan használd a Matplotlibet adatvizualizációra.
+- Hogyan használd a Seabornt kifejezőbb adatvizualizációra.
 
-## A helyes kérdés feltevése az adataiddal kapcsolatban
+## A megfelelő kérdés feltevése az adataidnak
 
-A megválaszolandó kérdés meghatározza, hogy milyen típusú ML algoritmusokat fogsz használni. És a válasz minősége jelentősen függ az adatok természetétől.
+A megválaszolandó kérdés határozza meg, hogy milyen típusú ML-algoritmusokat használsz. A kapott válasz minősége pedig nagymértékben függ az adataid természetétől.
 
-Nézd meg a [leckéhez adott adatokat](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv). Megnyithatod ezt a .csv fájlt VS Code-ban. Egy gyors átfutás azonnal mutatja, hogy vannak üres mezők, és vegyesen szerepelnek sztring és numerikus adatok. Van egy furcsa oszlop is 'Package' néven, ahol az adatok között 'zsákok', 'ládák' és más értékek is szerepelnek. Az adatok valójában eléggé rendezetlenek.
+Vess egy pillantást a [adatokra](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) ehhez a leckéhez. Ezt a .csv fájlt megnyithatod a VS Code-ban. Egy gyors átfutásból rögtön látszik, hogy vannak benne üres cellák, valamint szöveges és numerikus adatok vegyesen. Van egy furcsa, „Package” nevű oszlop is, ahol az adatok között „sacks”, „bins” és egyéb értékek szerepelnek. Valójában elég kuszák az adatok.
 
-[![ML kezdőknek - Hogyan elemezz és tisztíts egy adatbázist](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML kezdőknek - Hogyan elemezz és tisztíts egy adatbázist")
+[![Gépi tanulás kezdőknek – Adathalmaz elemzése és tisztítása](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Kattints a fenti képre egy rövid videóért, amely végigvezet az adatok előkészítésén ehhez a leckéhez.
+> 🎥 Kattints a fenti képre, ha rövid videóban szeretnéd végigkövetni az adatok előkészítését ehhez a leckéhez.
 
-Valójában nem gyakori, hogy egy teljesen kész, azonnal használható adatbázist kapjunk egy ML modell létrehozásához. Ebben a leckében megtanulod, hogyan készíts elő egy nyers adatbázist szabványos Python könyvtárak használatával. Megtanulsz különféle technikákat is az adatok vizualizálására.
+Valójában nem túl gyakori, hogy az ember egy teljesen kész, azonnal ML-modell létrehozására használható adathalmazt kapjon. Ebben a leckében megtanulod, hogyan készíts elő egy nyers adathalmazt szabványos Python-könyvtárak használatával. Emellett különféle adatvizualizációs technikákat is megismerhetsz.
 
-## Esettanulmány: 'a tökpiac'
+## Esettanulmány: „a sütőtökpiac”
 
-Ebben a mappában található egy .csv fájl a gyökér `data` mappában, amelynek neve [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), és tartalmaz 1757 sort a tökpiac adatairól, városonként csoportosítva. Ez nyers adat az Egyesült Államok Mezőgazdasági Minisztériuma által közzétett [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) adatforrásból.
+Ebben a mappában a gyökérkönyvtárban találsz egy .csv fájlt, `data` amelynek neve [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) és amely 1757 sornyi adatot tartalmaz a sütőtökpiacról, városok szerint csoportosítva. Ezek nyers adatok, amelyeket az Egyesült Államok Mezőgazdasági Minisztériuma által közzétett [Speciális termények terminálpiacainak szabványos jelentései](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) közül nyertünk ki.
 
-### Az adatok előkészítése
+### Adatok előkészítése
 
-Ezek az adatok közkinccsé váltak. Sok különálló fájlban tölthetők le, városonként az USDA weboldaláról. Azért, hogy ne legyen túl sok külön fájl, az összes városi adatot egy táblázatba fűztük össze, tehát már részben _előkészítettük_ az adatokat. Ezután nézzük meg közelebbről az adatokat.
+Ezek az adatok közkincsnek minősülnek. Városonként, különálló fájlokban tölthetők le az USDA webhelyéről. Annak érdekében, hogy ne kelljen túl sok külön fájllal dolgozni, az összes város adatait egy táblázatba fűztük össze, így már _előkészítettük_ az adatokat egy kicsit. Most nézzük meg közelebbről őket.
 
-### A tökadatok – első következtetések
+### A sütőtökadatok – első következtetések
 
-Mit veszel észre ezekről az adatokról? Már láttad, hogy vegyesen vannak benne szöveges értékek, számok, üres cellák és furcsa értékek, amelyeket értelmezni kell.
+Mit veszel észre ezeken az adatokon? Már láttad, hogy szövegek, számok, üres cellák és furcsa értékek keverednek bennük, amelyeket értelmezned kell.
 
-Milyen kérdést tehetnél fel ezeknek az adatoknak regressziós módszerrel? Például: "Milyen az adott hónapra vonatkozó tök ára?". Ha újra megnézed az adatokat, van néhány módosítás, amelyet el kell végezni, hogy létrehozd a feladathoz szükséges adatszerkezetet.
-## Gyakorlat – elemezd a tök adatokat
+Milyen kérdést tehetsz fel ezeknek az adatoknak egy regressziós technika segítségével? Például: „Jósoljuk meg az adott hónapban eladásra kínált sütőtök árát.” Ha újra megnézed az adatokat, láthatod, hogy néhány módosításra van szükség ahhoz, hogy létrehozd a feladathoz szükséges adatszerkezetet.
+## Gyakorlat – a sütőtökadatok elemzése
 
-Használjuk a [Pandas](https://pandas.pydata.org/)-t (a neve a `Python Data Analysis` szavakból ered), amely nagyon hasznos eszköz az adatok alakítására, hogy elemezzük és előkészítsük ezt a tök adatbázist.
+Használjuk a [Pandast](https://pandas.pydata.org/), (a neve ennek a rövidítése: `Python Data Analysis`) egy nagyon hasznos eszköz az adatok alakításához, elemzéséhez és a sütőtökadatok előkészítéséhez.
 
-### Először, ellenőrizd a hiányzó dátumokat
+### Először ellenőrizzük, hogy hiányoznak-e dátumok
 
-Először meg kell tenned a hiányzó dátumok ellenőrzésének lépéseit:
+Első lépésként ellenőrizned kell, hogy hiányoznak-e dátumok:
 
-1. Alakítsd át a dátumokat hónap formátumra (az adatok amerikai dátumformátumúak, vagyis `HH/NN/ÉÉÉÉ`).
-2. Válogasd ki a hónapokat egy új oszlopba.
+1. Alakítsd át a dátumokat havi formátumra (ezek amerikai dátumok, ezért a formátumuk `MM/DD/YYYY`).
+2. Nyerj ki egy új oszlopba a hónap értékét.
 
-Nyisd meg a _notebook.ipynb_ fájlt a Visual Studio Code-ban, és importáld az adatokat egy új Pandas dataframe-be.
+Nyisd meg a _notebook.ipynb_ fájlt a Visual Studio Code-ban, és importáld a táblázatot egy új Pandas-adatkeretbe.
 
 1. Használd a `head()` függvényt az első öt sor megtekintéséhez.
 
@@ -64,28 +64,28 @@ Nyisd meg a _notebook.ipynb_ fájlt a Visual Studio Code-ban, és importáld az 
     pumpkins.head()
     ```
 
-    ✅ Milyen függvényt használnál az utolsó öt sor megtekintéséhez?
+    ✅ Melyik függvénnyel tekintenéd meg az utolsó öt sort?
 
-1. Ellenőrizd, hogy van-e hiányzó adat a jelenlegi dataframe-ben:
+1. Ellenőrizd, vannak-e hiányzó adatok az aktuális adatkeretben:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Van hiányzó adat, de lehet, hogy nem számít a feladat szempontjából.
+    Vannak hiányzó adatok, de lehet, hogy ez nem számít az adott feladat szempontjából.
 
-1. Hogy könnyebb legyen a munkád a dataframe-vel, válaszd ki csak azokat az oszlopokat, amikre szükséged van, a `loc` függvény segítségével, amely az eredeti dataframe-ből kiválaszt egy csoport sort (az első paraméterként átadott) és oszlopot (a második paraméter). Az alábbi `:` kifejezés minden sort jelent.
+1. A könnyebb munkavégzés érdekében válaszd ki az adatkeretből csak a szükséges oszlopokat a `loc` függvénnyel, amely az eredeti adatkeretből sorok egy csoportját emeli ki (az első paraméterként átadott érték alapján) és az oszlopokat (a második paraméterként átadott érték alapján). Az alábbi `:` kifejezés jelentése: „minden sor”.
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### Másodszor, határozd meg a tök átlagárát
+### Másodszor határozzuk meg a sütőtök átlagárát
 
-Gondold át, hogyan lehet meghatározni a tök átlagárát adott hónapban. Milyen oszlopokat választanál ehhez? Tipp: 3 oszlopra lesz szükséged.
+Gondold át, hogyan határozhatnád meg a sütőtök átlagárát egy adott hónapban. Mely oszlopokat választanád ehhez a feladathoz? Tipp: 3 oszlopra lesz szükséged.
 
-Megoldás: számítsd ki a `Low Price` és `High Price` oszlopok átlagát az új Price oszlop feltöltéséhez, és alakítsd a Date oszlopot úgy, hogy csak a hónapot mutassa. Szerencsére, az előbbi ellenőrzés szerint nincs hiányzó adat a dátumok vagy az árak esetében.
+Megoldás: számítsd ki a `Low Price` és a `High Price` oszlopok átlagát az új Price oszlop kitöltéséhez, és alakítsd át a Date oszlopot úgy, hogy csak a hónap jelenjen meg benne. Szerencsére a fenti ellenőrzés alapján a dátumokból és az árakból egyetlen adat sem hiányzik.
 
 1. Az átlag kiszámításához add hozzá a következő kódot:
 
@@ -96,37 +96,37 @@ Megoldás: számítsd ki a `Low Price` és `High Price` oszlopok átlagát az ú
 
     ```
 
-   ✅ Nyugodtan használd a `print(month)` parancsot, ha szeretnéd az adatokat ellenőrizni.
+   ✅ Nyugodtan jeleníts meg bármilyen adatot, amelyet ellenőrizni szeretnél, a `print(month)`.
 
-2. Most másold át az átalakított adatot egy új Pandas dataframe-be:
+2. Most másold át az átalakított adatokat egy új Pandas-adatkeretbe:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Ha kinyomtatod a dataframe-ed, egy tiszta, rendezett adatbázist fogsz látni, amely alapján építheted a regressziós modelledet.
+    Az adatkeret kiíratásakor egy tiszta, rendezett adathalmazt látsz majd, amelyre építve létrehozhatod az új regressziós modelledet.
 
-### De várj! Valami furcsa van itt
+### De várjunk csak! Valami furcsaság van itt
 
-Ha megnézed a `Package` oszlopot, a tökök sokféle formációban vannak eladva. Egyeseket '1 1/9 bushel' mértékben árulják, másokat '1/2 bushel' egységekben, egyeseket darabonként, másokat fontonként, és vannak nagy dobozok is különféle szélességekkel.
+Ha megnézed a `Package` oszlopot, láthatod, hogy a sütőtököt sokféle kiszerelésben árulják. Van, amit „1 1/9 busheles” mértékegységben árulnak, másokat „1/2 busheles” mértékegységben, darabra vagy fontra, illetve változó méretű nagy dobozokban.
 
-> A tökök súlyának következetes mérése elég nehéznek tűnik
+> Úgy tűnik, a sütőtök súlyát nagyon nehéz egységesen mérni
 
-Az eredeti adatokat vizsgálva érdekes, hogy ahol a `Unit of Sale` 'EACH' vagy 'PER BIN', ott a `Package` típus inch-ben, ládában vagy darabonként van megadva. Egyértelmű, hogy a tökök súlyának következetes mérése nehéz, ezért szűrjük az adatokat úgy, hogy csak azok a tökök legyenek benne, amelyek `Package` oszlopában szerepel a 'bushel'.
+Ha utánanézünk az eredeti adatoknak, érdekes, hogy azoknál a tételeknél, amelyeknél az `Unit of Sale` értéke „EACH” vagy „PER BIN”, a `Package` típus mértékegysége is lehet hüvelyk, rekesz vagy „darab”. Úgy tűnik, a sütőtök súlyát nagyon nehéz egységesen mérni, ezért szűrjük az adatokat, és csak azokat a sütőtököket válasszuk ki, amelyek mértékegységét tartalmazó szövegben szerepel a „bushel” a `Package` oszlopban.
 
-1. Adj hozzá egy szűrőt a fájl tetején, a kezdeti .csv import után:
+1. Adj hozzá egy szűrőt a fájl elejéhez, a kezdeti .csv-import alá:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Ha most kinyomtatod az adatokat, láthatod, hogy csak körülbelül 415 sort kapsz, amelyek bushel-ben mért tököket tartalmaznak.
+    Ha most kiíratod az adatokat, láthatod, hogy már csak a bushelben árult sütőtököket tartalmazó, nagyjából 415 sornyi adatot kapsz.
 
-### De várj még! Van még egy teendő
+### De várjunk csak! Még egy dolgot el kell végezni
 
-Észrevetted, hogy a bushel mértéke soronként változik? Normalizálnod kell az árakat, hogy bushelre vonatkozó árat mutassanak, ezért végezz néhány számítást az egységesítéshez.
+Észrevetted, hogy a bushelek mennyisége soronként változik? Egységesítened kell az árakat, hogy bushelenkénti árat mutassanak, ezért végezz el néhány számítást az egységesítéshez.
 
-1. Add hozzá ezeket a sorokat az új_pumpkins dataframe létrehozása utáni blokkhoz:
+1. Add hozzá ezeket a sorokat a new_pumpkins adatkeretet létrehozó blokk után:
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Az eredeti adatokat vizsgálva érdekes, hogy ahol a `Unit of Sale` 'EACH' vagy 
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ A [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) szerint egy bushel súlya a termény típusától függ, mivel ez térfogati mértékegység. "Egy bushel paradicsom például 56 fontot kell, hogy nyomjon... A levelek és zöldek nagyobb helyet foglalnak el, kevesebb súly mellett, így a spenót bushel-je csak 20 font." Mindez elég bonyolult! Ne foglalkozzunk bushel-ről fontra való átváltással, az árazást tegyük bushel alapján. Mindenesetre ez a tök bushel-ek vizsgálata is rámutat arra, mennyire fontos megérteni az adataid természetét!
+✅ A [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308)szerint a bushel súlya a termény fajtájától függ, mivel térfogatmértékegység. „Egy bushel paradicsomnak például 56 fontot kell nyomnia... A levelek és a zöldek nagyobb helyet foglalnak el kisebb súly mellett, ezért egy bushel spenót csak 20 fontot nyom.” Ez az egész elég bonyolult! Ne foglalkozzunk a bushel-font átváltással, hanem inkább bushelenként adjuk meg az árat. A sütőtök-bushelek ilyen alapos vizsgálata azonban jól mutatja, mennyire fontos megérteni az adatok természetét!
 
-Most elemezheted az egységárakat a bushel mérték alapján. Ha még egyszer kiírod az adatokat, láthatod, hogyan szabványosítottuk őket.
+Most már elemezheted az egységárakat a bushelek szerinti mérés alapján. Ha még egyszer kiíratod az adatokat, láthatod, hogy az árakat egységesítettük.
 
-✅ Észrevetted, hogy a fél bushel-ben árult tökök nagyon drágák? Meg tudod fejteni, miért? Tipp: a kicsi tökök sokkal drágábbak, valószínűleg azért, mert egy bushelben sokkal több van belőlük, szemben azzal, hogy egy nagy üreges sütőtök sok helyet foglal.
+✅ Észrevetted, hogy a fél bushelben árult sütőtökök nagyon drágák? Ki tudod találni, miért? Tipp: a kis sütőtökök sokkal drágábbak a nagyoknál, valószínűleg azért, mert egy bushelbe jóval több fér belőlük, mint egy nagy, belül üreges, pitéhez való sütőtökből, amely sok üres helyet foglal el.
 
 ## Vizualizációs stratégiák
 
-Az adatkutatók szerepének része, hogy bemutassák a kezelt adatok minőségét és természetét. Ennek érdekében gyakran készítenek érdekes vizualizációkat, mint például diagramokat, grafikonokat vagy táblázatokat, amelyek különböző adat aspektusokat ábrázolnak. Ezzel vizuálisan mutathatnak be kapcsolatokat és hiányosságokat, amelyek egyébként nehezen lennének feltárhatók.
+Az adattudós egyik feladata az általa vizsgált adatok minőségének és jellegének bemutatása. Ehhez gyakran érdekes vizualizációkat, ábrákat, grafikonokat és diagramokat készítenek, amelyek az adatok különböző aspektusait mutatják be. Így szemléletesen jeleníthetnek meg olyan összefüggéseket és hiányosságokat, amelyeket másként nehéz lenne feltárni.
 
-[![ML kezdőknek - Hogyan vizualizálj adatokat Matplotlib-pel](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML kezdőknek - Hogyan vizualizálj adatokat Matplotlib-pel")
+[![Gépi tanulás kezdőknek – Adatok vizualizálása Matplotlib segítségével](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Kattints a fenti képre egy rövid videóért, amely az adatok vizualizálását mutatja be ehhez a leckéhez.
+> 🎥 Kattints a fenti képre, ha rövid videóban szeretnéd végigkövetni az adatok vizualizálását ehhez a leckéhez.
 
-A vizualizációk segíthetnek meghatározni azt a gépi tanulási módszert is, amely a leginkább megfelelő az adatokhoz. Például egy pontfelhő, amely úgy tűnik, hogy egy egyenes vonalat követ, jelzi, hogy az adatok alkalmasak lineáris regressziós gyakorlatra.
+A vizualizációk abban is segíthetnek, hogy meghatározd az adatokhoz leginkább megfelelő gépi tanulási technikát. Például egy egyenes vonalat követőnek tűnő pontdiagram arra utal, hogy az adatok alkalmasak lehetnek egy lineáris regressziós feladatra.
 
-Egy adatvizualizációs könyvtár, ami jól működik Jupyter notebookokban, a [Matplotlib](https://matplotlib.org/) (amit az előző leckében is láthattál).
+A Jupyter-notebookokban jól használható adatvizualizációs könyvtár például a [Matplotlib](https://matplotlib.org/) (amellyel az előző leckében is találkoztál).
 
-> Szerezz több tapasztalatot adatvizualizációban [ezeken az oktatóanyagokon keresztül](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Az adatvizualizációban további gyakorlatot szerezhetsz [ezekben az oktatóanyagokban](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Gyakorlat – kísérletezz a Matplotlib-pel
+## Gyakorlat – kísérletezés a Matplotlibbel
 
-Próbálj meg néhány alap diagramot készíteni az újonnan létrehozott dataframe megjelenítésére. Mit mutatna egy egyszerű vonaldiagram?
+Próbálj néhány alapvető ábrát készíteni az imént létrehozott új adatkeret megjelenítéséhez. Mit mutatna egy egyszerű vonaldiagram?
 
-1. Importáld a Matplotlib-et a fájl tetején, a Pandas import alatt:
+1. Importáld a Matplotlibet a fájl elején, a Pandas importálása alá:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Futtasd újra az egész notebookot a frissítéshez.
-1. A notebook alján adj hozzá egy cellát, hogy dobozdiaagramot (boxplot) készíts az adatokból:
+1. Futtasd újra a teljes notebookot az adatok frissítéséhez.
+1. A notebook alján adj hozzá egy cellát, amely dobozdiagramként ábrázolja az adatokat:
 
     ```python
     price = new_pumpkins.Price
@@ -174,117 +174,116 @@ Próbálj meg néhány alap diagramot készíteni az újonnan létrehozott dataf
     plt.show()
     ```
 
-    ![Hatásmutató pontfelhő a hónap és az ár kapcsolatáról](../../../../translated_images/hu/scatterplot.b6868f44cbd2051c.webp)
+    ![Szórásdiagram, amely az ár és a hónap kapcsolatát mutatja](../../../../translated_images/hu/scatterplot.b6868f44cbd2051c.webp)
 
-    Hasznos ez a diagram? Meglep valami benne?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Nem igazán hasznos, mivel mindössze azt mutatja meg, hogy az adatok pontjai egy adott hónapban hogyan oszlanak el.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
 ### Tedd hasznossá
 
-Ahhoz, hogy a diagramok hasznos adatokat jelenítsenek meg, általában csoportosítanod kell az adatokat. Próbáljunk meg olyan diagramot készíteni, ahol az y tengely a hónapokat mutatja, az adat pedig a megoszlást szemlélteti.
+Ahhoz, hogy a diagramok hasznos adatokat jelenítsenek meg, általában valamilyen módon csoportosítani kell az adatokat. Készítsünk egy olyan ábrát, amelynek y tengelyén a hónapok szerepelnek, és amely az adatok eloszlását mutatja.
 
-1. Adj hozzá egy cellát, hogy csoportosított oszlopdiagramot hozz létre:
+1. Adj hozzá egy cellát csoportosított oszlopdiagram készítéséhez:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Oszlopdiagram az árak és a hónapok kapcsolatáról](../../../../translated_images/hu/barchart.a833ea9194346d76.webp)
+    ![Oszlopdiagram, amely az ár és a hónap kapcsolatát mutatja](../../../../translated_images/hu/barchart.a833ea9194346d76.webp)
 
-    Ez már egy sokkal hasznosabb adatvizualizáció! Úgy tűnik, hogy a legmagasabb tökár szeptemberben és októberben van. Találkozik ez az elvárásoddal? Miért igen vagy miért nem?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Gyakorlat – kísérletezz a Seaborn-nal
+## Gyakorlat – kísérletezés a Seabornnal
 
-A Matplotlib hatékony, de sok kód kell a jól kidolgozott diagram elkészítéséhez. A [Seaborn](https://seaborn.pydata.org/) egy, a Matplotlib-re épülő könyvtár, amely statisztikai adatvizualizációra készült. Közvetlenül Pandas dataframe-ekkel dolgozik, vonzó alapstílusokat alkalmaz, és kevesebb kóddal lehet vele informatív diagramokat készíteni. Mivel a Seaborn Matplotlib objektumokat ad vissza, továbbra is használhatod mindazt, amit a Matplotlib-ről tudsz az eredmény finomhangolásához.
+A Matplotlib hatékony eszköz, de egy igényes diagram létrehozásához sok kódra lehet szükség. [A Seaborn](https://seaborn.pydata.org/) egy olyan könyvtár, amely a _Matplotlibre épül,_ és statisztikai adatvizualizációra készült. Közvetlenül együttműködik a Pandas-adatkeretekkel, tetszetős alapértelmezett stílusokat alkalmaz, és jóval kevesebb kóddal teszi lehetővé informatív ábrák készítését. Mivel a Seaborn Matplotlib-objektumokat ad vissza, a Matplotlibről már megszerzett tudásodat továbbra is felhasználhatod az eredmény finomhangolásához.
 
-> Ha nincs még telepítve a Seaborn, telepítsd a `pip install seaborn` paranccsal.
+> Ha még nincs telepítve a Seaborn, telepítsd a `pip install seaborn`.
 
-1. Importáld a Seaborn-t a notebook tetején, más importok alatt. Szokásosan `sns` néven importáljuk:
+1. Importáld a Seabornt a notebook elején, a többi importálás alá. Hagyományosan így importáljuk: `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Pontdiagramok a kapcsolatok bemutatására
+### Szórásdiagramok az összefüggések bemutatásához
 
-Az adatok előzetes feltárásának nagy része az _összefüggések_ kereséséről szól a változók között. Egy [pontdiagram](https://en.wikipedia.org/wiki/Scatter_plot) a legjobb eszközök egyike erre: ha a pontok vonalat követnek, akkor a két változó korrelálhat, ami jó jel arra, hogy a lineáris regressziós modell működhet.
+A modellépítés előtti adatfeltárás fontos része az _összefüggések_ keresése a változók között. A [szórásdiagram](https://en.wikipedia.org/wiki/Scatter_plot) az egyik legjobb eszköz erre: ha úgy tűnik, hogy a pontok egy egyenest követnek, akkor a két változó korrelálhat, ami jó jel arra nézve, hogy működhet egy lineáris regressziós modell.
 
-1. Készítsd újra a korábbi ár-hónap pontdiagramot, ezúttal a Seaborn [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relációs diagram) függvényével, amely közvetlenül a dataframe oszlopokkal működik:
+1. Készítsd el újra a korábbi, ár és hónap kapcsolatát bemutató szórásdiagramot, ezúttal a Seaborn [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relációs ábrázoló)függvényével, amely közvetlenül az adatkeret oszlopaival dolgozik:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Seaborn pontdiagram az ár-hónap kapcsolatról](../../../../translated_images/hu/relplot.a03837d8f0329cec.webp)
+    ![Seaborn-szórásdiagram, amely az ár és a hónap kapcsolatát mutatja](../../../../translated_images/hu/relplot.a03837d8f0329cec.webp)
 
-    Figyeld meg, hogyan adod át az _oszlopneveket_ és a dataframe-et, a Seaborn pedig automatikusan kezeli az tengelycímkéket.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Átválthatsz vonaldiagramra azzal, hogy `kind="line"` paramétert adsz. A Seaborn még egy árnyékolt sávot is rajzol, amely a vonal körüli konfidencia-intervallumot mutatja:
+2. Vonaldiagramra válthatsz, ha átadod a `kind="line"`értéket. A Seaborn még egy árnyékolt sávot is rajzol, amely a vonal körüli konfidenciaintervallumot mutatja:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Seaborn vonaldiagram az ár-hónap kapcsolatról](../../../../translated_images/hu/lineplot.f9034ba47b1e30ee.webp)
+    ![Seaborn-vonaldiagram, amely az ár és a hónap kapcsolatát mutatja](../../../../translated_images/hu/lineplot.f9034ba47b1e30ee.webp)
 
-    Ez a konkrét adat elég zajos, így a vonaldiagram nem a legjobb választás – de jól mutatja, milyen könnyen lehet típusokat váltani a Seaborn-ban.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
 ### Oszlopdiagramok az eloszlások bemutatására
 
+Korábban kézzel csoportosítottad az adatokat, hogy Matplotlib segítségével oszlopdiagramot készíts. A Seaborn [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorikus diagramja) elvégzi helyetted a csoportosítást és az aggregálást. Alapértelmezés szerint `kind="bar"` az egyes kategóriák átlagát jeleníti meg, valamint egy fekete vonallal a konfidenciaintervallumot.
 
-Korábban kézzel csoportosítottad az adatokat, hogy létrehozz egy oszlopdiagramot Matplotlib segítségével. A Seaborn [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategóriák szerinti ábrázolás) képes elvégezni helyetted a csoportosítást és az aggregálást. Alapértelmezés szerint a `kind="bar"` a kategóriák átlagát mutatja fekete vonallal jelzett konfidencia intervallummal együtt.
-
-1. Készíts egy oszlopdiagramot a havi átlagárakról:
+1. Készíts oszlopdiagramot a havi átlagárakról:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Egy Seaborn oszlopdiagram, amely a havi árak eloszlását mutatja](../../../../translated_images/hu/catplot.e73fc35fdf96242b.webp)
+    ![Seaborn-oszlopdiagram, amely a havi árak eloszlását mutatja](../../../../translated_images/hu/catplot.e73fc35fdf96242b.webp)
 
-    Ez megerősíti, amit Matplotlib-el láttál — az árak szeptember és október körül tetőznek — de a Seaborn azt is vizualizálja, mennyire _változnak_ az árak az egyes hónapokon belül.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Korrelációk megjelenítése hőtérképpel
+### Hőtérképek a korrelációk bemutatására
 
-A szórásdiagramok két változót hasonlítanak össze egyszerre. Ha több numerikus oszlopod van, egy [hőtérkép](https://en.wikipedia.org/wiki/Heat_map) lehetővé teszi, hogy az _összes_ oszloppár közötti kapcsolat erősségét egyszerre lásd. Ez gyakori módszer arra, hogy felismerd, mely jellemzők vannak erősen korrelálva, mielőtt eldöntenéd, mit használj fel egy modell bemeneteként (és ugyanilyen típusú ábrázolást használnak később osztályozási zavarási mátrixok megjelenítéséhez).
+A szórásdiagramok egyszerre két változót hasonlítanak össze. Ha több numerikus oszlopod van, egy [hőtérkép](https://en.wikipedia.org/wiki/Heat_map) lehetővé teszi a kapcsolat erősségének megtekintését _minden_ oszloppár esetén egyszerre. Ez gyakori módszer annak felismerésére, hogy mely jellemzők korrelálnak leginkább, mielőtt kiválasztanád, melyeket adj be egy modellnek (és ugyanezt a diagramtípust használják később a klasszifikációs feladatok konfúziós mátrixainak megjelenítésére).
 
-1. Készítsd el a korrelációs mátrixot Pandas segítségével, majd rajzold meg Seaborn [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html) függvényével. Az `annot=True` opció kiírja a korrelációs értékeket minden cellában:
+1. Készíts korrelációs mátrixot Pandas segítségével, majd rajzold meg a Seaborn [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Az `annot=True` beállítás minden cellában feltünteti a korrelációs értéket:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Egy Seaborn hőtérkép, amely a numerikus oszlopok közötti korrelációkat mutatja](../../../../translated_images/hu/heatmap.bd98dce43b404c57.webp)
+    ![Seaborn-hőtérkép, amely a numerikus oszlopok közötti korrelációkat mutatja](../../../../translated_images/hu/heatmap.bd98dce43b404c57.webp)
 
-    Az `1`-hez (vagy `-1`-hez) közeli értékek azt jelentik, hogy az oszlopok erősen _lineárisan_ korrelálnak. Figyeld meg, hogy a `Low Price` és `High Price` szinte tökéletesen korrelálnak. A `Month` viszont csak gyenge lineáris korrelációt mutat az árral — bár az oszlopdiagram egyértelmű szezonális csúcsot mutat szeptember és október körül. Ez egy fontos tanulság: a korrelációs együttható csak a _egyenes vonalú_ kapcsolatokat méri, így figyelmen kívül hagyhat szezonális vagy más nemlineáris mintákat. ✅ Miért hasznos mind a hőtérképet, mind az olyan diagramokat, mint az oszlopdiagram, megnézni mielőtt eldöntöd, mely oszlopokat használd?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib vagy Seaborn?
 
-Mindkét könyvtár ismerete hasznos:
+Mindkét könyvtárat érdemes ismerni:
 
-- **Matplotlib** részletes kontrollt ad az ábra minden elemére, és szinte minden más Python-rajzoló könyvtár alapja.
-- **Seaborn** magasabb szintű függvényeket és vonzó alapbeállításokat nyújt statisztikai diagramokhoz, közvetlenül dolgozik dataframe-ekkel, és gyakran gyorsabb az adatelemzés felfedező fázisában.
+- **Matplotlib** részletes irányítást biztosít a diagram minden eleme felett, és ez az alapja, amelyre szinte minden más Python-ábrázolókönyvtár épül.
+- **Seaborn** magasabb szintű függvényeket és esztétikus alapértelmezett beállításokat kínál statisztikai diagramokhoz, közvetlenül adatkeretekkel dolgozik, és gyakran gyorsabb a feltáró adatelemzéshez.
 
-Egy gyakori munkafolyamat, hogy először Seaborn-t használsz az adatok gyors felfedezésére, majd Matplotlib-hez nyúlsz, ha a részleteket testreszabnád.
+Gyakori munkamenet, hogy az adatok gyors feltárásához a Seabornhoz nyúlsz, majd a Matplotlib használatára váltasz, ha a részleteket szeretnéd testre szabni.
 
 ---
 
 ## 🚀Kihívás
 
-Fedezd fel a Matplotlib és a Seaborn által kínált különféle ábrázolási típusokat. Mely típusok a legmegfelelőbbek regressziós problémákhoz?
+Fedezd fel a Matplotlib és a Seaborn által kínált különféle vizualizációkat. Mely típusok a legalkalmasabbak a regressziós feladatokhoz?
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Áttekintés & Önálló tanulás
+## Áttekintés és önálló tanulás
 
-Nézd meg az adatvizualizálás számos módját. Készíts listát az elérhető különböző könyvtárakról és jegyezd fel, melyek a legjobbak adott feladattípusokhoz, például 2D vagy 3D ábrázoláshoz. Mit találsz?
+Tekintsd meg az adatok vizualizálásának számos módját. Készíts listát az elérhető különféle könyvtárakról, és jegyezd fel, hogy melyek a legalkalmasabbak az egyes feladattípusokhoz, például a 2D-s vagy a 3D-s vizualizációhoz. Mire jutottál?
 
 ## Feladat
 
-[Felfedező vizualizáció](assignment.md)
+[A vizualizáció felfedezése](assignment.md)
 
 ---
 

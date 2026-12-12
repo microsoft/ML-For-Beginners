@@ -1,46 +1,46 @@
-# Gyakori természetes nyelvfeldolgozási feladatok és technikák
+# Gyakori természetesnyelv-feldolgozási feladatok és technikák
 
-A legtöbb *természetes nyelvfeldolgozási* feladat esetében a feldolgozandó szöveget fel kell bontani, meg kell vizsgálni, és az eredményeket el kell tárolni vagy össze kell vetni szabályokkal és adatbázisokkal. Ezek a feladatok lehetővé teszik a programozó számára, hogy a szöveg _jelentését_, _szándékát_ vagy csak a kifejezések és szavak _gyakoriságát_ megértse.
+A legtöbb *természetesnyelv-feldolgozási* feladat esetében a feldolgozandó szöveget részekre kell bontani, meg kell vizsgálni, az eredményeket pedig szabályokkal és adatkészletekkel együtt kell tárolni vagy összevetni. Ezek a feladatok lehetővé teszik, hogy a programozó meghatározza a szöveg _jelentését_ vagy _szándékát_ vagy csupán a kifejezések és szavak _gyakoriságát_ a szövegben.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Fedezzük fel a szövegfeldolgozásban használt gyakori technikákat. Ezek a technikák gépi tanulással kombinálva segítenek hatékonyan elemezni nagy mennyiségű szöveget. Mielőtt gépi tanulást alkalmaznánk ezekre a feladatokra, először értsük meg azokat a problémákat, amelyekkel egy NLP szakember szembesül.
+Fedezzük fel a szövegfeldolgozásban használt gyakori technikákat. Gépi tanulással kombinálva ezek a technikák segítenek nagy mennyiségű szöveg hatékony elemzésében. Mielőtt azonban ML-t alkalmaznánk ezekre a feladatokra, értsük meg, milyen problémákkal találkozik egy NLP-szakember.
 
-## NLP-hez kapcsolódó feladatok
+## Az NLP gyakori feladatai
 
-Számos módja van annak, hogy elemezzük a szöveget, amelyen dolgozunk. Vannak feladatok, amelyeket elvégezhetünk, és ezek révén megérthetjük a szöveget, valamint következtetéseket vonhatunk le. Ezeket a feladatokat általában egy meghatározott sorrendben hajtjuk végre.
+Többféleképpen elemezhetjük a feldolgozás alatt álló szöveget. Vannak elvégezhető feladatok, amelyek segítségével megérthetjük a szöveget és következtetéseket vonhatunk le belőle. Ezeket a feladatokat általában egymás után hajtjuk végre.
 
-### Tokenizáció
+### Tokenizálás
 
-Valószínűleg az első dolog, amit a legtöbb NLP algoritmusnak el kell végeznie, az a szöveg tokenekre vagy szavakra bontása. Bár ez egyszerűnek tűnik, a különböző nyelvek írásjelei és mondathatárolói miatt bonyolult lehet. Különböző módszereket kell alkalmazni a határok meghatározásához.
+Valószínűleg a legtöbb NLP-algoritmus első teendője, hogy tokenekre, vagyis szavakra bontsa a szöveget. Ez egyszerűnek tűnhet, de az írásjelek, valamint a különböző nyelvek szó- és mondatelválasztóinak figyelembevétele megnehezítheti a feladatot. Előfordulhat, hogy különböző módszereket kell alkalmazni a határok meghatározásához.
 
-![tokenizáció](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Egy mondat tokenizálása a **Büszkeség és balítélet** című műből. Infografika: [Jen Looper](https://twitter.com/jenlooper)
+![tokenizálás](../../../../translated_images/hu/tokenization.1641a160c66cd2d9.webp)
+> Egy mondat tokenizálása a **Büszkeség és balítélet**. Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
 
 ### Beágyazások
 
-[A szavak beágyazása](https://wikipedia.org/wiki/Word_embedding) egy módszer arra, hogy a szövegadatokat numerikus formába alakítsuk. A beágyazásokat úgy végezzük, hogy a hasonló jelentésű vagy együtt használt szavak csoportosuljanak.
+[A szóbeágyazások](https://wikipedia.org/wiki/Word_embedding) a szöveges adatok numerikus formára alakításának egyik módját jelentik. A beágyazások úgy készülnek, hogy a hasonló jelentésű vagy együtt használt szavak egymáshoz közel kerüljenek.
 
-![szavak beágyazása](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "A legnagyobb tisztelettel vagyok az idegeid iránt, ők a régi barátaim." - Szavak beágyazása egy mondatban a **Büszkeség és balítélet** című műből. Infografika: [Jen Looper](https://twitter.com/jenlooper)
+![szóbeágyazások](../../../../translated_images/hu/embedding.2cf8953c4b3101d1.webp)
+> „A legnagyobb tisztelettel vagyok az idegei iránt, régi barátaim.” – Egy mondat szóbeágyazásai a **Büszkeség és balítélet**. Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Próbáld ki [ezt az érdekes eszközt](https://projector.tensorflow.org/) a szavak beágyazásának kísérletezéséhez. Egy szó kiválasztásával hasonló szavak csoportjait láthatod: például a 'játék' csoportosul a 'disney', 'lego', 'playstation' és 'konzol' szavakkal.
+✅ Próbáld ki [ezt az érdekes eszközt](https://projector.tensorflow.org/) a szóbeágyazások kipróbálásához. Ha egy szóra kattintasz, megjelennek a hasonló szavak csoportjai: a „játék” például a „Disney”, a „Lego”, a „PlayStation” és a „konzol” szóval alkot egy csoportot.
 
 ### Elemzés és szófaji címkézés
 
-Minden tokenizált szót szófajként lehet címkézni - például főnév, ige vagy melléknév. A mondat `a gyors vörös róka átugrott a lusta barna kutya felett` szófaji címkézése lehet például róka = főnév, ugrott = ige.
+Minden tokenizált szó megjelölhető szófajként – főnévként, igeként vagy melléknévként. A mondat `the quick red fox jumped over the lazy brown dog` szófaji címkéi például fox = főnév, jumped = ige lehetnek.
 
-![elemzés](../../../../6-NLP/2-Tasks/images/parse.png)
+![elemzés](../../../../translated_images/hu/parse.d0c5bbe1106eae8f.webp)
 
-> Egy mondat elemzése a **Büszkeség és balítélet** című műből. Infografika: [Jen Looper](https://twitter.com/jenlooper)
+> Egy mondat elemzése a **Büszkeség és balítélet**. Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
 
-Az elemzés során felismerjük, hogy mely szavak kapcsolódnak egymáshoz egy mondatban - például `a gyors vörös róka ugrott` egy melléknév-főnév-ige sorozat, amely elkülönül a `lusta barna kutya` sorozattól.
+Az elemzés során felismerjük, hogy a mondatban mely szavak kapcsolódnak egymáshoz – például az `the quick red fox jumped` melléknév–főnév–ige sorrend, amely különbözik a `lazy brown dog` sorrendtől.  
 
-### Szó- és kifejezésgyakoriságok
+### Szavak és kifejezések gyakorisága
 
-Egy nagy szövegtest elemzésekor hasznos lehet egy szótár létrehozása, amely tartalmazza az összes érdekes szót vagy kifejezést, valamint azok előfordulási gyakoriságát. A mondat `a gyors vörös róka átugrott a lusta barna kutya felett` szógyakorisága például 2 a 'a' esetében.
+Nagyobb szövegrész elemzésekor hasznos eljárás szótárat készíteni minden érdekes szóról vagy kifejezésről, és rögzíteni, milyen gyakran fordulnak elő. A kifejezés `the quick red fox jumped over the lazy brown dog` gyakorisága 2 a „the” esetében.
 
-Nézzünk egy példaszöveget, ahol megszámoljuk a szavak gyakoriságát. Rudyard Kipling verse, A győztesek, tartalmazza a következő versszakot:
+Nézzünk egy példaszöveget, amelyben megszámoljuk a szavak előfordulásait. Rudyard Kipling The Winners című verse a következő versszakot tartalmazza:
 
 ```output
 What the moral? Who rides may read.
@@ -51,80 +51,80 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Mivel a kifejezésgyakoriság lehet kis- és nagybetűérzékeny, a `egy barát` kifejezés gyakorisága 2, a `a` gyakorisága 6, és a `utazik` gyakorisága 2.
+Mivel a kifejezések gyakoriságának vizsgálata szükség szerint lehet kis- és nagybetűérzékeny vagy attól független, a kifejezés `a friend` gyakorisága 2, a `the` gyakorisága pedig 6, a `travels` pedig 2.
 
 ### N-gramok
 
-Egy szöveg felosztható meghatározott hosszúságú szósorozatokra: egy szó (unigram), két szó (bigram), három szó (trigram) vagy bármilyen számú szó (n-gram).
+A szöveg adott hosszúságú szósorozatokra bontható: egyetlen szó (unigram), két szó (bigram), három szó (trigram) vagy tetszőleges számú szó (n-gram).
 
-Például `a gyors vörös róka átugrott a lusta barna kutya felett` egy 2-es n-gram értékkel a következő n-gramokat eredményezi:
+Például a `the quick red fox jumped over the lazy brown dog` 2-es n-gram pontszám a következő n-gramokat eredményezi:
 
-1. a gyors  
-2. gyors vörös  
-3. vörös róka  
-4. róka ugrott  
-5. ugrott át  
-6. át a  
-7. a lusta  
-8. lusta barna  
-9. barna kutya  
+1. a gyors 
+2. gyors vörös 
+3. vörös róka
+4. róka átugrott 
+5. átugrott fölött 
+6. fölött a 
+7. a lusta 
+8. lusta barna 
+9. barna kutya
 
-Könnyebb lehet ezt egy csúszó ablakként elképzelni a mondat felett. Íme egy 3 szavas n-gram példája, ahol az n-gram kiemelve látható:
+Talán könnyebb úgy elképzelni, mintha egy csúszó ablak haladna végig a mondaton. Íme, így néz ki háromszavas n-gramok esetén; minden mondatban félkövér az n-gram:
 
-1.   <u>**a gyors vörös**</u> róka átugrott a lusta barna kutya felett  
-2.   a **<u>gyors vörös róka</u>** átugrott a lusta barna kutya felett  
-3.   a gyors **<u>vörös róka ugrott</u>** át a lusta barna kutya felett  
-4.   a gyors vörös **<u>róka ugrott át</u>** a lusta barna kutya felett  
-5.   a gyors vörös róka **<u>ugrott át a</u>** lusta barna kutya felett  
-6.   a gyors vörös róka ugrott **<u>át a lusta</u>** barna kutya felett  
-7.   a gyors vörös róka ugrott át <u>**a lusta barna**</u> kutya felett  
-8.   a gyors vörös róka ugrott át a **<u>lusta barna kutya</u>**
+1.   <u>**a gyors vörös**</u> róka átugrott a lusta barna kutya fölött
+2.   a **<u>gyors vörös róka</u>** átugrott a lusta barna kutya fölött
+3.   a gyors **<u>vörös róka átugrott</u>** a lusta barna kutya fölött
+4.   a gyors vörös **<u>róka átugrott a fölött</u>** lusta barna kutya fölött
+5.   a gyors vörös róka **<u>átugrott a fölött</u>** lusta barna kutya
+6.   a gyors vörös róka átugrott **<u>a lusta barna</u>** kutya
+7.   a gyors vörös róka átugrott a fölött <u>**lusta barna kutya**</u> fölött
+8.   a gyors vörös róka átugrott a fölött **<u>lusta barna kutya</u>**
 
-![n-gramok csúszó ablak](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![n-gramok csúszó ablaka](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram érték 3: Infografika: [Jen Looper](https://twitter.com/jenlooper)
+> 3-as n-gram érték: Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
 
-### Főnévi kifejezések kinyerése
+### Főnévi szerkezetek kinyerése
 
-A legtöbb mondatban van egy főnév, amely a mondat alanya vagy tárgya. Angol nyelvben gyakran azonosítható az 'a', 'an' vagy 'the' előtag alapján. A mondat alanyának vagy tárgyának azonosítása a 'főnévi kifejezés kinyerésével' gyakori feladat az NLP-ben, amikor a mondat jelentését próbáljuk megérteni.
+A legtöbb mondatban van egy főnév, amely a mondat alanya vagy tárgya. Az angolban gyakran felismerhető, hogy az „a”, az „an” vagy a „the” áll előtte. A mondat alanyának vagy tárgyának „főnévi szerkezet kinyerésével” történő azonosítása gyakori NLP-feladat a mondat jelentésének megértésekor.
 
-✅ A mondatban "Nem tudom megmondani az órát, a helyet, a kinézetet vagy a szavakat, amelyek megalapozták. Túl régen volt. Már benne voltam, mielőtt tudtam volna, hogy elkezdtem." Fel tudod ismerni a főnévi kifejezéseket?
+✅ Az „I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.” mondatban meg tudod találni a főnévi szerkezeteket?
 
-A mondatban `a gyors vörös róka átugrott a lusta barna kutya felett` 2 főnévi kifejezés van: **gyors vörös róka** és **lusta barna kutya**.
+A mondatban `the quick red fox jumped over the lazy brown dog` 2 főnévi szerkezet található: **gyors vörös róka** és **lusta barna kutya**.
 
-### Érzelemelemzés
+### Szemantikai elemzés
 
-Egy mondat vagy szöveg elemezhető az érzelmek szempontjából, hogy mennyire *pozitív* vagy *negatív*. Az érzelmeket *polaritás* és *objektivitás/szubjektivitás* alapján mérjük. A polaritás -1.0-tól 1.0-ig terjed (negatívtól pozitívig), az objektivitás pedig 0.0-tól 1.0-ig (legobjektívebbtől legszubjektívebbig).
+Egy mondat vagy szöveg érzelmi töltése is elemezhető: hogy mennyire *pozitív* vagy *negatív* . Az érzelmi töltést a *polaritás* és a *objektivitás/szubjektivitás*. jellemzi. A polaritás értéke -1,0 és 1,0 között van (a negatívtól a pozitívig) , az objektivitásé pedig 0,0 és 1,0 között (a legobjektívebbtől a legszubjektívebbig).
 
-✅ Később megtanulod, hogy különböző módokon lehet meghatározni az érzelmeket gépi tanulás segítségével, de az egyik módszer az, hogy egy emberi szakértő által pozitívnak vagy negatívnak kategorizált szavak és kifejezések listáját alkalmazzuk a szövegre, hogy kiszámítsuk a polaritási pontszámot. Látod, hogyan működhet ez bizonyos helyzetekben, és kevésbé jól másokban?
+✅ Később megtanulod, hogy a gépi tanulás többféle módot kínál az érzelmi töltés meghatározására. Az egyik módszer egy szakértő által pozitívként vagy negatívként besorolt szavak és kifejezések listája, amelyet a szövegre alkalmazva kiszámítható a polaritás értéke. Látod, hogy ez bizonyos esetekben miért működhet jól, máskor pedig kevésbé?
 
-### Inflekció
+### Ragozás
 
-Az inflekció lehetővé teszi, hogy egy szót átalakítsunk egyes vagy többes számú formájába.
+A ragozás segítségével egy szó egyes vagy többes számú alakját kaphatod meg.
 
-### Lemmatizáció
+### Lematizálás
 
-A *lemma* egy szó gyökere vagy alapformája, például *repült*, *repülők*, *repülés* esetében a lemma az *repül* ige.
+A *lemma* egy szóalakok csoportjának szótári alakja vagy címszava, például a *flew*, *flies*, *flying* a *fly*.
 
-Hasznos adatbázisok is rendelkezésre állnak az NLP kutatók számára, különösen:
+NLP-kutatók számára hasznos adatbázisok is rendelkezésre állnak, ezek közül kiemelkedik a következő:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) egy adatbázis, amely szavakat, szinonimákat, ellentéteket és sok más részletet tartalmaz különböző nyelveken. Rendkívül hasznos fordítások, helyesírás-ellenőrzők vagy bármilyen nyelvi eszköz létrehozásakor.
+[A WordNet](https://wordnet.princeton.edu/) szavak, szinonimák, antonimák és számos egyéb adat adatbázisa, amely sok különböző nyelv minden szavát tartalmazza. Rendkívül hasznos fordítóprogramok, helyesírás-ellenőrzők vagy bármilyen nyelvi eszköz készítésekor.
 
-## NLP könyvtárak
+## NLP-könyvtárak
 
-Szerencsére nem kell ezeket a technikákat magunknak felépíteni, mivel kiváló Python könyvtárak állnak rendelkezésre, amelyek sokkal hozzáférhetőbbé teszik azokat a fejlesztők számára, akik nem szakosodtak természetes nyelvfeldolgozásra vagy gépi tanulásra. A következő leckékben több példát is bemutatunk ezekre, de itt néhány hasznos példát találsz, amelyek segítenek a következő feladatban.
+Szerencsére nem kell mindezeket a technikákat magadnak megvalósítanod, hiszen kiváló Python-könyvtárak állnak rendelkezésre. Ezek sokkal könnyebbé teszik a munkát azoknak a fejlesztőknek, akik nem a természetesnyelv-feldolgozásra vagy a gépi tanulásra szakosodtak. A következő leckékben további példákat találsz, itt pedig néhány hasznos példát tanulsz meg, amelyek segítenek a következő feladatban.
 
-### Gyakorlat - `TextBlob` könyvtár használata
+### Gyakorlat – a(z) `TextBlob` könyvtár használata
 
-Használjunk egy TextBlob nevű könyvtárat, mivel hasznos API-kat tartalmaz az ilyen típusú feladatok megoldásához. A TextBlob "a [NLTK](https://nltk.org) és a [pattern](https://github.com/clips/pattern) óriási vállain áll, és jól működik mindkettővel." Jelentős mennyiségű gépi tanulás van beépítve az API-jába.
+Használjuk a TextBlob nevű könyvtárat, amely hasznos API-kat kínál az ilyen típusú feladatok megoldásához. A TextBlob „óriások vállán áll: a [NLTK](https://nltk.org) és a [pattern](https://github.com/clips/pattern)vállán, és mindkettővel jól együttműködik”. Az API-ja jelentős mennyiségű ML-funkciót tartalmaz.
 
-> Megjegyzés: Egy hasznos [Gyors kezdés](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) útmutató elérhető a TextBlob számára, amelyet tapasztalt Python fejlesztőknek ajánlunk.
+> Megjegyzés: A TextBlobhoz hasznos [Gyors kezdési](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) útmutató is elérhető; ezt tapasztalt Python-fejlesztőknek ajánljuk. 
 
-Amikor *főnévi kifejezéseket* próbálunk azonosítani, a TextBlob több lehetőséget kínál az ilyen kifejezések kinyerésére.
+A *főnévi szerkezetek*, azonosításához a TextBlob többféle kinyerőt kínál. 
 
-1. Nézd meg a `ConllExtractor`-t.
+1. Nézd meg a `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +138,24 @@ Amikor *főnévi kifejezéseket* próbálunk azonosítani, a TextBlob több lehe
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Mi történik itt? A [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) egy "főnévi kifejezés kinyerő, amely a ConLL-2000 tanulási korpusz alapján képzett chunk parsingot használ." A ConLL-2000 a 2000-es Számítógépes Természetes Nyelv Tanulási Konferencia. Minden évben a konferencia egy workshopot tartott egy nehéz NLP probléma megoldására, és 2000-ben ez a főnévi chunking volt. Egy modellt képeztek a Wall Street Journal alapján, "a 15-18. szakaszokat használva tanulási adatként (211727 token) és a 20. szakaszt tesztadatként (47377 token)". Az alkalmazott eljárásokat [itt](https://www.clips.uantwerpen.be/conll2000/chunking/) és az [eredményeket](https://ifarm.nl/erikt/research/np-chunking.html) megtekintheted.
+    > Mi történik itt? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) „Olyan főnéviszerkezet-kinyerő, amely a ConLL-2000 tanító korpuszon tanított chunk-elemzést használ.” A ConLL-2000 a Computational Natural Language Learning 2000-es konferenciájára utal. A konferencia minden évben egy-egy nehéz NLP-probléma megoldására szervezett workshopot; 2000-ben ez a főnévi csoportok felismerése volt. A modellt a Wall Street Journal szövegein tanították, a „15–18. szakasz szolgált tanítóadatként (211727 token) a 20. szakasz pedig tesztadatként (47377 token)”. Az alkalmazott eljárásokról [itt](https://www.clips.uantwerpen.be/conll2000/chunking/) olvashatsz, az [eredményeket pedig](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Kihívás - javítsd a botodat NLP segítségével
+### Kihívás – NLP-vel fejleszd tovább a botodat
 
-Az előző leckében egy nagyon egyszerű kérdés-válasz botot készítettél. Most Marvin-t egy kicsit szimpatikusabbá teszed azáltal, hogy elemzed a bemenetet érzelmek szempontjából, és ennek megfelelő választ adsz. Emellett azonosítanod kell egy `főnévi kifejezést`, és kérdezned kell róla.
+Az előző leckében egy nagyon egyszerű kérdés-válasz botot készítettél. Most az érzelmi töltés elemzésével és az ahhoz illő válasz kiírásával teheted Marvint egy kicsit empatikusabbá. Egy `noun_phrase` főnévi szerkezetet is fel kell ismerned, és kérdezned kell róla.
 
-A jobb beszélgető bot létrehozásának lépései:
+A jobb társalgási bot elkészítésének lépései:
 
-1. Nyomtass utasításokat, amelyek tanácsot adnak a felhasználónak, hogyan lépjen kapcsolatba a bottal.
-2. Indítsd el a ciklust:
-   1. Fogadd el a felhasználói bemenetet.
-   2. Ha a felhasználó kilépést kért, lépj ki.
-   3. Dolgozd fel a felhasználói bemenetet, és határozd meg a megfelelő érzelmi választ.
-   4. Ha főnévi kifejezést észlelsz az érzelemben, tedd többes számba, és kérj további bemenetet a témáról.
-   5. Nyomtass választ.
-3. Térj vissza a 2. lépéshez.
+1. Írj ki útmutatót arról, hogyan kommunikáljon a felhasználó a bottal
+2. Indíts egy ciklust 
+   1. Fogadd a felhasználói bemenetet
+   2. Ha a felhasználó kilépést kért, lépj ki
+   3. Dolgozd fel a felhasználói bemenetet, és határozd meg a megfelelő, érzelmi töltéshez illő választ
+   4. Ha érzelmi töltéssel rendelkező főnévi szerkezetet találsz, tedd többes számba, majd kérj további bemenetet a témáról
+   5. Írd ki a választ
+3. Térj vissza a 2. lépéshez
 
-Íme a kódrészlet az érzelem meghatározásához a TextBlob segítségével. Figyeld meg, hogy csak négy *érzelmi gradiens* van (ha szeretnéd, lehet több is):
+Íme egy kódrészlet az érzelmi töltés TextBlob segítségével történő meghatározásához. Figyeld meg, hogy mindössze négy *fokozata* van a válasznak érzelmi töltés szerint (de ha szeretnéd, több is lehet):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +168,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Íme néhány minta kimenet, amely segíthet (a felhasználói bemenet a > jellel kezdődő sorokon található):
+Íme néhány példa kimenet, amely segítségül szolgálhat (A felhasználói bemenet az olyan sorokon szerepel, amelyek ezzel kezdődnek: >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +187,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Egy lehetséges megoldás a feladatra [itt található](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+A feladat egyik lehetséges megoldása [itt](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ Tudásellenőrzés
 
-1. Szerinted a szimpatikus válaszok 'becsapnák' valakit, hogy azt higgye, a bot valóban megérti őt?
-2. A főnévi kifejezés azonosítása hitelesebbé teszi a botot?
-3. Miért lehet hasznos egy mondatból főnévi kifejezést kinyerni?
+1. Szerinted az empatikus válaszok „elhitették” volna valakivel, hogy a bot valóban megértette őt?
+2. Hihetőbbé teszi a botot a főnévi szerkezet felismerése?
+3. Miért lehet hasznos egy mondatból „főnévi szerkezetet” kinyerni?
 
 ---
 
-Valósítsd meg a botot az előző tudásellenőrzés alapján, és teszteld egy barátodon. Sikerül becsapnia őket? Tudod hitelesebbé tenni a botodat?
+Valósítsd meg a botot az előző tudásellenőrzés feladata alapján, majd próbáld ki egy barátodon. Be tudja csapni? Hihetőbbé tudod tenni a botodat?
 
-## 🚀Kihívás
+## 🚀 Kihívás
 
-Válassz egy feladatot az előző tudásellenőrzésből, és próbáld megvalósítani. Teszteld a botot egy barátodon. Sikerül becsapnia őket? Tudod hitelesebbé tenni a botodat?
+Válassz egy feladatot az előző tudásellenőrzésből, és próbáld megvalósítani. Próbáld ki a botot egy barátodon. Be tudja csapni? Hihetőbbé tudod tenni a botodat?
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-A következő néhány leckében többet fogsz tanulni az érzelemelemzésről. Kutass erről az érdekes technikáról olyan cikkekben, mint például ezek a [KDNuggets](https://www.kdnuggets.com/tag/nlp) oldalon.
+A következő leckékben többet tanulsz majd az érzelmi töltés elemzéséről. Tájékozódj erről az érdekes technikáról például az alábbi cikkekből: [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Feladat 
 
-[Bot készítése, amely válaszol](assignment.md)
+[Készíts egy beszélgetős botot](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

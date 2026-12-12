@@ -1,50 +1,50 @@
-# Jenga Programu ya Wavuti ya Mapendekezo ya Vyakula
+# Jenga Programu ya Wavuti ya Kupendekeza Vyakula
 
-Katika somo hili, utajenga mfano wa uainishaji kwa kutumia baadhi ya mbinu ulizojifunza katika masomo ya awali na kwa kutumia seti ya data ya vyakula vitamu iliyotumika katika mfululizo huu. Zaidi ya hayo, utajenga programu ndogo ya wavuti kutumia mfano uliosajiliwa, ukitumia Onnx's web runtime.
+Katika somo hili, utajenga modeli ya uainishaji ukitumia baadhi ya mbinu ulizojifunza katika masomo yaliyotangulia na seti ya data tamu ya vyakula iliyotumika katika mfululizo huu wote. Zaidi ya hayo, utajenga programu ndogo ya wavuti itakayotumia modeli iliyohifadhiwa, kwa kutumia mazingira ya uendeshaji ya wavuti ya Onnx.
 
-Moja ya matumizi muhimu ya kujifunza kwa mashine ni kujenga mifumo ya mapendekezo, na leo unaweza kuchukua hatua ya kwanza kuelekea mwelekeo huo!
+Mojawapo ya matumizi ya vitendo yenye manufaa zaidi ya ujifunzaji wa mashine ni kujenga mifumo ya mapendekezo, na leo unaweza kupiga hatua ya kwanza kuelekea huko!
 
-[![Kuonyesha programu hii ya wavuti](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![Tunakuletea programu hii ya wavuti](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Bofya picha hapo juu kwa video: Jen Looper anajenga programu ya wavuti kwa kutumia data ya vyakula vilivyowekwa daraja
+> 🎥 Bofya picha iliyo hapo juu kutazama video: Jen Looper anajenga programu ya wavuti kwa kutumia data ya vyakula iliyoainishwa
 
-## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
 Katika somo hili utajifunza:
 
-- Jinsi ya kujenga mfano na kuuhifadhi kama mfano wa Onnx
-- Jinsi ya kutumia Netron kukagua mfano
-- Jinsi ya kutumia mfano wako katika programu ya wavuti kwa ajili ya utabiri
+- Jinsi ya kujenga modeli na kuihifadhi kama modeli ya Onnx
+- Jinsi ya kutumia Netron kukagua modeli
+- Jinsi ya kutumia modeli yako katika programu ya wavuti kufanya makisio
 
-## Jenga mfano wako
+## Jenga modeli yako
 
-Kujenga mifumo ya ML inayotumika ni sehemu muhimu ya kutumia teknolojia hizi katika mifumo ya biashara yako. Unaweza kutumia mifano ndani ya programu zako za wavuti (na hivyo kuitumia katika muktadha wa nje ya mtandao ikiwa inahitajika) kwa kutumia Onnx.
+Kujenga mifumo ya ML inayotumika ni sehemu muhimu ya kutumia teknolojia hizi katika mifumo ya biashara yako. Unaweza kutumia modeli ndani ya programu zako za wavuti (na hivyo kuzitumia katika mazingira yasiyo na muunganisho wa intaneti ikihitajika) kwa kutumia Onnx.
 
-Katika [somo la awali](../../3-Web-App/1-Web-App/README.md), ulijenga mfano wa Regression kuhusu matukio ya UFO, "ukapickle" na kuutumia katika programu ya Flask. Ingawa usanifu huu ni muhimu kujua, ni programu kamili ya Python, na mahitaji yako yanaweza kujumuisha matumizi ya programu ya JavaScript.
+Katika [somo lililotangulia](../../3-Web-App/1-Web-App/README.md), ulijenga modeli ya Regression kuhusu kuonekana kwa UFO, ukaibadilisha kuwa faili ya "pickle", na kuitumia katika programu ya Flask. Ingawa usanifu huu ni muhimu sana kuufahamu, ni programu kamili ya Python inayojumuisha sehemu zote, na mahitaji yako yanaweza kujumuisha matumizi ya programu ya JavaScript. 
 
-Katika somo hili, unaweza kujenga mfumo wa msingi wa JavaScript kwa ajili ya utabiri. Kwanza, hata hivyo, unahitaji kufundisha mfano na kuubadilisha kwa matumizi na Onnx.
+Katika somo hili, unaweza kujenga mfumo wa msingi wa makisio unaotumia JavaScript. Hata hivyo, kwanza unahitaji kufundisha modeli na kuibadilisha ili itumike na Onnx.
 
-## Zoezi - fundisha mfano wa uainishaji
+## Zoezi - fundisha modeli ya uainishaji
 
-Kwanza, fundisha mfano wa uainishaji kwa kutumia seti ya data ya vyakula vilivyotakaswa tuliyotumia.
+Kwanza, fundisha modeli ya uainishaji ukitumia seti ya data ya vyakula iliyosafishwa tuliyotumia. 
 
-1. Anza kwa kuingiza maktaba muhimu:
+1. Anza kwa kuleta maktaba muhimu:
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    Unahitaji '[skl2onnx](https://onnx.ai/sklearn-onnx/)' kusaidia kubadilisha mfano wako wa Scikit-learn kuwa muundo wa Onnx.
+    Unahitaji '[skl2onnx](https://onnx.ai/sklearn-onnx/)' ili kusaidia kubadilisha modeli yako ya Scikit-learn kuwa umbizo la Onnx.
 
-1. Kisha, fanya kazi na data yako kwa njia ile ile ulivyofanya katika masomo ya awali, kwa kusoma faili ya CSV kwa kutumia `read_csv()`:
+1. Kisha, shughulikia data yako kama ulivyofanya katika masomo yaliyotangulia, kwa kusoma faili ya CSV ukitumia `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Ondoa safu mbili za kwanza zisizo za lazima na uhifadhi data iliyobaki kama 'X':
+1. Ondoa safu wima mbili za kwanza zisizohitajika na uhifadhi data iliyobaki kama 'X':
 
     ```python
     X = data.iloc[:,2:]
@@ -61,9 +61,9 @@ Kwanza, fundisha mfano wa uainishaji kwa kutumia seti ya data ya vyakula vilivyo
 
 ### Anza utaratibu wa mafunzo
 
-Tutatumia maktaba ya 'SVC' ambayo ina usahihi mzuri.
+Tutatumia maktaba ya 'SVC', ambayo ina usahihi mzuri.
 
-1. Ingiza maktaba zinazofaa kutoka Scikit-learn:
+1. Leta maktaba zinazofaa kutoka Scikit-learn:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@ Tutatumia maktaba ya 'SVC' ambayo ina usahihi mzuri.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Tenganisha seti za mafunzo na majaribio:
+1. Gawa data katika seti za mafunzo na majaribio huku ukihifadhi uwiano wa madarasa, kisha sawazisha seti ya mafunzo pekee:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Jenga mfano wa Uainishaji wa SVC kama ulivyofanya katika somo la awali:
+    Kutumia SMOTE kabla ya kugawa data kunaweza kusababisha kuvuja kwa taarifa na kuongeza alama za tathmini kupita kiasi. Acha seti ya majaribio bila kuibadilisha: inapaswa kuwa na mapishi asilia pekee, yenye mgawanyo wake wa kawaida wa madarasa.
+
+1. Jenga modeli ya Uainishaji ya SVC kama ulivyofanya katika somo lililotangulia:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Sasa, jaribu mfano wako, ukitumia `predict()`:
+1. Sasa, jaribu modeli yako kwa kuita `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Chapisha ripoti ya uainishaji ili kukagua ubora wa mfano:
+1. Chapisha ripoti ya uainishaji ili kukagua ubora wa modeli:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Kama tulivyoona awali, usahihi ni mzuri:
+    Huu hapa ni mfano wa ripoti kuhusu mapishi asilia ya majaribio (matokeo yanaweza kutofautiana kulingana na matoleo ya maktaba):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Badilisha mfano wako kuwa Onnx
+### Badilisha modeli yako kuwa Onnx
 
-Hakikisha kufanya ubadilishaji kwa idadi sahihi ya Tensor. Seti hii ya data ina viungo 380 vilivyoorodheshwa, kwa hivyo unahitaji kuandika idadi hiyo katika `FloatTensorType`:
+Hakikisha unafanya ubadilishaji kwa kutumia nambari sahihi ya Tensor. Seti hii ya data ina viungo 380 vilivyoorodheshwa, kwa hivyo unahitaji kubainisha nambari hiyo katika `FloatTensorType`:
 
-1. Badilisha kwa kutumia idadi ya tensor ya 380.
+1. Badilisha kwa kutumia nambari ya Tensor ya 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Hakikisha kufanya ubadilishaji kwa idadi sahihi ya Tensor. Seti hii ya data ina 
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Unda onx na uhifadhi kama faili **model.onnx**:
+1. Unda onx na uihifadhi kama faili ya **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Hakikisha kufanya ubadilishaji kwa idadi sahihi ya Tensor. Seti hii ya data ina 
         f.write(onx.SerializeToString())
     ```
 
-    > Kumbuka, unaweza kupitisha [chaguzi](https://onnx.ai/sklearn-onnx/parameterized.html) katika script yako ya ubadilishaji. Katika kesi hii, tulipitisha 'nocl' kuwa True na 'zipmap' kuwa False. Kwa kuwa huu ni mfano wa uainishaji, una chaguo la kuondoa ZipMap ambayo inazalisha orodha ya kamusi (sio lazima). `nocl` inahusu taarifa za darasa kujumuishwa katika mfano. Punguza ukubwa wa mfano wako kwa kuweka `nocl` kuwa 'True'.
+    > Kumbuka, unaweza kupitisha [chaguo](https://onnx.ai/sklearn-onnx/parameterized.html) katika hati yako ya ubadilishaji. Katika hali hii, tulipitisha 'nocl' kuwa True na 'zipmap' kuwa False. Kwa kuwa hii ni modeli ya uainishaji, unaweza kuchagua kuondoa ZipMap inayozalisha orodha ya kamusi (si lazima). `nocl` inahusu taarifa za darasa kujumuishwa kwenye modeli. Punguza ukubwa wa modeli yako kwa kuweka `nocl` kuwa 'True'. 
 
-Kuendesha daftari nzima sasa kutajenga mfano wa Onnx na kuuhifadhi kwenye folda hii.
+Kuendesha daftari lote sasa kutajenga modeli ya Onnx na kuihifadhi katika folda hii.
 
-## Tazama mfano wako
+## Tazama modeli yako
 
-Mifano ya Onnx si rahisi kuonekana katika Visual Studio Code, lakini kuna programu nzuri ya bure ambayo watafiti wengi hutumia kuona mfano ili kuhakikisha kuwa umejengwa vizuri. Pakua [Netron](https://github.com/lutzroeder/Netron) na fungua faili yako ya model.onnx. Unaweza kuona mfano wako rahisi ukiwa umeonyeshwa, na viingizo vyake 380 na uainishaji vilivyoorodheshwa:
+Modeli za Onnx hazionekani vizuri katika Visual Studio Code, lakini kuna programu nzuri sana isiyolipishwa ambayo watafiti wengi huitumia kuonyesha modeli ili kuhakikisha imejengwa ipasavyo. Pakua [Netron](https://github.com/lutzroeder/Netron) na ufungue faili yako ya model.onnx. Unaweza kuona modeli yako rahisi ikiwa imeonyeshwa, pamoja na ingizo zake 380 na kiainishaji:
 
-![Netron visual](../../../../4-Classification/4-Applied/images/netron.png)
+![Mwonekano wa Netron](../../../../translated_images/sw/netron.a05f39410211915e.webp)
 
-Netron ni zana muhimu ya kutazama mifano yako.
+Netron ni zana yenye manufaa ya kutazama modeli zako.
 
-Sasa uko tayari kutumia mfano huu mzuri katika programu ya wavuti. Hebu tujenge programu ambayo itakuwa muhimu unapochunguza jokofu lako na kujaribu kugundua mchanganyiko wa viungo vilivyobaki ambavyo unaweza kutumia kupika chakula fulani, kama ilivyoamuliwa na mfano wako.
+Sasa uko tayari kutumia modeli hii nzuri katika programu ya wavuti. Hebu tujenge programu itakayokusaidia unapochunguza ndani ya jokofu lako na kujaribu kubaini ni mchanganyiko gani wa viungo vilivyosalia unaoweza kutumia kupika aina fulani ya vyakula, kulingana na matokeo ya modeli yako.
 
 ## Jenga programu ya wavuti ya mapendekezo
 
-Unaweza kutumia mfano wako moja kwa moja katika programu ya wavuti. Usanifu huu pia hukuruhusu kuendesha programu hiyo kwa ndani na hata nje ya mtandao ikiwa inahitajika. Anza kwa kuunda faili `index.html` katika folda ile ile ambapo ulihifadhi faili yako ya `model.onnx`.
+Unaweza kutumia modeli yako moja kwa moja katika programu ya wavuti. Muundo huu pia hukuruhusu kuiendesha kwenye kifaa chako na hata bila muunganisho wa intaneti ikihitajika. Anza kwa kuunda `index.html` faili katika folda ileile uliyohifadhi `model.onnx` faili yako.
 
-1. Katika faili hii _index.html_, ongeza markup ifuatayo:
+1. Katika faili hii _index.html_, ongeza alama zifuatazo:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Unaweza kutumia mfano wako moja kwa moja katika programu ya wavuti. Usanifu huu 
     </html>
     ```
 
-1. Sasa, ukifanya kazi ndani ya vitambulisho vya `body`, ongeza markup kidogo kuonyesha orodha ya visanduku vya kuangalia vinavyoonyesha baadhi ya viungo:
+1. Sasa, ndani ya lebo za `body` ongeza alama kidogo ili kuonyesha orodha ya visanduku vya kuteua vinavyoonyesha baadhi ya viungo:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Unaweza kutumia mfano wako moja kwa moja katika programu ya wavuti. Usanifu huu 
             </div> 
     ```
 
-    Kumbuka kwamba kila kisanduku cha kuangalia kimepewa thamani. Hii inaonyesha index ambapo kiungo kinapatikana kulingana na seti ya data. Apple, kwa mfano, katika orodha hii ya alfabeti, inachukua safu ya tano, kwa hivyo thamani yake ni '4' kwa kuwa tunaanza kuhesabu kutoka 0. Unaweza kushauriana na [spreadsheet ya viungo](../../../../4-Classification/data/ingredient_indexes.csv) kugundua index ya kiungo fulani.
+    Ona kwamba kila kisanduku cha kuteua kimepewa thamani. Hii inaonyesha faharasa ya kiungo katika seti ya data. Kwa mfano, katika orodha hii ya alfabeti, Apple iko kwenye safu wima ya tano, kwa hiyo thamani yake ni '4' kwa kuwa tunaanza kuhesabu kutoka 0. Unaweza kuangalia [lahajedwali la viungo](../../../../4-Classification/data/ingredient_indexes.csv) ili kujua faharasa ya kiungo fulani.
 
-    Ukiendelea kufanya kazi katika faili ya index.html, ongeza block ya script ambapo mfano unaitwa baada ya kufunga mwisho `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Kwanza, ingiza [Onnx Runtime](https://www.onnxruntime.ai/):
+1. Kwanza, leta [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime hutumika kuwezesha kuendesha mifano yako ya Onnx kwenye anuwai ya majukwaa ya vifaa, ikiwa ni pamoja na uboreshaji na API ya kutumia.
+    > Onnx Runtime hutumika kuwezesha uendeshaji wa modeli zako za Onnx katika majukwaa mbalimbali ya maunzi, huku ikijumuisha maboresho ya utendaji na API ya matumizi.
 
-1. Mara Runtime iko mahali, unaweza kuuita:
+1. Mara Runtime inapokuwa tayari, unaweza kuiita:
 
     ```html
     <script>
@@ -276,44 +282,46 @@ Unaweza kutumia mfano wako moja kwa moja katika programu ya wavuti. Usanifu huu 
     </script>
     ```
 
-Katika msimbo huu, kuna mambo kadhaa yanayotokea:
+Katika msimbo huu, mambo kadhaa yanafanyika:
 
-1. Uliunda safu ya thamani 380 zinazowezekana (1 au 0) kuwekwa na kutumwa kwa mfano kwa utabiri, kulingana na kama kisanduku cha kuangalia kimechaguliwa.
-2. Uliunda safu ya visanduku vya kuangalia na njia ya kuamua kama vilichaguliwa katika kazi ya `init` ambayo inaitwa wakati programu inaanza. Wakati kisanduku cha kuangalia kinachaguliwa, safu ya `ingredients` hubadilishwa kuonyesha kiungo kilichochaguliwa.
-3. Uliunda kazi ya `testCheckboxes` ambayo hukagua kama kisanduku chochote cha kuangalia kilichaguliwa.
-4. Unatumia kazi ya `startInference` wakati kitufe kinapobanwa, na, ikiwa kisanduku chochote cha kuangalia kimechaguliwa, unaanza utabiri.
-5. Utaratibu wa utabiri unajumuisha:
-   1. Kuweka upakiaji wa mfano kwa njia ya asynchronous
-   2. Kuunda muundo wa Tensor kutumwa kwa mfano
-   3. Kuunda 'feeds' zinazoonyesha `float_input` uliounda wakati wa kufundisha mfano wako (unaweza kutumia Netron kuthibitisha jina hilo)
-   4. Kutuma 'feeds' hizi kwa mfano na kusubiri majibu
+1. Umeunda safu ya thamani 380 zinazowezekana (1 au 0) zitakazowekwa na kutumwa kwa modeli ili kufanya makisio, kutegemea kama kisanduku cha kiungo kimeteuliwa.
+2. Umeunda safu ya visanduku vya kuteua na njia ya kubaini kama viliteuliwa katika `init` kitendaji kinachoitwa programu inapoanza. Kisanduku cha kuteua kinapoteuliwa, safu ya `ingredients` hubadilishwa ili kuonyesha kiungo kilichochaguliwa.
+3. Umeunda `testCheckboxes` kitendaji kinachoangalia kama kisanduku chochote cha kuteua kimeteuliwa.
+4. Unatumia `startInference` kitendaji kitufe kinapobonyezwa na, ikiwa kisanduku chochote cha kuteua kimeteuliwa, unaanza kufanya makisio.
+5. Utaratibu wa kufanya makisio unajumuisha:
+   1. Kuweka upakiaji wa modeli unaotekelezwa bila kusubiri
+   2. Kuunda muundo wa Tensor wa kutuma kwa modeli
+   3. Kuunda 'feeds' zinazoakisi `float_input` ingizo ulilounda ulipokuwa ukifundisha modeli yako (unaweza kutumia Netron kuthibitisha jina hilo)
+   4. Kutuma 'feeds' hizi kwa modeli na kusubiri jibu
 
 ## Jaribu programu yako
 
-Fungua kikao cha terminal katika Visual Studio Code kwenye folda ambapo faili yako ya index.html iko. Hakikisha kuwa una [http-server](https://www.npmjs.com/package/http-server) imewekwa kimataifa, na andika `http-server` kwenye prompt. Seva ya localhost inapaswa kufunguka na unaweza kuona programu yako ya wavuti. Angalia ni chakula gani kinapendekezwa kulingana na viungo mbalimbali:
+Fungua kipindi cha terminal katika Visual Studio Code, kwenye folda ilipo faili yako ya index.html. Hakikisha kwamba una [http-server](https://www.npmjs.com/package/http-server) imesakinishwa kote kwenye mfumo, kisha andika `http-server` kwenye kidokezo cha amri. Ukurasa wa localhost unapaswa kufunguka na utaweza kuona programu yako ya wavuti. Angalia ni aina gani ya vyakula inayopendekezwa kulingana na viungo mbalimbali:
 
-![programu ya wavuti ya viungo](../../../../4-Classification/4-Applied/images/web-app.png)
+![Programu ya wavuti ya viungo](../../../../translated_images/sw/web-app.4c76450cabe20036.webp)
 
-Hongera, umeunda programu ya wavuti ya 'mapendekezo' yenye sehemu chache. Chukua muda kujenga mfumo huu zaidi!
+Hongera, umeunda programu ya wavuti ya 'mapendekezo' yenye sehemu chache. Tumia muda kuipanua mifumo hii!
 ## 🚀Changamoto
 
-Programu yako ya wavuti ni ya msingi sana, kwa hivyo endelea kuijenga kwa kutumia viungo na index zao kutoka data ya [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv). Ni mchanganyiko gani wa ladha unafanya kazi kuunda chakula cha kitaifa fulani?
+Programu yako ya wavuti ni ya msingi sana, kwa hiyo endelea kuipanua kwa kutumia viungo na faharasa zake kutoka kwenye [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) data. Ni michanganyiko gani ya ladha inayofaa kuunda chakula cha kitaifa fulani?
 
-## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Mapitio na Kujisomea
+## Mapitio na kujisomea
 
-Ingawa somo hili limegusia tu matumizi ya kujenga mfumo wa mapendekezo kwa viungo vya chakula, eneo hili la matumizi ya ML lina mifano mingi tajiri. Soma zaidi kuhusu jinsi mifumo hii inavyojengwa:
+Ingawa somo hili limegusia tu manufaa ya kuunda mfumo wa mapendekezo ya viungo vya chakula, eneo hili la matumizi ya ML lina mifano mingi sana. Soma zaidi kuhusu jinsi mifumo hii inavyojengwa:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## Kazi 
+## Kazi ya nyumbani 
 
 [Jenga mfumo mpya wa mapendekezo](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

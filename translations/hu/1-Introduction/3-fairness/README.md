@@ -1,162 +1,162 @@
-# Felelős MI-vel gépi tanulási megoldások építése
+# Gépi tanulási megoldások fejlesztése felelős MI-vel
  
-![Összefoglaló a felelős MI-ről gépi tanulásban egy sketchnote-on](../../../../translated_images/hu/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote készítette: [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![A felelős MI összefoglalása a gépi tanulásban, jegyzetrajz formájában](../../../../translated_images/hu/ml-fairness.ef296ebec6afc98a.webp)
+> A jegyzetrajz készítője: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Bevezetés
 
-Ebben a tananyagsorozatban elkezded felfedezni, hogy a gépi tanulás hogyan és milyen hatással van a mindennapi életünkre. Már most is rendszerek és modellek vesznek részt napi döntéshozatali feladatokban, például egészségügyi diagnózisokban, hitelbírálatokban vagy csalásfelderítésben. Ezért fontos, hogy ezek a modellek jól működjenek, megbízható eredményeket nyújtva. Ahogy bármely szoftveralkalmazás, úgy a MI rendszerek sem mindig felelnek meg az elvárásoknak, vagy váratlan, nem kívánatos eredményt adhatnak. Ezért elengedhetetlen, hogy megértsük és elmagyarázzuk egy MI modell viselkedését.
+Ebben a tananyagban elkezded felfedezni, hogyan hat a gépi tanulás a mindennapi életünkre, és hogyan képes erre. A rendszerek és modellek már most is részt vesznek a mindennapi döntéshozatalban, például az egészségügyi diagnózisok felállításában, a hitelkérelmek elbírálásában vagy a csalások felderítésében. Ezért fontos, hogy ezek a modellek jól működjenek, és megbízható eredményeket adjanak. Ahogy bármely szoftveralkalmazás esetében, az MI-rendszerek sem mindig felelnek meg az elvárásoknak, és nem kívánt eredményt is adhatnak. Ezért elengedhetetlen, hogy megértsük és meg tudjuk magyarázni az MI-modellek működését. 
 
-Képzeld el, mi történhet, ha azok az adatok, amelyeket ezekhez a modellekhez használsz, hiányosak bizonyos demográfiai csoportokat illetően, mint például faj, nem, politikai nézet, vallás, vagy aránytalanul képviselnek egyes demográfiai csoportokat. Mi történik, ha a modell kimenetét úgy értelmezik, hogy egy demográfiai csoport javára szolgáljon? Mi ennek a következménye az alkalmazás szempontjából? Továbbá, mi történik, ha a modell káros eredményt hoz és árt az embereknek? Ki a felelős az MI rendszer viselkedéséért? Ezekre a kérdésekre keressük a választ ebben a tananyagban.
+Gondold végig, mi történhet, ha a modellek létrehozásához felhasznált adatokból hiányoznak bizonyos demográfiai csoportok, például faji, nemi, politikai nézetek, vallási csoportok, vagy ha ezek aránytalanul nagy számban szerepelnek bennük. Mi történik, ha a modell kimenetét úgy értelmezik, hogy az egyes demográfiai csoportokat előnyben részesítsen? Milyen következményei vannak ennek az alkalmazásra nézve? Mi történik továbbá, ha a modell kedvezőtlen eredményt ad, és árt az embereknek? Ki felelős az MI-rendszerek működéséért? Ezek közül néhány kérdést vizsgálunk meg ebben a tananyagban. 
 
-Ebben a leckében a következőket fogod megtanulni:
+Ebben a leckében a következőkről lesz szó: 
 
-- Tudatosságod növelése a gépi tanulásban rejlő méltányosság fontosságáról és a méltányosságot érintő károkról.
-- Ismerkedés a szokatlan esetek és kilógó értékek vizsgálatának gyakorlatával a megbízhatóság és biztonság biztosítása érdekében.
-- Megértés arról, miért fontos mindenkit felhatalmazni befogadó rendszerek tervezésével.
-- Felfedezés arról, milyen fontos az adat- és személyes adatok magánéletének és biztonságának védelme.
-- Látni a "üveg doboz" megközelítés fontosságát az MI modellek viselkedésének magyarázatában.
-- Tudatosság a felelősségvállalásról, amely elengedhetetlen a MI rendszerekbe vetett bizalom kiépítéséhez.
+- Ismerd fel a méltányosság és a méltánytalanságból eredő károk fontosságát a gépi tanulásban.
+- Ismerd meg a kiugró értékek és szokatlan helyzetek vizsgálatának gyakorlatát a megbízhatóság és a biztonság érdekében.
+- Értsd meg, miért kell mindenkit felhatalmazni a befogadó rendszerek tervezésével.
+- Ismerd meg, mennyire fontos az adatok és az emberek magánéletének, valamint biztonságának védelme.
+- Lásd be, milyen fontos az átlátható, úgynevezett üvegdoboz-megközelítés az MI-modellek működésének magyarázatához.
+- Tartsd szem előtt, hogy az elszámoltathatóság elengedhetetlen az MI-rendszerek iránti bizalom kiépítéséhez.
 
 ## Előfeltétel
 
-Előfeltételként vedd végig a „Felelős MI alapelvek” tanulási útvonalat, és nézd meg az alábbi videót a témában:
+Előfeltételként kérjük, végezd el a „Felelős MI alapelvei” tanulási útvonalat, és nézd meg az alábbi videót a témáról:
 
-Tudj meg többet a Felelős MI-ről ezen a [Tanulási Útvonalon](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+A felelős MI-ről bővebben az alábbi [tanulási útvonalon](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoft megközelítése a Felelős MI-re](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft megközelítése a Felelős MI-re")
+[![A Microsoft megközelítése a felelős MI-hez](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Kattints a fenti képre a videóhoz: Microsoft megközelítése a Felelős MI-re
+> 🎥 Kattints a fenti képre a videó megtekintéséhez: A Microsoft megközelítése a felelős MI-hez
 
 ## Méltányosság
 
-Az MI rendszereknek mindenkivel méltányosan kell bánniuk, és el kell kerülniük, hogy hasonló csoportokat eltérő módon érjenek hatások. Például amikor MI rendszerek adnak tanácsot egészségügyi kezelésekhez, hitelbírálathoz vagy foglalkoztatáshoz, ugyanazokat a javaslatokat kell megadniuk minden olyan embernek, akik hasonló tünetekkel, anyagi helyzettel vagy szakmai képesítéssel rendelkeznek. Mindannyian örökölt torzításokat hordozunk döntéseinkben és cselekedeteinkben. Ezek a torzítások megjelenhetnek az adatokban is, amelyeket a MI rendszerek tanítására használunk. Az ilyen manipulációk előfordulhatnak akaratlanul is. Gyakran nehéz tudatosan felismerni, mikor viszünk be torzítást az adatokba.
+Az MI-rendszereknek mindenkivel méltányosan kell bánniuk, és kerülniük kell, hogy hasonló embercsoportokra eltérő módon hassanak. Például amikor az MI-rendszerek orvosi kezelésre, hitelkérelmekre vagy foglalkoztatásra vonatkozó útmutatást adnak, ugyanazokat az ajánlásokat kell tenniük mindenkinek, akinek hasonló tünetei, pénzügyi körülményei vagy szakmai képesítései vannak. Mindannyian hordozunk magunkban örökölt előítéleteket, amelyek hatással vannak a döntéseinkre és a cselekedeteinkre. Ezek az előítéletek megjelenhetnek az MI-rendszerek betanításához használt adatokban. Ilyen torzítások olykor akaratlanul is bekerülhetnek az adatokba. Gyakran nehéz tudatosan észrevenni, mikor viszünk torzítást az adatokba. 
 
-**„Mély méltánytalanság”** negatív hatásokat, vagy „károkat” jelent egy csoport számára, például faji, nemi, életkori vagy fogyatékossági státusz alapján meghatározott csoportok esetében. A főbb méltányossággal kapcsolatos károk a következők lehetnek:
+**“A méltánytalanság”** egy embercsoportot érő negatív hatásokat vagy „károkat” jelent, például a faj, a nem, az életkor vagy a fogyatékossági státusz alapján meghatározott csoportok esetében. A méltányossággal kapcsolatos főbb károk a következőképpen osztályozhatók: 
 
-- **Elosztás**, ha például egy nem vagy etnikum előnyben részesül egy másikkal szemben.
-- **Szolgáltatás minősége**. Ha egy modellt egy adott szcenárióra tanítanak, de a valóság sokkal összetettebb, az rossz teljesítményhez vezet. Például egy kézmosó adagoló nem tudja érzékelni a sötétebb bőrű embereket. [Hivatkozás](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Lealacsonyítás**. Valami vagy valaki méltánytalan kritikája és megbélyegzése. Például egy kép-felismerő technológia hírhedten gorillának címkézte fel a sötétebb bőrű emberek képeit.
-- **Túlsúlyos vagy alulsúlyos képviselet**. Az az elképzelés, hogy egy bizonyos csoport nem jelenik meg adott szakmában, és minden szolgáltatás vagy funkció, amely ezt tovább erősíti, károsít.
-- **Stereotipizálás**. Egy adott csoport összevonása előre hozzárendelt tulajdonságokkal. Például angol–török nyelvű fordító rendszer pontatlanságai, amelyek nemi sztereotipikus szóhasználatból erednek.
+- **Erőforrás-elosztás**, például ha az egyik nemet vagy etnikai csoportot előnyben részesítik a másikkal szemben.
+- **A szolgáltatás minősége**. Ha egyetlen konkrét helyzet adataival tanítjuk be a modellt, miközben a valóság sokkal összetettebb, a szolgáltatás gyengén fog teljesíteni. Például egy szappanadagoló nem érzékelte a sötét bőrű embereket. [Hivatkozás](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Lealacsonyítás**. Valaminek vagy valakinek a méltánytalan bírálata és megbélyegzése. Például egy képcímkéző technológia hírhedt módon gorillaként címkézte fel a sötét bőrű emberekről készült képeket.
+- **Alul- vagy túlreprezentáltság**. Arról van szó, hogy egy bizonyos csoportot nem látnak egy adott szakmában, és minden olyan szolgáltatás vagy funkció, amely ezt a helyzetet tovább erősíti, hozzájárul a károkozáshoz.
+- **Sztereotipizálás**. Egy adott csoport előre meghatározott tulajdonságokkal való társítása. Például egy angol és török közötti fordítórendszer pontatlan lehet a nemi sztereotípiákhoz kapcsolódó szavak miatt.
 
-![fordítás törökre](../../../../translated_images/hu/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
-> fordítás törökre
+![törökre fordítás](../../../../translated_images/hu/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
+> törökre fordítás
 
 ![visszafordítás angolra](../../../../translated_images/hu/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > visszafordítás angolra
 
-Amikor MI rendszereket tervezünk és tesztelünk, biztosítanunk kell, hogy az MI méltányos legyen, és ne legyen programozva elfogult vagy diszkriminatív döntések meghozatalára, amit az embereknek is tiltott megtenni. A méltányosság garantálása az MI-ben és gépi tanulásban összetett szociotechnikai kihívás marad.
+Az MI-rendszerek tervezése és tesztelése során gondoskodnunk kell arról, hogy az MI méltányos legyen, és ne programozzuk elfogult vagy diszkriminatív döntések meghozatalára, amelyek meghozatala az emberek számára is tilos. A méltányosság biztosítása az MI-ben és a gépi tanulásban továbbra is összetett társadalmi és technikai kihívás. 
 
 ### Megbízhatóság és biztonság
 
-A bizalom kiépítéséhez az MI rendszereknek megbízhatónak, biztonságosnak és kiszámíthatónak kell lenniük normál és váratlan helyzetekben egyaránt. Fontos tudni, hogyan viselkednek az MI rendszerek különböző helyzetekben, különösen akkor, ha kilógnak az átlagból. MI megoldások építésekor nagy hangsúlyt kell fektetni arra, hogyan kezelik az AI megoldások az általuk előforduló széles körű helyzeteket. Például egy önvezető autónak az emberek biztonsága a legfőbb szempont. Ennek megfelelően az autó MI-jének figyelembe kell vennie minden lehetséges helyzetet, amit az autó akár átélhet: éjszaka, vihar, hóvihar, utcán futó gyerekek, háziállatok, útépítés stb. Egy MI rendszer képessége arra, hogy megbízhatóan és biztonságosan kezelje a szélsőséges körülményeket, tükrözi a tervező vagy fejlesztő előrelátását a rendszer tervezése vagy tesztelése során.
+A bizalom kiépítéséhez az MI-rendszereknek normál és váratlan körülmények között is megbízhatóan, biztonságosan és következetesen kell működniük. Fontos tudni, hogyan viselkednek az MI-rendszerek különféle helyzetekben, különösen a kiugró esetekben. MI-megoldások építésekor kiemelt figyelmet kell fordítani arra, hogyan kezeljék az általuk tapasztalható körülmények széles skáláját. Például az önvezető autónak elsődleges szempontként kell kezelnie az emberek biztonságát. Ezért az autót vezérlő MI-nek számításba kell vennie minden lehetséges helyzetet, amellyel az autó találkozhat, például az éjszakát, a zivatarokat vagy hóviharokat, az úttesten átfutó gyerekeket és háziállatokat, az útépítéseket és így tovább. Az, hogy egy MI-rendszer mennyire képes megbízhatóan és biztonságosan kezelni a körülmények széles skáláját, jól mutatja, mennyire vették számításba az adattudósok vagy az MI-fejlesztők a lehetséges helyzeteket a rendszer tervezése vagy tesztelése során.  
 
-> [🎥 Kattints ide egy videóért: Megbízhatóság és biztonság az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Kattints ide a videó megtekintéséhez: Megbízhatóság és biztonság az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Befogadás
 
-Az MI rendszereket úgy kell tervezni, hogy mindenkit bevonjanak és felhatalmazzanak. Tervezés és bevezetés során az adattudósok és MI fejlesztők azonosítják és kezelik azokat az akadályokat, amelyek véletlenül kizárhatnak embereket. Például 1 milliárd fogyatékossággal élő ember van világszerte. Az MI fejlődésével ők könnyebben férhetnek hozzá széles körű információkhoz és lehetőségekhez a mindennapi életük során. Az akadályok feltárásával lehetőség nyílik arra, hogy jobb élményt kínáló MI termékeket alkossunk, amelyek mindenkinek hasznára válnak.
+Az MI-rendszereket úgy kell megtervezni, hogy mindenkit bevonjanak és képessé tegyenek. Az MI-rendszerek tervezésekor és megvalósításakor az adattudósok és MI-fejlesztők azonosítják és elhárítják a rendszer esetleges akadályait, amelyek akaratlanul is kizárhatnak embereket. Például világszerte egymilliárd fogyatékossággal élő ember van. Az MI fejlődésével a mindennapi életükben könnyebben férhetnek hozzá az információk és lehetőségek széles köréhez. Az akadályok elhárítása lehetőséget teremt az innovációra és olyan MI-termékek fejlesztésére, amelyek mindenki számára jobb élményt nyújtanak. 
 
-> [🎥 Kattints ide egy videóért: Befogadás az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Kattints ide a videó megtekintéséhez: Befogadás az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Biztonság és magánélet
+### Biztonság és adatvédelem 
 
-Az MI rendszereknek biztonságosnak kell lenniük és tiszteletben kell tartaniuk az emberek magánéletét. Az emberek kevésbé bíznak olyan rendszerekben, amelyek veszélyeztetik magánéletüket, adataikat vagy életüket. Amikor gépi tanulási modelleket tanítunk, adatokat használunk a legjobb eredmények eléréséhez. Ezért figyelembe kell venni az adatok eredetét és integritását. Például az adatokat a felhasználó küldte be, vagy nyilvánosan elérhetőek? Ezután az adatokkal dolgozva létfontosságú olyan MI rendszereket fejleszteni, amelyek képesek megvédeni a bizalmas információkat és ellenállni a támadásoknak. Ahogy az MI egyre elterjedtebbé válik, egyre fontosabb és összetettebb lesz az adatvédelem és a személyes, valamint üzleti információk biztonsága. A magánélet és adatbiztonság különösen fontos az MI számára, mert az MI rendszereknek az adatokhoz való hozzáférésre van szükségük pontos és megalapozott előrejelzések és döntések meghozatalához az emberekről.
+Az MI-rendszereknek biztonságosnak kell lenniük, és tiszteletben kell tartaniuk az emberek magánéletét. Az emberek kevésbé bíznak azokban a rendszerekben, amelyek veszélyeztetik a magánéletüket, az információikat vagy az életüket. A gépi tanulási modellek betanításakor az adatokra támaszkodunk a lehető legjobb eredmények eléréséhez. Ennek során figyelembe kell venni az adatok eredetét és sértetlenségét. Például a felhasználó adta meg az adatokat, vagy nyilvánosan hozzáférhetők? Az adatokkal való munka során pedig elengedhetetlen olyan MI-rendszerek fejlesztése, amelyek megvédik a bizalmas információkat és ellenállnak a támadásoknak. Ahogy az MI egyre elterjedtebbé válik, úgy lesz egyre fontosabb és összetettebb a magánélet védelme, valamint a személyes és üzleti információk biztonságának megőrzése. Az adatvédelemmel és az adatbiztonsággal kapcsolatos kérdések különösen nagy figyelmet igényelnek az MI esetében, mivel az adatokhoz való hozzáférés elengedhetetlen ahhoz, hogy az MI-rendszerek pontos és megalapozott előrejelzéseket, valamint döntéseket hozzanak az emberekről. 
 
-> [🎥 Kattints ide egy videóért: Biztonság az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Kattints ide a videó megtekintéséhez: Biztonság az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Iparágként jelentős előrelépéseket tettünk az adatvédelem és a biztonság terén, jelentősen támaszkodva olyan szabályozásokra, mint a GDPR (Általános Adatvédelmi Rendelet).
-- Ugyanakkor az MI rendszerek esetén el kell ismernünk a feszültséget az iránt, hogy több személyes adatra van szükség a személyesebb és hatékonyabb rendszerekhez – és a magánélet között.
-- Akárcsak az internet megjelenésével járó összekapcsolt számítógépek esetén, az MI-vel kapcsolatos biztonsági kérdések száma is hirtelen megugrott.
-- Egyidejűleg azt is láttuk, hogy az MI-t a biztonság javítására használják. Például a legtöbb modern vírusirtó scannert ma MI-heurisztikák működtetik.
-- Biztosítanunk kell, hogy az adattudományi folyamataik összhangban legyenek a legújabb adatvédelmi és biztonsági gyakorlatokkal.
+- Iparági szinten jelentős előrelépést értünk el az adatvédelem és a biztonság terén, nagyrészt az olyan szabályozásoknak köszönhetően, mint a GDPR (Általános adatvédelmi rendelet). 
+- Az MI-rendszerek esetében azonban el kell ismernünk a feszültséget aközött, hogy több személyes adatra van szükség a rendszerek személyre szabottabbá és hatékonyabbá tételéhez, illetve a magánélet védelme között. 
+- Ahogy az internethez kapcsolódó számítógépek megjelenésekor, most is meredeken nő az MI-vel kapcsolatos biztonsági problémák száma. 
+- Ugyanakkor azt is látjuk, hogy az MI-t a biztonság javítására használják. Például napjaink legtöbb modern víruskeresője MI-alapú heurisztikát alkalmaz. 
+- Gondoskodnunk kell arról, hogy az adattudományi folyamataink összhangban legyenek a legújabb adatvédelmi és biztonsági gyakorlatokkal. 
 
 
 ### Átláthatóság
-Az MI rendszereknek érthetőnek kell lenniük. Az átláthatóság kulcsfontosságú része az MI rendszerek és alkotóelemeik viselkedésének magyarázata. Az MI rendszerek jobb megértéséhez szükséges, hogy az érdekelt felek megértsék hogyan és miért működnek ezek a rendszerek, hogy azonosítani tudják az esetleges teljesítménybeli problémákat, biztonsági és adatvédelmi aggályokat, elfogultságot, kizáró gyakorlatokat vagy nem várt eredményeket. Azt is gondoljuk, hogy az MI rendszereket használóknak őszintén és nyíltan kell beszámolniuk arról, mikor, miért és hogyan döntenek az alkalmazásukról. Illetve a használatuk korlátairól. Például, ha egy bank MI rendszert használ fogyasztói hiteldöntései támogatására, fontos megvizsgálni az eredményeket és megérteni, hogy milyen adatok befolyásolják a rendszer ajánlásait. A kormányok elkezdték szabályozni az MI-t az iparágakban, ezért az adattudósoknak és szervezeteknek meg kell tudniuk magyarázni, hogy egy MI rendszer megfelel-e a szabályozási követelményeknek, különösen nem kívánatos eredmény esetén.
+Az MI-rendszereknek érthetőnek kell lenniük. Az átláthatóság alapvető része az MI-rendszerek és összetevőik működésének magyarázata. Az MI-rendszerek jobb megértéséhez szükség van arra, hogy az érintettek megértsék, hogyan és miért működnek, így felismerhetik a lehetséges teljesítményproblémákat, biztonsági és adatvédelmi aggályokat, torzításokat, kirekesztő gyakorlatokat vagy nem szándékos következményeket. Azt is fontosnak tartjuk, hogy az MI-rendszereket használók őszintén és nyíltan tájékoztassanak arról, mikor, miért és hogyan döntenek a bevezetésük mellett, valamint az általuk használt rendszerek korlátairól. Ha például egy bank MI-rendszert használ a fogyasztói hitelkérelmek elbírálásának támogatására, fontos megvizsgálni az eredményeket, és megérteni, mely adatok befolyásolják a rendszer ajánlásait. A kormányok elkezdik szabályozni az MI-t az egyes iparágakban, ezért az adattudósoknak és a szervezeteknek meg kell magyarázniuk, hogy egy MI-rendszer megfelel-e a szabályozási követelményeknek, különösen akkor, ha nem kívánt eredmény születik. 
 
-> [🎥 Kattints ide egy videóért: Átláthatóság az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Kattints ide a videó megtekintéséhez: Átláthatóság az MI-ben](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Az MI rendszerek annyira összetettek, hogy nehéz megérteni, hogyan működnek és értelmezni az eredményeket.
-- Ez a megértés hiánya hatással van arra, hogyan kezelik, működtetik és dokumentálják ezeket a rendszereket.
-- Ez a megértés hiánya még inkább befolyásolja a döntéseket, amelyeket a rendszerek eredményei alapján hoznak.
+- Mivel az MI-rendszerek nagyon összetettek, nehéz megérteni, hogyan működnek, és értelmezni az eredményeiket. 
+- A megértés hiánya hatással van arra, hogyan kezelik, működtetik és dokumentálják ezeket a rendszereket. 
+- A megértés hiánya még fontosabb módon befolyásolja az e rendszerek által előállított eredmények felhasználásával meghozott döntéseket. 
 
-### Felelősségvállalás
+### Elszámoltathatóság 
  
-Azoknak, akik MI rendszereket terveznek és bevezetnek, felelősséget kell vállalniuk rendszereik működéséért. A felelősségvállalás különösen fontos érzékeny technológiák, például arcfelismerés esetén. Az utóbbi időben egyre nagyobb igény mutatkozik az arcfelismerő technológiák iránt, különösen a rendvédelmi szerveknél, amelyek látják annak potenciálját olyan feladatokban, mint az eltűnt gyermekek felkutatása. Ugyanakkor ezek a technológiák potenciálisan arra is használhatók egy kormány részéről, hogy alapvető szabadságjogokat veszélyeztessenek, például folyamatos megfigyeléssel egyes egyének esetében. Ezért az adattudósoknak és szervezeteknek felelősen kell viszonyulniuk ahhoz, hogy MI rendszerük hogyan hat az egyénekre vagy a társadalomra.
+Az MI-rendszereket tervező és bevezető embereknek felelősséget kell vállalniuk a rendszereik működéséért. Az elszámoltathatóság különösen fontos az érzékeny felhasználási területeken alkalmazott technológiáknál, például az arcfelismerés esetében. Az utóbbi időben egyre nagyobb igény mutatkozik az arcfelismerő technológiára, különösen a rendvédelmi szervek részéről, amelyek olyan felhasználási módokban látják a technológia lehetőségeit, mint az eltűnt gyermekek felkutatása. Ezeket a technológiákat azonban a kormányok arra is használhatják, hogy veszélyeztessék polgáraik alapvető szabadságjogait, például bizonyos személyek folyamatos megfigyelésének lehetővé tételével. Ezért az adattudósoknak és a szervezeteknek felelősséget kell vállalniuk azért, hogy MI-rendszereik milyen hatással vannak az egyénekre és a társadalomra.
 
-[![Vezető MI kutató figyelmeztet az arcfelismerés által vezérelt tömeges megfigyelésre](../../../../translated_images/hu/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft megközelítése a Felelős MI-re")
+[![Vezető MI-kutató figyelmeztet az arcfelismerésen keresztüli tömeges megfigyelés veszélyére](../../../../translated_images/hu/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Kattints a fenti képre a videóhoz: Figyelmeztetések az arcfelismerés által vezérelt tömeges megfigyelésről
+> 🎥 Kattints a fenti képre a videó megtekintéséhez: Figyelmeztetések az arcfelismerésen keresztüli tömeges megfigyelésre 
 
-Végül az egyik legfontosabb kérdés a mi generációnk számára, akik elsőként hozzuk az MI-t a társadalomba, hogy miként biztosítsuk, hogy a számítógépek felelősséggel tartozzanak az emberek irányában, és hogy a számítógépeket tervezők maguk is felelősségteljesek maradjanak mindenki felé.
+Végső soron nemzedékünk egyik legnagyobb kérdése – hiszen ez az első nemzedék, amely az MI-t bevezeti a társadalomba –, hogy miként biztosíthatjuk a számítógépek elszámoltathatóságát az emberek felé, és azt, hogy a számítógépeket tervező emberek mindenki felé elszámoltathatók legyenek.
 
-## Hatásvizsgálat
+## Hatásvizsgálat 
 
-Egy gépi tanulási modell tanítása előtt fontos hatásvizsgálatot végezni, hogy megértsük az MI rendszer célját; milyen használatra szánják; hol fog üzemelni; és ki fogja a rendszert használni. Ezek hasznosak a rendszer átvizsgálóinak vagy tesztelőinek, akik így tudják, milyen tényezőkre kell figyelni a lehetséges kockázatok és várható következmények azonosítása során.
+A gépi tanulási modell betanítása előtt fontos hatásvizsgálatot végezni, hogy megértsük az MI-rendszer célját, tervezett felhasználását, bevezetésének helyét, valamint azt, hogy kik lépnek majd kapcsolatba a rendszerrel. Ezek az információk hasznosak az értékelő(k) vagy a tesztelők számára, akik így tudni fogják, milyen tényezőket vegyenek figyelembe a lehetséges kockázatok és várható következmények azonosításakor.
 
-A hatásvizsgálat során az alábbi területekre érdemes fókuszálni:
+A hatásvizsgálat során a következő területekre kell összpontosítani:
 
-* **Káros hatás az egyénekre**. Tudatosság bármely korlátozásról vagy feltételről, támogatás nélküli használatról vagy ismert korlátozásokról, amelyek hátráltathatják a rendszer működését, létfontosságú, hogy a rendszert ne használják olyan módon, amely kárt okozhat az egyéneknek.
-* **Adatkövetelmények**. A rendszer adatfelhasználásának megértése lehetővé teszi az átvizsgálók számára, hogy feltárják az esetleges adatkövetelményeket, amelyeket figyelembe kell venni (pl. GDPR vagy HIPAA adatvédelmi szabályozások). Emellett vizsgálják meg, hogy az adatforrás és mennyiség elegendő-e a képzéshez.
-* **Hatás összefoglaló**. Gyűjts össze egy listát azokról a lehetséges károkról, amelyeket a rendszer használata okozhat. A gépi tanulási életciklus alatt folyamatosan vizsgáld, hogy az azonosított problémákat enyhítik vagy kezelik-e.
-* **Alkalmazandó célok** a hat alappillér mindegyikére. Értékeld, hogy a pillérek céljait teljesítik-e, és vannak-e hiányosságok.
-
-
-## Hibakeresés felelős MI-vel
-
-Hasonlóan egy szoftveralkalmazás hibakereséséhez, az MI rendszer hibakeresése a rendszer problémáinak azonosítását és megoldását jelenti. Számos tényező befolyásolja, hogy egy modell nem teljesít az elvárt vagy felelős módon. A legtöbb hagyományos modell teljesítménymutató kvantitatív összesítője a modell teljesítményének, ami nem elegendő az MI alapelvek megsértésének elemzésére. Továbbá egy gépi tanulási modell egy "fekete doboz", amely megnehezíti, hogy megértsük, mi okozza az eredményt vagy magyarázatot adjunk hiba esetén. Később ebben a tanfolyamban megtanuljuk, hogyan használjuk a Felelős MI műszerfalat az MI rendszerek hibakereséséhez. A műszerfal átfogó eszközt nyújt adattudósoknak és fejlesztőknek a következőkhöz:
-
-* **Hibaanalízis**. A modell hibáinak eloszlásának azonosítása, amelyek befolyásolhatják a rendszer méltányosságát vagy megbízhatóságát.
-* **Modell áttekintés**. Annak felfedezése, hol vannak eltérések a modell teljesítményében az adat-alcsoportok között.
-* **Adat elemzés**. Az adat-eloszlás megértése és az esetleges torzítások azonosítása az adatokban, amelyek méltányossági, befogadási és megbízhatósági problémákhoz vezethetnek.
-* **Modell értelmezhetőség**. Megérteni, mi befolyásolja a modell előrejelzéseit. Ez segít a modell viselkedésének magyarázatában, ami fontos az átláthatóság és felelősségvállalás szempontjából.
+* **Az egyénekre gyakorolt kedvezőtlen hatás**.  Elengedhetetlen tisztában lenni a korlátozásokkal és követelményekkel, a nem támogatott felhasználási módokkal, valamint minden ismert korláttal, amely akadályozhatja a rendszer teljesítményét, hogy a rendszert ne használják olyan módon, amely kárt okozhat az egyéneknek.
+* **Adatigény**.  Ha megértjük, hogyan és hol használja majd a rendszer az adatokat, az értékelők feltárhatják a figyelembe veendő adatigényeket, (például a GDPR vagy a HIPAA adatvédelmi szabályozásait). Emellett azt is vizsgálják meg, hogy az adatok forrása vagy mennyisége megfelelő-e a betanításhoz.
+* **A hatások összefoglalása**.  Állíts össze listát a rendszer használatából eredő lehetséges károkról. A gépi tanulás teljes életciklusa során ellenőrizd, hogy az azonosított problémákat enyhítették vagy kezelték-e.
+* **Alkalmazható célok** a hat alapelv mindegyikére vonatkozóan. Mérd fel, hogy az egyes alapelvek céljai teljesülnek-e, és vannak-e hiányosságok.
 
 
-## 🚀 Kihívás
+## Hibakeresés felelős MI-vel  
+
+A szoftveralkalmazások hibakereséséhez hasonlóan az MI-rendszerek hibakeresése is szükséges folyamat a rendszer problémáinak azonosítására és megoldására. Számos tényező vezethet ahhoz, hogy egy modell nem az elvárásoknak vagy a felelős működés elveinek megfelelően teljesít. A legtöbb hagyományos modellteljesítmény-mérőszám a modell teljesítményének számszerű összesítése, ami nem elegendő annak elemzésére, hogy egy modell miként sérti meg a felelős MI alapelveit. Ráadásul a gépi tanulási modell feketedoboz, ezért nehéz megérteni, mi okozza az eredményt, vagy magyarázatot adni arra, amikor hibázik. A tanfolyam későbbi részében megtanuljuk, hogyan használhatjuk a Felelős MI irányítópultot az MI-rendszerek hibakereséséhez. Az irányítópult átfogó eszközt biztosít az adattudósok és MI-fejlesztők számára a következők elvégzéséhez:
+
+* **Hibaelemzés**.  A modell hibáinak eloszlásának azonosítása, amelyek hatással lehetnek a rendszer méltányosságára vagy megbízhatóságára.
+* **Modelláttekintés**. Annak feltárása, hogy az adatok csoportjai között hol vannak különbségek a modell teljesítményében.
+* **Adatelemzés**.  Az adatok eloszlásának megértése, valamint az adatokban található lehetséges torzítások azonosítása, amelyek méltányossági, befogadási és megbízhatósági problémákhoz vezethetnek.
+* **A modell értelmezhetősége**. Annak megértése, mi befolyásolja a modell előrejelzéseit. Ez segít megmagyarázni a modell működését, ami fontos az átláthatóság és az elszámoltathatóság szempontjából.
+
+
+## 🚀 Kihívás 
  
-Annak érdekében, hogy megakadályozzuk a károk kialakulását, a következőket kell tennünk:
+Annak érdekében, hogy eleve megelőzzük a károk kialakulását, a következőket kell tennünk: 
 
-- legyen sokféle háttérrel és nézőponttal rendelkező szakember a rendszereken dolgozók között
-- fektessünk be olyan adatbázisokba, amelyek társadalmunk sokszínűségét tükrözik
-- fejlesszünk jobb módszereket a gépi tanulás életciklusa során a felelőtlen MI felismerésére és kijavítására, amikor előfordul
+- a rendszereken dolgozó emberek sokféle háttérrel és nézőponttal rendelkezzenek 
+- olyan adatkészletekbe fektessünk, amelyek tükrözik társadalmunk sokszínűségét 
+- a gépi tanulás teljes életciklusa során jobb módszereket dolgozzunk ki a felelőtlen MI észlelésére és kijavítására, amikor az előfordul 
 
-Gondolkodj el valós példákon, amelyeknél egy modell megbízhatatlansága egyértelműen megmutatkozik az építés és használat során. Mit kell még figyelembe vennünk?
+Gondolj valós élethelyzetekre, ahol egy modell megbízhatatlansága nyilvánvalóvá válik a modell fejlesztése és használata során. Mit kell még figyelembe vennünk? 
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Összefoglalás és önálló tanulás
+## Áttekintés és önálló tanulás 
  
-Ebben a leckében megismerted a méltányosság és méltánytalanság gépi tanulásban rejlő alapfogalmait.
+Ebben a leckében megismerted a gépi tanulásban alkalmazott méltányosság és méltánytalanság alapfogalmait.  
  
-Nézd meg ezt a workshopot, hogy mélyebben belemerülj a témákba:
+Nézd meg ezt a műhelyfelvételt, hogy elmélyítsd ismereteidet a témában: 
 
-- A felelős MI után: Az alapelvek gyakorlati alkalmazása Besmira Nushi, Mehrnoosh Sameki és Amit Sharma előadásában
+- A felelős MI nyomában: az alapelvek átültetése a gyakorlatba – Besmira Nushi, Mehrnoosh Sameki és Amit Sharma
 
-[![Felelős MI eszköztár: Egy nyílt forráskódú keretrendszer a felelős MI fejlesztéséhez](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Egy nyílt forráskódú keretrendszer a felelős MI fejlesztéséhez")
+[![Responsible AI Toolbox: nyílt forráskódú keretrendszer a felelős mesterséges intelligencia fejlesztéséhez](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Kattints a fenti képére egy videóért: RAI Toolbox: Egy nyílt forráskódú keretrendszer a felelős MI fejlesztéséhez, írta Besmira Nushi, Mehrnoosh Sameki és Amit Sharma
+> 🎥 Kattintson a fenti képre a videó megtekintéséhez: Responsible AI Toolbox: nyílt forráskódú keretrendszer a felelős mesterséges intelligencia fejlesztéséhez – Besmira Nushi, Mehrnoosh Sameki és Amit Sharma előadásában
 
-Olvasd el továbbá: 
+Továbbá olvassa el: 
 
-- A Microsoft RAI forrásközpontja: [Felelős MI források – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- A Microsoft felelős MI-vel foglalkozó erőforrásközpontja: [Felelős MI-erőforrások – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- A Microsoft FATE kutatócsoportja: [FATE: Méltányosság, elszámoltathatóság, átláthatóság és etika az MI-ben - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- A Microsoft FATE kutatócsoportja: [FATE: méltányosság, elszámoltathatóság, átláthatóság és etika a mesterséges intelligenciában – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-RAI eszköztár: 
+RAI Toolbox: 
 
-- [Felelős MI Eszköztár GitHub tár](https://github.com/microsoft/responsible-ai-toolbox)
+- [A Responsible AI Toolbox GitHub-adattára](https://github.com/microsoft/responsible-ai-toolbox)
 
-Olvass az Azure Machine Learning eszközeiről a méltányosság biztosításához:
+Olvasson az Azure Machine Learning méltányosságot biztosító eszközeiről:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Feladat
 
-[Fedezd fel a RAI Eszköztárat](assignment.md)
+[Fedezze fel a RAI Toolboxot](assignment.md)
 
 ---
 

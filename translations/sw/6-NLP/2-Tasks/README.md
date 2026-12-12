@@ -1,46 +1,46 @@
-# Kazi za kawaida za usindikaji wa lugha asilia na mbinu zake
+# Kazi na mbinu za kawaida za uchakataji wa lugha asilia
 
-Kwa kazi nyingi za *usindikaji wa lugha asilia*, maandishi yanayopaswa kusindikiwa lazima yagawanywe, kuchunguzwa, na matokeo yake kuhifadhiwa au kulinganishwa na sheria na seti za data. Kazi hizi zinamruhusu mpangaji programu kupata _maana_, _nia_, au tu _mara kwa mara_ ya maneno na misemo katika maandishi.
+Kwa kazi nyingi za *uchakataji wa lugha asilia* maandishi yanayochakatwa lazima yagawanywe, yachunguzwe, na matokeo yahifadhiwe au yalinganishwe na kanuni na seti za data. Kazi hizi humwezesha mtayarishaji wa programu kubaini _maana_ au _nia_ au tu _idadi_ ya istilahi na maneno katika maandishi.
 
-## [Jaribio la awali la somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Hebu tujifunze mbinu za kawaida zinazotumika katika usindikaji wa maandishi. Zikichanganywa na ujifunzaji wa mashine, mbinu hizi zinakusaidia kuchambua kiasi kikubwa cha maandishi kwa ufanisi. Kabla ya kutumia ML kwa kazi hizi, hata hivyo, hebu tuelewe changamoto zinazokumbana na mtaalamu wa NLP.
+Hebu tugundue mbinu za kawaida zinazotumiwa katika kuchakata maandishi. Zinapounganishwa na ujifunzaji wa mashine, mbinu hizi hukusaidia kuchanganua kiasi kikubwa cha maandishi kwa ufanisi. Hata hivyo, kabla ya kutumia ML katika kazi hizi, hebu tuelewe matatizo anayokumbana nayo mtaalamu wa NLP.
 
-## Kazi za kawaida za NLP
+## Kazi za kawaida katika NLP
 
-Kuna njia tofauti za kuchambua maandishi unayofanyia kazi. Kuna kazi unazoweza kutekeleza, na kupitia kazi hizi unaweza kuelewa maandishi na kutoa hitimisho. Kawaida unatekeleza kazi hizi kwa mpangilio.
+Kuna njia tofauti za kuchanganua maandishi unayoshughulikia. Kuna kazi unazoweza kufanya, na kupitia kazi hizi unaweza kuelewa maandishi na kufikia hitimisho. Kwa kawaida hufanya kazi hizi kwa mfuatano.
 
-### Ugawanyaji wa maneno (Tokenization)
+### Ugawaji wa tokeni
 
-Labda jambo la kwanza ambalo algorithimu nyingi za NLP zinapaswa kufanya ni kugawanya maandishi katika tokeni, au maneno. Ingawa hili linaweza kuonekana rahisi, kuzingatia alama za uakifishaji na mipaka ya sentensi na maneno katika lugha tofauti kunaweza kuwa changamoto. Unaweza kulazimika kutumia mbinu mbalimbali kuamua mipaka.
+Huenda jambo la kwanza ambalo algoriti nyingi za NLP zinapaswa kufanya ni kugawa maandishi katika tokeni, au maneno. Ingawa hili linaonekana rahisi, kuzingatia alama za uakifishaji na vitenganishi vya maneno na sentensi vya lugha tofauti kunaweza kufanya jambo hili kuwa gumu. Huenda ukahitaji kutumia mbinu mbalimbali kubaini mipaka.
 
-![tokenization](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Kugawanya sentensi kutoka **Pride and Prejudice**. Picha na [Jen Looper](https://twitter.com/jenlooper)
+![ugawaji wa tokeni](../../../../translated_images/sw/tokenization.1641a160c66cd2d9.webp)
+> Kugawa sentensi kutoka **Pride and Prejudice**. Mchoro wa taarifa wa [Jen Looper](https://twitter.com/jenlooper)
 
-### Uwakilishi wa maneno (Embeddings)
+### Uwakilishaji wa maneno
 
-[Uwakilishi wa maneno](https://wikipedia.org/wiki/Word_embedding) ni njia ya kubadilisha data yako ya maandishi kuwa nambari. Uwakilishi hufanywa kwa njia ambayo maneno yenye maana sawa au maneno yanayotumika pamoja yanajikusanya pamoja.
+[Uwakilishaji wa maneno kwa vekta](https://wikipedia.org/wiki/Word_embedding) ni njia ya kubadilisha data yako ya maandishi kuwa nambari. Uwakilishaji huu hufanywa kwa namna ambayo maneno yenye maana zinazofanana au yanayotumiwa pamoja hujikusanya.
 
-![word embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "Nawaheshimu sana mishipa yako, ni marafiki wangu wa zamani." - Uwakilishi wa maneno kwa sentensi kutoka **Pride and Prejudice**. Picha na [Jen Looper](https://twitter.com/jenlooper)
+![uwakilishaji wa maneno kwa vekta](../../../../translated_images/sw/embedding.2cf8953c4b3101d1.webp)
+> “Ninaheshimu sana hali ya mishipa yako, ni marafiki wangu wa zamani.” - Uwakilishaji wa maneno kwa vekta wa sentensi kutoka **Pride and Prejudice**. Mchoro wa taarifa wa [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Jaribu [chombo hiki cha kuvutia](https://projector.tensorflow.org/) ili kufanya majaribio na uwakilishi wa maneno. Kubonyeza neno moja kunaonyesha makundi ya maneno yanayofanana: 'toy' linajikusanya na 'disney', 'lego', 'playstation', na 'console'.
+✅ Jaribu [zana hii ya kuvutia](https://projector.tensorflow.org/) ili ujaribu uwakilishaji wa maneno kwa vekta. Kubofya neno moja huonyesha makundi ya maneno yanayofanana: 'toy' hujikusanya pamoja na 'disney', 'lego', 'playstation' na 'console'.
 
-### Uchambuzi wa muundo na Tagi za Sehemu ya Hotuba (Parsing & Part-of-speech Tagging)
+### Uchanganuzi wa kisarufi na uwekaji wa lebo za aina za maneno
 
-Kila neno lililogawanywa linaweza kutagiwa kama sehemu ya hotuba - nomino, kitenzi, au kivumishi. Sentensi `the quick red fox jumped over the lazy brown dog` inaweza kutagiwa kama fox = nomino, jumped = kitenzi.
+Kila neno lililogawanywa katika tokeni linaweza kuwekewa lebo ya aina ya neno—nomino, kitenzi au kivumishi. Sentensi `the quick red fox jumped over the lazy brown dog` inaweza kuwekewa lebo za POS kama hivi: fox = nomino, jumped = kitenzi.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![uchanganuzi wa kisarufi](../../../../translated_images/sw/parse.d0c5bbe1106eae8f.webp)
 
-> Kuchambua sentensi kutoka **Pride and Prejudice**. Picha na [Jen Looper](https://twitter.com/jenlooper)
+> Kuchanganua sentensi kutoka **Pride and Prejudice**. Mchoro wa taarifa wa [Jen Looper](https://twitter.com/jenlooper)
 
-Uchambuzi wa muundo ni kutambua maneno yanayohusiana katika sentensi - kwa mfano `the quick red fox jumped` ni mfuatano wa kivumishi-nomino-kitenzi ambao ni tofauti na mfuatano wa `lazy brown dog`.
+Uchanganuzi wa kisarufi hutambua maneno yanayohusiana katika sentensi—kwa mfano `the quick red fox jumped` ni mfuatano wa kivumishi-nomino-kitenzi ambao ni tofauti na `lazy brown dog` mfuatano.  
 
-### Mara kwa mara ya Maneno na Misemo
+### Marudio ya maneno na vifungu vya maneno
 
-Njia muhimu wakati wa kuchambua maandishi mengi ni kujenga kamusi ya kila neno au msemo wa kuvutia na jinsi unavyojitokeza mara kwa mara. Msemo `the quick red fox jumped over the lazy brown dog` una mara kwa mara ya neno 2 kwa the.
+Utaratibu muhimu unapochanganua maandishi mengi ni kuunda kamusi ya kila neno au kifungu cha maneno kinachokuvutia na kuhesabu mara kinapoonekana. Kifungu cha maneno `the quick red fox jumped over the lazy brown dog` kina marudio ya neno 2 katika the.
 
-Hebu tuangalie mfano wa maandishi ambapo tunahesabu mara kwa mara ya maneno. Shairi la Rudyard Kipling The Winners lina aya ifuatayo:
+Hebu tuangalie mfano wa maandishi ambamo tunahesabu marudio ya maneno. Shairi la Rudyard Kipling The Winners lina ubeti ufuatao:
 
 ```output
 What the moral? Who rides may read.
@@ -51,13 +51,13 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Kwa kuwa mara kwa mara ya misemo inaweza kuwa bila kujali herufi kubwa au ndogo kama inavyohitajika, msemo `a friend` una mara kwa mara ya 2 na `the` una mara kwa mara ya 6, na `travels` ni 2.
+Kwa kuwa marudio ya vifungu vya maneno yanaweza kutofautisha herufi kubwa na ndogo au kutozitofautisha, kama inavyohitajika, kifungu cha maneno `a friend` kina marudio 2 na `the` kina marudio 6, na `travels` kina marudio 2.
 
-### N-grams
+### N-gramu
 
-Maandishi yanaweza kugawanywa katika mfuatano wa maneno ya urefu fulani, neno moja (unigram), maneno mawili (bigrams), maneno matatu (trigrams) au idadi yoyote ya maneno (n-grams).
+Maandishi yanaweza kugawanywa katika mfuatano wa maneno wenye urefu maalumu: neno moja (unigramu), maneno mawili (bigramu), maneno matatu (trigramu) au idadi yoyote ya maneno (n-gramu).
 
-Kwa mfano `the quick red fox jumped over the lazy brown dog` na alama ya n-gram ya 2 inazalisha n-grams zifuatazo:
+Kwa mfano `the quick red fox jumped over the lazy brown dog` kwa alama ya n-gramu ya 2 hutokeza n-gramu zifuatazo:
 
 1. the quick 
 2. quick red 
@@ -69,7 +69,7 @@ Kwa mfano `the quick red fox jumped over the lazy brown dog` na alama ya n-gram 
 8. lazy brown 
 9. brown dog
 
-Inaweza kuwa rahisi kuiona kama sanduku linalosonga juu ya sentensi. Hapa kuna mfano wa n-grams ya maneno 3, n-gram iko kwa herufi nzito katika kila sentensi:
+Huenda ikawa rahisi zaidi kuiona akilini kama kisanduku kinachoteleza juu ya sentensi. Hapa kinaonyeshwa kwa n-gramu za maneno 3; n-gramu imeandikwa kwa herufi nzito katika kila sentensi:
 
 1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
 2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
@@ -80,49 +80,49 @@ Inaweza kuwa rahisi kuiona kama sanduku linalosonga juu ya sentensi. Hapa kuna m
 7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
 8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![n-grams sliding window](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![Dirisha linaloteleza la n-gramu](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> Thamani ya N-gram ya 3: Picha na [Jen Looper](https://twitter.com/jenlooper)
+> Thamani ya n-gramu ya 3: Mchoro wa taarifa wa [Jen Looper](https://twitter.com/jenlooper)
 
-### Uchimbaji wa Misemo ya Nomino
+### Utoaji wa vifungu vya nomino
 
-Katika sentensi nyingi, kuna nomino ambayo ni somo au kitu cha sentensi. Katika Kiingereza, mara nyingi inaweza kutambulika kwa kuwa na 'a' au 'an' au 'the' kabla yake. Kutambua somo au kitu cha sentensi kwa 'kuchimba msemo wa nomino' ni kazi ya kawaida katika NLP wakati wa kujaribu kuelewa maana ya sentensi.
+Katika sentensi nyingi, kuna nomino ambayo ni kiima au yambwa ya sentensi. Katika Kiingereza, mara nyingi hutambulika kwa kuwa na 'a', 'an' au 'the' kabla yake. Kutambua kiima au yambwa ya sentensi kwa 'kutoa kifungu cha nomino' ni kazi ya kawaida katika NLP wakati wa kujaribu kuelewa maana ya sentensi.
 
-✅ Katika sentensi "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.", unaweza kutambua misemo ya nomino?
+✅ Katika sentensi “Siwezi kubaini saa, au mahali, au sura au maneno yaliyoweka msingi. Ni zamani sana. Nilikuwa katikati kabla sijajua kwamba nilikuwa nimeanza.”, unaweza kutambua vifungu vya nomino?
 
-Katika sentensi `the quick red fox jumped over the lazy brown dog` kuna misemo 2 ya nomino: **quick red fox** na **lazy brown dog**.
+Katika sentensi `the quick red fox jumped over the lazy brown dog` kuna vifungu 2 vya nomino: **quick red fox** na **lazy brown dog**.
 
-### Uchambuzi wa Hisia
+### Uchanganuzi wa hisia
 
-Sentensi au maandishi yanaweza kuchambuliwa kwa hisia, au jinsi *chanya* au *hasi* ilivyo. Hisia hupimwa kwa *polarity* na *objectivity/subjectivity*. Polarity hupimwa kutoka -1.0 hadi 1.0 (hasi hadi chanya) na 0.0 hadi 1.0 (yawezekana zaidi hadi ya kibinafsi zaidi).
+Sentensi au maandishi yanaweza kuchanganuliwa ili kubaini hisia, yaani jinsi yalivyo *chanya* au *hasi* . Hisia hupimwa kwa *upolariti* na *usawaziko/utegemezi*. Upolariti hupimwa kuanzia -1.0 hadi 1.0 (hasi hadi chanya) na 0.0 hadi 1.0 (kutoka lengo zaidi hadi tegemezi zaidi).
 
-✅ Baadaye utajifunza kuwa kuna njia tofauti za kuamua hisia kwa kutumia ujifunzaji wa mashine, lakini njia moja ni kuwa na orodha ya maneno na misemo ambayo imeainishwa kama chanya au hasi na mtaalamu wa binadamu na kutumia mfano huo kwa maandishi ili kuhesabu alama ya polarity. Unaweza kuona jinsi hii ingeweza kufanya kazi katika hali fulani na si vizuri katika hali nyingine?
+✅ Baadaye utajifunza kuwa kuna njia tofauti za kubaini hisia kwa kutumia ujifunzaji wa mashine, lakini njia moja ni kuwa na orodha ya maneno na vifungu vya maneno vilivyoainishwa kuwa chanya au hasi na mtaalamu binadamu, kisha kutumia modeli hiyo kwenye maandishi ili kukokotoa alama ya upolariti. Je, unaona jinsi hii inavyoweza kufanya kazi katika baadhi ya hali na isifanye kazi vizuri katika nyingine?
 
-### Mabadiliko ya Maneno (Inflection)
+### Ugeuzi wa umbo la neno
 
-Mabadiliko ya maneno yanakuwezesha kuchukua neno na kupata umoja au wingi wa neno hilo.
+Ugeuzi wa umbo la neno hukuwezesha kuchukua neno na kupata umoja au wingi wake.
 
-### Lemmatization
+### Urejeshaji wa neno katika umbo lake msingi
 
-*Lemma* ni mzizi au neno la kichwa kwa seti ya maneno, kwa mfano *flew*, *flies*, *flying* yana lemma ya kitenzi *fly*.
+A *lemma* ni mzizi au neno kuu la kundi la maneno, kwa mfano *flew*, *flies*, *flying* yana lemma ya kitenzi *fly*.
 
-Pia kuna hifadhidata muhimu zinazopatikana kwa mtafiti wa NLP, hasa:
+Pia kuna hifadhidata muhimu zinazopatikana kwa watafiti wa NLP, hasa:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) ni hifadhidata ya maneno, visawe, maneno kinyume na maelezo mengine mengi kwa kila neno katika lugha nyingi tofauti. Ni muhimu sana wakati wa kujaribu kujenga tafsiri, ukaguzi wa tahajia, au zana za lugha za aina yoyote.
+[WordNet](https://wordnet.princeton.edu/) ni hifadhidata ya maneno, visawe, vinyume na maelezo mengine mengi kuhusu kila neno katika lugha nyingi tofauti. Ni muhimu sana unapojaribu kuunda tafsiri, vikagua tahajia au zana za lugha za aina yoyote.
 
 ## Maktaba za NLP
 
-Kwa bahati nzuri, huhitaji kujenga mbinu hizi zote mwenyewe, kwani kuna maktaba bora za Python zinazopatikana ambazo zinawafanya waendelezaji wasio maalum katika usindikaji wa lugha asilia au ujifunzaji wa mashine kufikia kwa urahisi. Masomo yanayofuata yanajumuisha mifano zaidi ya hizi, lakini hapa utajifunza mifano muhimu kukusaidia na kazi inayofuata.
+Kwa bahati nzuri, huhitaji kuunda mbinu hizi zote mwenyewe, kwa kuwa kuna maktaba bora za Python zinazorahisisha upatikanaji wake kwa watengenezaji wasiobobea katika uchakataji wa lugha asilia au ujifunzaji wa mashine. Masomo yanayofuata yana mifano zaidi ya maktaba hizi, lakini hapa utajifunza mifano muhimu itakayokusaidia katika kazi inayofuata.
 
-### Zoezi - kutumia maktaba ya `TextBlob`
+### Zoezi - kutumia `TextBlob` maktaba
 
-Hebu tutumie maktaba inayoitwa TextBlob kwani ina API za kusaidia kushughulikia aina hizi za kazi. TextBlob "inasimama juu ya mabega makubwa ya [NLTK](https://nltk.org) na [pattern](https://github.com/clips/pattern), na inafanya kazi vizuri na zote mbili." Ina kiasi kikubwa cha ML kilichojumuishwa katika API yake.
+Tutumie maktaba inayoitwa TextBlob kwa kuwa ina API muhimu za kushughulikia aina hizi za kazi. TextBlob “inasimama kwenye mabega ya majitu ya [NLTK](https://nltk.org) na [pattern](https://github.com/clips/pattern), na inafanya kazi vizuri pamoja na vyote viwili.” Ina kiasi kikubwa cha ML kilichojumuishwa katika API yake.
 
-> Kumbuka: Mwongozo wa [Quick Start](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) unapatikana kwa TextBlob ambao unapendekezwa kwa waendelezaji wenye uzoefu wa Python.
+> Dokezo: Mwongozo muhimu wa [Mwanzo wa Haraka](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) unapatikana kwa TextBlob na unapendekezwa kwa watengenezaji wa Python wenye uzoefu 
 
-Wakati wa kujaribu kutambua *misemo ya nomino*, TextBlob inatoa chaguo kadhaa za wachimbaji wa kupata misemo ya nomino.
+Unapojaribu kutambua *vifungu vya nomino*, TextBlob hutoa chaguo kadhaa za vichimbaji vya kutafuta vifungu vya nomino. 
 
 1. Angalia `ConllExtractor`.
 
@@ -138,24 +138,24 @@ Wakati wa kujaribu kutambua *misemo ya nomino*, TextBlob inatoa chaguo kadhaa za
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Nini kinaendelea hapa? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ni "Kichimbaji cha misemo ya nomino kinachotumia uchambuzi wa vipande vilivyofundishwa na hifadhidata ya mafunzo ya ConLL-2000." ConLL-2000 inahusu Mkutano wa 2000 wa Kujifunza Lugha Asilia kwa Kompyuta. Kila mwaka mkutano huo ulifanya warsha ya kushughulikia tatizo gumu la NLP, na mwaka 2000 ilikuwa uchambuzi wa vipande vya nomino. Mfano ulifundishwa kwenye Wall Street Journal, na "sehemu 15-18 kama data ya mafunzo (tokeni 211727) na sehemu ya 20 kama data ya majaribio (tokeni 47377)". Unaweza kuangalia taratibu zilizotumika [hapa](https://www.clips.uantwerpen.be/conll2000/chunking/) na [matokeo](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Nini kinaendelea hapa? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ni “Kichimbaji cha vifungu vya nomino kinachotumia uchanganuzi wa vipande vilivyofunzwa kwa kutumia korpasi ya mafunzo ya ConLL-2000.” ConLL-2000 inarejelea Kongamano la 2000 la Ujifunzaji wa Lugha Asilia kwa Kompyuta. Kila mwaka kongamano hilo liliandaa warsha ya kushughulikia tatizo gumu la NLP, na mwaka 2000 tatizo hilo lilikuwa kugawa nomino katika vipande. Modeli ilifunzwa kwa kutumia Wall Street Journal, huku “sehemu za 15-18 zikitumika kama data ya mafunzo (tokeni 211727) na sehemu ya 20 kama data ya majaribio (tokeni 47377)”. Unaweza kuangalia taratibu zilizotumika [hapa](https://www.clips.uantwerpen.be/conll2000/chunking/) na [matokeo](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Changamoto - kuboresha bot yako kwa NLP
+### Changamoto - boresha roboti yako kwa kutumia NLP
 
-Katika somo lililopita ulijenga bot rahisi ya Maswali na Majibu. Sasa, utamfanya Marvin awe na huruma zaidi kwa kuchambua maoni yako kwa hisia na kuchapisha jibu linalolingana na hisia hizo. Pia utahitaji kutambua `noun_phrase` na kuuliza kuhusu hilo.
+Katika somo lililotangulia uliunda roboti rahisi sana ya maswali na majibu. Sasa utamfanya Marvin awe mwenye huruma zaidi kwa kuchanganua hisia katika maandishi yako na kutoa jibu linalolingana na hisia hizo. Pia utahitaji kutambua `noun_phrase` na kuuliza kuihusu.
 
-Hatua zako wakati wa kujenga bot bora ya mazungumzo:
+Hatua za kujenga roboti bora zaidi ya mazungumzo:
 
-1. Chapisha maelekezo yanayoshauri mtumiaji jinsi ya kuingiliana na bot
-2. Anzisha mzunguko 
-   1. Kubali maoni ya mtumiaji
-   2. Ikiwa mtumiaji ameomba kuondoka, basi ondoka
-   3. Chakata maoni ya mtumiaji na uamue jibu linalofaa la hisia
-   4. Ikiwa msemo wa nomino umetambuliwa katika hisia, fanya wingi wake na uliza maoni zaidi kuhusu mada hiyo
+1. Chapisha maelekezo yanayomwelekeza mtumiaji jinsi ya kuwasiliana na roboti
+2. Anzisha kitanzi 
+   1. Pokea ingizo la mtumiaji
+   2. Ikiwa mtumiaji ameomba kutoka, basi toka
+   3. Chakata ingizo la mtumiaji na ubaini jibu linalofaa kulingana na hisia
+   4. Ikiwa kifungu cha nomino kimegunduliwa katika hisia, kiweke katika wingi na uombe maelezo zaidi kuhusu mada hiyo
    5. Chapisha jibu
-3. rudi hatua ya 2
+3. rudia hatua ya 2
 
-Hapa kuna kipande cha msimbo wa kuamua hisia kwa kutumia TextBlob. Kumbuka kuna *viwango* vinne tu vya jibu la hisia (unaweza kuwa na zaidi ikiwa unapenda):
+Hapa kuna kipande cha msimbo cha kubaini hisia kwa kutumia TextBlob. Kumbuka kuna viwango vinne tu vya *ukali* wa jibu la hisia (unaweza kuongeza vingine ukipenda):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +168,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Hapa kuna baadhi ya matokeo ya sampuli ya kuongoza (maoni ya mtumiaji yako kwenye mistari inayoanza na >):
+Hapa kuna matokeo ya mfano ya kukusaidia (ingizo la mtumiaji liko kwenye mistari inayoanza kwa >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +187,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Suluhisho moja linalowezekana kwa kazi hiyo ni [hapa](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Suluhisho moja linalowezekana la kazi hii ni [hapa](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Uhakiki wa Maarifa
+✅ Jaribio la Uelewa
 
-1. Je, unadhani majibu yenye huruma yanaweza 'kumdanganya' mtu kufikiria kwamba bot inaelewa kweli?
-2. Je, kutambua msemo wa nomino kunafanya bot iwe ya 'kuaminika' zaidi?
-3. Kwa nini kuchimba 'msemo wa nomino' kutoka sentensi ni jambo muhimu kufanya?
+1. Unafikiri majibu ya huruma yangemdanganya mtu na kumfanya afikiri kwamba roboti imemwelewa kweli?
+2. Je, kutambua kifungu cha nomino kunafanya roboti “iaminike” zaidi?
+3. Kwa nini kutoa “kifungu cha nomino” kutoka kwenye sentensi ni jambo muhimu?
 
 ---
 
-Tekeleza bot katika uhakiki wa maarifa wa awali na ujaribu kwa rafiki. Je, inaweza kuwahadaa? Je, unaweza kufanya bot yako iwe ya 'kuaminika' zaidi?
+Tekeleza roboti katika jaribio la uelewa lililotangulia na ujaribu kwa rafiki. Je, inaweza kumdanganya? Je, unaweza kuifanya roboti yako “iamiike” zaidi?
 
 ## 🚀Changamoto
 
-Chukua kazi katika uhakiki wa maarifa wa awali na jaribu kuitekeleza. Jaribu bot kwa rafiki. Je, inaweza kuwahadaa? Je, unaweza kufanya bot yako iwe ya 'kuaminika' zaidi?
+Chagua kazi katika jaribio la uelewa lililotangulia na ujaribu kuitekeleza. Ijaribu roboti kwa rafiki. Je, inaweza kumdanganya? Je, unaweza kuifanya roboti yako “iamiike” zaidi?
 
-## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
 ## Mapitio na Kujisomea
 
-Katika masomo yanayofuata utajifunza zaidi kuhusu uchambuzi wa hisia. Tafiti mbinu hii ya kuvutia katika makala kama hizi kwenye [KDNuggets](https://www.kdnuggets.com/tag/nlp)
+Katika masomo machache yajayo utajifunza zaidi kuhusu uchanganuzi wa hisia. Fanya utafiti kuhusu mbinu hii ya kuvutia katika makala kama hizi za [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
-## Kazi 
+## Kazi ya Ziada 
 
-[Fanya bot izungumze](assignment.md)
+[Ifanye roboti ijibu](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

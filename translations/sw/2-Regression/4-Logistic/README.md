@@ -1,77 +1,77 @@
-# Logistic regression kutabiri makundi
+# Regression ya logistiki ya kutabiri kategoria
 
-![Picha ya infographic ya Logistic vs. linear regression](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografia ya regression ya logistiki dhidi ya regression ya mstari](../../../../translated_images/sw/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Somo hili linapatikana kwa R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Somo hili linapatikana katika R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Utangulizi
 
-Katika somo hili la mwisho kuhusu Regression, mojawapo ya mbinu za msingi za _classic_ ML, tutachunguza Logistic Regression. Ungetumia mbinu hii kugundua mifumo ya kutabiri makundi mawili. Je, pipi hii ni chokoleti au siyo? Je, ugonjwa huu ni wa kuambukiza au siyo? Je, mteja huyu atachagua bidhaa hii au siyo?
+Katika somo hili la mwisho kuhusu regression, mojawapo ya _ya kawaida_ mbinu za ML, tutaangalia Regression ya Logistiki. Ungetumia mbinu hii kugundua ruwaza za kutabiri kategoria za aina mbili. Je, peremende hii ni ya chokoleti au la? Je, ugonjwa huu unaambukiza au la? Je, mteja huyu atachagua bidhaa hii au la? 
 
 Katika somo hili, utajifunza:
 
-- Maktaba mpya ya kuonyesha data
-- Mbinu za logistic regression
+- Maktaba mpya ya taswira ya data
+- Mbinu za regression ya logistiki
 
-✅ Kuimarisha uelewa wako wa kufanya kazi na aina hii ya regression katika [moduli ya kujifunza](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Boresha uelewa wako wa kufanya kazi na aina hii ya regression katika [Moduli ya kujifunza](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Mahitaji ya awali
+## Sharti la awali
 
-Baada ya kufanya kazi na data ya malenge, sasa tunafahamu vya kutosha kutambua kwamba kuna kundi moja la binary ambalo tunaweza kufanya kazi nalo: `Color`.
+Baada ya kufanya kazi na data ya maboga, sasa tunaifahamu vya kutosha kutambua kwamba kuna kategoria moja ya aina mbili tunayoweza kutumia: `Color`.
 
-Hebu tujenge mfano wa logistic regression kutabiri, kwa kuzingatia baadhi ya vigezo, _rangi ya malenge fulani itakuwa nini_ (machungwa 🎃 au nyeupe 👻).
+Hebu tujenge modeli ya regression ya logistiki ili kutabiri, kwa kuzingatia baadhi ya vigezo, _rangi ambayo boga fulani huenda likawa nayo_ (la chungwa 🎃 au jeupe 👻).
 
-> Kwa nini tunazungumzia binary classification katika somo kuhusu regression? Ni kwa urahisi wa lugha tu, kwani logistic regression ni [kweli mbinu ya classification](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), ingawa ni ya msingi wa linear. Jifunze kuhusu njia nyingine za kuainisha data katika kundi la somo linalofuata.
+> Kwa nini tunazungumzia uainishaji wa aina mbili katika kundi la masomo kuhusu regression? Ni kwa urahisi wa lugha tu, kwani regression ya logistiki ni [mbinu ya uainishaji hasa](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), ingawa inategemea mstari. Jifunze kuhusu njia nyingine za kuainisha data katika kundi la masomo linalofuata.
 
-## Eleza swali
+## Fafanua swali
 
-Kwa madhumuni yetu, tutalieleza kama binary: 'Nyeupe' au 'Siyo Nyeupe'. Pia kuna kundi la 'striped' katika dataset yetu lakini kuna matukio machache ya kundi hilo, kwa hivyo hatutalitumia. Linatoweka mara tu tunapotoa thamani za null kutoka dataset, hata hivyo.
+Kwa madhumuni yetu, tutaiwakilisha kama chaguo la aina mbili: 'Jeupe' au 'Si Jeupe'. Pia kuna kategoria ya 'milia' katika seti yetu ya data, lakini ina matukio machache, kwa hiyo hatutaitumia. Hata hivyo, hupotea tunapoondoa thamani tupu kwenye seti ya data.
 
-> 🎃 Ukweli wa kufurahisha, mara nyingine tunaita malenge nyeupe 'malenge ya roho'. Hayafai sana kwa kuchonga, kwa hivyo hayajapendwa kama yale ya machungwa lakini yanaonekana ya kuvutia! Kwa hivyo tunaweza pia kuunda upya swali letu kama: 'Roho' au 'Siyo Roho'. 👻
+> 🎃 Jambo la kufurahisha: wakati mwingine tunayaita maboga meupe maboga ya 'mizimu'. Si rahisi sana kuyachonga, kwa hiyo hayapendwi sana kama yale ya chungwa, lakini yana mwonekano wa kuvutia! Kwa hiyo tunaweza pia kulibadilisha swali letu kuwa: 'Mzimu' au 'Si Mzimu'. 👻
 
-## Kuhusu logistic regression
+## Kuhusu regression ya logistiki
 
-Logistic regression inatofautiana na linear regression, ambayo ulijifunza hapo awali, kwa njia kadhaa muhimu.
+Regression ya logistiki inatofautiana na regression ya mstari, uliyojifunza awali, kwa njia chache muhimu.
 
-[![ML kwa wanaoanza - Kuelewa Logistic Regression kwa Machine Learning Classification](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML kwa wanaoanza - Kuelewa Logistic Regression kwa Machine Learning Classification")
+[![ML kwa wanaoanza - Kuelewa Regression ya Logistiki kwa Uainishaji wa Machine Learning](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Bofya picha hapo juu kwa muhtasari mfupi wa video kuhusu logistic regression.
+> 🎥 Bofya picha hapo juu kutazama muhtasari mfupi wa video kuhusu regression ya logistiki.
 
-### Binary classification
+### Uainishaji wa aina mbili
 
-Logistic regression haitoi vipengele sawa na linear regression. Ya kwanza inatoa utabiri kuhusu kundi la binary ("nyeupe au siyo nyeupe") ilhali ya pili ina uwezo wa kutabiri thamani zinazoendelea, kwa mfano kwa kuzingatia asili ya malenge na wakati wa kuvuna, _bei yake itaongezeka kiasi gani_.
+Regression ya logistiki haina vipengele sawa na regression ya mstari. Ya kwanza hutabiri kategoria ya aina mbili ("jeupe au si jeupe") ilhali ya pili inaweza kutabiri thamani endelevu; kwa mfano, kwa kuzingatia asili ya boga na wakati wa mavuno, _bei yake itapanda kiasi gani_.
 
-![Mfano wa uainishaji wa malenge](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infographic na [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Modeli ya Uainishaji wa Maboga](../../../../translated_images/sw/pumpkin-classifier.562771f104ad5436.webp)
+> Infografia imetengenezwa na [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Uainishaji mwingine
+### Aina nyingine za uainishaji
 
-Kuna aina nyingine za logistic regression, ikiwa ni pamoja na multinomial na ordinal:
+Kuna aina nyingine za regression ya logistiki, zikiwemo ya multinomial na ya ordinal:
 
-- **Multinomial**, ambayo inahusisha kuwa na zaidi ya kundi moja - "Machungwa, Nyeupe, na Striped".
-- **Ordinal**, ambayo inahusisha makundi yaliyo na mpangilio, yanafaa ikiwa tungependa kupanga matokeo yetu kwa mantiki, kama malenge yetu ambayo yamepangwa kwa idadi finyu ya ukubwa (mini, sm, med, lg, xl, xxl).
+- **Multinomial**, inayohusisha kuwa na zaidi ya kategoria moja - "Chungwa, Jeupe na Yenye Milia".
+- **Ordinal**, inayohusisha kategoria zilizopangwa kwa mpangilio; ni muhimu ikiwa tunataka kupanga matokeo yetu kimantiki, kama maboga yetu yanavyopangwa kwa idadi maalumu ya ukubwa (mini,sm,med,lg,xl,xxl).
 
-![Multinomial vs ordinal regression](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Regression ya multinomial dhidi ya ordinal](../../../../translated_images/sw/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Vigezo HAVIHITAJI kuhusiana
+### Vigezo SI LAZIMA vihusiane
 
-Kumbuka jinsi linear regression ilifanya kazi vizuri zaidi na vigezo vilivyohusiana? Logistic regression ni kinyume - vigezo havihitaji kuhusiana. Hii inafaa kwa data hii ambayo ina uhusiano dhaifu kiasi.
+Unakumbuka jinsi regression ya mstari ilivyofanya kazi vizuri zaidi kwa vigezo vyenye uhusiano mkubwa? Regression ya logistiki ni kinyume chake - si lazima vigezo vilingane. Hilo linafaa kwa data hii, ambayo ina uhusiano dhaifu kwa kiasi fulani.
 
 ### Unahitaji data nyingi safi
 
-Logistic regression itatoa matokeo sahihi zaidi ikiwa utatumia data zaidi; dataset yetu ndogo siyo bora kwa kazi hii, kwa hivyo kumbuka hilo.
+Regression ya logistiki itatoa matokeo sahihi zaidi ukitumia data nyingi zaidi; seti yetu ndogo ya data haifai kikamilifu kwa kazi hii, kwa hiyo kumbuka hilo.
 
-[![ML kwa wanaoanza - Uchambuzi wa Data na Maandalizi kwa Logistic Regression](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML kwa wanaoanza - Uchambuzi wa Data na Maandalizi kwa Logistic Regression")
+[![ML kwa wanaoanza - Uchambuzi na Maandalizi ya Data kwa Regression ya Logistiki](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Bofya picha hapo juu kwa muhtasari mfupi wa video kuhusu kuandaa data kwa linear regression
+> 🎥 Bofya picha hapo juu kutazama muhtasari mfupi wa video kuhusu kuandaa data kwa regression ya mstari
 
-✅ Fikiria aina za data ambazo zinafaa kwa logistic regression
+✅ Fikiria aina za data zinazofaa kutumika katika regression ya logistiki
 
-## Zoezi - safisha data
+## Zoezi - panga data vizuri
 
-Kwanza, safisha data kidogo, ukiondoa thamani za null na kuchagua baadhi ya safu:
+Kwanza, safisha data kidogo kwa kuondoa thamani tupu na kuchagua baadhi tu ya safu wima:
 
 1. Ongeza msimbo ufuatao:
 
@@ -83,19 +83,19 @@ Kwanza, safisha data kidogo, ukiondoa thamani za null na kuchagua baadhi ya safu
     pumpkins.dropna(inplace=True)
     ```
 
-    Unaweza daima kuchungulia dataframe yako mpya:
+    Unaweza kutazama dataframe yako mpya wakati wowote:
 
     ```python
     pumpkins.info
     ```
 
-### Uonyeshaji - ploti ya makundi
+### Taswira - mchoro wa kategoria
 
-Hadi sasa umepakia [notebook ya kuanzia](../../../../2-Regression/4-Logistic/notebook.ipynb) na data ya malenge tena na kuisafisha ili kuhifadhi dataset inayojumuisha vigezo vichache, ikiwa ni pamoja na `Color`. Hebu tuonyeshe dataframe katika notebook kwa kutumia maktaba tofauti: [Seaborn](https://seaborn.pydata.org/index.html), ambayo imejengwa juu ya Matplotlib tuliyotumia awali.
+Kufikia sasa umepakia [daftari la mwanzo](./notebook.ipynb) lenye data ya maboga tena na kuisafisha ili kuhifadhi seti ya data yenye vigezo vichache, ikiwemo `Color`. Hebu tuoneshe dataframe kwenye daftari kwa kutumia maktaba tofauti: [Seaborn](https://seaborn.pydata.org/index.html), ambayo imejengwa juu ya Matplotlib tuliyotumia awali. 
 
-Seaborn inatoa njia nzuri za kuonyesha data yako. Kwa mfano, unaweza kulinganisha usambazaji wa data kwa kila `Variety` na `Color` katika ploti ya makundi.
+Seaborn hutoa njia kadhaa nzuri za kuonesha data yako. Kwa mfano, unaweza kulinganisha mgawanyo wa data kwa kila `Variety` na `Color` katika mchoro wa kategoria.
 
-1. Unda ploti kama hiyo kwa kutumia kazi ya `catplot`, ukitumia data yetu ya malenge `pumpkins`, na kubainisha ramani ya rangi kwa kila kundi la malenge (machungwa au nyeupe):
+1. Tengeneza mchoro kama huo kwa kutumia `catplot` kazi, ukitumia data yetu ya maboga `pumpkins`, na kubainisha ramani ya rangi kwa kila kategoria ya boga (chungwa au jeupe):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seaborn inatoa njia nzuri za kuonyesha data yako. Kwa mfano, unaweza kulinganish
     )
     ```
 
-    ![Gridi ya data iliyoonyeshwa](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Gridi ya data iliyooneshwa kwa taswira](../../../../translated_images/sw/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Kwa kuchunguza data, unaweza kuona jinsi data ya Color inavyohusiana na Variety.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Kwa kuzingatia ploti hii ya makundi, ni uchunguzi gani wa kuvutia unaweza kufikiria?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Usindikaji wa data: encoding ya vipengele na lebo
-Dataset yetu ya malenge ina thamani za maandishi kwa safu zake zote. Kufanya kazi na data ya makundi ni rahisi kwa binadamu lakini siyo kwa mashine. Algorithms za machine learning hufanya kazi vizuri na namba. Ndiyo maana encoding ni hatua muhimu sana katika awamu ya usindikaji wa data, kwani inatuwezesha kubadilisha data ya makundi kuwa data ya namba, bila kupoteza taarifa yoyote. Encoding nzuri husababisha kujenga mfano mzuri.
+### Uchakataji wa awali wa data: usimbaji wa vipengele na lebo
+Seti yetu ya data ya maboga ina thamani za maandishi katika safu wima zake zote. Kufanya kazi na data ya kategoria ni rahisi kueleweka kwa binadamu, lakini si kwa mashine. Algoriti za machine learning hufanya kazi vizuri kwa nambari. Ndiyo maana usimbaji ni hatua muhimu sana katika awamu ya uchakataji wa awali wa data, kwani hutuwezesha kubadilisha data ya kategoria kuwa data ya nambari bila kupoteza taarifa yoyote. Usimbaji mzuri husaidia kujenga modeli nzuri.
 
-Kwa encoding ya vipengele kuna aina mbili kuu za encoders:
+Kuna aina kuu mbili za visimbaji vya usimbaji wa vipengele:
 
-1. Ordinal encoder: inafaa vizuri kwa vigezo vya ordinal, ambavyo ni vigezo vya makundi ambapo data yao inafuata mpangilio wa mantiki, kama safu ya `Item Size` katika dataset yetu. Inaunda ramani ambapo kila kundi linawakilishwa na namba, ambayo ni mpangilio wa kundi katika safu.
+1. Kisimbaji cha ordinal: kinafaa kwa vigezo vya ordinal, ambavyo ni vigezo vya kategoria ambavyo data yake hufuata mpangilio wa kimantiki, kama safu wima ya `Item Size` katika seti yetu ya data. Huunda ulinganifu ambapo kila kategoria inawakilishwa na nambari, ambayo ni nafasi ya kategoria katika safu wima.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Kwa encoding ya vipengele kuna aina mbili kuu za encoders:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Categorical encoder: inafaa vizuri kwa vigezo vya nominal, ambavyo ni vigezo vya makundi ambapo data yao haifuati mpangilio wa mantiki, kama vipengele vyote tofauti na `Item Size` katika dataset yetu. Ni encoding ya one-hot, ambayo inamaanisha kwamba kila kundi linawakilishwa na safu ya binary: kipengele kilichosimbwa ni sawa na 1 ikiwa malenge ni wa Variety hiyo na 0 vinginevyo.
+2. Kisimbaji cha kategoria: kinafaa kwa vigezo vya nominal, ambavyo ni vigezo vya kategoria ambavyo data yake haifuati mpangilio wa kimantiki, kama vipengele vyote tofauti na `Item Size` katika seti yetu ya data. Huu ni usimbaji wa one-hot, yaani kila kategoria inawakilishwa na safu wima ya aina mbili: kigezo kilichosimbwa huwa 1 ikiwa boga ni la aina hiyo ya Variety na 0 vinginevyo.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Kwa encoding ya vipengele kuna aina mbili kuu za encoders:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Kisha, `ColumnTransformer` hutumika kuunganisha encoders nyingi katika hatua moja na kuzitumia kwa safu zinazofaa.
+Kisha, `ColumnTransformer` hutumika kuunganisha visimbaji vingi katika hatua moja na kuvitumia kwenye safu wima zinazofaa.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Kisha, `ColumnTransformer` hutumika kuunganisha encoders nyingi katika hatua moj
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Kwa upande mwingine, ili kusimba lebo, tunatumia darasa la `LabelEncoder` la scikit-learn, ambalo ni darasa la zana kusaidia kuweka lebo katika hali ya kawaida ili ziwe na thamani tu kati ya 0 na n_classes-1 (hapa, 0 na 1).
+Kwa upande mwingine, ili kusimba lebo, tunatumia darasa la scikit-learn `LabelEncoder` , ambalo ni darasa saidizi la kusaidia kusawazisha lebo ili ziwe na thamani kati ya 0 na n_classes-1 (hapa, 0 na 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ Kwa upande mwingine, ili kusimba lebo, tunatumia darasa la `LabelEncoder` la sci
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Mara tu tunapokuwa tumesimba vipengele na lebo, tunaweza kuviunganisha katika dataframe mpya `encoded_pumpkins`.
+Baada ya kusimba vipengele na lebo, tunaweza kuviunganisha katika dataframe mpya `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Ni faida gani za kutumia ordinal encoder kwa safu ya `Item Size`?
+✅ Kuna faida gani za kutumia kisimbaji cha ordinal kwa `Item Size` safu wima?
 
 ### Changanua uhusiano kati ya vigezo
 
-Sasa kwa kuwa tumefanya usindikaji wa data yetu, tunaweza kuchanganua uhusiano kati ya vipengele na lebo ili kupata wazo la jinsi mfano utakavyoweza kutabiri lebo kwa kuzingatia vipengele.
-Njia bora ya kufanya uchambuzi wa aina hii ni kuonyesha data. Tutatumia tena kazi ya Seaborn `catplot`, kuonyesha uhusiano kati ya `Item Size`,  `Variety` na `Color` katika ploti ya makundi. Ili kuonyesha data vizuri tutatumia safu ya `Item Size` iliyosimbwa na safu ya `Variety` isiyosimbwa.
+Sasa kwa kuwa tumefanyia data yetu uchakataji wa awali, tunaweza kuchanganua uhusiano kati ya vipengele na lebo ili kupata wazo la jinsi modeli itakavyoweza kutabiri lebo kwa kutumia vipengele.
+Njia bora ya kufanya uchanganuzi wa aina hii ni kuchora data. Tutatumia tena kazi ya Seaborn ya `catplot` , ili kuonesha uhusiano kati ya `Item Size`,  `Variety` na `Color` katika mchoro wa kategoria. Ili kuchora data vizuri zaidi, tutatumia safu wima iliyosimbwa ya `Item Size` na safu wima ambayo haijasimbwa ya `Variety` safu wima.
 
 ```python
     palette = {
@@ -190,15 +190,15 @@ Njia bora ya kufanya uchambuzi wa aina hii ni kuonyesha data. Tutatumia tena kaz
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Ploti ya makundi ya data iliyoonyeshwa](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Catplot ya data iliyooneshwa kwa taswira](../../../../translated_images/sw/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Tumia swarm plot
+### Tumia mchoro wa swarm
 
-Kwa kuwa Color ni kundi la binary (Nyeupe au Siyo), inahitaji '[mbinu maalum](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) ya uonyeshaji'. Kuna njia nyingine za kuonyesha uhusiano wa kundi hili na vigezo vingine.
+Kwa kuwa Color ni kategoria ya aina mbili (Jeupe au Si Jeupe), inahitaji 'mbinu [maalumu](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) ya kuonesha kwa taswira'. Kuna njia nyingine za kuonesha uhusiano wa kategoria hii na vigezo vingine. 
 
-Unaweza kuonyesha vigezo kando kwa kando na ploti za Seaborn.
+Unaweza kuonesha vigezo kando kando kwa kutumia michoro ya Seaborn.
 
-1. Jaribu ploti ya 'swarm' kuonyesha usambazaji wa thamani:
+1. Jaribu mchoro wa 'swarm' kuonesha mgawanyo wa thamani:
 
     ```python
     palette = {
@@ -208,27 +208,28 @@ Unaweza kuonyesha vigezo kando kwa kando na ploti za Seaborn.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Swarm ya data iliyoonyeshwa](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Swarm ya data iliyooneshwa kwa taswira](../../../../translated_images/sw/swarm_2.efeacfca536c2b57.webp)
 
-**Angalizo**: msimbo hapo juu unaweza kutoa onyo, kwa kuwa seaborn inashindwa kuwakilisha idadi kubwa ya datapoints katika ploti ya swarm. Suluhisho linalowezekana ni kupunguza ukubwa wa alama, kwa kutumia parameter ya 'size'. Hata hivyo, fahamu kwamba hili linaathiri usomaji wa ploti.
+**Tahadhari**: msimbo ulio hapo juu unaweza kutoa onyo, kwani seaborn haiwezi kuwakilisha idadi kubwa kiasi hiki ya pointi za data katika mchoro wa swarm. Suluhisho moja linalowezekana ni kupunguza ukubwa wa alama kwa kutumia kigezo cha 'size'. Hata hivyo, fahamu kwamba hili huathiri urahisi wa kusoma mchoro.
 
-> **🧮 Nionyeshe Hisabati**
+
+> **🧮 Nioneshe Hisabati**
 >
-> Logistic regression inategemea dhana ya 'uwezekano wa juu zaidi' kwa kutumia [sigmoid functions](https://wikipedia.org/wiki/Sigmoid_function). 'Sigmoid Function' kwenye ploti inaonekana kama umbo la 'S'. Inachukua thamani na kuipanga mahali fulani kati ya 0 na 1. Curve yake pia inaitwa 'logistic curve'. Fomula yake inaonekana kama hii:
+> Regression ya logistiki hutegemea dhana ya 'uwezekano wa juu zaidi' kwa kutumia [vitendaji vya sigmoid](https://wikipedia.org/wiki/Sigmoid_function). 'Kitendaji cha Sigmoid' kinapooneshwa kwenye mchoro huwa na umbo la 'S'. Huchukua thamani na kuibadilisha kuwa thamani iliyo kati ya 0 na 1. Mkondo wake pia huitwa 'mkondo wa logistiki'. Fomula yake ni kama ifuatavyo:
 >
-> ![logistic function](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![kitendaji cha logistiki](../../../../translated_images/sw/sigmoid.8b7ba9d095c789cf.webp)
 >
-> ambapo katikati ya sigmoid inajipata katika nukta ya 0 ya x, L ni thamani ya juu ya curve, na k ni mwinuko wa curve. Ikiwa matokeo ya function ni zaidi ya 0.5, lebo husika itapewa darasa '1' la chaguo la binary. Ikiwa siyo, itatambuliwa kama '0'.
+> ambapo sehemu ya katikati ya sigmoid iko kwenye nukta ya x yenye thamani ya 0, L ni thamani ya juu zaidi ya mkondo, na k ni ukali wa mwinuko wa mkondo. Ikiwa matokeo ya kitendaji ni zaidi ya 0.5, lebo husika itapewa darasa la '1' katika chaguo la aina mbili. La sivyo, itaainishwa kama '0'.
 
-## Jenga mfano wako
+## Jenga modeli yako
 
-Kujenga mfano wa kupata uainishaji wa binary ni rahisi kushangaza katika Scikit-learn.
+Kujenga modeli ya kutafuta uainishaji huu wa aina mbili ni rahisi ajabu katika Scikit-learn.
 
-[![ML kwa wanaoanza - Logistic Regression kwa uainishaji wa data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML kwa wanaoanza - Logistic Regression kwa uainishaji wa data")
+[![ML kwa wanaoanza - Regression ya Logistiki kwa uainishaji wa data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Bofya picha hapo juu kwa muhtasari mfupi wa video kuhusu kujenga mfano wa linear regression
+> 🎥 Bofya picha hapo juu kutazama muhtasari mfupi wa video kuhusu kujenga modeli ya regression ya mstari
 
-1. Chagua vigezo unavyotaka kutumia katika mfano wako wa uainishaji na gawanya seti za mafunzo na majaribio kwa kuita `train_test_split()`:
+1. Chagua vigezo unavyotaka kutumia katika modeli yako ya uainishaji na ugawanye seti za mafunzo na majaribio kwa kuita `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -240,7 +241,7 @@ Kujenga mfano wa kupata uainishaji wa binary ni rahisi kushangaza katika Scikit-
     
     ```
 
-2. Sasa unaweza kufundisha mfano wako, kwa kuita `fit()` na data yako ya mafunzo, na kuchapisha matokeo yake:
+2. Sasa unaweza kuifundisha modeli yako kwa kuita `fit()` kwa kutumia data yako ya mafunzo, kisha uchapishe matokeo yake:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -255,7 +256,7 @@ Kujenga mfano wa kupata uainishaji wa binary ni rahisi kushangaza katika Scikit-
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Angalia scoreboard ya mfano wako. Si mbaya, ukizingatia una takriban safu 1000 za data:
+    Angalia ubao wa matokeo wa modeli yako. Si mbaya, ukizingatia una takribani mistari 1000 tu ya data:
 
     ```output
                        precision    recall  f1-score   support
@@ -276,74 +277,75 @@ Kujenga mfano wa kupata uainishaji wa binary ni rahisi kushangaza katika Scikit-
         F1-score:  0.7457627118644068
     ```
 
-## Uelewa bora kupitia confusion matrix
+## Uelewa bora kupitia matriksi ya mkanganyiko
 
-Ingawa unaweza kupata ripoti ya scoreboard [maneno](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) kwa kuchapisha vitu hapo juu, unaweza kuelewa mfano wako kwa urahisi zaidi kwa kutumia [confusion matrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) kutusaidia kuelewa jinsi mfano unavyofanya kazi.
+Ingawa unaweza kupata ripoti ya ubao wa matokeo [ya istilahi](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) kwa kuchapisha vipengee vilivyo hapo juu, unaweza kuelewa modeli yako kwa urahisi zaidi ukitumia [matriksi ya mkanganyiko](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) ili kutusaidia kuelewa utendaji wa modeli.
 
-> 🎓 '[Confusion matrix](https://wikipedia.org/wiki/Confusion_matrix)' (au 'error matrix') ni jedwali linaloonyesha positives na negatives za kweli dhidi ya za uongo za mfano wako, hivyo kupima usahihi wa utabiri.
+> 🎓 '[matriksi ya mkanganyiko](https://wikipedia.org/wiki/Confusion_matrix)' (au 'matriksi ya makosa') ' ni jedwali linaloonesha chanya na hasi za kweli dhidi ya zile za uongo za modeli yako, na hivyo kupima usahihi wa utabiri.
 
-1. Ili kutumia confusion matrix, ita `confusion_matrix()`:
+1. Ili kutumia vipimo vya mkanganyiko, ita `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Angalia confusion matrix ya mfano wako:
+    Angalia matriksi ya mkanganyiko ya modeli yako:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-Katika Scikit-learn, confusion matrices Safu (axis 0) ni lebo halisi na safu (axis 1) ni lebo zilizotabiriwa.
+Katika Scikit-learn, safu za matriksi ya mkanganyiko (mhimili 0) ni lebo halisi na safu wima ni (mhimili 1) lebo zilizotabiriwa.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
-|   0   |  TN   |  FP   |
-|   1   |  FN   |  TP   |
+|   0   |  Hasi ya kweli   |  Chanya ya uongo   |
+|   1   |  Hasi ya uongo   |  Chanya ya kweli   |
 
-Nini kinaendelea hapa? Tuseme mfano wetu umeombwa kuainisha malenge kati ya makundi mawili ya binary, kundi 'nyeupe' na kundi 'siyo nyeupe'.
+Nini kinaendelea hapa? Tuseme modeli yetu imeombwa kuainisha maboga katika kategoria mbili: 'nyeupe' na 'si nyeupe'.
 
-- Ikiwa mfano wako unatabiri malenge kama siyo nyeupe na ni wa kundi 'siyo nyeupe' kwa kweli tunaita true negative, inayoonyeshwa na namba ya juu kushoto.
-- Ikiwa mfano wako unatabiri malenge kama nyeupe na ni wa kundi 'siyo nyeupe' kwa kweli tunaita false negative, inayoonyeshwa na namba ya chini kushoto. 
-- Ikiwa mfano wako unatabiri malenge kama siyo nyeupe na ni wa kundi 'nyeupe' kwa kweli tunaita false positive, inayoonyeshwa na namba ya juu kulia. 
-- Ikiwa mfano wako unatabiri malenge kama nyeupe na ni wa kundi 'nyeupe' kwa kweli tunaita true positive, inayoonyeshwa na namba ya chini kulia.
+- Ikiwa modeli yako inatabiri boga kuwa si jeupe na kwa hakika liko katika kategoria ya 'si jeupe', tunaita hilo hasi ya kweli, inayooneshwa na nambari iliyo juu kushoto.
+- Ikiwa modeli yako inatabiri boga kuwa jeupe na kwa hakika liko katika kategoria ya 'si jeupe', tunaita hilo hasi ya uongo, inayooneshwa na nambari iliyo chini kushoto. 
+- Ikiwa modeli yako inatabiri boga kuwa si jeupe na kwa hakika liko katika kategoria ya 'jeupe', tunaita hilo chanya ya uongo, inayooneshwa na nambari iliyo juu kulia. 
+- Ikiwa modeli yako inatabiri boga kuwa jeupe na kwa hakika liko katika kategoria ya 'jeupe', tunaita hilo chanya ya kweli, inayooneshwa na nambari iliyo chini kulia.
 
-Kama unavyoweza kudhani ni bora kuwa na idadi kubwa ya true positives na true negatives na idadi ndogo ya false positives na false negatives, ambayo inaonyesha kwamba mfano unafanya kazi vizuri.
-Je, matriki ya mkanganyiko inahusianaje na usahihi na urejeshaji? Kumbuka, ripoti ya uainishaji iliyoonyeshwa hapo juu ilionyesha usahihi (0.85) na urejeshaji (0.67).
+Kama ulivyoweza kukisia, ni vyema kuwa na idadi kubwa zaidi ya chanya na hasi za kweli na idadi ndogo zaidi ya chanya na hasi za uongo; hilo linaashiria kuwa modeli inafanya kazi vizuri zaidi.
 
-Usahihi = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
+Matriksi ya mkanganyiko inahusianaje na precision na recall? Kumbuka, ripoti ya uainishaji iliyochapishwa hapo juu ilionesha precision (0.85) na recall (0.67).
 
-Urejeshaji = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
+Precision = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ Swali: Kulingana na matriki ya mkanganyiko, je, modeli ilifanya vipi? Jibu: Si mbaya; kuna idadi nzuri ya hasi za kweli lakini pia kuna chache hasi za uongo.
+Recall = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-Hebu turejee maneno tuliyoyaona awali kwa msaada wa ramani ya TP/TN na FP/FN ya matriki ya mkanganyiko:
+✅ S: Kulingana na matriksi ya mkanganyiko, modeli ilifanya kazi vipi? J: Si vibaya; kuna idadi nzuri ya hasi za kweli, lakini pia kuna chache za hasi za uongo. 
 
-🎓 Usahihi: TP/(TP + FP) Sehemu ya matukio yanayofaa kati ya matukio yaliyopatikana (mfano, ni lebo zipi ziliwekwa alama vizuri)
+Hebu tukague tena istilahi tulizoona awali kwa kutumia ulinganifu wa matriksi ya mkanganyiko wa TP/TN na FP/FN:
 
-🎓 Urejeshaji: TP/(TP + FN) Sehemu ya matukio yanayofaa yaliyopatikana, iwe yamewekwa alama vizuri au la
+🎓 Usahihi: TP/(TP + FP) Sehemu ya mifano husika miongoni mwa mifano iliyopatikana (kwa mfano, ni lebo zipi zilizopewa lebo sahihi)
 
-🎓 Alama ya f1: (2 * usahihi * urejeshaji)/(usahihi + urejeshaji) Wastani wa uzito wa usahihi na urejeshaji, bora ikiwa 1 na mbaya ikiwa 0
+🎓 Urejeshaji: TP/(TP + FN) Sehemu ya mifano husika iliyopatikana, iwe imepewa lebo sahihi au la
 
-🎓 Msaada: Idadi ya matukio ya kila lebo yaliyopatikana
+🎓 Alama ya f1: (2 * usahihi * urejeshaji)/(usahihi + urejeshaji) Wastani wenye uzito wa usahihi na urejeshaji; bora zaidi ni 1 na mbaya zaidi ni 0
 
-🎓 Usahihi: (TP + TN)/(TP + TN + FP + FN) Asilimia ya lebo zilizotabiriwa kwa usahihi kwa sampuli.
+🎓 Usaidizi: Idadi ya matukio ya kila lebo yaliyopatikana
 
-🎓 Wastani wa Macro: Hesabu ya wastani wa vipimo visivyopimwa kwa kila lebo, bila kuzingatia usawa wa lebo.
+🎓 Usahihi wa jumla: (TP + TN)/(TP + TN + FP + FN) Asilimia ya lebo zilizotabiriwa kwa usahihi katika sampuli.
 
-🎓 Wastani wa Uzito: Hesabu ya wastani wa vipimo kwa kila lebo, kwa kuzingatia usawa wa lebo kwa kuzipima kulingana na msaada wao (idadi ya matukio ya kweli kwa kila lebo).
+🎓 Wastani wa jumla: Kukokotoa wastani usio na uzito wa vipimo kwa kila lebo, bila kuzingatia kutokulingana kwa idadi ya lebo.
 
-✅ Je, unaweza kufikiria ni kipimo gani unachopaswa kuangalia ikiwa unataka modeli yako kupunguza idadi ya hasi za uongo?
+🎓 Wastani wenye uzito: Kukokotoa wastani wa vipimo kwa kila lebo, huku kutokulingana kwa idadi ya lebo kukizingatiwa kwa kuzipa uzito kulingana na usaidizi wake (idadi ya mifano halisi kwa kila lebo).
 
-## Kuonyesha Mchoro wa ROC wa modeli hii
+✅ Je, unaweza kufikiria ni kipimo gani unapaswa kufuatilia ikiwa unataka modeli yako ipunguze idadi ya hasi za uongo?
 
-[![ML kwa wanaoanza - Kuchambua Utendaji wa Logistic Regression kwa Mchoro wa ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML kwa wanaoanza - Kuchambua Utendaji wa Logistic Regression kwa Mchoro wa ROC")
+## Onyesha kwa mchoro mkunjo wa ROC wa modeli hii
 
-> 🎥 Bofya picha hapo juu kwa muhtasari mfupi wa video kuhusu michoro ya ROC
+[![ML kwa wanaoanza - Kuchanganua Utendaji wa Regression ya Logistic kwa kutumia Mikunjo ya ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-Hebu tufanye uonyeshaji mmoja zaidi ili kuona kinachoitwa 'mchoro wa ROC':
+> 🎥 Bofya picha iliyo hapo juu ili kutazama muhtasari mfupi wa video kuhusu mikunjo ya ROC
+
+Hebu tufanye mchoro mmoja zaidi ili kuona mkunjo unaoitwa 'ROC':
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -363,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Kwa kutumia Matplotlib, chora [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) au ROC ya modeli. Michoro ya ROC mara nyingi hutumika kupata mtazamo wa matokeo ya kionyeshi kwa kuzingatia chanya za kweli dhidi ya chanya za uongo. "Michoro ya ROC kwa kawaida huonyesha kiwango cha chanya za kweli kwenye mhimili wa Y, na kiwango cha chanya za uongo kwenye mhimili wa X." Kwa hivyo, mwinuko wa mchoro na nafasi kati ya mstari wa katikati na mchoro ni muhimu: unataka mchoro unaopanda haraka na kupita mstari. Katika kesi yetu, kuna chanya za uongo mwanzoni, kisha mstari unapanda na kupita vizuri:
+Kwa kutumia Matplotlib, chora [Sifa ya Uendeshaji wa Mpokeaji](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) ya modeli, au ROC. Mikunjo ya ROC hutumiwa mara nyingi kupata picha ya matokeo ya kiainishaji kwa kulinganisha chanya zake za kweli na za uongo. "Mikunjo ya ROC kwa kawaida huonyesha kiwango cha chanya za kweli kwenye mhimili wa Y, na kiwango cha chanya za uongo kwenye mhimili wa X." Kwa hiyo, mwinuko wa mkunjo na nafasi kati ya mstari wa katikati na mkunjo ni muhimu: unataka mkunjo unaopanda juu haraka na kuvuka mstari. Katika hali yetu, kuna chanya za uongo mwanzoni, kisha mstari unapanda juu na kuvuka ipasavyo:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/sw/ROC_2.777f20cdfc4988ca.webp)
 
-Hatimaye, tumia [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) ya Scikit-learn kuhesabu 'Eneo Chini ya Mchoro' (AUC) halisi:
+Hatimaye, tumia [`roc_auc_score` API ya](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) Scikit-learn ili kukokotoa 'Eneo Halisi Chini ya Mkunjo' (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Matokeo ni `0.9749908725812341`. Kwa kuwa AUC inatofautiana kati ya 0 na 1, unataka alama kubwa, kwa kuwa modeli ambayo ni sahihi kwa 100% katika utabiri wake itakuwa na AUC ya 1; katika kesi hii, modeli ni _nzuri sana_.
+Matokeo ni `0.9749908725812341`. Kwa kuwa AUC huwa kati ya 0 na 1, unataka alama kubwa, kwa sababu modeli inayotabiri kwa usahihi kwa asilimia 100 itakuwa na AUC ya 1; katika hali hii, modeli ni _nzuri sana_. 
 
-Katika masomo ya baadaye kuhusu uainishaji, utajifunza jinsi ya kurudia ili kuboresha alama za modeli yako. Lakini kwa sasa, hongera! Umehitimisha masomo haya ya regression!
+Katika masomo yajayo kuhusu uainishaji, utajifunza jinsi ya kufanya marekebisho hatua kwa hatua ili kuboresha alama za modeli yako. Lakini kwa sasa, hongera! Umekamilisha masomo haya ya regression!
 
 ---
 ## 🚀Changamoto
 
-Kuna mengi zaidi ya kuchunguza kuhusu logistic regression! Lakini njia bora ya kujifunza ni kujaribu. Tafuta seti ya data inayofaa kwa aina hii ya uchambuzi na tengeneza modeli nayo. Unajifunza nini? Kidokezo: jaribu [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) kwa seti za data za kuvutia.
+Kuna mengi zaidi ya kuchunguza kuhusu regression ya logistic! Lakini njia bora zaidi ya kujifunza ni kufanya majaribio. Tafuta seti ya data inayofaa kwa aina hii ya uchanganuzi na ujenge modeli nayo. Unajifunza nini? Dokezo: jaribu [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) ili kupata seti za data zinazovutia.
 
-## [Jaribio baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
 ## Mapitio na Kujisomea
 
-Soma kurasa chache za kwanza za [karatasi hii kutoka Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) kuhusu matumizi ya vitendo ya logistic regression. Fikiria kuhusu kazi ambazo zinafaa zaidi kwa aina moja au nyingine ya kazi za regression ambazo tumejifunza hadi sasa. Ni ipi ingefanya kazi bora?
+Soma kurasa chache za mwanzo za [makala hii kutoka Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) kuhusu baadhi ya matumizi ya vitendo ya regression ya logistic. Fikiria kuhusu kazi zinazofaa zaidi kwa aina moja au nyingine ya regression tulizosoma hadi sasa. Ni ipi itakayofanya kazi vizuri zaidi?
 
-## Kazi
+## Kazi ya nyumbani 
 
-[Kurudia regression hii](assignment.md)
+[Jaribu tena somo hili la regression](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

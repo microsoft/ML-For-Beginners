@@ -1,136 +1,154 @@
 # Utóirat: Gépi tanulás a való világban
 
-![A gépi tanulás összefoglalása a való világban egy sketchnote-ban](../../../../sketchnotes/ml-realworld.png)
-> Sketchnote készítette: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Ebben a tananyagban számos módszert tanultál az adatok előkészítésére és gépi tanulási modellek létrehozására. Klasszikus regressziós, klaszterezési, osztályozási, természetes nyelvfeldolgozási és idősoros modellek sorozatát építetted fel. Gratulálunk! Most talán azon gondolkodsz, hogy mindez mire jó... milyen valós alkalmazásai vannak ezeknek a modelleknek?
+![A gépi tanulás a való világban témájának összefoglalása sketchnote-ban](../../../../translated_images/hu/ml-realworld.26ee274671615577.webp)
+> Sketchnote: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Bár az iparban nagy érdeklődést váltott ki az AI, amely általában mély tanulást használ, a klasszikus gépi tanulási modelleknek továbbra is értékes alkalmazásai vannak. Lehet, hogy már ma is használod ezeket az alkalmazásokat! Ebben a leckében megvizsgáljuk, hogyan használja nyolc különböző iparág és szakterület ezeket a modelleket, hogy alkalmazásaik teljesítményét, megbízhatóságát, intelligenciáját és értékét növeljék a felhasználók számára.
+Ebben a tananyagban számos módszert ismertél meg az adatok tanításra való előkészítésére és gépi tanulási modellek létrehozására. Klasszikus regressziós, klaszterezési, osztályozási, természetesnyelv-feldolgozási és idősorelemzési modelleket építettél. Gratulálunk! Most talán azon töprengsz, hogy mire jó mindez… Milyen valós alkalmazásai vannak ezeknek a modelleknek?
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+Bár az iparban nagy érdeklődés övezi a mesterséges intelligenciát, amely rendszerint mélytanulást alkalmaz, a klasszikus gépi tanulási modelleknek is vannak értékes alkalmazásai. Lehet, hogy már ma is használsz néhányat ezek közül! Ebben a leckében azt vizsgálod meg, hogyan használják nyolc különböző iparágban és szakterületen ezeket a modelleket arra, hogy alkalmazásaik nagyobb teljesítményűek, megbízhatóbbak, intelligensebbek és értékesebbek legyenek a felhasználók számára.
+
+## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Pénzügy
 
-A pénzügyi szektor számos lehetőséget kínál a gépi tanulás számára. Sok probléma ebben a területen modellezhető és megoldható ML segítségével.
+A pénzügyi szektor számos lehetőséget kínál a gépi tanulás alkalmazására. Ezen a területen sok probléma modellezhető és megoldható gépi tanulással.
 
-### Hitelkártya-csalás észlelése
+### Bankkártyás csalások felderítése
 
-Korábban tanultunk a [k-means klaszterezésről](../../5-Clustering/2-K-Means/README.md), de hogyan használható ez a hitelkártya-csalásokkal kapcsolatos problémák megoldására?
+Korábban tanultunk a [k-means klaszterezésről](../../5-Clustering/2-K-Means/README.md) a kurzus során, de hogyan használható a bankkártyás csalásokkal kapcsolatos problémák megoldására?
 
-A k-means klaszterezés hasznos a hitelkártya-csalás észlelésének egyik technikájában, amelyet **szélsőértékek észlelésének** neveznek. A szélsőértékek, vagyis az adathalmaz megfigyeléseiben tapasztalható eltérések, megmutathatják, hogy egy hitelkártyát normál módon használnak-e, vagy valami szokatlan történik. Az alábbi tanulmány szerint a hitelkártya-adatokat k-means klaszterezési algoritmus segítségével lehet rendezni, és minden tranzakciót egy klaszterhez rendelni annak alapján, hogy mennyire tűnik szélsőértéknek. Ezután ki lehet értékelni a legkockázatosabb klasztereket, hogy megállapítsuk, csalásról vagy legitim tranzakcióról van-e szó.
+A k-means klaszterezés jól használható a bankkártyás csalások felderítésének egy úgynevezett **kiugróérték-felderítési**. technikájában. A kiugró értékek, vagyis egy adathalmaz megfigyeléseitől való eltérések megmutathatják, hogy normál módon használják-e a bankkártyát, vagy valami szokatlan történik. Az alább hivatkozott tanulmány szerint a bankkártyaadatok k-means klaszterező algoritmussal rendezhetők, és minden tranzakció egy olyan klaszterhez rendelhető, amely aszerint tükrözi a kiugró jellegét, hogy mennyire számít annak. Ezután megvizsgálhatók a legkockázatosabb klaszterek, hogy megkülönböztessük a csalárd tranzakciókat a jogszerűektől.
 [Hivatkozás](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
 
 ### Vagyonkezelés
 
-A vagyonkezelés során egy személy vagy cég kezeli ügyfelei befektetéseit. Feladatuk a vagyon hosszú távú fenntartása és növelése, ezért elengedhetetlen, hogy jól teljesítő befektetéseket válasszanak.
+A vagyonkezelés során egy magánszemély vagy vállalat az ügyfelei nevében kezeli a befektetéseket. Feladatuk a vagyon hosszú távú megőrzése és növelése, ezért alapvető fontosságú, hogy jól teljesítő befektetéseket válasszanak.
 
-Egy befektetés teljesítményének értékelésére az egyik módszer a statisztikai regresszió. A [lineáris regresszió](../../2-Regression/1-Tools/README.md) értékes eszköz annak megértéséhez, hogy egy alap hogyan teljesít egy benchmarkhoz képest. Azt is megállapíthatjuk, hogy a regresszió eredményei statisztikailag szignifikánsak-e, vagy hogy mennyire befolyásolnák az ügyfél befektetéseit. Az elemzést tovább bővítheted többszörös regresszióval, ahol további kockázati tényezőket is figyelembe lehet venni. Egy konkrét alap teljesítményének értékelésére vonatkozó példát az alábbi tanulmányban találhatsz.
+Egy adott befektetés teljesítményének értékelésére szolgáló egyik módszer a statisztikai regresszió. [A lineáris regresszió](../../2-Regression/1-Tools/README.md) értékes eszköz annak megértéséhez, hogyan teljesít egy alap valamely viszonyítási alaphoz képest. Azt is megállapíthatjuk, hogy a regresszió eredményei statisztikailag szignifikánsak-e, illetve mennyiben befolyásolhatják az ügyfél befektetéseit. Az elemzést többszörös regresszióval tovább is bővítheted, amelyben további kockázati tényezők is figyelembe vehetők. Ha szeretnéd látni, hogyan működik mindez egy konkrét alap esetében, olvasd el az alábbi tanulmányt, amely regresszió segítségével értékeli az alapok teljesítményét.
 [Hivatkozás](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Oktatás
 
-Az oktatási szektor szintén nagyon érdekes terület, ahol az ML alkalmazható. Érdekes problémák merülhetnek fel, például a csalás észlelése teszteken vagy esszéken, illetve az elfogultság kezelése, akár szándékos, akár nem, a javítási folyamat során.
+Az oktatás szintén érdekes terület a gépi tanulás alkalmazására. Megoldásra váró izgalmas problémák például a dolgozatokban vagy esszékben elkövetett csalás felismerése, illetve a javítási folyamat során fellépő – szándékos vagy nem szándékos – torzítás kezelése.
 
-### Diákok viselkedésének előrejelzése
+### A tanulói viselkedés előrejelzése
 
-A [Coursera](https://coursera.com), egy online nyílt kurzusokat kínáló szolgáltató, nagyszerű technológiai blogot vezet, ahol számos mérnöki döntést megvitatnak. Ebben az esettanulmányban regressziós vonalat rajzoltak, hogy megvizsgálják, van-e összefüggés az alacsony NPS (Net Promoter Score) értékelés és a kurzus megtartása vagy lemorzsolódása között.
+[A Coursera](https://coursera.com), az online nyílt kurzusok egyik szolgáltatója, remek technológiai blogot vezet, ahol számos mérnöki döntésről írnak. Ebben az esettanulmányban regressziós egyenest ábrázoltak, hogy megvizsgálják az alacsony NPS (Net Promoter Score (nettó ajánlói mutató)) értékelés, valamint a kurzus befejezése vagy félbehagyása közötti összefüggést.
 [Hivatkozás](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Elfogultság csökkentése
+### A torzítás mérséklése
 
-A [Grammarly](https://grammarly.com), egy írássegítő, amely helyesírási és nyelvtani hibákat ellenőriz, kifinomult [természetes nyelvfeldolgozási rendszereket](../../6-NLP/README.md) használ termékeiben. Érdekes esettanulmányt tettek közzé technológiai blogjukban arról, hogyan kezelték a nemi elfogultságot a gépi tanulásban, amelyről az [igazságosságról szóló bevezető leckénkben](../../1-Introduction/3-fairness/README.md) tanultál.
+[A Grammarly](https://grammarly.com), a helyesírási és nyelvtani hibákat ellenőrző írássegéd, kifinomult [természetesnyelv-feldolgozó rendszereket](../../6-NLP/README.md) használ termékei számos funkciójában. Technológiai blogjukon érdekes esettanulmányt tettek közzé arról, hogyan kezelték a nemi előítéleteket a gépi tanulásban, amiről a [méltányosságról szóló bevezető leckében](../../1-Introduction/3-fairness/README.md).
 [Hivatkozás](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
-## 👜 Kereskedelem
+## 👜 Kiskereskedelem
 
-A kereskedelmi szektor jelentős előnyöket élvezhet az ML használatából, kezdve a jobb vásárlói élmény megteremtésétől az optimális készletkezelésig.
+A kiskereskedelmi szektor mindenképpen profitálhat a gépi tanulás használatából: a jobb vásárlói élmény kialakításától a készletek optimális szinten tartásáig.
 
-### Vásárlói élmény személyre szabása
+### A vásárlói élmény személyre szabása
 
-A Wayfair, egy otthoni termékeket, például bútorokat árusító cég, kiemelten fontosnak tartja, hogy segítsen vásárlóinak megtalálni az ízlésüknek és igényeiknek megfelelő termékeket. Ebben a cikkben a cég mérnökei leírják, hogyan használják az ML-t és az NLP-t, hogy "a megfelelő eredményeket kínálják a vásárlóknak". Különösen a Query Intent Engine-t építették ki, amely entitáskinyerést, osztályozó tanítást, eszköz- és véleménykinyerést, valamint érzelemcímkézést alkalmaz az ügyfélértékelésekben. Ez egy klasszikus példa arra, hogyan működik az NLP az online kereskedelemben.
+A Wayfairnél, egy lakberendezési termékeket – például bútorokat – árusító vállalatnál kiemelten fontos, hogy segítsék a vásárlókat az ízlésüknek és igényeiknek megfelelő termékek megtalálásában. Ebben a cikkben a vállalat mérnökei leírják, hogyan használják a gépi tanulást és a természetesnyelv-feldolgozást arra, hogy „a megfelelő találatokat jelenítsék meg a vásárlóknak”. Figyelemre méltó, hogy a Query Intent Engine nevű rendszerük entitáskinyerést, osztályozómodellek tanítását, tulajdonság- és véleménykinyerést, valamint a vásárlói értékelések hangulatelemzését használja. Ez jól példázza a természetesnyelv-feldolgozás online kiskereskedelmi alkalmazását.
 [Hivatkozás](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
-### Készletkezelés
+### Készletgazdálkodás
 
-Az innovatív, rugalmas cégek, mint például a [StitchFix](https://stitchfix.com), egy dobozos szolgáltatás, amely ruhákat küld a fogyasztóknak, erősen támaszkodnak az ML-re az ajánlások és készletkezelés terén. Stíluscsapataik együttműködnek a merchandising csapataikkal: "egy adatkutatónk egy genetikus algoritmussal kísérletezett, és alkalmazta azt a ruházatra, hogy megjósolja, milyen sikeres ruhadarab lehet, amely ma még nem létezik. Ezt bemutattuk a merchandising csapatnak, és most már eszközként használhatják."
+Az olyan innovatív és rugalmas vállalatok, mint a [StitchFix](https://stitchfix.com), egy ruházatot dobozban házhoz szállító szolgáltatás, nagymértékben támaszkodnak a gépi tanulásra az ajánlások és a készletgazdálkodás terén. A stílustanácsadó csapataik együtt dolgoznak az árubeszerzési csapataikkal. Ahogy fogalmaznak: „Az egyik adattudósunk kísérletezett egy genetikus algoritmussal, és ruházati termékekre alkalmazta, hogy előre jelezze, milyen sikeres ruhadarabok jelenhetnek meg a jövőben. Ezt bemutattuk az árubeszerzési csapatnak, és most már eszközként használhatják.”
 [Hivatkozás](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Egészségügy
 
-Az egészségügyi szektor az ML-t kutatási feladatok optimalizálására, valamint logisztikai problémák, például a betegek visszafogadása vagy a betegségek terjedésének megállítása érdekében használhatja.
+Az egészségügyi szektor a gépi tanulást kutatási feladatok optimalizálására, valamint olyan logisztikai problémák megoldására is használhatja, mint a betegek újbóli kórházi felvételének megelőzése vagy a betegségek terjedésének megállítása.
 
 ### Klinikai vizsgálatok kezelése
 
-A klinikai vizsgálatokban a toxicitás komoly aggodalomra ad okot a gyógyszergyártók számára. Mennyi toxicitás tolerálható? Ebben a tanulmányban különböző klinikai vizsgálati módszerek elemzése új megközelítést eredményezett a klinikai vizsgálati eredmények esélyeinek előrejelzésére. Különösen a random forest segítségével hoztak létre egy [osztályozót](../../4-Classification/README.md), amely képes megkülönböztetni a gyógyszercsoportokat.
+A klinikai vizsgálatok során fellépő toxicitás komoly aggodalomra ad okot a gyógyszergyártók számára. Mekkora toxicitás fogadható el? Ebben a tanulmányban a különféle klinikai vizsgálati módszerek elemzése egy új, a klinikai vizsgálatok kimenetelének valószínűségét előrejelző megközelítés kidolgozásához vezetett. Konkrétan véletlenerdő-algoritmussal olyan [osztályozót](../../4-Classification/README.md) hoztak létre, amely képes megkülönböztetni egymástól a gyógyszercsoportokat.
 [Hivatkozás](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Kórházi visszafogadás kezelése
+### A kórházi visszavételek kezelése
 
-A kórházi ellátás költséges, különösen akkor, ha a betegeket vissza kell fogadni. Ez a tanulmány egy olyan céget tárgyal, amely ML-t használ a visszafogadás potenciáljának előrejelzésére [klaszterezési](../../5-Clustering/README.md) algoritmusok segítségével. Ezek a klaszterek segítenek az elemzőknek "felfedezni olyan visszafogadási csoportokat, amelyeknek közös oka lehet".
+A kórházi ellátás költséges, különösen akkor, ha a betegeket ismét fel kell venni. Ez a tanulmány egy olyan vállalatról szól, amely gépi tanulással, [klaszterező](../../5-Clustering/README.md) algoritmusok segítségével próbálja előre jelezni a visszavétel valószínűségét. Ezek a klaszterek segítenek az elemzőknek „olyan visszavételi csoportokat felfedezni, amelyeknek közös okuk lehet”.
 [Hivatkozás](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Betegségkezelés
 
-A közelmúltbeli járvány rávilágított arra, hogy a gépi tanulás hogyan segíthet a betegségek terjedésének megállításában. Ebben a cikkben felismerheted az ARIMA, logisztikai görbék, lineáris regresszió és SARIMA használatát. "Ez a munka arra irányul, hogy kiszámítsa a vírus terjedési sebességét, és így előre jelezze a haláleseteket, gyógyulásokat és megerősített eseteket, hogy jobban felkészülhessünk és túlélhessünk."
+A közelmúltbeli világjárvány rávilágított, hogyan segíthet a gépi tanulás a betegségek terjedésének megállításában. Ebben a cikkben az ARIMA, a logisztikus görbék, a lineáris regresszió és a SARIMA alkalmazásával találkozhatsz. „A munka célja a vírus terjedési sebességének kiszámítása, majd a halálesetek, a gyógyulások és az igazolt esetek előrejelzése, hogy segítsen jobban felkészülni és túlélni.”
 [Hivatkozás](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
 
-## 🌲 Ökológia és zöld technológia
+## 🌲 Ökológia és zöld technológiák
 
-A természet és ökológia számos érzékeny rendszert foglal magában, ahol az állatok és a természet közötti kölcsönhatás kerül előtérbe. Fontos, hogy ezeket a rendszereket pontosan mérjük, és megfelelően cselekedjünk, ha valami történik, például erdőtűz vagy az állatpopuláció csökkenése.
+A természet és az ökológia számos érzékeny rendszerből áll, amelyekben az állatok és a természet kölcsönhatása kerül előtérbe. Fontos, hogy ezeket a rendszereket pontosan mérjük, és megfelelően cselekedjünk, ha valami történik, például erdőtűz üt ki vagy csökken az állatállomány.
 
 ### Erdőgazdálkodás
 
-Korábbi leckékben tanultál a [megerősítéses tanulásról](../../8-Reinforcement/README.md). Ez nagyon hasznos lehet, amikor a természetben előforduló mintázatokat próbáljuk megjósolni. Különösen hasznos lehet ökológiai problémák, például erdőtüzek és invazív fajok terjedésének nyomon követésére. Kanadában egy kutatócsoport megerősítéses tanulást használt erdőtűz dinamikai modellek építésére műholdképek alapján. Egy innovatív "térbeli terjedési folyamat (SSP)" segítségével az erdőtüzet "ügynökként képzelték el a táj bármely cellájában". "Azok az akciók, amelyeket a tűz bármely helyszínen bármely időpontban megtehet, magukban foglalják az északra, délre, keletre vagy nyugatra való terjedést, vagy a nem terjedést."
+Korábban tanultál a [megerősítéses tanulásról](../../8-Reinforcement/README.md) a leckékben. Nagyon hasznos lehet, amikor a természetben előforduló mintázatokat próbáljuk előre jelezni. Különösen alkalmas olyan ökológiai problémák nyomon követésére, mint az erdőtüzek és az invazív fajok terjedése. Kanadában kutatók egy csoportja megerősítéses tanulással épített erdőtűz-dinamikai modelleket műholdképekből. Egy újszerű, „térben terjedő folyamat” (SSP)nevű módszerrel az erdőtüzet úgy képzelték el, mint „a táj bármely cellájában lévő ágenst”. „A tűz egy adott helyről, bármely időpontban észak, dél, kelet vagy nyugat felé terjedhet, illetve nem terjedhet tovább.”
 
-Ez a megközelítés megfordítja a szokásos RL beállítást, mivel a megfelelő Markov döntési folyamat (MDP) dinamikája ismert funkció az azonnali erdőtűz terjedésére. Olvass többet az algoritmusokról az alábbi linken.
+Ez a megközelítés megfordítja a szokásos megerősítéses tanulási felállást, hiszen a megfelelő Markov-döntési folyamat (MDP) dinamikája az erdőtűz azonnali terjedését leíró, ismert függvény.” Az alábbi hivatkozáson többet is olvashatsz a csoport által használt klasszikus algoritmusokról.
 [Hivatkozás](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Állatok mozgásának érzékelése
+### Az állatok mozgásának érzékelése
 
-Bár a mély tanulás forradalmat hozott az állatok mozgásának vizuális nyomon követésében (építhetsz saját [jegesmedve nyomkövetőt](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) itt), a klasszikus ML-nek még mindig van helye ebben a feladatban.
+Bár a mélytanulás forradalmasította az állatok mozgásának vizuális követését (te magad is készíthetsz [jegesmedve-követőt](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) itt), a klasszikus gépi tanulásnak továbbra is megvan a helye ezen a területen.
 
-Az állatok mozgásának nyomon követésére szolgáló érzékelők és az IoT az ilyen típusú vizuális feldolgozást használják, de az alapvető ML technikák hasznosak az adatok előfeldolgozásában. Például ebben a tanulmányban a juhok testtartását különböző osztályozó algoritmusok segítségével figyelték meg és elemezték. Felismerheted az ROC görbét a 335. oldalon.
+A haszonállatok mozgását követő érzékelők és a tárgyak internete használják ezt a fajta képfeldolgozást, de az adatok előfeldolgozásához egyszerűbb gépi tanulási módszerek is hasznosak. Ebben a tanulmányban például különféle osztályozó algoritmusokkal figyelték meg és elemezték a juhok testtartását. A 335. oldalon talán felismered a ROC-görbét.
 [Hivatkozás](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
-### ⚡️ Energia menedzsment
-
-Az [idősoros előrejelzésről](../../7-TimeSeries/README.md) szóló leckéinkben megemlítettük az okos parkolóórák koncepcióját, amelyek segítenek bevételt generálni egy város számára a kereslet és kínálat megértése alapján. Ez a cikk részletesen tárgyalja, hogyan kombinálták a klaszterezést, regressziót és idősoros előrejelzést, hogy előre jelezzék Írország jövőbeli energiafelhasználását okos mérés alapján.
+### ⚡️ Energiagazdálkodás
+  
+Az [idősor-előrejelzésről](../../7-TimeSeries/README.md)szóló leckéinkben az okos parkolóórák példáján mutattuk be, hogyan lehet a kínálat és a kereslet ismeretében bevételt termelni egy településnek. Ez a cikk részletesen bemutatja, hogyan segített a klaszterezés, a regresszió és az idősor-előrejelzés kombinálása az írországi jövőbeli energiafelhasználás előrejelzésében az okos mérőórák adatai alapján.
 [Hivatkozás](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Biztosítás
 
-A biztosítási szektor egy másik terület, amely az ML-t használja életképes pénzügyi és aktuáriusi modellek felépítésére és optimalizálására.
+A biztosítási szektor szintén használ gépi tanulást életképes pénzügyi és aktuáriusi modellek kidolgozására és optimalizálására. 
 
-### Volatilitás kezelése
+### Volatilitáskezelés
 
-A MetLife, egy életbiztosítási szolgáltató, nyíltan beszél arról, hogyan elemzik és csökkentik a volatilitást pénzügyi modelljeikben. Ebben a cikkben bináris és ordinális osztályozási vizualizációkat találhatsz. Emellett előrejelzési vizualizációkat is felfedezhetsz.
+A MetLife életbiztosító nyíltan beszél arról, hogyan elemzi és mérsékli a pénzügyi modelljeiben jelentkező volatilitást. Ebben a cikkben bináris és ordinális osztályozási vizualizációkat láthatsz. Előrejelzési vizualizációkkal is találkozhatsz.
 [Hivatkozás](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
 
-## 🎨 Művészetek, kultúra és irodalom
+## 🎨 Művészet, kultúra és irodalom
 
-A művészetekben, például az újságírásban, számos érdekes probléma merül fel. A hamis hírek észlelése komoly probléma, mivel bizonyítottan befolyásolja az emberek véleményét, sőt demokráciákat is megingathat. A múzeumok is profitálhatnak az ML használatából, például az artefaktumok közötti kapcsolatok megtalálásában vagy az erőforrások tervezésében.
+A művészetekben, például az újságírásban, számos érdekes problémával találkozhatunk. Az álhírek felismerése óriási kihívás, mivel bizonyítottan befolyásolja az emberek véleményét, sőt akár demokráciákat is megdönthet. A múzeumok is profitálhatnak a gépi tanulásból: a műtárgyak közötti kapcsolatok feltárásától az erőforrások tervezéséig.
 
-### Hamis hírek észlelése
+### Álhírek felismerése
 
-A hamis hírek észlelése macska-egér játékká vált a mai médiában. Ebben a cikkben a kutatók azt javasolják, hogy több ML technikát kombináló rendszert teszteljenek, és a legjobb modellt alkalmazzák: "Ez a rendszer természetes nyelvfeldolgozáson alapul, hogy adatokat nyerjen ki, majd ezek az adatok gépi tanulási osztályozók, például Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) és Logistic Regression (LR) tanítására szolgálnak."
+A mai médiában az álhírek felderítése macska-egér harccá vált. Ebben a cikkben a kutatók azt javasolják, hogy teszteljenek egy olyan rendszert, amely az általunk tanulmányozott gépi tanulási módszerek közül többet is ötvöz, majd vezessék be a legjobb modellt: „A rendszer természetesnyelv-feldolgozással nyeri ki a jellemzőket az adatokból, majd ezekkel a jellemzőkkel tanítja be a gépi tanulási osztályozókat, például a Naive Bayest, a támogató vektorgépet (SVM), a véletlen erdőt (RF), a sztochasztikus gradienscsökkentést (SGD)és a logisztikus regressziót(LR)."
 [Hivatkozás](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Ez a cikk bemutatja, hogyan lehet különböző ML területeket kombinálni, hogy érdekes eredményeket érjünk el, amelyek segíthetnek megállítani a hamis hírek terjedését és valódi károkat okozását; ebben az esetben az indíték a COVID-kezelésekről szóló pletykák terjedése volt, amelyek tömeges erőszakot váltottak ki.
+A cikk bemutatja, hogy a gépi tanulás különböző területeinek ötvözése érdekes eredményeket hozhat, amelyek segíthetnek megakadályozni az álhírek terjedését és az általuk okozott valós károkat. Ebben az esetben a kutatást a COVID-kezelésekről szóló pletykák terjedése indította el, amelyek tömegerőszakhoz vezettek.
 
-### Múzeumi ML
+### Gépi tanulás a múzeumokban
 
-A múzeumok az AI forradalmának küszö
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+A múzeumok az MI-forradalom küszöbén állnak: a technológia fejlődésével egyre könnyebbé válik a gyűjtemények katalogizálása és digitalizálása, valamint a műtárgyak közötti kapcsolatok feltárása. Az olyan projektek, mint az [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) segítenek feltárni a nehezen hozzáférhető gyűjtemények, például a Vatikáni Apostoli Levéltár titkait. A múzeumok működési oldalán is hasznosak a gépi tanulási modellek.
 
-## Áttekintés és önálló tanulás
+A chicagói Művészeti Intézet például modelleket készített annak előrejelzésére, hogy milyen kiállítások érdeklik a közönséget, és mikor látogatják meg azokat. A cél személyre szabott és optimalizált látogatói élmény biztosítása minden múzeumlátogatás alkalmával. „A 2017-es pénzügyi évben a modell legfeljebb 1 százalékos eltéréssel jelezte előre a látogatottságot és a belépőjegyek értékesítését” – mondta Andrew Simnick, a Művészeti Intézet vezető alelnöke.
+[Hivatkozás](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
-A Wayfair adatkutató csapata több érdekes videót készített arról, hogyan használják a gépi tanulást a vállalatuknál. Érdemes [megnézni](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## 🏷 Marketing
+
+### Vevőszegmentálás
+
+A leghatékonyabb marketingstratégiák különféle csoportosítások alapján más-más módon szólítják meg a vásárlókat. Ez a cikk azt mutatja be, hogyan használhatók a klaszterező algoritmusok a differenciált marketing támogatására. A differenciált marketing segíti a vállalatokat a márkaismertség növelésében, több ügyfél elérésében és a bevétel fokozásában.
+[Hivatkozás](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+
+## 🚀 Kihívás
+
+Keress egy másik olyan szektort, amely profitálhat a tananyagban megismert módszerek valamelyikéből, és nézd meg, hogyan használja a gépi tanulást.
+
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/50)
+
+## Ismétlés és önálló tanulás
+
+A Wayfair adattudományi csapatának több érdekes videója is van arról, hogyan használják a gépi tanulást a vállalatnál. Érdemes [megnézni őket](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Feladat
 
-[ML kincsvadászat](assignment.md)
+[Gépi tanulási kincsvadászat](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

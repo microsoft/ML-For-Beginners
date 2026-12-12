@@ -1,58 +1,58 @@
-# Építsünk egy webalkalmazást gépi tanulási modell használatához
+# Webalkalmazás készítése egy ML-modell használatához
 
-Ebben a leckében egy gépi tanulási modellt fogsz betanítani egy igazán különleges adathalmazon: _UFO-észlelések az elmúlt évszázadból_, amelyet a NUFORC adatbázisából származtatunk.
+Ebben a leckében egy egészen különleges adathalmazon tanítasz be egy ML-modellt: _az elmúlt évszázad UFO-észlelései_, a NUFORC adatbázisából.
 
 A következőket fogod megtanulni:
 
-- Hogyan lehet egy betanított modellt "pickle"-elni
-- Hogyan lehet ezt a modellt egy Flask alkalmazásban használni
+- Hogyan „pickle”-ölj egy betanított modellt
+- Hogyan használj egy ilyen modellt egy Flask-alkalmazásban
 
-Továbbra is notebookokat fogunk használni az adatok tisztítására és a modell betanítására, de egy lépéssel tovább mehetsz, ha felfedezed, hogyan lehet egy modellt "a vadonban" használni, azaz egy webalkalmazásban.
+Továbbra is jegyzetfüzeteket használunk az adatok tisztítására és a modell betanítására, de egy lépéssel tovább is mehetsz: kipróbálhatod a modellt „élesben”, vagyis egy webalkalmazásban.
 
-Ehhez egy Flask alapú webalkalmazást kell építened.
+Ehhez Flask használatával kell webalkalmazást készítened.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
-## Alkalmazás építése
+## Alkalmazás készítése
 
-Számos módja van annak, hogy webalkalmazásokat építsünk gépi tanulási modellek használatához. A webes architektúra befolyásolhatja, hogyan kell a modellt betanítani. Képzeld el, hogy egy olyan vállalatnál dolgozol, ahol az adatkutatási csoport betanított egy modellt, amelyet neked kellene egy alkalmazásban használnod.
+Többféleképpen is készíthetünk olyan webalkalmazásokat, amelyek gépi tanulási modelleket használnak. A webalkalmazás architektúrája hatással lehet a modell betanításának módjára. Képzeld el, hogy egy olyan vállalatnál dolgozol, ahol az adattudományi csapat betanított egy modellt, amelyet neked kell használnod egy alkalmazásban.
 
-### Szempontok
+### Megfontolandó szempontok
 
 Számos kérdést kell feltenned:
 
-- **Webalkalmazásról vagy mobilalkalmazásról van szó?** Ha mobilalkalmazást építesz, vagy az IoT kontextusában kell használnod a modellt, használhatod a [TensorFlow Lite](https://www.tensorflow.org/lite/) megoldást, és a modellt Android vagy iOS alkalmazásban használhatod.
-- **Hol fog a modell elhelyezkedni?** A felhőben vagy helyileg?
-- **Offline támogatás.** Az alkalmazásnak offline is működnie kell?
-- **Milyen technológiával lett a modell betanítva?** A választott technológia befolyásolhatja a szükséges eszközöket.
-    - **TensorFlow használata.** Ha például TensorFlow-val tanítasz modellt, az ökoszisztéma lehetőséget biztosít arra, hogy a modellt webalkalmazásban használhatóvá alakítsd a [TensorFlow.js](https://www.tensorflow.org/js/) segítségével.
-    - **PyTorch használata.** Ha például [PyTorch](https://pytorch.org/) könyvtárral építesz modellt, lehetőséged van azt [ONNX](https://onnx.ai/) (Open Neural Network Exchange) formátumba exportálni, amely JavaScript webalkalmazásokban használható az [Onnx Runtime](https://www.onnxruntime.ai/) segítségével. Ezt az opciót egy későbbi leckében fogjuk megvizsgálni egy Scikit-learn-nel betanított modell esetében.
-    - **Lobe.ai vagy Azure Custom Vision használata.** Ha egy ML SaaS (Software as a Service) rendszert, például a [Lobe.ai](https://lobe.ai/) vagy az [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) szolgáltatást használod modell betanítására, az ilyen típusú szoftverek lehetőséget biztosítanak a modell különböző platformokra történő exportálására, beleértve egy egyedi API létrehozását, amelyet a felhőben lehet lekérdezni az online alkalmazásod által.
+- **Webalkalmazásról vagy mobilalkalmazásról van szó?** Ha mobilalkalmazást készítesz, vagy IoT-környezetben kell használnod a modellt, használhatod a [TensorFlow Lite-ot](https://www.tensorflow.org/lite/) és a modellt Android- vagy iOS-alkalmazásban használhatod.
+- **Hol lesz a modell?** A felhőben vagy helyben?
+- **Offline támogatás.** Offline is működnie kell az alkalmazásnak?
+- **Milyen technológiával tanították be a modellt?** A választott technológia befolyásolhatja, milyen eszközökre lesz szükséged.
+    - **TensorFlow használata.** Ha például TensorFlow segítségével tanítasz be egy modellt, az ökoszisztéma lehetővé teszi a TensorFlow-modell webalkalmazásban való használatra történő átalakítását a [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **PyTorch használata.** Ha egy olyan könyvtár használatával készítesz modellt, mint a [PyTorch](https://pytorch.org/), exportálhatod [ONNX](https://onnx.ai/) (Open Neural Network Exchange) formátumba, így olyan JavaScript-alapú webalkalmazásokban használhatod, amelyek a [Onnx Runtime-ot](https://www.onnxruntime.ai/)használják. Ezt a lehetőséget egy későbbi leckében ismerjük meg egy Scikit-learnnel betanított modell kapcsán.
+    - **Lobe.ai vagy Azure Custom Vision használata.** Ha egy ML SaaS- (szoftver mint szolgáltatás) rendszert használsz, például a [Lobe.ai-t](https://lobe.ai/) vagy az [Azure Custom Visiont](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) egy modell betanítására, az ilyen szoftverek számos platformra kínálnak exportálási lehetőséget, többek között egyéni API létrehozását is, amelyet az online alkalmazásod a felhőben hívhat meg.
 
-Lehetőséged van arra is, hogy egy teljes Flask webalkalmazást építs, amely képes lenne a modellt közvetlenül a böngészőben betanítani. Ez szintén megvalósítható a TensorFlow.js segítségével JavaScript környezetben.
+Lehetőséged van arra is, hogy egy teljes Flask-webalkalmazást készíts, amely magában a webböngészőben képes betanítani a modellt. Ez JavaScript-környezetben, a TensorFlow.js használatával is megvalósítható.
 
-A mi esetünkben, mivel Python-alapú notebookokkal dolgozunk, nézzük meg, milyen lépéseket kell megtenned ahhoz, hogy egy betanított modellt exportálj egy Python-alapú webalkalmazás által olvasható formátumba.
+Mivel mi Python-alapú jegyzetfüzetekkel dolgoztunk, nézzük meg, milyen lépésekkel exportálhatsz egy betanított modellt egy ilyen jegyzetfüzetből a Pythonban készített webalkalmazások által olvasható formátumba.
 
 ## Eszközök
 
-Ehhez a feladathoz két eszközre lesz szükséged: Flask és Pickle, amelyek mind Pythonon futnak.
+Ehhez a feladathoz két eszközre van szükséged: Flaskra és Pickle-re. Mindkettő Pythonon fut.
 
-✅ Mi az a [Flask](https://palletsprojects.com/p/flask/)? A készítők "mikrokeretrendszerként" definiálják, a Flask biztosítja a webes keretrendszerek alapvető funkcióit Pythonban, valamint egy sablonmotor segítségével weboldalak építésére. Nézd meg [ezt a tanulási modult](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott), hogy gyakorold a Flask használatát.
+✅ Mi az a [Flask](https://palletsprojects.com/p/flask/)? A készítői „mikrokeretrendszerként” határozzák meg. A Flask biztosítja a webes keretrendszerek alapvető funkcióit Python és egy sablonkezelő motor segítségével weboldalak létrehozásához. Nézd meg [ezt a Learn-modult](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) a Flaskkal való gyakorláshoz.
 
-✅ Mi az a [Pickle](https://docs.python.org/3/library/pickle.html)? A Pickle 🥒 egy Python modul, amely egy Python objektumstruktúrát sorosít és visszafejt. Amikor egy modellt "pickle"-elsz, akkor annak struktúráját sorosítod vagy lapítod el, hogy a weben használható legyen. Vigyázz: a pickle önmagában nem biztonságos, ezért légy óvatos, ha egy fájl "un-pickle"-elésére kérnek. Egy pickle fájl kiterjesztése `.pkl`.
+✅ Mi az a [Pickle](https://docs.python.org/3/library/pickle.html)? A Pickle 🥒 egy Python-modul, amely Python-objektumok szerkezetét szerializálja és visszaalakítja. Amikor „pickle”-ölsz egy modellt, szerializálod vagy kilapítod a szerkezetét, hogy a weben használhasd. Légy óvatos: a pickle önmagában nem biztonságos, ezért körültekintően járj el, ha egy fájl „unpickle”-ölésére kérnek. A pickle-ölt fájl kiterjesztése `.pkl`.
 
-## Gyakorlat - tisztítsd meg az adataidat
+## Gyakorlat – tisztítsd meg az adatokat
 
-Ebben a leckében 80 000 UFO-észlelés adatait fogod használni, amelyeket a [NUFORC](https://nuforc.org) (National UFO Reporting Center) gyűjtött össze. Ezek az adatok érdekes leírásokat tartalmaznak az UFO-észlelésekről, például:
+Ebben a leckében 80 000 UFO-észlelés adataival dolgozol, amelyeket a [NUFORC](https://nuforc.org) ((National UFO Reporting Center))gyűjtött össze. Az adatok között érdekes leírások is találhatók az UFO-észlelésekről, például:
 
-- **Hosszú példa leírás.** "Egy férfi egy fénysugárból lép elő, amely egy füves mezőre világít éjszaka, majd a Texas Instruments parkolójába fut."
-- **Rövid példa leírás.** "A fények üldöztek minket."
+- **Hosszú leírás példa.** „Egy férfi kilép az éjszaka egy füves mezőre vetülő fénysugárból, majd a Texas Instruments parkolója felé fut.”
+- **Rövid leírás példa.** „A fények üldöztek minket.”
 
-A [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) táblázat oszlopokat tartalmaz az észlelés helyéről (`city`, `state`, `country`), az objektum `alakjáról`, valamint annak `szélességi` és `hosszúsági` koordinátáiról.
+A [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) táblázat az alábbiakról tartalmaz oszlopokat: `city`, `state` és `country` az észlelés helye, az objektum `shape` valamint annak `latitude` és `longitude`.
 
-A leckéhez tartozó üres [notebookban](../../../../3-Web-App/1-Web-App/notebook.ipynb):
+Az üres [jegyzetfüzetben](notebook.ipynb) amely ehhez a leckéhez tartozik:
 
-1. importáld a `pandas`, `matplotlib` és `numpy` könyvtárakat, ahogy az előző leckékben tetted, és importáld az ufos táblázatot. Megnézheted az adathalmaz egy mintáját:
+1. importáld a `pandas`, `matplotlib`-t, valamint a `numpy` korábbi leckékhez hasonlóan, majd importáld az UFO-k táblázatát. Megtekinthetsz egy mintát az adathalmazból:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ A leckéhez tartozó üres [notebookban](../../../../3-Web-App/1-Web-App/noteboo
     ufos.head()
     ```
 
-1. Alakítsd az ufos adatokat egy kisebb adatkeretté friss címekkel. Ellenőrizd az egyedi értékeket a `Country` mezőben.
+1. Alakítsd át az UFO-adatokat egy kisebb adatkeretté, új oszlopnevekkel. Ellenőrizd az egyedi értékeket a `Country` mezőben.
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,7 +70,7 @@ A leckéhez tartozó üres [notebookban](../../../../3-Web-App/1-Web-App/noteboo
     ufos.Country.unique()
     ```
 
-1. Most csökkentheted a feldolgozandó adatok mennyiségét azáltal, hogy eldobod a hiányzó értékeket, és csak az 1-60 másodperc közötti észleléseket importálod:
+1. Most csökkentheted a feldolgozandó adatok mennyiségét úgy, hogy eldobod a hiányzó értékeket, és csak az 1–60 másodpercig tartó észleléseket importálod:
 
     ```python
     ufos.dropna(inplace=True)
@@ -82,7 +82,7 @@ A leckéhez tartozó üres [notebookban](../../../../3-Web-App/1-Web-App/noteboo
 
 1. Importáld a Scikit-learn `LabelEncoder` könyvtárát, hogy a szöveges országértékeket számokká alakítsd:
 
-    ✅ A LabelEncoder ábécé sorrendben kódolja az adatokat
+    ✅ A LabelEncoder ábécésorrendben kódolja az adatokat
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@ A leckéhez tartozó üres [notebookban](../../../../3-Web-App/1-Web-App/noteboo
     ufos.head()
     ```
 
-    Az adataidnak így kell kinézniük:
+    Az adatoknak így kell kinézniük:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@ A leckéhez tartozó üres [notebookban](../../../../3-Web-App/1-Web-App/noteboo
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Gyakorlat - építsd fel a modelledet
+## Gyakorlat – készítsd el a modellt
 
-Most felkészülhetsz a modell betanítására az adatok tanulási és tesztelési csoportra osztásával.
+Most már felkészülhetsz a modell betanítására az adatok betanító- és tesztcsoportra osztásával.
 
-1. Válaszd ki azt a három jellemzőt, amelyeken a modellt betanítod, mint X vektor, és az y vektor a `Country` lesz. A cél az, hogy a `Seconds`, `Latitude` és `Longitude` értékekből egy országazonosítót kapj vissza.
+1. Válaszd ki a betanításhoz használni kívánt három jellemzőt X vektorként; az y vektor pedig a `Country`lesz. Olyan modellt szeretnél, amelynek megadható `Seconds`, `Latitude` és `Longitude` értékként, majd visszaad egy országazonosítót.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,7 +120,7 @@ Most felkészülhetsz a modell betanítására az adatok tanulási és tesztelé
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Tanítsd be a modelledet logisztikus regresszióval:
+1. Tanítsd be a modellt logisztikus regresszióval:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
@@ -134,13 +134,13 @@ Most felkészülhetsz a modell betanítására az adatok tanulási és tesztelé
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Az eredmény pontossága nem rossz **(kb. 95%)**, ami nem meglepő, mivel a `Country` és a `Latitude/Longitude` összefügg.
+A pontosság nem rossz **(körülbelül 95%)**, ami nem meglepő, hiszen a `Country` és a `Latitude/Longitude` korrelálnak.
 
-A létrehozott modell nem túl forradalmi, mivel a `Latitude` és `Longitude` alapján könnyen kikövetkeztethető az `Country`, de jó gyakorlat arra, hogy nyers adatokból indulva tisztítsd, exportáld, majd egy webalkalmazásban használd a modellt.
+Az általad létrehozott modell nem túl forradalmi, hiszen egy `Country` következtetni lehet a `Latitude` és a `Longitude`alapján, de jó gyakorlat kipróbálni a nyers adatokból történő betanítást: tisztítsd meg és exportáld az adatokat, majd használd a modellt egy webalkalmazásban.
 
-## Gyakorlat - "pickle"-eld a modelledet
+## Gyakorlat – „pickle”-öld a modelledet
 
-Most itt az ideje, hogy _pickle_-eld a modelledet! Ezt néhány sor kóddal megteheted. Miután _pickle_-elted, töltsd be a pickle fájlt, és teszteld egy mintaadat tömbbel, amely tartalmazza a másodpercek, szélességi és hosszúsági értékeket.
+Most itt az ideje, hogy _pickle-öld_ a modelledet! Néhány sor kóddal megteheted. Miután _pickle-ölted,_, töltsd be a pickle-ölt modellt, és teszteld egy olyan mintatömbbel, amely a másodpercek, a földrajzi szélesség és a hosszúság értékeit tartalmazza.
 
 ```python
 import pickle
@@ -151,15 +151,17 @@ model = pickle.load(open('ufo-model.pkl','rb'))
 print(model.predict([[50,44,-12]]))
 ```
 
-A modell az **'3'** értéket adja vissza, amely az Egyesült Királyság országkódja. Hihetetlen! 👽
+A modell ezt adja vissza: **'3'**, ez az Egyesült Királyság országkódja. Vad!! 👽
 
-## Gyakorlat - építs egy Flask alkalmazást
+Csak olyan pickle-fájlt tölts be, amelyet te hoztál létre, vagy megbízható forrásból szereztél be: a pickle betöltése Python-kódot hajthat végre. A modellt ugyanabban a Python-környezetben tanítsd be és mentsd el, amelyet a Flaskhoz használsz, hogy a könyvtárverziók megegyezzenek.
 
-Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hasonló eredményeket ad vissza, de vizuálisan vonzóbb módon.
+## Gyakorlat – készíts Flask-alkalmazást
 
-1. Kezdd azzal, hogy létrehozol egy **web-app** nevű mappát a _notebook.ipynb_ fájl mellé, ahol az _ufo-model.pkl_ fájl található.
+Most már készíthetsz egy Flask-alkalmazást, amely meghívja a modelledet, és hasonló eredményeket ad vissza, de esztétikusabb formában.
 
-1. Ebben a mappában hozz létre három további mappát: **static**, benne egy **css** mappával, és **templates**. Most a következő fájlokkal és könyvtárakkal kell rendelkezned:
+1. Kezdésként hozz létre egy **web-app** mappát a _notebook.ipynb_ fájl mellett, ahol az _ufo-model.pkl_ fájl található.
+
+1. Hozz létre ebben a mappában még három mappát: **static**, és benne egy **css** nevű mappát, valamint egy **templates**. mappát. Most a következő fájloknak és könyvtáraknak kell rendelkezésedre állniuk:
 
     ```output
     web-app/
@@ -170,9 +172,13 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
     ufo-model.pkl
     ```
 
-    ✅ Nézd meg a megoldás mappát a kész alkalmazás nézetéhez
+    ✅ A kész alkalmazás megtekintéséhez nézd meg a megoldás mappáját
 
-1. Az első fájl, amit létre kell hoznod a _web-app_ mappában, a **requirements.txt** fájl. Ez a fájl, hasonlóan a _package.json_-hoz egy JavaScript alkalmazásban, felsorolja az alkalmazás által igényelt függőségeket. A **requirements.txt** fájlba írd be a következő sorokat:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Az első létrehozandó fájl a _web-app_ mappában a **requirements.txt** fájl. A JavaScript-alkalmazásokban használt _package.json_ fájlhoz hasonlóan ez sorolja fel az alkalmazáshoz szükséges függőségeket. A **requirements.txt** fájlba írd be a következő sorokat:
 
     ```text
     scikit-learn
@@ -181,25 +187,25 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
     flask
     ```
 
-1. Most futtasd ezt a fájlt a _web-app_ mappába navigálva:
+1. Most futtasd ezt a fájlt úgy, hogy belépsz a _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. A terminálban írd be a `pip install` parancsot, hogy telepítsd a _requirements.txt_-ben felsorolt könyvtárakat:
+1. mappába, majd a terminálban írd be a `pip install`parancsot _a requirements.txt fájlban felsorolt könyvtárak telepítéséhez._:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Most készen állsz arra, hogy három további fájlt hozz létre az alkalmazás befejezéséhez:
+1. Most már készen állsz arra, hogy létrehozd az alkalmazás befejezéséhez szükséges további három fájlt:
 
-    1. Hozd létre az **app.py** fájlt a gyökérben.
+    1. Hozd létre az **app.py** fájlt a gyökérkönyvtárban.
     2. Hozd létre az **index.html** fájlt a _templates_ könyvtárban.
     3. Hozd létre a **styles.css** fájlt a _static/css_ könyvtárban.
 
-1. Töltsd ki a _styles.css_ fájlt néhány stílussal:
+1. Egészítsd ki a _styles.css_ fájlt néhány stílussal:
 
     ```css
     body {
@@ -233,7 +239,7 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
     }
     ```
 
-1. Ezután töltsd ki az _index.html_ fájlt:
+1. Ezután egészítsd ki az _index.html_ fájlt:
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +258,9 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +274,30 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
     </html>
     ```
 
-    Nézd meg a sablonozást ebben a fájlban. Figyeld meg a változók körüli 'mustache' szintaxist, amelyeket az alkalmazás biztosít, például az előrejelzési szöveget: `{{}}`. Van egy űrlap is, amely a `/predict` útvonalra küld egy előrejelzést.
+    Nézd meg a fájl sablonkezelését. Figyeld meg az alkalmazás által megadott változókat, például az előrejelzés szövegét körülvevő „bajusz” szintaxist: `{{}}`. Emellett egy űrlap is elküldi az előrejelzést a `/predict` útvonalra.
 
-    Végül készen állsz arra, hogy megírd azt a Python fájlt, amely a modell fogyasztását és az előrejelzések megjelenítését vezérli:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. Az `app.py` fájlba írd be:
+1. Az `app.py` fájlba ezt írd:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +307,29 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,39 +342,42 @@ Most építhetsz egy Flask alkalmazást, amely meghívja a modelledet, és hason
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Tipp: Ha a Flask alkalmazás futtatása közben hozzáadod a [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) opciót, az alkalmazásban végrehajtott változtatások azonnal tükröződnek, anélkül hogy újra kellene indítanod a szervert. Vigyázz! Ne engedélyezd ezt az üzemmódot egy éles alkalmazásban.
+    > 💡 Tipp: ennél a példánál hagyd kikapcsolva a hibakeresési módot. A Flask beépített szervere helyi tanulásra való, nem éles üzemű tárhelyként.
 
-Ha futtatod a `python app.py` vagy `python3 app.py` parancsot, a webkiszolgáló helyileg elindul, és kitölthetsz egy rövid űrlapot, hogy választ kapj az UFO-észlelésekkel kapcsolatos égető kérdésedre!
+Ha futtatod a `python app.py` vagy a `python3 app.py` parancsot, elindul a webszervered helyben, és kitölthetsz egy rövid űrlapot, hogy választ kapj arra az égető kérdésedre, hol észleltek UFO-kat!
 
-Mielőtt ezt megtennéd, nézd meg az `app.py` részeit:
+Mielőtt ezt megtennéd, nézd meg az `app.py`:
 
-1. Először a függőségek betöltődnek, és az alkalmazás elindul.
-1. Ezután a modell importálódik.
-1. Ezután az index.html renderelődik a kezdő útvonalon.
+1. Először betöltődnek a függőségek, és elindul az alkalmazás.
+1. Ezután importálódik a modell.
+1. Végül az index.html megjelenik a kezdő útvonalon.
 
-A `/predict` útvonalon több dolog történik, amikor az űrlapot elküldik:
+A `/predict` útvonalon az űrlap elküldésekor több dolog történik:
 
-1. Az űrlap változói összegyűjtésre kerülnek, és numpy tömbbé konvertálódnak. Ezeket elküldik a modellnek, amely visszaad egy előrejelzést.
-2. Az országok, amelyeket meg akarunk jeleníteni, olvasható szöveggé alakulnak a megjósolt országkódból, és ez az érték visszaküldésre kerül az index.html-nek, hogy a sablonban megjelenjen.
+1. Az alkalmazás ellenőrzi, hogy az űrlap minden megnevezett mezőhöz pontosan egy értéket tartalmaz-e. A másodperc értékének 1 és 60 közé kell esnie, a betanítási adatoknak megfelelően; a földrajzi szélességnek -90 és 90 fok, a hosszúságnak pedig -180 és 180 fok közé kell esnie. Tizedes értékek is megadhatók. Hiányzó, többlet-, ismétlődő, nem numerikus, nem véges vagy tartományon kívüli értékek esetén az alkalmazás magyarázattal együtt újra megjeleníti az űrlapot, és HTTP-állapotként ezt adja vissza: `400` (hibás kérés).
+1. Az érvényes értékek egyetlen sorból álló DataFrame-be kerülnek, a betanítási adatokkal azonos oszlopnevekkel és -sorrenddel: `Seconds`, `Latitude`, `Longitude`. Az űrlap elküldött mezőinek sorrendje nem változtatja meg a jellemzők jelentését.
+2. A megjeleníteni kívánt országok a becsült országkódjuk alapján olvasható szöveggé alakulnak, majd ez az érték visszakerül az index.html fájlba, hogy a sablon megjeleníthesse.
 
-Egy modellt ilyen módon használni Flask és pickle segítségével viszonylag egyszerű. A legnehezebb dolog megérteni, hogy milyen formátumú adatokat kell a modellnek küldeni az előrejelzéshez. Ez teljes mértékben attól függ, hogyan lett a modell betanítva. Ennél a modellnél három adatpontot kell megadni az előrejelzéshez.
+Egy modell ilyen módon, Flaskkal és pickle-ölt modellel történő használata viszonylag egyszerű. A legnehezebb megérteni, milyen alakú adatot kell átadni a modellnek ahhoz, hogy előrejelzést adjon. Ez teljes mértékben a modell betanításának módjától függ. Ennél a modellnél három adatpontot kell megadni az előrejelzéshez.
 
-Egy professzionális környezetben láthatod, hogy mennyire fontos a jó kommunikáció azok között, akik a modellt betanítják, és azok között, akik azt egy web- vagy mobilalkalmazásban használják. A mi esetünkben ez csak egy személy, te vagy!
+A kész példa ellenőrzéséhez futtasd a `python -m unittest discover -s solution/web-app -p test_app.py -v` parancsot a leckéhez tartozó könyvtárból. A tesztek a megoldás jegyzetfüzetének Python-celláit egy ideiglenes másolatban hajtják végre, létrehozzák a saját modelljüket, és ellenőrzik az érvényes előrejelzéseket, a mezők sorrendjét, az érvénytelen bemeneteket, a modell helyét és a hibakeresési beállítást. Nem írják felül a modelledet vagy a jegyzetfüzetet.
+
+Professzionális környezetben láthatod, mennyire fontos a megfelelő kommunikáció a modellt betanító és azt webes vagy mobilalkalmazásban felhasználó emberek között. A mi esetünkben ez egyetlen személy: te!
 
 ---
 
 ## 🚀 Kihívás
 
-Ahelyett, hogy notebookban dolgoznál, és onnan importálnád a modellt a Flask alkalmazásba, próbáld meg a modellt közvetlenül a Flask alkalmazásban betanítani! Próbáld meg átalakítani a notebookban lévő Python kódot úgy, hogy az alkalmazásban, például egy `train` nevű útvonalon belül történjen a modell betanítása. Mik az előnyei és hátrányai ennek a módszernek?
+Ahelyett, hogy jegyzetfüzetben dolgoznál, majd importálnád a modellt a Flask-alkalmazásba, közvetlenül a Flask-alkalmazásban is betaníthatnád a modellt.! Próbáld meg átalakítani a jegyzetfüzetben lévő Python-kódodat – akár az adatok megtisztítása után –, hogy az alkalmazáson belül tanítsd be a modellt egy `train`nevű útvonalon. Milyen előnyei és hátrányai vannak ennek a módszernek?
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
 ## Áttekintés és önálló tanulás
 
-Számos módja van annak, hogy webalkalmazást építsünk gépi tanulási modellek használatához. Készíts egy listát azokról a módokról, ahogyan JavaScript vagy Python segítségével webalkalmazást építhetsz gépi tanulás alkalmazására. Gondolj az architektúrára: a modell az alkalmazásban maradjon, vagy a felhőben legyen? Ha az utóbbi, hogyan érnéd el? Rajzolj egy architekturális modellt egy alkalmazott ML webes megoldáshoz.
+Számos módja van annak, hogy webalkalmazást készítsünk ML-modellek használatához. Készíts listát arról, hogyan használhatnád a JavaScriptet vagy a Pythont egy gépi tanulást hasznosító webalkalmazás létrehozásához. Gondold át az architektúrát: maradjon a modell az alkalmazásban, vagy működjön a felhőben? Ha az utóbbi, hogyan férnél hozzá? Rajzold fel egy alkalmazott ML-megoldás webes architektúráját.
 
 ## Feladat
 
@@ -346,5 +385,7 @@ Számos módja van annak, hogy webalkalmazást építsünk gépi tanulási model
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

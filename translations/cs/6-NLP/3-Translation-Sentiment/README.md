@@ -1,109 +1,117 @@
-# Překlad a analýza sentimentu pomocí ML
+# Strojové učení pro překlad a analýzu sentimentu
 
-V předchozích lekcích jste se naučili, jak vytvořit základního bota pomocí knihovny `TextBlob`, která využívá strojové učení v pozadí k provádění základních úkolů NLP, jako je extrakce podstatných jmen. Další důležitou výzvou v oblasti počítačové lingvistiky je přesný _překlad_ věty z jednoho mluveného nebo psaného jazyka do jiného.
+V předchozích lekcích jste se naučili vytvořit základního bota pomocí `TextBlob`, knihovny, která na pozadí využívá strojové učení k provádění základních úloh zpracování přirozeného jazyka, jako je extrakce jmenných frází. Další důležitou výzvou výpočetní lingvistiky je přesný _překlad_ věty z jednoho mluveného nebo psaného jazyka do jiného.
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Překlad je velmi obtížný problém, který je komplikován tím, že existují tisíce jazyků, z nichž každý může mít velmi odlišná gramatická pravidla. Jedním z přístupů je převést formální gramatická pravidla jednoho jazyka, například angličtiny, do struktury nezávislé na jazyku a poté je přeložit zpět do jiného jazyka. Tento přístup zahrnuje následující kroky:
+Překlad je velmi obtížný problém, který ještě komplikuje skutečnost, že existují tisíce jazyků a každý může mít velmi odlišná gramatická pravidla. Jedním z přístupů je převést formální gramatická pravidla jednoho jazyka, například angličtiny, do struktury nezávislé na jazyce a poté větu přeložit převodem zpět do jiného jazyka. Tento přístup znamená, že byste postupovali takto:
 
 1. **Identifikace**. Identifikujte nebo označte slova ve vstupním jazyce jako podstatná jména, slovesa atd.
 2. **Vytvoření překladu**. Vytvořte přímý překlad každého slova ve formátu cílového jazyka.
 
-### Příklad věty, angličtina do irštiny
+### Příklad věty: z angličtiny do irštiny
 
-V angličtině je věta _I feel happy_ složena ze tří slov v pořadí:
+V angličtině má věta _Cítím se šťastně_ tři slova v tomto pořadí:
 
-- **podmět** (I)
-- **sloveso** (feel)
-- **přídavné jméno** (happy)
+- **podmět** (já)
+- **sloveso** (cítím)
+- **přídavné jméno** (šťastně)
 
-Nicméně v irštině má stejná věta velmi odlišnou gramatickou strukturu – emoce jako "*happy*" nebo "*sad*" jsou vyjádřeny jako něco, co je *na vás*.
+V irštině má však stejná věta zcela odlišnou gramatickou strukturu – emoce jako "*šťastný*" nebo "*smutný*" se vyjadřují jako něco, co je *na* vás.
 
-Anglická fráze `I feel happy` by se v irštině přeložila jako `Tá athas orm`. Doslovný překlad by byl `Štěstí je na mně`.
+Anglická fráze `I feel happy` se v irštině řekne `Tá athas orm`. Doslovný *doslovný* překlad by zněl `Happy is upon me`.
 
-Irský mluvčí překládající do angličtiny by řekl `I feel happy`, nikoli `Happy is upon me`, protože rozumí významu věty, i když se slova a struktura věty liší.
+Irský mluvčí by při překladu do angličtiny řekl `I feel happy`, nikoli `Happy is upon me`, protože rozumí významu věty, i když se slova i struktura věty liší.
 
-Formální pořadí věty v irštině je:
+Formální pořadí slov ve větě v irštině je:
 
-- **sloveso** (Tá nebo is)
-- **přídavné jméno** (athas, nebo happy)
-- **podmět** (orm, nebo upon me)
+- **sloveso** (Tá neboli je)
+- **přídavné jméno** (áthas neboli šťastný)
+- **podmět** (orm neboli na mně)
 
 ## Překlad
 
-Naivní překladový program by mohl překládat pouze slova, ignorujíc strukturu věty.
+Primitivní překladový program by mohl překládat pouze slova a ignorovat strukturu věty.
 
-✅ Pokud jste se jako dospělí učili druhý (nebo třetí či více) jazyk, možná jste začali tím, že jste přemýšleli ve svém mateřském jazyce, překládali koncept slovo po slovu ve své hlavě do druhého jazyka a poté vyslovili svůj překlad. To je podobné tomu, co dělají naivní překladové počítačové programy. Je důležité překonat tuto fázi, abyste dosáhli plynulosti!
+✅ Pokud jste se jako dospělí naučili druhý (nebo třetí či další jazyk) možná jste začali tím, že jste přemýšleli ve svém rodném jazyce, v duchu si překládali jednotlivá slova do druhého jazyka a pak vyslovili svůj překlad. Primitivní počítačové překladové programy fungují podobně. Abyste dosáhli plynulosti, je důležité tuto fázi překonat!
 
-Naivní překlad vede ke špatným (a někdy veselým) překladům: `I feel happy` se doslovně přeloží jako `Mise bhraitheann athas` v irštině. To znamená (doslovně) `já cítím štěstí` a není to platná irská věta. I když angličtina a irština jsou jazyky mluvené na dvou blízce sousedících ostrovech, jsou to velmi odlišné jazyky s různými gramatickými strukturami.
+Primitivní překlad vede k chybným (a někdy i velmi legračním) překladům: `I feel happy` se doslova překládá jako `Mise bhraitheann athas` v irštině. To znamená (doslova) `me feel happy` a nejde o správnou irskou větu. Přestože se anglicky a irsky mluví na dvou těsně sousedících ostrovech, jde o velmi odlišné jazyky s odlišnou gramatickou strukturou.
 
-> Můžete se podívat na některá videa o irských lingvistických tradicích, například [toto](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Můžete se podívat na několik videí o irských jazykových tradicích, například na [toto](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Přístupy strojového učení
+### Přístupy založené na strojovém učení
 
-Doposud jste se naučili o přístupu založeném na formálních pravidlech k zpracování přirozeného jazyka. Dalším přístupem je ignorovat význam slov a _místo toho použít strojové učení k detekci vzorců_. To může fungovat při překladu, pokud máte hodně textu (*korpus*) nebo textů (*korpora*) v původním i cílovém jazyce.
+Dosud jste se seznámili s přístupem ke zpracování přirozeného jazyka založeným na formálních pravidlech. Jiným přístupem je ignorovat význam slov a _místo toho pomocí strojového učení odhalovat vzorce_. To může fungovat při překladu, pokud máte k dispozici hodně textů (jeden *korpus*) nebo texty (*korpusy*) v původním i cílovém jazyce.
 
-Například vezměte případ *Pýchy a předsudku*, známého anglického románu napsaného Jane Austenovou v roce 1813. Pokud si prohlédnete knihu v angličtině a lidský překlad knihy do *francouzštiny*, mohli byste detekovat fráze v jednom jazyce, které jsou _idiomaticky_ přeloženy do druhého. To si vyzkoušíte za chvíli.
+Uvažujme například případ románu *Pýcha a předsudek*, slavného anglického románu, který Jane Austenová napsala v roce 1813. Pokud si obstaráte knihu v angličtině a její lidský překlad do *francouzštiny*, můžete v jednom jazyce najít fráze, které jsou do druhého _idiomaticky_ přeloženy. Za chvíli si to sami vyzkoušíte.
 
-Například když je anglická fráze `I have no money` doslovně přeložena do francouzštiny, může se stát `Je n'ai pas de monnaie`. "Monnaie" je zrádný francouzský 'falešný přítel', protože 'money' a 'monnaie' nejsou synonymní. Lepší překlad, který by mohl vytvořit člověk, by byl `Je n'ai pas d'argent`, protože lépe vyjadřuje význam, že nemáte žádné peníze (spíše než 'drobné', což je význam 'monnaie').
+Když se například anglická fráze jako `I have no money` doslovně přeloží do francouzštiny, může vzniknout `Je n'ai pas de monnaie`. „Monnaie“ je zrádné francouzské falešné přátele, protože „money“ a „monnaie“ nejsou synonyma. Lepší lidský překlad by mohl znít `Je n'ai pas d'argent`, protože lépe vystihuje význam, že nemáte žádné peníze (a ne „drobné“, což je význam slova „monnaie“).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/cs/monnaie.606c5fa8369d5c3b.webp)
 
-> Obrázek od [Jen Looper](https://twitter.com/jenlooper)
+> Obrázek: [Jen Looper](https://twitter.com/jenlooper)
 
-Pokud má model strojového učení dostatek lidských překladů, na kterých může stavět model, může zlepšit přesnost překladů identifikací běžných vzorců v textech, které byly dříve přeloženy odbornými lidskými mluvčími obou jazyků.
+Pokud má model strojového učení k dispozici dostatek lidských překladů, na jejichž základě může vytvořit model, dokáže zpřesnit překlady tím, že odhalí běžné vzorce v textech, které již přeložili odborní mluvčí obou jazyků.
 
-### Cvičení - překlad
+### Cvičení – překlad
 
-Můžete použít `TextBlob` k překladu vět. Vyzkoušejte slavní první větu z **Pýchy a předsudku**:
+`TextBlob.translate()` bylo odebráno z TextBlob 0.18.0. K překladu vět místo toho použijte `GoogleTranslator` z knihovny `deep-translator` . Pro níže uvedené cvičení analýzy sentimentu ponechte `TextBlob` .
+
+Nainstalujte knihovny do aktivního prostředí Pythonu:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Vyzkoušejte slavnou úvodní větu románu **Pýcha a předsudek**:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` odvede docela dobrou práci při překladu: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Překladač Google může vytvořit například tento překlad: „C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!“. Přesný výstup se může měnit podle aktualizací služby.
 
-Lze tvrdit, že překlad TextBlob je mnohem přesnější než francouzský překlad knihy z roku 1932 od V. Leconte a Ch. Pressoir:
+Lze tvrdit, že tento strojový překlad je ve skutečnosti mnohem přesnější než francouzský překlad knihy z roku 1932 od V. Leconteho a Ch. Pressoira:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+„C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.“
 
-V tomto případě překlad informovaný strojovým učením odvádí lepší práci než lidský překladatel, který zbytečně vkládá slova do úst původnímu autorovi pro 'jasnost'.
+V tomto případě je překlad vytvořený pomocí strojového učení lepší než překlad lidský, který do originálu zbytečně vkládá slova, aby byl „jasnější“.
 
-> Co se zde děje? A proč je TextBlob tak dobrý v překladu? No, v pozadí používá Google Translate, sofistikovanou AI schopnou analyzovat miliony frází a předpovídat nejlepší řetězce pro daný úkol. Nic manuálního se zde neděje a k použití `blob.translate` potřebujete připojení k internetu.
+> Co se tu děje? Na pozadí `GoogleTranslator` využívá Překladač Google, sofistikovanou umělou inteligenci, která dokáže analyzovat miliony frází a odhadnout nejvhodnější formulace pro daný úkol. Tento příklad vyžaduje připojení k internetu, ale nevyžaduje klíč API. Text se odesílá externí službě, proto nepoužívejte citlivé ani soukromé texty. Dostupnost služby a limity požadavků mohou ovlivnit průběh cvičení.
 
-✅ Vyzkoušejte další věty. Který překlad je lepší, strojové učení nebo lidský překlad? V jakých případech?
+✅ Vyzkoušejte ještě několik vět. Který překlad je lepší – strojový, nebo lidský? V jakých případech?
 
 ## Analýza sentimentu
 
-Další oblastí, kde strojové učení může velmi dobře fungovat, je analýza sentimentu. Přístup bez strojového učení k sentimentu spočívá v identifikaci slov a frází, které jsou 'pozitivní' a 'negativní'. Poté, při zpracování nového textu, vypočítá celkovou hodnotu pozitivních, negativních a neutrálních slov, aby identifikoval celkový sentiment. 
+Další oblastí, ve které může strojové učení velmi dobře fungovat, je analýza sentimentu. Přístup k sentimentu bez strojového učení spočívá ve vyhledávání slov a frází, které jsou „pozitivní“ a „negativní“. U nového textu se pak sečtou hodnoty pozitivních, negativních a neutrálních slov, aby se určil celkový sentiment. 
 
-Tento přístup lze snadno oklamat, jak jste mohli vidět v úkolu Marvin - věta `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` je sarkastická, negativní věta, ale jednoduchý algoritmus detekuje 'great', 'wonderful', 'glad' jako pozitivní a 'waste', 'lost' a 'dark' jako negativní. Celkový sentiment je ovlivněn těmito protichůdnými slovy.
+Tento přístup lze snadno oklamat, jak jste možná viděli v úloze Marvin – věta `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` vyjadřuje sarkastický, negativní sentiment, ale jednoduchý algoritmus označí slova „skvělý“, „úžasný“ a „rád“ jako pozitivní a slova „plýtvání“, „ztratil“ a „temný“ jako negativní. Celkový sentiment pak ovlivní tato protichůdná slova.
 
-✅ Zastavte se na chvíli a zamyslete se nad tím, jak jako lidští mluvčí vyjadřujeme sarkasmus. Intonace hraje velkou roli. Zkuste říct frázi "Well, that film was awesome" různými způsoby, abyste zjistili, jak váš hlas vyjadřuje význam.
+✅ Zastavte se na chvíli a zamyslete se, jak jako lidé vyjadřujeme sarkasmus. Velkou roli hraje intonace. Zkuste různými způsoby říct frázi „No, ten film byl úžasný“ a zjistěte, jak váš hlas vyjadřuje význam.
 
-### Přístupy strojového učení
+### Přístupy založené na strojovém učení
 
-Přístup strojového učení by spočíval v ručním shromáždění negativních a pozitivních textů - tweetů, recenzí filmů nebo čehokoli, kde člověk dal hodnocení *a* napsal názor. Poté lze na názory a hodnocení aplikovat techniky NLP, aby se objevily vzorce (např. pozitivní recenze filmů mají tendenci obsahovat frázi 'Oscar worthy' více než negativní recenze filmů, nebo pozitivní recenze restaurací říkají 'gourmet' mnohem více než 'disgusting').
+Přístup založený na strojovém učení spočívá v ručním shromáždění negativních a pozitivních textů – tweetů, filmových recenzí nebo čehokoli, u čeho člověk udělil hodnocení *a* napsal svůj názor. Na názory a hodnocení pak lze použít techniky NLP, aby se objevily vzorce (například pozitivní filmové recenze častěji než negativní obsahují frázi „hodný Oscara“ nebo pozitivní recenze restaurací mnohem častěji používají slovo „gurmánský“ než „nechutný“).
 
-> ⚖️ **Příklad**: Pokud byste pracovali v kanceláři politika a projednával se nový zákon, voliči by mohli psát do kanceláře e-maily podporující nebo e-maily proti konkrétnímu novému zákonu. Řekněme, že byste byli pověřeni čtením e-mailů a jejich tříděním do 2 hromádek, *pro* a *proti*. Pokud by bylo mnoho e-mailů, mohli byste být zahlceni pokusem přečíst je všechny. Nebylo by hezké, kdyby bot mohl všechny přečíst za vás, porozumět jim a říct vám, do které hromádky každý e-mail patří? 
+> ⚖️ **Příklad**: Pokud byste pracovali v kanceláři politika a projednával by se nový zákon, občané by mohli posílat e-maily, ve kterých by zákon podporovali, nebo e-maily, ve kterých by byli proti němu. Představme si, že máte za úkol přečíst e-maily a roztřídit je na dvě hromádky: *pro* a *proti*. Pokud by e-mailů bylo hodně, mohlo by vás jejich čtení zahltit. Nebylo by skvělé, kdyby je za vás mohl přečíst bot, porozumět jim a říct vám, do které hromádky každý e-mail patří? 
 > 
-> Jedním ze způsobů, jak toho dosáhnout, je použití strojového učení. Model byste trénovali na části e-mailů *proti* a části e-mailů *pro*. Model by měl tendenci spojovat fráze a slova s proti stranou a pro stranou, *ale nerozuměl by žádnému obsahu*, pouze by určité slova a vzorce byly pravděpodobnější v e-mailech *proti* nebo *pro*. Mohli byste jej otestovat na některých e-mailech, které jste nepoužili k trénování modelu, a zjistit, zda došel ke stejnému závěru jako vy. Poté, co byste byli spokojeni s přesností modelu, mohli byste zpracovávat budoucí e-maily, aniž byste museli číst každý z nich.
+> Jedním ze způsobů, jak toho dosáhnout, je použít strojové učení. Model byste natrénovali na části e-mailů *proti* a části e-mailů *pro* . Model by si spojoval fráze a slova s názory proti zákonu a pro zákon, *ale nerozuměl by žádnému z jejich obsahů*, – pouze by věděl, že určitá slova a vzorce se častěji objevují v e-mailu *proti* nebo *pro* . Otestovali byste ho na e-mailech, které jste nepoužili k trénování, a ověřili, zda dospěl ke stejnému závěru jako vy. Až byste byli s přesností modelu spokojeni, mohli byste zpracovávat budoucí e-maily, aniž byste každý z nich museli číst.
 
-✅ Zní tento proces jako procesy, které jste použili v předchozích lekcích?
+✅ Připomíná vám tento postup něco, co jste dělali v předchozích lekcích?
 
-## Cvičení - sentimentální věty
+## Cvičení – věty a sentiment
 
-Sentiment se měří pomocí *polarizace* od -1 do 1, což znamená, že -1 je nejvíce negativní sentiment a 1 je nejvíce pozitivní. Sentiment se také měří pomocí skóre od 0 do 1 pro objektivitu (0) a subjektivitu (1).
+Sentiment se měří pomocí hodnoty *polarity* od -1 do 1, kde -1 představuje nejnegativnější sentiment a 1 nejpozitivnější. Objektivita se měří také skóre od 0 do 1 (0) a subjektivita. (1).
 
-Podívejte se znovu na *Pýchu a předsudek* od Jane Austenové. Text je dostupný zde na [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Níže je ukázka krátkého programu, který analyzuje sentiment první a poslední věty z knihy a zobrazí její polarizaci sentimentu a skóre subjektivity/objektivity.
+Znovu se podívejte na román Jane Austenové *Pýcha a předsudek*. Text je k dispozici zde na webu [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Níže uvedená ukázka představuje krátký program, který analyzuje sentiment první a poslední věty knihy a zobrazuje polaritu sentimentu a skóre subjektivity/a objektivity.
 
-Měli byste použít knihovnu `TextBlob` (popisovanou výše) k určení `sentimentu` (nemusíte psát vlastní kalkulátor sentimentu) v následujícím úkolu.
+V následujícím úkolu byste měli použít `TextBlob` knihovnu (popsanou výše) k určení `sentiment` (nemusíte si psát vlastní nástroj pro výpočet sentimentu) .
 
 ```python
 from textblob import TextBlob
@@ -119,7 +127,7 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Vidíte následující výstup:
+Zobrazí se následující výstup:
 
 ```output
 It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
@@ -130,62 +138,65 @@ Darcy, as well as Elizabeth, really loved them; and they were
       uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
 ```
 
-## Výzva - zkontrolujte polarizaci sentimentu
+## Výzva – ověřte polaritu sentimentu
 
-Vaším úkolem je určit, pomocí polarizace sentimentu, zda má *Pýcha a předsudek* více absolutně pozitivních vět než absolutně negativních. Pro tento úkol můžete předpokládat, že polarizační skóre 1 nebo -1 je absolutně pozitivní nebo negativní.
+Vaším úkolem je pomocí polarity sentimentu určit, zda má román *Pýcha a předsudek* více naprosto pozitivních vět než naprosto negativních. Pro tento úkol můžete předpokládat, že skóre polarity 1 nebo -1 znamená naprosto pozitivní, respektive negativní sentiment.
 
-**Kroky:**
+**Postup:**
 
-1. Stáhněte si [kopii Pýchy a předsudku](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) z Project Gutenberg jako .txt soubor. Odstraňte metadata na začátku a konci souboru, ponechte pouze původní text
-2. Otevřete soubor v Pythonu a extrahujte obsah jako řetězec
-3. Vytvořte TextBlob pomocí řetězce knihy
-4. Analyzujte každou větu v knize v cyklu
-   1. Pokud je polarizace 1 nebo -1, uložte větu do pole nebo seznamu pozitivních nebo negativních zpráv
-5. Na konci vytiskněte všechny pozitivní věty a negativní věty (samostatně) a jejich počet.
+1. Stáhněte si [kopii románu Pýcha a předsudek](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) z webu Project Gutenberg jako soubor .txt. Odstraňte metadata ze začátku a konce souboru a ponechte pouze původní text
+2. Otevřete soubor v Pythonu a načtěte jeho obsah jako řetězec
+3. Vytvořte objekt TextBlob z řetězce obsahujícího knihu
+4. Pomocí cyklu analyzujte každou větu v knize
+   1. Pokud je polarita 1 nebo -1, uložte větu do pole nebo seznamu pozitivních či negativních zpráv
+5. Na konci vypište všechny pozitivní a negativní věty (odděleně) a uveďte jejich počet.
 
 Zde je ukázkové [řešení](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Kontrola znalostí
+✅ Ověření znalostí
 
-1. Sentiment je založen na slovech použitých ve větě, ale rozumí kód *slovům*?
-2. Myslíte si, že polarizace sentimentu je přesná, nebo jinými slovy, *souhlasíte* se skóre?
-   1. Zejména souhlasíte nebo nesouhlasíte s absolutní **pozitivní** polarizací následujících vět?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
-      * I am so happy!
-      * Your idea of the ponies is delightful.
-   2. Následující 3 věty byly ohodnoceny absolutně pozitivním sentimentem, ale při bližším čtení nejsou pozitivními větami. Proč si analýza sentimentu myslela, že jsou pozitivními větami?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Souhlasíte nebo nesouhlasíte s absolutní **negativní** polarizací následujících vět?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+1. Sentiment se určuje podle slov použitých ve větě, ale rozumí kód těmto *slovům* ?
+2. Myslíte si, že je polarita sentimentu přesná? Jinými slovy, *souhlasíte* s těmito skóre?
+   1. Souhlasíte zejména s tím, že následující věty mají naprosto **pozitivní** polaritu?
+      * „To máte, děvčata, skvělého otce!,“ řekla, když se zavřely dveře.
+      * „Vaše zkoumání pana Darcyho je skončeno, předpokládám,“ řekla slečna Bingleyová. „A jaký je, prosím, výsledek?“ „Jsem naprosto přesvědčena, že pan Darcy nemá žádnou chybu.“
+      * Jak podivuhodně se takové věci stávají!
+      * Na světě nesnáším nic víc než takové věci.
+      * Charlotte je jistě skvělá hospodyně.
+      * „To je opravdu báječné!
+      * Jsem tak šťastná!
+      * Váš nápad s poníky je báječný.
+   2. Následující tři věty získaly skóre naprosto pozitivního sentimentu, ale při bližším čtení nejde o pozitivní věty. Proč analýza sentimentu usoudila, že jsou pozitivní?
+      * Budu šťastná, až jeho pobyt v Netherfieldu skončí!.“ „Kéž bych vám mohla říci něco, co by vás potěšilo,“ odpověděla Elizabeth, „ale to je zcela mimo mé možnosti.“
+      * Kdybych vás jen mohla vidět šťastnou!
+      * Naše trápení, milá Lizzy, je velmi veliké.
+   3. Souhlasíte, nebo nesouhlasíte s tím, že následující věty mají naprosto **negativní** polaritu?
+      - Všichni jsou znechuceni jeho pýchou.
+      - „Ráda bych věděla, jak se chová mezi cizími lidmi.“ „To se tedy dozvíte – připravte se ale na něco příšerného.“
+      - Elizabeth považovala tu odmlku za příšernou.
+      - Bylo by to příšerné!
 
-✅ Každý nadšenec Jane Austenové pochopí, že často používá své knihy k tomu, aby kritizovala absurdnější aspekty anglické regentské společnosti. Elizabeth Bennettová, hlavní postava v *Pýše a předsudku*, je bystrou společenskou pozorovatelkou (jako autorka) a její jazyk je často silně nuancovaný. Dokonce i pan Darcy (milostný zájem v příběhu) poznamenává Elizabethin hravý a škádlivý způsob používání jazyka: "Měl jsem tu čest vás poznat dost dlouho na to, abych věděl, že si velmi užíváte příležitostné vyjadřování názorů, které ve skutečnosti nejsou vaše vlastní."
+✅ Každý obdivovatel Jane Austenové ví, že ve svých knihách často kritizuje směšnější stránky anglické společnosti v období regentství. Elizabeth Bennetová, hlavní postava románu *Pýcha a předsudek*, je bystrá pozorovatelka společnosti (stejně jako autorka) a její jazyk je často velmi jemně odstíněný. Dokonce i pan Darcy, (muž, do kterého se hlavní hrdinka zamiluje,) si všímá Elizabethina hravého a škádlivého způsobu vyjadřování: „Znám vás už dost dlouho na to, abych věděl, že se ráda bavíte tím, že občas zastáváte názory, které ve skutečnosti nejsou vaše.“
 
 ---
 
 ## 🚀Výzva
 
-Dokážete udělat Marvina ještě lepším tím, že z uživatelského vstupu extrahujete další vlastnosti?
+Dokážete Marvina ještě vylepšit tím, že ze vstupu uživatele získáte další vlastnosti?
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Přehled & Samostudium
-Existuje mnoho způsobů, jak získat sentiment z textu. Zamyslete se nad obchodními aplikacemi, které by mohly využívat tuto techniku. Přemýšlejte o tom, jak by se to mohlo pokazit. Přečtěte si více o sofistikovaných systémech připravených pro podniky, které analyzují sentiment, jako například [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Otestujte některé z vět z knihy Pýcha a předsudek výše a zjistěte, zda dokáže rozpoznat nuance.
+## Opakování a samostudium
 
-## Zadání
+Existuje mnoho způsobů, jak z textu získat sentiment. Zamyslete se nad obchodními aplikacemi, které by mohly tuto techniku využít. Přemýšlejte o tom, jak se to může pokazit. Přečtěte si více o pokročilých systémech připravených pro podnikové nasazení, které analyzují sentiment, jako je [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Vyzkoušejte některé z výše uvedených vět z Pýchy a předsudku a zjistěte, zda dokáže rozpoznat nuance.
 
-[Poetická licence](assignment.md)
+## Zadání 
+
+[Básnická licence](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

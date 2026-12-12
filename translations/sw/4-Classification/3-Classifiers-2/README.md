@@ -1,44 +1,44 @@
-# Vainisha za vyakula 2
+# Viainishaji vya vyakula 2
 
-Katika somo hili la pili la uainishaji, utachunguza njia zaidi za kuainisha data ya nambari. Pia utajifunza kuhusu athari za kuchagua vainisha mmoja badala ya mwingine.
+Katika somo hili la pili kuhusu uainishaji, utachunguza njia zaidi za kuainisha data za nambari. Pia utajifunza athari za kuchagua kiainishaji kimoja badala ya kingine.
 
-## [Jaribio kabla ya mihadhara](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
-### Sharti
+### Masharti ya awali
 
-Tunadhani umefanya masomo ya awali na una seti safi ya data katika folda yako ya `data` inayoitwa _cleaned_cuisines.csv_ kwa mzizi wa folda hii ya masomo 4.
+Tunadhania kuwa umekamilisha masomo yaliyotangulia na una seti ya data iliyosafishwa ndani ya folda yako ya `data` inayoitwa _iliyoboreshwa_cuisines.csv_ kwenye folda kuu ya folda hii yenye masomo 4.
 
 ### Maandalizi
 
-Tumepakia faili lako la _notebook.ipynb_ lenye seti safi ya data na tumeigawanya kuwa dataframes za X na y, tayari kwa mchakato wa ujenzi wa modeli.
+Tumepakia faili lako la _notebook.ipynb_ lenye seti ya data iliyosafishwa na tumeigawa katika fremu za data za X na y, zikiwa tayari kwa mchakato wa kuunda modeli.
 
 ## Ramani ya uainishaji
 
-Hapo awali, ulijifunza kuhusu chaguzi mbalimbali ulizo nazo wakati wa kuainisha data kwa kutumia karatasi ya hila ya Microsoft. Scikit-learn inatoa karatasi ya hila inayofanana, lakini yenye maelezo zaidi ambayo inaweza kusaidia zaidi kupunguza vainisha wako (neno jingine la vainisha ni makadirio):
+Hapo awali, ulijifunza kuhusu chaguo mbalimbali ulizonazo unapoweka data katika makundi ukitumia kijitabu cha mwongozo cha Microsoft. Scikit-learn ina kijitabu cha mwongozo kinachofanana, lakini chenye maelezo zaidi, kinachoweza kusaidia kupunguza zaidi chaguo za vikadiriaji vyako (neno jingine la viainishaji):
 
-![ML Map from Scikit-learn](../../../../translated_images/sw/map.e963a6a51349425a.webp)
-> Vidokezo: [tembelea ramani hii mtandaoni](https://scikit-learn.org/stable/tutorial/machine_learning_map/) na bonyeza mfululizo wa njia kusoma nyaraka.
+![Ramani ya ML kutoka Scikit-learn](../../../../translated_images/sw/map.e963a6a51349425a.webp)
+> Dokezo: [tembelea ramani hii mtandaoni](https://scikit-learn.org/stable/tutorial/machine_learning_map/) na ubofye njia ili kusoma nyaraka.
 
 ### Mpango
 
-Ramani hii ni msaada mkubwa mara unapokuwa na uelewa wazi wa data yako, kwani unaweza 'kutembea' kwenye njia zake kuelekea uamuzi:
+Ramani hii inasaidia sana baada ya kuelewa vizuri data yako, kwani unaweza 'kufuata' njia zake hadi ufikie uamuzi:
 
-- Tuna sampuli >50
+- Tuna >sampuli 50
 - Tunataka kutabiri kategoria
-- Tuna data zilizo na lebo
-- Tuna sampuli chini ya 100K
+- Tuna data iliyo na lebo
+- Tuna sampuli zisizozidi 100K
 - ✨ Tunaweza kuchagua Linear SVC
-- Ikiwa hiyo haitumiki, kwa kuwa tuna data za nambari
+- Ikiwa hilo halitafanya kazi, kwa kuwa tuna data za nambari
     - Tunaweza kujaribu ✨ KNeighbors Classifier 
-      - Ikiwa hiyo haitumiki, jaribu ✨ SVC na ✨ Ensemble Classifiers
+      - Ikiwa hilo halitafanya kazi, jaribu ✨ SVC na ✨ Ensemble Classifiers
 
-Hii ni njia yenye msaada mkubwa kufuata.
+Hii ni njia yenye manufaa sana ya kufuata.
 
-## Zoha - gawanya data
+## Zoezi - gawanya data
 
-Kwa kufuata njia hii, tunapaswa kuanza kwa kuingiza maktaba kadhaa kutumia.
+Tukifuata njia hii, tunapaswa kuanza kwa kuleta baadhi ya maktaba za kutumia.
 
-1. Ingiza maktaba zinazohitajika:
+1. Leta maktaba zinazohitajika:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -50,31 +50,38 @@ Kwa kufuata njia hii, tunapaswa kuanza kwa kuingiza maktaba kadhaa kutumia.
     import numpy as np
     ```
 
-1. Gawanya data yako ya mafunzo na mtihani:
+1. Gawanya data yako ya mafunzo na ya majaribio:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-## Vainisha la Linear SVC
+Acha seti ya majaribio bila kufanya sampuli upya ili iwe na mapishi ya awali pekee, pamoja na mgawanyo wake wa kawaida wa madarasa. SMOTE lazima iendeshwe baada ya mgawanyo, kwenye data za mafunzo pekee, ili kuzuia taarifa kuvuja hadi kwenye tathmini. Matokeo yaliyo hapa chini ni mifano; alama zinaweza kutofautiana kulingana na matoleo ya maktaba na nasibu ya kiainishaji.
 
-Support-Vector clustering (SVC) ni sehemu ya familia ya Mashine za Support-Vector za mbinu za ML (jifunza zaidi kuhusu hizi hapa chini). Katika njia hii, unaweza kuchagua 'kernel' kuamua jinsi ya kuunganisha lebo. Parameter ya 'C' inahusu 'regularization' ambayo hudhibiti ushawishi wa vigezo. Kernel inaweza kuwa moja ya [nguvu kadhaa](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); hapa tumeiseti kuwa 'linear' kuhakikisha tunatumia linear SVC. Probability kwa default ni 'false'; hapa tumeiseti kuwa 'true' kukusanya makadirio ya uwezekano. Tumeweka hali ya bahati nasibu kuwa '0' kuchanganya data kupata uwezekano.
+## Kiainishaji cha Linear SVC
 
-### Zoha - tumia linear SVC
+Uchanganuzi wa vikundi wa Support-Vector (SVC) ni mojawapo ya mbinu za ML za familia ya Support-Vector machines (jifunze zaidi kuhusu hizi hapa chini). Katika mbinu hii, unaweza kuchagua 'kernel' ili kuamua jinsi ya kuweka lebo katika makundi. Kigezo cha 'C' kinarejelea 'regularization', inayodhibiti athari za vigezo. Kernel inaweza kuwa mojawapo ya [kadhaa](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); hapa tunaiweka kuwa 'linear' ili kuhakikisha tunatumia Linear SVC. Kwa chaguomsingi, Probability ni 'false'; hapa tunaiweka kuwa 'true' ili kupata makadirio ya uwezekano. Tunaweka random state kuwa '0' ili kuchanganya data na kupata uwezekano.
 
-Anza kwa kuunda safu ya vainisha. Utaiongeza polepole kwenye safu hii tunapojaribu.
+### Zoezi - tumia Linear SVC
+
+Anza kwa kuunda safu ya viainishaji. Utaongeza vipengee kwenye safu hii hatua kwa hatua tunapofanya majaribio. 
 
 1. Anza na Linear SVC:
 
     ```python
     C = 10
-    # Unda waainishaji tofauti.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. Funza modeli yako kwa kutumia Linear SVC na chapisha ripoti:
+2. Funza modeli yako kwa kutumia Linear SVC kisha uchapishe ripoti:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,36 +91,36 @@ Anza kwa kuunda safu ya vainisha. Utaiongeza polepole kwenye safu hii tunapojari
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
-    Matokeo ni mazuri kweli:
+    Matokeo ni mazuri kiasi:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-## Vainisha wa K-Neighbors
+## Kiainishaji cha K-Neighbors
 
-K-Neighbors ni sehemu ya familia ya mbinu za ML za "neighbors", ambazo zinaweza kutumika kwa kujifunza kwa uangalizi au bila uangalizi. Katika njia hii, idadi iliyowekwa ya pointi huundwa na data hukusanywa karibu na pointi hizi ili lebo jumla zitabiriwe kwa data.
+K-Neighbors ni sehemu ya familia ya mbinu za ML za "majirani", zinazoweza kutumika kwa ujifunzaji unaosimamiwa na usiosimamiwa. Katika mbinu hii, idadi iliyobainishwa mapema ya pointi huundwa na data hukusanywa kuzunguka pointi hizo ili lebo za jumla ziweze kutabiriwa kwa data.
 
-### Zoha - tumia vainisha wa K-Neighbors
+### Zoezi - tumia kiainishaji cha K-Neighbors
 
-Vainisha wa awali ulikuwa mzuri, na ulikuwa na utendaji mzuri kwenye data, lakini labda tunaweza kupata usahihi bora zaidi. Jaribu vainisha wa K-Neighbors.
+Kiainishaji kilichotangulia kilikuwa kizuri na kilifanya kazi vizuri na data, lakini labda tunaweza kuboresha usahihi. Jaribu kiainishaji cha K-Neighbors.
 
-1. Ongeza mstari kwenye safu yako ya vainisha (ongeza koma baada ya kipengele cha Linear SVC):
+1. Ongeza mstari kwenye safu yako ya viainishaji (ongeza koma baada ya kipengee cha Linear SVC):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
@@ -122,121 +129,121 @@ Vainisha wa awali ulikuwa mzuri, na ulikuwa na utendaji mzuri kwenye data, lakin
     Matokeo ni mabaya kidogo:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
     ✅ Jifunze kuhusu [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
-## Vainisha wa Support Vector
+## Kiainishaji cha Support Vector
 
-Support-Vector vainisha ni sehemu ya familia ya mbinu za ML za [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) zinazotumika kwa kazi za uainishaji na regression. SVMs "huweka mifano ya mafunzo kwenye pointi katika nafasi" ili kuongeza umbali kati ya vikundi viwili. Data inayofuata huwekwa kwenye nafasi hii ili kategoria yake itabiriwe.
+Viainishaji vya Support-Vector ni sehemu ya familia ya [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) ya mbinu za ML zinazotumika kwa kazi za uainishaji na urejeshaji. SVMs "hupanga mifano ya mafunzo katika pointi kwenye nafasi" ili kuongeza umbali kati ya kategoria mbili. Data zinazofuata hupangwa katika nafasi hii ili kategoria zake ziweze kutabiriwa.
 
-### Zoha - tumia Vainisha wa Support Vector
+### Zoezi - tumia Kiainishaji cha Support Vector
 
-Tujaribu usahihi kidogo bora na Vainisha wa Support Vector.
+Hebu tujaribu kuboresha kidogo usahihi kwa kutumia Kiainishaji cha Support Vector.
 
-1. Ongeza koma baada ya kipengele cha K-Neighbors, kisha ongeza mstari huu:
+1. Ongeza koma baada ya kipengee cha K-Neighbors, kisha uongeze mstari huu:
 
     ```python
     'SVC': SVC(),
     ```
 
-    Matokeo ni mazuri sana!
+    Matokeo ni mazuri kabisa!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
     ✅ Jifunze kuhusu [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## Vainisha za Ensemble
+## Viainishaji vya Ensemble
 
-Tufuate njia hadi mwisho kabisa, ingawa jaribio la awali lilikuwa zuri sana. Tujaribu 'Vainisha za Ensemble', hasa Random Forest na AdaBoost:
+Hebu tufuate njia hadi mwisho kabisa, ingawa jaribio lililotangulia lilikuwa zuri kabisa. Hebu tujaribu baadhi ya 'Ensemble Classifiers', hasa Random Forest na AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Matokeo ni mazuri sana, hasa kwa Random Forest:
+Matokeo yanatuwezesha kulinganisha Random Forest na AdaBoost kwenye mapishi yale yale ya awali ya majaribio:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Jifunze kuhusu [Vainisha za Ensemble](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Jifunze kuhusu [Ensemble Classifiers](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Njia hii ya Kujifunza Mashine "inaunganisha utabiri wa makadirio mengi ya msingi" ili kuboresha ubora wa modeli. Katika mfano wetu, tulitumia Miti ya Bahati nasibu na AdaBoost.
+Mbinu hii ya ujifunzaji wa mashine "huunganisha utabiri wa vikadiriaji kadhaa vya msingi" ili kuboresha ubora wa modeli. Katika mfano wetu, tulitumia Random Trees na AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), njia ya kusawazisha, hujenga 'msitu' wa 'miti ya uamuzi' umetawanywa kwa bahati nasibu ili kuepuka kufikia kiwango cha juu sana cha kufaa data. Parameter ya n_estimators imewekwa kwa idadi ya miti.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), ambayo ni mbinu ya wastani, huunda 'msitu' wa 'miti ya maamuzi' iliyo na nasibu ili kuzuia modeli kuendana kupita kiasi na data. Kigezo cha n_estimators huwekwa kuwa idadi ya miti.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) huendana na vainisha kwa seti ya data kisha huiga vainisha huo kwa seti ile ile ya data. Inazingatia uzito wa vitu vilivyokosewa na kurekebisha utendakazi kwa vainisha inayofuata kurekebisha kosa.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) hufitisha kiainishaji kwenye seti ya data, kisha hufitisha nakala za kiainishaji hicho kwenye seti hiyo hiyo ya data. Huzingatia uzani wa vipengee vilivyoainishwa kimakosa na kurekebisha ufitingi kwa kiainishaji kinachofuata ili kusahihisha hilo.
 
 ---
 
 ## 🚀Changamoto
 
-Kila moja ya mbinu hizi ina vigezo vingi unaweza kubadilisha. Fanya utafiti wa vigezo vyao vya default na fikiria maana ya kubadilisha vigezo hivi kwa ubora wa modeli.
+Kila mojawapo ya mbinu hizi ina idadi kubwa ya vigezo unavyoweza kurekebisha. Chunguza vigezo chaguomsingi vya kila mbinu na ufikirie maana ya kurekebisha vigezo hivyo kwa ubora wa modeli.
 
-## [Jaribio baada ya mihadhara](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Mapitio & Kusoma Kibinafsi
+## Kagua na ujifunze mwenyewe
 
-Kuna maneno mengi magumu katika masomo haya, hivyo chukua dakika moja kupitia [orodha hii](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) ya istilahi muhimu!
+Masomo haya yana istilahi nyingi za kiufundi, kwa hiyo chukua dakika moja kuzipitia [orodha hii](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) ya istilahi muhimu!
 
-## Kazi ya nyumbani
+## Kazi ya nyumbani 
 
-[Cheza na vigezo](assignment.md)
+[Jaribio la vigezo](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiarifa cha Hapana Dhima**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuwa sahihi, tafadhali fahamu kuwa tafsiri za moja kwa moja zinaweza kuwa na makosa au kasoro. Nyaraka asilia katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha uhakika. Kwa taarifa muhimu, tafsiri ya kitaalamu ya mwanadamu inashauriwa. Hatuwajibiki kwa kutoelewana au tafsiri za makosa zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

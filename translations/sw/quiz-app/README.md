@@ -1,85 +1,97 @@
-# Maswali ya Quiz
+# Maswali ya kujipima
 
-Maswali haya ni ya awali na ya baada ya mihadhara kwa mtaala wa ML kwenye https://aka.ms/ml-beginners
+Maswali haya ya kujipima ni ya kabla na baada ya mihadhara katika mtaala wa ML wa https://aka.ms/ml-beginners
 
-## Usanidi wa Mradi
+## Usanidi wa mradi
 
 ```
-npm install
+npm ci
 ```
 
-### Inakompili na kupakia upya kwa maendeleo
+Tumia Node.js 22.12 au toleo jipya zaidi. Programu hii inatumia Vue 3, Vue Router 4, Vue I18n 11,
+na Vite. Matokeo yake ya uzalishaji hubaki kwenye `dist`.
+
+### Hukompili na kupakia upya kiotomatiki kwa ajili ya usanidi
 
 ```
 npm run serve
 ```
 
-### Inakompili na kupunguza kwa uzalishaji
+### Hukompili na kupunguza ukubwa kwa ajili ya uzalishaji
 
 ```
 npm run build
 ```
 
-### Inakagua na kurekebisha faili
+### Hukagua faili
 
 ```
 npm run lint
 ```
 
-### Kubadilisha usanidi
+Tumia `npm run lint -- --fix` ili kutumia marekebisho ya kiotomatiki.
 
-Tazama [Marejeleo ya Usanidi](https://cli.vuejs.org/config/).
+### Hukagua data ya maswali na mbadala wa lugha
 
-Shukrani: Asante kwa toleo la awali la programu hii ya quiz: https://github.com/arpan45/simple-quiz-vue
+```
+npm test
+```
 
-## Kuweka kwenye Azure
+### Geuza kukufaa usanidi
 
-Hapa kuna mwongozo wa hatua kwa hatua wa kukusaidia kuanza:
+Tazama [marejeleo ya usanidi wa Vite](https://vite.dev/config/). Kwa ajili ya uchapishaji
+katika saraka ndogo, jenga kwa kutumia `npm run build -- --base=/your-path/` na usanidi
+mwenyeji wako ahudumie `index.html` kwa njia za upande wa mteja kama vile `/quiz/1`.
 
-1. **Kufork Hifadhi ya GitHub**  
-Hakikisha msimbo wa programu yako ya wavuti ya static uko kwenye hifadhi yako ya GitHub. Fork hifadhi hii.
+Shukrani: Asante kwa toleo la awali la programu hii ya maswali: https://github.com/arpan45/simple-quiz-vue
 
-2. **Kuunda Azure Static Web App**  
-- Unda [akaunti ya Azure](http://azure.microsoft.com)  
-- Nenda kwenye [portal ya Azure](https://portal.azure.com)  
-- Bonyeza “Create a resource” na tafuta “Static Web App”.  
-- Bonyeza “Create”.  
+## Kuchapisha kwenye Azure
 
-3. **Kusanidi Static Web App**  
-- **Msingi:**  
-  - Subscription: Chagua usajili wako wa Azure.  
-  - Resource Group: Unda kikundi kipya cha rasilimali au tumia kilichopo.  
-  - Name: Toa jina kwa programu yako ya wavuti ya static.  
-  - Region: Chagua eneo lililo karibu zaidi na watumiaji wako.  
+Huu hapa mwongozo wa hatua kwa hatua wa kukusaidia kuanza:
 
-- #### Maelezo ya Uwekaji:  
-  - Source: Chagua “GitHub”.  
-  - GitHub Account: Ruhusu Azure kufikia akaunti yako ya GitHub.  
-  - Organization: Chagua shirika lako la GitHub.  
-  - Repository: Chagua hifadhi inayoshikilia programu yako ya wavuti ya static.  
-  - Branch: Chagua tawi unalotaka kuweka kutoka.  
+1. Fanya fork ya hazina ya GitHub
+Hakikisha msimbo wa programu yako tuli ya wavuti uko kwenye hazina yako ya GitHub. Fanya fork ya hazina hii.
 
-- #### Maelezo ya Ujenzi:  
-  - Build Presets: Chagua mfumo ambao programu yako imejengwa (mfano, React, Angular, Vue, n.k.).  
-  - App Location: Eleza folda inayoshikilia msimbo wa programu yako (mfano, / ikiwa iko kwenye mzizi).  
-  - API Location: Ikiwa una API, eleza eneo lake (hiari).  
-  - Output Location: Eleza folda ambapo matokeo ya ujenzi yanazalishwa (mfano, build au dist).  
+2. Unda Azure Static Web App
+- Unda na [akaunti ya Azure](http://azure.microsoft.com)
+- Nenda kwenye [Azure portal](https://portal.azure.com) 
+- Bofya “Create a resource” na utafute “Static Web App”.
+- Bofya “Create”.
 
-4. **Kagua na Unda**  
-Kagua mipangilio yako na bonyeza “Create”. Azure itaweka rasilimali zinazohitajika na kuunda faili ya GitHub Actions kwenye hifadhi yako.  
+3. Sanidi Static Web App
+- Misingi: Usajili: Chagua usajili wako wa Azure.
+- Kikundi cha rasilimali: Unda kikundi kipya cha rasilimali au tumia kilichopo.
+- Jina: Weka jina la programu yako tuli ya wavuti.
+- Eneo: Chagua eneo lililo karibu zaidi na watumiaji wako.
 
-5. **Faili ya GitHub Actions Workflow**  
-Azure itaunda faili ya GitHub Actions workflow kiotomatiki kwenye hifadhi yako (.github/workflows/azure-static-web-apps-<name>.yml). Faili hii itashughulikia mchakato wa ujenzi na uwekaji.  
+- #### Maelezo ya uchapishaji:
+- Chanzo: Chagua “GitHub”.
+- Akaunti ya GitHub: Iidhinishe Azure kufikia akaunti yako ya GitHub.
+- Shirika: Chagua shirika lako la GitHub.
+- Hazina: Chagua hazina iliyo na programu yako tuli ya wavuti.
+- Tawi: Chagua tawi unalotaka kuchapisha kutoka kwake.
 
-6. **Fuatilia Uwekaji**  
-Nenda kwenye kichupo cha “Actions” kwenye hifadhi yako ya GitHub.  
-Unapaswa kuona workflow ikifanya kazi. Workflow hii itajenga na kuweka programu yako ya wavuti ya static kwenye Azure.  
-Baada ya workflow kukamilika, programu yako itakuwa hai kwenye URL iliyotolewa na Azure.  
+- #### Maelezo ya ujenzi:
+- Mipangilio ya awali ya ujenzi: Chagua mfumo ambao programu yako imejengwa kwa kutumia (k.m., React, Angular, Vue, n.k.).
+- Mahali pa programu: Bainisha folda iliyo na msimbo wa programu yako (k.m., / ikiwa iko kwenye mzizi).
+- Mahali pa API: Ikiwa una API, bainisha mahali ilipo (si lazima).
+- Mahali pa matokeo: Bainisha folda ambamo matokeo ya ujenzi huzalishwa (k.m., build au dist).
 
-### Mfano wa Faili ya Workflow
+4. Kagua na Unda
+Kagua mipangilio yako na ubofye “Create”. Azure itasanidi rasilimali zinazohitajika na kuunda mtiririko wa kazi wa GitHub Actions kwenye hazina yako.
 
-Hapa kuna mfano wa jinsi faili ya GitHub Actions workflow inaweza kuonekana:  
-name: Azure Static Web Apps CI/CD  
+5. Mtiririko wa Kazi wa GitHub Actions
+Azure itaunda kiotomatiki faili ya mtiririko wa kazi wa GitHub Actions kwenye hazina yako (.github/workflows/azure-static-web-apps-<name>.yml). Mtiririko huu wa kazi utashughulikia mchakato wa ujenzi na uchapishaji.
+
+6. Fuatilia Uchapishaji
+Nenda kwenye kichupo cha “Actions” katika hazina yako ya GitHub.
+Unapaswa kuona mtiririko wa kazi ukiendelea. Mtiririko huu utajenga na kuchapisha programu yako tuli ya wavuti kwenye Azure.
+Mtiririko wa kazi utakapokamilika, programu yako itapatikana kwenye URL ya Azure uliyopewa.
+
+### Mfano wa Faili ya Mtiririko wa Kazi
+
+Huu hapa mfano wa jinsi faili ya mtiririko wa kazi wa GitHub Actions inavyoweza kuonekana:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +120,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Rasilimali za Ziada  
-- [Nyaraka za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Nyaraka za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Nyenzo Zaidi
+- [Nyaraka za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Nyaraka za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

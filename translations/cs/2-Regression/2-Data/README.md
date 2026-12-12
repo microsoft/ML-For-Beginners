@@ -1,60 +1,60 @@
-# Vytvoření regresního modelu pomocí Scikit-learn: příprava a vizualizace dat
+# Vytvořte regresní model pomocí Scikit-learn: příprava a vizualizace dat
 
-![Infografika vizualizace dat](../../../../translated_images/cs/data-visualization.54e56dded7c1a804.webp)
+![Infografika o vizualizaci dat](../../../../translated_images/cs/data-visualization.54e56dded7c1a804.webp)
 
 Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Tato lekce je dostupná i v R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Tato lekce je dostupná v jazyce R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Úvod
 
-Nyní, když máte připravené nástroje potřebné k začátku tvorby strojového učení s Scikit-learn, jste připraveni začít pokládat otázky svým datům. Při práci s daty a aplikaci ML řešení je velmi důležité vědět, jak správně otázky klást, aby bylo možné správně odemknout potenciály vaší datové sady.
+Nyní, když máte připravené nástroje potřebné k vytváření modelů strojového učení pomocí Scikit-learn, můžete začít klást svým datům otázky. Při práci s daty a uplatňování řešení strojového učení je velmi důležité vědět, jak položit správnou otázku, abyste plně využili potenciál své datové sady.
 
 V této lekci se naučíte:
 
-- Jak připravit svá data pro tvorbu modelu.
-- Jak používat Matplotlib pro vizualizaci dat.
-- Jak používat Seaborn pro expresivnější vizualizaci dat.
+- Jak připravit data pro tvorbu modelu.
+- Jak používat Matplotlib k vizualizaci dat.
+- Jak používat Seaborn k názornější vizualizaci dat.
 
-## Klást správné otázky svým datům
+## Jak klást svým datům správné otázky
 
-Otázka, na kterou potřebujete znát odpověď, určí, jaký typ ML algoritmů budete využívat. A kvalita odpovědi, kterou obdržíte, bude silně záviset na povaze vašich dat.
+Otázka, na kterou potřebujete znát odpověď, určí, jaké algoritmy strojového učení použijete. Kvalita získané odpovědi bude do značné míry záviset na povaze vašich dat.
 
-Podívejte se na [data](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) poskytnutá pro tuto lekci. Tento .csv soubor si můžete otevřít ve VS Code. Rychlý pohled okamžitě ukáže, že tam jsou prázdná místa a mix textových a číselných dat. Také je tam zvláštní sloupec s názvem 'Package', kde jsou data smíšená mezi 'sacky', 'koše' a další hodnoty. Data jsou vlastně trochu nepořádek.
+Podívejte se na [data](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) poskytnutá pro tuto lekci. Tento soubor .csv můžete otevřít ve VS Code. I při rychlém prohlédnutí je vidět, že obsahuje prázdná místa a směs textových a číselných dat. Je tu také zvláštní sloupec s názvem „Package“, ve kterém se mísí hodnoty „sacks“, „bins“ a další. Data jsou ve skutečnosti trochu neuspořádaná.
 
-[![ML pro začátečníky - Jak analyzovat a čistit datovou sadu](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML pro začátečníky - Jak analyzovat a čistit datovou sadu")
+[![Strojové učení pro začátečníky – Analýza a čištění datové sady](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Klikněte na obrázek výše pro krátké video o přípravě dat pro tuto lekci.
+> 🎥 Kliknutím na obrázek výše spustíte krátké video, které vás provede přípravou dat pro tuto lekci.
 
-Ve skutečnosti není moc běžné dostat datovou sadu, která je zcela připravená k okamžitému použití pro vytvoření ML modelu. V této lekci se naučíte, jak připravit surová data pomocí standardních knihoven Pythonu. Také poznáte různé techniky vizualizace dat.
+Ve skutečnosti není příliš běžné dostat datovou sadu, která je hned připravená k použití při vytváření modelu strojového učení. V této lekci se naučíte připravit nezpracovanou datovou sadu pomocí standardních knihoven Pythonu. Naučíte se také různé techniky vizualizace dat.
 
-## Případová studie: 'trh s dýněmi'
+## Případová studie: „trh s dýněmi“
 
-V této složce najdete .csv soubor v hlavní složce `data` nazvaný [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), který obsahuje 1757 řádků dat o trhu s dýněmi, rozdělených do skupin podle měst. Jedná se o surová data extrahovaná z [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice), distribuovaná Ministerstvem zemědělství USA.
+V této složce najdete v kořenové `data` složce soubor .csv s názvem [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) který obsahuje 1757 řádků dat o trhu s dýněmi, roztříděných podle měst. Jde o nezpracovaná data získaná z [standardních zpráv o terminálových trzích se speciálními plodinami](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) zveřejňovaných Ministerstvem zemědělství Spojených států.
 
 ### Příprava dat
 
-Tato data jsou veřejně dostupná. Lze je stáhnout v mnoha oddělených souborech podle jednotlivých měst ze stránek USDA. Abychom se vyhnuli příliš mnoha samostatným souborům, spojili jsme všechna data ze měst do jedné tabulky, takže jsme data už trochu _připravili_. Nyní se podívejme podrobněji na data.
+Tato data jsou volným dílem. Lze je stáhnout z webu USDA v mnoha samostatných souborech, po jednom pro každé město. Abychom se vyhnuli příliš mnoha samostatným souborům, spojili jsme data ze všech měst do jedné tabulky, takže jsme je už _trochu připravili_ Dále se na data podívejme zblízka.
 
-### Data o dýních - první závěry
+### Data o dýních – první závěry
 
-Co si o těchto datech všimnete? Už jste viděli, že tam jsou smíšené texty, čísla, prázdná místa a zvláštní hodnoty, které je potřeba pochopit.
+Čeho si na těchto datech všímáte? Už jste viděli, že se v nich mísí text, čísla, prázdná místa i podivné hodnoty, kterým je třeba porozumět.
 
-Jakou otázku můžete položit těmto datům využitím regresní techniky? Co třeba "Předpovědět cenu dýně na prodej během určitého měsíce". Když se znovu podíváte na data, je potřeba provést některé změny, abyste vytvořili datovou strukturu potřebnou pro tento úkol.
-## Cvičení - analyzujte data o dýních
+Jakou otázku můžete těmto datům položit pomocí regresní metody? Co třeba: „Předpovězte cenu dýně prodávané v daném měsíci.“ Při dalším pohledu na data zjistíte, že je třeba provést určité úpravy, abyste vytvořili datovou strukturu potřebnou pro tento úkol.
+## Cvičení – analýza dat o dýních
 
-Použijme [Pandas](https://pandas.pydata.org/), (název znamená `Python Data Analysis`) nástroj velmi užitečný pro tvarování dat, pro analýzu a přípravu těchto dat o dýních.
+Použijme [Pandas](https://pandas.pydata.org/), (název znamená `Python Data Analysis`) nástroj, který je velmi užitečný pro úpravu dat a analýzu a přípravu těchto dat o dýních.
 
 ### Nejprve zkontrolujte chybějící data
 
-Nejprve bude potřeba prověřit případná chybějící data:
+Nejprve bude třeba zkontrolovat, zda nechybějí data:
 
-1. Převeďte data na formát měsíce (jedná se o americká data, takže formát je `MM/DD/YYYY`).
+1. Převeďte data na formát měsíce (jde o americké datumy, takže formát je `MM/DD/YYYY`).
 2. Extrahujte měsíc do nového sloupce.
 
-Otevřete soubor _notebook.ipynb_ ve Visual Studio Code a naimportujte tabulku do nového Pandas dataframe.
+Otevřete soubor _notebook.ipynb_ ve Visual Studio Code a naimportujte tabulku do nového datového rámce Pandas.
 
 1. Použijte funkci `head()` k zobrazení prvních pěti řádků.
 
@@ -64,28 +64,28 @@ Otevřete soubor _notebook.ipynb_ ve Visual Studio Code a naimportujte tabulku d
     pumpkins.head()
     ```
 
-    ✅ Jakou funkci použijete pro zobrazení posledních pěti řádků?
+    ✅ Jakou funkci byste použili k zobrazení posledních pěti řádků?
 
-1. Zkontrolujte, zda v aktuálním dataframe nejsou chybějící data:
+1. Zkontrolujte, zda v aktuálním datovém rámci nechybějí data:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Nějaká chybějící data jsou, ale možná to pro daný úkol nebude vadit.
+    Některá data chybějí, ale pro daný úkol to možná nebude vadit.
 
-1. Aby bylo snazší s dataframe pracovat, vyberte si jen sloupce, které potřebujete, použitím funkce `loc`, která z původního dataframe vybere skupinu řádků (jako první parametr) a sloupců (jako druhý parametr). Výraz `:` znamená "všechny řádky".
+1. Aby se vám s datovým rámcem lépe pracovalo, vyberte pouze potřebné sloupce pomocí funkce `loc` která z původního datového rámce vybere skupinu řádků (předaných jako první parametr) a sloupců (předaných jako druhý parametr). Výraz `:` v níže uvedeném případě znamená „všechny řádky“.
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### Druhé, určete průměrnou cenu dýně
+### Za druhé určete průměrnou cenu dýně
 
-Přemýšlejte, jak zjistit průměrnou cenu dýně za daný měsíc. Jaké sloupce byste pro tento úkol vybrali? Tip: potřebujete tři sloupce.
+Zamyslete se, jak určit průměrnou cenu dýně v daném měsíci. Které sloupce byste pro tento úkol vybrali? Nápověda: budete potřebovat 3 sloupce.
 
-Řešení: vezměte průměr sloupců `Low Price` a `High Price` pro vyplnění nového sloupce Cena, a převeďte sloupec Date tak, aby ukazoval jen měsíc. Naštěstí podle předchozí kontroly chybí data pro datum nebo ceny.
+Řešení: vypočítejte průměr sloupců `Low Price` a `High Price` a naplňte jimi nový sloupec Price. Sloupec Date převeďte tak, aby zobrazoval pouze měsíc. Naštěstí podle výše uvedené kontroly nechybějí žádná data ani ceny.
 
 1. Pro výpočet průměru přidejte následující kód:
 
@@ -96,37 +96,37 @@ Přemýšlejte, jak zjistit průměrnou cenu dýně za daný měsíc. Jaké slou
 
     ```
 
-   ✅ Klidně si vytiskněte jakákoliv data pomocí `print(month)`, chcete-li je zkontrolovat.
+   ✅ K ověření můžete vypsat libovolná data pomocí `print(month)`.
 
-2. Nyní zkopírujte převedená data do nového Pandas dataframe:
+2. Nyní zkopírujte převedená data do nového datového rámce Pandas:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Vytištěný dataframe vám ukáže čistou a přehlednou datovou sadu, na které můžete stavět svůj nový regresní model.
+    Po vypsání datového rámce uvidíte čistou a přehlednou datovou sadu, na jejímž základě můžete vytvořit nový regresní model.
 
-### Ale počkejte! Něco tu není v pořádku
+### Ale počkat! Je tu něco zvláštního
 
-Pokud se podíváte na sloupec `Package`, dýně jsou prodávány v mnoha různých konfiguracích. Některé jsou prodávány v měrách '1 1/9 koše', jiné v '1/2 koše', některé po kusech, jiné za libru, a některé ve velkých krabicích různé šířky.
+Když se podíváte na `Package` sloupec, zjistíte, že se dýně prodávají v mnoha různých jednotkách. Některé se prodávají v mírách „1 1/9 bušlů“ a některé v mírách „1/2 bušlů“, některé po kusech, jiné na libry a další ve velkých bednách s různou šířkou.
 
-> Dýně se zdá být velmi obtížné vážit konzistentně
+> Zdá se, že dýně je velmi obtížné vážit jednotným způsobem
 
-Při zkoumání původních dat je zajímavé, že cokoli, kde je `Unit of Sale` rovno 'EACH' nebo 'PER BIN', má také typ `Package` ve znacích palec, koš nebo 'each'. Dýně se zdá být velmi obtížné vážit konzistentně, proto je vyfiltrujme tak, že vybereme jen dýně se stringem 'bushel' ve sloupci `Package`.
+Při bližším prozkoumání původních dat je zajímavé, že u všech položek s hodnotou `Unit of Sale` „EACH“ nebo „PER BIN“ je zároveň uveden typ `Package` „per inch“, „per bin“ nebo „each“. Zdá se, že dýně je velmi obtížné vážit jednotným způsobem, takže data vyfiltrujeme a ponecháme jen dýně, u kterých se ve sloupci `Package` nachází řetězec „bushel“.
 
-1. Přidejte filtr na začátek souboru, pod inicializační import .csv:
+1. Přidejte filtr na začátek souboru, pod úvodní import souboru .csv:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Pokud nyní vytisknete data, můžete vidět, že se zobrazují jen asi 415 řádků obsahujících dýně podle košů.
+    Pokud nyní data vypíšete, uvidíte, že zůstalo jen asi 415 řádků s údaji o dýních prodávaných na bušly.
 
-### Ale počkejte! Ještě je potřeba něco udělat
+### Ale počkat! Ještě zbývá jedna věc
 
-Všimli jste si, že množství koše se liší podle řádku? Je potřeba normalizovat ceny tak, aby ukazovaly cenu za koš, takže proveďte matematické úpravy pro standardizaci.
+Všimli jste si, že se množství v bušlech v jednotlivých řádcích liší? Ceny je třeba normalizovat tak, aby odpovídaly ceně za bušl. Proveďte tedy výpočet, kterým je sjednotíte.
 
-1. Přidejte následující řádky po bloku vytvářejícím nový `new_pumpkins` dataframe:
+1. Přidejte tyto řádky za blok, který vytváří datový rámec new_pumpkins :
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Všimli jste si, že množství koše se liší podle řádku? Je potřeba norma
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Podle [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) závisí váha koše na typu produktu, protože jde o měření objemu. "Koš rajčat například váží přibližně 56 liber... Listy a zelenina zabírají více místa a váží méně, takže koš špenátu váží pouze 20 liber." Je to poměrně komplikované! Raději nebudeme provádět převod koše na libry, a místo toho budeme ceny uvádět za koš. Toto studium objemu košů dýní však ukazuje, jak je důležité rozumět povaze svých dat!
+✅ Podle [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), hmotnost bušlu závisí na druhu plodiny, protože jde o objemovou míru. „Bušl rajčat má například vážit 56 liber… Listy a zelenina zabírají více místa a váží méně, takže bušl špenátu váží jen 20 liber.“ Je to docela složité! Převod bušlů na libry raději neřešme a místo toho stanovme cenu za bušl. Celé toto zkoumání bušlů dýní ale ukazuje, jak důležité je rozumět povaze svých dat!
 
-Nyní můžete analyzovat ceny za jednotku podle jejich měření košem. Pokud data vytisknete znovu, uvidíte, jak jsou standardizovaná.
+Nyní můžete analyzovat cenu za jednotku na základě míry v bušlech. Pokud data ještě jednou vypíšete, uvidíte, že jsou ceny sjednocené.
 
-✅ Všimli jste si, že dýně prodávané po polovině koše jsou velmi drahé? Dokážete přijít na důvod? Tip: malé dýně jsou mnohem dražší než velké, pravděpodobně proto, že jich je v koši mnohem více, vzhledem k nevyužitému prostoru zabranému jednou velkou dutou dýní na koláč.
+✅ Všimli jste si, že dýně prodávané po polovině bušlu jsou velmi drahé? Dokážete přijít na to proč? Nápověda: malé dýně jsou mnohem dražší než velké, pravděpodobně proto, že se jich do bušlu vejde mnohem více a velká dutá dýně na koláč v něm zabírá spoustu nevyužitého místa.
 
 ## Strategie vizualizace
 
-Částí práce datového vědce je ukázat kvalitu a povahu dat, se kterými pracuje. Často vytváří zajímavé vizualizace, tedy grafy, diagramy a schémata, ukazující různé aspekty dat. Tímto způsobem mohou vizuálně ukázat vztahy a mezery, které by jinak byly těžko odhalitelné.
+Součástí práce datového vědce je ukazovat kvalitu a povahu dat, se kterými pracuje. Často proto vytváří zajímavé vizualizace, grafy a diagramy, které zobrazují různé aspekty dat. Díky tomu lze vizuálně odhalit souvislosti a mezery, které by jinak bylo obtížné objevit.
 
-[![ML pro začátečníky - Jak vizualizovat data s Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML pro začátečníky - Jak vizualizovat data s Matplotlib")
+[![Strojové učení pro začátečníky – Vizualizace dat pomocí Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Klikněte na obrázek výše pro krátké video o tom, jak vizualizovat data pro tuto lekci.
+> 🎥 Kliknutím na obrázek výše spustíte krátké video, které vás provede vizualizací dat pro tuto lekci.
 
-Vizualizace také mohou pomoci určit nejvhodnější techniku strojového učení pro daná data. Například rozptylový graf, který následuje přímku, naznačuje, že data jsou dobrým kandidátem pro úlohu lineární regrese.
+Vizualizace také mohou pomoci určit, která technika strojového učení je pro daná data nejvhodnější. Bodový graf, který se zdánlivě drží přímky, například naznačuje, že jsou data vhodná pro lineární regresi.
 
-Jedna knihovna pro vizualizaci dat, která dobře funguje v Jupyter noteboocích, je [Matplotlib](https://matplotlib.org/) (kterou jste také viděli v předchozí lekci).
+Jednou z knihoven pro vizualizaci dat, která dobře funguje v poznámkových blocích Jupyter, je [Matplotlib](https://matplotlib.org/) (kterou jste viděli už v předchozí lekci).
 
-> Získejte více zkušeností s vizualizací dat v [těchto návodech](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Další zkušenosti s vizualizací dat získáte v [těchto návodech](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Cvičení - experimentujte s Matplotlib
+## Cvičení – experimentování s Matplotlib
 
-Zkuste vytvořit základní grafy pro zobrazení nového dataframe, který jste právě vytvořili. Co by základní čárový graf ukázal?
+Zkuste vytvořit několik základních grafů, které zobrazí právě vytvořený datový rámec. Co by ukázal jednoduchý čárový graf?
 
-1. Naimportujte Matplotlib na začátku souboru, pod import Pandas:
+1. Na začátek souboru, pod import Pandas, naimportujte Matplotlib:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Znovu spusťte celý notebook pro jeho obnovení.
-1. Na konci notebooku přidejte buňku pro vykreslení dat jako box:
+1. Znovu spusťte celý poznámkový blok, aby se aktualizoval.
+1. Na konec poznámkového bloku přidejte buňku, která data zobrazí jako krabicový graf:
 
     ```python
     price = new_pumpkins.Price
@@ -174,15 +174,15 @@ Zkuste vytvořit základní grafy pro zobrazení nového dataframe, který jste 
     plt.show()
     ```
 
-    ![Rozptylový graf zobrazující vztah ceny k měsíci](../../../../translated_images/cs/scatterplot.b6868f44cbd2051c.webp)
+    ![Bodový graf zobrazující vztah mezi cenou a měsícem](../../../../translated_images/cs/scatterplot.b6868f44cbd2051c.webp)
 
-    Je to užitečný graf? Překvapí vás na něm něco?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Není příliš užitečný, protože pouze zobrazuje vaše data jako rozptyl bodů pro daný měsíc.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Aby byl užitečný
+### Ať je užitečný
 
-Pro zobrazení užitečných dat obvykle potřebujete data nějak seskupit. Zkuste vytvořit graf, kde osa y bude zobrazovat měsíce a graf ukáže rozložení dat.
+Aby grafy zobrazovaly užitečné informace, obvykle je třeba data nějak seskupit. Zkusme vytvořit graf, na jehož ose y budou měsíce a který znázorní rozložení dat.
 
 1. Přidejte buňku, která vytvoří seskupený sloupcový graf:
 
@@ -191,100 +191,99 @@ Pro zobrazení užitečných dat obvykle potřebujete data nějak seskupit. Zkus
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Sloupcový graf zobrazující vztah ceny k měsíci](../../../../translated_images/cs/barchart.a833ea9194346d76.webp)
+    ![Sloupcový graf zobrazující vztah mezi cenou a měsícem](../../../../translated_images/cs/barchart.a833ea9194346d76.webp)
 
-    Toto je užitečnější vizualizace dat! Zdá se, že nejvyšší cena dýní nastává v září a říjnu. Odpovídá to vašim očekáváním? Proč ano, nebo proč ne?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Cvičení - experimentujte se Seaborn
+## Cvičení – experimentování se Seaborn
 
-Matplotlib je mocný, ale tvorba dokonale vypadajícího grafu může vyžadovat hodně kódu. [Seaborn](https://seaborn.pydata.org/) je knihovna postavená _nad_ Matplotlib navržená pro statistickou vizualizaci dat. Pracuje přímo s Pandas dataframe, aplikuje příjemné výchozí styly a umožňuje vytvářet informativní grafy s mnohem menším množstvím kódu. Protože Seaborn vrací objekty Matplotlib, můžete stále používat vše, co už o Matplotlib víte, k doladění výsledku.
+Matplotlib je výkonný nástroj, ale vytvoření propracovaného grafu může vyžadovat hodně kódu. [Seaborn](https://seaborn.pydata.org/) je knihovna postavená _nad_ knihovnou Matplotlib, navržená pro statistickou vizualizaci dat. Pracuje přímo s datovými rámci Pandas, používá atraktivní výchozí styly a umožňuje vytvářet informativní grafy s mnohem menším množstvím kódu. Protože Seaborn vrací objekty Matplotlib, můžete k doladění výsledku stále využívat vše, co už o Matplotlib víte.
 
-> Pokud ještě nemáte Seaborn nainstalovaný, nainstalujte jej pomocí `pip install seaborn`.
+> Pokud ještě nemáte Seaborn nainstalovaný, nainstalujte ho pomocí `pip install seaborn`.
 
-1. Naimportujte Seaborn na začátku notebooku, pod ostatní importy. Obvykle se importuje jako `sns`:
+1. Naimportujte Seaborn na začátek poznámkového bloku pod ostatní importy. Obvykle se importuje jako `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Rozptylové grafy pro ukázku vztahů
+### Bodové grafy znázorňující vztahy
 
-Velká část prozkoumávání dat před tvorbou modelu spočívá ve hledání _vztahů_ mezi proměnnými. [Rozptylový graf](https://cs.wikipedia.org/wiki/XY_graf) je jedním z nejlepších nástrojů pro toto: pokud body vypadají, že následují přímku, tyto dvě proměnné mohou být korelované, což je dobré znamení, že model lineární regrese by mohl fungovat.
+Důležitou součástí zkoumání dat před tvorbou modelu je hledání _vztahů_ mezi proměnnými. Jedním z nejlepších nástrojů k tomu je [bodový graf](https://en.wikipedia.org/wiki/Scatter_plot) : pokud body zdánlivě tvoří přímku, mohou spolu tyto dvě proměnné korelovat, což je dobrým znamením, že by mohl fungovat model lineární regrese.
 
-1. Znovu vytvořte scatterplot ceny vůči měsíci, tentokrát pomocí Seaborn funkce [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relační graf), která pracuje přímo s vašimi databázovými sloupci:
+1. Znovu vytvořte bodový graf závislosti ceny na měsíci z předchozí části, tentokrát pomocí funkce Seaborn [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relační graf), která pracuje přímo se sloupci vašeho datového rámce:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Rozptylový graf Seaborn zobrazující vztah ceny k měsíci](../../../../translated_images/cs/relplot.a03837d8f0329cec.webp)
+    ![Bodový graf Seaborn zobrazující vztah mezi cenou a měsícem](../../../../translated_images/cs/relplot.a03837d8f0329cec.webp)
 
-    Všimněte si, jak předáváte _názvy sloupců_ a dataframe a Seaborn pak za vás přidá popisky os.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Můžete změnit graf na čárový pomocí `kind="line"`. Seaborn dokonce vykreslí stinný pruh ukazující interval spolehlivosti kolem čáry:
+2. Na čárový graf můžete přepnout předáním `kind="line"`. Seaborn dokonce vykreslí kolem čáry stínovaný pás znázorňující interval spolehlivosti:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Čárový graf Seaborn zobrazující vztah ceny k měsíci](../../../../translated_images/cs/lineplot.f9034ba47b1e30ee.webp)
+    ![Čárový graf Seaborn zobrazující vztah mezi cenou a měsícem](../../../../translated_images/cs/lineplot.f9034ba47b1e30ee.webp)
 
-    Tato konkrétní data jsou poměrně hlučná, takže čárový graf zde není nejjasnější volbou — ale ukazuje, jak snadno lze v Seaborn měnit typ grafu.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### Sloupcové grafy pro zobrazení rozložení
+### Sloupcové grafy pro znázornění rozložení
 
+Dříve jste data seskupili ručně a vytvořili sloupcový graf pomocí Matplotlibu. Funkce [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorický graf) za vás může provést seskupení a agregaci. Ve výchozím nastavení `kind="bar"` zobrazuje průměr každé kategorie spolu s černou čarou označující interval spolehlivosti.
 
-Dříve jste data ručně seskupili, abyste vytvořili pruhový graf pomocí Matplotlib. Seabornova funkce [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorický graf) může seskupování a agregaci udělat za vás. Ve výchozím nastavení `kind="bar"` zobrazuje průměr každé kategorie spolu s černou čarou označující interval spolehlivosti.
-
-1. Vytvořte pruhový graf průměrné ceny za měsíc:
+1. Vytvořte sloupcový graf průměrné ceny podle měsíců:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Sloupcový graf v Seabornu zobrazující rozložení cen podle měsíců](../../../../translated_images/cs/catplot.e73fc35fdf96242b.webp)
+    ![Sloupcový graf Seabornu znázorňující rozložení cen podle měsíců](../../../../translated_images/cs/catplot.e73fc35fdf96242b.webp)
 
-    To potvrzuje to, co jste viděli v Matplotlibu — ceny vrcholí kolem září a října — ale Seaborn také vizualizuje, jak moc se cena _liší_ v rámci jednotlivých měsíců.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Tepelné mapy pro zobrazení korelací
+### Tepelné mapy pro znázornění korelací
 
-Bodové grafy porovnávají vždy dva proměnné najednou. Když máte několik číselných sloupců, [tepelná mapa](https://en.wikipedia.org/wiki/Heat_map) vám umožňuje zobrazit sílu vztahu mezi _každým_ párem sloupců najednou. Toto je běžný způsob, jak zjistit, které prvky jsou nejvíce korelované před výběrem toho, co použít do modelu (a stejný typ grafu se později používá k zobrazení matic záměny v klasifikaci).
+Bodové grafy porovnávají vždy dvě proměnné. Pokud máte několik číselných sloupců, [tepelná mapa](https://en.wikipedia.org/wiki/Heat_map) vám umožní zobrazit sílu vztahu mezi _každou_ dvojicí sloupců najednou. Jde o běžný způsob, jak zjistit, které příznaky spolu nejvíce korelují, než vyberete ty, které použijete jako vstup do modelu (a stejný typ grafu se později používá k zobrazení matic záměn při klasifikaci).
 
-1. Vytvořte korelační matici pomocí Pandas a pak ji nakreslete pomocí Seabornovy funkce [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Možnost `annot=True` vytiskne hodnoty korelace do každé buňky:
+1. Vytvořte korelační matici pomocí Pandas a poté ji vykreslete pomocí [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Volba `annot=True` vypíše hodnoty korelace do každé buňky:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Tepelná mapa v Seabornu zobrazující korelace mezi číselnými sloupci](../../../../translated_images/cs/heatmap.bd98dce43b404c57.webp)
+    ![Tepelná mapa Seabornu znázorňující korelace mezi číselnými sloupci](../../../../translated_images/cs/heatmap.bd98dce43b404c57.webp)
 
-    Hodnoty blízké `1` (nebo `-1`) znamenají, že sloupce jsou silně _lineárně_ korelované. Všimněte si, že `Low Price` a `High Price` jsou téměř dokonale korelované. `Month` naopak vykazuje pouze slabou lineární korelaci s cenou — ačkoli pruhový graf výše ukázal zřetelný sezonní vrchol v září a říjnu. To je důležitá lekce: korelační koeficient měří pouze _přímočaré_ vztahy, takže může přehlédnout sezónní či jiné nelineární vzory. ✅ Proč je užitečné podívat se před rozhodnutím, které sloupce použít, jak na tepelnou mapu, *tak* na grafy jako pruhový graf?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
-### Matplotlib nebo Seaborn?
+### Matplotlib, nebo Seaborn?
 
 Obě knihovny stojí za to znát:
 
-- **Matplotlib** vám dává detailní kontrolu nad každým prvkem grafu a je základem, na kterém staví téměř všechny ostatní Python knihovny pro grafiku.
-- **Seaborn** poskytuje vyšší úroveň funkcí a atraktivní výchozí nastavení pro statistické grafy, pracuje přímo s datovými rámci a často je rychlejší pro průzkumnou analýzu dat.
+- **Matplotlib** vám poskytuje podrobnou kontrolu nad každým prvkem grafu a tvoří základ, na kterém staví téměř všechny ostatní knihovny pro tvorbu grafů v Pythonu.
+- **Seaborn** nabízí funkce na vyšší úrovni a atraktivní výchozí nastavení pro statistické grafy, pracuje přímo s datovými rámci a často je rychlejší při průzkumné analýze dat.
 
-Běžný pracovní postup je začít Seabornem pro rychlý průzkum dat a poté přejít do Matplotlibu, když chcete přizpůsobit detaily.
+Běžným postupem je rychle prozkoumat data pomocí Seabornu a poté přejít k Matplotlibu, když potřebujete upravit podrobnosti.
 
 ---
 
 ## 🚀Výzva
 
-Prozkoumejte různé typy vizualizací, které Matplotlib a Seaborn nabízejí. Které typy jsou nejvhodnější pro regresní problémy?
+Prozkoumejte různé typy vizualizací, které Matplotlib a Seaborn nabízejí. Které typy se nejlépe hodí pro regresní úlohy?
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Podívejte se na mnoho způsobů, jak vizualizovat data. Vytvořte seznam dostupných knihoven a poznamenejte, které jsou nejlepší pro různé typy úkolů, například 2D vizualizace vs. 3D vizualizace. Co objevíte?
+Podívejte se na různé způsoby vizualizace dat. Sepište dostupné knihovny a poznamenejte si, které se nejlépe hodí pro konkrétní typy úloh, například pro 2D nebo 3D vizualizace. Co zjistíte?
 
 ## Zadání
 
-[Prozkoumání vizualizace](assignment.md)
+[Zkoumání vizualizace](assignment.md)
 
 ---
 

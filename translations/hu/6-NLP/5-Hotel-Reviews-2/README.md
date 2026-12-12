@@ -1,24 +1,24 @@
-# Érzelemelemzés szállodai értékelésekkel
+# Hangulatelemzés szállodai értékelésekkel
 
-Miután részletesen megvizsgáltad az adatkészletet, itt az ideje, hogy kiszűrd a megfelelő oszlopokat, majd NLP technikákat alkalmazz az adatkészleten, hogy új betekintést nyerhess a szállodákról.
+Most, hogy részletesen megvizsgáltad az adathalmazt, ideje kiszűrni az oszlopokat, majd NLP-technikákkal új következtetéseket levonni a szállodákról.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Szűrés és érzelemelemzési műveletek
+### Szűrési és hangulatelemzési műveletek
 
-Valószínűleg észrevetted, hogy az adatkészletnek vannak problémái. Egyes oszlopok haszontalan információkat tartalmaznak, mások hibásnak tűnnek. Ha helyesek, akkor sem világos, hogyan számították ki őket, és az eredményeket nem lehet saját számításokkal függetlenül ellenőrizni.
+Valószínűleg észrevetted, hogy az adathalmazban van néhány probléma. Egyes oszlopok haszontalan információkkal vannak tele, mások pedig helytelennek tűnnek. Ha helyesek, nem világos, hogyan számították ki őket, és az eredmények saját számításokkal nem ellenőrizhetők függetlenül.
 
-## Gyakorlat: egy kicsit több adatfeldolgozás
+## Feladat: további adatfeldolgozás
 
-Tiszítsd meg az adatokat még egy kicsit. Adj hozzá hasznos oszlopokat, módosítsd más oszlopok értékeit, és bizonyos oszlopokat teljesen távolíts el.
+Tisztítsd meg még egy kicsit az adatokat. Adj hozzá később hasznos oszlopokat, módosítsd más oszlopok értékeit, és teljesen távolíts el néhány oszlopot.
 
 1. Kezdeti oszlopfeldolgozás
 
-   1. Távolítsd el a `lat` és `lng` oszlopokat
+   1. Távolítsd el a `lat` és az `lng`
 
-   2. Cseréld ki a `Hotel_Address` értékeket az alábbiakra (ha a cím tartalmazza a város és az ország nevét is, csak a várost és az országot hagyd meg).
+   2. Cseréld le a `Hotel_Address` értékeket a következőkre (ha a címben a város és az ország neve is szerepel, csak a város és az ország neve maradjon).
 
-      Ezek a városok és országok találhatók az adatkészletben:
+      Az adathalmazban csak ezek a városok és országok szerepelnek:
 
       Amszterdam, Hollandia
 
@@ -30,7 +30,7 @@ Tiszítsd meg az adatokat még egy kicsit. Adj hozzá hasznos oszlopokat, módos
 
       Párizs, Franciaország
 
-      Bécs, Ausztria
+      Bécs, Ausztria 
 
       ```python
       def replace_address(row):
@@ -47,171 +47,171 @@ Tiszítsd meg az adatokat még egy kicsit. Adj hozzá hasznos oszlopokat, módos
           elif "Vienna" in row["Hotel_Address"]:
               return "Vienna, Austria" 
       
-      # Cserélje le az összes címet egy rövidebb, hasznosabb formára
+      # Replace all the addresses with a shortened, more useful form
       df["Hotel_Address"] = df.apply(replace_address, axis = 1)
-      # A value_counts() összege meg kell, hogy egyezzen a teljes értékelésszámmal
+      # The sum of the value_counts() should add up to the total number of reviews
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Most már lekérdezheted az adatokat ország szinten is:
+      Most már lekérdezheted az országok szerinti adatokat:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
       ```
 
-      | Hotel_Cím              | Szálloda_Neve |
-      | :--------------------- | :--------:   |
-      | Amszterdam, Hollandia  |    105       |
-      | Barcelona, Spanyolország |    211     |
+      | Hotel_Address          | Hotel_Name |
+      | :--------------------- | :--------: |
+      | Amszterdam, Hollandia |    105     |
+      | Barcelona, Spanyolország       |    211     |
       | London, Egyesült Királyság |    400     |
-      | Milánó, Olaszország    |    162       |
-      | Párizs, Franciaország  |    458       |
-      | Bécs, Ausztria         |    158       |
+      | Milánó, Olaszország           |    162     |
+      | Párizs, Franciaország          |    458     |
+      | Bécs, Ausztria        |    158     |
 
-2. Szállodai meta-értékelési oszlopok feldolgozása
+2. A szállodai metaértékelési oszlopok feldolgozása
 
-  1. Távolítsd el az `Additional_Number_of_Scoring` oszlopot
+  1. Távolítsd el a `Additional_Number_of_Scoring`
 
-  1. Cseréld le a `Total_Number_of_Reviews` értékét a valós, az adatkészletben szereplő értékre
+  1. Cseréld le a `Total_Number_of_Reviews` értékét az adott szállodáról az adathalmazban ténylegesen szereplő értékelések teljes számára 
 
-  1. Cseréld le az `Average_Score` értékét a saját, kiszámított pontra
+  1. Cseréld le a `Average_Score` értékét a saját magunk által kiszámított pontszámra
 
   ```python
-  # Töröld az `Additional_Number_of_Scoring` értéket
+  # Drop `Additional_Number_of_Scoring`
   df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
-  # Cseréld le a `Total_Number_of_Reviews` és az `Average_Score` értékeket a saját számított értékeinkre
+  # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Értékelési oszlopok feldolgozása
+3. Az értékelési oszlopok feldolgozása
 
-   1. Távolítsd el a `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` és `days_since_review` oszlopokat
+   1. Távolítsd el a `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` és a `days_since_review`
 
-   2. Hagyd meg változatlanul a `Reviewer_Score`, `Negative_Review` és `Positive_Review` oszlopokat,
+   2. Tartsd meg a `Reviewer_Score`, `Negative_Review`és a `Positive_Review` oszlopokat változatlanul,
      
-   3. Hagyd meg most a `Tags` oszlopot is
+   3. Egyelőre tartsd meg a `Tags` oszlopot
 
-     - A következő szakaszban további szűrőműveleteket végzünk a címkéken, majd a címkék eltávolításra kerülnek
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Értékelői oszlopok feldolgozása
+4. Az értékelőkre vonatkozó oszlopok feldolgozása
 
-  1. Távolítsd el a `Total_Number_of_Reviews_Reviewer_Has_Given` oszlopot
+  1. Távolítsd el a `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-  2. Hagyd meg a `Reviewer_Nationality` oszlopot
+  2. Tartsd meg a `Reviewer_Nationality`
 
-### Címke oszlopok
+### Címkeoszlopok
 
-A `Tag` oszlop problémás, mivel egy felsorolás (szöveges formában) van benne tárolva. Sajnos az alcímek száma és sorrendje nem mindig egyezik meg. Nehéz az embernek azonosítani a fontos kifejezéseket, mert 515 000 sor, és 1427 szálloda van, mindegyik egy kicsit eltérő lehetőségekkel, amiből a véleményező választhatott. Itt jön jól az NLP. Átvizsgálhatod a szöveget, megtalálhatod a leggyakoribb kifejezéseket, és megszámolhatod őket.
+A `Tag` oszlop problémás, mert egy lista (szöveges formában) van tárolva az oszlopban. Sajnos az alrészek sorrendje és száma nem mindig azonos ebben az oszlopban. Az ember számára nehéz kiválasztani az érdekes kifejezéseket, mivel 515 000 sor és 1427 szálloda van az adathalmazban, és minden értékelő kissé eltérő lehetőségek közül választhat. Itt mutatkozik meg az NLP ereje. Átvizsgálhatod a szöveget, megkeresheted a leggyakoribb kifejezéseket, majd megszámolhatod őket.
 
-Sajnos nem egyszavas kifejezések érdekelnek, hanem több szóból álló kifejezések (pl. *Üzleti út*). Egy több szavas gyakorisági eloszlás végrehajtása ekkora adatmennyiségen (6 762 646 szó) rendkívül hosszú időt venne igénybe, de az adatok ismerete nélkül ez szükségesnek tűnik. Itt jön jól a felderítő adat elemzés, mert láttál már címkemintát, mint például `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']`, így elkezdheted keresni a módját, hogyan csökkentsd jelentősen a feldolgozandó adatot. Szerencsére lehet – de először néhány lépést kell követni a fontos címkék meghatározásához.
+Sajnos nem az egyes szavak, hanem a több szóból álló kifejezések érdekelnek minket (például *Üzleti út*). Ilyen mennyiségű adaton egy több szóból álló kifejezések gyakoriságát mérő algoritmus futtatása (6 762 646 szó) esetén rendkívül sokáig tarthatna, de az adatok vizsgálata nélkül szükséges ráfordításnak tűnne. Itt hasznos a feltáró adatelemzés: láttál már néhány címkét, például ezt `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , ezért felteheted a kérdést, hogy jelentősen csökkenthető-e az elvégzendő feldolgozás mennyisége. Szerencsére igen – de előbb néhány lépést kell követned, hogy megállapítsd, mely címkék érdekelnek.
 
 ### Címkék szűrése
 
-Ne feledd, hogy az adatkészlet célja érzelem hozzáadása és olyan oszlopok létrehozása, amelyek segítenek a legjobb szálloda kiválasztásában (saját magad vagy egy ügyfél számára, aki szállodai ajánló bot fejlesztését kéri). El kell döntened, hogy a címkék hasznosak-e vagy sem a végső adatkészletben. Íme egy értelmezés (más célra más címkék maradhatnak bent vagy kerülhetnek ki):
+Ne feledd, hogy az adathalmaz célja a hangulatot jelző oszlopok hozzáadása, amelyek segítenek kiválasztani a legjobb szállodát (saját magadnak, vagy esetleg egy olyan ügyfélnek, aki szállodát ajánló bot készítésével bízott meg). Tedd fel magadnak a kérdést, hogy a címkék hasznosak-e a végső adathalmazban. Íme egy lehetséges értelmezés (ha más célra lenne szükséged az adathalmazra, más címkéket is megtarthatnál/a kiválasztottak közül):
 
-1. Az utazás típusa releváns, ennek meg kell maradnia
-2. A vendégcsoport típusa fontos, ennek meg kell maradnia
-3. A vendég által használt szoba, lakosztály vagy stúdió típusa nem releváns (minden szállodában lényegében ugyanazok a szobák vannak)
-4. Az eszköz, amin az értékelést benyújtották, nem releváns
-5. Az eltöltött éjszakák száma *lehet* releváns, ha azt feltételezed, hogy a hosszabb tartózkodás a szálloda jobban tetszésével jár, de ez megkérdőjelezhető és valószínűleg nem számít
+1. Az utazás típusa releváns, ezért ezt tartsd meg
+2. A vendégcsoport típusa fontos, ezért ezt tartsd meg
+3. A szoba, lakosztály vagy stúdió típusa, amelyben a vendég megszállt, nem releváns (mivel alapvetően minden szállodában ugyanolyan szobák vannak)
+4. Az eszköz, amelyről az értékelést beküldték, nem releváns
+5. Az éjszakák száma, amelyet az értékelő a szállodában töltött *lehet* releváns, ha a hosszabb tartózkodást azzal társítod, hogy a vendég jobban kedvelte a szállodát, de ez erőltetett következtetés, és valószínűleg nem releváns
 
-Összefoglalva, **2 fajta címkét tarts meg, a többit távolítsd el**.
+Összefoglalva, **kétféle címkét tarts meg, a többit pedig távolítsd el**.
 
-Először nem akarod megszámolni a címkéket, amíg nincsenek megfelelő formátumban, ezért el kell távolítani a szögletes zárójeleket és a idézőjeleket. Többféleképpen lehet ezt megtenni, de a leggyorsabbat érdemes választani, mert sok adat feldolgozása hosszú időt vehet igénybe. Szerencsére a pandas egyszerű eszközöket kínál ezekhez a lépésekhez.
+Először is ne számold meg a címkéket, amíg nincsenek megfelelő formátumban; ehhez el kell távolítani a szögletes zárójeleket és az idézőjeleket. Ezt többféleképpen is megteheted, de válaszd a leggyorsabbat, mert nagy mennyiségű adat feldolgozása sokáig tarthat. Szerencsére a pandas egyszerű módot kínál mindegyik lépés elvégzésére.
 
 ```Python
-# Távolítsa el a nyitó és záró zárójeleket
+# Remove opening and closing brackets
 df.Tags = df.Tags.str.strip("[']")
-# távolítsa el az összes idézőjelet is
+# remove all quotes too
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Minden címke olyanná válik, mint: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`.
+Minden címke valahogy így fog kinézni: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Ezután egy problémát találunk. Néhány értékelés vagy sor 5 oszlopból áll, néhány 3-ból, mások 6-ból. Ez az adatkészlet létrehozásának módjából ered, és nehéz orvosolni. Meg akarod számolni az egyes kifejezéseket, de azok különböző sorrendben vannak az értékelésekben, így a megszámlálás hibázhat, és lehet, hogy egy szálloda nem kap megérdemelt címkét.
+Ezután problémába ütközünk. Néhány értékelésnek, vagyis sornak 5 oszlopa van, másoknak 3, megint másoknak 6. Ez az adathalmaz létrehozásának módjából adódik, és nehéz kijavítani. Minden kifejezés gyakoriságát szeretnéd megszámolni, de az értékelésekben eltérő sorrendben szerepelnek, ezért a számolás pontatlan lehet, és előfordulhat, hogy egy szálloda nem kap meg egy neki járó címkét.
 
-Ehelyett a sorrendet a javunkra fordítjuk, mert mindegyik címke több szóból áll, de vesszővel van elválasztva! A legegyszerűbb megoldás 6 ideiglenes oszlop létrehozása, mindegyikbe a címke a maga sorrendjében kerül. Ezeket azután egy nagy oszlopba egyesítjük, és ráfuttatjuk a `value_counts()` metódust. Az eredmény 2428 egyedi címke volt. Íme egy kis minta:
+Ehelyett a változó sorrendet a magunk javára fordítjuk, mivel minden címke több szóból áll, és vessző választja el őket! Ennek legegyszerűbb módja, hogy létrehozol 6 ideiglenes oszlopot, és minden címkét a sorrendjének megfelelő oszlopba illesztesz. Ezután a 6 oszlopot egyetlen nagy oszloppá egyesítheted, és az így kapott oszlopon futtathatod a `value_counts()` metódust. Az eredményt kiíratva láthatod, hogy 2428 egyedi címke volt. Íme egy kis minta:
 
-| Címke                         | Darabszám |
-| ------------------------------ | --------- |
-| Szabadidős utazás             | 417778    |
-| Mobil eszközről benyújtva    | 307640    |
-| Pár                           | 252294    |
-| 1 éjszakát eltöltött          | 193645    |
-| 2 éjszakát eltöltött          | 133937    |
-| Egyedül utazó                 | 108545    |
-| 3 éjszakát eltöltött          | 95821     |
-| Üzleti út                    | 82939     |
-| Csoport                      | 65392     |
-| Fiatal gyerekes család       | 61015     |
-| 4 éjszakát eltöltött          | 47817     |
-| Kétszemélyes szoba           | 35207     |
-| Standard kétszemélyes szoba  | 32248     |
-| Superior kétszemélyes szoba  | 31393     |
-| Nagyobb gyerekes család      | 26349     |
-| Deluxe kétszemélyes szoba    | 24823     |
-| Kétszemélyes vagy iker szoba| 22393     |
-| 5 éjszakát eltöltött          | 20845     |
-| Standard kétszemélyes vagy iker szoba | 17483     |
-| Klasszikus kétszemélyes szoba | 16989     |
-| Superior kétszemélyes vagy iker szoba | 13570     |
-| 2 szoba                     | 12393     |
+| Címke                            | Darabszám  |
+| ------------------------------ | ------ |
+| Szabadidős utazás                   | 417778 |
+| Mobileszközről küldve | 307640 |
+| Pár                         | 252294 |
+| 1 éjszakát maradt                 | 193645 |
+| 2 éjszakát maradt                | 133937 |
+| Egyedül utazó                  | 108545 |
+| 3 éjszakát maradt                | 95821  |
+| Üzleti út                  | 82939  |
+| Csoport                          | 65392  |
+| Család kisgyermekekkel     | 61015  |
+| 4 éjszakát maradt                | 47817  |
+| Kétágyas szoba                    | 35207  |
+| Standard kétágyas szoba           | 32248  |
+| Superior kétágyas szoba           | 31393  |
+| Család nagyobb gyermekekkel     | 26349  |
+| Deluxe kétágyas szoba             | 24823  |
+| Kétágyas vagy két külön ágyas szoba            | 22393  |
+| 5 éjszakát maradt                | 20845  |
+| Standard kétágyas vagy két külön ágyas szoba   | 17483  |
+| Klasszikus kétágyas szoba            | 16989  |
+| Superior kétágyas vagy két külön ágyas szoba   | 13570  |
+| 2 szoba                        | 12393  |
 
-Néhány gyakori címke, mint a `Mobil eszközről benyújtva` haszontalan számunkra, ezért okos dolog lehet eltávolítani őket a címke előfordulás megszámlálása előtt, de a művelet olyan gyors, hogy bent is hagyhatod és figyelmen kívül hagyhatod.
+Néhány gyakori címke, például a `Submitted from a mobile device` nem hasznos számunkra, ezért érdemes lehet eltávolítani őket a kifejezések gyakoriságának megszámolása előtt, de a művelet olyan gyors, hogy akár meg is tarthatod őket, és figyelmen kívül hagyhatod.
 
-### Az eltöltött éjszakák címkék eltávolítása
+### A tartózkodás hosszát jelölő címkék eltávolítása
 
-Ezek eltávolítása az első lépés, enyhén csökkenti a figyelembe vett címkék számát. Megjegyzendő, hogy nem az adatkészletből távolítod el őket, csak a számlálás/megőrzés céljára nem veszed figyelembe.
+E címkék eltávolítása az első lépés, és kissé csökkenti a figyelembe veendő címkék teljes számát. Fontos, hogy nem távolítod el őket az adathalmazból, csak kizárod őket abból, hogy megszámolandó értékként/bennmaradjanak az értékeléseket tartalmazó adathalmazban.
 
-| Tartózkodás hossza | Darabszám |
-| ------------------ | --------- |
-| 1 éjszakát eltöltött | 193645    |
-| 2 éjszakát eltöltött | 133937    |
-| 3 éjszakát eltöltött | 95821     |
-| 4 éjszakát eltöltött | 47817     |
-| 5 éjszakát eltöltött | 20845     |
-| 6 éjszakát eltöltött | 9776      |
-| 7 éjszakát eltöltött | 7399      |
-| 8 éjszakát eltöltött | 2502      |
-| 9 éjszakát eltöltött | 1293      |
-| ...                | ...       |
+| Tartózkodás hossza   | Darabszám  |
+| ---------------- | ------ |
+| 1 éjszakát maradt   | 193645 |
+| 2 éjszakát maradt | 133937 |
+| 3 éjszakát maradt  | 95821  |
+| 4 éjszakát maradt | 47817  |
+| 5 éjszakát maradt  | 20845  |
+| 6 éjszakát maradt | 9776   |
+| 7 éjszakát maradt  | 7399   |
+| 8 éjszakát maradt | 2502   |
+| 9 éjszakát maradt  | 1293   |
+| ...              | ...    |
 
-Rengeteg különböző szoba, lakosztály, stúdió, apartman stb. van. Ezek nagyjából ugyanazt jelentik és nem relevánsak számodra, ezért távolítsd el őket a figyelembevételből.
+Rengetegféle szoba, lakosztály, stúdió, apartman és egyéb szállástípus létezik. Nagyjából mind ugyanazt jelentik, és számodra nem relevánsak, ezért zárd ki őket a vizsgálatból.
 
-| Szoba típusa                     | Darabszám |
-| ------------------------------- | --------- |
-| Kétszemélyes szoba              | 35207     |
-| Standard kétszemélyes szoba     | 32248     |
-| Superior kétszemélyes szoba     | 31393     |
-| Deluxe kétszemélyes szoba       | 24823     |
-| Kétszemélyes vagy iker szoba   | 22393     |
-| Standard kétszemélyes vagy iker szoba | 17483     |
-| Klasszikus kétszemélyes szoba   | 16989     |
-| Superior kétszemélyes vagy iker szoba | 13570     |
+| Szobatípus                  | Darabszám |
+| ----------------------------- | ----- |
+| Kétágyas szoba                   | 35207 |
+| Standard kétágyas szoba         | 32248 |
+| Superior kétágyas szoba          | 31393 |
+| Deluxe kétágyas szoba           | 24823 |
+| Kétágyas vagy két külön ágyas szoba           | 22393 |
+| Standard kétágyas vagy két külön ágyas szoba | 17483 |
+| Klasszikus kétágyas szoba           | 16989 |
+| Superior kétágyas vagy két külön ágyas szoba | 13570 |
 
-Végül, és ez örömteli (mert alig volt feldolgozás), a következő *hasznos* címke marad meg:
+Végül – és ez igazán örvendetes (– ehhez alig kellett feldolgozást végezni), és a következő *hasznos* címkék maradnak:
 
-| Címke                                         | Darabszám |
-| --------------------------------------------- | --------- |
-| Szabadidős utazás                            | 417778    |
-| Pár                                           | 252294    |
-| Egyedül utazó                                | 108545    |
-| Üzleti út                                    | 82939     |
-| Csoport (egybevonva a baráti utazókkal)     | 67535     |
-| Fiatal gyerekes család                        | 61015     |
-| Nagyobb gyerekes család                       | 26349     |
-| Háziállattal                                  | 1405      |
+| Címke                                           | Darabszám  |
+| --------------------------------------------- | ------ |
+| Szabadidős utazás                                  | 417778 |
+| Pár                                        | 252294 |
+| Egyedül utazó                                | 108545 |
+| Üzleti út                                 | 82939  |
+| Csoport (az ismerősökkel utazókkal együtt) | 67535  |
+| Család kisgyermekekkel                    | 61015  |
+| Család nagyobb gyermekekkel                   | 26349  |
+| Háziállattal                                   | 1405   |
 
-Az is vitatható, hogy a `Travellers with friends` többé-kevésbé ugyanaz, mint a `Group`, és jogos őket összevonni a fentiek szerint. A helyes címkék azonosításának kódja a [Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Felmerülhet, hogy a `Travellers with friends` nagyjából ugyanazt jelenti, mint a `Group` , és jogosan lehetne a kettőt a fentiek szerint összevonni. A megfelelő címkék azonosítására szolgáló kód itt található: [a Tags jegyzetfüzetben](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Az utolsó lépés, hogy új oszlopokat hozz létre ezeknek a címkéknek. Minden értékelői sorban, ha a `Tag` oszlop megegyezik az új oszlop egyikével, akkor 1-et adj hozzá, ha nem, akkor 0-t. Az eredményként megkapod, hogy összesen hány értékelő választotta adott szállodát, például üzleti útra vagy szabadidős utazásra, vagy háziállat hozatalára, és ez hasznos információ a szállodai ajánláshoz.
+Utolsó lépésként hozz létre egy-egy új oszlopot mindegyik címkéhez. Ezután minden értékelési sornál, ha a `Tag` oszlop értéke megegyezik valamelyik új oszlop nevével, adj hozzá 1-et, ha nem, akkor 0-t. Az eredmény azt mutatja meg, hány értékelő választotta ezt a szállodát (összesítve) például üzleti vagy szabadidős utazáshoz, illetve háziállattal való utazáshoz; ez hasznos információ egy szálloda ajánlásakor.
 
 ```python
-# A címkék feldolgozása új oszlopokká
-# A Hotel_Reviews_Tags.py fájl azonosítja a legfontosabb címkéket
-# Szabadidős utazás, Pár, Egyéni utazó, Üzleti út, Csoport kombinálva Baráti utazókkal,
-# Család kisgyermekkel, Család nagyobb gyerekkel, Háziállattal
+# Process the Tags into new columns
+# The file Hotel_Reviews_Tags.py, identifies the most important tags
+# Leisure trip, Couple, Solo traveler, Business trip, Group combined with Travelers with friends, 
+# Family with young children, Family with older children, With a pet
 df["Leisure_trip"] = df.Tags.apply(lambda tag: 1 if "Leisure trip" in tag else 0)
 df["Couple"] = df.Tags.apply(lambda tag: 1 if "Couple" in tag else 0)
 df["Solo_traveler"] = df.Tags.apply(lambda tag: 1 if "Solo traveler" in tag else 0)
@@ -223,25 +223,25 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Mentés
+### Mentsd el a fájlt
 
-Végül mentsd az adatkészletet az aktuális állapotában egy új néven.
+Végül mentsd el az adathalmazt a jelenlegi állapotában, új néven.
 
 ```python
 df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
 
-# Új adatfájl mentése kiszámított oszlopokkal
+# Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Érzelemelemzés műveletek
+## Hangulatelemzési műveletek
 
-Ebben a végső szakaszban végezd el az érzelemelemzést az értékelői oszlopokon, és mentsd az eredményt egy új adatkészletbe.
+Ebben az utolsó részben hangulatelemzést végzel az értékelési oszlopokon, majd az eredményeket egy adathalmazba mented.
 
-## Gyakorlat: a szűrt adatok betöltése és mentése
+## Feladat: a szűrt adatok betöltése és mentése
 
-Jegyezd meg, hogy most a szűrt adatkészletet töltöd be, amelyet a korábbi szakaszban mentettél, **nem** az eredetit.
+Vedd figyelembe, hogy most az előző részben mentett szűrt adathalmazt töltöd be, **nem** az eredeti adathalmazt.
 
 ```python
 import time
@@ -251,77 +251,76 @@ from nltk.corpus import stopwords
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
 nltk.download('vader_lexicon')
 
-# Töltse be a szűrt szállodai véleményeket CSV-ből
+# Load the filtered hotel reviews from CSV
 df = pd.read_csv('../../data/Hotel_Reviews_Filtered.csv')
 
-# Az Ön kódja ide kerül hozzáadásra
+# You code will be added here
 
 
-# Végül ne felejtse el elmenteni a szállodai véleményeket az új NLP adatokkal együtt
+# Finally remember to save the hotel reviews with new NLP data added
 print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Stop szavak eltávolítása
+### A stop szavak eltávolítása
 
-Ha az érzelemelemzést futtatnád a negatív és pozitív értékelői oszlopokon, az hosszú időt venne igénybe. Egy erős tesztlaptopon, gyors CPU-val 12-14 percig tartott, attól függően mely érzelemelemző könyvtárat használták. Ez viszonylag hosszú idő, ezért érdemes megvizsgálni a gyorsítás lehetőségét.
+Ha hangulatelemzést futtatnál a negatív és pozitív értékeléseket tartalmazó oszlopokon, az sokáig tarthatna. Egy nagy teljesítményű, gyors CPU-val rendelkező tesztlaptopon kipróbálva 12–14 percig tartott, a használt hangulatelemző könyvtártól függően. Ez (viszonylag) hosszú idő, ezért érdemes megvizsgálni, felgyorsítható-e a folyamat. 
 
-A stop szavak, azaz gyakori angol szavak, amelyek nem befolyásolják a mondat érzelmi töltetét, eltávolítása az első lépés. Eltávolításukkal gyorsabb lehet az érzelemelemzés, de nem lesz kevésbé pontos (mivel a stop szavak nem befolyásolják az érzelmet, csak lassítják az elemzést).
+Az első lépés a stop szavak, vagyis a mondat hangulatát nem módosító gyakori angol szavak eltávolítása. Eltávolításuk felgyorsíthatja a hangulatelemzést, de nem csökkentheti a pontosságát (mivel a stop szavak nem befolyásolják a hangulatot, viszont lassítják az elemzést). 
 
-A leghosszabb negatív értékelés 395 szóból állt, de a stop szavak eltávolítása után már csak 195 szóból.
+A leghosszabb negatív értékelés 395 szóból állt, a stop szavak eltávolítása után viszont már csak 195 szóból.
 
-A stop szavak eltávolítása szintén gyors művelet volt: két értékelési oszlopból több mint 515 000 sorból 3,3 másodperc alatt megtörtént teszt környezetben. A tényleges idő kissé eltérhet a készülék CPU sebességétől, RAM-tól, SSD meglététől és egyéb tényezőktől függően. Az elég rövid végrehajtás miatt, ha ezzel csökkenthető az érzelemelemzés ideje, akkor megéri megtenni.
+A stop szavak eltávolítása gyors művelet is: 515 000 sor két értékelési oszlopából 3,3 másodperc alatt távolította el őket a teszteszköz. A te eszközöd CPU-sebességétől, RAM-jától, SSD-jétől és más tényezőktől függően valamivel több vagy kevesebb időt vehet igénybe. Mivel a művelet viszonylag rövid, érdemes elvégezni, ha gyorsítja a hangulatelemzést.
 
 ```python
 from nltk.corpus import stopwords
 
-# Töltse be a szállodai értékeléseket CSV-ből
+# Load the hotel reviews from CSV
 df = pd.read_csv("../../data/Hotel_Reviews_Filtered.csv")
 
-# Távolítsa el a stop szavakat - sok szöveg esetén lassú lehet!
-# Ryan Han (ryanxjhan a Kaggle-en) nagyszerű bejegyzést írt a különböző stop szavak eltávolítási módszerek teljesítményének méréséről
-# https://www.kaggle.com/ryanxjhan/fast-stop-words-removal # Ryan által ajánlott módszer használata
+# Remove stop words - can be slow for a lot of text!
+# Ryan Han (ryanxjhan on Kaggle) has a great post measuring performance of different stop words removal approaches
+# https://www.kaggle.com/ryanxjhan/fast-stop-words-removal # using the approach that Ryan recommends
 start = time.time()
 cache = set(stopwords.words("english"))
 def remove_stopwords(review):
     text = " ".join([word for word in review.split() if word not in cache])
     return text
 
-# Távolítsa el a stop szavakat mindkét oszlopból
+# Remove the stop words from both columns
 df.Negative_Review = df.Negative_Review.apply(remove_stopwords)   
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Érzelemelemzés végrehajtása
+### Hangulatelemzés végrehajtása
 
-Most kiszámolod az érzelemelemzést mind a negatív, mind a pozitív értékelésekhez, és az eredményt két új oszlopban tárolod. Az érzelem pontosságát az fogja mutatni, hogy összehasonlítod a véleményező pontszámával ugyanarra az értékelésre. Például, ha a negatív értékelés érzelmi töltete 1 (rendkívül pozitív), és a pozitív értékelés is 1, de a véleményező a legalacsonyabb pontszámot adta a szállodának, akkor vagy az értékelő szövege nem felel meg a pontszámnak, vagy az érzelemelemző nem ismerte fel helyesen az érzelmet. Várható, hogy az érzelem pontszámok néha teljesen hibásak lesznek, és ezt gyakran meg lehet magyarázni, pl. az értékelés lehet nagyon szarkasztikus: "Persze, nagyon élveztem, hogy fűtés nélküli szobában aludtam", és az érzelemelemző pozitívnak gondolja, míg egy ember tudja, hogy szarkazmus.
+Most számítsd ki a negatív és a pozitív értékelési oszlopok hangulatelemzésének eredményét, és tárold azokat 2 új oszlopban. A hangulatelemzés eredményét ugyanazon értékelés értékelői pontszámával fogod összehasonlítani. Ha például az elemzés szerint a negatív értékelés hangulata 1-es (rendkívül pozitív hangulat) értékű, a pozitív értékelés hangulata pedig szintén 1-es, az értékelő viszont a lehető legalacsonyabb pontszámot adta a szállodának, akkor vagy az értékelés szövege nem illik a pontszámhoz, vagy a hangulatelemző nem ismerte fel helyesen a hangulatot. Számíts rá, hogy néhány hangulatpontszám teljesen téves lesz; ennek gyakran érthető oka van. Például az értékelés lehet rendkívül szarkasztikus: „Persze, IMÁDTAM fűtés nélküli szobában aludni”, és a hangulatelemző pozitívnak értékelheti, noha egy ember rögtön felismerné a szarkazmust. 
 
-Az NLTK többféle érzelemelemzőt is kínál, amiket kipróbálhatsz, hogy lássad, melyik mennyire pontos. Itt a VADER érzelemelemzést használjuk.
+Az NLTK többféle hangulatelemzőt kínál kipróbálásra; lecserélheted őket, és megnézheted, hogy az eredmény többé-kevésbé pontos-e. Itt a VADER hangulatelemzését használjuk.
 
-
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Egy takarékos, szabályalapú modell a közösségi média szövegeinek érzelemelemzésére. Nyolcadik Nemzetközi Konferencia a Webblogokról és a Közösségi Médiumokról (ICWSM-14). Ann Arbor, MI, 2014. június.
+> Hutto, C.J. és Gilbert, E.E. (2014). VADER: Takarékos, szabályalapú modell a közösségimédia-szövegek hangulatelemzéséhez. Nyolcadik Nemzetközi Webnaplók és Közösségi Média Konferencia (ICWSM-14). Ann Arbor, MI, 2014. június.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
 
-# Hozd létre a vader érzelemelemzőt (az NLTK-ban vannak más lehetőségek is, amelyeket kipróbálhatsz)
+# Create the vader sentiment analyser (there are others in NLTK you can try too)
 vader_sentiment = SentimentIntensityAnalyzer()
-# Hutto, C.J. & Gilbert, E.E. (2014). VADER: Egy takarékos, szabályalapú modell a közösségi média szövegének érzelemelemzéséhez. Nyolcadik Nemzetközi Weblogok és Közösségi Média Konferencia (ICWSM-14). Ann Arbor, MI, 2014 június.
+# Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, June 2014.
 
-# Egy véleményhez 3 bemeneti lehetőség van:
-# Lehet "Nincs negatív", ekkor térj vissza 0-val
-# Lehet "Nincs pozitív", ekkor térj vissza 0-val
-# Lehet egy vélemény, ekkor számold ki az érzelmet
+# There are 3 possibilities of input for a review:
+# It could be "No Negative", in which case, return 0
+# It could be "No Positive", in which case, return 0
+# It could be a review, in which case calculate the sentiment
 def calc_sentiment(review):    
     if review == "No Negative" or review == "No Positive":
         return 0
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Később a programban, amikor készen állsz az érzelem kiszámítására, ezt alkalmazhatod minden értékelésre a következő módon:
+Később, amikor a programban készen állsz a hangulat kiszámítására, minden értékelésre alkalmazhatod az alábbiak szerint:
 
 ```python
-# Adj hozzá egy negatív érzelmi töltetű és egy pozitív érzelmi töltetű oszlopot
+# Add a negative sentiment and positive sentiment column
 print("Calculating sentiment columns for both positive and negative reviews")
 start = time.time()
 df["Negative_Sentiment"] = df.Negative_Review.apply(calc_sentiment)
@@ -330,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Ez körülbelül 120 másodpercet vesz igénybe a számítógépemen, de gépenként eltérő lehet. Ha ki akarod nyomtatni az eredményeket és megnézni, hogy az érzelem egyezik-e az értékeléssel:
+Ez a számítógépemen körülbelül 120 másodpercig tart, de számítógépenként eltérő lehet. Ha ki szeretnéd íratni az eredményeket, és ellenőrizni szeretnéd, hogy a hangulatelemzés megfelel-e az értékelésnek:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -339,41 +338,41 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-A legutolsó teendő a fájllal a kihívás előtt, hogy elmentsd! Érdemes megfontolnod az új oszlopok átrendezését is, hogy könnyebben kezelhetők legyenek (egy ember számára ez csak esztétikai változtatás).
+A fájllal utoljára azt kell tenned, mielőtt felhasználnád a kihívásban, hogy elmented! Érdemes az összes új oszlopot is átrendezned, hogy könnyen tudd használni őket (emberi szemmel ez csak kozmetikai változtatás).
 
 ```python
-# Átrendezni az oszlopokat (Ez csak kozmetikai, de megkönnyíti a későbbi adatfelfedezést)
+# Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
 df = df.reindex(["Hotel_Name", "Hotel_Address", "Total_Number_of_Reviews", "Average_Score", "Reviewer_Score", "Negative_Sentiment", "Positive_Sentiment", "Reviewer_Nationality", "Leisure_trip", "Couple", "Solo_traveler", "Business_trip", "Group", "Family_with_young_children", "Family_with_older_children", "With_a_pet", "Negative_Review", "Positive_Review"], axis=1)
 
 print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Futtasd le az egész kódot a [elemzési jegyzetfüzethez](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (miután lefuttattad a [szűrő jegyzetfüzetet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) a Hotel_Reviews_Filtered.csv fájl előállításához).
+Futtasd le a teljes kódot ehhez: [az elemző jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (miután lefuttattad [a szűrő jegyzetfüzetedet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) a létrehozásához Hotel_Reviews_Filtered.csv fájl).
 
-Ismétlésképpen, a lépések a következők:
+Összefoglalva, a lépések a következők:
 
-1. Az eredeti adathalmaz fájl, a **Hotel_Reviews.csv** az előző leckében került feltérképezésre a [feltérképező jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb) segítségével
-2. A Hotel_Reviews.csv a [szűrő jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) által szűrésre kerül, ami **Hotel_Reviews_Filtered.csv** fájlt eredményez
-3. A Hotel_Reviews_Filtered.csv a [érzelemelemző jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) által feldolgozásra kerül, amely **Hotel_Reviews_NLP.csv** fájlt eredményez
-4. Használd a Hotel_Reviews_NLP.csv-t az alábbi NLP kihívásban
+1. Eredeti adatkészletfájl **Hotel_Reviews.csv** az előző leckében kerül feltárásra a következővel: [az adatfeltáró jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv fájlt szűri a következő: [a szűrő jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) amelynek eredménye **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv fájlt dolgozza fel a következő: [a hangulatelemző jegyzetfüzet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) amelynek eredménye **Hotel_Reviews_NLP.csv**
+4. Használd a Hotel_Reviews_NLP.csv fájlt az alábbi NLP-kihívásban
 
-### Következtetés
+### Összegzés
 
-Amikor elkezdted, volt egy adathalmazod oszlopokkal és adatokkal, de nem mindegyiket lehetett ellenőrizni vagy használni. Feltérképezted az adatokat, kiszűrted, amire nincs szükséged, címkéket hasznos információvá alakítottad, kiszámoltad a saját átlagaidat, hozzáadtál néhány érzelem oszlopot, és remélhetőleg érdekes dolgokat tanultál a természetes szöveg feldolgozásáról.
+Amikor elkezdted, egy oszlopokat és adatokat tartalmazó adatkészleted volt, de nem minden adatot lehetett ellenőrizni vagy felhasználni. Feltártad az adatokat, kiszűrted azt, amire nincs szükséged, a címkéket hasznos formátumra alakítottad, kiszámítottad a saját átlagértékeidet, hozzáadtál néhány hangulatelemzésre szolgáló oszlopot, és remélhetőleg érdekes dolgokat tanultál a természetes nyelvű szövegek feldolgozásáról.
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Kihívás
 
-Most, hogy az adathalmazod elemzésre került érzelem szempontjából, nézd meg, hogy a tanult stratégiákat (pl. klaszterezés) alkalmazva meg tudod-e találni az érzelem körüli mintázatokat.
+Most, hogy elvégezted az adatkészleted hangulatelemzését, próbáld meg alkalmazni az ezen a tananyagon tanult stratégiákat (talán klaszterezést?) hogy mintázatokat találj a hangulatokban. 
 
 ## Áttekintés és önálló tanulás
 
-Vedd [ezt a Learn modult](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) hogy többet tanulj és különböző eszközöket használj a szöveg érzelemének feltérképezésére.
+Végezd el [ezt a Learn modult](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) hogy többet tudj meg, és különböző eszközökkel vizsgálhasd a szövegek hangulatát.
 ## Feladat 
 
-[Próbálj ki egy másik adathalmazt](assignment.md)
+[Próbálj ki egy másik adatkészletet](assignment.md)
 
 ---
 

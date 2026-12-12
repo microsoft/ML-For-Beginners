@@ -1,58 +1,58 @@
-# Utangulizi wa utabiri wa mfululizo wa muda
+# Utangulizi wa utabiri wa mfululizo wa wakati
 
-![Muhtasari wa mfululizo wa muda katika sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Muhtasari wa mfululizo wa wakati katika mchoro wa sketchnote](../../../../translated_images/sw/ml-timeseries.fb98d25f1013fc0c.webp)
 
-> Sketchnote na [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Mchoro wa sketchnote umetengenezwa na [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Katika somo hili na linalofuata, utajifunza kidogo kuhusu utabiri wa mfululizo wa muda, sehemu ya kuvutia na yenye thamani katika ujuzi wa mwanasayansi wa ML ambayo haijulikani sana ikilinganishwa na mada nyingine. Utabiri wa mfululizo wa muda ni kama 'kioo cha uchawi': kwa kuzingatia utendaji wa zamani wa kigezo kama bei, unaweza kutabiri thamani yake ya baadaye.
+Katika somo hili na linalofuata, utajifunza kidogo kuhusu utabiri wa mfululizo wa wakati, sehemu ya kuvutia na yenye manufaa katika hazina ya ujuzi wa mwanasayansi wa ML ambayo haijulikani sana kama mada nyingine. Utabiri wa mfululizo wa wakati ni kama 'mpira wa kioo': kwa kutegemea utendaji wa awali wa kigezo kama vile bei, unaweza kutabiri thamani yake inayoweza kuwa nayo siku zijazo.
 
-[![Utangulizi wa utabiri wa mfululizo wa muda](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Utangulizi wa utabiri wa mfululizo wa muda")
+[![Utangulizi wa utabiri wa mfululizo wa wakati](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Bofya picha hapo juu kwa video kuhusu utabiri wa mfululizo wa muda
+> 🎥 Bofya picha iliyo hapo juu ili kutazama video kuhusu utabiri wa mfululizo wa wakati
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Ni uwanja wa manufaa na wa kuvutia wenye thamani halisi kwa biashara, kutokana na matumizi yake ya moja kwa moja katika masuala ya bei, hesabu, na masuala ya mnyororo wa ugavi. Ingawa mbinu za kujifunza kwa kina zimeanza kutumika kupata maarifa zaidi ili kutabiri utendaji wa baadaye, utabiri wa mfululizo wa muda bado ni uwanja unaotegemea sana mbinu za kawaida za ML.
+Ni nyanja muhimu na ya kuvutia yenye manufaa halisi kwa biashara, ikizingatiwa matumizi yake ya moja kwa moja katika masuala ya bei, hesabu ya bidhaa na mnyororo wa ugavi. Ingawa mbinu za ujifunzaji wa kina zimeanza kutumiwa kupata maarifa zaidi na kuboresha utabiri wa utendaji wa siku zijazo, utabiri wa mfululizo wa wakati bado ni nyanja inayoongozwa kwa kiasi kikubwa na mbinu za kawaida za ML.
 
-> Mtaala wa mfululizo wa muda wa Penn State unaweza kupatikana [hapa](https://online.stat.psu.edu/stat510/lesson/1)
+> Mtaala muhimu wa mfululizo wa wakati wa Penn State unapatikana [hapa](https://online.stat.psu.edu/stat510/lesson/1)
 
 ## Utangulizi
 
-Fikiria unadhibiti safu ya mita za maegesho za kisasa zinazotoa data kuhusu mara ngapi zinatumiwa na kwa muda gani kwa kipindi fulani.
+Tuseme unasimamia safu ya mita mahiri za maegesho zinazotoa data kuhusu mara ngapi zinatumiwa na muda wa matumizi yake kadiri muda unavyopita.
 
-> Je, ungeweza kutabiri, kwa kuzingatia utendaji wa zamani wa mita, thamani yake ya baadaye kulingana na sheria za usambazaji na mahitaji?
+> Je, ungeweza kutabiri thamani yake ya siku zijazo kwa kutegemea utendaji wa awali wa mita hiyo na sheria za ugavi na mahitaji?
 
-Kutabiri kwa usahihi wakati wa kuchukua hatua ili kufanikisha lengo lako ni changamoto inayoweza kushughulikiwa na utabiri wa mfululizo wa muda. Ingawa haitawafurahisha watu kutozwa zaidi wakati wa nyakati za shughuli nyingi wanapotafuta nafasi ya maegesho, itakuwa njia ya uhakika ya kuzalisha mapato ya kusafisha mitaa!
+Kutabiri kwa usahihi wakati wa kuchukua hatua ili kufikia lengo lako ni changamoto inayoweza kutatuliwa kwa utabiri wa mfululizo wa wakati. Kuwatoza watu zaidi wakati wa shughuli nyingi wanapotafuta sehemu ya kuegesha gari hakutawafurahisha, lakini hiyo itakuwa njia ya uhakika ya kupata mapato ya kusafisha mitaa!
 
-Hebu tuchunguze baadhi ya aina za algoriti za mfululizo wa muda na tuanze daftari la kusafisha na kuandaa data. Data utakayochambua imetolewa kutoka kwa mashindano ya utabiri ya GEFCom2014. Inajumuisha miaka 3 ya mzigo wa umeme wa kila saa na thamani za joto kati ya 2012 na 2014. Kwa kuzingatia mifumo ya kihistoria ya mzigo wa umeme na joto, unaweza kutabiri thamani za baadaye za mzigo wa umeme.
+Hebu tuchunguze baadhi ya aina za algoriti za mfululizo wa wakati na tuanze daftari la kuandaa na kusafisha data. Data utakayochanganua imetokana na mashindano ya utabiri ya GEFCom2014. Inajumuisha miaka 3 ya thamani za kila saa za mzigo wa umeme na halijoto kati ya 2012 na 2014. Kwa kutumia mifumo ya kihistoria ya mzigo wa umeme na halijoto, unaweza kutabiri thamani za mzigo wa umeme za siku zijazo.
 
-Katika mfano huu, utajifunza jinsi ya kutabiri hatua moja mbele ya muda, kwa kutumia data ya mzigo wa kihistoria pekee. Kabla ya kuanza, hata hivyo, ni muhimu kuelewa kinachoendelea nyuma ya pazia.
+Katika mfano huu, utajifunza jinsi ya kutabiri hatua moja ya wakati mbele kwa kutumia data ya kihistoria ya mzigo pekee. Hata hivyo, kabla ya kuanza, ni muhimu kuelewa kinachoendelea nyuma ya pazia.
 
-## Baadhi ya ufafanuzi
+## Baadhi ya fasili
 
-Unapokutana na neno 'mfululizo wa muda' unahitaji kuelewa matumizi yake katika muktadha tofauti.
+Unapokutana na istilahi 'mfululizo wa wakati', unahitaji kuelewa matumizi yake katika miktadha kadhaa tofauti.
 
-🎓 **Mfululizo wa muda**
+🎓 **Mfululizo wa wakati**
 
-Katika hisabati, "mfululizo wa muda ni mfululizo wa alama za data zilizoorodheshwa (au zilizoorodheshwa au kuchorwa) kwa mpangilio wa muda. Mara nyingi zaidi, mfululizo wa muda ni mlolongo uliochukuliwa kwa vipindi vya muda vilivyopangwa sawa." Mfano wa mfululizo wa muda ni thamani ya kufunga ya kila siku ya [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Matumizi ya michoro ya mfululizo wa muda na uundaji wa takwimu mara nyingi hukutana katika usindikaji wa ishara, utabiri wa hali ya hewa, utabiri wa matetemeko ya ardhi, na nyanja nyingine ambapo matukio hutokea na alama za data zinaweza kuchorwa kwa muda.
+Katika hisabati, "mfululizo wa wakati ni mfululizo wa pointi za data zilizoorodheshwa (au zilizoorodheshwa au kuchorwa) kwa mpangilio wa wakati. Mara nyingi, mfululizo wa wakati ni mlolongo unaokusanywa katika nyakati zinazofuatana na zilizo na vipindi sawa." Mfano wa mfululizo wa wakati ni thamani ya mwisho ya kila siku ya [Wastani wa Viwanda wa Dow Jones](https://wikipedia.org/wiki/Time_series). Matumizi ya michoro ya mfululizo wa wakati na uundaji wa miundo ya takwimu hupatikana mara nyingi katika uchakataji wa mawimbi, utabiri wa hali ya hewa, utabiri wa matetemeko ya ardhi na nyanja nyingine ambapo matukio hutokea na pointi za data zinaweza kuchorwa kadiri muda unavyopita.
 
-🎓 **Uchambuzi wa mfululizo wa muda**
+🎓 **Uchanganuzi wa mfululizo wa wakati**
 
-Uchambuzi wa mfululizo wa muda ni uchambuzi wa data ya mfululizo wa muda iliyotajwa hapo juu. Data ya mfululizo wa muda inaweza kuchukua aina tofauti, ikiwa ni pamoja na 'mfululizo wa muda uliokatizwa' ambao hugundua mifumo katika mabadiliko ya mfululizo wa muda kabla na baada ya tukio linalokatiza. Aina ya uchambuzi inayohitajika kwa mfululizo wa muda inategemea asili ya data. Data ya mfululizo wa muda yenyewe inaweza kuchukua fomu ya mfululizo wa namba au herufi.
+Uchanganuzi wa mfululizo wa wakati ni uchanganuzi wa data ya mfululizo wa wakati iliyotajwa hapo juu. Data ya mfululizo wa wakati inaweza kuwa katika miundo tofauti, ikiwemo 'mfululizo wa wakati uliokatizwa' unaobaini mifumo katika mabadiliko ya mfululizo wa wakati kabla na baada ya tukio la kukatiza. Aina ya uchanganuzi unaohitajika kwa mfululizo wa wakati hutegemea asili ya data. Data ya mfululizo wa wakati yenyewe inaweza kuwa katika umbo la mfululizo wa nambari au herufi.
 
-Uchambuzi unaofanywa hutumia mbinu mbalimbali, ikiwa ni pamoja na uwanja wa masafa na uwanja wa muda, mstari na usio mstari, na zaidi. [Jifunze zaidi](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) kuhusu njia nyingi za kuchambua aina hii ya data.
+Uchanganuzi unaofanywa hutumia mbinu mbalimbali, zikiwemo za kikoa cha masafa na kikoa cha wakati, za mstari na zisizo za mstari, na nyinginezo. [Jifunze zaidi](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) kuhusu njia nyingi za kuchanganua aina hii ya data.
 
-🎓 **Utabiri wa mfululizo wa muda**
+🎓 **Utabiri wa mfululizo wa wakati**
 
-Utabiri wa mfululizo wa muda ni matumizi ya mfano kutabiri thamani za baadaye kulingana na mifumo inayoonyeshwa na data iliyokusanywa hapo awali kama ilivyotokea zamani. Ingawa inawezekana kutumia mifano ya regression kuchunguza data ya mfululizo wa muda, na fahirisi za muda kama vigezo vya x kwenye mchoro, data kama hiyo inachambuliwa vyema kwa kutumia aina maalum za mifano.
+Utabiri wa mfululizo wa wakati ni matumizi ya modeli kutabiri thamani za siku zijazo kwa kutegemea mifumo inayoonekana katika data iliyokusanywa awali. Ingawa inawezekana kutumia miundo ya urejeshi kuchunguza data ya mfululizo wa wakati kwa kutumia faharasa za wakati kama vigezo vya x kwenye mchoro, data kama hiyo huchanganuliwa vyema kwa kutumia aina maalum za modeli.
 
-Data ya mfululizo wa muda ni orodha ya uchunguzi ulioamriwa, tofauti na data inayoweza kuchambuliwa kwa regression ya mstari. Mfano wa kawaida ni ARIMA, kifupi cha "Autoregressive Integrated Moving Average".
+Data ya mfululizo wa wakati ni orodha ya uchunguzi uliopangwa, tofauti na data inayoweza kuchanganuliwa kwa urejeshi wa mstari. Aina inayotumika sana ni ARIMA, kifupi cha "Wastani Jumuishi Unaohamishika wa Kujirejesha".
 
-[Mifano ya ARIMA](https://online.stat.psu.edu/stat510/lesson/1/1.1) "inaunganisha thamani ya sasa ya mfululizo na thamani za zamani na makosa ya utabiri ya zamani." Zinafaa zaidi kwa kuchambua data ya uwanja wa muda, ambapo data imepangwa kwa muda.
+[Miundo ya ARIMA](https://online.stat.psu.edu/stat510/lesson/1/1.1) "huunganisha thamani ya sasa ya mfululizo na thamani za awali pamoja na makosa ya utabiri ya awali." Inafaa zaidi kwa kuchanganua data ya kikoa cha wakati, ambapo data hupangwa kulingana na wakati.
 
-> Kuna aina kadhaa za mifano ya ARIMA, ambayo unaweza kujifunza kuhusu [hapa](https://people.duke.edu/~rnau/411arim.htm) na ambayo utagusia katika somo linalofuata.
+> Kuna aina kadhaa za miundo ya ARIMA, ambazo unaweza kujifunza kuzihusu [hapa](https://people.duke.edu/~rnau/411arim.htm) na utazigusia katika somo linalofuata.
 
-Katika somo linalofuata, utajenga mfano wa ARIMA kwa kutumia [Mfululizo wa Muda wa Kigezo Kimoja](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), ambao unazingatia kigezo kimoja kinachobadilisha thamani yake kwa muda. Mfano wa aina hii ya data ni [seti ya data hii](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) inayorekodi mkusanyiko wa CO2 wa kila mwezi katika Maobservatori ya Mauna Loa:
+Katika somo linalofuata, utaunda modeli ya ARIMA ukitumia [Mfululizo wa Wakati wa Kigezo Kimoja](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), unaohusu kigezo kimoja kinachobadilika thamani kadiri muda unavyopita. Mfano wa aina hii ya data ni [seti hii ya data](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) inayorekodi wastani wa kila mwezi wa mkusanyiko wa CO2 katika Kituo cha Uangalizi cha Mauna Loa:
 
 |  CO2   | YearMonth | Year  | Month |
 | :----: | :-------: | :---: | :---: |
@@ -69,51 +69,51 @@ Katika somo linalofuata, utajenga mfano wa ARIMA kwa kutumia [Mfululizo wa Muda 
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Tambua kigezo kinachobadilika kwa muda katika seti hii ya data.
+✅ Bainisha kigezo kinachobadilika kadiri muda unavyopita katika seti hii ya data
 
-## Tabia za data ya mfululizo wa muda za kuzingatia
+## Sifa za data ya mfululizo wa wakati za kuzingatia
 
-Unapochunguza data ya mfululizo wa muda, unaweza kugundua kuwa ina [tabia fulani](https://online.stat.psu.edu/stat510/lesson/1/1.1) unazohitaji kuzingatia na kupunguza ili kuelewa vyema mifumo yake. Ukizingatia data ya mfululizo wa muda kama inayoweza kutoa 'ishara' unayotaka kuchambua, tabia hizi zinaweza kufikiriwa kama 'kelele'. Mara nyingi utahitaji kupunguza 'kelele' hii kwa kupunguza baadhi ya tabia hizi kwa kutumia mbinu za takwimu.
+Unapoangalia data ya mfululizo wa wakati, unaweza kugundua kuwa ina [sifa fulani](https://online.stat.psu.edu/stat510/lesson/1/1.1) unazohitaji kuzingatia na kupunguza athari zake ili kuelewa mifumo yake vizuri zaidi. Ukiichukulia data ya mfululizo wa wakati kuwa huenda inatoa 'ishara' unayotaka kuchanganua, sifa hizi zinaweza kuzingatiwa kama 'kelele'. Mara nyingi utahitaji kupunguza 'kelele' hii kwa kusawazisha athari za baadhi ya sifa hizi kwa kutumia mbinu za takwimu.
 
-Hapa kuna dhana unazopaswa kujua ili kuweza kufanya kazi na mfululizo wa muda:
+Hapa kuna baadhi ya dhana unazopaswa kujua ili uweze kufanya kazi na mfululizo wa wakati:
 
-🎓 **Mwelekeo**
+🎓 **Mienendo**
 
-Mwelekeo hufafanuliwa kama ongezeko na upungufu unaoweza kupimwa kwa muda. [Soma zaidi](https://machinelearningmastery.com/time-series-trends-in-python). Katika muktadha wa mfululizo wa muda, ni kuhusu jinsi ya kutumia na, ikiwa ni lazima, kuondoa mwelekeo kutoka kwa mfululizo wako wa muda.
+Mienendo hufafanuliwa kuwa ongezeko na upungufu unaoweza kupimwa kadiri muda unavyopita. [Soma zaidi](https://machinelearningmastery.com/time-series-trends-in-python). Katika muktadha wa mfululizo wa wakati, inahusu jinsi ya kutumia mienendo na, inapohitajika, kuiondoa katika mfululizo wako wa wakati.
 
-🎓 **[Msimu](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
+🎓 **[Mabadiliko ya msimu](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Msimu hufafanuliwa kama mabadiliko ya mara kwa mara, kama vile msimu wa sikukuu ambao unaweza kuathiri mauzo, kwa mfano. [Angalia](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) jinsi aina tofauti za michoro zinavyoonyesha msimu katika data.
+Mabadiliko ya msimu hufafanuliwa kuwa mabadiliko ya mara kwa mara, kama vile ongezeko la shughuli wakati wa likizo ambalo linaweza kuathiri mauzo, kwa mfano. [Tazama](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) jinsi aina tofauti za michoro zinavyoonyesha mabadiliko ya msimu katika data.
 
-🎓 **Vipimo vya mbali**
+🎓 **Thamani zisizo za kawaida**
 
-Vipimo vya mbali viko mbali sana na tofauti ya kawaida ya data.
+Thamani zisizo za kawaida ziko mbali sana na utofauti wa kawaida wa data.
 
 🎓 **Mzunguko wa muda mrefu**
 
-Huru na msimu, data inaweza kuonyesha mzunguko wa muda mrefu kama vile kushuka kwa uchumi kunakodumu zaidi ya mwaka mmoja.
+Bila kutegemea mabadiliko ya msimu, data inaweza kuonyesha mzunguko wa muda mrefu kama vile mdororo wa uchumi unaodumu kwa zaidi ya mwaka mmoja.
 
-🎓 **Tofauti ya mara kwa mara**
+🎓 **Utofauti usiobadilika**
 
-Kwa muda, data fulani huonyesha mabadiliko ya mara kwa mara, kama vile matumizi ya nishati kwa siku na usiku.
+Kadiri muda unavyopita, baadhi ya data huonyesha mabadiliko yasiyobadilika, kama vile matumizi ya nishati wakati wa mchana na usiku.
 
 🎓 **Mabadiliko ya ghafla**
 
-Data inaweza kuonyesha mabadiliko ya ghafla ambayo yanaweza kuhitaji uchambuzi zaidi. Kufungwa kwa ghafla kwa biashara kutokana na COVID, kwa mfano, kulisababisha mabadiliko katika data.
+Data inaweza kuonyesha mabadiliko ya ghafla ambayo huenda yakahitaji uchanganuzi zaidi. Kwa mfano, kufungwa kwa ghafla kwa biashara kutokana na COVID kulisababisha mabadiliko katika data.
 
-✅ Hapa kuna [mchoro wa mfululizo wa muda wa mfano](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) unaoonyesha matumizi ya sarafu ya ndani ya mchezo kwa siku kwa miaka michache. Je, unaweza kutambua yoyote ya tabia zilizoorodheshwa hapo juu katika data hii?
+✅ Huu hapa ni [mfano wa mchoro wa mfululizo wa wakati](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) unaoonyesha sarafu ya ndani ya mchezo iliyotumika kila siku kwa miaka kadhaa. Je, unaweza kutambua sifa zozote zilizoorodheshwa hapo juu katika data hii?
 
-![Matumizi ya sarafu ya ndani ya mchezo](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Matumizi ya sarafu ya ndani ya mchezo](../../../../translated_images/sw/currency.e7429812bfc8c608.webp)
 
-## Zoezi - kuanza na data ya matumizi ya umeme
+## Zoezi - kuanza kutumia data ya matumizi ya umeme
 
-Hebu tuanze kuunda mfano wa mfululizo wa muda ili kutabiri matumizi ya umeme ya baadaye kwa kuzingatia matumizi ya zamani.
+Hebu tuanze kuunda modeli ya mfululizo wa wakati ili kutabiri matumizi ya umeme ya siku zijazo kwa kutumia matumizi ya awali.
 
-> Data katika mfano huu imetolewa kutoka kwa mashindano ya utabiri ya GEFCom2014. Inajumuisha miaka 3 ya mzigo wa umeme wa kila saa na thamani za joto kati ya 2012 na 2014.
+> Data katika mfano huu imetokana na mashindano ya utabiri ya GEFCom2014. Inajumuisha miaka 3 ya thamani za kila saa za mzigo wa umeme na halijoto kati ya 2012 na 2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli na Rob J. Hyndman, "Utabiri wa nishati wa uwezekano: Mashindano ya Utabiri wa Nishati ya Kimataifa 2014 na zaidi", Jarida la Kimataifa la Utabiri, vol.32, no.3, uk. 896-913, Julai-Septemba, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli na Rob J. Hyndman, "Utabiri wa nishati wa uwezekano: Mashindano ya Utabiri wa Nishati Duniani ya 2014 na kuendelea", Jarida la Kimataifa la Utabiri, juz. 32, na. 3, kur. 896-913, Julai-Septemba, 2016.
 
-1. Katika folda ya `working` ya somo hili, fungua faili _notebook.ipynb_. Anza kwa kuongeza maktaba zitakazokusaidia kupakia na kuona data
+1. Katika `working` folda ya somo hili, fungua _notebook.ipynb_ faili. Anza kwa kuongeza maktaba zitakazokusaidia kupakia na kuonyesha data
 
     ```python
     import os
@@ -122,7 +122,7 @@ Hebu tuanze kuunda mfano wa mfululizo wa muda ili kutabiri matumizi ya umeme ya 
     %matplotlib inline
     ```
 
-    Kumbuka, unatumia faili kutoka folda ya `common` iliyojumuishwa ambayo inaweka mazingira yako na kushughulikia upakuaji wa data.
+    Kumbuka, unatumia faili kutoka kwenye `common` folda iliyojumuishwa ambayo huandaa mazingira yako na kushughulikia upakuaji wa data.
 
 2. Kisha, chunguza data kama dataframe kwa kuita `load_data()` na `head()`:
 
@@ -132,7 +132,7 @@ Hebu tuanze kuunda mfano wa mfululizo wa muda ili kutabiri matumizi ya umeme ya 
     energy.head()
     ```
 
-    Unaweza kuona kuwa kuna safu mbili zinazowakilisha tarehe na mzigo:
+    Unaweza kuona kuwa kuna safu wima mbili zinazowakilisha tarehe na mzigo:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -151,9 +151,9 @@ Hebu tuanze kuunda mfano wa mfululizo wa muda ili kutabiri matumizi ya umeme ya 
     plt.show()
     ```
 
-    ![mchoro wa nishati](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![mchoro wa nishati](../../../../translated_images/sw/energy-plot.5fdac3f397a910bc.webp)
 
-4. Sasa, chora wiki ya kwanza ya Julai 2014, kwa kuipatia kama ingizo kwa `energy` katika muundo wa `[kutoka tarehe]: [hadi tarehe]`:
+4. Sasa, chora wiki ya kwanza ya Julai 2014 kwa kuitoa kama ingizo kwa `energy` katika `[from date]: [to date]` muundo:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,29 +162,31 @@ Hebu tuanze kuunda mfano wa mfululizo wa muda ili kutabiri matumizi ya umeme ya 
     plt.show()
     ```
 
-    ![julai](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![Julai](../../../../translated_images/sw/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Mchoro mzuri! Angalia michoro hii na uone kama unaweza kubaini yoyote ya tabia zilizoorodheshwa hapo juu. Tunaweza kusema nini kwa kuona data?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-Katika somo linalofuata, utaunda mfano wa ARIMA ili kuunda baadhi ya utabiri.
+Katika somo linalofuata, utaunda modeli ya ARIMA ili kutoa baadhi ya utabiri.
 
 ---
 
 ## 🚀Changamoto
 
-Tengeneza orodha ya sekta zote na maeneo ya uchunguzi unayoweza kufikiria ambayo yangefaidika na utabiri wa mfululizo wa muda. Je, unaweza kufikiria matumizi ya mbinu hizi katika sanaa? Katika Uchumi? Ikolojia? Uuzaji? Sekta? Fedha? Wapi kwingine?
+Orodhesha sekta na maeneo yote ya uchunguzi unayoweza kufikiria ambayo yangefaidika na utabiri wa mfululizo wa wakati. Je, unaweza kufikiria matumizi ya mbinu hizi katika sanaa? Katika uchumi wa takwimu? Ikolojia? Rejareja? Viwanda? Fedha? Maeneo mengine?
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Mapitio na Kujisomea
+## Marudio na kujisomea
 
-Ingawa hatutazungumzia hapa, mitandao ya neva wakati mwingine hutumika kuboresha mbinu za kawaida za utabiri wa mfululizo wa muda. Soma zaidi kuhusu hayo [katika makala hii](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Ingawa hatutazijadili hapa, wakati mwingine mitandao ya neva hutumiwa kuboresha mbinu za kawaida za utabiri wa mfululizo wa wakati. Soma zaidi kuzihusu [katika makala hii](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
-## Kazi
+## Kazi ya nyumbani
 
-[Chora mfululizo wa muda zaidi](assignment.md)
+[Onyesha mfululizo mwingine wa wakati](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

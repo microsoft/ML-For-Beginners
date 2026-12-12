@@ -1,44 +1,44 @@
-# K-Means clustering
+# Uundaji wa makundi kwa kutumia K-Means
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Katika somo hili, utajifunza jinsi ya kuunda makundi kwa kutumia Scikit-learn na seti ya data ya muziki wa Nigeria uliyoingiza awali. Tutazungumzia misingi ya K-Means kwa Clustering. Kumbuka kwamba, kama ulivyojifunza katika somo la awali, kuna njia nyingi za kufanya kazi na makundi, na mbinu unayotumia inategemea data yako. Tutajaribu K-Means kwa kuwa ni mbinu ya kawaida zaidi ya clustering. Twende kazi!
+Katika somo hili, utajifunza jinsi ya kuunda makundi kwa kutumia Scikit-learn na seti ya data ya muziki wa Nigeria uliyoingiza awali. Tutajadili misingi ya K-Means ya kuunda makundi. Kumbuka kwamba, kama ulivyojifunza katika somo lililopita, kuna njia nyingi za kufanya kazi na makundi na njia utakayotumia hutegemea data yako. Tutajaribu K-Means kwa kuwa ndiyo mbinu ya kawaida zaidi ya kuunda makundi. Tuanze!
 
 Maneno utakayojifunza:
 
-- Silhouette scoring  
-- Njia ya Elbow  
-- Inertia  
-- Variance  
+- Upimaji wa Silhouette
+- Mbinu ya kiwiko
+- Inertia
+- Tofauti
 
 ## Utangulizi
 
-[K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) ni mbinu inayotokana na uwanja wa usindikaji wa ishara. Inatumika kugawanya na kupanga vikundi vya data katika makundi 'k' kwa kutumia mfululizo wa uchunguzi. Kila uchunguzi hufanya kazi ya kuunganisha kipengele cha data kilicho karibu zaidi na 'mean' yake, au kituo cha kundi.
+[Uundaji wa makundi kwa K-Means](https://wikipedia.org/wiki/K-means_clustering) ni mbinu inayotokana na uga wa uchakataji wa mawimbi. Hutumiwa kugawa na kupanga makundi ya data katika makundi ya 'k' kwa kutumia mfululizo wa uchunguzi. Kila uchunguzi husaidia kupanga nukta fulani ya data katika kundi lililo karibu zaidi na 'wastani' wake wa karibu, au nukta ya katikati ya kundi.
 
-Makundi yanaweza kuonyeshwa kama [Voronoi diagrams](https://wikipedia.org/wiki/Voronoi_diagram), ambazo zinajumuisha nukta (au 'mbegu') na eneo lake linalohusiana.
+Makundi yanaweza kuonyeshwa kwa kutumia [michoro ya Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), inayojumuisha nukta (au 'mbegu') na eneo lake linalolingana. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![mchoro wa Voronoi](../../../../translated_images/sw/voronoi.1dc1613fb0439b95.webp)
 
-> infographic na [Jen Looper](https://twitter.com/jenlooper)
+> infografiki kutoka kwa [Jen Looper](https://twitter.com/jenlooper)
 
-Mchakato wa K-Means clustering [hufanyika kwa hatua tatu](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Mchakato wa kuunda makundi kwa K-Means [hufanyika kwa hatua tatu](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algorithimu huchagua idadi ya vituo vya k kwa kuchukua sampuli kutoka seti ya data. Baada ya hapo, inarudia:
-    1. Inapanga kila sampuli kwa kituo kilicho karibu zaidi.
-    2. Inaunda vituo vipya kwa kuchukua thamani ya wastani ya sampuli zote zilizopangwa kwa vituo vya awali.
-    3. Kisha, inahesabu tofauti kati ya vituo vipya na vya zamani na kurudia hadi vituo viwe thabiti.
+1. Algoriti huchagua idadi ya k ya nukta za katikati kwa kuchukua sampuli kutoka kwenye seti ya data. Baada ya hapo, hurudia hatua hizi:
+    1. Hukabidhi kila sampuli kwa kitovu kilicho karibu zaidi.
+    2. Huunda vituo vipya kwa kupata wastani wa thamani za sampuli zote zilizokabidhiwa kwa vituo vya awali.
+    3. Kisha, huhesabu tofauti kati ya vituo vipya na vya zamani na kurudia mchakato huo hadi vituo vitulie.
 
-Changamoto moja ya kutumia K-Means ni kwamba unahitaji kuamua 'k', yaani idadi ya vituo. Kwa bahati nzuri, 'njia ya elbow' husaidia kukadiria thamani nzuri ya kuanzia kwa 'k'. Utajaribu muda si mrefu.
+Hasara moja ya kutumia K-Means ni kwamba utahitaji kubainisha 'k', yaani idadi ya vituo. Kwa bahati nzuri, 'mbinu ya kiwiko' husaidia kukadiria thamani nzuri ya kuanzia ya 'k'. Utaijaribu baada ya muda mfupi.
 
-## Mahitaji ya awali
+## Sharti la awali
 
-Utafanya kazi katika faili ya [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) ya somo hili ambayo inajumuisha uingizaji wa data na usafishaji wa awali uliofanya katika somo la mwisho.
+Katika somo hili utafanya kazi na faili ya [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) inayojumuisha uingizaji wa data na usafishaji wa awali uliofanya katika somo lililopita.
 
 ## Zoezi - maandalizi
 
-Anza kwa kuangalia tena data ya nyimbo.
+Anza kwa kuchunguza tena data ya nyimbo.
 
-1. Unda boxplot, ukitumia `boxplot()` kwa kila safu:
+1. Unda mchoro wa visanduku, ukitumia `boxplot()` kwa kila safu wima:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Anza kwa kuangalia tena data ya nyimbo.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Data hii ina kelele kidogo: kwa kuangalia kila safu kama boxplot, unaweza kuona outliers.
+    Data hii ina kelele kidogo: kwa kuangalia kila safu wima kama mchoro wa visanduku, unaweza kuona thamani za nje.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/sw/boxplots.8228c29dabd0f292.webp)
 
-Unaweza kupitia seti ya data na kuondoa outliers hizi, lakini hiyo itafanya data kuwa ndogo sana.
+Unaweza kupitia seti ya data na kuondoa thamani hizi za nje, lakini hilo litafanya data iwe chache sana.
 
-1. Kwa sasa, chagua safu ambazo utatumia kwa zoezi lako la clustering. Chagua zile zenye viwango vinavyofanana na encode safu ya `artist_top_genre` kama data ya nambari:
+1. Kwa sasa, chagua safu wima utakazotumia kwa zoezi lako la kuunda makundi. Chagua zilizo na masafa yanayofanana na usimbishe safu wima hiyo kama `artist_top_genre` data ya nambari:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Unaweza kupitia seti ya data na kuondoa outliers hizi, lakini hiyo itafanya data
     y = le.transform(y)
     ```
 
-1. Sasa unahitaji kuchagua idadi ya makundi ya kulenga. Unajua kuna aina 3 za muziki ambazo tulizitambua kutoka seti ya data, kwa hivyo jaribu 3:
+1. Sasa unahitaji kuchagua idadi ya makundi unayolenga. Unajua kuna aina 3 za muziki wa nyimbo tulizotenga kutoka kwenye seti ya data, kwa hiyo tujaribu 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Unaweza kupitia seti ya data na kuondoa outliers hizi, lakini hiyo itafanya data
     y_cluster_kmeans
     ```
 
-Unaona array iliyochapishwa na makundi yaliyotabiriwa (0, 1, au 2) kwa kila safu ya dataframe.
+Unaona safu ya makundi yaliyotabiriwa ikichapishwa (0, 1, au 2) kwa kila safu mlalo ya dataframe.
 
-1. Tumia array hii kuhesabu 'silhouette score':
+1. Tumia safu hii kukokotoa 'alama ya silhouette':
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Unaona array iliyochapishwa na makundi yaliyotabiriwa (0, 1, au 2) kwa kila safu
     score
     ```
 
-## Silhouette score
+## Alama ya silhouette
 
-Tafuta silhouette score iliyo karibu na 1. Alama hii inatofautiana kutoka -1 hadi 1, na ikiwa alama ni 1, kundi ni lenye msongamano na limetenganishwa vizuri na makundi mengine. Thamani karibu na 0 inawakilisha makundi yanayofuatana na sampuli zilizo karibu sana na mpaka wa maamuzi wa makundi jirani. [(Chanzo)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Tafuta alama ya silhouette iliyo karibu zaidi na 1. Alama hii hutofautiana kuanzia -1 hadi 1, na ikiwa alama ni 1, kundi ni finyu na limetenganishwa vizuri na makundi mengine. Thamani iliyo karibu na 0 huwakilisha makundi yanayopishana, huku sampuli zikiwa karibu sana na mpaka wa uamuzi wa makundi jirani. [(Chanzo)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Alama yetu ni **.53**, kwa hivyo iko katikati. Hii inaonyesha kuwa data yetu haifai sana kwa aina hii ya clustering, lakini tuendelee.
+Alama yetu ni **.53**, kwa hiyo iko katikati kabisa. Hii inaonyesha kwamba data yetu haifai sana kwa aina hii ya uundaji wa makundi, lakini tuendelee.
 
-### Zoezi - unda modeli
+### Zoezi - tengeneza modeli
 
-1. Ingiza `KMeans` na anza mchakato wa clustering.
+1. Ingiza `KMeans` na uanze mchakato wa kuunda makundi.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Alama yetu ni **.53**, kwa hivyo iko katikati. Hii inaonyesha kuwa data yetu hai
     
     ```
 
-    Kuna sehemu chache hapa zinazostahili maelezo.
+    Kuna sehemu chache hapa zinazohitaji maelezo.
 
-    > 🎓 range: Hizi ni marudio ya mchakato wa clustering  
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Inaamua kizazi cha nambari za bahati nasibu kwa uanzishaji wa vituo." [Chanzo](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)  
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "jumla ya mraba ndani ya kundi" hupima umbali wa wastani wa mraba wa pointi zote ndani ya kundi hadi kituo cha kundi. [Chanzo](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).  
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: Algorithimu za K-Means hujaribu kuchagua vituo ili kupunguza 'inertia', "kipimo cha jinsi makundi yalivyo thabiti ndani." [Chanzo](https://scikit-learn.org/stable/modules/clustering.html). Thamani inaongezwa kwenye variable ya wcss kwa kila marudio.  
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: Katika [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) unaweza kutumia optimization ya 'k-means++', ambayo "inaanzisha vituo kuwa (kwa ujumla) mbali kutoka kwa kila mmoja, na kusababisha matokeo bora zaidi kuliko uanzishaji wa bahati nasibu."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Njia ya Elbow
+### Mbinu ya kiwiko
 
-Hapo awali, ulidhani kwamba, kwa kuwa umelenga aina 3 za muziki, unapaswa kuchagua makundi 3. Lakini je, ni kweli?
+Hapo awali, ulikisia kwamba kwa kuwa umelenga aina 3 za muziki wa nyimbo, unapaswa kuchagua makundi 3. Lakini je, ndivyo ilivyo?
 
-1. Tumia 'njia ya elbow' kuhakikisha.
+1. Tumia 'mbinu ya kiwiko' kuhakikisha.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Hapo awali, ulidhani kwamba, kwa kuwa umelenga aina 3 za muziki, unapaswa kuchag
     plt.show()
     ```
 
-    Tumia variable ya `wcss` uliyounda katika hatua ya awali kuunda chati inayoonyesha mahali ambapo 'kink' katika elbow iko, ambayo inaonyesha idadi bora ya makundi. Labda ni **3**!
+    Tumia `wcss` kigezo ulichounda katika hatua iliyotangulia kutengeneza chati inayoonyesha mahali ambapo 'mkunjo' wa kiwiko upo, unaoashiria idadi bora ya makundi. Labda **ni** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/sw/elbow.72676169eed744ff.webp)
 
 ## Zoezi - onyesha makundi
 
-1. Jaribu mchakato tena, wakati huu ukichagua makundi matatu, na onyesha makundi kama scatterplot:
+1. Jaribu mchakato tena, safari hii ukiweka makundi matatu, kisha uonyeshe makundi kama mchoro wa mtawanyiko:
 
     ```python
     from sklearn.cluster import KMeans
@@ -195,7 +195,7 @@ Hapo awali, ulidhani kwamba, kwa kuwa umelenga aina 3 za muziki, unapaswa kuchag
     plt.show()
     ```
 
-1. Angalia usahihi wa modeli:
+1. Kagua usahihi wa modeli:
 
     ```python
     labels = kmeans.labels_
@@ -207,46 +207,48 @@ Hapo awali, ulidhani kwamba, kwa kuwa umelenga aina 3 za muziki, unapaswa kuchag
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Usahihi wa modeli hii si mzuri sana, na umbo la makundi linakupa dalili kwa nini.
+    Usahihi wa modeli hii si mzuri sana, na umbo la makundi linaashiria sababu yake. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/sw/clusters.b635354640d8e4fd.webp)
 
-    Data hii haina uwiano mzuri, haina uhusiano wa kutosha, na kuna tofauti kubwa sana kati ya thamani za safu ili kuunda makundi vizuri. Kwa kweli, makundi yanayoundwa huenda yameathiriwa sana au yamepotoshwa na aina tatu za muziki tulizotambua hapo juu. Hii ilikuwa mchakato wa kujifunza!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Katika nyaraka za Scikit-learn, unaweza kuona kwamba modeli kama hii, yenye makundi yasiyo na mipaka dhahiri, ina tatizo la 'variance':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infographic kutoka Scikit-learn
+    ![problem models](../../../../translated_images/sw/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
-## Variance
+## Tofauti
 
-Variance inafafanuliwa kama "wastani wa tofauti za mraba kutoka kwa Mean" [(Chanzo)](https://www.mathsisfun.com/data/standard-deviation.html). Katika muktadha wa tatizo hili la clustering, inahusu data ambayo nambari za seti yetu ya data zina mwelekeo wa kutofautiana sana kutoka kwa wastani.
+Tofauti hufafanuliwa kama "wastani wa tofauti zilizoinuliwa kwa mraba kutoka kwa Wastani" [(Chanzo)](https://www.mathsisfun.com/data/standard-deviation.html). Katika muktadha wa tatizo hili la kuunda makundi, inarejelea data ambayo nambari katika seti yetu ya data huwa zinatofautiana sana na wastani. 
 
-✅ Huu ni wakati mzuri wa kufikiria njia zote unazoweza kutumia kurekebisha tatizo hili. Kuboresha data kidogo zaidi? Kutumia safu tofauti? Kutumia algorithimu tofauti? Kidokezo: Jaribu [kusawazisha data yako](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) ili kuifanya kuwa ya kawaida na ujaribu safu nyingine.
+✅ Huu ni wakati mzuri wa kufikiria njia zote unazoweza kutumia kurekebisha tatizo hili. Rekebisha data zaidi? Tumia safu wima tofauti? Tumia algoriti tofauti? Kidokezo: Jaribu [kusawazisha data yako](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) ili kuisawazisha na kujaribu safu wima nyingine.
 
-> Jaribu '[kikokotoo cha variance](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' ili kuelewa dhana hii zaidi.
+> Jaribu hiki '[kikokotoo cha tofauti](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' ili kuelewa dhana hii zaidi.
 
 ---
 
 ## 🚀Changamoto
 
-Tumia muda na notebook hii, ukibadilisha vigezo. Je, unaweza kuboresha usahihi wa modeli kwa kusafisha data zaidi (kwa mfano, kuondoa outliers)? Unaweza kutumia uzito ili kutoa uzito zaidi kwa sampuli fulani za data. Je, ni nini kingine unaweza kufanya ili kuunda makundi bora?
+Tumia muda kufanya majaribio kwenye daftari hili, ukirekebisha vigezo. Je, unaweza kuboresha usahihi wa modeli kwa kusafisha data zaidi (kwa mfano, kuondoa thamani za nje)? Unaweza kutumia uzani ili kuzipa sampuli fulani za data uzito zaidi. Ni nini kingine unachoweza kufanya ili kuunda makundi bora zaidi?
 
-Kidokezo: Jaribu kusawazisha data yako. Kuna msimbo ulio na maoni katika notebook unaoongeza scaling ya kawaida ili kufanya safu za data zifanane zaidi kwa karibu katika suala la viwango. Utagundua kwamba ingawa silhouette score inashuka, 'kink' katika grafu ya elbow inakuwa laini. Hii ni kwa sababu kuacha data bila kusawazishwa kunaruhusu data yenye tofauti ndogo kuwa na uzito zaidi. Soma zaidi kuhusu tatizo hili [hapa](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Kidokezo: Jaribu kusawazisha data yako. Kuna msimbo uliowekwa maoni kwenye daftari unaoongeza usawazishaji sanifu ili safu wima za data zifanane zaidi katika masafa. Utagundua kwamba ingawa alama ya silhouette hupungua, 'kukunja' kwa grafu ya kiwiko kunalainika. Hii ni kwa sababu kuacha data bila kusawazishwa huruhusu data yenye tofauti ndogo kuwa na uzito zaidi. Soma zaidi kuhusu tatizo hili [hapa](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Mapitio na Kujisomea
+## Mapitio na kujisomea
 
-Angalia Simulator ya K-Means [kama hii](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Unaweza kutumia zana hii kuonyesha pointi za data za sampuli na kuamua vituo vyake. Unaweza kuhariri nasibu ya data, idadi ya makundi na idadi ya vituo. Je, hii inakusaidia kupata wazo la jinsi data inaweza kugawanywa?
+Angalia Kigezeshaji cha K-Means [kama hiki](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Unaweza kutumia zana hii kuonyesha nukta za sampuli za data na kubainisha vituo vyake. Unaweza kuhariri ubahatishaji wa data, idadi ya makundi na idadi ya vituo. Je, hii inakusaidia kuelewa jinsi data inavyoweza kupangwa katika makundi?
 
-Pia, angalia [handout hii kuhusu K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) kutoka Stanford.
+Pia, angalia [hiki kijitabu kuhusu K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) kutoka Stanford.
 
-## Kazi
+## Kazi ya kufanya
 
-[Jaribu mbinu tofauti za clustering](assignment.md)
+[Jaribu mbinu tofauti za kuunda makundi](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

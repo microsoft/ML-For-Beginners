@@ -1,17 +1,17 @@
 # Klasifikátory kuchyní 1
 
-V této lekci použijete dataset, který jste si uložili z minulé lekce, plný vyvážených, čistých dat o kuchyních.
+V této lekci použijete datovou sadu, kterou jste si uložili v minulé lekci. Obsahuje čistá, nevyvážená data o kuchyních.
 
-Tento dataset použijete s různými klasifikátory k _predikci dané národní kuchyně na základě skupiny surovin_. Při tom se dozvíte více o některých způsobech, jak lze algoritmy využít pro klasifikační úlohy.
+Tuto datovou sadu použijete s různými klasifikátory, abyste _na základě skupiny ingrediencí předpověděli národní kuchyni_. Přitom se dozvíte více o některých způsobech, jak lze algoritmy využít při klasifikačních úlohách.
 
-## [Přednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Příprava
 
-Pokud jste dokončili [Lekci 1](../1-Introduction/README.md), ujistěte se, že soubor _cleaned_cuisines.csv_ existuje v kořenové složce `/data` pro tyto čtyři lekce.
+Pokud jste dokončili [Lekci 1](../1-Introduction/README.md), ujistěte se, že _vyčištěný soubor_cuisines.csv_ se nachází v kořenové `/data` složce pro tyto čtyři lekce.
 
-## Cvičení - predikce národní kuchyně
+## Cvičení – předpovězte národní kuchyni
 
-1. Pracujte ve složce _notebook.ipynb_ v této lekci, importujte tento soubor spolu s knihovnou Pandas:
+1. V této lekci pracujte ve složce _notebook.ipynb_ a importujte tento soubor spolu s knihovnou Pandas:
 
     ```python
     import pandas as pd
@@ -34,13 +34,14 @@ Pokud jste dokončili [Lekci 1](../1-Introduction/README.md), ujistěte se, že 
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Rozdělte X a y do dvou dataframe pro trénování. `cuisine` může být dataframe s popisky:
+1. Rozdělte souřadnice X a y do dvou datových rámců určených k trénování. `cuisine` může být datový rámec se štítky:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,14 +59,14 @@ Pokud jste dokončili [Lekci 1](../1-Introduction/README.md), ujistěte se, že 
     Name: cuisine, dtype: object
     ```
 
-1. Odstraňte sloupec `Unnamed: 0` a sloupec `cuisine` pomocí `drop()`. Zbytek dat uložte jako trénovací vlastnosti:
+1. Odeberte tento `Unnamed: 0` sloupec a `cuisine` sloupec, přičemž `drop()`. Zbývající data uložte jako trénovatelné příznaky:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Vaše vlastnosti vypadají takto:
+    Vaše příznaky vypadají takto:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,116 +76,127 @@ Pokud jste dokončili [Lekci 1](../1-Introduction/README.md), ujistěte se, že 
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Nyní jste připraveni na trénování modelu!
+Nyní jste připraveni natrénovat svůj model!
 
-## Volba klasifikátoru
+## Výběr klasifikátoru
 
-Nyní, když jsou data čistá a připravená k tréninku, musíte se rozhodnout, který algoritmus použít.
+Teď, když jsou vaše data čistá a připravená k trénování, musíte se rozhodnout, který algoritmus pro tento úkol použít. 
 
-Scikit-learn řadí klasifikaci pod Supervised Learning a v této kategorii najdete mnoho způsobů, jak klasifikovat. [Pestrá nabídka](https://scikit-learn.org/stable/supervised_learning.html) může být zpočátku ohromující. Následující metody zahrnují klasifikační techniky:
+Scikit-learn řadí klasifikaci pod učení s učitelem a v této kategorii najdete mnoho způsobů klasifikace. [Tato rozmanitost](https://scikit-learn.org/stable/supervised_learning.html) může být zpočátku poněkud matoucí. Všechny následující metody zahrnují klasifikační techniky:
 
 - Lineární modely
-- Support Vector Machines
-- Stochastic Gradient Descent
-- Nejbližší sousedé
-- Gaussian procesy
+- Metody podpůrných vektorů
+- Stochastický gradientní sestup
+- Metody nejbližších sousedů
+- Gaussovské procesy
 - Rozhodovací stromy
-- Ensemble metody (voting Classifier)
-- Multitřídní a vícevýstupové algoritmy (multitřídní a multilabel klasifikace, multitřídní vícevýstupová klasifikace)
+- Ensemble metody (hlasovací klasifikátor)
+- Algoritmy pro vícetřídní klasifikaci a více výstupů (vícetřídní klasifikace a klasifikace s více štítky, vícetřídní klasifikace s více výstupy)
 
-> Můžete také použít [neurální sítě k klasifikaci dat](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ale to je mimo rozsah této lekce.
+> Klasifikovat data můžete také pomocí [neuronových sítí](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ale to přesahuje rámec této lekce.
 
-### Jaký klasifikátor zvolit?
+### Který klasifikátor zvolit?
 
-Takže, jaký klasifikátor zvolit? Často je dobré zkusit několik a hledat dobrý výsledek. Scikit-learn nabízí [porovnání vedle sebe](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na vytvořeném datasetu, kde porovnává KNeighbors, SVC dvěma způsoby, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB a QuadraticDiscrinationAnalysis a výsledky vizualizuje:
+Který klasifikátor byste tedy měli zvolit? Často je dobrým způsobem, jak to ověřit, vyzkoušet jich několik a hledat dobrý výsledek. Scikit-learn nabízí [přímé srovnání](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na vytvořené datové sadě, které porovnává KNeighbors, dvě varianty SVC, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB a QuadraticDiscrinationAnalysis a vizuálně znázorňuje výsledky: 
 
-![comparison of classifiers](../../../../translated_images/cs/comparison.edfab56193a85e7f.webp)
+![srovnání klasifikátorů](../../../../translated_images/cs/comparison.edfab56193a85e7f.webp)
 > Grafy vytvořené v dokumentaci Scikit-learn
 
-> AutoML tento problém elegantně řeší tím, že tyto porovnání provádí v cloudu, což vám umožňuje vybrat nejlepší algoritmus pro vaše data. Vyzkoušejte to [zde](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML tento problém elegantně řeší tím, že tato srovnání provádí v cloudu, takže si můžete vybrat nejlepší algoritmus pro svá data. Vyzkoušejte jej [zde](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### Lepší přístup
 
-Lepší než hádat naslepo je sledovat nápady z tohoto stahovatelného [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Zde zjistíte, že pro náš multitřídní problém máme několik možností:
+Lepší než bezhlavé hádání je však řídit se principy uvedenými v tomto souboru ke stažení [tahákem k ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Zde zjistíme, že pro náš problém s více třídami máme několik možností:
 
-![cheatsheet for multiclass problems](../../../../translated_images/cs/cheatsheet.07a475ea444d2223.webp)
-> Úsek z Microsoft Algorithm Cheat Sheet, zobrazující možnosti multitřídní klasifikace
+![tahák pro problémy s více třídami](../../../../translated_images/cs/cheatsheet.07a475ea444d2223.webp)
+> Část taháku Microsoftu k algoritmům s podrobnostmi o možnostech vícetřídní klasifikace
 
-✅ Stáhněte si tento cheat sheet, vytiskněte si ho a pověste na zeď!
+✅ Stáhněte si tento tahák, vytiskněte ho a pověste na zeď!
 
-### Uvažování
+### Úvaha
 
-Podívejme se, zda můžeme logicky projít různými přístupy vzhledem k daným omezením:
+Zkusme se na základě daných omezení zamyslet nad různými přístupy:
 
-- **Neurální sítě jsou příliš náročné**. Vzhledem k našemu čistému, ale minimálnímu datasetu a tomu, že trénink probíhá lokálně přes notebooky, jsou neurální sítě příliš těžkopádné na tento úkol.
-- **Žádný klasifikátor pro dvě třídy**. Nepoužíváme klasifikátor pro dvě třídy, takže vylučujeme one-vs-all.
-- **Rozhodovací strom nebo logistická regrese by mohly fungovat**. Rozhodovací strom může fungovat, nebo logistická regrese pro multitřídní data.
-- **Multitřídní Boosted Decision Trees řeší jiný problém**. Multitřídní boosted decision tree je nejvhodnější pro neparametrické úlohy, např. úlohy navržené pro budování žebříčků, takže pro nás není užitečný.
+- **Neuronové sítě jsou příliš náročné**. Vzhledem k tomu, že naše datová sada je čistá, ale malá, a trénování probíhá lokálně v noteboocích, jsou neuronové sítě pro tento úkol příliš náročné.
+- **Dvou třídní klasifikátor potřebuje strategii pro více tříd**. Můžeme použít strategii one-vs-rest a natrénovat binární klasifikátor pro každou kuchyni oproti všem ostatním.
+- **Rozhodovací strom nebo logistická regrese by mohly fungovat**. Pro data s více třídami by mohl fungovat rozhodovací strom nebo logistická regrese. 
+- **Vícetřídní zesílené rozhodovací stromy řeší jiný problém**. Vícetřídní zesílený rozhodovací strom se nejlépe hodí pro neparametrické úlohy, například pro úlohy zaměřené na vytváření žebříčků, takže se nám nehodí.
 
-### Použití Scikit-learn
+### Použití Scikit-learn 
 
-Budeme používat Scikit-learn k analýze našich dat. Existuje však mnoho způsobů, jak v Scikit-learn použít logistickou regresi. Podívejte se na [parametry, které lze předat](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+K analýze našich dat použijeme Scikit-learn. Logistickou regresi lze ale v Scikit-learn použít mnoha způsoby. Podívejte se na [parametry, které lze předat](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-V zásadě jsou dva důležité parametry - `multi_class` a `solver` - které musíme specifikovat, když požadujeme, aby Scikit-learn provedl logistickou regresi. Hodnota `multi_class` určuje chování. Hodnota `solver` určuje, jaký algoritmus se použije. Ne všechny solvery lze použít se všemi hodnotami `multi_class`.
+Musíme zvolit strategii pro více tříd a `solver` když požádáme Scikit-learn, aby provedl logistickou regresi. Solver určuje, který algoritmus se použije k natrénování modelu. Parametr `multi_class` byl ve Scikit-learn 1.5 označen jako zastaralý a později byl odstraněn, proto použijeme `OneVsRestClassifier` k výslovnému výběru strategie one-vs-rest.
 
-Podle dokumentace v případě multitřídy:
+Podle dokumentace trénovací algoritmus v případě více tříd:
 
-- **Používá schéma one-vs-rest (OvR)**, pokud je volba `multi_class` nastavena na `ovr`
-- **Používá funkci ztráty křížové entropie**, pokud je volba `multi_class` nastavena na `multinomial`. (Momentálně jsou volby `multinomial` podporovány pouze solvery ‘lbfgs’, ‘sag’, ‘saga’ a ‘newton-cg’)."
+- **Používá strategii one-vs-rest (OvR) schéma** když `LogisticRegression` je obalen třídou [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Tím se natrénuje jeden binární klasifikátor pro každou třídu a můžeme použít `liblinear` solver, který podporuje pouze binární klasifikaci.
+- **Používá ztrátovou funkci multinomické křížové entropie** když `LogisticRegression` se použije přímo se solverem, který podporuje klasifikaci s více třídami, například `lbfgs`, `sag`, `saga`nebo `newton-cg`.
 
-> 🎓 ‘Schéma’ zde může být buď 'ovr' (one-vs-rest) nebo 'multinomial'. Jelikož je logistická regrese primárně navržena pro binární klasifikaci, tato schémata jí umožňují lépe zvládat multitřídní klasifikační úkoly. [zdroj](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 „Schéma“ zde může být buď „ovr“ (one-vs-rest) nebo „multinomial“. Logistická regrese je totiž navržena především pro binární klasifikaci a tato schémata jí umožňují lépe zvládat úlohy s více třídami. [zdroj](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 ‘Solver’ je definován jako „algoritmus použitý v optimalizačním problému“. [zdroj](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 „Solver“ je definován jako „algoritmus používaný při optimalizační úloze“. [zdroj](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn nabízí tuto tabulku, která vysvětluje, jak jednotlivé solvery zvládají různé výzvy datových struktur:
+Scikit-learn nabízí tuto tabulku, která vysvětluje, jak solvery zvládají různé výzvy spojené s různými typy datových struktur:
 
-![solvers](../../../../translated_images/cs/solvers.5fc648618529e627.webp)
+![solvery](../../../../translated_images/cs/solvers.5fc648618529e627.webp)
 
-## Cvičení - rozdělení dat
+## Cvičení – rozdělení dat
 
-Můžeme se zaměřit na logistickou regresi pro náš první tréninkový pokus, protože jste se o ní nedávno učili v předchozí lekci.
-Rozdělte svá data do tréninkových a testovacích skupin voláním funkce `train_test_split()`:
+Při prvním pokusu o trénování se můžeme zaměřit na logistickou regresi, protože jste se s ní nedávno seznámili v předchozí lekci.
+Rozdělte data na trénovací a testovací skupiny voláním `train_test_split()`, přičemž zachováte poměry jednotlivých tříd pomocí `stratify`. Poté použijte SMOTE pouze na trénovací data:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Cvičení - aplikace logistické regrese
+Testovací sadu nikdy převzorkovávejte: měla by obsahovat pouze původní recepty s jejich přirozeným rozložením tříd. Použití SMOTE před rozdělením dat způsobí únik informací mezi trénovací a testovací sadou a může nadhodnotit skóre vyhodnocení.
 
-Protože používáte multitřídní případ, musíte zvolit, jaké _schéma_ použít a jaký _solver_ nastavit. Použijte LogisticRegression s multitřídním nastavením a **liblinear** solverem k tréninku.
+## Cvičení – použití logistické regrese
 
-1. Vytvořte logistickou regresi s multi_class nastaveným na `ovr` a solverem `liblinear`:
+Protože pracujete s více třídami, musíte zvolit, které _schéma_ použít a který _solver_ nastavit. Obalte LogisticRegression třídou OneVsRestClassifier a k trénování použijte solver **liblinear** .
+
+1. Vytvořte logistickou regresi one-vs-rest a nastavte solver na `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Vyzkoušejte jiný solver, například `lbfgs`, který je často nastaven jako výchozí
+    ✅ Vyzkoušejte jiný solver, například `lbfgs`, který bývá často nastaven jako výchozí
 
-    > Poznámka: použijte funkci Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) k zploštění dat v případě potřeby.
+    > Note, use Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) function to flatten your data when needed.
 
-    Přesnost je dobrá, přes **80 %**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Model si můžete vyzkoušet na jednom řádku dat (#50):
+1. Tento model si můžete vyzkoušet na jednom řádku dat (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Výsledek je vytisknut:
+    Výsledek se vypíše:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Vyzkoušejte jiný řádek a ověřte výsledky
-1. Pokud se do toho ponoříte hlouběji, můžete zkontrolovat přesnost tohoto předpovědního výsledku:
+   ✅ Zkuste jiné číslo řádku a zkontrolujte výsledky
+
+1. Pokud chcete jít více do hloubky, můžete ověřit přesnost této predikce:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,53 +208,52 @@ Protože používáte multitřídní případ, musíte zvolit, jaké _schéma_ p
     topPrediction.head()
     ```
 
-    Výsledek je vytištěn - indická kuchyně je jeho nejlepší odhad s dobrou pravděpodobností:
+    Výsledek se vypíše – nejlepším odhadem je korejská kuchyně s vysokou pravděpodobností:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Můžete vysvětlit, proč je model docela jistý, že se jedná o indickou kuchyni?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Získejte více podrobností vytištěním klasifikační zprávy, jak jste to dělali v lekcích o regresi:
+1. Podrobnější informace získáte výpisem klasifikačního přehledu, stejně jako v lekcích o regresi:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | přesnost | úplnost | skóre F1 | počet případů |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | čínská      | 0.72      | 0.71   | 0.72     | 133     |
+    | indická       | 0.92      | 0.95   | 0.94     | 179     |
+    | japonská     | 0.62      | 0.68   | 0.65     | 96      |
+    | korejská       | 0.85      | 0.77   | 0.81     | 240     |
+    | thajská         | 0.70      | 0.77   | 0.73     | 87      |
+    | přesnost     |           |        | 0.79     | 735     |
+    | makro průměr    | 0.76      | 0.78   | 0.77     | 735     |
+    | vážený průměr | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀 Výzva
+## 🚀Výzva
 
-V této lekci jste použili vyčištěná data k vytvoření modelu strojového učení, který dokáže předpovědět národní kuchyni na základě řady ingrediencí. Věnujte čas přečtení si mnoha možností, které Scikit-learn poskytuje pro klasifikaci dat. Ponořte se hlouběji do konceptu „solver“ (řešiče), abyste pochopili, co se děje za scénou.
+V této lekci jste použili vyčištěná data k vytvoření modelu strojového učení, který dokáže na základě seznamu ingrediencí předpovědět národní kuchyni. Věnujte čas prohlédnutí mnoha možností, které Scikit-learn nabízí pro klasifikaci dat. Prozkoumejte podrobněji koncept „solver“, abyste pochopili, co se děje na pozadí.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Ponořte se více do matematiky za logistickou regresí v [této lekci](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf).
+Ponořte se trochu hlouběji do matematiky, která stojí za logistickou regresí, v [této lekci](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Zadání 
 
-## Zadání
-
-[Studujte řešiče](assignment.md)
+[Prostudujte si řešiče](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Upozornění**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

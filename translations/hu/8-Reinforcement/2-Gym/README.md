@@ -1,32 +1,34 @@
-# CartPole Gördeszkázás
+# CartPole korcsolyázás
 
-Az előző leckében megoldott probléma talán játékszerűnek tűnhet, és nem igazán alkalmazhatónak a valós életben. Ez azonban nem így van, mivel sok valós probléma is hasonló helyzetet mutat – például sakk vagy Go játék közben. Ezek hasonlóak, mert van egy táblánk adott szabályokkal és egy **diszkrét állapot**.
+Az előző leckében megoldott probléma játékszerűnek tűnhet, és talán nem igazán alkalmazható valós helyzetekben. Ez azonban nem így van, mert számos valós probléma is hasonló helyzetet jelent – például a sakk vagy a Go. Ezek azért hasonlóak, mert itt is van egy adott szabályokkal rendelkező táblánk és egy **diszkrét állapot**.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Bevezetés
 
-Ebben a leckében ugyanazokat az elveket alkalmazzuk a Q-Learning során egy **folytonos állapotú** problémára, azaz egy olyan állapotra, amelyet egy vagy több valós szám határoz meg. A következő problémával foglalkozunk:
+Ebben a leckében a Q-Learning alapelveit alkalmazzuk egy olyan problémára, amelynek **folytonos állapota van**, vagyis az állapotot egy vagy több valós szám határozza meg. A következő problémával foglalkozunk:
 
-> **Probléma**: Ha Péter el akar menekülni a farkas elől, gyorsabban kell tudnia mozogni. Megnézzük, hogyan tanulhat meg Péter gördeszkázni, különösen egyensúlyozni, a Q-Learning segítségével.
+> **Probléma**: Ha Peter el akar menekülni a farkas elől, gyorsabban kell tudnia mozogni. Megnézzük, hogyan tanulhat meg Peter korcsolyázni, különösen az egyensúlyozást, a Q-Learning segítségével.
 
-![A nagy szökés!](../../../../8-Reinforcement/2-Gym/images/escape.png)
+![A nagy szökés!](../../../../translated_images/hu/escape.18862db9930337e3.webp)
 
-> Péter és barátai kreatívak lesznek, hogy elmeneküljenek a farkas elől! Kép: [Jen Looper](https://twitter.com/jenlooper)
+> Peter és barátai kreatív megoldást találnak a farkas elől való menekülésre! A kép forrása: [Jen Looper](https://twitter.com/jenlooper)
 
-Egy egyszerűsített egyensúlyozási problémát fogunk használni, amelyet **CartPole** problémának neveznek. A CartPole világában van egy vízszintes csúszka, amely balra vagy jobbra mozoghat, és a cél az, hogy egy függőleges rudat egyensúlyban tartsunk a csúszka tetején.
+Az egyensúlyozás egy egyszerűsített változatát fogjuk használni, amelyet **CartPole-nak** neveznek. A cartpole-világban egy vízszintes csúszkánk van, amely balra vagy jobbra mozoghat, a cél pedig egy függőleges rúd egyensúlyban tartása a csúszka tetején.
+
+<img alt="a cartpole" src="../../../../translated_images/hu/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
 ## Előfeltételek
 
-Ebben a leckében az **OpenAI Gym** nevű könyvtárat fogjuk használni különböző **környezetek** szimulálására. A lecke kódját futtathatod helyben (például Visual Studio Code-ban), ebben az esetben a szimuláció egy új ablakban nyílik meg. Ha online futtatod a kódot, néhány módosítást kell végezned, ahogy azt [itt](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7) leírták.
+Ebben a leckében egy **OpenAI Gym** nevű könyvtárat fogunk használni különböző **környezetek**. szimulálására. A lecke kódját helyben is futtathatod, (például Visual Studio Code-ban), ilyenkor a szimuláció egy új ablakban nyílik meg. Ha online futtatod a kódot, előfordulhat, hogy módosítanod kell rajta a leírtak szerint [itt](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
 
 ## OpenAI Gym
 
-Az előző leckében a játék szabályait és az állapotot a saját magunk által definiált `Board` osztály határozta meg. Itt egy speciális **szimulációs környezetet** fogunk használni, amely szimulálja az egyensúlyozó rúd mögötti fizikát. Az egyik legnépszerűbb szimulációs környezet a megerősítéses tanulási algoritmusokhoz a [Gym](https://gym.openai.com/), amelyet az [OpenAI](https://openai.com/) tart fenn. Ezzel a Gymmel különböző **környezeteket** hozhatunk létre, a CartPole szimulációtól kezdve az Atari játékokig.
+Az előző leckében a játék szabályait és az állapotot az általunk meghatározott `Board` osztály adta meg. Itt egy speciális **szimulációs környezetet**, fogunk használni, amely az egyensúlyozó rúd mögötti fizikát szimulálja. A megerősítéses tanulási algoritmusok betanítására szolgáló egyik legnépszerűbb szimulációs környezet neve [Gym](https://gym.openai.com/), amelyet az [OpenAI](https://openai.com/)tart karban. Ezzel a Gymmel különféle **környezeteket** hozhatunk létre, a cartpole-szimulációtól kezdve az Atari-játékokig.
 
-> **Megjegyzés**: Az OpenAI Gym által elérhető egyéb környezeteket [itt](https://gym.openai.com/envs/#classic_control) találod.
+> **Megjegyzés**: Az OpenAI Gymben elérhető további környezeteket [itt](https://gym.openai.com/envs/#classic_control). 
 
-Először telepítsük a Gymet és importáljuk a szükséges könyvtárakat (kódblokk 1):
+Elsőként telepítsük a gymet, és importáljuk a szükséges könyvtárakat (1. kódblokk):
 
 ```python
 import sys
@@ -38,13 +40,13 @@ import numpy as np
 import random
 ```
 
-## Gyakorlat - CartPole környezet inicializálása
+## Gyakorlat – cartpole-környezet inicializálása
 
-Ahhoz, hogy a CartPole egyensúlyozási problémával dolgozzunk, inicializálnunk kell a megfelelő környezetet. Minden környezethez tartozik:
+A cartpole-egyensúlyozási probléma megoldásához inicializálnunk kell a megfelelő környezetet. Minden környezethez tartozik egy:
 
-- **Megfigyelési tér**, amely meghatározza az információ szerkezetét, amelyet a környezettől kapunk. A CartPole problémában a rúd helyzetét, sebességét és néhány más értéket kapunk.
+- **Megfigyelési tér** amely meghatározza a környezettől kapott információ szerkezetét. A cartpole-problémánál megkapjuk a rúd helyzetét és sebességét, valamint néhány további értéket.
 
-- **Akciótér**, amely meghatározza a lehetséges akciókat. Esetünkben az akciótér diszkrét, és két akcióból áll - **balra** és **jobbra**. (kódblokk 2)
+- **Művelettér** amely meghatározza a lehetséges műveleteket. Esetünkben a művelettér diszkrét, és két műveletből áll: **balra** és **jobbra**. (2. kódblokk)
 
 1. Az inicializáláshoz írd be a következő kódot:
 
@@ -55,11 +57,11 @@ Ahhoz, hogy a CartPole egyensúlyozási problémával dolgozzunk, inicializálnu
     print(env.action_space.sample())
     ```
 
-Ahhoz, hogy lássuk, hogyan működik a környezet, futtassunk egy rövid szimulációt 100 lépésig. Minden lépésnél megadunk egy akciót, amelyet végre kell hajtani – ebben a szimulációban véletlenszerűen választunk egy akciót az `action_space`-ből.
+A környezet működésének megismeréséhez futtassunk egy rövid, 100 lépéses szimulációt. Minden lépésben megadjuk az egyik végrehajtandó műveletet – ebben a szimulációban egyszerűen véletlenszerűen választunk egyet a következők közül: `action_space`. 
 
 1. Futtasd az alábbi kódot, és nézd meg, mi történik.
 
-    ✅ Ne feledd, hogy ezt a kódot helyi Python telepítésen futtatni előnyösebb! (kódblokk 3)
+    ✅ Ezt a kódot lehetőleg helyi Python-telepítésen futtasd! (3. kódblokk)
 
     ```python
     env.reset()
@@ -70,11 +72,11 @@ Ahhoz, hogy lássuk, hogyan működik a környezet, futtassunk egy rövid szimul
     env.close()
     ```
 
-    Valami hasonlót kell látnod, mint ez a kép:
+    Ehhez a képhez hasonlót kell látnod:
 
-    ![nem egyensúlyozó CartPole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. A szimuláció során megfigyeléseket kell kapnunk, hogy eldönthessük, hogyan cselekedjünk. Valójában a step függvény visszaadja az aktuális megfigyeléseket, egy jutalomfüggvényt és egy done jelzőt, amely jelzi, hogy van-e értelme folytatni a szimulációt: (kódblokk 4)
+1. A szimuláció során megfigyeléseket kell szereznünk ahhoz, hogy eldönthessük, hogyan cselekedjünk. A step függvény valójában visszaadja az aktuális megfigyeléseket, a jutalmat és a done jelzőt, amely megadja, hogy érdemes-e folytatni a szimulációt: (4. kódblokk)
 
     ```python
     env.reset()
@@ -87,7 +89,7 @@ Ahhoz, hogy lássuk, hogyan működik a környezet, futtassunk egy rövid szimul
     env.close()
     ```
 
-    A notebook kimenetében valami ilyesmit fogsz látni:
+    A jegyzetfüzet kimenetében ehhez hasonlót fogsz látni:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -100,43 +102,43 @@ Ahhoz, hogy lássuk, hogyan működik a környezet, futtassunk egy rövid szimul
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    A szimuláció minden lépésénél visszaadott megfigyelési vektor a következő értékeket tartalmazza:
-    - A kocsi helyzete
+    A szimuláció minden lépésében visszaadott megfigyelési vektor a következő értékeket tartalmazza:
+    - A kocsi pozíciója
     - A kocsi sebessége
     - A rúd szöge
     - A rúd forgási sebessége
 
-1. Szerezd meg ezeknek a számoknak a minimum és maximum értékét: (kódblokk 5)
+1. Kérjük le ezeknek a számoknak a minimális és maximális értékét: (5. kódblokk)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Azt is észreveheted, hogy a jutalomérték minden szimulációs lépésnél mindig 1. Ennek oka, hogy célunk minél tovább életben maradni, azaz a rudat ésszerűen függőleges helyzetben tartani a lehető leghosszabb ideig.
+    Azt is észreveheted, hogy a jutalom értéke a szimuláció minden lépésében mindig 1. Ennek az az oka, hogy a célunk a lehető leghosszabb ideig túlélni, vagyis a rudat a lehető legtovább nagyjából függőleges helyzetben tartani.
 
-    ✅ Valójában a CartPole szimulációt akkor tekintjük megoldottnak, ha sikerül 195 átlagos jutalmat elérni 100 egymást követő próbálkozás során.
+    ✅ In fact, the CartPole simulation is considered solved if we manage to get the average reward of 195 over 100 consecutive trials.
 
-## Állapot diszkretizálása
+## Az állapot diszkretizálása
 
-A Q-Learning során létre kell hoznunk egy Q-táblát, amely meghatározza, mit kell tenni minden állapotban. Ehhez az állapotnak **diszkrétnek** kell lennie, pontosabban véges számú diszkrét értéket kell tartalmaznia. Ezért valahogy **diszkretizálnunk** kell a megfigyeléseinket, és azokat egy véges állapothalmazhoz kell hozzárendelni.
+A Q-Learning során olyan Q-táblát kell létrehoznunk, amely meghatározza, mit kell tenni az egyes állapotokban. Ehhez az állapotnak **diszkrétnek**, kell lennie, pontosabban véges számú diszkrét értéket kell tartalmaznia. Ezért valahogyan **diszkretizálnunk** kell a megfigyeléseinket, és véges számú állapothoz kell rendelnünk őket.
 
-Néhány módon megtehetjük ezt:
+Ezt többféleképpen is megtehetjük:
 
-- **Felosztás bin-ekre**. Ha ismerjük egy adott érték intervallumát, feloszthatjuk ezt az intervallumot egy bizonyos számú **binre**, majd az értéket lecserélhetjük arra a bin számra, amelyhez tartozik. Ez a numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) metódusával végezhető el. Ebben az esetben pontosan ismerni fogjuk az állapot méretét, mivel az a digitalizáláshoz kiválasztott bin-ek számától függ.
+- **Osszuk fel intervallumokra**. Ha ismerjük egy adott érték intervallumát, ezt az intervallumot több **rekeszre**, oszthatjuk, majd az értéket lecserélhetjük arra a rekeszszámra, amelybe tartozik. Ehhez a numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) metódusát használhatjuk. Ebben az esetben pontosan ismerjük az állapot méretét, mivel az a digitalizáláshoz választott rekeszek számától függ.
+  
+✅ Lineáris interpolációval az értékeket egy véges intervallumba képezhetjük le, (például -20 és 20 közé,)majd kerekítéssel egész számokká alakíthatjuk őket. Így kevésbé tudjuk szabályozni az állapot méretét, különösen akkor, ha nem ismerjük a bemeneti értékek pontos tartományát. Esetünkben például a 4 értékből 2-nek nincs felső/vagy alsó korlátja, ami végtelen számú állapotot eredményezhet.
 
-✅ Használhatunk lineáris interpolációt, hogy az értékeket egy véges intervallumra (például -20-tól 20-ig) hozzuk, majd a számokat kerekítéssel egész számokká alakíthatjuk. Ez valamivel kevesebb kontrollt ad az állapot méretére, különösen, ha nem ismerjük a bemeneti értékek pontos tartományait. Például esetünkben 4 értékből 2-nek nincs felső/alsó határa, ami végtelen számú állapotot eredményezhet.
+A példánkban a második megközelítést választjuk. Ahogy később észreveheted, a meghatározatlan felső/és alsó korlátok ellenére ezek az értékek ritkán esnek bizonyos véges intervallumokon kívülre, ezért a szélsőséges értékekhez tartozó állapotok nagyon ritkák lesznek.
 
-Példánkban a második megközelítést fogjuk alkalmazni. Ahogy később észreveheted, a meghatározatlan felső/alsó határok ellenére ezek az értékek ritkán vesznek fel bizonyos véges intervallumokon kívüli értékeket, így azok az állapotok, amelyek szélsőséges értékeket tartalmaznak, nagyon ritkák lesznek.
-
-1. Íme egy függvény, amely a modellünk megfigyelését veszi, és egy 4 egész értékű tuple-t állít elő: (kódblokk 6)
+1. Íme egy függvény, amely a modell megfigyelését 4 egész értékből álló rendezett n-esbe alakítja: (6. kódblokk)
 
     ```python
     def discretize(x):
         return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
     ```
 
-1. Nézzük meg egy másik diszkretizálási módszert bin-ek használatával: (kódblokk 7)
+1. Vizsgáljunk meg egy másik, rekeszeket használó diszkretizálási módszert is: (7. kódblokk)
 
     ```python
     def create_bins(i,num):
@@ -152,9 +154,9 @@ Példánkban a második megközelítést fogjuk alkalmazni. Ahogy később észr
         return tuple(np.digitize(x[i],bins[i]) for i in range(4))
     ```
 
-1. Most futtassunk egy rövid szimulációt, és figyeljük meg ezeket a diszkrét környezeti értékeket. Nyugodtan próbáld ki a `discretize` és `discretize_bins` függvényeket, és nézd meg, van-e különbség.
+1. Futtassunk most egy rövid szimulációt, és figyeljük meg a környezet diszkrét értékeit. Próbáld ki mindkettőt: `discretize` és `discretize_bins` nézd meg, van-e különbség.
 
-    ✅ A `discretize_bins` a bin számát adja vissza, amely 0-alapú. Így a bemeneti változó körüli értékek esetén 0 körül az intervallum közepéből (10) ad vissza számot. A `discretize` esetében nem törődtünk a kimeneti értékek tartományával, lehetővé téve, hogy negatívak legyenek, így az állapotértékek nem tolódnak el, és 0 megfelel 0-nak. (kódblokk 8)
+    ✅ discretize_bins a rekesz sorszámát adja vissza, amely 0-tól kezdődik. Ezért a 0 körüli bemeneti értékek esetén az intervallum közepéhez tartozó számot adja vissza (10). A discretize esetében nem foglalkoztunk a kimeneti értékek tartományával, így azok negatívak is lehetnek; ezért az állapotértékek nem tolódnak el, és a 0 továbbra is 0-nak felel meg. (8. kódblokk)
 
     ```python
     env.reset()
@@ -168,15 +170,15 @@ Példánkban a második megközelítést fogjuk alkalmazni. Ahogy később észr
     env.close()
     ```
 
-    ✅ Kommenteld ki az env.render-rel kezdődő sort, ha látni szeretnéd, hogyan hajtja végre a környezet. Ellenkező esetben a háttérben is futtathatod, ami gyorsabb. Ezt a "láthatatlan" végrehajtást fogjuk használni a Q-Learning folyamat során.
+    ✅ Ha látni szeretnéd a környezet működését, vedd ki a megjegyzésből az env.render kezdetű sort. Ellenkező esetben a háttérben is futtathatod, ami gyorsabb. A Q-Learning során ezt a „láthatatlan” futtatást fogjuk használni.
 
-## A Q-tábla szerkezete
+## A Q-tábla felépítése
 
-Az előző leckében az állapot egy egyszerű számpár volt 0-tól 8-ig, így kényelmes volt a Q-táblát egy 8x8x2 alakú numpy tensorral ábrázolni. Ha bin-ek diszkretizálását használjuk, az állapotvektor mérete is ismert, így ugyanazt a megközelítést alkalmazhatjuk, és az állapotot egy 20x20x10x10x2 alakú tömbbel ábrázolhatjuk (itt 2 az akciótér dimenziója, az első dimenziók pedig az egyes paraméterekhez kiválasztott bin-ek számát jelölik a megfigyelési térben).
+Az előző leckében az állapot két, 0 és 8 közötti egyszerű számból állt, ezért kényelmes volt a Q-táblát egy 8x8x2 alakú numpy tenzorként ábrázolni. Ha a rekeszek szerinti diszkretizálást használjuk, az állapotvektor mérete szintén ismert, így ugyanezt a megközelítést alkalmazhatjuk, és az állapotot egy 20x20x10x10x2 alakú tömbként ábrázolhatjuk. (Itt a 2 a művelettér dimenziója, az első dimenziók pedig a megfigyelési tér egyes paramétereihez választott rekeszek számának felelnek meg).
 
-Azonban néha a megfigyelési tér pontos dimenziói nem ismertek. A `discretize` függvény esetében soha nem lehetünk biztosak abban, hogy az állapot bizonyos határokon belül marad, mivel néhány eredeti érték nincs korlátozva. Ezért kissé eltérő megközelítést alkalmazunk, és a Q-táblát szótárként ábrázoljuk.
+Néha azonban a megfigyelési tér pontos dimenziói nem ismertek. A `discretize` függvény esetében sosem lehetünk biztosak abban, hogy az állapotunk bizonyos határokon belül marad, mivel az eredeti értékek közül néhánynak nincs korlátja. Ezért kissé eltérő megközelítést alkalmazunk, és a Q-táblát szótárral ábrázoljuk. 
 
-1. Használjuk az *(állapot, akció)* párost a szótár kulcsaként, és az érték a Q-tábla bejegyzésének értékét jelöli. (kódblokk 9)
+1. Használjuk az *(állapot,művelet)* párt szótárkulcsként, az érték pedig a Q-tábla megfelelő bejegyzésének értéke lesz. (9. kódblokk)
 
     ```python
     Q = {}
@@ -186,13 +188,13 @@ Azonban néha a megfigyelési tér pontos dimenziói nem ismertek. A `discretize
         return [Q.get((state,a),0) for a in actions]
     ```
 
-    Itt definiálunk egy `qvalues()` függvényt is, amely visszaadja a Q-tábla értékeinek listáját egy adott állapothoz, amely az összes lehetséges akcióhoz tartozik. Ha a bejegyzés nem szerepel a Q-táblában, alapértelmezés szerint 0-t adunk vissza.
+    Itt egy függvényt is definiálunk, `qvalues()`amely visszaadja az adott állapothoz tartozó Q-táblaértékek listáját, az összes lehetséges műveletre vonatkozóan. Ha a bejegyzés nem szerepel a Q-táblában, alapértelmezés szerint 0-t adunk vissza.
 
-## Kezdjük a Q-Learninget
+## Kezdjük el a Q-Learninget
 
-Most készen állunk arra, hogy megtanítsuk Pétert egyensúlyozni!
+Most már készen állunk arra, hogy megtanítsuk Petert egyensúlyozni!
 
-1. Először állítsunk be néhány hiperparamétert: (kódblokk 10)
+1. Először állítsunk be néhány hiperparamétert: (10. kódblokk)
 
     ```python
     # hyperparameters
@@ -201,23 +203,23 @@ Most készen állunk arra, hogy megtanítsuk Pétert egyensúlyozni!
     epsilon = 0.90
     ```
 
-    Itt az `alpha` a **tanulási ráta**, amely meghatározza, hogy milyen mértékben kell módosítanunk a Q-tábla aktuális értékeit minden lépésnél. Az előző leckében 1-ről indultunk, majd a tanulás során csökkentettük az `alpha` értékét. Ebben a példában egyszerűség kedvéért állandó értéken tartjuk, de később kísérletezhetsz az `alpha` értékek módosításával.
+    Itt a `alpha` az **tanulási ráta,** amely meghatározza, hogy az egyes lépésekben milyen mértékben módosítsuk a Q-tábla aktuális értékeit. Az előző leckében 1-es értékkel kezdtünk, majd a betanítás során csökkentettük `alpha` kisebb értékekre. Ebben a példában az egyszerűség kedvéért állandóan hagyjuk, de kísérletezhetsz az értékek módosításával `alpha` később.
 
-    A `gamma` a **diszkontfaktor**, amely megmutatja, hogy milyen mértékben kell előnyben részesítenünk a jövőbeli jutalmat a jelenlegi jutalommal szemben.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    Az `epsilon` az **exploráció/hasznosítás tényező**, amely meghatározza, hogy az explorációt vagy a hasznosítást kell-e előnyben részesítenünk. Algoritmusunkban az esetek `epsilon` százalékában a következő akciót a Q-tábla értékei alapján választjuk ki, a fennmaradó esetekben pedig véletlenszerű akciót hajtunk végre. Ez lehetővé teszi számunkra, hogy felfedezzük a keresési tér olyan területeit, amelyeket korábban nem láttunk.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Az egyensúlyozás szempontjából – véletlenszerű akció választása (exploráció) olyan, mintha véletlenszerű ütést kapnánk rossz irányba, és a rúdnak meg kell tanulnia, hogyan állítsa vissza az egyensúlyt ezekből a "hibákból".
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Az algoritmus fejlesztése
+### Az algoritmus továbbfejlesztése
 
-Két fejlesztést is végezhetünk az előző lecke algoritmusán:
+Az előző leckéből származó algoritmusunkon két módosítást is végezhetünk:
 
-- **Átlagos kumulatív jutalom kiszámítása** több szimuláció során. 5000 iterációnként kinyomtatjuk az előrehaladást, és az átlagos kumulatív jutalmat számítjuk ki ezen időszak alatt. Ez azt jelenti, hogy ha több mint 195 pontot érünk el, akkor a problémát megoldottnak tekinthetjük, még a szükségesnél is jobb minőségben.
+- **Az átlagos kumulatív jutalom kiszámítása**, több szimuláció alapján. 5000 iterációnként kiírjuk az előrehaladást, és kiszámítjuk az adott időszak kumulatív jutalmainak átlagát. Ez azt jelenti, hogy ha 195 pontnál többet érünk el, akkor a problémát megoldottnak tekinthetjük, mégpedig az előírtnál jobb eredménnyel.
+  
+- **A maximális átlagos kumulatív eredmény kiszámítása**, `Qmax`, és az ehhez tartozó Q-táblát elmentjük. A betanítás futtatásakor észre fogod venni, hogy az átlagos kumulatív eredmény néha csökkenni kezd; ilyenkor szeretnénk megőrizni a betanítás során megfigyelt legjobb modellhez tartozó Q-tábla értékeit.
 
-- **Maximális átlagos kumulatív eredmény kiszámítása**, `Qmax`, és elmentjük a Q-táblát, amely ehhez az eredményhez tartozik. Amikor futtatod a tanulást, észre fogod venni, hogy néha az átlagos kumulatív eredmény csökkenni kezd, és meg akarjuk őrizni a Q-tábla azon értékeit, amelyek a legjobb modellhez tartoznak a tanulás során.
-
-1. Gyűjtsd össze az összes kumulatív jutalmat minden szimulációnál a `rewards` vektorban további ábrázoláshoz. (kódblokk 11)
+1. Gyűjtsük össze az egyes szimulációk összes kumulatív jutalmát egy `rewards` vektorba, hogy később ábrázolhassuk. (11. kódblokk)
 
     ```python
     def probs(v,eps=1e-4):
@@ -258,25 +260,25 @@ Két fejlesztést is végezhetünk az előző lecke algoritmusán:
             cum_rewards=[]
     ```
 
-A következőket figyelheted meg az eredményekből:
+Az eredményekből a következőket veheted észre:
 
-- **Közel a célhoz**. Nagyon közel vagyunk ahhoz, hogy elérjük a 195 kumulatív jutalmat 100+ egymást követő szimuláció futtatása során, vagy akár el is érhettük! Még ha kisebb számokat kapunk is, nem tudhatjuk biztosan, mert 5000 futtatás átlagát számítjuk, és a hivatalos kritériumhoz csak 100 futtatás szükséges.
+- **Közel a célunkhoz**. Nagyon közel vagyunk ahhoz, hogy elérjük a célt, vagyis 195 kumulatív jutalmat szerezzünk a szimuláció több mint 100 egymást követő futása során; sőt lehet, hogy már el is értük.! Még ha kisebb számokat kapunk is, nem tudjuk biztosan, mivel 5000 futás átlagát számítjuk, miközben a hivatalos feltétel szerint csak 100 futás szükséges.
+  
+- **A jutalom csökkenni kezd**. Néha a jutalom csökkenni kezd, ami azt jelenti, hogy a Q-táblában már megtanult értékeket olyanokkal „ronthatjuk el”, amelyek kedvezőtlenebbé teszik a helyzetet.
 
-- **A jutalom csökkenni kezd**. Néha a jutalom csökkenni kezd, ami azt jelenti, hogy "tönkretehetjük" a Q-táblában már megtanult értékeket olyanokkal, amelyek rosszabbá teszik a helyzetet.
+Ez a jelenség még világosabban látható, ha ábrázoljuk a betanítás előrehaladását.
 
-Ez a megfigyelés egyértelműbben látható, ha ábrázoljuk a tanulási folyamatot.
+## A betanítás előrehaladásának ábrázolása
 
-## A tanulási folyamat ábrázolása
-
-A tanulás során az iterációk során összegyűjtöttük a kumulatív jutalom értékét a `rewards` vektorba. Így néz ki, amikor ábrázoljuk az iterációk száma ellenében:
+A betanítás során minden iteráció kumulatív jutalmát összegyűjtöttük egy `rewards` vektorba. Így néz ki, ha az iterációk számához viszonyítva ábrázoljuk:
 
 ```python
 plt.plot(rewards)
 ```
 
-![nyers előrehaladás](../../../../8-Reinforcement/2-Gym/images/train_progress_raw.png)
+![nyers előrehaladás](../../../../translated_images/hu/train_progress_raw.2adfdf2daea09c59.webp)
 
-Ebből a grafikonból nem lehet semmit megállapítani, mivel a sztochasztikus tanulási folyamat természetéből adódóan a tanulási szakaszok hossza nagyon változó. Hogy értelmesebbé tegyük ezt a grafikont, kiszámíthatjuk a **futó átlagot** egy sor kísérlet során, mondjuk 100. Ezt kényelmesen elvégezhetjük az `np.convolve` segítségével: (kódblokk 12)
+Ebből a grafikonból nem lehet semmit megállapítani, mivel a sztochasztikus betanítási folyamat természetéből adódóan a betanítási szakaszok hossza nagyon eltérő lehet. Hogy a grafikon értelmezhetőbb legyen, kiszámíthatjuk a **mozgóátlagot** egy kísérletsorozatra, például 100-ra. Ezt kényelmesen megtehetjük a `np.convolve`: (12. kódblokk)
 
 ```python
 def running_average(x,window):
@@ -285,17 +287,23 @@ def running_average(x,window):
 plt.plot(running_average(rewards,100))
 ```
 
-![tanulási folyamat](../../../../8-Reinforcement/2-Gym/images/train_progress_runav.png)
+![betanítás előrehaladása](../../../../translated_images/hu/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Hiperparaméterek változtatása
+## A hiperparaméterek változtatása
 
-A tanulás stabilabbá tétele érdekében érdemes
-> **Feladat 1**: Játssz a hiperparaméterek értékeivel, és nézd meg, hogy el tudsz-e érni magasabb kumulatív jutalmat. Sikerül 195 fölé jutnod?
-> **2. feladat**: Ahhoz, hogy hivatalosan megoldjuk a problémát, 195-ös átlagos jutalmat kell elérni 100 egymást követő futtatás során. Mérd ezt az edzés alatt, és győződj meg róla, hogy hivatalosan megoldottad a problémát!
+A tanulás stabilabbá tétele érdekében érdemes a betanítás során módosítani néhány hiperparaméterünket. Különösen az alábbiakat:
 
-## Az eredmény megtekintése működés közben
+- **A tanulási ráta**, `alpha`esetén kezdhetünk 1-hez közeli értékekkel, majd fokozatosan csökkenthetjük a paramétert. Idővel jó valószínűségi értékeket kapunk a Q-táblában, ezért csak kis mértékben kell módosítanunk őket, nem pedig teljesen felülírni új értékekkel.
 
-Érdekes lenne látni, hogyan viselkedik a betanított modell. Futtassuk le a szimulációt, és kövessük ugyanazt az akcióválasztási stratégiát, mint az edzés során, a Q-táblában lévő valószínűségi eloszlás alapján mintázva: (kód blokk 13)
+- **Az epszilon növelése**. Érdemes lehet az `epsilon` értékét lassan növelni, hogy kevesebbet fedezzünk fel, és többet használjuk ki a már megtanultakat. Valószínűleg érdemes alacsonyabb `epsilon`értékkel kezdeni, majd majdnem 1-ig növelni.
+
+> **1. feladat**: Kísérletezz a hiperparaméterek értékeivel, és nézd meg, el tudsz-e érni magasabb kumulatív jutalmat. Sikerül 195 fölé jutnod?
+
+> **2. feladat**: A probléma formális megoldásához 100 egymást követő futás során átlagosan 195 jutalmat kell elérned. Ezt a tanítás során mérd, és győződj meg arról, hogy formálisan megoldottad a problémát!
+
+## Az eredmény működés közbeni megtekintése
+
+Érdekes lenne ténylegesen látni, hogyan viselkedik a betanított modell. Futtassuk le a szimulációt, és kövessük ugyanazt a cselekvésválasztási stratégiát, mint a tanítás során: a Q-Table valószínűségi eloszlása alapján mintavételezünk: (13. kódblokk)
 
 ```python
 obs = env.reset()
@@ -309,30 +317,32 @@ while not done:
 env.close()
 ```
 
-Valami ilyesmit kellene látnod:
+Valami ilyesmit kell látnod:
 
-![egy egyensúlyozó cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![egy egyensúlyozó CartPole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Kihívás
 
-> **3. feladat**: Itt a Q-tábla végső verzióját használtuk, ami lehet, hogy nem a legjobb. Ne feledd, hogy a legjobban teljesítő Q-táblát elmentettük a `Qbest` változóba! Próbáld ki ugyanazt a példát a legjobban teljesítő Q-táblával, úgy, hogy átmásolod a `Qbest`-et a `Q`-ba, és nézd meg, észreveszel-e különbséget.
+> **3. feladat**: Itt a Q-Table utolsó másolatát használtuk, amely nem feltétlenül a legjobb. Ne feledd, hogy a legjobban teljesítő Q-Table-t ebbe mentettük: `Qbest` változóba! Próbáld ki ugyanezt a példát a legjobban teljesítő Q-Table-lel úgy, hogy átmásolod `Qbest` a `Q` változóba, és nézd meg, észreveszed-e a különbséget.
 
-> **4. feladat**: Itt nem a legjobb akciót választottuk minden lépésnél, hanem a megfelelő valószínűségi eloszlás alapján mintáztunk. Ésszerűbb lenne mindig a legjobb akciót választani, amelynek a legmagasabb Q-tábla értéke van? Ezt megteheted az `np.argmax` függvény használatával, amely megadja a legmagasabb Q-tábla értékhez tartozó akció számát. Valósítsd meg ezt a stratégiát, és nézd meg, javítja-e az egyensúlyozást.
+> **4. feladat**: Itt nem minden lépésnél a legjobb cselekvést választottuk, hanem a hozzá tartozó valószínűségi eloszlás alapján mintavételeztünk. Ésszerűbb lenne mindig a legjobb cselekvést választani, vagyis azt, amelyiknek a legmagasabb a Q-Table-értéke? Ezt úgy tehetjük meg, hogy a `np.argmax` függvényt használjuk annak megállapítására, melyik cselekvés sorszáma felel meg a legmagasabb Q-Table-értéknek. Valósítsd meg ezt a stratégiát, és nézd meg, javít-e az egyensúlyozáson.
 
-## [Utó-előadás kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Feladat
-[Edz egy Mountain Car modellt](assignment.md)
+[Egy Mountain Car betanítása](assignment.md)
 
-## Összegzés
+## Összefoglalás
 
-Mostanra megtanultuk, hogyan lehet ügynököket betanítani arra, hogy jó eredményeket érjenek el pusztán azáltal, hogy egy jutalomfüggvényt biztosítunk számukra, amely meghatározza a játék kívánt állapotát, és lehetőséget adunk nekik arra, hogy intelligensen feltérképezzék a keresési teret. Sikeresen alkalmaztuk a Q-Learning algoritmust diszkrét és folytonos környezetek esetében, de diszkrét akciókkal.
+Mostanra megtanultuk, hogyan taníthatunk be ügynököket jó eredmények elérésére pusztán egy olyan jutalmazási függvény megadásával, amely meghatározza a játék kívánt állapotát, valamint azzal, hogy lehetőséget adunk nekik a keresési tér intelligens feltárására. Sikeresen alkalmaztuk a Q-Learning algoritmust diszkrét és folytonos környezetekben is, diszkrét cselekvésekkel.
 
-Fontos tanulmányozni azokat a helyzeteket is, ahol az akcióállapot szintén folytonos, és amikor a megfigyelési tér sokkal összetettebb, például az Atari játék képernyőjének képe. Ezekben a problémákban gyakran erősebb gépi tanulási technikákra, például neurális hálókra van szükség ahhoz, hogy jó eredményeket érjünk el. Ezek a fejlettebb témák a következő, haladó AI kurzusunk tárgyát képezik.
+Fontos azokat a helyzeteket is tanulmányozni, amelyekben a cselekvési tér is folytonos, a megfigyelési tér pedig sokkal összetettebb, például egy Atari-játék képernyőképéből áll. Ezekben a feladatokban gyakran hatékonyabb gépi tanulási módszerekre, például neurális hálózatokra van szükség a jó eredmények eléréséhez. Ezeket a haladóbb témákat a hamarosan induló, haladóbb MI-tanfolyamunk tárgyalja.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

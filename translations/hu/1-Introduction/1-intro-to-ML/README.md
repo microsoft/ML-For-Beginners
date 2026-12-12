@@ -1,153 +1,153 @@
 # Bevezetés a gépi tanulásba
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML kezdőknek - Bevezetés a gépi tanulásba kezdőknek](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML kezdőknek - Bevezetés a gépi tanulásba kezdőknek")
+[![Gépi tanulás kezdőknek – Bevezetés a gépi tanulásba kezdőknek](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Kattints a fenti képre egy rövid videó megtekintéséhez, amely ezen az órán dolgozik.
+> 🎥 Kattints a fenti képre, és nézd meg a leckét bemutató rövid videót.
 
-Üdvözlünk ezen a klasszikus gépi tanulással foglalkozó kezdő tanfolyamon! Akár teljesen új vagy a témában, akár tapasztalt ML-gyakorló, aki egy területet szeretne felfrissíteni, örülünk, hogy csatlakoztál hozzánk! Barátságos kiindulópontot szeretnénk teremteni a gépi tanulás tanulmányozásához, és örömmel értékeljük, válaszolunk, valamint beépítjük az [visszajelzésedet](https://github.com/microsoft/ML-For-Beginners/discussions).
+Üdvözlünk a kezdőknek szóló klasszikus gépi tanulási kurzuson! Akár teljesen új vagy a témában, akár tapasztalt gépitanulás-gyakorlóként szeretnéd felfrissíteni az ismereteidet egy területen, örülünk, hogy csatlakoztál hozzánk! Szeretnénk barátságos kiindulópontot nyújtani a gépi tanulás tanulmányozásához, és örömmel fogadjuk, ha értékeled, megválaszolod és beépíted a [visszajelzéseidet](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Bevezetés a gépi tanulásba](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Bevezetés a gépi tanulásba")
+[![Bevezetés a gépi tanulásba](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Kattints a fenti képre egy videó megtekintéséhez: John Guttag az MIT-ről bemutatja a gépi tanulást
+> 🎥 Kattints a fenti képre, és nézd meg a videót, amelyben John Guttag, az MIT munkatársa bemutatja a gépi tanulást
 
 ---
-## Gépi tanulás kezdőknek
+## Kezdjük a gépi tanulással
 
-Mielőtt elkezdenéd ezt a tananyagot, be kell állítanod a számítógépedet, hogy képes legyen helyben futtatni a jegyzetfüzeteket.
+A tananyag megkezdése előtt be kell állítanod a számítógépedet, hogy helyben is futtathass jegyzetfüzeteket.
 
-- **Állítsd be a gépedet ezekkel a videókkal**. Használd az alábbi linkeket, hogy megtudd, [hogyan telepítsd a Pythont](https://youtu.be/CXZYvNRIAKM) a rendszeredre, és hogyan [állíts be egy szövegszerkesztőt](https://youtu.be/EU8eayHWoZg) fejlesztéshez.
-- **Tanuld meg a Pythont**. Ajánlott alapszinten ismerni a [Pythont](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), egy programozási nyelvet, amely hasznos az adattudósok számára, és amelyet ezen a tanfolyamon is használunk.
-- **Tanuld meg a Node.js-t és a JavaScriptet**. Néhányszor JavaScriptet is használunk majd a tanfolyamon webalkalmazások építésekor, ezért szükséged lesz a [node](https://nodejs.org) és [npm](https://www.npmjs.com/) telepítésére, valamint a [Visual Studio Code](https://code.visualstudio.com/) használatára Python és JavaScript fejlesztéshez.
-- **Hozz létre GitHub fiókot**. Mivel itt találtál ránk a [GitHub-on](https://github.com), lehet, hogy már van fiókod, de ha nincs, hozz létre egyet, majd forkold ezt a tananyagot, hogy a saját kedved szerint használd. (Nyugodtan adj nekünk egy csillagot is 😊)
-- **Ismerkedj meg a Scikit-learnnel**. Ismerd meg a [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) könyvtárat, egy olyan ML könyvtárkészletet, amelyet ezekben a leckékben hivatkozunk.
+- **Állítsd be a számítógépedet ezekkel a videókkal**. Az alábbi hivatkozásokon megtudhatod, [hogyan telepítsd a Pythont](https://youtu.be/CXZYvNRIAKM) a rendszeredre, és hogyan [állíts be egy szövegszerkesztőt](https://youtu.be/EU8eayHWoZg) a fejlesztéshez.
+- **Tanulj Pythont**. Azt is ajánljuk, hogy rendelkezz [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott)alapvető ismeretével; ez az adatkutatók számára hasznos programozási nyelv, amelyet ebben a kurzusban használunk.
+- **Ismerkedj meg a Node.js-szel és a JavaScripttel**. Ebben a kurzusban webalkalmazások készítésekor néhányszor JavaScriptet is használunk, ezért szükséged lesz a [node](https://nodejs.org) és a [npm](https://www.npmjs.com/) telepítésére, valamint arra, hogy a [Visual Studio Code](https://code.visualstudio.com/) is rendelkezésedre álljon mind a Python-, mind a JavaScript-fejlesztéshez.
+- **Hozz létre egy GitHub-fiókot**. Mivel itt a [GitHubon](https://github.com)találtál ránk, lehet, hogy már van fiókod, de ha még nincs, hozz létre egyet, majd forkoldd ezt a tananyagot, hogy a saját példányoddal dolgozhass. (Nyugodtan adj nekünk egy csillagot is 😊)
+- **Ismerkedj meg a Scikit-learnnel**. Ismerkedj meg a [Scikit-learn](https://scikit-learn.org/stable/user_guide.html)könyvtárral, amely gépi tanulási könyvtárak gyűjteménye, és amelyre ezekben a leckékben hivatkozunk.
 
 ---
 ## Mi a gépi tanulás?
 
-A "gépi tanulás" kifejezés manapság az egyik legnépszerűbb és leggyakrabban használt fogalom. Nem kis valószínűséggel hallottad már ezt a kifejezést legalább egyszer, ha valamennyire ismered a technológiát, bármilyen területen dolgozol is. A gépi tanulás mechanikája azonban a legtöbb ember számára titokzatos. Egy gépi tanulásban kezdő számára a téma néha túlnyomónak tűnhet. Ezért fontos megérteni, pontosan mi is a gépi tanulás, és lépésről lépésre, gyakorlati példákon keresztül tanulni róla.
+A „gépi tanulás” napjaink egyik legnépszerűbb és leggyakrabban használt kifejezése. Ha valamennyire jártas vagy a technológiában, szinte biztos, hogy legalább egyszer már hallottad ezt a kifejezést, bármilyen területen is dolgozol. A gépi tanulás működése azonban a legtöbb ember számára rejtély. A kezdők számára a téma olykor nyomasztónak tűnhet. Ezért fontos megérteni, hogy valójában mi a gépi tanulás, és gyakorlati példákon keresztül, lépésről lépésre megismerkedni vele.
 
 ---
-## A hisztériahullám
+## A hype-görbe
 
-![ml hype curve](../../../../translated_images/hu/hype.07183d711a17aafe.webp)
+![A gépi tanulás hype-görbéje](../../../../translated_images/hu/hype.07183d711a17aafe.webp)
 
-> A Google Trends bemutatja a 'gépi tanulás' kifejezés legutóbbi 'hisztériahullámát' (hype curve)
+> A Google Trends megmutatja a „gépi tanulás” kifejezés közelmúltbeli „hype-görbéjét”
 
 ---
-## Egy titokzatos univerzum
+## Titokzatos univerzum
 
-Egy érdekes titkokkal teli univerzumban élünk. Nagy tudósok, mint Stephen Hawking, Albert Einstein és sokan mások az életüket a világ titkainak feltárására szentelték. Ez az emberi tanulás állapota: egy gyerek folyamatosan új ismereteket tanul és évente fedezi fel a világának szerkezetét, miközben felnőtté válik.
+Egy lenyűgöző rejtélyekkel teli univerzumban élünk. Olyan nagy tudósok, mint Stephen Hawking, Albert Einstein és még sokan mások, életüket a világ rejtélyeit feltáró, jelentőséggel bíró információk keresésének szentelték. A tanulás az emberi lét része: a gyermekek felnőtté válásuk során évről évre új dolgokat tanulnak, és feltárják az őket körülvevő világ szerkezetét.
 
 ---
 ## A gyermek agya
 
-Egy gyermek agya és érzékelései észlelik a környezetük tényeket, és fokozatosan megtanulják az élet rejtett mintázatait, amelyek segítenek logikai szabályokat alkotni a megtanult minták azonosításához. Az emberi agy tanulási folyamata teszi az embert a világ legösszetettebb élőlényévé. A rejtett minták felfedezésével és azokon való innovációval folyamatosan jobbá tehetjük magunkat élethosszig tartó tanulás révén. Ez a tanulási képesség és fejlődő képesség kapcsolódik egy [agyplaszticitásnak](https://www.simplypsychology.org/brain-plasticity.html) nevezett fogalomhoz. Felszínesen motivációs hasonlóságokat találhatunk az emberi agy tanulási folyamata és a gépi tanulás fogalmai között.
+A gyermek agya és érzékszervei érzékelik a környezet tényeit, majd fokozatosan megtanulják az élet rejtett mintázatait. Ezek segítségével a gyermek logikai szabályokat alkothat a megtanult mintázatok felismerésére. Az emberi agy tanulási folyamata tesz minket a világ legösszetettebb élőlényévé. A rejtett mintázatok folyamatos felismerése, majd az ezekre épülő újítások révén életünk során egyre jobbá válhatunk. Ezt a tanulási képességet és fejlődési potenciált az úgynevezett [agyi plaszticitás](https://www.simplypsychology.org/brain-plasticity.html)fogalmával hozzák összefüggésbe. Felszínesen nézve találhatunk néhány ösztönző párhuzamot az emberi agy tanulási folyamata és a gépi tanulás fogalmai között.
 
 ---
 ## Az emberi agy
 
-Az [emberi agy](https://www.livescience.com/29365-human-brain.html) érzékeli a valós világ dolgait, feldolgozza az észlelt információt, racionális döntéseket hoz és bizonyos cselekvéseket hajt végre a körülmények alapján. Ezt nevezzük intelligens viselkedésnek. Amikor egy gépre programozunk egy olyan utánozható intelligens viselkedési folyamatot, ezt mesterséges intelligenciának (AI) nevezzük.
+Az [emberi agy](https://www.livescience.com/29365-human-brain.html) érzékeli a valós világ dolgait, feldolgozza az érzékelt információkat, ésszerű döntéseket hoz, és a körülményeknek megfelelően cselekszik. Ezt nevezzük intelligens viselkedésnek. Ha ennek az intelligens viselkedési folyamatnak egy másolatát programozzuk egy gépbe, azt mesterséges intelligenciának nevezzük (MI).
 
 ---
-## Néhány terminológia
+## Néhány fogalom
 
-Bár ezek a kifejezések összekeverhetőek, a gépi tanulás (ML) az AI fontos része. **Az ML specializált algoritmusokat használ arra, hogy értelmes információt tárjon fel és rejtett mintákat találjon az észlelt adatokból, hogy alátámassza a racionális döntéshozatalt**.
-
----
-## AI, ML, Mélytanulás
-
-![AI, ML, deep learning, data science](../../../../translated_images/hu/ai-ml-ds.537ea441b124ebf6.webp)
-
-> Egy ábra, amely bemutatja az AI, ML, mélytanulás és adattudomány közti kapcsolatokat. Infografika készítője [Jen Looper](https://twitter.com/jenlooper), inspirálódva [ebben a grafikában](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+Bár a kifejezéseket könnyű összekeverni, a gépi tanulás (GT) a mesterséges intelligencia fontos részterülete. **A gépi tanulás célja, hogy speciális algoritmusok segítségével jelentéssel bíró információkat tárjon fel, és rejtett mintázatokat találjon az érzékelt adatokban, ezzel alátámasztva az ésszerű döntéshozatali folyamatot**.
 
 ---
-## Megbeszélendő fogalmak
+## MI, gépi tanulás, mélytanulás
 
-Ebben a tananyagban csak a gépi tanulás alapvető fogalmait fogjuk tárgyalni, amelyeket egy kezdőnek tudnia kell. Elsősorban a "klasszikus gépi tanulással" foglalkozunk, főként a Scikit-learn használatával, egy nagyszerű könyvtárral, amelyet sok tanuló használ az alapok elsajátításához. Az általánosabb mesterséges intelligencia vagy mélytanulás megértéséhez elengedhetetlen egy erős alapvető gépi tanulási ismeretanyag, amelyet itt kínálunk.
+![MI, gépi tanulás, mélytanulás, adattudomány](../../../../translated_images/hu/ai-ml-ds.537ea441b124ebf6.webp)
+
+> Az MI, a gépi tanulás, a mélytanulás és az adattudomány közötti kapcsolatokat bemutató ábra. Az infografikát készítette: [Jen Looper](https://twitter.com/jenlooper) az alábbi ábra alapján: [ez az ábra](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Ebben a tanfolyamban megtanulod:
+## Áttekintendő fogalmak
+
+Ebben a tananyagban csak a gépi tanulás azon alapfogalmait vesszük át, amelyeket egy kezdőnek ismernie kell. A főként a Scikit-learn kiváló könyvtárára épülő „klasszikus gépi tanulással” foglalkozunk, amelyet sok diák használ az alapok elsajátítására. A mesterséges intelligencia vagy a mélytanulás tágabb fogalmainak megértéséhez elengedhetetlen a gépi tanulás alapos ismerete, ezért ezt szeretnénk itt átadni.
+
+---
+## Ebben a kurzusban a következőket tanulod meg:
 
 - a gépi tanulás alapfogalmait
-- az ML történetét
-- az ML és a méltányosság kérdését
-- regressziós ML technikákat
-- osztályozási ML technikákat
-- klaszterezési ML technikákat
-- természetes nyelvfeldolgozási ML technikákat
-- idősor előrejelzési ML technikákat
-- megerősítéses tanulást
-- valós világban használatos ML alkalmazásokat
+- a gépi tanulás történetét
+- a gépi tanulást és a méltányosságot
+- a gépi tanulás regressziós módszereit
+- a gépi tanulás osztályozási módszereit
+- a gépi tanulás klaszterezési módszereit
+- a gépi tanulás természetesnyelv-feldolgozási módszereit
+- a gépi tanulás idősor-előrejelzési módszereit
+- a megerősítéses tanulást
+- a gépi tanulás valós alkalmazásait
 
 ---
-## Amit nem tárgyalunk
+## Amivel nem foglalkozunk
 
 - mélytanulás
 - neurális hálózatok
-- AI
+- MI
 
-A jobb tanulási élmény érdekében elkerüljük a neurális hálózatok, a "mélytanulás" – azaz többrétegű neurális hálózatokkal való modellezés – és az AI bonyodalmait, amelyeket más tananyagban tárgyalunk majd. Hamarosan egy adattudományi tananyagot is kínálunk majd, amely erre a témakörre koncentrál.
+A jobb tanulási élmény érdekében nem foglalkozunk a neurális hálózatok összetett működésével, a „mélytanulással” – vagyis a neurális hálózatokra épülő, sokrétegű modellalkotással –, illetve az MI-vel. Ezeket egy másik tananyagban tárgyaljuk. A tervek szerint egy későbbi adattudományi tananyagot is készítünk, amely a tágabb területnek ezzel a részével foglalkozik.
 
 ---
 ## Miért tanuljunk gépi tanulást?
 
-Rendszerszempontból a gépi tanulás az automatizált rendszerek létrehozását jelenti, amelyek képesek rejtett mintákat tanulni az adatokból, hogy intelligens döntéseket segítsenek hozni.
+Rendszerszempontból a gépi tanulás olyan automatizált rendszerek létrehozását jelenti, amelyek képesek rejtett mintázatokat felismerni az adatokban, és ezzel segítik az intelligens döntéshozatalt.
 
-Ez az indíttatás lazán inspirált az emberi agy azon képessége által, hogy bizonyos dolgokat megtanul a külvilágból érkező adatok alapján.
+Ezt az elképzelést részben az ihlette, ahogyan az emberi agy a külvilágból érzékelt adatok alapján tanul meg bizonyos dolgokat.
 
-✅ Gondolkozz egy percig, miért szeretne egy vállalkozás inkább gépi tanulási stratégiákat alkalmazni, ahelyett, hogy keménykódolt szabályalapú rendszert hozna létre.
-
----
-## Miért számít az adatminőség?
-
-A magas minőségű adatok javítják a modell teljesítményét. A rossz vagy zajos adatok pontatlan előrejelzésekhez vezethetnek, még fejlett gépi tanulási algoritmusok használata esetén is.
+✅ Gondold végig egy percig, miért szeretne egy vállalkozás gépi tanulási módszereket használni ahelyett, hogy rögzített szabályokra épülő rendszert hozna létre.
 
 ---
-## Gépi tanulás alkalmazásai
+## Miért fontos az adatok minősége?
 
-A gépi tanulás alkalmazásai szinte mindenhol megtalálhatók, olyan elterjedtek, mint a társadalmunkban áramló adatok, amelyeket okostelefonjaink, kapcsolódó eszközeink és más rendszereink generálnak. Tekintve a legkorszerűbb gépi tanulási algoritmusok hatalmas potenciálját, a kutatók számos terepen játszanak a képességeivel, hogy többdimenziós, több tudományterületet érintő való életbeli problémákat oldjanak meg nagy sikerekkel.
+A jó minőségű adatok javítják a modellek teljesítményét. A gyenge minőségű vagy zajos adatok pontatlan előrejelzésekhez vezethetnek még fejlett gépi tanulási algoritmusok használata esetén is.
 
 ---
-## Alkalmazott ML példák
+## A gépi tanulás alkalmazásai
 
-**Sokféleképpen használható a gépi tanulás**:
+A gépi tanulást ma már szinte mindenütt alkalmazzák, és éppolyan elterjedt, mint a társadalmainkban áramló adatok, amelyeket okostelefonjaink, csatlakoztatott eszközeink és más rendszereink hoznak létre. A legkorszerűbb gépi tanulási algoritmusok hatalmas lehetőségeit látva a kutatók azt vizsgálják, hogyan oldhatnak meg ezek összetett, több területet érintő, valós problémákat, és már számos jelentős eredményt értek el.
 
-- Előrejelezni a betegség valószínűségét egy beteg orvosi története vagy jelentései alapján.
-- Időjárási adatok kihasználásával megjósolni az időjárási eseményeket.
-- Megérteni egy szöveg hangulatát.
-- Hamis hírek felismerése a propaganda terjedésének megállításához.
+---
+## Példák a gépi tanulás alkalmazására
 
-A pénzügy, közgazdaságtan, földtudomány, űrkutatás, biomedikai mérnökség, kognitív tudomány, sőt még a bölcsészettudományok is alkalmazzák a gépi tanulást, hogy megoldják saját területük nehéz, adatfeldolgozási feladatait.
+**A gépi tanulást számos módon felhasználhatod**:
+
+- A beteg kórtörténete vagy leletei alapján megjósolhatod egy betegség kialakulásának valószínűségét.
+- Az időjárási adatok felhasználásával előre jelezheted az időjárási eseményeket.
+- Megértheted egy szöveg hangulatát.
+- Felismerheted az álhíreket, és megállíthatod a propaganda terjedését.
+
+A pénzügy, a közgazdaságtan, a földtudomány, az űrkutatás, az orvosbiológiai mérnöki tudományok, a kognitív tudományok, sőt még a bölcsészettudományok területein is alkalmazzák a gépi tanulást az adott szakterület nehéz, adatfeldolgozás-igényes problémáinak megoldására.
 
 ---
 ## Összefoglalás
 
-A gépi tanulás automatizálja a mintakeresési folyamatot azzal, hogy jelentős betekintést nyújt valós vagy generált adatokból. Bizonyította értékességét az üzleti, egészségügyi és pénzügyi alkalmazások között.
+A gépi tanulás valós vagy mesterségesen előállított adatokból származó jelentőségteljes felismerések segítségével automatizálja a mintázatok felfedezését. Számos területen, többek között az üzleti életben, az egészségügyben és a pénzügyekben is rendkívül hasznosnak bizonyult.
 
-A közeljövőben a gépi tanulás alapjainak megértése elengedhetetlen lesz bármely területről származó emberek számára a széleskörű terjedés miatt.
+A közeljövőben a gépi tanulás alapjainak ismerete minden területen elengedhetetlenné válik majd, mivel egyre szélesebb körben alkalmazzák.
 
 ---
 # 🚀 Kihívás
 
-Rajzold le papíron vagy egy online alkalmazásban, például [Excalidraw](https://excalidraw.com/), az AI, ML, mélytanulás és adattudomány közti különbségekről alkotott elképzelésedet. Adj hozzá néhány ötletet azokról a problémákról, amelyeket ezek a technikák jól oldanak meg.
+Rajzold le papíron vagy egy olyan online alkalmazással, mint az [Excalidraw](https://excalidraw.com/), hogy szerinted miben különbözik egymástól az MI, a gépi tanulás, a mélytanulás és az adattudomány. Írj néhány példát arra is, milyen problémák megoldására alkalmasak ezek a módszerek.
 
-# [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+# [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Áttekintés és önálló tanulás
+# Ismétlés és önálló tanulás
 
-Azt is megtudhatod, hogyan dolgozhatsz ML algoritmusokkal a felhőben, ha ezt a [tanulási utat](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott) követed.
+Ha többet szeretnél megtudni arról, hogyan dolgozhatsz gépi tanulási algoritmusokkal a felhőben, kövesd ezt a [tanulási útvonalat](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Készíts egy [tanulási utat](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) a gépi tanulás alapjairól.
+Végezd el ezt a [tanulási útvonalat](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) a gépi tanulás alapjairól.
 
 ---
 # Feladat
 
-[Állítsd be és futtass](assignment.md)
+[Kezdés](assignment.md)
 
 ---
 

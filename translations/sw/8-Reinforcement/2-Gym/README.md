@@ -1,34 +1,34 @@
 # Kuteleza kwa CartPole
 
-Tatizo ambalo tumekuwa tukitatua katika somo lililopita linaweza kuonekana kama tatizo la mchezo, halitumiki sana kwa hali halisi za maisha. Hii siyo kesi, kwa sababu matatizo mengi halisi pia yanashirikiana hali hii - ikiwa ni pamoja na kucheza Chess au Go. Yanafanana, kwa sababu pia tuna bodi yenye sheria zilizowekwa na **hali ya diskrete**.
+Tatizo ambalo tumekuwa tukishughulikia katika somo lililopita huenda likaonekana kama tatizo la kuchezea tu, lisilofaa sana kwa hali halisi za maisha. Sivyo ilivyo, kwa sababu matatizo mengi ya ulimwengu halisi pia yana hali hii—ikiwemo kucheza Chess au Go. Yanafanana kwa sababu pia tuna ubao wenye sheria zilizowekwa na **hali bainifu**.
 
-## [Jaribio kabla ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Utangulizi
 
-Katika somo hili tutatumia kanuni zile zile za Q-Learning kwa tatizo lenye **hali ya kuendelea**, yaani hali inayotolewa na nambari moja au zaidi halisi. Tutashughulikia tatizo lifuatalo:
+Katika somo hili tutatumia kanuni zilezile za Q-Learning kwa tatizo lenye **hali endelevu**, yaani hali inayowakilishwa na nambari halisi moja au zaidi. Tutashughulikia tatizo lifuatalo:
 
-> **Tatizo**: Ikiwa Peter anataka kutoroka mbwa mwitu, anahitaji kuweza kusogea kwa kasi zaidi. Tutaona jinsi Peter anavyoweza kujifunza kuteleza, hasa, kudumisha usawa, kwa kutumia Q-Learning.
+> **Tatizo**: Ikiwa Peter anataka kumkimbia mbwa mwitu, anahitaji kuweza kusonga kwa kasi zaidi. Tutaona jinsi Peter anavyoweza kujifunza kuteleza, hasa kudumisha usawa, kwa kutumia Q-Learning.
 
-![Kimbilio kubwa!](../../../../translated_images/sw/escape.18862db9930337e3.webp)
+![Kutoroka kwa kishindo!](../../../../translated_images/sw/escape.18862db9930337e3.webp)
 
-> Peter na marafiki zake wanatumia ubunifu kutoroka mbwa mwitu! Picha na [Jen Looper](https://twitter.com/jenlooper)
+> Peter na marafiki zake wabuni njia ya ubunifu ya kumkimbia mbwa mwitu! Picha na [Jen Looper](https://twitter.com/jenlooper)
 
-Tutatumia toleo lililorahisishwa la kusawazisha linalojulikana kama tatizo la **CartPole**. Katika dunia ya cartpole, tuna slide ya usawa inayoweza kusogea kushoto au kulia, na lengo ni kusawazisha nguzo wima juu ya slide.
+Tutatumia toleo lililorahisishwa la kudumisha usawa linalojulikana kama **CartPole** tatizo. Katika ulimwengu wa CartPole, tuna kitelezeshi cha mlalo kinachoweza kusogea kushoto au kulia, na lengo ni kusawazisha nguzo wima juu ya kitelezeshi hicho.
 
 <img alt="a cartpole" src="../../../../translated_images/sw/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-## Mahitaji ya awali
+## Masharti ya awali
 
-Katika somo hili, tutatumia maktaba inayoitwa **OpenAI Gym** kuiga **mazingira** tofauti. Unaweza kuendesha msimbo wa somo hili ndani ya kompyuta (mfano kutoka Visual Studio Code), ambapo mizunguko itaonekana kwenye dirisha jipya. Unapochukua msimbo mtandaoni, unaweza kuhitaji kufanya marekebisho kidogo kwenye msimbo, kama ilivyoelezwa [hapa](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+Katika somo hili, tutatumia maktaba inayoitwa **OpenAI Gym** kuiga **mazingira mbalimbali**. Unaweza kuendesha msimbo wa somo hili kwenye kompyuta yako (kwa mfano, kutoka Visual Studio Code), ambapo uigaji utafunguka katika dirisha jipya. Unapoendesha msimbo mtandaoni, huenda ukahitaji kufanya marekebisho kadhaa kwenye msimbo, kama ilivyoelezwa [hapa](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
 
 ## OpenAI Gym
 
-Katika somo lililopita, sheria za mchezo na hali zilielezwa na darasa la `Board` tulilolifafanua wenyewe. Hapa tutatumia **mazingira ya kuiga** maalum, ambayo itaiga fizikia nyuma ya nguzo inayobadilika. Moja ya mazingira maarufu kwa mafunzo ya algoriti za kujifunza kwa nguvu inayoitwa [Gym](https://gym.openai.com/), inayoendeshwa na [OpenAI](https://openai.com/). Kwa kutumia gym hii tunaweza kuunda **mazingira** tofauti kutoka kwa kuiga cartpole hadi michezo ya Atari.
+Katika somo lililopita, sheria za mchezo na hali vilifafanuliwa na `Board` darasa tulilojifafanulia wenyewe. Hapa tutatumia **mazingira ya uigaji**, maalumu yatakayoiga fizikia ya kusawazisha nguzo. Mojawapo ya mazingira maarufu zaidi ya uigaji kwa ajili ya kufundishia algoriti za ujifunzaji wa uimarishaji huitwa [Gym](https://gym.openai.com/), ambayo inadumishwa na [OpenAI](https://openai.com/). Kwa kutumia Gym hii tunaweza kuunda **mazingira mbalimbali** kuanzia uigaji wa CartPole hadi michezo ya Atari.
 
-> **Kumbuka**: Unaweza kuona mazingira mengine yanayopatikana kutoka OpenAI Gym [hapa](https://gym.openai.com/envs/#classic_control). 
+> **Kumbuka**: Unaweza kuona mazingira mengine yanayopatikana katika OpenAI Gym [hapa](https://gym.openai.com/envs/#classic_control). 
 
-Kwanza, wacha tufunge gym na tulete maktaba zinazohitajika (kifungu cha msimbo 1):
+Kwanza, tusakinishe Gym na tuingize maktaba zinazohitajika (kizuizi cha msimbo cha 1):
 
 ```python
 import sys
@@ -40,13 +40,13 @@ import numpy as np
 import random
 ```
 
-## Zoefu - anzisha mazingira ya cartpole
+## Zoezi — anzisha mazingira ya CartPole
 
-Ili kufanya kazi na tatizo la kusawazisha cartpole, tunahitaji kuanzisha mazingira yanayohusiana. Kila mazingira yanahusishwa na:
+Ili kushughulikia tatizo la kusawazisha CartPole, tunahitaji kuanzisha mazingira yanayolingana. Kila mazingira yanahusishwa na:
 
-- **Eneo la uchunguzi** linalofafanua muundo wa taarifa tunazopokea kutoka kwa mazingira. Kwa tatizo la cartpole, tunapokea nafasi ya nguzo, kasi, na baadhi ya thamani nyingine.
+- **Nafasi ya uchunguzi** inayofafanua muundo wa taarifa tunazopokea kutoka kwenye mazingira. Kwa tatizo la CartPole, tunapokea nafasi ya nguzo, kasi na thamani nyingine.
 
-- **Eneo la hatua** linalofafanua hatua zinazowezekana. Katika kesi yetu, eneo la hatua ni diskrete, na linajumuisha hatua mbili - **kushoto** na **kulia**. (kifungu cha msimbo 2)
+- **Nafasi ya vitendo** inayofafanua vitendo vinavyowezekana. Kwa upande wetu, nafasi ya vitendo ni bainifu na ina vitendo viwili— **kushoto** na **kulia**. (kizuizi cha msimbo cha 2)
 
 1. Ili kuanzisha, andika msimbo ufuatao:
 
@@ -57,11 +57,11 @@ Ili kufanya kazi na tatizo la kusawazisha cartpole, tunahitaji kuanzisha mazingi
     print(env.action_space.sample())
     ```
 
-Ili kuona jinsi mazingira yanavyofanya kazi, tuchukue mizunguko mifupi ya majaribio kwa hatua 100. Kila hatua tunatoa moja ya hatua zinazopaswa kuchukuliwa - katika mizunguko hii tunachagua hatua kwa bahati nasibu kutoka `action_space`. 
+Ili kuona jinsi mazingira yanavyofanya kazi, tuendeshe uigaji mfupi wa hatua 100. Katika kila hatua, tunatoa mojawapo ya vitendo vinavyopaswa kufanywa—katika uigaji huu tunachagua tu kitendo bila mpangilio kutoka kwenye `action_space`. 
 
-1. Endesha msimbo hapa chini na uone kinacho tufikia.
+1. Endesha msimbo ulio hapa chini uone matokeo yake.
 
-✅ Kumbuka ni bora kuendesha msimbo huu kwenye usanikishaji wa Python wa ndani! (kifungu cha msimbo 3)
+    ✅ Kumbuka kwamba ni vyema kuendesha msimbo huu kwenye usakinishaji wa Python wa ndani! (kizuizi cha msimbo cha 3)
 
     ```python
     env.reset()
@@ -72,11 +72,11 @@ Ili kuona jinsi mazingira yanavyofanya kazi, tuchukue mizunguko mifupi ya majari
     env.close()
     ```
 
-Unapaswa kuona kitu kinachofanana na picha hii:
+    Unapaswa kuona kitu kinachofanana na picha hii:
 
-![cartpole isiyosawazishwa](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Wakati wa mizunguko, tunahitaji kupata uchunguzi ili kuamua jinsi ya kuchukua hatua. Kazi ya hatua hurudisha uchunguzi wa sasa, thamani ya zawadi, na bendera ya kumaliza inayoonyesha kama kuna maana kuendelea na mzunguko au la: (kifungu cha msimbo 4)
+1. Wakati wa uigaji, tunahitaji kupata uchunguzi ili kuamua jinsi ya kutenda. Kwa hakika, kitendakazi cha step hurejesha uchunguzi wa sasa, kitendakazi cha zawadi, na alama ya done inayoonyesha kama kuna maana ya kuendelea na uigaji au la: (kizuizi cha msimbo cha 4)
 
     ```python
     env.reset()
@@ -89,7 +89,7 @@ Unapaswa kuona kitu kinachofanana na picha hii:
     env.close()
     ```
 
-Utamaliza kuona kitu kama hiki katika matokeo ya daftari:
+    Utaishia kuona kitu kama hiki kwenye matokeo ya daftari:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -102,43 +102,43 @@ Utamaliza kuona kitu kama hiki katika matokeo ya daftari:
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-Vector ya uchunguzi inayorudishwa kila hatua ya mizunguko ina thamani zifuatazo:
-- Nafasi ya gari
-- Kasi ya gari
-- Mwelekeo wa nguzo
-- Kasi ya mzunguko wa nguzo
+    Vekta ya uchunguzi inayorejeshwa katika kila hatua ya uigaji huwa na thamani zifuatazo:
+    - Nafasi ya toroli
+    - Kasi ya toroli
+    - Pembe ya nguzo
+    - Kasi ya mzunguko wa nguzo
 
-1. Pata thamani ndogo na kubwa kati ya nambari hizo: (kifungu cha msimbo 5)
+1. Pata thamani ya chini na ya juu ya nambari hizo: (kizuizi cha msimbo cha 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-Unaweza pia kugundua kwamba thamani ya zawadi katika kila hatua ya mizunguko siku zote ni 1. Hii ni kwa sababu lengo letu ni kuishi kwa muda mrefu iwezekanavyo, yaani kudumisha nguzo katika mwelekeo wa wima kwa muda mrefu zaidi.
+    Unaweza pia kugundua kwamba thamani ya zawadi katika kila hatua ya uigaji huwa 1. Hii ni kwa sababu lengo letu ni kuendelea kuishi kwa muda mrefu iwezekanavyo, yaani kudumisha nguzo katika mkao ulio wima kwa kiasi kinachofaa kwa muda mrefu zaidi.
 
-✅ Kwa kweli, kuiga CartPole kunachukuliwa kutatuliwa ikiwa tunaweza kupata wastani wa zawadi wa 195 kwa majaribio 100 mfululizo.
+    ✅ In fact, the CartPole simulation is considered solved if we manage to get the average reward of 195 over 100 consecutive trials.
 
-## Diskuretisha hali
+## Kudiskretisha hali
 
-Katika Q-Learning, tunahitaji kujenga Jedwali la Q linaloelezea nini cha kufanya kila hali. Ili kufanya hivyo, hali lazima iwe **diskrete**, hasa iwe na idadi ya kiwango cha thamani chenye kikomo. Hivyo, tunahitaji kwa namna fulani **kugawanya** maoni yetu, tukiyalinganisha na seti chache za hali.
+Katika Q-Learning, tunahitaji kuunda Q-Table inayofafanua cha kufanya katika kila hali. Ili kufanya hivyo, tunahitaji hali iwe **bainifu**, kwa usahihi zaidi, iwe na idadi finiti ya thamani bainifu. Kwa hiyo, tunahitaji kwa namna fulani **kudiskretisha** uchunguzi wetu, na kuuweka kwenye seti finiti ya hali.
 
-Kuna njia chache tunaweza kufanya hivi:
+Kuna njia kadhaa za kufanya hivi:
 
-- **Gawanya katika kontena**. Ikiwa tunajua awamu ya thamani fulani, tunaweza kugawa awamu hii katika kontena kadhaa, kisha kubadilisha thamani kwa nambari ya kontena inayohusiana. Hii inaweza kufanywa kwa kutumia njia ya numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html). Katika kesi hii, tutajua kwa usahihi ukubwa wa hali, kwa sababu utategemea idadi ya kontena tulizochagua kwa diditalization.
+- **Gawa katika vikundi**. Ikiwa tunajua masafa ya thamani fulani, tunaweza kugawa masafa hayo katika idadi fulani ya **vikundi**, kisha kubadilisha thamani hiyo na nambari ya kikundi inachokuwamo. Hili linaweza kufanywa kwa kutumia mbinu ya numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . Katika hali hii, tutajua kwa usahihi ukubwa wa hali, kwa sababu utategemea idadi ya vikundi tutakavyochagua kwa ajili ya kudiskretisha.
   
-✅ Tunaweza pia kutumia interpoleshini ya mstari kuleta thamani katika awamu ndogo (mfano, kutoka -20 hadi 20), kisha kubadilisha nambari kwa integers kwa kuziround. Hii hutupa udhibiti mdogo juu ya ukubwa wa hali, hasa ikiwa hatujui safu sahihi ya thamani za ingizo. Kwa mfano, katika kesi yetu 2 kati ya thamani 4 haina mipaka ya juu/chini, ambayo inaweza kusababisha idadi isiyo na kikomo ya hali.
+✅ Tunaweza kutumia uingiliaji kati wa mstari kuleta thamani katika masafa fulani finiti (kwa mfano, kutoka -20 hadi 20), kisha kubadilisha nambari hizo kuwa nambari kamili kwa kuzikaribisha. Hii hutupatia udhibiti mdogo zaidi wa ukubwa wa hali, hasa ikiwa hatujui masafa halisi ya thamani za ingizo. Kwa mfano, katika hali yetu, thamani 2 kati ya 4 hazina mipaka ya juu au/ya chini, jambo linaloweza kusababisha idadi isiyo na kikomo ya hali.
 
-Katika mfano wetu, tutatumia mbinu ya pili. Kama utaona baadaye, licha ya mipaka isiyoelezwa, thamani hizi mara chache hupita katika awamu fulani za kikomo, hivyo hali hizo zenye thamani kubwa zitakuwa nadra sana.
+Katika mfano wetu, tutatumia mbinu ya pili. Kama utakavyoona baadaye, licha ya kutokuwa na mipaka ya juu au/ya chini iliyobainishwa, thamani hizo mara chache huwa nje ya masafa finiti fulani; kwa hiyo hali zenye thamani kali sana zitakuwa nadra sana.
 
-1. Hapa ni kazi itakayochukua maoni kutoka kwa mfano wetu na kutoa tuple yenye thamani 4 za integer: (kifungu cha msimbo 6)
+1. Hiki hapa kitendakazi kitakachochukua uchunguzi kutoka kwenye modeli yetu na kutoa tuple ya thamani 4 za nambari kamili: (kizuizi cha msimbo cha 6)
 
     ```python
     def discretize(x):
         return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
     ```
 
-1. Pia tuchunguze njia nyingine ya diskuretisha kwa kutumia kontena: (kifungu cha msimbo 7)
+1. Tuchunguze pia mbinu nyingine ya kudiskretisha kwa kutumia vikundi: (kizuizi cha msimbo cha 7)
 
     ```python
     def create_bins(i,num):
@@ -146,39 +146,39 @@ Katika mfano wetu, tutatumia mbinu ya pili. Kama utaona baadaye, licha ya mipaka
     
     print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
     
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # vipindi vya thamani kwa kila parameta
-    nbins = [20,20,10,10] # idadi ya masanduku kwa kila parameta
+    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervals of values for each parameter
+    nbins = [20,20,10,10] # number of bins for each parameter
     bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
     
     def discretize_bins(x):
         return tuple(np.digitize(x[i],bins[i]) for i in range(4))
     ```
 
-1. Sasa tutaendesha mizunguko mfupi na kuangalia thamani hizo za mazingira ya diskrete. Jaribu `discretize` na `discretize_bins` na uone kama kuna tofauti.
+1. Sasa tuendeshe uigaji mfupi na kuchunguza thamani bainifu za mazingira. Jisikie huru kujaribu zote mbili, `discretize` na `discretize_bins` uone kama kuna tofauti.
 
-✅ discretize_bins hurudisha nambari ya kontena, ambayo huanzia 0. Hivyo kwa thamani za variable za ingizo karibu na 0 hurudisha nambari ya katikati ya awamu (10). Katika discretize, hatukujali juu ya safu ya thamani za output, tukiruhusu kuwa hasi, hivyo thamani za hali hazijasogezwa, na 0 ni sawa na 0. (kifungu cha msimbo 8)
+    ✅ discretize_bins hurejesha nambari ya kikundi, ambayo huhesabiwa kuanzia 0. Kwa hiyo, kwa thamani za kigezo cha ingizo zilizo karibu na 0, hurejesha nambari kutoka katikati ya masafa (10). Katika discretize, hatukujali masafa ya thamani za matokeo, na kuziruhusu kuwa hasi; kwa hiyo thamani za hali hazihamishwi, na 0 hulingana na 0. (kizuizi cha msimbo cha 8)
 
     ```python
     env.reset()
     
     done = False
     while not done:
-       #env.onyeshaji()
+       #env.render()
        obs, rew, done, info = env.step(env.action_space.sample())
-       #chapisha(discretize_bins(obs))
+       #print(discretize_bins(obs))
        print(discretize(obs))
     env.close()
     ```
 
-✅ Fungua mstari unaoanza na env.render ikiwa unataka kuona mazingira yanavyotekeleza. Vinginevyo unaweza kuyatekeleza nyuma, ambayo ni haraka zaidi. Tutatumia utekelezaji huu "usioonekana" wakati wa mchakato wa Q-Learning.
+    ✅ Ondoa alama ya maoni kwenye mstari unaoanza na env.render ikiwa unataka kuona jinsi mazingira yanavyotekelezwa. Vinginevyo unaweza kuyaendesha chinichini, jambo ambalo ni la haraka zaidi. Tutatumia utekelezaji huu “usioonekana” wakati wa mchakato wetu wa Q-Learning.
 
-## Muundo wa Jedwali la Q
+## Muundo wa Q-Table
 
-Katika somo letu lililopita, hali ilikuwa jozi rahisi ya nambari kutoka 0 hadi 8, hivyo ilikuwa rahisi kuwakilisha Jedwali la Q kwa tensor ya numpy yenye umbo 8x8x2. Ikiwa tutatumia diskuretisha kwa kontena, ukubwa wa vector ya hali pia unajulikana, hivyo tunaweza kutumia mbinu ile ile na kuwakilisha hali kwa safu yenye umbo 20x20x10x10x2 (hapa 2 ni urefu wa eneo la hatua, na vipimo vya kwanza ni idadi ya kontena tulizochagua kwa kila parameter katika eneo la uchunguzi).
+Katika somo letu lililopita, hali ilikuwa jozi rahisi ya nambari kutoka 0 hadi 8, kwa hiyo ilikuwa rahisi kuwakilisha Q-Table kwa tenzori ya numpy yenye umbo la 8x8x2. Tukitumia udiskretishaji wa vikundi, ukubwa wa vekta yetu ya hali pia unajulikana, hivyo tunaweza kutumia mbinu ileile na kuwakilisha hali kwa safu yenye umbo la 20x20x10x10x2 (hapa 2 ni ukubwa wa nafasi ya vitendo, na vipimo vya kwanza vinalingana na idadi ya vikundi tulivyochagua kutumia kwa kila kigezo katika nafasi ya uchunguzi).
 
-Hata hivyo, mara nyingine vipimo kamili vya eneo la uchunguzi havijulikani. Katika kesi ya `discretize`, hatuwezi kamwe kuwa na uhakika kuwa hali yetu itabaki ndani ya mipaka fulani, kwa sababu baadhi ya thamani za asili hazina mipaka. Kwa hivyo, tutatumia mbinu tofauti kidogo na kuwakilisha Jedwali la Q kwa kamusi.
+Hata hivyo, wakati mwingine vipimo sahihi vya nafasi ya uchunguzi havijulikani. Katika hali ya `discretize` kitendakazi, huenda tusijue kamwe kama hali yetu inabaki ndani ya mipaka fulani, kwa sababu baadhi ya thamani za awali hazina mipaka. Kwa hiyo, tutatumia mbinu tofauti kidogo na kuwakilisha Q-Table kwa kamusi. 
 
-1. Tumia jozi *(state,action)* kama ufunguo wa kamusi, na thamani itawakilisha thamani ya entry ya Jedwali la Q. (kifungu cha msimbo 9)
+1. Tumia jozi *(state,action)* kama ufunguo wa kamusi, na thamani yake italingana na thamani ya ingizo la Q-Table. (kizuizi cha msimbo cha 9)
 
     ```python
     Q = {}
@@ -188,38 +188,38 @@ Hata hivyo, mara nyingine vipimo kamili vya eneo la uchunguzi havijulikani. Kati
         return [Q.get((state,a),0) for a in actions]
     ```
 
-Hapa pia tunafafanua kazi `qvalues()`, inayorudisha orodha ya thamani za Jedwali la Q kwa hali fulani kuhusiana na hatua zote zinazowezekana. Ikiwa entry haina katika Jedwali la Q, tutarudisha 0 kama chaguo la msingi.
+    Hapa pia tunafafanua kitendakazi `qvalues()`, ambacho hurejesha orodha ya thamani za Q-Table kwa hali fulani, zikilingana na vitendo vyote vinavyowezekana. Ikiwa ingizo halipo kwenye Q-Table, tutarejesha 0 kama thamani chaguomsingi.
 
-## Wacha tuanze Q-Learning
+## Tuanze Q-Learning
 
 Sasa tuko tayari kumfundisha Peter kusawazisha!
 
-1. Kwanza, wacha tuiweke mipangilio ya hyperparameters: (kifungu cha msimbo 10)
+1. Kwanza, tuweke baadhi ya vigezo vya hyperparameter: (kizuizi cha msimbo cha 10)
 
     ```python
-    # vigezo vya juu
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-Hapa, `alpha` ni **kasi ya kujifunza** inayofafanua hatua gani tunapaswa kurekebisha thamani za sasa za Jedwali la Q kila hatua. Katika somo lililopita tulianza na 1, kisha tuliipunguza `alpha` hadi thamani ndogo wakati wa mafunzo. Katika mfano huu tutaiweka thabiti kwa urahisi, na unaweza kujaribu kurekebisha thamani za `alpha` baadaye.
+    Hapa, `alpha` ndiyo **kiwango cha ujifunzaji** kinachofafanua kiwango ambacho tunapaswa kurekebisha thamani za sasa za Q-Table katika kila hatua. Katika somo lililopita tulianza na 1, kisha tukapunguza `alpha` hadi thamani ndogo zaidi wakati wa mafunzo. Katika mfano huu tutakiweka kisibadilike kwa ajili ya kurahisisha, na unaweza kujaribu kurekebisha thamani za `alpha` baadaye.
 
-`gamma` ni **kigezo cha punguzo** kinachoonyesha kiasi gani tunapaswa kuweka kipaumbele zawadi za baadaye kuliko zawadi za sasa.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-`epsilon` ni **kigezo cha uchunguzi/kutumia** kinachoamua kama tunapaswa kupendelea uchunguzi kuliko matumizi au kinyume chake. Katika algoriti yetu, katika asilimia ya `epsilon` tutachagua hatua ifuatayo kulingana na thamani za Jedwali la Q, na katika idadi iliyobaki tutatekeleza hatua ya bahati nasibu. Hii itaturuhusu kuchunguza maeneo ya utafutaji ambayo hatujawahi kuona.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-✅ Kuhusu kusawazisha - kuchagua hatua ya bahati nasibu (uchunguzi) itakuwa kama pigo la bahati nasibu kwenda upande usiofaa, na nguzo itahitaji kujifunza jinsi ya kurejesha usawa kutokana na "makosa" hayo
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Boresha algoriti
+### Kuboresha algoriti
 
-Tunaweza pia kufanya maboresho mawili kwa algoriti yetu kutoka somo lililopita:
+Pia tunaweza kufanya maboresho mawili kwenye algoriti yetu kutoka somo lililopita:
 
-- **Hesabu wastani wa zawadi kwa pamoja**, kwa mzunguko kadhaa. Tutaweka maendeleo kila mizunguko 5000, na tutapima wastani wa zawadi kwa pamoja kwa kipindi hicho. Inamaanisha ikiwa tunaweza kupata zaidi ya alama 195 - tunaweza kuchukulia tatizo limetatuliwa, kwa ubora hata zaidi kuliko uliohitajika.
+- **Kokotoa wastani wa jumla ya zawadi**, katika idadi fulani ya uigaji. Tutachapisha maendeleo kila marudio 5000, na kukokotoa wastani wa jumla ya zawadi katika kipindi hicho. Hii ina maana kwamba tukipata zaidi ya pointi 195, tunaweza kuichukulia tatizo kuwa limetatuliwa, kwa ubora wa juu zaidi ya unaohitajika.
   
-- **Hesabu matokeo makubwa ya wastani wa pamoja**, `Qmax`, na tutahifadhi Jedwali la Q linalohusiana na matokeo hayo. Utapoganda mafunzo utagundua mara nyingine matokeo ya wastani ya pamoja huanza kupungua, na tunataka kuhifadhi thamani za Jedwali la Q zinazolingana na mfano bora ulioonekana wakati wa mafunzo.
+- **Kokotoa matokeo ya juu zaidi ya wastani wa jumla ya zawadi**, `Qmax`, na tutahifadhi Q-Table inayolingana na matokeo hayo. Unapoendesha mafunzo utaona kwamba wakati mwingine matokeo ya wastani wa jumla huanza kushuka, nasi tunataka kuhifadhi thamani za Q-Table zinazolingana na modeli bora zaidi iliyopatikana wakati wa mafunzo.
 
-1. Kusanya zawadi zote kwa pamoja kila mzunguko katika vector `rewards` kwa ajili ya ploti ya baadaye. (kifungu cha msimbo  11)
+1. Kusanya jumla ya zawadi zote katika kila uigaji kwenye `rewards` vekta kwa ajili ya kuchora grafu baadaye. (kizuizi cha msimbo cha 11)
 
     ```python
     def probs(v,eps=1e-4):
@@ -234,15 +234,15 @@ Tunaweza pia kufanya maboresho mawili kwa algoriti yetu kutoka somo lililopita:
         obs = env.reset()
         done = False
         cum_reward=0
-        # == fanya upigaji wa majaribio ==
+        # == do the simulation ==
         while not done:
             s = discretize(obs)
             if random.random()<epsilon:
-                # matumizi - chagua kitendo kulingana na uwezekano wa Jedwali la Q
+                # exploitation - chose the action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
                 a = random.choices(actions,weights=v)[0]
             else:
-                # uchunguzi - chagua kitendo kwa bahati nasibu
+                # exploration - randomly chose the action
                 a = np.random.randint(env.action_space.n)
     
             obs, rew, done, info = env.step(a)
@@ -251,7 +251,7 @@ Tunaweza pia kufanya maboresho mawili kwa algoriti yetu kutoka somo lililopita:
             Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Mara kwa mara chapisha matokeo na hesabu zawadi ya wastani ==
+        # == Periodically print results and calculate average reward ==
         if epoch%5000==0:
             print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
             if np.average(cum_rewards) > Qmax:
@@ -260,17 +260,17 @@ Tunaweza pia kufanya maboresho mawili kwa algoriti yetu kutoka somo lililopita:
             cum_rewards=[]
     ```
 
-Unachoweza kugundua kutoka kwa matokeo hayo:
+Unachoweza kugundua kutokana na matokeo hayo:
 
-- **Karibu na lengo letu**. Tuko karibu sana kufanikisha lengo la kupata 195 za zawadi kwa mizunguko 100 mfululizo ya majaribio ya kuiga, au labda tumefanikisha! Hata tukipata nambari ndogo zaidi, bado hatujui, kwa sababu tunapima wastani kwa mizunguko 5000, na mizunguko 100 ndio inahitajika katika vigezo rasmi.
+- **Karibu na lengo letu**. Tuko karibu sana kufikia lengo la kupata jumla ya zawadi 195 katika mizunguko 100 au zaidi mfululizo ya uigaji, au huenda tayari tumelifikia! Hata tukipata nambari ndogo zaidi, bado hatujui, kwa sababu tunakokotoa wastani kwa kutumia mizunguko 5000, ilhali kigezo rasmi kinahitaji mizunguko 100 tu.
   
-- **Zawadi inaanza kupungua**. Wakati mwingine zawadi huanza kupungua, maana yake tunaweza "kuharibu" thamani zilizojifunza katika Jedwali la Q na zile zinazofanya hali kuwa mbaya.
+- **Zawadi inaanza kupungua**. Wakati mwingine zawadi huanza kupungua, jambo linalomaanisha kwamba tunaweza “kuharibu” thamani ambazo tayari zimejifunzwa kwenye Q-Table kwa kuzibadilisha na thamani zinazofanya hali kuwa mbaya zaidi.
 
-Uchunguzi huu unaonekana wazi zaidi ikiwa tuliweka maendeleo ya mafunzo kwenye mchoro.
+Jambo hili huonekana wazi zaidi tukichora grafu ya maendeleo ya mafunzo.
 
-## Kuchora Maendeleo ya Mafunzo
+## Kuchora Grafu ya Maendeleo ya Mafunzo
 
-Wakati wa mafunzo, tuliokusanya thamani ya zawadi kwa pamoja kila mara katika vector ya `rewards`. Huu ndio muonekano wake tunapochora dhidi ya nambari ya mzunguko:
+Wakati wa mafunzo, tumekusanya thamani ya jumla ya zawadi katika kila marudio kwenye `rewards` vekta. Hivi ndivyo inavyoonekana tunapoichora dhidi ya nambari ya marudio:
 
 ```python
 plt.plot(rewards)
@@ -278,7 +278,7 @@ plt.plot(rewards)
 
 ![maendeleo ghafi](../../../../translated_images/sw/train_progress_raw.2adfdf2daea09c59.webp)
 
-Kutoka kwenye grafu hii, si rahisi kuelewa chochote kwa sababu kutokana na asili ya mchakato wa mafunzo wa kishtochasti urefu wa vikao vya mafunzo hutofautiana sana. Ili kufanya grafu hii iwe na maana zaidi, tunaweza kuhesabu **wastani unaoendelea** kwa mfululizo wa majaribio, tuseme 100. Hii inaweza kufanyika kwa urahisi kwa kutumia `np.convolve`: (kifungu cha msimbo 12)
+Kutokana na grafu hii, haiwezekani kubaini chochote, kwa sababu kutokana na hali ya mchakato wa mafunzo wa kistokastiki, urefu wa vipindi vya mafunzo hutofautiana sana. Ili grafu hii iwe na maana zaidi, tunaweza kukokotoa **wastani unaoendelea** katika mfululizo wa majaribio, tuseme 100. Hili linaweza kufanywa kwa urahisi kwa kutumia `np.convolve`: (kizuizi cha msimbo cha 12)
 
 ```python
 def running_average(x,window):
@@ -289,22 +289,21 @@ plt.plot(running_average(rewards,100))
 
 ![maendeleo ya mafunzo](../../../../translated_images/sw/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Kubadilisha hyperparameters
+## Kubadilisha hyperparameter
 
-Ili kufanya kujifunza kuwa thabiti zaidi, ni busara kurekebisha baadhi ya hyperparameters zetu wakati wa mafunzo. Hasa:
+Ili kufanya ujifunzaji uwe thabiti zaidi, ni vyema kurekebisha baadhi ya hyperparameter zetu wakati wa mafunzo. Hasa:
 
-- **Kwa kasi ya kujifunza**, `alpha`, tunaweza kuanza na thamani karibu na 1, kisha tukae tukipunguza kidogo kidogo. Hivi ndivyo tutakuwa na thamani nzuri za uwezekano za Jedwali la Q, hivyo tunapaswa kuzipanga kidogo badala ya kuzibadilisha kabisa na thamani mpya.
+- **Kwa kiwango cha ujifunzaji**, `alpha`, tunaweza kuanza na thamani zilizo karibu na 1, kisha kuendelea kupunguza kigezo hicho. Baada ya muda, tutapata thamani nzuri za uwezekano kwenye Q-Table, kwa hiyo tunapaswa kuzirekebisha kidogo badala ya kuzifuta kabisa na kuweka thamani mpya.
 
-- **Ongeza epsilon**. Tunaweza kuonekana kuongeza `epsilon` polepole, ili tukuelekeze kidogo kwenye uchunguzi na zaidi kwenye matumizi. Inaonekana busara kuanza na thamani ndogo ya `epsilon`, kisha kwenda hadi karibu 1.
+- **Ongeza epsilon**. Huenda tukataka kuongeza `epsilon` polepole, ili kuchunguza kidogo na kutumia zaidi maarifa tuliyopata. Pengine ni vyema kuanza na thamani ndogo ya `epsilon`, kisha kuipandisha hadi karibu na 1.
 
-> **Kazi 1**: Jiunge na thamani za hyperparameter na uone kama unaweza kupata zawadi ya juu zaidi kwa pamoja. Je, unapiga zaidi ya 195?
+> **Kazi ya 1**: Jaribu thamani mbalimbali za hyperparameter uone kama unaweza kupata jumla ya zawadi kubwa zaidi. Je, unapata zaidi ya 195?
 
+> **Kazi ya 2**: Ili kutatua tatizo rasmi, unahitaji kupata wastani wa zawadi 195 katika majaribio 100 mfululizo. Pima hilo wakati wa mafunzo na uhakikishe kuwa umetatua tatizo rasmi!
 
-> **Kazi 2**: Ili kutatua tatizo rasmi, unahitaji kupata zawadi ya wastani ya 195 katika mizunguko 100 mfululizo. Pima hilo wakati wa mafunzo na hakikisha kuwa umetatua tatizo rasmi!
+## Kuona matokeo yakifanya kazi
 
-## Kuona matokeo kwa vitendo
-
-Itakuwa ya kuvutia kuona jinsi mfano uliopita mafunzo unavyotenda. Hebu endesha simulizi na ufuate mkakati ule ule wa kuchagua vitendo kama wakati wa mafunzo, ukichagua kulingana na usambazaji wa uwezekano katika Jedwali la Q: (block ya nambari 13)
+Itapendeza kuona jinsi modeli iliyofunzwa inavyotenda. Tuendeshe uigaji na tufuate mkakati uleule wa kuchagua vitendo kama wakati wa mafunzo, tukichagua kulingana na usambazaji wa uwezekano katika Q-Table: (kizuizi cha msimbo 13)
 
 ```python
 obs = env.reset()
@@ -320,26 +319,26 @@ env.close()
 
 Unapaswa kuona kitu kama hiki:
 
-![a balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![gari la CartPole linalosawazika](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Changamoto
 
-> **Kazi 3**: Hapa, tulikuwa tunatumia nakala ya mwisho ya Jedwali la Q, ambayo huenda si ile bora zaidi. Kumbuka kuwa tumehifadhi Jedwali la Q linayofanya vizuri zaidi kwenye kigeuzi `Qbest`! Jaribu mfano ule ule ukitumia Jedwali la Q linayofanya vizuri zaidi kwa kunakili `Qbest` kwenda `Q` na angalia kama utaona tofauti.
+> **Kazi ya 3**: Hapa, tulikuwa tukitumia nakala ya mwisho ya Q-Table, ambayo huenda isiwe bora zaidi. Kumbuka kwamba tumehifadhi Q-Table iliyofanya vizuri zaidi kwenye `Qbest` kigezo! Jaribu mfano uleule ukitumia Q-Table iliyofanya vizuri zaidi kwa kunakili `Qbest` hadi `Q` na uone kama unatambua tofauti.
 
-> **Kazi 4**: Hapa hatukuchagua tendo bora kila hatua, bali tulikuwa tunachagua kulingana na usambazaji wa uwezekano unaolingana. Je, wangekuwa na maana zaidi kila wakati kuchagua tendo bora zaidi, lenye thamani kubwa zaidi katika Jedwali la Q? Hii inaweza kufanywa kwa kutumia kazi ya `np.argmax` kugundua nambari ya tendo linalolingana na thamani kubwa zaidi ya Jedwali la Q. Tekeleza mkakati huu na uone kama unaboresha usawa.
+> **Kazi ya 4**: Hapa hatukuchagua kitendo bora zaidi katika kila hatua, bali tulichagua kulingana na usambazaji wa uwezekano unaolingana. Je, ingekuwa na maana zaidi kuchagua kila mara kitendo bora zaidi, chenye thamani ya juu zaidi katika Q-Table? Hili linaweza kufanywa kwa kutumia `np.argmax` chaguo la kukokotoa ili kupata nambari ya kitendo inayolingana na thamani ya juu zaidi katika Q-Table. Tekeleza mkakati huu na uone kama unaboresha usawazishaji.
 
-## [Mtihani baada ya mihadhara](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
-## Kazi ya nyumbani
-[Funza Gari la Mlima](assignment.md)
+## Kazi ya kufanya
+[Funza gari la mlimani](assignment.md)
 
 ## Hitimisho
 
-Sasa tumefundishwa jinsi ya kufunza mawakala kufikia matokeo mazuri kwa kuwapa tu kazi ya zawadi inayobainisha hali inayotakiwa ya mchezo, na kwa kuwapa nafasi ya kuchunguza kwa akili nafasi ya utaftaji. Tumetumia kwa mafanikio algorithm ya Q-Learning katika mazingira ya tarakimu na yanayoendelea, lakini kwa vitendo vya tarakimu.
+Sasa tumejifunza jinsi ya kuwafunza mawakala ili wapate matokeo mazuri kwa kuwapa tu chaguo za zawadi zinazofafanua hali inayotakiwa ya mchezo, na kwa kuwapa fursa ya kuchunguza kwa akili nafasi ya utafutaji. Tumetumia kwa mafanikio algoriti ya Q-Learning katika mazingira ya hali bainifu na endelevu, lakini yenye vitendo bainifu.
 
-Ni muhimu pia kusomea hali ambapo hali ya tendo pia ni endelevu, na wakati nafasi ya uchunguzi ni tata zaidi, kama vile picha kutoka kwenye skrini ya mchezo wa Atari. Katika matatizo hayo mara nyingi tunahitaji kutumia mbinu zilizo na nguvu zaidi za ujifunzaji wa mashine, kama vile mitandao ya neva, ili kufikia matokeo mazuri. Mada hizo za juu zaidi ni somo la kozi yetu ya juu zaidi ya AI inayokuja.
+Ni muhimu pia kuchunguza hali ambapo nafasi ya vitendo pia ni endelevu, na nafasi ya uchunguzi ni changamano zaidi, kama vile picha kutoka kwenye skrini ya mchezo wa Atari. Katika matatizo hayo mara nyingi tunahitaji kutumia mbinu zenye nguvu zaidi za ujifunzaji wa mashine, kama vile mitandao ya neva, ili kupata matokeo mazuri. Mada hizo za hali ya juu zaidi zitajadiliwa katika kozi yetu ijayo ya hali ya juu zaidi ya AI.
 
 ---
 

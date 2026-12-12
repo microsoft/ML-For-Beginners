@@ -1,67 +1,67 @@
 # Úvod do klasifikace
 
-V těchto čtyřech lekcích se ponoříte do základního zaměření klasického strojového učení - _klasifikace_. Projdeme si použití různých klasifikačních algoritmů na datasetu o všech úžasných kuchyních Asie a Indie. Doufáme, že máte chuť k jídlu!
+V těchto čtyřech lekcích se seznámíte se základním zaměřením klasického strojového učení – _klasifikací_. Ukážeme si, jak používat různé klasifikační algoritmy na datové sadě o skvělých kuchyních Asie a Indie. Doufáme, že máte hlad!
 
-![jen špetka!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![jen špetka!](../../../../translated_images/cs/pinch.1b035ec9ba7e0d40.webp)
 
-> Oslavte pan-asijské kuchyně v těchto lekcích! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
+> Oslavte asijské kuchyně v těchto lekcích! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
 
-Klasifikace je forma [supervizovaného učení](https://wikipedia.org/wiki/Supervised_learning), která má mnoho společného s regresními technikami. Pokud je strojové učení o předpovídání hodnot nebo názvů věcí pomocí datasetů, pak klasifikace obecně spadá do dvou skupin: _binární klasifikace_ a _multitřídní klasifikace_.
+Klasifikace je forma [učení s učitelem](https://wikipedia.org/wiki/Supervised_learning) která má mnoho společného s regresními technikami. Pokud strojové učení spočívá v předpovídání hodnot nebo názvů věcí pomocí datových sad, klasifikace obecně spadá do dvou skupin: _binární klasifikace_ a _vícetřídní klasifikace_.
 
-[![Úvod do klasifikace](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Úvod do klasifikace")
+[![Úvod do klasifikace](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Klikněte na obrázek výše pro video: John Guttag z MIT představuje klasifikaci
+> 🎥 Kliknutím na obrázek výše spustíte video: John Guttag z MIT představuje klasifikaci
 
 Pamatujte:
 
-- **Lineární regrese** vám pomohla předpovědět vztahy mezi proměnnými a vytvořit přesné předpovědi, kam nový datový bod spadne ve vztahu k této linii. Například jste mohli předpovědět _jaká bude cena dýně v září vs. prosinci_.
-- **Logistická regrese** vám pomohla objevit "binární kategorie": při této cenové hladině, _je tato dýně oranžová nebo neoranžová_?
+- **Lineární regrese** vám pomohla předpovídat vztahy mezi proměnnými a přesně určit, kam vzhledem k této přímce spadne nový datový bod. Mohli jste tak například předpovědět, _jaká bude cena dýně v září oproti prosinci_, například.
+- **Logistická regrese** vám pomohla odhalit „binární kategorie“: při této ceně _je tato dýně oranžová, nebo ne_?
 
-Klasifikace využívá různé algoritmy k určení dalších způsobů, jak určit štítek nebo třídu datového bodu. Pojďme pracovat s tímto datasetem o kuchyních a zjistit, zda můžeme na základě skupiny ingrediencí určit její původní kuchyni.
+Klasifikace využívá různé algoritmy k určování dalších způsobů, jak datovému bodu přiřadit štítek neboli třídu. Pojďme pracovat s těmito údaji o kuchyních a zjistit, zda podle skupiny ingrediencí dokážeme určit kuchyni, ze které pocházejí.
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Tato lekce je dostupná v R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Tato lekce je dostupná v jazyce R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Úvod
 
-Klasifikace je jednou ze základních činností výzkumníka strojového učení a datového vědce. Od základní klasifikace binární hodnoty ("je tento e-mail spam nebo ne?") až po složitou klasifikaci a segmentaci obrázků pomocí počítačového vidění, je vždy užitečné být schopen třídit data do tříd a klást si otázky.
+Klasifikace je jednou ze základních činností výzkumníků strojového učení a datových vědců. Od základní klasifikace binární hodnoty („Je tento e-mail spam, nebo není?“)až po složitou klasifikaci a segmentaci obrázků pomocí počítačového vidění je vždy užitečné umět třídit data do tříd a klást jim otázky.
 
-Řečeno vědeckým způsobem, vaše klasifikační metoda vytváří prediktivní model, který vám umožňuje mapovat vztah mezi vstupními proměnnými a výstupními proměnnými.
+Vědecky řečeno, vaše klasifikační metoda vytváří prediktivní model, který umožňuje mapovat vztah mezi vstupními a výstupními proměnnými.
 
-![binární vs. multitřídní klasifikace](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![binární vs. vícetřídní klasifikace](../../../../translated_images/cs/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Binární vs. multitřídní problémy, které klasifikační algoritmy řeší. Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> Binární a vícetřídní úlohy, se kterými se klasifikační algoritmy musí vypořádat. Infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-Než začneme proces čištění dat, jejich vizualizace a přípravy na úkoly strojového učení, pojďme se trochu dozvědět o různých způsobech, jak lze strojové učení využít ke klasifikaci dat.
+Než začneme čistit data, vizualizovat je a připravovat pro úlohy strojového učení, seznamme se s různými způsoby, jak lze strojové učení využít ke klasifikaci dat.
 
-Odvozeno z [statistiky](https://wikipedia.org/wiki/Statistical_classification), klasifikace pomocí klasického strojového učení využívá vlastnosti, jako `smoker`, `weight` a `age`, k určení _pravděpodobnosti rozvoje X nemoci_. Jako technika supervizovaného učení podobná regresním cvičením, která jste prováděli dříve, jsou vaše data označena a algoritmy strojového učení používají tyto štítky k klasifikaci a předpovídání tříd (nebo 'vlastností') datasetu a jejich přiřazení do skupiny nebo výsledku.
+Klasifikace, vycházející ze [statistiky](https://wikipedia.org/wiki/Statistical_classification), využívá v klasickém strojovém učení příznaky, například `smoker`, `weight`a také `age` k určení _pravděpodobnosti vzniku nemoci X_. Stejně jako u regresních cvičení, která jste dělali dříve, jde o techniku učení s učitelem: vaše data jsou označená a algoritmy strojového učení tato označení používají ke klasifikaci a předpovídání tříd (neboli „příznaků“) datové sady a jejich přiřazení ke skupině nebo výsledku.
 
-✅ Udělejte si chvíli na představu datasetu o kuchyních. Na jaké otázky by mohl odpovědět multitřídní model? Na jaké otázky by mohl odpovědět binární model? Co kdybyste chtěli zjistit, zda daná kuchyně pravděpodobně používá pískavici? Co kdybyste chtěli zjistit, zda byste mohli vytvořit typické indické jídlo z tašky s potravinami plné badyánu, artyčoků, květáku a křenu?
+✅ Představte si na chvíli datovou sadu o kuchyních. Na jaké otázky by dokázal odpovědět vícetřídní model? A na jaké binární model? Co kdybyste chtěli určit, zda se v dané kuchyni pravděpodobně používá pískavice? A co kdybyste chtěli zjistit, zda by se z tašky plné badyánu, artyčoků, květáku a křenu dalo připravit typické indické jídlo?
 
-[![Bláznivé tajemné košíky](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Bláznivé tajemné košíky")
+[![Bláznivé tajemné košíky](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Klikněte na obrázek výše pro video. Celý koncept pořadu 'Chopped' je založen na 'tajemném košíku', kde kuchaři musí vytvořit jídlo z náhodného výběru ingrediencí. Určitě by model strojového učení pomohl!
+> 🎥 Kliknutím na obrázek výše spustíte video. Celý koncept pořadu „Chopped“ spočívá v „tajemném košíku“, ze surovin z náhodného výběru musí kuchaři připravit nějaké jídlo. Model strojového učení by jim jistě pomohl!
 
-## Ahoj 'klasifikátore'
+## Ahoj, „klasifikátore“
 
-Otázka, kterou chceme položit tomuto datasetu o kuchyních, je vlastně **multitřídní otázka**, protože máme několik potenciálních národních kuchyní, se kterými můžeme pracovat. Na základě dávky ingrediencí, do které z těchto mnoha tříd budou data spadat?
+Otázka, kterou chceme této datové sadě o kuchyních položit, je vlastně **vícetřídní otázka**, protože pracujeme s několika možnými národními kuchyněmi. Do které z těchto mnoha tříd budou patřit data odpovídající dané skupině ingrediencí?
 
-Scikit-learn nabízí několik různých algoritmů pro klasifikaci dat, v závislosti na typu problému, který chcete vyřešit. V následujících dvou lekcích se naučíte o několika z těchto algoritmů.
+Scikit-learn nabízí několik různých algoritmů pro klasifikaci dat podle toho, jaký problém chcete vyřešit. V následujících dvou lekcích se seznámíte s několika z těchto algoritmů.
 
-## Cvičení - vyčistěte a vyvažte svá data
+## Cvičení – vyčistěte a vyvažte data
 
-Prvním úkolem, než začneme tento projekt, je vyčistit a **vyvážit** svá data, abyste dosáhli lepších výsledků. Začněte s prázdným souborem _notebook.ipynb_ v kořenové složce této složky.
+Prvním úkolem před zahájením tohoto projektu je vyčistit data a prozkoumat, jak je **vyvážit** Začněte s prázdným souborem _notebook.ipynb_ v kořenové složce této složky.
 
-První věc, kterou je třeba nainstalovat, je [imblearn](https://imbalanced-learn.org/stable/). Jedná se o balíček Scikit-learn, který vám umožní lépe vyvážit data (o této úloze se dozvíte více za chvíli).
+Nejprve je třeba nainstalovat [imblearn](https://imbalanced-learn.org/stable/). Jde o balíček Scikit-learn, který vám umožní lépe vyvážit data (o tomto úkolu se za chvíli dozvíte více).
 
-1. Pro instalaci `imblearn` spusťte `pip install`, takto:
+1. Chcete-li nainstalovat `imblearn`, spusťte `pip install`, například takto:
 
     ```python
     pip install imblearn
     ```
 
-1. Importujte balíčky, které potřebujete k importu svých dat a jejich vizualizaci, také importujte `SMOTE` z `imblearn`.
+1. Importujte balíčky potřebné k načtení a vizualizaci dat a také importujte `SMOTE` z `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ První věc, kterou je třeba nainstalovat, je [imblearn](https://imbalanced-lea
     from imblearn.over_sampling import SMOTE
     ```
 
-    Nyní jste připraveni importovat data.
+    Nyní jste připraveni načíst data.
 
-1. Dalším úkolem bude import dat:
+1. Dalším úkolem je načíst data:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Použití `read_csv()` načte obsah souboru csv _cusines.csv_ a umístí jej do proměnné `df`.
+   Pomocí `read_csv()` načtete obsah souboru CSV _cusines.csv_ a uložíte ho do proměnné `df`.
 
 1. Zkontrolujte tvar dat:
 
@@ -99,13 +99,13 @@ První věc, kterou je třeba nainstalovat, je [imblearn](https://imbalanced-lea
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Získejte informace o těchto datech pomocí volání `info()`:
+1. Informace o těchto datech získáte zavoláním `info()`:
 
     ```python
     df.info()
     ```
 
-    Vaše výstup vypadá takto:
+    Váš výstup bude vypadat takto:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ První věc, kterou je třeba nainstalovat, je [imblearn](https://imbalanced-lea
     memory usage: 7.2+ MB
     ```
 
-## Cvičení - poznávání kuchyní
+## Cvičení – seznamte se s kuchyněmi
 
-Nyní se práce začíná stávat zajímavější. Pojďme objevit rozložení dat podle kuchyně.
+Teď začíná být práce zajímavější. Zjistěme, jak jsou data rozložena podle jednotlivých kuchyní 
 
-1. Vykreslete data jako sloupce pomocí volání `barh()`:
+1. Vykreslete data jako sloupce zavoláním `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![rozložení dat o kuchyních](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![rozložení dat podle kuchyně](../../../../translated_images/cs/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Existuje konečný počet kuchyní, ale rozložení dat je nerovnoměrné. Můžete to opravit! Než tak učiníte, prozkoumejte trochu více.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Zjistěte, kolik dat je k dispozici na kuchyni, a vytiskněte to:
+1. Zjistěte, kolik dat je k dispozici pro jednotlivé kuchyně, a vypište je:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Nyní se práce začíná stávat zajímavější. Pojďme objevit rozložení d
     print(f'korean df: {korean_df.shape}')
     ```
 
-    výstup vypadá takto:
+    výstup bude vypadat takto:
 
     ```output
     thai df: (289, 385)
@@ -157,9 +157,9 @@ Nyní se práce začíná stávat zajímavější. Pojďme objevit rozložení d
 
 ## Objevování ingrediencí
 
-Nyní se můžete ponořit hlouběji do dat a zjistit, jaké jsou typické ingredience pro jednotlivé kuchyně. Měli byste odstranit opakující se data, která vytvářejí zmatek mezi kuchyněmi, takže se pojďme dozvědět o tomto problému.
+Nyní můžete data prozkoumat podrobněji a zjistit, jaké ingredience jsou typické pro jednotlivé kuchyně. Měli byste odstranit opakující se údaje, které způsobují záměnu mezi kuchyněmi, a proto se o tomto problému nejprve něco dozvíme.
 
-1. Vytvořte funkci `create_ingredient()` v Pythonu pro vytvoření dataframe ingrediencí. Tato funkce začne odstraněním neužitečného sloupce a tříděním ingrediencí podle jejich počtu:
+1. Vytvořte funkci `create_ingredient()` v Pythonu, která vytvoří datový rámec ingrediencí. Funkce nejprve odstraní neužitečný sloupec a pak seřadí ingredience podle četnosti:
 
     ```python
     def create_ingredient_df(df):
@@ -170,34 +170,34 @@ Nyní se můžete ponořit hlouběji do dat a zjistit, jaké jsou typické ingre
         return ingredient_df
     ```
 
-   Nyní můžete použít tuto funkci k získání představy o deseti nejoblíbenějších ingrediencích podle kuchyně.
+   Nyní můžete tuto funkci použít k zjištění deseti nejoblíbenějších ingrediencí pro jednotlivé kuchyně.
 
-1. Zavolejte `create_ingredient()` a vykreslete to pomocí volání `barh()`:
+1. Zavolejte `create_ingredient()` a vykreslete je zavoláním `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![thajské](../../../../translated_images/cs/thai.0269dbab2e78bd38.webp)
 
-1. Udělejte totéž pro japonská data:
+1. Totéž proveďte pro japonská data:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanese](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japonské](../../../../translated_images/cs/japanese.30260486f2a05c46.webp)
 
-1. Nyní pro čínské ingredience:
+1. A teď čínské ingredience:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![chinese](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![čínské](../../../../translated_images/cs/chinese.e62cafa5309f111a.webp)
 
 1. Vykreslete indické ingredience:
 
@@ -206,7 +206,7 @@ Nyní se můžete ponořit hlouběji do dat a zjistit, jaké jsou typické ingre
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indian](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indické](../../../../translated_images/cs/indian.2c4292002af1a1f9.webp)
 
 1. Nakonec vykreslete korejské ingredience:
 
@@ -215,11 +215,11 @@ Nyní se můžete ponořit hlouběji do dat a zjistit, jaké jsou typické ingre
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korean](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![korejské](../../../../translated_images/cs/korean.4a4f0274f3d9805a.webp)
 
-1. Nyní odstraňte nejběžnější ingredience, které vytvářejí zmatek mezi různými kuchyněmi, pomocí volání `drop()`:
+1. Nyní zavoláním odstraňte nejběžnější ingredience, které způsobují záměnu mezi různými kuchyněmi `drop()`: 
 
-   Každý miluje rýži, česnek a zázvor!
+   Rýži, česnek a zázvor má rád každý!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -227,27 +227,29 @@ Nyní se můžete ponořit hlouběji do dat a zjistit, jaké jsou typické ingre
     feature_df.head()
     ```
 
-## Vyvažte dataset
+## Vyvažte datovou sadu
 
-Nyní, když jste data vyčistili, použijte [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Synthetic Minority Over-sampling Technique" - k jejich vyvážení.
+Nyní, když jste data vyčistili, použijte [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) – „Synthetic Minority Over-sampling Technique“ (techniku syntetického převzorkování menšinové třídy) – k jejich vyvážení.
 
-1. Zavolejte `fit_resample()`, tato strategie generuje nové vzorky interpolací.
+Jde pouze o ukázku: uložíme vyčištěná původní data, nikoli tyto syntetické vzorky. V následujících lekcích nejprve rozdělte data a SMOTE použijte pouze na trénovací množinu. Převzorkování před rozdělením způsobuje únik informací mezi trénovacími a testovacími vzorky a může nadhodnotit výsledky vyhodnocení. Testovací množina by měla obsahovat pouze původní vzorky s přirozeným rozložením tříd. Při křížové validaci použijte `imblearn` pipeline, aby se SMOTE spouštěl pouze uvnitř každého trénovacího foldu.
+
+1. Zavolejte `fit_resample()`, tato strategie vytváří nové vzorky interpolací.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Vyvážením dat dosáhnete lepších výsledků při jejich klasifikaci. Přemýšlejte o binární klasifikaci. Pokud většina vašich dat patří do jedné třídy, model strojového učení bude tuto třídu předpovídat častěji, jen proto, že pro ni existuje více dat. Vyvážení dat odstraní tuto nerovnováhu.
+    Vyvážením dat dosáhnete lepších výsledků při jejich klasifikaci. Představte si binární klasifikaci. Pokud většina vašich dat patří do jedné třídy, model strojového učení bude tuto třídu předpovídat častěji, jednoduše proto, že je pro ni k dispozici více dat. Vyvážení dat napraví jejich vychýlené rozložení a pomůže tuto nerovnováhu odstranit. 
 
-1. Nyní můžete zkontrolovat počet štítků na ingredienci:
+1. Nyní můžete zkontrolovat počty štítků pro jednotlivé ingredience:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Vaše výstup vypadá takto:
+    Výstup bude vypadat takto:
 
     ```output
     new label count: korean      799
@@ -264,35 +266,35 @@ Nyní, když jste data vyčistili, použijte [SMOTE](https://imbalanced-learn.or
     Name: cuisine, dtype: int64
     ```
 
-    Data jsou pěkná, čistá, vyvážená a velmi chutná!
+    Data jsou pěkně čistá, vyvážená a velmi chutná! 
 
-1. Posledním krokem je uložení vyvážených dat, včetně štítků a vlastností, do nového dataframe, který lze exportovat do souboru:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Můžete se ještě jednou podívat na data pomocí `transformed_df.head()` a `transformed_df.info()`. Uložte kopii těchto dat pro použití v budoucích lekcích:
+1. Posledním krokem je spojit původní štítky s vyčištěnými příznaky a zachovat nevyvážená data pro budoucí lekce:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Tento nový CSV soubor nyní najdete v kořenové složce dat.
+1. Na data se můžete ještě jednou podívat pomocí `cleaned_df.head()` a `cleaned_df.info()`. Uložte kopii těchto dat pro budoucí lekce:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Tento nový soubor CSV nyní najdete v kořenové složce data.
 
 ---
 
 ## 🚀Výzva
 
-Tento kurz obsahuje několik zajímavých datasetů. Projděte složky `data` a zjistěte, zda některé obsahují datasety, které by byly vhodné pro binární nebo multitřídní klasifikaci? Jaké otázky byste si mohli položit o tomto datasetu?
+Tento vzdělávací program obsahuje několik zajímavých datových sad. Projděte si složky `data` a zjistěte, zda některá obsahuje datové sady vhodné pro binární nebo vícetřídní klasifikaci. Jaké otázky byste této datové sadě položili?
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Prozkoumejte API SMOTE. Pro jaké případy použití je nejvhodnější? Jaké problémy řeší?
+Prozkoumejte API SMOTE. Pro jaké případy použití se hodí nejlépe? Jaké problémy řeší?
 
 ## Zadání 
 
@@ -300,5 +302,7 @@ Prozkoumejte API SMOTE. Pro jaké případy použití je nejvhodnější? Jaké 
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,44 +1,44 @@
-# K-Means klaszterezés
+# K-Means-klaszterezés
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Ebben a leckében megtanulod, hogyan hozz létre klasztereket a Scikit-learn és az előzőekben importált nigériai zenei adatállomány segítségével. Áttekintjük a K-Means alapjait a klaszterezéshez. Ne feledd, ahogy az előző leckében tanultad, számos módja van a klaszterekkel való munkának, és az alkalmazott módszer az adataidtól függ. Kipróbáljuk a K-Means-t, mivel ez a leggyakoribb klaszterezési technika. Kezdjük!
+Ebben a leckében megtanulod, hogyan hozhatsz létre klasztereket a Scikit-learn és a korábban importált nigériai zenei adatkészlet segítségével. Áttekintjük a klaszterezéshez használt K-Means alapjait. Ne feledd, hogy ahogy az előző leckében megtanultad, a klaszterekkel többféleképpen is dolgozhatsz, és az alkalmazott módszer az adataidtól függ. Kipróbáljuk a K-Means módszert, mivel ez a leggyakoribb klaszterezési technika. Vágjunk bele!
 
-Fogalmak, amelyeket megismerhetsz:
+A következő fogalmakról tanulsz:
 
-- Silhouette pontszám
+- Sziluettpontszám
 - Könyökmódszer
-- Inertia
+- Inercia
 - Variancia
 
 ## Bevezetés
 
-A [K-Means klaszterezés](https://wikipedia.org/wiki/K-means_clustering) a jelfeldolgozás területéről származó módszer. Arra használják, hogy az adatokat 'k' klaszterekbe osszák és csoportosítsák megfigyelések sorozata alapján. Minden megfigyelés arra törekszik, hogy az adott adatpontot a legközelebbi 'átlaghoz', vagyis egy klaszter középpontjához csoportosítsa.
+[K-Means-klaszterezés](https://wikipedia.org/wiki/K-means_clustering) a jelfeldolgozás területéről származó módszer. Megfigyelések sorozatának segítségével az adatok csoportjait „k” klaszterre osztja és bontja fel. Minden megfigyelés hozzájárul ahhoz, hogy az adott adatpont a hozzá legközelebbi „átlaghoz”, vagyis egy klaszter középpontjához kerüljön.
 
-A klaszterek [Voronoi diagramokként](https://wikipedia.org/wiki/Voronoi_diagram) is megjeleníthetők, amelyek tartalmaznak egy pontot (vagy 'magot') és annak megfelelő régióját.
+A klaszterek [Voronoi-diagramokként](https://wikipedia.org/wiki/Voronoi_diagram), amelyek egy pontot (vagy „magot”) és a hozzá tartozó régiót tartalmazzák. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi-diagram](../../../../translated_images/hu/voronoi.1dc1613fb0439b95.webp)
 
-> Infografika: [Jen Looper](https://twitter.com/jenlooper)
+> infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
 
-A K-Means klaszterezési folyamat [három lépésben zajlik](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+A K-Means-klaszterezés [három lépésből áll](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Az algoritmus kiválasztja az adatállományból k számú középpontot mintavételezéssel. Ezután ismétlődően:
-    1. Minden mintát hozzárendel a legközelebbi centroidhoz.
-    2. Új centroidokat hoz létre az előző centroidokhoz rendelt minták átlagértéke alapján.
-    3. Ezután kiszámítja az új és régi centroidok közötti különbséget, és addig ismétli, amíg a centroidok stabilizálódnak.
+1. Az algoritmus az adatkészletből vett minták alapján kiválaszt k darab középpontot. Ezután ciklust indít:
+    1. Minden mintát a legközelebbi centroidhoz rendel.
+    2. Új centroidokat hoz létre úgy, hogy kiszámítja az előző centroidokhoz rendelt minták átlagát.
+    3. Ezután kiszámítja az új és a régi centroidok közötti különbséget, majd addig ismétli a folyamatot, amíg a centroidok stabilizálódnak.
 
-A K-Means használatának egyik hátránya, hogy meg kell határoznod 'k'-t, azaz a centroidok számát. Szerencsére a 'könyökmódszer' segít egy jó kiindulási érték becslésében 'k'-hoz. Mindjárt kipróbáljuk.
+A K-Means használatának egyik hátránya, hogy meg kell határoznod a „k” értékét, vagyis a centroidok számát. Szerencsére a „könyökmódszer” segít megbecsülni a „k” megfelelő kezdőértékét. Mindjárt ki is próbálod.
 
 ## Előfeltétel
 
-Ebben a lecke [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) fájljában fogsz dolgozni, amely tartalmazza az előző leckében végzett adatimportálást és előzetes tisztítást.
+Ebben a leckében a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) fájllal fogsz dolgozni. Ez tartalmazza az adatok importálását és az előző leckében elvégzett előzetes tisztításukat.
 
-## Gyakorlat - előkészítés
+## Gyakorlat – előkészítés
 
 Kezdd azzal, hogy újra megnézed a dalok adatait.
 
-1. Hozz létre egy boxplotot, és hívd meg a `boxplot()` függvényt minden oszlopra:
+1. Készíts dobozdiagramot, és hívd meg `boxplot()` minden oszlophoz:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Kezdd azzal, hogy újra megnézed a dalok adatait.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Ez az adat kissé zajos: az egyes oszlopok boxplotjait megfigyelve láthatod a kiugró értékeket.
+    Az adatok kissé zajosak: ha minden oszlopot dobozdiagramként vizsgálsz, láthatod a kiugró értékeket.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/hu/boxplots.8228c29dabd0f292.webp)
 
-Az adatállományt átnézve eltávolíthatnád ezeket a kiugró értékeket, de ez az adatokat eléggé minimalizálná.
+Végigmehetnél az adatkészleten, és eltávolíthatnád ezeket a kiugró értékeket, de így az adatok eléggé lecsökkennének.
 
-1. Egyelőre válaszd ki, mely oszlopokat fogod használni a klaszterezési gyakorlatban. Válassz olyanokat, amelyek hasonló tartományokkal rendelkeznek, és kódold az `artist_top_genre` oszlopot numerikus adatként:
+1. Egyelőre válaszd ki, mely oszlopokat használod a klaszterezési gyakorlatban. Válassz hasonló tartományúakat, és kódold a `artist_top_genre` oszlopot numerikus adatként:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Az adatállományt átnézve eltávolíthatnád ezeket a kiugró értékeket, de
     y = le.transform(y)
     ```
 
-1. Most meg kell határoznod, hány klasztert célozz meg. Tudod, hogy az adatállományból 3 zenei műfajt választottunk ki, így próbáljuk meg a 3-at:
+1. Most ki kell választanod, hány klasztert szeretnél. Tudod, hogy az adatkészletből 3 zenei műfajt különítettünk el, ezért próbálkozzunk 3-mal:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Az adatállományt átnézve eltávolíthatnád ezeket a kiugró értékeket, de
     y_cluster_kmeans
     ```
 
-Egy tömböt látsz, amely az adatkeret minden sorára előrejelzett klasztereket (0, 1 vagy 2) tartalmaz.
+Egy tömböt látsz kiírva, amely az előre jelzett klasztereket tartalmazza (0, 1 vagy 2) az adatkeret minden sorához.
 
-1. Használd ezt a tömböt egy 'silhouette pontszám' kiszámításához:
+1. A tömb segítségével számítsd ki a „sziluettpontszámot”:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Egy tömböt látsz, amely az adatkeret minden sorára előrejelzett klasztereke
     score
     ```
 
-## Silhouette pontszám
+## Sziluettpontszám
 
-Keress egy silhouette pontszámot, amely közelebb van az 1-hez. Ez a pontszám -1 és 1 között változik, és ha a pontszám 1, akkor a klaszter sűrű és jól elkülönül a többi klasztertől. A 0-hoz közeli érték átfedő klasztereket jelöl, ahol a minták nagyon közel vannak a szomszédos klaszterek döntési határához. [(Forrás)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Olyan sziluettpontszámot keress, amely közelebb van az 1-hez. Ez a pontszám -1 és 1 között változhat; ha 1, akkor a klaszter sűrű, és jól elkülönül a többi klasztertől. A 0-hoz közeli érték egymást átfedő klasztereket jelez, amelyek mintái nagyon közel vannak a szomszédos klaszterek döntési határához. [(Forrás)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-A pontszámunk **.53**, tehát középen van. Ez azt jelzi, hogy az adataink nem különösebben alkalmasak erre a klaszterezési típusra, de folytassuk.
+A pontszámunk **.53**, tehát éppen középen van. Ez arra utal, hogy az adataink nem különösebben alkalmasak erre a klaszterezési típusra, de folytassuk.
 
-### Gyakorlat - modell építése
+### Gyakorlat – modellépítés
 
-1. Importáld a `KMeans`-t, és kezdj bele a klaszterezési folyamatba.
+1. Importáld `KMeans` és indítsd el a klaszterezési folyamatot.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ A pontszámunk **.53**, tehát középen van. Ez azt jelzi, hogy az adataink nem
     
     ```
 
-    Néhány részlet magyarázatra szorul.
+    Érdemes néhány dolgot megmagyarázni.
 
-    > 🎓 range: Ezek a klaszterezési folyamat iterációi.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Meghatározza a véletlenszám-generálást a centroid inicializálásához." [Forrás](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "a klaszteren belüli négyzetes összeg" méri az összes pont átlagos négyzetes távolságát a klaszter centroidjától. [Forrás](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: A K-Means algoritmusok arra törekednek, hogy olyan centroidokat válasszanak, amelyek minimalizálják az 'inertia'-t, "a klaszterek belső koherenciájának mértékét." [Forrás](https://scikit-learn.org/stable/modules/clustering.html). Az értéket minden iteráció során hozzáadjuk a wcss változóhoz.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: A [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) használatával alkalmazhatod a 'k-means++' optimalizálást, amely "általában egymástól távoli centroidokat inicializál, valószínűleg jobb eredményeket eredményezve, mint a véletlenszerű inicializálás."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
 ### Könyökmódszer
 
-Korábban feltételezted, hogy mivel 3 zenei műfajt céloztál meg, 3 klasztert kell választanod. De valóban így van?
+Korábban arra jutottál, hogy mivel 3 zenei műfajt vettél célba, 3 klasztert kell választanod. De vajon tényleg így van?
 
-1. Használd a 'könyökmódszert', hogy megbizonyosodj róla.
+1. Használd a „könyökmódszert”, hogy megbizonyosodj róla.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Korábban feltételezted, hogy mivel 3 zenei műfajt céloztál meg, 3 klasztert
     plt.show()
     ```
 
-    Használd a korábbi lépésben létrehozott `wcss` változót, hogy készíts egy diagramot, amely megmutatja, hol van a 'kanyar' a könyökben, ami a klaszterek optimális számát jelzi. Talán tényleg **3**!
+    Használd az `wcss` előző lépésben létrehozott változót egy olyan diagram készítéséhez, amely megmutatja, hol található a „könyök” hajlata, vagyis a klaszterek optimális száma. Lehet, hogy **pontosan** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/hu/elbow.72676169eed744ff.webp)
 
-## Gyakorlat - klaszterek megjelenítése
+## Gyakorlat – a klaszterek megjelenítése
 
-1. Próbáld újra a folyamatot, ezúttal három klasztert beállítva, és jelenítsd meg a klasztereket szórásdiagramként:
+1. Próbáld meg újra a folyamatot, ezúttal három klasztert beállítva, és jelenítsd meg őket szórásdiagramon:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,40 +207,40 @@ Korábban feltételezted, hogy mivel 3 zenei műfajt céloztál meg, 3 klasztert
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Ennek a modellnek a pontossága nem túl jó, és a klaszterek alakja ad egy tippet, hogy miért.
+    A modell pontossága nem túl jó, és a klaszterek alakja segít megérteni, hogy miért. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/hu/clusters.b635354640d8e4fd.webp)
 
-    Ezek az adatok túl kiegyensúlyozatlanok, túl kevéssé korreláltak, és az oszlopértékek között túl nagy a variancia ahhoz, hogy jól klaszterezhetők legyenek. Valójában az általunk meghatározott három műfajkategória valószínűleg erősen befolyásolja vagy torzítja a kialakuló klasztereket. Ez egy tanulási folyamat volt!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    A Scikit-learn dokumentációjában láthatod, hogy egy ilyen modell, ahol a klaszterek nem nagyon jól elkülönültek, 'variancia' problémával küzd:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografika: Scikit-learn
+    ![problem models](../../../../translated_images/hu/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Variancia
 
-A variancia úgy definiálható, mint "az átlagtól való négyzetes eltérések átlaga" [(Forrás)](https://www.mathsisfun.com/data/standard-deviation.html). Ebben a klaszterezési problémában arra utal, hogy az adatállomány számai hajlamosak túlzottan eltérni az átlagtól.
+A variancia meghatározása: „az átlagtól vett négyzetes eltérések átlaga” [(Forrás)](https://www.mathsisfun.com/data/standard-deviation.html). Ebben a klaszterezési feladatban ez arra utal, hogy az adatkészletünk számai kissé túlságosan eltérnek az átlagtól. 
 
-✅ Ez egy remek pillanat arra, hogy átgondold, milyen módokon javíthatnád ezt a problémát. Finomítsd az adatokat? Használj más oszlopokat? Próbálj ki egy másik algoritmust? Tipp: Próbáld meg [normalizálni az adatokat](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) és tesztelj más oszlopokat.
+✅ Itt az ideje átgondolni, hogyan javíthatnád ezt a problémát. Finomíts még az adatokon? Használj más oszlopokat? Próbálj ki egy másik algoritmust? Tipp: próbáld meg [az adataid skálázását](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) normalizálásukhoz, és tesztelj más oszlopokat.
 
-> Próbáld ki ezt a '[variancia kalkulátort](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)', hogy jobban megértsd a fogalmat.
+> Próbáld ki ezt a „[varianciakalkulátort](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)”, hogy jobban megértsd a fogalmat.
 
 ---
 
 ## 🚀Kihívás
 
-Tölts el egy kis időt ezzel a notebookkal, és finomítsd a paramétereket. Javíthatod-e a modell pontosságát az adatok további tisztításával (például a kiugró értékek eltávolításával)? Használhatsz súlyokat, hogy bizonyos adatmintáknak nagyobb súlyt adj. Mit tehetsz még a jobb klaszterek létrehozása érdekében?
+Szánj egy kis időt erre a jegyzetfüzetre, és módosítsd a paramétereket. Javíthatod a modell pontosságát az adatok további tisztításával (például a kiugró értékek eltávolításával)? Súlyokkal nagyobb jelentőséget adhatsz bizonyos adatmintáknak. Mit tehetsz még azért, hogy jobb klasztereket hozz létre?
 
-Tipp: Próbáld meg skálázni az adatokat. A notebookban van kommentált kód, amely hozzáadja a standard skálázást, hogy az adatállomány oszlopai jobban hasonlítsanak egymásra tartomány szempontjából. Meg fogod látni, hogy bár a silhouette pontszám csökken, a könyök grafikon 'kanyarja' kisimul. Ez azért van, mert az adatok skálázatlanul hagyása lehetővé teszi, hogy a kisebb varianciájú adatok nagyobb súlyt kapjanak. Olvass többet erről a problémáról [itt](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Tipp: próbáld skálázni az adatokat. A jegyzetfüzetben találsz megjegyzésbe tett kódot, amely standard skálázást alkalmaz, hogy az adatoszlopok tartományai jobban hasonlítsanak egymásra. Azt fogod tapasztalni, hogy bár a sziluettpontszám csökken, a könyökdiagram „törése” kisimul. Ennek az az oka, hogy a skálázatlan adatok esetén a kisebb varianciájú adatok nagyobb súlyt kapnak. Olvass még erről a problémáról [itt](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
 ## Áttekintés és önálló tanulás
 
-Nézd meg egy K-Means szimulátort [például ezt](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Ezzel az eszközzel vizualizálhatod a mintapontokat és meghatározhatod a centroidokat. Szerkesztheted az adatok véletlenszerűségét, a klaszterek számát és a centroidok számát. Segít ez abban, hogy jobban megértsd, hogyan csoportosíthatók az adatok?
+Nézz meg egy K-Means-szimulátort [például ezt](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Ezzel az eszközzel megjelenítheted a mintapontokat, és meghatározhatod a centroidjaikat. Módosíthatod az adatok véletlenszerűségét, a klaszterek és a centroidok számát. Segít ez megérteni, hogyan csoportosíthatók az adatok?
 
-Nézd meg [ezt a K-Means segédanyagot](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) a Stanfordtól.
+Nézd meg továbbá [ezt a K-Meansről szóló jegyzetet](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) a Stanfordtól.
 
 ## Feladat
 
@@ -248,5 +248,7 @@ Nézd meg [ezt a K-Means segédanyagot](https://stanford.edu/~cpiech/cs221/hando
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

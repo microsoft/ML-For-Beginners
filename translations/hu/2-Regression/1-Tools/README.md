@@ -1,121 +1,121 @@
-# Kezdjen Python és Scikit-learn használatával regressziós modellekhez
+# Kezdő lépések a Pythonnal és a Scikit-learnnel regressziós modellek készítéséhez
 
-![Összefoglaló regressziókról sketchnote formában](../../../../translated_images/hu/ml-regression.4e4f70e3b3ed446e.webp)
+![A regressziók összefoglalása jegyzetrajzon](../../../../translated_images/hu/ml-regression.4e4f70e3b3ed446e.webp)
 
-> Sketchnote készítette [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> A jegyzetrajz készítője: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Óra előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [Ez az óra elérhető R-ben is!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [Ez a lecke R-ben is elérhető!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Bevezetés
 
-Ezekben a négy leckében felfedezheti, hogyan építhet regressziós modelleket. Röviden megvitatjuk is, mire valók ezek. De mielőtt bármit is csinálna, győződjön meg róla, hogy a megfelelő eszközök rendelkezésre állnak a folyamat elindításához!
+Ebben a négy leckében megtudhatja, hogyan készíthet regressziós modelleket. Rövidesen megbeszéljük, mire valók. Mielőtt azonban bármihez hozzáfogna, győződjön meg róla, hogy a folyamat megkezdéséhez minden szükséges eszköz a rendelkezésére áll!
 
-Ebben az órában megtanulja, hogyan:
+Ebben a leckében megtanulja, hogyan:
 
-- Konfigurálja számítógépét helyi gépi tanulási feladatokra.
-- Dolgozzon Jupyter Notebook-okkal.
-- Használja a Scikit-learn-t, beleértve a telepítést is.
+- Állítsa be számítógépét a helyi gépi tanulási feladatokhoz.
+- Dolgozzon Jupyter-jegyzetfüzetekkel.
+- Használja a Scikit-learnt, beleértve annak telepítését is.
 - Fedezze fel a lineáris regressziót egy gyakorlati feladaton keresztül.
 
-## Telepítések és beállítások
+## Telepítés és beállítás
 
-[![Kezdőknek ML - Állítsa be eszközeit a gépi tanulási modellek készítéséhez](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "Kezdőknek ML - Állítsa be eszközeit a gépi tanulási modellek készítéséhez")
+[![Gépi tanulás kezdőknek – Állítsa be az eszközeit, hogy készen álljanak gépi tanulási modellek készítésére](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Kattintson a fenti képre egy rövid videóért, amely bemutatja a számítógép konfigurálását ML-hez.
+> 🎥 A számítógép gépi tanuláshoz való beállítását bemutató rövid videóért kattintson a fenti képre.
 
-1. **Telepítse a Pythont**. Győződjön meg róla, hogy [Python](https://www.python.org/downloads/) telepítve van a gépén. A Python sok adat tudományi és gépi tanulási feladathoz használatos. A legtöbb számítógépen már van telepített Python. Hasznos [Python kódcsomagok](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) is elérhetők, amelyek megkönnyítik a beállítást néhány felhasználó számára.
+1. **A Python telepítése**. Győződjön meg arról, hogy a [Python](https://www.python.org/downloads/) telepítve van a számítógépén. A Pythont számos adattudományi és gépi tanulási feladathoz fogja használni. A legtöbb számítógépen már telepítve van a Python. Vannak hasznos [Python-kódolási csomagok](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) is, amelyek megkönnyítik a beállítást egyes felhasználók számára.
 
-   Azonban a Python használati módjaihoz egy verziót igényelhetnek, míg másokhoz más verziót. Ezért hasznos egy [virtuális környezetben](https://docs.python.org/3/library/venv.html) dolgozni.
+   A Python egyes felhasználási módjaihoz azonban a szoftver egyik verziójára van szükség, másokhoz pedig egy másikra. Emiatt érdemes [virtuális környezetben](https://docs.python.org/3/library/venv.html).
 
-2. **Telepítse a Visual Studio Code-ot**. Győződjön meg arról, hogy a Visual Studio Code telepítve van a gépén. Kövesse az utasításokat a [Visual Studio Code telepítéséhez](https://code.visualstudio.com/) az alapvető telepítéshez. Ebben a tanfolyamban Python-t fog használni Visual Studio Code-ban, ezért érdemes felfrissíteni az ismereteit a [Visual Studio Code konfigurálásáról](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) Python fejlesztéshez.
+2. **telepíteni a Visual Studio Code-ot**. Győződjön meg róla, hogy a Visual Studio Code telepítve van a számítógépén. Kövesse ezeket az útmutatásokat a [Visual Studio Code telepítéséhez](https://code.visualstudio.com/) az alapvető telepítéshez. Ebben a kurzusban a Pythont a Visual Studio Code-ban fogja használni, ezért érdemes felfrissítenie, hogyan kell [beállítani a Visual Studio Code-ot](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) Python-fejlesztéshez.
 
-   > Szokjon hozzá a Python használatához ennek a [Learn modul gyűjteménynek](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott) a segítségével
+   > Ismerkedjen meg a Pythonnal ezen gyűjtemény segítségével: [Tanulási modulok](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Python beállítása Visual Studio Code-bal](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Python beállítása Visual Studio Code-bal")
+   > [![A Python beállítása a Visual Studio Code-ban](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Kattintson a fenti képre egy videóért: Python használata VS Code-ban.
+   > 🎥 A videó megtekintéséhez kattintson a fenti képre: Python használata a VS Code-ban.
 
-3. **Telepítse a Scikit-learn-t**, kövesse [ezeket az utasításokat](https://scikit-learn.org/stable/install.html). Mivel biztosítani kell, hogy Python 3-at használjon, ajánlott virtuális környezetet használni. Fontos megjegyezni, ha ezt a könyvtárat M1 Mac-re telepíti, külön utasítások vannak a fent linkelt oldalon.
+3. **A Scikit-learn telepítése**, a következő útmutató [követésével](https://scikit-learn.org/stable/install.html). Mivel a Python 3 használatára van szüksége, virtuális környezet használata ajánlott. Megjegyzés: ha ezt a könyvtárat M1-es Macre telepíti, a fent hivatkozott oldalon külön útmutatást talál.
 
-1. **Telepítse a Jupyter Notebookot**. Szüksége lesz a [Jupyter csomag telepítésére](https://pypi.org/project/jupyter/).
+1. **A Jupyter Notebook telepítése**. Szüksége lesz a következőre: [telepítse a Jupyter-csomagot](https://pypi.org/project/jupyter/).
 
-## Az Ön gépi tanulási fejlesztőkörnyezete
+## A gépi tanuláshoz szükséges fejlesztői környezet
 
-A Python kód fejlesztéséhez és gépi tanulási modellek létrehozásához **notebookokat** fog használni. Ez a fájltípus gyakori eszköz adat tudósok körében, és `.ipynb` kiterjesztéssel azonosítható.
+A következőt fogja használni: **jegyzetfüzeteket** a Python-kód fejlesztéséhez és gépi tanulási modellek készítéséhez. Ez a fájltípus az adattudósok gyakori eszköze, és a fájlnév utótagjáról vagy kiterjesztéséről ismerhető fel `.ipynb`.
 
-A notebookok interaktív környezetet biztosítanak, amely lehetővé teszi a fejlesztő számára, hogy egyszerre írjon kódot és jegyzeteket, dokumentációt fűzzön a kód mellé, ami nagyon hasznos kísérleti vagy kutatásorientált projektekhez.
+A jegyzetfüzetek interaktív környezetet biztosítanak, amelyben a fejlesztő kódot írhat, megjegyzéseket fűzhet hozzá, és dokumentációt készíthet a kód köré. Ez kifejezetten hasznos kísérleti vagy kutatásorientált projektek esetén.
 
-[![Kezdőknek ML - Jupyter Notebookok beállítása regressziós modellek építéséhez](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "Kezdőknek ML - Jupyter Notebookok beállítása regressziós modellek építéséhez")
+[![Gépi tanulás kezdőknek – A Jupyter-jegyzetfüzetek beállítása regressziós modellek készítésének megkezdéséhez](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Kattintson a fenti képre egy rövid videóért, amely végigvezet ezen a gyakorlaton.
+> 🎥 A gyakorlatot végigvezető rövid videóért kattintson a fenti képre.
 
-### Gyakorlat - dolgozzon notebookkal
+### Gyakorlat – munka egy jegyzetfüzettel
 
-Ebben a mappában megtalálja a _notebook.ipynb_ fájlt.
+Ebben a mappában találja a következő fájlt: _notebook.ipynb_.
 
-1. Nyissa meg a _notebook.ipynb_ fájlt Visual Studio Code-ban.
+1. Nyissa meg a _notebook.ipynb_ fájlt a Visual Studio Code-ban.
 
-   Egy Jupyter szerver fog indulni Python 3+ verzióval. Talál majd a notebookban futtatható részeket, kódrészleteket. Egy kódtömböt futtathat az 'play' gomb alakú ikon kiválasztásával.
+   Elindul egy Jupyter-kiszolgáló Python 3+-szal. A jegyzetfüzetben olyan részeket talál, amelyeket `run`, kódrészletek. Egy kódblokkot a lejátszás gombhoz hasonló ikon kiválasztásával futtathat.
 
-1. Válassza ki az `md` ikont, és írjon egy kis markdown szöveget, az alábbi szöveggel: **# Üdvözöljük a notebookjában**.
+1. Válassza ki a `md` ikont, adjon hozzá egy kis Markdown-szöveget, majd írja be a következő szöveget: **# Üdvözli a jegyzetfüzet**.
 
-   Ezután adjon hozzá egy kis Python kódot.
+   Ezután adjon hozzá egy kis Python-kódot.
 
-1. Gépelje be a **print('hello notebook')** parancsot a kódtömbbe.
-1. Válassza ki a futtatáshoz az ívet ábrázoló nyilat.
+1. Írja be ezt: **print('hello notebook')** a kódblokkba.
+1. Válassza ki a nyilat a kód futtatásához.
 
-   A következő kinyomtatott üzenetet kell látnia:
+   Ezt a kiírt szöveget kell látnia:
 
     ```output
     hello notebook
     ```
 
-![VS Code megnyitott notebookkal](../../../../translated_images/hu/notebook.4a3ee31f396b8832.webp)
+![VS Code megnyitott jegyzetfüzettel](../../../../translated_images/hu/notebook.4a3ee31f396b8832.webp)
 
-Kódját kommentekkel is megfűzheti a notebook önmagában való dokumentálása érdekében.
+A jegyzetfüzet önálló dokumentálásához megjegyzésekkel tagolhatja a kódot.
 
-✅ Gondolja át egy percig, milyen különbségek vannak a webfejlesztő és az adat tudós munkakörnyezete között.
+✅ Gondolkodjon el egy percig azon, mennyire különbözik egy webfejlesztő munkakörnyezete egy adattudósétól.
 
-## Scikit-learn használatra készen
+## Kezdő lépések a Scikit-learnnel
 
-Most, hogy a Python beállítása megtörtént a helyi környezetében, és már jól ismeri a Jupyter Notebookokat, ismerkedjünk meg alaposabban a Scikit-learn-nel (kiejtése `sai`, mint a `science`). A Scikit-learn egy [kiterjedt API-t](https://scikit-learn.org/stable/modules/classes.html#api-ref) biztosít, amely segít a gépi tanulási feladatok végrehajtásában.
+Most, hogy a Python be van állítva a helyi környezetében, és már magabiztosan használja a Jupyter-jegyzetfüzeteket, ismerkedjünk meg ugyanilyen alaposan a Scikit-learnnel (ejtse úgy, hogy `sci` mint az `science`). A Scikit-learn egy [kiterjedt API-t](https://scikit-learn.org/stable/modules/classes.html#api-ref) biztosít a gépi tanulási feladatok elvégzéséhez.
 
-Honlapjuk szerint [website](https://scikit-learn.org/stable/getting_started.html), "A Scikit-learn egy nyílt forráskódú gépi tanulási könyvtár, amely támogatja a felügyelt és felügyelet nélküli tanulást. Továbbá különféle eszközöket biztosít modellillesztéshez, adat előfeldolgozáshoz, modell kiválasztáshoz és értékeléshez, valamint sok más hasznos funkciót."
+A [weboldaluk](https://scikit-learn.org/stable/getting_started.html)szerint: „A Scikit-learn egy nyílt forráskódú gépi tanulási könyvtár, amely felügyelt és felügyelet nélküli tanulást is támogat. Emellett különféle eszközöket kínál a modellek illesztéséhez, az adatok előfeldolgozásához, a modellválasztáshoz és -értékeléshez, valamint számos más feladathoz.”
 
-Ebben a tanfolyamban a Scikit-learn-t és más eszközöket fog használni, hogy gépi tanulási modelleket építsen, amelyek úgynevezett 'hagyományos gépi tanulási' feladatokat végeznek. Tudatosan kerültük a neurális hálózatokat és mély tanulást, mivel ezek jobban lefedve lesznek a közelgő 'AI kezdőknek' tananyagunkban.
+Ebben a kurzusban a Scikit-learnt és más eszközöket fog használni gépi tanulási modellek készítéséhez, hogy úgynevezett „hagyományos gépi tanulási” feladatokat végezzen. Szándékosan nem foglalkoztunk neurális hálózatokkal és mélytanulással, mivel ezekkel a hamarosan megjelenő „Mesterséges intelligencia kezdőknek” tananyag foglalkozik részletesebben.
 
-A Scikit-learn megkönnyíti a modellek építését és értékelését használatra. Elsősorban numerikus adatokat használ, és számos előre elkészített adatkészletet tartalmaz tanulási célokra. Továbbá előre elkészített modelleket is tartalmaz a diákoknak. Nézzük meg az előre csomagolt adatok betöltésének és egy beépített becslő használatának folyamatát, hogy létrehozzuk első gépi tanulási modellünket alapvető adatokkal a Scikit-learn segítségével.
+A Scikit-learn megkönnyíti a modellek létrehozását és használatuk értékelését. Elsősorban numerikus adatokkal való munkára összpontosít, és számos előre elkészített adatkészletet kínál tanulási célokra. Emellett előre elkészített modelleket is tartalmaz, amelyeket a tanulók kipróbálhatnak. Fedezzük fel, hogyan lehet előre csomagolt adatokat betölteni, majd egy beépített becslővel létrehozni az első Scikit-learn-alapú gépi tanulási modellt néhány egyszerű adat felhasználásával.
 
-## Gyakorlat - az első Scikit-learn notebookja
+## Gyakorlat – az első Scikit-learn-jegyzetfüzet
 
-> Ez a bemutató a Scikit-learn honlapján található [lineáris regresszió példán](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) alapult.
+> Ezt az útmutatót a következő példa ihlette: [lineáris regressziós példa](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) a Scikit-learn weboldalán.
 
 
-[![ML kezdőknek - Az első lineáris regressziós projektje Pythonban](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML kezdőknek - Az első lineáris regressziós projektje Pythonban")
+[![Gépi tanulás kezdőknek – Az első lineáris regressziós projekt Pythonban](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Kattintson a fenti képre egy rövid videóért, amely bemutatja ezt a gyakorlatot.
+> 🎥 A gyakorlatot végigvezető rövid videóért kattintson a fenti képre.
 
-A leckéhez tartozó _notebook.ipynb_ fájlban törölje az összes cellát a "kukás" ikon megnyomásával.
+A leckéhez tartozó _notebook.ipynb_ fájlban törölje az összes cellát a „kuka” ikonra kattintva.
 
-Ebben a szakaszban egy kis diabéteszről szóló adatsoron fog dolgozni, amely a Scikit-learnbe van beépítve tanulási célokra. Tegyük fel, hogy kezelést szeretne tesztelni cukorbetegeken. A gépi tanulási modellek segíthetik annak meghatározását, hogy mely betegek reagálnának jobban a kezelésre a változók kombinációja alapján. Még egy nagyon alap regressziós modell is, ha megjelenítik, információt adhat a változókról, amelyek segíthetnek klinikai kísérletek megtervezésében.
+Ebben a részben egy, a Scikit-learnbe tanulási célból beépített, cukorbetegséggel kapcsolatos kis adatkészlettel fog dolgozni. Képzelje el, hogy egy cukorbetegek kezelésére szolgáló terápiát szeretne tesztelni. A gépi tanulási modellek segíthetnek annak meghatározásában, hogy a változók kombinációi alapján mely betegek reagálnának jobban a kezelésre. Még egy nagyon egyszerű regressziós modell is megmutathatja vizualizáláskor azokat a változók közötti összefüggéseket, amelyek segítenének az elméleti klinikai vizsgálatok megtervezésében.
 
-✅ Sokféle regressziós módszer létezik, és az, hogy Ön melyiket választja, attól függ, milyen választ szeretne kapni. Ha egy adott korú személy valószínű magasságát szeretné megjósolni, lineáris regressziót használ, mert **numerikus értéket** keres. Ha meg szeretné állapítani, hogy egy étkezési típus vegánnak minősül-e vagy sem, akkor kategória besorolást keres, így logisztikus regressziót használna. Erről később még többet tanul. Gondolja át, milyen kérdéseket tehet fel az adatoknak, és melyik módszer lenne megfelelőbb.
+✅ Sokféle regressziós módszer létezik, és hogy melyiket választja, az attól függ, milyen választ keres. Ha egy adott életkorú személy várható magasságát szeretné megjósolni, lineáris regressziót használna, mivel egy **numerikus értéket**. keres. Ha azt szeretné kideríteni, hogy egy adott ételtípus vegánnak tekinthető-e vagy sem, akkor **kategóriába sorolást** keres, ezért logisztikus regressziót használna. Később többet is megtud a logisztikus regresszióról. Gondolkodjon el azon, milyen kérdéseket tehet fel az adatokkal kapcsolatban, és melyik módszer lenne megfelelőbb ezek megválaszolására.
 
-Kezdjük el ezt a feladatot.
+Kezdjünk hozzá a feladathoz.
 
 ### Könyvtárak importálása
 
 Ehhez a feladathoz néhány könyvtárat fogunk importálni:
 
-- **matplotlib**. Hasznos [grafikus eszköz](https://matplotlib.org/), vonaldiagram készítéséhez használjuk.
-- **numpy**. A [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) hasznos könyvtár a numerikus adatok kezeléséhez Pythonban.
+- **matplotlib**. Ez egy hasznos [grafikus eszköz,](https://matplotlib.org/) amelyet vonaldiagram készítéséhez fogunk használni.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) hasznos könyvtár a numerikus adatok Pythonban történő kezeléséhez.
 - **sklearn**. Ez a [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) könyvtár.
 
-Importáljuk ezeket a könyvtárakat, hogy segítsenek a feladataink elvégzésében.
+Importáljon néhány könyvtárat a feladatok elvégzésének megkönnyítéséhez.
 
-1. Add hozzá az importokat az alábbi kód begépelésével:
+1. Adja hozzá az importálásokat a következő kód beírásával:
 
    ```python
    import matplotlib.pyplot as plt
@@ -123,26 +123,26 @@ Importáljuk ezeket a könyvtárakat, hogy segítsenek a feladataink elvégzés�
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   Fentebb importálja a `matplotlib`, `numpy` könyvtárakat, valamint a `datasets`, `linear_model` és `model_selection` modulokat a `sklearn`-ből. A `model_selection` az adatok tanító- és teszthalmazra bontásához használatos.
+   Fent importálja a következőt: `matplotlib`, `numpy` és ezt is importálja: `datasets`, `linear_model` valamint `model_selection` a következőtől `sklearn`. `model_selection` az adatok tanító- és teszthalmazokra osztására szolgál.
 
-### A diabétesz adatsor
+### A cukorbetegség-adatkészlet
 
-A beépített [diabétesz adatsor](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) 442 mintát tartalmaz diabéteszről, 10 jellemző változóval, néhány ezek közül:
+A beépített [cukorbetegség-adatkészlet](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) 442, cukorbetegséggel kapcsolatos adatmintát tartalmaz 10 jellemzőváltozóval, amelyek közé tartozik többek között:
 
-- kor: életkor években
-- bmi: testtömeg-index
-- vérnyomás: átlagos vérnyomás
-- s1 tc: T-sejtek (a fehérvérsejtek egy típusa)
+- age: életkor években
+- bmi: testtömegindex
+- bp: átlagos vérnyomás
+- s1 tc: T-sejtek (a fehérvérsejtek egyik típusa)
 
-✅ Ez az adatsor tartalmazza a 'nem' változót is, amely fontos a diabétesz kutatásában. Sok orvosi adatsor tartalmaz ilyen bináris osztályozást. Gondolja át, hogyan zárhat ki az ilyen kategorizálás bizonyos csoportokat a kezelésekből.
+✅ Ez az adatkészlet a „sex” fogalmát kutatási szempontból fontos jellemzőváltozóként tartalmazza a cukorbetegséggel kapcsolatban. Számos orvosi adatkészlet alkalmaz ilyen típusú bináris osztályozást. Gondolkodjon el azon, hogy az ehhez hasonló kategorizálás miként zárhatja ki a népesség bizonyos csoportjait a kezelésekből.
 
-Most töltsük be az X és y adatokat.
+Most töltse be az X és az y adatokat.
 
-> 🎓 Ne feledje, ez felügyelt tanulás, ezért szükségünk van egy 'y' célváltozóra.
+> 🎓 Ne feledje, hogy ez felügyelt tanulás, ezért szükségünk van egy „y” nevű célváltozóra.
 
-Egy új kódcella megnyitásával töltse be a diabétesz adatsort a `load_diabetes()` hívásával. A bemenet `return_X_y=True` jelzi, hogy az `X` adatmátrix lesz, az `y` pedig a regressziós cél.
+Egy új kódcellában töltse be a cukorbetegség-adatkészletet a következő meghívásával: `load_diabetes()`. A bemenet `return_X_y=True` azt jelzi, hogy `X` adatmátrix lesz, a `y` pedig a regressziós célérték.
 
-1. Adjon hozzá néhány print parancsot az adatmátrix alakjának és első elemének megjelenítéséhez:
+1. Adjon hozzá néhány print parancsot az adatmátrix alakjának és az első elemének megjelenítéséhez:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ Egy új kódcella megnyitásával töltse be a diabétesz adatsort a `load_diabe
     print(X[0])
     ```
 
-    Amit visszakap, az egy tuple. Ön azt teszi, hogy a tuple két első értékét az `X` és `y` változóknak rendeli. Tudjon meg többet [a tuple-ökről](https://wikipedia.org/wiki/Tuple).
+    Visszatérési értékként egy rendezett párt kap. A rendezett pár első két értékét a következő változókhoz rendeli: `X` és `y` megfelelően. Tudjon meg többet [a rendezett párokról](https://wikipedia.org/wiki/Tuple).
 
-    Láthatja, hogy ez az adat 442 elemből áll, mindegyik 10 elemből álló tömbökben:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ Egy új kódcella megnyitásával töltse be a diabétesz adatsort a `load_diabe
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Gondolja át az adat és a regressziós cél kapcsolatát. A lineáris regresszió az X jellemző és az y célváltozó közti kapcsolatot jósolja meg. Meg tudja találni a [célt](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) a diabétesz adatsor dokumentációjában? Mit mutat ez az adatsor, a cél alapján?
+    ✅ Gondolkodjon el az adatok és a regressziós célváltozó közötti kapcsolaton. A lineáris regresszió az X jellemző és az y célváltozó közötti kapcsolatokat jósolja meg. Megtalálja a [célértéket](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) a cukorbetegség-adatkészlet dokumentációjában? Mit mutat be ez az adatkészlet a célérték ismeretében?
 
-2. Ezután válasszon ki egy részét az adatsornak az ábrázoláshoz, válassza ki az adatsor 3. oszlopát. Ezt úgy teheti meg, hogy az `:` operátorral az összes sort kiválasztja, majd az index (`2`) segítségével a 3. oszlopot. Az adatot kétdimenziós tömbbé is alakíthatja az ábrázoláshoz, a `reshape(n_rows, n_columns)` használatával. Ha az egyik paraméter -1, a megfelelő dimenzió automatikusan kiszámításra kerül.
+2. Ezután válassza ki az adatkészlet egy részét ábrázolás céljából: válassza ki az adatkészlet 3. oszlopát. Ehhez használhatja a `:` operátort az összes sor kiválasztásához, majd a 3. oszlopot a (2)index segítségével. Az adatokat 2D tömbbé is alakíthatja – ahogyan az ábrázoláshoz szükséges – a következő használatával: `reshape(n_rows, n_columns)`. Ha valamelyik paraméter értéke -1, a rendszer automatikusan kiszámítja a megfelelő dimenziót.
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ Bármikor nyomtassa ki az adatot az alak ellenőrzéséhez.
+   ✅ Bármikor kiírhatja az adatokat, hogy ellenőrizze az alakjukat.
 
-3. Most, hogy az adatok ábrázolásra megfelelőek, nézze meg, tud-e a gép segíteni logikus felosztás meghatározásában az adatok között. Ehhez az adatok (X) és a cél (y) is fel kell, hogy legyenek osztva teszt- és tanulókészletekre. A Scikit-learn egy egyszerű módot kínál erre, megadhat egy pontot, ahol a teszt adatokat szétválasztja.
+3. Most, hogy az adatok készen állnak az ábrázolásra, megnézheti, segíthet-e egy gép logikus választóvonalat találni az adatkészlet számai között. Ehhez az adatokat (X) és a célértéket, vagyis (y) is fel kell osztania teszt- és tanítóhalmazokra. A Scikit-learn ezt egyszerűen lehetővé teszi: egy adott ponton feloszthatja az adatokat.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Most készen áll a modell betanítására! Töltse be a lineáris regressziós modellt, és tanítsa a X és y tanulókészletekkel a `model.fit()` használatával:
+4. Most már készen áll a modell tanítására! Töltse be a lineáris regressziós modellt, majd tanítsa be az X és az y tanítóhalmazokkal a következő használatával: `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ A `model.fit()` egy olyan függvény, amelyet számos ML könyvtárban, például TensorFlow-ban is látni fog.
+    ✅ `model.fit()` a gépi tanulási könyvtárakban, például a TensorFlow-ban is gyakran használt függvény
 
-5. Ezután készítsen előrejelzést a teszt adatokon a `predict()` függvénnyel. Ezt használja majd arra, hogy vonalat húzzon az adatcsoportok közé.
+5. Ezután készítsen előrejelzést a tesztadatok felhasználásával, a következő függvény segítségével: `predict()`. Ezzel rajzolhatja meg az adatcsoportok közötti vonalat.
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Most itt az ideje megjeleníteni az adatokat egy ábrában. A Matplotlib nagyon hasznos eszköz erre a feladatra. Készítsen szórási diagramot az X és y teszt adataihoz, és használja az előrejelzést, hogy a vonalat a modell adatcsoportjai közé húzza.
+6. Most már ábrázolhatja az adatokat. A Matplotlib nagyon hasznos eszköz ehhez a feladathoz. Készítsen pontdiagramot az összes X és y tesztadatról, majd az előrejelzéssel rajzoljon egy vonalat a modell adatcsoportjai közötti legmegfelelőbb helyre.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ Egy új kódcella megnyitásával töltse be a diabétesz adatsort a `load_diabe
     plt.show()
     ```
 
-   ![egy szórási diagram diabétesz adatokkal](../../../../translated_images/hu/scatterplot.ad8b356bcbb33be6.webp)
+   ![pontdiagram, amely a cukorbetegséggel kapcsolatos adatpontokat mutatja](../../../../translated_images/hu/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Gondolja át, mi is történik itt. Egy egyenes vonal húzódik sok kis adatpont között, de pontosan mit csinál? Látja, hogyan használhatná ezt a vonalat arra, hogy előre jelezze, hol illeszkedik egy új, még nem látott adatpont az ábra y tengelyéhez képest? Próbálja meg megfogalmazni ennek a modellnek a gyakorlati hasznát.
+   ✅ Gondolkodjon el azon, mi történik itt. Egy egyenes halad át sok apró adatpont között, de pontosan mit csinál? Látja, hogyan használhatja ezt az egyenest annak megjóslására, hogy egy új, korábban nem látott adatpont hová illeszkedne az ábra y tengelyéhez képest? Próbálja megfogalmazni, hogyan használható ez a modell a gyakorlatban.
 
-Gratulálunk, megépítette első lineáris regressziós modelljét, elkészítette annak előrejelzését, és megjelenítette egy ábrán!
+Gratulálunk! Elkészítette első lineáris regressziós modelljét, előrejelzést készített vele, és ábrázolta azt.!
 
 ---
 ## 🚀Kihívás
 
-Ábrázoljon egy másik változót ebből az adatsorból. Tipp: szerkessze ezt a sort: `X = X[:,2]`. Tekintettel az adathalmaz céljára, mit tud felfedezni a diabétesz fejlődésével kapcsolatban?
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+Ábrázolja egy másik változót ebből az adatkészletből. Tipp: módosítsa ezt a sort: `X = X[:,2]`. Az adatkészlet célértéke alapján mit tudhat meg a cukorbetegség mint betegség előrehaladásáról?
+## [Óra utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
-## Áttekintés & Önálló tanulás
+## Áttekintés és önálló tanulás
 
-Ebben a bemutatóban egyszerű lineáris regresszióval dolgozott, nem pedig egyváltozós vagy többváltozós lineáris regresszióval. Olvasson kicsit a módszerek közötti különbségekről, vagy nézze meg [ezt a videót](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
+Ebben az útmutatóban egyszerű lineáris regresszióval dolgozott, nem pedig egyváltozós vagy többváltozós lineáris regresszióval. Olvasson egy kicsit e módszerek különbségeiről, vagy tekintse meg [ezt a videót](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Olvasson többet a regresszió fogalmáról, és gondolkodjon el azon, hogy milyen kérdésekre adhat választ ez a technika. Vegye igénybe ezt a [gyakorlati útmutatót](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) a mélyebb megértés érdekében.
+Olvass tovább a regresszió fogalmáról, és gondold át, milyen kérdésekre lehet választ adni ezzel a módszerrel. Kövesd ezt az [oktatóanyagot](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) hogy elmélyítsd a megértésedet.
 
 ## Feladat
 
-[Egy másik adatállomány](assignment.md)
+[Egy másik adathalmaz](assignment.md)
 
 ---
 

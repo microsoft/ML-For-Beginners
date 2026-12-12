@@ -1,58 +1,58 @@
-# Jenga Programu ya Wavuti Kutumia Modeli ya ML
+# Jenga Programu ya Wavuti ya Kutumia Muundo wa ML
 
-Katika somo hili, utapokea mafunzo ya modeli ya ML kwa kutumia seti ya data isiyo ya kawaida: _Matukio ya UFO katika karne iliyopita_, yaliyokusanywa kutoka hifadhidata ya NUFORC.
+Katika somo hili, utafunza muundo wa ML kwa kutumia seti ya data isiyo ya kawaida: _miandamo ya UFO katika karne iliyopita_, iliyopatikana kutoka kwenye hifadhidata ya NUFORC.
 
 Utajifunza:
 
-- Jinsi ya 'pickle' modeli iliyofunzwa
-- Jinsi ya kutumia modeli hiyo katika programu ya Flask
+- Jinsi ya kuhifadhi muundo uliofunzwa kwa kutumia 'pickle'
+- Jinsi ya kutumia muundo huo katika programu ya Flask
 
-Tutaendelea kutumia daftari za maelezo (notebooks) kusafisha data na kufunza modeli yetu, lakini unaweza kuchukua hatua moja zaidi kwa kuchunguza jinsi ya kutumia modeli 'katika mazingira halisi', yaani: katika programu ya wavuti.
+Tutaendelea kutumia notebook kusafisha data na kufunza muundo wetu, lakini unaweza kupiga hatua zaidi kwa kuchunguza jinsi ya kutumia muundo 'uwandani', kwa kusema: katika programu ya wavuti.
 
 Ili kufanya hivyo, unahitaji kujenga programu ya wavuti kwa kutumia Flask.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Kujenga programu
 
-Kuna njia kadhaa za kujenga programu za wavuti zinazotumia modeli za kujifunza mashine. Muundo wa wavuti yako unaweza kuathiri jinsi modeli yako inavyofunzwa. Fikiria kuwa unafanya kazi katika biashara ambapo kikundi cha sayansi ya data kimefunza modeli wanayotaka uitumie katika programu.
+Kuna njia kadhaa za kujenga programu za wavuti zinazotumia miundo ya ujifunzaji wa mashine. Muundo wa usanifu wa wavuti yako unaweza kuathiri namna muundo wako unavyofunzwa. Fikiria unafanya kazi katika biashara ambako kikundi cha sayansi ya data kimefunza muundo ambao wanataka uutumie katika programu.
 
-### Mambo ya Kuzingatia
+### Mambo ya kuzingatia
 
-Kuna maswali mengi unayohitaji kuuliza:
+Kuna maswali mengi unayohitaji kujiuliza:
 
-- **Je, ni programu ya wavuti au ya simu?** Ikiwa unajenga programu ya simu au unahitaji kutumia modeli katika muktadha wa IoT, unaweza kutumia [TensorFlow Lite](https://www.tensorflow.org/lite/) na kutumia modeli hiyo katika programu ya Android au iOS.
-- **Modeli itakuwa wapi?** Katika wingu au ndani ya kifaa?
-- **Msaada wa nje ya mtandao.** Je, programu inapaswa kufanya kazi bila mtandao?
-- **Teknolojia gani ilitumika kufunza modeli?** Teknolojia iliyochaguliwa inaweza kuathiri zana unazohitaji kutumia.
-    - **Kutumia TensorFlow.** Ikiwa unafunza modeli kwa kutumia TensorFlow, kwa mfano, mfumo huo unatoa uwezo wa kubadilisha modeli ya TensorFlow kwa matumizi katika programu ya wavuti kwa kutumia [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **Kutumia PyTorch.** Ikiwa unajenga modeli kwa kutumia maktaba kama [PyTorch](https://pytorch.org/), una chaguo la kuisafirisha katika muundo wa [ONNX](https://onnx.ai/) (Open Neural Network Exchange) kwa matumizi katika programu za wavuti za JavaScript zinazoweza kutumia [Onnx Runtime](https://www.onnxruntime.ai/). Chaguo hili litachunguzwa katika somo la baadaye kwa modeli iliyofunzwa na Scikit-learn.
-    - **Kutumia Lobe.ai au Azure Custom Vision.** Ikiwa unatumia mfumo wa ML SaaS (Software as a Service) kama [Lobe.ai](https://lobe.ai/) au [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) kufunza modeli, programu ya aina hii inatoa njia za kusafirisha modeli kwa majukwaa mengi, ikiwa ni pamoja na kujenga API maalum inayoweza kuulizwa katika wingu na programu yako ya mtandaoni.
+- **Je, ni programu ya wavuti au programu ya simu?** Ikiwa unajenga programu ya simu au unahitaji kutumia muundo katika muktadha wa IoT, unaweza kutumia [TensorFlow Lite](https://www.tensorflow.org/lite/) na kutumia muundo huo katika programu ya Android au iOS.
+- **Muundo utakaa wapi?** Kwenye wingu au kwenye kifaa chako?
+- **Usaidizi wa kufanya kazi bila mtandao.** Je, programu inapaswa kufanya kazi bila mtandao?
+- **Ni teknolojia gani iliyotumika kufunza muundo?** Teknolojia iliyochaguliwa inaweza kuathiri zana utakazohitaji kutumia.
+    - **Kutumia TensorFlow.** Kwa mfano, ukifunza muundo kwa kutumia TensorFlow, mfumo huo unatoa uwezo wa kubadilisha muundo wa TensorFlow ili utumike katika programu ya wavuti kwa kutumia [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **Kutumia PyTorch.** Ikiwa unajenga muundo kwa kutumia maktaba kama vile [PyTorch](https://pytorch.org/), unaweza kuuhamisha katika umbizo la [ONNX](https://onnx.ai/) (Open Neural Network Exchange) kwa matumizi katika programu za wavuti za JavaScript zinazoweza kutumia [Onnx Runtime](https://www.onnxruntime.ai/). Chaguo hili litachunguzwa katika somo lijalo kwa muundo uliofunzwa kwa Scikit-learn.
+    - **Kutumia Lobe.ai au Azure Custom Vision.** Ikiwa unatumia mfumo wa ML SaaS (Programu kama Huduma) kama vile [Lobe.ai](https://lobe.ai/) au [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) kufunza muundo, programu ya aina hii hutoa njia za kuhamisha muundo kwa mifumo mingi, ikiwemo kujenga API maalum ambayo programu yako ya mtandaoni inaweza kuiuliza kwenye wingu.
 
-Pia una nafasi ya kujenga programu nzima ya wavuti ya Flask ambayo inaweza kufunza modeli yenyewe katika kivinjari cha wavuti. Hii inaweza pia kufanywa kwa kutumia TensorFlow.js katika muktadha wa JavaScript.
+Pia unaweza kujenga programu nzima ya wavuti ya Flask inayoweza kufunza muundo wenyewe katika kivinjari cha wavuti. Hili pia linaweza kufanywa kwa kutumia TensorFlow.js katika mazingira ya JavaScript.
 
-Kwa madhumuni yetu, kwa kuwa tumekuwa tukifanya kazi na daftari za maelezo za msingi wa Python, hebu tuchunguze hatua unazohitaji kuchukua kusafirisha modeli iliyofunzwa kutoka daftari kama hiyo hadi muundo unaoweza kusomwa na programu ya wavuti iliyojengwa kwa Python.
+Kwa madhumuni yetu, kwa kuwa tumekuwa tukifanya kazi na notebook zinazotumia Python, hebu tuchunguze hatua unazohitaji kuchukua ili kuhamisha muundo uliofunzwa kutoka kwenye notebook hiyo hadi umbizo linalosomeka na programu ya wavuti iliyojengwa kwa Python.
 
 ## Zana
 
-Kwa kazi hii, unahitaji zana mbili: Flask na Pickle, zote zinazoendeshwa na Python.
+Kwa kazi hii, unahitaji zana mbili: Flask na Pickle, ambazo zote zinaendeshwa kwenye Python.
 
-✅ [Flask](https://palletsprojects.com/p/flask/) ni nini? Imeelezwa kama 'micro-framework' na waumbaji wake, Flask hutoa vipengele vya msingi vya mifumo ya wavuti kwa kutumia Python na injini ya kutengeneza kurasa za wavuti. Angalia [moduli hii ya kujifunza](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) ili kufanya mazoezi ya kujenga kwa kutumia Flask.
+✅ Ni nini [Flask](https://palletsprojects.com/p/flask/)? Waanzilishi wake huiita 'micro-framework'; Flask hutoa vipengele vya msingi vya mifumo ya wavuti kwa kutumia Python na injini ya violezo ya kujenga kurasa za wavuti. Tazama [moduli hii ya Learn](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) ili ujizoeze kujenga kwa kutumia Flask.
 
-✅ [Pickle](https://docs.python.org/3/library/pickle.html) ni nini? Pickle 🥒 ni moduli ya Python inayosawazisha na kuondoa usawazishaji wa muundo wa kitu cha Python. Unapofanya 'pickle' modeli, unasawazisha au kuisawazisha kwa matumizi kwenye wavuti. Kuwa makini: pickle si salama kiasili, kwa hivyo kuwa mwangalifu ikiwa umeombwa 'kuondoa pickle' faili. Faili iliyofanyiwa pickle ina kiambishi `.pkl`.
+✅ Ni nini [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 ni moduli ya Python inayosimba na kusimbua upya muundo wa kitu cha Python. Unapohifadhi muundo kwa kutumia 'pickle', unasimba au kubana muundo wake ili utumike kwenye wavuti. Kuwa mwangalifu: pickle si salama kiasili, kwa hiyo kuwa makini ukiombwa 'kuondoa pickle' kwenye faili. Faili iliyohifadhiwa kwa pickle huwa na kiambishi tamati `.pkl`.
 
 ## Zoezi - safisha data yako
 
-Katika somo hili utatumia data kutoka kwa matukio 80,000 ya UFO, yaliyokusanywa na [NUFORC](https://nuforc.org) (Kituo cha Kitaifa cha Kuripoti Matukio ya UFO). Data hii ina maelezo ya kuvutia kuhusu matukio ya UFO, kwa mfano:
+Katika somo hili utatumia data ya miandamo 80,000 ya UFO, iliyokusanywa na [NUFORC](https://nuforc.org) (Kituo cha Kitaifa cha Kuripoti UFO). Data hii ina maelezo ya kuvutia kuhusu miandamo ya UFO, kwa mfano:
 
-- **Maelezo marefu ya mfano.** "Mtu anatokea kutoka kwenye mwanga unaong'aa kwenye uwanja wa nyasi usiku na anakimbilia kwenye maegesho ya Texas Instruments".
-- **Maelezo mafupi ya mfano.** "taa zilituandama".
+- **Maelezo marefu ya mfano.** "Mwanamume anatokea kwenye mwanga unaoangaza kwenye uwanja wenye nyasi usiku, kisha anakimbilia kwenye maegesho ya Texas Instruments".
+- **Maelezo mafupi ya mfano.** "taa zilitufukuza".
 
-Faili ya [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) inajumuisha safu kuhusu `mji`, `jimbo` na `nchi` ambapo tukio lilitokea, `umbo` la kitu na `latitudo` na `longitudo` yake.
+Faili ya [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) lahajedwali ina safu wima kuhusu `city`, `state` na `country` mahali ambapo muandamo ulitokea, `shape` ya kitu hicho na `latitude` yake `longitude`.
 
-Katika [daftari](../../../../3-Web-App/1-Web-App/notebook.ipynb) tupu lililojumuishwa katika somo hili:
+Katika [notebook](notebook.ipynb) tupu iliyojumuishwa katika somo hili:
 
-1. Ingiza `pandas`, `matplotlib`, na `numpy` kama ulivyofanya katika masomo ya awali na ingiza faili ya ufos. Unaweza kuangalia sampuli ya seti ya data:
+1. ingiza `pandas`, `matplotlib`, na `numpy` kama ulivyofanya katika masomo yaliyotangulia, kisha uingize lahajedwali la ufos. Unaweza kutazama sampuli ya seti ya data:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ Katika [daftari](../../../../3-Web-App/1-Web-App/notebook.ipynb) tupu lililojumu
     ufos.head()
     ```
 
-1. Badilisha data ya ufos kuwa fremu ndogo ya data yenye vichwa vipya. Angalia maadili ya kipekee katika safu ya `Nchi`.
+1. Badilisha data ya ufos kuwa dataframe ndogo yenye majina mapya ya safu wima. Angalia thamani za kipekee katika uga wa `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,7 +70,7 @@ Katika [daftari](../../../../3-Web-App/1-Web-App/notebook.ipynb) tupu lililojumu
     ufos.Country.unique()
     ```
 
-1. Sasa, unaweza kupunguza kiasi cha data tunachohitaji kushughulikia kwa kuondoa maadili tupu na kuingiza tu matukio ya muda wa sekunde 1-60:
+1. Sasa unaweza kupunguza kiasi cha data tunachohitaji kushughulikia kwa kuondoa thamani zote tupu na kuingiza miandamo iliyodumu kati ya sekunde 1 na 60 pekee:
 
     ```python
     ufos.dropna(inplace=True)
@@ -80,9 +80,9 @@ Katika [daftari](../../../../3-Web-App/1-Web-App/notebook.ipynb) tupu lililojumu
     ufos.info()
     ```
 
-1. Ingiza maktaba ya `LabelEncoder` ya Scikit-learn ili kubadilisha maadili ya maandishi ya nchi kuwa nambari:
+1. Ingiza maktaba ya `LabelEncoder` Scikit-learn ili kubadilisha thamani za maandishi za nchi kuwa nambari:
 
-    ✅ LabelEncoder inasimba data kwa mpangilio wa alfabeti
+    ✅ LabelEncoder husimba data kwa mpangilio wa alfabeti
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@ Katika [daftari](../../../../3-Web-App/1-Web-App/notebook.ipynb) tupu lililojumu
     ufos.head()
     ```
 
-    Data yako inapaswa kuonekana kama hii:
+    Data yako inapaswa kuonekana hivi:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@ Katika [daftari](../../../../3-Web-App/1-Web-App/notebook.ipynb) tupu lililojumu
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Zoezi - jenga modeli yako
+## Zoezi - jenga muundo wako
 
-Sasa unaweza kujiandaa kufunza modeli kwa kugawanya data katika kikundi cha mafunzo na majaribio.
+Sasa unaweza kujiandaa kufunza muundo kwa kugawa data katika vikundi vya mafunzo na majaribio.
 
-1. Chagua vipengele vitatu unavyotaka kufunza kama vector yako ya X, na vector ya y itakuwa `Nchi`. Unataka kuweza kuingiza `Sekunde`, `Latitudo` na `Longitudo` na kupata kitambulisho cha nchi cha kurudisha.
+1. Chagua vipengele vitatu unavyotaka kutumia kufunza kama vekta yako ya X, na vekta ya y itakuwa `Country`. Unataka uweze kuingiza `Seconds`, `Latitude` na `Longitude` kisha upate kitambulisho cha nchi kama matokeo.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,7 +120,7 @@ Sasa unaweza kujiandaa kufunza modeli kwa kugawanya data katika kikundi cha mafu
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Funza modeli yako kwa kutumia regression ya logistic:
+1. Funza muundo wako kwa kutumia urejeshaji wa lojistiki:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
@@ -134,13 +134,13 @@ Sasa unaweza kujiandaa kufunza modeli kwa kugawanya data katika kikundi cha mafu
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Usahihi si mbaya **(karibu 95%)**, bila kushangaza, kwa kuwa `Nchi` na `Latitudo/Longitudo` vina uhusiano.
+Usahihi si mbaya **(takriban 95%)**, , jambo lisilotia mshangao kwa kuwa `Country` na `Latitude/Longitude` vinahusiana.
 
-Modeli uliyounda si ya mapinduzi sana kwa kuwa unapaswa kuweza kubaini `Nchi` kutoka kwa `Latitudo` na `Longitudo`, lakini ni zoezi zuri kujaribu kufunza kutoka kwa data ghafi uliyosafisha, ukasafirisha, na kisha kutumia modeli hii katika programu ya wavuti.
+Muundo uliounda si wa kimapinduzi sana, kwa kuwa unapaswa kuweza kubashiri `Country` kutokana na `Latitude` yake na `Longitude`, lakini ni zoezi zuri kujaribu kufunza kwa kutumia data ghafi uliyoisafisha na kuihamisha, kisha kutumia muundo huu katika programu ya wavuti.
 
-## Zoezi - 'pickle' modeli yako
+## Zoezi - hifadhi muundo wako kwa kutumia 'pickle'
 
-Sasa, ni wakati wa _pickle_ modeli yako! Unaweza kufanya hivyo kwa mistari michache ya msimbo. Mara tu imefanyiwa _pickle_, pakia faili ya modeli hiyo na ujaribu dhidi ya safu ya data ya sampuli inayojumuisha maadili ya sekunde, latitudo na longitudo,
+Sasa ni wakati wa _kuhifadhi kwa pickle_ muundo wako! Unaweza kufanya hivyo kwa mistari michache ya msimbo. Baada ya _kuhifadhiwa kwa pickle_, pakia muundo wako ulihifadhiwa kwa pickle na uujaribu kwa kutumia safu ya sampuli ya data iliyo na thamani za sekunde, latitudo na longitudo,
 
 ```python
 import pickle
@@ -151,15 +151,17 @@ model = pickle.load(open('ufo-model.pkl','rb'))
 print(model.predict([[50,44,-12]]))
 ```
 
-Modeli inarudisha **'3'**, ambayo ni nambari ya nchi ya Uingereza. Ajabu! 👽
+Muundo unarudisha **'3'**, ambayo ndiyo msimbo wa nchi ya Uingereza. Ajabu!! 👽
+
+Pakia tu faili ya pickle uliyojiundia mwenyewe au uliyoipata kutoka kwenye chanzo unachokiamini: kupakia pickle kunaweza kutekeleza msimbo wa Python. Funza na uhifadhi muundo katika mazingira yale yale ya Python unayotumia kwa Flask ili matoleo ya maktaba yalingane.
 
 ## Zoezi - jenga programu ya Flask
 
-Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matokeo yanayofanana, lakini kwa njia ya kuvutia zaidi.
+Sasa unaweza kujenga programu ya Flask itakayoiita modeli yako na kurudisha matokeo yanayofanana, lakini kwa mwonekano unaovutia zaidi.
 
-1. Anza kwa kuunda folda inayoitwa **web-app** karibu na faili _notebook.ipynb_ ambapo faili yako _ufo-model.pkl_ iko.
+1. Anza kwa kuunda folda inayoitwa **web-app** kando ya faili ya _notebook.ipynb_ ambamo faili yako ya _ufo-model.pkl_ ipo.
 
-1. Katika folda hiyo unda folda tatu zaidi: **static**, yenye folda **css** ndani yake, na **templates**. Sasa unapaswa kuwa na faili na folda zifuatazo:
+1. Unda folda nyingine tatu ndani ya folda hiyo: **static**, yenye folda ya **css** ndani yake, na **templates**. Sasa unapaswa kuwa na faili na saraka zifuatazo:
 
     ```output
     web-app/
@@ -172,7 +174,11 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
 
     ✅ Rejelea folda ya suluhisho ili kuona programu iliyokamilika
 
-1. Faili ya kwanza ya kuunda katika folda ya _web-app_ ni faili ya **requirements.txt**. Kama _package.json_ katika programu ya JavaScript, faili hii inaorodhesha utegemezi unaohitajika na programu. Katika **requirements.txt** ongeza mistari:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Faili ya kwanza ya kuunda ndani ya folda ya _web-app_ ni **requirements.txt** Faili hii. Kama _package.json_ katika programu ya JavaScript, faili hii huorodhesha vitegemezi vinavyohitajika na programu. Katika **requirements.txt** ongeza mistari hii:
 
     ```text
     scikit-learn
@@ -181,25 +187,25 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
     flask
     ```
 
-1. Sasa, endesha faili hii kwa kuvinjari hadi _web-app_:
+1. Sasa endesha faili hii kwa kwenda kwenye _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Katika terminal yako andika `pip install`, ili kusakinisha maktaba zilizoorodheshwa katika _requirements.txt_:
+1. Kwenye terminal yako andika `pip install`, ili kusakinisha maktaba zilizoorodheshwa katika _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Sasa, uko tayari kuunda faili tatu zaidi ili kukamilisha programu:
+1. Sasa uko tayari kuunda faili nyingine tatu ili kukamilisha programu:
 
-    1. Unda **app.py** katika mzizi.
-    2. Unda **index.html** katika folda ya _templates_.
-    3. Unda **styles.css** katika folda ya _static/css_.
+    1. Unda **app.py** kwenye saraka kuu.
+    2. Unda **index.html** katika _templates_ saraka.
+    3. Unda **styles.css** katika _static/css_ saraka.
 
-1. Jenga faili ya _styles.css_ na mitindo michache:
+1. Jaza faili ya _styles.css_ kwa mitindo michache:
 
     ```css
     body {
@@ -233,7 +239,7 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
     }
     ```
 
-1. Kisha, jenga faili ya _index.html_:
+1. Kisha, jaza faili ya _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +258,9 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +274,30 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
     </html>
     ```
 
-    Angalia templating katika faili hii. Tambua sintaksia ya 'mustache' karibu na vigezo ambavyo vitatolewa na programu, kama maandishi ya utabiri: `{{}}`. Pia kuna fomu inayotuma utabiri kwa njia ya `/predict`.
+    Tazama matumizi ya violezo katika faili hii. Angalia sintaksia ya 'mustache' inayozunguka vigeu vitakavyotolewa na programu, kama vile maandishi ya utabiri: `{{}}`. Pia kuna fomu inayotuma utabiri kwenye njia ya `/predict` .
 
-    Hatimaye, uko tayari kujenga faili ya Python inayosukuma matumizi ya modeli na kuonyesha utabiri:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
 1. Katika `app.py` ongeza:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +307,29 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,45 +342,50 @@ Sasa unaweza kujenga programu ya Flask ili kuita modeli yako na kurudisha matoke
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Kidokezo: unapoongeza [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) wakati wa kuendesha programu ya wavuti kwa kutumia Flask, mabadiliko yoyote unayofanya kwenye programu yako yataonyeshwa mara moja bila hitaji la kuanzisha upya seva. Tahadhari! Usifungue hali hii katika programu ya uzalishaji.
+    > 💡 Kidokezo: kwa mfano huu, acha hali ya utatuzi ikiwa imezimwa. Seva iliyojengewa ndani ya Flask ni ya kujifunzia kwenye kifaa cha ndani, si ya kupangisha programu kwa matumizi halisi.
 
-Ukikimbia `python app.py` au `python3 app.py` - seva yako ya wavuti inaanza, ndani ya kifaa chako, na unaweza kujaza fomu fupi ili kupata jibu la swali lako kuhusu mahali UFO zimeonekana!
+Ukiendesha `python app.py` au `python3 app.py` - seva yako ya wavuti huanza kufanya kazi kwenye kifaa chako, na unaweza kujaza fomu fupi ili kupata jibu la swali lako la kutaka kujua mahali ambapo UFO zimeonekana!
 
-Kabla ya kufanya hivyo, angalia sehemu za `app.py`:
+Kabla ya kufanya hivyo, tazama sehemu za `app.py`:
 
-1. Kwanza, utegemezi unapakuliwa na programu inaanza.
-1. Kisha, modeli inasafirishwa.
-1. Kisha, index.html inatolewa kwenye njia ya nyumbani.
+1. Kwanza, vitegemezi hupakiwa na programu huanza.
+1. Kisha, muundo huingizwa.
+1. Halafu, index.html huonyeshwa kwenye njia ya nyumbani.
 
-Katika njia ya `/predict`, mambo kadhaa hufanyika wakati fomu inatumwa:
+Kwenye njia ya `/predict` , mambo kadhaa hutokea fomu inapotumwa:
 
-1. Vigezo vya fomu vinakusanywa na kubadilishwa kuwa safu ya numpy. Kisha vinatumwa kwa modeli na utabiri unarudishwa.
-2. Nchi tunazotaka kuonyesha zinabadilishwa kuwa maandishi yanayosomeka kutoka kwa nambari ya nchi iliyotabiriwa, na thamani hiyo inarudishwa kwa index.html ili kutolewa katika template.
+1. Programu hukagua kama fomu ina thamani moja pekee kwa kila uga wenye jina. Sekunde lazima ziwe kati ya 1 na 60, kulingana na data ya mafunzo; latitudo lazima iwe kati ya -90 na 90 digrii, na longitudo kati ya -180 na 180 digrii. Thamani za desimali zinakubaliwa. Thamani zinazokosekana, za ziada, zilizorudiwa, zisizo nambari, zisizo na ukomo, au zilizo nje ya masafa husababisha fomu kurudishwa ikiwa na maelezo na hali ya HTTP ya `400` (ombi baya).
+1. Thamani halali huwekwa kwenye DataFrame ya mstari mmoja yenye majina na mpangilio wa safu wima sawa na data ya mafunzo: `Seconds`, `Latitude`, `Longitude`. Mpangilio wa fomu iliyotumwa haubadilishi maana ya vipengele.
+2. Majina ya nchi tunayotaka yaonyeshwe huonyeshwa tena kama maandishi yanayosomeka kutokana na msimbo wa nchi uliotabiriwa, na thamani hiyo hutumwa tena kwa index.html ili ionyeshwe kwenye kiolezo.
 
-Kutumia modeli kwa njia hii, kwa Flask na modeli iliyofanyiwa pickle, ni rahisi kiasi. Jambo gumu zaidi ni kuelewa umbo la data ambalo lazima litumwe kwa modeli ili kupata utabiri. Hilo linategemea jinsi modeli ilivyofunzwa. Hii ina alama tatu za data za kuingiza ili kupata utabiri.
+Kutumia muundo kwa njia hii, pamoja na Flask na muundo uliohifadhiwa kwa pickle, ni rahisi kiasi. Jambo gumu zaidi ni kuelewa umbo la data linalopaswa kutumwa kwa muundo ili kupata utabiri. Hilo hutegemea kabisa jinsi muundo ulivyofunzwa. Muundo huu unahitaji vipengele vitatu vya data viingizwe ili kupata utabiri.
 
-Katika mazingira ya kitaalamu, unaweza kuona jinsi mawasiliano mazuri yanavyohitajika kati ya wale wanaofunza modeli na wale wanaoitumia katika programu ya wavuti au ya simu. Katika kesi yetu, ni mtu mmoja tu, wewe!
+Ili kukagua mfano uliokamilika, endesha `python -m unittest discover -s solution/web-app -p test_app.py -v` kutoka kwenye saraka ya somo hili. Majaribio huendesha seli za Python za notebook ya suluhisho katika nakala ya muda, hutengeneza muundo wake, na hukagua utabiri halali, mpangilio wa sehemu, ingizo batili, mahali pa muundo na mipangilio ya utatuzi. Hayafuti muundo wako wala notebook.
+
+Katika mazingira ya kitaalamu, unaweza kuona umuhimu wa mawasiliano mazuri kati ya watu wanaofunza muundo na wale wanaoutumia katika programu ya wavuti au ya simu. Kwa upande wetu, ni mtu mmoja tu, wewe!
 
 ---
 
 ## 🚀 Changamoto
 
-Badala ya kufanya kazi katika daftari na kuingiza modeli kwenye programu ya Flask, unaweza kufunza modeli moja kwa moja ndani ya programu ya Flask! Jaribu kubadilisha msimbo wako wa Python katika daftari, labda baada ya data yako kusafishwa, ili kufunza modeli kutoka ndani ya programu kwenye njia inayoitwa `train`. Je, ni faida na hasara gani za kufuata njia hii?
+Badala ya kufanya kazi kwenye notebook na kuingiza muundo kwenye programu ya Flask, unaweza kuufunza muundo moja kwa moja ndani ya programu ya Flask! Jaribu kubadilisha msimbo wako wa Python kwenye notebook, labda baada ya kusafisha data yako, ili kufunza muundo kutoka ndani ya programu kwenye njia inayoitwa `train`. Kuna faida na hasara gani za kutumia mbinu hii?
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## Mapitio na Kujifunza Binafsi
+## Mapitio na Kujisomea
 
-Kuna njia nyingi za kujenga programu ya wavuti inayotumia modeli za ML. Tengeneza orodha ya njia unazoweza kutumia JavaScript au Python kujenga programu ya wavuti inayotumia kujifunza mashine. Fikiria muundo: je, modeli inapaswa kubaki katika programu au kuishi katika wingu? Ikiwa ni ya pili, utaipataje? Chora muundo wa usanifu wa suluhisho la ML linalotumika kwenye wavuti.
+Kuna njia nyingi za kuunda programu ya wavuti inayotumia modeli za ML. Orodhesha njia unazoweza kutumia JavaScript au Python kuunda programu ya wavuti inayotumia ujifunzaji wa mashine. Fikiria kuhusu usanifu: je, modeli inapaswa kubaki ndani ya programu au kuwa kwenye wingu? Ikiwa itakuwa kwenye wingu, ungeifikiaje? Chora modeli ya usanifu wa suluhisho la wavuti linalotumia ML.
 
-## Kazi
+## Kazi ya kufanya
 
 [Jaribu modeli tofauti](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

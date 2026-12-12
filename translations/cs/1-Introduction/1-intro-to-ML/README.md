@@ -1,153 +1,153 @@
 # Úvod do strojového učení
 
-## [Přednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML for beginners - Introduction to Machine Learning for Beginners](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
+[![Strojové učení pro začátečníky – úvod do strojového učení pro začátečníky](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Klikněte na obrázek výše pro krátké video, které prochází touto lekcí.
+> 🎥 Kliknutím na obrázek výše spustíte krátké video, které vás provede touto lekcí.
 
-Vítejte v tomto kurzu klasického strojového učení pro začátečníky! Ať už jste na toto téma zcela noví, nebo jste zkušený praktik ML, který si chce zopakovat určitou oblast, jsme rádi, že jste s námi! Chceme vytvořit přátelské místo pro vaše studium ML a rádi vyhodnotíme, odpovíme a zapracujeme vaše [zpětné vazby](https://github.com/microsoft/ML-For-Beginners/discussions).
+Vítejte v tomto kurzu klasického strojového učení pro začátečníky! Ať už se s tímto tématem setkáváte poprvé, nebo jste zkušený odborník na ML a chcete si v některé oblasti osvěžit znalosti, jsme rádi, že jste se k nám přidali! Chceme vytvořit přátelské výchozí místo pro vaše studium ML a rádi bychom vaši [zpětnou vazbu](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introduction to ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+[![Úvod do ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Klikněte na obrázek výše pro video: John Guttag z MIT představuje strojové učení
+> 🎥 Kliknutím na obrázek výše spustíte video, ve kterém John Guttag z MIT představuje strojové učení
 
 ---
 ## Začínáme se strojovým učením
 
-Než začnete s tímto kurikulem, musíte mít připravený počítač a mít možnost spouštět poznámkové bloky lokálně.
+Než začnete tento studijní program, musíte si připravit počítač, abyste na něm mohli spouštět notebooky.
 
-- **Nakonfigurujte svůj počítač podle těchto videí**. Použijte následující odkazy k naučení [jak nainstalovat Python](https://youtu.be/CXZYvNRIAKM) do vašeho systému a [nastavit textový editor](https://youtu.be/EU8eayHWoZg) pro vývoj.
-- **Naučte se Python**. Doporučujeme také mít základní znalosti [Pythonu](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), programovacího jazyka užitečného pro datové vědce, který používáme v tomto kurzu.
-- **Naučte se Node.js a JavaScript**. V kurzu používáme JavaScript několikrát při tvorbě webových aplikací, takže budete potřebovat mít nainstalované [node](https://nodejs.org) a [npm](https://www.npmjs.com/), stejně jako [Visual Studio Code](https://code.visualstudio.com/) pro vývoj v Pythonu i JavaScriptu.
-- **Vytvořte si účet na GitHubu**. Pokud nás našli zde na [GitHubu](https://github.com), možná již účet máte, ale pokud ne, založte si ho a potom si tento kurz naklonujte (forkněte) pro vlastní použití. (Klidně nám také dejte hvězdičku 😊)
-- **Prozkoumejte Scikit-learn**. Seznamte se s [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), sadou knihoven pro ML, na které se v lekcích odkazujeme.
+- **Nastavte si počítač pomocí těchto videí**. Pomocí následujících odkazů se naučíte [nainstalovat Python](https://youtu.be/CXZYvNRIAKM) do svého systému a [nastavit textový editor](https://youtu.be/EU8eayHWoZg) pro vývoj.
+- **Naučte se Python**. Doporučujeme také mít základní znalosti [Pythonu](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), programovacího jazyka užitečného pro datové vědce, který v tomto kurzu používáme.
+- **Naučte se Node.js a JavaScript**. Při tvorbě webových aplikací v tomto kurzu několikrát používáme také JavaScript, takže budete potřebovat mít nainstalované [node](https://nodejs.org) a [npm](https://www.npmjs.com/) a také mít k dispozici [Visual Studio Code](https://code.visualstudio.com/) pro vývoj v Pythonu i JavaScriptu.
+- **Vytvořte si účet na GitHubu**. Protože jste se dostali až sem na [GitHub](https://github.com), účet už možná máte. Pokud ne, vytvořte si ho a pak si tento studijní program forkněte, abyste ho mohli používat. (Klidně nám také dejte hvězdičku 😊)
+- **Seznamte se se Scikit-learn**. Seznamte se s knihovnou [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), sadou knihoven pro ML, na které v těchto lekcích odkazujeme.
 
 ---
 ## Co je strojové učení?
 
-Termín „strojové učení“ je jedním z nejpopulárnějších a nejčastěji používaných termínů dneška. Existuje velká pravděpodobnost, že jste tento termín slyšeli alespoň jednou, pokud máte nějaké povědomí o technologii, ať už pracujete v jakékoli oblasti. Mechanika strojového učení je však pro většinu lidí záhadou. Pro začátečníka ve strojovém učení může být toto téma někdy ohromující. Proto je důležité pochopit, co vlastně strojové učení je, a učit se o něm krok za krokem prostřednictvím praktických příkladů.
+Pojem „strojové učení“ patří dnes k nejpopulárnějším a nejčastěji používaným výrazům. Pokud máte nějakou zkušenost s technologiemi, bez ohledu na to, v jakém oboru pracujete, je velmi pravděpodobné, že jste tento pojem už někdy slyšeli. Principy strojového učení jsou však pro většinu lidí záhadou. Začátečníkům může toto téma někdy připadat nepřehledné. Proto je důležité porozumět tomu, co strojové učení skutečně je, a seznamovat se s ním postupně prostřednictvím praktických příkladů.
 
 ---
-## Křivka hype
+## Křivka mediálního zájmu
 
-![ml hype curve](../../../../translated_images/cs/hype.07183d711a17aafe.webp)
+![křivka mediálního zájmu o ML](../../../../translated_images/cs/hype.07183d711a17aafe.webp)
 
-> Google Trends ukazuje aktuální 'hype křivku' termínu „strojové učení“
+> Google Trends ukazuje nedávnou „křivku mediálního zájmu“ o pojem „strojové učení“
 
 ---
 ## Tajemný vesmír
 
-Žijeme ve vesmíru plném fascinujících tajemství. Velcí vědci jako Stephen Hawking, Albert Einstein a mnozí další věnovali svůj život hledání smysluplných informací, které odkrývají záhady světa kolem nás. To je lidský stav učení: lidské dítě se učí nové věci a odkrývá strukturu svého světa rok za rokem, jak roste do dospělosti.
+Žijeme ve vesmíru plném fascinujících záhad. Velcí vědci, jako byli Stephen Hawking, Albert Einstein a mnozí další, zasvětili svůj život hledání smysluplných informací, které odhalují tajemství světa kolem nás. Učení je součástí lidské přirozenosti: lidské dítě se během dospívání každým rokem učí novým věcem a odhaluje strukturu svého světa.
 
 ---
 ## Mozek dítěte
 
-Mozek dítěte a jeho smysly vnímají fakta svého okolí a postupně se učí skryté vzory života, které dítěti pomáhají vytvořit logická pravidla k rozpoznávání naučených vzorů. Proces učení lidského mozku dělá z lidí nejsložitější živý tvor na tomto světě. Neustálým učením se pomocí odhalování skrytých vzorů a jejich následnou inovací si můžeme v průběhu života stále zlepšovat sebe sama. Tato schopnost učení a vyvíjející se kapacita souvisí s konceptem nazývaným [plasticita mozku](https://www.simplypsychology.org/brain-plasticity.html). Povrchně lze najít některé motivační podobnosti mezi procesem učení lidského mozku a koncepty strojového učení.
+Mozek a smysly dítěte vnímají skutečnosti z jeho okolí a postupně se učí rozpoznávat skryté vzorce života. Ty dítěti pomáhají vytvářet logická pravidla, která mu umožňují rozpoznávat naučené vzorce. Díky procesu učení v lidském mozku jsou lidé nejvyspělejšími živými tvory na světě. Neustálým učením, při němž odhalujeme skryté vzorce a následně na nich stavíme inovace, se můžeme po celý život zdokonalovat. Tato schopnost učit se a rozvíjet souvisí s pojmem [plasticita mozku](https://www.simplypsychology.org/brain-plasticity.html). Mezi procesem učení v lidském mozku a koncepty strojového učení můžeme na první pohled najít určité motivační podobnosti.
 
 ---
 ## Lidský mozek
 
-[Lidský mozek](https://www.livescience.com/29365-human-brain.html) vnímá věci ze skutečného světa, zpracovává získané informace, učiní racionální rozhodnutí a na základě okolností vykonává určité akce. Tomu říkáme inteligentní chování. Když naprogramujeme stroj, který napodobuje tento inteligentní proces chování, nazývá se to umělá inteligence (AI).
+Lidský [mozek](https://www.livescience.com/29365-human-brain.html) vnímá skutečnosti z reálného světa, zpracovává vnímané informace, činí racionální rozhodnutí a na základě okolností provádí určité činnosti. Tomu říkáme inteligentní chování. Když do stroje naprogramujeme napodobení tohoto inteligentního chování, nazývá se to umělá inteligence (AI).
 
 ---
-## Některá terminologie
+## Několik pojmů
 
-Ačkoli se termíny mohou zaměňovat, strojové učení (ML) je důležitou podmnožinou umělé inteligence. **ML se zabývá používáním specializovaných algoritmů k odhalování smysluplných informací a nalezení skrytých vzorů v získaných datech na podporu racionálního rozhodovacího procesu**.
+Přestože se tyto pojmy mohou plést, strojové učení (ML) je důležitou podmnožinou umělé inteligence. **ML se zabývá využíváním specializovaných algoritmů k odhalování smysluplných informací a skrytých vzorců ve vnímaných datech, které podporují proces racionálního rozhodování**.
 
 ---
 ## AI, ML, hluboké učení
 
-![AI, ML, deep learning, data science](../../../../translated_images/cs/ai-ml-ds.537ea441b124ebf6.webp)
+![AI, ML, hluboké učení, datová věda](../../../../translated_images/cs/ai-ml-ds.537ea441b124ebf6.webp)
 
-> Diagram ukazující vztahy mezi AI, ML, hlubokým učením a datovou vědou. Infografika od [Jen Looper](https://twitter.com/jenlooper) inspirovaná [tímto grafem](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+> Diagram znázorňující vztahy mezi AI, ML, hlubokým učením a datovou vědou. Infografiku vytvořila [Jen Looper](https://twitter.com/jenlooper) inspirováno [touto grafikou](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Koncepty k pokrytí
+## Pojmy, které probereme
 
-V tomto kurikulu budeme pokrývat pouze základní koncepty strojového učení, které by měl začátečník znát. Pokryjeme to, co nazýváme „klasické strojové učení“, primárně pomocí Scikit-learn, vynikající knihovny, kterou mnoho studentů využívá k učení základů. Pro pochopení širších konceptů umělé inteligence nebo hlubokého učení je nezbytné mít pevné základy ve strojovém učení, a proto vám je chceme zde nabídnout.
+V tomto studijním programu probereme pouze základní pojmy strojového učení, které by měl znát každý začátečník. Zaměříme se na takzvané „klasické strojové učení“, především s využitím knihovny Scikit-learn, vynikající knihovny, kterou mnoho studentů používá k osvojení základů. Dobrá znalost základů strojového učení je nezbytná pro pochopení širších souvislostí umělé inteligence nebo hlubokého učení, a proto vám ji zde chceme nabídnout.
 
 ---
 ## V tomto kurzu se naučíte:
 
-- základní koncepty strojového učení
+- základní pojmy strojového učení
 - historii ML
 - ML a spravedlnost
-- regresní techniky ML
-- klasifikační techniky ML
-- shlukovací techniky ML
-- techniky zpracování přirozeného jazyka ML
-- techniky předpovědi časových řad ML
+- techniky regresního ML
+- techniky klasifikačního ML
+- techniky shlukovacího ML
+- techniky ML pro zpracování přirozeného jazyka
+- techniky ML pro předpovídání časových řad
 - posilované učení
-- reálné aplikace ML
+- praktické využití ML
 
 ---
-## Co nepokryjeme
+## Čemu se věnovat nebudeme
 
 - hluboké učení
 - neuronové sítě
 - AI
 
-Pro lepší vzdělávací zážitek se vyhneme složitostem neuronových sítí, „hlubokému učení“ – vícevrsťovému modelování pomocí neuronových sítí – a AI, o kterých si povíme v jiném kurikulu. Také nabídneme budoucí kurikulum datové vědy, které se bude zaměřovat na tento aspekt širší oblasti.
+Aby pro vás bylo učení snazší, vyhneme se složitostem neuronových sítí, „hlubokého učení“ – tedy tvorby modelů s mnoha vrstvami pomocí neuronových sítí – a AI. Těmto tématům se budeme věnovat v jiném studijním programu. Připravíme také budoucí studijní program o datové vědě, který se zaměří na tuto oblast širšího oboru.
 
 ---
 ## Proč studovat strojové učení?
 
-Strojové učení je z pohledu systémů definováno jako tvorba automatizovaných systémů, které se dokážou naučit skryté vzory z dat, aby pomohly při inteligentním rozhodování.
+Z pohledu systémů lze strojové učení definovat jako tvorbu automatizovaných systémů, které se dokážou z dat učit skryté vzorce a pomáhat tak při inteligentním rozhodování.
 
-Tato motivace je volně inspirována tím, jak se lidský mozek učí určité věci na základě dat, která vnímá z vnějšího světa.
+Tato motivace volně vychází z toho, jak se lidský mozek učí určitým věcem na základě dat, která vnímá z vnějšího světa.
 
-✅ Zamyslete se na chvíli, proč by firma chtěla používat strategie strojového učení místo vytváření pevně zakódovaného pravidlového systému.
+✅ Zamyslete se na chvíli, proč by firma chtěla vyzkoušet strategie strojového učení namísto vytvoření systému s pevně zakódovanými pravidly.
 
 ---
 ## Proč záleží na kvalitě dat
 
-Kvalitní data zlepšují výkonnost modelu. Špatná nebo hlučná data mohou vést k nepřesným předpovědím, i když používáte pokročilé algoritmy strojového učení.
+Kvalitní data zlepšují výkon modelu. Nekvalitní nebo zašuměná data mohou vést k nepřesným předpovědím, a to i při použití pokročilých algoritmů strojového učení.
 
 ---
-## Aplikace strojového učení
+## Využití strojového učení
 
-Aplikace strojového učení jsou dnes téměř všude a jsou tak běžné jako data, která proudí naší společností, generovaná našimi chytrými telefony, připojenými zařízeními a dalšími systémy. S ohledem na obrovský potenciál špičkových algoritmů strojového učení zkoumají výzkumníci jejich schopnost řešit mnohorozměrné a multidisciplinární reálné problémy s pozitivními výsledky.
+Strojové učení se dnes využívá téměř všude a je stejně všudypřítomné jako data, která proudí naší společností a která vytvářejí chytré telefony, připojená zařízení a další systémy. S ohledem na obrovský potenciál nejmodernějších algoritmů strojového učení výzkumníci zkoumají jejich schopnost řešit vícerozměrné a mezioborové problémy reálného světa, a dosahují přitom velmi pozitivních výsledků.
 
 ---
-## Příklady aplikovaného ML
+## Příklady využití ML
 
-**Strojové učení lze využít mnoha způsoby**:
+**Strojové učení můžete využít mnoha způsoby**:
 
-- Predikovat pravděpodobnost nemoci z lékařské historie nebo zpráv pacienta.
-- Využít data o počasí k předpovědi meteorologických jevů.
-- Porozumět sentimentu textu.
-- Detekovat falešné zprávy k zastavení šíření propagandy.
+- K předpovědi pravděpodobnosti onemocnění na základě pacientovy anamnézy nebo lékařských zpráv.
+- K využití meteorologických dat pro předpovídání počasí.
+- K pochopení sentimentu textu.
+- K odhalování falešných zpráv a zastavení šíření propagandy.
 
-Finance, ekonomie, zemědělství, průzkum vesmíru, biomedicínské inženýrství, kognitivní věda a dokonce i humanitní obory si přizpůsobily strojové učení k řešení náročných, daty náročných problémů své oblasti.
+Ve financích, ekonomii, vědách o Zemi, výzkumu vesmíru, biomedicínském inženýrství, kognitivních vědách a dokonce i v humanitních oborech se strojové učení používá k řešení náročných problémů daných oborů, které vyžadují rozsáhlé zpracování dat.
 
 ---
 ## Závěr
 
-Strojové učení automatizuje proces objevování vzorů tím, že nalézá smysluplné poznatky z reálných nebo generovaných dat. Ukázalo se, že je velmi cenné v obchodní, zdravotní a finanční oblasti, mimo jiné.
+Strojové učení automatizuje objevování vzorců tím, že nachází smysluplné poznatky v datech z reálného světa nebo ve vygenerovaných datech. Ukázalo se jako velmi přínosné například v podnikání, zdravotnictví a finančnictví.
 
-V nejbližší budoucnosti bude porozumění základům strojového učení nezbytností pro lidi z jakéhokoli oboru kvůli jeho širokému přijetí.
+V blízké budoucnosti bude kvůli širokému rozšíření strojového učení nezbytné, aby lidé z jakéhokoli oboru rozuměli jeho základům.
 
 ---
 # 🚀 Výzva
 
-Náčrt, na papíře nebo pomocí online aplikace jako [Excalidraw](https://excalidraw.com/), vlastním porozuměním rozdílů mezi AI, ML, hlubokým učením a datovou vědou. Přidejte i nějaké nápady na problémy, které jsou tyto techniky dobré řešit.
+Nakreslete na papír nebo v online aplikaci, jako je [Excalidraw](https://excalidraw.com/), jak chápete rozdíly mezi AI, ML, hlubokým učením a datovou vědou. Přidejte několik příkladů problémů, které lze pomocí jednotlivých technik dobře řešit.
 
-# [Po přednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
-
----
-# Recenze a samostudium
-
-Chcete-li se naučit více o tom, jak pracovat s ML algoritmy v cloudu, sledujte tuto [Learning Path](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
-
-Abyste se naučili základy ML, sledujte tento [Learning Path](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott).
+# [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Zadání
+# Opakování a samostudium
 
-[Začněte a spusťte se](assignment.md)
+Chcete-li se dozvědět více o práci s algoritmy ML v cloudu, projděte si tuto [vzdělávací cestu](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+
+Projděte si [vzdělávací cestu](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) o základech ML.
+
+---
+# Úkol
+
+[Začít](assignment.md)
 
 ---
 

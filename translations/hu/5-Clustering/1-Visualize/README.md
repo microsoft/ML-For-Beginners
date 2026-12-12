@@ -1,115 +1,115 @@
 # Bevezetés a klaszterezésbe
 
-A klaszterezés az [felügyelet nélküli tanulás](https://wikipedia.org/wiki/Unsupervised_learning) egy típusa, amely azt feltételezi, hogy az adathalmaz címkézetlen vagy bemenetei nincsenek előre meghatározott kimenetekhez rendelve. Különböző algoritmusokat használ az címkézetlen adatok átvizsgálására és mintázatok alapján csoportokba rendezésére.
+A klaszterezés egyfajta [felügyelet nélküli tanulás](https://wikipedia.org/wiki/Unsupervised_learning) amely abból indul ki, hogy az adathalmaz címkézetlen, vagy a bemeneteihez nincsenek előre meghatározott kimenetek rendelve. Különféle algoritmusokkal dolgozza fel a címkézetlen adatokat, és az adatokban felismert mintázatok alapján csoportokat hoz létre. 
 
-[![Nincs senki hozzád hasonló a PSquare-tól](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "Nincs senki hozzád hasonló a PSquare-tól")
+[![No One Like You, PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Kattints a fenti képre egy videóért. Amíg a klaszterezéssel tanulod a gépi tanulást, élvezd néhány nigériai Dance Hall dalt - ez egy 2014-ben készült, nagyra értékelt dal a PSquare-tól.
+> 🎥 Videó megtekintéséhez kattints a fenti képre. Miközben a gépi tanulás klaszterezéssel foglalkozó részét tanulod, hallgass néhány nigériai dancehall-számot – ez a PSquare 2014-es, nagy népszerűségnek örvendő dala.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Bevezetés
 
-A [klaszterezés](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) nagyon hasznos az adatelemzéshez. Nézzük meg, hogy segíthet-e megismerni a nigériai közönség zene fogyasztási szokásainak trendjeit és mintázatait.
+[A klaszterezés](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) nagyon hasznos az adatok feltárásához. Nézzük meg, segíthet-e felfedezni, milyen trendek és mintázatok figyelhetők meg a nigériai közönség zenehallgatási szokásaiban.
 
-✅ Gondolj egy percet a klaszterezés felhasználására. A való életben klaszterezés történik, amikor egy kosár szennyest kell szétválogatni a családtagok ruhái szerint 🧦👕👖🩲. Az adattudományban klaszterezés történik, amikor egy felhasználó preferenciáit elemzed, vagy egy címkézetlen adathalmaz jellemzőit próbálod meghatározni. A klaszterezés valahogy segít rendet rakni a káoszban, mint egy zoknis fiókban.
+✅ Gondolkodj el egy percig azon, mire használható a klaszterezés. A hétköznapokban akkor is klaszterezést végzel, amikor egy halom szennyest kell szétválogatnod a családtagok ruhái szerint 🧦👕👖🩲. Az adattudományban akkor alkalmazunk klaszterezést, amikor egy felhasználó preferenciáit próbáljuk elemezni, vagy egy címkézetlen adathalmaz jellemzőit szeretnénk meghatározni. A klaszterezés bizonyos értelemben segít rendet teremteni a káoszban, akár egy zoknis fiókban.
 
-[![Bevezetés az ML-be](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Bevezetés a klaszterezésbe")
+[![Bevezetés a gépi tanulásba](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Kattints a fenti képre egy videóért: John Guttag, az MIT-től bemutatja a klaszterezést
+> 🎥 Videó megtekintéséhez kattints a fenti képre: John Guttag, az MIT munkatársa bemutatja a klaszterezést
 
-Szakmai környezetben a klaszterezés használható például piaci szegmensek meghatározására, például hogy mely korcsoport mely termékeket vásárolja. Egy másik felhasználás az anomália detektálás lehet, például csalások felismerése hitelkártyás tranzakciók adatállományából. Vagy használhatod tumorok azonosítására orvosi felvételek között.
+A szakmai gyakorlatban a klaszterezés többek között piaci szegmentációra, például annak meghatározására használható, hogy mely korcsoportok milyen termékeket vásárolnak. Egy másik felhasználási mód az anomáliadetektálás, például a hitelkártya-tranzakciók adathalmazában előforduló csalások felderítése. A klaszterezéssel akár daganatokat is kereshetsz egy sorozat orvosi felvételen. 
 
-✅ Gondolj egy percet arra, hogy hol találkozhattál a klaszterezéssel „a való életben”, banki, e-kereskedelmi vagy üzleti környezetben.
+✅ Gondolkodj el egy percig azon, hogy a mindennapokban hol találkozhattál már klaszterezéssel – például banki, e-kereskedelmi vagy üzleti környezetben.
 
-> 🎓 Érdekesség, hogy a klaszterelemzés a 1930-as évek antropológia és pszichológia területéről ered. El tudod képzelni, hogyan használták?
+> 🎓 Érdekes módon a klaszteranalízis az 1930-as években az antropológia és a pszichológia területéről indult. El tudod képzelni, mire használhatták?
 
-Alternatívaként csoportosíthatod vele a keresési találatokat - például vásárlási linkek, képek vagy értékelések szerint. Klaszterezés akkor hasznos, amikor nagy adatállományt akarsz csökkenteni, és részletesebb elemzést szeretnél végezni rajta, így a módszert felhasználhatod adatok megismerésére, mielőtt más modelleket építesz.
+Használhatod például keresési eredmények csoportosítására is – például vásárlási hivatkozások, képek vagy értékelések szerint. A klaszterezés akkor hasznos, ha nagy adathalmazzal rendelkezel, amelyet szeretnél kisebbé tenni, és amelyen részletesebb elemzést végeznél. Ezért a technikával az adatokról tanulhatsz, mielőtt más modelleket építenél.
 
-✅ Ha az adatokat klaszterekbe rendezted, hozzárendelsz egy klaszterazonosítót, és ez a technika hasznos lehet az adatállomány adatvédelmének megőrzésében; egy adatpontot hivatkozhatsz klaszterazonosítóval a nyilvánosabb azonosító adatok helyett. Tudsz más okot is mondani, hogy miért jobb a klaszterazonosító használata a klaszter azonosítására?
+✅ Miután az adatokat klaszterekbe rendezted, klaszterazonosítót rendelsz hozzájuk. Ez a technika az adathalmazok adatvédelmének megőrzésekor is hasznos lehet: egy adatpontra a klaszterazonosítójával hivatkozhatsz ahelyett, hogy több, személyazonosításra alkalmas adatot árulnál el róla. Eszedbe jut más ok is, amiért a klaszterazonosítóval hivatkoznál az adott pontra, nem pedig a klaszter más jellemzőivel azonosítanád?
 
-Mélyítsd el a klaszterezési technikák ismeretét ebben a [Learn modulban](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-## Klaszterezés megkezdése
+Mélyítsd el a klaszterezési technikákról szerzett ismereteidet ebben a [tanulási modulban](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Kezdjük a klaszterezéssel
 
-A [Scikit-learn számos](https://scikit-learn.org/stable/modules/clustering.html) módszert kínál klaszterezéshez. A választott típust az eseted határozza meg. A dokumentáció szerint minden módszernek megvannak a maga előnyei. Íme egy egyszerűsített táblázat a Scikit-learn által támogatott módszerekről és azok megfelelő alkalmazásairól:
+[A Scikit-learn számos](https://scikit-learn.org/stable/modules/clustering.html) klaszterezési módszert kínál. A választás a felhasználási esettől függ. A dokumentáció szerint mindegyik módszernek megvannak a maga előnyei. Az alábbi egyszerűsített táblázat bemutatja a Scikit-learn által támogatott módszereket és a hozzájuk illő felhasználási eseteket:
 
-| Módszer neve                | Alkalmazási terület                                                   |
-| :--------------------------- | :-------------------------------------------------------------------- |
-| K-Means                      | általános cél, induktív                                              |
-| Affinity propagation         | sok, egyenetlen klaszter, induktív                                  |
-| Mean-shift                   | sok, egyenetlen klaszter, induktív                                  |
-| Spektrális klaszterezés       | kevés, egyenletes klaszter, transzduktív                            |
-| Ward hierarchikus klaszterezés | sok, megszorított klaszter, transzduktív                            |
-| Agglomeratív klaszterezés     | sok, megszorított, nem euklideszi távolságokat használó, transzduktív |
-| DBSCAN                       | nem sík geometria, egyenetlen klaszterek, transzduktív              |
-| OPTICS                       | nem sík geometria, változó sűrűségű egyenetlen klaszterek, transzduktív |
-| Gauss keverékek             | sík geometria, induktív                                             |
-| BIRCH                        | nagy adathalmaz kiugró értékekkel, induktív                         |
+| Módszer neve                  | Felhasználási eset                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | általános célú, induktív                                             |
+| Affinitásterjedés         | sok, egyenetlen méretű klaszter, induktív                                       |
+| Mean-shift                   | sok, egyenetlen méretű klaszter, induktív                                       |
+| Spektrális klaszterezés          | kevés, egyenletes méretű klaszter, transzduktív                                       |
+| Ward-féle hierarchikus klaszterezés | sok, korlátozott klaszter, transzduktív                               |
+| Aglomeratív klaszterezés     | sok, korlátozott klaszter, nem euklideszi távolságok, transzduktív               |
+| DBSCAN                       | nem sík geometria, egyenetlen méretű klaszterek, transzduktív                       |
+| OPTICS                       | nem sík geometria, változó sűrűségű, egyenetlen méretű klaszterek, transzduktív |
+| Gauss-keverékek            | sík geometria, induktív                                               |
+| BIRCH                        | kiugró értékeket tartalmazó nagy adathalmaz, induktív                                 |
 
-> 🎓 A klaszterek létrehozása sokban függ attól, hogyan csoportosítjuk a pontokat. Nézzük meg pár kifejezést:
+> 🎓 A klaszterek létrehozásának módja nagymértékben függ attól, hogyan rendezzük csoportokba az adatpontokat. Nézzünk meg néhány fontos fogalmat:
 >
-> 🎓 ['Transzduktív' vs. 'induktív'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transzduktív” és „induktív”](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> A transzduktív következtetés a megfigyelt tanító esetekből származik, amelyek konkrét tesztesetekhez kapcsolódnak. Az induktív következtetés a tanító esetekből általános szabályokat von le, amelyeket aztán alkalmaz a tesztesetekre.
+> A transzduktív következtetés a megfigyelt tanító esetekből indul ki, amelyek meghatározott tesztesetekhez kapcsolódnak. Az induktív következtetés olyan tanító esetekből indul ki, amelyek általános szabályokhoz vezetnek; ezeket a szabályokat csak ezután alkalmazzuk a tesztesetekre. 
 > 
-> Példa: Képzelj el egy részben címkézett adathalmazt. Van benne 'lemez', 'cd' és néhány üres címke. Az a dolgod, hogy megtöltsd az üres címkéket. Ha induktív megközelítést választasz, olyat tanítasz, ami 'lemezeket' és 'cd-ket' keres, és ezekkel látod el a címkézetlen adatokat. Ez bajban lesz, ha 'kazetták' is vannak. Egy transzduktív megközelítés jobb, mert az ismeretlen adatokat úgy kezeli, hogy hasonló elemeket csoportosít, majd címkét rendel csoporthoz. Ebben az esetben a klaszterek lehetnek például 'kerek zenei tárgyak' és 'négyzetes zenei tárgyak'.
+> Például képzelj el egy részben címkézett adathalmazt. Néhány elem „hanglemez”, néhány „CD”, néhány pedig címkézetlen. A feladatod az, hogy címkéket rendelj a címkézetlen elemekhez. Ha induktív megközelítést választasz, olyan modellt tanítasz be, amely felismeri a „hanglemezeket” és a „CD-ket”, majd ezeket a címkéket a címkézetlen adatokra alkalmazod. Ez a megközelítés nehezen tudja besorolni azokat az elemeket, amelyek valójában „kazetták”. Ezzel szemben a transzduktív megközelítés hatékonyabban kezeli az ismeretlen adatokat: csoportosítja a hasonló elemeket, majd címkét rendel az egyes csoportokhoz. Ebben az esetben a klaszterek például a „kerek zenei tárgyakat” és a „szögletes zenei tárgyakat” különíthetik el. 
 > 
-> 🎓 ['Nem sík' vs. 'sík' geometria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [„Nem sík” és „sík” geometria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Matematikai terminológiából eredően a nem sík vs. sík geometria a pontok közti távolság mérésének módját jelenti, amely vagy sík ([euklideszi](https://wikipedia.org/wiki/Euclidean_geometry)) vagy nem sík (nem euklideszi) geometriai módszerek alapján történik.
+> A matematikai terminológiából eredő nem sík és sík geometria arra utal, hogy a pontok közötti távolságokat „sík” ([euklideszi](https://wikipedia.org/wiki/Euclidean_geometry)) vagy „nem sík” (nem euklideszi) geometriai módszerekkel mérjük. 
 >
-> A 'sík' itt az euklideszi geometriára utal (amit 'síkgemometriaként' is tanítanak), a nem sík pedig a nem euklideszi geometriát jelenti. Mi köze van a geometriának a gépi tanuláshoz? Mindkettő matematikán alapul, ezért közös mód van a pontok közötti távolság mérésére klaszterekben, ami lehet 'sík' vagy 'nem sík', az adat természetétől függően. [Euklideszi távolság](https://wikipedia.org/wiki/Euclidean_distance) egy vonalszakasz hossza két pont között. [Nem euklideszi távolság](https://wikipedia.org/wiki/Non-Euclidean_geometry) görbén mért távolság. Ha az adat vizualizációját nézve nem síkon van, speciális algoritmust kell használni.
+>A „sík” ebben az összefüggésben az euklideszi geometriára utal (amelynek egyes részeit „síkgeometriaként” tanítják), a nem sík pedig a nem euklideszi geometriára utal. Mi köze van a geometriának a gépi tanuláshoz? Mivel mindkét terület a matematikán alapul, közös módszerre van szükség a klaszterek pontjai közötti távolságok méréséhez; ezt az adatok jellegétől függően „sík” vagy „nem sík” módon is megtehetjük. [Az euklideszi távolságokat](https://wikipedia.org/wiki/Euclidean_distance) a két pont közötti szakasz hosszával mérjük. [A nem euklideszi távolságokat](https://wikipedia.org/wiki/Non-Euclidean_geometry) egy görbe mentén mérjük. Ha az adataid ábrázolva úgy tűnnek, mintha nem egy síkon helyezkednének el, előfordulhat, hogy speciális algoritmusra van szükséged a kezelésükhöz.
 >
-![Sík és nem sík geometria infografika](../../../../translated_images/hu/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografika készítője: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![A sík és nem sík geometriát bemutató infografika](../../../../translated_images/hu/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Távolságok'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Távolságok”](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> A klasztereket a távolságmátrix határozza meg, azaz a pontok közti távolságok. Ezt többféleképpen lehet mérni. Az euklideszi klaszterek a pontok értékeinek átlagát veszik, és van egy 'centruma', vagy középpontja. Távolságok a centrumtól számított távolságok alapján vannak mérve. A nem euklideszi távolságok a 'klusztoidokat' jelentik, amelyek a többi ponthoz legközelebb eső pontok. A klusztoidokat többféleképpen definiálják.
+> A klasztereket a távolságmátrixuk határozza meg, vagyis a pontok közötti távolságok. Ezek a távolságok többféleképpen mérhetők. Az euklideszi klasztereket a pontértékek átlaga határozza meg; van egy „centroidjuk”, azaz középpontjuk. A távolságokat tehát ehhez a centroidhoz viszonyítva mérjük. A nem euklideszi távolságok a „klaszteroidokhoz” kapcsolódnak, amelyek a többi ponthoz legközelebb eső pontok. A klaszteroidok többféleképpen is meghatározhatók.
 > 
-> 🎓 ['Megszervezett'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Korlátozott”](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> A [korlátozott klaszterezés](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) bevezeti a 'félfelügyelt' tanulást ebbe a felügyelet nélküli módszerbe. A pontok közti viszonyokat 'nem összekapcsolható' vagy 'összekapcsolandó' címkével látják el, hogy szabályokat alkalmazzanak az adatokra.
+> [A korlátozott klaszterezés](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) „félig felügyelt” tanulást vezet be ebbe a felügyelet nélküli módszerbe. A pontok közötti kapcsolatokat „nem kapcsolható össze” vagy „össze kell kapcsolni” jelöléssel látjuk el, így bizonyos szabályok kötelezővé válnak az adathalmazra nézve.
 >
-> Példa: Ha egy algoritmust szabadon engednek egy címkézetlen vagy részben címkézett adathalmazon, a kész klaszterek gyengék lehetnek. A fenti példánál a klaszterek csoportosíthatnak 'kerek zenei tárgyakat', 'négyzetes zenei tárgyakat', 'háromszög alakú dolgokat' és 'sütiket'. Ha szabályokat adunk hozzájuk ("az elem műanyagból kell, hogy legyen", "az elemnek zenét kell tudnia előállítani"), az segíthet jobb döntéseket hozni.
+>Például ha egy algoritmust címkézetlen vagy részben címkézett adatokon korlátozások nélkül futtatunk, az általa létrehozott klaszterek gyenge minőségűek lehetnek. A fenti példában a klaszterek csoportosíthatják a „kerek zenei tárgyakat”, a „szögletes zenei tárgyakat”, a „háromszög alakú tárgyakat” és a „süteményeket”. Ha megadunk néhány korlátozást vagy követendő szabályt („a tárgy műanyagból készüljön”, „a tárgy legyen képes zenét lejátszani”) az algoritmus választásait ezekkel a megkötésekkel irányíthatjuk, hogy jobb eredményt adjon.
 > 
-> 🎓 'Sűrűség'
+> 🎓 „Sűrűség”
 > 
-> A 'zajos' adatot sűrűnek tekintjük. Egy klaszter pontjai közötti távolságok vizsgálata alapján kiderülhet, hogy egy klaszter sűrű vagy ritkás, és ez a megfelelő klaszterezési módszer kiválasztását igényli. [Ez a cikk](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) bemutatja, hogy mi a különbség K-Means és HDBSCAN algoritmusok használata között egy zajos, változó sűrűségű klaszterű adathalmazon.
+> A „zajos” adatok „sűrűnek” tekinthetők. Ha megvizsgáljuk, az egyes klaszterek pontjai közötti távolságok eltérő mértékben lehetnek sűrűek, vagyis „zsúfoltak”; ezért az ilyen adatokat megfelelő klaszterezési módszerrel kell elemezni. [Ez a cikk](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) bemutatja, miben különbözik a K-Means klaszterezés és a HDBSCAN algoritmus használata egy zajos, változó klasztersűrűségű adathalmaz feltárásakor.
 
-## Klaszterező algoritmusok
+## Klaszterezési algoritmusok
 
-Több mint 100 klaszterező algoritmus létezik, és az alkalmazásuk az adatok természetétől függ. Nézzünk meg néhány nagyobb típust:
+Több mint 100 klaszterezési algoritmus létezik, és a használatuk az adott adatok jellegétől függ. Nézzünk meg néhány fontosabbat:
 
-- **Hierarchikus klaszterezés**. Ha egy objektumot a hozzá közeli objektum távolsága alapján osztályozunk, nem pedig a távolabbi alapján, akkor a klaszterek tagjaik közti távolság szerint jönnek létre. A Scikit-learn agglomeratív klaszterezője hierarchikus.
+- **Hierarchikus klaszterezés**. Ha egy objektumot egy közeli objektumhoz való közelsége alapján sorolunk be, nem pedig egy távolabbi objektumhoz viszonyítva, akkor a klaszterek az objektumok egymástól való távolsága alapján jönnek létre. A Scikit-learn aglomeratív klaszterezése hierarchikus módszer.
 
-   ![Hierarchikus klaszterezés infografika](../../../../translated_images/hu/hierarchical.bf59403aa43c8c47.webp)
-   > Infografika készítője: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Hierarchikus klaszterezést bemutató infografika](../../../../translated_images/hu/hierarchical.bf59403aa43c8c47.webp)
+   > Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroid klaszterezés**. Ez a népszerű algoritmus megköveteli a 'k' érték kiválasztását, vagyis a klaszterek számát, majd az algoritmus meghatározza a klaszter középpontját, és a adatokat ahhoz gyűjti össze. A [K-means klaszterezés](https://wikipedia.org/wiki/K-means_clustering) a centroid klaszterezés ismert változata. A középpontot a legközelebbi átlag határozza meg, innen ered a neve. A klasztertől való négyzetes távolságot minimalizálja.
+- **Centroidalapú klaszterezés**. Ehhez a népszerű algoritmushoz ki kell választani a „k” értékét, vagyis a létrehozandó klaszterek számát. Ezután az algoritmus meghatározza a klaszter középpontját, és e köré rendezi az adatokat. [A K-means klaszterezés](https://wikipedia.org/wiki/K-means_clustering) a centroidalapú klaszterezés népszerű változata. A középpontot a legközelebbi átlag határozza meg, innen ered az elnevezés. A klasztertől való négyzetes távolságot minimalizáljuk.
 
-   ![Centroid klaszterezés infografika](../../../../translated_images/hu/centroid.097fde836cf6c918.webp)
-   > Infografika készítője: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Centroidalapú klaszterezést bemutató infografika](../../../../translated_images/hu/centroid.097fde836cf6c918.webp)
+   > Infografika: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Eloszlás alapú klaszterezés**. Statisztikai modellezésen alapul, ahol megállapítják a valószínűségét, hogy egy adatpont melyik klaszterhez tartozik, és ennek megfelelően sorolja be. A Gauss keverék módszerek ide tartoznak.
+- **Eloszlásalapú klaszterezés**. A statisztikai modellezésen alapuló eloszlásalapú klaszterezés annak meghatározására összpontosít, hogy egy adatpont milyen valószínűséggel tartozik egy klaszterhez, majd ennek alapján rendeli hozzá. A Gauss-keverékes módszerek ebbe a típusba tartoznak.
 
-- **Sűrűség alapú klaszterezés**. Az adatpontok sűrűségük, vagyis egymáshoz való csoportosulás alapján kerülnek klaszterbe. A csoporttól távoli pontokat kiugrónak vagy zajnak tekintik. Ilyen algoritmusok a DBSCAN, Mean-shift és az OPTICS.
+- **Sűrűségalapú klaszterezés**. Az adatpontokat a sűrűségük, vagyis az egymás körüli csoportosulásuk alapján soroljuk klaszterekbe. A csoporttól távol eső adatpontokat kiugró értéknek vagy zajnak tekintjük. A DBSCAN, a Mean-shift és az OPTICS is ebbe a klaszterezési típusba tartozik.
 
-- **Rácsalapú klaszterezés**. Többdimenziós adatállomány esetén rácsot hoz létre, majd az adatokat a cellák között osztja szét, így klasztereket hoz létre.
+- **Rácsalapú klaszterezés**. Többdimenziós adathalmazok esetén rácsot hozunk létre, és az adatokat a rács cellái között osztjuk el, így alakítva ki a klasztereket.
 
-## Gyakorlat - klaszterezzük az adatokat!
+## Feladat – klaszterezd az adataidat
 
-A klaszterezés technikáját nagyon segíti a megfelelő vizualizáció, ezért kezdjük azzal, hogy vizualizáljuk a zenei adatainkat. Ez a gyakorlat segít eldönteni, melyik klaszterezési módot érdemes alkalmazni erre az adatra.
+A klaszterezést nagyban segíti a megfelelő vizualizáció, ezért kezdjük azzal, hogy ábrázoljuk a zenei adatainkat. Ez a feladat segít eldönteni, hogy az adatok jellegéhez melyik klaszterezési módszer illik a legjobban.
 
-1. Nyisd meg ebben a mappában a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) fájlt.
+1. Nyisd meg a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) fájlt ebben a mappában.
 
-1. Importáld a `Seaborn` csomagot a jó adatvizualizációért.
+1. Importáld a `Seaborn` csomagot az adatok megfelelő vizualizációjához.
 
     ```python
     !pip install seaborn
     ```
 
-1. Add hozzá a dal adatokat az [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv) fájlból. Tölts be egy adatkeretet néhány adattal a dalokról. Készülj fel az adatok felfedezésére a könyvtárak importálásával és az adatok kiírásával:
+1. Fűzd hozzá a dalok adatait a [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv)fájlból. Tölts be egy adatkeretet a dalokkal kapcsolatos adatokkal. Készítsd elő az adatok feltárását a könyvtárak importálásával és az adatok kiíratásával:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,17 +119,17 @@ A klaszterezés technikáját nagyon segíti a megfelelő vizualizáció, ezért
     df.head()
     ```
 
-    Nézd meg az első néhány adat sort:
+    Ellenőrizd az adatok első néhány sorát:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
     | 0   | Sparky                   | Mandy & The Jungle           | Cruel Santino       | alternative r&b  | 2019         | 144000 | 48         | 0.666        | 0.851        | 0.42   | 0.534            | 0.11     | -6.699   | 0.0829      | 133.015 | 5              |
     | 1   | shuga rush               | EVERYTHING YOU HEARD IS TRUE | Odunsi (The Engine) | afropop          | 2020         | 89488  | 30         | 0.71         | 0.0822       | 0.683  | 0.000169         | 0.101    | -5.64    | 0.36        | 129.993 | 3              |
     | 2   | LITT!                    | LITT!                        | AYLØ                | indie r&b        | 2018         | 207758 | 40         | 0.836        | 0.272        | 0.564  | 0.000537         | 0.11     | -7.127   | 0.0424      | 130.005 | 4              |
-    | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigériai pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
+    | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Szerezzünk némi információt az adattábláról az `info()` meghívásával:
+1. Kérjünk néhány információt az adatkeretről a következő meghívásával `info()`:
 
     ```python
     df.info()
@@ -163,13 +163,13 @@ A klaszterezés technikáját nagyon segíti a megfelelő vizualizáció, ezért
     memory usage: 66.4+ KB
     ```
 
-1. Kettős ellenőrzés a hiányzó értékekre, az `isnull()` meghívásával és a nulla összeg ellenőrzésével:
+1. Ellenőrizzük még egyszer, hogy vannak-e null értékek a következő meghívásával `isnull()` és ellenőrizzük, hogy az összeg 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Minden rendben:
+    Jól néz ki:
 
     ```output
     name                0
@@ -197,22 +197,22 @@ A klaszterezés technikáját nagyon segíti a megfelelő vizualizáció, ezért
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | hossz      | népszerűség | táncolhatóság | akusztikusság | energia   | instrumentalitás | élőség | hangerő  | beszédszerűség | tempó      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | darabszám | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | átlag  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | szórás   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | minimum   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | maximum   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Ha klaszterezéssel dolgozunk, egy olyan felügyelt módszer nélkülivel, amely nem igényel címkézett adatokat, miért mutatjuk meg ezeket az adatokat címkékkel? Az adatfeltárás fázisában jól jönnek, de nem szükségesek a klaszterező algoritmusok működéséhez. Egyszerűen eltávolíthatnánk az oszlopfejléceket, és hivatkozhatnánk az adatokra oszlopszám szerint.
+> 🤔 Ha klaszterezéssel dolgozunk, amely egy címkézett adatokat nem igénylő, felügyelet nélküli módszer, miért mutatjuk be ezeket az adatokat címkékkel? Az adatok feltárásának szakaszában hasznosak, de a klaszterezési algoritmusok működéséhez nem szükségesek. Akár el is távolíthatnád az oszlopfejléceket, és az adatokra az oszlopszámukkal hivatkozhatnál. 
 
-Tekintsük át az adatok általános értékeit. Vegyük észre, hogy a népszerűség lehet '0' is, ami olyan dalokat jelent, amelyeknek nincs rangsorolásuk. Ezeket rövidesen töröljük.
+Tekintsd meg az adatok általános értékeit. Figyeld meg, hogy a népszerűség értéke „0” is lehet, ami olyan dalokat jelöl, amelyeknek nincs helyezésük. Hamarosan eltávolítjuk ezeket.
 
-1. Használjunk oszlopdiagramot, hogy megtudjuk melyik a legnépszerűbb műfaj:
+1. Oszlopdiagrammal keresd meg a legnépszerűbb műfajokat:
 
     ```python
     import seaborn as sns
@@ -226,11 +226,11 @@ Tekintsük át az adatok általános értékeit. Vegyük észre, hogy a népszer
 
     ![legnépszerűbb](../../../../translated_images/hu/popular.9c48d84b3386705f.webp)
 
-✅ Ha több top értéket szeretnél látni, a top `[:5]` értékét növeld vagy töröld, hogy az összes megjelenjen.
+✅ Ha több legfelső értéket szeretnél látni, állítsd a top `[:5]` értékét nagyobbra, vagy távolítsd el, hogy az összeset lásd.
 
-Megjegyzés: ha a legnépszerűbb műfaj "Missing" (hiányzik) megjelöléssel szerepel, az azt jelenti, hogy a Spotify nem sorolta be, így szabaduljunk meg tőle.
+Ha a legnépszerűbb műfaj „Missing” néven szerepel, az azt jelenti, hogy a Spotify nem sorolta be. Szabaduljunk hát meg tőle.
 
-1. Szabaduljunk meg a hiányzó adatokról szűréssel:
+1. Távolítsd el a hiányzó adatokat szűréssel
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -243,9 +243,9 @@ Megjegyzés: ha a legnépszerűbb műfaj "Missing" (hiányzik) megjelöléssel s
 
     Most ellenőrizzük újra a műfajokat:
 
-    ![legnépszerűbb](../../../../translated_images/hu/all-genres.1d56ef06cefbfcd6.webp)
+    ![most popular](../../../../translated_images/hu/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Egyértelműen, a három legnépszerűbb műfaj dominálja az adattáblát. Koncentráljunk az `afro dancehall`, `afropop` és `nigerian pop` műfajokra, tovább szűrve az adatokat úgy, hogy eltávolítjuk azokat, amelyek népszerűsége 0 (ami azt jelenti, hogy nem volt besorolva népszerűségi adatként az adathalmazban, és zajként kezelhető a céljaink szempontjából):
+1. Messze a három legnépszerűbb műfaj uralja ezt az adathalmazt. Koncentráljunk a következőkre: `afro dancehall`, `afropop`és `nigerian pop`, továbbá szűrjük ki az adathalmazból az összes 0 népszerűségi értékű elemet (vagyis az adathalmazban nem kaptak népszerűségi besorolást, ezért a céljaink szempontjából zajnak tekinthetők):
 
     ```python
     df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
@@ -257,7 +257,7 @@ Megjegyzés: ha a legnépszerűbb műfaj "Missing" (hiányzik) megjelöléssel s
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Végezzünk egy gyors tesztet, hogy lássuk, az adatok között van-e különösen erős korreláció:
+1. Végezzünk egy gyors ellenőrzést, hogy kiderüljön, korrelálnak-e az adatok valamilyen különösen erős módon:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -267,19 +267,19 @@ Megjegyzés: ha a legnépszerűbb műfaj "Missing" (hiányzik) megjelöléssel s
 
     ![korrelációk](../../../../translated_images/hu/correlation.a9356bb798f5eea5.webp)
 
-    Az egyetlen erős korreláció az `energia` és a `hangerő` között van, ami nem meglepő, hiszen a hangos zene általában elég energikus. Egyébként a korrelációk viszonylag gyengék. Érdekes lesz látni, mit tud kezdeni a klaszterező algoritmus ezzel az adattal.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Ne feledd, a korreláció nem jelent oksági kapcsolatot! Bizonyítékunk van korrelációra, de nem az ok-okozatra. Egy [szórakoztató weboldal](https://tylervigen.com/spurious-correlations) vizuális példákat mutat erre.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Van-e konvergencia ebben az adathalmazban a dal népszerűségének érzékelése és táncolhatósága között? Egy FacetGrid azt mutatja, hogy koncentrikus körök vannak, amik sorba rendeződnek, függetlenül a műfajtól. Lehet, hogy a nigériai ízlés egy bizonyos táncolhatósági szintnél konvergál ebben a műfajban?
+Van-e összefüggés ebben az adathalmazban egy dal észlelt népszerűsége és táncolhatósága között? A FacetGrid azt mutatja, hogy koncentrikus körök rajzolódnak ki, műfajtól függetlenül. Lehetséges, hogy a nigériaiak ízlése ennél a műfajnál a táncolhatóság egy bizonyos szintje körül összpontosul?  
 
-✅ Próbálj ki különböző adatpontokat (energia, hangerő, beszédesség) és több vagy más zenei műfajt. Mit fedezhetsz fel? Nézd meg a `df.describe()` táblát az adatok általános eloszlásának megértéséhez.
+✅ Próbálj ki különböző adatpontokat (energia, hangerő, beszédszerűség) és több, illetve más zenei műfajt is. Mit tudsz felfedezni? Tekintsd meg a `df.describe()` táblázatot az adatpontok általános eloszlásának megtekintéséhez.
 
-### Gyakorlat - adateloszlás
+### Gyakorlat – az adatok eloszlása
 
-E három műfaj lényegesen különbözik-e táncolhatóságuk érzékelésében, népszerűségük alapján?
+Jelentősen különbözik ez a három műfaj a táncolhatóság észlelt értéke szempontjából, a népszerűségük alapján?
 
-1. Vizsgáld meg a három vezető műfaj adatainak eloszlását népszerűség és táncolhatóság szerint egy adott x és y tengely mentén.
+1. Vizsgáld meg a három legnépszerűbb műfaj adatainak eloszlását a népszerűség és a táncolhatóság szerint, a megadott x- és y-tengely mentén.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,15 +291,15 @@ E három műfaj lényegesen különbözik-e táncolhatóságuk érzékelésében
     )
     ```
 
-    Felfedezhetsz koncentrikus köröket egy általános konvergencia pont körül, amelyek az adatok eloszlását mutatják.
+    Az általános konvergenciapont körül koncentrikus köröket fedezhetsz fel, amelyek az adatpontok eloszlását mutatják.
 
-    > 🎓 Ez a példa KDE (Kernel Density Estimate) grafikont használ, ami az adatokat egy folyamatos valószínűségi sűrűség görbével ábrázolja. Ez lehetővé teszi az adatok értelmezését több eloszlás esetén.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Általánosságban a három műfaj laza összhangban van népszerűség és táncolhatóság tekintetében. Klaszterek meghatározása ebben a laza összhangban lévő adatban kihívás lesz:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
-    ![eloszlás](../../../../translated_images/hu/distribution.9be11df42356ca95.webp)
+    ![distribution](../../../../translated_images/hu/distribution.9be11df42356ca95.webp)
 
-1. Készíts egy pontdiagramot:
+1. Készíts szórásdiagramot:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -307,29 +307,29 @@ E három műfaj lényegesen különbözik-e táncolhatóságuk érzékelésében
        .add_legend()
     ```
 
-    Ugyanazon tengelyek pontdiagramja hasonló konvergencia mintát mutat:
+    Ugyanezeknek a tengelyeknek a szórásdiagramja hasonló konvergenciamintát mutat
 
     ![Facetgrid](../../../../translated_images/hu/facetgrid.9b2e65ce707eba1f.webp)
 
-Általánosságban a klaszterezéshez pontdiagramokat használhatsz az adatok klaszterek szerinti megjelenítésére, ezért ennek a vizualizáció típusnak a meglátása nagyon hasznos. A következő leckében ezt a szűrt adatot fogjuk használni k-móduszú klaszterezéssel, hogy csoportokat fedezzünk fel, amelyek érdekes módon fedik egymást.
+A klaszterezésnél általában használhatsz szórásdiagramokat az adatklaszterek megjelenítésére, ezért nagyon hasznos elsajátítani az ilyen típusú vizualizációt. A következő leckében ezt a szűrt adathalmazt használjuk, és k-means klaszterezéssel olyan csoportokat keresünk benne, amelyek érdekes módokon fedik egymást.
 
 ---
 
 ## 🚀Kihívás
 
-A következő lecke előkészítéseként készíts egy ábrát a különböző klaszterező algoritmusokról, amelyeket felfedezhetsz és használhatsz egy éles környezetben. Milyen problémákat próbál megoldani a klaszterezés?
+A következő leckére készülve készíts ábrát azokról a különféle klaszterezési algoritmusokról, amelyeket egy éles környezetben felfedezhetsz és használhatsz. Milyen problémákat próbál megoldani a klaszterezés?
 
-## [Leckezáró kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Áttekintés & Önálló tanulás
+## Ismétlés és önálló tanulás
 
-Mielőtt klaszterező algoritmusokat alkalmaznál, ahogy tanultuk, jó ötlet megérteni az adathalmazod természetét. Olvass többet erről a témáról [itt](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Ahogy megtanultuk, a klaszterezési algoritmusok alkalmazása előtt érdemes megérteni az adathalmaz természetét. Olvass erről bővebben [itt](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Ez a hasznos cikk](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) végigvezet a különböző klaszterező algoritmusok viselkedésén, eltérő adat alakok esetén.
+[Ez a hasznos cikk](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) végigvezet azon, hogyan viselkednek a különböző klaszterezési algoritmusok eltérő alakú adathalmazok esetén.
 
 ## Feladat
 
-[Keresd a klaszterezés egyéb vizualizációit](assignment.md)
+[Keress más, klaszterezéshez használható vizualizációkat](assignment.md)
 
 ---
 

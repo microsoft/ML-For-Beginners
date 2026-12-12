@@ -1,125 +1,125 @@
-# Mbinu za Kujifunza kwa Mashine
+# Mbinu za Ujifunzaji wa Mashine
 
-Mchakato wa kujenga, kutumia, na kutunza mifano ya kujifunza kwa mashine na data wanayotumia ni mchakato tofauti kabisa na workflows nyingi nyingine za maendeleo. Katika somo hili, tutaondoa mashaka kuhusu mchakato huu, na kutoa muhtasari wa mbinu kuu unazohitaji kujua. Utajifunza:
+Mchakato wa kuunda, kutumia na kudumisha modeli za ujifunzaji wa mashine pamoja na data inayotumiwa nazo ni tofauti sana na michakato mingine mingi ya uundaji. Katika somo hili, tutaeleza mchakato huu kwa uwazi na kueleza mbinu kuu unazohitaji kujua. Utaweza:
 
-- Kuelewa michakato inayounga mkono kujifunza kwa mashine kwa kiwango cha juu.
-- Kuchunguza dhana za msingi kama 'mifano', 'utabiri', na 'data ya mafunzo'.
+- Kuelewa kwa muhtasari michakato inayowezesha ujifunzaji wa mashine.
+- Kuchunguza dhana za msingi kama vile 'modeli', 'utabiri' na 'data ya mafunzo'.
 
-## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![ML kwa wanaoanza - Mbinu za Ujifunzaji wa Mashine](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Bonyeza picha hapo juu kwa video fupi inayoelezea somo hili.
+> 🎥 Bofya picha iliyo juu ili kutazama video fupi inayoeleza somo hili.
 
 ## Utangulizi
 
-Kwa kiwango cha juu, ufundi wa kuunda michakato ya kujifunza kwa mashine (ML) unajumuisha hatua kadhaa:
+Kwa muhtasari, kazi ya kuunda michakato ya ujifunzaji wa mashine (ML) inajumuisha hatua kadhaa:
 
-1. **Amua swali**. Michakato mingi ya ML huanza kwa kuuliza swali ambalo haliwezi kujibiwa na programu rahisi yenye masharti au mzunguko wa sheria. Maswali haya mara nyingi yanahusiana na utabiri unaotegemea mkusanyiko wa data.
-2. **Kusanya na andaa data**. Ili kujibu swali lako, unahitaji data. Ubora na, wakati mwingine, wingi wa data yako utaamua jinsi unavyoweza kujibu swali lako la awali. Kuonyesha data kwa njia ya picha ni sehemu muhimu ya hatua hii. Hatua hii pia inajumuisha kugawanya data kuwa kundi la mafunzo na la majaribio ili kujenga mfano.
-3. **Chagua njia ya mafunzo**. Kulingana na swali lako na asili ya data yako, unahitaji kuchagua jinsi unavyotaka kufundisha mfano ili kuonyesha data yako kwa usahihi na kutoa utabiri sahihi dhidi yake. Hii ni sehemu ya mchakato wako wa ML inayohitaji utaalamu maalum na mara nyingi majaribio mengi.
-4. **Fanya mafunzo ya mfano**. Ukitumia data yako ya mafunzo, utatumia algoritimu mbalimbali kufundisha mfano kutambua mifumo ndani ya data. Mfano unaweza kutumia uzito wa ndani unaoweza kubadilishwa ili kutoa kipaumbele kwa sehemu fulani za data juu ya nyingine ili kujenga mfano bora.
-5. **Tathmini mfano**. Unatumia data ambayo haujawahi kuona hapo awali (data yako ya majaribio) kutoka kwa mkusanyiko wako kuona jinsi mfano unavyofanya kazi.
-6. **Sahihisha vigezo**. Kulingana na utendaji wa mfano wako, unaweza kurudia mchakato kwa kutumia vigezo tofauti, au tofauti, vinavyoendesha tabia ya algoritimu zinazotumika kufundisha mfano.
-7. **Kifanya utabiri**. Tumia data mpya kujaribu usahihi wa mfano wako.
+1. **Amua swali la kuuliza**. Michakato mingi ya ML huanza kwa kuuliza swali ambalo haliwezi kujibiwa kwa urahisi kwa kutumia programu rahisi ya masharti au mfumo wa kanuni. Mara nyingi maswali haya huhusu utabiri unaotegemea mkusanyiko wa data.
+2. **Kusanya na kuandaa data**. Ili uweze kujibu swali lako, unahitaji data. Ubora na, wakati mwingine, wingi wa data yako huamua jinsi utakavyoweza kujibu swali lako la awali. Kuonyesha data kwa njia ya taswira ni kipengele muhimu cha awamu hii. Awamu hii pia inajumuisha kugawa data katika vikundi vya mafunzo na majaribio ili kuunda modeli.
+3. **Chagua mbinu ya mafunzo**. Kulingana na swali lako na asili ya data yako, unahitaji kuchagua jinsi utakavyoifundisha modeli ili iwakilishe data yako vizuri zaidi na kufanya utabiri sahihi kuihusu. Hii ndiyo sehemu ya mchakato wako wa ML inayohitaji utaalamu mahususi na, mara nyingi, majaribio mengi.
+4. **Funza modeli**. Kwa kutumia data yako ya mafunzo, utatumia algoriti mbalimbali kuifundisha modeli itambue ruwaza katika data. Modeli inaweza kutumia uzani wa ndani unaoweza kurekebishwa ili kuzipa baadhi ya sehemu za data umuhimu zaidi kuliko nyingine na hivyo kuunda modeli bora zaidi.
+5. **Tathmini modeli**. Unatumia data ambayo haijawahi kuonekana hapo awali (data yako ya majaribio) kutoka kwenye seti uliyokusanya ili kuona jinsi modeli inavyofanya kazi.
+6. **Urekebishaji wa vigezo**. Kulingana na utendaji wa modeli yako, unaweza kurudia mchakato huo kwa kutumia vigezo tofauti vinavyodhibiti tabia ya algoriti zilizotumika kufunza modeli.
+7. **Tabiri**. Tumia vipengele vipya vya ingizo kujaribu usahihi wa modeli yako.
 
-## Swali gani la kuuliza
+## Swali la kuuliza
 
-Kompyuta zina ujuzi maalum wa kugundua mifumo iliyofichwa ndani ya data. Huduma hii ni muhimu sana kwa watafiti wenye maswali kuhusu eneo fulani ambayo hayawezi kujibiwa kwa urahisi kwa kuunda mzunguko wa sheria kwa masharti. Kwa mfano, kazi ya kihesabu, mtaalamu wa data anaweza kuunda sheria zilizotengenezwa kwa mikono kuhusu vifo vya wavutaji sigara dhidi ya wasiovuta sigara.
+Kompyuta zina uwezo mkubwa hasa wa kugundua ruwaza zilizofichika katika data. Uwezo huu huwasaidia sana watafiti walio na maswali kuhusu eneo fulani ambayo hayawezi kujibiwa kwa urahisi kwa kuunda mfumo wa kanuni za masharti. Kwa mfano, katika kazi ya kihasibu wa bima, mwanasayansi wa data anaweza kutengeneza kanuni mwenyewe kuhusu vifo vya wavutaji sigara dhidi ya wasiovuta.
 
-Hata hivyo, wakati vigezo vingine vingi vinapowekezwa, mfano wa ML unaweza kuwa bora zaidi kutabiri viwango vya vifo vya baadaye kulingana na historia ya afya ya zamani. Mfano wa furaha zaidi unaweza kuwa kutabiri hali ya hewa kwa mwezi wa Aprili katika eneo fulani kulingana na data inayojumuisha latitude, longitude, mabadiliko ya tabianchi, umbali na bahari, mifumo ya mteremko wa upepo wa jet, na zaidi.
+Hata hivyo, vigezo vingine vingi vinapojumuishwa katika hesabu, modeli ya ML inaweza kuwa na ufanisi zaidi katika kutabiri viwango vya vifo vya baadaye kwa kutegemea historia ya afya ya zamani. Mfano wa kufurahisha zaidi unaweza kuwa kutabiri hali ya hewa ya mwezi Aprili katika eneo fulani kwa kutumia data inayojumuisha latitudo, longitudo, mabadiliko ya tabianchi, ukaribu na bahari, ruwaza za mkondo wa hewa wa jet stream na mengineyo.
 
-✅ Huu [jedwali la slaidi](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) kuhusu mifano ya hali ya hewa unatoa mtazamo wa kihistoria wa kutumia ML katika uchambuzi wa hali ya hewa.
+✅ [seti hii ya slaidi](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) kuhusu modeli za hali ya hewa inatoa mtazamo wa kihistoria kuhusu matumizi ya ML katika uchanganuzi wa hali ya hewa.  
 
-## Kazi za kabla ya kujenga
+## Kazi za maandalizi
 
-Kabla ya kuanza kujenga mfano wako, kuna kazi kadhaa unazohitaji kukamilisha. Ili kujaribu swali lako na kuunda nadharia inayotokana na utabiri wa mfano, unahitaji kutambua na kusanidi vipengele kadhaa.
+Kabla ya kuanza kuunda modeli yako, kuna kazi kadhaa unazohitaji kukamilisha. Ili kujaribu swali lako na kuunda dhana kulingana na utabiri wa modeli, unahitaji kutambua na kusanidi vipengele kadhaa.
 
 ### Data
 
-Ili kujibu swali lako kwa uhakika wowote, unahitaji kiasi kizuri cha data ya aina sahihi. Kuna mambo mawili unayohitaji kufanya hapo:
+Ili uweze kujibu swali lako kwa uhakika wowote, unahitaji kiasi kizuri cha data ya aina inayofaa. Kuna mambo mawili unayohitaji kufanya katika hatua hii:
 
-- **Kusanya data**. Ukizingatia somo la awali kuhusu usawa katika uchambuzi wa data, kusanya data yako kwa makini. Fahamu vyanzo vya data hii, upendeleo wowote unaoweza kuwa nao, na andika chanzo chake.
-- **Andaa data**. Kuna hatua kadhaa katika mchakato wa maandalizi ya data. Huenda ukahitaji kukusanya data na kuifanya iwe sawa ikiwa inatoka vyanzo tofauti. Unaweza kuboresha ubora na wingi wa data kwa njia mbalimbali kama kubadilisha mistari kuwa nambari (kama tunavyofanya katika [Kupanga Kundi](../../5-Clustering/1-Visualize/README.md)). Pia unaweza kuzalisha data mpya, kulingana na asili (kama tunavyofanya katika [Uainishaji](../../4-Classification/1-Introduction/README.md)). Unaweza kusafisha na kuhariri data (kama tutakavyofanya kabla ya somo la [Tovuti App](../../3-Web-App/README.md)). Hatimaye, unaweza kuhitaji kuipanga nasibu na kuchanganya, kulingana na mbinu zako za mafunzo.
+- **Kusanya data**. Ukizingatia somo lililopita kuhusu usawa katika uchanganuzi wa data, kusanya data yako kwa uangalifu. Zingatia vyanzo vya data hii, upendeleo wowote unaoweza kuwa nao, na uandike chanzo chake.
+- **Andaa data**. Kuna hatua kadhaa katika mchakato wa kuandaa data. Huenda ukahitaji kuunganisha data na kuisawazisha ikiwa imetoka kwenye vyanzo mbalimbali. Unaweza kuboresha ubora na wingi wa data kwa kutumia mbinu mbalimbali, kama vile kubadilisha mifuatano ya herufi kuwa nambari (kama tunavyofanya katika [Uchanganuzi wa Vikundi](../../5-Clustering/1-Visualize/README.md)). Huenda pia ukatengeneza data mpya kutokana na data ya awali (kama tunavyofanya katika [Uainishaji](../../4-Classification/1-Introduction/README.md)). Unaweza kusafisha na kuhariri data (kama tutakavyofanya kabla ya somo la [Programu ya Wavuti](../../3-Web-App/README.md) somo). Hatimaye, huenda ukahitaji pia kuipanga kwa nasibu na kuichanganya, kulingana na mbinu zako za mafunzo.
 
-✅ Baada ya kukusanya na kuchakata data yako, chukua muda kuona kama muundo wake utakuruhusu kutatua swali ulilokusudia. Huenda data isitende vyema katika kazi uliyopewa, kama tunavyogundua katika masomo yetu ya [Kupanga Kundi](../../5-Clustering/1-Visualize/README.md)!
+✅ Baada ya kukusanya na kuchakata data yako, chukua muda kuangalia kama muundo wake utakuwezesha kushughulikia swali ulilokusudia. Huenda data hiyo isifanye vizuri katika kazi uliyopewa, kama tunavyogundua katika masomo yetu ya [Uchanganuzi wa Vikundi](../../5-Clustering/1-Visualize/README.md) masomo!
 
-### Sifa na Lengo
+### Vipengele na Lengo
 
-[Sifa](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) ni kipengele kinachopimika cha data yako. Katika seti nyingi za data huonyeshwa kama kichwa cha safu kama 'tarehe', 'ukubwa' au 'rangi'. Kigezo cha sifa yako, kawaida huwakilishwa kama `X` katika nambari, kinawakilisha kigezo cha kuingiza kitakachotumika kufundisha mfano.
+Kipengele [kipengele](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) ni sifa ya data yako inayoweza kupimwa. Katika seti nyingi za data huonyeshwa kama kichwa cha safu, kama vile 'tarehe', 'ukubwa' au 'rangi'. Kigezo chako cha kipengele, ambacho kwa kawaida huwakilishwa kama `X` katika msimbo, huwakilisha kigezo cha ingizo kitakachotumika kufunza modeli.
 
-Lengo ni kitu unachojaribu kutabiri. Lengo, kawaida huwakilishwa kama `y` katika nambari, linaonyesha jibu la swali unalojaribu kuuliza kwa data yako: mwezi wa Desemba, ni **rangi** gani za malenge zitakuwa nafuu zaidi? San Francisco, ni maeneo gani yatakuwa na **bei** bora zaidi ya mali isiyohamishika? Wakati mwingine lengo pia hurejelewa kama sifa ya lebo.
+Lengo ni kitu unachojaribu kutabiri. Lengo, ambalo kwa kawaida huwakilishwa kama `y` katika msimbo, huwakilisha jibu la swali unalojaribu kuuliza kuhusu data yako: mwezi Desemba, ni maboga ya rangi gani **ya** yatakuwa ya bei nafuu zaidi? San Francisco, ni vitongoji gani vitakuwa na bei bora zaidi za nyumba **ya**? Wakati mwingine lengo pia huitwa sifa ya lebo.
 
-### Kuchagua kigezo chako cha sifa
+### Kuchagua kigezo chako cha kipengele
 
-🎓 **Uchaguzi wa Sifa na Utoaji Sifa** Je, unajua jinsi ya kuchagua kigezo wapi wakati wa kujenga mfano? Huenda upite katika mchakato wa uchaguzi wa sifa au utoaji sifa kuchagua vigezo sahihi kwa mfano bora zaidi. Hata hivyo, si vitu sawa: "Utoaji sifa huunda sifa mpya kutoka kwa kazi za sifa za awali, wakati uchaguzi wa sifa hurudisha sehemu ndogo ya sifa." ([chanzo](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Uteuzi wa Vipengele na Uchimbaji wa Vipengele** Unajuaje kigezo cha kuchagua unapounda modeli? Huenda ukatumia mchakato wa uteuzi wa vipengele au uchimbaji wa vipengele ili kuchagua vigezo vinavyofaa kwa modeli yenye utendaji bora zaidi. Hata hivyo, si kitu kimoja: "Uchimbaji wa vipengele huunda vipengele vipya kutokana na utendaji wa vipengele asilia, ilhali uteuzi wa vipengele huchagua sehemu tu ya vipengele." ([chanzo](https://wikipedia.org/wiki/Feature_selection))
 
-### Onyesha data yako kwa picha
+### Onyesha data yako kwa taswira
 
-Sehemu muhimu ya zana za mtaalamu wa data ni uwezo wa kuonyesha data kwa picha kwa kutumia maktaba bora kama Seaborn au MatPlotLib. Kuonyesha data kwa picha kunaweza kukufanya ugundue uhusiano wa siri unaoweza kutumia. Mchoro wako pia unaweza kusaidia kugundua upendeleo au data isiyo sawa (kama tunavyogundua katika [Uainishaji](../../4-Classification/2-Classifiers-1/README.md)).
+Uwezo wa kuonyesha data kwa taswira kwa kutumia maktaba kadhaa bora kama vile Seaborn au MatPlotLib ni sehemu muhimu ya zana za mwanasayansi wa data. Kuonyesha data yako kwa taswira kunaweza kukusaidia kugundua uhusiano uliofichika ambao unaweza kuutumia. Taswira zako zinaweza pia kukusaidia kugundua upendeleo au data isiyo na uwiano (kama tunavyogundua katika [Uainishaji](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Gawanya seti yako ya data
+### Gawa seti yako ya data
 
-Kabla ya mafunzo, unahitaji kugawanya seti yako ya data katika sehemu mbili au zaidi za saizi isiyo sawa lakini bado zinazoonesha data vizuri.
+Kabla ya mafunzo, unahitaji kugawa seti yako ya data katika sehemu mbili au zaidi zenye ukubwa usio sawa ambazo bado zinawakilisha data vizuri.
 
-- **Mafunzo**. Sehemu hii ya seti ya data imeundwa kwa mfano wako kufundisha. Seti hii inajumuisha sehemu kubwa ya seti ya awali.
-- **Majaribio**. Seti ya majaribio ni kundi huru la data, mara nyingi hutolewa kutoka kwa data ya awali, unayotumia kuthibitisha utendaji wa mfano ulioujengwa.
-- **Uthibitishaji**. Seti ya uthibitishaji ni kundi dogo la huru la mifano unayotumia kusahihisha hyperparameters, au usanifu, wa mfano ili kuboresha mfano. Kulingana na ukubwa wa data yako na swali unalouliza, huenda usihitaji kujenga seti hii ya tatu (kama tunavyoona katika [Utabiri wa Mfululizo wa Muda](../../7-TimeSeries/1-Introduction/README.md)).
+- **Mafunzo**. Sehemu hii ya seti ya data hutumika kufunza modeli yako. Seti hii inajumuisha sehemu kubwa ya seti asilia ya data.
+- **Majaribio**. Seti ya data ya majaribio ni kundi huru la data, ambalo mara nyingi hukusanywa kutoka kwenye data asilia, unalotumia kuthibitisha utendaji wa modeli iliyoundwa.
+- **Uthibitishaji**. Seti ya uthibitishaji ni kundi dogo huru la mifano unalotumia kurekebisha vigezo vya juu vya modeli au usanifu wake ili kuiboresha. Kulingana na ukubwa wa data yako na swali unalouliza, huenda usihitaji kuunda seti hii ya tatu (kama tunavyobainisha katika [Utabiri wa Mfululizo wa Wakati](../../7-TimeSeries/1-Introduction/README.md)).
 
-## Kujenga mfano
+## Kuunda modeli
 
-Ukishaji data yako ya mafunzo, lengo lako ni kujenga mfano, au uwakilishi wa takwimu wa data yako, kwa kutumia algoritimu mbalimbali **kufundisha**. Kufundisha mfano kumfanya afahamu data na kutoa makadirio kuhusu mifumo anaogundua, kuthibitisha, na kukubali au kukataa.
+Kwa kutumia data yako ya mafunzo, lengo lako ni kuunda modeli, au uwakilishi wa kitakwimu wa data yako, kwa kutumia algoriti mbalimbali ili **kuifundisha** . Kuifundisha modeli huifanya ikabili data na kuiwezesha kutoa dhana kuhusu ruwaza inazotambua, kuthibitisha na kukubali au kukataa.
 
-### Amua njia ya mafunzo
+### Amua mbinu ya mafunzo
 
-Kulingana na swali lako na asili ya data yako, utaamua njia ya kuifundisha. Kupitia [nyaraka za Scikit-learn](https://scikit-learn.org/stable/user_guide.html) - tunayochukua katika kozi hii - unaweza kuchunguza njia nyingi za kufundisha mfano. Kulingana na uzoefu wako, huenda utajaribu njia tofauti tofauti kujenga mfano bora zaidi. Huenda upite kwa mchakato ambapo wataalamu wa data hutathmini utendaji wa mfano kwa kuipatia data isiyoonekana, kuangalia usahihi, upendeleo, na masuala mengine yanayopunguza ubora, na kuchagua njia bora ya kufundisha kwa kazi iliyopo.
+Kulingana na swali lako na asili ya data yako, utachagua mbinu ya kuifundisha. Unapopitia [nyaraka za Scikit-learn](https://scikit-learn.org/stable/user_guide.html) — tunayotumia katika kozi hii — unaweza kuchunguza njia nyingi za kufunza modeli. Kulingana na uzoefu wako, huenda ukahitaji kujaribu mbinu kadhaa tofauti ili kuunda modeli bora zaidi. Huenda ukapitia mchakato ambapo wanasayansi wa data hutathmini utendaji wa modeli kwa kuipa data ambayo haijaiona, kukagua usahihi, upendeleo na masuala mengine yanayopunguza ubora, kisha kuchagua mbinu ya mafunzo inayofaa zaidi kwa kazi husika.
 
-### Fundisha mfano
+### Funza modeli
 
-Ukiwa na data yako ya mafunzo, uko tayari 'kuifit' ili kuunda mfano. Utaona katika maktaba nyingi za ML nambari 'model.fit' - ni wakati huu unapowasilisha parameter yako ya sifa kama safu ya maadili (kawaida 'X') na parameter ya lengo (kawaida 'y').
+Ukiwa na data yako ya mafunzo, sasa uko tayari 'kuifitisha' ili kuunda modeli. Utagundua kuwa katika maktaba nyingi za ML utapata msimbo 'model.fit' — ni wakati huu unapowasilisha kigezo chako cha kipengele kama safu ya thamani (kwa kawaida 'X') na kigezo cha lengo (kwa kawaida 'y').
 
-### Tathmini mfano
+### Tathmini modeli
 
-Mara mchakato wa mafunzo umekamilika (huenda ukachukua mizunguko mingi, au 'epochs', kufundisha mfano mkubwa), utaweza kutathmini ubora wa mfano kwa kutumia data ya majaribio kupima utendaji wake. Data hii ni sehemu ndogo ya data ya awali ambayo mfano haujawahi kuchambua. Unaweza kuchapisha jedwali la viashiria kuhusu ubora wa mfano wako.
+Mchakato wa mafunzo unapokamilika (huenda ikahitaji marudio mengi, au 'epochs', kufunza modeli kubwa), utaweza kutathmini ubora wa modeli kwa kutumia data ya majaribio kupima utendaji wake. Data hii ni sehemu ya data asilia ambayo modeli haijawahi kuichanganua. Unaweza kuchapisha jedwali la vipimo kuhusu ubora wa modeli yako.
 
-🎓 **Kufit wa mfano**
+🎓 **Ulinganifu wa modeli**
 
-Katika muktadha wa kujifunza kwa mashine, kufit wa mfano kunahusu usahihi wa kazi msingi wa mfano unapojaribu kuchambua data isiyojulikana kwao.
+Katika muktadha wa ujifunzaji wa mashine, ulinganifu wa modeli humaanisha usahihi wa utendaji wa msingi wa modeli inapojaribu kuchanganua data ambayo haijaifahamu.
 
-🎓 **Underfitting** na **overfitting** ni matatizo ya kawaida yanayopunguza ubora wa mfano, wakati mfano unafit kwa kiasi kisichotosheleza au kwa kiasi kikubwa mno. Hii husababisha mfano kutoa utabiri ulio karibu sana au mbali mno na data ya mafunzo. Mfano uliopitiliza (overfit) hutabiri data ya mafunzo vizuri mno kwa sababu umejifunza kwa undani maelezo na kelele ya data. Mfano usiofaa (underfit) haupo sahihi kwa vile hauwezi kuchambua data ya mafunzo au data isiyojulikana kwa usahihi.
+🎓 **Ulinganifu hafifu** na **ulinganifu kupita kiasi** ni matatizo ya kawaida yanayopunguza ubora wa modeli, kwa kuwa modeli huendana na data kwa kiwango kisichotosha au kupita kiasi. Hii husababisha modeli kufanya utabiri unaolingana kwa karibu mno au kwa kiwango kidogo mno na data yake ya mafunzo. Modeli iliyolingana kupita kiasi hutabiri data ya mafunzo vizuri mno kwa sababu imejifunza kwa undani mno maelezo na kelele za data. Modeli yenye ulinganifu hafifu si sahihi kwa sababu haiwezi kuchanganua kwa usahihi data yake ya mafunzo wala data ambayo bado 'haijaiona'.
 
-![overfitting model](../../../../translated_images/sw/overfitting.1c132d92bfd93cb6.webp)
-> Infographic na [Jen Looper](https://twitter.com/jenlooper)
+![modeli iliyolingana kupita kiasi](../../../../translated_images/sw/overfitting.1c132d92bfd93cb6.webp)
+> Infografia na [Jen Looper](https://twitter.com/jenlooper)
 
-## Sahihisha vigezo
+## Urekebishaji wa vigezo
 
-Mara mafunzo ya awali yanapokamilika, tazama ubora wa mfano na fikiria kuuboresha kwa kubadilisha 'hyperparameters' zake. Soma zaidi kuhusu mchakato [katika nyaraka](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Mafunzo yako ya awali yakikamilika, chunguza ubora wa modeli na ufikirie kuuboresha kwa kurekebisha 'vigezo vyake vya juu'. Soma zaidi kuhusu mchakato huo [katika nyaraka](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
 ## Utabiri
 
-Huu ni wakati ambapo unaweza kutumia data mpya kabisa kujaribu usahihi wa mfano wako. Katika mazingira ya ML 'waliyozishika', ambapo unajenga mali za wavuti kutumika mfano kwenye uzalishaji, mchakato huu unaweza kuhusisha ukusanyaji wa maingizo ya mtumiaji (bonyeza kitufe, kwa mfano) kuweka kigezo na kukituma kwa mfano kwa madhumuni ya utambuzi au tathmini.
+Huu ndio wakati unaoweza kutumia data mpya kabisa kujaribu usahihi wa modeli yako. Katika mazingira ya ML ya 'matumizi halisi', ambapo unaunda vipengele vya wavuti vya kutumia modeli katika mazingira ya uzalishaji, mchakato huu unaweza kuhusisha kukusanya maingizo ya mtumiaji (kwa mfano, kubonyeza kitufe) ili kuweka kigezo na kukituma kwa modeli kwa ajili ya utambuzi au tathmini.
 
-Katika masomo haya, utagundua jinsi ya kutumia hatua hizi kuandaa, kujenga, kujaribu, kutathmini, na kutabiri - vitendo vyote vya mtaalamu wa data na zaidi, unapoendelea na safari yako ya kuwa mhandisi wa ML wa 'full stack'.
+Katika masomo haya, utagundua jinsi ya kutumia hatua hizi kuandaa, kuunda, kujaribu, kutathmini na kutabiri — shughuli zote za mwanasayansi wa data na mengineyo — unapoendelea na safari yako ya kuwa mhandisi wa ML wa 'stack kamili'.
 
 ---
 
 ## 🚀Changamoto
 
-Chora mchoro wa mtiririko unaoonyesha hatua za mtaalamu wa ML. Unaona wapi mwenyewe kwa sasa katika mchakato? Unatarajia kupata shida wapi? Nini kinaonekana rahisi kwako?
+Chora chati ya mtiririko inayoonyesha hatua za mtaalamu wa ML. Kwa sasa uko wapi katika mchakato huu? Unadhani utakumbana na ugumu wapi? Ni nini kinachoonekana kuwa rahisi kwako?
 
-## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Mapitio & Kujifunza Peke Yako
+## Marudio na Kujisomea
 
-Tafuta mtandaoni mahojiano na wataalamu wa data wanaozungumzia kazi zao za kila siku. Hapa kuna [moja](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Tafuta mtandaoni mahojiano na wanasayansi wa data wanaozungumzia kazi zao za kila siku. Hapa kuna [moja](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
-## Kazi ya Nyumbani
+## Kazi ya nyumbani
 
-[Hoja na mtaalamu wa data](assignment.md)
+[Mhoji mwanasayansi wa data](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Hukumu**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Wakati tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za moja kwa moja zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya mtaalamu wa binadamu inapendekezwa. Hatuwezi kuwajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

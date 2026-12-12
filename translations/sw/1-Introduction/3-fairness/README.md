@@ -1,162 +1,162 @@
-# Kujenga suluhisho za Kujifunza kwa Mashine kwa AI yenye Uwajibikaji
+# Kujenga suluhisho za Kujifunza kwa Mashine kwa kutumia AI inayowajibika
  
-![Muhtasari wa AI yenye uwajibikaji katika Kujifunza kwa Mashine katika sketchnote](../../../../translated_images/sw/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote na [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Muhtasari wa AI inayowajibika katika Kujifunza kwa Mashine kwa mchoro wa sketchnote](../../../../translated_images/sw/ml-fairness.ef296ebec6afc98a.webp)
+> Mchoro wa sketchnote umetengenezwa na [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Mtihani wa kabla ya mihadhara](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Utangulizi
 
-Katika mtaala huu, utaanza kugundua jinsi kujifunza kwa mashine kunavyoweza na kuathiri maisha yetu ya kila siku. Hata sasa, mifumo na modeli zinahusika katika kazi za maamuzi ya kila siku, kama vile utambuzi wa matibabu, kuidhinisha mikopo au kugundua ulaghai. Kwa hivyo, ni muhimu kwamba modeli hizi zifanye kazi vizuri kutoa matokeo ambayo yanaaminika. Kama ilivyo kwa programu yoyote, mifumo ya AI itakosa matarajio au kupata matokeo yasiyotakikana. Ndio maana ni muhimu kuelewa na kueleza tabia ya mfano wa AI. 
+Katika mtaala huu, utaanza kugundua jinsi kujifunza kwa mashine kunavyoathiri maisha yetu ya kila siku na kunavyoweza kuyaathiri. Hata sasa, mifumo na modeli zinahusika katika kazi za kila siku za kufanya maamuzi, kama vile utambuzi wa magonjwa, idhini ya mikopo au ugunduzi wa ulaghai. Kwa hiyo, ni muhimu modeli hizi zifanye kazi vizuri ili kutoa matokeo yanayoaminika. Kama ilivyo kwa programu yoyote, mifumo ya AI inaweza kutotimiza matarajio au kutoa matokeo yasiyofaa. Ndiyo maana ni muhimu kuelewa na kueleza tabia ya modeli ya AI. 
 
-Fikiria kinachoweza kutokea wakati data unayotumia kujenga modeli hizi haijumuishi makundi fulani ya watu, kama vile rangi, jinsia, mtazamo wa kisiasa, dini, au inawakilisha makundi hayo kwa njia isiyo ya usawa. Vipi kuhusu wakati matokeo ya mfano yanatafsiriwa kupendelea kundi fulani la watu? Ni madhara gani kwa matumizi yake? Zaidi ya hayo, nini kinapotokea wakati mfano unatoa matokeo mabaya na yanayoharibu watu? Nani anawajibika kwa tabia ya mifumo ya AI? Hizi ni baadhi ya maswali tutakayachambua katika mtaala huu. 
+Fikiria kinachoweza kutokea ikiwa data unayotumia kujenga modeli hizi haina uwakilishi wa baadhi ya makundi ya watu, kama vile rangi, jinsia, mitazamo ya kisiasa au dini, au ikiwa inawakilisha makundi hayo kwa kiwango kisicholingana. Vipi ikiwa matokeo ya modeli yatafasiriwa kwa namna inayopendelea baadhi ya makundi ya watu? Hilo lina athari gani kwa programu? Zaidi ya hayo, nini hutokea modeli inapotoa matokeo mabaya na kuwadhuru watu? Nani anawajibika kwa tabia ya mifumo ya AI? Haya ni baadhi ya maswali tutakayochunguza katika mtaala huu. 
 
-Katika somo hili, utajifunza: 
+Katika somo hili, utafanya yafuatayo: 
 
-- Kuongeza uelewa wako kuhusu umuhimu wa usawa katika kujifunza kwa mashine na madhara yanayohusiana na usawa.
-- Kufahamiana na mazoezi ya kuchunguza matukio yasiyo ya kawaida na waasi ili kuhakikisha uaminifu na usalama
-- Kupata uelewa wa hitaji la kuwawezesha kila mtu kwa kubuni mifumo jumuishi
+- Kuongeza ufahamu wako kuhusu umuhimu wa usawa katika kujifunza kwa mashine na madhara yanayohusiana na kutokuwa na usawa.
+- Kufahamu mbinu ya kuchunguza thamani za nje ya kawaida na hali zisizo za kawaida ili kuhakikisha kutegemewa na usalama
+- Kuelewa hitaji la kumwezesha kila mtu kwa kubuni mifumo jumuishi
 - Kuchunguza jinsi ilivyo muhimu kulinda faragha na usalama wa data na watu
-- Kuona umuhimu wa kuwa na njia ya uwazi kueleza tabia za modeli za AI
-- Kuwa makini jinsi uwajibikaji ulivyo muhimu kujenga imani katika mifumo ya AI
+- Kuona umuhimu wa kutumia mtazamo wa kisanduku wazi ili kueleza tabia ya modeli za AI
+- Kuzingatia jinsi uwajibikaji ulivyo muhimu katika kujenga imani katika mifumo ya AI
 
-## Mahitaji ya awali
+## Sharti la awali
 
-Kama hitaji la awali, tafadhali chukua Njia ya Kujifunza "Kanuni za AI yenye Uwajibikaji" na tazama video hapa chini kuhusu mada hiyo:
+Kama sharti la awali, tafadhali pitia Njia ya Kujifunza ya "Kanuni za AI Inayowajibika" na utazame video hapa chini kuhusu mada hii:
 
-Jifunze zaidi kuhusu AI yenye Uwajibikaji kwa kufuata [Njia ya Kujifunza](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Jifunze zaidi kuhusu AI inayowajibika kwa kufuata hii [Njia ya Kujifunza](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Njia ya Microsoft kuelekea AI yenye Uwajibikaji](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Njia ya Microsoft kuelekea AI yenye Uwajibikaji")
+[![Mtazamo wa Microsoft kuhusu AI Inayowajibika](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Bonyeza picha hapo juu kupata video: Njia ya Microsoft kuelekea AI yenye Uwajibikaji
+> 🎥 Bofya picha iliyo hapo juu kutazama video: Mtazamo wa Microsoft kuhusu AI Inayowajibika
 
 ## Usawa
 
-Mifumo ya AI inapaswa kutenda kwa haki kwa kila mtu na kuepuka kuathiri makundi yanayofanana ya watu kwa njia tofauti. Kwa mfano, wakati mifumo ya AI inatoa mwongozo juu ya matibabu ya afya, maombi ya mikopo, au ajira, inapaswa kutoa mapendekezo sawa kwa kila mtu aliye na dalili, hali za kifedha, au sifa za kitaaluma zinazofanana. Kila mtu wetu kama binadamu tunabeba upendeleo ulio dhahiri ambao huathiri maamuzi na matendo yetu. Upendeleo huu unaweza kuonekana katika data tunayotumia kufundisha mifumo ya AI. Uendeshaji huu unaweza kutokea mara nyingine bila makusudi. Mara nyingi ni vigumu kwa makusudi kujua wakati unachangia upendeleo katika data. 
+Mifumo ya AI inapaswa kumtendea kila mtu kwa usawa na kuepuka kuyaathiri makundi yanayofanana ya watu kwa njia tofauti. Kwa mfano, mifumo ya AI inapotoa mwongozo kuhusu matibabu, maombi ya mikopo au ajira, inapaswa kutoa mapendekezo sawa kwa kila mtu mwenye dalili, hali ya kifedha au sifa za kitaaluma zinazofanana. Kila mmoja wetu kama binadamu ana mielekeo ya upendeleo aliyorithi inayoathiri maamuzi na matendo yetu. Mielekeo hii inaweza kujitokeza katika data tunayotumia kufunza mifumo ya AI. Ushawishi huo unaweza kutokea bila kukusudia wakati mwingine. Mara nyingi ni vigumu kutambua kwa makusudi wakati unapoweka upendeleo katika data. 
 
-**“Kutokuwa na usawa”** kunajumuisha athari mbaya, au “madhara”, kwa kundi la watu, kama vile wale waliotajwa kwa misingi ya rangi, jinsia, umri, au hali ya ulemavu. Madhara makuu yanayohusiana na usawa yanaweza kugawanywa kama: 
+**“Kutokuwa na usawa”** kunahusisha athari hasi, au “madhara”, kwa kundi la watu, kama vile makundi yanayofafanuliwa kwa misingi ya rangi, jinsia, umri au hali ya ulemavu. Madhara makuu yanayohusiana na usawa yanaweza kuainishwa kama yafuatayo: 
 
-- **Mgawanyo**, kama jinsia au kabila kwa mfano linafavored zaidi kuliko jingine.
-- **Ubora wa huduma**. Ikiwa unafundisha data kwa hali moja maalum lakini uhalisia ni mgumu zaidi, husababisha huduma duni. Kwa mfano, kifaa cha kupeperusha sabuni mikononi kisichoweza kugundua watu wenye ngozi nyeusi. [Marejeleo](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Kudharau**. Kukosoa kwa njia isiyo haki na kutilia sifa kitu au mtu. Kwa mfano, teknolojia ya kutambulisha picha ilitambulisha picha za watu wenye ngozi nyeusi kama gorila kwa ujinga.
-- **Uwawakilishi kupita kiasi au wa chini**. Wazo ni kwamba kundi fulani halioniwi katika taaluma fulani, na huduma au kazi yoyote inayohamasisha hilo inachangia madhara.
-- **Kuweka dhana potofu**. Kuunganisha kundi fulani na sifa zilizotengwa awali. Kwa mfano, mfumo wa kutafsiri lugha kati ya Kiingereza na Kituruki unaweza kuwa na makosa kutokana na maneno yenye muunganiko wa kijinsia.
+- **Ugawaji**, ikiwa jinsia au kabila fulani, kwa mfano, linapendelewa kuliko jingine.
+- **Ubora wa huduma**. Ukifunza modeli kwa kutumia data ya hali mahususi lakini hali halisi ni changamano zaidi, huduma itafanya kazi vibaya. Kwa mfano, kifaa cha kutoa sabuni ya kunawa mikono ambacho kilionekana kushindwa kutambua watu wenye ngozi nyeusi. [Rejeleo](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Kudhalilisha**. Kukosoa na kumwekea mtu au kitu lebo isivyofaa. Kwa mfano, teknolojia ya kuweka lebo kwenye picha ilijulikana kwa kuweka kimakosa picha za watu wenye ngozi nyeusi kama sokwe.
+- **Uwakilishi uliopitiliza au usiotosha**. Wazo ni kwamba kundi fulani halionekani katika taaluma fulani, na huduma au utendaji wowote unaoendelea kuendeleza hali hiyo unachangia madhara.
+- **Kuweka dhana potofu**. Kuhusisha kundi fulani na sifa zilizokabidhiwa mapema. Kwa mfano, mfumo wa kutafsiri kati ya Kiingereza na Kituruki unaweza kuwa na makosa kutokana na maneno yanayohusishwa na dhana potofu kuhusu jinsia.
 
-![tafsiri kwa Kituruki](../../../../translated_images/sw/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
-> tafsiri kwa Kituruki
+![tafsiri ya Kituruki](../../../../translated_images/sw/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
+> tafsiri ya Kituruki
 
-![tafsiri kurudi Kiingereza](../../../../translated_images/sw/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
-> tafsiri kurudi Kiingereza
+![tafsiri ya kurudi kwa Kiingereza](../../../../translated_images/sw/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
+> tafsiri ya kurudi kwa Kiingereza
 
-Wakati wa kubuni na kujaribu mifumo ya AI, tunahitaji kuhakikisha kwamba AI ni ya haki na haipangi na kufanya maamuzi yenye ubaguzi au upendeleo, jambo ambalo binadamu pia wamefungwa kufanya. Kuhakikisha usawa katika AI na kujifunza kwa mashine ni changamoto ngumu za kijamii na kiteknolojia. 
+Tunapobuni na kujaribu mifumo ya AI, tunahitaji kuhakikisha kuwa AI ni ya haki na haijapangwa kufanya maamuzi yenye upendeleo au ya kibaguzi, ambayo pia binadamu wamekatazwa kufanya. Kuhakikisha usawa katika AI na kujifunza kwa mashine bado ni changamoto changamano ya kijamii na kiufundi. 
 
-### Uaminifu na usalama
+### Kutegemewa na usalama
 
-Ili kujenga imani, mifumo ya AI inapaswa kuwa ya kuaminika, salama, na thabiti chini ya hali za kawaida na zisizotarajiwa. Ni muhimu kujua jinsi mifumo ya AI itakavyo jibu katika hali tofauti, hasa zile zisizo za kawaida. Wakati wa kujenga suluhisho za AI, inahitaji kuwepo na umakini mkubwa juu ya jinsi ya kushughulikia hali mbalimbali ambazo suluhisho la AI litakutana nazo. Kwa mfano, gari kinayotumia AI kinapaswa kuweka usalama wa watu kipaumbele cha juu. Katika matokeo, AI inayopatia gari hilo nguvu inapaswa kuzingatia hali zote zinazowezekana kama vile usiku, radi, mvua kubwa, watoto wakikimbia barabarani, wanyama wa kufugwa, ujenzi wa barabara n.k. Jinsi mfumo wa AI unavyoweza kushughulikia hali mbalimbali kwa uaminifu na usalama inaonyesha kiwango cha matarajio aliyochukulikiwa na mtaalamu wa data au mtaalamu wa AI wakati wa kubuni au kujaribu mfumo.  
+Ili kujenga imani, mifumo ya AI inahitaji kutegemewa, kuwa salama na kufanya kazi kwa uthabiti katika hali za kawaida na zisizotarajiwa. Ni muhimu kujua jinsi mifumo ya AI itakavyotenda katika hali mbalimbali, hasa hali zisizo za kawaida. Tunapojenga suluhisho za AI, tunahitaji kuzingatia kwa kina jinsi ya kushughulikia hali mbalimbali ambazo suluhisho hizo zitakabiliwa nazo. Kwa mfano, gari linalojiendesha linahitaji kuweka usalama wa watu kama kipaumbele cha juu kabisa. Kwa hiyo, AI inayoliendesha gari inahitaji kuzingatia hali zote zinazoweza kukikabili, kama vile usiku, ngurumo na dhoruba za theluji, watoto wanaovuka barabara kwa kukimbia, wanyama vipenzi, matengenezo ya barabara na kadhalika. Uwezo wa mfumo wa AI kushughulikia kwa kutegemewa na usalama hali mbalimbali sana unaonyesha kiwango cha matarajio ambayo mwanasayansi wa data au msanidi wa AI alizingatia wakati wa kubuni au kujaribu mfumo huo.  
 
-> [🎥 Bonyeza hapa kwa video: Uaminifu na usalama katika AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Bofya hapa kutazama video: Kutegemewa na usalama katika AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
-### Ushiriki jumuishi
+### Ujumuishi
 
-Mifumo ya AI inapaswa kubuniwa kuwahusisha na kuwawezesha kila mtu. Wakati wa kubuni na kutekeleza mifumo ya AI, wataalamu wa data na waendelezaji wa AI hutambua na kushughulikia vizingiti vinavyoweza kuondoa watu kwa makusudi. Kwa mfano, kuna watu bilioni 1 wenye ulemavu duniani kote. Kwa maendeleo ya AI, wanaweza kupata taarifa na fursa mbalimbali kwa urahisi zaidi katika maisha yao ya kila siku. Kwa kushughulikia vizingiti, inaunda fursa za kuleta ubunifu na kuendeleza bidhaa za AI zenye uzoefu bora unaowanufaisha kila mtu. 
+Mifumo ya AI inapaswa kubuniwa ili kumshirikisha na kumwezesha kila mtu. Wanapobuni na kutekeleza mifumo ya AI, wanasayansi wa data na wasanidi wa AI hutambua na kushughulikia vikwazo vinavyoweza kuwazuia watu kushiriki katika mfumo bila kukusudia. Kwa mfano, kuna watu bilioni 1 wenye ulemavu duniani kote. Kadiri AI inavyoendelea, wanaweza kupata kwa urahisi zaidi taarifa na fursa mbalimbali katika maisha yao ya kila siku. Kwa kushughulikia vikwazo hivyo, tunatengeneza fursa za kubuni na kuendeleza bidhaa za AI zenye uzoefu bora unaomnufaisha kila mtu. 
 
-> [🎥 Bonyeza hapa kwa video: Ushiriki jumuishi katika AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Bofya hapa kutazama video: Ujumuishi katika AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
 ### Usalama na faragha 
 
-Mifumo ya AI inapaswa kuwa salama na kuheshimu faragha ya watu. Watu wana imani kidogo na mifumo inayoweka faragha yao, taarifa, au maisha yao hatarini. Wakati wa kufundisha modeli za kujifunza kwa mashine, tunategemea data kutoa matokeo bora zaidi. Katika kufanya hivyo, chanzo cha data na uadilifu lazima kuchukuliwe. Kwa mfano, data ilikuwa imetumwa na mtumiaji au inapatikana kwa umma? Kisha, wakati wa kufanya kazi na data, ni muhimu kuendeleza mifumo ya AI inayoweza kulinda taarifa za siri na kustahimili mashambulizi. AI inapokuwa maarufu zaidi, kulinda faragha na usalama wa taarifa muhimu za kibinafsi na biashara kunakuwa jambo muhimu na tata zaidi. Masuala ya faragha na usalama wa data yanahitaji umakini mkubwa hasa kwa AI kwa sababu upatikanaji wa data ni muhimu kwa mifumo ya AI kufanya utabiri na maamuzi sahihi na yenye taarifa kuhusu watu. 
+Mifumo ya AI inapaswa kuwa salama na kuheshimu faragha ya watu. Watu huwa na imani ndogo na mifumo inayoweka faragha, taarifa au maisha yao hatarini. Tunapofunza modeli za kujifunza kwa mashine, tunategemea data ili kupata matokeo bora zaidi. Tunapofanya hivyo, ni lazima tuzingatie chanzo na uadilifu wa data. Kwa mfano, je, data iliwasilishwa na mtumiaji au ilipatikana hadharani? Kisha, tunapofanya kazi na data, ni muhimu kubuni mifumo ya AI inayoweza kulinda taarifa za siri na kustahimili mashambulizi. Kadiri AI inavyozidi kutumika, kulinda faragha na kupata usalama wa taarifa muhimu za kibinafsi na za biashara kunazidi kuwa muhimu na changamano. Masuala ya faragha na usalama wa data yanahitaji uangalifu wa karibu zaidi kwa AI kwa sababu upatikanaji wa data ni muhimu ili mifumo ya AI iweze kufanya utabiri na maamuzi sahihi na yenye taarifa kuhusu watu. 
 
-> [🎥 Bonyeza hapa kwa video: Usalama katika AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Bofya hapa kutazama video: Usalama katika AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Kama sekta tumeendelea sana katika Faragha & usalama, imechochewa sana na kanuni kama GDPR (Kanuni ya Ulinzi wa Data kwa Jumla). 
-- Hata hivyo kwa mifumo ya AI lazima tukiri mvutano kati ya hitaji la data za kibinafsi zaidi kufanya mifumo kuwa ya kibinafsi na yenye ufanisi – na faragha. 
-- Kama ilivyokuwa kwa kuzaliwa kwa kompyuta zilizounganishwa na intaneti, tunashuhudia pia ongezeko kubwa la masuala ya usalama yanayohusiana na AI. 
-- Wakati huo huo, tumeona AI ikitumika kuboresha usalama. Kwa mfano, scanna nyingi za kisasa za antivirus zinatumia heuristics za AI leo. 
-- Tunahitaji kuhakikisha kuwa michakato yetu ya Sayansi ya Data inaendana vizuri na mbinu za hivi karibuni za faragha na usalama. 
+- Kama tasnia, tumepiga hatua kubwa katika faragha na usalama, zikichochewa kwa kiasi kikubwa na kanuni kama GDPR (Kanuni ya Jumla ya Ulinzi wa Data). 
+- Hata hivyo, katika mifumo ya AI ni lazima tutambue mvutano kati ya hitaji la kuwa na data zaidi za kibinafsi ili kufanya mifumo iwe ya kibinafsi zaidi na yenye ufanisi, na faragha. 
+- Kama ilivyokuwa kompyuta zilizounganishwa zilipozaliwa pamoja na intaneti, pia tunaona ongezeko kubwa la masuala ya usalama yanayohusiana na AI. 
+- Wakati huohuo, tumeona AI ikitumika kuboresha usalama. Kwa mfano, hivi sasa vichanganuzi vingi vya kisasa vya kingavirusi vinaendeshwa na heuristiki za AI. 
+- Tunahitaji kuhakikisha kuwa michakato yetu ya Sayansi ya Data inaoana vizuri na mbinu za hivi karibuni za faragha na usalama. 
 
 
-### Uwajibikaji
-Mifumo ya AI inapaswa kueleweka. Sehemu muhimu ya uwazi ni kueleza tabia za mifumo ya AI na vipengele vyake. Kuboresha uelewa wa mifumo ya AI kunahitaji wadau kuelewa jinsi na kwa nini mifumo inafanya kazi ili waweze kubaini masuala ya utendaji, usalama, na faragha, upendeleo, mazoea ya kuwatenga wengine, au matokeo yasiyotakikana. Pia tunaamini wale wanaotumia mifumo ya AI wanapaswa kuwa waaminifu na wa wazi kuhusu wakati, kwanini, na jinsi wanavyosumbua au kutumia mifumo hiyo. Pamoja na vizuizi vya mifumo wanazotumia. Kwa mfano, ikiwa benki inatumia mfumo wa AI kusaidia maamuzi ya mikopo kwa wateja, ni muhimu kuchunguza matokeo na kuelewa ni data gani inaathiri mapendekezo ya mfumo. Serikali zinaanza kuweka kanuni kwa AI katika sekta mbalimbali, kwa hivyo wataalamu wa data na mashirika lazima waeleze kama mfumo wa AI unakidhi mahitaji ya kisheria, hasa wakati kuna matokeo mabaya. 
+### Uwazi
+Mifumo ya AI inapaswa kueleweka. Sehemu muhimu ya uwazi ni kueleza tabia ya mifumo ya AI na vipengele vyake. Kuboresha uelewa wa mifumo ya AI kunahitaji wadau kuelewa jinsi na kwa nini mifumo hiyo inavyofanya kazi ili waweze kutambua matatizo yanayoweza kutokea katika utendaji, masuala ya usalama na faragha, upendeleo, mbinu za kuwatenga watu au matokeo yasiyokusudiwa. Pia tunaamini kwamba wanaotumia mifumo ya AI wanapaswa kuwa wakweli na kueleza wazi lini, kwa nini na jinsi wanavyochagua kuitumia, pamoja na vikwazo vya mifumo wanayotumia. Kwa mfano, benki ikitumia mfumo wa AI kusaidia maamuzi yake ya kutoa mikopo kwa wateja, ni muhimu kuchunguza matokeo na kuelewa ni data gani inayoathiri mapendekezo ya mfumo. Serikali zimeanza kudhibiti AI katika sekta mbalimbali, kwa hiyo wanasayansi wa data na mashirika lazima waeleze iwapo mfumo wa AI unatimiza mahitaji ya kisheria, hasa matokeo yasipokuwa mazuri. 
 
-> [🎥 Bonyeza hapa kwa video: Uwazi katika AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Bofya hapa kutazama video: Uwazi katika AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Kwa sababu mifumo ya AI ni ngumu mno, ni vigumu kuelewa jinsi inavyofanya kazi na kutafsiri matokeo. 
-- Ukosefu huu wa uelewa huathiri jinsi mifumo hii inavyosimamiwa, kuendeshwa, na kuripotiwa. 
-- Ukosefu huu wa uelewa muhimu zaidi huathiri maamuzi yanayofanywa kwa kutumia matokeo ambayo mifumo hii hutoa. 
+- Kwa kuwa mifumo ya AI ni changamano sana, ni vigumu kuelewa jinsi inavyofanya kazi na kufasiri matokeo yake. 
+- Ukosefu huu wa uelewa huathiri namna mifumo hii inavyosimamiwa, kutekelezwa na kuandikwa nyaraka zake. 
+- Muhimu zaidi, ukosefu huu wa uelewa huathiri maamuzi yanayofanywa kwa kutumia matokeo yanayotolewa na mifumo hii. 
 
-### Uwajibikaji
+### Uwajibikaji 
  
-Watu wanaobuni na kuanzisha mifumo ya AI wanapaswa kuwajibika kwa jinsi mifumo yao inavyofanya kazi. Hitaji la uwajibikaji ni muhimu hasa kwa teknolojia zinazohusiana na matumizi nyeti kama utambuzi wa uso. Hivi karibuni, kumekuwa na mahitaji yanayoongezeka kwa teknolojia ya utambuzi wa uso, hasa kutoka kwa mashirika ya ulinzi wa sheria wanaoona uwezo wa teknolojia hiyo katika matumizi kama vile kutafuta watoto waliopotea. Hata hivyo, teknolojia hizi zinaweza kutumiwa na serikali kuweka hatarini uhuru wa msingi wa raia wao kwa mfano kwa kuwezesha uangalizi endelevu wa watu fulani. Hivyo, wataalamu wa data na mashirika wanapaswa kuwajibika kwa jinsi mfumo wao wa AI unavyoathiri watu binafsi au jamii.
+Watu wanaobuni na kupeleka mifumo ya AI lazima wawajibike kwa jinsi mifumo yao inavyofanya kazi. Haja ya uwajibikaji ni muhimu hasa kwa teknolojia zinazotumiwa katika mazingira nyeti, kama vile utambuzi wa uso. Hivi karibuni, kumekuwa na ongezeko la mahitaji ya teknolojia ya utambuzi wa uso, hasa kutoka kwa mashirika ya utekelezaji wa sheria yanayoona uwezekano wa kuitumia kutafuta watoto waliopotea. Hata hivyo, serikali zinaweza kutumia teknolojia hizi kuhatarisha uhuru wa msingi wa raia wake, kwa mfano, kwa kuwezesha ufuatiliaji endelevu wa watu mahususi. Kwa hiyo, wanasayansi wa data na mashirika wanahitaji kuwajibika kwa jinsi mfumo wao wa AI unavyoathiri watu binafsi au jamii.
 
-[![Mtafiti Mwenye Uongozi Katika AI Anatoa Onyo Kuhusu Uangalizi Mkubwa Kupitia Utambuzi wa Uso](../../../../translated_images/sw/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Njia ya Microsoft kuelekea AI yenye Uwajibikaji")
+[![Mtafiti Mkuu wa AI Aonya Kuhusu Ufuatiliaji wa Watu Wengi Kupitia Utambuzi wa Uso](../../../../translated_images/sw/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Bonyeza picha hapo juu kwa video: Onyo la Uangalizi Mkubwa Kupitia Utambuzi wa Uso 
+> 🎥 Bofya picha iliyo hapo juu kutazama video: Maonyo kuhusu Ufuatiliaji wa Watu Wengi Kupitia Utambuzi wa Uso 
 
-Hatimaye moja ya maswali makubwa kwa kizazi chetu, kama kizazi cha kwanza kinachowasilisha AI kwa jamii, ni jinsi ya kuhakikisha kompyuta zitabaki kuwajibika kwa watu na jinsi ya kuhakikisha watu wanaobuni kompyuta watabaki kuwajibika kwa kila mtu mwingine.
+Hatimaye, mojawapo ya maswali makubwa zaidi kwa kizazi chetu, kizazi cha kwanza kinachoileta AI katika jamii, ni jinsi ya kuhakikisha kompyuta zinawajibika kwa watu na jinsi ya kuhakikisha watu wanaobuni kompyuta wanawajibika kwa kila mtu mwingine.
 
 ## Tathmini ya athari 
 
-Kabla ya kufundisha mfano wa kujifunza kwa mashine, ni muhimu kufanya tathmini ya athari ili kuelewa madhumuni ya mfumo wa AI; matumizi yanayokusudiwa; wapi utatumika; na nani atakayegusa na mfumo. Hizi ni muhimu kwa mkaguzi au mtendaji wa mitihani kuamua sababu za kuzingatia wakati wa kubaini hatari na matokeo yanayotarajiwa.
+Kabla ya kufunza modeli ya kujifunza kwa mashine, ni muhimu kufanya tathmini ya athari ili kuelewa madhumuni ya mfumo wa AI; matumizi yaliyokusudiwa ni yapi; utatumika wapi; na ni nani atakayeingiliana na mfumo huo. Haya ni muhimu kwa wakaguzi(wa) au wanaojaribu kutathmini mfumo ili wajue mambo ya kuzingatia wanapotambua hatari zinazoweza kutokea na matokeo yanayotarajiwa.
 
-Hapa chini ni maeneo ya kuzingatia wakati wa kufanya tathmini ya athari:
+Yafuatayo ni maeneo ya kuzingatia unapofanya tathmini ya athari:
 
-* **Madhara mabaya kwa watu binafsi**. Kuwajua vikwazo vyovyote au mahitaji, matumizi yasiyo supported au vizingiti vinavyojulikana vinavyokwamisha utendaji wa mfumo ni muhimu kuhakikisha mfumo hautumiwi kwa njia inayoweza kuathiri watu binafsi.
-* **Mahitaji ya data**. Kupata uelewa wa jinsi na wapi mfumo utakavyotumia data kunawasaidia wakaguzi kuchunguza mahitaji yoyote ya data yanayopaswa kuzingatiwa (mfano GDPR au kanuni za HIPAA). Zaidi, angalia kama chanzo au kiasi cha data ni cha kutosha kwa ajili ya kufundisha.
-* **Muhtasari wa athari**. Kusanya orodha ya madhara yanayoweza kutokea kutokana na kutumia mfumo. Kwenye mzunguko wa maisha wa ML, angalia kama masuala yaliyoainishwa yamepunguzwa au kushughulikiwa.
-* **Malengo yanayohusika** kwa kila kanuni kuu sita. Tathmini kama malengo ya kila kanuni yamekamilika na kama kuna mapungufu yoyote.
+* **Athari mbaya kwa watu binafsi**.  Kufahamu vizuizi au masharti yoyote, matumizi yasiyoungwa mkono au vikwazo vyovyote vinavyojulikana vinavyoathiri utendaji wa mfumo ni muhimu ili kuhakikisha kuwa mfumo hautumiwi kwa namna inayoweza kuwadhuru watu binafsi.
+* **Mahitaji ya data**.  Kuelewa jinsi na mahali ambapo mfumo utatumia data huwawezesha wakaguzi kuchunguza mahitaji yoyote ya data ambayo unapaswa kuyazingatia (kwa mfano, kanuni za data za GDPR au HIPAA). Zaidi ya hayo, chunguza iwapo chanzo au kiasi cha data kinatosha kwa mafunzo.
+* **Muhtasari wa athari**.  Kusanya orodha ya madhara yanayoweza kutokana na kutumia mfumo. Katika kipindi chote cha mzunguko wa maisha wa ML, kagua iwapo masuala yaliyotambuliwa yamepunguzwa au kushughulikiwa.
+* **Malengo yanayotumika** kwa kila mojawapo ya kanuni sita kuu. Tathmini iwapo malengo ya kila kanuni yametimizwa na kama kuna mapungufu yoyote.
 
 
-## Kurekebisha tatizo kwa AI yenye Uwajibikaji  
+## Utatuzi wa hitilafu kwa kutumia AI inayowajibika  
 
-Kama vile kurekebisha programu za kompyuta, kurekebisha mfumo wa AI ni mchakato muhimu wa kubaini na kutatua matatizo kwenye mfumo. Kuna sababu nyingi zinazoathiri mfano usifanya kazi kama inavyotarajiwa au kwa uwajibikaji. Kipimo cha utendaji cha kawaida cha modeli ni jumla ya utendaji wa modeli, ambayo haitoshi kuchambua jinsi mfano unavyokiuka kanuni za AI yenye uwajibikaji. Zaidi ya hayo, mfano wa kujifunza kwa mashine ni kisanduku giza kinachofanya iwe vigumu kuelewa kinachosababisha matokeo yake au kutoa maelezo wakati unafanya kosa. Baadaye katika kozi hii, tuta jifunza jinsi ya kutumia dashibodi ya AI yenye Uwajibikaji kusaidia katika kurekebisha mifumo ya AI. Dashibodi hutoa zana kamili kwa wataalamu wa data na waendelezaji wa AI kufanya:
+Kama ilivyo katika utatuzi wa hitilafu za programu, kutatua hitilafu za mfumo wa AI ni mchakato muhimu wa kutambua na kurekebisha matatizo katika mfumo. Kuna mambo mengi yanayoweza kusababisha modeli kutofanya kazi inavyotarajiwa au kwa uwajibikaji. Vipimo vingi vya jadi vya utendaji wa modeli ni jumla za kiasi za utendaji wake, ambazo hazitoshi kuchanganua jinsi modeli inavyokiuka kanuni za AI inayowajibika. Zaidi ya hayo, modeli ya kujifunza kwa mashine ni kisanduku cheusi kinachofanya iwe vigumu kuelewa kinachosababisha matokeo yake au kutoa maelezo inapokosea. Baadaye katika kozi hii, tutajifunza jinsi ya kutumia dashibodi ya Responsible AI kusaidia kutatua hitilafu za mifumo ya AI. Dashibodi hii huwapa wanasayansi wa data na wasanidi wa AI zana pana ya kufanya yafuatayo:
 
-* **Uchambuzi wa makosa**. Kubaini usambazaji wa makosa ya mfano ambayo inaweza kuathiri usawa au uaminifu wa mfumo.
-* **Muhtasari wa mfano**. Kugundua wapi kuna tofauti katika utendaji wa mfano kati ya makundi ya data.
-* **Uchambuzi wa data**. Kuelewa usambazaji wa data na kubaini upendeleo wowote unaoweza kusababisha masuala ya usawa, ushiriki jumuishi, na uaminifu.
-* **Ufahamu wa mfano**. Kuelewa kinachoathiri au kuathiri utabiri wa mfano. Hii husaidia katika kueleza tabia ya mfano, jambo muhimu kwa uwazi na uwajibikaji.
+* **Uchambuzi wa makosa**.  Kutambua usambazaji wa makosa ya modeli ambao unaweza kuathiri usawa au kutegemewa kwa mfumo.
+* **Muhtasari wa modeli**. Kugundua maeneo yenye tofauti katika utendaji wa modeli kati ya makundi ya data.
+* **Uchambuzi wa data**.  Kuelewa usambazaji wa data na kutambua upendeleo wowote unaoweza kuwepo katika data ambao unaweza kusababisha matatizo ya usawa, ujumuishi na kutegemewa.
+* **Ufafanuzi wa modeli**. Kuelewa kinachoathiri au kuchochea utabiri wa modeli. Hii husaidia kueleza tabia ya modeli, jambo ambalo ni muhimu kwa uwazi na uwajibikaji.
 
 
 ## 🚀 Changamoto 
  
-Ili kuzuia madhara kutokea tangu mwanzo, tunapaswa: 
+Ili kuzuia madhara yasijitokeze tangu mwanzo, tunapaswa: 
 
-- kuwa na utofauti wa asili na mitazamo kati ya watu wanaofanya kazi kwenye mifumo 
+- kuwa na watu wenye asili na mitazamo mbalimbali miongoni mwa wanaofanya kazi kwenye mifumo 
 - kuwekeza katika seti za data zinazoakisi utofauti wa jamii yetu 
-- kuendeleza mbinu bora katika mzunguko wa maisha ya kujifunza kwa mashine kugundua na kurekebisha AI isiyo ya uwajibikaji inapojitokeza 
+- kuendeleza mbinu bora zaidi katika kipindi chote cha mzunguko wa maisha wa kujifunza kwa mashine ili kugundua na kurekebisha AI isiyowajibika inapotokea 
 
-Fikiria hali halisi ambapo kutokuwa na uaminifu kwa mfano kunaonekana wazi katika ujenzi wa mfano na matumizi. Nini kingine tunapaswa kuzingatia? 
+Fikiria hali za maisha halisi ambapo kutotegemewa kwa modeli kunaonekana wazi wakati wa kujenga na kutumia modeli. Ni mambo gani mengine tunayopaswa kuzingatia? 
 
-## [Mtihani wa baada ya mihadhara](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Mapitio & Kujifunza binafsi 
+## Marudio na Kujisomea 
  
-Katika somo hili, umejifunza baadhi ya misingi ya dhana za usawa na kutokuwa na usawa katika kujifunza kwa mashine.  
+Katika somo hili, umejifunza misingi ya dhana za usawa na kutokuwa na usawa katika kujifunza kwa mashine.  
  
-Tazama warsha hii ili kutaftia kwa undani zaidi mada hizi: 
+Tazama warsha hii ili kuchunguza mada hizi kwa kina zaidi: 
 
-- Katika kuendeleza AI yenye Uwajibikaji: Kuleta kanuni kwenye mazoezi na Besmira Nushi, Mehrnoosh Sameki na Amit Sharma
+- Kuelekea AI inayowajibika: Kugeuza kanuni kuwa vitendo, na Besmira Nushi, Mehrnoosh Sameki na Amit Sharma
 
-[![Sanduku la Zana za AI Zilizohakikisha: Mfumo wa chanzo wazi wa kujenga AI zilizo na uwajibikaji](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "Sanduku la Zana za RAI: Mfumo wa chanzo wazi wa kujenga AI zilizo na uwajibikaji")
+[![RAI Toolbox ya AI Inayowajibika: Mfumo huria wa kuunda AI inayowajibika](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Bonyeza picha hapo juu kwa video: Sanduku la Zana za RAI: Mfumo wa chanzo wazi wa kujenga AI zilizo na uwajibikaji na Besmira Nushi, Mehrnoosh Sameki, na Amit Sharma
+> 🎥 Bofya picha iliyo hapo juu kutazama video: RAI Toolbox: Mfumo huria wa kuunda AI inayowajibika, ya Besmira Nushi, Mehrnoosh Sameki, na Amit Sharma
 
 Pia, soma: 
 
-- Kituo cha rasilimali cha RAI cha Microsoft: [Rasilimali za AI Zilizohakikisha – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Kituo cha rasilimali za RAI cha Microsoft: [Rasilimali za AI Inayowajibika – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Kikundi cha utafiti cha FATE cha Microsoft: [FATE: Haki, Uwajibikaji, Uw透明bazaji, na Maadili katika AI - Utafiti wa Microsoft](https://www.microsoft.com/research/theme/fate/) 
+- Kikundi cha utafiti cha FATE cha Microsoft: [FATE: Usawa, Uwajibikaji, Uwazi na Maadili katika AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-Sanduku la Zana za RAI: 
+RAI Toolbox: 
 
-- [Hifadhi ya GitHub ya Sanduku la Zana za AI Zilizohakikisha](https://github.com/microsoft/responsible-ai-toolbox)
+- [Hifadhi ya GitHub ya Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
 
-Soma kuhusu zana za Azure Machine Learning kuhakikisha haki:
+Soma kuhusu zana za Azure Machine Learning za kuhakikisha usawa:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
-## Kazi ya nyongeza
+## Zoezi
 
-[Chunguza Sanduku la Zana za RAI](assignment.md)
+[Chunguza RAI Toolbox](assignment.md)
 
 ---
 

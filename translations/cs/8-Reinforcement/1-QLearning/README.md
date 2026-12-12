@@ -1,47 +1,47 @@
 # Úvod do posilovaného učení a Q-učení
 
-![Shrnutí posilování v strojovém učení ve sketchnote](../../../../translated_images/cs/ml-reinforcement.94024374d63348db.webp)
-> Sketchnote od [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Shrnutí posilovaného učení ve strojovém učení ve formě sketchnotu](../../../../translated_images/cs/ml-reinforcement.94024374d63348db.webp)
+> Sketchnot vytvořil [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Posilované učení zahrnuje tři důležité koncepty: agenta, nějaké stavy a sadu akcí pro každý stav. Provedením akce ve specifikovaném stavu agent obdrží odměnu. Opět si představte počítačovou hru Super Mario. Jste Mario, jste v úrovni hry, stojíte vedle okraje útesu. Nad vámi je mince. Vy jako Mario, v úrovni hry, na konkrétní pozici ... to je váš stav. Posun o krok doprava (akce) by vás přivedl přes hranu, což by vám přineslo nízké číselné skóre. Nicméně stisknutí tlačítka skoku by vám dovolilo získat bod a zůstat naživu. To je pozitivní výsledek a měl by být oceněn kladným číselným skóre.
+Posilované učení zahrnuje tři důležité pojmy: agenta, určité stavy a sadu akcí pro každý stav. Provedením akce v určeném stavu získá agent odměnu. Představte si znovu počítačovou hru Super Mario. Jste Mario, jste v herní úrovni a stojíte vedle okraje útesu. Nad vámi je mince. To, že jste Mario, jste v herní úrovni a nacházíte se na určitém místě... to je váš stav. Když se posunete o jeden krok doprava ((akce)) spadnete z okraje a získáte nízké číselné skóre. Stisknutím tlačítka pro skok byste však získali bod a zůstali naživu. To je pozitivní výsledek, za který byste měli dostat kladné číselné skóre.
 
-Použitím posilovaného učení a simulátoru (hry) se můžete naučit, jak hrát hru tak, aby bylo dosaženo maximální odměny, což je přežití a získání co nejvíce bodů.
+Pomocí posilovaného učení a simulátoru (hry)se můžete naučit, jak hru hrát tak, abyste maximalizovali odměnu, tedy zůstali naživu a získali co nejvíce bodů.
 
 [![Úvod do posilovaného učení](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Klikněte na obrázek výše a poslechněte si Dmitryho, jak diskutuje o posilovaném učení
+> 🎥 Kliknutím na obrázek výše si poslechnete Dmitrije, jak hovoří o posilovaném učení
 
-## [Přednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Požadavky a nastavení
+## Předpoklady a nastavení
 
-V této lekci budeme experimentovat s kódem v Pythonu. Měli byste být schopni spustit kód Jupyter Notebooku z této lekce, buď na svém počítači nebo někde v cloudu.
+V této lekci si vyzkoušíme práci s kódem v Pythonu. Měli byste být schopni spustit kód Jupyter Notebooku z této lekce, ať už na svém počítači, nebo někde v cloudu.
 
-Můžete otevřít [notebook lekce](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) a projít si tuto lekci krok za krokem.
+Můžete otevřít [notebook lekce](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) a projít si tuto lekci při jeho sestavování.
 
-> **Poznámka:** Pokud otevíráte tento kód z cloudu, je také potřeba stáhnout soubor [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), který se používá v kódu notebooku. Přidejte jej do stejného adresáře jako notebook.
+> **Poznámka:** Pokud tento kód otevíráte z cloudu, musíte také získat [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) soubor, který se používá v kódu notebooku. Přidejte ho do stejného adresáře jako notebook.
 
 ## Úvod
 
-V této lekci prozkoumáme svět **[Petra a vlka](https://cs.wikipedia.org/wiki/Petr_a_vlk)**, inspirovaný hudební pohádkou od ruského skladatele, [Sergeje Prokofjeva](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Použijeme **posilované učení**, aby Petr prozkoumal své prostředí, sbíral chutná jablka a vyhnul se setkání s vlkem.
+V této lekci prozkoumáme svět **[Petra a vlka](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, inspirovaný hudební pohádkou ruského skladatele [Sergeje Prokofjeva](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Použijeme **posilované učení** abychom nechali Petra prozkoumat jeho prostředí, sbírat chutná jablka a vyhnout se setkání s vlkem.
 
-**Posilované učení** (RL) je učební technika, která nám umožňuje naučit se optimální chování **agenta** v nějakém **prostředí** pomocí mnoha experimentů. Agent v tomto prostředí by měl mít nějaký **cíl**, definovaný **funkcí odměny**.
+**Posilované učení** (PU) je technika učení, která nám umožňuje naučit se optimální chování **agenta** v určitém **prostředí** prováděním mnoha pokusů. Agent v tomto prostředí by měl mít nějaký **cíl**, určený **funkcí odměny**.
 
 ## Prostředí
 
-Pro jednoduchost si představme Petrův svět jako čtvercovou desku o rozměrech `width` x `height`, takto:
+Pro jednoduchost předpokládejme, že Petrovým světem je čtvercová deska o velikosti `width` krát `height`, jako je tato:
 
 ![Petrovo prostředí](../../../../translated_images/cs/environment.40ba3cb66256c93f.webp)
 
-Každá buňka v této desce může být:
+Každé políčko na této desce může být:
 
-* **země**, po které mohou Petr a další tvory chodit.
-* **voda**, po které samozřejmě chodit nelze.
-* **strom** nebo **tráva**, místo, kde si můžete odpočinout.
-* **jablko**, které představuje něco, co by Petr rád našel, aby se nasytit.
-* **vlk**, který je nebezpečný a měl by být vyhnut.
+* **zem**, po které mohou chodit Petr a další tvorové.
+* **voda**, po které samozřejmě chodit nemůžete.
+* strom **strom** nebo **tráva**, místo, kde si můžete odpočinout.
+* jablko **jablko**, které představuje něco, co by Petr rád našel, aby se mohl najíst.
+* vlk **vlk**, kterému je třeba se vyhnout, protože je nebezpečný.
 
-Existuje samostatný Python modul, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), který obsahuje kód pro práci s tímto prostředím. Jelikož tento kód není důležitý pro pochopení našich konceptů, naimportujeme modul a použijeme jej k vytvoření pracovní desky (blok kódu 1):
+Existuje samostatný modul Pythonu [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), který obsahuje kód pro práci s tímto prostředím. Protože tento kód není pro pochopení našich konceptů důležitý, naimportujeme modul a použijeme ho k vytvoření ukázkové desky (blok kódu 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Tento kód by měl vypsat obrázek prostředí podobný tomuto výše.
+Tento kód by měl vypsat obrázek prostředí podobný tomu výše.
 
-## Akce a politika
+## Akce a strategie
 
-V našem příkladu by Petrův cíl byl najít jablko a zároveň se vyhnout vlkovi a jiným překážkám. Aby toho dosáhl, může v podstatě chodit dokola, dokud nenajde jablko.
+V našem příkladu by Petrovým cílem bylo najít jablko a přitom se vyhnout vlkovi a dalším překážkám. Může se tedy v podstatě procházet, dokud jablko nenajde.
 
-Proto může na jakékoli pozici vybírat jednu z následujících akcí: nahoru, dolů, vlevo a vpravo.
+Na každé pozici si proto může vybrat jednu z následujících akcí: nahoru, dolů, doleva a doprava.
 
-Tyto akce definujeme jako slovník a namapujeme je na dvojice odpovídajících změn souřadnic. Například pohyb vpravo (`R`) odpovídá dvojici `(1,0)`. (blok kódu 2):
+Tyto akce definujeme jako slovník a namapujeme je na dvojice odpovídajících změn souřadnic. Například pohyb doprava (`R`) by odpovídal dvojici `(1,0)`. (blok kódu 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Na závěr je strategie a cíl tohoto scénáře následující:
+Shrneme-li to, strategie a cíl tohoto scénáře jsou následující:
 
-- **Strategie**, našeho agenta (Petra) je definována tzv. **politikou**. Politika je funkce, která vrací akci pro daný stav. V našem případě je stav problému reprezentován deskou včetně aktuální pozice hráče.
+- **Strategie**, našeho agenta (Petra) je definována takzvanou **strategií**. Strategie je funkce, která vrací akci pro libovolný zadaný stav. V našem případě je stav problému reprezentován deskou, včetně aktuální pozice hráče.
 
-- **Cíl**, posilovaného učení je nakonec naučit se dobrou politiku, která nám umožní problém efektivně vyřešit. Nicméně jako základní přístup vezměme nejjednodušší politiku nazvanou **náhodná chůze**.
+- **Cílem**, posilovaného učení je nakonec naučit se dobrou strategii, která nám umožní problém efektivně vyřešit. Jako výchozí variantu ale uvažujme nejjednodušší strategii nazývanou **náhodná procházka**.
 
-## Náhodná chůze
+## Náhodná procházka
 
-Nejdříve vyřešíme náš problém implementací strategie náhodné chůze. Při náhodné chůzi náhodně vybereme další akci ze povolených akcí, dokud nedosáhneme jablka (blok kódu 3).
+Nejprve zkusme náš problém vyřešit implementací strategie náhodné procházky. Při náhodné procházce budeme náhodně vybírat další akci z povolených akcí, dokud nedojdeme k jablku (blok kódu 3).
 
-1. Implementujte náhodnou chůzi pomocí kódu níže:
+1. Implementujte náhodnou procházku pomocí následujícího kódu:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # počet kroků
-        # nastav počáteční pozici
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # úspěch!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # snězen vlkem nebo utonut
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # proveď skutečný pohyb
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Volání `walk` by mělo vrátit délku odpovídající cesty, která se může při různých bězích lišit. 
+    Volání funkce `walk` by mělo vrátit délku odpovídající cesty, která se může při každém spuštění lišit. 
 
-1. Proveďte experiment chůze několikrát (např. 100x) a vytiskněte získanou statistiku (blok kódu 4):
+1. Proveďte experiment s procházkou několikrát (například 100krát)a vypište výsledné statistiky (blok kódu 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Nejdříve vyřešíme náš problém implementací strategie náhodné chůze. 
     print_statistics(random_policy)
     ```
 
-    Všimněte si, že průměrná délka cesty je kolem 30-40 kroků, což je dost, vzhledem k tomu, že průměrná vzdálenost k nejbližšímu jablku je kolem 5-6 kroků.
+    Všimněte si, že průměrná délka cesty je přibližně 30–40 kroků, což je poměrně hodně, vezmeme-li v úvahu, že průměrná vzdálenost k nejbližšímu jablku je přibližně 5–6 kroků.
 
-    Můžete také vidět, jak vypadají Petrovy pohyby během náhodné chůze:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Petrova náhodná chůze](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Funkce odměny
 
-Abychom naši politiku učinili inteligentnější, musíme pochopit, které kroky jsou „lepší“ než jiné. K tomu je potřeba definovat náš cíl.
+Abychom svou strategii učinili inteligentnější, musíme zjistit, které tahy jsou „lepší“ než jiné. K tomu musíme definovat svůj cíl.
 
-Cíl můžeme definovat pomocí **funkce odměny**, která vrací určitou hodnotu skóre pro každý stav. Čím vyšší číslo, tím lepší odměna. (blok kódu 5)
+Cíl lze definovat pomocí **funkce odměny**, která vrátí číselné skóre pro každý stav. Čím vyšší číslo, tím lepší je odměna. (blok kódu 5)
 
 ```python
 move_reward = -0.1
@@ -154,68 +154,68 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Zajímavé na funkcích odměny je to, že většinou *dostáváme podstatnou odměnu až na konci hry*. To znamená, že algoritmus by měl nějak pamatovat „dobré“ kroky vedoucí k pozitivní odměně na konci a zvyšovat jejich váhu. Podobně by měly být odrazovány kroky vedoucí k špatným výsledkům.
+Zajímavé na funkcích odměny je, že ve většině případů *dostaneme významnou odměnu až na konci hry*. To znamená, že náš algoritmus by si měl nějak zapamatovat „dobré“ kroky, které vedou ke kladné odměně na konci, a zvýšit jejich důležitost. Stejně tak by měl potlačovat všechny tahy, které vedou ke špatným výsledkům.
 
 ## Q-učení
 
-Algoritmus, který zde diskutujeme, se nazývá **Q-učení**. V tomto algoritmu je politika definována funkcí (nebo datovou strukturou) nazývanou **Q-tabulka**. Ta zaznamenává „dobrý“ nebo „špatný“ vliv každé akce v daném stavu.
+Algoritmus, kterému se zde budeme věnovat, se nazývá **Q-učení**. V tomto algoritmu je strategie definována funkcí (nebo datovou strukturou) nazývanou **Q-tabulka**. Zaznamenává „kvalitu“ každé akce v daném stavu.
 
-Nazývá se Q-tabulka, protože je často pohodlné ji představit jako tabulku nebo vícerozměrné pole. Protože má naše deska rozměry `width` x `height`, můžeme Q-tabulku reprezentovat pomocí numpy pole tvaru `width` x `height` x `len(actions)`: (blok kódu 6)
+Nazývá se Q-tabulka, protože je často vhodné reprezentovat ji jako tabulku neboli vícerozměrné pole. Protože má naše deska rozměry `width` krát `height`, můžeme Q-tabulku reprezentovat pomocí pole numpy s tvarem `width` krát `height` krát `len(actions)`: (blok kódu 6)
 
 ```python
 Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
 ```
 
-Všimněte si, že všechny hodnoty Q-tabulky inicializujeme na stejnou hodnotu, v našem případě 0,25. To odpovídá politice „náhodné chůze“, protože všechny akce v každém stavu jsou stejně dobré. Můžeme předat Q-tabulku funkci `plot` pro vizualizaci tabulky na desce: `m.plot(Q)`.
+Všimněte si, že všechny hodnoty Q-tabulky inicializujeme na stejnou hodnotu, v našem případě na 0,25. To odpovídá strategii „náhodné procházky“, protože všechny tahy jsou v každém stavu stejně dobré. Q-tabulku můžeme předat `plot` funkci a vizualizovat tabulku na desce: `m.plot(Q)`.
 
 ![Petrovo prostředí](../../../../translated_images/cs/env_init.04e8f26d2d60089e.webp)
 
-Ve středu každé buňky je „šípka“, která ukazuje preferovaný směr pohybu. Protože jsou všechny směry stejné, zobrazuje se tečka.
+Uprostřed každého políčka je „šipka“, která ukazuje preferovaný směr pohybu. Protože jsou všechny směry stejně dobré, zobrazuje se tečka.
 
-Nyní potřebujeme spustit simulaci, prozkoumat naše prostředí a naučit se lepší rozdělení hodnot v Q-tabulce, které nám umožní najít cestu k jablku mnohem rychleji.
+Nyní musíme spustit simulaci, prozkoumat prostředí a naučit se lepší rozložení hodnot v Q-tabulce, které nám umožní najít cestu k jablku mnohem rychleji.
 
 ## Podstata Q-učení: Bellmanova rovnice
 
-Jakmile začneme pohybovat, každá akce bude mít odpovídající odměnu, tedy teoreticky můžeme zvolit další akci na základě nejvyšší okamžité odměny. Nicméně v většině stavů tah nepřinese cíl dosáhnout jablko, a proto nemůžeme ihned rozhodnout, který směr je lepší.
+Jakmile se začneme pohybovat, bude každá akce mít odpovídající odměnu, tj. teoreticky můžeme vybrat další akci na základě nejvyšší okamžité odměny. Ve většině stavů nás však tah nepřiblíží k cíli, jímž je dosažení jablka, a nemůžeme tedy hned rozhodnout, který směr je lepší.
 
-> Pamatujte, že ne okamžitý výsledek je důležitý, ale konečný výsledek, kterého dosáhneme na konci simulace.
+> Nezapomeňte, že nezáleží na okamžitém výsledku, ale na výsledku konečném, kterého dosáhneme na konci simulace.
 
-Abychom mohli zohlednit tuto odloženou odměnu, musíme použít principy **[dynamického programování](https://cs.wikipedia.org/wiki/Dynamick%C3%A9_programov%C3%A1n%C3%AD)**, které nám umožňují uvažovat o našem problému rekurzivně.
+Abychom zohlednili toto zpoždění odměny, musíme použít principy **[dynamického programování](https://en.wikipedia.org/wiki/Dynamic_programming)**, které nám umožňují uvažovat o problému rekurzivně.
 
-Předpokládejme, že jsme nyní ve stavu *s* a chceme přejít do dalšího stavu *s'*. Tímto dostaneme okamžitou odměnu *r(s,a)*, definovanou funkcí odměny, plus nějakou budoucí odměnu. Pokud předpokládáme, že naše Q-tabulka správně odráží „atraktivitu“ každé akce, pak ve stavu *s'* zvolíme akci *a*, která odpovídá maximální hodnotě *Q(s',a')*. Nejlepší možná budoucí odměna ve stavu *s* bude tedy definována jako `max`<sub>a'</sub>*Q(s',a')* (maximum je počítáno přes všechny možné akce *a'* ve stavu *s'*).
+Předpokládejme, že se nyní nacházíme ve stavu *s*, a chceme přejít do dalšího stavu *s'*. Tím získáme okamžitou odměnu *r(s,a)*, definovanou funkcí odměny, a také nějakou budoucí odměnu. Předpokládejme, že naše Q-tabulka správně vyjadřuje „atraktivitu“ každé akce. Ve stavu *s'* pak zvolíme akci *a* odpovídající maximální hodnotě *Q(s',a')*. Nejlepší možná budoucí odměna, kterou bychom mohli získat ve stavu *s* bude tedy definována jako `max`<sub>a'</sub>*Q(s',a')* (maximum se zde počítá přes všechny možné akce *a'* ve stavu *s'*).
 
-To nám dává **Bellmanův vzorec** pro výpočet hodnoty Q-tabule ve stavu *s*, vzhledem k akci *a*:
+Dostáváme tak **Bellmanův vzorec** pro výpočet hodnoty Q-tabulky ve stavu *s*, při akci *a*:
 
 <img src="../../../../translated_images/cs/bellman-equation.7c0c4c722e5a6b7c.webp"/>
 
-Zde γ je tzv. **diskontní faktor**, který určuje, do jaké míry byste měli preferovat současnou odměnu před budoucí odměnou a naopak.
+Zde γ označuje takzvaný **diskontní faktor** který určuje, do jaké míry byste měli upřednostňovat aktuální odměnu před budoucí odměnou a naopak.
 
-## Učební algoritmus
+## Učicí algoritmus
 
-Na základě výše uvedené rovnice nyní můžeme napsat pseudokód našeho učebního algoritmu:
+Na základě výše uvedené rovnice nyní můžeme napsat pseudokód našeho učicího algoritmu:
 
 * Inicializujte Q-tabulku Q stejnými čísly pro všechny stavy a akce
 * Nastavte rychlost učení α ← 1
-* Opakujte simulaci mnohokrát
+* Mnohokrát opakujte simulaci
    1. Začněte na náhodné pozici
    1. Opakujte
         1. Vyberte akci *a* ve stavu *s*
-        2. Proveďte akci přesunem do nového stavu *s'*
-        3. Pokud narazíme na konec hry, nebo je celková odměna příliš malá - ukončete simulaci  
-        4. Spočítejte odměnu *r* v novém stavu
+        2. Proveďte akci přechodem do nového stavu *s'*
+        3. Pokud nastane podmínka konce hry nebo je celková odměna příliš nízká, ukončete simulaci  
+        4. Vypočítejte odměnu *r* v novém stavu
         5. Aktualizujte Q-funkci podle Bellmanovy rovnice: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
         7. Aktualizujte celkovou odměnu a snižte α.
 
-## Využití vs. průzkum
+## Využívání vs. prozkoumávání
 
-V výše uvedeném algoritmu jsme nespecifikovali, jak přesně vybrat akci v kroku 2.1. Pokud vybíráme akci náhodně, budeme náhodně **průzkoumávat** prostředí a je pravděpodobné, že často zemřeme a budeme prozkoumávat oblasti, kam bychom normálně nešli. Alternativní přístup je **využívat** hodnoty Q-tabulky, které už známe, a zvolit nejlepší akci (s vyšší hodnotou Q) ve stavu *s*. To nás však připraví o průzkum jiných stavů a pravděpodobně nenajdeme optimální řešení.
+Ve výše uvedeném algoritmu jsme neurčili, jak přesně máme zvolit akci v kroku 2.1. Pokud akci vybereme náhodně, budeme náhodně **prozkoumávat** prostředí a je dost pravděpodobné, že často zemřeme a budeme prozkoumávat oblasti, do kterých bychom se běžně nevydali. Jiným přístupem by bylo **využívat** hodnoty Q-tabulky, které již známe, a vybírat tak nejlepší akci (s vyšší hodnotou v Q-tabulce) ve stavu *s*. To nám však zabrání prozkoumávat jiné stavy a pravděpodobně nenajdeme optimální řešení.
 
-Nejlepší tedy je najít rovnováhu mezi průzkumem a využíváním. To lze udělat tak, že akci ve stavu *s* zvolíme s pravděpodobností úměrnou hodnotám v Q-tabulce. Na začátku, když jsou všechny hodnoty Q-tabulek stejné, to odpovídá náhodnému výběru, ale jak se učíme více o prostředí, pravděpodobněji půjdeme optimální cestou, přičemž agent si občas zvolí neprozkoumanou cestu.
+Nejlepší přístup tedy spočívá ve vyvážení prozkoumávání a využívání. Toho lze dosáhnout výběrem akce ve stavu *s* s pravděpodobnostmi úměrnými hodnotám v Q-tabulce. Na začátku, kdy jsou všechny hodnoty Q-tabulky stejné, to odpovídá náhodnému výběru. Jakmile se ale o prostředí dozvíme více, budeme spíše následovat optimální trasu a zároveň občas agentovi umožníme zvolit dosud neprozkoumanou cestu.
 
 ## Implementace v Pythonu
 
-Jsme nyní připraveni implementovat učební algoritmus. Než to uděláme, potřebujeme také funkci, která převede libovolná čísla v Q-tabulce na vektor pravděpodobností pro odpovídající akce.
+Nyní jsme připraveni implementovat učicí algoritmus. Než to uděláme, potřebujeme ještě funkci, která převede libovolná čísla v Q-tabulce na vektor pravděpodobností odpovídajících akcí.
 
 1. Vytvořte funkci `probs()`:
 
@@ -226,16 +226,16 @@ Jsme nyní připraveni implementovat učební algoritmus. Než to uděláme, pot
         return v
     ```
 
-    Přidáváme několik `eps` k původnímu vektoru, abychom se vyhnuli dělení nulou v počátečním případě, kdy jsou všechny složky vektoru stejné.
+    Přidáme několik `eps` k původnímu vektoru, abychom se vyhnuli dělení nulou v počátečním případě, kdy jsou všechny složky vektoru stejné.
 
-Proveďte učební algoritmus přes 5000 experimentů, nazývaných také **epochy**: (blok kódu 8)
+Spusťte učicí algoritmus v 5000 experimentech, kterým se také říká **epochy**: (blok kódu 8)
 ```python
     for epoch in range(5000):
     
-        # Vyberte počáteční bod
+        # Pick initial point
         m.random_start()
         
-        # Začněte cestovat
+        # Start travelling
         n=0
         cum_reward = 0
         while True:
@@ -243,7 +243,7 @@ Proveďte učební algoritmus přes 5000 experimentů, nazývaných také **epoc
             v = probs(Q[x,y])
             a = random.choices(list(actions),weights=v)[0]
             dpos = actions[a]
-            m.move(dpos,check_correctness=False) # dovolujeme hráči pohybovat se mimo plán, což ukončuje epizodu
+            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
             r = reward(m)
             cum_reward += r
             if r==end_reward or cum_reward < -1000:
@@ -256,13 +256,13 @@ Proveďte učební algoritmus přes 5000 experimentů, nazývaných také **epoc
             n+=1
 ```
 
-Po provedení tohoto algoritmu by měla být Q-tabulka aktualizována hodnotami definujícími atraktivitu různých akcí v každém kroku. Můžeme zkusit vizualizovat Q-tabulku vykreslením vektoru v každé buňce, který bude ukazovat požadovaný směr pohybu. Pro jednoduchost kreslíme malý kruh místo šipky.
+Po spuštění tohoto algoritmu by se měla Q-tabulka aktualizovat hodnotami, které určují atraktivitu různých akcí v každém kroku. Q-tabulku můžeme vizualizovat tak, že v každém políčku vykreslíme vektor ukazující požadovaný směr pohybu. Pro jednoduchost místo hrotu šipky nakreslíme malý kruh.
 
 <img src="../../../../translated_images/cs/learned.ed28bcd8484b5287.webp"/>
 
-## Kontrola politiky
+## Ověření strategie
 
-Protože Q-tabulka uvádí „atraktivitu“ každé akce v každém stavu, je poměrně jednoduché ji použít k definování efektivní navigace v našem světě. V nejjednodušším případě můžeme vybrat akci odpovídající nejvyšší hodnotě v Q-tabulce: (blok kódu 9)
+Protože Q-tabulka uvádí „atraktivitu“ každé akce v každém stavu, lze ji snadno použít k určení efektivního pohybu v našem světě. V nejjednodušším případě můžeme vybrat akci odpovídající nejvyšší hodnotě v Q-tabulce: (blok kódu 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
+> Pokud výše uvedený kód vyzkoušíte několikrát, můžete si všimnout, že se někdy „zasekne“ a musíte ho přerušit stisknutím tlačítka STOP v notebooku. Stává se to proto, že může dojít k situacím, kdy dva stavy podle optimální hodnoty Q „ukazují“ jeden na druhý; agent se pak mezi těmito stavy pohybuje donekonečna.
 
-> Pokud vyzkoušíte výše uvedený kód několikrát, můžete si všimnout, že se někdy "zasekne" a je potřeba v notebooku stisknout tlačítko STOP k jeho přerušení. To se děje proto, že mohou nastat situace, kdy dva stavy „ukazují“ na sebe z hlediska optimální hodnoty Q (Q-Value), v takovém případě agent skončí pohybováním se mezi těmito stavy donekonečna.
+## 🚀 Výzva
 
-## 🚀Výzva
+> **Úloha 1:** Upravte `walk` funkci tak, aby omezovala maximální délku cesty na určitý počet kroků (řekněme 100), a sledujte, jak výše uvedený kód čas od času vrací tuto hodnotu.
 
-> **Úkol 1:** Upravte funkci `walk` tak, aby omezila maximální délku cesty na určitý počet kroků (například 100), a sledujte, jak výše uvedený kód tuto hodnotu občas vrací.
-
-> **Úkol 2:** Upravte funkci `walk` tak, aby se nevracela na místa, kde již dříve byla. Tím se zabrání zasekávání funkce `walk`, ovšem agent se může i tak ocitnout „uvězněn“ na místě, ze kterého není schopen uniknout.
+> **Úloha 2:** Upravte `walk` funkci tak, aby se nevracela na místa, kde už dříve byla. Tím zabráníte tomu, aby `walk` se zacyklil, agent však stále může skončit „uvězněný“ na místě, ze kterého se nedokáže dostat.
 
 ## Navigace
 
-Lepší navigační politikou bude ta, kterou jsme používali během tréninku, kombinující využití poznatků a průzkum. V této politice vybereme každou akci s určitou pravděpodobností, úměrnou hodnotám v Q-tabuli. Tato strategie může stále způsobit, že se agent vrátí na místo, které již prozkoumal, ale jak je vidět z níže uvedeného kódu, vede to k velmi krátké průměrné délce cesty k požadovanému cíli (pamatujte, že `print_statistics` spouští simulaci 100x): (kódový blok 10)
+Lepší navigační strategií by byla ta, kterou jsme použili během trénování a která kombinuje využívání získaných znalostí s prozkoumáváním. Podle této strategie vybereme každou akci s určitou pravděpodobností úměrnou hodnotám v Q-tabulce. Tato strategie může stále vést k tomu, že se agent vrátí na pozici, kterou už prozkoumal, ale jak můžete vidět v níže uvedeném kódu, výsledkem je velmi krátká průměrná cesta k požadovanému cíli (nezapomeňte, že `print_statistics` spustí simulaci 100krát): (blok kódu 10)
 
 ```python
 def qpolicy(m):
@@ -297,25 +296,25 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Po spuštění tohoto kódu byste měli dostat mnohem menší průměrnou délku cesty než dříve, v rozsahu 3–6.
+Po spuštění tohoto kódu byste měli získat mnohem kratší průměrnou délku cesty než předtím, v rozmezí 3–6.
 
 ## Zkoumání procesu učení
 
-Jak jsme zmínili, proces učení je rovnováha mezi průzkumem a využíváním získaných znalostí o struktuře problémového prostoru. Viděli jsme, že výsledky učení (schopnost pomoci agentovi najít krátkou cestu k cíli) se zlepšily, ale je také zajímavé sledovat, jak se průměrná délka cesty chová během procesu učení:
+Jak jsme zmínili, proces učení představuje rovnováhu mezi prozkoumáváním a využíváním získaných znalostí o struktuře prostoru problému. Viděli jsme, že výsledky učení (schopnost pomoci agentovi najít krátkou cestu k cíli) se zlepšily, ale zajímavé je také sledovat, jak se průměrná délka cesty mění během procesu učení:
 
 <img src="../../../../translated_images/cs/lpathlen1.0534784add58d4eb.webp"/>
 
-Učení lze shrnout takto:
+Poznatky z učení lze shrnout takto:
 
-- **Průměrná délka cesty roste**. Vidíme zde, že ze začátku průměrná délka cesty roste. Pravděpodobně je to způsobeno tím, že když o prostředí nic nevíme, je pravděpodobné, že uvízneme ve špatných stavech, vodě nebo vlkovi. Jak se učíme a začneme tyto znalosti používat, můžeme prostředí prozkoumávat déle, ale stále ještě nevíme, kde jsou jablka.
+- **Průměrná délka cesty se zvětšuje**. Vidíme, že se průměrná délka cesty nejprve zvětšuje. Je to pravděpodobně proto, že když o prostředí nic nevíme, snadno uvízneme ve špatných stavech, jako je voda nebo vlk. Jak se učíme více a začínáme tyto znalosti využívat, můžeme prostředí prozkoumávat déle, ale stále ještě nemáme dostatečné znalosti o tom, kde se nacházejí jablka.
 
-- **Délka cesty klesá, jak se učíme více**. Jakmile se naučíme dost, agentovi se snáz podaří dosáhnout cíle a délka cesty začne klesat. Přesto máme stále otevřený průzkum, takže se často odchylujeme od nejlepší cesty a snažíme se prozkoumat nové možnosti, což dělá cestu delší než optimální.
+- **S tím, jak se učíme, se délka cesty zkracuje**. Jakmile se naučíme dost, agent snáze dosáhne cíle a délka cesty se začne zkracovat. Stále však zůstáváme otevření prozkoumávání, takže často odbočíme od nejlepší cesty a zkoumáme nové možnosti, čímž se cesta prodlužuje nad optimální délku.
 
-- **Délka náhle stoupne**. Na tomto grafu také pozorujeme, že v určitém bodě délka náhle vzrostla. To ukazuje na stochastickou povahu procesu a že můžeme v nějakém okamžiku „pokazit“ koeficienty Q-tabule přepsáním novými hodnotami. Toto by mělo být ideálně minimalizováno snížením rychlosti učení (například ke konci tréninku upravujeme hodnoty Q-tabule jen o malou hodnotu).
+- **Délka se náhle zvětší**. Na tomto grafu také pozorujeme, že se v určitém okamžiku délka náhle zvětšila. To ukazuje na stochastickou povahu procesu a na to, že někdy můžeme „pokazit“ koeficienty Q-tabulky tím, že je přepíšeme novými hodnotami. V ideálním případě by se tomu mělo předcházet snížením rychlosti učení (například ke konci trénování upravujeme hodnoty Q-tabulky pouze o malou hodnotu).
 
-Celkově je důležité si uvědomit, že úspěch a kvalita procesu učení výrazně závisí na parametrech, jako je rychlost učení, pokles rychlosti učení a diskontní faktor. Tyto hodnoty se často nazývají **hyperparametry**, aby se odlišily od **parametrů**, které optimalizujeme během tréninku (například koeficienty Q-tabule). Proces hledání nejlepších hodnot hyperparametrů nazýváme **optimalizace hyperparametrů** a zaslouží si samostatné téma.
+Celkově je důležité pamatovat na to, že úspěch a kvalita procesu učení významně závisí na parametrech, jako jsou rychlost učení, její pokles a diskontní faktor. Tyto parametry se často označují jako **hyperparametry**, abychom je odlišili od **parametrů**, které optimalizujeme během trénování (například koeficientů Q-tabulky). Proces hledání nejlepších hodnot hyperparametrů se nazývá **optimalizace hyperparametrů**, a zaslouží si samostatné téma.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Zadání 
 [Realističtější svět](assignment.md)

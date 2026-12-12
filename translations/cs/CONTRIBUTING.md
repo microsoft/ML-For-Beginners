@@ -1,16 +1,28 @@
 # Přispívání
 
-Tento projekt vítá příspěvky a návrhy. Většina příspěvků vyžaduje, abyste souhlasili s Licenční smlouvou přispěvatele (CLA), která potvrzuje, že máte právo a skutečně udělujete práva k použití vašeho příspěvku. Podrobnosti naleznete na https://cla.microsoft.com.
+Tento projekt vítá příspěvky a návrhy. Většina příspěvků vyžaduje, abyste
+souhlasili se Smlouvou o licenci přispěvatele (CLA) a prohlásili, že máte právo
+a skutečně nám udělili práva k používání svého příspěvku. Podrobnosti najdete na
+https://cla.microsoft.com.
 
-> Důležité: při překládání textu v tomto repozitáři se ujistěte, že nepoužíváte strojový překlad. Překlady ověříme prostřednictvím komunity, takže se hlaste pouze k překladům do jazyků, ve kterých jste zdatní.
+> Důležité: při překladu textů v tomto repozitáři nepoužívejte strojový překlad. Překlady ověříme prostřednictvím komunity, proto se prosím hlaste pouze k překladům do jazyků, které dobře ovládáte.
 
-Když odešlete pull request, CLA-bot automaticky určí, zda je potřeba poskytnout CLA, a příslušně označí PR (např. štítkem, komentářem). Jednoduše postupujte podle pokynů poskytnutých botem. Toto budete muset udělat pouze jednou pro všechny repozitáře využívající naši CLA.
+Při odeslání žádosti o začlenění změn (pull request) bot CLA automaticky zjistí, zda je třeba
+dodat CLA, a žádost o začlenění změn náležitě označí (např. štítkem nebo komentářem). Jednoduše postupujte podle
+pokynů od bota. Tento krok budete muset provést pouze jednou pro všechna úložiště, která používají naše CLA.
 
-Tento projekt přijal [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-Další informace naleznete v [FAQ k pravidlům chování](https://opensource.microsoft.com/codeofconduct/faq/)
-nebo kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) s případnými dalšími dotazy nebo komentáři.
+Tento projekt přijal [Kodex chování pro open source projekty Microsoftu](https://opensource.microsoft.com/codeofconduct/).
+Další informace najdete v dokumentu [Časté dotazy ke Kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/)
+nebo se obraťte na [opencode@microsoft.com](mailto:opencode@microsoft.com) s dalšími dotazy nebo připomínkami.
+
+## Opětovné vygenerování HTML lekce R
+
+Po vykreslení lekce R Markdown postupujte podle [kroků k zabezpečení R HTML](docs/r-html-hardening.md)
+ještě před odesláním znovu vygenerovaného HTML.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

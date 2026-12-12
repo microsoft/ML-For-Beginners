@@ -1,109 +1,117 @@
-# Tafsiri na uchambuzi wa hisia kwa kutumia ML
+# Tafsiri na uchanganuzi wa hisia kwa kutumia ML
 
-Katika masomo ya awali ulijifunza jinsi ya kujenga bot ya msingi kwa kutumia `TextBlob`, maktaba inayotumia ML nyuma ya pazia kutekeleza kazi za msingi za NLP kama uchimbaji wa misemo ya nomino. Changamoto nyingine muhimu katika isimu ya kompyuta ni tafsiri sahihi ya sentensi kutoka lugha moja ya mazungumzo au maandishi kwenda nyingine.
+Katika masomo yaliyotangulia ulijifunza jinsi ya kuunda roboti msingi ukitumia `TextBlob`, maktaba inayotumia ML chinichini kutekeleza kazi za msingi za NLP kama vile kutoa virai vya nomino. Changamoto nyingine muhimu katika isimu ya kikompyuta ni _tafsiri_ sahihi ya sentensi kutoka lugha moja inayozungumzwa au kuandikwa hadi nyingine.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Tafsiri ni tatizo gumu sana linalochangiwa na ukweli kwamba kuna maelfu ya lugha na kila moja inaweza kuwa na sheria tofauti za sarufi. Njia moja ni kubadilisha sheria rasmi za sarufi za lugha moja, kama Kiingereza, kuwa muundo usioegemea lugha, kisha kutafsiri kwa kubadilisha tena kuwa lugha nyingine. Njia hii inahusisha hatua zifuatazo:
+Tafsiri ni tatizo gumu sana, na linazidishwa na ukweli kwamba kuna maelfu ya lugha na kila moja inaweza kuwa na kanuni tofauti sana za sarufi. Mbinu moja ni kubadilisha kanuni rasmi za sarufi za lugha moja, kama Kiingereza, kuwa muundo usiotegemea lugha, kisha kuitafsiri kwa kuibadilisha kuwa lugha nyingine. Mbinu hii inamaanisha kuwa utachukua hatua zifuatazo:
 
-1. **Utambulisho**. Tambua au weka alama maneno katika lugha ya ingizo kama nomino, vitenzi, n.k.
-2. **Unda tafsiri**. Tengeneza tafsiri ya moja kwa moja ya kila neno katika muundo wa lugha lengwa.
+1. **Utambuzi**. Tambua au weka lebo kwa maneno katika lugha chanzi kama nomino, vitenzi, n.k.
+2. **Unda tafsiri**. Toa tafsiri ya moja kwa moja ya kila neno katika muundo wa lugha lengwa.
 
-### Mfano wa sentensi, Kiingereza hadi Kiarishi
+### Mfano wa sentensi, kutoka Kiingereza hadi Kiayalandi
 
-Katika 'Kiingereza', sentensi _I feel happy_ ina maneno matatu kwa mpangilio:
+Katika 'Kiingereza', sentensi _Ninahisi furaha_ ina maneno matatu kwa mpangilio huu:
 
-- **somo** (I)
-- **kitenzi** (feel)
-- **kivumishi** (happy)
+- **kiima** (Mimi)
+- **kitenzi** (nahisi)
+- **kivumishi** (furaha)
 
-Hata hivyo, katika lugha ya 'Kiarishi', sentensi hiyo hiyo ina muundo tofauti kabisa wa kisarufi - hisia kama "*happy*" au "*sad*" zinaonyeshwa kama ziko *juu yako*.
+Hata hivyo, katika lugha ya 'Kiayalandi', sentensi hiyo hiyo ina muundo tofauti sana wa kisarufi—hisia kama "*furaha*" au "*huzuni*" huelezwa kuwa ziko *juu ya* wewe.
 
-Kifungu cha Kiingereza `I feel happy` katika Kiarishi kingekuwa `Tá athas orm`. Tafsiri ya *moja kwa moja* ingekuwa `Happy is upon me`.
+Kirai cha Kiingereza `I feel happy` kwa Kiayalandi ni `Tá athas orm`. Tafsiri ya *moja kwa moja* ingekuwa `Happy is upon me`.
 
-Mzungumzaji wa Kiarishi akitafsiri kwenda Kiingereza atasema `I feel happy`, si `Happy is upon me`, kwa sababu anaelewa maana ya sentensi, hata kama maneno na muundo wa sentensi ni tofauti.
+Mzungumzaji wa Kiayalandi anayetafsiri kwenda Kiingereza angesema `I feel happy`, si `Happy is upon me`, kwa sababu anaelewa maana ya sentensi, hata kama maneno na muundo wa sentensi ni tofauti.
 
-Mpangilio rasmi wa sentensi katika Kiarishi ni:
+Mpangilio rasmi wa sentensi katika Kiayalandi ni:
 
-- **kitenzi** (Tá au is)
-- **kivumishi** (athas, au happy)
-- **somu** (orm, au upon me)
+- **kitenzi** (Tá au ni)
+- **kivumishi** (áthas, au furaha)
+- **kiima** (orm, au juu yangu)
 
 ## Tafsiri
 
-Programu ya tafsiri ya kijinga inaweza kutafsiri maneno pekee, ikipuuza muundo wa sentensi.
+Programu rahisi ya kutafsiri inaweza kutafsiri maneno pekee, na kupuuza muundo wa sentensi.
 
-✅ Ikiwa umejifunza lugha ya pili (au ya tatu au zaidi) kama mtu mzima, huenda ulianza kwa kufikiria katika lugha yako ya asili, ukitafsiri dhana neno kwa neno kichwani mwako kwenda lugha ya pili, kisha ukazungumza tafsiri yako. Hii ni sawa na kile programu za kompyuta za tafsiri ya kijinga zinavyofanya. Ni muhimu kupita hatua hii ili kufikia ufasaha!
+✅ Ikiwa umejifunza lugha ya pili (au ya tatu au zaidi) ukiwa mtu mzima, huenda ulianza kwa kufikiri katika lugha yako ya asili, ukitafsiri wazo neno kwa neno akilini mwako hadi lugha ya pili, kisha ukitamka tafsiri yako. Hivi ndivyo programu rahisi za kompyuta za kutafsiri zinavyofanya. Ni muhimu kuvuka hatua hii ili kupata ufasaha!
 
-Tafsiri ya kijinga husababisha tafsiri mbaya (na wakati mwingine za kuchekesha): `I feel happy` inatafsiriwa moja kwa moja kuwa `Mise bhraitheann athas` katika Kiarishi. Hii inamaanisha (moja kwa moja) `me feel happy` na si sentensi sahihi ya Kiarishi. Ingawa Kiingereza na Kiarishi ni lugha zinazozungumzwa kwenye visiwa viwili vilivyo karibu sana, ni lugha tofauti kabisa zenye miundo tofauti ya sarufi.
+Tafsiri rahisi husababisha tafsiri mbaya (na wakati mwingine za kuchekesha) : `I feel happy` hutafsiriwa moja kwa moja kuwa `Mise bhraitheann athas` kwa Kiayalandi. Hiyo inamaanisha (moja kwa moja) `me feel happy` na si sentensi sahihi ya Kiayalandi. Ingawa Kiingereza na Kiayalandi ni lugha zinazozungumzwa kwenye visiwa viwili vilivyo jirani sana, ni lugha tofauti sana zenye miundo tofauti ya sarufi.
 
-> Unaweza kutazama baadhi ya video kuhusu mila za lugha ya Kiarishi kama [hii](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Unaweza kutazama baadhi ya video kuhusu mila za kiisimu za Kiayalandi kama vile [hii](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Njia za kujifunza kwa mashine
+### Mbinu za kujifunza kwa mashine
 
-Hadi sasa, umejifunza kuhusu njia ya sheria rasmi kwa usindikaji wa lugha asilia. Njia nyingine ni kupuuza maana ya maneno, na _badala yake kutumia kujifunza kwa mashine kutambua mifumo_. Hii inaweza kufanya kazi katika tafsiri ikiwa una maandishi mengi (*corpus*) au maandishi (*corpora*) katika lugha ya asili na lengwa.
+Kufikia sasa, umejifunza kuhusu mbinu ya uchakataji wa lugha asilia inayotumia kanuni rasmi. Mbinu nyingine ni kupuuza maana ya maneno, na _badala yake kutumia ujifunzaji wa mashine kutambua ruwaza_. Hii inaweza kusaidia katika tafsiri ikiwa una maandishi mengi (mkusanyiko *wa maandishi*) au maandishi (*mikusanyiko ya maandishi*) katika lugha chanzi na lugha lengwa.
 
-Kwa mfano, fikiria kesi ya *Pride and Prejudice*, riwaya maarufu ya Kiingereza iliyoandikwa na Jane Austen mwaka wa 1813. Ikiwa utachunguza kitabu hicho kwa Kiingereza na tafsiri ya binadamu ya kitabu hicho kwa *Kifaransa*, unaweza kutambua misemo katika moja ambayo imetafsiriwa _kiidiomatikali_ katika nyingine. Utafanya hivyo kwa muda mfupi.
+Kwa mfano, fikiria kisa cha *Pride and Prejudice*, riwaya maarufu ya Kiingereza iliyoandikwa na Jane Austen mwaka 1813. Ukichunguza kitabu hicho kwa Kiingereza na tafsiri ya kibinadamu ya kitabu hicho kwa *Kifaransa*, unaweza kutambua virai katika lugha moja ambavyo _kimafungu_ vimetafsiriwa katika lugha nyingine. Utafanya hivyo baada ya muda mfupi.
 
-Kwa mfano, wakati kifungu cha Kiingereza kama `I have no money` kinatafsiriwa moja kwa moja kuwa Kifaransa, kinaweza kuwa `Je n'ai pas de monnaie`. "Monnaie" ni neno la Kifaransa lenye maana ya 'false cognate', kwani 'money' na 'monnaie' si sawa. Tafsiri bora ambayo binadamu anaweza kufanya ingekuwa `Je n'ai pas d'argent`, kwa sababu inawasilisha vyema maana kwamba huna pesa (badala ya 'chenji' ambayo ndiyo maana ya 'monnaie').
+Kwa mfano, kirai cha Kiingereza kama `I have no money` kitafsiriwapo moja kwa moja kwa Kifaransa, kinaweza kuwa `Je n'ai pas de monnaie`. “Monnaie” ni “false cognate” gumu kwa Kifaransa, kwa kuwa “money” na “monnaie” si visawe. Tafsiri bora zaidi ambayo mtafsiri wa kibinadamu angeweza kutumia ni `Je n'ai pas d'argent`, kwa sababu inaeleza vyema zaidi maana ya kutokuwa na pesa (badala ya “chenji” ambayo ndiyo maana ya “monnaie”).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/sw/monnaie.606c5fa8369d5c3b.webp)
 
 > Picha na [Jen Looper](https://twitter.com/jenlooper)
 
-Ikiwa modeli ya ML ina tafsiri za binadamu za kutosha kujenga modeli, inaweza kuboresha usahihi wa tafsiri kwa kutambua mifumo ya kawaida katika maandishi ambayo yamewahi kutafsiriwa na wataalamu wa binadamu wa lugha zote mbili.
+Ikiwa modeli ya ML ina tafsiri za kutosha zilizofanywa na binadamu ili kujifunza kutokana nazo, inaweza kuboresha usahihi wa tafsiri kwa kutambua ruwaza za kawaida katika maandishi yaliyotafsiriwa awali na wazungumzaji stadi wa lugha zote mbili.
 
 ### Zoezi - tafsiri
 
-Unaweza kutumia `TextBlob` kutafsiri sentensi. Jaribu mstari maarufu wa kwanza wa **Pride and Prejudice**:
+`TextBlob.translate()` iliondolewa katika TextBlob 0.18.0. Tumia `GoogleTranslator` kutoka kwenye maktaba ya `deep-translator` kutafsiri sentensi badala yake. Ihifadhi `TextBlob` kwa zoezi la uchanganuzi wa hisia hapa chini.
+
+Sakinisha maktaba katika mazingira yako amilifu ya Python:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Jaribu mstari maarufu wa kwanza wa **Pride and Prejudice**:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` inafanya kazi nzuri sana katika tafsiri: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate inaweza kutoa tafsiri kama hii: “Ni ukweli unaotambuliwa kote kwamba mwanamume mseja mwenye mali nyingi anahitaji mke”!”. Matokeo halisi yanaweza kubadilika kadiri huduma inavyosasishwa.
 
-Inaweza kusemwa kwamba tafsiri ya TextBlob ni sahihi zaidi, kwa kweli, kuliko tafsiri ya Kifaransa ya 1932 ya kitabu hicho na V. Leconte na Ch. Pressoir:
+Inaweza kusemwa kwamba tafsiri hii ya mashine ni sahihi zaidi, kwa kweli, kuliko tafsiri ya Kifaransa ya kitabu iliyofanywa mwaka 1932 na V. Leconte na Ch. Pressoir:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+“Ni ukweli wa jumla kwamba mwanamume mseja mwenye mali nyingi hutamani kuoa, na, hata kama mtu hajui mengi kuhusu hisia zake kuhusu jambo hilo, anapohamia makazi mapya, wazo hili limekita sana katika akili za majirani zake hivi kwamba mara moja humchukulia kuwa mali halali ya mmoja wa binti zao.”
 
-Katika kesi hii, tafsiri iliyoongozwa na ML inafanya kazi bora zaidi kuliko mtafsiri wa binadamu ambaye anaweka maneno yasiyo ya lazima katika mdomo wa mwandishi wa asili kwa 'ufafanuzi'.
+Katika kisa hiki, tafsiri iliyosaidiwa na ML imefanya kazi bora zaidi kuliko mtafsiri wa kibinadamu, ambaye anaweka maneno yasiyohitajika kinywani mwa mwandishi wa awali kwa kisingizio cha “uwazi”.
 
-> Nini kinaendelea hapa? Na kwa nini TextBlob ni nzuri sana katika tafsiri? Naam, nyuma ya pazia, inatumia Google translate, AI ya kisasa inayoweza kuchanganua mamilioni ya misemo kutabiri mistari bora kwa kazi husika. Hakuna kitu cha mwongozo kinachoendelea hapa na unahitaji muunganisho wa mtandao kutumia `blob.translate`.
+> Nini kinaendelea hapa? Chinichini, `GoogleTranslator` hutumia Google Translate, AI ya hali ya juu inayoweza kuchanganua mamilioni ya virai ili kutabiri mfuatano bora wa maneno kwa kazi husika. Mfano huu unahitaji muunganisho wa intaneti lakini hauhitaji ufunguo wa API. Hutuma maandishi kwenye huduma ya nje, kwa hiyo usitumie maandishi nyeti au ya faragha. Upatikanaji wa huduma na vikomo vya matumizi vinaweza kuathiri zoezi hili.
 
-✅ Jaribu sentensi zaidi. Ipi ni bora, ML au tafsiri ya binadamu? Katika hali zipi?
+✅ Jaribu sentensi nyingine zaidi. Ipi ni bora, tafsiri ya ML au ya binadamu? Katika hali zipi?
 
-## Uchambuzi wa hisia
+## Uchanganuzi wa hisia
 
-Eneo lingine ambapo kujifunza kwa mashine kunaweza kufanya kazi vizuri sana ni uchambuzi wa hisia. Njia isiyo ya ML ya hisia ni kutambua maneno na misemo ambayo ni 'chanya' na 'hasi'. Kisha, ukizingatia kipande kipya cha maandishi, hesabu thamani ya jumla ya maneno chanya, hasi na ya kawaida ili kutambua hisia za jumla.
+Eneo jingine ambalo ujifunzaji wa mashine unaweza kufanya kazi vizuri sana ni uchanganuzi wa hisia. Mbinu isiyotumia ML ya kuchanganua hisia ni kutambua maneno na virai vilivyo “chanya” na “hasi”. Kisha, unapopewa kipande kipya cha maandishi, hesabu jumla ya thamani za maneno chanya, hasi na yasiyoegemea upande wowote ili kutambua hisia za jumla. 
 
-Njia hii inaweza kudanganywa kwa urahisi kama ulivyoona katika kazi ya Marvin - sentensi `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` ni sentensi ya hisia hasi ya kejeli, lakini algoriti rahisi hugundua 'great', 'wonderful', 'glad' kama chanya na 'waste', 'lost' na 'dark' kama hasi. Hisia za jumla zinavurugwa na maneno haya yanayokinzana.
+Mbinu hii inaweza kudanganywa kwa urahisi kama ulivyoona katika kazi ya Marvin—sentensi `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` ina hisia za kejeli na hasi, lakini algoriti rahisi hutambua “nzuri sana”, “ya kupendeza” na “ninafurahi” kuwa chanya, na “upotevu”, “iliyopotea” na “giza” kuwa hasi. Hisia za jumla hupotoshwa na maneno haya yanayokinzana.
 
-✅ Simama kidogo na fikiria jinsi tunavyowasilisha kejeli kama wazungumzaji wa binadamu. Miondoko ya sauti ina jukumu kubwa. Jaribu kusema kifungu "Well, that film was awesome" kwa njia tofauti ili kugundua jinsi sauti yako inavyowasilisha maana.
+✅ Simama kidogo na ufikirie jinsi sisi binadamu tunavyoonyesha kejeli. Mabadiliko ya toni yana jukumu kubwa. Jaribu kusema kirai “Naam, filamu hiyo ilikuwa nzuri sana” kwa njia tofauti ili kugundua jinsi sauti yako inavyowasilisha maana.
 
-### Njia za ML
+### Mbinu za ML
 
-Njia ya ML ingekuwa kukusanya kwa mikono maandishi hasi na chanya - tweets, au hakiki za filamu, au chochote ambacho binadamu ametoa alama *na* maoni yaliyoandikwa. Kisha mbinu za NLP zinaweza kutumika kwa maoni na alama, ili mifumo ijitokeze (mfano, hakiki chanya za filamu huwa na kifungu 'Oscar worthy' zaidi kuliko hakiki hasi za filamu, au hakiki chanya za migahawa husema 'gourmet' zaidi kuliko 'disgusting').
+Mbinu ya ML ingekuwa kukusanya mwenyewe maandishi hasi na chanya—machapisho ya Twitter, au tathmini za filamu, au chochote ambacho binadamu amekipa alama *na* maoni yaliyoandikwa. Kisha mbinu za NLP zinaweza kutumiwa kwenye maoni na alama, ili ruwaza zijitokeze (kwa mfano, tathmini chanya za filamu huwa na kirai “kinastahili Oscar” mara nyingi zaidi kuliko tathmini hasi za filamu, au tathmini chanya za mikahawa hutumia “vyakula vya kiwango cha juu” mara nyingi zaidi kuliko “vinachukiza”).
 
-> ⚖️ **Mfano**: Ikiwa unafanya kazi katika ofisi ya mwanasiasa na kuna sheria mpya inayojadiliwa, wapiga kura wanaweza kuandika barua pepe kwa ofisi hiyo wakiiunga mkono au kupinga sheria hiyo mpya. Tuseme umepewa jukumu la kusoma barua pepe na kuzipanga katika mafungu 2, *kwa* na *dhidi*. Ikiwa kuna barua pepe nyingi, unaweza kuzidiwa ukijaribu kuzisoma zote. Je, si ingekuwa vizuri ikiwa bot ingeweza kuzisoma zote kwa niaba yako, kuzielewa na kukuambia barua pepe ipi inapaswa kuwa katika fungu gani? 
+> ⚖️ **Mfano**: Ikiwa ungefanya kazi katika ofisi ya mwanasiasa na kungekuwa na sheria mpya inayojadiliwa, wapiga kura wangeweza kuiandikia ofisi hiyo barua pepe za kuunga mkono au kupinga sheria hiyo mpya. Tuseme umepewa jukumu la kusoma barua pepe na kuzipanga katika marundo mawili, *zinazounga mkono* na *zinazopinga*. Kama kungekuwa na barua pepe nyingi, huenda ungezidiwa na kazi ya kuzijisomea zote. Je, haingekuwa vizuri kama roboti ingeweza kuzisoma zote kwa niaba yako, kuzielewa na kukuambia kila barua pepe inafaa kuwekwa katika rundo gani? 
 > 
-> Njia moja ya kufanikisha hilo ni kutumia Kujifunza kwa Mashine. Ungefundisha modeli kwa sehemu ya barua pepe za *dhidi* na sehemu ya barua pepe za *kwa*. Modeli ingekuwa na mwelekeo wa kuhusisha misemo na maneno na upande wa dhidi na upande wa kwa, *lakini haingeweza kuelewa maudhui yoyote*, isipokuwa kwamba maneno na mifumo fulani ina uwezekano mkubwa wa kuonekana katika barua pepe za *dhidi* au *kwa*. Ungeijaribu na barua pepe ambazo hukuzitumia kufundisha modeli, na kuona ikiwa inafikia hitimisho sawa na ulilofikia. Kisha, mara tu unapokuwa na furaha na usahihi wa modeli, ungeweza kushughulikia barua pepe za baadaye bila kulazimika kusoma kila moja.
+> Njia moja ya kufanikisha hilo ni kutumia Ujifunzaji wa Mashine. Ungefundisha modeli kwa sehemu ya barua pepe *zinazopinga* na sehemu ya barua pepe *zinazounga mkono* . Modeli ingeelekea kuhusisha virai na maneno na upande wa upinzani au uungaji mkono, *lakini isingeielewa maudhui yoyote*, ingejifunza tu kwamba maneno na ruwaza fulani zina uwezekano mkubwa wa kuonekana katika barua pepe *ya kupinga* au ya *kuunga mkono* . Ungeweza kuijaribu kwa barua pepe ambazo hukuzitumia kuifundisha modeli, na kuona kama ingefikia hitimisho sawa na lako. Kisha, baada ya kuridhishwa na usahihi wa modeli, ungeweza kuchakata barua pepe za baadaye bila kusoma kila moja.
 
-✅ Je, mchakato huu unafanana na michakato uliyotumia katika masomo ya awali?
+✅ Je, mchakato huu unafanana na michakato uliyotumia katika masomo yaliyotangulia?
 
-## Zoezi - sentensi za hisia
+## Zoezi - sentensi zenye hisia
 
-Hisia hupimwa kwa *polarity* ya -1 hadi 1, ikimaanisha -1 ni hisia hasi zaidi, na 1 ni hisia chanya zaidi. Hisia pia hupimwa kwa alama ya 0 - 1 kwa usawa (0) na maoni binafsi (1).
+Hisia hupimwa kwa kutumia *kiwango cha mwelekeo* cha -1 hadi 1; -1 humaanisha hisia hasi zaidi, na 1 humaanisha hisia chanya zaidi. Hisia pia hupimwa kwa alama ya 0 hadi 1 ya kutopendelea upande wowote (0) na ubinafsi (1).
 
-Angalia tena *Pride and Prejudice* ya Jane Austen. Maandishi yanapatikana hapa [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Sampuli hapa chini inaonyesha programu fupi inayochambua hisia za sentensi za kwanza na za mwisho kutoka kitabu hicho na kuonyesha polarity ya hisia zake na alama ya usawa/maoni binafsi.
+Chunguza tena *Pride and Prejudice*. Maandishi yanapatikana hapa kwenye [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Mfano ulio hapa chini unaonyesha programu fupi inayochanganua hisia za sentensi za kwanza na za mwisho za kitabu na kuonyesha mwelekeo na ubinafsi wa hisia zake/alama ya kutopendelea upande wowote.
 
-Unapaswa kutumia maktaba ya `TextBlob` (iliyotajwa hapo juu) kuamua `sentiment` (huna haja ya kuandika kikokotoo chako cha hisia) katika kazi ifuatayo.
+Unapaswa kutumia maktaba ya `TextBlob` TextBlob (iliyoelezwa hapo juu) kubaini `sentiment` (huhitaji kuandika kikokotoo chako cha hisia) katika kazi ifuatayo.
 
 ```python
 from textblob import TextBlob
@@ -119,7 +127,7 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Unaona matokeo yafuatayo:
+Utaona matokeo yafuatayo:
 
 ```output
 It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
@@ -130,62 +138,65 @@ Darcy, as well as Elizabeth, really loved them; and they were
       uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
 ```
 
-## Changamoto - angalia polarity ya hisia
+## Changamoto - angalia mwelekeo wa hisia
 
-Kazi yako ni kuamua, kwa kutumia polarity ya hisia, ikiwa *Pride and Prejudice* ina sentensi chanya kabisa zaidi kuliko hasi kabisa. Kwa kazi hii, unaweza kudhani kwamba alama ya polarity ya 1 au -1 ni chanya kabisa au hasi kabisa mtawalia.
+Kazi yako ni kubaini, kwa kutumia mwelekeo wa hisia, ikiwa *Pride and Prejudice* ina sentensi chanya kabisa nyingi kuliko sentensi hasi kabisa. Kwa kazi hii, unaweza kudhani kwamba alama ya mwelekeo ya 1 au -1 inamaanisha chanya kabisa au hasi kabisa mtawalia.
 
 **Hatua:**
 
-1. Pakua [nakala ya Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) kutoka Project Gutenberg kama faili ya .txt. Ondoa metadata mwanzoni na mwishoni mwa faili, ukiacha maandishi ya asili pekee
-2. Fungua faili hiyo katika Python na uchukue yaliyomo kama kamba
-3. Unda TextBlob kwa kutumia kamba ya kitabu
-4. Changanua kila sentensi katika kitabu kwa mzunguko
-   1. Ikiwa polarity ni 1 au -1 hifadhi sentensi hiyo katika array au orodha ya ujumbe chanya au hasi
-5. Mwishoni, chapisha sentensi zote chanya na hasi (kando) na idadi ya kila moja.
+1. Pakua [nakala ya Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) kutoka Project Gutenberg kama faili la .txt. Ondoa metadata iliyo mwanzoni na mwishoni mwa faili, ukiacha maandishi asilia pekee
+2. Fungua faili katika Python na utoe maudhui yake kama mfuatano wa maandishi
+3. Unda TextBlob kwa kutumia mfuatano wa kitabu
+4. Changanua kila sentensi katika kitabu kwa kutumia kitanzi
+   1. Ikiwa mwelekeo ni 1 au -1, hifadhi sentensi hiyo katika safu au orodha ya ujumbe chanya au hasi
+5. Mwishoni, chapisha sentensi zote chanya na hasi (kando) pamoja na idadi ya kila aina.
 
-Hapa kuna [suluhisho la sampuli](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Huu hapa ni mfano wa [suluhisho](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Maswali ya Maarifa
+✅ Jaribio la Maarifa
 
-1. Hisia zinategemea maneno yanayotumika katika sentensi, lakini je, msimbo *unaelewa* maneno hayo?
-2. Je, unadhani polarity ya hisia ni sahihi, au kwa maneno mengine, je, *unakubaliana* na alama hizo?
-   1. Hasa, je, unakubaliana au hukubaliani na polarity chanya kabisa ya sentensi zifuatazo?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
-      * I am so happy!
-      * Your idea of the ponies is delightful.
-   2. Sentensi 3 zifuatazo zilipimwa na polarity chanya kabisa, lakini ukisoma kwa makini, si sentensi chanya. Kwa nini uchambuzi wa hisia ulifikiri ni sentensi chanya?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Je, unakubaliana au hukubaliani na polarity hasi kabisa ya sentensi zifuatazo?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+1. Hisia hutegemea maneno yaliyotumiwa katika sentensi, lakini je, msimbo *unaelewa* maneno hayo?
+2. Je, unafikiri mwelekeo wa hisia ni sahihi, au kwa maneno mengine, je, *unakubaliana* na alama hizo?
+   1. Hasa, je, unakubaliana au hukubaliani na mwelekeo chanya kabisa wa **chanya** katika sentensi zifuatazo?
+      * “Una baba bora sana, wasichana!,” alisema alipofunga mlango.
+      * “Nadhani umemaliza kumchunguza Bw. Darcy,” alisema Miss Bingley; “na tafadhali, matokeo ni yapi?” “Nimeshawishika kabisa kutokana na uchunguzi huo kwamba Bw. Darcy hana kasoro yoyote.”
+      * Inashangaza jinsi mambo ya aina hii hutokea!
+      * Nachukia sana mambo ya aina hiyo.
+      * Charlotte ni msimamizi bora sana, bila shaka.
+      * “Hili linapendeza sana kweli!
+      * Nina furaha sana!
+      * Wazo lako kuhusu farasi wadogo linapendeza.
+   2. Sentensi 3 zinazofuata zilipewa alama ya hisia chanya kabisa, lakini ukizisoma kwa makini, si sentensi chanya. Kwa nini uchanganuzi wa hisia ulizitambua kuwa sentensi chanya?
+      * Nitafurahi sana, atakapoondoka Netherfield!.” “Laiti ningeweza kusema jambo la kukufariji,” Elizabeth akajibu; “lakini kabisa siwezi kufanya hivyo.”
+      * Laiti ningeweza kukuona ukiwa na furaha!
+      * Dhiki yetu, mpendwa Lizzy, ni kubwa sana.
+   3. Je, unakubaliana au hukubaliani na mwelekeo hasi kabisa wa **hasi** katika sentensi zifuatazo?
+      - Kila mtu anachukizwa na kiburi chake.
+      - “Ningependa kujua anavyotenda akiwa na watu asiowafahamu.” “Basi utasikia—lakini jitayarishe kwa jambo la kutisha sana.”
+      - Kusimama huko kulikuwa kutisha kwa hisia za Elizabeth.
+      - Hilo lingekuwa la kutisha!
 
-✅ Mpenzi yeyote wa Jane Austen ataelewa kwamba mara nyingi hutumia vitabu vyake kukosoa vipengele vya kipuuzi vya jamii ya Kiingereza ya Regency. Elizabeth Bennett, mhusika mkuu katika *Pride and Prejudice*, ni mwangalizi wa kijamii mwenye makini (kama mwandishi) na lugha yake mara nyingi ina maana nzito. Hata Mr. Darcy (mpenzi wa hadithi) anabainisha matumizi ya Elizabeth ya lugha ya kucheza na ya kejeli: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Mtu yeyote anayependa sana kazi za Jane Austen ataelewa kwamba mara nyingi hutumia vitabu vyake kukosoa vipengele vya kejeli zaidi vya jamii ya Kiingereza ya kipindi cha Regency. Elizabeth Bennett, mhusika mkuu katika *Pride and Prejudice*, ni mchunguzi makini wa jamii (kama mwandishi mwenyewe) na lugha yake mara nyingi ina maana fiche nyingi. Hata Bw. Darcy (anayependwa na mhusika mkuu katika hadithi) anabainisha matumizi ya Elizabeth ya lugha ya utani na kejeli: “Nimekuwa na furaha ya kukufahamu kwa muda wa kutosha kujua kwamba unafurahia sana kutoa mara kwa mara maoni ambayo kwa kweli si yako.”
 
 ---
 
 ## 🚀Changamoto
 
-Je, unaweza kumfanya Marvin kuwa bora zaidi kwa kuchambua vipengele vingine kutoka kwa maoni ya mtumiaji?
+Je, unaweza kumfanya Marvin awe bora zaidi kwa kutoa vipengele vingine kutoka kwenye ingizo la mtumiaji?
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
 ## Mapitio na Kujisomea
-Kuna njia nyingi za kuchambua hisia kutoka kwa maandishi. Fikiria matumizi ya kibiashara ambayo yanaweza kutumia mbinu hii. Fikiria jinsi inaweza kwenda kombo. Soma zaidi kuhusu mifumo ya kisasa inayofaa kwa biashara ambayo huchambua hisia kama [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Jaribu baadhi ya sentensi kutoka "Pride and Prejudice" hapo juu na uone kama inaweza kugundua nyongeza ya maana.
 
-## Kazi
+Kuna njia nyingi za kuchanganua hisia katika maandishi. Fikiria matumizi ya kibiashara yanayoweza kutumia mbinu hii. Fikiria jinsi mambo yanavyoweza kwenda mrama. Soma zaidi kuhusu mifumo ya kisasa iliyo tayari kutumiwa na makampuni inayochanganua hisia, kama vile [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Jaribu baadhi ya sentensi za Pride and Prejudice zilizo hapo juu uone kama inaweza kutambua nuances.
 
-[Leseni ya kishairi](assignment.md)
+## Kazi ya kuwasilisha 
+
+[Uhuru wa kishairi](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
