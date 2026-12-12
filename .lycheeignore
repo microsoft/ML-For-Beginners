@@ -1,7 +1,8 @@
-# Links that exist but cannot be checked by automated link checkers.
+# Exact URLs that exist but cannot be checked by automated link checkers.
 # Each entry was confirmed live by another method on 2026-12-12. Add an
 # entry only after confirming the page exists, and remove it once the host
-# can be checked again. Fix or replace dead links instead of listing them.
+# can be checked again. Anchor every exception to its verified URL so other
+# pages on the same host are still checked. Fix or replace dead links instead.
 
 # GitHub shows watcher and stargazer lists only to signed-in users; logged-out
 # requests get 404 even with a token.
@@ -9,20 +10,26 @@
 
 # The server's certificate chain fails OpenSSL and rustls verification
 # (OpenSSL code 21), although the pages load in browsers.
-^https://online\.stat\.psu\.edu/
+^https://online\.stat\.psu\.edu/stat501/Lesson09(?:#polynomial-regression-examples)?$
+^https://online\.stat\.psu\.edu/stat510/Lesson01$
 
 # Bot protection answers automated clients with 403 or 400 (sometimes
 # intermittently). Pages confirmed with the Stack Exchange API, Crossref,
 # browser requests or a recent search index.
-^https://(stats|datascience|softwareengineering)\.stackexchange\.com/questions/
-^https://cacm\.acm\.org/
-^https://wordnet\.princeton\.edu/
-^https://www\.npmjs\.com/
-^https://nuforc\.org/
-^https://www\.sciencedirect\.com/
-^https://www\.thespruceeats\.com/
-^https://www\.chicagobusiness\.com/
-^https://portal\.azure\.com/
+^https://stats\.stackexchange\.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226(?:#21226)?$
+^https://datascience\.stackexchange\.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering$
+^https://softwareengineering\.stackexchange\.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining$
+^https://cacm\.acm\.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract$
+^https://wordnet\.princeton\.edu/?$
+^https://www\.npmjs\.com/?$
+^https://www\.npmjs\.com/package/http-server$
+^https://nuforc\.org/?$
+^https://www\.sciencedirect\.com/science/article/abs/pii/S0306457321001035(?:#:~:text=1\.,studies%20over%20large%20historical%20sources\.)?$
+^https://www\.sciencedirect\.com/science/article/pii/S2451945616302914$
+^https://www\.sciencedirect\.com/topics/computer-science/recommendation-engine$
+^https://www\.thespruceeats\.com/how-much-is-a-bushel-1389308$
+^https://www\.chicagobusiness\.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices$
+^https://portal\.azure\.com/?$
 
 # Springer refuses automated requests; Crossref confirms this DOI is registered
 # to the "Clustering" entry on link.springer.com.
@@ -30,5 +37,6 @@
 
 # TLS handshake or HTTP/2 protocol failures with automated clients; both pages
 # are live in a recent search index.
-^https://(www\.)?grammarly\.com/
-^https://business\.adobe\.com/
+^https://grammarly\.com/?$
+^https://www\.grammarly\.com/blog/engineering/mitigating-gender-bias-in-autocorrect/?$
+^https://business\.adobe\.com/blog/basics/cluster-analysis$
