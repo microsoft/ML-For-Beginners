@@ -1,105 +1,105 @@
 # Wprowadzenie do przetwarzania języka naturalnego
 
-Ta lekcja obejmuje krótką historię i ważne pojęcia związane z *przetwarzaniem języka naturalnego*, poddziedziną *lingwistyki komputerowej*.
+Ta lekcja obejmuje krótką historię i ważne pojęcia związane z *przetwarzaniem języka naturalnego*, — dziedziną będącą podobszarem *lingwistyki komputerowej*.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Wprowadzenie
 
-NLP, jak jest powszechnie nazywane, to jedna z najbardziej znanych dziedzin, w których uczenie maszynowe zostało zastosowane i używane w oprogramowaniu produkcyjnym.
+NLP, jak powszechnie nazywa się tę dziedzinę, jest jednym z najbardziej znanych obszarów, w których uczenie maszynowe znalazło zastosowanie i jest wykorzystywane w oprogramowaniu produkcyjnym.
 
-✅ Czy możesz pomyśleć o oprogramowaniu, którego używasz codziennie, a które prawdopodobnie zawiera elementy NLP? A co z programami do edycji tekstu lub aplikacjami mobilnymi, których używasz regularnie?
+✅ Czy potrafisz wymienić używane na co dzień oprogramowanie, które prawdopodobnie wykorzystuje NLP? A co z programami do edycji tekstu lub aplikacjami mobilnymi, z których regularnie korzystasz?
 
 Dowiesz się o:
 
-- **Idei języków**. Jak rozwijały się języki i jakie były główne obszary badań.
-- **Definicjach i pojęciach**. Poznasz definicje i pojęcia dotyczące tego, jak komputery przetwarzają tekst, w tym analizę składniową, gramatykę oraz identyfikację rzeczowników i czasowników. W tej lekcji znajdziesz kilka zadań programistycznych oraz wprowadzenie do ważnych koncepcji, które później nauczysz się kodować w kolejnych lekcjach.
+- **Idei języków**. Tym, jak rozwijały się języki i jakie były główne obszary badań.
+- **Definicjach i pojęciach**. Poznasz również definicje i pojęcia związane z przetwarzaniem tekstu przez komputery, w tym analizą składniową, gramatyką oraz rozpoznawaniem rzeczowników i czasowników. W tej lekcji znajdziesz kilka zadań programistycznych i poznasz kilka ważnych pojęć, które wykorzystasz później, pisząc kod w kolejnych lekcjach.
 
 ## Lingwistyka komputerowa
 
-Lingwistyka komputerowa to dziedzina badań i rozwoju, która od wielu dekad zajmuje się tym, jak komputery mogą pracować z językami, a nawet je rozumieć, tłumaczyć i komunikować się za ich pomocą. Przetwarzanie języka naturalnego (NLP) to pokrewna dziedzina, skupiająca się na tym, jak komputery mogą przetwarzać języki "naturalne", czyli ludzkie.
+Lingwistyka komputerowa to dziedzina badań i rozwoju, która od wielu dziesięcioleci zajmuje się tym, jak komputery mogą pracować z językami, a nawet je rozumieć, tłumaczyć i się nimi komunikować. Przetwarzanie języka naturalnego (NLP) to pokrewna dziedzina skupiająca się na tym, jak komputery mogą przetwarzać „naturalne”, czyli ludzkie języki.
 
-### Przykład - dyktowanie na telefonie
+### Przykład — dyktowanie w telefonie
 
-Jeśli kiedykolwiek dyktowałeś coś swojemu telefonowi zamiast pisać lub zadawałeś pytanie wirtualnemu asystentowi, Twoja mowa została przekształcona w formę tekstową, a następnie przetworzona lub *zanalizowana* w języku, którym się posługiwałeś. Wykryte słowa kluczowe zostały następnie przetworzone na format, który telefon lub asystent mógł zrozumieć i na jego podstawie podjąć działanie.
+Jeśli kiedykolwiek dyktowałeś coś do telefonu zamiast pisać albo zadałeś pytanie wirtualnemu asystentowi, Twoja wypowiedź została przekształcona w tekst, a następnie przetworzona lub *przeanalizowana składniowo* na podstawie użytego przez Ciebie języka. Wykryte słowa kluczowe zostały następnie przekształcone do formatu, który telefon lub asystent mógł zrozumieć i na który mógł zareagować.
 
-![comprehension](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Prawdziwe zrozumienie językowe jest trudne! Obraz autorstwa [Jen Looper](https://twitter.com/jenlooper)
+![rozumienie](../../../../translated_images/pl/comprehension.619708fc5959b0f6.webp)
+> Prawdziwe rozumienie języka jest trudne! Ilustracja autorstwa [Jen Looper](https://twitter.com/jenlooper)
 
-### Jak to jest możliwe?
+### Jak powstaje ta technologia?
 
-Jest to możliwe dzięki temu, że ktoś napisał program komputerowy, który to umożliwia. Kilka dekad temu niektórzy pisarze science fiction przewidywali, że ludzie będą głównie rozmawiać ze swoimi komputerami, a komputery zawsze będą dokładnie rozumieć, co mają na myśli. Niestety, okazało się, że jest to trudniejszy problem, niż wielu sobie wyobrażało, i choć dziś jest to problem znacznie lepiej zrozumiany, nadal istnieją znaczące wyzwania w osiągnięciu "doskonałego" przetwarzania języka naturalnego, szczególnie w kontekście rozumienia znaczenia zdania. Szczególnie trudne jest rozumienie humoru czy wykrywanie emocji, takich jak sarkazm, w zdaniu.
+Jest to możliwe, ponieważ ktoś napisał program komputerowy, który to robi. Kilkadziesiąt lat temu niektórzy autorzy science fiction przewidywali, że ludzie będą rozmawiać z komputerami, a komputery zawsze będą dokładnie rozumieć, co mają na myśli. Niestety, okazało się, że to problem trudniejszy, niż wielu sobie wyobrażało. Choć dziś rozumiemy go znacznie lepiej, osiągnięcie „doskonałego” przetwarzania języka naturalnego w zakresie rozumienia znaczenia zdań nadal wiąże się z poważnymi wyzwaniami. Szczególnie trudno jest zrozumieć humor lub wykryć emocje, takie jak sarkazm, w zdaniu.
 
-W tym momencie możesz przypomnieć sobie lekcje w szkole, na których nauczyciel omawiał części gramatyczne zdania. W niektórych krajach uczniowie uczą się gramatyki i lingwistyki jako osobnego przedmiotu, ale w wielu krajach te tematy są częścią nauki języka: albo ojczystego w szkole podstawowej (nauka czytania i pisania), albo drugiego języka w szkole średniej. Nie martw się, jeśli nie jesteś ekspertem w rozróżnianiu rzeczowników od czasowników czy przysłówków od przymiotników!
+Być może pamiętasz teraz lekcje w szkole, podczas których nauczyciel omawiał części mowy w zdaniu. W niektórych krajach uczniowie uczą się gramatyki i językoznawstwa jako osobnego przedmiotu, ale w wielu miejscach zagadnienia te są częścią nauki języka: ojczystego, w szkole podstawowej, podczas (nauki czytania i pisania) albo drugiego języka w szkole ponadpodstawowej czy średniej. Nie martw się, jeśli nie potrafisz odróżniać rzeczowników od czasowników ani przysłówków od przymiotników!
 
-Jeśli masz trudności z rozróżnieniem *czasu teraźniejszego prostego* od *czasu teraźniejszego ciągłego*, nie jesteś sam. To trudne dla wielu osób, nawet rodzimych użytkowników języka. Dobrą wiadomością jest to, że komputery są naprawdę dobre w stosowaniu formalnych reguł, a Ty nauczysz się pisać kod, który potrafi *analizować składnię* zdania równie dobrze jak człowiek. Większym wyzwaniem, które później zbadamy, jest rozumienie *znaczenia* i *emocji* zawartych w zdaniu.
+Jeśli masz trudności z rozróżnieniem *czasu teraźniejszego prostego* i *czasu teraźniejszego ciągłego*, nie jesteś sam. To trudne zagadnienie dla wielu osób, nawet dla rodzimych użytkowników języka. Dobra wiadomość jest taka, że komputery świetnie radzą sobie ze stosowaniem formalnych reguł, a Ty nauczysz się pisać kod, który potrafi *analizować składniowo* zdania równie dobrze jak człowiek. Większym wyzwaniem, które omówisz później, jest rozumienie *znaczenia*, i *wydźwięku emocjonalnego*, zdania.
 
 ## Wymagania wstępne
 
-Głównym wymaganiem wstępnym dla tej lekcji jest umiejętność czytania i rozumienia języka, w którym jest napisana. Nie ma tu problemów matematycznych ani równań do rozwiązania. Choć pierwotny autor napisał tę lekcję po angielsku, jest ona również tłumaczona na inne języki, więc możesz czytać tłumaczenie. W przykładach używane są różne języki (aby porównać różne reguły gramatyczne różnych języków). Te fragmenty *nie* są tłumaczone, ale tekst objaśniający jest, więc znaczenie powinno być jasne.
+Głównym wymaganiem wstępnym do tej lekcji jest umiejętność czytania i rozumienia jej języka. Nie ma tu zadań matematycznych ani równań do rozwiązania. Choć autor napisał tę lekcję po angielsku, została ona również przetłumaczona na inne języki, więc możesz czytać jej tłumaczenie. W przykładach wykorzystano kilka różnych języków, aby (porównać zasady gramatyczne obowiązujące w różnych językach). Nie zostały one *przetłumaczone* , ale tekst objaśniający już tak, więc znaczenie powinno być jasne.
 
-Do zadań programistycznych będziesz używać Pythona, a przykłady są napisane w wersji Python 3.8.
+W zadaniach programistycznych będziesz korzystać z języka Python, a przykłady przygotowano w Pythonie 3.8.
 
-W tej sekcji będziesz potrzebować i używać:
+W tej części będziesz potrzebować i korzystać z:
 
-- **Znajomości Pythona 3**. Zrozumienie języka programowania Python 3, w tej lekcji używane są wejścia, pętle, odczyt plików, tablice.
-- **Visual Studio Code + rozszerzenie**. Użyjemy Visual Studio Code i jego rozszerzenia dla Pythona. Możesz również użyć dowolnego IDE dla Pythona.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) to uproszczona biblioteka do przetwarzania tekstu w Pythonie. Postępuj zgodnie z instrukcjami na stronie TextBlob, aby zainstalować ją na swoim systemie (zainstaluj również korpusy, jak pokazano poniżej):
+- **Znajomości Pythona 3**.  Znajomości programowania w Pythonie 3; w tej lekcji wykorzystamy dane wejściowe, pętle, odczyt plików i tablice.
+- **Visual Studio Code + rozszerzenie**. Będziemy korzystać z Visual Studio Code i jego rozszerzenia Python. Możesz też użyć wybranego przez siebie środowiska IDE dla Pythona.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) to uproszczona biblioteka do przetwarzania tekstu dla Pythona. Postępuj zgodnie z instrukcjami na stronie TextBlob, aby zainstalować ją w swoim systemie (i zainstalować również korpusy, jak pokazano poniżej):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Wskazówka: Możesz uruchamiać Pythona bezpośrednio w środowiskach VS Code. Sprawdź [dokumentację](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott), aby uzyskać więcej informacji.
+> 💡 Wskazówka: możesz uruchamiać Pythona bezpośrednio w środowiskach VS Code. Więcej informacji znajdziesz w [dokumentacji](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) .
 
 ## Rozmowa z maszynami
 
-Historia prób nauczenia komputerów rozumienia ludzkiego języka sięga dziesięcioleci, a jednym z pierwszych naukowców, którzy rozważali przetwarzanie języka naturalnego, był *Alan Turing*.
+Historia prób nakłonienia komputerów do rozumienia ludzkiego języka sięga dziesięcioleci wstecz, a jednym z pierwszych naukowców, którzy zainteresowali się przetwarzaniem języka naturalnego, był *Alan Turing*.
 
-### Test Turinga
+### „Test Turinga”
 
-Kiedy Turing badał *sztuczną inteligencję* w latach 50., zastanawiał się, czy można przeprowadzić test konwersacyjny, w którym człowiek i komputer (poprzez korespondencję pisemną) rozmawiają, a człowiek nie jest pewien, czy rozmawia z innym człowiekiem czy z komputerem.
+Kiedy Turing prowadził badania nad *sztuczną inteligencją* w latach 50. XX wieku, zastanawiał się, czy można przeprowadzić test konwersacyjny z udziałem człowieka i komputera (za pośrednictwem korespondencji tekstowej) tak, aby człowiek uczestniczący w rozmowie nie wiedział, czy rozmawia z drugim człowiekiem, czy z komputerem.
 
-Jeśli po pewnym czasie rozmowy człowiek nie byłby w stanie określić, czy odpowiedzi pochodzą od komputera czy nie, czy można powiedzieć, że komputer *myśli*?
+Jeśli po pewnym czasie rozmowy człowiek nie potrafiłby ustalić, czy odpowiedzi pochodzą od komputera, czy nie, czy można by powiedzieć, że komputer *myśli*?
 
-### Inspiracja - 'gra naśladowcza'
+### Inspiracja — „gra w naśladownictwo”
 
-Pomysł ten pochodził z gry towarzyskiej zwanej *Gra naśladowcza*, w której osoba przesłuchująca znajduje się sama w pokoju i ma za zadanie określić, które z dwóch osób (w innym pokoju) są odpowiednio mężczyzną i kobietą. Osoba przesłuchująca może wysyłać notatki i musi wymyślać pytania, na które pisemne odpowiedzi ujawnią płeć tajemniczej osoby. Oczywiście osoby w drugim pokoju próbują zmylić przesłuchującego, odpowiadając w sposób wprowadzający w błąd lub dezorientujący, jednocześnie sprawiając wrażenie, że odpowiadają szczerze.
+Pomysł ten zaczerpnięto z gry towarzyskiej o nazwie *Gra w naśladownictwo* w której przesłuchujący przebywa sam w pokoju i ma ustalić, która z dwóch osób (znajdujących się w innym pokoju) jest mężczyzną, a która kobietą. Przesłuchujący może wysyłać wiadomości i musi wymyślać pytania, na które pisemne odpowiedzi pozwolą ustalić płeć tajemniczej osoby. Oczywiście osoby w drugim pokoju próbują zmylić przesłuchującego, odpowiadając w sposób, który ma go wprowadzić w błąd lub zdezorientować, a jednocześnie sprawiać wrażenie szczerych odpowiedzi.
 
-### Rozwój Elizy
+### Tworzenie Elizy
 
-W latach 60. naukowiec z MIT, *Joseph Weizenbaum*, stworzył [*Elizę*](https://wikipedia.org/wiki/ELIZA), komputerowego "terapeutę", który zadawał człowiekowi pytania i sprawiał wrażenie, że rozumie jego odpowiedzi. Jednakże, choć Eliza potrafiła analizować zdanie i identyfikować pewne konstrukcje gramatyczne oraz słowa kluczowe, aby udzielić sensownej odpowiedzi, nie można było powiedzieć, że *rozumie* zdanie. Jeśli Eliza otrzymała zdanie w formacie "**Jestem** <u>smutny</u>", mogła przekształcić i zastąpić słowa w zdaniu, aby utworzyć odpowiedź "Jak długo **jesteś** <u>smutny</u>".
+W latach 60. XX wieku naukowiec z MIT o nazwisku *Joseph Weizenbaum* stworzył [*Elizę*](https://wikipedia.org/wiki/ELIZA), komputerową „terapeutkę”, która zadawała pytania i sprawiała wrażenie, że rozumie odpowiedzi człowieka. Eliza potrafiła jednak analizować składnię zdań i rozpoznawać niektóre konstrukcje gramatyczne oraz słowa kluczowe, by udzielać sensownych odpowiedzi, ale nie można było powiedzieć, że *rozumie* zdanie. Jeśli Elizie podano zdanie w formacie "**Jestem** <u>smutny</u>”, mogła przestawić i zamienić słowa w zdaniu, tworząc odpowiedź: „Jak długo już jesteś **smutny** <u>?</u>". 
 
-Dawało to wrażenie, że Eliza rozumie wypowiedź i zadaje pytanie uzupełniające, podczas gdy w rzeczywistości zmieniała czas i dodawała kilka słów. Jeśli Eliza nie mogła zidentyfikować słowa kluczowego, dla którego miała odpowiedź, zamiast tego udzielała losowej odpowiedzi, która mogła pasować do wielu różnych wypowiedzi. Elizę można było łatwo oszukać, na przykład jeśli użytkownik napisał "**Jesteś** <u>rowerem</u>", mogła odpowiedzieć "Jak długo **byłem** <u>rowerem</u>?", zamiast bardziej sensownej odpowiedzi.
+Sprawiało to wrażenie, że Eliza zrozumiała wypowiedź i zadała pytanie uzupełniające, podczas gdy w rzeczywistości zmieniała czas i dodawała kilka słów. Jeśli Eliza nie potrafiła rozpoznać słowa kluczowego, dla którego miała przygotowaną odpowiedź, udzielała losowej odpowiedzi, pasującej do wielu różnych wypowiedzi. Łatwo było ją oszukać — na przykład, gdy użytkownik napisał "**Jesteś** rowerem <u>rowerem</u>”, mogła odpowiedzieć: „Od jak dawna jestem **jestem** rowerem <u>rowerem</u>?”, zamiast udzielić bardziej przemyślanej odpowiedzi.
 
-[![Rozmowa z Elizą](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Rozmowa z Elizą")
+[![Rozmowa z Elizą](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć film o oryginalnym programie ELIZA
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film o oryginalnym programie ELIZA
 
-> Uwaga: Możesz przeczytać oryginalny opis [Elizy](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) opublikowany w 1966 roku, jeśli masz konto ACM. Alternatywnie, przeczytaj o Elizie na [wikipedii](https://wikipedia.org/wiki/ELIZA).
+> Uwaga: oryginalny opis [Elizy](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) opublikowany w 1966 roku możesz przeczytać, jeśli masz konto ACM. Możesz też przeczytać o Elizie w [Wikipedii](https://wikipedia.org/wiki/ELIZA)
 
-## Ćwiczenie - kodowanie podstawowego bota konwersacyjnego
+## Ćwiczenie — programowanie prostego bota konwersacyjnego
 
-Bot konwersacyjny, taki jak Eliza, to program, który pobiera dane wejściowe od użytkownika i sprawia wrażenie, że rozumie i inteligentnie odpowiada. W przeciwieństwie do Elizy, nasz bot nie będzie miał wielu reguł, które sprawiają wrażenie inteligentnej rozmowy. Zamiast tego nasz bot będzie miał tylko jedną umiejętność: utrzymywanie rozmowy za pomocą losowych odpowiedzi, które mogą pasować do niemal każdej trywialnej rozmowy.
+Bot konwersacyjny, taki jak Eliza, to program, który pobiera dane od użytkownika i sprawia wrażenie, że rozumie je oraz inteligentnie na nie odpowiada. W przeciwieństwie do Elizy nasz bot nie będzie miał wielu reguł, które sprawiałyby wrażenie inteligentnej rozmowy. Będzie miał tylko jedną funkcję: podtrzymywanie rozmowy za pomocą losowych odpowiedzi, które mogą pasować do niemal każdej prostej konwersacji.
 
-### Plan
+### Plan działania
 
-Twoje kroki przy budowaniu bota konwersacyjnego:
+Oto kolejne kroki podczas tworzenia bota konwersacyjnego:
 
-1. Wyświetl instrukcje informujące użytkownika, jak wchodzić w interakcję z botem
+1. Wyświetl instrukcje wyjaśniające użytkownikowi, jak korzystać z bota
 2. Rozpocznij pętlę
-   1. Pobierz dane wejściowe od użytkownika
-   2. Jeśli użytkownik poprosi o zakończenie, zakończ
-   3. Przetwórz dane wejściowe użytkownika i określ odpowiedź (w tym przypadku odpowiedź jest losowym wyborem z listy możliwych ogólnych odpowiedzi)
+   1. Pobierz dane od użytkownika
+   2. Jeśli użytkownik chce zakończyć, zakończ działanie
+   3. Przetwórz dane użytkownika i określ odpowiedź (w tym przypadku odpowiedzią jest losowy wybór z listy możliwych, ogólnych odpowiedzi)
    4. Wyświetl odpowiedź
-3. Wróć do kroku 2
+3. wróć do kroku 2
 
-### Budowanie bota
+### Tworzenie bota
 
 Stwórzmy teraz bota. Zaczniemy od zdefiniowania kilku fraz.
 
-1. Stwórz tego bota samodzielnie w Pythonie, używając następujących losowych odpowiedzi:
+1. Stwórz samodzielnie tego bota w Pythonie, korzystając z następujących losowych odpowiedzi:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Stwórzmy teraz bota. Zaczniemy od zdefiniowania kilku fraz.
                         "Did you catch the game last night?"]
     ```
 
-    Oto przykładowy wynik, który może Cię poprowadzić (dane wejściowe użytkownika są na liniach zaczynających się od `>`):
+    Oto przykładowy wynik, który może Ci pomóc (dane wprowadzane przez użytkownika znajdują się w wierszach rozpoczynających się od `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,38 +133,40 @@ Stwórzmy teraz bota. Zaczniemy od zdefiniowania kilku fraz.
     It was nice talking to you, goodbye!
     ```
 
-    Jedno z możliwych rozwiązań zadania znajduje się [tutaj](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Jednym z możliwych rozwiązań tego zadania jest [tutaj](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Zatrzymaj się i zastanów
+    ✅ Stop and consider
 
-    1. Czy uważasz, że losowe odpowiedzi mogłyby "oszukać" kogoś, aby pomyślał, że bot faktycznie go rozumie?
-    2. Jakie funkcje musiałby mieć bot, aby być bardziej skutecznym?
-    3. Jeśli bot naprawdę mógłby "rozumieć" znaczenie zdania, czy musiałby "pamiętać" znaczenie poprzednich zdań w rozmowie?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Wyzwanie
 
-Wybierz jeden z elementów "zatrzymaj się i zastanów" powyżej i spróbuj go zaimplementować w kodzie lub napisz rozwiązanie na papierze, używając pseudokodu.
+Wybierz jeden z powyższych punktów „Zatrzymaj się i zastanów”, a następnie spróbuj go zaimplementować w kodzie lub zapisać rozwiązanie na papierze w postaci pseudokodu.
 
-W następnej lekcji dowiesz się o kilku innych podejściach do analizy języka naturalnego i uczenia maszynowego.
+W następnej lekcji poznasz kilka innych metod analizy składniowej języka naturalnego i uczenia maszynowego.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Zapoznaj się z poniższymi odniesieniami jako możliwościami dalszej lektury.
+Zapoznaj się z poniższymi materiałami, aby poszerzyć swoją wiedzę.
 
-### Odniesienia
+### Materiały źródłowe
 
-1. Schubert, Lenhart, "Lingwistyka komputerowa", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "O WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, „Lingwistyka komputerowa”, *Encyklopedia filozofii Stanforda* (wydanie wiosna 2020), Edward N. Zalta (red.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University „O WordNet”. [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
 ## Zadanie 
 
-[Znajdź bota](assignment.md)
+[Wyszukaj bota](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

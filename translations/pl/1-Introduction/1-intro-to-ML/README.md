@@ -1,153 +1,153 @@
 # Wprowadzenie do uczenia maszynowego
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML for beginners - Introduction to Machine Learning for Beginners](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
+[![Uczenie maszynowe dla początkujących — wprowadzenie do uczenia maszynowego](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
 > 🎥 Kliknij powyższy obraz, aby obejrzeć krótki film omawiający tę lekcję.
 
-Witamy na kursie klasycznego uczenia maszynowego dla początkujących! Niezależnie od tego, czy jesteś zupełnie nowy w tym temacie, czy doświadczonym praktykiem ML, który chce odświeżyć swoją wiedzę, cieszymy się, że do nas dołączasz! Chcemy stworzyć przyjazne miejsce startowe dla Twojej nauki ML i chętnie ocenimy, odpowiemy na, oraz włączymy Twoje [opinie](https://github.com/microsoft/ML-For-Beginners/discussions).
+Witamy na kursie klasycznego uczenia maszynowego dla początkujących! Niezależnie od tego, czy dopiero poznajesz ten temat, czy jesteś doświadczonym specjalistą ML i chcesz odświeżyć wiedzę z danej dziedziny, cieszymy się, że do nas dołączasz! Chcemy stworzyć przyjazne miejsce, od którego rozpoczniesz naukę ML, i chętnie ocenimy, odpowiemy na i uwzględnimy Twoje [opinie](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Introduction to ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+[![Wprowadzenie do ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Kliknij powyższy obraz, aby obejrzeć film: John Guttag z MIT wprowadza w uczenie maszynowe
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film, w którym John Guttag z MIT przedstawia uczenie maszynowe
 
 ---
-## Zacznij swoją przygodę z uczeniem maszynowym
+## Pierwsze kroki w uczeniu maszynowym
 
-Przed rozpoczęciem pracy z tym materiałem, musisz mieć komputer skonfigurowany i gotowy do uruchamiania notatników lokalnie.
+Zanim rozpoczniesz ten program nauczania, musisz skonfigurować komputer tak, aby można było lokalnie uruchamiać notatniki.
 
-- **Skonfiguruj swój komputer korzystając z tych filmów**. Użyj poniższych linków, aby nauczyć się [jak zainstalować Pythona](https://youtu.be/CXZYvNRIAKM) na swoim systemie oraz [jak ustawić edytor tekstu](https://youtu.be/EU8eayHWoZg) do pracy.
-- **Naucz się Pythona**. Zalecane jest również posiadanie podstawowej wiedzy o [Pythonie](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), języku programowania przydatnym dla data scientistów, którego używamy w tym kursie.
-- **Naucz się Node.js i JavaScriptu**. W tym kursie korzystamy też kilkakrotnie z JavaScriptu przy budowie aplikacji webowych, dlatego potrzebujesz mieć zainstalowane [node](https://nodejs.org) oraz [npm](https://www.npmjs.com/), a także [Visual Studio Code](https://code.visualstudio.com/) do rozwoju zarówno w Pythonie, jak i JavaScriptcie.
-- **Załóż konto na GitHubie**. Jeśli trafiłeś tutaj przez [GitHub](https://github.com), możesz mieć już konto, ale jeśli nie, załóż je, a następnie sforkuj ten materiał, aby korzystać z niego na własne potrzeby. (Możesz też zostawić nam gwiazdkę 😊)
-- **Poznaj Scikit-learn**. Zapoznaj się z [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), zestawem bibliotek ML, na które często się powołujemy w tych lekcjach.
+- **Skonfiguruj komputer, korzystając z tych filmów**. Skorzystaj z poniższych linków, aby dowiedzieć się [jak zainstalować Pythona](https://youtu.be/CXZYvNRIAKM) w swoim systemie i [skonfigurować edytor tekstu](https://youtu.be/EU8eayHWoZg) na potrzeby programowania.
+- **Naucz się Pythona**. Zalecamy również zdobycie podstawowej wiedzy na temat [Pythona](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), języka programowania przydatnego analitykom danych, którego używamy w tym kursie.
+- **Poznaj Node.js i JavaScript**. W tym kursie kilka razy używamy również JavaScriptu do tworzenia aplikacji internetowych, dlatego musisz mieć zainstalowane [node](https://nodejs.org) i [npm](https://www.npmjs.com/) , a także [Visual Studio Code](https://code.visualstudio.com/) do programowania w Pythonie i JavaScripcie.
+- **Utwórz konto GitHub**. Skoro jesteś tutaj, na [GitHubie](https://github.com), być może masz już konto. Jeśli nie, utwórz je, a następnie rozwidlij ten program nauczania, aby korzystać z niego samodzielnie. (Możesz też dać nam gwiazdkę 😊)
+- **Poznaj Scikit-learn**. Zapoznaj się z [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), zestawem bibliotek ML, do których odwołujemy się w tych lekcjach.
 
 ---
 ## Czym jest uczenie maszynowe?
 
-Termin „uczenie maszynowe” jest jednym z najpopularniejszych i najczęściej używanych obecnie. Istnieje spore prawdopodobieństwo, że słyszałeś ten termin przynajmniej raz, jeśli masz jakiekolwiek pojęcie o technologii, bez względu na dziedzinę, w której pracujesz. Mechanika uczenia maszynowego jest jednak dla większości osób tajemnicą. Dla początkującego w ML temat może być nieco przytłaczający. Dlatego ważne jest, aby zrozumieć, czym naprawdę jest uczenie maszynowe, i uczyć się o nim krok po kroku, przez praktyczne przykłady.
+Termin „uczenie maszynowe” jest dziś jednym z najpopularniejszych i najczęściej używanych określeń. Jeśli masz jakąkolwiek styczność z technologią, niezależnie od dziedziny, w której pracujesz, istnieje duże prawdopodobieństwo, że przynajmniej raz o nim słyszałeś. Mechanizmy uczenia maszynowego pozostają jednak dla większości osób tajemnicą. Początkujący mogą czasem uznać ten temat za przytłaczający. Dlatego ważne jest, aby zrozumieć, czym właściwie jest uczenie maszynowe, i poznawać je krok po kroku, na praktycznych przykładach.
 
 ---
-## Krzywa hype'u
+## Krzywa popularności
 
-![ml hype curve](../../../../translated_images/pl/hype.07183d711a17aafe.webp)
+![krzywa popularności ML](../../../../translated_images/pl/hype.07183d711a17aafe.webp)
 
-> Google Trends pokazuje ostatnią „krzywą hype’u” terminu „uczenie maszynowe”
+> Google Trends przedstawia niedawną „krzywą popularności” terminu „uczenie maszynowe”
 
 ---
 ## Tajemniczy wszechświat
 
-Żyjemy w wszechświecie pełnym fascynujących tajemnic. Wielcy naukowcy, tacy jak Stephen Hawking, Albert Einstein i wielu innych, poświęcili swoje życie poszukiwaniu znaczących informacji, które ujawniają tajemnice świata wokół nas. To kondycja ludzka uczenia się: dziecko poznaje nowe rzeczy i odkrywa strukturę swojego świata z roku na rok, dorastając do dorosłości.
+Żyjemy we wszechświecie pełnym fascynujących tajemnic. Wielcy naukowcy, tacy jak Stephen Hawking, Albert Einstein i wielu innych, poświęcili życie poszukiwaniu istotnych informacji, które pozwalają odkrywać tajemnice otaczającego nas świata. Tak właśnie przebiega ludzkie uczenie się: dziecko poznaje nowe rzeczy i z roku na rok, dorastając, odkrywa strukturę swojego świata.
 
 ---
 ## Mózg dziecka
 
-Mózg i zmysły dziecka postrzegają fakty otoczenia i stopniowo uczą się ukrytych wzorców życia, które pomagają dziecku stworzyć logiczne reguły identyfikujące nauczone wzorce. Proces uczenia się ludzkiego mózgu czyni ludzi najbardziej wyrafinowanym żywym stworzeniem na świecie. Ciągłe uczenie się przez odkrywanie ukrytych wzorców, a następnie innowacje na ich podstawie pozwala nam się stale ulepszać przez całe życie. Ta zdolność uczenia się i rozwijające się możliwości wiążą się z pojęciem zwanym [plastycznością mózgu](https://www.simplypsychology.org/brain-plasticity.html). Na powierzchni możemy dostrzec pewne motywacyjne podobieństwa między procesem uczenia się ludzkiego mózgu a koncepcjami uczenia maszynowego.
+Mózg i zmysły dziecka odbierają informacje o otoczeniu i stopniowo poznają ukryte wzorce rządzące życiem. Pomaga to dziecku tworzyć logiczne reguły pozwalające rozpoznawać poznane wzorce. Proces uczenia się ludzkiego mózgu sprawia, że człowiek jest najbardziej złożoną istotą żywą na świecie. Nieustanne uczenie się przez odkrywanie ukrytych wzorców, a następnie wprowadzanie na ich podstawie innowacji, pozwala nam przez całe życie stawać się coraz lepszymi. Ta zdolność uczenia się i rozwoju wiąże się z pojęciem zwanym [plastycznością mózgu](https://www.simplypsychology.org/brain-plasticity.html). Na pierwszy rzut oka można dostrzec pewne inspirujące podobieństwa między procesem uczenia się ludzkiego mózgu a koncepcjami uczenia maszynowego.
 
 ---
 ## Ludzki mózg
 
-[Ludzki mózg](https://www.livescience.com/29365-human-brain.html) postrzega rzeczy ze świata realnego, przetwarza odebrane informacje, podejmuje racjonalne decyzje i wykonuje określone działania w zależności od okoliczności. To nazywamy inteligentnym zachowaniem. Kiedy programujemy na maszynie naśladując ten inteligentny proces zachowań, nazywamy to sztuczną inteligencją (AI).
+Ludzki [mózg](https://www.livescience.com/29365-human-brain.html) odbiera informacje ze świata rzeczywistego, przetwarza je, podejmuje racjonalne decyzje i wykonuje określone działania w zależności od okoliczności. To właśnie nazywamy inteligentnym zachowaniem. Gdy zaprogramujemy w maszynie naśladownictwo inteligentnego procesu zachowania, nazywamy to sztuczną inteligencją (AI).
 
 ---
 ## Kilka terminów
 
-Chociaż terminy mogą się mylić, uczenie maszynowe (ML) jest ważnym podzbiorem sztucznej inteligencji. **ML zajmuje się stosowaniem wyspecjalizowanych algorytmów do odkrywania znaczących informacji oraz znajdowania ukrytych wzorców z odebranych danych, aby potwierdzić racjonalny proces podejmowania decyzji**.
+Choć te terminy bywają mylone, uczenie maszynowe (ML) jest ważnym podzbiorem sztucznej inteligencji. **ML zajmuje się wykorzystaniem wyspecjalizowanych algorytmów do odkrywania istotnych informacji i ukrytych wzorców w odbieranych danych, co wspiera racjonalny proces podejmowania decyzji**.
 
 ---
-## AI, ML, uczenie głębokie
+## AI, ML, głębokie uczenie
 
-![AI, ML, deep learning, data science](../../../../translated_images/pl/ai-ml-ds.537ea441b124ebf6.webp)
+![AI, ML, głębokie uczenie, nauka o danych](../../../../translated_images/pl/ai-ml-ds.537ea441b124ebf6.webp)
 
-> Diagram pokazujący relacje między sztuczną inteligencją, uczeniem maszynowym, uczeniem głębokim i nauką o danych. Infografika autorstwa [Jen Looper](https://twitter.com/jenlooper) inspirowana [tym obrazem](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
-
----
-## Koncepcje do omówienia
-
-W tym programie omówimy tylko podstawowe koncepcje uczenia maszynowego, które początkujący musi znać. Skupimy się na tzw. „klasycznym uczeniu maszynowym”, głównie korzystając ze Scikit-learn, znakomitej biblioteki, z której wielu studentów korzysta, aby poznać podstawy. Aby zrozumieć szersze pojęcia sztucznej inteligencji lub uczenia głębokiego, solidna wiedza podstawowa z uczenia maszynowego jest niezbędna, dlatego chcemy ją tutaj zapewnić.
+> Schemat przedstawiający zależności między AI, ML, głębokim uczeniem i nauką o danych. Infografika autorstwa [Jen Looper](https://twitter.com/jenlooper) inspirowana [tą grafiką](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Na tym kursie nauczysz się:
+## Omawiane zagadnienia
 
-- podstawowych koncepcji uczenia maszynowego
-- historii ML
-- ML a sprawiedliwości
-- technik regresji ML
-- technik klasyfikacji ML
-- technik klastrowania ML
-- technik przetwarzania języka naturalnego ML
-- technik prognozowania szeregów czasowych ML
-- uczenia ze wzmocnieniem
-- zastosowań ML w praktyce
+W tym programie nauczania omówimy tylko podstawowe pojęcia uczenia maszynowego, które powinien znać początkujący. Zajmiemy się tym, co nazywamy „klasycznym uczeniem maszynowym”, przede wszystkim z wykorzystaniem Scikit-learn — doskonałej biblioteki, z której wielu studentów korzysta, aby poznać podstawy. Dobra znajomość podstaw uczenia maszynowego jest niezbędna do zrozumienia szerszych zagadnień sztucznej inteligencji i głębokiego uczenia, dlatego chcemy ją tutaj zapewnić.
 
 ---
-## Czego nie omówimy
+## W tym kursie poznasz:
 
-- uczenia głębokiego
+- podstawowe pojęcia uczenia maszynowego
+- historię ML
+- ML i sprawiedliwość
+- techniki regresji w ML
+- techniki klasyfikacji w ML
+- techniki grupowania w ML
+- techniki przetwarzania języka naturalnego w ML
+- techniki prognozowania szeregów czasowych w ML
+- uczenie ze wzmocnieniem
+- zastosowania ML w świecie rzeczywistym
+
+---
+## Czego nie będziemy omawiać
+
+- głębokiego uczenia
 - sieci neuronowych
-- sztucznej inteligencji
+- AI
 
-Aby zapewnić lepsze doświadczenie edukacyjne, unikniemy złożoności sieci neuronowych, „uczenia głębokiego” – wielowarstwowego tworzenia modeli za pomocą sieci neuronowych – oraz AI, które omówimy w osobnym kursie. Wkrótce zaproponujemy również kurs nauki o danych, skupiający się na tym obszarze.
+Aby nauka była skuteczniejsza, pominiemy złożone zagadnienia sieci neuronowych i „głębokiego uczenia” — tworzenia modeli wielowarstwowych z użyciem sieci neuronowych — oraz AI, które omówimy w innym programie nauczania. Przygotujemy także program nauczania poświęcony nauce o danych, aby skupić się na tym aspekcie tej rozległej dziedziny.
 
 ---
 ## Dlaczego warto uczyć się uczenia maszynowego?
 
-Uczenie maszynowe, z perspektywy systemów, definiuje się jako tworzenie zautomatyzowanych systemów, które potrafią uczyć się ukrytych wzorców z danych, aby wspomagać podejmowanie inteligentnych decyzji.
+Z perspektywy systemowej uczenie maszynowe definiuje się jako tworzenie zautomatyzowanych systemów, które potrafią uczyć się ukrytych wzorców z danych, aby wspierać podejmowanie inteligentnych decyzji.
 
-Ta motywacja jest luźno inspirowana tym, jak ludzki mózg uczy się pewnych rzeczy na podstawie danych, które odbiera z otaczającego świata.
+Ta motywacja luźno nawiązuje do sposobu, w jaki ludzki mózg uczy się pewnych rzeczy na podstawie danych odbieranych ze świata zewnętrznego.
 
-✅ Pomyśl przez chwilę, dlaczego firma chciałaby wykorzystać strategie uczenia maszynowego zamiast tworzyć silnik oparty na kodowanych na twardo regułach.
+✅ Zastanów się przez chwilę, dlaczego firma mogłaby chcieć korzystać ze strategii uczenia maszynowego zamiast tworzyć silnik oparty na sztywno zakodowanych regułach.
 
 ---
 ## Dlaczego jakość danych ma znaczenie
 
-Dane wysokiej jakości poprawiają wydajność modelu. Słabe lub zaszumione dane mogą prowadzić do niedokładnych predykcji, nawet przy stosowaniu zaawansowanych algorytmów uczenia maszynowego.
+Dane wysokiej jakości poprawiają skuteczność modelu. Dane złej jakości lub zaszumione mogą prowadzić do niedokładnych prognoz, nawet przy użyciu zaawansowanych algorytmów uczenia maszynowego.
 
 ---
 ## Zastosowania uczenia maszynowego
 
-Zastosowania uczenia maszynowego są dziś niemal wszędzie i są tak powszechne, jak dane które przepływają w naszych społeczeństwach, generowane przez smartfony, urządzenia połączone i inne systemy. Biorąc pod uwagę ogromny potencjał najnowocześniejszych algorytmów ML, badacze eksplorują ich zdolności do rozwiązywania wielowymiarowych i interdyscyplinarnych problemów rzeczywistych z bardzo pozytywnymi wynikami.
+Zastosowania uczenia maszynowego można dziś znaleźć niemal wszędzie; są tak powszechne jak dane, które przepływają przez nasze społeczeństwa i są generowane przez smartfony, podłączone urządzenia oraz inne systemy. Biorąc pod uwagę ogromny potencjał najnowocześniejszych algorytmów uczenia maszynowego, badacze analizują ich możliwości rozwiązywania rzeczywistych problemów o wielu wymiarach i z różnych dziedzin, osiągając bardzo pozytywne wyniki.
 
 ---
-## Przykłady zastosowanego ML
+## Przykłady zastosowań ML
 
-**Uczenie maszynowe można wykorzystywać na wiele sposobów**:
+**Uczenie maszynowe można wykorzystać na wiele sposobów**:
 
-- Aby przewidywać prawdopodobieństwo choroby na podstawie historii medycznej lub raportów pacjenta.
-- Aby wykorzystać dane pogodowe do prognozowania zjawisk atmosferycznych.
-- Aby zrozumieć sentyment tekstu.
-- Aby wykrywać fałszywe wiadomości i powstrzymać rozprzestrzenianie się propagandy.
+- Do przewidywania prawdopodobieństwa choroby na podstawie historii choroby pacjenta lub jego dokumentacji medycznej.
+- Do wykorzystania danych pogodowych w celu prognozowania zjawisk pogodowych.
+- Do rozpoznawania wydźwięku tekstu.
+- Do wykrywania fałszywych wiadomości i powstrzymywania rozprzestrzeniania się propagandy.
 
-Finanse, ekonomia, nauki o ziemi, badania kosmiczne, inżynieria biomedyczna, nauki kognitywne, a nawet dziedziny humanistyczne dostosowały uczenie maszynowe do rozwiązywania trudnych, opartych na danych problemów swoich obszarów.
+Finanse, ekonomia, nauki o Ziemi, eksploracja kosmosu, inżynieria biomedyczna, kognitywistyka, a nawet nauki humanistyczne wykorzystują uczenie maszynowe do rozwiązywania trudnych problemów w swoich dziedzinach, które wymagają intensywnego przetwarzania danych.
 
 ---
 ## Podsumowanie
 
-Uczenie maszynowe automatyzuje proces odkrywania wzorców przez znajdowanie znaczących informacji z danych rzeczywistych lub generowanych. Udowodniło swoją dużą wartość w biznesie, zdrowiu i finansach, między innymi.
+Uczenie maszynowe automatyzuje proces odkrywania wzorców, znajdując istotne informacje w danych pochodzących ze świata rzeczywistego lub wygenerowanych. Okazało się niezwykle przydatne między innymi w biznesie, ochronie zdrowia i finansach.
 
-W niedalekiej przyszłości znajomość podstaw uczenia maszynowego stanie się obowiązkowa dla ludzi z każdej dziedziny ze względu na jego powszechne zastosowanie.
+W niedalekiej przyszłości znajomość podstaw uczenia maszynowego będzie konieczna dla osób z każdej dziedziny ze względu na jego powszechne zastosowanie.
 
 ---
 # 🚀 Wyzwanie
 
-Naszkicuj na papierze lub używając aplikacji online, takiej jak [Excalidraw](https://excalidraw.com/), swoje rozumienie różnic między AI, ML, uczeniem głębokim i nauką o danych. Dodaj kilka pomysłów na problemy, które każda z tych technik dobrze rozwiązuje.
+Naszkicuj na papierze lub w aplikacji internetowej, takiej jak [Excalidraw](https://excalidraw.com/), jak rozumiesz różnice między AI, ML, głębokim uczeniem i nauką o danych. Dodaj przykłady problemów, które każda z tych technik dobrze rozwiązuje.
 
-# [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+# [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Przegląd i samodzielna nauka
+# Powtórka i samodzielna nauka
 
-Aby dowiedzieć się więcej o tym, jak pracować z algorytmami ML w chmurze, skorzystaj z tego [Learning Path](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Aby dowiedzieć się więcej o pracy z algorytmami ML w chmurze, skorzystaj z tej [ścieżki nauki](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Ukończ [Learning Path](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) o podstawach ML.
+Skorzystaj ze [ścieżki nauki](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) poświęconej podstawom ML.
 
 ---
 # Zadanie
 
-[Zacznij pracę](assignment.md)
+[Rozpocznij pracę](assignment.md)
 
 ---
 

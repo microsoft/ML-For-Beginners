@@ -1,109 +1,117 @@
-# Çeviri ve Duygu Analizi ile Makine Öğrenimi
+# ML ile çeviri ve duygu analizi
 
-Önceki derslerde, temel NLP görevlerini gerçekleştirmek için sahne arkasında ML kullanan bir kütüphane olan `TextBlob` ile basit bir bot oluşturmayı öğrendiniz. Hesaplamalı dilbilimin bir diğer önemli zorluğu, bir cümleyi bir konuşulan veya yazılı dilden diğerine doğru bir şekilde _çevirme_ işlemidir.
+Önceki derslerde, temel bir bot oluşturmak için `TextBlob`, isim öbeği çıkarma gibi temel NLP görevlerini gerçekleştirmek üzere arka planda ML kullanan bir kitaplık öğrendiniz. Hesaplamalı dilbilimdeki bir diğer önemli zorluk, bir cümlenin bir konuşma ya da yazı dilinden başka bir dile doğru biçimde _çevrilmesidir_ .
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Çeviri, binlerce dilin varlığı ve her birinin çok farklı dilbilgisi kurallarına sahip olabilmesi nedeniyle oldukça zor bir problemdir. Bir yaklaşım, bir dilin (örneğin İngilizce) resmi dilbilgisi kurallarını dil bağımsız bir yapıya dönüştürmek ve ardından başka bir dile çevirerek geri dönüştürmektir. Bu yaklaşım şu adımları içerir:
+Çeviri, binlerce dilin bulunması ve her dilin birbirinden çok farklı dil bilgisi kurallarına sahip olabilmesi nedeniyle daha da zorlaşan, oldukça güç bir problemdir. Yaklaşımlardan biri, İngilizce gibi bir dilin biçimsel dil bilgisi kurallarını dile bağımlı olmayan bir yapıya dönüştürmek ve ardından bu yapıyı başka bir dile dönüştürerek çeviri yapmaktır. Bu yaklaşımda şu adımları izlersiniz:
 
-1. **Tanımlama**. Girdi dilindeki kelimeleri isim, fiil vb. olarak tanımlayın veya etiketleyin.
-2. **Çeviri oluşturma**. Hedef dil formatında her kelimenin doğrudan çevirisini üretin.
+1. **Tanımlama**. Girdi dilindeki sözcükleri isim, fiil vb. olarak tanımlayın veya etiketleyin.
+2. **Çeviri oluşturma**. Her sözcüğün hedef dil biçimindeki doğrudan çevirisini üretin.
 
-### Örnek cümle, İngilizceden İrlandacaya
+### Örnek cümle: İngilizceden İrlandacaya
 
-İngilizcede _I feel happy_ cümlesi üç kelimeden oluşur ve sıralaması şu şekildedir:
+'İngilizcede' _Kendimi mutlu hissediyorum_ cümlesi, şu sırayla dizilmiş üç sözcükten oluşur:
 
-- **özne** (I)
-- **fiil** (feel)
-- **sıfat** (happy)
+- **özne** (Ben)
+- **fiil** (hissediyorum)
+- **sıfat** (mutlu)
 
-Ancak, İrlandaca dilinde aynı cümle çok farklı bir dilbilgisi yapısına sahiptir - "*mutlu*" veya "*üzgün*" gibi duygular *üzerinde* olma durumu olarak ifade edilir.
+Ancak 'İrlandacada' aynı cümlenin dil bilgisi yapısı çok farklıdır; "*mutlu*" veya "*üzgün*" gibi duygular *üzerinizde* olarak ifade edilir.
 
-İngilizce `I feel happy` ifadesi İrlandacada `Tá athas orm` olur. *Kelime kelime* çeviri `Mutluluk benim üzerimde` şeklinde olur.
+İngilizce ifade `I feel happy` İrlandacada şöyle olur `Tá athas orm`. Birebir *kelimesi kelimesine* çevirisi şöyle olur `Happy is upon me`.
 
-Bir İrlandaca konuşan kişi İngilizceye çeviri yaparken `Happy is upon me` yerine `I feel happy` der, çünkü cümlenin anlamını anlar, kelimeler ve cümle yapısı farklı olsa bile.
+İrlandaca konuşan biri İngilizceye çevirirken şöyle der `I feel happy`, şöyle değil `Happy is upon me`, çünkü sözcükler ve cümle yapısı farklı olsa bile cümlenin anlamını kavrarlar.
 
-İrlandaca cümle için resmi sıralama şu şekildedir:
+İrlandacada cümlenin biçimsel sırası şöyledir:
 
 - **fiil** (Tá veya is)
-- **sıfat** (athas veya happy)
-- **özne** (orm veya upon me)
+- **sıfat** (athas, yani mutlu)
+- **özne** (orm, yani üzerimde)
 
 ## Çeviri
 
-Basit bir çeviri programı yalnızca kelimeleri çevirir ve cümle yapısını görmezden gelir.
+Basit bir çeviri programı, cümle yapısını göz ardı ederek yalnızca sözcükleri çevirebilir.
 
-✅ Eğer bir yetişkin olarak ikinci (veya üçüncü ya da daha fazla) bir dil öğrenmişseniz, muhtemelen ana dilinizde düşünerek, bir kavramı kelime kelime kafanızda ikinci dile çevirerek ve ardından çevirinizi konuşarak başlamış olabilirsiniz. Bu, basit çeviri bilgisayar programlarının yaptığına benzer. Akıcılık kazanmak için bu aşamayı geçmek önemlidir!
+✅ İkinci bir dili (ya da üçüncü veya daha fazla dili) yetişkin olarak öğrendiyseniz, ikinci dile çevireceğiniz kavramı önce ana dilinizde düşünüp zihninizde sözcük sözcük çevirmeye ve ardından çevirinizi söylemeye başlamış olabilirsiniz. Basit çeviri bilgisayar programlarının yaptığı da buna benzer. Akıcı konuşabilmek için bu aşamayı aşmak önemlidir!
 
-Basit çeviri kötü (ve bazen komik) yanlış çevirilere yol açar: `I feel happy` İrlandacaya kelime kelime çevrildiğinde `Mise bhraitheann athas` olur. Bu, kelime kelime `ben hissediyorum mutluluk` anlamına gelir ve geçerli bir İrlandaca cümle değildir. İngilizce ve İrlandaca, birbirine yakın iki adada konuşulan diller olmasına rağmen, çok farklı dilbilgisi yapısına sahip dillerdir.
+Basit çeviri, kötü (ve bazen çok komik) yanlış çevirilere yol açar: `I feel happy` kelimesi kelimesine şöyle çevrilir: `Mise bhraitheann athas` İrlandacada. Bunun anlamı (kelimesi kelimesine) `me feel happy` olur ve geçerli bir İrlandaca cümle değildir. İngilizce ve İrlandaca, birbirine çok yakın iki komşu adada konuşulan diller olsa da dil bilgisi yapıları farklı, birbirinden çok farklı dillerdir.
 
-> İrlanda dil gelenekleri hakkında [bu video](https://www.youtube.com/watch?v=mRIaLSdRMMs) gibi bazı videolar izleyebilirsiniz.
+> İrlanda dil gelenekleri hakkında şu örnekteki gibi videolar izleyebilirsiniz: [bu video](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Makine öğrenimi yaklaşımları
+### Makine öğrenmesi yaklaşımları
 
-Şimdiye kadar, doğal dil işleme için resmi kurallar yaklaşımını öğrendiniz. Bir diğer yaklaşım ise kelimelerin anlamını görmezden gelmek ve _makine öğrenimini kullanarak kalıpları tespit etmektir_. Bu, hem kaynak hem de hedef dillerde çok fazla metin (*corpus*) veya metinler (*corpora*) varsa çeviri için işe yarayabilir.
+Şimdiye kadar doğal dil işlemede biçimsel kurallar yaklaşımını öğrendiniz. Bir başka yaklaşım da sözcüklerin anlamını göz ardı edip _bunun yerine örüntüleri algılamak için makine öğrenmesini kullanmaktır_. Çok miktarda metniniz varsa bu yaklaşım çeviride işe yarayabilir: (bir *derlem*) veya metinler (*derlemleri*) hem kaynak hem de hedef dillerde bulunmalıdır.
 
-Örneğin, Jane Austen tarafından 1813 yılında yazılmış ünlü İngiliz romanı *Pride and Prejudice* (Gurur ve Önyargı) durumunu ele alalım. Kitabı İngilizce olarak ve kitabın *Fransızca* insan çevirisini incelerseniz, bir dildeki ifadelerin diğerine _deyimsel_ olarak çevrildiğini tespit edebilirsiniz. Bunu birazdan yapacaksınız.
+Örneğin, *Gurur ve Önyargı*, Jane Austen'ın 1813'te yazdığı tanınmış İngiliz romanını ele alalım. Kitabın İngilizce aslını ve kitabın insan tarafından yapılmış *Fransızca*, çevirisini incelerseniz, birindeki ifadelerin diğerine nasıl _deyimsel olarak_ çevrildiğini belirleyebilirsiniz. Bunu birazdan yapacaksınız.
 
-Örneğin, İngilizce `I have no money` ifadesi Fransızcaya kelime kelime çevrildiğinde `Je n'ai pas de monnaie` olabilir. "Monnaie" Fransızca'da yanıltıcı bir 'false cognate'dir, çünkü 'money' ve 'monnaie' eş anlamlı değildir. İnsan çevirmen tarafından yapılabilecek daha iyi bir çeviri `Je n'ai pas d'argent` olur, çünkü bu, paranızın olmadığını (bozuk para anlamına gelen 'monnaie' yerine) daha iyi ifade eder.
+Örneğin, İngilizcedeki şu tür bir ifade `I have no money` Fransızcaya kelimesi kelimesine çevrildiğinde şöyle olabilir `Je n'ai pas de monnaie`. "Monnaie", Fransızcada yanıltıcı bir eşdeğer sözcüktür; çünkü 'money' ve 'monnaie' eş anlamlı değildir. Bir insanın yapacağı daha iyi bir çeviri şöyle olabilir `Je n'ai pas d'argent`, çünkü hiç paranız olmadığı anlamını daha iyi aktarır (ve 'monnaie'nin anlamı olan 'bozuk para'dan ziyade bunu ifade eder).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/tr/monnaie.606c5fa8369d5c3b.webp)
 
 > Görsel: [Jen Looper](https://twitter.com/jenlooper)
 
-Eğer bir ML modeli, her iki dilde de uzman insan konuşmacılar tarafından daha önce çevrilmiş metinlerdeki ortak kalıpları tespit etmek için yeterli insan çevirisine sahipse, çevirilerin doğruluğunu artırabilir.
+Bir ML modelini eğitmek için yeterli sayıda insan çevirisi varsa model, her iki dili de bilen uzman konuşmacılar tarafından daha önce çevrilmiş metinlerdeki yaygın örüntüleri belirleyerek çeviri doğruluğunu artırabilir.
 
 ### Alıştırma - çeviri
 
-Cümleleri çevirmek için `TextBlob` kullanabilirsiniz. **Pride and Prejudice**'ın ünlü ilk cümlesini deneyin:
+`TextBlob.translate()` TextBlob 0.18.0 sürümünde kaldırıldı. Bunun yerine cümleleri çevirmek için `GoogleTranslator` şu `deep-translator` kitaplığını kullanın. Aşağıdaki duygu analizi alıştırması için `TextBlob` öğesini saklayın.
+
+Kitaplıkları etkin Python ortamınıza yükleyin:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Şu ünlü ilk cümleyi deneyin: **Gurur ve Önyargı**:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` çeviriyi oldukça iyi yapar: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate şöyle bir çeviri üretebilir: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". Hizmet güncellendikçe tam çıktı değişebilir.
 
-TextBlob'ın çevirisinin, kitabın 1932 Fransızca çevirisi olan V. Leconte ve Ch. Pressoir tarafından yapılan çeviriden çok daha kesin olduğu söylenebilir:
+Bu makine çevirisinin, aslında V. Leconte ve Ch. Pressoir tarafından kitabın 1932'de yapılmış Fransızca çevirisinden çok daha doğru olduğu ileri sürülebilir:
 
 "C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
 
-Bu durumda, ML tarafından bilgilendirilen çeviri, gereksiz yere orijinal yazarın ağzına kelimeler koyan insan çevirmeninden daha iyi bir iş çıkarır.
+Bu örnekte, ML'den yararlanan çeviri, özgün yazarın sözlerine gereksiz yere 'açıklık' adına eklemeler yapan insan çevirmeninkinden daha başarılıdır.
 
-> Burada neler oluyor? Ve neden TextBlob çeviride bu kadar iyi? Aslında, sahne arkasında Google Translate kullanıyor, milyonlarca ifadeyi analiz edebilen ve görev için en iyi dizeleri tahmin edebilen sofistike bir yapay zeka. Burada manuel bir işlem yok ve `blob.translate` kullanmak için bir internet bağlantısına ihtiyacınız var.
+> Burada neler oluyor? Arka planda, `GoogleTranslator` Google Translate'i kullanır; bu gelişmiş yapay zekâ, görev için en uygun dizeleri tahmin etmek üzere milyonlarca ifadeyi ayrıştırabilir. Bu örnek internet bağlantısı gerektirir, ancak API anahtarı gerekmez. Metni harici bir hizmete gönderir; bu nedenle hassas veya özel metinleri kullanmayın. Hizmetin kullanılabilirliği ve istek sınırları alıştırmayı etkileyebilir.
 
-✅ Daha fazla cümle deneyin. Hangisi daha iyi, ML mi yoksa insan çevirisi mi? Hangi durumlarda?
+✅ Birkaç cümle daha deneyin. ML çevirisi mi, insan çevirisi mi daha iyi? Hangi durumlarda?
 
-## Duygu Analizi
+## Duygu analizi
 
-Makine öğreniminin çok iyi çalışabileceği bir diğer alan duygu analizidir. Duyguya yönelik bir ML olmayan yaklaşım, 'pozitif' ve 'negatif' olan kelimeleri ve ifadeleri tanımlamaktır. Ardından, yeni bir metin verildiğinde, genel duyguyu belirlemek için pozitif, negatif ve nötr kelimelerin toplam değerini hesaplayın.
+Makine öğrenmesinin çok iyi sonuç verebildiği bir başka alan da duygu analizidir. Duygulara makine öğrenmesi kullanmadan yaklaşmanın bir yolu, 'olumlu' ve 'olumsuz' sözcük ve ifadeleri belirlemektir. Ardından yeni bir metin verildiğinde genel duyguyu belirlemek için olumlu, olumsuz ve nötr sözcüklerin toplam değerini hesaplayın. 
 
-Bu yaklaşım, Marvin görevinde gördüğünüz gibi kolayca yanıltılabilir - `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` cümlesi alaycı, negatif bir duygu cümlesidir, ancak basit algoritma 'great', 'wonderful', 'glad' kelimelerini pozitif ve 'waste', 'lost' ve 'dark' kelimelerini negatif olarak algılar. Genel duygu bu çelişkili kelimelerle etkilenir.
+Bu yaklaşım, Marvin alıştırmasında görmüş olabileceğiniz gibi kolayca yanıltılabilir: cümle `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` alaycı ve olumsuz bir duygu taşıyor olsa da basit algoritma 'great', 'wonderful' ve 'glad' sözcüklerini olumlu; 'waste', 'lost' ve 'dark' sözcüklerini ise olumsuz olarak algılar. Çelişen bu sözcükler genel duygu değerlendirmesini etkiler.
 
-✅ Bir insan konuşmacı olarak alaycılığı nasıl ilettiğimizi bir saniye durup düşünün. Ses tonlaması büyük bir rol oynar. "Well, that film was awesome" ifadesini farklı şekillerde söyleyerek sesinizin anlamı nasıl ilettiğini keşfetmeye çalışın.
+✅ Bir an durup insanların alaycılığı nasıl aktardığını düşünün. Ses tonundaki vurgu önemli bir rol oynar. Sesinizin anlamı nasıl aktardığını görmek için "Şey, film harikaydı" ifadesini farklı şekillerde söylemeyi deneyin.
 
-### ML Yaklaşımları
+### ML yaklaşımları
 
-ML yaklaşımı, negatif ve pozitif metin gruplarını - tweetler, film incelemeleri veya bir insanın bir puan *ve* yazılı bir görüş verdiği herhangi bir şeyi - manuel olarak toplamak olacaktır. Ardından, görüşlere ve puanlara NLP teknikleri uygulanabilir, böylece kalıplar ortaya çıkar (örneğin, pozitif film incelemelerinde 'Oscar worthy' ifadesi negatif film incelemelerine göre daha sık görülür veya pozitif restoran incelemelerinde 'gourmet' kelimesi 'disgusting' kelimesinden çok daha fazla kullanılır).
+ML yaklaşımında, insanların bir puan verdiği tweet'ler, film eleştirileri veya başka herhangi bir şey gibi olumsuz ve olumlu metinleri elle toplarsınız *ve* yazılı bir görüş elde edersiniz. Ardından görüşlere ve puanlara NLP teknikleri uygulanarak örüntülerin ortaya çıkması sağlanabilir (örneğin olumlu film eleştirilerinde 'Oscar'lık' ifadesi olumsuz eleştirilere kıyasla daha sık yer alabilir veya olumlu restoran değerlendirmelerinde 'gurme' sözcüğü 'iğrenç' sözcüğünden çok daha sık kullanılabilir).
 
-> ⚖️ **Örnek**: Bir politikacının ofisinde çalıştığınızı ve tartışılan yeni bir yasa olduğunu varsayalım. Vatandaşlar, belirli yeni yasayı destekleyen veya karşı çıkan e-postalar yazabilir. Diyelim ki, e-postaları okuyup iki yığın halinde sıralamakla görevlisiniz: *destekleyen* ve *karşı çıkan*. Çok fazla e-posta varsa, hepsini okumaya çalışırken bunalmış hissedebilirsiniz. Tüm e-postaları sizin için okuyabilecek, anlayabilecek ve her bir e-postanın hangi yığında olması gerektiğini söyleyebilecek bir botun olması güzel olmaz mıydı? 
+> ⚖️ **Örnek**: Bir siyasetçinin ofisinde çalıştığınızı ve yeni bir yasanın tartışıldığını düşünün. Seçmenler, söz konusu yeni yasayı destekleyen veya ona karşı çıkan e-postalar gönderebilir. E-postaları okuyup iki yığına ayırmanız istendiğini varsayalım: *lehinde* ve *aleyhinde*. Çok sayıda e-posta varsa hepsini okumaya çalışırken bunalabilirsiniz. Bir botun hepsini sizin için okuyup anlaması ve her e-postanın hangi yığına ait olduğunu söylemesi harika olmaz mıydı? 
 > 
-> Bunu başarmanın bir yolu Makine Öğrenimi kullanmaktır. Modeli, *karşı çıkan* e-postaların bir kısmı ve *destekleyen* e-postaların bir kısmı ile eğitirsiniz. Model, karşı çıkan taraf ve destekleyen taraf ile belirli ifadeleri ve kelimeleri ilişkilendirme eğiliminde olur, *ancak içeriği anlamaz*, yalnızca belirli kelimelerin ve kalıpların bir *karşı çıkan* veya *destekleyen* e-postada daha sık ortaya çıkma olasılığı olduğunu bilir. Modeli, eğitmek için kullanmadığınız bazı e-postalarla test edebilir ve sizinle aynı sonuca ulaşıp ulaşmadığını görebilirsiniz. Ardından, modelin doğruluğundan memnun olduğunuzda, gelecekteki e-postaları her birini okumak zorunda kalmadan işleyebilirsiniz.
+> Bunu başarmanın bir yolu Makine Öğrenmesini kullanmaktır. Modeli, e-postaların bir bölümündeki *aleyhte* ve bir bölümündeki *lehte* e-postalarla eğitirsiniz. Model, bazı ifadeleri ve sözcükleri karşı çıkma tarafıyla, bazılarını da destekleme tarafıyla ilişkilendirme eğiliminde olur; *ancak içeriği anlamaz*, yalnızca belirli sözcük ve örüntülerin bir *karşı çıkma* ya da *destekleme* e-postasında görülme olasılığının daha yüksek olduğunu öğrenir. Modeli eğitmek için kullanmadığınız e-postalarla sınayabilir ve sizinle aynı sonuca ulaşıp ulaşmadığını görebilirsiniz. Modelin doğruluğundan memnun kaldığınızda, her e-postayı tek tek okumadan gelecekteki e-postaları işleyebilirsiniz.
 
 ✅ Bu süreç, önceki derslerde kullandığınız süreçlere benziyor mu?
 
-## Alıştırma - duygusal cümleler
+## Alıştırma - duygu içeren cümleler
 
-Duygu, -1 ile 1 arasında bir *polarite* ile ölçülür, bu da -1'in en negatif duygu, 1'in ise en pozitif duygu olduğu anlamına gelir. Duygu ayrıca 0 - 1 arasında bir nesnellik (0) ve öznelik (1) puanı ile ölçülür.
+Duygu, *kutupluluk* puanıyla -1 ile 1 arasında ölçülür; -1 en olumsuz, 1 ise en olumlu duyguyu ifade eder. Duygu ayrıca nesnellik için 0 ile 1 arasında bir puanla ölçülür (0) ve öznellikle (1).
 
-Jane Austen'ın *Pride and Prejudice* kitabına tekrar bir göz atın. Metin, [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) adresinde mevcuttur. Aşağıdaki örnek, kitabın ilk ve son cümlelerinin duygusunu analiz eden ve duygu polaritesini ve öznelik/nesnellik puanını gösteren kısa bir programı göstermektedir.
+Jane Austen'ın *Gurur ve Önyargı*. kitabına yeniden göz atın. Metin burada [Project Gutenberg'de](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm)bulunabilir. Aşağıdaki örnek, kitaptaki ilk ve son cümlelerin duygusunu analiz eden ve duygu kutupluluğu ile öznellik/nesnellik puanını gösteren kısa bir program sunuyor.
 
-Bu görevde `TextBlob` kütüphanesini (yukarıda açıklanmıştır) kullanarak `sentiment` belirlemeniz gerekir (kendi duygu hesaplayıcınızı yazmanız gerekmez).
+Yukarıda anlatılan `TextBlob` kitaplığı (kullanarak) belirleme yapmalısınız `sentiment` (kendi duygu hesaplayıcınızı yazmanız gerekmiyor) sonraki görevde.
 
 ```python
 from textblob import TextBlob
@@ -130,62 +138,65 @@ Darcy, as well as Elizabeth, really loved them; and they were
       uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
 ```
 
-## Zorluk - duygu polaritesini kontrol etme
+## Meydan okuma - duygu kutupluluğunu denetleme
 
-Göreviniz, duygu polaritesini kullanarak *Pride and Prejudice* kitabında kesinlikle pozitif cümlelerin kesinlikle negatif cümlelerden daha fazla olup olmadığını belirlemektir. Bu görev için, polarite puanı 1 veya -1 olan bir cümlenin kesinlikle pozitif veya negatif olduğunu varsayabilirsiniz.
+Göreviniz, duygu kutupluluğunu kullanarak *Gurur ve Önyargı* kitabında kesinlikle olumlu cümlelerin, kesinlikle olumsuz cümlelerden fazla olup olmadığını belirlemektir. Bu görev için, 1 veya -1 duygu kutupluluğu puanlarının sırasıyla kesinlikle olumlu ya da olumsuz olduğunu varsayabilirsiniz.
 
 **Adımlar:**
 
-1. [Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) kitabının bir kopyasını Project Gutenberg'den .txt dosyası olarak indirin. Dosyanın başındaki ve sonundaki metadataları kaldırarak yalnızca orijinal metni bırakın.
-2. Dosyayı Python'da açın ve içeriği bir string olarak çıkarın.
-3. Kitap stringi kullanarak bir TextBlob oluşturun.
-4. Kitaptaki her cümleyi bir döngüde analiz edin.
-   1. Eğer polarite 1 veya -1 ise cümleyi pozitif veya negatif mesajlar listesine kaydedin.
-5. Sonunda, tüm pozitif cümleleri ve negatif cümleleri (ayrı ayrı) ve her birinin sayısını yazdırın.
+1. Project Gutenberg'den bir [Gurur ve Önyargı kopyası](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) .txt dosyası olarak indirin. Dosyanın başındaki ve sonundaki üst verileri kaldırıp yalnızca özgün metni bırakın
+2. Dosyayı Python'da açın ve içeriğini bir dizge olarak alın
+3. Kitap dizgesini kullanarak bir TextBlob oluşturun
+4. Bir döngüde kitaptaki her cümleyi analiz edin
+   1. Kutupluluk 1 veya -1 ise cümleyi olumlu ya da olumsuz iletilerden oluşan bir diziye veya listeye kaydedin
+5. Sonunda tüm olumlu ve olumsuz cümleleri yazdırın (ayrı ayrı) ve her birinin sayısını belirtin.
 
-İşte bir örnek [çözüm](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Örnek bir [çözüm](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Bilgi Kontrolü
+✅ Bilgi kontrolü
 
-1. Duygu, cümlede kullanılan kelimelere dayanır, ancak kod *kelimeleri anlıyor mu*?
-2. Duygu polaritesinin doğru olduğunu düşünüyor musunuz, başka bir deyişle, puanlarla *aynı fikirde misiniz*?
-   1. Özellikle aşağıdaki cümlelerin kesinlikle **pozitif** polaritesiyle aynı fikirde misiniz veya değil misiniz?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
-      * I am so happy!
-      * Your idea of the ponies is delightful.
-   2. Aşağıdaki 3 cümle kesinlikle pozitif bir duygu ile puanlanmış, ancak dikkatli bir okuma yapıldığında pozitif cümleler değildir. Duygu analizi neden bu cümleleri pozitif olarak değerlendirdi?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Aşağıdaki cümlelerin kesinlikle **negatif** polaritesiyle aynı fikirde misiniz veya değil misiniz?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+1. Duygu, cümlede kullanılan sözcüklere dayanır; peki kod sözcükleri *anlıyor* mu?
+2. Sizce duygu kutupluluğu doğru mu; başka bir deyişle, puanlara *katılıyor* musunuz?
+   1. Özellikle aşağıdaki cümlelerin kesinlikle **olumlu** duygu kutupluluğuna sahip olduğuna katılıyor musunuz?
+      * “Ne mükemmel bir babanız var, kızlar!” dedi kapı kapanınca.
+      * “Bay Darcy hakkındaki incelemeniz bitti sanırım,” dedi Bayan Bingley; “peki sonucu nedir?” “Bay Darcy'nin hiçbir kusuru olmadığına tamamen ikna oldum.
+      * Bu tür şeyler ne harika bir şekilde gerçekleşiyor!
+      * Dünyada bu tür şeylerden hiç hoşlanmam.
+      * Charlotte mükemmel bir yöneticidir, sanırım.
+      * “Bu gerçekten harika!
+      * Çok mutluyum!
+      * Midilliler hakkındaki fikriniz harika.
+   2. Sonraki 3 cümleye kesinlikle olumlu duygu puanı verildi; ancak dikkatlice okunduğunda olumlu cümleler değiller. Duygu analizi neden bunların olumlu cümleler olduğunu düşündü?
+      * Netherfield'deki kalışı sona erdiğinde ne mutlu olacağım!” “Seni teselli edecek bir şey söyleyebilmeyi dilerdim,” diye yanıtladı Elizabeth; “ama bu tamamen elimde değil.”
+      * Keşke seni mutlu görebilseydim!
+      * Üzüntümüz çok büyük, sevgili Lizzy.
+   3. Aşağıdaki cümlelerin kesinlikle **olumsuz** duygu kutupluluğuna sahip olduğuna katılıyor musunuz?
+      - Herkes onun gururundan tiksiniyor.
+      - “Yabancılar arasındayken nasıl davrandığını bilmek isterim.” “Öyleyse duyacaksın; ama kendini çok korkunç bir şeye hazırla.”
+      - Bu duraklama Elizabeth'in duygularına korkunç geliyordu.
+      - Korkunç olurdu!
 
-✅ Jane Austen'ın herhangi bir hayranı, yazarın kitaplarını İngiliz Regency toplumunun daha saçma yönlerini eleştirmek için sıklıkla kullandığını anlayacaktır. *Pride and Prejudice* kitabının ana karakteri Elizabeth Bennett, keskin bir sosyal gözlemcidir (yazar gibi) ve dili genellikle oldukça nüanslıdır. Hatta Mr. Darcy (hikayenin aşk ilgisi) Elizabeth'in dilini eğlenceli ve alaycı bir şekilde kullanmasını fark eder: "Sizinle tanışma zevkine yeterince uzun süredir sahibim ve ara sıra kendi görüşlerinizi ifade etmekten büyük keyif aldığınızı biliyorum."
+✅ Jane Austen hayranları, onun kitaplarını İngiliz Naiplik dönemi toplumunun gülünç yanlarını eleştirmek için sıklıkla kullandığını bilir. Ana karakter Elizabeth Bennett, *Gurur ve Önyargı'da*, keskin bir toplumsal gözlemcidir (tıpkı yazar gibi) ve dili çoğu zaman incelikli nüanslar taşır. Hikâyedeki aşk karakteri Bay Darcy bile (Elizabeth'in şakacı ve takılmacı dil kullanımını şöyle belirtir:) "Kendi görüşleriniz olmayan görüşleri zaman zaman savunmaktan büyük keyif aldığınızı anlayacak kadar uzun süredir sizi tanıma zevkine eriştim."
 
 ---
 
-## 🚀Zorluk
+## 🚀 Meydan okuma
 
-Kullanıcı girdisinden diğer özellikleri çıkararak Marvin'i daha da geliştirebilir misiniz?
+Kullanıcı girdisinden başka özellikler çıkararak Marvin'i daha da geliştirebilir misiniz?
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınavı](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
-Metinden duygu çıkarımı yapmanın birçok yolu vardır. Bu tekniği kullanabilecek iş uygulamalarını düşünün. Bunun nasıl yanlış sonuçlar verebileceğini düşünün. Duygu analizi yapan, gelişmiş ve kurumsal kullanıma hazır sistemler hakkında daha fazla bilgi edinin, örneğin [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Yukarıdaki Pride and Prejudice cümlelerinden bazılarını test edin ve nüansı algılayıp algılayamadığını görün.
+## Gözden Geçirme ve Bireysel Çalışma
+
+Metinden duygu çıkarmanın birçok yolu vardır. Bu tekniği kullanabilecek iş uygulamalarını düşünün. İşlerin nasıl ters gidebileceğini de göz önünde bulundurun. Duygu analizi yapan, kurumsal kullanıma hazır gelişmiş sistemler, örneğin [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Yukarıdaki Gurur ve Önyargı cümlelerinden birkaçını deneyin ve nüansları algılayıp algılayamadığını görün.
 
 ## Ödev 
 
-[Şairane özgürlük](assignment.md)
+[Şiirsel özgürlük](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

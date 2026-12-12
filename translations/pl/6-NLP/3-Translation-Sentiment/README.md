@@ -1,109 +1,117 @@
-# Tłumaczenie i analiza sentymentu za pomocą ML
+# Tłumaczenie i analiza sentymentu z wykorzystaniem ML
 
-W poprzednich lekcjach nauczyłeś się, jak zbudować podstawowego bota używając `TextBlob`, biblioteki, która wykorzystuje uczenie maszynowe w tle do wykonywania podstawowych zadań NLP, takich jak ekstrakcja fraz rzeczownikowych. Kolejnym ważnym wyzwaniem w lingwistyce komputerowej jest dokładne _tłumaczenie_ zdania z jednego języka mówionego lub pisanego na inny.
+W poprzednich lekcjach nauczyłeś się, jak zbudować podstawowego bota przy użyciu `TextBlob`, biblioteki, która wykorzystuje ML w tle do wykonywania podstawowych zadań NLP, takich jak wyodrębnianie fraz rzeczownikowych. Kolejnym ważnym wyzwaniem w lingwistyce komputerowej jest dokładne _tłumaczenie_ zdania z jednego języka mówionego lub pisanego na inny.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Tłumaczenie to bardzo trudny problem, który jest dodatkowo skomplikowany przez fakt, że istnieją tysiące języków, a każdy z nich może mieć bardzo różne zasady gramatyczne. Jednym z podejść jest przekształcenie formalnych zasad gramatycznych jednego języka, na przykład angielskiego, w strukturę niezależną od języka, a następnie przetłumaczenie jej poprzez konwersję na inny język. To podejście oznacza, że wykonasz następujące kroki:
+Tłumaczenie to bardzo trudny problem, dodatkowo komplikowany przez fakt, że istnieją tysiące języków, a każdy z nich może mieć zupełnie inne reguły gramatyczne. Jedno z podejść polega na przekształceniu formalnych reguł gramatycznych jednego języka, na przykład angielskiego, w strukturę niezależną od języka, a następnie na przetłumaczeniu jej przez przekształcenie z powrotem na inny język. Podejście to obejmuje następujące kroki:
 
-1. **Identyfikacja**. Zidentyfikuj lub oznacz słowa w języku wejściowym jako rzeczowniki, czasowniki itd.
-2. **Tworzenie tłumaczenia**. Wygeneruj bezpośrednie tłumaczenie każdego słowa w formacie docelowego języka.
+1. **Identyfikacja**. Zidentyfikuj lub oznacz słowa w języku źródłowym jako rzeczowniki, czasowniki itd.
+2. **Utworzenie tłumaczenia**. Utwórz bezpośrednie tłumaczenie każdego słowa w formacie języka docelowego.
 
-### Przykładowe zdanie, angielski na irlandzki
+### Przykładowe zdanie: z angielskiego na irlandzki
 
-W języku 'angielskim' zdanie _I feel happy_ składa się z trzech słów w kolejności:
+W języku angielskim zdanie _Czuję się szczęśliwy_ składa się z trzech słów w następującej kolejności:
 
-- **podmiot** (I)
-- **czasownik** (feel)
-- **przymiotnik** (happy)
+- **podmiot** (ja)
+- **czasownik** (czuję)
+- **przymiotnik** (szczęśliwy)
 
-Jednak w języku 'irlandzkim' to samo zdanie ma zupełnie inną strukturę gramatyczną - emocje takie jak "*happy*" czy "*sad*" są wyrażane jako coś *spoczywającego* na tobie.
+Jednak w języku irlandzkim to samo zdanie ma zupełnie inną strukturę gramatyczną — emocje takie jak "*szczęśliwy*" lub "*smutny*" wyraża się jako coś, co jest *na* tobie.
 
-Angielskie wyrażenie `I feel happy` w języku irlandzkim brzmiałoby `Tá athas orm`. Dosłowne tłumaczenie to `Happy is upon me`.
+Angielskie wyrażenie `I feel happy` po irlandzku brzmi `Tá athas orm`. Dosłowne *dosłowne* tłumaczenie brzmiałoby `Happy is upon me`.
 
-Osoba mówiąca po irlandzku, tłumacząc na angielski, powiedziałaby `I feel happy`, a nie `Happy is upon me`, ponieważ rozumie znaczenie zdania, nawet jeśli słowa i struktura zdania są różne.
+Osoba mówiąca po irlandzku, tłumacząc na angielski, powiedziałaby `I feel happy`, a nie `Happy is upon me`, ponieważ rozumie znaczenie zdania, nawet jeśli słowa i struktura zdania są inne.
 
-Formalna kolejność zdania w języku irlandzkim to:
+Formalny szyk zdania w języku irlandzkim jest następujący:
 
-- **czasownik** (Tá, czyli is)
-- **przymiotnik** (athas, czyli happy)
-- **podmiot** (orm, czyli upon me)
+- **czasownik** (Tá lub is)
+- **przymiotnik** (áthas, czyli szczęśliwy)
+- **podmiot** (orm, czyli na mnie)
 
 ## Tłumaczenie
 
 Prosty program tłumaczący mógłby tłumaczyć tylko słowa, ignorując strukturę zdania.
 
-✅ Jeśli nauczyłeś się drugiego (lub trzeciego lub więcej) języka jako dorosły, mogłeś zacząć od myślenia w swoim ojczystym języku, tłumacząc pojęcia słowo po słowie w swojej głowie na drugi język, a następnie wypowiadając swoje tłumaczenie. To jest podobne do tego, co robią proste programy tłumaczące. Ważne jest, aby przejść ten etap, aby osiągnąć płynność!
+✅ Jeśli uczyłeś się drugiego (lub trzeciego i kolejnych) języka jako osoba dorosła, być może na początku myślałeś w ojczystym języku, tłumaczyłeś sobie w myślach pojęcia słowo po słowie na drugi język, a potem wypowiadałeś tłumaczenie. Podobnie działają proste komputerowe programy tłumaczące. Aby osiągnąć płynność, trzeba wyjść poza ten etap!
 
-Proste tłumaczenie prowadzi do złych (a czasem zabawnych) błędów tłumaczeniowych: `I feel happy` tłumaczy się dosłownie na `Mise bhraitheann athas` w języku irlandzkim. To oznacza (dosłownie) `me feel happy` i nie jest poprawnym zdaniem w języku irlandzkim. Mimo że angielski i irlandzki to języki używane na dwóch blisko sąsiadujących wyspach, są to bardzo różne języki z różnymi strukturami gramatycznymi.
+Proste tłumaczenie prowadzi do błędnych (i czasem zabawnych) tłumaczeń: `I feel happy` dosłownie tłumaczy się jako `Mise bhraitheann athas` po irlandzku. Oznacza to (dosłownie) `me feel happy` i nie jest poprawnym zdaniem w języku irlandzkim. Choć angielski i irlandzki to języki używane na dwóch sąsiadujących ze sobą wyspach, bardzo się od siebie różnią i mają odmienne struktury gramatyczne.
 
-> Możesz obejrzeć kilka filmów o tradycjach językowych Irlandii, takich jak [ten](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Możesz obejrzeć kilka filmów o irlandzkich tradycjach językowych, na przykład [ten](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Podejścia z użyciem uczenia maszynowego
+### Podejścia oparte na uczeniu maszynowym
 
-Do tej pory nauczyłeś się o podejściu opartym na formalnych zasadach w przetwarzaniu języka naturalnego. Innym podejściem jest ignorowanie znaczenia słów i _zamiast tego użycie uczenia maszynowego do wykrywania wzorców_. Może to działać w tłumaczeniu, jeśli masz dużo tekstu (*korpus*) lub tekstów (*korpora*) w języku źródłowym i docelowym.
+Jak dotąd poznawałeś podejście do przetwarzania języka naturalnego oparte na formalnych regułach. Inne podejście polega na pominięciu znaczenia słów i _wykorzystaniu uczenia maszynowego do wykrywania wzorców_. Może się ono sprawdzić w tłumaczeniu, jeśli dysponujesz dużą ilością tekstu (— *korpusem*) lub tekstami (*— korpusami*) zarówno w języku źródłowym, jak i docelowym.
 
-Na przykład, rozważ przypadek *Dumy i uprzedzenia*, znanej angielskiej powieści napisanej przez Jane Austen w 1813 roku. Jeśli porównasz książkę w języku angielskim z ludzkim tłumaczeniem książki na *francuski*, możesz wykryć frazy w jednym języku, które są _idiomatycznie_ przetłumaczone na drugi. Zaraz to zrobisz.
+Rozważmy na przykład *Dumę i uprzedzenie*, znaną angielską powieść napisaną przez Jane Austen w 1813 roku. Porównując angielską wersję książki z jej ludzkim tłumaczeniem na *francuski*, można wykryć wyrażenia, które w jednym języku są _idiomatycznie_ tłumaczone na drugi. Za chwilę to zrobisz.
 
-Na przykład, gdy angielskie wyrażenie `I have no money` jest tłumaczone dosłownie na francuski, może stać się `Je n'ai pas de monnaie`. "Monnaie" to trudny francuski 'fałszywy przyjaciel', ponieważ 'money' i 'monnaie' nie są synonimami. Lepsze tłumaczenie, które mógłby zrobić człowiek, to `Je n'ai pas d'argent`, ponieważ lepiej oddaje znaczenie, że nie masz pieniędzy (a nie 'drobnych', co oznacza 'monnaie').
+Na przykład angielskie wyrażenie takie jak `I have no money` przetłumaczone dosłownie na francuski może przyjąć postać `Je n'ai pas de monnaie`. „Monnaie” to podstępny francuski „fałszywy przyjaciel”, ponieważ „money” i „monnaie” nie są synonimami. Lepszym tłumaczeniem, którego mógłby użyć człowiek, byłoby `Je n'ai pas d'argent`, ponieważ lepiej oddaje znaczenie „nie masz pieniędzy” (zamiast „drobnych”, bo takie znaczenie ma słowo „monnaie”).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/pl/monnaie.606c5fa8369d5c3b.webp)
 
-> Obraz autorstwa [Jen Looper](https://twitter.com/jenlooper)
+> Ilustracja autorstwa [Jen Looper](https://twitter.com/jenlooper)
 
-Jeśli model ML ma wystarczająco dużo ludzkich tłumaczeń, aby zbudować na nich model, może poprawić dokładność tłumaczeń, identyfikując wspólne wzorce w tekstach, które zostały wcześniej przetłumaczone przez ekspertów mówiących w obu językach.
+Jeśli model ML ma do dyspozycji wystarczająco dużo ludzkich tłumaczeń, by zbudować na ich podstawie model, może zwiększyć dokładność tłumaczeń, rozpoznając typowe wzorce w tekstach wcześniej przetłumaczonych przez ekspertów znających oba języki.
 
-### Ćwiczenie - tłumaczenie
+### Ćwiczenie — tłumaczenie
 
-Możesz użyć `TextBlob`, aby tłumaczyć zdania. Spróbuj słynnej pierwszej linijki **Dumy i uprzedzenia**:
+`TextBlob.translate()` zostało usunięte w TextBlob 0.18.0. Zamiast tego użyj `GoogleTranslator` z biblioteki `deep-translator` do tłumaczenia zdań. Zachowaj `TextBlob` na potrzeby poniższego ćwiczenia z analizy sentymentu.
+
+Zainstaluj biblioteki w aktywnym środowisku Python:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Wypróbuj słynne pierwsze zdanie **Dumy i uprzedzenia**:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` całkiem dobrze radzi sobie z tłumaczeniem: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Tłumacz Google może wygenerować tłumaczenie takie jak: „C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!”. Dokładny wynik może się zmienić wraz z aktualizacją usługi.
 
-Można argumentować, że tłumaczenie TextBlob jest znacznie bardziej precyzyjne niż francuskie tłumaczenie książki z 1932 roku autorstwa V. Leconte i Ch. Pressoir:
+Można argumentować, że to tłumaczenie maszynowe jest w rzeczywistości znacznie dokładniejsze niż francuskie tłumaczenie książki z 1932 roku autorstwa V. Leconte'a i Ch. Pressoira:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+„C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.”
 
-W tym przypadku tłumaczenie oparte na ML radzi sobie lepiej niż tłumacz ludzki, który niepotrzebnie dodaje słowa do oryginalnego tekstu autora dla 'jasności'.
+W tym przypadku tłumaczenie wspomagane przez ML wypada lepiej niż tłumaczenie człowieka, który niepotrzebnie wkłada autorowi w usta słowa mające zapewnić „jasność”.
 
-> Co tu się dzieje? Dlaczego TextBlob jest tak dobry w tłumaczeniu? Otóż, w tle używa Google Translate, zaawansowanej sztucznej inteligencji zdolnej do analizy milionów fraz, aby przewidzieć najlepsze ciągi znaków dla danego zadania. Nie ma tu nic manualnego, a do użycia `blob.translate` potrzebne jest połączenie z internetem.
+> Co się tu dzieje? W tle `GoogleTranslator` korzysta z Tłumacza Google — zaawansowanej sztucznej inteligencji, która analizuje miliony wyrażeń, by przewidzieć najlepsze sformułowania do danego zadania. Ten przykład wymaga połączenia z internetem, ale nie wymaga klucza API. Tekst jest wysyłany do usługi zewnętrznej, więc nie używaj treści poufnych ani prywatnych. Dostępność usługi i limity zapytań mogą mieć wpływ na ćwiczenie.
 
-✅ Spróbuj kilku innych zdań. Które tłumaczenie jest lepsze, ML czy ludzkie? W jakich przypadkach?
+✅ Wypróbuj jeszcze kilka zdań. Które tłumaczenie jest lepsze — maszynowe czy ludzkie? W jakich przypadkach?
 
 ## Analiza sentymentu
 
-Innym obszarem, w którym uczenie maszynowe może działać bardzo dobrze, jest analiza sentymentu. Podejście nieoparte na ML polega na identyfikacji słów i fraz, które są 'pozytywne' i 'negatywne'. Następnie, dla nowego tekstu, oblicza się całkowitą wartość słów pozytywnych, negatywnych i neutralnych, aby określić ogólny sentyment. 
+Innym obszarem, w którym uczenie maszynowe może się bardzo dobrze sprawdzić, jest analiza sentymentu. Podejście do analizy sentymentu bez ML polega na identyfikowaniu słów i wyrażeń „pozytywnych” oraz „negatywnych”. Następnie, mając nowy tekst, oblicza się łączną wartość słów pozytywnych, negatywnych i neutralnych, aby określić ogólny sentyment. 
 
-To podejście łatwo oszukać, jak mogłeś zauważyć w zadaniu z Marvinem - zdanie `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` jest sarkastyczne, negatywne, ale prosty algorytm wykrywa 'great', 'wonderful', 'glad' jako pozytywne i 'waste', 'lost' oraz 'dark' jako negatywne. Ogólny sentyment jest zakłócony przez te sprzeczne słowa.
+To podejście łatwo oszukać, jak mogłeś zauważyć w ćwiczeniu z Marvinem — zdanie `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` wyraża sarkastywny, negatywny sentyment, ale prosty algorytm uznaje słowa „świetny”, „wspaniały” i „cieszę się” za pozytywne, a „strata”, „zgubiony” i „ciemny” za negatywne. Te sprzeczne słowa wpływają na ogólny wynik sentymentu.
 
-✅ Zatrzymaj się na chwilę i pomyśl, jak jako ludzie przekazujemy sarkazm. Intonacja głosu odgrywa dużą rolę. Spróbuj powiedzieć frazę "Well, that film was awesome" na różne sposoby, aby odkryć, jak twój głos przekazuje znaczenie.
+✅ Zatrzymaj się na chwilę i zastanów, jak ludzie wyrażają sarkazm. Dużą rolę odgrywa intonacja. Spróbuj wypowiedzieć zdanie „No cóż, ten film był świetny” na różne sposoby i przekonaj się, jak głos przekazuje znaczenie.
 
-### Podejścia ML
+### Podejścia oparte na ML
 
-Podejście ML polegałoby na ręcznym zgromadzeniu negatywnych i pozytywnych tekstów - tweetów, recenzji filmów lub czegokolwiek, gdzie człowiek podał ocenę *i* pisemną opinię. Następnie można zastosować techniki NLP do opinii i ocen, aby wyłoniły się wzorce (np. pozytywne recenzje filmów częściej zawierają frazę 'Oscar worthy' niż negatywne recenzje filmów, a pozytywne recenzje restauracji częściej mówią 'gourmet' niż 'disgusting').
+Podejście oparte na ML polegałoby na ręcznym zgromadzeniu negatywnych i pozytywnych tekstów — tweetów, recenzji filmów lub dowolnych innych treści, którym człowiek przypisał ocenę *oraz* napisał opinię. Następnie można zastosować do opinii i ocen techniki NLP, aby ujawniły się wzorce (na przykład pozytywne recenzje filmów częściej zawierają wyrażenie „godny Oscara” niż negatywne, a w pozytywnych recenzjach restauracji znacznie częściej pojawia się słowo „wykwintny” niż „obrzydliwy”).
 
-> ⚖️ **Przykład**: Jeśli pracujesz w biurze polityka i debatuje się nad nowym prawem, wyborcy mogą pisać do biura e-maile popierające lub przeciwko danemu prawu. Załóżmy, że twoim zadaniem jest przeczytanie e-maili i posortowanie ich na 2 stosy, *za* i *przeciw*. Jeśli byłoby dużo e-maili, możesz być przytłoczony próbą przeczytania ich wszystkich. Czy nie byłoby miło, gdyby bot mógł przeczytać je za ciebie, zrozumieć je i powiedzieć, do którego stosu należy każdy e-mail? 
+> ⚖️ **Przykład**: Jeśli pracujesz w biurze polityka i omawiana jest nowa ustawa, wyborcy mogą wysyłać do biura e-maile popierające tę ustawę albo jej sprzeciwiające się. Załóżmy, że masz przeczytać wiadomości i podzielić je na dwa stosy: *za* i *przeciw*. Jeśli e-maili byłoby dużo, przeczytanie ich wszystkich mogłoby Cię przytłoczyć. Czy nie byłoby dobrze, gdyby bot mógł przeczytać je za Ciebie, zrozumieć ich treść i wskazać, do którego stosu należy każdy e-mail? 
 > 
-> Jednym ze sposobów osiągnięcia tego jest użycie uczenia maszynowego. Możesz wytrenować model na części e-maili *przeciw* i części e-maili *za*. Model skojarzyłby frazy i słowa z jedną lub drugą stroną, *ale nie rozumiałby żadnej treści*, tylko to, że pewne słowa i wzorce częściej pojawiają się w e-mailach *przeciw* lub *za*. Możesz przetestować go na e-mailach, których nie użyłeś do trenowania modelu, i sprawdzić, czy doszedł do tych samych wniosków co ty. Następnie, gdy będziesz zadowolony z dokładności modelu, możesz przetwarzać przyszłe e-maile bez konieczności czytania każdego z nich.
+> Jednym ze sposobów osiągnięcia tego celu jest zastosowanie uczenia maszynowego. Model zostałby wytrenowany na części *wiadomości sprzeciwiających się ustawie* oraz części *wiadomości popierających ustawę* . Model miałby tendencję do kojarzenia wyrażeń i słów ze stroną przeciwną lub popierającą ustawę, *ale nie rozumiałby treści*, — wiedziałby jedynie, że pewne słowa i wzorce częściej pojawiają się w *wiadomości przeciw* lub *wiadomości za* ustawą. Możesz przetestować model na wiadomościach, których nie użyto do jego trenowania, i sprawdzić, czy wyciąga takie same wnioski jak Ty. Gdy uznasz, że model jest wystarczająco dokładny, możesz przetwarzać kolejne wiadomości bez konieczności czytania każdej z nich.
 
-✅ Czy ten proces przypomina procesy, które stosowałeś w poprzednich lekcjach?
+✅ Czy ten proces przypomina procesy, z których korzystałeś podczas poprzednich lekcji?
 
-## Ćwiczenie - sentymentalne zdania
+## Ćwiczenie — zdania nacechowane emocjonalnie
 
-Sentyment jest mierzony za pomocą *polaryzacji* od -1 do 1, gdzie -1 oznacza najbardziej negatywny sentyment, a 1 najbardziej pozytywny. Sentyment jest również mierzony za pomocą skali od 0 do 1 dla obiektywności (0) i subiektywności (1).
+Sentyment mierzy się za pomocą wartości *polarności* od -1 do 1, gdzie -1 oznacza najbardziej negatywny sentyment, a 1 — najbardziej pozytywny. Sentyment mierzy się również za pomocą wyniku obiektywności w skali od 0 do 1 (0) oraz subiektywności (1).
 
-Przyjrzyj się ponownie *Dumie i uprzedzeniu* Jane Austen. Tekst jest dostępny tutaj: [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Poniższy przykład pokazuje krótki program, który analizuje sentyment pierwszego i ostatniego zdania z książki oraz wyświetla jego polaryzację sentymentu i wynik obiektywności/subiektywności.
+Przyjrzyj się ponownie powieści Jane Austen *Duma i uprzedzenie*. Tekst jest dostępny tutaj, w serwisie [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Poniższy przykład przedstawia krótki program, który analizuje sentyment pierwszego i ostatniego zdania książki oraz wyświetla jego polarność i subiektywność/oraz wynik obiektywności.
 
-Powinieneś użyć biblioteki `TextBlob` (opisanej powyżej), aby określić `sentiment` (nie musisz pisać własnego kalkulatora sentymentu) w następującym zadaniu.
+Użyj `TextBlob` biblioteki (opisanej powyżej) do określenia tych wartości `sentiment` (nie musisz pisać własnego kalkulatora sentymentu) na potrzeby poniższego zadania.
 
 ```python
 from textblob import TextBlob
@@ -119,7 +127,7 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Widzisz następujący wynik:
+Otrzymasz następujący wynik:
 
 ```output
 It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
@@ -130,62 +138,65 @@ Darcy, as well as Elizabeth, really loved them; and they were
       uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
 ```
 
-## Wyzwanie - sprawdź polaryzację sentymentu
+## Wyzwanie — sprawdź polarność sentymentu
 
-Twoim zadaniem jest określenie, za pomocą polaryzacji sentymentu, czy *Duma i uprzedzenie* ma więcej absolutnie pozytywnych zdań niż absolutnie negatywnych. W tym zadaniu możesz założyć, że wynik polaryzacji 1 lub -1 jest absolutnie pozytywny lub negatywny.
+Twoim zadaniem jest ustalenie na podstawie polarności sentymentu, czy *Duma i uprzedzenie* zawiera więcej zdań zdecydowanie pozytywnych niż zdecydowanie negatywnych. Na potrzeby tego zadania możesz założyć, że wynik polarności równy 1 lub -1 oznacza odpowiednio zdecydowanie pozytywny lub negatywny sentyment.
 
 **Kroki:**
 
-1. Pobierz [kopię Dumy i uprzedzenia](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) z Project Gutenberg jako plik .txt. Usuń metadane na początku i końcu pliku, pozostawiając tylko oryginalny tekst.
-2. Otwórz plik w Pythonie i wyodrębnij zawartość jako ciąg znaków.
-3. Utwórz TextBlob używając ciągu znaków z książki.
-4. Analizuj każde zdanie w książce w pętli:
-   1. Jeśli polaryzacja wynosi 1 lub -1, zapisz zdanie w tablicy lub liście pozytywnych lub negatywnych wiadomości.
-5. Na końcu wydrukuj wszystkie pozytywne zdania i negatywne zdania (osobno) oraz ich liczbę.
+1. Pobierz [kopię Dumy i uprzedzenia](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) z serwisu Project Gutenberg w postaci pliku .txt. Usuń metadane z początku i końca pliku, pozostawiając tylko oryginalny tekst
+2. Otwórz plik w Pythonie i wyodrębnij jego zawartość jako ciąg znaków
+3. Utwórz obiekt TextBlob z ciągu zawierającego tekst książki
+4. Przeanalizuj każde zdanie w książce w pętli
+   1. Jeśli polarność wynosi 1 lub -1, zapisz zdanie w tablicy lub na liście pozytywnych albo negatywnych wypowiedzi
+5. Na końcu wyświetl wszystkie zdania pozytywne i negatywne (oddzielnie) oraz ich liczbę.
 
 Oto przykładowe [rozwiązanie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Sprawdź swoją wiedzę
 
-1. Sentyment opiera się na słowach użytych w zdaniu, ale czy kod *rozumie* te słowa?
-2. Czy uważasz, że polaryzacja sentymentu jest dokładna, innymi słowy, czy *zgadzasz się* z wynikami?
-   1. W szczególności, czy zgadzasz się lub nie zgadzasz z absolutnie **pozytywną** polaryzacją następujących zdań?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
-      * I am so happy!
-      * Your idea of the ponies is delightful.
-   2. Następne 3 zdania zostały ocenione jako absolutnie pozytywne, ale po dokładnym przeczytaniu nie są pozytywnymi zdaniami. Dlaczego analiza sentymentu uznała je za pozytywne zdania?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Czy zgadzasz się lub nie zgadzasz z absolutnie **negatywną** polaryzacją następujących zdań?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+1. Sentyment określa się na podstawie słów użytych w zdaniu, ale czy kod *rozumie* te słowa?
+2. Czy uważasz, że polarność sentymentu jest dokładna? Innymi słowy, czy *zgadzasz się* z tymi wynikami?
+   1. A w szczególności — czy zgadzasz się z tym, że poniższe zdania mają zdecydowanie **pozytywną** polarność sentymentu?
+      * „Cóż za wspaniałego masz ojca, dziewczęta!” — powiedziała, gdy zamknięto drzwi.
+      * „Skończyłaś już, jak sądzę, analizować pana Darcy’ego” — powiedziała panna Bingley. „I cóż, proszę, z tego wynikło?” „Jestem całkowicie przekonana, że pan Darcy nie ma żadnych wad.
+      * Jakże cudownie zdarzają się takie rzeczy!
+      * Nie znoszę na świecie tego rodzaju rzeczy.
+      * Charlotte jest, jak sądzę, doskonałą gospodynią.
+      * „To doprawdy zachwycające!
+      * Jestem taka szczęśliwa!
+      * Twój pomysł z kucykami jest zachwycający.
+   2. Kolejne trzy zdania uzyskały wynik oznaczający zdecydowanie pozytywny sentyment, ale po uważnym przeczytaniu widać, że nie są pozytywne. Dlaczego analiza sentymentu uznała je za pozytywne?
+      * Będę szczęśliwa, gdy jego pobyt w Netherfield dobiegnie końca!” „Chciałabym móc powiedzieć coś, co przyniosłoby ci pociechę” — odparła Elizabeth — „ale to zupełnie poza moimi możliwościami.
+      * Gdybym tylko mogła zobaczyć, że jesteś szczęśliwa!
+      * Nasze zmartwienie, droga Lizzy, jest bardzo wielkie.
+   3. Czy zgadzasz się, że poniższe zdania mają zdecydowanie **negatywną** polarność sentymentu?
+      - Wszyscy są zniesmaczeni jego pychą.
+      - „Chciałabym wiedzieć, jak zachowuje się wśród obcych”. „Zaraz się dowiesz — ale przygotuj się na coś naprawdę strasznego”.
+      - Przerwa była dla Elizabeth czymś strasznym.
+      - To byłoby straszne!
 
-✅ Każdy miłośnik Jane Austen zrozumie, że często używa swoich książek do krytykowania bardziej absurdalnych aspektów angielskiego społeczeństwa regencyjnego. Elizabeth Bennett, główna bohaterka *Dumy i uprzedzenia*, jest bystrą obserwatorką społeczną (jak autorka), a jej język jest często mocno zniuansowany. Nawet pan Darcy (miłość w tej historii) zauważa zabawne i żartobliwe użycie języka przez Elizabeth: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Każdy miłośnik Jane Austen wie, że często wykorzystywała swoje książki do krytykowania bardziej absurdalnych aspektów angielskiego społeczeństwa z epoki regencji. Elizabeth Bennet, główna bohaterka *Dumy i uprzedzenia,*, jest bystrą obserwatorką społeczeństwa (podobnie jak autorka,) a jej wypowiedzi często mają wiele niuansów. Nawet pan Darcy, (obiekt jej uczuć,) zauważa, że Elizabeth posługuje się językiem w sposób żartobliwy i uszczypliwy: „Znam panią już na tyle długo, by wiedzieć, że sprawia pani wielką przyjemność okazjonalne wygłaszanie opinii, które w rzeczywistości nie są pani własnymi”.
 
 ---
 
 ## 🚀Wyzwanie
 
-Czy możesz uczynić Marvina jeszcze lepszym, wyodrębniając inne cechy z danych wejściowych użytkownika?
+Czy potrafisz jeszcze ulepszyć Marvina, wyodrębniając inne cechy z danych wprowadzanych przez użytkownika?
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Przegląd i samodzielna nauka
-Istnieje wiele sposobów na wydobycie sentymentu z tekstu. Pomyśl o zastosowaniach biznesowych, które mogą korzystać z tej techniki. Zastanów się, jak może to pójść nie tak. Przeczytaj więcej o zaawansowanych systemach gotowych do użytku w przedsiębiorstwach, które analizują sentyment, takich jak [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Przetestuj niektóre z powyższych zdań z "Dumy i uprzedzenia" i sprawdź, czy potrafi wykryć niuanse.
+## Powtórka i samodzielna nauka
 
-## Zadanie
+Istnieje wiele sposobów wydobywania sentymentu z tekstu. Zastanów się nad zastosowaniami biznesowymi, które mogą wykorzystywać tę technikę. Pomyśl, jak może ona zawieść. Przeczytaj więcej o zaawansowanych systemach gotowych do zastosowań korporacyjnych, które analizują sentyment, takich jak [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Przetestuj kilka zdań z powieści Duma i uprzedzenie powyżej i sprawdź, czy potrafi wykryć niuanse.
+
+## Zadanie 
 
 [Licencja poetycka](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

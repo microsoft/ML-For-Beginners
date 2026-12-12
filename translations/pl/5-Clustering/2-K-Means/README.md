@@ -1,42 +1,42 @@
-# Klasteryzacja metodą K-Means
+# Klasteryzacja K-Means
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-W tej lekcji nauczysz się tworzyć klastry za pomocą biblioteki Scikit-learn oraz nigeryjskiego zestawu danych muzycznych, który zaimportowałeś wcześniej. Omówimy podstawy metody K-Means dla klasteryzacji. Pamiętaj, że jak nauczyłeś się w poprzedniej lekcji, istnieje wiele sposobów pracy z klastrami, a metoda, którą wybierzesz, zależy od Twoich danych. Spróbujemy metody K-Means, ponieważ jest to najczęściej stosowana technika klasteryzacji. Zaczynajmy!
+W tej lekcji dowiesz się, jak tworzyć klastry za pomocą Scikit-learn i zbioru danych o nigeryjskiej muzyce, który został zaimportowany wcześniej. Omówimy podstawy klasteryzacji metodą K-Means. Pamiętaj, że jak dowiedziałeś się w poprzedniej lekcji, istnieje wiele sposobów pracy z klastrami, a wybór metody zależy od danych. Spróbujemy użyć K-Means, ponieważ jest to najpopularniejsza technika klasteryzacji. Zaczynajmy!
 
-Pojęcia, które poznasz:
+Poznasz następujące pojęcia:
 
-- Ocena sylwetki (Silhouette scoring)
-- Metoda łokcia (Elbow method)
-- Inercja
+- Wynik silhouette
+- Metoda łokcia
+- Bezwładność
 - Wariancja
 
 ## Wprowadzenie
 
-[Klasteryzacja metodą K-Means](https://wikipedia.org/wiki/K-means_clustering) to metoda wywodząca się z dziedziny przetwarzania sygnałów. Służy do dzielenia i grupowania danych w 'k' klastry za pomocą serii obserwacji. Każda obserwacja działa na rzecz grupowania danego punktu danych najbliżej jego 'średniej', czyli punktu centralnego klastra.
+[Klasteryzacja K-Means](https://wikipedia.org/wiki/K-means_clustering) to metoda wywodząca się z przetwarzania sygnałów. Służy do podziału danych na grupy i wyodrębniania „k” klastrów na podstawie serii obserwacji. Każda obserwacja pomaga przypisać dany punkt danych do najbliższej „średniej”, czyli punktu centralnego klastra.
 
-Klastry można wizualizować jako [diagramy Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), które zawierają punkt (lub 'nasiono') i odpowiadający mu obszar.
+Klastry można przedstawić jako [diagramy Woronoja](https://wikipedia.org/wiki/Voronoi_diagram), które obejmują punkt (lub „ziarno”) oraz odpowiadający mu obszar. 
 
-![diagram Voronoi](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![diagram Woronoja](../../../../translated_images/pl/voronoi.1dc1613fb0439b95.webp)
 
-> Infografika autorstwa [Jen Looper](https://twitter.com/jenlooper)
+> infografika autorstwa [Jen Looper](https://twitter.com/jenlooper)
 
-Proces klasteryzacji metodą K-Means [wykonuje się w trzech krokach](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Proces klasteryzacji K-Means [przebiega w trzech etapach](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algorytm wybiera k liczbę punktów centralnych, próbkując z zestawu danych. Następnie wykonuje pętlę:
+1. Algorytm wybiera k punktów centralnych, losując je ze zbioru danych. Następnie wykonuje pętlę:
     1. Przypisuje każdą próbkę do najbliższego centroidu.
-    2. Tworzy nowe centroidy, obliczając średnią wartość wszystkich próbek przypisanych do poprzednich centroidów.
-    3. Następnie oblicza różnicę między nowymi a starymi centroidami i powtarza proces, aż centroidy się ustabilizują.
+    2. Wyznacza nowe centroidy, obliczając średnią wartość wszystkich próbek przypisanych do poprzednich centroidów.
+    3. Następnie oblicza różnicę między nowymi i poprzednimi centroidami i powtarza ten proces aż do ustabilizowania centroidów.
 
-Jednym z minusów metody K-Means jest konieczność ustalenia 'k', czyli liczby centroidów. Na szczęście metoda 'łokcia' pomaga oszacować dobrą wartość początkową dla 'k'. Zaraz ją wypróbujesz.
+Jedną z wad K-Means jest to, że trzeba ustalić wartość „k”, czyli liczbę centroidów. Na szczęście „metoda łokcia” pomaga oszacować dobrą początkową wartość „k”. Za chwilę ją wypróbujesz.
 
 ## Wymagania wstępne
 
-Będziesz pracować w pliku [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb), który zawiera import danych i wstępne czyszczenie, które wykonałeś w poprzedniej lekcji.
+W tej lekcji będziesz pracować z plikiem [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) zawierającym import danych i wstępne czyszczenie, które wykonano w poprzedniej lekcji.
 
-## Ćwiczenie - przygotowanie
+## Ćwiczenie — przygotowanie
 
-Zacznij od ponownego przyjrzenia się danym o piosenkach.
+Na początek przyjrzyj się ponownie danym dotyczącym utworów.
 
 1. Utwórz wykres pudełkowy, wywołując `boxplot()` dla każdej kolumny:
 
@@ -80,13 +80,13 @@ Zacznij od ponownego przyjrzenia się danym o piosenkach.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Dane są trochę hałaśliwe: obserwując każdą kolumnę jako wykres pudełkowy, możesz zauważyć wartości odstające.
+    Te dane są nieco zaszumione: jeśli przyjrzysz się każdej kolumnie na wykresie pudełkowym, zobaczysz wartości odstające.
 
-    ![wartości odstające](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/pl/boxplots.8228c29dabd0f292.webp)
 
-Możesz przejrzeć zestaw danych i usunąć te wartości odstające, ale to sprawiłoby, że dane byłyby dość ograniczone.
+Możesz przejrzeć zbiór danych i usunąć te wartości odstające, ale wtedy danych zostałoby bardzo niewiele.
 
-1. Na razie wybierz kolumny, które wykorzystasz w ćwiczeniu klasteryzacji. Wybierz te o podobnych zakresach i zakoduj kolumnę `artist_top_genre` jako dane numeryczne:
+1. Na razie wybierz kolumny, których użyjesz w ćwiczeniu z klasteryzacji. Wybierz te o podobnych zakresach wartości i zakoduj kolumnę `artist_top_genre` jako dane numeryczne:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Możesz przejrzeć zestaw danych i usunąć te wartości odstające, ale to spra
     y = le.transform(y)
     ```
 
-1. Teraz musisz wybrać, ile klastrów chcesz utworzyć. Wiesz, że w zestawie danych wyodrębniliśmy 3 gatunki muzyczne, więc spróbujmy z 3:
+1. Teraz musisz zdecydować, ile klastrów chcesz utworzyć. Wiadomo, że w zbiorze danych wyodrębniono 3 gatunki utworów, więc spróbujmy użyć 3 klastrów:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Możesz przejrzeć zestaw danych i usunąć te wartości odstające, ale to spra
     y_cluster_kmeans
     ```
 
-Zobaczysz wydrukowaną tablicę z przewidywanymi klastrami (0, 1 lub 2) dla każdego wiersza ramki danych.
+Zobaczysz wydrukowaną tablicę zawierającą przewidywane klastry (0, 1 lub 2) dla każdego wiersza ramki danych.
 
-1. Użyj tej tablicy, aby obliczyć 'ocenę sylwetki':
+1. Użyj tej tablicy, aby obliczyć „wynik silhouette”:
 
     ```python
     from sklearn import metrics
@@ -128,13 +128,13 @@ Zobaczysz wydrukowaną tablicę z przewidywanymi klastrami (0, 1 lub 2) dla każ
     score
     ```
 
-## Ocena sylwetki
+## Wynik silhouette
 
-Szukaj oceny sylwetki bliższej 1. Wynik ten waha się od -1 do 1, a jeśli wynik wynosi 1, klaster jest gęsty i dobrze oddzielony od innych klastrów. Wartość bliska 0 oznacza nakładające się klastry, w których próbki znajdują się bardzo blisko granicy decyzyjnej sąsiednich klastrów. [(Źródło)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Wynik silhouette powinien być jak najbliższy 1. Przyjmuje wartości od -1 do 1. Wartość 1 oznacza, że klaster jest zwarty i dobrze odseparowany od pozostałych klastrów. Wartość bliska 0 oznacza nakładające się klastry, których próbki znajdują się bardzo blisko granicy decyzyjnej sąsiednich klastrów. [(Źródło)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Nasz wynik to **0.53**, czyli w samym środku. Wskazuje to, że nasze dane nie są szczególnie dobrze dopasowane do tego typu klasteryzacji, ale kontynuujmy.
+Nasz wynik to **.53**, czyli wartość pośrodku. Oznacza to, że nasze dane nie nadają się szczególnie dobrze do tego rodzaju klasteryzacji, ale kontynuujmy.
 
-### Ćwiczenie - budowa modelu
+### Ćwiczenie — budowanie modelu
 
 1. Zaimportuj `KMeans` i rozpocznij proces klasteryzacji.
 
@@ -149,23 +149,23 @@ Nasz wynik to **0.53**, czyli w samym środku. Wskazuje to, że nasze dane nie s
     
     ```
 
-    Jest tu kilka elementów, które warto wyjaśnić.
+    Warto wyjaśnić kilka elementów.
 
-    > 🎓 range: Są to iteracje procesu klasteryzacji.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Określa generowanie liczb losowych dla inicjalizacji centroidów." [Źródło](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "suma kwadratów wewnątrz klastra" mierzy średnią kwadratową odległość wszystkich punktów w klastrze od centroidu klastra. [Źródło](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inercja: Algorytmy K-Means próbują wybrać centroidy, aby zminimalizować 'inercję', "miarę spójności wewnętrznej klastrów." [Źródło](https://scikit-learn.org/stable/modules/clustering.html). Wartość jest dodawana do zmiennej wcss przy każdej iteracji.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: W [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) możesz użyć optymalizacji 'k-means++', która "inicjalizuje centroidy tak, aby były (zazwyczaj) odległe od siebie, co prowadzi do prawdopodobnie lepszych wyników niż losowa inicjalizacja."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
 ### Metoda łokcia
 
-Wcześniej założyłeś, że ponieważ wyodrębniłeś 3 gatunki muzyczne, powinieneś wybrać 3 klastry. Ale czy na pewno?
+Wcześniej założono, że skoro wyodrębniono 3 gatunki utworów, należy wybrać 3 klastry. Ale czy tak jest?
 
-1. Użyj metody 'łokcia', aby się upewnić.
+1. Użyj „metody łokcia”, aby się upewnić.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Wcześniej założyłeś, że ponieważ wyodrębniłeś 3 gatunki muzyczne, powi
     plt.show()
     ```
 
-    Użyj zmiennej `wcss`, którą zbudowałeś w poprzednim kroku, aby stworzyć wykres pokazujący, gdzie znajduje się 'zgięcie' łokcia, co wskazuje optymalną liczbę klastrów. Może rzeczywiście jest to **3**!
+    Użyj `wcss` zmiennej utworzonej w poprzednim kroku, aby utworzyć wykres pokazujący, gdzie znajduje się „załamanie” krzywej łokciowej, wskazujące optymalną liczbę klastrów. Może **to** 3!
 
-    ![metoda łokcia](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/pl/elbow.72676169eed744ff.webp)
 
-## Ćwiczenie - wyświetlanie klastrów
+## Ćwiczenie — wyświetlanie klastrów
 
-1. Spróbuj ponownie przeprowadzić proces, tym razem ustawiając trzy klastry, i wyświetl klastry jako wykres punktowy:
+1. Powtórz proces, tym razem ustawiając trzy klastry, i wyświetl je na wykresie punktowym:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,40 +207,40 @@ Wcześniej założyłeś, że ponieważ wyodrębniłeś 3 gatunki muzyczne, powi
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Dokładność tego modelu nie jest zbyt dobra, a kształt klastrów daje Ci wskazówkę dlaczego.
+    Dokładność tego modelu nie jest zbyt dobra, a kształt klastrów podpowiada dlaczego. 
 
-    ![klastry](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/pl/clusters.b635354640d8e4fd.webp)
 
-    Dane są zbyt niezrównoważone, zbyt mało skorelowane, a między wartościami kolumn występuje zbyt duża wariancja, aby dobrze je sklasteryzować. W rzeczywistości klastry, które się tworzą, są prawdopodobnie mocno wpływane lub zniekształcone przez trzy kategorie gatunków, które zdefiniowaliśmy powyżej. To był proces nauki!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    W dokumentacji Scikit-learn możesz zobaczyć, że model taki jak ten, z klastrami niezbyt dobrze oddzielonymi, ma problem z 'wariancją':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problematyczne modele](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografika z Scikit-learn
+    ![problem models](../../../../translated_images/pl/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Wariancja
 
-Wariancja jest definiowana jako "średnia kwadratów różnic od średniej" [(Źródło)](https://www.mathsisfun.com/data/standard-deviation.html). W kontekście tego problemu klasteryzacji odnosi się do danych, w których liczby w naszym zestawie danych mają tendencję do zbytniego odchylenia od średniej.
+Wariancję definiuje się jako „średnią kwadratów różnic od średniej” [(Źródło)](https://www.mathsisfun.com/data/standard-deviation.html). W kontekście tego problemu klasteryzacji oznacza to, że wartości w naszym zbiorze danych są zbyt mocno rozproszone względem średniej. 
 
-✅ To świetny moment, aby pomyśleć o wszystkich sposobach, w jakie możesz rozwiązać ten problem. Dopracować dane? Użyć innych kolumn? Wypróbować inny algorytm? Podpowiedź: Spróbuj [skalować dane](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/), aby je znormalizować i przetestować inne kolumny.
+✅ To świetny moment, aby zastanowić się nad wszystkimi sposobami rozwiązania tego problemu. Nieco zmienić dane? Użyć innych kolumn? Zastosować inny algorytm? Wskazówka: spróbuj [skalować dane](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) , aby je znormalizować, i przetestuj inne kolumny.
 
-> Wypróbuj ten '[kalkulator wariancji](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)', aby lepiej zrozumieć to pojęcie.
+> Wypróbuj ten „[kalkulator wariancji](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)”, aby lepiej zrozumieć to pojęcie.
 
 ---
 
 ## 🚀Wyzwanie
 
-Spędź trochę czasu z tym notebookiem, dopracowując parametry. Czy możesz poprawić dokładność modelu, bardziej oczyszczając dane (na przykład usuwając wartości odstające)? Możesz użyć wag, aby nadać większą wagę określonym próbkom danych. Co jeszcze możesz zrobić, aby stworzyć lepsze klastry?
+Poświęć trochę czasu temu notatnikowi i eksperymentuj z parametrami. Czy możesz poprawić dokładność modelu, dokładniej czyszcząc dane ((na przykład usuwając wartości odstające))? Możesz używać wag, aby przypisywać większą wagę wybranym próbkom danych. Co jeszcze możesz zrobić, aby uzyskać lepsze klastry?
 
-Podpowiedź: Spróbuj skalować dane. W notebooku znajdziesz zakomentowany kod, który dodaje standardowe skalowanie, aby kolumny danych bardziej przypominały siebie nawzajem pod względem zakresu. Zauważysz, że chociaż ocena sylwetki spada, 'zgięcie' na wykresie łokcia wygładza się. Dzieje się tak, ponieważ pozostawienie danych nieskalowanych pozwala danym o mniejszej wariancji mieć większy wpływ. Przeczytaj więcej o tym problemie [tutaj](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Wskazówka: spróbuj przeskalować dane. W notatniku znajduje się zakomentowany kod, który dodaje skalowanie standardowe, aby zakresy wartości w kolumnach danych były do siebie bardziej zbliżone. Zauważysz, że wynik silhouette spada, ale „załamanie” na wykresie łokciowym staje się łagodniejsze. Dzieje się tak, ponieważ pozostawienie danych bez skalowania sprawia, że dane o mniejszej wariancji mają większy wpływ. Przeczytaj więcej o tym problemie [tutaj](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Spójrz na symulator K-Means [taki jak ten](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Możesz użyć tego narzędzia, aby wizualizować próbki danych i określić ich centroidy. Możesz edytować losowość danych, liczbę klastrów i liczbę centroidów. Czy pomaga Ci to zrozumieć, jak dane mogą być grupowane?
+Przyjrzyj się symulatorowi K-Means [na przykład temu](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Możesz użyć tego narzędzia do wizualizacji przykładowych punktów danych i wyznaczania ich centroidów. Możesz zmienić losowość danych, liczbę klastrów i liczbę centroidów. Czy pomaga ci to zrozumieć, jak można grupować dane?
 
-Zobacz także [ten materiał o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) ze Stanfordu.
+Zajrzyj też do [tego materiału o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) przygotowanego przez Stanford.
 
 ## Zadanie
 
@@ -248,5 +248,7 @@ Zobacz także [ten materiał o K-Means](https://stanford.edu/~cpiech/cs221/hando
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

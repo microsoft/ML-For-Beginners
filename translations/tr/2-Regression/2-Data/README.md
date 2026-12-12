@@ -1,62 +1,62 @@
-# Scikit-learn kullanarak bir regresyon modeli oluşturun: verileri hazırlayın ve görselleştirin
+# Scikit-learn kullanarak bir regresyon modeli oluşturun: verileri hazırlama ve görselleştirme
 
 ![Veri görselleştirme infografiği](../../../../translated_images/tr/data-visualization.54e56dded7c1a804.webp)
 
-Infografik [Dasani Madipalli](https://twitter.com/dasani_decoded) tarafından
+İnfografik: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Ders öncesi quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Bu ders R dilinde mevcut!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Bu ders R'de kullanılabilir!!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Giriş
 
-Artık Scikit-learn ile makine öğrenimi modeli oluşturmaya başlamak için ihtiyaç duyduğunuz araçlara sahipsiniz, verilerinize soru sormaya başlayabilirsiniz. Verilerle çalışırken ve ML çözümleri uygularken, veri setinizin potansiyellerini doğru şekilde açığa çıkarmak için doğru soruyu sormanın çok önemli olduğunu anlamak gereklidir.
+Scikit-learn ile makine öğrenmesi modeli oluşturmaya başlamak için gereken araçları artık kurduğunuza göre, verileriniz hakkında sorular sormaya hazırsınız. Verilerle çalışırken ve makine öğrenmesi çözümlerini uygularken, veri kümenizin potansiyelini doğru şekilde ortaya çıkarmak için doğru soruyu nasıl soracağınızı anlamak çok önemlidir.
 
 Bu derste şunları öğreneceksiniz:
 
 - Model oluşturmak için verilerinizi nasıl hazırlayacağınızı.
 - Verileri görselleştirmek için Matplotlib'i nasıl kullanacağınızı.
-- Daha etkili veri görselleştirmesi için Seaborn'u nasıl kullanacağınızı.
+- Daha etkileyici veri görselleştirmeleri için Seaborn'u nasıl kullanacağınızı.
 
 ## Verilerinize doğru soruyu sormak
 
-Cevaplamanız gereken soru, nasıl bir ML algoritması kullanacağınızı belirleyecektir. Ve aldığınız cevabın kalitesi, verilerinizin doğasına büyük ölçüde bağlıdır.
+Yanıtını bulmanız gereken soru, hangi tür makine öğrenmesi algoritmalarından yararlanacağınızı belirler. Alacağınız yanıtın kalitesi ise büyük ölçüde verilerinizin niteliğine bağlıdır.
 
-Bu derste verilen [veriye](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) bir göz atın. Bu .csv dosyasını VS Code'da açabilirsiniz. Hızlıca bakıldığında boşluklar ve hem metin hem sayı içeren karışık veri olduğu görülür. Ayrıca 'Package' adında tuhaf bir sütun var; veriler burada 'sacks', 'bins' ve diğer değerlerin karışımı. Aslında veri biraz karışık.
+Şuna bir göz atın: [verilere](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) . Bu .csv dosyasını VS Code'da açabilirsiniz. Hızlıca göz attığınızda boş hücreler ve metinlerle sayısal verilerin bir arada olduğunu hemen göreceksiniz. Ayrıca verilerin 'sacks', 'bins' ve başka değerlerin karışımından oluştuğu 'Package' adlı tuhaf bir sütun da var. Aslında veriler biraz dağınık.
 
-[![ML for beginners - Nasıl Veri Seti Analiz Edilir ve Temizlenir](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - Nasıl Veri Seti Analiz Edilir ve Temizlenir")
+[![Yeni başlayanlar için makine öğrenmesi - Bir veri kümesini analiz etme ve temizleme](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Bu ders için verilerin hazırlanmasını gösteren kısa video için yukarıdaki resme tıklayın.
+> 🎥 Bu dersin verilerini hazırlama sürecini anlatan kısa bir video için yukarıdaki görsele tıklayın.
 
-Aslında, kutudan çıkar çıkmaz kullanıma tamamen hazır bir veri seti almak çok yaygın değildir. Bu derste, standart Python kütüphaneleri kullanarak ham bir veri setini nasıl hazırlayacağınızı öğreneceksiniz. Ayrıca verileri görselleştirmek için çeşitli teknikleri öğreneceksiniz.
+Aslında, kullanıma hazır bir makine öğrenmesi modeli oluşturmak için tamamen hazır bir veri kümesinin önünüze gelmesi pek sık rastlanan bir durum değildir. Bu derste, standart Python kütüphanelerini kullanarak ham bir veri kümesini nasıl hazırlayacağınızı öğreneceksiniz. Ayrıca verileri görselleştirmek için çeşitli teknikler de öğreneceksiniz.
 
-## Vaka çalışması: 'kabak pazarı'
+## Örnek olay: 'balkabağı pazarı'
 
-Bu klasörde, kök `data` klasörü içinde [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) adlı, şehir bazında gruplandırılmış kabak pazarı hakkında 1757 satırlık veri içeren bir .csv dosyası bulacaksınız. Bu, Amerika Birleşik Devletleri Tarım Bakanlığı tarafından dağıtılan [Özel Ürünler Terminal Pazarları Standart Raporlarından](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) çıkarılan ham veridir.
+Bu klasörün kök dizininde bir .csv dosyası bulacaksınız; `data` adlı [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) dosyasında, şehirlere göre gruplandırılmış balkabağı pazarı hakkında 1757 satır veri bulunuyor. Bu ham veriler şu kaynaktan alınmıştır: [Özel Ürünler Terminal Pazarları Standart Raporları](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) ABD Tarım Bakanlığı tarafından yayımlanmıştır.
 
 ### Verileri hazırlama
 
-Bu veri kamu malıdır. USDA web sitesinden şehir başına çok sayıda ayrı dosya olarak indirilebilir. Çok fazla dosya olmasını önlemek için tüm şehir verilerini tek bir tabloya birleştirdik, böylece veriyi zaten biraz _hazırlamış_ olduk. Şimdi veriye daha yakından bakalım.
+Bu veriler kamu malıdır. USDA web sitesinden, her şehir için ayrı dosyalar hâlinde indirilebilir. Çok sayıda ayrı dosya olmasın diye tüm şehir verilerini tek bir e-tabloda birleştirdik; dolayısıyla veriler zaten _hazırlanmış_ durumda. Şimdi verilere biraz daha yakından bakalım.
 
-### Kabak verisi - ilk çıkarımlar
+### Balkabağı verileri - ilk çıkarımlar
 
-Bu veride ne fark ettiniz? Zaten içinde metinler, sayılar, boşluklar ve anlamlandırmanız gereken tuhaf değerler olduğunu gördünüz.
+Bu verilerde neler dikkatinizi çekiyor? Metinlerin, sayıların, boş hücrelerin ve anlamlandırmanız gereken tuhaf değerlerin bir arada olduğunu zaten gördünüz.
 
-Bu veriye bir Regresyon tekniği kullanarak hangi soruyu sorabilirsiniz? Mesela "Belirli bir ayda satılan kabak fiyatını tahmin et". Veriye tekrar baktığınızda, görevi gerçekleştirmek için veri yapısında yapmanız gereken bazı değişiklikler var.
-## Alıştırma - kabak verisini analiz et
+Regresyon tekniği kullanarak bu veriler hakkında hangi soruyu sorabilirsiniz? Örneğin, "Belirli bir ayda satılan balkabağının fiyatını tahmin edin" diyebilirsiniz. Verilere tekrar baktığımızda, bu görev için gereken veri yapısını oluşturmak üzere bazı değişiklikler yapmanız gerektiğini görüyoruz.
+## Alıştırma - balkabağı verilerini analiz etme
 
-Bu kabak verisini analiz etmek ve hazırlamak için verileri şekillendirmede çok faydalı olan [Pandas](https://pandas.pydata.org/) (adı `Python Veri Analizi` anlamına gelir) aracını kullanalım.
+Şunu kullanalım: [Pandas](https://pandas.pydata.org/), (adı, ... anlamına gelir `Python Data Analysis`) verileri şekillendirmek, incelemek ve bu balkabağı verilerini hazırlamak için çok kullanışlı bir araçtır.
 
-### İlk olarak, eksik tarihler için kontrol yapın
+### Önce eksik tarihleri kontrol edin
 
-Öncelikle eksik tarih olup olmadığını kontrol etmek için adımlar atmanız gerekiyor:
+Öncelikle eksik tarihleri kontrol etmek için şu adımları uygulamanız gerekir:
 
-1. Tarihleri ay formatına dönüştürün (bunlar ABD tarihleri, format `MM/DD/YYYY`).
-2. Ay bilgisini yeni bir sütuna çıkarın.
+1. Tarihleri ay biçimine dönüştürün (bunlar ABD tarihleri olduğundan biçim `MM/DD/YYYY`).
+2. Ayı yeni bir sütuna çıkarın.
 
-Visual Studio Code'da _notebook.ipynb_ dosyasını açın ve tabloyu yeni bir Pandas dataframe'ine aktarın.
+Visual Studio Code'da _notebook.ipynb_ dosyasını açın ve e-tabloyu yeni bir Pandas veri çerçevesine aktarın.
 
-1. İlk beş satırı görmek için `head()` fonksiyonunu kullanın.
+1. İlk beş satırı görüntülemek için `head()` işlevini kullanın.
 
     ```python
     import pandas as pd
@@ -64,28 +64,28 @@ Visual Studio Code'da _notebook.ipynb_ dosyasını açın ve tabloyu yeni bir Pa
     pumpkins.head()
     ```
 
-    ✅ Son beş satırı görmek için hangi fonksiyonu kullanırsınız?
+    ✅ Son beş satırı görüntülemek için hangi işlevi kullanırsınız?
 
-1. Mevcut dataframe'de eksik veri olup olmadığını kontrol edin:
+1. Mevcut veri çerçevesinde eksik veri olup olmadığını kontrol edin:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Eksik veri var, ancak belki mevcut görev için önemli olmayabilir.
+    Eksik veri var, ancak belki de bu görev açısından önemli değildir.
 
-1. Dataframe ile çalışmayı kolaylaştırmak için, yalnızca ihtiyacınız olan sütunları `loc` fonksiyonunu kullanarak seçin; bu fonksiyon orijinal dataframe'den satır grubunu (birinci parametre) ve sütun grubunu (ikinci parametre) ayıklar. Aşağıdaki durumda `:` ifadesi "tüm satırlar" anlamındadır.
+1. Veri çerçevenizle çalışmayı kolaylaştırmak için, ihtiyacınız olan sütunları seçin; bunun için özgün veri çerçevesinden bir grup satırı çıkaran `loc` işlevini kullanın (ilk parametre olarak verilen) ve sütunları (ikinci parametre olarak verilen). Aşağıdaki durumda `:` ifadesi "tüm satırlar" anlamına gelir.
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### İkinci olarak, kabak fiyatının ortalamasını belirleyin
+### İkinci olarak, balkabağının ortalama fiyatını belirleyin
 
-Belirli bir ayda bir kabağın ortalama fiyatını nasıl belirleyeceğinizi düşünün. Bu görev için hangi sütunları seçersiniz? İpucu: 3 sütuna ihtiyacınız olacak.
+Belirli bir ayda balkabağının ortalama fiyatını nasıl belirleyeceğinizi düşünün. Bu görev için hangi sütunları seçersiniz? İpucu: 3 sütuna ihtiyacınız olacak.
 
-Çözüm: Yeni Fiyat sütununu doldurmak için `Low Price` ve `High Price` sütunlarının ortalamasını alın ve Tarih sütununu sadece ay gösterecek şekilde dönüştürün. Neyse ki yukarıdaki kontrole göre, tarihler veya fiyatlar için eksik veri yok.
+Çözüm: Yeni Price sütununu doldurmak için `Low Price` ve `High Price` sütunlarının ortalamasını alın ve Date sütununu yalnızca ayı gösterecek şekilde dönüştürün. Neyse ki yukarıdaki kontrole göre tarihlerde veya fiyatlarda eksik veri yok.
 
 1. Ortalamayı hesaplamak için aşağıdaki kodu ekleyin:
 
@@ -96,37 +96,37 @@ Belirli bir ayda bir kabağın ortalama fiyatını nasıl belirleyeceğinizi dü
 
     ```
 
-   ✅ Kontrol etmek istediğiniz verileri `print(month)` ile yazdırmakta özgürsünüz.
+   ✅ Kontrol etmek istediğiniz verileri yazdırmak için `print(month)`.
 
-2. Şimdi, dönüştürdüğünüz verileri yeni bir Pandas dataframe'ine kopyalayın:
+2. şimdi dönüştürdüğünüz verileri yeni bir Pandas veri çerçevesine kopyalayın:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Dataframe'inizi yazdırmak, üzerine yeni regresyon modelinizi kurabileceğiniz temiz bir veri seti gösterecektir.
+    Veri çerçevenizi yazdırdığınızda, yeni regresyon modelinizi oluşturabileceğiniz temiz ve düzenli bir veri kümesi göreceksiniz.
 
 ### Ama durun! Burada tuhaf bir şey var
 
-`Package` sütununa bakarsanız, kabaklar birçok farklı şekilde satılıyor. Bazıları '1 1/9 bushel' ölçüsünde, bazıları '1/2 bushel' ölçüsünde, bazıları tane başına, bazıları pound başına ve bazıları değişen genişlikte büyük kutularda satılıyor.
+Şuna bakarsanız: `Package` sütununda, balkabaklarının birçok farklı ölçü biriminde satıldığını göreceksiniz. Bazıları '1 1/9 bushel' ölçüsüyle, bazıları '1/2 bushel' ölçüsüyle satılıyor; bazıları adet başına, bazıları pound başına, bazılarıysa farklı genişliklerdeki büyük kutularda satılıyor.
 
-> Kabakların tartılması tutarlı şekilde çok zor görünüyor
+> Balkabaklarının ağırlığını tutarlı biçimde ölçmek çok zor görünüyor
 
-Orijinal veriye daha yakından baktığınızda, `Unit of Sale` 'EACH' veya 'PER BIN' olan kayıtların `Package` türü de inç başına, porsiyon başına ya da 'her biri' olarak gözüküyor. Kabaklar tutarlı tartılması zor görünüyor, o yüzden sadece `Package` sütununda 'bushel' geçen kabakları seçerek filtreleyelim.
+Özgün verileri biraz daha incelediğimizde, 'EACH' veya 'PER BIN' değerine sahip her şeyin `Unit of Sale` biriminin de inç başına, kutu başına veya 'adet' olduğunu görmek ilginç. Balkabaklarının ağırlığını tutarlı biçimde ölçmek çok zor görünüyor; bu nedenle `Package` sütununda 'bushel' metni bulunan balkabaklarını seçerek verileri filtreleyelim. `Package` sütununda.
 
-1. Dosyanın en üstüne, ilk .csv aktarımının altına bir filtre ekleyin:
+1. Dosyanın en üstüne, ilk .csv içe aktarma satırının altına bir filtre ekleyin:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Verileri şimdi yazdırırsanız sadece bushel bazında kabak içeren yaklaşık 415 satırı aldığınızı göreceksiniz.
+    Verileri şimdi yazdırırsanız, bushel ile satılan balkabaklarını içeren yaklaşık 415 satırın geldiğini görebilirsiniz.
 
-### Ama durun! Daha yapılacak bir şey var
+### Ama durun! Yapmanız gereken bir şey daha var
 
-Bushel miktarının satır satır değiştiğini fark ettiniz mi? Fiyatlandırmayı normalize etmeniz gerekiyor, böylece fiyatları bushel başına gösterebilirsiniz, bunu standart hale getirmek için biraz matematik yapın.
+Bushel miktarının her satırda değiştiğini fark ettiniz mi? Fiyatları bushel başına gösterecek şekilde normalleştirmeniz, yani standartlaştırmak için bazı hesaplamalar yapmanız gerekiyor.
 
-1. Aşağıdaki satırları new_pumpkins dataframe'i oluşturma bloğunun sonrasına ekleyin:
+1. Şu veri çerçevesini oluşturan kod bloğunun new_pumpkins ardına şu satırları ekleyin:
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Bushel miktarının satır satır değiştiğini fark ettiniz mi? Fiyatlandırma
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) sitesine göre, bir bushelin ağırlığı ürün türüne bağlıdır çünkü bu bir hacim ölçüsüdür. "Örneğin bir bushel domatesin ağırlığı 56 pound olmalıdır... Yapraklar ve yeşillikler daha az ağırlıkla daha fazla yer kaplar, bu yüzden bir bushel ıspanak sadece 20 pounddur." Bu iş oldukça karmaşık! Bushel'den pound'a dönüşüm yapmaya çalışma, bunun yerine bushel bazında fiyatlandır. Yine de bu kabak bushel çalışması, verinizin doğasını anlamanın ne kadar önemli olduğunu gösterir!
+✅ Şuna göre [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308)'e göre, bushel'in ağırlığı ürünün türüne bağlıdır; çünkü bushel bir hacim ölçüsüdür. "Örneğin bir bushel domatesin 56 pound olması gerekir... Yapraklı sebzeler ve yeşillikler daha az ağırlıkla daha çok yer kaplar; bu nedenle bir bushel ıspanak yalnızca 20 pound gelir." İşler oldukça karmaşık.! Bushel'i pound'a çevirmeye uğraşmayalım; bunun yerine bushel başına fiyatı kullanalım. Ancak balkabağı bushel'leri üzerine yaptığımız bu inceleme, verilerinizin niteliğini anlamanın ne kadar önemli olduğunu gösteriyor!
 
-Artık bushel ölçümüne göre birim fiyatlandırmayı analiz edebilirsiniz. Veriyi yeniden yazdırdığınızda nasıl standart hale geldiğini görebilirsiniz.
+Artık bushel ölçüsüne göre birim başına fiyatları analiz edebilirsiniz. Verileri bir kez daha yazdırırsanız, nasıl standartlaştırıldığını görebilirsiniz.
 
-✅ Yarım bushel ile satılan kabakların çok pahalı olduğunu fark ettiniz mi? Nedenini çözebilir misiniz? İpucu: Küçük kabaklar büyük olanlardan çok daha pahalı, muhtemelen bushel başına çok daha fazla olmalarından dolayı, çünkü büyük boşluklu bir kabak bushel'ü kullanışsız hale getiriyor.
+✅ Yarım bushel olarak satılan balkabaklarının çok pahalı olduğunu fark ettiniz mi? Bunun nedenini bulabilir misiniz? İpucu: Küçük balkabakları büyük olanlardan çok daha pahalıdır; muhtemelen içi boş, büyük bir turta balkabağının kapladığı boşluk nedeniyle bir bushel'e çok daha fazla sayıda sığarlar.
 
-## Görselleştirme Stratejileri
+## Görselleştirme stratejileri
 
-Veri bilimcisinin görevlerinden biri, üzerinde çalıştığı verilerin kalitesini ve doğasını göstermektir. Bunu yapmak için genellikle verinin farklı yönlerini gösteren ilginç görselleştirmeler, grafikler ve çizelgeler oluştururlar. Bu yolla, görsel olarak başka türlü keşfedilmesi zor olan ilişkileri ve boşlukları gösterebilirler.
+Veri bilimcisinin görevlerinden biri, üzerinde çalıştığı verilerin kalitesini ve niteliğini göstermektir. Bunun için genellikle verilerin farklı yönlerini ortaya koyan ilgi çekici görselleştirmeler, çizimler, grafikler ve çizelgeler oluştururlar. Böylece ilişkileri ve aksi takdirde ortaya çıkarması zor olan boşlukları görsel olarak gösterebilirler.
 
-[![ML for beginners - Matplotlib ile Veriyi Görselleştirme](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - Matplotlib ile Veriyi Görselleştirme")
+[![Yeni başlayanlar için makine öğrenmesi - Matplotlib ile verileri görselleştirme](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Bu ders için veriyi görselleştirmeyi anlatan kısa video için yukarıdaki resme tıklayın.
+> 🎥 Bu dersin verilerini görselleştirme sürecini anlatan kısa bir video için yukarıdaki görsele tıklayın.
 
-Görselleştirmeler ayrıca veriye en uygun makine öğrenimi tekniğini belirlemeye yardımcı olabilir. Örneğin bir dağılım grafiğinin bir çizgiyi takip ediyormuş gibi görünmesi, verinin doğrusal regresyon için iyi bir aday olduğunu gösterir.
+Görselleştirmeler, verilere en uygun makine öğrenmesi tekniğini belirlemeye de yardımcı olabilir. Örneğin, bir çizgiyi izliyor gibi görünen bir dağılım grafiği, verilerin doğrusal regresyon çalışmasına uygun bir aday olduğunu gösterir.
 
-Jupyter notebok'larında iyi çalışan veri görselleştirme kütüphanelerinden biri [Matplotlib](https://matplotlib.org/)'dir (önceki derslerde de gördünüz).
+Jupyter not defterlerinde iyi çalışan bir veri görselleştirme kütüphanesi [Matplotlib'dir](https://matplotlib.org/) (bunu önceki derste de gördünüz).
 
-> Veri görselleştirme konusunda daha fazla deneyim kazanmak için [bu öğreticilere](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott) bakın.
+> Veri görselleştirme konusunda daha fazla deneyim kazanmak için [bu eğitimlere göz atın](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Alıştırma - Matplotlib ile denemeler yapın
+## Alıştırma - Matplotlib'i deneyin
 
-Az önce oluşturduğunuz yeni dataframe'i göstermek için bazı temel grafikler oluşturmaya çalışın. Basit bir çizgi grafiği ne gösterirdi?
+Az önce oluşturduğunuz yeni veri çerçevesini göstermek için bazı temel grafikler oluşturmaya çalışın. Basit bir çizgi grafiği ne gösterirdi?
 
-1. Dosyanın başında, Pandas importundan sonra Matplotlib'i içe aktarın:
+1. Dosyanın en üstüne, Pandas içe aktarma satırının altına Matplotlib'i aktarın:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Tüm not defterini tekrar çalıştırarak yenileyin.
-1. Not defterinin en altına, veriyi bir kutu grafiği olarak çizdirmek için bir hücre ekleyin:
+1. Güncellemek için not defterinin tamamını yeniden çalıştırın.
+1. Not defterinin en altına, verileri kutu grafiği olarak çizmek için bir hücre ekleyin:
 
     ```python
     price = new_pumpkins.Price
@@ -174,15 +174,15 @@ Az önce oluşturduğunuz yeni dataframe'i göstermek için bazı temel grafikle
     plt.show()
     ```
 
-    ![Ay-fiyat ilişkisini gösteren bir dağılım grafiği](../../../../translated_images/tr/scatterplot.b6868f44cbd2051c.webp)
+    ![Fiyat-ay ilişkisini gösteren bir dağılım grafiği](../../../../translated_images/tr/scatterplot.b6868f44cbd2051c.webp)
 
-    Bu kullanışlı bir grafik mi? Size şaşırtıcı gelen herhangi bir şey var mı?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Bu çok kullanışlı değil çünkü sadece verilerinizin belirli ayda yayılmış noktalar olarak gösterilmesini sağlıyor.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Daha kullanışlı hale getirin
+### Grafiği kullanışlı hâle getirin
 
-Grafiklerde faydalı veri göstermek için genellikle verileri bir şekilde gruplamanız gerekir. Y ekseninde ayların gösterildiği ve verilerin dağılımını ortaya koyan bir grafik oluşturalım.
+Grafiklerin kullanışlı veriler göstermesi için genellikle verileri bir şekilde gruplandırmanız gerekir. Y ekseninde ayların gösterildiği ve verilerin dağılımının görülebildiği bir grafik oluşturalım.
 
 1. Gruplandırılmış bir çubuk grafik oluşturmak için bir hücre ekleyin:
 
@@ -191,17 +191,17 @@ Grafiklerde faydalı veri göstermek için genellikle verileri bir şekilde grup
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Ay-fiyat ilişkisini gösteren bir çubuk grafik](../../../../translated_images/tr/barchart.a833ea9194346d76.webp)
+    ![Fiyat-ay ilişkisini gösteren bir çubuk grafik](../../../../translated_images/tr/barchart.a833ea9194346d76.webp)
 
-    Bu daha faydalı bir veri görselleştirmesi! Kabak fiyatlarının en yüksek olduğu ayların Eylül ve Ekim gibi görünüyor. Bu beklediğinizle uyuşuyor mu? Neden ya da neden değil?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Alıştırma - Seaborn ile denemeler yapın
+## Alıştırma - Seaborn'u deneyin
 
-Matplotlib güçlüdür, ancak şık grafikler oluşturmak için çok kod gerekebilir. [Seaborn](https://seaborn.pydata.org/), Matplotlib üzerine inşa edilmiş istatistiksel veri görselleştirme için tasarlanmış bir kütüphanedir. Pandas dataframe'leriyle doğrudan çalışır, çekici varsayılan stiller uygular ve çok daha az kodla bilgilendirici grafikler oluşturmanızı sağlar. Seaborn Matplotlib nesneleri döndürdüğü için Matplotlib ile bildiğiniz her şeyi sonuçları ince ayar yapmak için hala kullanabilirsiniz.
+Matplotlib güçlüdür, ancak düzgün görünümlü bir grafik oluşturmak için çok fazla kod yazmak gerekebilir. [Seaborn](https://seaborn.pydata.org/) şunun üzerine kurulmuş bir kütüphanedir: _temelindeki_ Matplotlib; istatistiksel veri görselleştirmesi için tasarlanmıştır. Pandas veri çerçeveleriyle doğrudan çalışır, varsayılan olarak çekici stiller uygular ve çok daha az kodla bilgilendirici grafikler oluşturmanızı sağlar. Seaborn, Matplotlib nesneleri döndürdüğünden, sonucu ince ayarlamak için Matplotlib hakkında bildiğiniz her şeyi kullanmaya devam edebilirsiniz.
 
-> Eğer henüz Seaborn yüklü değilse, `pip install seaborn` komutuyla yükleyin.
+> Seaborn yüklü değilse, şu komutla yükleyin: `pip install seaborn`.
 
-1. Not defterinin başında, diğer importların altına Seaborn'u import edin. Geleneksel olarak `sns` olarak import edilir:
+1. Not defterinin en üstünde, diğer içe aktarma satırlarının altına Seaborn'u aktarın. Genellikle şu adla içe aktarılır: `sns`:
 
     ```python
     import seaborn as sns
@@ -209,48 +209,47 @@ Matplotlib güçlüdür, ancak şık grafikler oluşturmak için çok kod gereke
 
 ### İlişkileri göstermek için dağılım grafikleri
 
-Model oluşturmadan önce veriyi keşfetmenin önemli bir parçası değişkenler arasındaki _ilişkileri_ aramaktır. [Dağılım grafiği](https://en.wikipedia.org/wiki/Scatter_plot) bunun en iyi araçlarından biridir: eğer noktalar bir çizgiyi takip ediyorsa, iki değişken korele olabilir ve bu, doğrusal regresyon modeli çalıştırmaya uygun bir işarettir.
+Model oluşturmadan önce verileri keşfetmenin önemli bir kısmı, değişkenler arasındaki _ilişkileri_ aramaktır. Bir [dağılım grafiği](https://en.wikipedia.org/wiki/Scatter_plot) bunun için en iyi araçlardan biridir: noktalar bir çizgiyi izliyor gibi görünüyorsa, iki değişken arasında korelasyon olabilir; bu da doğrusal regresyon modelinin işe yarayabileceğine dair iyi bir işarettir.
 
-1. Önceden oluşturduğunuz ay-fiyat dağılım grafiğini bu kez Seaborn'un dataframe sütunlarıyla direkt çalışan [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (ilişkisel grafik) fonksiyonunu kullanarak yeniden oluşturun:
+1. Bu kez Seaborn'un şu işlevini kullanarak, önceki fiyat-ay dağılım grafiğini yeniden oluşturun: [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (ilişkisel grafik), bu işlev doğrudan veri çerçevenizin sütunlarıyla çalışır:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Seaborn dağılım grafiği ile ay-fiyat ilişkisi](../../../../translated_images/tr/relplot.a03837d8f0329cec.webp)
+    ![Fiyat-ay ilişkisini gösteren bir Seaborn dağılım grafiği](../../../../translated_images/tr/relplot.a03837d8f0329cec.webp)
 
-    Sütun adlarını ve dataframe'i nasıl verdiğinize dikkat edin, Seaborn eksen etiketlerini sizin için otomatik ayarlıyor.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. `kind="line"` parametresi vererek çizgi grafik geçişi yapabilirsiniz. Seaborn ayrıca çizginin etrafında güven aralığını gösteren gölgeli bir bant çizer:
+2. Şunu kullanarak çizgi grafiğine geçebilirsiniz: `kind="line"`. Seaborn, çizginin çevresindeki güven aralığını gösteren gölgeli bir bant da çizer:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Seaborn çizgi grafiği ile ay-fiyat ilişkisi](../../../../translated_images/tr/lineplot.f9034ba47b1e30ee.webp)
+    ![Fiyat-ay ilişkisini gösteren bir Seaborn çizgi grafiği](../../../../translated_images/tr/lineplot.f9034ba47b1e30ee.webp)
 
-    Bu veri biraz gürültülü olduğu için çizgi grafik en net tercih değil — ancak Seaborn'da grafik türlerini ne kadar kolay değiştirebileceğinizi gösteriyor.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
 ### Dağılımları göstermek için çubuk grafikler
 
+Daha önce Matplotlib ile çubuk grafik oluşturmak için verileri elle gruplandırdınız. Seaborn'un [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorik grafiği) gruplandırma ve toplama işlemlerini sizin yerinize yapabilir. Varsayılan olarak `kind="bar"` her kategorinin ortalamasını ve güven aralığını gösteren siyah bir çizgiyi gösterir.
 
-Önceden Matplotlib ile bir çubuk grafik oluşturmak için verileri elle gruplayıp toplamıştınız. Seaborn'un [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategorik grafik) fonksiyonu gruplama ve toplama işlemlerini sizin için yapabilir. Varsayılan olarak `kind="bar"` her kategorinin ortalamasını gösterirken, güven aralığını belirten siyah bir çizgi de yer alır.
-
-1. Aylık ortalama fiyatın çubuk grafiğini oluşturun:
+1. Aylara göre ortalama fiyatın çubuk grafiğini oluşturun:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Aylık fiyat dağılımını gösteren bir Seaborn çubuk grafiği](../../../../translated_images/tr/catplot.e73fc35fdf96242b.webp)
+    ![Aylara göre fiyat dağılımını gösteren bir Seaborn çubuk grafiği](../../../../translated_images/tr/catplot.e73fc35fdf96242b.webp)
 
-    Bu, Matplotlib ile gördüğünüzü doğrular — fiyatlar Eylül ve Ekim civarında zirve yapar — ancak Seaborn ayrıca her ay içindeki fiyat _değişkenliğini_ görselleştirir.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Korelasyonları göstermek için Isı Haritaları
+### Korelasyonları göstermek için ısı haritaları
 
-Serpilmiş grafikler aynı anda iki değişkeni karşılaştırır. Birden fazla sayısal sütun olduğunda, bir [ısı haritası](https://en.wikipedia.org/wiki/Heat_map) aynı anda _her_ sütun çiftinin ilişkisini görmenizi sağlar. Bu, modele hangi sütunların besleneceğine karar verirken en çok ilişkilendirilen özellikleri bulmak için yaygın bir yöntemdir (ayrıca benzer bir grafik sınıflandırmada karışıklık matrislerini göstermek için kullanılır).
+Dağılım grafikleri aynı anda iki değişkeni karşılaştırır. Birden fazla sayısal sütununuz olduğunda, bir [ısı haritası](https://en.wikipedia.org/wiki/Heat_map) arasındaki ilişkinin gücünü görmenizi sağlar _her_ sütun çiftini aynı anda. Bu, bir modele hangi özellikleri vereceğinize karar vermeden önce en çok korelasyon gösteren özellikleri belirlemenin yaygın bir yoludur ((aynı tür grafik daha sonra sınıflandırmada karışıklık matrislerini göstermek için de kullanılır)).
 
-1. Pandas ile bir korelasyon matrisi oluşturun, sonra Seaborn'un [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html) fonksiyonuyla çizin. `annot=True` seçeneği her hücreye korelasyon değerlerini yazdırır:
+1. Pandas ile bir korelasyon matrisi oluşturun, ardından Seaborn'un [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html)ile çizin. `annot=True` seçeneği her hücredeki korelasyon değerlerini gösterir:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
@@ -259,32 +258,32 @@ Serpilmiş grafikler aynı anda iki değişkeni karşılaştırır. Birden fazla
 
     ![Sayısal sütunlar arasındaki korelasyonları gösteren bir Seaborn ısı haritası](../../../../translated_images/tr/heatmap.bd98dce43b404c57.webp)
 
-    `1` (veya `-1`) değerine yakın olanlar, sütunların güçlü _doğrusal_ ilişki içinde olduğunu gösterir. `Low Price` ve `High Price` neredeyse mükemmel şekilde korelasyonludur. Öte yandan, `Month`, fiyat ile ancak zayıf bir doğrusal ilişkiye sahiptir — üstteki çubuk grafik Eylül ve Ekim’de belirgin bir mevsimlik zirveyi ortaya koysa da. Bu önemli bir derstir: korelasyon katsayısı yalnızca _düz çizgi_ ilişkilerini ölçer, bu yüzden mevsimsel ya da doğrusal olmayan desenleri kaçırabilir. ✅ Hangi sütunların kullanılacağına karar vermeden önce hem ısı haritasına *hem* çubuk grafik gibi görsellere bakmak neden faydalıdır?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
-### Matplotlib mi Seaborn mu?
+### Matplotlib mi, Seaborn mu?
 
-İki kütüphane de bilinmeye değerdir:
+Her iki kütüphaneyi de bilmekte fayda var:
 
-- **Matplotlib** her grafik elemanını ince detaylı kontrol etmenizi sağlar ve neredeyse diğer tüm Python grafik kütüphanelerinin temelidir.
-- **Seaborn** istatistiksel grafikler için daha üst seviye fonksiyonlar ve çekici varsayılanlar sunar, doğrudan dataframe'lerle çalışır ve keşifsel veri analizinde genellikle daha hızlıdır.
+- **Matplotlib** grafiğin her öğesi üzerinde ayrıntılı denetim sağlar ve neredeyse diğer tüm Python grafik kütüphanelerinin temelini oluşturur.
+- **Seaborn** istatistiksel grafikler için daha üst düzey işlevler ve çekici varsayılan ayarlar sunar, doğrudan dataframe'lerle çalışır ve keşifsel veri analizi için genellikle daha hızlıdır.
 
-Yaygın bir iş akışı, verinizi hızlıca keşfetmek için Seaborn'u kullanmak, sonra detayları özelleştirmek gerektiğinde Matplotlib'e geçmektir.
+Yaygın bir iş akışı, verilerinizi hızlıca keşfetmek için Seaborn'u kullanmak, ardından ayrıntıları özelleştirmeniz gerektiğinde Matplotlib'e geçmektir.
 
 ---
 
-## 🚀Zorluk
+## 🚀 Meydan okuma
 
-Matplotlib ve Seaborn’un sunduğu farklı görselleştirme türlerini keşfedin. Regresyon problemleri için hangi türler daha uygundur?
+Matplotlib ve Seaborn'un sunduğu farklı görselleştirme türlerini keşfedin. Regresyon problemleri için en uygun türler hangileri?
 
-## [Ders sonrası quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Gözden Geçirme & Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-Veriyi görselleştirmenin pek çok yoluna bir bakın. Kullanılabilir çeşitli kütüphanelerin bir listesini yapın ve belirli görevler için (örneğin 2D görselleştirmeler vs 3D görselleştirmeler) hangilerinin en uygun olduğunu not edin. Neler keşfediyorsunuz?
+Verileri görselleştirmenin pek çok yolunu inceleyin. Mevcut çeşitli kütüphanelerin bir listesini oluşturun ve hangilerinin hangi görev türleri için en uygun olduğunu not edin; örneğin 2B görselleştirmeler ile 3B görselleştirmeler. Neler keşfediyorsunuz?
 
 ## Ödev
 
-[Görselleştirme keşfi](assignment.md)
+[Görselleştirmeyi keşfetme](assignment.md)
 
 ---
 

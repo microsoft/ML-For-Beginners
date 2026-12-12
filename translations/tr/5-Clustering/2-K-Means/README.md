@@ -1,44 +1,44 @@
-# K-Means Kümeleme
+# K-Means kümeleme
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi sınavı](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Bu derste, daha önce içe aktardığınız Nijerya müzik veri setini kullanarak Scikit-learn ile nasıl kümeler oluşturacağınızı öğreneceksiniz. K-Means ile Kümeleme'nin temel konularını ele alacağız. Daha önceki derste öğrendiğiniz gibi, kümelerle çalışmanın birçok yolu vardır ve kullandığınız yöntem verinize bağlıdır. En yaygın kümeleme tekniği olduğu için K-Means yöntemini deneyeceğiz. Haydi başlayalım!
+Bu derste Scikit-learn ve daha önce içe aktardığınız Nijerya müzik veri kümesini kullanarak kümeler oluşturmayı öğreneceksiniz. Kümeleme için K-Means'in temellerini ele alacağız. Önceki derste öğrendiğiniz gibi kümelerle çalışmanın birçok yolu olduğunu ve kullanacağınız yöntemin verilerinize bağlı olduğunu unutmayın. En yaygın kümeleme tekniği olduğu için K-Means'i deneyeceğiz. Haydi başlayalım!
 
 Öğreneceğiniz terimler:
 
-- Silhouette skoru
+- Silüet puanlaması
 - Dirsek yöntemi
 - Atalet
 - Varyans
 
 ## Giriş
 
-[K-Means Kümeleme](https://wikipedia.org/wiki/K-means_clustering), sinyal işleme alanından türetilmiş bir yöntemdir. Verileri 'k' kümesine ayırmak ve gruplandırmak için bir dizi gözlem kullanılır. Her gözlem, bir veri noktasını en yakın 'ortalama'ya, yani bir kümenin merkez noktasına gruplandırmaya çalışır.
+[K-Means kümeleme](https://wikipedia.org/wiki/K-means_clustering) sinyal işleme alanından türetilmiş bir yöntemdir. Bir dizi gözlem kullanarak veri gruplarını 'k' kümeye ayırmak ve bölümlere ayırmak için kullanılır. Her gözlem, belirli bir veri noktasını en yakın 'ortalamaya' ya da bir kümenin merkez noktasına en yakın olacak şekilde gruplandırır.
 
-Kümeler, bir nokta (veya 'tohum') ve buna karşılık gelen bölgeyi içeren [Voronoi diyagramları](https://wikipedia.org/wiki/Voronoi_diagram) olarak görselleştirilebilir.
+Kümeler şu şekilde görselleştirilebilir: [Voronoi diyagramları](https://wikipedia.org/wiki/Voronoi_diagram), bunlar bir nokta (ya da 'tohum') ve buna karşılık gelen bölgeyi içerir. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi diyagramı](../../../../translated_images/tr/voronoi.1dc1613fb0439b95.webp)
 
-> infographic by [Jen Looper](https://twitter.com/jenlooper)
+> bilgi görseli [Jen Looper](https://twitter.com/jenlooper)
 
-K-Means kümeleme süreci [üç adımlı bir süreçte gerçekleştirilir](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+K-Means kümeleme süreci [üç adımlı bir süreç olarak yürütülür](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritma, veri setinden örnekleme yaparak k sayıda merkez noktası seçer. Ardından şu döngüyü gerçekleştirir:
-    1. Her örneği en yakın merkez noktaya atar.
-    2. Önceki merkez noktalarına atanan tüm örneklerin ortalama değerini alarak yeni merkez noktaları oluşturur.
-    3. Daha sonra yeni ve eski merkez noktaları arasındaki farkı hesaplar ve merkez noktalar sabitlenene kadar tekrar eder.
+1. Algoritma, veri kümesinden örnekler seçerek k sayıda merkez noktası belirler. Ardından döngüye girer:
+    1. Her örneği en yakın merkeze atar.
+    2. Önceki merkezlere atanmış tüm örneklerin ortalama değerini alarak yeni merkezler oluşturur.
+    3. Ardından yeni ve eski merkezler arasındaki farkı hesaplar ve merkezler sabitlenene kadar tekrarlar.
 
-K-Means kullanmanın bir dezavantajı, 'k' yani merkez noktalarının sayısını belirlemeniz gerektiğidir. Neyse ki, 'dirsek yöntemi' 'k' için iyi bir başlangıç değeri tahmin etmenize yardımcı olur. Bunu birazdan deneyeceksiniz.
+K-Means kullanmanın dezavantajlarından biri, 'k' değerini, yani merkez sayısını belirlemeniz gerekmesidir. Neyse ki 'dirsek yöntemi', 'k' için iyi bir başlangıç değerini tahmin etmeye yardımcı olur. Bunu birazdan deneyeceksiniz.
 
-## Ön Koşul
+## Ön koşul
 
-Bu derste, önceki derste veri içe aktarma ve ön temizlik işlemlerini yaptığınız [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) dosyasında çalışacaksınız.
+Bu derste [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) dosyasında çalışacaksınız; bu dosyada, önceki derste yaptığınız veri içe aktarma ve ön temizleme işlemleri yer alıyor.
 
-## Alıştırma - Hazırlık
+## Alıştırma - hazırlık
 
-Şarkı verilerine tekrar bir göz atarak başlayın.
+Şarkı verilerine yeniden göz atarak başlayın.
 
-1. Her sütun için `boxplot()` çağırarak bir kutu grafiği oluşturun:
+1. Bir kutu grafiği oluşturun ve her sütun için `boxplot()` çağrısını yapın:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Bu derste, önceki derste veri içe aktarma ve ön temizlik işlemlerini yaptı�
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Bu veri biraz gürültülü: Her sütunu bir kutu grafiği olarak gözlemleyerek aykırı değerleri görebilirsiniz.
+    Bu veriler biraz gürültülü: Her sütunu kutu grafiği olarak gözlemlediğinizde aykırı değerleri görebilirsiniz.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/tr/boxplots.8228c29dabd0f292.webp)
 
-Veri setini gözden geçirip bu aykırı değerleri kaldırabilirsiniz, ancak bu veri setini oldukça minimal hale getirir.
+Veri kümesini inceleyip bu aykırı değerleri kaldırabilirsiniz, ancak bu, geriye oldukça az veri bırakır.
 
-1. Şimdi kümeleme alıştırmanız için hangi sütunları kullanacağınızı seçin. Benzer aralıklara sahip olanları seçin ve `artist_top_genre` sütununu sayısal veri olarak kodlayın:
+1. Şimdilik kümeleme alıştırmanızda hangi sütunları kullanacağınızı seçin. Benzer aralıklara sahip olanları seçin ve `artist_top_genre` sütununu sayısal veri olarak kodlayın:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Veri setini gözden geçirip bu aykırı değerleri kaldırabilirsiniz, ancak bu
     y = le.transform(y)
     ```
 
-1. Şimdi hedefleyeceğiniz küme sayısını seçmeniz gerekiyor. Veri setinden 3 şarkı türü ayırdığınızı biliyorsunuz, o yüzden 3'ü deneyelim:
+1. Şimdi kaç kümeyi hedefleyeceğinizi seçmeniz gerekiyor. Veri kümesinden ayırdığımız 3 şarkı türü olduğunu biliyorsunuz; öyleyse 3'ü deneyelim:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Veri setini gözden geçirip bu aykırı değerleri kaldırabilirsiniz, ancak bu
     y_cluster_kmeans
     ```
 
-Bir veri çerçevesinin her satırı için tahmin edilen kümeler (0, 1 veya 2) ile bir dizi çıktısı görüyorsunuz.
+Her satır için tahmin edilen kümeleri gösteren bir dizi yazdırıldığını görürsünüz (0, 1 veya 2) dataframe'in.
 
-1. Bu diziyi kullanarak bir 'silhouette skoru' hesaplayın:
+1. Bu diziyi bir 'silüet puanı' hesaplamak için kullanın:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Bir veri çerçevesinin her satırı için tahmin edilen kümeler (0, 1 veya 2) 
     score
     ```
 
-## Silhouette Skoru
+## Silüet puanı
 
-1'e yakın bir silhouette skoru arayın. Bu skor -1 ile 1 arasında değişir ve skor 1 ise küme yoğun ve diğer kümelerden iyi ayrılmıştır. 0'a yakın bir değer, komşu kümelerin karar sınırına çok yakın örneklerle örtüşen kümeleri temsil eder. [(Kaynak)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+1'e yakın bir silüet puanı arayın. Bu puan -1 ile 1 arasında değişir. Puan 1 ise küme yoğundur ve diğer kümelerden iyi ayrılmıştır. 0'a yakın bir değer, örneklerin komşu kümelerin karar sınırlarına çok yakın olduğu, örtüşen kümeleri gösterir. [(Kaynak)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Skorumuz **.53**, yani ortada. Bu, verimizin bu tür bir kümeleme için pek uygun olmadığını gösteriyor, ancak devam edelim.
+Puanımız **.53**, olduğundan tam ortalarda. Bu, verilerimizin bu tür kümelendirmeye pek uygun olmadığını gösteriyor; yine de devam edelim.
 
-### Alıştırma - Model Oluşturma
+### Alıştırma - model oluşturma
 
-1. `KMeans`'i içe aktarın ve kümeleme sürecini başlatın.
+1. İçe aktarın `KMeans` ve kümeleme sürecini başlatın.
 
     ```python
     from sklearn.cluster import KMeans
@@ -151,19 +151,19 @@ Skorumuz **.53**, yani ortada. Bu, verimizin bu tür bir kümeleme için pek uyg
 
     Burada açıklamaya değer birkaç bölüm var.
 
-    > 🎓 range: Kümeleme sürecinin yinelemeleri
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Merkez noktası başlatma için rastgele sayı üretimini belirler." [Kaynak](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "küme içi kareler toplamı", bir küme içindeki tüm noktaların küme merkezine olan ortalama kare mesafesini ölçer. [Kaynak](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Atalet: K-Means algoritmaları, 'ataleti' minimize etmek için merkez noktalarını seçmeye çalışır, "kümelerin ne kadar içsel olarak tutarlı olduğunu ölçen bir değer." [Kaynak](https://scikit-learn.org/stable/modules/clustering.html). Değer, her yinelemede wcss değişkenine eklenir.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means)'de 'k-means++' optimizasyonunu kullanabilirsiniz, bu "merkez noktalarını genellikle birbirinden uzak olacak şekilde başlatır, rastgele başlatmaya göre muhtemelen daha iyi sonuçlar verir."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Dirsek Yöntemi
+### Dirsek yöntemi
 
-Daha önce, 3 şarkı türünü hedeflediğiniz için 3 küme seçmeniz gerektiğini varsaydınız. Ama gerçekten öyle mi?
+Daha önce, 3 şarkı türünü hedeflediğiniz için 3 küme seçmeniz gerektiği sonucuna varmıştınız. Peki gerçekten öyle mi?
 
 1. Emin olmak için 'dirsek yöntemini' kullanın.
 
@@ -176,13 +176,13 @@ Daha önce, 3 şarkı türünü hedeflediğiniz için 3 küme seçmeniz gerekti�
     plt.show()
     ```
 
-    Önceki adımda oluşturduğunuz `wcss` değişkenini kullanarak, optimum küme sayısını gösteren 'dirsek' eğrisini içeren bir grafik oluşturun. Belki gerçekten **3**!
+    Kullandığınız `wcss` değişkeniyle, dirseğin 'kıvrımının' nerede olduğunu gösteren bir grafik oluşturun; bu, en uygun küme sayısını belirtir. Belki de **gerçekten** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/tr/elbow.72676169eed744ff.webp)
 
-## Alıştırma - Kümeleri Görüntüleme
+## Alıştırma - kümeleri görüntüleme
 
-1. Süreci tekrar deneyin, bu sefer üç küme ayarlayın ve kümeleri bir saçılım grafiği olarak görüntüleyin:
+1. Bu kez üç küme belirleyerek süreci yeniden deneyin ve kümeleri dağılım grafiği olarak görüntüleyin:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,40 +207,40 @@ Daha önce, 3 şarkı türünü hedeflediğiniz için 3 küme seçmeniz gerekti�
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Bu modelin doğruluğu pek iyi değil ve kümelerin şekli nedenini anlamanız için ipucu veriyor.
+    Bu modelin doğruluğu pek iyi değil ve kümelerin şekli bunun nedenine dair bir ipucu veriyor. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/tr/clusters.b635354640d8e4fd.webp)
 
-    Bu veri çok dengesiz, çok az korelasyonlu ve sütun değerleri arasında çok fazla varyans var, bu yüzden iyi bir şekilde kümelenemiyor. Aslında, oluşan kümeler muhtemelen yukarıda tanımladığımız üç tür kategorisi tarafından ağır şekilde etkileniyor veya çarpıtılıyor. Bu bir öğrenme süreciydi!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Scikit-learn belgelerinde, bu model gibi, iyi ayrılmamış kümelerle bir modelin 'varyans' problemi olduğu görülebilir:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
+    ![problem models](../../../../translated_images/tr/problems.f7fb539ccd80608e.webp)
     > Infographic from Scikit-learn
 
 ## Varyans
 
-Varyans, "Ortalama'dan olan kare farkların ortalaması" olarak tanımlanır [(Kaynak)](https://www.mathsisfun.com/data/standard-deviation.html). Bu kümeleme problemi bağlamında, veri setimizin sayılarının ortalamadan biraz fazla sapma eğiliminde olduğunu ifade eder.
+Varyans, "ortalamadan olan kare farklarının ortalaması" olarak tanımlanır [(Kaynak)](https://www.mathsisfun.com/data/standard-deviation.html). Bu kümeleme problemi bağlamında, veri kümemizdeki sayıların ortalamadan biraz fazla sapma eğiliminde olduğu anlamına gelir. 
 
-✅ Bu, bu sorunu düzeltmek için tüm yolları düşünmek için harika bir an. Veriyi biraz daha düzenlemek mi? Farklı sütunlar mı kullanmak? Farklı bir algoritma mı denemek? İpucu: Verinizi [ölçeklendirmeyi](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) deneyin, normalleştirin ve diğer sütunları test edin.
+✅ Bu, bu sorunu çözmenin tüm yollarını düşünmek için harika bir fırsat. Verileri biraz daha düzenleyin mi? Farklı sütunlar mı kullanın? Farklı bir algoritma mı deneyin? İpucu: [verilerinizi ölçeklendirmeyi](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) ve normalleştirip başka sütunları denemeyi deneyin.
 
-> Bu '[varyans hesaplayıcıyı](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' kullanarak kavramı biraz daha anlayabilirsiniz.
+> Bu kavramı biraz daha iyi anlamak için şu '[varyans hesaplayıcısını](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' deneyin.
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀Meydan okuma
 
-Bu notebook ile biraz zaman geçirin, parametreleri değiştirin. Veriyi daha fazla temizleyerek (örneğin aykırı değerleri kaldırarak) modelin doğruluğunu artırabilir misiniz? Belirli veri örneklerine daha fazla ağırlık vermek için ağırlıklar kullanabilirsiniz. Daha iyi kümeler oluşturmak için başka ne yapabilirsiniz?
+Bu not defteri üzerinde biraz çalışıp parametreleri değiştirin. Örneğin verileri daha fazla temizleyerek modelin doğruluğunu artırabilir misiniz (aykırı değerleri kaldırarak)? Belirli veri örneklerine daha fazla ağırlık vermek için ağırlıklar kullanabilirsiniz. Daha iyi kümeler oluşturmak için başka ne yapabilirsiniz?
 
-İpucu: Verinizi ölçeklendirmeyi deneyin. Notebook'ta, veri sütunlarının aralık açısından birbirine daha yakın görünmesini sağlamak için standart ölçeklendirme ekleyen yorumlanmış kodlar var. Veriyi ölçeklendirilmemiş bırakmak, daha az varyansa sahip verilerin daha fazla ağırlık taşımasına izin verdiği için, silhouette skoru düşerken dirsek grafiğindeki 'kink' yumuşar. Bu sorun hakkında biraz daha okuyun [burada](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+İpucu: Verilerinizi ölçeklendirmeyi deneyin. Not defterinde, veri sütunlarının aralıklarını birbirine daha çok benzetmek için standart ölçekleme uygulayan, yorum satırına alınmış bir kod var. Silüet puanının düşerken dirsek grafiğindeki 'kıvrımın' yumuşadığını göreceksiniz. Bunun nedeni, verileri ölçeklendirmeden bırakmanın daha düşük varyansa sahip verilerin daha fazla ağırlık taşımasına yol açmasıdır. Bu sorun hakkında biraz daha fazla bilgi edinin [buradan](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınavı](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-Bir K-Means Simülatörüne [buradan](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/) göz atın. Bu aracı kullanarak örnek veri noktalarını görselleştirebilir ve merkez noktalarını belirleyebilirsiniz. Verinin rastgeleliğini, küme sayılarını ve merkez noktası sayılarını düzenleyebilirsiniz. Bu, verinin nasıl gruplandırılabileceği hakkında bir fikir edinmenize yardımcı oluyor mu?
+Bir K-Means simülatörüne göz atın [örneğin buna](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Örnek veri noktalarını görselleştirmek ve merkezlerini belirlemek için bu aracı kullanabilirsiniz. Verilerin rastgeleliğini, küme sayısını ve merkez sayısını düzenleyebilirsiniz. Bu, verilerin nasıl gruplanabileceği konusunda fikir edinmenize yardımcı oluyor mu?
 
-Ayrıca Stanford'dan [bu K-Means el kitabına](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) göz atın.
+Ayrıca [K-Means hakkındaki bu bilgilendirme belgesine](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) Stanford'dan, göz atın.
 
 ## Ödev
 
@@ -248,5 +248,7 @@ Ayrıca Stanford'dan [bu K-Means el kitabına](https://stanford.edu/~cpiech/cs22
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

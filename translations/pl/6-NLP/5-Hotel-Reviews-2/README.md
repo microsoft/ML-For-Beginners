@@ -1,36 +1,36 @@
-# Analiza sentymentu na podstawie recenzji hoteli
+# Analiza sentymentu recenzji hoteli
 
-Teraz, gdy dokładnie przeanalizowałeś zbiór danych, czas przefiltrować kolumny i zastosować techniki NLP, aby uzyskać nowe informacje o hotelach.
+Po szczegółowym zapoznaniu się ze zbiorem danych nadszedł czas, aby odfiltrować kolumny, a następnie zastosować do zbioru techniki NLP, by uzyskać nowe informacje o hotelach.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Operacje filtrowania i analizy sentymentu
+### Filtrowanie i operacje analizy sentymentu
 
-Jak zapewne zauważyłeś, zbiór danych ma kilka problemów. Niektóre kolumny zawierają nieprzydatne informacje, inne wydają się niepoprawne. Nawet jeśli są poprawne, nie jest jasne, jak zostały obliczone, a wyniki nie mogą być niezależnie zweryfikowane na podstawie własnych obliczeń.
+Jak zapewne zauważono, zbiór danych zawiera kilka problemów. Niektóre kolumny wypełniają bezużyteczne informacje, inne wydają się nieprawidłowe. Nawet jeśli są poprawne, nie wiadomo, jak je obliczono, a wyników nie można niezależnie zweryfikować własnymi obliczeniami.
 
-## Ćwiczenie: trochę więcej przetwarzania danych
+## Ćwiczenie: nieco więcej przetwarzania danych
 
-Oczyść dane jeszcze bardziej. Dodaj kolumny, które będą przydatne później, zmień wartości w innych kolumnach i całkowicie usuń niektóre kolumny.
+Nieco dokładniej oczyść dane. Dodaj kolumny, które przydadzą się później, zmień wartości w innych kolumnach i całkowicie usuń niektóre kolumny.
 
 1. Wstępne przetwarzanie kolumn
 
    1. Usuń `lat` i `lng`
 
-   2. Zastąp wartości w kolumnie `Hotel_Address` następującymi wartościami (jeśli adres zawiera nazwę miasta i kraju, zmień go na samo miasto i kraj).
+   2. Zastąp `Hotel_Address` wartości następującymi wartościami (jeśli adres zawiera nazwę miasta i kraju, zmień go tak, aby zawierał tylko miasto i kraj).
 
-      Oto jedyne miasta i kraje w zbiorze danych:
+      Oto jedyne miasta i kraje występujące w zbiorze danych:
 
-      Amsterdam, Netherlands
+      Amsterdam, Holandia
 
-      Barcelona, Spain
+      Barcelona, Hiszpania
 
-      London, United Kingdom
+      Londyn, Zjednoczone Królestwo
 
-      Milan, Italy
+      Mediolan, Włochy
 
-      Paris, France
+      Paryż, Francja
 
-      Vienna, Austria 
+      Wiedeń, Austria 
 
       ```python
       def replace_address(row):
@@ -53,7 +53,7 @@ Oczyść dane jeszcze bardziej. Dodaj kolumny, które będą przydatne później
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Teraz możesz zapytać o dane na poziomie kraju:
+      Teraz możesz tworzyć zapytania dotyczące danych na poziomie kraju:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,22 +61,22 @@ Oczyść dane jeszcze bardziej. Dodaj kolumny, które będą przydatne później
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Netherlands |    105     |
-      | Barcelona, Spain       |    211     |
-      | London, United Kingdom |    400     |
-      | Milan, Italy           |    162     |
-      | Paris, France          |    458     |
-      | Vienna, Austria        |    158     |
+      | Amsterdam, Holandia |    105     |
+      | Barcelona, Hiszpania       |    211     |
+      | Londyn, Zjednoczone Królestwo |    400     |
+      | Mediolan, Włochy           |    162     |
+      | Paryż, Francja          |    458     |
+      | Wiedeń, Austria        |    158     |
 
-2. Przetwarzanie kolumn meta-recenzji hoteli
+2. Przetwórz kolumny z metarecenzjami hoteli
 
-   1. Usuń `Additional_Number_of_Scoring`
+  1. Usuń `Additional_Number_of_Scoring`
 
-   2. Zastąp `Total_Number_of_Reviews` całkowitą liczbą recenzji dla danego hotelu, które faktycznie znajdują się w zbiorze danych 
+  1. Zastąp `Total_Number_of_Reviews` łączną liczbą recenzji danego hotelu, które faktycznie znajdują się w zbiorze danych 
 
-   3. Zastąp `Average_Score` własnym obliczonym wynikiem
+  1. Zastąp `Average_Score` własnym obliczonym wynikiem
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
   df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
@@ -84,41 +84,41 @@ Oczyść dane jeszcze bardziej. Dodaj kolumny, które będą przydatne później
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Przetwarzanie kolumn recenzji
+3. Przetwórz kolumny recenzji
 
    1. Usuń `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` i `days_since_review`
 
-   2. Zachowaj `Reviewer_Score`, `Negative_Review` i `Positive_Review` bez zmian
+   2. Zachowaj `Reviewer_Score`, `Negative_Review`, a `Positive_Review` bez zmian,
      
    3. Zachowaj `Tags` na razie
 
-     - W następnej sekcji przeprowadzimy dodatkowe operacje filtrowania na tagach, a następnie je usuniemy
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Przetwarzanie kolumn recenzentów
+4. Przetwórz kolumny recenzentów
 
-   1. Usuń `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Usuń `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-   2. Zachowaj `Reviewer_Nationality`
+  2. Zachowaj `Reviewer_Nationality`
 
-### Kolumna Tag
+### Kolumny z tagami
 
-Kolumna `Tag` jest problematyczna, ponieważ zawiera listę (w formie tekstowej) przechowywaną w kolumnie. Niestety, kolejność i liczba podsekcji w tej kolumnie nie zawsze są takie same. Trudno jest człowiekowi zidentyfikować odpowiednie frazy, które mogą być interesujące, ponieważ zbiór danych zawiera 515 000 wierszy i 1427 hoteli, a każdy z nich ma nieco inne opcje, które recenzent mógł wybrać. Tutaj przydaje się NLP. Możesz przeanalizować tekst, znaleźć najczęstsze frazy i je policzyć.
+Kolumna `Tag` jest problematyczna, ponieważ zawiera listę (w postaci tekstu) zapisaną w kolumnie. Niestety kolejność i liczba podsekcji w tej kolumnie nie zawsze są takie same. Człowiekowi trudno wskazać interesujące go poprawne frazy, ponieważ zbiór zawiera 515 000 wierszy i 1427 hoteli, a każdy z nich ma nieco inny zestaw opcji do wyboru przez recenzenta. Właśnie w takich sytuacjach NLP sprawdza się doskonale. Można przeskanować tekst, znaleźć najczęściej występujące frazy i policzyć ich wystąpienia.
 
-Niestety, nie interesują nas pojedyncze słowa, ale frazy wielowyrazowe (np. *Podróż służbowa*). Uruchomienie algorytmu częstotliwości fraz wielowyrazowych na tak dużej ilości danych (6762646 słów) mogłoby zająć niezwykle dużo czasu, ale bez analizy danych wydaje się, że jest to konieczny wydatek. Tutaj przydaje się eksploracyjna analiza danych, ponieważ widząc próbkę tagów, takich jak `[' Podróż służbowa  ', ' Podróżujący samotnie ', ' Pokój jednoosobowy ', ' Pobyt 5 nocy ', ' Wysłano z urządzenia mobilnego ']`, możesz zacząć zastanawiać się, czy można znacznie zmniejszyć ilość przetwarzania, które musisz wykonać. Na szczęście jest to możliwe - ale najpierw musisz wykonać kilka kroków, aby określić interesujące tagi.
+Niestety interesują nas nie pojedyncze słowa, lecz frazy składające się z wielu słów (np. *podróż służbowa*). Uruchomienie algorytmu rozkładu częstości wielowyrazowych fraz na tak dużej ilości danych (6 762 646 słów) mogłoby zająć niezwykle dużo czasu, ale bez wglądu w dane można by uznać, że to konieczny wydatek. Właśnie tu przydaje się eksploracyjna analiza danych: po zapoznaniu się z przykładowymi tagami, takimi jak `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , można zastanowić się, czy da się znacznie ograniczyć zakres przetwarzania. Na szczęście jest to możliwe, ale najpierw trzeba wykonać kilka kroków, aby ustalić, które tagi nas interesują.
 
 ### Filtrowanie tagów
 
-Pamiętaj, że celem zbioru danych jest dodanie sentymentu i kolumn, które pomogą Ci wybrać najlepszy hotel (dla siebie lub może dla klienta, który zleca Ci stworzenie bota rekomendującego hotele). Musisz zadać sobie pytanie, czy tagi są przydatne w ostatecznym zbiorze danych. Oto jedna interpretacja (jeśli potrzebowałbyś zbioru danych do innych celów, różne tagi mogłyby zostać uwzględnione/wykluczone):
+Pamiętaj, że celem zbioru danych jest dodanie analizy sentymentu i kolumn, które pomogą wybrać najlepszy hotel (dla siebie lub klienta, który zlecił Ci stworzenie bota polecającego hotele). Zastanów się, czy tagi będą przydatne w końcowym zbiorze danych. Oto jedna z możliwych interpretacji: (jeśli potrzebujesz zbioru danych do innych celów, inne tagi mogą pozostać w/wybranym zestawie):
 
-1. Rodzaj podróży jest istotny i powinien zostać
-2. Rodzaj grupy gości jest ważny i powinien zostać
-3. Rodzaj pokoju, apartamentu lub studia, w którym przebywał gość, jest nieistotny (wszystkie hotele mają w zasadzie te same pokoje)
-4. Urządzenie, z którego wysłano recenzję, jest nieistotne
-5. Liczba nocy spędzonych przez recenzenta *mogłaby* być istotna, jeśli przypiszesz dłuższe pobyty do większego zadowolenia z hotelu, ale to mało prawdopodobne i raczej nieistotne
+1. Rodzaj podróży ma znaczenie i ten tag powinien zostać
+2. Rodzaj grupy gości jest istotny i ten tag powinien zostać
+3. Rodzaj pokoju, apartamentu typu suite lub studia, w którym zatrzymał się gość, nie ma znaczenia (wszystkie hotele mają w zasadzie takie same pokoje)
+4. Urządzenie, z którego wysłano recenzję, nie ma znaczenia
+5. Liczba nocy, które recenzent spędził w hotelu, *mogłaby* mieć znaczenie, gdyby założyć, że im dłuższy pobyt, tym bardziej podobał się hotel, ale to naciągana teza i raczej nieistotny czynnik
 
-Podsumowując, **zachowaj 2 rodzaje tagów i usuń pozostałe**.
+Podsumowując, **zachowaj 2 rodzaje tagów, a pozostałe usuń**.
 
-Najpierw nie chcesz liczyć tagów, dopóki nie będą w lepszym formacie, co oznacza usunięcie nawiasów kwadratowych i cudzysłowów. Możesz to zrobić na kilka sposobów, ale chcesz wybrać najszybszy, ponieważ przetwarzanie dużej ilości danych może zająć dużo czasu. Na szczęście pandas oferuje łatwy sposób na wykonanie każdego z tych kroków.
+Nie należy liczyć tagów, zanim nie zostaną przekształcone do lepszego formatu, czyli pozbawione nawiasów kwadratowych i cudzysłowów. Można to zrobić na kilka sposobów, ale warto wybrać najszybszy, ponieważ przetwarzanie dużej ilości danych może zająć dużo czasu. Na szczęście pandas umożliwia łatwe wykonanie każdego z tych kroków.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Każdy tag staje się czymś w rodzaju: `Podróż służbowa, Podróżujący samotnie, Pokój jednoosobowy, Pobyt 5 nocy, Wysłano z urządzenia mobilnego`. 
+Każdy tag będzie wyglądał mniej więcej tak: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Następnie pojawia się problem. Niektóre recenzje lub wiersze mają 5 kolumn, inne 3, jeszcze inne 6. Jest to wynik sposobu, w jaki zbiór danych został utworzony, i trudno to naprawić. Chcesz uzyskać częstotliwość występowania każdej frazy, ale są one w różnej kolejności w każdej recenzji, więc liczba może być nieprecyzyjna, a hotel może nie otrzymać przypisanego tagu, na który zasługuje.
+Następnie napotykamy problem. Niektóre recenzje, czyli wiersze, mają 5 kolumn, inne 3, a jeszcze inne 6. Wynika to ze sposobu utworzenia zbioru danych i trudno to naprawić. Chcemy policzyć częstotliwość każdej frazy, ale w każdej recenzji występują one w innej kolejności, przez co wyniki mogą być nieprawidłowe, a hotel może nie otrzymać tagu, na który zasłużył.
 
-Zamiast tego wykorzystasz różną kolejność na swoją korzyść, ponieważ każdy tag jest wielowyrazowy, ale także oddzielony przecinkiem! Najprostszym sposobem na to jest utworzenie 6 tymczasowych kolumn, w których każdy tag zostanie wstawiony do kolumny odpowiadającej jego kolejności w tagu. Następnie możesz połączyć 6 kolumn w jedną dużą kolumnę i uruchomić metodę `value_counts()` na wynikowej kolumnie. Po jej wydrukowaniu zobaczysz, że było 2428 unikalnych tagów. Oto mała próbka:
+Zamiast tego wykorzystamy różną kolejność na swoją korzyść, ponieważ każdy tag składa się z wielu słów, a tagi są oddzielone przecinkami! Najprościej utworzyć 6 tymczasowych kolumn i umieścić każdy tag w kolumnie odpowiadającej jego pozycji w tagu. Następnie można połączyć te 6 kolumn w jedną dużą kolumnę i uruchomić metodę `value_counts()` na otrzymanej kolumnie. Po wyświetleniu wyników okaże się, że występują 2428 unikatowe tagi. Oto mała próbka:
 
-| Tag                            | Liczba |
+| Tag                            | Liczba  |
 | ------------------------------ | ------ |
-| Podróż wypoczynkowa            | 417778 |
+| Podróż wypoczynkowa                   | 417778 |
 | Wysłano z urządzenia mobilnego | 307640 |
-| Para                           | 252294 |
-| Pobyt 1 noc                   | 193645 |
-| Pobyt 2 noce                  | 133937 |
-| Podróżujący samotnie           | 108545 |
-| Pobyt 3 noce                  | 95821  |
-| Podróż służbowa                | 82939  |
+| Para                         | 252294 |
+| Pobyt: 1 noc                 | 193645 |
+| Pobyt: 2 noce                | 133937 |
+| Podróżujący w pojedynkę                  | 108545 |
+| Pobyt: 3 noce                | 95821  |
+| Podróż służbowa                  | 82939  |
 | Grupa                          | 65392  |
-| Rodzina z małymi dziećmi       | 61015  |
-| Pobyt 4 noce                  | 47817  |
-| Pokój dwuosobowy               | 35207  |
-| Standardowy pokój dwuosobowy   | 32248  |
-| Superior pokój dwuosobowy      | 31393  |
-| Rodzina ze starszymi dziećmi   | 26349  |
-| Deluxe pokój dwuosobowy        | 24823  |
-| Pokój dwuosobowy lub typu twin | 22393  |
-| Pobyt 5 nocy                  | 20845  |
-| Standardowy pokój dwuosobowy lub typu twin | 17483  |
-| Klasyczny pokój dwuosobowy     | 16989  |
-| Superior pokój dwuosobowy lub typu twin | 13570 |
-| 2 pokoje                       | 12393  |
+| Rodzina z małymi dziećmi     | 61015  |
+| Pobyt: 4 noce                | 47817  |
+| Pokój dwuosobowy                    | 35207  |
+| Standardowy pokój dwuosobowy           | 32248  |
+| Ulepszony pokój dwuosobowy           | 31393  |
+| Rodzina ze starszymi dziećmi     | 26349  |
+| Pokój dwuosobowy typu deluxe             | 24823  |
+| Pokój dwuosobowy z łóżkiem podwójnym lub dwoma pojedynczymi            | 22393  |
+| Pobyt: 5 nocy                | 20845  |
+| Standardowy pokój dwuosobowy z łóżkiem podwójnym lub dwoma pojedynczymi   | 17483  |
+| Klasyczny pokój dwuosobowy            | 16989  |
+| Ulepszony pokój dwuosobowy z łóżkiem podwójnym lub dwoma pojedynczymi   | 13570  |
+| 2 pokoje                        | 12393  |
 
-Niektóre z popularnych tagów, takich jak `Wysłano z urządzenia mobilnego`, są dla nas bezużyteczne, więc może być rozsądne usunięcie ich przed liczeniem występowania fraz, ale jest to tak szybka operacja, że możesz je zostawić i po prostu je zignorować.
+Niektóre popularne tagi, takie jak `Submitted from a mobile device` są nam nieprzydatne, więc rozsądnie byłoby usunąć je przed policzeniem wystąpień fraz. Operacja jest jednak tak szybka, że można je zostawić i zignorować.
 
-### Usuwanie tagów dotyczących długości pobytu
+### Usuwanie tagów określających długość pobytu
 
-Usunięcie tych tagów to pierwszy krok, który nieco zmniejsza całkowitą liczbę tagów do rozważenia. Zauważ, że nie usuwasz ich ze zbioru danych, a jedynie decydujesz się na ich pominięcie przy liczeniu/zachowywaniu w zbiorze recenzji.
+Usunięcie tych tagów to pierwszy krok; nieco zmniejsza łączną liczbę tagów branych pod uwagę. Pamiętaj, że nie usuwasz ich ze zbioru danych, a jedynie pomijasz je przy zliczaniu wartości, które/pozostaną w zbiorze recenzji.
 
-| Długość pobytu | Liczba |
-| --------------- | ------ |
-| Pobyt 1 noc     | 193645 |
-| Pobyt 2 noce    | 133937 |
-| Pobyt 3 noce    | 95821  |
-| Pobyt 4 noce    | 47817  |
-| Pobyt 5 nocy    | 20845  |
-| Pobyt 6 nocy    | 9776   |
-| Pobyt 7 nocy    | 7399   |
-| Pobyt 8 nocy    | 2502   |
-| Pobyt 9 nocy    | 1293   |
-| ...             | ...    |
+| Długość pobytu   | Liczba  |
+| ---------------- | ------ |
+| Pobyt: 1 noc   | 193645 |
+| Pobyt: 2 noce | 133937 |
+| Pobyt: 3 noce  | 95821  |
+| Pobyt: 4 noce | 47817  |
+| Pobyt: 5 nocy  | 20845  |
+| Pobyt: 6 nocy | 9776   |
+| Pobyt: 7 nocy  | 7399   |
+| Pobyt: 8 nocy | 2502   |
+| Pobyt: 9 nocy  | 1293   |
+| ...              | ...    |
 
-Istnieje ogromna różnorodność pokoi, apartamentów, studiów, mieszkań i tak dalej. Wszystkie one oznaczają mniej więcej to samo i nie są dla Ciebie istotne, więc usuń je z rozważań.
+Występuje ogromna różnorodność pokoi, apartamentów typu suite, studiów, apartamentów i tym podobnych. Wszystkie oznaczają mniej więcej to samo i nie są dla nas istotne, dlatego pomiń je przy analizie.
 
-| Rodzaj pokoju               | Liczba |
-| --------------------------- | ------ |
-| Pokój dwuosobowy           | 35207  |
-| Standardowy pokój dwuosobowy | 32248  |
-| Superior pokój dwuosobowy   | 31393  |
-| Deluxe pokój dwuosobowy     | 24823  |
-| Pokój dwuosobowy lub typu twin | 22393 |
-| Standardowy pokój dwuosobowy lub typu twin | 17483 |
-| Klasyczny pokój dwuosobowy  | 16989  |
-| Superior pokój dwuosobowy lub typu twin | 13570 |
+| Rodzaj pokoju                  | Liczba |
+| ----------------------------- | ----- |
+| Pokój dwuosobowy                   | 35207 |
+| Standardowy pokój dwuosobowy         | 32248 |
+| Ulepszony pokój dwuosobowy          | 31393 |
+| Pokój dwuosobowy typu deluxe           | 24823 |
+| Pokój dwuosobowy z łóżkiem podwójnym lub dwoma pojedynczymi           | 22393 |
+| Standardowy pokój dwuosobowy z łóżkiem podwójnym lub dwoma pojedynczymi | 17483 |
+| Klasyczny pokój dwuosobowy           | 16989 |
+| Ulepszony pokój dwuosobowy z łóżkiem podwójnym lub dwoma pojedynczymi | 13570 |
 
-Na koniec, i to jest satysfakcjonujące (ponieważ nie wymagało dużego przetwarzania), zostaniesz z następującymi *przydatnymi* tagami:
+Na koniec, co jest świetne, (ponieważ nie wymagało to wiele przetwarzania), pozostaną następujące *przydatne* tagi:
 
-| Tag                                           | Liczba |
+| Tag                                           | Liczba  |
 | --------------------------------------------- | ------ |
-| Podróż wypoczynkowa                           | 417778 |
-| Para                                          | 252294 |
-| Podróżujący samotnie                          | 108545 |
-| Podróż służbowa                               | 82939  |
-| Grupa (połączona z Podróżującymi z przyjaciółmi) | 67535  |
-| Rodzina z małymi dziećmi                      | 61015  |
-| Rodzina ze starszymi dziećmi                  | 26349  |
-| Z pupilem                                     | 1405   |
+| Podróż wypoczynkowa                                  | 417778 |
+| Para                                        | 252294 |
+| Podróżujący w pojedynkę                                | 108545 |
+| Podróż służbowa                                 | 82939  |
+| Grupa (w połączeniu z tagiem „Podróżujący ze znajomymi”) | 67535  |
+| Rodzina z małymi dziećmi                    | 61015  |
+| Rodzina ze starszymi dziećmi                   | 26349  |
+| Z pupilem                                   | 1405   |
 
-Można by argumentować, że `Podróżujący z przyjaciółmi` to w zasadzie to samo co `Grupa`, i byłoby to uzasadnione, aby połączyć te dwa tagi, jak powyżej. Kod do identyfikacji odpowiednich tagów znajduje się w [notatniku Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Można argumentować, że `Travellers with friends` oznacza to samo co `Group` w przybliżeniu, i słusznie można połączyć oba tagi, jak wyżej. Kod identyfikujący właściwe tagi znajduje się w [notatniku Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Ostatnim krokiem jest utworzenie nowych kolumn dla każdego z tych tagów. Następnie, dla każdego wiersza recenzji, jeśli kolumna `Tag` pasuje do jednej z nowych kolumn, dodaj 1, jeśli nie, dodaj 0. Końcowym wynikiem będzie liczba recenzentów, którzy wybrali ten hotel (w sumie) np. na podróż służbową lub wypoczynkową, albo na pobyt z pupilem, co jest przydatną informacją przy rekomendowaniu hotelu.
+Ostatnim krokiem jest utworzenie nowych kolumn dla każdego z tych tagów. Następnie dla każdego wiersza recenzji, jeśli kolumna `Tag` zawiera wartość odpowiadającą jednej z nowych kolumn, wpisz 1, a jeśli nie — wpisz 0. W efekcie otrzymasz liczbę recenzentów, którzy wybrali ten hotel (łącznie) na przykład w przypadku podróży służbowej lub wypoczynkowej albo pobytu ze zwierzęciem. To przydatne informacje przy polecaniu hotelu.
 
 ```python
 # Process the Tags into new columns
@@ -223,9 +223,9 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Zapisz swój plik
+### Zapisz plik
 
-Na koniec zapisz zbiór danych w obecnej formie pod nową nazwą.
+Na koniec zapisz zbiór danych w obecnej postaci pod nową nazwą.
 
 ```python
 df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Operacje analizy sentymentu
 
-W tej ostatniej sekcji zastosujesz analizę sentymentu do kolumn recenzji i zapiszesz wyniki w zbiorze danych.
+W tej ostatniej sekcji zastosujesz analizę sentymentu do kolumn z recenzjami i zapiszesz wyniki w zbiorze danych.
 
-## Ćwiczenie: załaduj i zapisz przefiltrowane dane
+## Ćwiczenie: wczytywanie i zapisywanie przefiltrowanych danych
 
-Zauważ, że teraz ładujesz przefiltrowany zbiór danych zapisany w poprzedniej sekcji, **a nie** oryginalny zbiór danych.
+Zauważ, że teraz wczytujesz przefiltrowany zbiór danych zapisany w poprzedniej sekcji, **a nie** oryginalny zbiór danych.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Usuwanie stop słów
+### Usuwanie słów pomijalnych
 
-Jeśli uruchomisz analizę sentymentu na kolumnach recenzji negatywnych i pozytywnych, może to zająć dużo czasu. Testowane na wydajnym laptopie z szybkim procesorem, zajęło to 12-14 minut w zależności od użytej biblioteki analizy sentymentu. To (stosunkowo) długi czas, więc warto sprawdzić, czy można go skrócić. 
+Analiza sentymentu kolumn z recenzjami negatywnymi i pozytywnymi może zająć dużo czasu. Test przeprowadzony na wydajnym laptopie testowym z szybkim procesorem trwał od 12 do 14 minut, w zależności od użytej biblioteki analizy sentymentu. To (stosunkowo) długo, dlatego warto sprawdzić, czy można przyspieszyć ten proces. 
 
-Usuwanie stop słów, czyli powszechnych angielskich słów, które nie wpływają na sentyment zdania, to pierwszy krok. Usunięcie ich powinno przyspieszyć analizę sentymentu, ale nie zmniejszyć jej dokładności (ponieważ stop słowa nie wpływają na sentyment, ale spowalniają analizę). 
+Pierwszym krokiem jest usunięcie słów pomijalnych, czyli często występujących angielskich słów, które nie zmieniają sentymentu zdania. Dzięki temu analiza sentymentu powinna przebiegać szybciej, ale nie mniej dokładnie, (ponieważ słowa pomijalne nie wpływają na sentyment, a jedynie spowalniają analizę). 
 
-Najdłuższa negatywna recenzja miała 395 słów, ale po usunięciu stop słów, ma 195 słów.
+Najdłuższa negatywna recenzja miała 395 słów, ale po usunięciu słów pomijalnych pozostało ich 195.
 
-Usuwanie stop słów to również szybka operacja, usunięcie ich z 2 kolumn recenzji w 515 000 wierszy zajęło 3,3 sekundy na urządzeniu testowym. Może to zająć nieco więcej lub mniej czasu w zależności od szybkości procesora, pamięci RAM, posiadania dysku SSD i innych czynników. Relatywnie krótki czas operacji oznacza, że jeśli poprawi czas analizy sentymentu, to warto ją wykonać.
+Usuwanie słów pomijalnych również przebiega szybko: usunięcie ich z 2 kolumn recenzji obejmujących ponad 515 000 wierszy zajęło na urządzeniu testowym 3,3 sekundy. U Ciebie może to potrwać nieco krócej lub dłużej, zależnie od szybkości procesora, ilości pamięci RAM, obecności dysku SSD i innych czynników. Operacja trwa stosunkowo krótko, więc jeśli skróci czas analizy sentymentu, warto ją wykonać.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,10 +294,11 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Przeprowadzanie analizy sentymentu
 
-Teraz powinieneś obliczyć analizę sentymentu dla kolumn recenzji negatywnych i pozytywnych oraz zapisać wynik w 2 nowych kolumnach. Test analizy sentymentu będzie polegał na porównaniu go z oceną recenzenta dla tej samej recenzji. Na przykład, jeśli analiza sentymentu uzna, że negatywna recenzja miała sentyment 1 (bardzo pozytywny sentyment), a pozytywna recenzja również sentyment 1, ale recenzent dał hotelowi najniższą możliwą ocenę, to albo tekst recenzji nie odpowiada ocenie, albo analizator sentymentu nie rozpoznał poprawnie sentymentu. Powinieneś spodziewać się, że niektóre wyniki analizy sentymentu będą całkowicie błędne, co często będzie można wyjaśnić, np. recenzja może być bardzo sarkastyczna: "Oczywiście UWIELBIAŁEM spać w pokoju bez ogrzewania", a analizator sentymentu uzna to za pozytywny sentyment, mimo że człowiek czytający to wiedziałby, że to sarkazm.
-NLTK dostarcza różne analizatory sentymentu, z którymi można eksperymentować, i możesz je zamieniać, aby sprawdzić, czy analiza sentymentu jest bardziej lub mniej dokładna. W tym przypadku używana jest analiza sentymentu VADER.
+Teraz oblicz analizę sentymentu dla kolumn z recenzjami negatywnymi i pozytywnymi, a wynik zapisz w 2 nowych kolumnach. Wynik analizy sentymentu należy porównać z oceną recenzenta dotyczącą tej samej recenzji. Na przykład, jeśli analiza uzna, że sentyment negatywnej recenzji ma wartość 1, (czyli jest skrajnie pozytywny,) a sentyment pozytywnej recenzji również ma wartość 1, ale recenzent przyznał hotelowi najniższą możliwą ocenę, oznacza to, że tekst recenzji nie odpowiada ocenie albo analizator sentymentu nie rozpoznał poprawnie sentymentu. Niektóre wyniki analizy sentymentu będą całkowicie błędne i często da się to wyjaśnić. Recenzja może być na przykład skrajnie sarkastyczna: „Oczywiście, że UWIELBIAŁEM spać w pokoju bez ogrzewania”, a analizator uzna ją za pozytywną, choć człowiek od razu rozpoznałby sarkazm. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, czerwiec 2014.
+NLTK udostępnia różne analizatory sentymentu, których można się nauczyć; można je też podmieniać i sprawdzać, czy wyniki są mniej lub bardziej dokładne. W tym przykładzie użyto analizatora sentymentu VADER.
+
+> Hutto, C.J. i Gilbert, E.E. (2014). VADER: Oszczędny model oparty na regułach do analizy sentymentu w tekstach z mediów społecznościowych. Ósma Międzynarodowa Konferencja na temat blogów internetowych i mediów społecznościowych (ICWSM-14). Ann Arbor, Michigan, czerwiec 2014 r.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Później, w swoim programie, gdy będziesz gotowy do obliczenia sentymentu, możesz zastosować go do każdej recenzji w następujący sposób:
+Później, gdy będziesz gotowy obliczyć sentyment, możesz zastosować tę metodę do każdej recenzji w następujący sposób:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Na moim komputerze zajmuje to około 120 sekund, ale czas ten może się różnić w zależności od urządzenia. Jeśli chcesz wydrukować wyniki i sprawdzić, czy sentyment odpowiada recenzji:
+Na moim komputerze trwa to około 120 sekund, ale czas będzie się różnić w zależności od komputera. Jeśli chcesz wyświetlić wyniki i sprawdzić, czy sentyment zgadza się z recenzją:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Ostatnią rzeczą, którą należy zrobić z plikiem przed użyciem go w wyzwaniu, jest zapisanie go! Warto również rozważyć uporządkowanie wszystkich nowych kolumn w taki sposób, aby były łatwe do obsługi (dla człowieka to zmiana kosmetyczna).
+Ostatnią rzeczą, którą należy zrobić z plikiem przed użyciem go w zadaniu, jest zapisanie go! Warto też rozważyć zmianę kolejności wszystkich nowych kolumn, aby łatwiej było z nimi pracować (dla człowieka to tylko zmiana kosmetyczna).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Powinieneś uruchomić cały kod z [notatnika analizy](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (po uruchomieniu [notatnika filtrowania](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), aby wygenerować plik Hotel_Reviews_Filtered.csv).
+Uruchom cały kod z [notatnika do analizy](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (po uruchomieniu [notatnika do filtrowania](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) aby wygenerować plik Hotel_Reviews_Filtered.csv).
 
-Podsumowując, kroki są następujące:
+Podsumowując, kolejne kroki to:
 
-1. Oryginalny plik danych **Hotel_Reviews.csv** został przeanalizowany w poprzedniej lekcji za pomocą [notatnika eksploracyjnego](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv został przefiltrowany za pomocą [notatnika filtrowania](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), co dało wynikowy plik **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv został przetworzony za pomocą [notatnika analizy sentymentu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), co dało wynikowy plik **Hotel_Reviews_NLP.csv**
-4. Użyj Hotel_Reviews_NLP.csv w poniższym wyzwaniu NLP
+1. Plik oryginalnego zbioru danych **Hotel_Reviews.csv** został omówiony w poprzedniej lekcji przy użyciu [notatnika eksploracyjnego](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_ReviewsPlik .csv został przefiltrowany za pomocą [notatnika do filtrowania](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) co dało w wyniku plik **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_FilteredPlik .csv został przetworzony za pomocą [notatnika do analizy sentymentu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) co dało w wyniku plik **Hotel_Reviews_NLP.csv**
+4. Użyj Hotel_Reviews_NLPpliku Hotel_Reviews_NLP.csv w poniższym wyzwaniu NLP
 
 ### Podsumowanie
 
-Na początku miałeś zestaw danych z kolumnami i danymi, ale nie wszystkie z nich mogły być zweryfikowane lub użyte. Przeanalizowałeś dane, odfiltrowałeś to, czego nie potrzebujesz, przekształciłeś tagi w coś użytecznego, obliczyłeś własne średnie, dodałeś kolumny sentymentu i, miejmy nadzieję, nauczyłeś się kilku ciekawych rzeczy o przetwarzaniu tekstu naturalnego.
+Na początku mieliście zbiór danych z kolumnami i danymi, ale nie wszystko dało się zweryfikować ani wykorzystać. Przeanalizowaliście dane, odfiltrowaliście niepotrzebne elementy, przekształciliście tagi w coś użytecznego, obliczyliście własne średnie, dodaliście kolumny z danymi o sentymencie i, miejmy nadzieję, nauczyliście się czegoś ciekawego o przetwarzaniu tekstu w języku naturalnym.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Wyzwanie
 
-Teraz, gdy przeanalizowałeś swój zestaw danych pod kątem sentymentu, sprawdź, czy możesz wykorzystać strategie, których nauczyłeś się w tym kursie (np. klasteryzację?), aby określić wzorce związane z sentymentem.
+Skoro zbiór danych został już przeanalizowany pod kątem sentymentu, sprawdź, czy potrafisz wykorzystać strategie poznane w tym programie nauczania (może klasteryzację?) aby określić wzorce związane z sentymentem. 
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Skorzystaj z [tego modułu Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott), aby dowiedzieć się więcej i użyć różnych narzędzi do eksploracji sentymentu w tekście.
+Przejdź przez [ten moduł Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) aby dowiedzieć się więcej i użyć różnych narzędzi do analizy sentymentu w tekstach.
+## Zadanie 
 
-## Zadanie
-
-[Spróbuj innego zestawu danych](assignment.md)
+[Wypróbuj inny zbiór danych](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

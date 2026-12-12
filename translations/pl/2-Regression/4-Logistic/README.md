@@ -1,77 +1,77 @@
 # Regresja logistyczna do przewidywania kategorii
 
-![Infografika: regresja logistyczna vs. regresja liniowa](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografika: regresja logistyczna a regresja liniowa](../../../../translated_images/pl/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Ta lekcja jest dostępna w R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Ta lekcja jest dostępna w języku R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Wprowadzenie
 
-W tej ostatniej lekcji dotyczącej regresji, jednej z podstawowych _klasycznych_ technik ML, przyjrzymy się regresji logistycznej. Technika ta pozwala odkrywać wzorce w celu przewidywania binarnych kategorii. Czy ten cukierek to czekolada czy nie? Czy ta choroba jest zakaźna czy nie? Czy ten klient wybierze ten produkt czy nie?
+W tej ostatniej lekcji poświęconej regresji przyjrzymy się jednej z podstawowych _klasycznych_ technik uczenia maszynowego. Przyjrzymy się regresji logistycznej. Tej techniki używa się do odkrywania wzorców pozwalających przewidywać kategorie binarne. Czy ten cukierek zawiera czekoladę, czy nie? Czy ta choroba jest zakaźna, czy nie? Czy ten klient wybierze ten produkt, czy nie? 
 
-W tej lekcji nauczysz się:
+W tej lekcji dowiesz się:
 
-- Nowej biblioteki do wizualizacji danych
-- Technik regresji logistycznej
+- Nowa biblioteka do wizualizacji danych
+- Techniki regresji logistycznej
 
-✅ Pogłęb swoją wiedzę na temat pracy z tego rodzaju regresją w tym [module nauki](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Pogłęb swoją wiedzę na temat pracy z tym typem regresji w tym [module edukacyjnym](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Wymagania wstępne
 
-Pracując z danymi dotyczącymi dyni, jesteśmy już wystarczająco zaznajomieni z nimi, aby zauważyć, że istnieje jedna binarna kategoria, z którą możemy pracować: `Color`.
+Po pracy z danymi o dyniach znamy je już na tyle dobrze, by zauważyć, że istnieje jedna kategoria binarna, z którą możemy pracować: `Color`.
 
-Zbudujmy model regresji logistycznej, aby przewidzieć, na podstawie pewnych zmiennych, _jaki kolor ma dana dynia_ (pomarańczowy 🎃 czy biały 👻).
+Zbudujmy model regresji logistycznej, który przewidzi, biorąc pod uwagę pewne zmienne, _jakiego koloru prawdopodobnie będzie dana dynia_ (pomarańczowa 🎃 czy biała 👻).
 
-> Dlaczego mówimy o binarnej klasyfikacji w lekcji dotyczącej regresji? Tylko dla wygody językowej, ponieważ regresja logistyczna jest [tak naprawdę metodą klasyfikacji](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), choć opartą na metodach liniowych. Dowiedz się więcej o innych sposobach klasyfikacji danych w kolejnej grupie lekcji.
+> Dlaczego mówimy o klasyfikacji binarnej w grupie lekcji poświęconych regresji? Tylko ze względów językowych, ponieważ regresja logistyczna jest [w rzeczywistości metodą klasyfikacji](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), choć opartą na regresji liniowej. W kolejnej grupie lekcji poznasz inne sposoby klasyfikowania danych.
 
-## Zdefiniuj pytanie
+## Zdefiniujmy pytanie
 
-Na potrzeby tej lekcji wyrazimy to jako binarną kategorię: 'Biała' lub 'Nie biała'. W naszym zbiorze danych znajduje się również kategoria 'pasiasta', ale jest niewiele jej przypadków, więc jej nie użyjemy. Znika ona zresztą po usunięciu wartości null ze zbioru danych.
+Na nasze potrzeby wyrazimy to jako wybór binarny: „Biała” lub „Nie biała”. W naszym zbiorze danych występuje też kategoria „w paski”, ale jest w niej niewiele przypadków, więc z niej nie skorzystamy. Zresztą znika ona po usunięciu wartości null ze zbioru danych.
 
-> 🎃 Ciekawostka: białe dynie czasami nazywamy 'dyniami-duchami'. Nie są łatwe do rzeźbienia, więc nie są tak popularne jak pomarańczowe, ale wyglądają bardzo ciekawie! Możemy więc również sformułować nasze pytanie jako: 'Duch' czy 'Nie duch'. 👻
+> 🎃 Ciekawostka: białe dynie nazywamy czasem dyniami „duchami”. Nie nadają się zbyt dobrze do drążenia, więc nie są tak popularne jak pomarańczowe, ale wyglądają fajnie! Możemy więc sformułować pytanie również tak: „Duch” czy „Nie duch”. 👻
 
-## O regresji logistycznej
+## Informacje o regresji logistycznej
 
-Regresja logistyczna różni się od regresji liniowej, którą poznaliśmy wcześniej, w kilku istotnych aspektach.
+Regresja logistyczna różni się od regresji liniowej, którą poznaliśmy wcześniej, pod kilkoma istotnymi względami.
 
-[![ML dla początkujących - Zrozumienie regresji logistycznej w klasyfikacji danych](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML dla początkujących - Zrozumienie regresji logistycznej w klasyfikacji danych")
+[![ML dla początkujących — zrozumieć regresję logistyczną w klasyfikacji uczenia maszynowego](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć krótki film o regresji logistycznej.
+> 🎥 Kliknij powyższy obraz, aby obejrzeć krótkie omówienie regresji logistycznej.
 
 ### Klasyfikacja binarna
 
-Regresja logistyczna nie oferuje tych samych funkcji co regresja liniowa. Pierwsza z nich pozwala przewidywać binarne kategorie ("biała czy nie biała"), podczas gdy druga jest w stanie przewidywać wartości ciągłe, na przykład na podstawie pochodzenia dyni i czasu zbioru, _o ile wzrośnie jej cena_.
+Regresja logistyczna nie oferuje tych samych możliwości co regresja liniowa. Pierwsza z nich przewiduje kategorię binarną („biała czy niebiała”) podczas gdy druga potrafi przewidywać wartości ciągłe, na przykład na podstawie pochodzenia dyni i czasu zbiorów można przewidzieć, _o ile wzrośnie jej cena_.
 
-![Model klasyfikacji dyni](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
+![Model klasyfikacji dyń](../../../../translated_images/pl/pumpkin-classifier.562771f104ad5436.webp)
 > Infografika autorstwa [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Inne klasyfikacje
+### Inne rodzaje klasyfikacji
 
-Istnieją inne rodzaje regresji logistycznej, w tym wieloklasowa i porządkowa:
+Istnieją też inne typy regresji logistycznej, w tym wielomianowa i porządkowa:
 
-- **Wieloklasowa**, która obejmuje więcej niż jedną kategorię - "Pomarańczowa, Biała i Pasiasta".
-- **Porządkowa**, która obejmuje uporządkowane kategorie, przydatne, jeśli chcemy uporządkować wyniki logicznie, jak nasze dynie, które są uporządkowane według skończonej liczby rozmiarów (mini, mała, średnia, duża, XL, XXL).
+- **Wielomianowa**, polega na uwzględnieniu więcej niż dwóch kategorii — „pomarańczowa, biała i w paski”.
+- **Porządkowa**, dotyczy kategorii uporządkowanych. Jest przydatna, gdy chcemy uporządkować wyniki według określonej logiki, na przykład dynie według skończonej liczby rozmiarów (mini, mały, średni, duży, bardzo duży, XXL).
 
-![Regresja wieloklasowa vs porządkowa](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Regresja wielomianowa a porządkowa](../../../../translated_images/pl/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Zmienne NIE muszą być skorelowane
+### ZMIENNE NIE MUSZĄ być skorelowane
 
-Pamiętasz, jak regresja liniowa działała lepiej z bardziej skorelowanymi zmiennymi? Regresja logistyczna jest odwrotna - zmienne nie muszą być ze sobą powiązane. To działa w przypadku tych danych, które mają raczej słabe korelacje.
+Pamiętasz, że regresja liniowa działała lepiej w przypadku bardziej skorelowanych zmiennych? W regresji logistycznej jest odwrotnie — zmienne nie muszą być ze sobą powiązane. To dobrze pasuje do tych danych, które wykazują dość słabe korelacje.
 
-### Potrzebujesz dużej ilości czystych danych
+### Potrzebujesz wielu czystych danych
 
-Regresja logistyczna daje bardziej dokładne wyniki, jeśli używasz większej ilości danych; nasz mały zbiór danych nie jest optymalny do tego zadania, więc miej to na uwadze.
+Regresja logistyczna daje dokładniejsze wyniki, gdy korzystasz z większej ilości danych. Nasz niewielki zbiór danych nie jest optymalny do tego zadania, więc miej to na uwadze.
 
-[![ML dla początkujących - Analiza i przygotowanie danych do regresji logistycznej](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML dla początkujących - Analiza i przygotowanie danych do regresji logistycznej")
+[![ML dla początkujących — analiza i przygotowanie danych do regresji logistycznej](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć krótki film o przygotowaniu danych do regresji liniowej.
+> 🎥 Kliknij powyższy obraz, aby obejrzeć krótkie omówienie przygotowywania danych do regresji liniowej
 
-✅ Zastanów się, jakie typy danych najlepiej nadają się do regresji logistycznej.
+✅ Zastanów się, jakie typy danych dobrze nadają się do regresji logistycznej
 
-## Ćwiczenie - uporządkuj dane
+## Ćwiczenie — uporządkuj dane
 
-Najpierw trochę oczyść dane, usuwając wartości null i wybierając tylko niektóre kolumny:
+Najpierw nieco oczyścimy dane, usuwając wartości null i wybierając tylko niektóre kolumny:
 
 1. Dodaj następujący kod:
 
@@ -83,19 +83,19 @@ Najpierw trochę oczyść dane, usuwając wartości null i wybierając tylko nie
     pumpkins.dropna(inplace=True)
     ```
 
-    Zawsze możesz zajrzeć do swojego nowego dataframe:
+    Zawsze możesz podejrzeć nową ramkę danych:
 
     ```python
     pumpkins.info
     ```
 
-### Wizualizacja - wykres kategorii
+### Wizualizacja — wykres kategoryczny
 
-Do tej pory załadowałeś [notebook startowy](../../../../2-Regression/4-Logistic/notebook.ipynb) z danymi o dyniach i oczyściłeś go, aby zachować zbiór danych zawierający kilka zmiennych, w tym `Color`. Zwizualizujmy dataframe w notebooku, używając innej biblioteki: [Seaborn](https://seaborn.pydata.org/index.html), która jest zbudowana na Matplotlib, którego używaliśmy wcześniej.
+Jak już wiesz, wczytaliśmy [notatnik startowy](./notebook.ipynb) z danymi o dyniach i oczyściliśmy je, aby zachować zbiór danych zawierający kilka zmiennych, w tym `Color`. Zwizualizujmy ramkę danych w notatniku za pomocą innej biblioteki: [Seaborn](https://seaborn.pydata.org/index.html), która jest oparta na Matplotlib, używanej przez nas wcześniej. 
 
-Seaborn oferuje ciekawe sposoby wizualizacji danych. Na przykład możesz porównać rozkłady danych dla każdej `Variety` i `Color` na wykresie kategorii.
+Seaborn oferuje kilka wygodnych sposobów wizualizacji danych. Możesz na przykład porównać rozkłady danych dla każdej `Variety` oraz `Color` na wykresie kategorycznym.
 
-1. Utwórz taki wykres, używając funkcji `catplot`, korzystając z danych o dyniach `pumpkins` i określając mapowanie kolorów dla każdej kategorii dyni (pomarańczowa lub biała):
+1. Utwórz taki wykres, korzystając z funkcji `catplot` , używając naszych danych o dyniach `pumpkins`i określając mapowanie kolorów dla każdej kategorii dyni (pomarańczowa lub biała):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seaborn oferuje ciekawe sposoby wizualizacji danych. Na przykład możesz porów
     )
     ```
 
-    ![Siatka zwizualizowanych danych](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Siatka zwizualizowanych danych](../../../../translated_images/pl/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Obserwując dane, możesz zobaczyć, jak dane o kolorze odnoszą się do odmiany.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Na podstawie tego wykresu kategorii, jakie interesujące eksploracje możesz sobie wyobrazić?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Przetwarzanie danych: kodowanie cech i etykiet
-Nasz zbiór danych o dyniach zawiera wartości tekstowe dla wszystkich swoich kolumn. Praca z danymi kategorycznymi jest intuicyjna dla ludzi, ale nie dla maszyn. Algorytmy uczenia maszynowego dobrze działają z liczbami. Dlatego kodowanie jest bardzo ważnym krokiem w fazie przetwarzania danych, ponieważ pozwala nam zamienić dane kategoryczne na dane numeryczne, nie tracąc żadnych informacji. Dobre kodowanie prowadzi do budowy dobrego modelu.
+### Przetwarzanie wstępne danych: kodowanie cech i etykiet
+W naszym zbiorze danych o dyniach wszystkie kolumny zawierają wartości tekstowe. Ludzie intuicyjnie radzą sobie z danymi kategorycznymi, ale maszyny już nie. Algorytmy uczenia maszynowego dobrze działają na liczbach. Dlatego kodowanie jest bardzo ważnym etapem wstępnego przetwarzania danych — pozwala zamienić dane kategoryczne na numeryczne bez utraty jakichkolwiek informacji. Dobre kodowanie pomaga zbudować dobry model.
 
-Dla kodowania cech istnieją dwa główne typy kodowania:
+W kodowaniu cech wyróżniamy dwa główne typy enkoderów:
 
-1. Kodowanie porządkowe: dobrze nadaje się do zmiennych porządkowych, które są zmiennymi kategorycznymi, gdzie ich dane mają logiczne uporządkowanie, jak kolumna `Item Size` w naszym zbiorze danych. Tworzy mapowanie, w którym każda kategoria jest reprezentowana przez liczbę, która jest kolejnością kategorii w kolumnie.
+1. Enkoder porządkowy: dobrze sprawdza się w przypadku zmiennych porządkowych, czyli zmiennych kategorycznych, których wartości mają logiczną kolejność, takich jak kolumna `Item Size` w naszym zbiorze danych. Tworzy mapowanie, w którym każda kategoria jest reprezentowana przez liczbę odpowiadającą jej pozycji w kolejności kategorii w kolumnie.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Dla kodowania cech istnieją dwa główne typy kodowania:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Kodowanie kategoryczne: dobrze nadaje się do zmiennych nominalnych, które są zmiennymi kategorycznymi, gdzie ich dane nie mają logicznego uporządkowania, jak wszystkie cechy inne niż `Item Size` w naszym zbiorze danych. Jest to kodowanie typu one-hot, co oznacza, że każda kategoria jest reprezentowana przez binarną kolumnę: zakodowana zmienna jest równa 1, jeśli dynia należy do tej odmiany, a 0 w przeciwnym razie.
+2. Enkoder kategoryczny: dobrze sprawdza się w przypadku zmiennych nominalnych, czyli zmiennych kategorycznych, których wartości nie mają logicznej kolejności, takich jak wszystkie cechy inne niż `Item Size` w naszym zbiorze danych. Jest to kodowanie one-hot, w którym każda kategoria jest reprezentowana przez kolumnę binarną: zakodowana zmienna ma wartość 1, jeśli dynia należy do danej odmiany, a w przeciwnym razie 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Dla kodowania cech istnieją dwa główne typy kodowania:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Następnie `ColumnTransformer` jest używany do połączenia wielu kodowań w jeden krok i zastosowania ich do odpowiednich kolumn.
+Następnie `ColumnTransformer` służy do połączenia wielu enkoderów w jeden krok i zastosowania ich do odpowiednich kolumn.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Następnie `ColumnTransformer` jest używany do połączenia wielu kodowań w je
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Z kolei do kodowania etykiety używamy klasy `LabelEncoder` z biblioteki scikit-learn, która jest narzędziem do normalizacji etykiet, tak aby zawierały tylko wartości między 0 a n_classes-1 (tutaj, 0 i 1).
+Z kolei do zakodowania etykiety używamy klasy scikit-learn `LabelEncoder` , która jest klasą narzędziową pomagającą normalizować etykiety tak, aby zawierały wyłącznie wartości z przedziału od 0 do n_classes-1 (tutaj: 0 i 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ Z kolei do kodowania etykiety używamy klasy `LabelEncoder` z biblioteki scikit-
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Po zakodowaniu cech i etykiety możemy połączyć je w nowy dataframe `encoded_pumpkins`.
+Po zakodowaniu cech i etykiety możemy połączyć je w nową ramkę danych `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Jakie są zalety używania kodowania porządkowego dla kolumny `Item Size`?
+✅ Jakie są zalety korzystania z enkodera porządkowego dla kolumny `Item Size` ?
 
-### Analiza relacji między zmiennymi
+### Analiza zależności między zmiennymi
 
-Teraz, gdy przetworzyliśmy nasze dane, możemy przeanalizować relacje między cechami a etykietą, aby zrozumieć, jak dobrze model będzie w stanie przewidzieć etykietę na podstawie cech.
-Najlepszym sposobem na przeprowadzenie tego rodzaju analizy jest wykreślenie danych. Ponownie użyjemy funkcji `catplot` z biblioteki Seaborn, aby zwizualizować relacje między `Item Size`, `Variety` i `Color` na wykresie kategorii. Aby lepiej wykreślić dane, użyjemy zakodowanej kolumny `Item Size` i niezakodowanej kolumny `Variety`.
+Po wstępnym przetworzeniu danych możemy przeanalizować zależności między cechami a etykietą, aby zorientować się, jak dobrze model będzie przewidywać etykietę na podstawie cech.
+Najlepszym sposobem przeprowadzenia tego rodzaju analizy jest wykreślenie danych. Ponownie skorzystamy z funkcji Seaborn `catplot` , aby zwizualizować zależności między `Item Size`,  `Variety` i `Color` na wykresie kategorycznym. Aby lepiej przedstawić dane, skorzystamy z zakodowanej kolumny `Item Size` oraz niezakodowanej kolumny `Variety` .
 
 ```python
     palette = {
@@ -190,15 +190,15 @@ Najlepszym sposobem na przeprowadzenie tego rodzaju analizy jest wykreślenie da
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Wykres kategorii zwizualizowanych danych](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Wykres catplot zwizualizowanych danych](../../../../translated_images/pl/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Użyj wykresu typu swarm
+### Użyj wykresu swarm
 
-Ponieważ `Color` jest kategorią binarną (Biała lub Nie), wymaga '[specjalnego podejścia](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) do wizualizacji'. Istnieją inne sposoby wizualizacji relacji tej kategorii z innymi zmiennymi.
+Ponieważ Color jest kategorią binarną (Biała lub niebiała), potrzebuje „ [specjalnego podejścia](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) do wizualizacji”. Zależność tej kategorii od innych zmiennych można przedstawić na kilka sposobów. 
 
-Możesz zwizualizować zmienne obok siebie za pomocą wykresów Seaborn.
+Możesz wizualizować zmienne obok siebie za pomocą wykresów Seaborn.
 
-1. Wypróbuj wykres typu 'swarm', aby pokazać rozkład wartości:
+1. Wypróbuj wykres „swarm”, aby pokazać rozkład wartości:
 
     ```python
     palette = {
@@ -208,27 +208,28 @@ Możesz zwizualizować zmienne obok siebie za pomocą wykresów Seaborn.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Swarm zwizualizowanych danych](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Rój zwizualizowanych danych](../../../../translated_images/pl/swarm_2.efeacfca536c2b57.webp)
 
-**Uwaga**: powyższy kod może wygenerować ostrzeżenie, ponieważ Seaborn nie radzi sobie z reprezentacją takiej ilości punktów danych na wykresie typu swarm. Możliwym rozwiązaniem jest zmniejszenie rozmiaru markerów, używając parametru 'size'. Jednak pamiętaj, że wpływa to na czytelność wykresu.
+**Uwaga**: powyższy kod może wygenerować ostrzeżenie, ponieważ seaborn nie potrafi przedstawić tak dużej liczby punktów danych na wykresie swarm. Jednym z rozwiązań może być zmniejszenie rozmiaru znacznika za pomocą parametru „size”. Pamiętaj jednak, że wpływa to na czytelność wykresu.
+
 
 > **🧮 Pokaż mi matematykę**
 >
-> Regresja logistyczna opiera się na koncepcji 'maksymalnego prawdopodobieństwa' przy użyciu [funkcji sigmoidalnych](https://wikipedia.org/wiki/Sigmoid_function). 'Funkcja sigmoidalna' na wykresie wygląda jak kształt litery 'S'. Przyjmuje wartość i mapuje ją na zakres między 0 a 1. Jej krzywa jest również nazywana 'krzywą logistyczną'. Jej wzór wygląda tak:
+> Regresja logistyczna opiera się na koncepcji „największej wiarygodności” i wykorzystuje [funkcje sigmoidalne](https://wikipedia.org/wiki/Sigmoid_function). Wykres funkcji sigmoidalnej ma kształt litery „S”. Funkcja przyjmuje wartość i odwzorowuje ją na wartość z przedziału od 0 do 1. Jej krzywa jest również nazywana krzywą logistyczną. Jej wzór wygląda następująco:
 >
-> ![funkcja logistyczna](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![funkcja logistyczna](../../../../translated_images/pl/sigmoid.8b7ba9d095c789cf.webp)
 >
-> gdzie środek sigmoidy znajduje się w punkcie 0 osi x, L to maksymalna wartość krzywej, a k to stromość krzywej. Jeśli wynik funkcji jest większy niż 0.5, etykieta zostanie przypisana do klasy '1' w binarnym wyborze. W przeciwnym razie zostanie sklasyfikowana jako '0'.
+> gdzie punkt środkowy sigmoidy znajduje się przy x równym 0, L oznacza maksymalną wartość krzywej, a k — jej stromość. Jeśli wynik funkcji jest większy niż 0,5, etykieta otrzymuje klasę „1” w wyborze binarnym. W przeciwnym razie zostaje sklasyfikowana jako „0”.
 
-## Zbuduj swój model
+## Zbuduj model
 
-Budowanie modelu do znajdowania tych klasyfikacji binarnych jest zaskakująco proste w Scikit-learn.
+Zbudowanie modelu do klasyfikacji binarnej jest w Scikit-learn zaskakująco proste.
 
-[![ML dla początkujących - Regresja logistyczna do klasyfikacji danych](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML dla początkujących - Regresja logistyczna do klasyfikacji danych")
+[![ML dla początkujących — regresja logistyczna do klasyfikacji danych](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć krótki film o budowie modelu regresji liniowej.
+> 🎥 Kliknij powyższy obraz, aby obejrzeć krótkie omówienie budowania modelu regresji liniowej
 
-1. Wybierz zmienne, które chcesz użyć w swoim modelu klasyfikacji, i podziel zestawy treningowe i testowe, wywołując `train_test_split()`:
+1. Wybierz zmienne, których chcesz użyć w modelu klasyfikacyjnym, i podziel zbiory treningowy oraz testowy, wywołując `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -240,7 +241,7 @@ Budowanie modelu do znajdowania tych klasyfikacji binarnych jest zaskakująco pr
     
     ```
 
-2. Teraz możesz wytrenować swój model, wywołując `fit()` z danymi treningowymi, i wydrukować jego wynik:
+2. Teraz możesz wytrenować model, wywołując `fit()` na danych treningowych, a następnie wyświetlić wynik:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -255,7 +256,7 @@ Budowanie modelu do znajdowania tych klasyfikacji binarnych jest zaskakująco pr
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Spójrz na wyniki swojego modelu. Nie jest źle, biorąc pod uwagę, że masz tylko około 1000 wierszy danych:
+    Spójrz na tablicę wyników swojego modelu. Nie jest źle, biorąc pod uwagę, że masz tylko około 1000 wierszy danych:
 
     ```output
                        precision    recall  f1-score   support
@@ -278,9 +279,9 @@ Budowanie modelu do znajdowania tych klasyfikacji binarnych jest zaskakująco pr
 
 ## Lepsze zrozumienie dzięki macierzy pomyłek
 
-Chociaż możesz uzyskać raport wyników [terminy](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) poprzez wydrukowanie powyższych elementów, możesz lepiej zrozumieć swój model, używając [macierzy pomyłek](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix), aby pomóc nam zrozumieć, jak model działa.
+Raport z wynikami możesz uzyskać, [drukując](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) powyższe elementy, ale łatwiej będzie zrozumieć działanie modelu, jeśli użyjesz [macierzy pomyłek](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) pomagającej ocenić jego działanie.
 
-> 🎓 '[Macierz pomyłek](https://wikipedia.org/wiki/Confusion_matrix)' (lub 'macierz błędów') to tabela, która wyraża prawdziwe vs. fałszywe pozytywy i negatywy twojego modelu, oceniając w ten sposób dokładność przewidywań.
+> 🎓 „[macierz pomyłek](https://wikipedia.org/wiki/Confusion_matrix)' (lub „macierz błędów”) to tabela przedstawiająca prawdziwie i fałszywie sklasyfikowane wyniki pozytywne oraz negatywne, a tym samym pozwalająca ocenić dokładność przewidywań.
 
 1. Aby użyć macierzy pomyłek, wywołaj `confusion_matrix()`:
 
@@ -296,54 +297,55 @@ Chociaż możesz uzyskać raport wyników [terminy](https://scikit-learn.org/sta
            [ 11,  22]])
     ```
 
-W Scikit-learn macierze pomyłek: wiersze (oś 0) to rzeczywiste etykiety, a kolumny (oś 1) to przewidywane etykiety.
+W Scikit-learn wiersze macierzy pomyłek (osi 0) zawierają rzeczywiste etykiety, a kolumny (osi 1) — przewidywane etykiety.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Co tu się dzieje? Załóżmy, że nasz model ma za zadanie klasyfikować dynie między dwoma binarnymi kategoriami, kategorią 'biała' i kategorią 'nie biała'.
+Co tu się dzieje? Załóżmy, że nasz model ma sklasyfikować dynie w dwóch kategoriach binarnych: „biała” i „niebiała”.
 
-- Jeśli twój model przewiduje dynię jako nie białą, a w rzeczywistości należy ona do kategorii 'nie biała', nazywamy to prawdziwym negatywem, pokazanym przez liczbę w lewym górnym rogu.
-- Jeśli twój model przewiduje dynię jako białą, a w rzeczywistości należy ona do kategorii 'nie biała', nazywamy to fałszywym negatywem, pokazanym przez liczbę w lewym dolnym rogu.
-- Jeśli twój model przewiduje dynię jako nie białą, a w rzeczywistości należy ona do kategorii 'biała', nazywamy to fałszywym pozytywem, pokazanym przez liczbę w prawym górnym rogu.
-- Jeśli twój model przewiduje dynię jako białą, a w rzeczywistości należy ona do kategorii 'biała', nazywamy to prawdziwym pozytywem, pokazanym przez liczbę w prawym dolnym rogu.
+- Jeśli model przewidzi, że dynia jest niebiała, i w rzeczywistości należy ona do kategorii „niebiała”, wynik nazywamy prawdziwie ujemnym. Odpowiada mu liczba w lewym górnym rogu.
+- Jeśli model przewidzi, że dynia jest biała, a w rzeczywistości należy ona do kategorii „niebiałej”, wynik nazywamy fałszywie ujemnym. Odpowiada mu liczba w lewym dolnym rogu. 
+- Jeśli model przewidzi, że dynia jest niebiała, a w rzeczywistości należy ona do kategorii „białej”, wynik nazywamy fałszywie dodatnim. Odpowiada mu liczba w prawym górnym rogu. 
+- Jeśli model przewidzi, że dynia jest biała, i w rzeczywistości należy ona do kategorii „białej”, wynik nazywamy prawdziwie dodatnim. Odpowiada mu liczba w prawym dolnym rogu.
 
-Jak się domyślasz, preferowane jest posiadanie większej liczby prawdziwych pozytywów i prawdziwych negatywów oraz mniejszej liczby fałszywych pozytywów i fałszywych negatywów, co oznacza, że model działa lepiej.
-Jak macierz pomyłek odnosi się do precyzji i czułości? Pamiętaj, że raport klasyfikacji wydrukowany powyżej pokazał precyzję (0,85) i czułość (0,67).
+Jak można się domyślić, najlepiej, gdy liczba wyników prawdziwie dodatnich i prawdziwie ujemnych jest większa, a wyników fałszywie dodatnich i fałszywie ujemnych — mniejsza. Oznacza to, że model działa lepiej.
 
-Precyzja = tp / (tp + fp) = 22 / (22 + 4) = 0,8461538461538461
+Jak macierz pomyłek ma się do precyzji i czułości? Pamiętaj, że wydrukowany wyżej raport klasyfikacji pokazał precyzję (0.85) i czułość (0.67).
 
-Czułość = tp / (tp + fn) = 22 / (22 + 11) = 0,6666666666666666
+Precyzja = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ P: Jak według macierzy pomyłek poradził sobie model? O: Nieźle; jest sporo prawdziwych negatywów, ale także kilka fałszywych negatywów.
+Czułość = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-Przyjrzyjmy się jeszcze raz terminom, które poznaliśmy wcześniej, korzystając z mapowania TP/TN i FP/FN w macierzy pomyłek:
+✅ P: Jak model poradził sobie według macierzy pomyłek? O: Nieźle; jest sporo prawdziwie negatywnych wyników, ale także kilka fałszywie negatywnych. 
 
-🎓 Precyzja: TP/(TP + FP) Ułamek istotnych przypadków wśród odzyskanych przypadków (np. które etykiety zostały dobrze oznaczone).
+Wróćmy do pojęć, które poznaliśmy wcześniej, korzystając z mapowania TP w macierzy pomyłek:/TN i FP/FN:
 
-🎓 Czułość: TP/(TP + FN) Ułamek istotnych przypadków, które zostały odzyskane, niezależnie od tego, czy były dobrze oznaczone, czy nie.
+🎓 Precyzja: TP/(TP + FP) Ułamek istotnych przypadków wśród przypadków oznaczonych jako trafienia (np. które etykiety zostały poprawnie przypisane)
 
-🎓 f1-score: (2 * precyzja * czułość)/(precyzja + czułość) Średnia ważona precyzji i czułości, gdzie najlepszy wynik to 1, a najgorszy to 0.
+🎓 Czułość: TP/(TP + FN) Ułamek istotnych przypadków, które zostały oznaczone jako trafienia, niezależnie od tego, czy przypisano im właściwe etykiety
 
-🎓 Support: Liczba wystąpień każdej odzyskanej etykiety.
+🎓 Wynik f1: (2 * precyzja * czułość)/(precyzja + czułość) Średnia ważona precyzji i czułości; najlepszy wynik to 1, a najgorszy 0
 
-🎓 Dokładność: (TP + TN)/(TP + TN + FP + FN) Procent etykiet poprawnie przewidzianych dla próbki.
+🎓 Support: liczba wystąpień każdej etykiety w zbiorze
 
-🎓 Średnia makro: Obliczenie nieważonej średniej metryk dla każdej etykiety, bez uwzględniania nierównowagi etykiet.
+🎓 Dokładność: (TP + TN)/(TP + TN + FP + FN) Odsetek etykiet poprawnie przewidzianych dla próbki.
 
-🎓 Średnia ważona: Obliczenie średniej metryk dla każdej etykiety, uwzględniające nierównowagę etykiet poprzez ważenie ich wsparciem (liczbą prawdziwych przypadków dla każdej etykiety).
+🎓 Średnia makro: obliczenie nieważonej średniej metryk dla każdej etykiety, bez uwzględniania nierównowagi między etykietami.
 
-✅ Czy możesz wskazać, którą metrykę należy obserwować, jeśli chcesz, aby Twój model zmniejszył liczbę fałszywych negatywów?
+🎓 Średnia ważona: obliczenie średniej metryk dla każdej etykiety, z uwzględnieniem nierównowagi między etykietami poprzez nadanie im wag odpowiadających ich liczebności (liczba rzeczywistych wystąpień każdej etykiety).
 
-## Wizualizacja krzywej ROC dla tego modelu
+✅ Czy potrafisz wskazać, na którą metrykę należy zwrócić uwagę, jeśli chcesz, by model ograniczył liczbę wyników fałszywie negatywnych?
 
-[![ML dla początkujących - Analiza wydajności regresji logistycznej za pomocą krzywych ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML dla początkujących - Analiza wydajności regresji logistycznej za pomocą krzywych ROC")
+## Wizualizacja krzywej ROC tego modelu
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć krótki film o krzywych ROC.
+[![Uczenie maszynowe dla początkujących — analiza skuteczności regresji logistycznej za pomocą krzywych ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-Zróbmy jeszcze jedną wizualizację, aby zobaczyć tzw. krzywą 'ROC':
+> 🎥 Kliknij powyższy obraz, aby obejrzeć krótki film wprowadzający do krzywych ROC
+
+Stwórzmy jeszcze jedną wizualizację, aby zobaczyć tak zwaną krzywą „ROC”:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -363,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Korzystając z Matplotlib, narysuj [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) lub ROC modelu. Krzywe ROC są często używane, aby zobaczyć wyniki klasyfikatora w kontekście prawdziwych vs. fałszywych pozytywów. "Krzywe ROC zazwyczaj przedstawiają wskaźnik prawdziwych pozytywów na osi Y i wskaźnik fałszywych pozytywów na osi X." Dlatego stromość krzywej i przestrzeń między linią środkową a krzywą mają znaczenie: chcesz, aby krzywa szybko wznosiła się i oddalała od linii. W naszym przypadku na początku występują fałszywe pozytywy, a następnie linia wznosi się i oddala prawidłowo:
+Za pomocą Matplotlib narysuj [charakterystykę operacyjną odbiornika](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) czyli ROC. Krzywe ROC są często używane do oceny wyników klasyfikatora pod kątem wyników prawdziwie i fałszywie pozytywnych. „Krzywe ROC zwykle przedstawiają współczynnik wyników prawdziwie pozytywnych na osi Y, a współczynnik wyników fałszywie pozytywnych na osi X”. Znaczenie mają więc stromość krzywej i przestrzeń między linią środkową a krzywą: krzywa powinna szybko wznosić się i przebiegać powyżej tej linii. W naszym przypadku na początku występują wyniki fałszywie pozytywne, a następnie linia prawidłowo wznosi się i przebiega powyżej niej:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/pl/ROC_2.777f20cdfc4988ca.webp)
 
-Na koniec użyj API [`roc_auc_score`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) z biblioteki Scikit-learn, aby obliczyć rzeczywisty 'Obszar pod krzywą' (AUC):
+Na koniec użyj [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) biblioteki Scikit-learn, aby obliczyć rzeczywiste „pole pod krzywą” (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Wynik to `0.9749908725812341`. Biorąc pod uwagę, że AUC mieści się w zakresie od 0 do 1, chcesz uzyskać wysoki wynik, ponieważ model, który jest w 100% poprawny w swoich przewidywaniach, będzie miał AUC równy 1; w tym przypadku model jest _całkiem dobry_.
+Wynik to `0.9749908725812341`. Ponieważ wartość AUC mieści się w przedziale od 0 do 1, zależy nam na wysokim wyniku: model, który przewiduje ze 100-procentową dokładnością, uzyska AUC równe 1; w tym przypadku model jest _całkiem dobry_. 
 
-W przyszłych lekcjach dotyczących klasyfikacji dowiesz się, jak iteracyjnie poprawiać wyniki swojego modelu. Ale na razie gratulacje! Ukończyłeś te lekcje dotyczące regresji!
-
----
-## 🚀Wyzwanie
-
-Regresja logistyczna kryje w sobie jeszcze wiele do odkrycia! Ale najlepszym sposobem na naukę jest eksperymentowanie. Znajdź zbiór danych, który nadaje się do tego typu analizy, i zbuduj na nim model. Czego się nauczysz? Wskazówka: sprawdź [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) w poszukiwaniu interesujących zbiorów danych.
-
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
-
-## Przegląd i samodzielna nauka
-
-Przeczytaj pierwsze kilka stron [tego artykułu ze Stanfordu](https://web.stanford.edu/~jurafsky/slp3/5.pdf) na temat praktycznych zastosowań regresji logistycznej. Zastanów się nad zadaniami, które lepiej nadają się do jednego lub drugiego typu zadań regresji, które studiowaliśmy do tej pory. Co sprawdziłoby się najlepiej?
-
-## Zadanie
-
-[Powtórka z tej regresji](assignment.md)
+W kolejnych lekcjach poświęconych klasyfikacji dowiesz się, jak iteracyjnie poprawiać wyniki modelu. Na razie jednak gratulacje! Ukończyłeś te lekcje o regresji!
 
 ---
+## 🚀 Wyzwanie
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+W przypadku regresji logistycznej jest jeszcze wiele kwestii do omówienia! Ale najlepiej uczyć się przez eksperymentowanie. Znajdź zbiór danych odpowiedni do tego rodzaju analizy i zbuduj na jego podstawie model. Czego się nauczysz? Wskazówka: wypróbuj [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) — znajdziesz tam interesujące zbiory danych.
+
+## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/quiz/16)
+
+## Powtórka i samodzielna nauka
+
+Przeczytaj kilka pierwszych stron [tego artykułu ze Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) o praktycznych zastosowaniach regresji logistycznej. Zastanów się, jakie zadania lepiej pasują do jednego lub drugiego rodzaju regresji, które omawialiśmy do tej pory. Który rodzaj sprawdziłby się najlepiej?
+
+## Zadanie 
+
+[Ponowne podejście do tej regresji](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

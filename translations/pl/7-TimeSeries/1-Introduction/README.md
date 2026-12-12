@@ -1,119 +1,119 @@
 # Wprowadzenie do prognozowania szeregów czasowych
 
-![Podsumowanie szeregów czasowych w formie sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Podsumowanie dotyczące szeregów czasowych w formie sketchnotki](../../../../translated_images/pl/ml-timeseries.fb98d25f1013fc0c.webp)
 
-> Sketchnote autorstwa [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnotka autorstwa [Tomomi Imury](https://www.twitter.com/girlie_mac)
 
-W tej lekcji oraz w kolejnej dowiesz się więcej o prognozowaniu szeregów czasowych, interesującym i wartościowym elemencie warsztatu naukowca zajmującego się ML, który jest nieco mniej znany niż inne tematy. Prognozowanie szeregów czasowych to swego rodzaju „kryształowa kula”: na podstawie wcześniejszych wyników zmiennej, takiej jak cena, można przewidzieć jej przyszłą potencjalną wartość.
+W tej lekcji i następnej dowiesz się nieco o prognozowaniu szeregów czasowych — interesującym i cennym obszarze wiedzy w repertuarze naukowca zajmującego się uczeniem maszynowym, który jest mniej znany niż inne tematy. Prognozowanie szeregów czasowych przypomina „kryształową kulę”: na podstawie wcześniejszych wyników zmiennej, takiej jak cena, można przewidzieć jej potencjalną przyszłą wartość.
 
-[![Wprowadzenie do prognozowania szeregów czasowych](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Wprowadzenie do prognozowania szeregów czasowych")
+[![Wprowadzenie do prognozowania szeregów czasowych](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć film o prognozowaniu szeregów czasowych
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film o prognozowaniu szeregów czasowych
 
-## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-To użyteczna i interesująca dziedzina, która ma realną wartość dla biznesu, biorąc pod uwagę jej bezpośrednie zastosowanie w problemach związanych z cenami, zapasami i łańcuchem dostaw. Chociaż techniki głębokiego uczenia zaczęły być wykorzystywane do uzyskiwania większych wglądów w celu lepszego przewidywania przyszłych wyników, prognozowanie szeregów czasowych pozostaje dziedziną w dużej mierze opartą na klasycznych technikach ML.
+To użyteczna i interesująca dziedzina, mająca rzeczywistą wartość dla biznesu ze względu na bezpośrednie zastosowanie w rozwiązywaniu problemów związanych z cenami, zapasami i łańcuchem dostaw. Choć techniki głębokiego uczenia zaczęto stosować, by uzyskiwać więcej informacji i lepiej przewidywać przyszłe wyniki, prognozowanie szeregów czasowych nadal w dużym stopniu opiera się na klasycznych technikach uczenia maszynowego.
 
-> Przydatny program nauczania dotyczący szeregów czasowych z Penn State można znaleźć [tutaj](https://online.stat.psu.edu/stat510/lesson/1)
+> Przydatny program nauczania Penn State dotyczący szeregów czasowych znajdziesz [tutaj](https://online.stat.psu.edu/stat510/lesson/1)
 
 ## Wprowadzenie
 
-Załóżmy, że zarządzasz zestawem inteligentnych parkometrów, które dostarczają danych o tym, jak często są używane i na jak długo w określonym czasie.
+Załóżmy, że zarządzasz siecią inteligentnych parkomatów, które dostarczają dane o tym, jak często i jak długo są używane.
 
-> Co by było, gdybyś mógł przewidzieć, na podstawie wcześniejszych wyników parkometru, jego przyszłą wartość zgodnie z prawami podaży i popytu?
+> A gdyby można było na podstawie wcześniejszych wyników parkomatu przewidzieć jego przyszłą wartość, uwzględniając prawa podaży i popytu?
 
-Dokładne przewidywanie, kiedy podjąć działania w celu osiągnięcia swojego celu, to wyzwanie, które można rozwiązać za pomocą prognozowania szeregów czasowych. Nie sprawiłoby to radości ludziom, gdyby byli obciążani wyższymi opłatami w godzinach szczytu, kiedy szukają miejsca parkingowego, ale byłby to pewny sposób na wygenerowanie dochodów na sprzątanie ulic!
+Dokładne przewidzenie, kiedy należy podjąć działanie, aby osiągnąć cel, to wyzwanie, któremu można sprostać dzięki prognozowaniu szeregów czasowych. Pobieranie wyższych opłat w godzinach szczytu, gdy ludzie szukają miejsca parkingowego, nie spotkałoby się z ich aprobatą, ale byłby to pewny sposób na uzyskanie przychodów na sprzątanie ulic!
 
-Przyjrzyjmy się niektórym typom algorytmów szeregów czasowych i rozpocznijmy pracę z notebookiem, aby oczyścić i przygotować dane. Dane, które będziesz analizować, pochodzą z konkursu prognozowania GEFCom2014. Obejmują one 3 lata godzinowych wartości obciążenia elektrycznego i temperatury między 2012 a 2014 rokiem. Na podstawie historycznych wzorców obciążenia elektrycznego i temperatury możesz przewidzieć przyszłe wartości obciążenia elektrycznego.
+Przyjrzyjmy się niektórym algorytmom szeregów czasowych i rozpocznijmy pracę w notatniku, aby oczyścić i przygotować dane. Dane, które przeanalizujesz, pochodzą z konkursu prognozowania GEFCom2014. Obejmują 3 lata godzinowych wartości zużycia energii elektrycznej i temperatury z okresu od 2012 do 2014 roku. Na podstawie historycznych wzorców zużycia energii elektrycznej i temperatury można przewidzieć przyszłe wartości zużycia energii elektrycznej.
 
-W tym przykładzie nauczysz się, jak prognozować jeden krok czasowy do przodu, używając wyłącznie danych historycznych dotyczących obciążenia. Zanim jednak zaczniesz, warto zrozumieć, co dzieje się „za kulisami”.
+W tym przykładzie dowiesz się, jak prognozować o jeden krok czasowy naprzód, korzystając wyłącznie z historycznych danych o zużyciu energii. Zanim jednak zaczniesz, warto zrozumieć, co dzieje się za kulisami.
 
 ## Kilka definicji
 
-Spotykając się z terminem „szeregi czasowe”, musisz zrozumieć jego zastosowanie w różnych kontekstach.
+Spotykając się z terminem „szereg czasowy”, trzeba rozumieć jego zastosowanie w kilku różnych kontekstach.
 
-🎓 **Szeregi czasowe**
+🎓 **Szereg czasowy**
 
-W matematyce „szereg czasowy to seria punktów danych indeksowanych (lub wymienionych lub przedstawionych na wykresie) w porządku czasowym. Najczęściej szereg czasowy to sekwencja pobierana w kolejnych równomiernie rozłożonych punktach w czasie.” Przykładem szeregu czasowego jest dzienna wartość zamknięcia [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Wykorzystanie wykresów szeregów czasowych i modelowania statystycznego jest często spotykane w przetwarzaniu sygnałów, prognozowaniu pogody, przewidywaniu trzęsień ziemi i innych dziedzinach, w których występują zdarzenia, a punkty danych można przedstawić w czasie.
+W matematyce „szereg czasowy to ciąg punktów danych indeksowanych (lub uporządkowanych bądź przedstawionych na wykresie) w porządku chronologicznym. Najczęściej szereg czasowy to sekwencja zebrana w kolejnych, równoodległych punktach czasu”. Przykładem szeregu czasowego jest dzienna wartość zamknięcia indeksu [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Wykresy szeregów czasowych i modelowanie statystyczne są często wykorzystywane w przetwarzaniu sygnałów, prognozowaniu pogody, przewidywaniu trzęsień ziemi i innych dziedzinach, w których zachodzą zdarzenia, a punkty danych można nanieść na wykres w czasie.
 
 🎓 **Analiza szeregów czasowych**
 
-Analiza szeregów czasowych to analiza wspomnianych wyżej danych szeregów czasowych. Dane szeregów czasowych mogą przyjmować różne formy, w tym „przerwane szeregi czasowe”, które wykrywają wzorce w ewolucji szeregu czasowego przed i po zdarzeniu zakłócającym. Rodzaj analizy potrzebnej dla szeregów czasowych zależy od charakteru danych. Same dane szeregów czasowych mogą przyjmować formę serii liczb lub znaków.
+Analiza szeregów czasowych to analiza wspomnianych wyżej danych w postaci szeregów czasowych. Dane takie mogą przyjmować różne formy, w tym „przerywanego szeregu czasowego”, który pozwala wykrywać wzorce w rozwoju szeregu przed zdarzeniem zakłócającym i po nim. Rodzaj analizy potrzebnej dla szeregu czasowego zależy od charakteru danych. Same dane szeregów czasowych mogą mieć postać ciągów liczb lub znaków.
 
-Analiza, która ma być przeprowadzona, wykorzystuje różnorodne metody, w tym domenę częstotliwości i domenę czasu, liniowe i nieliniowe, i inne. [Dowiedz się więcej](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) o wielu sposobach analizy tego typu danych.
+Analiza, którą należy przeprowadzić, wykorzystuje różne metody, w tym metody w dziedzinie częstotliwości i czasu, liniowe i nieliniowe, a także inne. [Dowiedz się więcej](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) o wielu sposobach analizowania tego rodzaju danych.
 
 🎓 **Prognozowanie szeregów czasowych**
 
-Prognozowanie szeregów czasowych to wykorzystanie modelu do przewidywania przyszłych wartości na podstawie wzorców wyświetlanych przez wcześniej zgromadzone dane, które wystąpiły w przeszłości. Chociaż możliwe jest użycie modeli regresji do eksploracji danych szeregów czasowych, z indeksami czasowymi jako zmiennymi x na wykresie, takie dane najlepiej analizować za pomocą specjalnych typów modeli.
+Prognozowanie szeregów czasowych polega na użyciu modelu do przewidywania przyszłych wartości na podstawie wzorców widocznych w danych zebranych wcześniej. Choć do badania danych szeregów czasowych można używać modeli regresji, traktując indeksy czasu jako zmienne x na wykresie, takie dane najlepiej analizować za pomocą specjalnych rodzajów modeli.
 
-Dane szeregów czasowych to lista uporządkowanych obserwacji, w przeciwieństwie do danych, które można analizować za pomocą regresji liniowej. Najczęściej stosowanym modelem jest ARIMA, akronim oznaczający „Autoregressive Integrated Moving Average”.
+Dane szeregów czasowych to uporządkowana lista obserwacji, w odróżnieniu od danych analizowanych za pomocą regresji liniowej. Najczęściej stosowanym modelem jest ARIMA — skrót od „Autoregressive Integrated Moving Average” (autoregresyjna zintegrowana średnia ruchoma).
 
-[Modele ARIMA](https://online.stat.psu.edu/stat510/lesson/1/1.1) „odnoszą bieżącą wartość szeregu do wcześniejszych wartości i wcześniejszych błędów prognozowania.” Są one najbardziej odpowiednie do analizy danych w domenie czasu, gdzie dane są uporządkowane w czasie.
+[Modele ARIMA](https://online.stat.psu.edu/stat510/lesson/1/1.1) „łączą bieżącą wartość szeregu z wartościami wcześniejszymi i wcześniejszymi błędami prognoz”. Najlepiej nadają się do analizy danych w dziedzinie czasu, w której dane są uporządkowane chronologicznie.
 
-> Istnieje kilka typów modeli ARIMA, o których możesz dowiedzieć się [tutaj](https://people.duke.edu/~rnau/411arim.htm) i które omówisz w następnej lekcji.
+> Istnieje kilka rodzajów modeli ARIMA. Więcej na ich temat dowiesz się [tutaj](https://people.duke.edu/~rnau/411arim.htm) i poznasz je bliżej w następnej lekcji.
 
-W następnej lekcji zbudujesz model ARIMA, korzystając z [Jednowymiarowych szeregów czasowych](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), które koncentrują się na jednej zmiennej zmieniającej swoją wartość w czasie. Przykładem tego typu danych jest [ten zestaw danych](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), który rejestruje miesięczne stężenie CO2 w Obserwatorium Mauna Loa:
+W następnej lekcji zbudujesz model ARIMA, korzystając z [jednowymiarowego szeregu czasowego](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), który dotyczy jednej zmiennej zmieniającej swoją wartość w czasie. Przykładem takich danych jest [ten zbiór danych](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , w którym rejestrowane jest miesięczne stężenie CO2 w obserwatorium Mauna Loa:
 
-|   CO2   | YearMonth | Year  | Month |
-| :-----: | :-------: | :---: | :---: |
-| 330.62  |  1975.04  | 1975  |   1   |
-| 331.40  |  1975.13  | 1975  |   2   |
-| 331.87  |  1975.21  | 1975  |   3   |
-| 333.18  |  1975.29  | 1975  |   4   |
-| 333.92  |  1975.38  | 1975  |   5   |
-| 333.43  |  1975.46  | 1975  |   6   |
-| 331.85  |  1975.54  | 1975  |   7   |
-| 330.01  |  1975.63  | 1975  |   8   |
-| 328.51  |  1975.71  | 1975  |   9   |
-| 328.41  |  1975.79  | 1975  |  10   |
-| 329.25  |  1975.88  | 1975  |  11   |
-| 330.97  |  1975.96  | 1975  |  12   |
+|  CO2   | RokMiesiąc | Rok  | Miesiąc |
+| :----: | :-------: | :---: | :---: |
+| 330.62 |  1975.04  | 1975  |   1   |
+| 331.40 |  1975.13  | 1975  |   2   |
+| 331.87 |  1975.21  | 1975  |   3   |
+| 333.18 |  1975.29  | 1975  |   4   |
+| 333.92 |  1975.38  | 1975  |   5   |
+| 333.43 |  1975.46  | 1975  |   6   |
+| 331.85 |  1975.54  | 1975  |   7   |
+| 330.01 |  1975.63  | 1975  |   8   |
+| 328.51 |  1975.71  | 1975  |   9   |
+| 328.41 |  1975.79  | 1975  |  10   |
+| 329.25 |  1975.88  | 1975  |  11   |
+| 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Zidentyfikuj zmienną, która zmienia się w czasie w tym zestawie danych
+✅ Wskaż zmienną, która zmienia się w czasie w tym zbiorze danych
 
-## Charakterystyka danych szeregów czasowych, którą należy wziąć pod uwagę
+## Cechy danych szeregów czasowych, które warto uwzględnić
 
-Analizując dane szeregów czasowych, możesz zauważyć, że mają one [pewne cechy](https://online.stat.psu.edu/stat510/lesson/1/1.1), które należy uwzględnić i zniwelować, aby lepiej zrozumieć ich wzorce. Jeśli uznasz dane szeregów czasowych za potencjalnie dostarczające „sygnał”, który chcesz przeanalizować, te cechy można traktować jako „szum”. Często będziesz musiał zredukować ten „szum”, kompensując niektóre z tych cech za pomocą technik statystycznych.
+Analizując dane szeregów czasowych, możesz zauważyć, że mają [pewne cechy](https://online.stat.psu.edu/stat510/lesson/1/1.1) które należy uwzględnić i zniwelować, aby lepiej zrozumieć widoczne w nich wzorce. Jeśli potraktujesz dane szeregów czasowych jako potencjalny „sygnał” do analizy, te cechy można uznać za „szum”. Często trzeba ograniczyć ten „szum”, kompensując niektóre z tych cech za pomocą technik statystycznych.
 
-Oto kilka pojęć, które powinieneś znać, aby móc pracować z szeregami czasowymi:
+Oto kilka pojęć, które warto znać, aby pracować z szeregami czasowymi:
 
 🎓 **Trendy**
 
-Trendy są definiowane jako mierzalne wzrosty i spadki w czasie. [Przeczytaj więcej](https://machinelearningmastery.com/time-series-trends-in-python). W kontekście szeregów czasowych chodzi o to, jak wykorzystać i, jeśli to konieczne, usunąć trendy z szeregów czasowych.
+Trendy definiuje się jako mierzalne wzrosty i spadki zachodzące w czasie. [Czytaj więcej](https://machinelearningmastery.com/time-series-trends-in-python). W kontekście szeregów czasowych chodzi o to, jak uwzględniać trendy w szeregu i w razie potrzeby je usuwać.
 
 🎓 **[Sezonowość](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Sezonowość jest definiowana jako okresowe wahania, takie jak świąteczne wzrosty sprzedaży. [Zobacz](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm), jak różne typy wykresów pokazują sezonowość w danych.
+Sezonowość to okresowe wahania, takie jak wzrost ruchu w okresie świątecznym, który może na przykład wpływać na sprzedaż. [Przyjrzyj się](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) temu, jak różne rodzaje wykresów przedstawiają sezonowość w danych.
 
 🎓 **Wartości odstające**
 
-Wartości odstające są daleko od standardowej wariancji danych.
+Wartości odstające znacznie odbiegają od typowego rozrzutu danych.
 
-🎓 **Długoterminowy cykl**
+🎓 **Cykl długookresowy**
 
-Niezależnie od sezonowości, dane mogą wykazywać długoterminowy cykl, taki jak recesja gospodarcza trwająca dłużej niż rok.
+Niezależnie od sezonowości dane mogą wykazywać długookresowy cykl, taki jak spowolnienie gospodarcze trwające dłużej niż rok.
 
 🎓 **Stała wariancja**
 
-Z biegiem czasu niektóre dane wykazują stałe wahania, takie jak zużycie energii w ciągu dnia i nocy.
+Niektóre dane wykazują w czasie stałe wahania, takie jak zużycie energii w dzień i w nocy.
 
 🎓 **Nagłe zmiany**
 
 Dane mogą wykazywać nagłą zmianę, która może wymagać dalszej analizy. Na przykład nagłe zamknięcie firm z powodu COVID spowodowało zmiany w danych.
 
-✅ Oto [przykładowy wykres szeregów czasowych](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) pokazujący dzienne wydatki na walutę w grze na przestrzeni kilku lat. Czy potrafisz zidentyfikować którąkolwiek z wymienionych cech w tych danych?
+✅ Oto [przykładowy wykres szeregu czasowego](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) przedstawiający wydatki na walutę w grze w kolejnych dniach na przestrzeni kilku lat. Czy potrafisz rozpoznać w tych danych którąś z wymienionych wyżej cech?
 
-![Wydatki na walutę w grze](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Wydatki na walutę w grze](../../../../translated_images/pl/currency.e7429812bfc8c608.webp)
 
-## Ćwiczenie - rozpoczęcie pracy z danymi dotyczącymi zużycia energii
+## Ćwiczenie — rozpoczęcie pracy z danymi o zużyciu energii
 
-Rozpocznijmy tworzenie modelu szeregów czasowych, aby przewidzieć przyszłe zużycie energii na podstawie wcześniejszego zużycia.
+Zacznijmy tworzyć model szeregu czasowego, który będzie przewidywał przyszłe zużycie energii na podstawie wcześniejszego zużycia.
 
-> Dane w tym przykładzie pochodzą z konkursu prognozowania GEFCom2014. Obejmują one 3 lata godzinowych wartości obciążenia elektrycznego i temperatury między 2012 a 2014 rokiem.
+> Dane w tym przykładzie pochodzą z konkursu prognozowania GEFCom2014. Obejmują 3 lata godzinowych wartości zużycia energii elektrycznej i temperatury z okresu od 2012 do 2014 roku.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli i Rob J. Hyndman, „Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond”, International Journal of Forecasting, vol.32, no.3, pp 896-913, lipiec-wrzesień, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli i Rob J. Hyndman, „Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond”, International Journal of Forecasting, t. 32, nr 3, s. 896–913, lipiec–wrzesień 2016.
 
-1. W folderze `working` tej lekcji otwórz plik _notebook.ipynb_. Zacznij od dodania bibliotek, które pomogą Ci załadować i wizualizować dane:
+1. W `working` folderze tej lekcji otwórz _notebook.ipynb_ plik. Zacznij od dodania bibliotek, które pomogą wczytać i zwizualizować dane
 
     ```python
     import os
@@ -122,9 +122,9 @@ Rozpocznijmy tworzenie modelu szeregów czasowych, aby przewidzieć przyszłe zu
     %matplotlib inline
     ```
 
-    Zwróć uwagę, że używasz plików z dołączonego folderu `common`, które konfigurują Twoje środowisko i obsługują pobieranie danych.
+    Uwaga: korzystasz z plików z dołączonego `common` folderu, które konfigurują środowisko i obsługują pobieranie danych.
 
-2. Następnie przeanalizuj dane jako dataframe, wywołując `load_data()` i `head()`:
+2. Następnie przejrzyj dane jako ramkę danych, wywołując `load_data()` oraz `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Rozpocznijmy tworzenie modelu szeregów czasowych, aby przewidzieć przyszłe zu
     energy.head()
     ```
 
-    Możesz zobaczyć, że są dwie kolumny reprezentujące datę i obciążenie:
+    Widać, że są tu dwie kolumny: data i zużycie energii:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Rozpocznijmy tworzenie modelu szeregów czasowych, aby przewidzieć przyszłe zu
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Teraz, przedstaw dane na wykresie, wywołując `plot()`:
+3. Teraz narysuj wykres danych, wywołując `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Rozpocznijmy tworzenie modelu szeregów czasowych, aby przewidzieć przyszłe zu
     plt.show()
     ```
 
-    ![wykres energii](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![wykres zużycia energii](../../../../translated_images/pl/energy-plot.5fdac3f397a910bc.webp)
 
-4. Następnie, przedstaw pierwszy tydzień lipca 2014 roku, podając go jako dane wejściowe do `energy` w formacie `[od daty]: [do daty]`:
+4. Teraz narysuj wykres pierwszego tygodnia lipca 2014 roku, przekazując go jako dane wejściowe do `energy` w `[from date]: [to date]` wzorcu:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,29 +162,31 @@ Rozpocznijmy tworzenie modelu szeregów czasowych, aby przewidzieć przyszłe zu
     plt.show()
     ```
 
-    ![lipiec](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![lipiec](../../../../translated_images/pl/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Piękny wykres! Przyjrzyj się tym wykresom i zobacz, czy możesz określić którąkolwiek z wymienionych cech. Co możemy wywnioskować, wizualizując dane?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-W następnej lekcji stworzysz model ARIMA, aby wygenerować prognozy.
+W następnej lekcji utworzysz model ARIMA, aby przygotować prognozy.
 
 ---
 
 ## 🚀Wyzwanie
 
-Zrób listę wszystkich branż i obszarów badań, które Twoim zdaniem mogłyby skorzystać z prognozowania szeregów czasowych. Czy potrafisz wymyślić zastosowanie tych technik w sztuce? W ekonometrii? Ekologii? Handlu detalicznym? Przemyśle? Finansach? Gdzie jeszcze?
+Wymień wszystkie branże i obszary badań, które przychodzą Ci do głowy i w których przydatne byłoby prognozowanie szeregów czasowych. Czy potrafisz wskazać zastosowanie tych technik w sztuce? Ekonometrii? Ekologii? Handlu detalicznym? Przemyśle? Finansach? Gdzie jeszcze?
 
-## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Chociaż nie omówimy ich tutaj, sieci neuronowe są czasami używane do ulepszania klasycznych metod prognozowania szeregów czasowych. Przeczytaj więcej na ten temat [w tym artykule](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Choć nie będziemy omawiać ich tutaj, sieci neuronowe bywają wykorzystywane do udoskonalania klasycznych metod prognozowania szeregów czasowych. Więcej na ich temat przeczytasz [w tym artykule](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Zadanie
 
-[Zwizualizuj więcej szeregów czasowych](assignment.md)
+[Przedstaw więcej szeregów czasowych na wykresach](assignment.md)
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

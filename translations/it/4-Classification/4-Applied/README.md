@@ -1,32 +1,32 @@
-# Costruire un'app web per raccomandare cucine
+# Crea un'app web per consigliare piatti
 
-In questa lezione, costruirai un modello di classificazione utilizzando alcune delle tecniche apprese nelle lezioni precedenti e il delizioso dataset di cucine utilizzato in questa serie. Inoltre, creerai una piccola app web per utilizzare un modello salvato, sfruttando il runtime web di Onnx.
+In questa lezione creerai un modello di classificazione usando alcune delle tecniche apprese nelle lezioni precedenti e il delizioso dataset di piatti usato in tutta questa serie. Inoltre, realizzerai una piccola app web che utilizza un modello salvato, sfruttando il runtime web di Onnx.
 
 Uno degli usi pratici più utili del machine learning è la creazione di sistemi di raccomandazione, e oggi puoi fare il primo passo in questa direzione!
 
-[![Presentazione di questa app web](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![Ecco l'app web](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Clicca sull'immagine sopra per un video: Jen Looper costruisce un'app web utilizzando dati di cucina classificati
+> 🎥 Fai clic sull'immagine qui sopra per guardare un video: Jen Looper crea un'app web usando dati classificati sui piatti
 
-## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz prima della lezione](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
 In questa lezione imparerai:
 
-- Come costruire un modello e salvarlo come modello Onnx
-- Come utilizzare Netron per ispezionare il modello
-- Come utilizzare il tuo modello in un'app web per l'inferenza
+- Come creare un modello e salvarlo come modello Onnx
+- Come usare Netron per esaminare il modello
+- Come usare il tuo modello in un'app web per eseguire inferenze
 
-## Costruisci il tuo modello
+## Crea il tuo modello
 
-Costruire sistemi di machine learning applicati è una parte importante per sfruttare queste tecnologie nei sistemi aziendali. Puoi utilizzare i modelli all'interno delle tue applicazioni web (e quindi usarli in un contesto offline, se necessario) utilizzando Onnx.
+La creazione di sistemi di ML applicato è una parte importante dello sfruttamento di queste tecnologie nei sistemi aziendali. Puoi usare i modelli nelle tue applicazioni web (e quindi usarli anche offline, se necessario) utilizzando Onnx.
 
-In una [lezione precedente](../../3-Web-App/1-Web-App/README.md), hai costruito un modello di regressione sui avvistamenti UFO, lo hai "pickled" e lo hai utilizzato in un'app Flask. Sebbene questa architettura sia molto utile da conoscere, è un'app Python full-stack, e i tuoi requisiti potrebbero includere l'uso di un'applicazione JavaScript.
+In una [lezione precedente](../../3-Web-App/1-Web-App/README.md), hai creato un modello di regressione sugli avvistamenti di UFO, lo hai «serializzato» con pickle e lo hai usato in un'app Flask. Questa architettura è molto utile da conoscere, ma si tratta di un'app Python full-stack e i tuoi requisiti potrebbero prevedere l'uso di un'applicazione JavaScript. 
 
-In questa lezione, puoi costruire un sistema di base basato su JavaScript per l'inferenza. Prima, però, devi addestrare un modello e convertirlo per l'uso con Onnx.
+In questa lezione puoi creare un sistema di base basato su JavaScript per l'inferenza. Prima, però, devi addestrare un modello e convertirlo per usarlo con Onnx.
 
-## Esercizio - addestra un modello di classificazione
+## Esercizio: addestra un modello di classificazione
 
-Per prima cosa, addestra un modello di classificazione utilizzando il dataset di cucine pulito che abbiamo usato.
+Per prima cosa, addestra un modello di classificazione usando il dataset ripulito dei piatti che abbiamo usato. 
 
 1. Inizia importando le librerie utili:
 
@@ -35,16 +35,16 @@ Per prima cosa, addestra un modello di classificazione utilizzando il dataset di
     import pandas as pd 
     ```
 
-    Hai bisogno di '[skl2onnx](https://onnx.ai/sklearn-onnx/)' per aiutarti a convertire il tuo modello Scikit-learn in formato Onnx.
+    Ti serve '[skl2onnx](https://onnx.ai/sklearn-onnx/)' per convertire il tuo modello Scikit-learn nel formato Onnx.
 
-1. Poi, lavora con i tuoi dati nello stesso modo in cui hai fatto nelle lezioni precedenti, leggendo un file CSV usando `read_csv()`:
+1. Poi, lavora con i tuoi dati come hai fatto nelle lezioni precedenti, leggendo un file CSV con `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Rimuovi le prime due colonne inutili e salva i dati rimanenti come 'X':
+1. Rimuovi le prime due colonne non necessarie e salva i dati rimanenti come 'X':
 
     ```python
     X = data.iloc[:,2:]
@@ -59,9 +59,9 @@ Per prima cosa, addestra un modello di classificazione utilizzando il dataset di
     
     ```
 
-### Inizia la routine di addestramento
+### Avvia la procedura di addestramento
 
-Utilizzeremo la libreria 'SVC', che ha una buona accuratezza.
+Useremo la libreria 'SVC', che offre una buona accuratezza.
 
 1. Importa le librerie appropriate da Scikit-learn:
 
@@ -72,52 +72,58 @@ Utilizzeremo la libreria 'SVC', che ha una buona accuratezza.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Separa i set di addestramento e test:
+1. Separa i set di addestramento e di test mantenendo le proporzioni delle classi, quindi bilancia solo il set di addestramento:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Costruisci un modello di classificazione SVC come hai fatto nella lezione precedente:
+    Applicare SMOTE prima della suddivisione può causare una fuga di informazioni e gonfiare i punteggi di valutazione. Lascia invariato il set di test: deve contenere solo ricette originali con la loro distribuzione naturale delle classi.
+
+1. Crea un modello di classificazione SVC come hai fatto nella lezione precedente:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Ora, testa il tuo modello chiamando `predict()`:
+1. Ora verifica il tuo modello chiamando `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Stampa un report di classificazione per verificare la qualità del modello:
+1. Stampa un rapporto di classificazione per verificare la qualità del modello:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Come abbiamo visto prima, l'accuratezza è buona:
+    Ecco un esempio di rapporto sui dati di test con le ricette originali (i risultati possono variare a seconda delle versioni delle librerie):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Converti il tuo modello in Onnx
+### Converti il modello in Onnx
 
-Assicurati di fare la conversione con il numero corretto di tensori. Questo dataset ha 380 ingredienti elencati, quindi devi annotare quel numero in `FloatTensorType`:
+Assicurati di eseguire la conversione con il numero corretto di tensori. Questo dataset contiene 380 ingredienti, quindi devi indicare questo numero in `FloatTensorType`:
 
-1. Converti utilizzando un numero di tensori pari a 380.
+1. Converti usando un numero di tensori pari a 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Assicurati di fare la conversione con il numero corretto di tensori. Questo data
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Crea il file onx e salvalo come **model.onnx**:
+1. Crea l'onnx e salvalo in un file **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,23 +141,23 @@ Assicurati di fare la conversione con il numero corretto di tensori. Questo data
         f.write(onx.SerializeToString())
     ```
 
-    > Nota, puoi passare [opzioni](https://onnx.ai/sklearn-onnx/parameterized.html) nel tuo script di conversione. In questo caso, abbiamo passato 'nocl' come True e 'zipmap' come False. Poiché questo è un modello di classificazione, hai l'opzione di rimuovere ZipMap, che produce una lista di dizionari (non necessaria). `nocl` si riferisce alle informazioni di classe incluse nel modello. Riduci la dimensione del tuo modello impostando `nocl` su 'True'.
+    > Nota: puoi passare [options](https://onnx.ai/sklearn-onnx/parameterized.html) nello script di conversione. In questo caso, abbiamo passato 'nocl' impostandolo su True e 'zipmap' su False. Poiché si tratta di un modello di classificazione, puoi rimuovere ZipMap, che genera un elenco di dizionari (non necessario). `nocl` indica che le informazioni sulle classi sono incluse nel modello. Riduci le dimensioni del modello impostando `nocl` su 'True'. 
 
-Eseguendo l'intero notebook ora costruirai un modello Onnx e lo salverai in questa cartella.
+Eseguendo l'intero notebook, creerai un modello Onnx e lo salverai in questa cartella.
 
 ## Visualizza il tuo modello
 
-I modelli Onnx non sono molto visibili in Visual Studio Code, ma c'è un ottimo software gratuito che molti ricercatori utilizzano per visualizzare il modello e assicurarsi che sia costruito correttamente. Scarica [Netron](https://github.com/lutzroeder/Netron) e apri il file model.onnx. Puoi vedere il tuo semplice modello visualizzato, con i suoi 380 input e il classificatore elencato:
+I modelli Onnx non sono molto facili da visualizzare in Visual Studio Code, ma esiste un ottimo software gratuito che molti ricercatori usano per visualizzare i modelli e verificare che siano stati creati correttamente. Scarica [Netron](https://github.com/lutzroeder/Netron) e apri il file model.onnx. Puoi visualizzare il tuo semplice modello, con i suoi 380 input e il classificatore:
 
-![Visualizzazione Netron](../../../../4-Classification/4-Applied/images/netron.png)
+![Visualizzazione in Netron](../../../../translated_images/it/netron.a05f39410211915e.webp)
 
-Netron è uno strumento utile per visualizzare i tuoi modelli.
+Netron è uno strumento utile per visualizzare i modelli.
 
-Ora sei pronto per utilizzare questo modello in un'app web. Costruiamo un'app che sarà utile quando guardi nel tuo frigorifero e cerchi di capire quale combinazione di ingredienti avanzati puoi usare per cucinare una determinata cucina, come determinato dal tuo modello.
+Ora sei pronto per usare questo pratico modello in un'app web. Creiamo un'app che ti tornerà utile quando aprirai il frigorifero e cercherai di capire quale combinazione degli ingredienti avanzati puoi usare per preparare un determinato piatto, secondo le previsioni del tuo modello.
 
-## Costruisci un'applicazione web di raccomandazione
+## Crea un'applicazione web di raccomandazione
 
-Puoi utilizzare il tuo modello direttamente in un'app web. Questa architettura ti consente anche di eseguirla localmente e persino offline, se necessario. Inizia creando un file `index.html` nella stessa cartella in cui hai salvato il file `model.onnx`.
+Puoi usare il tuo modello direttamente in un'app web. Questa architettura ti permette anche di eseguirlo localmente e persino offline, se necessario. Inizia creando un `index.html` nella stessa cartella in cui hai salvato il tuo `model.onnx` file.
 
 1. In questo file _index.html_, aggiungi il seguente markup:
 
@@ -167,7 +173,7 @@ Puoi utilizzare il tuo modello direttamente in un'app web. Questa architettura t
     </html>
     ```
 
-1. Ora, lavorando all'interno dei tag `body`, aggiungi un po' di markup per mostrare un elenco di checkbox che riflettono alcuni ingredienti:
+1. Ora, all'interno dei tag `body` aggiungi un po' di markup per mostrare un elenco di caselle di controllo con alcuni ingredienti:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Puoi utilizzare il tuo modello direttamente in un'app web. Questa architettura t
             </div> 
     ```
 
-    Nota che a ogni checkbox viene assegnato un valore. Questo riflette l'indice in cui l'ingrediente si trova secondo il dataset. La mela, ad esempio, in questo elenco alfabetico, occupa la quinta colonna, quindi il suo valore è '4' poiché iniziamo a contare da 0. Puoi consultare il [foglio di calcolo degli ingredienti](../../../../4-Classification/data/ingredient_indexes.csv) per scoprire l'indice di un determinato ingrediente.
+    Nota che a ogni casella di controllo viene assegnato un valore. Corrisponde all'indice dell'ingrediente nel dataset. Per esempio, in questo elenco alfabetico la mela si trova nella quinta colonna, quindi il suo valore è '4', perché si inizia a contare da 0. Puoi consultare il [foglio di calcolo degli ingredienti](../../../../4-Classification/data/ingredient_indexes.csv) per trovare l'indice di un determinato ingrediente.
 
-    Continuando il tuo lavoro nel file index.html, aggiungi un blocco di script in cui il modello viene chiamato dopo la chiusura finale `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Per prima cosa, importa il [Runtime Onnx](https://www.onnxruntime.ai/):
+1. Per prima cosa, importa [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime viene utilizzato per abilitare l'esecuzione dei modelli Onnx su una vasta gamma di piattaforme hardware, inclusi ottimizzazioni e un'API da utilizzare.
+    > Onnx Runtime permette di eseguire i tuoi modelli Onnx su un'ampia gamma di piattaforme hardware, con ottimizzazioni e un'API da usare.
 
-1. Una volta che il Runtime è in posizione, puoi chiamarlo:
+1. Una volta configurato il Runtime, puoi chiamarlo:
 
     ```html
     <script>
@@ -276,45 +282,46 @@ Puoi utilizzare il tuo modello direttamente in un'app web. Questa architettura t
     </script>
     ```
 
-In questo codice, stanno accadendo diverse cose:
+In questo codice succedono diverse cose:
 
-1. Hai creato un array di 380 possibili valori (1 o 0) da impostare e inviare al modello per l'inferenza, a seconda che una checkbox di ingrediente sia selezionata.
-2. Hai creato un array di checkbox e un modo per determinare se sono selezionate in una funzione `init` che viene chiamata quando l'applicazione inizia. Quando una checkbox è selezionata, l'array `ingredients` viene modificato per riflettere l'ingrediente scelto.
-3. Hai creato una funzione `testCheckboxes` che verifica se è stata selezionata una checkbox.
-4. Usi la funzione `startInference` quando il pulsante viene premuto e, se è stata selezionata una checkbox, inizi l'inferenza.
-5. La routine di inferenza include:
-   1. Configurare un caricamento asincrono del modello
+1. Hai creato un array di 380 valori possibili (1 o 0) da impostare e inviare al modello per l'inferenza, a seconda che la casella di controllo di un ingrediente sia selezionata o meno.
+2. Hai creato un array di caselle di controllo e un modo per determinare se sono selezionate, in una funzione `init` che viene chiamata all'avvio dell'applicazione. Quando una casella di controllo viene selezionata, l'array `ingredients` viene modificato per riflettere l'ingrediente scelto.
+3. Hai creato una `testCheckboxes` funzione che verifica se è stata selezionata almeno una casella di controllo.
+4. Usi la `startInference` funzione quando si preme il pulsante e, se è stata selezionata almeno una casella di controllo, avvii l'inferenza.
+5. La procedura di inferenza include:
+   1. Configurare il caricamento asincrono del modello
    2. Creare una struttura Tensor da inviare al modello
-   3. Creare 'feeds' che riflettono l'input `float_input` che hai creato durante l'addestramento del modello (puoi usare Netron per verificare quel nome)
-   4. Inviare questi 'feeds' al modello e attendere una risposta
+   3. Creare i «feeds» che riflettono l'input `float_input` che hai creato durante l'addestramento del modello (puoi usare Netron per verificare il nome)
+   4. Inviare questi «feeds» al modello e attendere una risposta
 
-## Testa la tua applicazione
+## Prova la tua applicazione
 
-Apri una sessione terminale in Visual Studio Code nella cartella in cui risiede il tuo file index.html. Assicurati di avere [http-server](https://www.npmjs.com/package/http-server) installato globalmente e digita `http-server` al prompt. Si aprirà un localhost e potrai visualizzare la tua app web. Controlla quale cucina viene raccomandata in base ai vari ingredienti:
+Apri una sessione del terminale in Visual Studio Code nella cartella in cui si trova il tuo file index.html. Assicurati di aver installato [http-server](https://www.npmjs.com/package/http-server) a livello globale e digita `http-server` nel prompt. Si aprirà una pagina localhost, da cui potrai visualizzare la tua app web. Verifica quale piatto viene consigliato in base ai diversi ingredienti:
 
-![App web degli ingredienti](../../../../4-Classification/4-Applied/images/web-app.png)
+![App web degli ingredienti](../../../../translated_images/it/web-app.4c76450cabe20036.webp)
 
-Congratulazioni, hai creato un'app web di 'raccomandazione' con pochi campi. Prenditi del tempo per sviluppare ulteriormente questo sistema!
-
+Complimenti, hai creato un'app web di «raccomandazione» con alcuni campi. Dedica un po' di tempo a sviluppare ulteriormente questo sistema!
 ## 🚀Sfida
 
-La tua app web è molto minimale, quindi continua a svilupparla utilizzando gli ingredienti e i loro indici dai dati [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv). Quali combinazioni di sapori funzionano per creare un piatto nazionale specifico?
+La tua app web è molto essenziale, quindi continua a svilupparla usando gli ingredienti e i relativi indici nel [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) dataset. Quali combinazioni di sapori si possono usare per preparare un determinato piatto nazionale?
 
-## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz dopo la lezione](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Revisione e studio autonomo
+## Ripasso e studio autonomo
 
-Sebbene questa lezione abbia solo accennato all'utilità di creare un sistema di raccomandazione per gli ingredienti alimentari, quest'area di applicazioni ML è molto ricca di esempi. Leggi di più su come vengono costruiti questi sistemi:
+In questa lezione abbiamo solo accennato all'utilità di creare un sistema di raccomandazione per gli ingredienti dei piatti, ma questo ambito delle applicazioni di ML è ricco di esempi. Approfondisci come vengono creati questi sistemi:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## Compito
+## Compito 
 
-[Costruisci un nuovo sistema di raccomandazione](assignment.md)
+[Crea un nuovo sistema di raccomandazione](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

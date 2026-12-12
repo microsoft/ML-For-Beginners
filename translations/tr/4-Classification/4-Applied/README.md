@@ -1,43 +1,43 @@
-# Bir Mutfak Tavsiye Web Uygulaması Oluşturun
+# Mutfak Öneri Web Uygulaması Oluşturma
 
-Bu derste, önceki derslerde öğrendiğiniz bazı teknikleri kullanarak ve bu seride kullanılan lezzetli mutfak veri setiyle bir sınıflandırma modeli oluşturacaksınız. Ayrıca, kaydedilmiş bir modeli kullanmak için Onnx'in web çalışma zamanını kullanarak küçük bir web uygulaması geliştireceksiniz.
+Bu derste, önceki derslerde öğrendiğiniz tekniklerden bazılarını ve bu seride kullanılan lezzetli yemek veri kümesini kullanarak bir sınıflandırma modeli oluşturacaksınız. Ayrıca kaydedilmiş bir modeli kullanmak için Onnx'in web çalışma zamanından yararlanan küçük bir web uygulaması geliştireceksiniz.
 
-Makine öğreniminin en faydalı pratik kullanımlarından biri öneri sistemleri oluşturmaktır ve bugün bu yönde ilk adımı atabilirsiniz!
+Makine öğreniminin en kullanışlı pratik uygulamalarından biri öneri sistemleri oluşturmaktır; bugün bu yönde ilk adımı atabilirsiniz!
 
-[![Bu web uygulamasını sunuyoruz](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Uygulamalı ML")
+[![Bu web uygulamasını sunuyoruz](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Yukarıdaki görüntüye tıklayın: Jen Looper sınıflandırılmış mutfak verilerini kullanarak bir web uygulaması oluşturuyor
+> 🎥 Video için yukarıdaki görsele tıklayın: Jen Looper, sınıflandırılmış yemek verilerini kullanarak bir web uygulaması oluşturuyor
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-Bu derste öğreneceksiniz:
+Bu derste şunları öğreneceksiniz:
 
-- Bir model nasıl oluşturulur ve Onnx modeli olarak nasıl kaydedilir
-- Netron'u kullanarak modeli nasıl inceleyeceğiniz
-- Modelinizi bir web uygulamasında çıkarım için nasıl kullanacağınız
+- Bir model oluşturup Onnx modeli olarak kaydetmeyi
+- Modeli incelemek için Netron kullanmayı
+- Çıkarım yapmak üzere modelinizi bir web uygulamasında kullanmayı
 
-## Modelinizi Oluşturun
+## Modelinizi oluşturun
 
-Uygulamalı ML sistemleri oluşturmak, bu teknolojileri iş sistemlerinizde kullanmanın önemli bir parçasıdır. Onnx kullanarak modelleri web uygulamalarınızda (ve gerekirse çevrimdışı bir bağlamda) kullanabilirsiniz.
+Uygulamalı makine öğrenimi sistemleri oluşturmak, bu teknolojilerden işletme sistemleriniz için yararlanmanın önemli bir parçasıdır. Modelleri web uygulamalarınızda kullanabilir (ve böylece gerekirse çevrimdışı bir bağlamda da çalıştırabilirsiniz) Onnx kullanarak.
 
-[Önceki bir derste](../../3-Web-App/1-Web-App/README.md), UFO gözlemleri hakkında bir Regresyon modeli oluşturmuş, "pickle" yapmış ve bunu bir Flask uygulamasında kullanmıştınız. Bu mimariyi bilmek çok faydalı olsa da, bu tam yığın bir Python uygulamasıdır ve gereksinimleriniz bir JavaScript uygulamasını kullanmayı içerebilir.
+Bir [önceki derste](../../3-Web-App/1-Web-App/README.md), UFO gözlemleriyle ilgili bir Regresyon modeli oluşturdunuz, modeli "turşuladınız" ve bir Flask uygulamasında kullandınız. Bu mimariyi bilmek çok yararlı olsa da tam kapsamlı bir Python uygulamasıdır ve gereksinimleriniz JavaScript uygulaması kullanmayı da içerebilir. 
 
-Bu derste, çıkarım için temel bir JavaScript tabanlı sistem oluşturabilirsiniz. Ancak önce bir model eğitmeniz ve Onnx ile kullanmak üzere dönüştürmeniz gerekiyor.
+Bu derste, çıkarım için JavaScript tabanlı temel bir sistem oluşturabilirsiniz. Ancak önce bir modeli eğitmeniz ve Onnx ile kullanılabilecek biçime dönüştürmeniz gerekir.
 
-## Egzersiz - Sınıflandırma Modeli Eğitin
+## Alıştırma - sınıflandırma modeli eğitme
 
-Öncelikle, kullandığımız temizlenmiş mutfak veri setini kullanarak bir sınıflandırma modeli eğitin.
+Önce, kullandığımız temizlenmiş yemek veri kümesini kullanarak bir sınıflandırma modeli eğitin. 
 
-1. Faydalı kütüphaneleri içe aktararak başlayın:
+1. Yararlı kitaplıkları içe aktararak başlayın:
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    Scikit-learn modelinizi Onnx formatına dönüştürmeye yardımcı olmak için '[skl2onnx](https://onnx.ai/sklearn-onnx/)' gereklidir.
+    '[skl2onnx](https://onnx.ai/sklearn-onnx/)' Scikit-learn modelinizi Onnx biçimine dönüştürmeye yardımcı olması için gereklidir.
 
-1. Ardından, önceki derslerde yaptığınız gibi bir CSV dosyasını `read_csv()` kullanarak işleyin:
+1. Ardından, önceki derslerde yaptığınız gibi bir CSV dosyasını okuyarak verileriniz üzerinde çalışın: `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
@@ -59,11 +59,11 @@ Bu derste, çıkarım için temel bir JavaScript tabanlı sistem oluşturabilirs
     
     ```
 
-### Eğitim Rutini Başlatın
+### Eğitim sürecini başlatın
 
-'SVC' kütüphanesini kullanacağız çünkü iyi bir doğruluğa sahiptir.
+Doğruluğu iyi olan 'SVC' kitaplığını kullanacağız.
 
-1. Scikit-learn'den uygun kütüphaneleri içe aktarın:
+1. Scikit-learn'den uygun kitaplıkları içe aktarın:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,11 +72,17 @@ Bu derste, çıkarım için temel bir JavaScript tabanlı sistem oluşturabilirs
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Eğitim ve test setlerini ayırın:
+1. Sınıf oranlarını koruyarak eğitim ve test kümelerini ayırın, ardından yalnızca eğitim kümesini dengeleyin:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+    SMOTE'u ayırma işleminden önce uygulamak bilgi sızıntısına yol açabilir ve değerlendirme puanlarını olduğundan yüksek gösterebilir. Test kümesini değiştirmeyin: yalnızca özgün tarifleri ve bunların doğal sınıf dağılımını içermelidir.
 
 1. Önceki derste yaptığınız gibi bir SVC Sınıflandırma modeli oluşturun:
 
@@ -85,7 +91,7 @@ Bu derste, çıkarım için temel bir JavaScript tabanlı sistem oluşturabilirs
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Şimdi modelinizi test edin, `predict()` çağırarak:
+1. Şimdi, modelinizi çağırarak test edin `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
@@ -97,27 +103,27 @@ Bu derste, çıkarım için temel bir JavaScript tabanlı sistem oluşturabilirs
     print(classification_report(y_test,y_pred))
     ```
 
-    Daha önce gördüğümüz gibi, doğruluk iyidir:
+    Özgün test tarifleri için örnek bir rapor burada (sonuçlar kitaplık sürümlerine göre değişebilir):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Modelinizi Onnx'e Dönüştürün
+### Modelinizi Onnx'e dönüştürün
 
-Dönüşümü doğru Tensor numarasıyla yaptığınızdan emin olun. Bu veri setinde 380 malzeme listelenmiştir, bu nedenle `FloatTensorType` içinde bu numarayı belirtmeniz gerekir:
+Dönüştürme işlemini doğru Tensör sayısıyla yaptığınızdan emin olun. Bu veri kümesinde listelenen 380 malzeme vardır; dolayısıyla bu sayıyı şurada belirtmeniz gerekir `FloatTensorType`:
 
-1. 380 tensor numarası kullanarak dönüştürün.
+1. 380 tensör sayısını kullanarak dönüştürün.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Dönüşümü doğru Tensor numarasıyla yaptığınızdan emin olun. Bu veri se
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Onx oluşturun ve **model.onnx** dosyası olarak kaydedin:
+1. onx dosyasını oluşturun ve bir dosya olarak kaydedin **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Dönüşümü doğru Tensor numarasıyla yaptığınızdan emin olun. Bu veri se
         f.write(onx.SerializeToString())
     ```
 
-    > Not: Dönüşüm betiğinizde [seçenekler](https://onnx.ai/sklearn-onnx/parameterized.html) geçirebilirsiniz. Bu durumda, 'nocl' True ve 'zipmap' False olarak ayarlandı. Bu bir sınıflandırma modeli olduğundan, bir liste sözlükleri üreten ZipMap'i kaldırma seçeneğiniz vardır (gerekli değil). `nocl`, sınıf bilgilerinin modele dahil edilmesini ifade eder. Modelinizin boyutunu azaltmak için `nocl`'yi 'True' olarak ayarlayın.
+    > Şunu da iletebilirsiniz: [options](https://onnx.ai/sklearn-onnx/parameterized.html) dönüştürme betiğinizde. Bu örnekte 'nocl' değerini True, 'zipmap' değerini ise False olarak belirttik. Bu bir sınıflandırma modeli olduğundan sözlük listesi oluşturan ZipMap'i kaldırabilirsiniz (gerekli değil). `nocl` modelde sınıf bilgilerinin bulunmasını ifade eder. Değerini şu şekilde ayarlayarak modelinizin boyutunu küçültün: `nocl` 'True' olarak. 
 
-Tüm not defterini çalıştırmak artık bir Onnx modeli oluşturacak ve bu klasöre kaydedecektir.
+Not defterinin tamamını çalıştırdığınızda bir Onnx modeli oluşturulup bu klasöre kaydedilir.
 
-## Modelinizi Görüntüleyin
+## Modelinizi görüntüleyin
 
-Onnx modelleri Visual Studio Code'da çok görünür değildir, ancak birçok araştırmacının modeli doğru bir şekilde oluşturulduğundan emin olmak için kullandığı çok iyi bir ücretsiz yazılım vardır. [Netron](https://github.com/lutzroeder/Netron)'u indirin ve model.onnx dosyanızı açın. Basit modelinizi, 380 girdisi ve sınıflandırıcısı ile görselleştirilmiş olarak görebilirsiniz:
+Onnx modelleri Visual Studio Code'da pek görünür değildir; ancak birçok araştırmacının modeli görselleştirerek doğru oluşturulduğundan emin olmak için kullandığı çok iyi ve ücretsiz bir yazılım vardır. Şunu indirin: [Netron](https://github.com/lutzroeder/Netron) ve model.onnx dosyanızı açın. Basit modelinizi, 380 girdisi ve sınıflandırıcısı listelenmiş olarak görselleştirilmiş biçimde görebilirsiniz:
 
-![Netron görseli](../../../../4-Classification/4-Applied/images/netron.png)
+![Netron görseli](../../../../translated_images/tr/netron.a05f39410211915e.webp)
 
-Netron, modellerinizi görüntülemek için faydalı bir araçtır.
+Netron, modellerinizi görüntülemek için yararlı bir araçtır.
 
-Artık bu harika modeli bir web uygulamasında kullanmaya hazırsınız. Buzdolabınıza baktığınızda ve kalan malzemelerinizin hangi kombinasyonunu kullanarak modeliniz tarafından belirlenen bir mutfağı pişirebileceğinizi anlamaya çalıştığınızda işe yarayacak bir uygulama oluşturalım.
+Artık bu kullanışlı modeli bir web uygulamasında kullanmaya hazırsınız. Buzdolabınıza bakıp modelinizin belirlediği belirli bir mutfağa ait yemeği pişirmek için artan malzemelerinizden hangilerini bir arada kullanabileceğinizi düşündüğünüzde işinize yarayacak bir uygulama oluşturalım.
 
-## Bir Tavsiye Web Uygulaması Oluşturun
+## Bir öneri web uygulaması oluşturun
 
-Modelinizi doğrudan bir web uygulamasında kullanabilirsiniz. Bu mimari, gerekirse yerel olarak ve hatta çevrimdışı çalıştırmanıza da olanak tanır. `index.html` dosyasını, `model.onnx` dosyanızı kaydettiğiniz aynı klasörde oluşturarak başlayın.
+Modelinizi doğrudan bir web uygulamasında kullanabilirsiniz. Bu mimari, modeli yerel olarak ve gerekirse çevrimdışı çalıştırmanıza da olanak tanır. Önce, modelinizi kaydettiğiniz klasörde bir `index.html` dosyası oluşturun; bu dosya, `model.onnx` dosyasıyla aynı klasörde olmalıdır.
 
-1. Bu dosyada _index.html_, aşağıdaki işaretlemeyi ekleyin:
+1. Bu dosyada, _index.html_, aşağıdaki işaretlemeyi ekleyin:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Modelinizi doğrudan bir web uygulamasında kullanabilirsiniz. Bu mimari, gereki
     </html>
     ```
 
-1. Şimdi, `body` etiketleri içinde, bazı malzemeleri yansıtan bir dizi onay kutusu göstermek için biraz işaretleme ekleyin:
+1. Şimdi, `body` etiketlerinin içine bazı malzemeleri yansıtan bir onay kutusu listesi göstermek için biraz işaretleme ekleyin:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Modelinizi doğrudan bir web uygulamasında kullanabilirsiniz. Bu mimari, gereki
             </div> 
     ```
 
-    Her onay kutusuna bir değer verildiğini fark edin. Bu, veri setine göre malzemenin bulunduğu indeksi yansıtır. Örneğin, elma bu alfabetik listede beşinci sütunu işgal eder, bu nedenle değeri '4' olur çünkü 0'dan saymaya başlıyoruz. Belirli bir malzemenin indeksini keşfetmek için [malzeme elektronik tablosunu](../../../../4-Classification/data/ingredient_indexes.csv) inceleyebilirsiniz.
+    Her onay kutusuna bir değer atandığına dikkat edin. Bu değer, veri kümesine göre malzemenin bulunduğu dizini gösterir. Örneğin bu alfabetik listede Elma beşinci sütundadır; sıfırdan saymaya başladığımız için değeri '4'tür. Şu kaynağa başvurabilirsiniz: [malzeme tablosu](../../../../4-Classification/data/ingredient_indexes.csv) belirli bir malzemenin dizinini bulmak için.
 
-    Çalışmanızı index.html dosyasında sürdürerek, son kapanış `</div>` etiketinden sonra bir script bloğu ekleyin.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. İlk olarak, [Onnx Runtime](https://www.onnxruntime.ai/) içe aktarın:
+1. Önce şunu içe aktarın: [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime, Onnx modellerinizi geniş bir donanım platformu yelpazesinde çalıştırmayı sağlamak için optimizasyonlar ve bir API sunar.
+    > Onnx Runtime; optimizasyonlar ve kullanım için bir API dahil olmak üzere Onnx modellerinizin çok çeşitli donanım platformlarında çalıştırılmasını sağlar.
 
-1. Runtime yerleştirildikten sonra, onu çağırabilirsiniz:
+1. Runtime hazır olduğunda onu çağırabilirsiniz:
 
     ```html
     <script>
@@ -276,35 +282,34 @@ Modelinizi doğrudan bir web uygulamasında kullanabilirsiniz. Bu mimari, gereki
     </script>
     ```
 
-Bu kodda birkaç şey oluyor:
+Bu kodda birkaç işlem gerçekleşiyor:
 
-1. Seçilen malzeme onay kutusuna bağlı olarak çıkarım için modele gönderilecek 380 olası değer (1 veya 0) içeren bir dizi oluşturdunuz.
-2. Uygulama başladığında çağrılan bir `init` fonksiyonunda bir dizi onay kutusu ve bunların işaretlenip işaretlenmediğini belirleme yöntemi oluşturdunuz. Bir onay kutusu işaretlendiğinde, `ingredients` dizisi seçilen malzemeyi yansıtacak şekilde değişir.
-3. Herhangi bir onay kutusunun işaretlenip işaretlenmediğini kontrol eden bir `testCheckboxes` fonksiyonu oluşturdunuz.
-4. Bir düğmeye basıldığında `startInference` fonksiyonunu kullanıyorsunuz ve herhangi bir onay kutusu işaretlenmişse çıkarımı başlatıyorsunuz.
-5. Çıkarım rutini şunları içerir:
-   1. Modelin asenkron yüklenmesini ayarlama
-   2. Modele gönderilecek bir Tensor yapısı oluşturma
-   3. Eğitim sırasında oluşturduğunuz `float_input` girdisini yansıtan 'feeds' oluşturma (adı doğrulamak için Netron'u kullanabilirsiniz)
-   4. Bu 'feeds'leri modele gönderme ve bir yanıt bekleme
+1. 380 olası değerden oluşan bir dizi oluşturdunuz (1 veya 0) Bir malzeme onay kutusunun işaretli olup olmamasına bağlı olarak çıkarım için modele ayarlanıp gönderilecek değerler.
+2. Bir onay kutusu dizisi ve işaretli olup olmadıklarını belirlemenin bir yolunu oluşturdunuz; bu, uygulama başladığında çağrılan bir `init` işlev içindedir. Bir onay kutusu işaretlendiğinde, `ingredients` dizisi seçilen malzemeyi yansıtacak şekilde değiştirilir.
+3. Bir `testCheckboxes` işlevi oluşturdunuz; bu işlev herhangi bir onay kutusunun işaretli olup olmadığını kontrol eder.
+4. Şunu kullanırsınız: `startInference` düğmeye basıldığında işlevi çağrılır ve herhangi bir onay kutusu işaretliyse çıkarım başlatılır.
+5. Çıkarım işlemi şunları içerir:
+   1. Modelin asenkron olarak yüklenmesini ayarlama
+   2. Modele gönderilecek bir Tensör yapısı oluşturma
+   3. Şunu yansıtan 'feeds' oluşturma: `float_input` modelinizi eğitirken oluşturduğunuz girdi (bu adı doğrulamak için Netron'u kullanabilirsiniz)
+   4. 'feeds' öğelerini modele gönderip yanıt bekleme
 
-## Uygulamanızı Test Edin
+## Uygulamanızı test edin
 
-Visual Studio Code'da index.html dosyanızın bulunduğu klasörde bir terminal oturumu açın. [http-server](https://www.npmjs.com/package/http-server)'ın global olarak yüklü olduğundan emin olun ve istemde `http-server` yazın. Bir localhost açılmalı ve web uygulamanızı görüntüleyebilirsiniz. Çeşitli malzemelere göre hangi mutfağın önerildiğini kontrol edin:
+index.html dosyanızın bulunduğu klasörde Visual Studio Code'da bir terminal oturumu açın. Şunun [http-server](https://www.npmjs.com/package/http-server) genel olarak yüklü olduğundan emin olun ve komut istemine şunu yazın: `http-server` . Yerel ana bilgisayarda bir sayfa açılmalı ve web uygulamanızı görüntüleyebilmelisiniz. Farklı malzemelere göre hangi mutfağın önerildiğini kontrol edin:
 
-![malzeme web uygulaması](../../../../4-Classification/4-Applied/images/web-app.png)
+![malzeme web uygulaması](../../../../translated_images/tr/web-app.4c76450cabe20036.webp)
 
-Tebrikler, birkaç alan içeren bir 'tavsiye' web uygulaması oluşturdunuz. Bu sistemi geliştirmek için biraz zaman ayırın!
-
+Tebrikler, birkaç alanı olan bir 'öneri' web uygulaması oluşturdunuz. Bu sistemi geliştirmek için biraz zaman ayırın!
 ## 🚀Meydan Okuma
 
-Web uygulamanız oldukça minimal, bu yüzden [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) verilerinden malzemeleri ve indekslerini kullanarak geliştirmeye devam edin. Hangi lezzet kombinasyonları belirli bir ulusal yemeği oluşturmak için işe yarıyor?
+Web uygulamanız oldukça basit; bu nedenle şu kaynaktaki malzemeleri ve dizinlerini kullanarak uygulamayı geliştirmeye devam edin: [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) veriler. Belirli bir ulusal yemeği oluşturmak için hangi lezzet kombinasyonları işe yarar?
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Bu ders, yemek malzemeleri için bir öneri sistemi oluşturmanın faydasını sadece yüzeysel olarak ele aldı, ancak bu ML uygulamaları alanı örneklerle oldukça zengindir. Bu sistemlerin nasıl oluşturulduğu hakkında daha fazla bilgi edinin:
+Bu derste yemek malzemeleri için öneri sistemi oluşturmanın yararına yalnızca kısaca değindik; makine öğrenimi uygulamalarının bu alanı örnekler bakımından oldukça zengindir. Bu sistemlerin nasıl oluşturulduğu hakkında daha fazla bilgi edinin:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
@@ -316,5 +321,7 @@ Bu ders, yemek malzemeleri için bir öneri sistemi oluşturmanın faydasını s
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

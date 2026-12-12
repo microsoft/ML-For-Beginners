@@ -1,125 +1,125 @@
 # Makine Öğrenimi Teknikleri
 
-Makine öğrenimi modelleri ve kullandıkları verileri oluşturma, kullanma ve sürdürme süreci, birçok diğer geliştirme iş akışından çok farklı bir süreçtir. Bu derste, süreci sadeleştirecek ve bilmeniz gereken temel tekniklerin ana hatlarını çizeceğiz. Şunları yapacaksınız:
+Makine öğrenimi modellerini ve kullandıkları verileri oluşturma, kullanma ve sürdürme süreci, diğer birçok geliştirme iş akışından oldukça farklıdır. Bu derste süreci anlaşılır hâle getirecek ve bilmeniz gereken temel teknikleri açıklayacağız. Şunları yapacaksınız:
 
-- Makine öğreniminin temelini oluşturan süreçleri yüksek seviyede anlayacaksınız.
-- 'Modeller', 'tahminler' ve 'eğitim verisi' gibi temel kavramları keşfedeceksiniz.
+- Makine öğreniminin temelindeki süreçleri genel hatlarıyla anlayacaksınız.
+- 'Modeller', 'tahminler' ve 'eğitim verileri' gibi temel kavramları keşfedeceksiniz.
 
-## [Ders öncesi quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![Yeni başlayanlar için makine öğrenimi - Makine Öğrenimi Teknikleri](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Bu derste ilerlemek için yukarıdaki görsele tıklayın.
+> 🎥 Bu derste ele alınan konuları kısaca anlatan videoyu izlemek için yukarıdaki görsele tıklayın.
 
 ## Giriş
 
-Yüksek seviyede, makine öğrenimi (ML) süreçleri oluşturma sanatı birkaç adımdan oluşur:
+Genel hatlarıyla, makine öğrenimi oluşturma (ML) süreci birkaç adımdan oluşur:
 
-1. **Soruyu belirleyin**. Çoğu ML süreci, basit bir koşullu program veya kurallara dayalı motorla cevaplanamayan bir soruyu sorarak başlar. Bu sorular genellikle bir veri koleksiyonuna dayanan tahminlerle ilgilidir.
-2. **Veri toplayın ve hazırlayın**. Sorunuzu cevaplayabilmek için veriye ihtiyacınız vardır. Verinizin kalitesi ve zaman zaman miktarı, ilk sorunuza ne kadar iyi cevap verebileceğinizi belirler. Veriyi görselleştirmek bu aşamanın önemli bir parçasıdır. Bu aşama ayrıca, bir modeli oluşturmak için veriyi eğitim ve test gruplarına ayırmayı da içerir.
-3. **Bir eğitim yöntemi seçin**. Sorunuza ve verinizin doğasına bağlı olarak, verinizi en iyi şekilde yansıtacak ve doğru tahminler yapacak bir modeli nasıl eğitmek istediğinizi seçmeniz gerekir. Bu, ML sürecinizin belirli uzmanlık gerektiren ve genellikle önemli miktarda deney gerektiren kısmıdır.
-4. **Modeli eğitin**. Eğitim verilerinizi kullanarak, verideki kalıpları tanımak için çeşitli algoritmalarla bir modeli eğiteceksiniz. Model, verinin bazı bölümlerini diğerlerine göre daha öncelikli kılmak için ayarlanabilen iç ağırlıkları kullanabilir.
-5. **Modeli değerlendirin**. Daha önce hiç görmediğiniz veriyi (test verilerinizi) kullanarak modelin performansını kontrol edersiniz.
-6. **Parametre ayarlaması yapın**. Modelinizin performansına dayanarak, modeli eğitmek için kullanılan algoritmaların davranışını kontrol eden farklı parametrelerle veya değişkenlerle süreci yeniden yapabilirsiniz.
-7. **Tahmin yapın**. Modelinizin doğruluğunu test etmek için yeni girişler kullanın.
+1. **Soruyu belirleyin**. Çoğu ML süreci, basit bir koşullu programla veya kural tabanlı bir motorla yanıtlanamayan bir soruyla başlar. Bu sorular genellikle bir veri koleksiyonuna dayalı tahminlerle ilgilidir.
+2. **Verileri toplayın ve hazırlayın**. Sorunuzu yanıtlayabilmek için verilere ihtiyacınız var. Verilerinizin kalitesi ve bazen miktarı, ilk sorunuzu ne kadar iyi yanıtlayabileceğinizi belirler. Verileri görselleştirmek bu aşamanın önemli bir parçasıdır. Bu aşamada ayrıca bir model oluşturmak için veriler eğitim ve test gruplarına ayrılır.
+3. **Bir eğitim yöntemi seçin**. Sorunuza ve verilerinizin niteliğine bağlı olarak, verilerinizi en iyi şekilde yansıtan ve onlara dayanarak doğru tahminler yapan bir modeli nasıl eğiteceğinizi seçmeniz gerekir. ML sürecinizin bu aşaması, özel uzmanlık ve çoğu zaman kayda değer miktarda deneme gerektirir.
+4. **Modeli eğitin**. Eğitim verilerinizi kullanarak, verilerdeki örüntüleri tanıması için bir modeli çeşitli algoritmalarla eğitirsiniz. Daha iyi bir model oluşturmak için model, verilerin belirli bölümlerine diğerlerinden daha fazla öncelik verecek şekilde ayarlanabilen dahili ağırlıklardan yararlanabilir.
+5. **Modeli değerlendirin**. Modelin nasıl performans gösterdiğini görmek için daha önce hiç görülmemiş verileri (test verilerinizi) topladığınız veri kümesinden kullanırsınız.
+6. **Parametre ayarı**. Modelinizin performansına bağlı olarak, modeli eğitmek için kullanılan algoritmaların davranışını denetleyen farklı parametreler veya değişkenler kullanarak süreci tekrarlayabilirsiniz.
+7. **Tahmin edin**. Modelinizin doğruluğunu sınamak için yeni girdiler kullanın.
 
-## Hangi soruyu sormalı
+## Hangi soruyu sormalı?
 
-Bilgisayarlar, veride gizli kalmış kalıpları keşfetme konusunda özellikle iyidir. Bu fayda, belirli bir alanla ilgili soruları koşullu kurallara dayalı bir motor oluşturmakla kolayca cevaplanamayan araştırmacılar için çok değerlidir. Örneğin, bir aktüeryal görevde, bir veri bilimci sigara içenler ve içmeyenlerin ölüm oranı hakkında el yapımı kurallar oluşturabilir.
+Bilgisayarlar, verilerdeki gizli örüntüleri keşfetme konusunda özellikle başarılıdır. Bu özellik, koşullara dayalı bir kural motoru oluşturarak kolayca yanıtlanamayan soruları olan araştırmacılar için çok yararlıdır. Örneğin, aktüeryal bir görevde bir veri bilimci, sigara içenlerle içmeyenlerin ölüm oranları üzerine elle hazırlanmış kurallar oluşturabilir.
 
-Ancak, birçok başka değişken bu denklemde yer aldığında, ML modeli geçmiş sağlık geçmişine dayalı gelecekteki ölüm oranlarını tahmin etmek için daha verimli olabilir. Daha neşeli bir örnek, enlem, boylam, iklim değişikliği, okyanusa yakınlık, jet akımlarının desenleri ve daha fazlasını içeren verilere dayalı olarak belirli bir konumda Nisan ayı hava tahminleri yapmak olabilir.
+Ancak denkleme başka birçok değişken eklendiğinde, geçmiş sağlık kayıtlarına dayanarak gelecekteki ölüm oranlarını tahmin etmede bir ML modeli daha verimli olabilir. Daha iç açıcı bir örnek olarak, enlem, boylam, iklim değişikliği, okyanusa yakınlık, jet akımı örüntüleri ve daha fazlasını içeren verilere dayanarak belirli bir yerde nisan ayı için hava tahmini yapmak verilebilir.
 
-✅ Bu [sunum dizisi](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) hava modelleri hakkında ML kullanımı için tarihsel bir perspektif sunar.
+✅ Bu [slayt sunumu](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) hava durumu modelleri üzerine olan bu sunum, hava analizinde ML kullanımına tarihsel bir bakış sunuyor.  
 
-## Ön hazırlık görevleri
+## Model oluşturmadan önce yapılacaklar
 
-Modelinizi oluşturmaya başlamadan önce tamamlamanız gereken birkaç görev vardır. Sorunuzu test etmek ve modelin tahminlerine dayanan bir hipotez oluşturmak için çeşitli unsurları tanımlamanız ve yapılandırmanız gerekir.
+Modelinizi oluşturmaya başlamadan önce tamamlamanız gereken birkaç görev var. Sorunuzu sınamak ve bir modelin tahminlerine dayalı bir hipotez oluşturmak için birkaç unsuru belirleyip yapılandırmanız gerekir.
 
-### Veri
+### Veriler
 
-Sorunuza belirli bir kesinlikle cevap verebilmek için doğru türde yeterli miktarda veriye ihtiyacınız vardır. Bu noktada yapmanız gereken iki şey vardır:
+Sorunuzu herhangi bir kesinlikle yanıtlayabilmek için doğru türde yeterli miktarda veriye ihtiyacınız var. Bu aşamada yapmanız gereken iki şey var:
 
-- **Veri toplayın**. Veri analizinde adalet hakkında önceki dersi aklınızda tutarak verinizi dikkatlice toplayın. Bu verinin kaynaklarının farkında olun, sahip olabileceği herhangi bir yerleşik önyargıyı göz önünde bulundurun ve kökenini belgeleyin.
-- **Veriyi hazırlayın**. Veri hazırlama sürecinde birkaç adım vardır. Veriler çeşitli kaynaklardan geliyorsa onları toplamanız ve normalleştirmeniz gerekebilir. Verinin kalitesini ve miktarını, [Kümeleme](../../5-Clustering/1-Visualize/README.md) dersinde yaptığımız gibi dizeleri sayılara dönüştürmek gibi çeşitli yöntemlerle artırabilirsiniz. Ayrıca, orijinal veriye dayalı yeni veriler oluşturabilirsiniz ([Sınıflandırma](../../4-Classification/1-Introduction/README.md) dersinde yaptığımız gibi). Veriyi temizleyebilir ve düzenleyebilirsiniz ([Web Uygulaması](../../3-Web-App/README.md) dersinden önceki gibi). Son olarak, eğitim tekniklerinize bağlı olarak veriyi rastgele karıştırmanız ve karıştırmanız gerekebilir.
+- **Verileri toplayın**. Veri analizinde adalet konusunu ele alan önceki dersi göz önünde bulundurarak verilerinizi dikkatle toplayın. Verilerin kaynaklarının ve içerebilecekleri önyargıların farkında olun ve kaynağını belgeleyin.
+- **Verileri hazırlayın**. Veri hazırlama sürecinde birkaç adım bulunur. Veriler farklı kaynaklardan geliyorsa onları bir araya getirmeniz ve normalleştirmeniz gerekebilir. Dizeleri sayılara dönüştürmek gibi çeşitli yöntemlerle verilerin kalitesini ve miktarını artırabilirsiniz (tıpkı ... dersinde yaptığımız gibi [Kümeleme](../../5-Clustering/1-Visualize/README.md)). Ayrıca orijinal verilere dayanarak yeni veriler de oluşturabilirsiniz (tıpkı ... dersinde yaptığımız gibi [Sınıflandırma](../../4-Classification/1-Introduction/README.md)). Verileri temizleyip düzenleyebilirsiniz (... öncesinde yapacağımız gibi [Web Uygulaması](../../3-Web-App/README.md) dersinde). Son olarak, kullandığınız eğitim tekniklerine bağlı olarak verileri rastgeleleştirmeniz ve karıştırmanız da gerekebilir.
 
-✅ Verinizi topladıktan ve işledikten sonra, şeklinin sorunuza cevap vermenize izin verip vermediğine bakmak için bir an durun. Verinin görevde iyi performans göstermeyebileceği gibi durumlarla [Kümeleme](../../5-Clustering/1-Visualize/README.md) derslerinde karşılaşıyoruz!
+✅ Verilerinizi topladıktan ve işledikten sonra, verilerin biçiminin amaçladığınız soruyu yanıtlamanıza olanak tanıyıp tanımadığını görmek için biraz zaman ayırın. Kümeleme derslerimizde göreceğimiz gibi, veriler belirli görevinizde iyi sonuç vermeyebilir: [Kümeleme](../../5-Clustering/1-Visualize/README.md) derslerimizde!
 
 ### Özellikler ve Hedef
 
-[Özellik](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection), verinizin ölçülebilir bir niteliğidir. Pek çok veri setinde bu, 'tarih', 'boyut' veya 'renk' gibi bir sütun başlığı olarak ifade edilir. Özellik değişkeniniz, genellikle kodda `X` ile gösterilir, bir modeli eğitmek için kullanılan giriş değişkenini temsil eder.
+Bir [özellik](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) verilerinizin ölçülebilir bir niteliğidir. Birçok veri kümesinde 'tarih', 'boyut' veya 'renk' gibi bir sütun başlığıyla ifade edilir. Genellikle şu şekilde gösterilen özellik değişkeniniz, `X` kodda, bir modeli eğitmek için kullanılacak girdi değişkenini temsil eder.
 
-Hedef, tahmin etmeye çalıştığınız şeydir. Hedef, genellikle kodda `y` ile gösterilir, verinizden sormaya çalıştığınız sorunun cevabını temsil eder: Aralık ayında en ucuz balkabağı **rengi** ne olacak? San Francisco'da en iyi gayrimenkul **fiyatına** sahip mahalleler hangileri olacak? Bazen hedef bir etiket (label) özniteliği olarak da adlandırılır.
+Hedef, tahmin etmeye çalıştığınız şeydir. Genellikle şu şekilde gösterilen hedef, `y` kodda, verilerinize sormaya çalıştığınız sorunun yanıtını ifade eder: Aralık ayında hangi **renk** kabaklar en ucuz olacak? San Francisco'da hangi mahallelerde en iyi gayrimenkul **fiyatları**? Hedef bazen etiket niteliği olarak da adlandırılır.
 
-### Özellik değişkeninizi seçmek
+### Özellik değişkeninizi seçme
 
-🎓 **Özellik Seçimi ve Özellik Çıkarımı** Bir model kurarken hangi değişkeni seçeceğinizi nasıl biliyorsunuz? Muhtemelen en etkili modeli oluşturmak için doğru değişkenleri seçmek üzere bir özellik seçimi veya özellik çıkarımı sürecinden geçeceksiniz. Ancak bu ikisi aynı şey değildir: "Özellik çıkarımı, orijinal özelliklerin fonksiyonlarından yeni özellikler oluştururken, özellik seçimi özelliklerin bir alt kümesini döndürür." ([kaynak](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Özellik Seçimi ve Özellik Çıkarımı** Bir model oluştururken hangi değişkeni seçeceğinizi nasıl bilebilirsiniz? En iyi performans gösteren model için doğru değişkenleri seçmek amacıyla muhtemelen özellik seçimi veya özellik çıkarımı sürecinden geçeceksiniz. Ancak bunlar aynı şey değildir: “Özellik çıkarımı, orijinal özelliklerin fonksiyonlarından yeni özellikler oluştururken özellik seçimi, özelliklerin bir alt kümesini döndürür.” ([kaynak](https://wikipedia.org/wiki/Feature_selection))
 
-### Verinizi görselleştirin
+### Verilerinizi görselleştirin
 
-Bir veri bilimcisinin araç setinin önemli bir yönü, Seaborn veya MatPlotLib gibi birkaç mükemmel kütüphane kullanarak veriyi görselleştirme gücüdür. Verinizi görsel olarak temsil etmek, kullanabileceğiniz gizli korelasyonları ortaya çıkarabilir. Görselleştirmeleriniz ayrıca önyargıyı veya dengesiz veriyi ortaya çıkarabilir (bunu [Sınıflandırma](../../4-Classification/2-Classifiers-1/README.md) dersinde keşfediyoruz).
+Bir veri bilimcisinin araç setinin önemli bir parçası, Seaborn veya MatPlotLib gibi çeşitli mükemmel kütüphaneleri kullanarak verileri görselleştirme becerisidir. Verilerinizi görsel olarak sunmak, yararlanabileceğiniz gizli korelasyonları ortaya çıkarmanızı sağlayabilir. Görselleştirmeleriniz önyargıları veya dengesiz verileri fark etmenize de yardımcı olabilir (... dersinde gördüğümüz gibi [Sınıflandırma](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Veri setinizi bölün
+### Veri kümenizi bölün
 
-Eğitime başlamadan önce, veri setinizi eşit olmayan ancak veriyi iyi temsil eden iki veya daha fazla parçaya bölmeniz gerekir.
+Eğitimden önce, veri kümenizi verileri hâlâ iyi temsil eden, ancak eşit olmayan büyüklükte iki veya daha fazla parçaya ayırmanız gerekir.
 
-- **Eğitim**. Veri setinin bu kısmı, modeli eğitmek için kullanılır. Bu set orijinal veri setinin çoğunluğunu oluşturur.
-- **Test**. Test veri seti, genellikle orijinal veriden toplanan bağımsız bir veri grubudur ve oluşturulan modelin performansını doğrulamak için kullanılır.
-- **Doğrulama**. Doğrulama seti, modeli iyileştirmek için modelin hiperparametrelerini veya mimarisini ayarlamak için kullanılan daha küçük bağımsız bir örnek grubudur. Verinizin boyutuna ve sorduğunuz soruya bağlı olarak bu üçüncü seti oluşturmanız gerekmeyebilir ([Zaman Serisi Tahmini](../../7-TimeSeries/1-Introduction/README.md) dersinde not ettiğimiz gibi).
+- **Eğitim**. Veri kümesinin bu bölümü modeli eğitmek için modele uydurulur. Bu küme, orijinal veri kümesinin çoğunluğunu oluşturur.
+- **Test**. Test veri kümesi, genellikle orijinal verilerden alınan bağımsız bir veri grubudur ve oluşturulan modelin performansını doğrulamak için kullanılır.
+- **Doğrulama**. Doğrulama kümesi, modelin hiperparametrelerini veya mimarisini ayarlayıp iyileştirmek için kullandığınız daha küçük, bağımsız bir örnek grubudur. Verilerinizin boyutuna ve sorduğunuz soruya bağlı olarak bu üçüncü kümeyi oluşturmanız gerekmeyebilir (... dersinde belirttiğimiz gibi [Zaman Serisi Tahmini](../../7-TimeSeries/1-Introduction/README.md)).
 
 ## Model oluşturma
 
-Eğitim verinizi kullanarak, modeli **eğitmek** için çeşitli algoritmalar kullanarak verinizin istatistiksel bir temsilini oluşturmayı hedeflersiniz. Bir modeli eğitmek, onu veriye maruz bırakır ve keşfettiği, doğruladığı ve kabul ya da reddettiği algılanan kalıplar hakkında varsayımlarda bulunmasını sağlar.
+Eğitim verilerinizi kullanarak amacınız, çeşitli algoritmalar yardımıyla bir model, yani verilerinizin istatistiksel bir temsilini oluşturmak ve onu **eğitmektir** . Bir modeli eğitmek, onu verilerle tanıştırır ve keşfettiği algılanan örüntüler hakkında varsayımlarda bulunmasını, bunları doğrulamasını ve kabul ya da reddetmesini sağlar.
 
 ### Bir eğitim yöntemi seçin
 
-Sorunuza ve verinizin doğasına bağlı olarak, onu eğitmek için bir yöntem seçeceksiniz. Bu derste kullandığımız [Scikit-learn dokümantasyonu](https://scikit-learn.org/stable/user_guide.html)'nu adım adım inceleyerek bir modeli eğitmenin birçok yolunu keşfedebilirsiniz. Deneyiminize bağlı olarak, en iyi modeli oluşturmak için birkaç farklı yöntemi denemeniz gerekebilir. Veri bilimcilerin, modele hiç görmediği veriyi vererek performansını değerlendirdiği, doğruluğu, önyargıyı ve diğer kaliteyi düşüren sorunları kontrol ettiği ve görev için en uygun eğitim yöntemini seçtiği bir süreci muhtemelen yaşayacaksınız.
+Sorunuza ve verilerinizin niteliğine bağlı olarak modeli eğitmek için bir yöntem seçersiniz. [Scikit-learn belgelerini](https://scikit-learn.org/stable/user_guide.html) adım adım inceleyerek — bu kursta kullandığımız kütüphane — bir modeli eğitmenin birçok yolunu keşfedebilirsiniz. Deneyiminize bağlı olarak en iyi modeli oluşturmak için birkaç farklı yöntemi denemeniz gerekebilir. Veri bilimcilerin model performansını değerlendirmek için modele daha önce görmediği verileri verip doğruluğunu, önyargısını ve kaliteyi düşüren diğer sorunları kontrol ettiği ve eldeki göreve en uygun eğitim yöntemini seçtiği bir süreçten geçmeniz muhtemeldir.
 
-### Modeli eğitin
+### Bir modeli eğitin
 
-Eğitim verinizle hazırlanmış olarak, modeli oluşturmak için 'fit' işlemini gerçekleştirmeye hazırsınız. Pek çok ML kütüphanesinde 'model.fit' kodunu göreceksiniz - bu aşamada genellikle özellik değişkeninizi (`X`) ve hedef değişkeninizi (`y`) değerler dizisi olarak gönderirsiniz.
+Eğitim verileriniz hazır olduğuna göre, bir model oluşturmak için verileri modele 'uydurabilirsiniz'. Birçok ML kütüphanesinde 'model.fit' kodunu göreceksiniz; bu aşamada özellik değişkeninizi bir değerler dizisi olarak gönderirsiniz (genellikle 'X') ve bir hedef değişkeni (genellikle 'y').
 
 ### Modeli değerlendirin
 
-Eğitim süreci tamamlandıktan sonra (büyük bir modeli eğitmek için birçok yineleme veya 'epoch' gerekebilir), test verilerini kullanarak modelin kalitesini değerlendirebilirsiniz. Bu veriler, modelin daha önce analiz etmediği orijinal verinin bir alt kümesidir. Modelinizin kalitesi hakkında metriklerden oluşan bir tablo yazdırabilirsiniz.
+Eğitim süreci tamamlandığında (büyük bir modeli eğitmek için çok sayıda yineleme veya 'dönem' gerekebilir), performansını ölçmek için test verilerini kullanarak modelin kalitesini değerlendirebilirsiniz. Bu veriler, modelin daha önce analiz etmediği orijinal verilerin bir alt kümesidir. Modelinizin kalitesiyle ilgili ölçütleri içeren bir tablo yazdırabilirsiniz.
 
-🎓 **Model uyumu**
+🎓 **Model uydurma**
 
-Makine öğrenimi bağlamında model uyumu, modelin bilinmeyen verileri analiz etmeye çalışırken altında yatan fonksiyonunun doğruluğunu ifade eder.
+Makine öğrenimi bağlamında model uydurma, modelin aşina olmadığı verileri analiz etmeye çalışırken temelindeki fonksiyonun ne kadar doğru olduğunu ifade eder.
 
-🎓 **Eksik uyum** ve **aşırı uyum** yaygın sorunlardır ve modelin kalitesini düşürür; model ya yeterince iyi uymamış ya da aşırı iyi uymuş olur. Bu, modelin tahminlerini eğitim verisiyle ya çok sıkı ya da çok gevşek hizalanmış şekilde yapmasına neden olur. Aşırı uyumlu model, verinin detaylarını ve gürültüyü çok iyi öğrendiği için eğitim verisini çok iyi tahmin eder. Eksik uyumlu model ise ne eğitim verisini ne de daha önce 'görmediği' veriyi doğru analiz edebilir.
+🎓 **Yetersiz uyum** ve **aşırı uyum** modelin kalitesini düşüren yaygın sorunlardır. Model, veriye ya yeterince iyi ya da gereğinden fazla iyi uyar. Bu durum, modelin eğitim verileriyle ya çok yakından ya da yeterince yakından örtüşmeyen tahminler yapmasına yol açar. Aşırı uyumlu bir model, verilerin ayrıntılarını ve gürültüsünü gereğinden fazla öğrendiği için eğitim verilerini çok iyi tahmin eder. Yetersiz uyumlu bir model ise ne eğitim verilerini ne de henüz 'görmediği' verileri doğru biçimde analiz edebildiğinden isabetli değildir.
 
 ![aşırı uyumlu model](../../../../translated_images/tr/overfitting.1c132d92bfd93cb6.webp)
-> Bilgi grafiği: [Jen Looper](https://twitter.com/jenlooper)
+> İnfografik: [Jen Looper](https://twitter.com/jenlooper)
 
-## Parametre ayarlaması
+## Parametre ayarı
 
-İlk eğitiminiz tamamlandıktan sonra, modelin kalitesini gözlemleyin ve 'hiperparametrelerini' ayarlayarak geliştirmeyi düşünün. Sürecin daha fazlası için [dokümantasyona bakabilirsiniz](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+İlk eğitiminiz tamamlandığında modelin kalitesini gözlemleyin ve 'hiperparametrelerini' değiştirerek modeli iyileştirmeyi değerlendirin. Süreç hakkında daha fazla bilgi edinin [belgelerde](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
 ## Tahmin
 
-Bu, modelinizin doğruluğunu tamamen yeni verilerle test edebileceğiniz andır. Üretimde modeli kullanmak üzere web varlıkları oluşturduğunuz 'uygulamalı' ML ortamında, bu süreç modelin çıkarım veya değerlendirme için değişkeni ayarlayıp modele göndermek üzere (örneğin bir düğmeye basılması gibi) kullanıcı girdisi toplama içerebilir.
+Bu aşamada, modelinizin doğruluğunu sınamak için tamamen yeni veriler kullanabilirsiniz. Modeli üretimde kullanmak üzere web varlıkları oluşturduğunuz 'uygulamalı' bir ML ortamında bu süreç, kullanıcı girdisi toplamayı içerebilir (örneğin bir düğmeye basılması) bir değişkeni ayarlamak ve çıkarım ya da değerlendirme için modele göndermek üzere.
 
-Bu derslerde, bir veri bilimcisinin tüm jestlerini ve daha fazlasını — model hazırlamayı, oluşturmayı, test etmeyi, değerlendirmeyi ve tahmin yapmayı — öğrenerek 'full stack' ML mühendisi olma yolunda ilerleyeceksiniz.
+Bu derslerde, 'tam yığın' ML mühendisi olma yolculuğunuzda ilerlerken bir veri bilimcisinin tüm becerilerini ve daha fazlasını edinmek için bu adımları verileri hazırlama, oluşturma, test etme, değerlendirme ve tahmin yapma süreçlerinde nasıl kullanacağınızı keşfedeceksiniz.
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀Görev
 
-Bir ML uygulayıcısının adımlarını yansıtan bir akış şeması çizin. Şu anda sürecin hangi aşamasında olduğunuzu düşünüyorsunuz? Hangi aşamada zorlanacağınızı tahmin ediyorsunuz? Size kolay gelen şeyler neler?
+Bir ML uygulayıcısının izlediği adımları gösteren bir akış şeması çizin. Sürecin şu anda hangi aşamasında olduğunuzu düşünüyorsunuz? Hangi aşamada zorlanacağınızı tahmin ediyorsunuz? Size kolay görünen neler var?
 
-## [Ders sonrası quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Gözden Geçirme & Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Günlük işlerinden bahseden veri bilimcilerle yapılmış çevrimiçi röportajlar arayın. İşte [biri](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Veri bilimcilerin günlük işlerini anlattığı röportajları çevrimiçi arayın. İşte [bir](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
 ## Ödev
 
-[Bir veri bilimci ile röportaj yapın](assignment.md)
+[Bir veri bilimciyle röportaj yapın](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Feragatname**:  
-Bu belge, AI çeviri servisi [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğinin farkında olunuz. Orijinal belge, kendi ana dilindeki haliyle yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanılmasıyla ortaya çıkabilecek yanlış anlamalar veya yanlış yorumlamalar nedeniyle sorumluluk kabul edilmeyecektir.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,116 +1,115 @@
-# Kümelemeye Giriş
+# Kümelemeye giriş
 
-Kümeleme, bir veri kümesinin etiketlenmediğini veya girdilerin önceden tanımlanmış çıktılarla eşleştirilmediğini varsayan bir [Denetimsiz Öğrenme](https://wikipedia.org/wiki/Unsupervised_learning) türüdür. Etiketlenmemiş verileri çeşitli algoritmalarla tarar ve veride algıladığı desenlere göre gruplamalar sağlar.
+Kümeleme, [Denetimsiz Öğrenme](https://wikipedia.org/wiki/Unsupervised_learning) türlerinden biridir; bir veri kümesinin etiketlenmemiş olduğunu veya girdilerinin önceden tanımlanmış çıktılarla eşleştirilmediğini varsayar. Etiketsiz verileri incelemek ve verilerde saptadığı örüntülere göre gruplandırmak için çeşitli algoritmalar kullanır. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![PSquare'dan No One Like You](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Video için yukarıdaki görüntüye tıklayın. Kümeleme ile makine öğrenmesini incelerken, bazı Nijeryalı Dance Hall parçalarının tadını çıkarın - bu, PSquare tarafından 2014 yılında yüksek puan alan bir şarkıdır.
+> 🎥 Video için yukarıdaki görsele tıklayın. Kümelemeyle makine öğrenimi çalışırken Nijerya dans müziği parçalarının keyfini çıkarın. Bu, PSquare'ın 2014'te yayımladığı ve yüksek puan alan bir şarkıdır.
 
-## [Ön ders sınavı](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Giriş
 
-[Kümeleme](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) veri keşfi için çok faydalıdır. Nijeryalı dinleyicilerin müziği tüketme biçimindeki eğilimleri ve desenleri keşfetmeye yardımcı olup olmadığını görelim.
+[Kümeleme](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) veri keşfi için çok kullanışlıdır. Nijeryalı dinleyicilerin müzik tüketme biçimlerindeki eğilimleri ve örüntüleri keşfetmeye yardımcı olup olamayacağını görelim.
 
-✅ Kümelemenin kullanım alanları hakkında bir dakika düşünün. Gerçek hayatta, bir çamaşır yığını ve aile üyelerinizin kıyafetlerini ayırmanız gerektiğinde kümeleme olur 🧦👕👖🩲. Veri bilimine gelince, kümeleme bir kullanıcının tercihlerini analiz etmeye veya herhangi bir etiketlenmemiş veri kümesinin özelliklerini belirlemeye çalışırken olur. Kümeleme, bir bakıma, kaosu anlamaya yardımcı olur; çorap çekmecesi gibi.
+✅ Kümelemenin kullanım alanlarını düşünmek için bir dakikanızı ayırın. Gerçek hayatta, bir yığın çamaşırınız olduğunda ve aile üyelerinizin kıyafetlerini ayırmanız gerektiğinde kümeleme yapmış olursunuz 🧦👕👖🩲. Veri biliminde ise bir kullanıcının tercihlerini çözümlemeye veya etiketsiz bir veri kümesinin özelliklerini belirlemeye çalışırken kümeleme kullanılır. Kümeleme, bir bakıma, çorap çekmecesinde olduğu gibi kaosu anlamlandırmaya yardımcı olur.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Makine Öğrenimine Giriş](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Video için yukarıdaki görüntüye tıklayın: MIT'den John Guttag kümelemeyi tanıtıyor
+> 🎥 Video için yukarıdaki görsele tıklayın: MIT'den John Guttag kümelenmeyi tanıtıyor
 
-Profesyonel bir ortamda, kümeleme piyasa segmentasyonu, hangi yaş gruplarının hangi ürünleri satın aldığını belirlemek gibi şeylerde kullanılabilir. Başka bir kullanım örneği olarak, dolandırıcılığı tespit etmek için kredi kartı işlemlerinin bulunduğu bir veri kümesinde anomali tespiti yapılabilir. Ya da bir grup tıbbi taramada tümörleri belirlemek için kümeleme kullanılabilir.
+Profesyonel ortamlarda kümeleme; örneğin pazar bölümlendirmesi yapmak veya hangi yaş gruplarının hangi ürünleri satın aldığını belirlemek için kullanılabilir. Bir başka kullanım alanı, kredi kartı işlemlerinden oluşan bir veri kümesindeki dolandırıcılığı tespit etmek gibi anormalliklerin belirlenmesidir. Ya da bir dizi tıbbi tarama görüntüsündeki tümörleri belirlemek için kümeleme kullanabilirsiniz. 
 
-✅ Bankacılık, e-ticaret veya iş ortamında "doğada" kümelemeyle nasıl karşılaşmış olabileceğinizi bir dakika düşünün.
+✅ Bankacılık, e-ticaret veya iş dünyasında kümelemeyle gerçek hayatta nasıl karşılaşmış olabileceğinizi düşünmek için bir dakikanızı ayırın.
 
-> 🎓 İlginçtir ki, küme analizleri 1930'larda Antropoloji ve Psikoloji alanlarında ortaya çıkmıştır. Nasıl kullanılmış olabileceğini hayal edebiliyor musunuz?
+> 🎓 İlginçtir ki kümeleme analizi, 1930'larda Antropoloji ve Psikoloji alanlarında ortaya çıkmıştır. Nasıl kullanılmış olabileceğini tahmin edebilir misiniz?
 
-Alternatif olarak, örneğin alışveriş bağlantıları, resimler veya yorumlar gibi arama sonuçlarını gruplamak için kullanabilirsiniz. Kümeleme, büyük bir veri kümeniz olduğunda ve daha detaylı analiz yapmak istediğinizde faydalıdır, böylece diğer modeller oluşturulmadan önce veriler hakkında öğrenme yapılabilir.
+Alternatif olarak, arama sonuçlarını alışveriş bağlantılarına, görsellere veya incelemelere göre gruplamak için de kullanabilirsiniz. Kümeleme, azaltmak ve daha ayrıntılı analizler yapmak istediğiniz büyük bir veri kümeniz olduğunda işe yarar; dolayısıyla bu teknik, başka modeller oluşturulmadan önce verileri öğrenmek için kullanılabilir.
 
-✅ Verileriniz kümelere organize edildikten sonra, küme kimliği atarsınız ve bu teknik, bir veri kümesinin gizliliğini korumada faydalı olabilir; bir veri noktasına daha fazla açıklayıcı tanımlayıcı veri yerine küme kimliğiyle referans verebilirsiniz. Bir küme kimliğine, kümeyi tanımlamak için diğer unsurlardan daha çok neden başvurmak isteyebileceğinize dair başka nedenler düşünebiliyor musunuz?
+✅ Verileriniz kümeler hâlinde düzenlendikten sonra bunlara bir küme Id'si atarsınız. Bu teknik, veri kümesinin gizliliğini korumak için yararlı olabilir; bir veri noktasını daha fazla bilgi açığa çıkaran tanımlayıcı veriler yerine küme id'siyle ifade edebilirsiniz. Bir kümeyi tanımlamak için küme Id'sini, kümenin diğer öğeleri yerine kullanabileceğiniz başka nedenler aklınıza geliyor mu?
 
-Kümeleme tekniklerini bu [Öğrenme modülünde](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott) derinlemesine inceleyin.
+Bu bölümde kümeleme tekniklerine ilişkin anlayışınızı derinleştirin: [Öğrenme modülü](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Kümelemeye başlarken
 
-## Kümelemeye Başlamak
+[Scikit-learn çok çeşitli](https://scikit-learn.org/stable/modules/clustering.html) kümeleme yöntemleri sunar. Seçeceğiniz tür, kullanım durumunuza bağlıdır. Belgelere göre her yöntemin çeşitli avantajları vardır. Scikit-learn tarafından desteklenen yöntemleri ve uygun kullanım durumlarını gösteren basitleştirilmiş bir tablo aşağıdadır:
 
-[Scikit-learn, kümeleme yapmak için geniş bir yöntem dizisi sunar](https://scikit-learn.org/stable/modules/clustering.html). Seçeceğiniz tür kullanım durumunuza bağlıdır. Dokümantasyona göre, her yöntemin çeşitli faydaları vardır. İşte Scikit-learn tarafından desteklenen yöntemlerin ve uygun kullanım durumlarının basit bir tablosu:
+| Yöntem adı                  | Kullanım durumu                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | genel amaçlı, tümevarımsal                                             |
+| Yakınlık yayılımı         | çok sayıda, eşit olmayan küme, tümevarımsal                                       |
+| Ortalama-kaydırma                   | çok sayıda, eşit olmayan küme, tümevarımsal                                       |
+| Spektral kümeleme          | az sayıda, eşit büyüklükte küme, transdüktif                                       |
+| Ward hiyerarşik kümeleme | çok sayıda, kısıtlı küme, transdüktif                               |
+| Birleştirici kümeleme     | çok sayıda, kısıtlı, Öklidyen olmayan mesafeler, transdüktif               |
+| DBSCAN                       | düzlemsel olmayan geometri, eşit olmayan kümeler, transdüktif                       |
+| OPTICS                       | düzlemsel olmayan geometri, değişken yoğunluklu eşit olmayan kümeler, transdüktif |
+| Gauss karışımları            | düzlemsel geometri, tümevarımsal                                               |
+| BIRCH                        | aykırı değerler içeren büyük veri kümesi, tümevarımsal                                 |
 
-| Yöntem Adı                  | Kullanım Durumu                                                      |
-| :--------------------------- | :------------------------------------------------------------------ |
-| K-Ortalamalar               | genel amaçlı, tümevarımsal                                          |
-| Affinity propagation         | çok sayıda, düzensiz kümeler, tümevarımsal                         |
-| Mean-shift                   | çok sayıda, düzensiz kümeler, tümevarımsal                         |
-| Spektral kümeleme           | az sayıda, düzenli kümeler, dönüştürücü                             |
-| Ward hiyerarşik kümeleme    | çok sayıda, kısıtlanmış kümeler, dönüştürücü                       |
-| Agglomerative kümeleme      | çok sayıda, kısıtlanmış, Öklidyen olmayan mesafeler, dönüştürücü   |
-| DBSCAN                      | düz olmayan geometri, düzensiz kümeler, dönüştürücü                |
-| OPTICS                      | düz olmayan geometri, değişken yoğunluklu düzensiz kümeler, dönüştürücü |
-| Gauss karışımları           | düz geometri, tümevarımsal                                         |
-| BIRCH                       | aykırı değer içeren büyük veri seti, tümevarımsal                   |
-
-> 🎓 Kümeler oluşturma şeklimiz, veri noktalarını gruplara nasıl topladığımızla çok ilgilidir. Bazı terimleri açıklayalım:
+> 🎓 Kümeleri nasıl oluşturduğumuz, veri noktalarını gruplar hâlinde nasıl topladığımızla yakından ilgilidir. Bazı terimleri açıklayalım:
 >
-> 🎓 ['Dönüştürücü' vs. 'Tümevarımsal'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 ['Transdüktif' ve 'tümevarımsal'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 
+> Transdüktif çıkarım, belirli test örnekleriyle eşleştirilen gözlemlenmiş eğitim örneklerinden elde edilir. Tümevarımsal çıkarım ise genel kurallara karşılık gelen eğitim örneklerinden elde edilir; bu kurallar ancak daha sonra test örneklerine uygulanır. 
+> 
+> Örneğin, yalnızca kısmen etiketlenmiş bir veri kümeniz olduğunu düşünün. Bazı öğeler 'plak', bazıları 'CD', bazılarıysa boştur. Göreviniz boş olanlara etiket vermektir. Tümevarımsal bir yaklaşım seçerseniz, 'plakları' ve 'CD'leri bulmak üzere bir model eğitir ve bu etiketleri etiketsiz verilerinize uygularsınız. Bu yaklaşım, aslında 'kaset' olan öğeleri sınıflandırmakta zorlanır. Öte yandan transdüktif yaklaşım, benzer öğeleri birlikte gruplandırıp gruba bir etiket atadığı için bu bilinmeyen verileri daha etkili biçimde işler. Bu durumda kümeler, 'yuvarlak müzik nesneleri' ve 'kare müzik nesneleri' şeklinde ayrılabilir. 
+> 
+> 🎓 ['Düzlemsel olmayan' ve 'düzlemsel' geometri](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 
+> Matematik terminolojisinden gelen düzlemsel olmayan ve düzlemsel geometri, noktalar arasındaki mesafelerin 'düzlemsel' ([Öklidyen](https://wikipedia.org/wiki/Euclidean_geometry)) ya da 'düzlemsel olmayan' (Öklidyen olmayan) geometrik yöntemlerle ölçülmesini ifade eder. 
 >
-> Dönüştürücü çıkarım, belirli test durumlarına eşlenen gözlemlenmiş eğitim örneklerinden türetilir. Tümevarımsal çıkarım ise öncelikle genel kurallara eşlenen eğitim örneklerinden türetilir ve sonra bu kurallar test örneklerine uygulanır.
+>Bu bağlamda 'düzlemsel', Öklid geometrisini ifade eder (bunun bazı bölümleri 'düzlem' geometrisi olarak öğretilir), düzlemsel olmayan ise Öklidyen olmayan geometriyi ifade eder. Geometrinin makine öğrenimiyle ne ilgisi var? Matematik temeline dayanan iki alan olarak, kümelerdeki noktalar arasındaki mesafeleri ölçmenin ortak bir yolu olmalı. Verilerin niteliğine bağlı olarak bu ölçüm 'düzlemsel' veya 'düzlemsel olmayan' bir biçimde yapılabilir. [Öklidyen mesafeler](https://wikipedia.org/wiki/Euclidean_distance) iki nokta arasındaki doğru parçasının uzunluğu olarak ölçülür. [Öklidyen olmayan mesafeler](https://wikipedia.org/wiki/Non-Euclidean_geometry) bir eğri boyunca ölçülür. Görselleştirildiğinde verileriniz bir düzlemde yer almıyor gibi görünüyorsa, bunları işlemek için özel bir algoritma kullanmanız gerekebilir.
 >
-> Bir örnek: Etiketleri kısmen bulunan bir veri kümeniz olsun. Bazıları 'plak', bazıları 'cd', bazıları boş. Göreviniz boşlara etiket vermek. Tümevarımsal yaklaşımı seçerseniz, 'plak' ve 'cd' arayan bir model eğitirsiniz ve bu etiketleri etiketlenmemiş verilere uygularsınız. Bu yöntem, aslında 'kaset' olanları sınıflandırmakta zorlanır. Dönüştürücü yaklaşım ise bilinmeyen bu verileri, benzer öğeleri bir araya getirip gruplandırarak ve ardından gruba etiket atayarak daha etkili işler. Bu durumda kümeler 'yuvarlak müzik şeyleri' ve 'kare müzik şeyleri' şeklinde olabilir.
->
-> 🎓 ['Düz' vs. 'Düz olmayan' geometri](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
->
-> Matematiksel terimlerden türetilmiş, düz ve düz olmayan geometri, noktalar arasındaki mesafelerin ya 'düz' ([Öklidyen](https://wikipedia.org/wiki/Euclidean_geometry)) veya 'düz olmayan' (Öklidyen olmayan) geometrik yöntemlerle ölçülmesini ifade eder.
->
-> Buradaki 'düz', Öklidyen geometriyi (bir kısmı 'düzlem' geometri olarak öğretilir) ifade eder, düz olmayan ise Öklidyen olmayan geometridir. Geometrinin makine öğrenmesi ile ne ilgisi var? Her iki alan da matematiğe dayandığından, kümelerdeki noktalar arasındaki mesafeleri ölçmek için ortak bir yol olmalıdır ve bu, verinin doğasına bağlı olarak düz veya düz olmayan şekilde yapılabilir. [Öklidyen mesafeler](https://wikipedia.org/wiki/Euclidean_distance), iki nokta arasındaki doğru parçasının uzunluğudur. [Öklidyen olmayan mesafeler](https://wikipedia.org/wiki/Non-Euclidean_geometry) ise bir eğri boyunca ölçülür. Veriniz, görselleştirildiğinde bir düzlemde değilse, bunu işlemek için özel bir algoritma gerekebilir.
->
-![Düz ve Düz Olmayan Geometri Bilgi Grafiği](../../../../translated_images/tr/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Bilgi grafiği: [Dasani Madipalli](https://twitter.com/dasani_decoded)
->
+![Düzlemsel ve düzlemsel olmayan geometri bilgi grafiği](../../../../translated_images/tr/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Bilgi grafiğinin sahibi: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+> 
 > 🎓 ['Mesafeler'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
->
-> Kümeler, mesafe matrisleri ile tanımlanır; örneğin noktalar arasındaki mesafeler. Bu mesafe birkaç şekilde ölçülebilir. Öklidyen kümeler, nokta değerlerinin ortalaması ile tanımlanır ve bir 'merkez' noktası (centroid) içerir. Mesafeler bu merkeze olan uzaklıkla ölçülür. Öklidyen olmayan mesafeler ise 'kümeidroid' denen, diğer noktalara en yakın nokta ile tanımlanır. Kümeidroidler çeşitli şekillerde tanımlanabilir.
->
+> 
+> Kümeler, mesafe matrislerine, örneğin noktalar arasındaki mesafelere göre tanımlanır. Bu mesafe birkaç şekilde ölçülebilir. Öklidyen kümeler, nokta değerlerinin ortalamasıyla tanımlanır ve bir 'merkez' ya da merkez noktası içerir. Bu nedenle mesafeler, o merkeze olan uzaklıkla ölçülür. Öklidyen olmayan mesafelerde ise diğer noktalara en yakın nokta olan 'küme merkez noktaları' kullanılır. Küme merkez noktaları da çeşitli şekillerde tanımlanabilir.
+> 
 > 🎓 ['Kısıtlı'](https://wikipedia.org/wiki/Constrained_clustering)
+> 
+> [Kısıtlı Kümeleme](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) bu denetimsiz yönteme 'yarı denetimli' öğrenmeyi dâhil eder. Noktalar arasındaki ilişkiler 'bağlanamaz' veya 'bağlanmalı' olarak işaretlenir; böylece veri kümesine bazı kurallar zorunlu olarak uygulanır.
 >
-> [Kısıtlı Kümeleme](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf), denetimsiz yönteme 'yarı denetimli' öğrenmeyi tanıtır. Noktalar arasındaki ilişkiler 'bağlanamaz' veya 'zorunlu bağlanır' olarak işaretlenerek veri setine bazı kurallar getirilir.
->
-> Bir örnek: Bir algoritma, etiketsiz veya yarı etiketli bir veri kümesine serbest bırakılırsa, ürettiği kümeler düşük kalitede olabilir. Yukarıdaki örnekte kümeler 'yuvarlak müzik şeyleri', 'kare müzik şeyleri', 'üçgen şeyler' ve 'kurabiyeler' şeklinde gruplanabilir. Bazı kısıtlamalar veya izlenecek kurallar verilirse ("ürün plastiğe yapılmalı", "ürün müzik üretebilmeli"), bu algoritmanın daha iyi seçimler yapmasını sağlar.
->
+>Örneğin, etiketlenmemiş veya kısmen etiketlenmiş bir veri kümesi üzerinde bir algoritma serbestçe çalıştırılırsa, oluşturduğu kümelerin kalitesi düşük olabilir. Yukarıdaki örnekte kümeler, 'yuvarlak müzik nesneleri', 'kare müzik nesneleri', 'üçgen nesneler' ve 'kurabiyeler' biçiminde gruplandırılabilir. Bazı kısıtlar veya uyulacak kurallar verilirse ("nesne plastikten yapılmış olmalı", "nesne müzik üretebilmeli") bu, algoritmayı daha iyi seçimler yapmaya 'zorlamaya' yardımcı olabilir.
+> 
 > 🎓 'Yoğunluk'
->
-> 'Gürültülü' veri, 'yoğun' olarak kabul edilir. Kümelerindeki noktalar arasındaki mesafeler incelendiğinde daha seyrek veya daha yoğun, yani 'kalabalık' olabilir ve bu nedenle veri uygun kümeleme yöntemiyle analiz edilmelidir. [Bu makale](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html), gürültülü ve düzensiz küme yoğunluğuna sahip bir veri setini keşfetmek için K-Ortalamalar kümeleme ile HDBSCAN algoritmalarının farkını göstermektedir.
+> 
+> 'Gürültülü' veriler 'yoğun' kabul edilir. Kümelerin her birindeki noktalar arasındaki mesafeler incelendiğinde, verilerin az ya da çok yoğun veya 'kalabalık' olduğu görülebilir; dolayısıyla bu veriler uygun kümeleme yöntemiyle analiz edilmelidir. [Bu makale](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) eşit olmayan küme yoğunluğuna sahip gürültülü bir veri kümesini incelerken K-Means kümelemesi ile HDBSCAN algoritmalarını kullanmanın farkını gösteriyor.
 
-## Kümeleme Algoritmaları
+## Kümeleme algoritmaları
 
-100’den fazla kümeleme algoritması bulunmaktadır ve kullanımları mevcut verinin doğasına bağlıdır. Bazı büyük algoritmalara bakalım:
+100'den fazla kümeleme algoritması vardır ve bunların kullanımı eldeki verinin niteliğine bağlıdır. Başlıca algoritmalardan bazılarını ele alalım:
 
-- **Hiyerarşik kümeleme**. Bir nesne, daha uzak olan yerine yakın bir nesneye göre sınıflandırılırsa, kümeler üyelerinin diğer nesnelere olan mesafesine dayanarak oluşur. Scikit-learn’un aglomeratif kümelemesi hiyerarşiktir.
+- **Hiyerarşik kümeleme**. Bir nesne, daha uzaktaki bir nesneye göre değil de yakındaki bir nesneye yakınlığına göre sınıflandırılırsa, kümeler üyelerinin diğer nesnelere olan uzaklıkları temel alınarak oluşturulur. Scikit-learn'ün birleştirici kümelemesi hiyerarşiktir.
 
-   ![Hiyerarşik kümeleme Bilgi Grafiği](../../../../translated_images/tr/hierarchical.bf59403aa43c8c47.webp)
-   > Bilgi grafiği: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Hiyerarşik kümeleme bilgi grafiği](../../../../translated_images/tr/hierarchical.bf59403aa43c8c47.webp)
+   > Bilgi grafiğinin sahibi: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Merkez noktası kümelemesi**. Bu popüler algoritma, oluşturulacak küme sayısı 'k' seçimini gerektirir, ardından algoritma kümenin merkez noktasını belirler ve verileri bu noktanın etrafında toplar. [K-ortalama kümelenmesi](https://wikipedia.org/wiki/K-means_clustering), merkez noktası kümelemenin popüler bir versiyonudur. Merkez, en yakın ortalamaya göre belirlenir, bu yüzden adı böyledir. Kümeden olan karesel uzaklık minimize edilir.
+- **Merkez tabanlı kümeleme**. Bu popüler algoritmada önce oluşturulacak küme sayısı olan 'k' seçilir; ardından algoritma bir kümenin merkez noktasını belirler ve bu noktanın çevresinde veri toplar. [K-means kümeleme](https://wikipedia.org/wiki/K-means_clustering) merkez tabanlı kümelemenin popüler bir türüdür. Merkez, en yakın ortalamaya göre belirlenir; adı da buradan gelir. Küme içindeki kareli mesafe en aza indirilir.
 
-   ![Merkez noktası kümeleme Bilgi Grafiği](../../../../translated_images/tr/centroid.097fde836cf6c918.webp)
-   > Bilgi grafiği: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Merkez tabanlı kümeleme bilgi grafiği](../../../../translated_images/tr/centroid.097fde836cf6c918.webp)
+   > Bilgi grafiğinin sahibi: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Dağılıma dayalı kümeleme**. İstatistiksel modellemeye dayanan bu tür, bir veri noktasının kümeye ait olma olasılığını belirlemeye ve ona göre atamaya odaklanır. Gauss karışımı yöntemleri bu türe aittir.
+- **Dağılım tabanlı kümeleme**. İstatistiksel modellemeye dayanan dağılım tabanlı kümeleme, bir veri noktasının kümeye ait olma olasılığını belirlemeye ve noktayı buna göre atamaya odaklanır. Gauss karışım yöntemleri bu türe girer.
 
-- **Yoğunluğa dayalı kümeleme**. Veri noktaları, kendi aralarındaki yoğunluklarına veya birbirlerinin etrafında gruplanmalarına göre kümelere atanır. Grubun çok uzağındaki veri noktaları aykırı değer veya gürültü olarak kabul edilir. DBSCAN, Mean-shift ve OPTICS bu tür kümelemeye örnektir.
+- **Yoğunluk tabanlı kümeleme**. Veri noktaları, yoğunluklarına veya birbirlerinin çevresinde nasıl gruplandıklarına göre kümelere atanır. Gruptan uzaktaki veri noktaları aykırı değer ya da gürültü kabul edilir. DBSCAN, Mean-shift ve OPTICS bu kümeleme türüne girer.
 
-- **Kafes tabanlı kümeleme**. Çok boyutlu veri setleri için bir kafes oluşturulur ve veriler kafesin hücrelerine bölünerek kümeler oluşturulur.
+- **Izgara tabanlı kümeleme**. Çok boyutlu veri kümeleri için bir ızgara oluşturulur ve veriler ızgaranın hücrelerine dağıtılarak kümeler meydana getirilir.
 
-## Alıştırma - Verinizi Kümeleyin
+## Alıştırma - verilerinizi kümeleyin
 
-Kümeleme tekniği, uygun görselleştirmeyle çok desteklenir; bu yüzden müzik verimizi görselleştirmekle başlayalım. Bu alıştırma, verinin doğasına göre hangi kümeleme yöntemini en iyi şekilde kullanmamız gerektiğine karar vermemize yardımcı olacak.
+Kümeleme tekniği, uygun görselleştirmeyle büyük ölçüde desteklenir. Öyleyse müzik verilerimizi görselleştirerek başlayalım. Bu alıştırma, verinin niteliğine en uygun kümeleme yöntemlerini belirlememize yardımcı olacak.
 
-1. Bu klasördeki [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) dosyasını açın.
+1. Şu dosyayı açın: [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) bu klasördeki dosya.
 
-1. İyi veri görselleştirmesi için `Seaborn` paketini içe aktarın.
+1. Şunu içe aktarın: `Seaborn` iyi bir veri görselleştirme paketi.
 
     ```python
     !pip install seaborn
     ```
 
-1. [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv) dosyasından şarkı verilerini ekleyin. Şarkılar hakkında bazı verilerle bir dataframe yükleyin. Kütüphaneleri içe aktararak ve verileri dökerek keşfe hazır olun:
+1. Şuradaki şarkı verilerini ekleyin: [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Şarkılarla ilgili bazı verileri içeren bir dataframe yükleyin. Kütüphaneleri içe aktararak ve verileri görüntüleyerek bu verileri incelemeye hazırlanın:
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@ Kümeleme tekniği, uygun görselleştirmeyle çok desteklenir; bu yüzden müzi
     df.head()
     ```
 
-    Verinin ilk birkaç satırını kontrol edin:
+    Verilerin ilk birkaç satırını kontrol edin:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@ Kümeleme tekniği, uygun görselleştirmeyle çok desteklenir; bu yüzden müzi
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Dataframe hakkında biraz bilgi alın, `info()` çağırarak:
+1. Şunu çağırarak veri çerçevesi hakkında bilgi edinin: `info()`:
 
     ```python
     df.info()
     ```
 
-   Çıktı şu şekilde görünür:
+   Çıktı şöyle görünür:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,13 +163,13 @@ Kümeleme tekniği, uygun görselleştirmeyle çok desteklenir; bu yüzden müzi
     memory usage: 66.4+ KB
     ```
 
-1. Null değerler için iki kez kontrol yapın, `isnull()` çağırarak toplamın 0 olduğunu doğrulayın:
+1. Şunu çağırarak null değerleri yeniden kontrol edin: `isnull()` ve toplamın 0 olduğunu doğrulayın:
 
     ```python
     df.isnull().sum()
     ```
 
-    Sorun görünmüyor:
+    Görünüşe göre her şey yolunda:
 
     ```output
     name                0
@@ -192,28 +191,28 @@ Kümeleme tekniği, uygun görselleştirmeyle çok desteklenir; bu yüzden müzi
     dtype: int64
     ```
 
-1. Veriyi tanımlayın:
+1. Verileri açıklayın:
 
     ```python
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | uzunluk      | popülerlik | dans edilebilirlik | akustiklik | enerji   | enstrümantallik | canlılık | ses yüksekliği  | konuşma oranı | tempo      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | sayı | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | ortalama  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | standart sapma   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | minimum   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | maksimum   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Eğer üzerinde çalıştığımız kümeleme, etiketlenmiş veriye ihtiyaç duymayan denetimsiz bir yöntem ise, neden bu verileri etiketlerle gösteriyoruz? Veri keşif aşamasında bunlar kullanışlıdır, ancak kümeleme algoritmalarının çalışması için gerekli değillerdir. Sütun başlıklarını kaldırabilir ve veriye sütun numarası ile başvurabilirsiniz.
+> 🤔 Etiketli veri gerektirmeyen, denetimsiz bir yöntem olan kümeleme üzerinde çalışıyorsak, bu verileri neden etiketlerle gösteriyoruz? Veri keşfi aşamasında etiketler işe yarar, ancak kümeleme algoritmalarının çalışması için gerekli değildir. Sütun başlıklarını kaldırıp verilere sütun numaralarıyla da başvurabilirsiniz. 
 
-Verinin genel değerlerine bakın. Popülerlik değerinin '0' olabileceğini unutmayın, bu da sıralaması olmayan şarkıları gösterir. Bu tür kayıtları kısa sürede kaldıracağız.
+Verilerin genel değerlerine bakın. Popülerliğin '0' olabileceğini, bunun da sıralaması olmayan şarkıları gösterdiğini unutmayın. Bunları birazdan kaldıralım.
 
-1. En popüler türleri bulmak için bir barplot kullanın:
+1. En popüler türleri bulmak için çubuk grafik kullanın:
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@ Verinin genel değerlerine bakın. Popülerlik değerinin '0' olabileceğini unu
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/tr/popular.9c48d84b3386705f.webp)
+    ![en popüler](../../../../translated_images/tr/popular.9c48d84b3386705f.webp)
 
-✅ Daha fazla üst değer görmek isterseniz, `[:5]` ifadesini daha büyük bir değer ile değiştirebilir veya tamamen kaldırabilirsiniz.
+✅ Daha fazla en yüksek değeri görmek isterseniz, top `[:5]` değerini artırın veya tümünü görmek için kaldırın.
 
-Unutmayın, en popüler tür 'Missing' olarak tanımlanıyorsa, Spotify'ın onu sınıflandırmadığı anlamına gelir; bu yüzden bundan kurtulalım.
+En üstteki tür 'Missing' olarak gösterildiğinde, Spotify'ın bu türü sınıflandırmadığı anlamına gelir. Öyleyse bunu kaldıralım.
 
-1. Eksik verilerden kurtulmak için filtre uygulayın:
+1. Eksik verileri filtreleyerek kaldırın
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,11 +241,11 @@ Unutmayın, en popüler tür 'Missing' olarak tanımlanıyorsa, Spotify'ın onu 
     plt.title('Top genres',color = 'blue')
     ```
 
-    Şimdi türlere tekrar bakın:
+    Şimdi türleri yeniden kontrol edin:
 
     ![most popular](../../../../translated_images/tr/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Açıkça, en üst üç tür bu veri setine hakim. `afro dancehall`, `afropop` ve `nigerian pop` türlerine odaklanalım, ayrıca popülerlik değeri 0 olanları filtreleyelim (bu veride popülerlik ile sınıflandırılmamış ve amaçlarımız için gürültü olarak kabul edilebilir):
+1. Bu veri kümesinde açık ara en çok öne çıkan üç tür var. Şunlara odaklanalım: `afro dancehall`, `afropop`ve `nigerian pop`, ayrıca popülerlik değeri 0 olanları kaldırmak için veri kümesini filtreleyelim (yani veri kümesinde popülerlik değeriyle sınıflandırılmamışlar ve amaçlarımız açısından gürültü olarak kabul edilebilirler):
 
     ```python
     df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
@@ -258,7 +257,7 @@ Unutmayın, en popüler tür 'Missing' olarak tanımlanıyorsa, Spotify'ın onu 
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Verinin herhangi kuvvetli bir şekilde korelasyon gösterip göstermediğini hızlıca test edin:
+1. Verilerin belirgin bir şekilde korelasyon gösterip göstermediğini görmek için hızlı bir test yapın:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +265,21 @@ Unutmayın, en popüler tür 'Missing' olarak tanımlanıyorsa, Spotify'ın onu 
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/tr/correlation.a9356bb798f5eea5.webp)
+    ![korelasyonlar](../../../../translated_images/tr/correlation.a9356bb798f5eea5.webp)
 
-    Tek güçlü korelasyon `energy` ve `loudness` arasında, bu da çok şaşırtıcı değil çünkü yüksek sesli müzikler genellikle oldukça enerjiktir. Diğer korelasyonlar nispeten zayıf. Bir kümeleme algoritmasının bu veriden ne çıkaracağını görmek ilginç olacak.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Korelasyon nedensellik anlamına gelmez! Korelasyon kanıtımız var ama nedensellik kanıtımız yok. [Komik bir web sitesi](https://tylervigen.com/spurious-correlations) bu noktayı vurgulayan görseller içeriyor.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Bu dataset'te şarkının algılanan popülerliği ile dans edilebilirlik arasında bir yakınsama var mı? Bir FacetGrid, türden bağımsız olarak hizalanan iç içe halkalar olduğunu gösteriyor. Bu tür için Nijerya zevklerinin belirli bir dans edilebilirlik seviyesinde yakınsaması olabilir mi?
+Bu veri kümesinde bir şarkının algılanan popülerliği ile dans edilebilirliği arasında bir yakınlaşma var mı? FacetGrid, türden bağımsız olarak hizalanan eşmerkezli daireler olduğunu gösteriyor. Nijeryalıların bu türdeki müzik zevkleri belirli bir dans edilebilirlik düzeyinde birleşiyor olabilir mi?  
 
-✅ Farklı veri noktaları (energy, loudness, speechiness) ve daha fazla veya farklı müzik türleri deneyin. Neler keşfedebilirsiniz? Veri noktalarının genel yayılımını görmek için `df.describe()` tablosuna bakın.
+✅ Farklı veri noktalarını (enerji, ses yüksekliği, konuşma oranı) ve daha fazla ya da farklı müzik türünü deneyin. Neler keşfedebilirsiniz? Veri noktalarının genel dağılımını görmek için `df.describe()` tablosuna göz atın.
 
-### Egzersiz - veri dağılımı
+### Alıştırma - veri dağılımı
 
-Bu üç tür, popülerliklerine göre dans edilebilirlik algısında anlamlı farklılık gösteriyor mu?
+Bu üç tür, popülerliklerine göre dans edilebilirlik algısı bakımından önemli ölçüde farklı mı?
 
-1. Üç en iyi türün popülerlik ve dans edilebilirlik veri dağılımını, verilen x ve y eksenlerinde inceleyin.
+1. İlk üç türümüzün popülerlik ve dans edilebilirlik açısından veri dağılımını, belirli bir x ve y ekseni boyunca inceleyin.
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +291,15 @@ Bu üç tür, popülerliklerine göre dans edilebilirlik algısında anlamlı fa
     )
     ```
 
-    Genel bir yakınsama noktasının etrafında iç içe halkalar keşfedebilirsiniz, bu da noktaların dağılımını gösterir.
+    Noktaların dağılımını gösteren, genel bir yakınlaşma noktasının çevresindeki eşmerkezli daireleri keşfedebilirsiniz.
 
-    > 🎓 Bu örnek, veriyi sürekli bir olasılık yoğunluk eğrisi kullanarak temsil eden bir KDE (Kernel Yoğunluk Tahmini) grafiği kullanır. Bu, birden fazla dağılımla çalışırken veriyi yorumlamamızı sağlar.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Genel olarak, üç tür popülerlik ve dans edilebilirlik açısından gevşek bir şekilde hizalanmıştır. Bu gevşek hizalanmış veride kümeleri belirlemek zor olacaktır:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/tr/distribution.9be11df42356ca95.webp)
 
-1. Bir scatter plot (dağılım grafiği) oluşturun:
+1. Bir dağılım grafiği oluşturun:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +307,29 @@ Bu üç tür, popülerliklerine göre dans edilebilirlik algısında anlamlı fa
        .add_legend()
     ```
 
-    Aynı eksenlerin scatterplot'u benzer bir yakınsama deseni gösteriyor
+    Aynı eksenlerdeki bir dağılım grafiği benzer bir yakınlaşma örüntüsü gösteriyor
 
     ![Facetgrid](../../../../translated_images/tr/facetgrid.9b2e65ce707eba1f.webp)
 
-Genel olarak, kümeleme için veri kümelerini göstermek amacıyla scatterplotlar kullanılabilir, bu tür görselleştirmede ustalaşmak çok faydalıdır. Sonraki derste, bu filtrelenmiş veriyi kullanarak k-means kümeleme algoritmasıyla bu veride ilgi çekici şekilde örtüşen gruplar keşfedeceğiz.
+Genel olarak, kümeleme için veri kümelerini göstermek amacıyla dağılım grafiklerini kullanabilirsiniz; bu nedenle bu görselleştirme türünde ustalaşmak oldukça yararlıdır. Bir sonraki derste bu filtrelenmiş verileri alıp k-means kümelemesi kullanarak, ilginç biçimlerde örtüşüyor gibi görünen veri gruplarını keşfedeceğiz.
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀 Meydan okuma
 
-Bir sonraki derse hazırlık olarak, üretim ortamında keşfedip kullanabileceğiniz çeşitli kümeleme algoritmaları hakkında bir grafik hazırlayın. Kümeleme hangi tür problemleri çözmeye çalışıyor?
+Bir sonraki derse hazırlanmak için, keşfedip üretim ortamında kullanabileceğiniz çeşitli kümeleme algoritmaları hakkında bir grafik hazırlayın. Kümeleme hangi tür sorunları çözmeye çalışıyor?
 
-## [Ders Sonrası Quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## İnceleme & Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-Kümeleme algoritmalarını uygulamadan önce, öğrendiğimiz gibi, veri setinizin doğasını anlamak iyi bir fikirdir. Bu konu hakkında daha fazla bilgi edinmek için [buraya](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html) bakabilirsiniz.
+Öğrendiğimiz gibi, kümeleme algoritmalarını uygulamadan önce veri kümenizin yapısını anlamak iyi bir fikirdir. Bu konu hakkında daha fazla bilgi edinin [burada](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Bu faydalı makale](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) farklı veri şekillerine göre çeşitli kümeleme algoritmalarının nasıl davrandığını açıklamaktadır.
+[Bu faydalı makale](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) farklı veri şekilleri verildiğinde çeşitli kümeleme algoritmalarının nasıl davrandığını farklı yönleriyle açıklıyor.
 
 ## Ödev
 
-[Kümeleme için diğer görselleştirmeleri araştırın](assignment.md)
+[Kümeleme için başka görselleştirme yöntemlerini araştırın](assignment.md)
 
 ---
 

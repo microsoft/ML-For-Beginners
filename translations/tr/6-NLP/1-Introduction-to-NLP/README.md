@@ -1,105 +1,105 @@
-# Doğal Dil İşlemeye Giriş
+# Doğal dil işlemeye giriş
 
-Bu ders, *doğal dil işleme* alanının kısa bir tarihçesini ve önemli kavramlarını kapsar. Doğal dil işleme, *hesaplamalı dilbilim* alt alanlarından biridir.
+Bu derste, kısa bir tarihçeyi ve önemli kavramları ele alacağız&#58; *doğal dil işleme*, alanının bir alt dalı olan *hesaplamalı dilbilim*.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Giriş
 
-NLP (Doğal Dil İşleme), genellikle bilindiği gibi, makine öğreniminin uygulandığı ve üretim yazılımlarında kullanıldığı en bilinen alanlardan biridir.
+Yaygın olarak NLP diye bilinen doğal dil işleme, makine öğreniminin uygulandığı ve üretim yazılımlarında kullanıldığı en bilinen alanlardan biridir&#46;
 
-✅ Her gün kullandığınız ve muhtemelen içinde NLP bulunan bir yazılım düşünebilir misiniz? Peki ya düzenli olarak kullandığınız kelime işlem programları veya mobil uygulamalar?
+✅ Her gün kullandığınız ve muhtemelen NLP içeren bir yazılım düşünebilir misiniz? Peki ya düzenli kullandığınız kelime işlem programlarınız veya mobil uygulamalarınız?
 
-Bu derste şunları öğreneceksiniz:
+Şunları öğreneceksiniz&#58;
 
-- **Dillerin fikri**. Dillerin nasıl geliştiği ve başlıca çalışma alanlarının neler olduğu.
-- **Tanım ve kavramlar**. Bilgisayarların metni nasıl işlediği, ayrıştırma, dilbilgisi ve isim-fiil tanımlama gibi konular hakkında tanımlar ve kavramlar öğreneceksiniz. Bu derste bazı kodlama görevleri bulunuyor ve sonraki derslerde kodlamayı öğreneceğiniz birkaç önemli kavram tanıtılıyor.
+- **Dil kavramı**. Dillerin nasıl geliştiğini ve başlıca inceleme alanlarının neler olduğunu&#46;
+- **Tanım ve kavramlar**. Ayrıca ayrıştırma, dil bilgisi, isim ve fiilleri belirleme dahil, bilgisayarların metni nasıl işlediğine ilişkin tanım ve kavramları öğreneceksiniz&#46; Bu derste bazı kodlama görevleri bulunuyor ve sonraki derslerde kodlamayı öğreneceğiniz birkaç önemli kavram tanıtılıyor&#46;
 
-## Hesaplamalı Dilbilim
+## Hesaplamalı dilbilim
 
-Hesaplamalı dilbilim, bilgisayarların dillerle nasıl çalışabileceğini, hatta anlayabileceğini, çevirebileceğini ve iletişim kurabileceğini inceleyen, onlarca yıllık bir araştırma ve geliştirme alanıdır. Doğal dil işleme (NLP), bilgisayarların 'doğal' yani insan dillerini nasıl işleyebileceğine odaklanan ilgili bir alandır.
+Hesaplamalı dilbilim, bilgisayarların dillerle nasıl çalışabileceğini, hatta onları nasıl anlayıp çevirebileceğini ve diller aracılığıyla nasıl iletişim kurabileceğini inceleyen, onlarca yıllık bir araştırma ve geliştirme alanıdır&#46; Doğal dil işleme (NLP) ise bilgisayarların “doğal” dilleri, yani insan dillerini nasıl işleyebileceğine odaklanan bağlantılı bir alandır&#46;
 
-### Örnek - Telefon Dikte
+### Örnek &#45; telefonla dikte
 
-Telefonunuza yazmak yerine dikte ettiyseniz veya bir sanal asistana soru sorduysanız, konuşmanız metin formuna dönüştürülmüş ve ardından konuştuğunuz dilde *ayrıştırılmıştır*. Algılanan anahtar kelimeler, telefonun veya asistanın anlayabileceği ve işlem yapabileceği bir formata dönüştürülmüştür.
+Daha önce yazmak yerine telefonunuza dikte ettiyseniz veya sanal asistana bir soru sorduysanız, konuşmanız önce metne dönüştürülmüş, ardından konuştuğunuz dilden *ayrıştırılmış* olur&#46; Ardından algılanan anahtar sözcükler, telefonun veya asistanın anlayıp işlem yapabileceği bir biçime dönüştürülür&#46;
 
-![anlama](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Gerçek dilbilimsel anlama zordur! Görsel: [Jen Looper](https://twitter.com/jenlooper)
+![anlama](../../../../translated_images/tr/comprehension.619708fc5959b0f6.webp)
+> Gerçek dilsel anlama zordur! Görselin sahibi&#58; [Jen Looper](https://twitter.com/jenlooper)
 
-### Bu teknoloji nasıl mümkün hale geliyor?
+### Bu teknoloji nasıl mümkün oluyor?
 
-Bu, birinin bu işlemi gerçekleştiren bir bilgisayar programı yazması sayesinde mümkün hale geliyor. Birkaç on yıl önce, bazı bilim kurgu yazarları insanların çoğunlukla bilgisayarlarıyla konuşacağını ve bilgisayarların her zaman tam olarak ne demek istediklerini anlayacağını öngörmüştü. Ne yazık ki, bu birçok kişinin hayal ettiğinden daha zor bir problem olduğu ortaya çıktı ve bugün çok daha iyi anlaşılan bir problem olmasına rağmen, bir cümlenin anlamını anlamada 'mükemmel' doğal dil işlemeyi başarmada önemli zorluklar bulunmaktadır. Özellikle bir cümlede mizahı anlamak veya alay gibi duyguları tespit etmek söz konusu olduğunda bu oldukça zor bir problemdir.
+Bu, birinin bunu yapan bir bilgisayar programı yazmasıyla mümkün olur&#46; Birkaç on yıl önce bazı bilim kurgu yazarları, insanların çoğunlukla bilgisayarlarıyla konuşacağını ve bilgisayarların ne demek istediklerini her zaman tam olarak anlayacağını öngörmüştü&#46; Ne yazık ki bunun pek çok kişinin düşündüğünden daha zor bir sorun olduğu ortaya çıktı&#46; Günümüzde sorun çok daha iyi anlaşılıyor olsa da, bir cümlenin anlamını kavramak söz konusu olduğunda “kusursuz” doğal dil işlemeyi başarmanın önünde önemli zorluklar var&#46; Bir cümledeki mizahı anlamak veya alaycılık gibi duyguları tespit etmek söz konusu olduğunda bu özellikle zor bir sorun&#46;
 
-Bu noktada, okulda öğretmenin bir cümledeki dilbilgisi bölümlerini ele aldığı dersleri hatırlıyor olabilirsiniz. Bazı ülkelerde, öğrencilere dilbilgisi ve dilbilim ayrı bir ders olarak öğretilir, ancak birçok ülkede bu konular bir dil öğrenmenin bir parçası olarak öğretilir: ya ilkokulda birinci dilinizi (okuma ve yazmayı öğrenme) ya da ortaokul veya lisede ikinci bir dili öğrenirken. İsimleri fiillerden veya zarfları sıfatlardan ayırmada uzman değilseniz endişelenmeyin!
+Bu noktada, öğretmenin cümledeki dil bilgisi ögelerini anlattığı okul derslerini hatırlıyor olabilirsiniz&#46; Bazı ülkelerde öğrencilere dil bilgisi ve dilbilim ayrı bir ders olarak öğretilirken, birçok ülkede bu konular bir dil öğreniminin parçası olarak ele alınır&#58; ilkokulda ana diliniz (okuma ve yazmayı öğrenme) ve belki de ortaokulda ya da lisede ikinci bir dil&#46; İsimleri fiillerden ya da zarfları sıfatlardan ayırt etme konusunda uzman değilseniz endişelenmeyin!
 
-Eğer *basit geniş zaman* ile *şimdiki zamanın hikayesi* arasındaki farkı anlamakta zorlanıyorsanız, yalnız değilsiniz. Bu, birçok kişi için, hatta bir dilin ana konuşmacıları için bile zor bir şeydir. İyi haber şu ki, bilgisayarlar resmi kuralları uygulamada gerçekten iyidir ve bir cümleyi bir insan kadar iyi *ayrıştırabilen* kod yazmayı öğreneceksiniz. Daha sonra inceleyeceğiniz daha büyük zorluk ise bir cümlenin *anlamını* ve *duygusunu* anlamaktır.
+Şu ikisi arasındaki farkı anlamakta zorlanıyorsanız&#58; *geniş zaman* ile *şimdiki zaman*, yalnız değilsiniz&#46; Bu, ana dili o dil olanlar da dahil birçok kişi için zorlayıcıdır&#46; İyi haber şu ki bilgisayarlar biçimsel kuralları uygulamakta gerçekten iyidir ve bir cümleyi bir insan kadar iyi *ayrıştırabilen* kodlar yazmayı öğreneceksiniz&#46; Daha sonra inceleyeceğiniz asıl zorluk, bir cümlenin *anlamını*, ve *duygu tonunu*, anlamaktır&#46;
 
-## Ön Koşullar
+## Ön koşullar
 
-Bu ders için ana ön koşul, bu dersin dilini okuyup anlayabilmektir. Çözülecek matematik problemleri veya denklemler yoktur. Orijinal yazar bu dersi İngilizce yazmış olsa da, ders diğer dillere de çevrilmiştir, dolayısıyla bir çeviri okuyor olabilirsiniz. Farklı dillerin dilbilgisi kurallarını karşılaştırmak için kullanılan bazı örnekler vardır. Bu örnekler *çevirilmez*, ancak açıklayıcı metin çevrilir, bu nedenle anlam açık olmalıdır.
+Bu ders için temel ön koşul, dersin dilini okuyup anlayabilmektir&#46; Çözülmesi gereken matematik problemleri veya denklemler yoktur&#46; Dersi ilk yazan kişi İngilizce yazmış olsa da başka dillere de çevrilmiştir; dolayısıyla bir çevirisini okuyor olabilirsiniz&#46; Farklı dillerin dil bilgisi kurallarını karşılaştırmak için farklı dillerden çeşitli örnekler kullanılıyor (ve farklı dillerin dil bilgisi kuralları karşılaştırılıyor)&#46; Bu örnekler *çevrilmemiştir* ancak açıklayıcı metin çevrilmiştir; dolayısıyla anlam açık olmalıdır&#46;
 
-Kodlama görevleri için Python kullanacaksınız ve örnekler Python 3.8 ile yapılmıştır.
+Kodlama görevlerinde Python kullanacaksınız ve örnekler Python 3&#46;8 ile hazırlanmıştır&#46;
 
-Bu bölümde ihtiyacınız olanlar ve kullanacaklarınız:
+Bu bölümde şunlara ihtiyacınız olacak ve bunları kullanacaksınız&#58;
 
-- **Python 3 anlama**. Python 3 programlama dilini anlama, bu derste giriş, döngüler, dosya okuma, diziler kullanılıyor.
-- **Visual Studio Code + eklenti**. Visual Studio Code ve Python eklentisini kullanacağız. Ayrıca tercih ettiğiniz bir Python IDE'sini de kullanabilirsiniz.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob), Python için basitleştirilmiş bir metin işleme kütüphanesidir. TextBlob sitesindeki talimatları izleyerek sisteminize kurun (aşağıda gösterildiği gibi corpusları da yükleyin):
+- **Python 3&#39;te temel programlama**.  Python 3&#39;te programlama temelleri; bu derste girdi, döngüler, dosya okuma ve diziler kullanılıyor&#46;
+- **Visual Studio Code &#43; uzantı**. Visual Studio Code&#39;u ve Python uzantısını kullanacağız&#46; Dilerseniz seçtiğiniz bir Python IDE&#39;sini de kullanabilirsiniz&#46;
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) Python için basitleştirilmiş bir metin işleme kütüphanesidir&#46; Sisteminize yüklemek için TextBlob sitesindeki yönergeleri izleyin (aşağıda gösterildiği gibi derlemleri de yükleyin):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 İpucu: Python'u doğrudan VS Code ortamlarında çalıştırabilirsiniz. Daha fazla bilgi için [dokümanlara](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) göz atın.
+> 💡 İpucu&#58; Python&#39;ı doğrudan VS Code ortamlarında çalıştırabilirsiniz&#46; Daha fazla bilgi için [belgelere](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) bakın&#46;
 
-## Makinelerle Konuşmak
+## Makinelerle konuşmak
 
-Bilgisayarların insan dilini anlamasını sağlama çabalarının tarihi onlarca yıl öncesine dayanır ve doğal dil işlemeyi düşünen ilk bilim insanlarından biri *Alan Turing* idi.
+Bilgisayarların insan dilini anlamasını sağlamaya yönelik çalışmaların geçmişi onlarca yıl öncesine dayanır&#46; Doğal dil işlemeyi ele alan ilk bilim insanlarından biri *Alan Turing&#39;di*.
 
-### 'Turing Testi'
+### “Turing testi”
 
-Turing, 1950'lerde *yapay zeka* araştırmaları yaparken, bir insan ve bilgisayara (yazılı iletişim yoluyla) bir konuşma testi verilip, konuşmadaki insanın başka bir insanla mı yoksa bir bilgisayarla mı konuştuğundan emin olamadığı bir durumu düşündü.
+Turing, *yapay zekâ* üzerine 1950&#39;lerde araştırma yaparken, insan ve bilgisayara yazılı yazışma yoluyla (bir konuşma testi) uygulanıp uygulanamayacağını düşündü; bu konuşmadaki insan, başka bir insanla mı yoksa bilgisayarla mı yazıştığından emin olmayacaktı&#46;
 
-Eğer belirli bir uzunlukta bir konuşmadan sonra insan, cevapların bir bilgisayardan mı yoksa bir insandan mı geldiğini belirleyemezse, bilgisayarın *düşündüğü* söylenebilir mi?
+Belirli bir süre konuşmanın ardından insan, yanıtların bilgisayardan gelip gelmediğini anlayamazsa, bilgisayarın *düşündüğü*?
 
-### İlham - 'Taklit Oyunu'
+### söylenebilir miydi?
 
-Bu fikir, bir sorgulayıcının bir odada yalnız olduğu ve diğer odadaki iki kişinin sırasıyla erkek ve kadın olduğunu belirlemeye çalıştığı bir parti oyunu olan *Taklit Oyunu*ndan geldi. Sorgulayıcı notlar gönderebilir ve yazılı cevapların gizemli kişinin cinsiyetini ortaya çıkaracağı sorular düşünmeye çalışmalıdır. Tabii ki, diğer odadaki oyuncular sorgulayıcıyı yanıltmak veya kafa karıştırmak için soruları yanıltıcı bir şekilde cevaplamaya çalışırken aynı zamanda dürüstçe cevap veriyormuş gibi görünmeye çalışırlar.
+Esin kaynağı &#45; “taklit oyunu” *Bunun fikri, adı* Taklit Oyunu (olan bir parti oyunundan geliyordu&#46; Bu oyunda sorgulayıcı bir odada tek başına bulunur ve iki kişiden hangisinin) başka bir odada
 
-### Eliza'yı Geliştirmek
+### erkek, hangisinin kadın olduğunu belirlemekle görevlendirilir&#46; Sorgulayıcı notlar gönderebilir ve yazılı yanıtları gizemli kişinin cinsiyetini ortaya çıkaracak sorular bulmaya çalışmalıdır&#46; Elbette diğer odadaki oyuncular, sorgulayıcıyı yanıltacak veya kafasını karıştıracak şekilde yanıt vererek onu kandırmaya çalışırken dürüstçe yanıt veriyormuş izlenimi de yaratırlar&#46;
 
-1960'larda MIT'den bir bilim insanı olan *Joseph Weizenbaum*, insanlara sorular soran ve onların cevaplarını anlıyormuş gibi görünen bir bilgisayar 'terapisti' olan [*Eliza*](https://wikipedia.org/wiki/ELIZA)'yı geliştirdi. Ancak, Eliza bir cümleyi ayrıştırıp belirli dilbilgisi yapıları ve anahtar kelimeleri tanımlayarak makul bir cevap verebilse de, cümleyi *anladığı* söylenemezdi. Eliza'ya "**Ben** <u>üzgün</u>üm" formatında bir cümle sunulursa, cümledeki kelimeleri yeniden düzenleyip yerine koyarak "Ne zamandır **sen** <u>üzgün</u>sün?" şeklinde bir cevap oluşturabilirdi.
+1960&#39;larda MIT&#39;de çalışan *Joseph Weizenbaum* geliştirdi [*Eliza&#39;yı*](https://wikipedia.org/wiki/ELIZA), insana sorular soran ve yanıtlarını anlıyormuş izlenimi veren bir bilgisayar “terapistini”&#46; Ancak Eliza bir cümleyi ayrıştırıp belirli dil bilgisi yapılarını ve anahtar sözcükleri saptayarak makul bir yanıt verebilse de, cümleyi *anladığı* söylenemezdi&#46; Eliza&#39;ya şu biçimde bir cümle verilirse&#58; "**Ben** <u>üzgünüm</u>”, yanıt olarak “Ne zamandır **üzgünsün** <u>?” demek için cümledeki sözcüklerin yerini değiştirebilir ve bazılarını başka sözcüklerle değiştirebilirdi&#46; Bu, Eliza&#39;nın ifadeyi anladığı ve devam sorusu sorduğu izlenimini veriyordu; oysa gerçekte zaman kipini değiştiriyor ve birkaç sözcük ekliyordu&#46; Eliza yanıt verebileceği bir anahtar sözcüğü belirleyemezse, bunun yerine pek çok farklı ifadeye uyabilecek rastgele bir yanıt verirdi&#46; Örneğin kullanıcı şunu yazarsa Eliza kolayca kandırılabilirdi&#58;</u>". 
 
-Bu, Eliza'nın ifadeyi anladığı ve takip eden bir soru sorduğu izlenimini veriyordu, oysa gerçekte sadece zamanı değiştiriyor ve bazı kelimeler ekliyordu. Eliza, yanıt verebileceği bir anahtar kelimeyi tanımlayamazsa, bunun yerine birçok farklı ifadeye uygulanabilecek rastgele bir yanıt verirdi. Örneğin, bir kullanıcı "**Sen** bir <u>bisiklet</u>sin" yazarsa, "Ne zamandır **ben** bir <u>bisiklet</u>im?" şeklinde bir yanıt verebilirdi, daha mantıklı bir yanıt yerine.
+“Bu, Eliza&#39;nın ifadeyi anladığı ve devam sorusu sorduğu izlenimini veriyordu; oysa gerçekte zaman kipini değiştiriyor ve birkaç sözcük ekliyordu&#46; Eliza yanıt verebileceği bir anahtar sözcüğü belirleyemezse, bunun yerine pek çok farklı ifadeye uyabilecek rastgele bir yanıt verirdi&#46; Örneğin kullanıcı şunu yazarsa Eliza kolayca kandırılabilirdi&#58; "**Sen** bir <u>bisikletsin</u>”, “Ne zamandır **ben** bir <u>bisikletim</u>?” diye yanıtlayabilirdi; daha mantıklı bir yanıt vermek yerine&#46;
 
-[![Eliza ile Sohbet](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Eliza ile Sohbet")
+[![Eliza ile sohbet](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Yukarıdaki görsele tıklayarak orijinal ELIZA programı hakkında bir video izleyebilirsiniz.
+> 🎥 İlk ELIZA programı hakkındaki videoyu izlemek için yukarıdaki görsele tıklayın
 
-> Not: [Eliza'nın](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) 1966'da yayınlanan orijinal açıklamasını bir ACM hesabınız varsa okuyabilirsiniz. Alternatif olarak, Eliza hakkında [wikipedia](https://wikipedia.org/wiki/ELIZA)'dan bilgi edinebilirsiniz.
+> Not&#58; Orijinal açıklamayı şu kaynaktan okuyabilirsiniz&#58; [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) 1966&#39;da yayımlanmıştır; bunun için bir ACM hesabınız olmalıdır&#46; Alternatif olarak Eliza hakkında şu kaynaktan bilgi edinebilirsiniz&#58; [Vikipedi](https://wikipedia.org/wiki/ELIZA)
 
-## Egzersiz - Temel Bir Konuşma Botu Kodlama
+## Alıştırma &#45; temel bir sohbet botu kodlama
 
-Eliza gibi bir konuşma botu, kullanıcı girdisini alan ve anlamış gibi görünerek akıllıca yanıt veren bir programdır. Eliza'nın aksine, botumuzun akıllı bir konuşma yapıyormuş gibi görünmesini sağlayan birkaç kuralı olmayacak. Bunun yerine, botumuz yalnızca bir yeteneğe sahip olacak: rastgele yanıtlarla neredeyse herhangi bir basit konuşmayı sürdürmek.
+Eliza gibi bir sohbet botu, kullanıcıdan girdi alan ve onu anlıyor, akıllıca yanıt veriyormuş gibi görünen bir programdır&#46; Eliza&#39;nın aksine botumuz, akıllı bir sohbet yürütüyormuş izlenimi veren birden fazla kurala sahip olmayacak&#46; Bunun yerine botumuzun tek bir becerisi olacak&#58; sıradan sohbetlerin neredeyse hepsinde işe yarayabilecek rastgele yanıtlarla konuşmayı sürdürmek&#46;
 
 ### Plan
 
-Bir konuşma botu oluştururken adımlarınız:
+Bir sohbet botu oluştururken izleyeceğiniz adımlar&#58;
 
-1. Kullanıcıya botla nasıl etkileşim kuracağına dair talimatları yazdırın
+1. Kullanıcıya botla nasıl etkileşim kuracağını açıklayan yönergeleri yazdırın
 2. Bir döngü başlatın
-   1. Kullanıcı girdisini kabul edin
-   2. Kullanıcı çıkmak istediğini belirtirse çıkın
-   3. Kullanıcı girdisini işleyin ve yanıtı belirleyin (bu durumda yanıt, olası genel yanıtlar listesinden rastgele bir seçimdir)
+   1. Kullanıcı girdisini alın
+   2. Kullanıcı çıkmak istediyse döngüden çıkın
+   3. Kullanıcı girdisini işleyip yanıtı belirleyin (bu durumda yanıt, olası genel yanıtlar listesinden rastgele seçilir)
    4. Yanıtı yazdırın
-3. Adım 2'ye geri dönün
+3. 2&#46; adıma dönün
 
-### Botu Oluşturma
+### Botu oluşturma
 
-Şimdi botu oluşturalım. Öncelikle bazı ifadeleri tanımlayarak başlayacağız.
+Şimdi botu oluşturalım&#46; Önce birkaç ifade tanımlayacağız&#46;
 
-1. Aşağıdaki rastgele yanıtlarla Python'da bu botu kendiniz oluşturun:
+1. Aşağıdaki rastgele yanıtları kullanarak bu botu Python&#39;da kendiniz oluşturun&#58;
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Bir konuşma botu oluştururken adımlarınız:
                         "Did you catch the game last night?"]
     ```
 
-    İşte size rehberlik edecek bazı örnek çıktılar (kullanıcı girdisi `>` ile başlayan satırlarda):
+    Size yol göstermesi için örnek bir çıktı aşağıda verilmiştir (kullanıcı girdisi, şu satırlarda yer alır&#58; `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,32 +133,32 @@ Bir konuşma botu oluştururken adımlarınız:
     It was nice talking to you, goodbye!
     ```
 
-    Görev için olası bir çözüm [burada](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Görev için olası çözümlerden biri [burada](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Dur ve düşün
+    ✅ Stop and consider
 
-    1. Rastgele yanıtların birini botun gerçekten onları anladığına inandırabileceğini düşünüyor musunuz?
-    2. Botun daha etkili olması için hangi özelliklere ihtiyacı olurdu?
-    3. Bir bot gerçekten bir cümlenin anlamını 'anlayabilseydi', önceki cümlelerin anlamını bir konuşmada 'hatırlaması' gerekir miydi?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀 Meydan okuma
 
-Yukarıdaki "dur ve düşün" unsurlarından birini seçin ve ya kodda uygulamaya çalışın ya da kağıt üzerinde bir çözüm yazın (sözde kod kullanarak).
+Yukarıdaki “Durup düşünün” öğelerinden birini seçin ve bunu kodla uygulamaya çalışın ya da sözde kod kullanarak kâğıt üzerinde bir çözüm yazın&#46;
 
-Bir sonraki derste, doğal dili ayrıştırma ve makine öğrenimi için bir dizi başka yaklaşımı öğreneceksiniz.
+Bir sonraki derste doğal dili ayrıştırmaya ve makine öğrenimine yönelik başka yaklaşımlar öğreneceksiniz&#46;
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-Aşağıdaki referanslara göz atarak daha fazla okuma fırsatları değerlendirin.
+Daha fazla okuma için aşağıdaki kaynaklara göz atın&#46;
 
-### Referanslar
+### Kaynakça
 
-1. Schubert, Lenhart, "Hesaplamalı Dilbilim", *Stanford Felsefe Ansiklopedisi* (Bahar 2020 Baskısı), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton Üniversitesi "WordNet Hakkında." [WordNet](https://wordnet.princeton.edu/). Princeton Üniversitesi. 2010. 
+1. Schubert, Lenhart, “Computational Linguistics”, *The Stanford Encyclopedia of Philosophy* (2020 İlkbahar Sürümü), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton Üniversitesi, “About WordNet&#46;” [WordNet](https://wordnet.princeton.edu/)&#46; Princeton Üniversitesi&#46; 2010&#46; 
 
 ## Ödev 
 
@@ -166,5 +166,7 @@ Aşağıdaki referanslara göz atarak daha fazla okuma fırsatları değerlendir
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

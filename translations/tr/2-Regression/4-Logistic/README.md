@@ -1,77 +1,77 @@
-# Kategorileri Tahmin Etmek İçin Lojistik Regresyon
+# Kategorileri tahmin etmek için lojistik regresyon
 
-![Lojistik ve doğrusal regresyon infografiği](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Lojistik ve doğrusal regresyon infografiği](../../../../translated_images/tr/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Bu ders R dilinde de mevcut!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Bu ders R dilinde sunulmaktadır!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Giriş
 
-Regresyon üzerine olan bu son derste, temel _klasik_ ML tekniklerinden biri olan Lojistik Regresyonu inceleyeceğiz. Bu tekniği, ikili kategorileri tahmin etmek için desenler keşfetmek amacıyla kullanabilirsiniz. Bu şeker çikolata mı değil mi? Bu hastalık bulaşıcı mı değil mi? Bu müşteri bu ürünü seçer mi seçmez mi?
+Regresyon konusundaki bu son derste, temel _klasik_ ML tekniklerinden biri olan Lojistik Regresyonu inceleyeceğiz. İkili kategorileri tahmin etmeye yönelik örüntüleri keşfetmek için bu tekniği kullanabilirsiniz. Bu şekerleme çikolatalı mı değil mi? Bu hastalık bulaşıcı mı değil mi? Bu müşteri bu ürünü tercih edecek mi etmeyecek mi? 
 
 Bu derste şunları öğreneceksiniz:
 
-- Veri görselleştirme için yeni bir kütüphane
+- Veri görselleştirme için yeni bir kitaplık
 - Lojistik regresyon teknikleri
 
-✅ Bu tür regresyonla çalışma konusundaki bilginizi şu [Öğrenme modülünde](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott) derinleştirin.
+Bu regresyon türüyle çalışma konusundaki anlayışınızı şu bölümde [öğrenme modülünde](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Ön Koşul
+## Ön koşul
 
-Balkabağı verisiyle çalıştıktan sonra, üzerinde çalışabileceğimiz bir ikili kategori olduğunu fark edecek kadar aşina olduk: `Renk`.
+Kabak verileriyle çalıştıktan sonra, üzerinde çalışabileceğimiz tek bir ikili kategori olduğunu anlayacak kadar veriye aşinayız: `Color`.
 
-Bazı değişkenlere dayanarak, _belirli bir balkabağının muhtemelen hangi renkte olacağını_ (turuncu 🎃 veya beyaz 👻) tahmin etmek için bir lojistik regresyon modeli oluşturalım.
+Bazı değişkenler verildiğinde _belirli bir kabağın hangi renkte olacağını tahmin etmek için_ (turuncu 🎃 mu beyaz 👻 mı).
 
-> Regresyonla ilgili bir ders grubunda neden ikili sınıflandırmadan bahsediyoruz? Sadece dilsel kolaylık için, çünkü lojistik regresyon [aslında bir sınıflandırma yöntemi](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), ancak doğrusal tabanlı bir yöntemdir. Veriyi sınıflandırmanın diğer yollarını bir sonraki ders grubunda öğrenin.
+> Regresyon başlığı altındaki bir derste neden ikili sınıflandırmadan söz ediyoruz? Yalnızca dilsel kolaylık için; çünkü lojistik regresyon [aslında bir sınıflandırma yöntemidir](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), ancak doğrusal temellidir. Sonraki ders grubunda verileri sınıflandırmanın başka yollarını öğrenin.
 
-## Soruyu Tanımlayın
+## Soruyu tanımlayın
 
-Amacımız için bunu bir ikili olarak ifade edeceğiz: 'Beyaz' veya 'Beyaz Değil'. Veri setimizde ayrıca 'çizgili' bir kategori var, ancak çok az örneği olduğu için bunu kullanmayacağız. Zaten veri setinden eksik değerleri kaldırdığımızda bu kategori kayboluyor.
+Amacımız doğrultusunda bunu ikili biçimde ifade edeceğiz: “Beyaz” veya “Beyaz Değil”. Veri kümemizde “Çizgili” adlı bir kategori de var, ancak bu kategoride çok az örnek bulunduğundan onu kullanmayacağız. Her durumda, veri kümesindeki null değerleri kaldırdığımızda bu kategori ortadan kalkıyor.
 
-> 🎃 Eğlenceli bilgi: Beyaz balkabaklarına bazen 'hayalet' balkabakları diyoruz. Oyması çok kolay değil, bu yüzden turuncu olanlar kadar popüler değiller ama oldukça havalı görünüyorlar! Bu yüzden sorumuzu şu şekilde de yeniden formüle edebiliriz: 'Hayalet' veya 'Hayalet Değil'. 👻
+> 🎃 Eğlenceli bir bilgi: Beyaz kabaklara bazen “hayalet” kabağı deriz. Oyması pek kolay olmadığından turuncu olanlar kadar popüler değiller ama havalı görünüyorlar! Dolayısıyla sorumuzu “Hayalet” veya “Hayalet Değil” şeklinde de yeniden ifade edebiliriz. 👻
 
-## Lojistik Regresyon Hakkında
+## Lojistik regresyon hakkında
 
-Lojistik regresyon, daha önce öğrendiğiniz doğrusal regresyondan birkaç önemli şekilde farklıdır.
+Lojistik regresyon, daha önce öğrendiğiniz doğrusal regresyondan birkaç önemli açıdan farklıdır.
 
-[![Başlangıç Seviyesi ML - Makine Öğrenimi Sınıflandırması için Lojistik Regresyonu Anlama](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "Başlangıç Seviyesi ML - Makine Öğrenimi Sınıflandırması için Lojistik Regresyonu Anlama")
+[![Yeni başlayanlar için ML - Makine öğrenmesi sınıflandırması için Lojistik Regresyonu anlama](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Lojistik regresyon hakkında kısa bir video özeti için yukarıdaki görsele tıklayın.
+> 🎥 Lojistik regresyona dair kısa bir video özeti için yukarıdaki görsele tıklayın.
 
-### İkili Sınıflandırma
+### İkili sınıflandırma
 
-Lojistik regresyon, doğrusal regresyonla aynı özellikleri sunmaz. İlki, bir ikili kategori ("beyaz veya beyaz değil") hakkında tahmin sunarken, ikincisi sürekli değerleri tahmin edebilir, örneğin bir balkabağının kökeni ve hasat zamanı verildiğinde, _fiyatının ne kadar artacağını_.
+Lojistik regresyon, doğrusal regresyonla aynı özellikleri sunmaz. İlki, ikili bir kategori için tahmin sunar (“beyaz mı, beyaz değil mi”) oysa ikincisi sürekli değerleri tahmin edebilir; örneğin, kabağın yetiştiği yer ve hasat zamanı verildiğinde _fiyatının ne kadar artacağını_.
 
-![Balkabağı sınıflandırma modeli](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
+![Kabak sınıflandırma modeli](../../../../translated_images/tr/pumpkin-classifier.562771f104ad5436.webp)
 > İnfografik: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Diğer Sınıflandırmalar
+### Diğer sınıflandırmalar
 
-Lojistik regresyonun başka türleri de vardır, bunlar arasında çok terimli ve sıralı olanlar bulunur:
+Çok terimli ve sıralı lojistik regresyon da dahil olmak üzere başka türler de vardır:
 
-- **Çok Terimli**, birden fazla kategori içerir - "Turuncu, Beyaz ve Çizgili".
-- **Sıralı**, mantıksal olarak sıralanmış kategoriler içerir, örneğin sonuçlarımızı mantıksal olarak sıralamak istiyorsak, belirli bir sayıda boyutlara göre sıralanmış balkabakları (mini, küçük, orta, büyük, XL, XXL).
+- **Çok terimli**, birden fazla kategori içermesi anlamına gelir: “Turuncu, Beyaz ve Çizgili”.
+- **Sıralı**, sıralı kategoriler kullanır; sonuçlarımızı, sınırlı sayıda boyuta göre sınıflandırılmış kabaklarımız gibi, mantıksal bir sıraya koymak istediğimizde yararlıdır (mini, küçük, orta, büyük, çok büyük, ekstra büyük).
 
-![Çok terimli vs sıralı regresyon](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Çok terimli ve sıralı regresyon](../../../../translated_images/tr/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Değişkenlerin Korelasyonlu Olması GEREKMEZ
+### Değişkenlerin birbiriyle ilişkili olması GEREKMEZ
 
-Doğrusal regresyonun daha fazla korelasyonlu değişkenlerle daha iyi çalıştığını hatırlıyor musunuz? Lojistik regresyon bunun tersidir - değişkenlerin uyumlu olması gerekmez. Bu, zayıf korelasyonlara sahip olan bu veri için işe yarar.
+Doğrusal regresyonun, değişkenler birbiriyle daha ilişkili olduğunda daha iyi çalıştığını hatırlıyor musunuz? Lojistik regresyonda bunun tam tersi geçerlidir: değişkenlerin birbiriyle uyumlu olması gerekmez. Değişkenler arasındaki ilişkilerin görece zayıf olduğu bu veri kümesi için bu durum işe yarar.
 
-### Çok Temiz Veri Gerekir
+### Çok miktarda temiz veriye ihtiyacınız var
 
-Lojistik regresyon, daha fazla veri kullanıldığında daha doğru sonuçlar verir; küçük veri setimiz bu görev için optimal değildir, bunu aklınızda bulundurun.
+Daha fazla veri kullanırsanız lojistik regresyon daha doğru sonuçlar verir. Küçük veri kümemiz bu görev için ideal değil; bunu aklınızda bulundurun.
 
-[![Başlangıç Seviyesi ML - Lojistik Regresyon için Veri Analizi ve Hazırlığı](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "Başlangıç Seviyesi ML - Lojistik Regresyon için Veri Analizi ve Hazırlığı")
+[![Yeni başlayanlar için ML - Lojistik Regresyon için Veri Analizi ve Hazırlama](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Doğrusal regresyon için veri hazırlığı hakkında kısa bir video özeti için yukarıdaki görsele tıklayın.
+> 🎥 Doğrusal regresyon için veri hazırlamaya dair kısa bir video özeti için yukarıdaki görsele tıklayın
 
-✅ Lojistik regresyona uygun veri türlerini düşünün.
+✅ Lojistik regresyona uygun olabilecek veri türlerini düşünün
 
-## Alıştırma - Veriyi Düzenleme
+## Alıştırma - verileri düzenleme
 
-Öncelikle, eksik değerleri kaldırarak ve yalnızca bazı sütunları seçerek veriyi biraz temizleyin:
+Önce null değerleri kaldırıp yalnızca bazı sütunları seçerek verileri biraz temizleyelim:
 
 1. Aşağıdaki kodu ekleyin:
 
@@ -89,13 +89,13 @@ Lojistik regresyon, daha fazla veri kullanıldığında daha doğru sonuçlar ve
     pumpkins.info
     ```
 
-### Görselleştirme - Kategorik Grafik
+### Görselleştirme - kategorik grafik
 
-Şimdiye kadar balkabağı verilerini içeren [başlangıç not defterini](../../../../2-Regression/4-Logistic/notebook.ipynb) yüklediniz ve `Renk` dahil birkaç değişken içeren bir veri setini koruyacak şekilde temizlediniz. Not defterinde veri çerçevesini farklı bir kütüphane kullanarak görselleştirelim: [Seaborn](https://seaborn.pydata.org/index.html), daha önce kullandığımız Matplotlib üzerine inşa edilmiştir.
+Şimdiye kadar kabak verilerini içeren [başlangıç not defterini](./notebook.ipynb) yeniden yüklediniz ve aşağıdakiler de dahil olmak üzere birkaç değişken içeren bir veri kümesini koruyacak şekilde temizlediniz `Color`. Veri çerçevesini, daha önce kullandığımız Matplotlib üzerine kurulu farklı bir kitaplık olan [Seaborn](https://seaborn.pydata.org/index.html)ile not defterinde görselleştirelim. 
 
-Seaborn, verilerinizi görselleştirmenin bazı güzel yollarını sunar. Örneğin, `Çeşit` ve `Renk` için veri dağılımlarını kategorik bir grafikte karşılaştırabilirsiniz.
+Seaborn, verilerinizi görselleştirmek için bazı kullanışlı yöntemler sunar. Örneğin, bir kategorik grafikte her bir `Variety` ve `Color` için veri dağılımlarını karşılaştırabilirsiniz.
 
-1. Balkabağı verilerimiz `pumpkins` kullanarak ve her balkabağı kategorisi (turuncu veya beyaz) için bir renk eşlemesi belirterek `catplot` işlevini kullanarak böyle bir grafik oluşturun:
+1. Kabak verilerimizi kullanarak ve her kabak kategorisi için bir renk eşlemesi belirterek `catplot` işlevini `pumpkins`kullanıp böyle bir grafik oluşturun (turuncu veya beyaz):
 
     ```python
     import seaborn as sns
@@ -111,19 +111,18 @@ Seaborn, verilerinizi görselleştirmenin bazı güzel yollarını sunar. Örne�
     )
     ```
 
-    ![Görselleştirilmiş verilerin bir ızgarası](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Görselleştirilmiş verilerin ızgarası](../../../../translated_images/tr/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Verilere bakarak, Renk verisinin Çeşit ile nasıl ilişkili olduğunu görebilirsiniz.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Bu kategorik grafiğe dayanarak, hangi ilginç keşifleri hayal edebilirsiniz?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Veri Ön İşleme: Özellik ve Etiket Kodlama
+### Veri ön işleme: özellik ve etiket kodlama
+Kabak veri kümemizdeki tüm sütunların değerleri dizelerdir. Kategorik verilerle çalışmak insanlar için sezgiseldir, ancak makineler için değildir. Makine öğrenmesi algoritmaları sayılarla iyi çalışır. Bu nedenle kodlama, veri ön işleme aşamasında çok önemli bir adımdır; çünkü kategorik verileri hiçbir bilgiyi kaybetmeden sayısal verilere dönüştürmemizi sağlar. İyi kodlama, iyi bir model oluşturmaya yardımcı olur.
 
-Balkabağı veri setimiz tüm sütunları için metin değerleri içeriyor. Kategorik verilerle çalışmak insanlar için sezgisel olsa da makineler için değildir. Makine öğrenimi algoritmaları sayılarla daha iyi çalışır. Bu nedenle kodlama, veri ön işleme aşamasında çok önemli bir adımdır, çünkü kategorik verileri sayısal verilere dönüştürmemizi sağlar ve hiçbir bilgi kaybı yaşanmaz. İyi bir kodlama, iyi bir model oluşturmayı sağlar.
+Özellik kodlama için başlıca iki kodlayıcı türü vardır:
 
-Özellik kodlama için iki ana kodlayıcı türü vardır:
-
-1. Sıralı kodlayıcı: Sıralı değişkenler için uygundur, bunlar kategorik değişkenlerdir ve verileri mantıksal bir sıralamayı takip eder, örneğin veri setimizdeki `Ürün Boyutu` sütunu. Her kategori bir sayı ile temsil edilir, bu sayı sütundaki kategorinin sırasıdır.
+1. Sıralı kodlayıcı: Verileri mantıksal bir sıralamaya sahip kategorik değişkenlere, örneğin veri kümemizdeki `Item Size` sütununa uygundur. Her kategorinin sütundaki sırasını gösteren bir sayıyla temsil edildiği bir eşleme oluşturur.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -133,7 +132,7 @@ Balkabağı veri setimiz tüm sütunları için metin değerleri içeriyor. Kate
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Kategorik kodlayıcı: Mantıksal bir sıralamayı takip etmeyen kategorik değişkenler için uygundur, veri setimizdeki `Ürün Boyutu` dışındaki tüm özellikler gibi. Bu bir tek-seçim kodlamasıdır, yani her kategori bir ikili sütunla temsil edilir: kodlanmış değişken, balkabağı o Çeşide aitse 1, değilse 0 olur.
+2. Kategorik kodlayıcı: Verileri mantıksal bir sıralamaya sahip olmayan kategorik değişkenlere, örneğin veri kümemizdeki `Item Size` dışındaki tüm özelliklere uygundur. Bu, one-hot kodlamadır; yani her kategori ikili bir sütunla temsil edilir: Kodlanmış değişken, kabak söz konusu Çeşit'e aitse 1, değilse 0 değerini alır.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -141,8 +140,7 @@ Balkabağı veri setimiz tüm sütunları için metin değerleri içeriyor. Kate
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Sonrasında, `ColumnTransformer` kullanılarak birden fazla kodlayıcı tek bir adımda birleştirilir ve uygun sütunlara uygulanır.
+Ardından, `ColumnTransformer` birden çok kodlayıcıyı tek bir adımda birleştirmek ve bunları uygun sütunlara uygulamak için kullanılır.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -155,8 +153,7 @@ Sonrasında, `ColumnTransformer` kullanılarak birden fazla kodlayıcı tek bir 
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Öte yandan, etiketi kodlamak için, scikit-learn `LabelEncoder` sınıfını kullanırız, bu sınıf etiketleri normalleştirmeye yardımcı olur, böylece yalnızca 0 ile n_classes-1 (burada, 0 ve 1) arasında değerler içerir.
+Öte yandan, etiketi kodlamak için scikit-learn'ün `LabelEncoder` sınıfını kullanırız. Bu yardımcı sınıf, etiketleri yalnızca 0 ile n_classes-1 (arasındaki değerleri içerecek şekilde normalleştirir (burada 0 ve 1).).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -164,18 +161,17 @@ Sonrasında, `ColumnTransformer` kullanılarak birden fazla kodlayıcı tek bir 
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-Özellikleri ve etiketi kodladıktan sonra, bunları yeni bir veri çerçevesi `encoded_pumpkins` içine birleştirebiliriz.
+Özellikleri ve etiketi kodladıktan sonra bunları yeni bir veri çerçevesinde birleştirebiliriz `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
+✅ Sıralı kodlayıcı kullanmanın `Item Size` sütunu için avantajları nelerdir?
 
-✅ `Ürün Boyutu` sütunu için sıralı kodlayıcı kullanmanın avantajları nelerdir?
+### Değişkenler arasındaki ilişkileri inceleme
 
-### Değişkenler Arasındaki İlişkileri Analiz Etme
-
-Verilerimizi ön işleme yaptıktan sonra, özellikler ve etiket arasındaki ilişkileri analiz ederek modelin etiketi özelliklere dayanarak ne kadar iyi tahmin edebileceği hakkında bir fikir edinebiliriz. Bu tür bir analizi yapmanın en iyi yolu veriyi görselleştirmektir. `Ürün Boyutu`, `Çeşit` ve `Renk` arasındaki ilişkileri kategorik bir grafikte görselleştirmek için tekrar Seaborn `catplot` işlevini kullanacağız. Veriyi daha iyi görselleştirmek için kodlanmış `Ürün Boyutu` sütununu ve kodlanmamış `Çeşit` sütununu kullanacağız.
+Verilerimizi artık ön işleme tabi tuttuğumuza göre, özellikler verildiğinde modelin etiketi ne kadar iyi tahmin edebileceği hakkında fikir edinmek için özelliklerle etiket arasındaki ilişkileri inceleyebiliriz.
+Bu tür bir analizi gerçekleştirmenin en iyi yolu verileri grafiğe dökmektir. İlişkileri görselleştirmek için yine Seaborn'un `catplot` işlevini kullanacağız; bu işlev `Item Size`,  `Variety` ve `Color` arasındaki ilişkileri kategorik bir grafikte gösterir. Verileri daha iyi çizebilmek için kodlanmış `Item Size` sütununu ve kodlanmamış `Variety` sütununu kullanacağız.
 
 ```python
     palette = {
@@ -194,16 +190,15 @@ Verilerimizi ön işleme yaptıktan sonra, özellikler ve etiket arasındaki ili
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
+![Görselleştirilmiş verilerin catplot grafiği](../../../../translated_images/tr/pumpkins_catplot_2.87a354447880b388.webp)
 
-![Görselleştirilmiş verilerin bir kategorik grafiği](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+### Bir swarm grafiği kullanın
 
-### Swarm Plot Kullanımı
-
-Renk, ikili bir kategori olduğu için (Beyaz veya Beyaz Değil), görselleştirme için 'özel bir yaklaşım' gerektirir. Bu kategorinin diğer değişkenlerle ilişkisini görselleştirmenin başka yolları da vardır.
+Renk ikili bir kategori olduğundan (Beyaz veya Değil), görselleştirme için [özel bir yaklaşım](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) gerektirir. Bu kategorinin diğer değişkenlerle ilişkisini görselleştirmenin başka yolları da vardır. 
 
 Seaborn grafikleriyle değişkenleri yan yana görselleştirebilirsiniz.
 
-1. Değerlerin dağılımını göstermek için bir 'swarm' grafiği deneyin:
+1. Değerlerin dağılımını göstermek için bir “swarm” grafiği deneyin:
 
     ```python
     palette = {
@@ -213,27 +208,28 @@ Seaborn grafikleriyle değişkenleri yan yana görselleştirebilirsiniz.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Görselleştirilmiş verilerin bir swarm grafiği](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Görselleştirilmiş verilerin swarm grafiği](../../../../translated_images/tr/swarm_2.efeacfca536c2b57.webp)
 
-**Dikkat**: Yukarıdaki kod bir uyarı oluşturabilir, çünkü seaborn bu kadar çok veri noktasını bir swarm grafiğinde temsil edemez. Olası bir çözüm, 'size' parametresini kullanarak işaretçi boyutunu küçültmektir. Ancak, bunun grafiğin okunabilirliğini etkilediğini unutmayın.
+**Dikkat**: Yukarıdaki kod bir uyarı oluşturabilir; çünkü seaborn bu kadar çok veri noktasını swarm grafiğinde gösteremeyebilir. Olası bir çözüm, “size” parametresini kullanarak işaretçi boyutunu küçültmektir. Ancak bunun grafiğin okunabilirliğini etkilediğini unutmayın.
 
-> **🧮 Matematiksel Açıklama**
+
+> **🧮 Matematiği Göster**
 >
-> Lojistik regresyon, [sigmoid fonksiyonları](https://wikipedia.org/wiki/Sigmoid_function) kullanarak 'maksimum olasılık' kavramına dayanır. Bir 'Sigmoid Fonksiyonu' grafikte bir 'S' şekli gibi görünür. Bir değeri alır ve bunu 0 ile 1 arasında bir yere eşler. Eğrisi aynı zamanda 'lojistik eğri' olarak adlandırılır. Formülü şu şekildedir:
+> Lojistik regresyon, [sigmoid işlevlerini](https://wikipedia.org/wiki/Sigmoid_function)kullanarak “maksimum olabilirlik” kavramına dayanır. Grafikteki bir “Sigmoid İşlevi” S biçiminde görünür. Bir değer alıp onu 0 ile 1 arasında bir değere dönüştürür. Eğrisine “lojistik eğri” de denir. Formülü şöyledir:
 >
-> ![lojistik fonksiyon](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![lojistik işlev](../../../../translated_images/tr/sigmoid.8b7ba9d095c789cf.webp)
 >
-> Burada sigmoid'in orta noktası x'in 0 noktasında bulunur, L eğrinin maksimum değeridir ve k eğrinin dikliğidir. Fonksiyonun sonucu 0.5'ten büyükse, ilgili etiket ikili seçimin '1' sınıfına atanır. Aksi takdirde, '0' olarak sınıflandırılır.
+> burada sigmoidin orta noktası x'in 0 noktasındadır, L eğrinin maksimum değeridir ve k eğrinin dikliğini belirler. İşlevin sonucu 0,5'ten büyükse söz konusu etikete ikili seçimin “1” sınıfı atanır. Değilse “0” olarak sınıflandırılır.
 
-## Modelinizi Oluşturun
+## Modelinizi oluşturun
 
-Bu ikili sınıflandırmayı bulmak için bir model oluşturmak Scikit-learn'de şaşırtıcı derecede basittir.
+Bu ikili sınıflandırma görevleri için model oluşturmak Scikit-learn'de şaşırtıcı derecede kolaydır.
 
-[![Başlangıç Seviyesi ML - Verilerin Sınıflandırılması için Lojistik Regresyon](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "Başlangıç Seviyesi ML - Verilerin Sınıflandırılması için Lojistik Regresyon")
+[![Yeni başlayanlar için ML - Verileri sınıflandırmak için Lojistik Regresyon](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Doğrusal regresyon modeli oluşturma hakkında kısa bir video özeti için yukarıdaki görsele tıklayın.
+> 🎥 Doğrusal regresyon modeli oluşturmaya dair kısa bir video özeti için yukarıdaki görsele tıklayın
 
-1. Sınıflandırma modelinizde kullanmak istediğiniz değişkenleri seçin ve `train_test_split()` çağırarak eğitim ve test setlerini ayırın:
+1. Sınıflandırma modelinizde kullanmak istediğiniz değişkenleri seçin ve eğitim ile test kümelerini bölmek için `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -245,7 +241,7 @@ Bu ikili sınıflandırmayı bulmak için bir model oluşturmak Scikit-learn'de 
     
     ```
 
-2. Şimdi modelinizi, eğitim verilerinizle `fit()` çağırarak eğitebilir ve sonucunu yazdırabilirsiniz:
+2. Şimdi modelinizi şu çağrıyı yaparak eğitebilirsiniz: `fit()` eğitim verilerinizle birlikte kullanıp sonucu yazdırın:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -260,7 +256,7 @@ Bu ikili sınıflandırmayı bulmak için bir model oluşturmak Scikit-learn'de 
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Modelinizin skor tablosuna bir göz atın. Yaklaşık 1000 satır veriyle çalıştığınızı düşünürsek fena değil:
+    Modelinizin puan tablosuna göz atın. Yalnızca yaklaşık 1000 satırlık veriyle bu hiç fena değil:
 
     ```output
                        precision    recall  f1-score   support
@@ -281,74 +277,75 @@ Bu ikili sınıflandırmayı bulmak için bir model oluşturmak Scikit-learn'de 
         F1-score:  0.7457627118644068
     ```
 
-## Daha İyi Anlama İçin Bir Karışıklık Matrisi
+## Hata matrisiyle daha iyi anlama
 
-Yukarıdaki öğeleri yazdırarak [terimler](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ile bir skor tablosu raporu alabilirsiniz, ancak modelinizi daha kolay anlayabilmek için bir [karışıklık matrisi](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) kullanabilirsiniz.
+Bir puan tablosu raporu alabilmenize rağmen [öğelerini](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) yukarıdakileri yazdırarak, modelinizi bir [hata matrisi](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) kullanarak daha kolay anlayabilir ve modelin performansını değerlendirebilirsiniz.
 
-> 🎓 '[Karışıklık matrisi](https://wikipedia.org/wiki/Confusion_matrix)' (veya 'hata matrisi'), modelinizin doğru ve yanlış pozitif ve negatiflerini ifade eden bir tablodur, böylece tahminlerin doğruluğunu ölçer.
+> 🎓 Bir “[hata matrisi](https://wikipedia.org/wiki/Confusion_matrix)' (veya “yanlışlık matrisi”) modelinizin doğru ve yanlış pozitifleri ile negatiflerini gösteren, böylece tahminlerin doğruluğunu ölçen bir tablodur.
 
-1. Bir karışıklık matrisi kullanmak için `confusion_matrix()` çağırın:
+1. Bir hata metriği kullanmak için şunu çağırın: `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Modelinizin karışıklık matrisine bir göz atın:
+    Modelinizin hata matrisine göz atın:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-Scikit-learn'de karışıklık matrisleri Satırlar (ekseni 0) gerçek etiketlerdir ve sütunlar (ekseni 1) tahmin edilen etiketlerdir.
+Scikit-learn'de hata matrislerinin satırları (0. eksen) gerçek etiketleri, sütunları ise (1. eksen) tahmin edilen etiketleri gösterir.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
-|   0   |  TN   |  FP   |
-|   1   |  FN   |  TP   |
+|   0   |  Doğru negatif   |  Yanlış pozitif   |
+|   1   |  Yanlış negatif   |  Doğru pozitif   |
 
-Burada neler oluyor? Diyelim ki modelimiz balkabaklarını iki ikili kategori arasında sınıflandırmakla görevlendirildi: kategori 'beyaz' ve kategori 'beyaz değil'.
+Burada neler oluyor? Modelimizden kabakları iki ikili kategori arasında, “beyaz” ve “beyaz değil” şeklinde sınıflandırmasını istediğimizi varsayalım.
 
-- Modeliniz bir balkabağını beyaz değil olarak tahmin ederse ve gerçekten 'beyaz değil' kategorisine aitse buna doğru negatif denir, sol üstteki sayı ile gösterilir.
-- Modeliniz bir balkabağını beyaz olarak tahmin ederse ve gerçekten 'beyaz değil' kategorisine aitse buna yanlış negatif denir, sol alttaki sayı ile gösterilir.
-- Modeliniz bir balkabağını beyaz değil olarak tahmin ederse ve gerçekten 'beyaz' kategorisine aitse buna yanlış pozitif denir, sağ üstteki sayı ile gösterilir.
-- Modeliniz bir balkabağını beyaz olarak tahmin ederse ve gerçekten 'beyaz' kategorisine aitse buna doğru pozitif denir, sağ alttaki sayı ile gösterilir.
+- Modeliniz bir kabağın beyaz olmadığını tahmin eder ve kabak gerçekte “beyaz değil” kategorisine aitse buna doğru negatif deriz; bu, sol üstteki sayıyla gösterilir.
+- Modeliniz bir kabağın beyaz olduğunu tahmin eder ve kabak gerçekte “beyaz değil” kategorisine aitse buna yanlış negatif deriz; bu, sol alttaki sayıyla gösterilir. 
+- Modeliniz bir kabağın beyaz olmadığını tahmin eder ve kabak gerçekte “beyaz” kategorisine aitse buna yanlış pozitif deriz; bu, sağ üstteki sayıyla gösterilir. 
+- Modeliniz bir kabağın beyaz olduğunu tahmin eder ve kabak gerçekte “beyaz” kategorisine aitse buna doğru pozitif deriz; bu, sağ alttaki sayıyla gösterilir.
 
-Tahmin edebileceğiniz gibi, daha fazla doğru pozitif ve doğru negatif ve daha az yanlış pozitif ve yanlış negatif olması tercih edilir, bu da modelin daha iyi performans gösterdiğini ifade eder.
-Confusion matrisinin kesinlik ve geri çağırma ile ilişkisi nedir? Yukarıda yazdırılan sınıflandırma raporu kesinlik (0.85) ve geri çağırma (0.67) değerlerini göstermişti.
+Tahmin edebileceğiniz gibi, doğru pozitif ve doğru negatiflerin sayısının yüksek; yanlış pozitif ve yanlış negatiflerin sayısının düşük olması tercih edilir. Bu, modelin daha iyi performans gösterdiği anlamına gelir.
+
+Hata matrisi kesinlik ve duyarlılıkla nasıl ilişkilidir? Yukarıda yazdırılan sınıflandırma raporunda kesinlik değerinin (0.85) ve duyarlılığın (0.67).
 
 Kesinlik = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-Geri çağırma = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
+Duyarlılık = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ S: Confusion matrisine göre model nasıl performans gösterdi? C: Fena değil; iyi bir miktarda doğru negatif var ancak birkaç yanlış negatif de mevcut.
+✅ S: Karmaşıklık matrisine göre model nasıl performans gösterdi? C: Fena değil; çok sayıda doğru negatif var, ancak birkaç yanlış negatif de mevcut. 
 
-Confusion matrisinin TP/TN ve FP/FN haritalaması yardımıyla daha önce gördüğümüz terimleri tekrar gözden geçirelim:
+Daha önce gördüğümüz terimleri, karmaşıklık matrisinin TP/TN ve FP/FN eşlemesiyle yeniden inceleyelim:
 
-🎓 Kesinlik: TP/(TP + FP) Alınan örnekler arasında doğru olanların oranı (örneğin, hangi etiketler doğru şekilde etiketlendi)
+🎓 Kesinlik: TP/(TP + FP) Getirilen örnekler arasındaki ilgili örneklerin oranı (ör. hangi etiketlerin doğru etiketlendiği)
 
-🎓 Geri çağırma: TP/(TP + FN) Alınan örnekler arasında doğru olanların oranı, doğru etiketlenmiş olsun ya da olmasın
+🎓 Duyarlılık: TP/(TP + FN) Doğru etiketlenmiş olsun ya da olmasın, getirilen ilgili örneklerin oranı
 
-🎓 f1-skoru: (2 * kesinlik * geri çağırma)/(kesinlik + geri çağırma) Kesinlik ve geri çağırmanın ağırlıklı ortalaması, en iyi değer 1, en kötü değer 0
+🎓 f1-skoru: (2 * kesinlik * duyarlılık)/(kesinlik + duyarlılık) Kesinlik ve duyarlılığın ağırlıklı ortalaması; en iyi değer 1, en kötü değer 0'dır
 
-🎓 Destek: Alınan her bir etiketin kaç kez ortaya çıktığı
+🎓 Destek: Getirilen her etiketin görülme sayısı
 
-🎓 Doğruluk: (TP + TN)/(TP + TN + FP + FN) Bir örnek için doğru şekilde tahmin edilen etiketlerin yüzdesi.
+🎓 Doğruluk: (TP + TN)/(TP + TN + FP + FN) Bir örnek için doğru tahmin edilen etiketlerin yüzdesi.
 
-🎓 Makro Ortalama: Her bir etiket için ağırlıksız ortalama metriklerin hesaplanması, etiket dengesizliği dikkate alınmaz.
+🎓 Makro Ort.: Etiket dengesizliğini dikkate almadan her etiket için ölçümlerin ağırlıksız ortalamasını hesaplama.
 
-🎓 Ağırlıklı Ortalama: Her bir etiket için metriklerin ortalamasının hesaplanması, etiket dengesizliğini destekle (her bir etiket için doğru örnek sayısı) ile ağırlıklandırarak dikkate alır.
+🎓 Ağırlıklı Ort.: Her etiket için ölçümlerin ortalamasını, desteklerine göre ağırlıklandırarak hesaplama; böylece etiket dengesizliği dikkate alınır (her etiket için doğru örneklerin sayısı).
 
-✅ Modelinizin yanlış negatif sayısını azaltmasını istiyorsanız hangi metriği takip etmeniz gerektiğini düşünebilir misiniz?
+✅ Modelinizin yanlış negatif sayısını azaltmasını istiyorsanız hangi metriği izlemeniz gerektiğini düşünebiliyor musunuz?
 
 ## Bu modelin ROC eğrisini görselleştirin
 
-[![Başlangıç Seviyesi ML - ROC Eğrileri ile Lojistik Regresyon Performansını Analiz Etmek](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "Başlangıç Seviyesi ML - ROC Eğrileri ile Lojistik Regresyon Performansını Analiz Etmek")
+[![Yeni başlayanlar için makine öğrenmesi - Lojistik Regresyon Performansını ROC Eğrileriyle Analiz Etme](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Yukarıdaki görsele tıklayarak ROC eğrileri hakkında kısa bir video izleyebilirsiniz.
+> 🎥 ROC eğrilerine kısa bir genel bakış için yukarıdaki görsele tıklayın
 
-Hadi 'ROC' eğrisini görmek için bir görselleştirme daha yapalım:
+Sözde 'ROC' eğrisini görmek için bir görselleştirme daha yapalım:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -368,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Matplotlib kullanarak modelin [Alıcı İşletim Karakteristiği](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) veya ROC'sini çizin. ROC eğrileri genellikle bir sınıflandırıcının çıktısını doğru ve yanlış pozitifler açısından görmek için kullanılır. "ROC eğrileri genellikle Y ekseninde doğru pozitif oranı ve X ekseninde yanlış pozitif oranı gösterir." Bu nedenle eğrinin dikliği ve orta çizgi ile eğri arasındaki boşluk önemlidir: eğrinin hızla yukarı ve çizginin üzerine çıkmasını istersiniz. Bizim durumumuzda, başlangıçta yanlış pozitifler var ve ardından çizgi düzgün bir şekilde yukarı ve üzerine çıkıyor:
+Matplotlib kullanarak modelin [Alıcı İşletim Karakteristiği](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) veya ROC eğrisini çizin. ROC eğrileri, sınıflandırıcının çıktısını doğru ve yanlış pozitifler açısından değerlendirmek için sıklıkla kullanılır. “ROC eğrilerinde genellikle Y ekseninde doğru pozitif oranı, X ekseninde ise yanlış pozitif oranı yer alır.” Bu nedenle eğrinin dikliği ve orta çizgiyle eğri arasındaki alan önemlidir: çizginin hızla yükselip orta çizginin üzerine çıkmasını istersiniz. Bizim durumumuzda başlangıçta yanlış pozitifler var ve ardından çizgi düzgün biçimde yükselip orta çizginin üzerine çıkıyor:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/tr/ROC_2.777f20cdfc4988ca.webp)
 
-Son olarak, Scikit-learn'ün [`roc_auc_score` API'sini](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) kullanarak gerçek 'Eğri Altındaki Alan'ı (AUC) hesaplayın:
+Son olarak Scikit-learn'ün [`roc_auc_score` API'sini](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) kullanarak gerçek 'Eğri Altındaki Alan'ı hesaplayın (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Sonuç `0.9749908725812341`. AUC'nin 0 ile 1 arasında değiştiği göz önüne alındığında, büyük bir skor istiyorsunuz çünkü tahminlerinde %100 doğru olan bir modelin AUC'si 1 olacaktır; bu durumda model _oldukça iyi_.
+Sonuç `0.9749908725812341`. AUC 0 ile 1 arasında değiştiğinden yüksek bir değer istersiniz; tahminlerinde %100 doğru olan bir modelin AUC değeri 1 olur. Bu durumda model _oldukça iyi_. 
 
-Gelecekteki sınıflandırma derslerinde, modelinizin skorlarını iyileştirmek için nasıl yineleme yapacağınızı öğreneceksiniz. Ama şimdilik, tebrikler! Bu regresyon derslerini tamamladınız!
+Sınıflandırmayla ilgili gelecek derslerde modelinizin puanlarını iyileştirmek için yinelemeler yapmayı öğreneceksiniz. Ancak şimdilik tebrikler! Bu regresyon derslerini tamamladınız!
 
 ---
-## 🚀Meydan Okuma
+## 🚀Meydan okuma
 
-Lojistik regresyon hakkında keşfedilecek çok şey var! Ancak öğrenmenin en iyi yolu denemektir. Bu tür bir analize uygun bir veri seti bulun ve onunla bir model oluşturun. Ne öğreniyorsunuz? ipucu: [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) üzerinde ilginç veri setleri arayın.
+Lojistik regresyonla ilgili incelenecek daha pek çok konu var! Ancak öğrenmenin en iyi yolu denemektir. Bu tür bir analize uygun bir veri kümesi bulun ve onunla bir model oluşturun. Neler öğreniyorsunuz? İpucu: ilginç veri kümeleri için [Kaggle'ı](https://www.kaggle.com/search?q=logistic+regression+datasets) deneyin.
 
-## [Ders sonrası test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
 ## Gözden Geçirme ve Kendi Kendine Çalışma
 
-Stanford'dan [bu makalenin](https://web.stanford.edu/~jurafsky/slp3/5.pdf) ilk birkaç sayfasını okuyun ve lojistik regresyonun bazı pratik kullanımlarını inceleyin. Şimdiye kadar incelediğimiz regresyon türlerinden hangisinin hangi görevler için daha uygun olduğunu düşünün. Hangisi en iyi çalışır?
+İlk birkaç sayfasını okuyun: [Stanford'dan bu makalenin](https://web.stanford.edu/~jurafsky/slp3/5.pdf) lojistik regresyonun bazı pratik kullanımları hakkında. Şimdiye kadar incelediğimiz regresyon türlerinden hangisinin hangi görevlere daha uygun olduğunu düşünün. Hangisi daha iyi sonuç verir?
 
 ## Ödev 
 
-[Bu regresyonu tekrar deneyin](assignment.md)
+[Bu regresyonu yeniden deneme](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

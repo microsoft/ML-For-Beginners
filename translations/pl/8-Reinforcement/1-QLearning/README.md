@@ -1,35 +1,35 @@
-# Wprowadzenie do uczenia ze wzmocnieniem i Q-Learningu
+# Wprowadzenie do uczenia ze wzmocnieniem i Q-learningu
 
-![Podsumowanie wzmocnienia w uczeniu maszynowym w formie sketchnota](../../../../translated_images/pl/ml-reinforcement.94024374d63348db.webp)
-> Sketchnote autorstwa [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Podsumowanie uczenia ze wzmocnieniem w uczeniu maszynowym w formie sketchnotki](../../../../translated_images/pl/ml-reinforcement.94024374d63348db.webp)
+> Sketchnotka autorstwa [Tomomi Imury](https://www.twitter.com/girlie_mac)
 
-Uczenie ze wzmocnieniem obejmuje trzy ważne pojęcia: agenta, pewne stany oraz zestaw akcji dla każdego stanu. Poprzez wykonanie akcji w określonym stanie agent otrzymuje nagrodę. Ponownie wyobraź sobie grę komputerową Super Mario. Jesteś Mario, znajdujesz się na poziomie gry, stojąc tuż przy krawędzi przepaści. Nad tobą jest moneta. Ty, jako Mario, na poziomie gry, w określonej pozycji ... to jest twój stan. Przesunięcie się o krok w prawo (akcja) spowoduje, że spadniesz z krawędzi, co da ci niski wynik liczbowy. Naciśnięcie przycisku skoku pozwoli ci zdobyć punkt i pozostać przy życiu. To jest pozytywny rezultat, za który powinna być przyznana dodatnia wartość liczbową.
+Uczenie ze wzmocnieniem obejmuje trzy ważne pojęcia: agenta, pewne stany oraz zbiór działań dostępnych w każdym stanie. Wykonując działanie w określonym stanie, agent otrzymuje nagrodę. Wyobraź sobie ponownie grę komputerową Super Mario. Jesteś Mario, znajdujesz się na poziomie gry, stojąc obok krawędzi urwiska. Nad tobą jest moneta. To, że jesteś Mario na poziomie gry, w określonym miejscu... definiuje twój stan. Przesunięcie się o krok w prawo (działanie) sprawi, że spadniesz z krawędzi, co dałoby ci niski wynik liczbowy. Naciśnięcie przycisku skoku pozwoliłoby ci jednak zdobyć punkt i przeżyć. To pozytywny wynik, za który należy przyznać dodatnią wartość liczbową.
 
-Korzystając z uczenia ze wzmocnieniem i symulatora (gry), możesz nauczyć się grać maksymalizując nagrodę, którą jest pozostanie przy życiu i zdobycie jak największej liczby punktów.
+Korzystając z uczenia ze wzmocnieniem i symulatora (gry), możesz nauczyć się grać, maksymalizując nagrodę, czyli przeżywając i zdobywając jak najwięcej punktów.
 
 [![Wprowadzenie do uczenia ze wzmocnieniem](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Kliknij obraz powyżej, aby posłuchać Dmitry'ego omawiającego uczenie ze wzmocnieniem
+> 🎥 Kliknij powyższy obraz, aby posłuchać, jak Dmitry opowiada o uczeniu ze wzmocnieniem
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
 ## Wymagania wstępne i konfiguracja
 
-W tej lekcji będziemy eksperymentować z kodem w Pythonie. Powinieneś być w stanie uruchomić kod z notatnika Jupyter z tej lekcji, zarówno na swoim komputerze, jak i w chmurze.
+Podczas tej lekcji będziemy eksperymentować z kodem w Pythonie. Powinno być możliwe uruchomienie kodu z notatnika Jupyter z tej lekcji — na własnym komputerze lub w chmurze.
 
-Możesz otworzyć [notatnik lekcji](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) i przejść przez tę lekcję, aby zbudować projekt.
+Możesz otworzyć [notatnik z lekcją](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) i przejść przez tę lekcję, aby zbudować rozwiązanie.
 
-> **Uwaga:** Jeśli otwierasz ten kod z chmury, musisz również pobrać plik [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), który jest używany w kodzie notatnika. Dodaj go do tego samego katalogu co notatnik.
+> **Uwaga:** Jeśli otwierasz ten kod w chmurze, musisz również pobrać [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) plik używany w kodzie notatnika. Umieść go w tym samym katalogu co notatnik.
 
 ## Wprowadzenie
 
-W tej lekcji poznamy świat **[Piotrusia i Wilka](https://pl.wikipedia.org/wiki/Piotruś_i_wilk)**, zainspirowany muzyczną baśnią rosyjskiego kompozytora, [Siergieja Prokofjewa](https://pl.wikipedia.org/wiki/Siergiej_Prokofjew). Użyjemy **uczenia ze wzmocnieniem**, aby pozwolić Piotrusiowi eksplorować środowisko, zbierać smaczne jabłka i unikać wilka.
+Podczas tej lekcji poznamy świat **[Piotrusia i wilka](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, zainspirowany muzyczną baśnią rosyjskiego kompozytora, [Siergieja Prokofiewa](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Wykorzystamy **uczenie ze wzmocnieniem** aby Piotruś mógł eksplorować swoje otoczenie, zbierać smaczne jabłka i unikać spotkania z wilkiem.
 
-**Uczenie ze wzmocnieniem** (RL) to technika uczenia, która pozwala nauczyć optymalne zachowanie **agenta** w pewnym **środowisku** poprzez przeprowadzenie wielu eksperymentów. Agent w tym środowisku powinien mieć jakiś **cel**, określony przez **funkcję nagrody**.
+**Uczenie ze wzmocnieniem** (RL) to technika uczenia, która pozwala nam poznać optymalne zachowanie **agenta** w pewnym **środowisku** poprzez przeprowadzanie wielu eksperymentów. Agent w tym środowisku powinien mieć określony **cel**, wyznaczany przez **funkcję nagrody**.
 
 ## Środowisko
 
-Dla uproszczenia rozważmy świat Piotrusia jako kwadratową planszę o rozmiarze `width` x `height`, taką jak ta:
+Dla uproszczenia załóżmy, że świat Piotrusia to kwadratowa plansza o rozmiarze `width` x `height`, jak na ilustracji:
 
 ![Środowisko Piotrusia](../../../../translated_images/pl/environment.40ba3cb66256c93f.webp)
 
@@ -37,11 +37,11 @@ Każde pole na tej planszy może być:
 
 * **ziemią**, po której Piotruś i inne stworzenia mogą chodzić.
 * **wodą**, po której oczywiście nie można chodzić.
-* **drzewem** lub **trawą**, miejscem, gdzie można odpocząć.
-* **jabłkiem**, które oznacza coś, co Piotruś chętnie znajdzie, żeby się nakarmić.
-* **wilkiem**, który jest niebezpieczny i powinien być omijany.
+* drzewem **drzewo** lub **trawa**, miejsce, w którym można odpocząć.
+* jabłkiem **jabłko**, które oznacza coś, co Piotruś chętnie by znalazł, aby się posilić.
+* wilkiem **wilk**, który jest niebezpieczny i należy go unikać.
 
-Istnieje osobny moduł Pythona, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), który zawiera kod do pracy z tym środowiskiem. Ponieważ ten kod nie jest istotny do zrozumienia naszych koncepcji, zaimportujemy moduł i użyjemy go do stworzenia przykładowej planszy (blok kodu 1):
+Istnieje osobny moduł Pythona [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), który zawiera kod do obsługi tego środowiska. Ponieważ ten kod nie jest istotny dla zrozumienia omawianych pojęć, zaimportujemy moduł i użyjemy go do utworzenia przykładowej planszy (blok kodu 1):
 
 ```python
 from rlboard import *
@@ -54,61 +54,61 @@ m.plot()
 
 Ten kod powinien wyświetlić obraz środowiska podobny do powyższego.
 
-## Akcje i polityka
+## Działania i strategia
 
-W naszym przykładzie celem Piotrusia będzie znalezienie jabłka, unikając wilka i innych przeszkód. W tym celu może on po prostu chodzić aż znajdzie jabłko.
+W naszym przykładzie celem Piotrusia jest znalezienie jabłka i unikanie wilka oraz innych przeszkód. W tym celu może po prostu chodzić po okolicy, aż znajdzie jabłko.
 
-Dlatego w każdej pozycji może wybrać jedną z następujących akcji: w górę, w dół, w lewo i w prawo.
+Dlatego w każdej pozycji może wybrać jedno z następujących działań: góra, dół, lewo i prawo.
 
-Zdefiniujemy te akcje jako słownik, mapując je do par odpowiadających zmian współrzędnych. Na przykład ruch w prawo (`R`) będzie odpowiadać parze `(1,0)`. (blok kodu 2):
+Zdefiniujemy te działania jako słownik i przypiszemy im pary odpowiadających zmian współrzędnych. Na przykład ruch w prawo (`R`) odpowiadałby parze `(1,0)`. (blok kodu 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Podsumowując, strategia i cel tego scenariusza wyglądają następująco:
+Podsumowując, strategia i cel w tym scenariuszu są następujące:
 
-- **Strategia**, naszego agenta (Piotrusia), jest określona przez tzw. **politykę**. Polityka to funkcja, która zwraca akcję dla dowolnego stanu. W naszym przypadku stan problemu jest reprezentowany przez planszę, włączając w to aktualną pozycję gracza.
+- **Strategia**, naszego agenta (Piotrusia) jest określana przez tak zwaną **politykę**. Polityka to funkcja, która zwraca działanie dla danego stanu. W naszym przypadku stan problemu reprezentuje plansza, wraz z aktualną pozycją gracza.
 
-- **Cel** uczenia ze wzmocnieniem to w końcu nauczyć się dobrej polityki, która pozwoli rozwiązać problem efektywnie. Jako punkt wyjścia rozważmy najprostszą politykę zwaną **losowym spacerem**.
+- **Celem**, uczenia ze wzmocnieniem jest ostateczne nauczenie się dobrej polityki, która pozwoli nam skutecznie rozwiązać problem. Na początek rozważmy jednak najprostszą politykę, zwaną **spacerem losowym**.
 
-## Losowy spacer
+## Spacer losowy
 
-Najpierw rozwiążmy nasz problem implementując strategię losowego spaceru. Przy losowym spacerze losowo wybierzemy następną akcję spośród dozwolonych, aż dotrzemy do jabłka (blok kodu 3).
+Najpierw rozwiążmy nasz problem, implementując strategię spaceru losowego. W tym podejściu będziemy losowo wybierać kolejne działanie spośród dozwolonych, aż dotrzemy do jabłka (blok kodu 3).
 
-1. Zaimplementuj losowy spacer za pomocą poniższego kodu:
+1. Zaimplementuj spacer losowy za pomocą poniższego kodu:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # liczba kroków
-        # ustaw początkową pozycję
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # sukces!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # zjedzony przez wilka lub utonął
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # wykonaj właściwy ruch
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Wywołanie `walk` powinno zwrócić długość odpowiadającej ścieżki, która może się różnić w zależności od próby. 
+    Wywołanie `walk` powinno zwrócić długość odpowiedniej ścieżki, która może się różnić przy każdym uruchomieniu. 
 
-1. Uruchom eksperyment spaceru wielokrotnie (np. 100 razy) i wypisz uzyskane statystyki (blok kodu 4):
+1. Przeprowadź eksperyment ze spacerem kilka razy (na przykład 100 razy), a następnie wypisz uzyskane statystyki (blok kodu 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Najpierw rozwiążmy nasz problem implementując strategię losowego spaceru. Pr
     print_statistics(random_policy)
     ```
 
-    Zauważ, że średnia długość ścieżki to około 30-40 kroków, co jest całkiem sporo, biorąc pod uwagę, że średnia odległość do najbliższego jabłka wynosi około 5-6 kroków.
+    Zwróć uwagę, że średnia długość ścieżki wynosi około 30–40 kroków, co jest dość dużą wartością, biorąc pod uwagę, że średnia odległość do najbliższego jabłka wynosi około 5–6 kroków.
 
-    Możesz też zobaczyć, jak wygląda ruch Piotrusia podczas losowego spaceru:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Losowy spacer Piotrusia](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Funkcja nagrody
 
-Aby nasza polityka była bardziej inteligentna, musimy rozpoznać, które ruchy są „lepsze” od innych. W tym celu musimy zdefiniować nasz cel.
+Aby nasza polityka była bardziej inteligentna, musimy zrozumieć, które ruchy są „lepsze” od innych. W tym celu musimy określić nasz cel.
 
-Cel może być zdefiniowany za pomocą **funkcji nagrody**, która zwraca pewną wartość punktową dla każdego stanu. Im wyższa liczba, tym lepsza nagroda. (blok kodu 5)
+Cel można określić za pomocą **funkcji nagrody**, która zwróci wartość punktową dla każdego stanu. Im wyższa liczba, tym lepsza nagroda. (blok kodu 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Ciekawą rzeczą dotyczącą funkcji nagrody jest to, że w większości przypadków *otrzymujemy znaczącą nagrodę dopiero na końcu gry*. Oznacza to, że nasz algorytm powinien w jakiś sposób zapamiętać „dobre” kroki prowadzące do pozytywnej nagrody na końcu i zwiększyć ich wagę. Podobnie, wszystkie ruchy prowadzące do złych rezultatów powinny zostać zniechęcone.
+Ciekawą cechą funkcji nagrody jest to, że w większości przypadków *znaczącą nagrodę otrzymujemy dopiero na końcu gry*. Oznacza to, że nasz algorytm powinien w jakiś sposób zapamiętywać „dobre” kroki prowadzące do pozytywnej nagrody na końcu i zwiększać ich znaczenie. Podobnie należy zniechęcać do wszystkich ruchów prowadzących do złych wyników.
 
-## Q-Learning
+## Q-learning
 
-Algorytm, który tutaj omówimy, nazywa się **Q-Learning**. W tym algorytmie polityka jest definiowana przez funkcję (lub strukturę danych) zwaną **Q-Table**. Rejestruje ona „jakość” każdej akcji w danym stanie.
+Omówimy tutaj algorytm o nazwie **Q-learning**. W tym algorytmie politykę definiuje funkcja (lub struktura danych) nazywana **tablicą Q**. Zapisuje ona „jakość” każdego działania w danym stanie.
 
-Nazywa się ją Q-Table, ponieważ wygodnie jest ją reprezentować jako tabelę lub wielowymiarową tablicę. Ponieważ nasza plansza ma wymiary `width` x `height`, możemy reprezentować Q-Table używając tablicy numpy o kształcie `width` x `height` x `len(actions)`: (blok kodu 6)
+Nazywa się ją tablicą Q, ponieważ często wygodnie jest przedstawić ją w postaci tabeli lub wielowymiarowej tablicy. Ponieważ nasza plansza ma wymiary `width` x `height`, tablicę Q możemy przedstawić jako tablicę numpy o kształcie `width` x `height` x `len(actions)`: (blok kodu 6)
 
 ```python
 Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
 ```
 
-Zwróć uwagę, że inicjalizujemy wszystkie wartości Q-Table równą wartością, w naszym przypadku - 0.25. Odpowiada to polityce „losowego spaceru”, ponieważ wszystkie ruchy w każdym stanie są równie dobre. Możemy przekazać Q-Table do funkcji `plot`, aby zwizualizować tabelę na planszy: `m.plot(Q)`.
+Zauważ, że wszystkie wartości tablicy Q inicjalizujemy taką samą liczbą — w naszym przypadku 0,25. Odpowiada to polityce „spaceru losowego”, ponieważ wszystkie ruchy w każdym stanie są jednakowo dobre. Tablicę Q możemy przekazać do `plot` funkcji, aby wyświetlić ją na planszy: `m.plot(Q)`.
 
 ![Środowisko Piotrusia](../../../../translated_images/pl/env_init.04e8f26d2d60089e.webp)
 
-W centrum każdej komórki znajduje się „strzałka” wskazująca preferowany kierunek ruchu. Ponieważ wszystkie kierunki są równe, wyświetlany jest punkt.
+Na środku każdego pola znajduje się „strzałka” wskazująca preferowany kierunek ruchu. Ponieważ wszystkie kierunki są równoważne, wyświetlana jest kropka.
 
-Teraz musimy uruchomić symulację, eksplorować środowisko i nauczyć się lepszego rozkładu wartości w Q-Table, co pozwoli nam szybciej znaleźć drogę do jabłka.
+Teraz musimy uruchomić symulację, eksplorować środowisko i nauczyć się lepszego rozkładu wartości tablicy Q, dzięki któremu znacznie szybciej znajdziemy drogę do jabłka.
 
-## Istota Q-Learningu: Równanie Bellmana
+## Istota Q-learningu: równanie Bellmana
 
-Po rozpoczęciu ruchu każda akcja będzie miała odpowiadającą nagrodę, tzn. teoretycznie możemy wybrać następną akcję na podstawie najwyższej bezpośredniej nagrody. Jednak w większości stanów ruch nie doprowadzi do osiągnięcia celu, jakim jest dotarcie do jabłka, więc nie możemy od razu zdecydować, który kierunek jest lepszy.
+Gdy zaczniemy się poruszać, każdemu działaniu będzie odpowiadać nagroda, czyli teoretycznie następne działanie możemy wybrać na podstawie najwyższej natychmiastowej nagrody. Jednak w większości stanów ruch nie pozwoli osiągnąć celu, jakim jest dotarcie do jabłka, więc nie możemy od razu zdecydować, który kierunek jest lepszy.
 
-> Pamiętaj, że liczy się nie natychmiastowy wynik, lecz wynik końcowy, który uzyskamy na końcu symulacji.
+> Pamiętaj, że liczy się nie natychmiastowy wynik, lecz wynik końcowy, który uzyskamy na koniec symulacji.
 
-Aby uwzględnić tę opóźnioną nagrodę, musimy użyć zasad **[programowania dynamicznego](https://pl.wikipedia.org/wiki/Programowanie_dynamiczne)**, które pozwala rozważać problem rekurencyjnie.
+Aby uwzględnić tę opóźnioną nagrodę, musimy zastosować zasady **[programowania dynamicznego](https://en.wikipedia.org/wiki/Dynamic_programming)**, które pozwalają nam rozważać problem rekurencyjnie.
 
-Załóżmy, że jesteśmy teraz w stanie *s* i chcemy przejść do następnego stanu *s'*. W ten sposób otrzymamy natychmiastową nagrodę *r(s,a)*, zdefiniowaną przez funkcję nagrody, plus pewną przyszłą nagrodę. Jeśli założymy, że nasza Q-Table poprawnie odzwierciedla „atrakcyjność” każdej akcji, to w stanie *s'* wybierzemy akcję *a*, która odpowiada maksymalnej wartości *Q(s',a')*. Zatem najlepsza możliwa przyszła nagroda w stanie *s* będzie zdefiniowana jako `max`<sub>a'</sub>*Q(s',a')* (maksimum tutaj jest liczone po wszystkich możliwych akcjach *a'* w stanie *s'*).
+Załóżmy, że znajdujemy się teraz w stanie *s*, i chcemy przejść do następnego stanu *s'*. W ten sposób otrzymamy natychmiastową nagrodę *r(s,a)*, określoną przez funkcję nagrody, oraz pewną nagrodę przyszłą. Jeśli założymy, że nasza tablica Q poprawnie odzwierciedla „atrakcyjność” każdego działania, to w stanie *s'* wybierzemy działanie *a* odpowiadające maksymalnej wartości *Q(s',a')*. Zatem najlepsza możliwa przyszła nagroda, jaką możemy uzyskać w stanie *s* będzie określona jako `max`<sub>a'</sub>*Q(s',a')* (maksimum jest tu obliczane dla wszystkich możliwych działań *a'* w stanie *s'*).
 
-To daje **wzór Bellmana** do obliczenia wartości Q-Table w stanie *s*, wykonując akcję *a*:
+Daje to **wzór Bellmana** do obliczania wartości tablicy Q w stanie *s*, dla działania *a*:
 
 <img src="../../../../translated_images/pl/bellman-equation.7c0c4c722e5a6b7c.webp"/>
 
-Tutaj γ to tzw. **współczynnik dyskontujący**, który określa, w jakim stopniu powinieneś woleć nagrodę obecną nad przyszłą i odwrotnie.
+Tutaj γ to tak zwany **współczynnik dyskontowy** który określa, w jakim stopniu należy preferować nagrodę bieżącą względem przyszłej i odwrotnie.
 
 ## Algorytm uczenia
 
-Mając powyższe równanie, możemy teraz napisać pseudokod dla naszego algorytmu uczenia:
+Korzystając z powyższego równania, możemy teraz zapisać pseudokod naszego algorytmu uczenia:
 
-* Zainicjalizuj Q-Table Q równymi wartościami dla wszystkich stanów i akcji
+* Zainicjalizuj tablicę Q jednakowymi liczbami dla wszystkich stanów i działań
 * Ustaw współczynnik uczenia α ← 1
-* Powtarzaj symulację wiele razy
-   1. Zacznij od losowej pozycji
+* Wielokrotnie powtarzaj symulację
+   1. Rozpocznij w losowej pozycji
    1. Powtarzaj
-        1. Wybierz akcję *a* w stanie *s*
-        2. Wykonaj akcję, przechodząc do nowego stanu *s'*
-        3. Jeśli nastąpi warunek zakończenia gry lub suma nagród jest zbyt mała - zakończ symulację  
+        1. Wybierz działanie *a* w stanie *s*
+        2. Wykonaj działanie, przechodząc do nowego stanu *s'*
+        3. Jeśli napotkamy warunek końca gry lub łączna nagroda będzie zbyt mała — zakończ symulację  
         4. Oblicz nagrodę *r* w nowym stanie
-        5. Zaktualizuj funkcję Q według wzoru Bellmana: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        5. Zaktualizuj funkcję Q zgodnie z równaniem Bellmana: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Zaktualizuj sumę nagród i zmniejsz α.
+        7. Zaktualizuj łączną nagrodę i zmniejsz α.
 
-## Eksploatacja vs. eksploracja
+## Eksploatacja a eksploracja
 
-W powyższym algorytmie nie określiliśmy dokładnie, jak wybrać akcję w kroku 2.1. Jeśli wybieramy akcję losowo, będziemy losowo **eksplorować** środowisko, i jest duże prawdopodobieństwo, że często zginiesz oraz będziesz eksplorować obszary, gdzie normalnie byś nie poszedł. Alternatywne podejście to **eksploatacja** wartości w Q-Table, które już znamy i wybieranie najlepszej akcji (z wyższą wartością Q) w stanie *s*. To jednak uniemożliwia eksplorację innych stanów i istnieje duże prawdopodobieństwo, że nie znajdziemy optymalnego rozwiązania.
+W powyższym algorytmie nie określiliśmy dokładnie, jak wybrać działanie w kroku 2.1. Jeśli wybierzemy działanie losowo, będziemy losowo **eksplorować** środowisko i prawdopodobnie często zginiemy, a także będziemy eksplorować obszary, do których normalnie byśmy się nie udali. Alternatywnym podejściem byłoby **wykorzystanie** znanych już wartości tablicy Q, aby wybrać najlepsze działanie (o wyższej wartości w tablicy Q) w stanie *s*. Może to jednak uniemożliwić nam eksplorację innych stanów, przez co prawdopodobnie nie znajdziemy optymalnego rozwiązania.
 
-Dlatego najlepiej jest zachować równowagę między eksploracją i eksploatacją. Można to osiągnąć, wybierając akcję w stanie *s* z prawdopodobieństwami proporcjonalnymi do wartości w Q-Table. Na początku, gdy wartości Q-Table są wszystkie takie same, będzie to odpowiadać losowemu wyborowi, ale w miarę poznawania środowiska bardziej prawdopodobne będzie podążanie optymalną ścieżką, umożliwiając agentowi od czasu do czasu wybrać nieznaną ścieżkę.
+Najlepiej zatem zachować równowagę między eksploracją a eksploatacją. Można to osiągnąć, wybierając działanie w stanie *s* z prawdopodobieństwem proporcjonalnym do wartości w tablicy Q. Na początku, gdy wszystkie wartości w tablicy Q są takie same, odpowiada to wyborowi losowemu. W miarę poznawania środowiska agent będzie jednak częściej podążał optymalną trasą, a jednocześnie od czasu do czasu będzie mógł wybrać niezbadany szlak.
 
 ## Implementacja w Pythonie
 
-Jesteśmy gotowi, aby zaimplementować algorytm uczenia. Zanim to zrobimy, potrzebujemy funkcji, która przekształci dowolne liczby w Q-Table na wektor prawdopodobieństw odpowiadających akcjom.
+Możemy już zaimplementować algorytm uczenia. Zanim to zrobimy, potrzebujemy jeszcze funkcji, która zamieni dowolne liczby w tablicy Q na wektor prawdopodobieństw odpowiadających im działań.
 
-1. Stwórz funkcję `probs()`:
+1. Utwórz funkcję `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -228,14 +228,14 @@ Jesteśmy gotowi, aby zaimplementować algorytm uczenia. Zanim to zrobimy, potrz
 
     Dodajemy kilka `eps` do oryginalnego wektora, aby uniknąć dzielenia przez 0 w początkowym przypadku, gdy wszystkie składowe wektora są identyczne.
 
-Uruchom algorytm uczenia przez 5000 eksperymentów, zwanych też **epokami**: (blok kodu 8)
+Uruchom algorytm uczenia w 5000 eksperymentów, zwanych również **epokami**: (blok kodu 8)
 ```python
     for epoch in range(5000):
     
-        # Wybierz punkt początkowy
+        # Pick initial point
         m.random_start()
         
-        # Rozpocznij podróż
+        # Start travelling
         n=0
         cum_reward = 0
         while True:
@@ -243,7 +243,7 @@ Uruchom algorytm uczenia przez 5000 eksperymentów, zwanych też **epokami**: (b
             v = probs(Q[x,y])
             a = random.choices(list(actions),weights=v)[0]
             dpos = actions[a]
-            m.move(dpos,check_correctness=False) # pozwalamy graczowi poruszać się poza planszą, co kończy epizod
+            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
             r = reward(m)
             cum_reward += r
             if r==end_reward or cum_reward < -1000:
@@ -256,13 +256,13 @@ Uruchom algorytm uczenia przez 5000 eksperymentów, zwanych też **epokami**: (b
             n+=1
 ```
 
-Po wykonaniu tego algorytmu Q-Table powinna zostać zaktualizowana o wartości określające atrakcyjność różnych akcji na każdym kroku. Możemy spróbować zwizualizować Q-Table, rysując wektor w każdej komórce, który wskaże pożądany kierunek ruchu. Dla uproszczenia rysujemy małe kółko zamiast grotu strzałki.
+Po wykonaniu tego algorytmu tablica Q powinna zostać zaktualizowana wartościami określającymi atrakcyjność różnych działań na każdym kroku. Możemy spróbować zwizualizować tablicę Q, rysując na każdym polu wektor wskazujący pożądany kierunek ruchu. Dla uproszczenia zamiast grotu strzałki narysujemy małe kółko.
 
 <img src="../../../../translated_images/pl/learned.ed28bcd8484b5287.webp"/>
 
 ## Sprawdzanie polityki
 
-Ponieważ Q-Table wskazuje „atrakcyjność” każdej akcji w każdym stanie, łatwo jest użyć jej do określenia efektywnej nawigacji w naszym świecie. W najprostszym przypadku możemy wybrać akcję odpowiadającą najwyższej wartości w Q-Table: (blok kodu 9)
+Ponieważ tablica Q zawiera „atrakcyjność” każdego działania w każdym stanie, łatwo ją wykorzystać do wyznaczenia skutecznego sposobu poruszania się po naszym świecie. W najprostszym przypadku możemy wybrać działanie odpowiadające najwyższej wartości w tablicy Q: (blok kodu 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
+> Jeśli kilka razy uruchomisz powyższy kod, możesz zauważyć, że czasami się „zawiesza” i trzeba nacisnąć przycisk STOP w notatniku, aby go przerwać. Dzieje się tak, ponieważ może się zdarzyć, że dwa stany „wskazują” na siebie nawzajem pod względem optymalnej wartości Q. W takiej sytuacji agent bez końca przemieszcza się między tymi stanami.
 
-> Jeśli spróbujesz powyższego kodu kilka razy, możesz zauważyć, że czasami "zawiesza się" i musisz nacisnąć przycisk STOP w notatniku, aby go przerwać. Dzieje się tak, ponieważ mogą istnieć sytuacje, gdy dwa stany "wskazują" na siebie nawzajem pod względem optymalnej wartości Q, w takim przypadku agent kończy poruszając się między tymi stanami w nieskończoność.
+## 🚀 Wyzwanie
 
-## 🚀Wyzwanie
+> **Zadanie 1:** Zmodyfikuj `walk` funkcję, aby ograniczyć maksymalną długość ścieżki do określonej liczby kroków (na przykład 100), i obserwuj, jak kod powyżej od czasu do czasu zwraca tę wartość.
 
-> **Zadanie 1:** Zmodyfikuj funkcję `walk`, aby ograniczyć maksymalną długość ścieżki do określonej liczby kroków (na przykład 100) i obserwuj, jak powyższy kod od czasu do czasu zwraca tę wartość.
-
-> **Zadanie 2:** Zmodyfikuj funkcję `walk`, tak aby nie wracała do miejsc, w których już wcześniej była. Zapobiegnie to zapętleniu się funkcji `walk`, jednak agent nadal może zostać "uwięziony" w miejscu, z którego nie będzie mógł uciec.
+> **Zadanie 2:** Zmodyfikuj `walk` funkcję tak, aby nie wracała do miejsc, w których już wcześniej była. Zapobiegnie to `walk` zapętlaniu się, jednak agent nadal może utknąć w miejscu, z którego nie będzie w stanie się wydostać.
 
 ## Nawigacja
 
-Lepsza polityka nawigacyjna to taka, którą stosowaliśmy podczas treningu – łączy ona eksploatację i eksplorację. W tej polityce wybieramy każdą akcję z pewnym prawdopodobieństwem, proporcjonalnym do wartości w Q-Table. Taka strategia może nadal powodować, że agent wróci do już zwiedzonej pozycji, ale jak widać z poniższego kodu, skutkuje bardzo krótką średnią ścieżką do pożądanego miejsca (pamiętaj, że `print_statistics` uruchamia symulację 100 razy): (blok kodu 10)
+Lepszą strategią nawigacji byłaby ta, której używaliśmy podczas trenowania, łącząca eksploatację i eksplorację. W ramach tej strategii każde działanie wybieramy z określonym prawdopodobieństwem, proporcjonalnym do wartości w tabeli Q. Ta strategia nadal może sprawić, że agent wróci do pozycji, którą już eksplorował, ale, jak widać w poniższym kodzie, zapewnia bardzo krótką średnią ścieżkę do celu (pamiętaj, że `print_statistics` uruchamia symulację 100 razy): (blok kodu 10)
 
 ```python
 def qpolicy(m):
@@ -297,27 +296,27 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Po uruchomieniu tego kodu powinieneś otrzymać znacznie krótszą średnią długość ścieżki niż wcześniej, w zakresie 3-6.
+Po uruchomieniu tego kodu średnia długość ścieżki powinna być znacznie mniejsza niż poprzednio i wynosić od 3 do 6.
 
-## Analiza procesu uczenia się
+## Analiza procesu uczenia
 
-Jak wspomnieliśmy, proces uczenia się jest równowagą między eksploracją a eksploatacją zdobytej wiedzy o strukturze przestrzeni problemu. Widzieliśmy, że wyniki uczenia (umiejętność pomocy agentowi w znalezieniu krótkiej ścieżki do celu) poprawiły się, ale warto również obserwować, jak średnia długość ścieżki zachowuje się podczas procesu uczenia:
+Jak wspomnieliśmy, proces uczenia polega na zachowaniu równowagi między eksploracją a wykorzystywaniem zdobytej wiedzy o strukturze przestrzeni problemu. Widzieliśmy, że wyniki uczenia (zdolność do pomagania agentowi w znajdowaniu krótkiej ścieżki do celu) uległy poprawie, ale warto również zaobserwować, jak zmienia się średnia długość ścieżki w trakcie procesu uczenia:
 
 <img src="../../../../translated_images/pl/lpathlen1.0534784add58d4eb.webp"/>
 
-Można podsumować naukę następująco:
+Wyniki uczenia można podsumować następująco:
 
-- **Średnia długość ścieżki wzrasta**. Możemy zauważyć, że na początku średnia długość ścieżki rośnie. Wynika to prawdopodobnie z faktu, że gdy nic nie wiemy o środowisku, prawdopodobnie utknęliśmy w złych stanach, wodzie lub wilku. W miarę jak uczymy się więcej i zaczynamy wykorzystywać tę wiedzę, możemy eksplorować środowisko dłużej, ale nadal nie znamy zbyt dobrze lokalizacji jabłek.
+- **Średnia długość ścieżki rośnie**. Widzimy tutaj, że początkowo średnia długość ścieżki rośnie. Wynika to prawdopodobnie z faktu, że gdy nic nie wiemy o środowisku, łatwo trafiamy do niekorzystnych stanów: wody lub wilka. W miarę zdobywania wiedzy możemy dłużej eksplorować środowisko, ale wciąż nie wiemy zbyt dobrze, gdzie znajdują się jabłka.
 
-- **Długość ścieżki maleje wraz z nauką**. Gdy nauczymy się wystarczająco dużo, agentowi łatwiej jest osiągnąć cel, a długość ścieżki zaczyna się skracać. Nadal jednak pozostajemy otwarci na eksplorację, więc często odbiegamy od najlepszej ścieżki, próbując różnych opcji, co wydłuża ścieżkę ponad optymalną długość.
+- **Długość ścieżki maleje w miarę zdobywania wiedzy**. Gdy zdobędziemy wystarczającą wiedzę, agentowi łatwiej osiągnąć cel, a długość ścieżki zaczyna się zmniejszać. Nadal jednak eksplorujemy, więc często zbaczamy z najlepszej ścieżki i sprawdzamy nowe możliwości, przez co ścieżka jest dłuższa od optymalnej.
 
-- **Długość gwałtownie rośnie**. Co również obserwujemy na tym wykresie, to nagły wzrost długości ścieżki w pewnym momencie. Wskazuje to na stochastyczny charakter procesu, a także na to, że możemy w pewnym momencie "zepsuć" współczynniki w Q-Table, nadpisując je nowymi wartościami. Idealnie powinno się to minimalizować poprzez zmniejszenie współczynnika uczenia (na przykład pod koniec treningu, aktualizujemy wartości w Q-Table tylko o małą wartość).
+- **Długość nagle rośnie**. Na tym wykresie obserwujemy również, że w pewnym momencie długość nagle wzrosła. Wskazuje to na stochastyczny charakter procesu i na to, że możemy czasem „zepsuć” współczynniki tabeli Q, nadpisując je nowymi wartościami. Można temu w idealnym przypadku zapobiec, zmniejszając tempo uczenia (na przykład pod koniec treningu zmieniamy wartości tabeli Q jedynie o niewielką wartość).
 
-Ogólnie rzecz biorąc, ważne jest, aby pamiętać, że sukces i jakość procesu uczenia się w dużej mierze zależy od parametrów, takich jak współczynnik uczenia, spadek współczynnika uczenia i współczynnik dyskonta. Często nazywane są to **hiperparametrami**, aby odróżnić je od **parametrów**, które optymalizujemy podczas treningu (na przykład współczynniki Q-Table). Proces znajdowania najlepszych wartości hiperparametrów nazywa się **optymalizacją hiperparametrów** i zasługuje na osobny temat.
+Ogólnie należy pamiętać, że skuteczność i jakość procesu uczenia w dużej mierze zależą od takich parametrów jak tempo uczenia, spadek tempa uczenia i współczynnik dyskontowania. Parametry te często nazywa się **hiperparametrami**, aby odróżnić je od **parametrów**, które optymalizujemy podczas treningu (na przykład współczynników tabeli Q). Proces znajdowania najlepszych wartości hiperparametrów nazywa się **optymalizacją hiperparametrów**, i zasługuje na osobne omówienie.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Test po wykładzie](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Zadanie  
+## Zadanie 
 [Bardziej realistyczny świat](assignment.md)
 
 ---

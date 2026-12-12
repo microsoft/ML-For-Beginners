@@ -1,147 +1,147 @@
 # Historia uczenia maszynowego
 
-![Podsumowanie historii uczenia maszynowego w formie sketchnote](../../../../translated_images/pl/ml-history.a1bdfd4ce1f464d9.webp)
-> Sketchnote autorstwa [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Podsumowanie historii uczenia maszynowego w formie sketchnotki](../../../../translated_images/pl/ml-history.a1bdfd4ce1f464d9.webp)
+> Sketchnotka autorstwa [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![ML dla początkujących – Historia uczenia maszynowego](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML dla początkujących – Historia uczenia maszynowego")
-
-> 🎥 Kliknij powyższy obrazek, aby obejrzeć krótki film omawiający tę lekcję.
-
-W tej lekcji przejdziemy przez najważniejsze kamienie milowe w historii uczenia maszynowego i sztucznej inteligencji.
-
-Historia sztucznej inteligencji (SI) jako dziedziny jest spleciona z historią uczenia maszynowego, ponieważ algorytmy i postępy obliczeniowe, które stanowią podstawę ML, wpłynęły na rozwój SI. Warto pamiętać, że chociaż te dziedziny jako odrębne obszary badań zaczęły się krystalizować w latach 50. XX wieku, ważne [odkrycia algorytmiczne, statystyczne, matematyczne, obliczeniowe i techniczne](https://wikipedia.org/wiki/Timeline_of_machine_learning) poprzedzały i nakładały się na ten okres. W rzeczywistości ludzie zastanawiali się nad tymi zagadnieniami przez [setki lat](https://wikipedia.org/wiki/History_of_artificial_intelligence): ten artykuł omawia historyczne podstawy intelektualne idei „myślącej maszyny”.
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
-## Znaczące odkrycia
 
-- 1763, 1812 [Twierdzenie Bayesa](https://wikipedia.org/wiki/Bayes%27_theorem) i jego poprzednicy. To twierdzenie i jego zastosowania leżą u podstaw wnioskowania, opisując prawdopodobieństwo zajścia zdarzenia na podstawie wcześniejszej wiedzy.
-- 1805 [Teoria najmniejszych kwadratów](https://wikipedia.org/wiki/Least_squares) autorstwa francuskiego matematyka Adriena-Marie Legendre’a. Teoria ta, którą poznasz w jednostce dotyczącej regresji, pomaga w dopasowywaniu danych.
+[![Uczenie maszynowe dla początkujących — historia uczenia maszynowego](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
+
+> 🎥 Kliknij powyższy obraz, aby obejrzeć krótki film omawiający tę lekcję.
+
+W tej lekcji omówimy najważniejsze etapy w historii uczenia maszynowego i sztucznej inteligencji.
+
+Historia sztucznej inteligencji (SI) jako dziedzina jest nierozerwalnie związana z historią uczenia maszynowego, ponieważ algorytmy i osiągnięcia obliczeniowe, które stanowią podstawę uczenia maszynowego, przyczyniły się do rozwoju SI. Warto pamiętać, że choć te dziedziny jako odrębne obszary badań zaczęły krystalizować się w latach 50. XX wieku, istotne [odkrycia algorytmiczne, statystyczne, matematyczne, obliczeniowe i techniczne](https://wikipedia.org/wiki/Timeline_of_machine_learning) poprzedzały tę epokę i pokrywały się z nią. W rzeczywistości ludzie rozważali te kwestie już od [setek lat](https://wikipedia.org/wiki/History_of_artificial_intelligence): ten artykuł omawia historyczne intelektualne podstawy idei „myślącej maszyny”.
+
+---
+## Ważne odkrycia
+
+- 1763, 1812 [Twierdzenie Bayesa](https://wikipedia.org/wiki/Bayes%27_theorem) i jego poprzednicy. Twierdzenie to i jego zastosowania leżą u podstaw wnioskowania, opisując prawdopodobieństwo zajścia zdarzenia na podstawie wcześniejszej wiedzy.
+- 1805 [Teoria najmniejszych kwadratów](https://wikipedia.org/wiki/Least_squares) autorstwa francuskiego matematyka Adriena-Marie Legendre’a. Ta teoria, której nauczysz się w module poświęconym regresji, pomaga dopasowywać dane.
 - 1913 [Łańcuchy Markowa](https://wikipedia.org/wiki/Markov_chain), nazwane na cześć rosyjskiego matematyka Andrieja Markowa, służą do opisu sekwencji możliwych zdarzeń na podstawie poprzedniego stanu.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) to typ klasyfikatora liniowego wynaleziony przez amerykańskiego psychologa Franka Rosenblatta, który leży u podstaw postępów w uczeniu głębokim.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) to rodzaj liniowego klasyfikatora wynalezionego przez amerykańskiego psychologa Franka Rosenblatta, który leży u podstaw postępów w głębokim uczeniu.
 
 ---
 
-- 1967 [Najbliższy sąsiad](https://wikipedia.org/wiki/Nearest_neighbor) to algorytm pierwotnie zaprojektowany do wyznaczania tras. W kontekście ML służy do wykrywania wzorców.
-- 1970 [Wsteczna propagacja błędu](https://wikipedia.org/wiki/Backpropagation) jest używana do trenowania [sieci neuronowych typu feedforward](https://wikipedia.org/wiki/Feedforward_neural_network).
-- 1982 [Rekurencyjne sieci neuronowe](https://wikipedia.org/wiki/Recurrent_neural_network) to sztuczne sieci neuronowe wywodzące się z sieci feedforward, które tworzą grafy czasowe.
+- 1967 [Metoda najbliższego sąsiada](https://wikipedia.org/wiki/Nearest_neighbor) to algorytm pierwotnie zaprojektowany do wyznaczania tras. W kontekście uczenia maszynowego służy do wykrywania wzorców.
+- 1970 [Propagacja wsteczna](https://wikipedia.org/wiki/Backpropagation) służy do trenowania [sieci neuronowych typu feedforward](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Rekurencyjne sieci neuronowe](https://wikipedia.org/wiki/Recurrent_neural_network) to sztuczne sieci neuronowe wywodzące się z sieci typu feedforward, które tworzą grafy czasowe.
 
-✅ Zrób mały research. Jakie inne daty wyróżniają się jako przełomowe w historii ML i SI?
-
----
-## 1950: Maszyny, które myślą
-
-Alan Turing, naprawdę wyjątkowa postać, wybrana [przez opinię publiczną w 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) na największego naukowca XX wieku, jest uznawany za współtwórcę koncepcji „maszyny, która potrafi myśleć.” Zmagał się z niedowiarkami oraz potrzebą empirycznych dowodów na tę koncepcję, między innymi tworząc [Test Turinga](https://www.bbc.com/news/technology-18475646), który poznasz podczas naszych lekcji NLP.
+✅ Poszukaj dodatkowych informacji. Jakie inne daty wyróżniają się jako przełomowe w historii uczenia maszynowego i SI?
 
 ---
-## 1956: Letni projekt badawczy Dartmouth
+## 1950: Myślące maszyny
 
-„Letni projekt badawczy Dartmouth dotyczący sztucznej inteligencji był przełomowym wydarzeniem dla SI jako dziedziny” i to tutaj pojawił się termin „sztuczna inteligencja” ([źródło](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
-
-> Każdy aspekt uczenia się lub innej cechy inteligencji może być zasadniczo tak precyzyjnie opisany, że można stworzyć maszynę, która będzie go symulować.
+Alan Turing, niezwykła postać, uznany w głosowaniu [przeprowadzonym wśród czytelników w 2019 roku](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) za największego naukowca XX wieku, jest uważany za jednego z tych, którzy położyli podwaliny pod koncepcję „maszyny zdolnej do myślenia”. Zmierzył się z krytykami i własną potrzebą empirycznych dowodów na tę koncepcję, między innymi tworząc [Test Turinga](https://www.bbc.com/news/technology-18475646), który poznasz na lekcjach NLP.
 
 ---
+## 1956: Letni projekt badawczy w Dartmouth
 
-Główny badacz, prof. matematyki John McCarthy, miał nadzieję "postępować na podstawie przypuszczenia, że każdy aspekt uczenia się lub innej cechy inteligencji może być zasadniczo tak precyzyjnie opisany, że można stworzyć maszynę, która będzie go symulować." Wśród uczestników był również inny wybitny specjalista w tej dziedzinie, Marvin Minsky.
+„Letni projekt badawczy dotyczący sztucznej inteligencji w Dartmouth był przełomowym wydarzeniem dla sztucznej inteligencji jako dziedziny”, a właśnie wtedy ukuto termin „sztuczna inteligencja” ([źródło](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-Warsztaty zapoczątkowały i zachęciły do wielu dyskusji, w tym o „wzroście metod symbolicznych, systemach skoncentrowanych na ograniczonych dziedzinach (wczesne systemy ekspertowe) oraz systemach dedukcyjnych vs indukcyjnych.” ([źródło](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: „Złote lata”
-
-Od lat 50. do połowy lat 70. panował duży optymizm, że SI może rozwiązać wiele problemów. W 1967 roku Marvin Minsky pewnie stwierdził, że „w ciągu pokolenia ... problem stworzenia ‚sztucznej inteligencji’ zostanie w dużej mierze rozwiązany.” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Rozwijały się badania nad przetwarzaniem języka naturalnego, ulepszano wyszukiwanie, a także powstała koncepcja „mikroświatów”, gdzie proste zadania były realizowane za pomocą jasnych instrukcji językowych.
+> Każdy aspekt uczenia się lub jakiejkolwiek innej cechy inteligencji można w zasadzie opisać tak precyzyjnie, że da się stworzyć maszynę, która będzie ją symulować.
 
 ---
 
-Badania były dobrze finansowane przez agencje rządowe, dokonywano postępów w obliczeniach i algorytmach oraz budowano prototypy inteligentnych maszyn. Do takich maszyn należą:
+Kierujący badaniami profesor matematyki John McCarthy miał nadzieję „oprzeć się na założeniu, że każdy aspekt uczenia się lub jakiejkolwiek innej cechy inteligencji można w zasadzie opisać tak precyzyjnie, że da się stworzyć maszynę, która będzie ją symulować”. Wśród uczestników był także inny wybitny przedstawiciel tej dziedziny, Marvin Minsky.
 
-* [Shakey robot](https://wikipedia.org/wiki/Shakey_the_robot), który potrafił manewrować i decydować, jak wykonywać zadania „inteligentnie”.
+Warsztatom przypisuje się zainicjowanie i zainspirowanie kilku dyskusji, między innymi na temat „rozwoju metod symbolicznych, systemów skupionych na ograniczonych dziedzinach (wczesnych systemów eksperckich), a także systemów dedukcyjnych i indukcyjnych”. ([źródło](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956–1974: „Złote lata”
+
+Od lat 50. do połowy lat 70. panował optymizm i nadzieja, że SI rozwiąże wiele problemów. W 1967 roku Marvin Minsky z przekonaniem stwierdził: „W ciągu jednego pokolenia… problem stworzenia «sztucznej inteligencji» zostanie w zasadzie rozwiązany”. (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+
+Rozkwitały badania nad przetwarzaniem języka naturalnego, udoskonalano wyszukiwanie i zwiększano jego skuteczność, a także powstała koncepcja „mikroświatów”, w których proste zadania wykonywano za pomocą instrukcji podawanych zwykłym językiem.
+
+---
+
+Badania były hojnie finansowane przez agencje rządowe, dokonywano postępów w obliczeniach i algorytmach, a także budowano prototypy inteligentnych maszyn. Oto niektóre z nich:
+
+* [robot Shakey](https://wikipedia.org/wiki/Shakey_the_robot), który potrafił się poruszać i „inteligentnie” decydować, jak wykonywać zadania.
 
     ![Shakey, inteligentny robot](../../../../translated_images/pl/shakey.4dc17819c447c05b.webp)
     > Shakey w 1972 roku
 
 ---
 
-* Eliza, wczesny 'chatterbot', potrafiła rozmawiać z ludźmi i pełnić funkcję prymitywnego 'terapeuty'. Więcej o Elizie dowiesz się na lekcjach NLP.
+* Eliza, jeden z pierwszych „chatbotów”, potrafiła rozmawiać z ludźmi i pełnić rolę prymitywnego „terapeuty”. Więcej o Elizie dowiesz się na lekcjach NLP.
 
     ![Eliza, bot](../../../../translated_images/pl/eliza.84397454cda9559b.webp)
-    > Wersja Elizy, chatbot
+    > Jedna z wersji Elizy, chatbota
 
 ---
 
-* „Świat klocków” to przykład mikroświata, w którym klocki można było układać i sortować, a eksperymenty nad uczeniem maszyn podejmowania decyzji mogły być testowane. Postępy z bibliotekami takimi jak [SHRDLU](https://wikipedia.org/wiki/SHRDLU) pomogły przyspieszyć przetwarzanie języka.
+* „Świat klocków” był przykładem mikroświata, w którym można było układać i sortować klocki oraz testować eksperymenty z uczeniem maszyn podejmowania decyzji. Postępy osiągnięte dzięki bibliotekom takim jak [SHRDLU](https://wikipedia.org/wiki/SHRDLU) pomogły rozwinąć przetwarzanie języka.
 
-    [![świat klocków z SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "świat klocków z SHRDLU")
+    [![Świat klocków z SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 Kliknij powyższy obrazek, aby obejrzeć wideo: Świat klocków z SHRDLU
-
----
-## 1974 - 1980: „Zima AI”
-
-Pod koniec lat 70. stało się jasne, że złożoność tworzenia „inteligentnych maszyn” była niedoszacowana, a obietnice z uwzględnieniem dostępnej mocy obliczeniowej zostały przecenione. Finansowanie osłabło, a zaufanie do dziedziny osłabło. Do problemów wpływających na zaufanie należały:
----
-- **Ograniczenia**. Moc obliczeniowa była zbyt ograniczona.
-- **Eksplozja kombinatoryczna**. Ilość parametrów wymagających treningu rosła wykładniczo wraz z rosnącymi wymaganiami wobec komputerów, bez równoległego rozwoju mocy obliczeniowej i możliwości.
-- **Niedobór danych**. Brakowało danych, co utrudniało testowanie, rozwijanie i ulepszanie algorytmów.
-- **Czy zadajemy właściwe pytania?**. Pojawiły się wątpliwości co do samych pytań. Badacze musieli zmierzyć się z krytyką swoich podejść:
-  - Testy Turinga były kwestionowane m.in. za pomocą teorii „chińskiego pokoju”, która zakładała, że „programowanie komputera cyfrowego może sprawiać wrażenie rozumienia języka, ale nie jest w stanie stworzyć prawdziwego zrozumienia.” ([źródło](https://plato.stanford.edu/entries/chinese-room/))
-  - Wątpliwości budziły też kwestie etyczne dotyczące wprowadzenia do społeczeństwa sztucznych inteligencji jak „terapeuta” ELIZA.
+    > 🎥 Kliknij powyższy obraz, aby obejrzeć film: Świat klocków z SHRDLU
 
 ---
+## 1974–1980: „Zima SI”
 
-W tym samym czasie zaczęły tworzyć się różne szkoły myślenia w AI. Ustalono dychotomię między podejściami ["niechlujnymi" a „precyzyjnymi AI”](https://wikipedia.org/wiki/Neats_and_scruffies). Laboratoria _niechlujne_ poprawiały programy godzinami, aż osiągały pożądane wyniki. Laboratoria _precyzyjne_ „koncentrowały się na logice i formalnym rozwiązywaniu problemów”. ELIZA i SHRDLU były znanymi systemami _niechlujnymi_. W latach 80., gdy pojawiło się zapotrzebowanie na systemy ML powtarzalne, stopniowo na pierwszy plan wysunęło się podejście _precyzyjne_, ponieważ jego wyniki były bardziej zrozumiałe.
+Do połowy lat 70. stało się jasne, że złożoność tworzenia „inteligentnych maszyn” była niedoszacowana, a ich możliwości — biorąc pod uwagę dostępną moc obliczeniową — przecenione. Finansowanie wyschło, a zaufanie do tej dziedziny osłabło. Wśród problemów, które podważyły to zaufanie, były:
+---
+- **Ograniczenia**. Moc obliczeniowa była zbyt mała.
+- **Eksplozja kombinatoryczna**. Liczba parametrów wymagających wytrenowania rosła wykładniczo wraz ze wzrostem wymagań wobec komputerów, ale nie towarzyszył temu równoległy wzrost mocy obliczeniowej i możliwości.
+- **Niedostatek danych**. Brakowało danych, co utrudniało testowanie, rozwijanie i udoskonalanie algorytmów.
+- **Czy zadajemy właściwe pytania?**. Zaczęto kwestionować same zadawane pytania. Badacze spotykali się z krytyką swoich podejść:
+  - Testy Turinga zaczęto podważać między innymi za pomocą „teorii chińskiego pokoju”, według której „programowanie komputera cyfrowego może sprawiać wrażenie, że rozumie on język, ale nie może doprowadzić do prawdziwego rozumienia”. ([źródło](https://plato.stanford.edu/entries/chinese-room/))
+  - Podważano etyczność wprowadzania do społeczeństwa sztucznej inteligencji, takiej jak „terapeutka” ELIZA.
 
 ---
-## Eksperckie systemy lat 80.
 
-Wraz ze wzrostem tej dziedziny stawało się jasne, jakie korzyści przynosi biznesowi, a w latach 80. rozprzestrzeniały się 'systemy ekspertowe'. „Systemy ekspertowe były jednymi z pierwszych naprawdę udanych form oprogramowania sztucznej inteligencji (SI).” ([źródło](https://wikipedia.org/wiki/Expert_system)).
-
-Ten rodzaj systemów był tak naprawdę _hybrydowy_, składający się częściowo z silnika reguł definiujących wymagania biznesowe i silnika wnioskowania, który wykorzystywał system reguł do wyprowadzania nowych faktów.
-
-W tej epoce przywiązywano również coraz większą uwagę do sieci neuronowych.
+W tym samym czasie zaczęły kształtować się różne szkoły myślenia o SI. Ustanowił się podział między podejściami [„nieuporządkowanej” a „uporządkowaną SI”](https://wikipedia.org/wiki/Neats_and_scruffies) w praktyce. _Nieuporządkowane_ zespoły godzinami modyfikowały programy, aż uzyskały pożądane wyniki. _Uporządkowane_ zespoły „skupiały się na logice i formalnym rozwiązywaniu problemów”. ELIZA i SHRDLU były znanymi _nieuporządkowanymi_ systemami. W latach 80., gdy pojawiło się zapotrzebowanie na odtwarzalne systemy uczenia maszynowego, _uporządkowane_ podejście stopniowo zdobywało przewagę, ponieważ jego wyniki można łatwiej wyjaśnić.
 
 ---
-## 1987 - 1993: 'Chłód' AI
+## Lata 80.: Systemy eksperckie
 
-Rozprzestrzenianie się specjalistycznego sprzętu do systemów ekspertowych miało niekorzystny skutek – sprzęt stał się zbyt wyspecjalizowany. Wzrost popularności komputerów osobistych konkurował z tymi dużymi, wyspecjalizowanymi i scentralizowanymi systemami. Demokracja obliczeniowa się rozpoczęła i ostatecznie przygotowała grunt pod współczesną eksplozję big data.
+W miarę rozwoju tej dziedziny coraz wyraźniejsze stawały się jej korzyści dla biznesu, a w latach 80. rozpowszechniły się „systemy eksperckie”. „Systemy eksperckie należały do pierwszych naprawdę udanych form oprogramowania sztucznej inteligencji (SI) . ([źródło](https://wikipedia.org/wiki/Expert_system)).
+
+Taki system jest w rzeczywistości _hybrydowy_, — składa się częściowo z silnika reguł określającego wymagania biznesowe oraz silnika wnioskowania, który wykorzystuje system reguł do wyprowadzania nowych faktów.
+
+W tej epoce wzrosło również zainteresowanie sieciami neuronowymi.
+
+---
+## 1987–1993: „Chłód SI”
+
+Rozpowszechnienie wyspecjalizowanego sprzętu do systemów eksperckich miało niekorzystny skutek: urządzenia te stały się zbyt wyspecjalizowane. Wzrost popularności komputerów osobistych stanowił też konkurencję dla tych dużych, wyspecjalizowanych i scentralizowanych systemów. Rozpoczęła się demokratyzacja informatyki, która ostatecznie utorowała drogę do współczesnej eksplozji ilości dużych zbiorów danych.
 
 ---
 ## 1993 - 2011
 
-Ta epoka przyniosła nową erę dla ML i SI, umożliwiającą rozwiązanie niektórych problemów powstałych wcześniej z powodu braku danych i mocy obliczeniowej. Ilość danych zaczęła szybko rosnąć i stawać się bardziej powszechnie dostępna, zarówno na dobre, jak i złe, szczególnie po pojawieniu się smartfona około 2007 roku. Moc obliczeniowa rosła wykładniczo, a algorytmy ewoluowały wraz z nią. Dziedzina zaczęła dojrzewać, gdy swobodne czasy z przeszłości zaczęły przekształcać się w prawdziwą dyscyplinę.
+W tej epoce rozpoczął się nowy okres, w którym uczenie maszynowe i SI mogły rozwiązać niektóre problemy spowodowane wcześniej brakiem danych i mocy obliczeniowej. Ilość danych zaczęła szybko rosnąć, a same dane stały się powszechniej dostępne — z dobrymi i złymi skutkami — zwłaszcza wraz z pojawieniem się smartfonów około 2007 roku. Moc obliczeniowa rosła wykładniczo, a algorytmy rozwijały się równolegle. Dziedzina zaczęła dojrzewać, a nieskrępowane eksperymentowanie z przeszłości stopniowo przekształciło się w prawdziwą dyscyplinę naukową.
 
 ---
-## Teraz
+## Obecnie
 
-Dziś uczenie maszynowe i SI dotykają niemal każdej części naszego życia. Ta era wymaga uważnego zrozumienia ryzyk i potencjalnych skutków działania tych algorytmów na ludzkie życie. Jak stwierdził Brad Smith z Microsoftu, „Technologia informacyjna porusza kwestie sięgające sedna podstawowych praw człowieka, takich jak prywatność i wolność wypowiedzi. Te kwestie zwiększają odpowiedzialność firm technologicznych tworzących te produkty. Naszym zdaniem wymagają one także przemyślanej regulacji rządowej oraz rozwoju norm dotyczących akceptowalnych zastosowań” ([źródło](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Uczenie maszynowe i SI wpływają dziś na niemal każdą sferę naszego życia. W tej epoce konieczne jest uważne zrozumienie ryzyka i potencjalnych skutków działania tych algorytmów dla ludzkiego życia. Jak stwierdził Brad Smith z Microsoftu: „Technologia informacyjna porusza kwestie dotyczące podstawowych gwarancji praw człowieka, takich jak prywatność i wolność wypowiedzi. Kwestie te zwiększają odpowiedzialność firm technologicznych, które tworzą te produkty. Naszym zdaniem wymagają one również przemyślanych regulacji rządowych oraz opracowania norm określających dopuszczalne zastosowania” ([źródło](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Przyszłość pozostaje niepewna, ale ważne jest, aby zrozumieć te systemy komputerowe oraz oprogramowanie i algorytmy, które w nich działają. Mamy nadzieję, że ten program nauczania pomoże Ci lepiej to zrozumieć, abyś mógł samodzielnie podjąć decyzję.
+Nie wiadomo jeszcze, co przyniesie przyszłość, ale ważne jest, aby rozumieć te systemy komputerowe oraz uruchamiane przez nie oprogramowanie i algorytmy. Mamy nadzieję, że ten program nauczania pomoże ci lepiej je zrozumieć, tak abyś móc wyrobić sobie własne zdanie.
 
-[![Historia uczenia głębokiego](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Historia uczenia głębokiego")
-> 🎥 Kliknij powyższy obrazek, aby obejrzeć film: Yann LeCun omawia historię uczenia głębokiego w tym wykładzie
+[![Historia głębokiego uczenia](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Kliknij powyższy obraz, aby obejrzeć wykład, w którym Yann LeCun omawia historię głębokiego uczenia
 
 ---
 ## 🚀Wyzwanie
 
-Zagłęb się w jeden z tych historycznych momentów i dowiedz się więcej o ludziach, którzy za nimi stoją. To fascynujące postacie, a żadnego odkrycia naukowego nie stworzono w próżni kulturowej. Co odkrywasz?
+Przyjrzyj się bliżej jednemu z tych momentów historycznych i poznaj osoby, które za nim stoją. To fascynujące postacie, a żadne odkrycie naukowe nie powstało w kulturowej próżni. Czego się dowiesz?
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
 ## Powtórka i samodzielna nauka
 
-Oto materiały do obejrzenia i posłuchania:
+Materiały do obejrzenia i posłuchania:
 
-[Podcast, w którym Amy Boyd omawia ewolucję SI](http://runasradio.com/Shows/Show/739)
+[Ten podcast, w którym Amy Boyd omawia ewolucję SI](http://runasradio.com/Shows/Show/739)
 
-[![Historia SI autorstwa Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Historia SI autorstwa Amy Boyd")
+[![Historia SI według Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 

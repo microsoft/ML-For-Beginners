@@ -1,67 +1,67 @@
-# Sınıflandırmaya Giriş
+# Sınıflandırmaya giriş
 
-Bu dört derste, klasik makine öğreniminin temel odak noktalarından biri olan _sınıflandırmayı_ keşfedeceksiniz. Asya ve Hindistan'ın tüm muhteşem mutfakları hakkında bir veri seti kullanarak çeşitli sınıflandırma algoritmalarını inceleyeceğiz. Umarım acıkmışsınızdır!
+Bu dört derste, klasik makine öğrenmesinin temel odak noktalarından birini keşfedeceksiniz: _sınıflandırma_. Asya ve Hindistan'ın birbirinden harika mutfaklarına ait bir veri kümesiyle çeşitli sınıflandırma algoritmalarını kullanmayı adım adım inceleyeceğiz. Umarız acıkmışsınızdır!
 
-![bir tutam yeter!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![bir tutam!](../../../../translated_images/tr/pinch.1b035ec9ba7e0d40.webp)
 
 > Bu derslerde pan-Asya mutfaklarını kutlayın! Görsel: [Jen Looper](https://twitter.com/jenlooper)
 
-Sınıflandırma, regresyon teknikleriyle birçok ortak noktası olan bir [denetimli öğrenme](https://wikipedia.org/wiki/Supervised_learning) türüdür. Makine öğrenimi, veri setlerini kullanarak değerleri veya şeylere isimler tahmin etmekle ilgiliyse, sınıflandırma genellikle iki gruba ayrılır: _ikili sınıflandırma_ ve _çok sınıflı sınıflandırma_.
+Sınıflandırma, bir [denetimli öğrenme](https://wikipedia.org/wiki/Supervised_learning) biçimidir ve regresyon teknikleriyle pek çok ortak yönü vardır. Makine öğrenmesi, veri kümelerini kullanarak değerleri veya nesneleri adlarıyla tahmin etmekle ilgiliyse, sınıflandırma genellikle iki gruba ayrılır: _ikili sınıflandırma_ ve _çok sınıflı sınıflandırma_.
 
-[![Sınıflandırmaya giriş](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Sınıflandırmaya giriş")
+[![Sınıflandırmaya giriş](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Yukarıdaki görsele tıklayarak bir video izleyin: MIT'den John Guttag sınıflandırmayı tanıtıyor
+> 🎥 Video için yukarıdaki görsele tıklayın: MIT'den John Guttag sınıflandırmayı tanıtıyor
 
 Unutmayın:
 
-- **Doğrusal regresyon**, değişkenler arasındaki ilişkileri tahmin etmenize ve yeni bir veri noktasının bu çizgiyle ilişkili olarak nerede yer alacağını doğru bir şekilde tahmin etmenize yardımcı oldu. Örneğin, _Eylül ve Aralık aylarında bir kabağın fiyatını_ tahmin edebilirsiniz.
-- **Lojistik regresyon**, "ikili kategorileri" keşfetmenize yardımcı oldu: bu fiyat noktasında, _bu kabak turuncu mu yoksa turuncu değil mi_?
+- **Doğrusal regresyon** değişkenler arasındaki ilişkileri tahmin etmenize ve yeni bir veri noktasının bu doğruya göre nerede yer alacağına dair doğru tahminlerde bulunmanıza yardımcı oldu. Örneğin, _bir balkabağının eylülde mi yoksa aralıkta mı hangi fiyatta olacağını_, tahmin edebilirdiniz.
+- **Lojistik regresyon** “ikili kategorileri” keşfetmenize yardımcı oldu: Bu fiyat noktasında, _bu balkabağı turuncu mu, değil mi_?
 
-Sınıflandırma, bir veri noktasının etiketini veya sınıfını belirlemenin diğer yollarını belirlemek için çeşitli algoritmalar kullanır. Bu mutfak verileriyle çalışarak, bir grup malzemeyi gözlemleyerek hangi mutfağa ait olduğunu belirleyip belirleyemeyeceğimizi görelim.
+Sınıflandırma, bir veri noktasının etiketini veya sınıfını belirlemenin başka yollarını bulmak için çeşitli algoritmalardan yararlanır. Bir grup malzemeyi gözlemleyerek geldiği mutfağı belirleyip belirleyemeyeceğimizi görmek için bu mutfak verileriyle çalışalım.
 
-## [Ders Öncesi Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Bu ders R dilinde de mevcut!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Bu ders R dilinde kullanılabilir!!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Giriş
 
-Sınıflandırma, makine öğrenimi araştırmacısının ve veri bilimcisinin temel faaliyetlerinden biridir. Basit bir ikili değerin sınıflandırılmasından ("bu e-posta spam mi değil mi?"), bilgisayarla görme kullanarak karmaşık görüntü sınıflandırma ve segmentasyona kadar, verileri sınıflara ayırmak ve onlara sorular sormak her zaman faydalıdır.
+Sınıflandırma, makine öğrenmesi araştırmacısının ve veri bilimcisinin temel uğraşlarından biridir. İkili bir değerin temel sınıflandırılmasından (“bu e-posta istenmeyen posta mı, değil mi?”)bilgisayarlı görü kullanılarak yapılan karmaşık görüntü sınıflandırma ve bölümlemeye kadar, verileri sınıflara ayırabilmek ve onlara sorular sorabilmek her zaman yararlıdır.
 
-Bu süreci daha bilimsel bir şekilde ifade etmek gerekirse, sınıflandırma yöntemi, giriş değişkenleri ile çıkış değişkenleri arasındaki ilişkiyi haritalamanızı sağlayan bir tahmin modeli oluşturur.
+Süreci daha bilimsel bir biçimde ifade etmek gerekirse, sınıflandırma yönteminiz girdi değişkenleri ile çıktı değişkenleri arasındaki ilişkiyi eşlemenizi sağlayan bir tahmin modeli oluşturur.
 
-![ikili vs. çok sınıflı sınıflandırma](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![ikili ve çok sınıflı sınıflandırma](../../../../translated_images/tr/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Sınıflandırma algoritmalarının ele alması gereken ikili ve çok sınıflı problemler. Görsel: [Jen Looper](https://twitter.com/jenlooper)
+> Sınıflandırma algoritmalarının ele aldığı ikili ve çok sınıflı problemler. İnfografik: [Jen Looper](https://twitter.com/jenlooper)
 
-Verilerimizi temizleme, görselleştirme ve makine öğrenimi görevlerimize hazırlama sürecine başlamadan önce, makine öğreniminin verileri sınıflandırmak için kullanılabileceği çeşitli yollar hakkında biraz bilgi edinelim.
+Verilerimizi temizlemeye, görselleştirmeye ve makine öğrenmesi görevlerimiz için hazırlamaya başlamadan önce, makine öğrenmesinin verileri sınıflandırmak için kullanılabileceği çeşitli yolları biraz öğrenelim.
 
-[İstatistikten](https://wikipedia.org/wiki/Statistical_classification) türetilen klasik makine öğrenimi ile sınıflandırma, `sigara içen`, `kilo` ve `yaş` gibi özellikleri kullanarak _X hastalığını geliştirme olasılığını_ belirler. Daha önce gerçekleştirdiğiniz regresyon egzersizlerine benzer bir denetimli öğrenme tekniği olarak, verileriniz etiketlenir ve makine öğrenimi algoritmaları bu etiketleri bir veri setinin sınıflarını (veya 'özelliklerini') sınıflandırmak ve tahmin etmek ve bunları bir gruba veya sonuca atamak için kullanır.
+Kökeni [istatistik](https://wikipedia.org/wiki/Statistical_classification)alanına dayanan klasik makine öğrenmesiyle sınıflandırma; `smoker`, `weight`gibi özellikleri ve `age` belirlemek için kullanır _X hastalığına yakalanma olasılığını_. Daha önce yaptığınız regresyon alıştırmalarına benzer bir denetimli öğrenme tekniği olan bu yöntemde verileriniz etiketlidir ve makine öğrenmesi algoritmaları, veri kümesinin etiketlerini kullanarak sınıfları sınıflandırır ve tahmin eder (ya da “özelliklerini”) ve bunları bir gruba veya sonuca atar.
 
-✅ Bir mutfak hakkında bir veri seti hayal etmek için bir dakikanızı ayırın. Çok sınıflı bir model neyi cevaplayabilir? İkili bir model neyi cevaplayabilir? Belirli bir mutfağın çemen otu kullanma olasılığını belirlemek isteseydiniz ne olurdu? Ya yıldız anason, enginar, karnabahar ve yaban turpu dolu bir market çantası hediye edilseydi ve tipik bir Hint yemeği yapıp yapamayacağınızı görmek isteseydiniz?
+✅ Mutfaklarla ilgili bir veri kümesini gözünüzde canlandırın. Çok sınıflı bir model hangi soruyu yanıtlayabilir? İkili bir model hangi soruyu yanıtlayabilir? Belirli bir mutfakta çemen otu kullanılıp kullanılmayacağını belirlemek isteseydiniz ne olurdu? Yıldız anason, enginar, karnabahar ve yaban turpu dolu bir market poşeti verildiğinde, tipik bir Hint yemeği yapılıp yapılamayacağını görmek isteseydiniz ne olurdu?
 
-[![Çılgın gizemli sepetler](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Çılgın gizemli sepetler")
+[![Çılgın gizem sepetleri](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Yukarıdaki görsele tıklayarak bir video izleyin. 'Chopped' adlı programın tüm temeli, şeflerin rastgele seçilmiş malzemelerden bir yemek yapması gereken 'gizemli sepet' üzerine kuruludur. Kesinlikle bir makine öğrenimi modeli yardımcı olurdu!
+> 🎥 Video için yukarıdaki görsele tıklayın. “Chopped” adlı programın temel fikri, aşçıların rastgele seçilmiş malzemelerden bir yemek hazırlamak zorunda olduğu “gizem sepeti”dir. Elbette bir makine öğrenmesi modeli yardımcı olabilirdi!
 
-## Merhaba 'sınıflandırıcı'
+## Merhaba, “sınıflandırıcı”
 
-Bu mutfak veri setine sormak istediğimiz soru aslında bir **çok sınıflı soru**, çünkü çalışabileceğimiz birkaç potansiyel ulusal mutfak var. Bir grup malzeme verildiğinde, bu birçok sınıftan hangisine veri uyacak?
+Bu mutfak veri kümesiyle ilgili sormak istediğimiz soru aslında bir **çok sınıflı soru**, çünkü üzerinde çalışabileceğimiz birkaç olası ulusal mutfak var. Bir grup malzeme verildiğinde, veriler bu çok sayıdaki sınıftan hangisine uyar?
 
-Scikit-learn, çözmek istediğiniz problemin türüne bağlı olarak verileri sınıflandırmak için kullanabileceğiniz birkaç farklı algoritma sunar. Önümüzdeki iki derste, bu algoritmalardan birkaçını öğreneceksiniz.
+Scikit-learn, çözmek istediğiniz problemin türüne bağlı olarak verileri sınıflandırmak için kullanabileceğiniz çeşitli algoritmalar sunar. Sonraki iki derste bu algoritmalardan birkaçını öğreneceksiniz.
 
-## Egzersiz - Verilerinizi temizleyin ve dengeleyin
+## Alıştırma - verilerinizi temizleme ve dengeleme
 
-Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için verilerinizi temizlemek ve **dengelemektir**. Bu klasörün kökündeki boş _notebook.ipynb_ dosyasıyla başlayın.
+Bu projeye başlamadan önce yapılması gereken ilk iş, verilerinizi temizlemek ve nasıl **dengeleyebileceğinizi** keşfetmektir. Bu klasörün kökündeki boş _notebook.ipynb_ dosyasıyla başlayın.
 
-İlk olarak yüklemeniz gereken şey [imblearn](https://imbalanced-learn.org/stable/). Bu, verileri daha iyi dengelemenizi sağlayacak bir Scikit-learn paketidir (bu görev hakkında birazdan daha fazla bilgi edineceksiniz).
+Yüklemeniz gereken ilk şey [imblearn](https://imbalanced-learn.org/stable/)paketidir. Bu, verileri daha iyi dengelemenizi sağlayan bir Scikit-learn paketidir (bu görev hakkında birazdan daha fazla bilgi edineceksiniz).
 
-1. `imblearn` yüklemek için, aşağıdaki gibi `pip install` komutunu çalıştırın:
+1. Yüklemek için `imblearn`şunu çalıştırın `pip install`örneğin:
 
     ```python
     pip install imblearn
     ```
 
-1. Verilerinizi içe aktarmak ve görselleştirmek için gereken paketleri içe aktarın, ayrıca `imblearn`'den `SMOTE`'yi içe aktarın.
+1. Verilerinizi içe aktarıp görselleştirmek için ihtiyacınız olan paketleri içe aktarın; ayrıca şunu da içe aktarın: `SMOTE` şuradan `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,23 +71,23 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
     from imblearn.over_sampling import SMOTE
     ```
 
-    Şimdi verileri içe aktarmaya hazırsınız.
+    Artık verileri okuyup içe aktarmaya hazırsınız.
 
-1. Bir sonraki görev, verileri içe aktarmaktır:
+1. Sıradaki görev verileri içe aktarmak:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   `read_csv()` kullanarak _cusines.csv_ dosyasının içeriğini okuyabilir ve bunu `df` değişkenine yerleştirebilirsiniz.
+   Şunu kullanarak `read_csv()` csv dosyasının içeriğini okuyacak _cusines.csv_ ve bunu şu değişkene yerleştirecek `df`.
 
-1. Verilerin şekline bakın:
+1. Verilerin şeklini kontrol edin:
 
     ```python
     df.head()
     ```
 
-   İlk beş satır şöyle görünür:
+   İlk beş satır şöyle görünüyor:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Bu veri hakkında bilgi almak için `info()` çağırın:
+1. Şunu çağırarak bu veriler hakkında bilgi alın: `info()`:
 
     ```python
     df.info()
     ```
 
-    Çıktınız şu şekilde görünür:
+    Çıktınız şöyle görünür:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
     memory usage: 7.2+ MB
     ```
 
-## Egzersiz - Mutfaklar hakkında bilgi edinme
+## Alıştırma - mutfaklar hakkında bilgi edinme
 
-Şimdi işler daha ilginç hale gelmeye başlıyor. Verilerin dağılımını, mutfak başına keşfedelim.
+Şimdi işler daha ilginç hâle geliyor. Her mutfağa göre verilerin dağılımını keşfedelim 
 
-1. Verileri çubuklar olarak çizmek için `barh()` çağırın:
+1. Şunu çağırarak verileri çubuk grafik olarak çizin: `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![mutfak veri dağılımı](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![mutfak verilerinin dağılımı](../../../../translated_images/tr/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Sınırlı sayıda mutfak var, ancak veri dağılımı eşit değil. Bunu düzeltebilirsiniz! Bunu yapmadan önce biraz daha keşfedin.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Mutfak başına ne kadar veri olduğunu öğrenin ve yazdırın:
+1. Her mutfak için ne kadar veri bulunduğunu öğrenip yazdırın:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Çıktı şu şekilde görünür:
+    çıktı şöyle görünür:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
     korean df: (799, 385)
     ```
 
-## Malzemeleri Keşfetme
+## Malzemeleri keşfetme
 
-Şimdi verileri daha derinlemesine inceleyebilir ve her mutfak için tipik malzemelerin neler olduğunu öğrenebilirsiniz. Mutfaklar arasında kafa karışıklığı yaratan tekrarlayan verileri temizlemelisiniz, bu sorunu öğrenelim.
+Artık verileri daha derinlemesine inceleyebilir ve her mutfağın tipik malzemelerinin neler olduğunu öğrenebilirsiniz. Mutfaklar arasında karışıklığa yol açan tekrarlayan verileri temizlemelisiniz; bu yüzden bu sorun hakkında bilgi edinelim.
 
-1. Python'da bir `create_ingredient()` fonksiyonu oluşturun. Bu fonksiyon, yararsız bir sütunu kaldırarak ve malzemeleri sayısına göre sıralayarak bir malzeme veri çerçevesi oluşturacaktır:
+1. Bir işlev oluşturun `create_ingredient()` Python'da malzemeler için bir veri çerçevesi oluşturun. Bu işlev, işe yaramayan bir sütunu kaldırarak başlayacak ve malzemeleri sayımlarına göre sıralayacak:
 
     ```python
     def create_ingredient_df(df):
@@ -170,56 +170,56 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
         return ingredient_df
     ```
 
-   Şimdi bu fonksiyonu kullanarak her mutfak için en popüler on malzeme hakkında bir fikir edinebilirsiniz.
+   Artık bu işlevi kullanarak mutfaklara göre en popüler on malzeme hakkında fikir edinebilirsiniz.
 
-1. `create_ingredient()` çağırın ve `barh()` çağırarak çizin:
+1. Şunu çağırın `create_ingredient()` ve şunu çağırarak grafiğini çizin: `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![Tayland mutfağı](../../../../translated_images/tr/thai.0269dbab2e78bd38.webp)
 
-1. Japon verileri için aynısını yapın:
+1. Japon mutfağı verileri için de aynısını yapın:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanese](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![Japon mutfağı](../../../../translated_images/tr/japanese.30260486f2a05c46.webp)
 
-1. Şimdi Çin malzemeleri için:
+1. Şimdi Çin mutfağının malzemelerine bakalım:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![chinese](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![Çin mutfağı](../../../../translated_images/tr/chinese.e62cafa5309f111a.webp)
 
-1. Hint malzemelerini çizin:
+1. Hint mutfağının malzemelerini grafik olarak çizin:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indian](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![Hint mutfağı](../../../../translated_images/tr/indian.2c4292002af1a1f9.webp)
 
-1. Son olarak, Kore malzemelerini çizin:
+1. Son olarak Kore mutfağının grafiğini çizin:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korean](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![Kore mutfağı](../../../../translated_images/tr/korean.4a4f0274f3d9805a.webp)
 
-1. Şimdi, `drop()` çağırarak farklı mutfaklar arasında kafa karışıklığı yaratan en yaygın malzemeleri kaldırın:
+1. Şimdi, farklı mutfaklar arasında karışıklığa yol açan en yaygın malzemeleri şu komutu çağırarak kaldırın: `drop()`: 
 
-   Herkes pirinç, sarımsak ve zencefili sever!
+   Herkes pirinci, sarımsağı ve zencefili sever!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -227,27 +227,29 @@ Bu projeye başlamadan önceki ilk görev, daha iyi sonuçlar elde etmek için v
     feature_df.head()
     ```
 
-## Veri Setini Dengeleme
+## Veri kümesini dengeleme
 
-Verileri temizledikten sonra, [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Sentetik Azınlık Aşırı Örnekleme Tekniği" - kullanarak dengeleyin.
+Artık verileri temizlediğinize göre, [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) yöntemini ("Synthetic Minority Over-sampling Technique" — sentetik azınlık sınıfı aşırı örnekleme tekniği) kullanarak verileri dengeleyin.
 
-1. `fit_resample()` çağırın, bu strateji interpolasyon yoluyla yeni örnekler oluşturur.
+Bu yalnızca bir gösterimdir: temizlenmiş, özgün verileri kaydedeceğiz; bu sentetik örnekleri değil. Sonraki derslerde önce verileri bölün ve SMOTE'u yalnızca eğitim kümesine uygulayın. Bölmeden önce yeniden örnekleme yapmak, eğitim ve test örnekleri arasında bilgi sızıntısına yol açar ve değerlendirme puanlarını olduğundan yüksek gösterebilir. Test kümesi yalnızca doğal sınıf dağılımlarındaki özgün örnekleri içermelidir. Çapraz doğrulama için bir `imblearn` işlem hattı kullanın; böylece SMOTE yalnızca her eğitim katlamasının içinde çalışır.
+
+1. Şunu çağırın `fit_resample()`bu strateji enterpolasyon yoluyla yeni örnekler oluşturur.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Verilerinizi dengeleyerek, sınıflandırırken daha iyi sonuçlar elde edersiniz. İkili bir sınıflandırmayı düşünün. Verilerinizin çoğu bir sınıfsa, bir makine öğrenimi modeli bu sınıfı daha sık tahmin edecektir, çünkü bu sınıf için daha fazla veri vardır. Verilerin dengelenmesi, herhangi bir dengesizliği alır ve bu dengesizliği ortadan kaldırmaya yardımcı olur.
+    Verilerinizi dengeleyerek sınıflandırma yaparken daha iyi sonuçlar elde edersiniz. İkili sınıflandırmayı düşünün. Verilerinizin çoğu tek bir sınıfa aitse, makine öğrenmesi modeli sırf o sınıfa ait daha fazla veri olduğu için bu sınıfı daha sık tahmin eder. Verileri dengelemek, çarpık dağılımlı verileri ele alıp bu dengesizliği gidermeye yardımcı olur. 
 
-1. Şimdi malzeme başına etiket sayısını kontrol edebilirsiniz:
+1. Artık her malzemeye ait etiketlerin sayılarını kontrol edebilirsiniz:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Çıktınız şu şekilde görünür:
+    Çıktınız şöyle görünür:
 
     ```output
     new label count: korean      799
@@ -264,35 +266,35 @@ Verileri temizledikten sonra, [SMOTE](https://imbalanced-learn.org/dev/reference
     Name: cuisine, dtype: int64
     ```
 
-    Veriler güzel, temiz, dengeli ve çok lezzetli!
+    Veriler güzelce temizlenmiş, dengelenmiş ve çok lezzetli! 
 
-1. Son adım, dengelenmiş verilerinizi, etiketler ve özellikler dahil olmak üzere, bir dosyaya aktarılabilecek yeni bir veri çerçevesine kaydetmektir:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Bu verileri `transformed_df.head()` ve `transformed_df.info()` kullanarak bir kez daha inceleyebilirsiniz. Gelecek derslerde kullanmak üzere bu verilerin bir kopyasını kaydedin:
+1. Son adım, özgün etiketleri ve temizlenmiş özellikleri birleştirerek dengesiz verileri ilerideki dersler için korumaktır:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Bu yeni CSV artık kök veri klasöründe bulunabilir.
+1. Şunu kullanarak verilere bir kez daha göz atabilirsiniz: `cleaned_df.head()` ve `cleaned_df.info()`. İlerideki derslerde kullanmak üzere bu verilerin bir kopyasını kaydedin:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Bu yeni CSV dosyasını artık data klasörünün kökünde bulabilirsiniz.
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀Meydan okuma
 
-Bu müfredat birkaç ilginç veri seti içeriyor. `data` klasörlerini inceleyin ve ikili veya çok sınıflı sınıflandırmaya uygun veri setleri içerip içermediğini görün. Bu veri setine hangi soruları sorardınız?
+Bu müfredatta ilgi çekici birkaç veri kümesi var. Şu `data` klasörleri inceleyin ve ikili ya da çok sınıflı sınıflandırmaya uygun veri kümeleri içerip içermediklerine bakın. Bu veri kümeleri hakkında hangi soruları sorardınız?
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma
 
-SMOTE'nin API'sini keşfedin. Hangi kullanım durumları için en iyi şekilde kullanılır? Hangi sorunları çözer?
+SMOTE API'sini keşfedin. Hangi kullanım durumlarında en iyi sonucu verir? Hangi sorunları çözer?
 
 ## Ödev 
 
@@ -300,5 +302,7 @@ SMOTE'nin API'sini keşfedin. Hangi kullanım durumları için en iyi şekilde k
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

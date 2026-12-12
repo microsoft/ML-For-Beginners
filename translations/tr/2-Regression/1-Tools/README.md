@@ -1,121 +1,121 @@
-# Python ve Scikit-learn ile regresyon modellerine başlama
+# Python ve Scikit-learn ile regresyon modellerine başlayın
 
-![Bir sketchnote içinde regresyonların özeti](../../../../translated_images/tr/ml-regression.4e4f70e3b3ed446e.webp)
+![Bir sketchnote'ta regresyonların özeti](../../../../translated_images/tr/ml-regression.4e4f70e3b3ed446e.webp)
 
 > Sketchnote: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi test](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [Bu ders R dilinde de mevcuttur!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [Bu ders R dilinde de mevcut!!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Giriş
 
-Bu dört derste regresyon modellerini nasıl oluşturacağınızı keşfedeceksiniz. Bunların ne için olduğunu birazdan tartışacağız. Ama herhangi bir şey yapmadan önce, süreci başlatmak için doğru araçlara sahip olduğunuzdan emin olun!
+Bu dört derste regresyon modelleri oluşturmayı keşfedeceksiniz. Bunların ne işe yaradığını birazdan ele alacağız. Ancak herhangi bir şey yapmadan önce, sürece başlamak için gerekli araçların kurulu olduğundan emin olun!
 
 Bu derste şunları öğreneceksiniz:
 
-- Bilgisayarınızı yerel makine öğrenimi görevleri için yapılandırmak.
-- Jupyter Notebooks ile çalışmak.
-- Scikit-learn'i kullanmak, kurulumu dahil.
-- Temel bir uygulama ile lineer regresyonu keşfetmek.
+- Bilgisayarınızı yerel makine öğrenimi görevleri için yapılandırın.
+- Jupyter Notebook'larla çalışın.
+- Kurulumu da dahil olmak üzere Scikit-learn'ü kullanın.
+- Uygulamalı bir alıştırmayla doğrusal regresyonu keşfedin.
 
 ## Kurulumlar ve yapılandırmalar
 
-[![Yeni başlayanlar için ML - Makine Öğrenmesi modelleri oluşturmak için araçlarınızı hazırlayın](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "Yeni başlayanlar için ML - Makine Öğrenmesi modelleri oluşturmak için araçlarınızı hazırlayın")
+[![Makine Öğrenmesi modelleri oluşturmaya hazır olmak için araçlarınızı kurun - ML for beginners](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Bilgisayarınızı ML için yapılandırma adımlarını gösteren kısa video için yukarıdaki görsele tıklayın.
+> 🎥 Bilgisayarınızı makine öğrenimi için yapılandırmayı anlatan kısa bir video için yukarıdaki görsele tıklayın.
 
-1. **Python’u yükleyin**. Bilgisayarınızda [Python](https://www.python.org/downloads/) yüklü olduğundan emin olun. Python’u birçok veri bilimi ve makine öğrenmesi görevinde kullanacaksınız. Çoğu bilgisayar sisteminde zaten Python kuruludur. Bazı kullanıcıların kurulumu kolaylaştırması için yararlı [Python Kodlama Paketleri](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) de mevcuttur.
+1. **Python'ı yükleyin**. Şunlardan emin olun: [Python](https://www.python.org/downloads/) bilgisayarınızda yüklü. Python'ı birçok veri bilimi ve makine öğrenimi görevi için kullanacaksınız. Çoğu bilgisayarda Python zaten yüklüdür. Bazı kullanıcıların kurulumu kolayca yapabilmesi için çeşitli [Python Kodlama Paketleri](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) de mevcuttur.
 
-   Ancak, Python’un bazı kullanımları bir yazılım sürümünü gerektirirken, diğerleri farklı bir sürüm ister. Bu nedenle, bir [sanallaştırılmış ortam](https://docs.python.org/3/library/venv.html) içinde çalışmak faydalıdır.
+   Ancak Python'ın bazı kullanımları yazılımın belirli bir sürümünü, bazılarıysa başka bir sürümünü gerektirir. Bu nedenle bir [sanal ortam](https://docs.python.org/3/library/venv.html).
 
-2. **Visual Studio Code’u yükleyin**. Bilgisayarınızda Visual Studio Code’un kurulu olduğundan emin olun. Temel kurulum için [Visual Studio Code kurulum talimatlarını](https://code.visualstudio.com/) izleyin. Bu kursta Python’u Visual Studio Code’da kullanacağınız için, Python geliştirme için [Visual Studio Code nasıl yapılandırılır](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) öğrenmek isteyebilirsiniz.
+2. **Visual Studio Code'u yükleyin**. Visual Studio Code'un bilgisayarınızda yüklü olduğundan emin olun. Temel kurulumu yapmak için şu yönergeleri izleyin: [Visual Studio Code'u yükleyin](https://code.visualstudio.com/) Bu kursta Python'ı Visual Studio Code'da kullanacağınız için, Python geliştirme amacıyla Visual Studio Code'u [yapılandırma](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) konusundaki bilgilerinizi tazelemek isteyebilirsiniz.
 
-   > Python ile rahat etmek için bu [Öğren modülleri](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott) koleksiyonunu inceleyin
+   > Şu modül koleksiyonunu tamamlayarak Python konusunda deneyim kazanın: [Öğrenme modülleri](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Visual Studio Code ile Python’un kurulumu](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Visual Studio Code ile Python’un kurulumu")
+   > [![Visual Studio Code ile Python kurulumu](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Python’u VS Code içinde kullanmayı gösteren videoya yukarıdaki resme tıklayarak ulaşabilirsiniz.
+   > 🎥 Bir video için yukarıdaki görsele tıklayın: VS Code içinde Python kullanımı.
 
-3. **Scikit-learn’i yükleyin**, [bu talimatları](https://scikit-learn.org/stable/install.html) izleyerek. Python 3 kullandığınızdan emin olmalısınız; sanal ortam kullanmanız önerilir. M1 Mac için bu kütüphaneyi kurarken özel talimatlar sayfada bulunuyor.
+3. **Scikit-learn'ü yükleyin**, şu yönergeleri izleyerek: [bu yönergeler](https://scikit-learn.org/stable/install.html). Python 3 kullandığınızdan emin olmanız gerektiği için sanal ortam kullanmanız önerilir. Bu kitaplığı bir M1 Mac'e yüklüyorsanız, yukarıda bağlantısı verilen sayfada özel yönergeler bulunduğunu unutmayın.
 
-1. **Jupyter Notebook’u yükleyin**. [Jupyter paketini kurmanız](https://pypi.org/project/jupyter/) gerekecek.
+1. **Jupyter Notebook'u yükleyin**. Şunu [yüklemeniz gerekecek: Jupyter paketi](https://pypi.org/project/jupyter/).
 
-## Makine Öğrenimi geliştirme ortamınız
+## Makine öğrenimi geliştirme ortamınız
 
-Python kodunuzu geliştirmek ve makine öğrenimi modelleri oluşturmak için **notebook'lar** kullanacaksınız. Bu tür dosyalar veri bilimciler arasında yaygın bir araçtır ve `.ipynb` uzantısıyla tanımlanır.
+Şunu kullanacaksınız: **notebook'ları** Python kodunuzu geliştirmek ve makine öğrenimi modelleri oluşturmak için. Bu dosya türü, veri bilimcilerin sık kullandığı bir araçtır ve son ekinden ya da uzantısından tanınabilir `.ipynb`.
 
-Notebook'lar, kod yazmanın yanı sıra notlar ekleyip kod çevresine dokümantasyon yazmaya imkan tanıyan etkileşimli bir ortamdır; bu da deneysel veya araştırma odaklı projeler için oldukça faydalıdır.
+Notebook'lar, geliştiricinin hem kod yazmasına hem de kodun çevresine notlar ve belgeler eklemesine olanak tanıyan etkileşimli bir ortamdır; bu özellik deneysel veya araştırma odaklı projeler için oldukça kullanışlıdır.
 
-[![Yeni başlayanlar için ML - Regresyon modelleri oluşturmak için Jupyter Notebooks kurulumu](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "Yeni başlayanlar için ML - Regresyon modelleri oluşturmak için Jupyter Notebooks kurulumu")
+[![Regresyon modelleri oluşturmaya başlamak için Jupyter Notebook'ları kurun - ML for beginners](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Bu egzersizi çalıştıran kısa videoya yukarıdaki görsele tıklayarak ulaşabilirsiniz.
+> 🎥 Bu alıştırmanın anlatıldığı kısa bir video için yukarıdaki görsele tıklayın.
 
-### Alıştırma - bir notebook ile çalışma
+### Alıştırma - bir notebook ile çalışın
 
-Bu klasörde _notebook.ipynb_ dosyasını bulacaksınız.
+Bu klasörde şu dosyayı bulacaksınız: _notebook.ipynb_.
 
-1. Visual Studio Code’da _notebook.ipynb_ dosyasını açın.
+1. Açın _notebook.ipynb_ Visual Studio Code'da.
 
-   Python 3+ çalışan bir Jupyter sunucusu başlayacak. Notebook bölümlerinde `run` (çalıştırılabilir) kod parçaları vardır. Bir kod bloğunu çalıştırmak için oynat düğmesine benzeyen ikon seçilir.
+   Python 3+ ile bir Jupyter sunucusu başlatılacak. Notebook'ta şu şekilde `run`kod parçaları bulunan bölümler göreceksiniz. Oynat düğmesine benzeyen simgeyi seçerek bir kod bloğunu çalıştırabilirsiniz.
 
-1. `md` ikonunu seçin ve biraz markdown ekleyin, ardından şu metni yazın: **# Notebook'unuza hoş geldiniz**.
+1. Şunu seçin: `md` simgesini seçin ve biraz Markdown ekleyin; ardından şu metni yazın: **# Notebook'unuza hoş geldiniz**.
 
    Ardından biraz Python kodu ekleyin.
 
-1. Kod bloğuna **print('hello notebook')** yazın.
-1. Kodu çalıştırmak için ok işaretini seçin.
+1. Şunu yazın: **print('hello notebook')** kod bloğuna.
+1. Kodu çalıştırmak için oka tıklayın.
 
-   Yazdırılan ifadeyi görmelisiniz:
+   Şu ifadenin yazdırıldığını görmelisiniz:
 
     ```output
     hello notebook
     ```
 
-![Açık bir notebook ile VS Code](../../../../translated_images/tr/notebook.4a3ee31f396b8832.webp)
+![Notebook açıkken VS Code](../../../../translated_images/tr/notebook.4a3ee31f396b8832.webp)
 
-Kodlarınızı açıklamalarla destekleyerek notebook'u kendi kendinize belgeleyebilirsiniz.
+Notebook'u kendinize notlar ekleyerek belgelemek için kodunuzun arasına açıklamalar ekleyebilirsiniz.
 
-✅ Bir web geliştiricisinin çalışma ortamının bir veri bilimcisinden ne kadar farklı olabileceğini bir dakika düşünün.
+✅ Bir web geliştiricinin çalışma ortamıyla bir veri bilimcinin çalışma ortamının ne kadar farklı olduğunu biraz düşünün.
 
-## Scikit-learn ile çalışmaya başlamak
+## Scikit-learn ile çalışmaya başlayın
 
-Python artık yerel ortamınızda kurulu ve Jupyter Notebooks ile rahat olduğunuz için, Scikit-learn ile de aynı rahatlığı kazanma zamanı. Scikit-learn, ML görevlerini gerçekleştirmekte size yardımcı olacak [kapsamlı bir API](https://scikit-learn.org/stable/modules/classes.html#api-ref) sağlar.
+Python'ı yerel ortamınızda kurduğunuza ve Jupyter Notebook'ları kullanmaya alıştığınıza göre, şimdi Scikit-learn'ü de aynı şekilde tanıyalım (şöyle telaffuz edilir: `sci` gibi `science`). Scikit-learn, makine öğrenimi görevlerini gerçekleştirmenize yardımcı olacak [kapsamlı bir API](https://scikit-learn.org/stable/modules/classes.html#api-ref) sunar.
 
-Kendi [web sitesine](https://scikit-learn.org/stable/getting_started.html) göre, "Scikit-learn, denetimli ve denetimsiz öğrenmeyi destekleyen açık kaynak makine öğrenimi kütüphanesidir. Ayrıca model uyumu, veri ön işleme, model seçimi ve değerlendirilmesi için çeşitli araçlar ve birçok diğer yardımcı araç sağlar."
+Resmî [web sitesine](https://scikit-learn.org/stable/getting_started.html)göre: “Scikit-learn, gözetimli ve gözetimsiz öğrenmeyi destekleyen açık kaynaklı bir makine öğrenimi kitaplığıdır. Ayrıca model uydurma, veri ön işleme, model seçimi ve değerlendirmesi için çeşitli araçların yanı sıra pek çok başka yardımcı araç da sunar.”
 
-Bu kursta Scikit-learn ve diğer araçları kullanarak, 'geleneksel makine öğrenimi' görevlerini gerçekleştirecek modeller inşa edeceksiniz. Sinir ağları ve derin öğrenmeden kasıtlı olarak kaçındık; çünkü bunlar yakında yayınlanacak 'Yapay Zeka Yeni Başlayanlar İçin' müfredatında daha iyi ele alınacak.
+Bu kursta, makine öğrenimi modelleri oluşturmak ve “geleneksel makine öğrenimi” görevleri olarak adlandırdığımız işlemleri gerçekleştirmek için Scikit-learn'ü ve diğer araçları kullanacaksınız. Sinir ağlarını ve derin öğrenmeyi özellikle kapsam dışında bıraktık; çünkü bunlar yakında sunacağımız “Yapay Zekâya Giriş” müfredatında daha iyi ele alınacak.
 
-Scikit-learn, modeller oluşturmayı ve kullanım için değerlendirmeyi kolaylaştırır. Öncelikle sayısal verilerle çalışmak için tasarlanmıştır ve öğrenme araçları olarak kullanılabilecek birkaç hazır veri seti içerir. Ayrıca öğrencilerin denemesi için önceden oluşturulmuş modeller içerir. Hazır paketlenmiş veriyi yükleme ve dahili bir tahminleyici kullanarak temel verilerle ilk ML modelinizi oluşturma sürecini keşfedelim.
+Scikit-learn, modeller oluşturmayı ve bunları kullanım amacıyla değerlendirmeyi kolaylaştırır. Öncelikli olarak sayısal verilerle çalışmaya odaklanır ve öğrenme araçları olarak kullanılabilecek hazır veri kümeleri içerir. Ayrıca öğrencilerin deneyebileceği, önceden oluşturulmuş modeller de sunar. Hazır verileri yükleyip yerleşik bir tahmin edici kullanarak temel verilerle ilk Scikit-learn makine öğrenimi modelinizi oluşturma sürecini keşfedelim.
 
-## Alıştırma - ilk Scikit-learn notebook’unuz
+## Alıştırma - ilk Scikit-learn notebook'unuz
 
-> Bu eğitim, Scikit-learn web sitesindeki [lineer regresyon örneği](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) ilham alınarak hazırlanmıştır.
+> Bu öğretici hazırlanırken şu örnekten esinlenilmiştir: [doğrusal regresyon örneği](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) Scikit-learn web sitesinde.
 
 
-[![Yeni başlayanlar için ML - Python'da İlk Lineer Regresyon Projeniz](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "Yeni başlayanlar için ML - Python'da İlk Lineer Regresyon Projeniz")
+[![Python'da İlk Doğrusal Regresyon Projeniz - ML for beginners](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Bu alıştırmayı gösteren kısa videoya yukarıdaki görsele tıklayarak ulaşabilirsiniz.
+> 🎥 Bu alıştırmanın anlatıldığı kısa bir video için yukarıdaki görsele tıklayın.
 
-Bu derse ilişkin _notebook.ipynb_ dosyasında, tüm hücreleri 'çöp kutusu' ikonuna basarak temizleyin.
+Bu derse ait _notebook.ipynb_ dosyasındaki tüm hücreleri çöp kutusu simgesine tıklayarak temizleyin.
 
-Bu bölümde, eğitim amaçlı Scikit-learn içine gömülü küçük bir diyabet veri seti ile çalışacaksınız. Diyabetli hastalara bir tedavi test etmek istediğinizi hayal edin. Makine öğrenimi modelleri, değişken kombinasyonlarına göre hangi hastaların tedaviye daha iyi yanıt vereceğini belirlemede yardımcı olabilir. Basit bir regresyon modeli bile görselleştirildiğinde, teorik klinik deneylerinizi organize etmenize yardımcı olacak değişkenler hakkında bilgi gösterebilir.
+Bu bölümde, Scikit-learn'de öğrenme amacıyla yerleşik olarak bulunan, diyabetle ilgili küçük bir veri kümesiyle çalışacaksınız. Diyabet hastaları için bir tedaviyi test etmek istediğinizi düşünün. Makine öğrenimi modelleri, değişken bileşimlerine dayanarak hangi hastaların tedaviye daha iyi yanıt vereceğini belirlemenize yardımcı olabilir. Görselleştirildiğinde çok temel bir regresyon modeli bile, teorik klinik deneylerinizi düzenlemenize yardımcı olabilecek değişkenlerle ilgili bilgiler gösterebilir.
 
-✅ Regresyon yöntemlerinin birçok türü vardır ve hangisini seçtiğiniz aradığınız cevaba göre değişir. Belirli bir yaş için bir kişinin olası boyunu tahmin etmek istiyorsanız, bir **sayısal değer** aradığınız için lineer regresyon kullanırsınız. Bir mutfak türünün vegan olup olmadığını öğrenmek istiyorsanız, **kategori ataması** yapmak istiyorsunuz demektir; bu durumda lojistik regresyon kullanırsınız. Daha sonra lojistik regresyon hakkında daha fazla bilgi edineceksiniz. Veriye sorabileceğiniz bazı soruları ve hangi yöntemlerin daha uygun olacağını düşünün.
+✅ Pek çok regresyon yöntemi vardır ve hangisini seçeceğiniz aradığınız yanıta bağlıdır. Belirli bir yaştaki bir kişinin olası boyunu tahmin etmek istiyorsanız, bir **sayısal değer**. bulmaya çalıştığınız için doğrusal regresyon kullanırsınız. Bir mutfak türünün vegan olup olmadığını öğrenmek istiyorsanız, bir **kategori ataması** arıyorsunuz demektir; bu nedenle lojistik regresyon kullanırsınız. Lojistik regresyon hakkında daha fazla bilgiyi ileride öğreneceksiniz. Verilere yöneltebileceğiniz bazı soruları ve bu yöntemlerden hangisinin daha uygun olacağını biraz düşünün.
 
-Hadi bu göreve başlayalım.
+Bu göreve başlayalım.
 
-### Kütüphaneleri içe aktarın
+### Kitaplıkları içe aktarın
 
-Bu görev için bazı kütüphaneleri içe aktaracağız:
+Bu görev için bazı kitaplıkları içe aktaracağız:
 
-- **matplotlib**. Kullanışlı bir [grafik aracı](https://matplotlib.org/)dır ve bir çizgi grafiği oluşturmak için kullanacağız.
-- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html), Python’da sayısal verilerle çalışmak için yararlı bir kütüphanedir.
-- **sklearn**. Bu, [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) kütüphanesidir.
+- **matplotlib**. Kullanışlı bir [grafik oluşturma aracıdır](https://matplotlib.org/) ve bunu bir çizgi grafiği oluşturmak için kullanacağız.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) Python'da sayısal verileri işlemek için kullanışlı bir kitaplıktır.
+- **sklearn**. Bu, [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) kitaplığıdır.
 
-Görevlerinize yardımcı olması için bazı kütüphaneleri içe aktarın.
+Görevlerinizde yardımcı olacak bazı kitaplıkları içe aktarın.
 
-1. Aşağıdaki kodu yazarak içe aktarımları ekleyin:
+1. Aşağıdaki kodu yazarak içe aktarma komutlarını ekleyin:
 
    ```python
    import matplotlib.pyplot as plt
@@ -123,26 +123,26 @@ Görevlerinize yardımcı olması için bazı kütüphaneleri içe aktarın.
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   Yukarıda `matplotlib`, `numpy` içe aktarılıyor ve `sklearn`den `datasets`, `linear_model` ve `model_selection` de dahil ediliyor. `model_selection`, veriyi eğitim ve test setlerine bölmek için kullanılır.
+   Yukarıda şunu içe aktarıyorsunuz: `matplotlib`, `numpy` ve şunu içe aktarıyorsunuz: `datasets`, `linear_model` ve `model_selection` şuradan `sklearn`. `model_selection` verileri eğitim ve test kümelerine ayırmak için kullanılır.
 
-### Diyabet veri seti
+### Diyabet veri kümesi
 
-Dahili [diyabet veri seti](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset), diyabet hakkında 10 özellik değişkeni içeren 442 örnek veri sunar. Bazı özellikler şunlardır:
+Yerleşik [diyabet veri kümesi](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) diyabetle ilgili 442 veri örneği ve 10 özellik değişkeni içerir. Bunlardan bazıları şunlardır:
 
-- yaş: yaş (yıl olarak)
-- vki: vücut kitle indeksi
-- kb: ortalama kan basıncı
-- s1 tc: T Hücreleri (bir tür beyaz kan hücresi)
+- age: yıl cinsinden yaş
+- bmi: vücut kitle indeksi
+- bp: ortalama kan basıncı
+- s1 tc: T hücreleri (bir tür beyaz kan hücresi)
 
-✅ Bu veri seti, diyabet araştırmaları açısından önemli bir özellik olan 'cinsiyet' kavramını içerir. Pek çok tıbbi veri seti bu tür ikili sınıflandırmalar içerir. Bu tür sınıflandırmaların nüfusun bazı kesimlerini tedavilerden dışlayabileceğini bir düşünün.
+✅ Bu veri kümesinde, diyabet araştırmaları açısından önemli bir özellik değişkeni olarak “cinsiyet” kavramı yer alır. Pek çok tıbbi veri kümesinde bu tür ikili sınıflandırmalar bulunur. Bu tür kategorilerin nüfusun belirli kesimlerini tedavilerin dışında bırakabileceğini düşünün.
 
-Şimdi, X ve y verilerini yükleyin.
+Şimdi X ve y verilerini yükleyin.
 
-> 🎓 Unutmayın, bu denetimli öğrenmedir ve adlandırılmış bir ‘y’ hedefi gereklidir.
+> 🎓 Unutmayın, bu gözetimli öğrenmedir ve adlandırılmış bir “y” hedef değişkenine ihtiyacımız var.
 
-Yeni bir kod hücresinde `load_diabetes()` fonksiyonunu çağırarak diyabet veri setini yükleyin. `return_X_y=True` girişi, `X`'in bir veri matrisi, `y`'nin ise regresyon hedefi olduğunu belirtir.
+Yeni bir kod hücresinde, diyabet veri kümesini şu komutu çağırarak yükleyin: `load_diabetes()`. Girdi `return_X_y=True` şunu belirtir: `X` bir veri matrisi olacak ve `y` regresyon hedefi olacak.
 
-1. Veri matrisinin şekli ve ilk elemanını göstermek için bazı print komutları ekleyin:
+1. Veri matrisinin şeklini ve ilk elemanını görüntülemek için birkaç print komutu ekleyin:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ Yeni bir kod hücresinde `load_diabetes()` fonksiyonunu çağırarak diyabet ver
     print(X[0])
     ```
 
-    Geri dönen yanıt bir tuple’dır. İlk iki değeri sırasıyla `X` ve `y` değişkenlerine atıyorsunuz. Daha fazla bilgi için [tuple’lar hakkında](https://wikipedia.org/wiki/Tuple) okuyabilirsiniz.
+    Yanıt olarak bir demet alırsınız. Yaptığınız işlem, demetin ilk iki değerini sırasıyla `X` ve `y` değişkenlerine atamaktır. Daha fazla bilgi edinin: [demetler hakkında](https://wikipedia.org/wiki/Tuple).
 
-    Bu verinin 442 öğeden oluştuğunu ve her öğenin 10 elemanlı dizi şeklinde olduğunu görebilirsiniz:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ Yeni bir kod hücresinde `load_diabetes()` fonksiyonunu çağırarak diyabet ver
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Veri ve regresyon hedefinin ilişkisini biraz düşünün. Lineer regresyon, özellik X ile hedef değişken y arasındaki ilişkileri tahmin eder. Diyabet veri seti için [hedef](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) ne olabilir? Bu veri seti, verilen hedefle neyi gösteriyor?
+    ✅ Veri ile regresyon hedefi arasındaki ilişkiyi biraz düşünün. Doğrusal regresyon, X özellikleriyle y hedef değişkeni arasındaki ilişkileri tahmin eder. Belgelerde diyabet veri kümesinin [hedefini](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) bulabilir misiniz? Bu hedef göz önüne alındığında, veri kümesi neyi gösteriyor?
 
-2. Ardından, 3. sütunu seçerek bu veri setinden bir kısmını çizim için seçin. Bunu tüm satırları seçmek için `:` operatörü ve sonra 3. sütunu seçmek için indeks (2) kullanarak yapabilirsiniz. Ayrıca veriyi çizim için gereken 2 boyutlu dizi haline getirmek için `reshape(n_rows, n_columns)` kullanabilirsiniz. Parametrelerden biri -1 ise, karşılık gelen boyut otomatik olarak hesaplanır.
+2. Ardından, veri kümesinin 3. sütununu seçerek grafiğe dökmek için bir bölümünü alın. Bunu, tüm satırları seçmek için `:` işlecini, ardından da 3. sütunu seçmek için (2)indeksini kullanarak yapabilirsiniz. Ayrıca çizim için gerektiği gibi veriyi 2B diziye dönüştürmek üzere `reshape(n_rows, n_columns)`kullanabilirsiniz. Parametrelerden biri -1 ise ilgili boyut otomatik olarak hesaplanır.
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ Her zaman veriyi yazdırarak şekline bakabilirsiniz.
+   ✅ İstediğiniz zaman, şeklini kontrol etmek için veriyi yazdırın.
 
-3. Artık verileriniz çizime hazır, makinenizin bu veri kümesindeki sayılar arasında mantıklı bir ayrım yapıp yapamayacağını görebilirsiniz. Bunu yapmak için, hem verileri (X) hem de hedefi (y) test ve eğitim setlerine bölmeniz gerekir. Scikit-learn bunu yapmak için kolay bir yol sağlar; test verilerini belirttiğiniz bir noktada bölebilirsiniz.
+3. Artık grafiğe dökülecek veriler hazır olduğuna göre, bu veri kümesindeki sayılar arasında mantıklı bir ayrım belirleme konusunda makinenin yardımcı olup olamayacağını görebilirsiniz. Bunu yapmak için hem veriyi (X) hem de hedefi (y) test ve eğitim kümelerine ayırmanız gerekir. Scikit-learn bunu yapmanın kolay bir yolunu sunar; test verinizi belirli bir noktadan bölebilirsiniz.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Şimdi modelinizi eğitmeye hazırsınız! Lineer regresyon modelini yükleyin ve `model.fit()` ile X ve y eğitim setlerinizle eğitin:
+4. Artık modelinizi eğitmeye hazırsınız! Doğrusal regresyon modelini yükleyin ve X ve y eğitim kümelerinizi kullanarak şu komutla eğitin: `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` birçok ML kütüphanesinde göreceğiniz bir fonksiyondur, örneğin TensorFlow'da da vardır.
+    ✅ `model.fit()` TensorFlow gibi pek çok makine öğrenimi kitaplığında göreceğiniz bir işlevdir
 
-5. Sonra, test verisi kullanarak `predict()` fonksiyonu ile tahmin oluşturun. Bu, veri gruplarının arasına çizgi çizmek için kullanılacak.
+5. Ardından, şu işlevi kullanarak test verilerinden bir tahmin oluşturun: `predict()`. Bu, veri grupları arasına bir çizgi çizmek için kullanılacak
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Şimdi veriyi grafikte gösterme zamanı. Matplotlib bu iş için çok faydalı bir araçtır. Tüm X ve y test verisinin bir dağılım grafiğini oluşturun ve tahmin çizgisini modelin veri gruplarının en uygun yerine çizin.
+6. Şimdi verileri bir grafikte gösterme zamanı. Matplotlib bu görev için çok kullanışlı bir araçtır. Tüm X ve y test verilerinin bir dağılım grafiğini oluşturun ve modelin veri grupları arasındaki en uygun yere bir çizgi çizmek için tahmini kullanın.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ Yeni bir kod hücresinde `load_diabetes()` fonksiyonunu çağırarak diyabet ver
     plt.show()
     ```
 
-   ![diyabet etrafında veri noktalarını gösteren bir dağılım grafiği](../../../../translated_images/tr/scatterplot.ad8b356bcbb33be6.webp)
+   ![diyabetle ilgili veri noktalarını gösteren bir dağılım grafiği](../../../../translated_images/tr/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Burada ne olduğunu biraz düşünün. Bir düz çizgi birçok küçük veri noktasının içinden geçiyor, peki tam olarak ne yapıyor? Bu çizgiyi kullanarak yeni, görülmemiş bir veri noktasının grafiğin y ekseniyle ilişkisi içinde nerede olması gerektiğini tahmin etmeniz gerektiğini görebiliyor musunuz? Bu modelin pratik kullanımı için kelimelere dökmeye çalışın.
+   ✅ Burada neler olduğunu biraz düşünün. Birçok küçük veri noktası arasından düz bir çizgi geçiyor; peki bu çizgi tam olarak ne yapıyor? Bu çizgiyi kullanarak, yeni ve görülmemiş bir veri noktasının grafiğin y eksenine göre nereye yerleşeceğini nasıl tahmin edebileceğinizi görebiliyor musunuz? Bu modelin pratik kullanımını kendi sözcüklerinizle ifade etmeye çalışın.
 
-Tebrikler, ilk lineer regresyon modelinizi oluşturdunuz, onunla tahmin yaptınız ve grafikte gösterdiniz!
+Tebrikler, ilk doğrusal regresyon modelinizi oluşturdunuz, modelle bir tahmin yaptınız ve bunu bir grafikte gösterdiniz!
 
 ---
-## 🚀Meydan Okuma
+## 🚀Meydan okuma
 
-Bu veri setinden farklı bir değişkeni çizin. İpucu: bu satırı düzenleyin: `X = X[:,2]`. Bu veri setinin hedefi göz önüne alındığında, diyabetin bir hastalık olarak ilerleyişi hakkında ne keşfedebilirsiniz?
-## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/)
+Bu veri kümesinden farklı bir değişkeni grafiğe dökün. İpucu: şu satırı düzenleyin: `X = X[:,2]`. Bu veri kümesinin hedefi göz önüne alındığında, diyabetin bir hastalık olarak ilerleyişi hakkında neler keşfedebilirsiniz?
+## [Ders sonrası test](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
-## Tekrar ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-Bu eğitimde, basit lineer regresyon ile çalıştınız, tek değişkenli veya çoklu lineer regresyondan ziyade. Bu yöntemler arasındaki farkları biraz okuyun veya [bu videoya](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef) göz atın.
+Bu öğreticide tek değişkenli veya çoklu doğrusal regresyon yerine basit doğrusal regresyon kullandınız. Bu yöntemler arasındaki farkları biraz okuyun veya [bu videoya göz atın](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Regresyon kavramı hakkında daha fazla bilgi edinin ve bu teknikle hangi tür soruların cevaplanabileceğini düşünün. Anlayışınızı derinleştirmek için bu [öğreticiyi](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) alın.
+Regresyon kavramı hakkında daha fazla bilgi edinin ve bu teknikle ne tür soruların yanıtlanabileceğini düşünün. Bu [eğitimi](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) anlayışınızı derinleştirmek için.
 
 ## Ödev
 
-[Farklı bir veri seti](assignment.md)
+[Farklı bir veri kümesi](assignment.md)
 
 ---
 

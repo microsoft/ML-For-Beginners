@@ -1,32 +1,34 @@
-# CartPole Skating
+# Jazda na łyżwach z CartPole
 
-Problem, który rozwiązywaliśmy w poprzedniej lekcji, może wydawać się zabawkowy i mało przydatny w rzeczywistych scenariuszach. Jednak tak nie jest, ponieważ wiele problemów w prawdziwym świecie również ma podobny charakter – na przykład gra w szachy czy Go. Są one podobne, ponieważ również mamy planszę z określonymi zasadami i **dyskretny stan**.
+Problem, który rozwiązywaliśmy na poprzedniej lekcji, może wydawać się zabawkowym problemem, niezbyt przydatnym w rzeczywistych sytuacjach. Tak nie jest, ponieważ wiele problemów ze świata rzeczywistego również opiera się na tym scenariuszu — na przykład gra w szachy lub Go. Są podobne, ponieważ mamy także planszę z określonymi zasadami oraz **stan dyskretny**.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Wprowadzenie
 
-W tej lekcji zastosujemy te same zasady Q-Learningu do problemu z **ciągłym stanem**, czyli stanem opisanym przez jedną lub więcej liczb rzeczywistych. Zajmiemy się następującym problemem:
+Na tej lekcji zastosujemy te same zasady Q-Learning do problemu z **stanem ciągłym**, czyli stanem określanym przez jedną lub więcej liczb rzeczywistych. Zajmiemy się następującym problemem:
 
-> **Problem**: Jeśli Piotr chce uciec przed wilkiem, musi nauczyć się poruszać szybciej. Zobaczymy, jak Piotr może nauczyć się jeździć na łyżwach, a w szczególności utrzymywać równowagę, korzystając z Q-Learningu.
+> **Problem**: Jeśli Peter chce uciec przed wilkiem, musi umieć poruszać się szybciej. Zobaczymy, jak Peter może nauczyć się jeździć na łyżwach, a w szczególności utrzymywać równowagę, używając Q-Learning.
 
-![Wielka ucieczka!](../../../../8-Reinforcement/2-Gym/images/escape.png)
+![Wielka ucieczka!](../../../../translated_images/pl/escape.18862db9930337e3.webp)
 
-> Piotr i jego przyjaciele wykazują się kreatywnością, aby uciec przed wilkiem! Obraz autorstwa [Jen Looper](https://twitter.com/jenlooper)
+> Peter i jego przyjaciele wpadają na pomysł, jak uciec przed wilkiem! Ilustracja autorstwa [Jen Looper](https://twitter.com/jenlooper)
 
-Użyjemy uproszczonej wersji problemu utrzymywania równowagi, znanej jako problem **CartPole**. W świecie CartPole mamy poziomy suwak, który może poruszać się w lewo lub w prawo, a celem jest utrzymanie pionowego słupka na górze suwaka.
+Użyjemy uproszczonej wersji problemu utrzymywania równowagi, znanej jako problem **CartPole** . W świecie cartpole mamy poziomy wózek, który może poruszać się w lewo lub w prawo, a celem jest utrzymanie pionowego słupka na wózku.
+
+<img alt="a cartpole" src="../../../../translated_images/pl/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
 ## Wymagania wstępne
 
-W tej lekcji będziemy korzystać z biblioteki **OpenAI Gym**, aby symulować różne **środowiska**. Możesz uruchomić kod z tej lekcji lokalnie (np. w Visual Studio Code), w takim przypadku symulacja otworzy się w nowym oknie. Jeśli uruchamiasz kod online, może być konieczne wprowadzenie pewnych zmian w kodzie, jak opisano [tutaj](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+Na tej lekcji będziemy używać biblioteki o nazwie **OpenAI Gym** do symulowania różnych **środowisk**. Kod z tej lekcji możesz uruchomić lokalnie (np. w Visual Studio Code), w takim przypadku symulacja otworzy się w nowym oknie. Podczas uruchamiania kodu online może być konieczne wprowadzenie pewnych zmian, opisanych [tutaj](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
 
 ## OpenAI Gym
 
-W poprzedniej lekcji zasady gry i stan były określone przez klasę `Board`, którą sami zdefiniowaliśmy. Tutaj użyjemy specjalnego **środowiska symulacyjnego**, które zasymuluje fizykę stojącą za balansującym słupkiem. Jednym z najpopularniejszych środowisk symulacyjnych do trenowania algorytmów uczenia ze wzmocnieniem jest [Gym](https://gym.openai.com/), utrzymywany przez [OpenAI](https://openai.com/). Dzięki Gym możemy tworzyć różne **środowiska**, od symulacji CartPole po gry Atari.
+Na poprzedniej lekcji zasady gry i stan były określane przez `Board` klasę, którą zdefiniowaliśmy samodzielnie. Tutaj użyjemy specjalnego **środowiska symulacyjnego**, które będzie symulować fizykę stojącą za równoważeniem słupka. Jedno z najpopularniejszych środowisk symulacyjnych do trenowania algorytmów uczenia ze wzmocnieniem nosi nazwę [Gym](https://gym.openai.com/), które jest utrzymywane przez [OpenAI](https://openai.com/). Korzystając z tego gymu, możemy tworzyć różne **środowiska** — od symulacji cartpole po gry Atari.
 
-> **Uwaga**: Inne środowiska dostępne w OpenAI Gym możesz zobaczyć [tutaj](https://gym.openai.com/envs/#classic_control).
+> **Uwaga**: Inne środowiska dostępne w OpenAI Gym można znaleźć [tutaj](https://gym.openai.com/envs/#classic_control). 
 
-Najpierw zainstalujmy Gym i zaimportujmy wymagane biblioteki (blok kodu 1):
+Najpierw zainstalujmy gym i zaimportujmy wymagane biblioteki (blok kodu 1):
 
 ```python
 import sys
@@ -38,13 +40,13 @@ import numpy as np
 import random
 ```
 
-## Ćwiczenie – inicjalizacja środowiska CartPole
+## Ćwiczenie — inicjalizacja środowiska cartpole
 
-Aby pracować z problemem balansowania CartPole, musimy zainicjalizować odpowiednie środowisko. Każde środowisko jest związane z:
+Aby pracować z problemem równoważenia cartpole, musimy zainicjalizować odpowiednie środowisko. Każde środowisko ma:
 
-- **Przestrzenią obserwacji**, która definiuje strukturę informacji, jakie otrzymujemy ze środowiska. W przypadku problemu CartPole otrzymujemy pozycję słupka, prędkość i inne wartości.
+- **Przestrzeń obserwacji** która określa strukturę informacji otrzymywanych ze środowiska. W problemie cartpole otrzymujemy położenie słupka, prędkość i kilka innych wartości.
 
-- **Przestrzenią akcji**, która definiuje możliwe działania. W naszym przypadku przestrzeń akcji jest dyskretna i składa się z dwóch działań – **lewo** i **prawo**. (blok kodu 2)
+- **Przestrzeń akcji** która określa możliwe działania. W naszym przypadku przestrzeń akcji jest dyskretna i obejmuje dwa działania — **w lewo** i **w prawo**. (blok kodu 2)
 
 1. Aby zainicjalizować środowisko, wpisz następujący kod:
 
@@ -55,11 +57,11 @@ Aby pracować z problemem balansowania CartPole, musimy zainicjalizować odpowie
     print(env.action_space.sample())
     ```
 
-Aby zobaczyć, jak działa środowisko, uruchommy krótką symulację na 100 kroków. Na każdym kroku podajemy jedną z akcji do wykonania – w tej symulacji losowo wybieramy akcję z `action_space`.
+Aby zobaczyć, jak działa środowisko, uruchommy krótką symulację obejmującą 100 kroków. Na każdym kroku podajemy jedno z działań do wykonania — w tej symulacji po prostu losowo wybieramy działanie z `action_space`. 
 
-1. Uruchom poniższy kod i zobacz, co się stanie.
+1. Uruchom poniższy kod i sprawdź, jaki będzie wynik.
 
-    ✅ Pamiętaj, że preferowane jest uruchamianie tego kodu na lokalnej instalacji Pythona! (blok kodu 3)
+    ✅ Pamiętaj, że najlepiej uruchamiać ten kod w lokalnej instalacji Pythona! (blok kodu 3)
 
     ```python
     env.reset()
@@ -70,11 +72,11 @@ Aby zobaczyć, jak działa środowisko, uruchommy krótką symulację na 100 kro
     env.close()
     ```
 
-    Powinieneś zobaczyć coś podobnego do tego obrazu:
+    Powinien pojawić się obraz podobny do tego:
 
-    ![CartPole bez równowagi](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Podczas symulacji musimy uzyskać obserwacje, aby zdecydować, jak działać. W rzeczywistości funkcja `step` zwraca bieżące obserwacje, funkcję nagrody oraz flagę `done`, która wskazuje, czy symulacja powinna być kontynuowana, czy nie: (blok kodu 4)
+1. Podczas symulacji musimy pobierać obserwacje, aby decydować, jak działać. W rzeczywistości funkcja step zwraca bieżące obserwacje, nagrodę oraz flagę done, która wskazuje, czy warto kontynuować symulację: (blok kodu 4)
 
     ```python
     env.reset()
@@ -87,7 +89,7 @@ Aby zobaczyć, jak działa środowisko, uruchommy krótką symulację na 100 kro
     env.close()
     ```
 
-    W notatniku powinieneś zobaczyć coś takiego:
+    Wynik w notatniku powinien wyglądać mniej więcej tak:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -101,42 +103,42 @@ Aby zobaczyć, jak działa środowisko, uruchommy krótką symulację na 100 kro
     ```
 
     Wektor obserwacji zwracany na każdym kroku symulacji zawiera następujące wartości:
-    - Pozycja wózka
+    - Położenie wózka
     - Prędkość wózka
-    - Kąt słupka
+    - Kąt nachylenia słupka
     - Prędkość obrotowa słupka
 
-1. Uzyskaj minimalne i maksymalne wartości tych liczb: (blok kodu 5)
+1. Pobierz wartości minimalne i maksymalne tych liczb: (blok kodu 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Możesz również zauważyć, że wartość nagrody na każdym kroku symulacji wynosi zawsze 1. Dzieje się tak, ponieważ naszym celem jest przetrwanie jak najdłużej, tj. utrzymanie słupka w możliwie pionowej pozycji przez najdłuższy czas.
+    Możesz również zauważyć, że wartość nagrody na każdym kroku symulacji wynosi zawsze 1. Dzieje się tak, ponieważ naszym celem jest przetrwać jak najdłużej, czyli jak najdłużej utrzymywać słupek w miarę pionowo.
 
-    ✅ W rzeczywistości symulacja CartPole jest uznawana za rozwiązaną, jeśli uda nam się uzyskać średnią nagrodę 195 w 100 kolejnych próbach.
+    ✅ In fact, the CartPole simulation is considered solved if we manage to get the average reward of 195 over 100 consecutive trials.
 
 ## Dyskretyzacja stanu
 
-W Q-Learningu musimy zbudować Q-Table, która określa, co robić w każdym stanie. Aby to zrobić, stan musi być **dyskretny**, a dokładniej, powinien zawierać skończoną liczbę wartości dyskretnych. Dlatego musimy w jakiś sposób **zdyskretyzować** nasze obserwacje, mapując je na skończony zbiór stanów.
+W Q-Learning musimy utworzyć Q-Table, która określa, co robić w każdym stanie. Aby to zrobić, stan musi być **dyskretny**, a dokładniej, powinien zawierać skończoną liczbę wartości dyskretnych. Musimy więc w jakiś sposób **dyskretyzować** nasze obserwacje, przypisując je do skończonego zbioru stanów.
 
-Istnieje kilka sposobów, aby to zrobić:
+Możemy to zrobić na kilka sposobów:
 
-- **Podział na przedziały**. Jeśli znamy zakres danej wartości, możemy podzielić ten zakres na liczbę **przedziałów**, a następnie zastąpić wartość numerem przedziału, do którego należy. Można to zrobić za pomocą metody numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html). W tym przypadku dokładnie znamy rozmiar stanu, ponieważ zależy on od liczby przedziałów, które wybierzemy do digitalizacji.
+- **Podział na przedziały**. Jeśli znamy przedział, w którym mieści się dana wartość, możemy podzielić go na określoną liczbę **przedziałów**, a następnie zastąpić wartość numerem przedziału, do którego należy. Można to zrobić za pomocą metody numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . W takim przypadku dokładnie znamy rozmiar stanu, ponieważ zależy on od liczby przedziałów wybranych do dyskretyzacji.
+  
+✅ Możemy zastosować interpolację liniową, aby sprowadzić wartości do pewnego skończonego przedziału (na przykład od -20 do 20), a następnie zaokrąglić liczby do liczb całkowitych. Dzięki temu mamy nieco mniejszą kontrolę nad rozmiarem stanu, zwłaszcza jeśli nie znamy dokładnych zakresów wartości wejściowych. Na przykład w naszym przypadku 2 z 4 wartości nie mają górnych/ani dolnych ograniczeń, co może skutkować nieskończoną liczbą stanów.
 
-✅ Możemy użyć interpolacji liniowej, aby sprowadzić wartości do pewnego skończonego zakresu (np. od -20 do 20), a następnie przekonwertować liczby na liczby całkowite przez zaokrąglenie. Daje nam to nieco mniej kontroli nad rozmiarem stanu, szczególnie jeśli nie znamy dokładnych zakresów wartości wejściowych. Na przykład w naszym przypadku 2 z 4 wartości nie mają górnych/dolnych ograniczeń, co może skutkować nieskończoną liczbą stanów.
+W naszym przykładzie wybierzemy drugie podejście. Jak się później przekonasz, mimo że niektóre wartości nie mają określonych górnych/ani dolnych ograniczeń, rzadko wychodzą poza pewne skończone przedziały, dlatego stany o skrajnych wartościach będą bardzo rzadkie.
 
-W naszym przykładzie wybierzemy drugie podejście. Jak zauważysz później, mimo nieokreślonych górnych/dolnych ograniczeń, te wartości rzadko przyjmują wartości poza pewnymi skończonymi zakresami, więc stany z ekstremalnymi wartościami będą bardzo rzadkie.
-
-1. Oto funkcja, która pobiera obserwację z naszego modelu i zwraca krotkę 4 wartości całkowitych: (blok kodu 6)
+1. Oto funkcja, która pobierze obserwację z naszego modelu i utworzy krotkę zawierającą 4 wartości całkowite: (blok kodu 6)
 
     ```python
     def discretize(x):
         return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
     ```
 
-1. Przyjrzyjmy się również innej metodzie dyskretyzacji za pomocą przedziałów: (blok kodu 7)
+1. Przyjrzyjmy się również innej metodzie dyskretyzacji, wykorzystującej przedziały: (blok kodu 7)
 
     ```python
     def create_bins(i,num):
@@ -152,9 +154,9 @@ W naszym przykładzie wybierzemy drugie podejście. Jak zauważysz później, mi
         return tuple(np.digitize(x[i],bins[i]) for i in range(4))
     ```
 
-1. Uruchommy teraz krótką symulację i zaobserwujmy te zdyskretyzowane wartości środowiska. Możesz wypróbować zarówno `discretize`, jak i `discretize_bins`, aby zobaczyć, czy istnieje różnica.
+1. Uruchommy teraz krótką symulację i obserwujmy dyskretne wartości środowiska. Możesz wypróbować zarówno `discretize` jak i `discretize_bins` i sprawdzić, czy jest jakaś różnica.
 
-    ✅ `discretize_bins` zwraca numer przedziału, który zaczyna się od 0. Dlatego dla wartości zmiennej wejściowej w okolicach 0 zwraca numer ze środka zakresu (10). W `discretize` nie przejmowaliśmy się zakresem wartości wyjściowych, pozwalając im być ujemnymi, więc wartości stanu nie są przesunięte, a 0 odpowiada 0. (blok kodu 8)
+    ✅ discretize_bins zwraca numer przedziału, liczony od 0. Dlatego dla wartości zmiennej wejściowej w okolicy 0 zwraca numer ze środka przedziału (10). W funkcji discretize nie ograniczaliśmy zakresu wartości wyjściowych, pozwalając im przyjmować wartości ujemne, dlatego wartości stanów nie są przesunięte, a 0 odpowiada 0. (blok kodu 8)
 
     ```python
     env.reset()
@@ -168,15 +170,15 @@ W naszym przykładzie wybierzemy drugie podejście. Jak zauważysz później, mi
     env.close()
     ```
 
-    ✅ Odkomentuj linię zaczynającą się od `env.render`, jeśli chcesz zobaczyć, jak środowisko działa. W przeciwnym razie możesz uruchomić je w tle, co jest szybsze. Tę "niewidzialną" egzekucję wykorzystamy podczas procesu Q-Learningu.
+    ✅ Usuń komentarz z wiersza zaczynającego się od env.render, jeśli chcesz zobaczyć działanie środowiska. Możesz też uruchomić je w tle, co będzie szybsze. Podczas procesu Q-Learning użyjemy tego „niewidocznego” trybu wykonywania.
 
 ## Struktura Q-Table
 
-W poprzedniej lekcji stan był prostą parą liczb od 0 do 8, więc wygodnie było reprezentować Q-Table jako tensor numpy o kształcie 8x8x2. Jeśli używamy dyskretyzacji za pomocą przedziałów, rozmiar naszego wektora stanu jest również znany, więc możemy użyć tego samego podejścia i reprezentować stan jako tablicę o kształcie 20x20x10x10x2 (gdzie 2 to wymiar przestrzeni akcji, a pierwsze wymiary odpowiadają liczbie przedziałów, które wybraliśmy dla każdej z wartości w przestrzeni obserwacji).
+Na poprzedniej lekcji stan był prostą parą liczb z zakresu od 0 do 8, dlatego wygodnie było przedstawić Q-Table jako tensor numpy o kształcie 8x8x2. Jeśli użyjemy dyskretyzacji z podziałem na przedziały, rozmiar wektora stanu również będzie znany, więc możemy zastosować to samo podejście i przedstawić stan jako tablicę o kształcie 20x20x10x10x2 (gdzie 2 to wymiar przestrzeni akcji, a pierwsze wymiary odpowiadają liczbie przedziałów wybranych dla każdego z parametrów w przestrzeni obserwacji).
 
-Jednak czasami dokładne wymiary przestrzeni obserwacji nie są znane. W przypadku funkcji `discretize` nigdy nie możemy być pewni, że nasz stan pozostaje w określonych granicach, ponieważ niektóre z oryginalnych wartości nie są ograniczone. Dlatego użyjemy nieco innego podejścia i przedstawimy Q-Table jako słownik.
+Czasami jednak dokładne wymiary przestrzeni obserwacji nie są znane. W przypadku funkcji `discretize` możemy nigdy nie mieć pewności, że nasz stan mieści się w określonych granicach, ponieważ niektóre z pierwotnych wartości nie są ograniczone. Zastosujemy więc nieco inne podejście i przedstawimy Q-Table jako słownik. 
 
-1. Użyj pary *(stan, akcja)* jako klucza słownika, a wartość będzie odpowiadać wartości wpisu w Q-Table. (blok kodu 9)
+1. Użyj pary *(stan, akcja)* jako klucza słownika, a wartość będzie odpowiadać wpisowi w Q-Table. (blok kodu 9)
 
     ```python
     Q = {}
@@ -186,11 +188,11 @@ Jednak czasami dokładne wymiary przestrzeni obserwacji nie są znane. W przypad
         return [Q.get((state,a),0) for a in actions]
     ```
 
-    Tutaj definiujemy również funkcję `qvalues()`, która zwraca listę wartości Q-Table dla danego stanu, odpowiadającą wszystkim możliwym akcjom. Jeśli wpis nie jest obecny w Q-Table, zwrócimy 0 jako wartość domyślną.
+    Definiujemy tu również funkcję `qvalues()`, która zwraca listę wartości Q-Table dla danego stanu, odpowiadających wszystkim możliwym działaniom. Jeśli danego wpisu nie ma w Q-Table, domyślnie zwrócimy 0.
 
-## Zaczynamy Q-Learning
+## Rozpocznijmy Q-Learning
 
-Teraz jesteśmy gotowi, aby nauczyć Piotra balansowania!
+Teraz możemy nauczyć Petera utrzymywać równowagę!!
 
 1. Najpierw ustawmy kilka hiperparametrów: (blok kodu 10)
 
@@ -201,23 +203,23 @@ Teraz jesteśmy gotowi, aby nauczyć Piotra balansowania!
     epsilon = 0.90
     ```
 
-    Tutaj `alpha` to **współczynnik uczenia się**, który określa, w jakim stopniu powinniśmy dostosowywać bieżące wartości Q-Table na każdym kroku. W poprzedniej lekcji zaczynaliśmy od 1, a następnie zmniejszaliśmy `alpha` do niższych wartości podczas treningu. W tym przykładzie utrzymamy go na stałym poziomie dla uproszczenia, ale możesz eksperymentować z dostosowywaniem wartości `alpha` później.
+    Tutaj `alpha` to **współczynnik uczenia** określający, w jakim stopniu na każdym kroku powinniśmy korygować bieżące wartości Q-Table. Na poprzedniej lekcji zaczęliśmy od 1, a następnie zmniejszaliśmy `alpha` do niższych wartości w trakcie treningu. W tym przykładzie, dla uproszczenia, pozostawimy tę wartość stałą. Później możesz poeksperymentować ze zmianą wartości `alpha` .
 
-    `gamma` to **współczynnik dyskontowy**, który pokazuje, w jakim stopniu powinniśmy priorytetyzować przyszłą nagrodę nad bieżącą.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` to **współczynnik eksploracji/eksploatacji**, który określa, czy powinniśmy preferować eksplorację czy eksploatację. W naszym algorytmie w `epsilon` procentach przypadków wybierzemy następną akcję zgodnie z wartościami Q-Table, a w pozostałych przypadkach wykonamy losową akcję. Pozwoli nam to eksplorować obszary przestrzeni poszukiwań, których wcześniej nie widzieliśmy.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ W kontekście balansowania – wybór losowej akcji (eksploracja) działałby jak przypadkowe "pchnięcie" w złą stronę, a słupek musiałby nauczyć się, jak odzyskać równowagę po tych "błędach".
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Ulepszanie algorytmu
+### Udoskonalenie algorytmu
 
-Możemy również wprowadzić dwa ulepszenia do naszego algorytmu z poprzedniej lekcji:
+Możemy również wprowadzić dwa ulepszenia do algorytmu z poprzedniej lekcji:
 
-- **Obliczanie średniej skumulowanej nagrody** w serii symulacji. Będziemy drukować postęp co 5000 iteracji i uśredniać naszą skumulowaną nagrodę w tym okresie. Oznacza to, że jeśli uzyskamy więcej niż 195 punktów – możemy uznać problem za rozwiązany, i to z jeszcze wyższą jakością niż wymagana.
+- **Obliczanie średniej skumulowanej nagrody**, z wielu symulacji. Będziemy wyświetlać postępy co 5000 iteracji i obliczać średnią skumulowaną nagrodę z tego okresu. Oznacza to, że jeśli uzyskamy więcej niż 195 punktów, możemy uznać problem za rozwiązany, osiągając nawet wynik lepszy niż wymagany.
+  
+- **Obliczanie maksymalnej średniej skumulowanej nagrody**, `Qmax`, a następnie zapisanie Q-Table odpowiadającej temu wynikowi. Podczas treningu zauważysz, że średnia skumulowana nagroda czasami zaczyna spadać. Chcemy zachować wartości Q-Table odpowiadające najlepszemu modelowi zaobserwowanemu podczas treningu.
 
-- **Obliczanie maksymalnego średniego wyniku skumulowanego**, `Qmax`, i przechowywanie Q-Table odpowiadającej temu wynikowi. Podczas treningu zauważysz, że czasami średni wynik skumulowany zaczyna spadać, a my chcemy zachować wartości Q-Table odpowiadające najlepszemu modelowi zaobserwowanemu podczas treningu.
-
-1. Zbierz wszystkie skumulowane nagrody z każdej symulacji w wektorze `rewards` do dalszego wykreślania. (blok kodu 11)
+1. Zbieranie wszystkich skumulowanych nagród z każdej symulacji do `rewards` wektora, aby później utworzyć wykres. (blok kodu 11)
 
     ```python
     def probs(v,eps=1e-4):
@@ -258,25 +260,25 @@ Możemy również wprowadzić dwa ulepszenia do naszego algorytmu z poprzedniej 
             cum_rewards=[]
     ```
 
-Co możesz zauważyć z tych wyników:
+Oto, co możesz zauważyć na podstawie tych wyników:
 
-- **Blisko naszego celu**. Jesteśmy bardzo blisko osiągnięcia celu uzyskania 195 skumulowanych nagród w ponad 100 kolejnych uruchomieniach symulacji, lub możemy już go osiągnęliśmy! Nawet jeśli uzyskamy mniejsze liczby, nadal nie wiemy, ponieważ uśredniamy wyniki z 5000 uruchomień, a formalne kryterium wymaga tylko 100 uruchomień.
+- **Blisko celu**. Jesteśmy bardzo blisko osiągnięcia celu, czyli uzyskania 195 skumulowanych nagród w ponad 100 kolejnych przebiegach symulacji, a być może udało nam się go już osiągnąć! Nawet jeśli uzyskamy niższe wartości, nie będziemy tego wiedzieć, ponieważ obliczamy średnią z 5000 przebiegów, a formalne kryteria wymagają tylko 100 przebiegów.
+  
+- **Nagroda zaczyna spadać**. Czasami nagroda zaczyna spadać, co oznacza, że możemy „zniszczyć” już wyuczone wartości w Q-Table i zastąpić je takimi, które pogarszają sytuację.
 
-- **Nagroda zaczyna spadać**. Czasami nagroda zaczyna spadać, co oznacza, że możemy "zniszczyć" już wyuczone wartości w Q-Table, zastępując je tymi, które pogarszają sytuację.
+To zjawisko jest lepiej widoczne na wykresie postępów treningu.
 
-To zjawisko jest bardziej widoczne, jeśli wykreślimy postęp treningu.
+## Wykres postępów treningu
 
-## Wykres postępu treningu
-
-Podczas treningu zbieraliśmy wartość skumulowanej nagrody na każdej iteracji w wektorze `rewards`. Oto jak wygląda, gdy wykreślimy ją względem numeru iteracji:
+Podczas treningu zbieraliśmy skumulowaną wartość nagrody w każdej iteracji do `rewards` wektora. Oto jak wygląda on na wykresie względem numeru iteracji:
 
 ```python
 plt.plot(rewards)
 ```
 
-![surowy postęp](../../../../8-Reinforcement/2-Gym/images/train_progress_raw.png)
+![surowy przebieg](../../../../translated_images/pl/train_progress_raw.2adfdf2daea09c59.webp)
 
-Z tego wykresu trudno coś wywnioskować, ponieważ ze względu na charakter stochastycznego procesu treningowego długość sesji treningowych znacznie się różni. Aby lepiej zrozumieć ten wykres, możemy obliczyć **średnią kroczącą** dla serii eksperymentów, na przykład 100. Można to wygodnie zrobić za pomocą `np.convolve`: (blok kodu 12)
+Na podstawie tego wykresu nie da się niczego stwierdzić, ponieważ ze względu na stochastyczny charakter procesu treningowego długość sesji treningowych znacznie się różni. Aby wykres był bardziej czytelny, możemy obliczyć **średnią kroczącą** z serii eksperymentów, na przykład 100. Można to wygodnie zrobić za pomocą `np.convolve`: (bloku kodu 12)
 
 ```python
 def running_average(x,window):
@@ -285,21 +287,23 @@ def running_average(x,window):
 plt.plot(running_average(rewards,100))
 ```
 
-![postęp treningu](../../../../8-Reinforcement/2-Gym/images/train_progress_runav.png)
+![postępy treningu](../../../../translated_images/pl/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Zmienianie hiperparametrów
+## Zmiana hiperparametrów
 
-Aby uczynić proces uczenia bardziej stabilnym, warto dostosować niektóre z naszych hiperparametrów podczas treningu. W szczególności:
+Aby ustabilizować uczenie, warto dostosowywać niektóre hiperparametry w trakcie treningu. W szczególności:
 
-- **Dla współczynnika uczenia się**, `alpha`, możemy zacząć od wartości bliskich 1, a następnie stopniowo zmniejszać ten parametr. Z czasem będziemy uzyskiwać dobre wartości prawdopodobieństwa w Q-Table, więc powinniśmy je dostosowywać delikatnie, a nie całkowicie nadpisywać nowymi wartościami.
+- **Współczynnik uczenia**, `alpha`, możemy zacząć od wartości bliskich 1, a następnie stopniowo zmniejszać ten parametr. Z czasem uzyskamy dobre wartości prawdopodobieństwa w Q-Table, dlatego powinniśmy nieznacznie je korygować, zamiast całkowicie zastępować nowymi wartościami.
 
-- **Zwiększanie epsilon**. Możemy chcieć stopniowo zwiększać `epsilon`, aby mniej eksplorować, a bardziej eksploatować. Prawdopodobnie warto zacząć od niższej wartości `epsilon` i stopniowo zwiększać ją do prawie 1.
-> **Zadanie 1**: Pobaw się wartościami hiperparametrów i sprawdź, czy możesz osiągnąć wyższą skumulowaną nagrodę. Czy udaje Ci się przekroczyć 195?
-> **Zadanie 2**: Aby formalnie rozwiązać problem, musisz osiągnąć średnią nagrodę na poziomie 195 w 100 kolejnych próbach. Mierz to podczas treningu i upewnij się, że formalnie rozwiązałeś problem!
+- **Zwiększenie wartości epsilon**. Możemy chcieć powoli zwiększać `epsilon` , aby mniej eksplorować, a częściej wykorzystywać zdobytą wiedzę. Prawdopodobnie warto zacząć od niższej wartości `epsilon`i stopniowo zwiększać ją do wartości bliskiej 1.
 
-## Zobaczenie wyników w praktyce
+> **Zadanie 1**: Poeksperymentuj z wartościami hiperparametrów i sprawdź, czy uda Ci się uzyskać wyższą skumulowaną nagrodę. Czy osiągasz wynik powyżej 195?
 
-Ciekawie byłoby zobaczyć, jak zachowuje się wytrenowany model. Uruchommy symulację i zastosujmy tę samą strategię wyboru akcji, co podczas treningu, próbkując zgodnie z rozkładem prawdopodobieństwa w Q-Table: (blok kodu 13)
+> **Zadanie 2**: Aby formalnie rozwiązać problem, musisz uzyskać średnią nagrodę równą 195 w ciągu 100 kolejnych uruchomień. Mierz ją podczas treningu i upewnij się, że problem został formalnie rozwiązany!
+
+## Zobaczmy wynik w praktyce
+
+Warto byłoby zobaczyć, jak zachowuje się wytrenowany model. Uruchommy symulację i zastosujmy tę samą strategię wyboru działania co podczas treningu, losując zgodnie z rozkładem prawdopodobieństwa w tabeli Q: (blok kodu 13)
 
 ```python
 obs = env.reset()
@@ -315,28 +319,30 @@ env.close()
 
 Powinieneś zobaczyć coś takiego:
 
-![a balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![wózek z wahadłem utrzymujący równowagę](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Wyzwanie
 
-> **Zadanie 3**: Tutaj korzystaliśmy z ostatecznej wersji Q-Table, która może nie być najlepsza. Pamiętaj, że zapisaliśmy najlepiej działającą Q-Table w zmiennej `Qbest`! Wypróbuj ten sam przykład, używając najlepiej działającej Q-Table, kopiując `Qbest` do `Q`, i sprawdź, czy zauważysz różnicę.
+> **Zadanie 3**: Tutaj używaliśmy końcowej wersji tabeli Q, która może nie być najlepsza. Pamiętaj, że najlepiej działającą kopię tabeli Q zapisaliśmy w `Qbest` zmiennej!! Wypróbuj ten sam przykład z najlepiej działającą kopią tabeli Q, kopiując `Qbest` do `Q` i sprawdź, czy zauważysz różnicę.
 
-> **Zadanie 4**: W tym przypadku nie wybieraliśmy najlepszej akcji na każdym kroku, lecz próbkowaliśmy zgodnie z odpowiadającym rozkładem prawdopodobieństwa. Czy miałoby więcej sensu zawsze wybierać najlepszą akcję, z najwyższą wartością w Q-Table? Można to zrobić, używając funkcji `np.argmax`, aby znaleźć numer akcji odpowiadający najwyższej wartości w Q-Table. Zaimplementuj tę strategię i sprawdź, czy poprawia to balansowanie.
+> **Zadanie 4**: Tutaj nie wybieraliśmy najlepszego działania na każdym kroku, lecz losowaliśmy je zgodnie z odpowiadającym mu rozkładem prawdopodobieństwa. Czy nie miałoby więcej sensu zawsze wybierać najlepszego działania, o najwyższej wartości w tabeli Q? Można to zrobić, używając `np.argmax` funkcji, aby znaleźć numer działania odpowiadający najwyższej wartości w tabeli Q. Zaimplementuj tę strategię i sprawdź, czy poprawia utrzymywanie równowagi.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Zadanie
-[Wytrenuj Mountain Car](assignment.md)
+[Wytrenuj agenta w środowisku Mountain Car](assignment.md)
 
 ## Podsumowanie
 
-Nauczyliśmy się, jak trenować agentów, aby osiągali dobre wyniki, dostarczając im jedynie funkcję nagrody, która definiuje pożądany stan gry, oraz dając im możliwość inteligentnego eksplorowania przestrzeni poszukiwań. Z powodzeniem zastosowaliśmy algorytm Q-Learning w przypadkach środowisk dyskretnych i ciągłych, ale z dyskretnymi akcjami.
+Dowiedzieliśmy się, jak trenować agentów, aby osiągali dobre wyniki, dostarczając im jedynie funkcję nagrody określającą pożądany stan gry i umożliwiając im inteligentne eksplorowanie przestrzeni poszukiwań. Z powodzeniem zastosowaliśmy algorytm Q-learning w środowiskach dyskretnych i ciągłych, ale z dyskretnymi działaniami.
 
-Ważne jest również badanie sytuacji, w których przestrzeń akcji jest również ciągła, a przestrzeń obserwacji jest znacznie bardziej złożona, na przykład obraz z ekranu gry Atari. W takich problemach często musimy korzystać z bardziej zaawansowanych technik uczenia maszynowego, takich jak sieci neuronowe, aby osiągnąć dobre wyniki. Te bardziej zaawansowane tematy będą przedmiotem naszego kolejnego, bardziej zaawansowanego kursu AI.
+Warto również badać sytuacje, w których przestrzeń działań jest ciągła, a przestrzeń obserwacji znacznie bardziej złożona, na przykład gdy obserwacją jest obraz ekranu gry Atari. W takich problemach często musimy korzystać z bardziej zaawansowanych technik uczenia maszynowego, takich jak sieci neuronowe, aby osiągnąć dobre wyniki. Te bardziej zaawansowane zagadnienia będą tematem naszego nadchodzącego, bardziej zaawansowanego kursu AI.
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
