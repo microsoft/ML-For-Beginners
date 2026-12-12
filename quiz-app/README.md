@@ -37,6 +37,8 @@ Use `npm run lint -- --fix` to apply automatic fixes.
 npm test
 ```
 
+The GitHub Actions workflow uses Node 26.
+
 ### Customize configuration
 
 See the [Vite configuration reference](https://vite.dev/config/). For a deployment

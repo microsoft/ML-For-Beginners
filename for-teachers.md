@@ -12,6 +12,8 @@ These [full instructions](https://github.blog/2020-03-18-set-up-your-digital-cla
 
 If you would like to use this repo as it currently stands, without using GitHub Classroom, that can be done as well. You would need to communicate with your students which lesson to work through together.
 
+For Python notebooks, ask learners to use Python 3.11 or newer and install the course packages from the repository root with `python -m pip install -r requirements.txt`. For R lessons, install the packages listed in `r-packages.txt` with `pak`; the [Getting Started guide](README.md#getting-started) includes the commands for both environments. Some lessons also need a dataset or extra package listed in that lesson's README.
+
 In an online format (Zoom, Teams, or other) you might form breakout rooms for the quizzes, and mentor students to help them get ready to learn. Then invite students to take the quizzes and submit their answers as 'issues' at a certain time. You might do the same with assignments, if you want students to work collaboratively out in the open.
 
 If you prefer a more private format, ask your students to fork the curriculum, lesson by lesson, to their own GitHub repos as private repos, and give you access. Then they can complete quizzes and assignments privately and submit them to you via issues on your classroom repo.

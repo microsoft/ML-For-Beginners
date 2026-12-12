@@ -78,7 +78,7 @@ Clean the data just a bit more. Add columns that will be useful later, change th
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -228,7 +228,7 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 Finally, save the dataset as it is now with a new name.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")

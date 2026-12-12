@@ -6,7 +6,7 @@
 
 [Mountain Car environment](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) contains a car stuck in a valley:
 
-<img src="images/mountaincar.png" width="300"/>
+<img src="images/mountaincar.png" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
 
 The goal is to get out of the valley and capture the flag, by doing at each step one of the following actions:
 

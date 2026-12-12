@@ -26,7 +26,7 @@ Accurately predicting when to act so as to achieve your goal is a challenge that
 
 Let's explore some of the types of time series algorithms and start a notebook to clean and prepare some data. The data you will analyze  is taken from the GEFCom2014 forecasting competition. It consists of 3 years of hourly electricity load and temperature values between 2012 and 2014. Given the historical patterns of electricity load and temperature, you can predict future values of electricity load.
 
-In this example, you'll learn how to forecast one time step ahead, using historical load data only. Before starting, however, it's useful to understand what's going on behind the scenes.
+In this lesson, you'll plot historical load rather than make a forecast. For a simple one-hour-ahead forecast, you could use this hour's load as your prediction for the next hour. This gives you a **baseline**: a simple forecast to compare a model against.
 
 ## Some definitions
 
@@ -107,7 +107,7 @@ The data might display an abrupt change that might need further analysis. The ab
 
 ## Exercise - getting started with power usage data
 
-Let's get started creating a time series model to predict future power usage given past usage.
+Let's look for patterns in past power usage that might help us predict future usage.
 
 > The data in this example is taken from the GEFCom2014 forecasting competition. It consists of 3 years of hourly electricity load and temperature values between 2012 and 2014.
 >

@@ -18,4 +18,4 @@ Photo by <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=
 
 The dataset is sourced from [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
 
-The web app architecture was suggested in part by [this article](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) and [this repo](https://github.com/abhinavsagar/machine-learning-deployment) by Abhinav Sagar.
+The web app architecture was suggested in part by [Abhinav Sagar's work](https://github.com/abhinavsagar).

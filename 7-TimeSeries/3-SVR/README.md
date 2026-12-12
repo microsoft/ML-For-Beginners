@@ -68,9 +68,9 @@ Open the [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-
 
 ### Create training and testing datasets
 
-Now your data is loaded, so you can separate it into train and test sets. Then you'll reshape the data to create a time-step based dataset which will be needed for the SVR. You'll train your model on the train set. After the model has finished training, you'll evaluate its accuracy on the training set, testing set and then the full dataset to see the overall performance. You need to ensure that the test set covers a later period in time from the training set to ensure that the model does not gain information from future time periods [^2] (a situation known as *Overfitting*).
+Split the hourly readings by time before creating the input windows. Train on the earlier readings and test on the later ones. Shuffling the readings before the split could let the model learn from dates that were still in the future when a forecast would have been made. [^2]
 
-1. Allocate a two-month period from September 1 to October 31, 2014 to the training set. The test set will include the two-month period of November 1 to December 31, 2014: [^2]
+1. Use November 1 through December 29, 2014 for training. Keep the final 48 hours, December 30 and 31, for testing: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
@@ -215,7 +215,7 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-You've built your SVR! Now we need to evaluate it.
+`y_train_pred` contains fitted values: predictions for the same windows the model learned from. `y_test_pred` contains 44 separate one-hour-ahead forecasts. Each uses the four preceding **observed** loads, so this is not a single 44-hour forecast.
 
 ### Evaluate your model [^1]
 
@@ -301,7 +301,7 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 You have a very good result on the testing dataset!
+Would simply predicting the most recent load do as well? For each test window, use its fourth load to predict the fifth. Compare this baseline's MAPE with the SVR's MAPE on the same 44 test hours, using the original load units.
 
 ### Check model performance on full dataset [^1]
 
@@ -357,13 +357,13 @@ MAPE:  2.0572089029888656 %
 
 
 
-🏆 Very nice plots, showing a model with good accuracy. Well done!
+The full-series plot helps you spot periods where the model misses changes in load. Its MAPE includes training data, so use the separate test score to judge how well the model forecast later hours.
 
 ---
 
 ## 🚀Challenge
 
-- Try to tweak the hyperparameters (gamma, C, epsilon) while creating the model and evaluate on the data to see which set of hyperparameters give the best results on the testing data. To know more about these hyperparameters, you can refer to the  document [here](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
+- To try different settings, reserve the last part of the training period for validation. Fit on the earlier part and use the validation hours to choose gamma, C and epsilon. Keep the test period for a final check after choosing your settings. [Learn more about these hyperparameters](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
 - Try to use different kernel functions for the model and analyze their performances on the dataset. A helpful document can be found [here](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
 - Try using different values for `timesteps` for the model to look back to make prediction.
 

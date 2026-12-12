@@ -1,0 +1,214 @@
+name: Validate content
+
+# Checks the English lessons only. The auto-generated translations/ and
+# translated_images/ folders (and any nested translations folders) are never
+# triggers, inputs or link-check targets.
+on:
+  pull_request:
+    paths:
+      - '**/*.ipynb'
+      - '**/*.py'
+      - '**/*.rmd'
+      - '**/*.Rmd'
+      - '**/*.md'
+      - 'index.html'
+      - '3-Web-App/1-Web-App/data/ufos.csv'
+      - '3-Web-App/1-Web-App/solution/web-app/templates/**'
+      - '4-Classification/4-Applied/solution/model.onnx'
+      - 'requirements*.txt'
+      - 'r-packages.txt'
+      - '.github/scripts/**'
+      - '.github/workflows/validate-content.yml'
+      - '!translations/**'
+      - '!translated_images/**'
+      - '!**/translations/**'
+      - '!**/translated_images/**'
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-content-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  notebooks:
+    name: Notebooks (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest supported release and current newest stable; checked 2026-12-12.
+        python: ['3.11', '3.15']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/translations
+            !/translated_images
+            !**/translations/
+            !**/translated_images/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt -r requirements-dev.txt
+          python -m ipykernel install --user --name python3
+      - name: Execute notebooks and check stored outputs
+        run: python .github/scripts/run_notebooks.py --timeout 300
+
+  web-apps:
+    name: Flask and ONNX apps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /3-Web-App/1-Web-App/data/ufos.csv
+            /3-Web-App/1-Web-App/solution/notebook.ipynb
+            /3-Web-App/1-Web-App/solution/web-app/
+            /4-Classification/4-Applied/solution/model.onnx
+            /requirements.txt
+            /requirements-dev.txt
+            /requirements-onnx.txt
+            /.github/scripts/smoke_onnx.py
+            !translations/
+            !translated_images/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # ONNX Runtime wheels are not available for every notebook Python.
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+            requirements-onnx.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt -r requirements-dev.txt -r requirements-onnx.txt
+      - name: Flask app (trains the model, then checks the home page and a prediction)
+        run: python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
+      - name: ONNX app (model loads and makes one prediction)
+        run: python .github/scripts/smoke_onnx.py
+
+  r-lessons:
+    name: R Markdown lessons
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/translations
+            !/translated_images
+            !**/translations/
+            !**/translated_images/
+          sparse-checkout-cone-mode: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+      - name: Install the packages the lessons load
+        run: |
+          install.packages("pak", repos = "https://cloud.r-project.org")
+          packages <- trimws(readLines("r-packages.txt"))
+          packages <- packages[nzchar(packages) & !startsWith(packages, "#")]
+          pak::pkg_install(packages)
+        shell: Rscript {0}
+      - name: Render every lesson
+        run: |
+          files <- c(
+            "2-Regression/1-Tools/solution/R/lesson_1.Rmd",
+            "2-Regression/2-Data/solution/R/lesson_2.Rmd",
+            "2-Regression/3-Linear/solution/R/lesson_3.Rmd",
+            "2-Regression/4-Logistic/solution/R/lesson_4.Rmd",
+            "4-Classification/1-Introduction/solution/R/lesson_10.Rmd",
+            "4-Classification/2-Classifiers-1/solution/R/lesson_11.Rmd",
+            "4-Classification/3-Classifiers-2/solution/R/lesson_12.Rmd",
+            "5-Clustering/1-Visualize/solution/R/lesson_14.Rmd",
+            "5-Clustering/2-K-Means/solution/R/lesson_15.Rmd"
+          )
+          stopifnot(all(file.exists(files)))
+          failed <- character()
+          for (f in files) {
+            ok <- tryCatch({
+              rmarkdown::render(f, output_dir = tempdir(), quiet = TRUE)
+              TRUE
+            }, error = function(e) {
+              message("FAILED: ", f, " - ", conditionMessage(e))
+              FALSE
+            })
+            if (!ok) failed <- c(failed, f)
+          }
+          if (length(failed)) stop(length(failed), " R Markdown file(s) failed to render")
+        shell: Rscript {0}
+
+  docsify:
+    name: Docsify site loads
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /index.html
+            /README.md
+            /.nojekyll
+          sparse-checkout-cone-mode: false
+      - name: Serve the site and request its entry files
+        run: |
+          python -m http.server 3000 &
+          server=$!
+          sleep 2
+          for path in / /README.md; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:3000${path}")
+            echo "${path} -> ${code}"
+            test "${code}" = "200"
+          done
+          kill "${server}"
+
+  links:
+    name: English Markdown links
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/translations
+            !/translated_images
+            !**/translations/
+            !**/translated_images/
+          sparse-checkout-cone-mode: false
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: >-
+            --no-progress --max-retries 2 --accept 200,201,202,206,429
+            --exclude-path '(^|/)translations(/|$)'
+            --exclude-path '(^|/)translated_images(/|$)'
+            --exclude-path '(^|/)node_modules(/|$)'
+            --exclude '(^|/)translations(/|$)'
+            --exclude '(^|/)translated_images(/|$)'
+            --exclude 'localhost' --exclude '127\.0\.0\.1'
+            './*.md' './[0-9]-*/**/*.md' './quiz-app/*.md' './sketchnotes/**/*.md'
+          fail: true

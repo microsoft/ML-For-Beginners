@@ -1,4 +1,4 @@
-scikit-learn
-pandas
-numpy
-flask
+scikit-learn>=1.9,<2
+pandas>=3.0,<4
+numpy>=2.0,<3
+flask>=3.1,<4

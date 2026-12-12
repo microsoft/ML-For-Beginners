@@ -173,7 +173,7 @@ Since you are using the multiclass case, you need to choose what _scheme_ to use
 
     ✅ Try a different solver like `lbfgs`, which is often set as default
 
-    > Note, use Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) function to flatten your data when needed.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
     The test accuracy is about **79%**. Results can vary with library versions.
 

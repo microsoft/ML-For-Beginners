@@ -163,7 +163,7 @@ If we now calculate the correlation between `Price` and `DayOfYear` using `corr`
 > Before training a linear regression model, it is important to make sure that our data is clean. Linear regression does not work well with missing values, thus it makes sense to get rid of all empty cells:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 

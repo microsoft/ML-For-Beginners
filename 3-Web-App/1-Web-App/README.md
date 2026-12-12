@@ -73,7 +73,7 @@ In the blank [notebook](notebook.ipynb) included in this lesson:
 1. Now, you can reduce the amount of data we need to deal with by dropping any null values and only importing sightings between 1-60 seconds:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
@@ -125,7 +125,7 @@ Now you can get ready to train a model by dividing the data into the training an
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -145,15 +145,19 @@ Now, it's time to _pickle_ your model! You can do that in a few lines of code. O
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
 The model returns **'3'**, which is the country code for the UK. Wild! 👽
 
 Only load a pickle file you created yourself or obtained from a trusted source: loading a pickle can execute Python code. Train and save the model in the same Python environment you use for Flask so that the library versions match.
+
+> **Keep this as a local learning demo.** The app sets `debug=False`, but Flask's built-in development server is still intended for local practice, not production. Do not expose it as a public service; for deployment, follow the [Flask production guidance](https://flask.palletsprojects.com/en/stable/deploying/).
 
 ## Exercise - build a Flask app
 

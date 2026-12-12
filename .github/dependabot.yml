@@ -1,9 +1,59 @@
 version: 2
+
+# Only the folders listed here are scanned. The auto-generated translations/
+# and translated_images/ folders are never listed, so Dependabot never opens
+# updates for them.
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     groups:
       github-actions:
+        patterns: ["*"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "pip"
+    directories:
+      - "/"
+      - "/3-Web-App/1-Web-App/solution/web-app"
+    groups:
+      python-packages:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/quiz-app"
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    groups:
+      devcontainers:
+        patterns: ["*"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    groups:
+      docker:
         patterns: ["*"]
     schedule:
       interval: "weekly"

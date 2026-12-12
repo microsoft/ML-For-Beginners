@@ -1,4 +1,4 @@
-# This workflow warns and then closes issues and PRs that have had no activity for a specified amount of time.
+# This workflow warns and closes inactive issues. Pull requests are left to maintainers.
 #
 # You can adjust the behavior by modifying this file.
 # For more information, see:
@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       issues: write
-      pull-requests: write
+      pull-requests: read
 
     steps:
     - uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
-        stale-issue-message: 'This issue has not seen any action for a while! Closing for now, but it can be reopened at a later date.'
-        stale-pr-message: 'This PR has not seen any action for a while! Closing for now, but it can be reopened at a later date.'
+        stale-issue-message: 'This issue has not had recent activity. Please add an update if it still needs attention; otherwise, it will close in 7 days. You can reopen it later.'
         stale-issue-label: 'no-issue-activity'
-        stale-pr-label: 'no-pr-activity'
+        days-before-pr-stale: -1
+        days-before-pr-close: -1

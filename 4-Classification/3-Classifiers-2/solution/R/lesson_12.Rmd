@@ -48,7 +48,7 @@ In our [previous lesson](https://github.com/microsoft/ML-For-Beginners/tree/main
 
 Previously, we learned about the various options you have when classifying data using Microsoft's cheat sheet. Python's Machine Learning framework, Scikit-learn, offers a similar but more granular cheat sheet that can further help narrow down your estimators (another term for classifiers):
 
-![](../../images/map.png){width="650"}\
+![Scikit-learn flowchart for choosing an estimator based on the task and dataset](../../images/map.png){width="650"}\
 
 > Tip: [visit this map online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) and click along the path to read documentation.
 >

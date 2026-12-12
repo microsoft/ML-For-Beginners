@@ -72,8 +72,8 @@ Hospital care is costly, especially when patients have to be readmitted. This pa
 
 ### Disease management
 
-The recent pandemic has shone a bright light on the ways that machine learning can aid in stopping the spread of disease. In this article, you'll recognize the use of ARIMA, logistic curves, linear regression, and SARIMA. "This work is an attempt to calculate the rate of spread of this virus and thus to predict the deaths, recoveries, and confirmed cases, so that it may help us to prepare better and survive."
-[Reference](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+During the COVID-19 pandemic, researchers compared SIR, linear regression, logistic-function, and ARIMA models to forecast cases.
+[Reference](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Ecology and Green Tech
 
@@ -129,8 +129,7 @@ For example, the Art Institute of Chicago built models to predict what audiences
 
 ### Customer segmentation
 
-The most effective marketing strategies target customers in different ways based on various groupings. In this article, the uses of Clustering algorithms are discussed to support differentiated marketing. Differentiated marketing helps companies improve brand recognition, reach more customers, and make more money.
-[Reference](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+The most effective marketing strategies target customers in different ways based on various groupings. Cluster analysis can help identify customer groups for more targeted marketing. Learn more in this [overview of cluster analysis in marketing](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Challenge
 

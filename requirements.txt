@@ -1,0 +1,39 @@
+# Python packages for the Machine Learning for Beginners lessons.
+#
+# Install everything with:   python -m pip install -r requirements.txt
+#
+# Use Python 3.11 or newer, in a virtual environment. Each line sets the
+# earliest major version the lessons were checked against and stops before
+# the next major release, so a future breaking change cannot surprise you.
+#
+# Last checked: 2026-12-12 with Python 3.13.
+#   scikit-learn 1.9.1, pandas 3.1.2, numpy 2.5.5, matplotlib 3.11.2
+
+# Core data science stack (all lessons)
+scikit-learn>=1.9,<2
+pandas>=3.0,<4
+numpy>=2.0,<3
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+
+# Lesson 4-Classification (balancing classes)
+imbalanced-learn>=0.14,<0.15
+
+# Lesson 6-NLP
+nltk>=3.9,<4
+textblob>=0.19,<1
+
+# Lesson 7-TimeSeries
+statsmodels>=0.14,<1
+
+# Lesson 3-Web-App and 4-Classification/4-Applied
+flask>=3.1,<4
+skl2onnx>=1.19,<2
+
+# Lesson 8-Reinforcement
+gymnasium[classic-control]>=1.0,<2
+opencv-python-headless>=4.10
+
+# Running the notebooks
+jupyterlab>=4,<5
+ipykernel>=6

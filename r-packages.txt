@@ -1,0 +1,26 @@
+# CRAN package names used by the English R Markdown lessons.
+# Source: https://cran.r-project.org/ (checked 2026-12-12).
+# CI resolves current package versions at run time; versions are not pinned here.
+rmarkdown
+knitr
+pacman
+tidyverse
+tidymodels
+lubridate
+janitor
+corrplot
+ggbeeswarm
+DataExplorer
+themis
+here
+kernlab
+ranger
+xgboost
+kknn
+summarytools
+plotly
+paletteer
+patchwork
+cluster
+factoextra
+nnet

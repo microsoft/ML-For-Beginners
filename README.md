@@ -1,4 +1,4 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/ML-For-Beginners.svg)](https://github.com/microsoft/ML-For-Beginners/blob/master/LICENSE)
+[![GitHub license](https://img.shields.io/github/license/microsoft/ML-For-Beginners.svg)](https://github.com/microsoft/ML-For-Beginners/blob/main/LICENSE)
 [![GitHub contributors](https://img.shields.io/github/contributors/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/graphs/contributors/)
 [![GitHub issues](https://img.shields.io/github/issues/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/issues/)
 [![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/pulls/)
@@ -40,10 +40,6 @@
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-We have a Discord learn with AI series ongoing, learn more and join us at [Learn with AI Series](https://aka.ms/learnwithai/discord) from 18 - 30 September, 2025. You will get tips and tricks of using GitHub Copilot for Data Science.
-
-![Learn with AI series](/images/3.png)
-
 # Machine Learning for Beginners - A Curriculum
 
 > 🌍 Travel around the world as we explore Machine Learning by means of world cultures 🌍
@@ -62,11 +58,34 @@ Travel with us around the world as we apply these classic techniques to data fro
 
 # Getting Started
 
-Follow these steps:
-1. **Fork the Repository**: Click on the "Fork" button at the top-right corner of this page.
-2. **Clone the Repository**:   `git clone https://github.com/microsoft/ML-For-Beginners.git`
+Start by forking and cloning the course. If you already have Python 3.11 or newer, the commands below create an isolated environment and install the course packages.
 
-> 💡 **Quick Start Tip:** Want to start in a browser without setting up Python locally? Use [GitHub Codespaces](https://github.com/features/codespaces) to create a cloud development environment for your fork. Open the green **Code** menu, select **Codespaces**, and create a codespace; install each lesson's required dependencies inside it as needed.
+1. **Fork the Repository**: Click on the "Fork" button at the top-right corner of this page.
+2. **Clone your fork**: Run `git clone https://github.com/<your-github-name>/ML-For-Beginners.git`, then `cd ML-For-Beginners`.
+3. **Create a Python environment** from the repository folder:
+
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell:
+   .venv\Scripts\Activate.ps1
+   # macOS or Linux:
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   ```
+
+   The environment keeps course packages separate from other Python projects. To open notebooks, start JupyterLab with `jupyter lab`. Individual lessons may also list extra data or packages in their README.
+
+For the R lessons, install R and run these commands from the repository root in an R console. The package list is shared with the R validation workflow:
+
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+RStudio includes Pandoc for rendering R Markdown. If you use another editor, install Pandoc from [the official instructions](https://pandoc.org/installing.html).
+
+> 💡 **Quick Start Tip:** Want to start in a browser? Use [GitHub Codespaces](https://github.com/features/codespaces) to create a cloud development environment for your fork. Open the green **Code** menu, select **Codespaces**, and create a codespace. In its terminal, run `python -m pip install -r requirements.txt`; individual lessons may list additional data or packages.
 
 > [find all additional resources for this course in our Microsoft Learn collection](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 

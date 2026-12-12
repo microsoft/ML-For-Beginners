@@ -80,7 +80,7 @@ First, clean the data a bit, dropping null values and selecting only some of the
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
     You can always take a peek at your new dataframe:

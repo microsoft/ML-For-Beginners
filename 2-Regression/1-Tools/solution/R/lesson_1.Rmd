@@ -92,7 +92,7 @@ The pipe operator (`%>%`) performs operations in logical sequence by passing an 
 
 ```{r load_dataset, message=F, warning=F}
 # Import the data set
-diabetes <- read_table2(file = "https://www4.stat.ncsu.edu/~boos/var.select/diabetes.rwrite1.txt")
+diabetes <- read_table(file = "https://www4.stat.ncsu.edu/~boos/var.select/diabetes.rwrite1.txt")
 
 
 # Get a glimpse and dimensions of the data
