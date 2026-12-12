@@ -130,13 +130,31 @@ jobs:
           r-version: release
           use-public-rspm: true
       - uses: r-lib/actions/setup-pandoc@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
-      - name: Install the packages the lessons load
+      # summarytools imports R's tcltk package, which links to the Tcl/Tk runtime libraries.
+      - name: Install the Tcl/Tk runtime
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libtcl8.6 libtk8.6
+      # r-packages.txt is the only package list. Each entry must be a plain CRAN package name.
+      - name: Read the lesson package list
+        id: r-packages
         run: |
-          install.packages("pak", repos = "https://cloud.r-project.org")
-          packages <- trimws(readLines("r-packages.txt"))
-          packages <- packages[nzchar(packages) & !startsWith(packages, "#")]
-          pak::pkg_install(packages)
-        shell: Rscript {0}
+          packages=$(grep -Ev '^[[:space:]]*(#|$)' r-packages.txt | tr -d '[:blank:]\r')
+          if printf '%s\n' "$packages" | grep -Evq '^[A-Za-z][A-Za-z0-9.]*[A-Za-z0-9]$'; then
+            echo "::error file=r-packages.txt::Each line must be a CRAN package name or a # comment."
+            exit 1
+          fi
+          {
+            echo 'packages<<EOF'
+            printf 'any::%s\n' $packages
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+      # Installs pak from its pre-built binary repository, then installs binary packages
+      # and their Ubuntu system requirements. "hard" skips the packages' Suggests.
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          packages: ${{ steps.r-packages.outputs.packages }}
+          dependencies: '"hard"'
+          install-pandoc: false
+          install-quarto: false
       - name: Render every lesson
         run: |
           files <- c(
