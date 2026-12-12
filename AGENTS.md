@@ -58,7 +58,7 @@ packages <- trimws(readLines("r-packages.txt"))
 pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-Quiz app (Node.js 22.12 or newer). Under the translation exclusion, do not start the app or run quiz tests/build: they load the nested `quiz-app/src/assets/translations/` folder. Locally, lint only non-translation source files; the `Curriculum build validation` workflow runs the production build in CI.
+Quiz app (Node.js 22.12 or newer). Under the translation exclusion, do not start the app or run quiz tests/build: they load the nested `quiz-app/src/assets/translations/` folder. CI installs dependencies and lints only non-translation source files.
 
 ```bash
 cd quiz-app
@@ -91,7 +91,7 @@ python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.
 python -m pip install -r requirements-onnx.txt
 python .github/scripts/smoke_onnx.py
 
-# Quiz-app source lint; agents do not run tests/build because they load excluded locale data (CI runs the build)
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
 cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
