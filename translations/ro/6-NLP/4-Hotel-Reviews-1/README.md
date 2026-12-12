@@ -1,118 +1,118 @@
-# Analiza sentimentului cu recenzii de hotel - procesarea datelor
+# Analiza sentimentului recenziilor hoteliere – prelucrarea datelor
 
-În această secțiune vei folosi tehnicile din lecțiile anterioare pentru a realiza o analiză exploratorie a unui set de date mare. După ce vei avea o înțelegere bună a utilității diferitelor coloane, vei învăța:
+În această secțiune vei folosi tehnicile din lecțiile anterioare pentru a face o analiză exploratorie a unui set mare de date. După ce vei înțelege bine utilitatea diferitelor coloane, vei învăța: 
 
 - cum să elimini coloanele inutile
-- cum să calculezi date noi bazate pe coloanele existente
-- cum să salvezi setul de date rezultat pentru utilizare în provocarea finală
+- cum să calculezi date noi pe baza coloanelor existente
+- cum să salvezi setul de date rezultat pentru a-l folosi în provocarea finală
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Introducere
 
-Până acum ai învățat despre cum datele text sunt destul de diferite față de datele numerice. Dacă textul a fost scris sau rostit de un om, acesta poate fi analizat pentru a găsi modele și frecvențe, sentimente și semnificații. Această lecție te introduce într-un set de date real cu o provocare reală: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, care include o [licență CC0: Public Domain](https://creativecommons.org/publicdomain/zero/1.0/). Datele au fost extrase de pe Booking.com din surse publice. Creatorul setului de date este Jiashen Liu.
+Până acum ai învățat că datele textuale sunt foarte diferite de cele numerice. Dacă textul a fost scris sau rostit de o persoană, îl poți analiza pentru a găsi tipare și frecvențe, sentiment și semnificație. În această lecție vei lucra cu un set real de date și o provocare reală: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** și include o [licență CC0: domeniu public](https://creativecommons.org/publicdomain/zero/1.0/). A fost extras din surse publice de pe Booking.com. Creatorul setului de date este Jiashen Liu.
 
 ### Pregătire
 
 Vei avea nevoie de:
 
-* Abilitatea de a rula notebook-uri .ipynb folosind Python 3
+* Posibilitatea de a rula notebook-uri .ipynb folosind Python 3
 * pandas
 * NLTK, [pe care ar trebui să-l instalezi local](https://www.nltk.org/install.html)
-* Setul de date disponibil pe Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Are aproximativ 230 MB dezarhivat. Descarcă-l în folderul rădăcină `/data` asociat acestor lecții NLP.
+* Setul de date disponibil pe Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Are aproximativ 230 MB dezarhivat. Descarcă-l în directorul rădăcină `/data` asociat acestor lecții despre NLP.
 
 ## Analiza exploratorie a datelor
 
-Această provocare presupune că construiești un bot de recomandare pentru hoteluri folosind analiza sentimentului și scorurile recenziilor oaspeților. Setul de date pe care îl vei folosi include recenzii pentru 1493 hoteluri diferite din 6 orașe.
+Această provocare presupune că construiești un bot de recomandare a hotelurilor folosind analiza sentimentului și scorurile recenziilor oaspeților. Setul de date pe care îl vei folosi include recenzii pentru 1493 de hoteluri diferite din 6 orașe. 
 
-Folosind Python, un set de date cu recenzii de hotel și analiza sentimentului din NLTK, ai putea afla:
+Folosind Python, un set de date cu recenzii hoteliere și analiza sentimentului din NLTK, ai putea afla:
 
-* Care sunt cele mai frecvent utilizate cuvinte și expresii în recenzii?
-* Corelează *etichetele* oficiale care descriu un hotel cu scorurile recenziilor (de exemplu, există recenzii mai negative pentru un hotel de la *Familie cu copii mici* decât de la *Călător singur*, indicând poate că este mai potrivit pentru *Călători singuri*?)
-* Sunt scorurile sentimentului din NLTK în acord cu scorul numeric al recenziei hotelului?
+* Care sunt cele mai frecvent utilizate cuvinte și expresii din recenzii?
+* etichetele oficiale *etichete* care descriu un hotel se corelează cu scorurile recenziilor (de exemplu, recenziile mai negative pentru un anumit hotel sunt de la  *Familii cu copii mici* decât de la *Călători singuri*, poate indicând că este mai potrivit pentru *Călători singuri*?)
+* Scorurile de sentiment NLTK „sunt de acord” cu scorul numeric acordat de recenzentul hotelului?
 
 #### Setul de date
 
 Să explorăm setul de date pe care l-ai descărcat și salvat local. Deschide fișierul într-un editor precum VS Code sau chiar Excel.
 
-Anteturile din setul de date sunt următoarele:
+Antetele din setul de date sunt următoarele:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
 Iată-le grupate într-un mod care ar putea fi mai ușor de examinat: 
-##### Coloane despre hotel
+##### Coloanele hotelului
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (latitudine), `lng` (longitudine)
-  * Folosind *lat* și *lng* ai putea crea o hartă cu Python care să arate locațiile hotelurilor (poate codificate pe culori pentru recenzii negative și pozitive)
-  * Hotel_Address nu pare să fie util pentru noi și probabil îl vom înlocui cu o țară pentru o sortare și căutare mai ușoară
+  * Folosind *lat* și *lng* ai putea crea cu Python o hartă care să arate amplasarea hotelurilor (eventual codificată prin culori pentru recenziile negative și pozitive)
+  * Hotel_Address Hotel_Address nu pare să ne fie utilă și probabil o vom înlocui cu o țară, pentru a facilita sortarea și căutarea
 
-**Coloane meta-recenzie hotel**
+**Coloane cu metadatele hotelului**
 
 * `Average_Score`
-  * Conform creatorului setului de date, această coloană reprezintă *Scorul mediu al hotelului, calculat pe baza celui mai recent comentariu din ultimul an*. Acesta pare un mod neobișnuit de a calcula scorul, dar este datele extrase, așa că le putem lua ca atare pentru moment.
+  * Potrivit creatorului setului de date, această coloană reprezintă *Scorul mediu al hotelului, calculat pe baza celui mai recent comentariu din ultimul an*. Pare o modalitate neobișnuită de a calcula scorul, dar acestea sunt datele extrase, așa că, deocamdată, le putem lua ca atare. 
   
-  ✅ Pe baza celorlalte coloane din acest set de date, te poți gândi la un alt mod de a calcula scorul mediu?
+  ✅ Pe baza celorlalte coloane din aceste date, te poți gândi la o altă modalitate de a calcula scorul mediu?
 
 * `Total_Number_of_Reviews`
-  * Numărul total de recenzii pe care acest hotel le-a primit - nu este clar (fără a scrie cod) dacă se referă la recenziile din setul de date.
+  * Numărul total de recenzii primite de acest hotel — nu este clar (fără a scrie cod) dacă se referă la recenziile din setul de date.
 * `Additional_Number_of_Scoring`
-  * Acest lucru înseamnă că a fost dat un scor de recenzie, dar nu a fost scrisă nicio recenzie pozitivă sau negativă de către recenzor
+  * Asta înseamnă că a fost acordat un scor recenziei, dar recenzentul nu a scris o recenzie pozitivă sau negativă
 
-**Coloane despre recenzii**
+**Coloanele recenziilor**
 
 - `Reviewer_Score`
-  - Acesta este o valoare numerică cu cel mult 1 zecimală între valorile minime și maxime 2.5 și 10
-  - Nu este explicat de ce 2.5 este cel mai mic scor posibil
+  - Este o valoare numerică, cu cel mult o zecimală, cuprinsă între valorile minimă și maximă 2.5 și 10
+  - Nu se explică de ce 2.5 este cel mai mic scor posibil
 - `Negative_Review`
-  - Dacă un recenzor nu a scris nimic, acest câmp va avea "**No Negative**"
-  - Reține că un recenzor poate scrie o recenzie pozitivă în coloana Negative review (de exemplu, "nu este nimic rău la acest hotel")
+  - Dacă recenzentul nu a scris nimic, acest câmp va conține "**No Negative**"
+  - Reține că un recenzent poate scrie o recenzie pozitivă în coloana Negative review (de exemplu, „nu este nimic rău la acest hotel”)
 - `Review_Total_Negative_Word_Counts`
-  - Numărul mai mare de cuvinte negative indică un scor mai mic (fără a verifica sentimentul)
+  - Un număr mai mare de cuvinte negative indică un scor mai mic (fără a verifica sentimentul)
 - `Positive_Review`
-  - Dacă un recenzor nu a scris nimic, acest câmp va avea "**No Positive**"
-  - Reține că un recenzor poate scrie o recenzie negativă în coloana Positive review (de exemplu, "nu este nimic bun la acest hotel")
+  - Dacă recenzentul nu a scris nimic, acest câmp va conține "**No Positive**"
+  - Reține că un recenzent poate scrie o recenzie negativă în coloana Positive review (de exemplu, „nu este nimic bun la acest hotel”)
 - `Review_Total_Positive_Word_Counts`
-  - Numărul mai mare de cuvinte pozitive indică un scor mai mare (fără a verifica sentimentul)
+  - Un număr mai mare de cuvinte pozitive indică un scor mai mare (fără a verifica sentimentul)
 - `Review_Date` și `days_since_review`
-  - Se poate aplica o măsură de prospețime sau vechime unei recenzii (recenziile mai vechi s-ar putea să nu fie la fel de precise ca cele mai noi, deoarece managementul hotelului s-a schimbat, s-au făcut renovări, s-a adăugat o piscină etc.)
+  - S-ar putea aplica unei recenzii o măsură a gradului de actualitate sau vechime (recenziile mai vechi ar putea fi mai puțin exacte decât cele noi, deoarece s-ar fi putut schimba conducerea hotelului, s-ar fi putut face renovări sau s-ar fi putut adăuga o piscină etc.)
 - `Tags`
-  - Acestea sunt descrieri scurte pe care un recenzor le poate selecta pentru a descrie tipul de oaspete care a fost (de exemplu, singur sau familie), tipul de cameră pe care a avut-o, durata șederii și modul în care recenzia a fost trimisă.
-  - Din păcate, utilizarea acestor etichete este problematică, verifică secțiunea de mai jos care discută utilitatea lor
+  - Acestea sunt descrieri scurte pe care un recenzent le poate selecta pentru a descrie tipul de oaspete care a fost (de exemplu, o persoană singură sau o familie), tipul camerei, durata șederii și modul în care a fost trimisă recenzia. 
+  - Din păcate, utilizarea acestor etichete este problematică; consultă secțiunea de mai jos, care discută utilitatea lor
 
-**Coloane despre recenzor**
+**Coloanele recenzentului**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Acesta ar putea fi un factor într-un model de recomandare, de exemplu, dacă ai putea determina că recenzorii mai prolifici cu sute de recenzii sunt mai predispuși să fie negativi decât pozitivi. Totuși, recenzorul oricărei recenzii nu este identificat cu un cod unic și, prin urmare, nu poate fi legat de un set de recenzii. Există 30 de recenzori cu 100 sau mai multe recenzii, dar este greu de văzut cum acest lucru poate ajuta modelul de recomandare.
+  - Acesta ar putea fi un factor într-un model de recomandare, de exemplu, dacă ai putea stabili că recenzentii mai prolifici, care au scris sute de recenzii, sunt mai predispuși să fie negativi decât pozitivi. Totuși, recenzentul unei anumite recenzii nu este identificat printr-un cod unic și, prin urmare, nu poate fi asociat cu un set de recenzii. Există 30 de recenzenți care au scris cel puțin 100 de recenzii, dar este greu de văzut cum ar putea ajuta acest lucru modelul de recomandare.
 - `Reviewer_Nationality`
-  - Unii oameni ar putea crede că anumite naționalități sunt mai predispuse să ofere o recenzie pozitivă sau negativă din cauza unei înclinații naționale. Fii atent când construiești astfel de opinii anecdotice în modelele tale. Acestea sunt stereotipuri naționale (și uneori rasiale), iar fiecare recenzor a fost un individ care a scris o recenzie bazată pe experiența sa. Aceasta ar fi putut fi filtrată prin multe lentile, cum ar fi șederile anterioare la hotel, distanța parcursă și temperamentul personal. Este greu de justificat ideea că naționalitatea a fost motivul unui scor de recenzie.
+  - Unii ar putea crede că anumite naționalități sunt mai predispuse să lase recenzii pozitive sau negative din cauza unei înclinații naționale. Ai grijă să nu incluzi în modelele tale astfel de opinii bazate pe anecdote. Acestea sunt stereotipuri naționale (și uneori rasiale) , iar fiecare recenzent a fost o persoană care a scris o recenzie pe baza propriei experiențe. Aceasta ar fi putut fi filtrată prin numeroase perspective, precum sejururile anterioare la hotel, distanța parcursă și temperamentul personal. Este greu de justificat ideea că naționalitatea a fost motivul scorului acordat unei recenzii.
 
 ##### Exemple
 
-| Scor mediu | Număr total de recenzii | Scor recenzor | Recenzie <br />Negativă                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Recenzie Pozitivă                 | Etichete                                                                                      |
-| ---------- | ----------------------- | ------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------- |
-| 7.8        | 1945                   | 2.5           | Acesta nu este în prezent un hotel, ci un șantier de construcții. Am fost terorizat de dimineață devreme și toată ziua cu zgomot de construcție inacceptabil în timp ce mă odihneam după o călătorie lungă și lucram în cameră. Oamenii lucrau toată ziua, adică cu ciocane pneumatice în camerele adiacente. Am cerut schimbarea camerei, dar nu era disponibilă nicio cameră liniștită. Ca să fie și mai rău, am fost suprataxat. Am plecat seara, deoarece aveam un zbor foarte devreme și am primit o factură corespunzătoare. O zi mai târziu, hotelul a făcut o altă taxare fără consimțământul meu, peste prețul rezervat. Este un loc groaznic. Nu te pedepsi rezervând aici. | Nimic. Loc groaznic. Stai departe. | Călătorie de afaceri. Cuplu. Cameră dublă standard. Ședere 2 nopți. |
+| Scor mediu | Numărul total de recenzii | Scorul recenzentului | Negativă <br />Recenzie                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Recenzie pozitivă                 | Etichete                                                                                      |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | În prezent nu este un hotel, ci un șantier. Am fost terorizat de dimineață devreme și toată ziua de zgomotul inacceptabil al lucrărilor, în timp ce mă odihneam după o călătorie lungă și lucram în cameră. Oamenii au lucrat toată ziua, de exemplu cu ciocane pneumatice în camerele alăturate. Am cerut să schimb camera, dar nu era disponibilă nicio cameră liniștită. Ca să fie și mai rău, mi s-a facturat prea mult. Am făcut check-out seara, deoarece trebuia să plec foarte devreme pentru zbor și am primit o factură corespunzătoare. O zi mai târziu, hotelul a făcut o altă debitare fără acordul meu, peste prețul rezervat. Este un loc îngrozitor. Nu te pedepsi rezervând aici | Nimic. Loc îngrozitor. Stai departe | Călătorie de afaceri                                Cuplu Cameră dublă standard  Sejur de 2 nopți |
 
-După cum poți vedea, acest oaspete nu a avut o ședere fericită la acest hotel. Hotelul are un scor mediu bun de 7.8 și 1945 de recenzii, dar acest recenzor i-a dat 2.5 și a scris 115 cuvinte despre cât de negativă a fost șederea sa. Dacă nu ar fi scris nimic în coloana Positive_Review, ai putea presupune că nu a fost nimic pozitiv, dar totuși au scris 7 cuvinte de avertizare. Dacă am număra doar cuvintele în loc de semnificația sau sentimentul cuvintelor, am putea avea o viziune distorsionată asupra intenției recenzorului. Ciudat, scorul lor de 2.5 este confuz, deoarece dacă șederea la hotel a fost atât de rea, de ce să-i acorde vreun punct? Investigând setul de date mai atent, vei vedea că cel mai mic scor posibil este 2.5, nu 0. Cel mai mare scor posibil este 10.
+După cum poți vedea, acest oaspete nu a avut un sejur plăcut la acest hotel. Hotelul are un scor mediu bun, de 7.8, și 1945 de recenzii, dar acest recenzent i-a acordat 2.5 și a scris 115 cuvinte despre cât de neplăcut a fost sejurul. Dacă nu ar fi scris nimic în coloana Positive_Review Positive_Review, ai putea presupune că nu a existat nimic pozitiv, dar a scris, totuși, 7 cuvinte de avertizare. Dacă am număra doar cuvintele, fără a ține cont de semnificația sau sentimentul pe care îl exprimă, am putea obține o imagine distorsionată a intenției recenzentului. În mod ciudat, scorul de 2.5 este derutant: dacă sejurul la acel hotel a fost atât de rău, de ce să-i acorde vreun punct? Dacă analizezi atent setul de date, vei vedea că cel mai mic scor posibil este 2.5, nu 0. Cel mai mare scor posibil este 10.
 
 ##### Etichete
 
-Așa cum s-a menționat mai sus, la prima vedere, ideea de a folosi `Tags` pentru a categorisi datele are sens. Din păcate, aceste etichete nu sunt standardizate, ceea ce înseamnă că într-un hotel, opțiunile ar putea fi *Single room*, *Twin room* și *Double room*, dar în următorul hotel, acestea sunt *Deluxe Single Room*, *Classic Queen Room* și *Executive King Room*. Acestea ar putea fi aceleași lucruri, dar există atât de multe variații încât alegerea devine:
+Așa cum am menționat mai sus, la prima vedere, ideea de a folosi `Tags` pentru a clasifica datele are sens. Din păcate, aceste etichete nu sunt standardizate, ceea ce înseamnă că, la un anumit hotel, opțiunile ar putea fi *Single room*, *Twin room*, și *Double room*, dar la următorul hotel, acestea sunt *Deluxe Single Room*, *Classic Queen Room*, și *Executive King Room*. Acestea ar putea însemna același lucru, dar există atât de multe variații încât alegerea devine:
 
-1. Încercarea de a schimba toți termenii într-un standard unic, ceea ce este foarte dificil, deoarece nu este clar care ar fi calea de conversie în fiecare caz (de exemplu, *Classic single room* se mapează la *Single room*, dar *Superior Queen Room with Courtyard Garden or City View* este mult mai greu de mapat)
+1. Încercarea de a transforma toți termenii într-un singur standard, ceea ce este foarte dificil, deoarece nu este clar care ar fi corespondența în fiecare caz (de exemplu, *Classic single room* corespunde cu *Single room* dar *Superior Queen Room with Courtyard Garden or City View* este mult mai greu de asociat)
 
-1. Putem adopta o abordare NLP și măsura frecvența anumitor termeni precum *Solo*, *Business Traveller* sau *Family with young kids* pe măsură ce se aplică fiecărui hotel și să includem acest lucru în recomandare  
+1. Putem adopta o abordare NLP și măsura frecvența anumitor termeni, precum *Solo*, *Business Traveller*, sau *Family with young kids* în cazul fiecărui hotel și să includem acest lucru în recomandare  
 
-Etichetele sunt de obicei (dar nu întotdeauna) un câmp unic care conține o listă de 5 până la 6 valori separate prin virgulă, aliniate la *Tipul de călătorie*, *Tipul de oaspeți*, *Tipul de cameră*, *Numărul de nopți* și *Tipul de dispozitiv pe care a fost trimisă recenzia*. Totuși, deoarece unii recenzori nu completează fiecare câmp (pot lăsa unul gol), valorile nu sunt întotdeauna în aceeași ordine.
+Etichetele sunt de obicei (dar nu întotdeauna) un singur câmp care conține o listă de 5–6 valori separate prin virgule, corespunzătoare *Tipului de călătorie*, *Tipului de oaspeți*, *Tipului de cameră*, *Numărului de nopți*, și *Tipului de dispozitiv de pe care a fost trimisă recenzia*. Totuși, deoarece unii recenzenți nu completează fiecare câmp (s-ar putea să lase unul necompletat), valorile nu sunt întotdeauna în aceeași ordine.
 
-De exemplu, ia *Tipul de grup*. Există 1025 de posibilități unice în acest câmp din coloana `Tags`, și din păcate doar unele dintre ele se referă la un grup (unele sunt tipul de cameră etc.). Dacă filtrezi doar cele care menționează familie, rezultatele conțin multe rezultate de tip *Family room*. Dacă incluzi termenul *with*, adică numeri valorile *Family with*, rezultatele sunt mai bune, cu peste 80.000 din cele 515.000 de rezultate conținând expresia "Family with young children" sau "Family with older children".
+Ca exemplu, să luăm *Tipul grupului*. Există 1025 de posibilități unice pentru acest câmp din `Tags` coloană, iar, din păcate, doar unele dintre ele se referă la un grup (altele se referă, de exemplu, la tipul camerei). Dacă filtrezi doar valorile care menționează familia, rezultatele conțin multe valori de tipul *Family room* cameră. Dacă incluzi termenul *with*, adică numeri valorile care conțin *Family with* , rezultatele sunt mai bune: peste 80.000 dintre cele 515.000 de rezultate conțin expresia „Family with young children” sau „Family with older children”.
 
-Aceasta înseamnă că coloana etichete nu este complet inutilă pentru noi, dar va necesita ceva muncă pentru a o face utilă.
+Asta înseamnă că coloana etichetelor nu este complet inutilă, dar va fi nevoie de ceva muncă pentru a o face utilă.
 
 ##### Scorul mediu al hotelului
 
-Există o serie de ciudățenii sau discrepanțe în setul de date pe care nu le pot explica, dar sunt ilustrate aici pentru a fi conștient de ele atunci când construiești modelele tale. Dacă le descoperi, te rugăm să ne anunți în secțiunea de discuții!
+Există câteva aspecte neobișnuite sau neconcordanțe în setul de date pe care nu le pot explica. Le prezint aici, ca să le ai în vedere când îți construiești modelele. Dacă reușești să le lămurești, te rugăm să ne anunți în secțiunea de discuții!
 
-Setul de date are următoarele coloane legate de scorul mediu și numărul de recenzii:
+Setul de date conține următoarele coloane referitoare la scorul mediu și numărul de recenzii: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Setul de date are următoarele coloane legate de scorul mediu și numărul de re
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Hotelul cu cele mai multe recenzii din acest set de date este *Britannia International Hotel Canary Wharf* cu 4789 de recenzii din 515.000. Dar dacă ne uităm la valoarea `Total_Number_of_Reviews` pentru acest hotel, este 9086. Ai putea presupune că există mult mai multe scoruri fără recenzii, așa că poate ar trebui să adăugăm valoarea din coloana `Additional_Number_of_Scoring`. Acea valoare este 2682, iar adăugând-o la 4789 obținem 7471, care este încă cu 1615 mai puțin decât `Total_Number_of_Reviews`. 
+Hotelul cu cele mai multe recenzii din acest set de date este *Britannia International Hotel Canary Wharf* cu 4789 de recenzii dintr-un total de 515,000. Dar dacă ne uităm la valoarea `Total_Number_of_Reviews` pentru acest hotel, aceasta este 9086. Ai putea presupune că există mult mai multe scoruri fără recenzii, deci poate ar trebui să adăugăm valoarea din coloana `Additional_Number_of_Scoring` . Această valoare este 2682, iar adăugarea ei la 4789 ne dă 7,471, cu 1615 mai puțin decât `Total_Number_of_Reviews`. 
 
-Dacă iei coloana `Average_Score`, ai putea presupune că este media recenziilor din setul de date, dar descrierea de pe Kaggle este "*Scorul mediu al hotelului, calculat pe baza celui mai recent comentariu din ultimul an*". Acest lucru nu pare foarte util, dar putem calcula propria noastră medie bazată pe scorurile recenziilor din setul de date. Folosind același hotel ca exemplu, scorul mediu al hotelului este dat ca 7.1, dar scorul calculat (scorul mediu al recenzorilor *din* setul de date) este 6.8. Acesta este apropiat, dar nu aceeași valoare, și putem doar presupune că scorurile date în recenziile `Additional_Number_of_Scoring` au crescut media la 7.1. Din păcate, fără nicio modalitate de a testa sau de a dovedi această afirmație, este dificil să folosim sau să avem încredere în `Average_Score`, `Additional_Number_of_Scoring` și `Total_Number_of_Reviews` atunci când se bazează pe, sau se referă la, date pe care nu le avem.
+Dacă iei în considerare coloanele `Average_Score` , ai putea presupune că este media recenziilor din setul de date, dar descrierea de pe Kaggle este "*Scorul mediu al hotelului, calculat pe baza celui mai recent comentariu din ultimul an*". Nu pare foarte util, dar putem calcula propria medie pe baza scorurilor recenziilor din setul de date. Luând același hotel ca exemplu, scorul mediu al hotelului este indicat ca 7.1, însă scorul calculat (scorul mediu al recenzentului *din* setul de date) este 6.8. Este aproape, dar nu aceeași valoare și nu putem decât să presupunem că scorurile acordate în `Additional_Number_of_Scoring` recenzii au crescut media la 7.1. Din păcate, fără nicio modalitate de a testa sau demonstra această presupunere, este dificil să folosim sau să avem încredere în `Average_Score`, `Additional_Number_of_Scoring` și `Total_Number_of_Reviews` atunci când se bazează pe date pe care nu le avem sau fac referire la acestea.
 
-Pentru a complica lucrurile și mai mult, hotelul cu al doilea cel mai mare număr de recenzii are un scor mediu calculat de 8.12, iar scorul mediu din setul de date este 8.1. Este acest scor corect o coincidență sau este primul hotel o discrepanță? 
+Pentru a complica și mai mult lucrurile, hotelul cu al doilea cel mai mare număr de recenzii are un scor mediu calculat de 8.12, iar valoarea din setul de date `Average_Score` este 8.1. Este corect acest scor din întâmplare sau există o neconcordanță la primul hotel? 
 
-Pe posibilitatea ca acest hotel să fie un punct de excepție și că poate majoritatea valorilor se potrivesc (dar unele nu dintr-un motiv oarecare), vom scrie un program scurt în continuare pentru a explora valorile din setul de date și a determina utilizarea corectă (sau neutilizarea) valorilor.
-> 🚨 O notă de precauție  
->  
-> Când lucrați cu acest set de date, veți scrie cod care calculează ceva din text fără a fi nevoie să citiți sau să analizați textul în mod direct. Aceasta este esența NLP-ului, interpretarea semnificației sau sentimentului fără a fi nevoie ca un om să o facă. Totuși, este posibil să citiți unele dintre recenziile negative. Vă îndemn să nu o faceți, deoarece nu este necesar. Unele dintre ele sunt absurde sau irelevante, cum ar fi recenzii negative despre hotel de genul „Vremea nu a fost grozavă”, ceva ce este dincolo de controlul hotelului sau, de fapt, al oricui. Dar există și o latură întunecată a unor recenzii. Uneori, recenziile negative sunt rasiste, sexiste sau discriminatorii pe criterii de vârstă. Acest lucru este regretabil, dar de așteptat într-un set de date extras de pe un site public. Unii recenzori lasă comentarii pe care le-ați putea considera dezgustătoare, inconfortabile sau deranjante. Este mai bine să lăsați codul să măsoare sentimentul decât să le citiți voi înșivă și să fiți afectați. Acestea fiind spuse, este vorba de o minoritate care scrie astfel de lucruri, dar ele există totuși.
+Presupunând că aceste hoteluri ar putea fi valori aberante și că, poate, majoritatea valorilor corespund (dar unele nu, dintr-un motiv oarecare) în continuare vom scrie un scurt program pentru a explora valorile din setul de date și a determina cum ar trebui folosite (sau dacă nu ar trebui folosite) valorile.
+
+> 🚨 Un avertisment
+>
+> Când lucrați cu acest set de date, veți scrie cod care calculează ceva pe baza textului, fără să fie nevoie să citiți sau să analizați textul. Aceasta este esența NLP: interpretarea sensului sau a sentimentului fără ca o persoană să fie nevoită să facă acest lucru. Totuși, este posibil să citiți unele dintre recenziile negative. V-aș îndemna să nu o faceți, pentru că nu este necesar. Unele recenzii sunt absurde sau negative fără motiv, cum ar fi „Vremea nu a fost grozavă”, un lucru pe care hotelul nu îl poate controla și, de fapt, nimeni nu îl poate controla. Dar unele recenzii au și o latură întunecată. Uneori, recenziile negative sunt rasiste, sexiste sau discriminatorii pe criterii de vârstă. Este regretabil, dar de așteptat într-un set de date extras de pe un site public. Unii recenzenți lasă recenzii pe care le-ați putea considera de prost gust, inconfortabile sau tulburătoare. E mai bine să lăsați codul să măsoare sentimentul decât să le citiți și să vă supărați. Acestea fiind spuse, cei care scriu astfel de lucruri sunt o minoritate, dar există totuși. 
+
 ## Exercițiu - Explorarea datelor
-### Încarcă datele
+### Încărcarea datelor
 
-Ajunge cu examinarea vizuală a datelor, acum vei scrie cod și vei obține răspunsuri! Această secțiune folosește biblioteca pandas. Prima ta sarcină este să te asiguri că poți încărca și citi datele CSV. Biblioteca pandas are un loader rapid pentru fișiere CSV, iar rezultatul este plasat într-un dataframe, la fel ca în lecțiile anterioare. Fișierul CSV pe care îl încărcăm are peste jumătate de milion de rânduri, dar doar 17 coloane. Pandas îți oferă multe modalități puternice de a interacționa cu un dataframe, inclusiv abilitatea de a efectua operații pe fiecare rând.
+Am examinat destul datele vizual; acum veți scrie cod și veți obține câteva răspunsuri! În această secțiune folosim biblioteca pandas. Prima sarcină este să vă asigurați că puteți încărca și citi datele CSV. Biblioteca pandas are un încărcător rapid de fișiere CSV, iar rezultatul este plasat într-un dataframe, ca în lecțiile anterioare. Fișierul CSV pe care îl încărcăm are peste jumătate de milion de rânduri, dar numai 17 coloane. Pandas vă oferă numeroase modalități puternice de a interacționa cu un dataframe, inclusiv posibilitatea de a efectua operații asupra fiecărui rând. 
 
-De aici înainte, în această lecție, vor fi fragmente de cod și câteva explicații ale codului, precum și discuții despre ce înseamnă rezultatele. Folosește _notebook.ipynb_ inclus pentru codul tău.
+Începând de aici, în această lecție vor apărea fragmente de cod, explicații ale codului și discuții despre semnificația rezultatelor. Folosiți fișierul inclus _notebook.ipynb_ pentru codul vostru.
 
-Să începem cu încărcarea fișierului de date pe care îl vei folosi:
+Să începem prin a încărca fișierul de date pe care îl veți folosi:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Acum că datele sunt încărcate, putem efectua câteva operații asupra lor. Păstrează acest cod în partea de sus a programului pentru următoarea parte.
+Acum că datele sunt încărcate, putem efectua operații asupra lor. Păstrați acest cod în partea de sus a programului pentru următoarea parte.
 
-## Explorează datele
+## Explorarea datelor
 
-În acest caz, datele sunt deja *curate*, ceea ce înseamnă că sunt gata de lucru și nu conțin caractere în alte limbi care ar putea încurca algoritmii care se așteaptă doar la caractere în limba engleză.
+În acest caz, datele sunt deja *curățate*, ceea ce înseamnă că sunt gata de utilizare și nu conțin caractere din alte limbi care ar putea încurca algoritmii ce se așteaptă doar la caractere englezești. 
 
-✅ Este posibil să trebuiască să lucrezi cu date care necesită o procesare inițială pentru a le formata înainte de a aplica tehnici NLP, dar nu de această dată. Dacă ar fi necesar, cum ai gestiona caracterele non-engleze?
+✅ Este posibil să trebuiască să lucrați cu date care au nevoie de o prelucrare inițială pentru a fi formatate înainte de aplicarea tehnicilor NLP, dar nu și de data aceasta. Dacă ar fi fost nevoie, cum ați trata caracterele non-englezești?
 
-Ia un moment pentru a te asigura că, odată ce datele sunt încărcate, le poți explora cu cod. Este foarte ușor să vrei să te concentrezi pe coloanele `Negative_Review` și `Positive_Review`. Acestea sunt pline de text natural pentru algoritmii tăi NLP. Dar stai! Înainte de a te arunca în NLP și sentiment, ar trebui să urmezi codul de mai jos pentru a verifica dacă valorile date în setul de date se potrivesc cu valorile pe care le calculezi cu pandas.
+Acordați-vă un moment pentru a vă asigura că, după încărcarea datelor, le puteți explora folosind cod. Este foarte ușor să vă concentrați asupra `Negative_Review` și `Positive_Review` coloanelor. Acestea conțin text natural pe care algoritmii NLP îl pot procesa. Dar stați puțin! Înainte de a trece la NLP și analiza sentimentului, ar trebui să urmați codul de mai jos pentru a verifica dacă valorile din setul de date corespund celor calculate cu pandas.
 
-## Operații pe dataframe
+## Operații asupra dataframe-ului
 
-Prima sarcină din această lecție este să verifici dacă următoarele afirmații sunt corecte, scriind cod care examinează dataframe-ul (fără a-l modifica).
+Prima sarcină din această lecție este să verificați dacă următoarele afirmații sunt corecte, scriind cod care examinează dataframe-ul (fără să îl modifice).
 
-> La fel ca multe sarcini de programare, există mai multe moduri de a le finaliza, dar un sfat bun este să o faci în cel mai simplu și ușor mod posibil, mai ales dacă va fi mai ușor de înțeles când te vei întoarce la acest cod în viitor. Cu dataframe-uri, există un API cuprinzător care va avea adesea o modalitate eficientă de a face ceea ce dorești.
+> Ca în cazul multor sarcini de programare, există mai multe modalități de a le rezolva, dar un sfat bun este să alegeți cea mai simplă și mai ușoară variantă, mai ales dacă astfel vă va fi mai ușor să înțelegeți codul când reveniți la el în viitor. Pentru dataframe-uri există un API cuprinzător, care oferă adesea o modalitate eficientă de a face ceea ce doriți.
 
-Tratează următoarele întrebări ca sarcini de cod și încearcă să le răspunzi fără a te uita la soluție.
+Tratați următoarele întrebări ca pe niște sarcini de programare și încercați să răspundeți fără să consultați soluția. 
 
-1. Afișează *forma* dataframe-ului pe care tocmai l-ai încărcat (forma este numărul de rânduri și coloane).
-2. Calculează frecvența naționalităților recenzorilor:
-   1. Câte valori distincte există pentru coloana `Reviewer_Nationality` și care sunt acestea?
-   2. Care este naționalitatea recenzorului cea mai comună în setul de date (afișează țara și numărul de recenzii)?
-   3. Care sunt următoarele 10 cele mai frecvente naționalități și frecvența lor?
-3. Care a fost hotelul cel mai frecvent recenzat pentru fiecare dintre cele mai frecvente 10 naționalități ale recenzorilor?
-4. Câte recenzii sunt per hotel (frecvența recenziilor hotelului) în setul de date?
-5. Deși există o coloană `Average_Score` pentru fiecare hotel în setul de date, poți calcula și un scor mediu (obținând media tuturor scorurilor recenzorilor din setul de date pentru fiecare hotel). Adaugă o nouă coloană în dataframe-ul tău cu antetul `Calc_Average_Score` care conține acea medie calculată.
-6. Există hoteluri care au același `Average_Score` și `Calc_Average_Score` (rotunjite la o zecimală)?
-   1. Încearcă să scrii o funcție Python care ia un Series (rând) ca argument și compară valorile, afișând un mesaj când valorile nu sunt egale. Apoi folosește metoda `.apply()` pentru a procesa fiecare rând cu funcția.
-7. Calculează și afișează câte rânduri au valori "No Negative" în coloana `Negative_Review`.
-8. Calculează și afișează câte rânduri au valori "No Positive" în coloana `Positive_Review`.
-9. Calculează și afișează câte rânduri au valori "No Positive" în coloana `Positive_Review` **și** valori "No Negative" în coloana `Negative_Review`.
+1. Afișați *shape* dataframe-ului pe care tocmai l-ați încărcat (shape reprezintă numărul de rânduri și coloane)
+2. Calculați frecvența naționalităților recenzenților:
+   1. Câte valori distincte există în coloana `Reviewer_Nationality` și care sunt acestea?
+   2. Care naționalitate de recenzent este cea mai frecventă în setul de date (afișați țara și numărul de recenzii)?
+   3. Care sunt următoarele 10 naționalități cele mai frecvente și frecvența fiecăreia?
+3. Care a fost hotelul cel mai recenzat pentru fiecare dintre cele mai frecvente 10 naționalități ale recenzenților?
+4. Câte recenzii există pentru fiecare hotel (frecvența recenziilor hotelului) în setul de date?
+5. Deși există o `Average_Score` coloană pentru fiecare hotel din setul de date, puteți calcula și un punctaj mediu (calculând media tuturor punctajelor acordate de recenzenți din setul de date pentru fiecare hotel). Adăugați în dataframe o coloană nouă cu antetul `Calc_Average_Score` care să conțină media calculată. 
+6. Există hoteluri cu același (rotunjit la o zecimală) `Average_Score` și `Calc_Average_Score`?
+   1. Încercați să scrieți o funcție Python care primește un Series (rând) ca argument și compară valorile, afișând un mesaj atunci când acestea nu sunt egale. Apoi folosiți metoda `.apply()` pentru a procesa fiecare rând cu ajutorul funcției.
+7. Calculați și afișați câte rânduri au coloana `Negative_Review` cu valoarea „No Negative” 
+8. Calculați și afișați câte rânduri au coloana `Positive_Review` cu valoarea „No Positive”
+9. Calculați și afișați câte rânduri au coloana `Positive_Review` cu valoarea „No Positive” **și** `Negative_Review` cu valoarea „No Negative”
+### Soluții de cod
 
-### Răspunsuri în cod
-
-1. Afișează *forma* dataframe-ului pe care tocmai l-ai încărcat (forma este numărul de rânduri și coloane).
+1. Afișați *shape* dataframe-ului pe care tocmai l-ați încărcat (shape reprezintă numărul de rânduri și coloane)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Calculează frecvența naționalităților recenzorilor:
+2. Calculați frecvența naționalităților recenzenților:
 
-   1. Câte valori distincte există pentru coloana `Reviewer_Nationality` și care sunt acestea?
-   2. Care este naționalitatea recenzorului cea mai comună în setul de date (afișează țara și numărul de recenzii)?
+   1. Câte valori distincte există în coloana `Reviewer_Nationality` și care sunt acestea?
+   2. Care naționalitate de recenzent este cea mai frecventă în setul de date (afișați țara și numărul de recenzii)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Care sunt următoarele 10 cele mai frecvente naționalități și frecvența lor?
+   3. Care sunt următoarele 10 naționalități cele mai frecvente și frecvența fiecăreia?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
        France                        7296
       ```
 
-3. Care a fost hotelul cel mai frecvent recenzat pentru fiecare dintre cele mai frecvente 10 naționalități ale recenzorilor?
+3. Care a fost hotelul cel mai recenzat pentru fiecare dintre cele mai frecvente 10 naționalități ale recenzenților?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Câte recenzii sunt per hotel (frecvența recenziilor hotelului) în setul de date?
+4. Câte recenzii există pentru fiecare hotel (frecvența recenziilor hotelului) în setul de date?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Poți observa că rezultatele *numărate în setul de date* nu se potrivesc cu valoarea din `Total_Number_of_Reviews`. Nu este clar dacă această valoare din setul de date reprezenta numărul total de recenzii pe care hotelul le avea, dar nu toate au fost extrase, sau alt calcul. `Total_Number_of_Reviews` nu este utilizat în model din cauza acestei neclarități.
+   Este posibil să observați că numărul de recenzii *numărate în setul de date* nu corespunde cu valoarea din `Total_Number_of_Reviews`. Nu este clar dacă această valoare din setul de date reprezenta numărul total de recenzii ale hotelului, dintre care nu toate au fost extrase, sau dacă era rezultatul unui alt calcul. `Total_Number_of_Reviews` nu este folosită în model din cauza acestei neclarități.
 
-5. Deși există o coloană `Average_Score` pentru fiecare hotel în setul de date, poți calcula și un scor mediu (obținând media tuturor scorurilor recenzorilor din setul de date pentru fiecare hotel). Adaugă o nouă coloană în dataframe-ul tău cu antetul `Calc_Average_Score` care conține acea medie calculată. Afișează coloanele `Hotel_Name`, `Average_Score` și `Calc_Average_Score`.
+5. Deși există o `Average_Score` coloană pentru fiecare hotel din setul de date, puteți calcula și un punctaj mediu (calculând media tuturor punctajelor acordate de recenzenți din setul de date pentru fiecare hotel). Adăugați în dataframe o coloană nouă cu antetul `Calc_Average_Score` care să conțină media calculată. Afișați coloanele `Hotel_Name`, `Average_Score`, și `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Poți să te întrebi despre valoarea `Average_Score` și de ce este uneori diferită de scorul mediu calculat. Deoarece nu putem ști de ce unele valori se potrivesc, dar altele au o diferență, este mai sigur în acest caz să folosim scorurile recenzorilor pe care le avem pentru a calcula media noi înșine. Totuși, diferențele sunt de obicei foarte mici, iată hotelurile cu cea mai mare deviație între media din setul de date și media calculată:
+   Este posibil să vă întrebați și despre valoarea `Average_Score` și de ce diferă uneori de punctajul mediu calculat. Deoarece nu putem ști de ce unele valori corespund, iar altele sunt diferite, cel mai sigur este să folosim punctajele recenziilor pe care le avem pentru a calcula singuri media. Acestea fiind spuse, diferențele sunt de obicei foarte mici; iată hotelurile cu cele mai mari abateri între media din setul de date și media calculată:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Cu doar 1 hotel având o diferență de scor mai mare de 1, înseamnă că probabil putem ignora diferența și să folosim scorul mediu calculat.
+   Deoarece doar un singur hotel are o diferență de punctaj mai mare de 1, probabil putem ignora diferența și putem folosi punctajul mediu calculat.
 
-6. Calculează și afișează câte rânduri au valori "No Negative" în coloana `Negative_Review`.
+6. Calculați și afișați câte rânduri au coloana `Negative_Review` cu valoarea „No Negative” 
 
-7. Calculează și afișează câte rânduri au valori "No Positive" în coloana `Positive_Review`.
+7. Calculați și afișați câte rânduri au coloana `Positive_Review` cu valoarea „No Positive”
 
-8. Calculează și afișează câte rânduri au valori "No Positive" în coloana `Positive_Review` **și** valori "No Negative" în coloana `Negative_Review`.
+8. Calculați și afișați câte rânduri au coloana `Positive_Review` cu valoarea „No Positive” **și** `Negative_Review` cu valoarea „No Negative”
 
    ```python
    # with lambdas:
@@ -360,7 +361,7 @@ Tratează următoarele întrebări ca sarcini de cod și încearcă să le răsp
 
 ## O altă metodă
 
-O altă metodă de a număra elementele fără Lambdas și de a folosi sum pentru a număra rândurile:
+O altă metodă de a număra elementele fără lambda este să folosiți sum pentru a număra rândurile:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,26 +384,28 @@ O altă metodă de a număra elementele fără Lambdas și de a folosi sum pentr
    Sum took 0.19 seconds
    ```
 
-   Poți să fi observat că există 127 rânduri care au atât valori "No Negative", cât și "No Positive" pentru coloanele `Negative_Review` și `Positive_Review` respectiv. Asta înseamnă că recenzorul a dat hotelului un scor numeric, dar a refuzat să scrie fie o recenzie pozitivă, fie negativă. Din fericire, aceasta este o cantitate mică de rânduri (127 din 515738, sau 0.02%), deci probabil nu va influența modelul sau rezultatele într-o direcție particulară, dar s-ar putea să nu te fi așteptat ca un set de date de recenzii să aibă rânduri fără recenzii, așa că merită să explorezi datele pentru a descoperi astfel de rânduri.
+   Este posibil să fi observat că există 127 de rânduri în care coloanele au atât valoarea „No Negative”, cât și valoarea „No Positive” `Negative_Review` și `Positive_Review` respectiv. Asta înseamnă că recenzentul a acordat hotelului un punctaj numeric, dar nu a scris nici o recenzie pozitivă, nici una negativă. Din fericire, numărul acestor rânduri este mic (127 din 515738, adică 0,02%), așa că probabil nu va influența modelul sau rezultatele într-o anumită direcție. Totuși, poate nu v-ați fi așteptat ca un set de date cu recenzii să conțină rânduri fără recenzii, așa că merită să explorați datele pentru a descoperi astfel de rânduri.
 
-Acum că ai explorat setul de date, în lecția următoare vei filtra datele și vei adăuga o analiză a sentimentului.
+Acum că ați explorat setul de date, în lecția următoare veți filtra datele și veți adăuga o analiză a sentimentului.
 
 ---
 ## 🚀Provocare
 
-Această lecție demonstrează, așa cum am văzut în lecțiile anterioare, cât de important este să înțelegi datele și particularitățile lor înainte de a efectua operații asupra lor. Datele bazate pe text, în special, necesită o examinare atentă. Explorează diverse seturi de date bogate în text și vezi dacă poți descoperi zone care ar putea introduce bias sau sentiment distorsionat într-un model.
+Această lecție demonstrează, așa cum am văzut în lecțiile anterioare, cât de important este să vă înțelegeți datele și particularitățile lor înainte de a efectua operații asupra lor. Datele textuale, în special, trebuie analizate cu atenție. Explorați diverse seturi de date cu mult text și vedeți dacă puteți descoperi aspecte care ar putea introduce părtinire sau distorsiona sentimentul într-un model. 
 
-## [Quiz post-lectură](https://ff-quizzes.netlify.app/en/ml/)
+## [Test de după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
 ## Recapitulare și studiu individual
 
-Urmează [acest parcurs de învățare despre NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) pentru a descoperi instrumente pe care să le încerci atunci când construiești modele bazate pe vorbire și text.
+Parcurgeți [acest parcurs de învățare despre NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) pentru a descoperi instrumente pe care le puteți încerca atunci când construiți modele bazate pe vorbire și text.
 
-## Temă
+## Temă 
 
 [NLTK](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

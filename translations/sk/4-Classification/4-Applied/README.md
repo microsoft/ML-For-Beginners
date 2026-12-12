@@ -1,32 +1,32 @@
-# Vytvorenie webovej aplikácie na odporúčanie kuchyne
+# Vytvorte webovú aplikáciu na odporúčanie kuchýň
 
-V tejto lekcii si vytvoríte klasifikačný model pomocou techník, ktoré ste sa naučili v predchádzajúcich lekciách, a s použitím datasetu chutných kuchýň, ktorý sa používal v celej tejto sérii. Okrem toho si vytvoríte malú webovú aplikáciu na použitie uloženého modelu, využívajúc webový runtime Onnx.
+V tejto lekcii vytvoríte klasifikačný model pomocou niektorých techník, ktoré ste sa naučili v predchádzajúcich lekciách, a chutného súboru údajov o kuchyniach, ktorý sa používa v celej tejto sérii. Okrem toho vytvoríte malú webovú aplikáciu, ktorá bude používať uložený model s využitím webového runtime prostredia Onnx.
 
-Jedným z najpraktickejších využití strojového učenia je vytváranie odporúčacích systémov, a dnes môžete urobiť prvý krok týmto smerom!
+Jedným z najužitočnejších praktických využití strojového učenia je vytváranie systémov odporúčaní a dnes môžete urobiť prvý krok týmto smerom!
 
-[![Prezentácia tejto webovej aplikácie](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![Ukážka tejto webovej aplikácie](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Kliknite na obrázok vyššie pre video: Jen Looper vytvára webovú aplikáciu pomocou klasifikovaných údajov o kuchyniach
+> 🎥 Kliknutím na obrázok vyššie si pozriete video: Jen Looper vytvára webovú aplikáciu s použitím klasifikovaných údajov o kuchyniach
 
-## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
 V tejto lekcii sa naučíte:
 
-- Ako vytvoriť model a uložiť ho ako Onnx model
-- Ako použiť Netron na kontrolu modelu
-- Ako použiť váš model vo webovej aplikácii na inferenciu
+- Ako vytvoriť model a uložiť ho vo formáte Onnx
+- Ako pomocou nástroja Netron preskúmať model
+- Ako použiť model na inferenciu vo webovej aplikácii
 
-## Vytvorenie modelu
+## Vytvorte svoj model
 
-Vytváranie aplikovaných ML systémov je dôležitou súčasťou využívania týchto technológií pre vaše obchodné systémy. Modely môžete používať vo svojich webových aplikáciách (a teda ich používať v offline režime, ak je to potrebné) pomocou Onnx.
+Vytváranie systémov strojového učenia pre praktické využitie je dôležitou súčasťou využívania týchto technológií vo vašich podnikových systémoch. Modely môžete používať vo svojich webových aplikáciách (a v prípade potreby ich tak používať aj offline) pomocou Onnx.
 
-V [predchádzajúcej lekcii](../../3-Web-App/1-Web-App/README.md) ste vytvorili regresný model o pozorovaniach UFO, "picklovali" ho a použili ho vo Flask aplikácii. Aj keď je táto architektúra veľmi užitočná, ide o plnohodnotnú Python aplikáciu, a vaše požiadavky môžu zahŕňať použitie JavaScript aplikácie.
+V [predchádzajúcej lekcii](../../3-Web-App/1-Web-App/README.md), ste vytvorili regresný model o pozorovaniach UFO, „serializovali“ ho a použili v aplikácii Flask. Táto architektúra je veľmi užitočná, no ide o full-stack aplikáciu v Pythone a vaše požiadavky môžu zahŕňať použitie aplikácie v JavaScripte. 
 
-V tejto lekcii si môžete vytvoriť základný systém na inferenciu založený na JavaScripte. Najprv však musíte vytrénovať model a konvertovať ho na použitie s Onnx.
+V tejto lekcii môžete vytvoriť základný systém na inferenciu založený na JavaScripte. Najskôr však musíte natrénovať model a skonvertovať ho na použitie s Onnx.
 
-## Cvičenie - trénovanie klasifikačného modelu
+## Cvičenie – natrénujte klasifikačný model
 
-Najprv vytrénujte klasifikačný model pomocou vyčisteného datasetu kuchýň, ktorý sme použili.
+Najskôr natrénujte klasifikačný model pomocou vyčisteného súboru údajov o kuchyniach, ktorý sme použili. 
 
 1. Začnite importovaním užitočných knižníc:
 
@@ -35,23 +35,23 @@ Najprv vytrénujte klasifikačný model pomocou vyčisteného datasetu kuchýň,
     import pandas as pd 
     ```
 
-    Potrebujete '[skl2onnx](https://onnx.ai/sklearn-onnx/)', aby ste mohli konvertovať váš Scikit-learn model do Onnx formátu.
+    Potrebujete '[skl2onnx](https://onnx.ai/sklearn-onnx/)' na konverziu modelu Scikit-learn do formátu Onnx.
 
-1. Potom pracujte s vašimi údajmi rovnakým spôsobom ako v predchádzajúcich lekciách, čítaním CSV súboru pomocou `read_csv()`:
+1. Potom pracujte s údajmi rovnako ako v predchádzajúcich lekciách: načítajte súbor CSV pomocou `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Odstráňte prvé dva nepotrebné stĺpce a uložte zostávajúce údaje ako 'X':
+1. Odstráňte prvé dva nepotrebné stĺpce a zvyšné údaje uložte ako „X“:
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Uložte štítky ako 'y':
+1. Uložte menovky ako „y“:
 
     ```python
     y = data[['cuisine']]
@@ -59,9 +59,9 @@ Najprv vytrénujte klasifikačný model pomocou vyčisteného datasetu kuchýň,
     
     ```
 
-### Spustenie tréningovej rutiny
+### Začnite s tréningovou rutinou
 
-Použijeme knižnicu 'SVC', ktorá má dobrú presnosť.
+Použijeme knižnicu „SVC“, ktorá dosahuje dobrú presnosť.
 
 1. Importujte príslušné knižnice zo Scikit-learn:
 
@@ -72,52 +72,58 @@ Použijeme knižnicu 'SVC', ktorá má dobrú presnosť.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Rozdeľte tréningové a testovacie sady:
+1. Rozdeľte údaje na tréningovú a testovaciu množinu so zachovaním pomerov tried a potom vyvážte iba tréningovú množinu:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Vytvorte klasifikačný model SVC, ako ste to urobili v predchádzajúcej lekcii:
+    Použitie SMOTE pred rozdelením môže viesť k úniku informácií a nadhodnoteniu skóre vyhodnotenia. Testovaciu množinu ponechajte nezmenenú: mala by obsahovať iba pôvodné recepty s ich prirodzeným rozdelením tried.
+
+1. Vytvorte klasifikačný model SVC rovnako ako v predchádzajúcej lekcii:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Teraz otestujte váš model, zavolaním `predict()`:
+1. Teraz model otestujte pomocou volania `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Vytlačte klasifikačnú správu na kontrolu kvality modelu:
+1. Vypíšte klasifikačnú správu a skontrolujte kvalitu modelu:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Ako sme videli predtým, presnosť je dobrá:
+    Tu je príklad správy pre pôvodné testovacie recepty (výsledky sa môžu líšiť v závislosti od verzií knižníc):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Konverzia modelu na Onnx
+### Skonvertujte model do formátu Onnx
 
-Uistite sa, že konverziu vykonávate s správnym počtom tensorov. Tento dataset má 380 uvedených ingrediencií, takže musíte uviesť toto číslo v `FloatTensorType`:
+Konverziu vykonajte so správnym číslom tenzora. Tento súbor údajov obsahuje 380 uvedených ingrediencií, takže toto číslo musíte zadať v `FloatTensorType`:
 
-1. Konvertujte s tensorovým číslom 380.
+1. Konvertujte pomocou čísla tenzora 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Uistite sa, že konverziu vykonávate s správnym počtom tensorov. Tento datase
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Vytvorte onx a uložte ako súbor **model.onnx**:
+1. Vytvorte súbor onx a uložte ho ako **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Uistite sa, že konverziu vykonávate s správnym počtom tensorov. Tento datase
         f.write(onx.SerializeToString())
     ```
 
-    > Poznámka: Môžete zadať [možnosti](https://onnx.ai/sklearn-onnx/parameterized.html) vo vašom konverznom skripte. V tomto prípade sme nastavili 'nocl' na True a 'zipmap' na False. Keďže ide o klasifikačný model, máte možnosť odstrániť ZipMap, ktorý produkuje zoznam slovníkov (nie je potrebné). `nocl` sa týka informácií o triedach zahrnutých v modeli. Zmenšite veľkosť vášho modelu nastavením `nocl` na 'True'.
+    > Upozorňujeme, že pri konverzii môžete zadať [možnosti](https://onnx.ai/sklearn-onnx/parameterized.html) v skripte. V tomto prípade sme nastavili „nocl“ na hodnotu True a „zipmap“ na hodnotu False. Keďže ide o klasifikačný model, môžete odstrániť ZipMap, ktorý vytvára zoznam slovníkov (nie je potrebné). `nocl` označuje, že informácie o triedach sú zahrnuté v modeli. Zmenšite veľkosť modelu nastavením `nocl` na hodnotu „True“. 
 
-Spustením celého notebooku teraz vytvoríte Onnx model a uložíte ho do tejto zložky.
+Spustením celého notebooku teraz vytvoríte model Onnx a uložíte ho do tohto priečinka.
 
-## Zobrazenie modelu
+## Zobrazte si model
 
-Onnx modely nie sú veľmi viditeľné vo Visual Studio Code, ale existuje veľmi dobrý bezplatný softvér, ktorý mnohí výskumníci používajú na vizualizáciu modelu, aby sa uistili, že je správne vytvorený. Stiahnite si [Netron](https://github.com/lutzroeder/Netron) a otvorte váš súbor model.onnx. Môžete vidieť váš jednoduchý model vizualizovaný, s jeho 380 vstupmi a klasifikátorom uvedeným:
+Modely Onnx nie sú v kóde Visual Studio dobre viditeľné, no existuje veľmi dobrý bezplatný softvér, ktorý mnohí výskumníci používajú na vizualizáciu modelu a overenie, či je správne vytvorený. Stiahnite si [Netron](https://github.com/lutzroeder/Netron) a otvorte súbor model.onnx. Uvidíte vizualizáciu svojho jednoduchého modelu s jeho 380 vstupmi a klasifikátorom:
 
-![Netron vizualizácia](../../../../4-Classification/4-Applied/images/netron.png)
+![Vizualizácia v Netron](../../../../translated_images/sk/netron.a05f39410211915e.webp)
 
-Netron je užitočný nástroj na zobrazenie vašich modelov.
+Netron je užitočný nástroj na zobrazovanie modelov.
 
-Teraz ste pripravení použiť tento šikovný model vo webovej aplikácii. Vytvorme aplikáciu, ktorá bude užitočná, keď sa pozriete do vašej chladničky a pokúsite sa zistiť, akú kombináciu vašich zvyšných ingrediencií môžete použiť na prípravu určitej kuchyne, ako určí váš model.
+Teraz môžete tento šikovný model použiť vo webovej aplikácii. Vytvorme aplikáciu, ktorá sa vám zíde, keď budete nazerať do chladničky a rozmýšľať, akú kombináciu zvyšných ingrediencií môžete použiť na prípravu určitej kuchyne podľa odporúčania vášho modelu.
 
-## Vytvorenie webovej aplikácie na odporúčanie
+## Vytvorte webovú aplikáciu na odporúčanie
 
-Môžete použiť váš model priamo vo webovej aplikácii. Táto architektúra tiež umožňuje jeho spustenie lokálne a dokonca offline, ak je to potrebné. Začnite vytvorením súboru `index.html` v tej istej zložke, kde ste uložili váš súbor `model.onnx`.
+Model môžete použiť priamo vo webovej aplikácii. Táto architektúra vám tiež umožní spúšťať ho lokálne, a v prípade potreby aj offline. Najskôr vytvorte `index.html` súbor v rovnakom priečinku, v ktorom máte uložený svoj `model.onnx` súbor.
 
-1. V tomto súbore _index.html_ pridajte nasledujúci markup:
+1. Do tohto súboru _index.html_, pridajte nasledujúce značky:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Môžete použiť váš model priamo vo webovej aplikácii. Táto architektúra 
     </html>
     ```
 
-1. Teraz, pracujúc v rámci značiek `body`, pridajte trochu markupu na zobrazenie zoznamu zaškrtávacích políčok odrážajúcich niektoré ingrediencie:
+1. Teraz v rámci značiek `body` pridajte trochu značkovacieho kódu, ktorý zobrazí zoznam začiarkavacích políčok s niekoľkými ingredienciami:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Môžete použiť váš model priamo vo webovej aplikácii. Táto architektúra 
             </div> 
     ```
 
-    Všimnite si, že každé zaškrtávacie políčko má hodnotu. Táto hodnota odráža index, kde sa ingrediencia nachádza podľa datasetu. Jablko, napríklad, v tomto abecednom zozname, zaberá piaty stĺpec, takže jeho hodnota je '4', keďže začíname počítať od 0. Môžete si pozrieť [spreadsheet ingrediencií](../../../../4-Classification/data/ingredient_indexes.csv), aby ste zistili index danej ingrediencie.
+    Všimnite si, že každé začiarkavacie políčko má priradenú hodnotu. Tá označuje index, na ktorom sa ingrediencia nachádza podľa súboru údajov. Napríklad jablko je v tomto abecedne zoradenom zozname v piatom stĺpci, preto má hodnotu „4“, keďže počítame od 0. Index konkrétnej ingrediencie môžete zistiť v [tabuľke ingrediencií](../../../../4-Classification/data/ingredient_indexes.csv) .
 
-    Pokračujúc vo vašej práci v súbore index.html, pridajte blok skriptu, kde je model volaný po poslednom uzatváracom `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Najprv importujte [Onnx Runtime](https://www.onnxruntime.ai/):
+1. Najskôr importujte [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime sa používa na umožnenie spustenia vašich Onnx modelov na širokej škále hardvérových platforiem, vrátane optimalizácií a API na použitie.
+    > Onnx Runtime umožňuje spúšťať modely Onnx na širokej škále hardvérových platforiem vrátane optimalizácií a rozhrania API na ich používanie.
 
-1. Keď je Runtime na mieste, môžete ho zavolať:
+1. Po pridaní Runtime ho môžete zavolať:
 
     ```html
     <script>
@@ -278,33 +284,32 @@ Môžete použiť váš model priamo vo webovej aplikácii. Táto architektúra 
 
 V tomto kóde sa deje niekoľko vecí:
 
-1. Vytvorili ste pole 380 možných hodnôt (1 alebo 0), ktoré sa nastavujú a posielajú modelu na inferenciu, v závislosti od toho, či je zaškrtávacie políčko zaškrtnuté.
-2. Vytvorili ste pole zaškrtávacích políčok a spôsob, ako určiť, či boli zaškrtnuté, vo funkcii `init`, ktorá sa volá pri spustení aplikácie. Keď je zaškrtávacie políčko zaškrtnuté, pole `ingredients` sa upraví tak, aby odrážalo zvolenú ingredienciu.
-3. Vytvorili ste funkciu `testCheckboxes`, ktorá kontroluje, či bolo zaškrtnuté nejaké políčko.
-4. Používate funkciu `startInference`, keď je stlačené tlačidlo, a ak je zaškrtnuté nejaké políčko, začnete inferenciu.
-5. Rutina inferencie zahŕňa:
-   1. Nastavenie asynchrónneho načítania modelu
-   2. Vytvorenie Tensor štruktúry na odoslanie modelu
-   3. Vytvorenie 'feeds', ktoré odrážajú vstup `float_input`, ktorý ste vytvorili pri trénovaní vášho modelu (môžete použiť Netron na overenie názvu)
-   4. Odoslanie týchto 'feeds' modelu a čakanie na odpoveď
+1. Vytvorili ste pole 380 možných hodnôt (1 alebo 0) ktoré sa nastavia a odošlú modelu na inferenciu podľa toho, či je začiarkavacie políčko s danou ingredienciou začiarknuté.
+2. Vytvorili ste pole začiarkavacích políčok a spôsob, ako zistiť, či boli začiarknuté, v rámci `init` funkcie, ktorá sa zavolá pri spustení aplikácie. Keď je začiarkavacie políčko začiarknuté, pole `ingredients` sa upraví tak, aby zodpovedalo vybranej ingrediencii.
+3. Vytvorili ste `testCheckboxes` funkciu, ktorá kontroluje, či bolo začiarknuté niektoré z políčok.
+4. Používate `startInference` funkciu po stlačení tlačidla; ak je začiarknuté niektoré políčko, spustíte inferenciu.
+5. Rutinа inferencie zahŕňa:
+   1. Asynchrónne načítanie modelu
+   2. Vytvorenie štruktúry Tensor, ktorá sa odošle modelu
+   3. Vytvorenie objektu „feeds“, ktorý zodpovedá `float_input` vstupu, ktorý ste vytvorili pri trénovaní modelu (názov môžete overiť v nástroji Netron)
+   4. Odoslanie týchto objektov „feeds“ modelu a čakanie na odpoveď
 
-## Testovanie aplikácie
+## Otestujte svoju aplikáciu
 
-Otvorte terminálovú reláciu vo Visual Studio Code v zložke, kde sa nachádza váš súbor index.html. Uistite sa, že máte [http-server](https://www.npmjs.com/package/http-server) nainštalovaný globálne, a zadajte `http-server` na výzvu. Lokálny hostiteľ by sa mal otvoriť a môžete si prezrieť vašu webovú aplikáciu. Skontrolujte, aká kuchyňa je odporúčaná na základe rôznych ingrediencií:
+Otvorte terminál v kóde Visual Studio v priečinku, v ktorom sa nachádza súbor index.html. Uistite sa, že máte [http-server](https://www.npmjs.com/package/http-server) nainštalovaný globálne, a zadajte `http-server` do príkazového riadka. Mal by sa otvoriť localhost a budete si môcť pozrieť svoju webovú aplikáciu. Skontrolujte, akú kuchyňu model odporúča na základe rôznych ingrediencií:
 
-![webová aplikácia s ingredienciami](../../../../4-Classification/4-Applied/images/web-app.png)
+![webová aplikácia s ingredienciami](../../../../translated_images/sk/web-app.4c76450cabe20036.webp)
 
-Gratulujeme, vytvorili ste webovú aplikáciu na odporúčanie s niekoľkými poliami. Venujte nejaký čas rozšíreniu tohto systému!
-
+Gratulujeme, vytvorili ste webovú aplikáciu na „odporúčanie“ s niekoľkými poľami. Venujte chvíľu jej rozšíreniu!
 ## 🚀Výzva
 
-Vaša webová aplikácia je veľmi jednoduchá, takže pokračujte v jej rozširovaní pomocou ingrediencií a ich indexov z údajov [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv). Aké kombinácie chutí fungujú na vytvorenie určitého národného jedla?
+Vaša webová aplikácia je veľmi jednoduchá, preto ju ďalej rozvíjajte pomocou ingrediencií a ich indexov z [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) údajov. Aké kombinácie chutí sa hodia na prípravu konkrétneho národného jedla?
 
-## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Aj keď sa táto lekcia len dotkla užitočnosti vytvárania odporúčacieho systému pre ingrediencie, táto oblasť aplikácií ML je veľmi bohatá na príklady. Prečítajte si viac o tom, ako sa tieto systémy vytvárajú:
+Táto lekcia sa iba stručne venovala užitočnosti vytvárania systému odporúčaní potravinových ingrediencií, no táto oblasť aplikácií strojového učenia ponúka množstvo zaujímavých príkladov. Prečítajte si viac o tom, ako sa tieto systémy vytvárajú:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
@@ -312,9 +317,11 @@ Aj keď sa táto lekcia len dotkla užitočnosti vytvárania odporúčacieho sys
 
 ## Zadanie 
 
-[Vytvorte nový odporúčací systém](assignment.md)
+[Vytvorte nový systém odporúčaní](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho rodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

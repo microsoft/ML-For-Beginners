@@ -1,46 +1,46 @@
 # Prognoza seriilor temporale cu ARIMA
 
-În lecția anterioară, ai învățat câte ceva despre prognoza seriilor temporale și ai încărcat un set de date care arată fluctuațiile consumului de energie electrică pe o anumită perioadă de timp.
+În lecția anterioară, ai aflat câte ceva despre prognoza seriilor temporale și ai încărcat un set de date care arată fluctuațiile sarcinii electrice într-o anumită perioadă.
 
-[![Introducere în ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introducere în ARIMA")
+[![Introducere în ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru un videoclip: O scurtă introducere în modelele ARIMA. Exemplul este realizat în R, dar conceptele sunt universale.
+> 🎥 Dă clic pe imaginea de mai sus pentru a viziona un videoclip: o scurtă introducere în modelele ARIMA. Exemplul este realizat în R, dar conceptele sunt universale.
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Introducere
 
-În această lecție, vei descoperi o metodă specifică de a construi modele folosind [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Modelele ARIMA sunt deosebit de potrivite pentru a se adapta datelor care prezintă [non-staționaritate](https://wikipedia.org/wiki/Stationary_process).
+În această lecție, vei descoperi o modalitate specifică de a construi modele cu [ARIMA: *A*uto*R*egresiv *I*ntegrat *M*obilă *A*medie](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Modelele ARIMA sunt deosebit de potrivite pentru ajustarea datelor care prezintă [nestacionaritate](https://wikipedia.org/wiki/Stationary_process).
 
 ## Concepte generale
 
-Pentru a putea lucra cu ARIMA, există câteva concepte pe care trebuie să le cunoști:
+Pentru a putea lucra cu ARIMA, trebuie să cunoști câteva concepte:
 
-- 🎓 **Staționaritate**. Dintr-un context statistic, staționaritatea se referă la datele a căror distribuție nu se schimbă atunci când sunt deplasate în timp. Datele non-staționare, în schimb, prezintă fluctuații datorate tendințelor care trebuie transformate pentru a fi analizate. Sezonalitatea, de exemplu, poate introduce fluctuații în date și poate fi eliminată printr-un proces de 'diferențiere sezonieră'.
+- 🎓 **Staționaritate**. Din punct de vedere statistic, staționaritatea se referă la date a căror distribuție nu se modifică în timp. Prin urmare, datele nestacionare prezintă fluctuații cauzate de tendințe, care trebuie transformate pentru a putea fi analizate. De exemplu, sezonalitatea poate introduce fluctuații în date, care pot fi eliminate printr-un proces de „diferențiere sezonieră”.
 
-- 🎓 **[Diferențiere](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferențierea datelor, din nou dintr-un context statistic, se referă la procesul de transformare a datelor non-staționare pentru a le face staționare prin eliminarea tendinței lor non-constante. "Diferențierea elimină schimbările în nivelul unei serii temporale, eliminând tendințele și sezonalitatea și, în consecință, stabilizând media seriei temporale." [Lucrare de Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Diferențiere](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Din punct de vedere statistic, diferențierea datelor este procesul de transformare a datelor nestacionare în date staționare prin eliminarea tendinței lor neconstante. „Diferențierea elimină modificările nivelului unei serii temporale, înlăturând tendința și sezonalitatea și, prin urmare, stabilizând media seriei temporale.” [Articol de Shixiong și colab.](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA în contextul seriilor temporale
 
-Să analizăm componentele ARIMA pentru a înțelege mai bine cum ne ajută să modelăm seriile temporale și să facem predicții pe baza acestora.
+Să analizăm componentele ARIMA pentru a înțelege mai bine cum ne ajută să modelăm seriile temporale și să facem predicții pe baza lor.
 
-- **AR - pentru AutoRegresiv**. Modelele autoregresive, așa cum sugerează numele, privesc 'înapoi' în timp pentru a analiza valorile anterioare din datele tale și pentru a face presupuneri despre acestea. Aceste valori anterioare sunt numite 'lags'. Un exemplu ar fi datele care arată vânzările lunare de creioane. Totalul vânzărilor din fiecare lună ar fi considerat o 'variabilă în evoluție' în setul de date. Acest model este construit astfel încât "variabila de interes în evoluție este regresată pe valorile sale întârziate (adică, anterioare)." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – autoregresiv**. Modelele autoregresive, după cum sugerează și numele, privesc „înapoi” în timp pentru a analiza valorile anterioare din datele tale și a face presupuneri pe baza lor. Aceste valori anterioare se numesc „decalaje”. Un exemplu ar fi un set de date care arată vânzările lunare de creioane. Totalul vânzărilor din fiecare lună ar fi considerat o „variabilă evolutivă” în setul de date. Acest model este construit astfel: „variabila evolutivă de interes este regresată în funcție de propriile valori decalate (adică, valorile) anterioare.” [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - pentru Integrat**. Spre deosebire de modelele similare 'ARMA', 'I' din ARIMA se referă la aspectul său *[integrat](https://wikipedia.org/wiki/Order_of_integration)*. Datele sunt 'integrate' atunci când sunt aplicate pași de diferențiere pentru a elimina non-staționaritatea.
+- **I – integrat**. Spre deosebire de modelele similare „ARMA”, litera „I” din ARIMA se referă la aspectul său *[integrat](https://wikipedia.org/wiki/Order_of_integration)* . Datele sunt „integrate” când se aplică pași de diferențiere pentru a elimina nestacionaritatea.
 
-- **MA - pentru Medie Mobilă**. Aspectul de [medie mobilă](https://wikipedia.org/wiki/Moving-average_model) al acestui model se referă la variabila de ieșire care este determinată prin observarea valorilor curente și anterioare ale lagurilor.
+- **MA – medie mobilă**. Aspectul de [medie mobilă](https://wikipedia.org/wiki/Moving-average_model) al acestui model se referă la variabila de ieșire, determinată prin observarea valorilor actuale și anterioare ale decalajelor.
 
-Pe scurt: ARIMA este utilizat pentru a face ca un model să se potrivească cât mai bine cu forma specială a datelor din seriile temporale.
+Pe scurt: ARIMA este utilizat pentru a ajusta un model cât mai bine posibil la forma specifică a datelor unei serii temporale.
 
-## Exercițiu - construiește un model ARIMA
+## Exercițiu – construirea unui model ARIMA
 
-Deschide folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) din această lecție și găsește fișierul [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Deschide folderul [_/de lucru_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) din această lecție și găsește fișierul [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Rulează notebook-ul pentru a încărca biblioteca Python `statsmodels`; vei avea nevoie de aceasta pentru modelele ARIMA.
+1. Rulează notebookul pentru a încărca biblioteca `statsmodels` Python; vei avea nevoie de ea pentru modelele ARIMA.
 
-1. Încarcă bibliotecile necesare.
+1. Încarcă bibliotecile necesare
 
-1. Acum, încarcă mai multe biblioteci utile pentru a reprezenta grafic datele:
+1. Acum, încarcă încă câteva biblioteci utile pentru reprezentarea grafică a datelor:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Deschide folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tre
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Încarcă datele din fișierul `/data/energy.csv` într-un dataframe Pandas și analizează-le:
+1. Încarcă datele din fișierul `/data/energy.csv` într-un dataframe Pandas și examinează-le:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Reprezintă grafic toate datele disponibile despre consumul de energie din ianuarie 2012 până în decembrie 2014. Nu ar trebui să existe surprize, deoarece am văzut aceste date în lecția anterioară:
+1. Reprezintă grafic toate datele disponibile despre energie din ianuarie 2012 până în decembrie 2014. Nu ar trebui să existe surprize, deoarece am văzut aceste date în lecția anterioară:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -81,18 +81,18 @@ Deschide folderul [_/working_](https://github.com/microsoft/ML-For-Beginners/tre
 
     Acum, să construim un model!
 
-### Creează seturi de date pentru antrenare și testare
+### Crearea seturilor de antrenare și testare
 
-Acum că datele tale sunt încărcate, le poți separa în seturi de antrenare și testare. Vei antrena modelul pe setul de antrenare. Ca de obicei, după ce modelul a terminat antrenarea, îi vei evalua acuratețea folosind setul de testare. Trebuie să te asiguri că setul de testare acoperă o perioadă ulterioară în timp față de setul de antrenare pentru a te asigura că modelul nu obține informații din perioadele viitoare.
+Datele sunt acum încărcate, așa că le poți împărți în seturi de antrenare și testare. Îți vei antrena modelul pe setul de antrenare. Ca de obicei, după ce modelul a terminat de antrenat, îi vei evalua acuratețea folosind setul de testare. Trebuie să te asiguri că setul de testare acoperă o perioadă ulterioară celei din setul de antrenare, astfel încât modelul să nu primească informații din perioade viitoare.
 
-1. Alocă o perioadă de două luni, de la 1 septembrie până la 31 octombrie 2014, pentru setul de antrenare. Setul de testare va include perioada de două luni de la 1 noiembrie până la 31 decembrie 2014:
+1. Alocă setului de antrenare o perioadă de două luni, de la 1 septembrie până la 31 octombrie 2014. Setul de testare va include perioada de două luni de la 1 noiembrie până la 31 decembrie 2014:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Deoarece aceste date reflectă consumul zilnic de energie, există un model sezonier puternic, dar consumul este cel mai asemănător cu consumul din zilele mai recente.
+    Deoarece aceste date reflectă consumul zilnic de energie, există un tipar sezonier puternic, dar consumul este cel mai asemănător cu cel din zilele recente.
 
 1. Vizualizează diferențele:
 
@@ -105,17 +105,17 @@ Acum că datele tale sunt încărcate, le poți separa în seturi de antrenare �
     plt.show()
     ```
 
-    ![date de antrenare și testare](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![datele de antrenare și testare](../../../../translated_images/ro/train-test.8928d14e5b91fc94.webp)
 
-    Prin urmare, utilizarea unei ferestre relativ mici de timp pentru antrenarea datelor ar trebui să fie suficientă.
+    Therefore, using a relatively small window of time for training the data should be sufficient.
 
-    > Notă: Deoarece funcția pe care o folosim pentru a ajusta modelul ARIMA utilizează validare în eșantion în timpul ajustării, vom omite datele de validare.
+    > Note: Since the function we use to fit the ARIMA model uses in-sample validation during fitting, we will omit validation data.
 
-### Pregătește datele pentru antrenare
+### Pregătirea datelor pentru antrenare
 
-Acum, trebuie să pregătești datele pentru antrenare prin filtrarea și scalarea acestora. Filtrează setul de date pentru a include doar perioadele de timp și coloanele necesare și scalează datele pentru a te asigura că sunt proiectate în intervalul 0,1.
+Acum trebuie să pregătești datele pentru antrenare prin filtrarea și scalarea lor. Filtrează setul de date astfel încât să includă doar perioadele și coloanele de care ai nevoie, apoi scalează datele pentru a te asigura că valorile se încadrează în intervalul 0,1.
 
-1. Filtrează setul de date original pentru a include doar perioadele de timp menționate anterior pentru fiecare set și doar coloana necesară 'load' plus data:
+1. Filtrează setul de date original astfel încât să includă doar perioadele menționate pentru fiecare set și numai coloana necesară „load”, împreună cu data:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +132,7 @@ Acum, trebuie să pregătești datele pentru antrenare prin filtrarea și scalar
     Test data shape:  (48, 1)
     ```
 
-1. Scalează datele pentru a fi în intervalul (0, 1).
+1. Scalează datele astfel încât să se încadreze în intervalul (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +140,7 @@ Acum, trebuie să pregătești datele pentru antrenare prin filtrarea și scalar
     train.head(10)
     ```
 
-1. Vizualizează datele originale vs. datele scalate:
+1. Vizualizează datele originale și pe cele scalate:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,13 +148,13 @@ Acum, trebuie să pregătești datele pentru antrenare prin filtrarea și scalar
     plt.show()
     ```
 
-    ![original](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![originale](../../../../translated_images/ro/original.b2b15efe0ce92b87.webp)
 
-    > Datele originale
+    > The original data
 
-    ![scaled](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/ro/scaled.e35258ca5cd3d43f.webp)
 
-    > Datele scalate
+    > The scaled data
 
 1. Acum că ai calibrat datele scalate, poți scala datele de testare:
 
@@ -163,25 +163,25 @@ Acum, trebuie să pregătești datele pentru antrenare prin filtrarea și scalar
     test.head()
     ```
 
-### Implementează ARIMA
+### Implementarea ARIMA
 
-Este timpul să implementezi ARIMA! Acum vei folosi biblioteca `statsmodels` pe care ai instalat-o mai devreme.
+A venit momentul să implementezi ARIMA! Vei folosi acum biblioteca `statsmodels` pe care ai instalat-o mai devreme.
 
-Acum trebuie să urmezi câțiva pași:
+Acum trebuie să urmezi câțiva pași
 
-   1. Definește modelul apelând `SARIMAX()` și trecând parametrii modelului: parametrii p, d și q, și parametrii P, D și Q.
-   2. Pregătește modelul pentru datele de antrenare apelând funcția `fit()`.
-   3. Fă predicții apelând funcția `forecast()` și specificând numărul de pași (orizontul) pentru prognoză.
+   1. Definește modelul apelând `SARIMAX()` și transmițându-i parametrii modelului: parametrii p, d și q, precum și parametrii P, D și Q.
+   2. Pregătește modelul pentru datele de antrenare apelând funcția fit() .
+   3. Fă predicții apelând funcția `forecast()` și specificând numărul de pași (pe care `horizon`) să îi prognozezi.
 
-> 🎓 Ce reprezintă toți acești parametri? Într-un model ARIMA există 3 parametri care sunt utilizați pentru a ajuta la modelarea principalelor aspecte ale unei serii temporale: sezonalitatea, tendința și zgomotul. Acești parametri sunt:
+> 🎓 La ce folosesc toți acești parametri? Într-un model ARIMA, se folosesc 3 parametri pentru a modela principalele aspecte ale unei serii temporale: sezonalitatea, tendința și zgomotul. Acești parametri sunt:
 
-`p`: parametrul asociat aspectului autoregresiv al modelului, care încorporează valorile *anterioare*.
-`d`: parametrul asociat părții integrate a modelului, care afectează cantitatea de *diferențiere* (🎓 amintește-ți diferențierea 👆?) aplicată unei serii temporale.
-`q`: parametrul asociat părții de medie mobilă a modelului.
+`p`: parametrul asociat componentei autoregresive a modelului, care include valorile *anterioare* .
+`d`: parametrul asociat componentei integrate a modelului, care influențează gradul de *diferențiere* (🎓 Îți amintești de diferențiere 👆?) aplicat unei serii temporale.
+`q`: parametrul asociat componentei de medie mobilă a modelului.
 
-> Notă: Dacă datele tale au un aspect sezonier - ceea ce este cazul aici -, folosim un model ARIMA sezonier (SARIMA). În acest caz, trebuie să folosești un alt set de parametri: `P`, `D` și `Q`, care descriu aceleași asocieri ca `p`, `d` și `q`, dar corespund componentelor sezoniere ale modelului.
+> Notă: dacă datele tale au o componentă sezonieră — așa cum se întâmplă aici — folosim un model ARIMA sezonier (SARIMA). În acest caz, trebuie să folosești încă un set de parametri: `P`, `D`și `Q` care descriu aceleași asocieri ca parametrii `p`, `d`și `q`, dar corespund componentelor sezoniere ale modelului.
 
-1. Începe prin a seta valoarea preferată pentru orizont. Să încercăm 3 ore:
+1. Începe prin a stabili orizontul preferat. Să încercăm 3 ore:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,7 +189,7 @@ Acum trebuie să urmezi câțiva pași:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Selectarea celor mai bune valori pentru parametrii unui model ARIMA poate fi provocatoare, deoarece este oarecum subiectivă și consumatoare de timp. Ai putea lua în considerare utilizarea unei funcții `auto_arima()` din biblioteca [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Alegerea celor mai potrivite valori pentru parametrii unui model ARIMA poate fi dificilă, deoarece este oarecum subiectivă și consumă mult timp. Ai putea lua în considerare utilizarea unei funcții `auto_arima()` din biblioteca [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
 1. Deocamdată, încearcă câteva selecții manuale pentru a găsi un model bun.
 
@@ -207,31 +207,31 @@ Acum trebuie să urmezi câțiva pași:
 
 Ai construit primul tău model! Acum trebuie să găsim o modalitate de a-l evalua.
 
-### Evaluează modelul tău
+### Evaluează-ți modelul
 
-Pentru a-ți evalua modelul, poți efectua așa-numita validare `walk forward`. În practică, modelele de serii temporale sunt re-antrenate de fiecare dată când devin disponibile date noi. Acest lucru permite modelului să facă cea mai bună prognoză la fiecare pas de timp.
+Pentru a-ți evalua modelul, poți efectua așa-numita `walk forward` validare. În practică, modelele de serii temporale sunt reantrenate de fiecare dată când devin disponibile date noi. Astfel, modelul poate face cea mai bună prognoză la fiecare pas de timp.
 
-Începând de la începutul seriei temporale, folosind această tehnică, antrenează modelul pe setul de date de antrenare. Apoi, fă o predicție pentru următorul pas de timp. Predicția este evaluată în raport cu valoarea cunoscută. Setul de antrenare este apoi extins pentru a include valoarea cunoscută, iar procesul se repetă.
+Pornind de la începutul seriei temporale și folosind această tehnică, antrenează modelul pe setul de antrenare. Apoi fă o predicție pentru pasul de timp următor. Evaluează predicția comparând-o cu valoarea cunoscută. Extinde apoi setul de antrenare pentru a include valoarea cunoscută și repetă procesul.
 
-> Notă: Ar trebui să menții fereastra setului de antrenare fixă pentru o antrenare mai eficientă, astfel încât de fiecare dată când adaugi o nouă observație la setul de antrenare, să elimini observația de la începutul setului.
+> Notă: pentru o antrenare mai eficientă, ar trebui să păstrezi fixă fereastra setului de antrenare, astfel încât, de fiecare dată când adaugi o observație nouă în setul de antrenare, să elimini observația de la începutul setului.
 
-Acest proces oferă o estimare mai robustă a modului în care modelul va performa în practică. Totuși, vine cu costul computațional de a crea atât de multe modele. Acest lucru este acceptabil dacă datele sunt mici sau dacă modelul este simplu, dar ar putea fi o problemă la scară mare.
+Acest proces oferă o estimare mai robustă a performanței modelului în practică. Totuși, costul este unul computațional, deoarece trebuie create foarte multe modele. Acest lucru este acceptabil dacă setul de date este mic sau dacă modelul este simplu, dar poate deveni o problemă la scară mare.
 
-Validarea walk-forward este standardul de aur pentru evaluarea modelelor de serii temporale și este recomandată pentru proiectele tale.
+Validarea cu avansare pas cu pas este standardul de aur pentru evaluarea modelelor de serii temporale și este recomandată pentru propriile proiecte.
 
-1. Mai întâi, creează un punct de date de testare pentru fiecare pas al ORIZONTULUI.
+1. Mai întâi, creează un punct de date de testare pentru fiecare pas din HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | sarcină | sarcină+1 | sarcină+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +239,9 @@ Validarea walk-forward este standardul de aur pentru evaluarea modelelor de seri
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Datele sunt deplasate orizontal în funcție de punctul lor de orizont.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Fă predicții pe datele tale de testare folosind această abordare cu fereastră glisantă într-un buclă de dimensiunea lungimii datelor de testare:
+1. Fă predicții pe datele de testare folosind această abordare cu fereastră glisantă, într-o buclă cu lungimea egală cu cea a datelor de testare:
 
     ```python
     %%time
@@ -295,8 +295,8 @@ Validarea walk-forward este standardul de aur pentru evaluarea modelelor de seri
     eval_df.head()
     ```
 
-    Rezultate
-    |     |            | timestamp | h   | prediction | actual   |
+    Rezultat
+    |     |            | marcaj temporal | h   | predicție | real   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,16 +304,19 @@ Validarea walk-forward este standardul de aur pentru evaluarea modelelor de seri
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Observă predicția datelor orare, comparativ cu sarcina reală. Cât de precis este acest lucru?
 
-### Verifică acuratețea modelului
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Verifică acuratețea modelului tău testând eroarea procentuală medie absolută (MAPE) pe toate predicțiile.
+### Verificarea acurateței modelului
+
+Verifică acuratețea modelului calculând eroarea procentuală medie absolută (MAPE) pentru toate predicțiile.
+
 > **🧮 Arată-mi matematica**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/ro/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) este utilizat pentru a arăta acuratețea predicției ca un raport definit de formula de mai sus. Diferența dintre valoarea reală și cea prezisă este împărțită la valoarea reală. "Valoarea absolută în acest calcul este însumată pentru fiecare punct de prognoză în timp și împărțită la numărul de puncte ajustate n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) este folosită pentru a exprima acuratețea predicțiilor ca raport definit de formula de mai sus. Diferența dintre valoarea reală<sub>t</sub> și cea prezisă<sub>t</sub> este împărțită la valoarea reală<sub>t</sub>. „Valoarea absolută din acest calcul este însumată pentru fiecare moment prognozat și împărțită la numărul de puncte ajustate n.” [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
 1. Exprimă ecuația în cod:
 
     ```python
@@ -322,15 +325,15 @@ Verifică acuratețea modelului tău testând eroarea procentuală medie absolut
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Calculează MAPE pentru un pas:
+1. Calculează MAPE pentru un singur pas:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE pentru prognoza unui pas:  0.5570581332313952 %
+    MAPE pentru prognoza unui singur pas:  0.5570581332313952 %
 
-1. Afișează MAPE pentru prognoza multi-pas:
+1. Afișează MAPE pentru prognoza pe mai mulți pași:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -340,12 +343,12 @@ Verifică acuratețea modelului tău testând eroarea procentuală medie absolut
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Un număr mic este ideal: consideră că o prognoză cu un MAPE de 10 este cu 10% în afara valorii reale.
+    Cu cât numărul este mai mic, cu atât mai bine: reține că o prognoză cu o valoare MAPE de 10 are o abatere de 10%.
 
-1. Dar, ca întotdeauna, este mai ușor să vezi acest tip de măsurare a acurateței vizual, așa că hai să o reprezentăm grafic:
+1. Dar, ca întotdeauna, este mai ușor să observi vizual acest tip de măsură a acurateței, așa că hai să reprezentăm grafic:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -356,8 +359,8 @@ Verifică acuratețea modelului tău testând eroarea procentuală medie absolut
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -370,7 +373,7 @@ Verifică acuratețea modelului tău testând eroarea procentuală medie absolut
     plt.show()
     ```
 
-    ![un model de serie temporală](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![un model de serii temporale](../../../../translated_images/ro/accuracy.2c47fe1bf15f44b3.webp)
 
 🏆 Un grafic foarte reușit, care arată un model cu o acuratețe bună. Bravo!
 
@@ -378,13 +381,13 @@ Verifică acuratețea modelului tău testând eroarea procentuală medie absolut
 
 ## 🚀Provocare
 
-Explorează metodele de testare a acurateței unui model de serie temporală. Am discutat despre MAPE în această lecție, dar există și alte metode pe care le-ai putea folosi? Cercetează-le și notează-le. Un document util poate fi găsit [aici](https://otexts.com/fpp2/accuracy.html)
+Aprofundează metodele de verificare a acurateței unui model de serii temporale. În această lecție am abordat MAPE, dar ce alte metode ai putea folosi? Documentează-le și adaugă note. Poți găsi un document util [aici](https://otexts.com/fpp2/accuracy.html)
 
-## [Quiz după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Chestionar de după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Recapitulare & Studiu Individual
+## Recapitulare și studiu individual
 
-Această lecție abordează doar elementele de bază ale prognozei seriilor temporale cu ARIMA. Ia-ți timp să îți aprofundezi cunoștințele explorând [acest depozit](https://microsoft.github.io/forecasting/) și diferitele tipuri de modele pentru a învăța alte modalități de a construi modele de serie temporală.
+Această lecție abordează doar noțiunile de bază ale prognozării seriilor temporale cu ARIMA. Alocă-ți timp pentru a-ți aprofunda cunoștințele explorând [acest depozit](https://microsoft.github.io/forecasting/) și diversele sale tipuri de modele, pentru a afla și alte modalități de a construi modele pentru serii temporale.
 
 ## Temă
 
@@ -392,5 +395,7 @@ Această lecție abordează doar elementele de bază ale prognozei seriilor temp
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

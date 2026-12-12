@@ -1,67 +1,67 @@
 # Introducere în clasificare
 
-În aceste patru lecții, vei explora un aspect fundamental al învățării automate clasice - _clasificarea_. Vom parcurge utilizarea diferitelor algoritmi de clasificare cu un set de date despre toate bucătăriile minunate din Asia și India. Sper că ți-e foame!
+În aceste patru lecții, vei explora un domeniu fundamental al învățării automate clasice - _clasificarea_. Vom parcurge utilizarea mai multor algoritmi de clasificare cu un set de date despre toate bucătăriile strălucite din Asia și India. Sperăm că ți s-a făcut foame!
 
-![doar un praf!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![doar un vârf de cuțit!](../../../../translated_images/ro/pinch.1b035ec9ba7e0d40.webp)
 
-> Sărbătorește bucătăriile pan-asiatice în aceste lecții! Imagine de [Jen Looper](https://twitter.com/jenlooper)
+> Sărbătorește bucătăriile panasiatice în aceste lecții! Imagine de [Jen Looper](https://twitter.com/jenlooper)
 
-Clasificarea este o formă de [învățare supravegheată](https://wikipedia.org/wiki/Supervised_learning) care are multe în comun cu tehnicile de regresie. Dacă învățarea automată se referă la prezicerea valorilor sau denumirilor unor lucruri folosind seturi de date, atunci clasificarea se împarte, în general, în două grupuri: _clasificare binară_ și _clasificare multiclasă_.
+Clasificarea este o formă de [învățare supervizată](https://wikipedia.org/wiki/Supervised_learning) care are multe în comun cu tehnicile de regresie. Dacă învățarea automată se ocupă de prezicerea valorilor sau a numelor pentru diverse lucruri folosind seturi de date, clasificarea se împarte, în general, în două categorii: _clasificare binară_ și _clasificare multiclasă_.
 
-[![Introducere în clasificare](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introducere în clasificare")
+[![Introducere în clasificare](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru un videoclip: John Guttag de la MIT introduce clasificarea
+> 🎥 Dă clic pe imaginea de mai sus pentru a viziona un videoclip: John Guttag de la MIT prezintă clasificarea
 
-Amintește-ți:
+Ține minte:
 
-- **Regresia liniară** te-a ajutat să prezici relațiile dintre variabile și să faci predicții precise despre unde ar putea să se încadreze un nou punct de date în raport cu acea linie. De exemplu, ai putea prezice _ce preț ar avea un dovleac în septembrie vs. decembrie_.
-- **Regresia logistică** te-a ajutat să descoperi "categorii binare": la acest punct de preț, _este acest dovleac portocaliu sau nu-portocaliu_?
+- **Regresia liniară** te-a ajutat să prezici relațiile dintre variabile și să faci predicții precise despre locul în care s-ar situa un nou punct de date în raport cu acea linie. Astfel, puteai prezice _care ar fi prețul unui dovleac în septembrie față de decembrie_, de exemplu.
+- **Regresia logistică** te-a ajutat să descoperi „categorii binare”: la acest nivel de preț, _este dovleacul acesta portocaliu sau nu_?
 
-Clasificarea folosește diferiți algoritmi pentru a determina alte modalități de a stabili eticheta sau clasa unui punct de date. Hai să lucrăm cu acest set de date despre bucătării pentru a vedea dacă, observând un grup de ingrediente, putem determina originea sa culinară.
+Clasificarea folosește diverși algoritmi pentru a determina în ce alte moduri poate fi stabilită eticheta sau clasa unui punct de date. Să lucrăm cu aceste date despre bucătării și să vedem dacă, observând un grup de ingrediente, putem determina bucătăria de origine.
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Această lecție este disponibilă și în R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Această lecție este disponibilă în R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Introducere
 
-Clasificarea este una dintre activitățile fundamentale ale cercetătorului în învățare automată și ale specialistului în știința datelor. De la clasificarea de bază a unei valori binare ("este acest email spam sau nu?"), la clasificarea și segmentarea complexă a imaginilor folosind viziunea computerizată, este întotdeauna util să poți sorta datele în clase și să pui întrebări despre ele.
+Clasificarea este una dintre activitățile fundamentale ale cercetătorilor în învățarea automată și ale specialiștilor în știința datelor. De la clasificarea simplă a unei valori binare („Este acest e-mail spam sau nu?”), până la clasificarea și segmentarea complexă a imaginilor cu ajutorul viziunii computerizate, este întotdeauna util să poți sorta datele în clase și să le adresezi întrebări.
 
-Pentru a exprima procesul într-un mod mai științific, metoda ta de clasificare creează un model predictiv care îți permite să mapezi relația dintre variabilele de intrare și variabilele de ieșire.
+Formulat într-un mod mai științific, metoda ta de clasificare creează un model predictiv care îți permite să mapezi relația dintre variabilele de intrare și cele de ieșire.
 
-![clasificare binară vs. multiclasă](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![clasificare binară vs. multiclasă](../../../../translated_images/ro/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Probleme binare vs. multiclasă pentru algoritmii de clasificare. Infografic de [Jen Looper](https://twitter.com/jenlooper)
+> Probleme binare și multiclasă pe care trebuie să le gestioneze algoritmii de clasificare. Infografic de [Jen Looper](https://twitter.com/jenlooper)
 
-Înainte de a începe procesul de curățare a datelor, vizualizarea lor și pregătirea pentru sarcinile de învățare automată, să învățăm puțin despre diferitele moduri în care învățarea automată poate fi utilizată pentru a clasifica datele.
+Înainte de a începe procesul de curățare a datelor, de vizualizare și de pregătire a acestora pentru sarcinile noastre de învățare automată, să aflăm câte ceva despre diversele moduri în care învățarea automată poate fi folosită pentru clasificarea datelor.
 
-Derivată din [statistică](https://wikipedia.org/wiki/Statistical_classification), clasificarea folosind învățarea automată clasică utilizează caracteristici, cum ar fi `smoker`, `weight` și `age`, pentru a determina _probabilitatea de a dezvolta boala X_. Ca o tehnică de învățare supravegheată similară cu exercițiile de regresie pe care le-ai realizat anterior, datele tale sunt etichetate, iar algoritmii de învățare automată folosesc aceste etichete pentru a clasifica și prezice clasele (sau 'caracteristicile') unui set de date și pentru a le atribui unui grup sau unui rezultat.
+Derivată din [statistică](https://wikipedia.org/wiki/Statistical_classification), clasificarea cu ajutorul învățării automate clasice folosește caracteristici, precum `smoker`, `weight`și `age` pentru a determina _probabilitatea de a dezvolta boala X_. Ca tehnică de învățare supervizată, similară exercițiilor de regresie pe care le-ai făcut mai devreme, datele tale sunt etichetate, iar algoritmii de învățare automată folosesc aceste etichete pentru a clasifica și a prezice clasele (sau „caracteristicile”) unui set de date și pentru a le atribui unui grup sau unui rezultat.
 
-✅ Gândește-te un moment la un set de date despre bucătării. Ce ar putea răspunde un model multiclasă? Ce ar putea răspunde un model binar? Ce-ar fi dacă ai vrea să determini dacă o anumită bucătărie este probabil să folosească schinduf? Sau dacă ai vrea să vezi dacă, având un cadou constând într-o pungă de cumpărături plină cu anason stelat, anghinare, conopidă și hrean, ai putea crea un fel de mâncare tipic indian?
+✅ Imaginează-ți pentru un moment un set de date despre bucătării. La ce întrebări ar putea răspunde un model multiclasă? Dar un model binar? Ce-ar fi dacă ai vrea să determini dacă este probabil ca o anumită bucătărie să folosească schinduf? Sau dacă ai vrea să afli dacă, primind o pungă de cumpărături plină cu anason stelat, anghinare, conopidă și hrean, ai putea găti un preparat indian tipic?
 
-[![Coșuri misterioase nebune](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Coșuri misterioase nebune")
+[![Coșuri misterioase nebunești](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru un videoclip. Întregul concept al emisiunii 'Chopped' este 'coșul misterios', unde bucătarii trebuie să facă un fel de mâncare dintr-o alegere aleatorie de ingrediente. Cu siguranță un model de învățare automată ar fi fost de ajutor!
+> 🎥 Dă clic pe imaginea de mai sus pentru a viziona un videoclip. Întreaga premisă a emisiunii „Chopped” este „coșul misterios”, din care bucătarii trebuie să prepare un fel de mâncare folosind o selecție aleatorie de ingrediente. Cu siguranță, un model de învățare automată ar fi fost de ajutor!
 
-## Salut, 'clasificator'
+## Salutare, „clasificatorule”
 
-Întrebarea pe care vrem să o adresăm acestui set de date despre bucătării este, de fapt, o întrebare de **clasificare multiclasă**, deoarece avem mai multe bucătării naționale potențiale cu care să lucrăm. Având un lot de ingrediente, în care dintre aceste multe clase se va încadra datele?
+Întrebarea pe care vrem să o punem despre acest set de date despre bucătării este, de fapt, o întrebare **multiclasă**, deoarece avem mai multe bucătării naționale posibile. Dacă primim un lot de ingrediente, căreia dintre aceste clase îi vor aparține datele?
 
-Scikit-learn oferă mai mulți algoritmi diferiți pentru a clasifica datele, în funcție de tipul de problemă pe care vrei să o rezolvi. În următoarele două lecții, vei învăța despre câțiva dintre acești algoritmi.
+Scikit-learn oferă mai mulți algoritmi diferiți pentru clasificarea datelor, în funcție de tipul problemei pe care vrei să o rezolvi. În următoarele două lecții, vei afla despre câțiva dintre acești algoritmi.
 
 ## Exercițiu - curăță și echilibrează datele
 
-Prima sarcină, înainte de a începe acest proiect, este să cureți și să **echilibrezi** datele pentru a obține rezultate mai bune. Începe cu fișierul gol _notebook.ipynb_ din rădăcina acestui folder.
+Prima sarcină, înainte de a începe acest proiect, este să-ți cureți datele și să afli cum să le **echilibrezi** Începe cu fișierul gol _notebook.ipynb_ din rădăcina acestui folder.
 
-Primul lucru de instalat este [imblearn](https://imbalanced-learn.org/stable/). Acesta este un pachet Scikit-learn care îți va permite să echilibrezi mai bine datele (vei învăța mai multe despre această sarcină în curând).
+Primul lucru de instalat este [imblearn](https://imbalanced-learn.org/stable/). Acesta este un pachet Scikit-learn care îți va permite să echilibrezi mai bine datele (vei afla mai multe despre această sarcină în scurt timp).
 
-1. Pentru a instala `imblearn`, rulează `pip install`, astfel:
+1. Pentru a instala `imblearn`, execută `pip install`, astfel:
 
     ```python
     pip install imblearn
     ```
 
-1. Importează pachetele necesare pentru a importa datele și a le vizualiza, de asemenea importă `SMOTE` din `imblearn`.
+1. Importă pachetele necesare pentru a importa și vizualiza datele; importă și `SMOTE` din `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,17 +71,17 @@ Primul lucru de instalat este [imblearn](https://imbalanced-learn.org/stable/). 
     from imblearn.over_sampling import SMOTE
     ```
 
-    Acum ești pregătit să imporți datele.
+    Acum ești gata să imporți datele.
 
-1. Următoarea sarcină va fi să imporți datele:
+1. Următoarea sarcină este să imporți datele:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Utilizarea `read_csv()` va citi conținutul fișierului csv _cusines.csv_ și îl va plasa în variabila `df`.
+   Folosind `read_csv()` vei citi conținutul fișierului csv _cusines.csv_ și îl vei plasa în variabila `df`.
 
-1. Verifică forma datelor:
+1. Verifică dimensiunea datelor:
 
     ```python
     df.head()
@@ -105,7 +105,7 @@ Primul lucru de instalat este [imblearn](https://imbalanced-learn.org/stable/). 
     df.info()
     ```
 
-    Rezultatul tău seamănă cu:
+    Rezultatul tău va arăta astfel:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Primul lucru de instalat este [imblearn](https://imbalanced-learn.org/stable/). 
     memory usage: 7.2+ MB
     ```
 
-## Exercițiu - învățarea despre bucătării
+## Exercițiu - află mai multe despre bucătării
 
-Acum munca începe să devină mai interesantă. Hai să descoperim distribuția datelor, pe bucătărie.
+Acum începe partea mai interesantă. Să descoperim distribuția datelor pentru fiecare bucătărie 
 
-1. Plotează datele sub formă de bare apelând `barh()`:
+1. Reprezintă datele sub formă de bare apelând `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![distribuția datelor despre bucătării](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![distribuția datelor despre bucătării](../../../../translated_images/ro/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Există un număr finit de bucătării, dar distribuția datelor este inegală. Poți remedia asta! Înainte de a face acest lucru, explorează puțin mai mult.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Află cât de multe date sunt disponibile per bucătărie și afișează-le:
+1. Află câte date sunt disponibile pentru fiecare bucătărie și afișează-le:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Acum munca începe să devină mai interesantă. Hai să descoperim distribuția
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Rezultatul arată astfel:
+    rezultatul arată astfel:
 
     ```output
     thai df: (289, 385)
@@ -157,9 +157,9 @@ Acum munca începe să devină mai interesantă. Hai să descoperim distribuția
 
 ## Descoperirea ingredientelor
 
-Acum poți să te adâncești mai mult în date și să afli care sunt ingredientele tipice pentru fiecare bucătărie. Ar trebui să elimini datele recurente care creează confuzie între bucătării, așa că hai să învățăm despre această problemă.
+Acum poți aprofunda datele și afla care sunt ingredientele tipice pentru fiecare bucătărie. Ar trebui să elimini datele recurente care creează confuzie între bucătării, așa că hai să aflăm mai multe despre această problemă.
 
-1. Creează o funcție `create_ingredient()` în Python pentru a crea un dataframe de ingrediente. Această funcție va începe prin eliminarea unei coloane inutile și va sorta ingredientele după numărul lor:
+1. Creează o funcție `create_ingredient()` în Python pentru a crea un dataframe cu ingredientele. Funcția va începe prin a elimina o coloană nefolositoare și apoi va sorta ingredientele după numărul de apariții:
 
     ```python
     def create_ingredient_df(df):
@@ -170,16 +170,16 @@ Acum poți să te adâncești mai mult în date și să afli care sunt ingredien
         return ingredient_df
     ```
 
-   Acum poți folosi această funcție pentru a obține o idee despre primele zece cele mai populare ingrediente per bucătărie.
+   Acum poți folosi acea funcție pentru a afla care sunt cele mai populare zece ingrediente pentru fiecare bucătărie.
 
-1. Apelează `create_ingredient()` și plotează rezultatul apelând `barh()`:
+1. Apelează `create_ingredient()` și reprezintă grafic apelând `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![thailandeză](../../../../translated_images/ro/thai.0269dbab2e78bd38.webp)
 
 1. Fă același lucru pentru datele despre bucătăria japoneză:
 
@@ -188,36 +188,36 @@ Acum poți să te adâncești mai mult în date și să afli care sunt ingredien
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japoneză](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japoneză](../../../../translated_images/ro/japanese.30260486f2a05c46.webp)
 
-1. Acum pentru ingredientele chinezești:
+1. Acum, ingredientele chinezești:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![chineză](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![chineză](../../../../translated_images/ro/chinese.e62cafa5309f111a.webp)
 
-1. Plotează ingredientele indiene:
+1. Reprezintă grafic ingredientele indiene:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indian](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indiană](../../../../translated_images/ro/indian.2c4292002af1a1f9.webp)
 
-1. În cele din urmă, plotează ingredientele coreene:
+1. În cele din urmă, reprezintă grafic ingredientele coreene:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![coreean](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![coreeană](../../../../translated_images/ro/korean.4a4f0274f3d9805a.webp)
 
-1. Acum, elimină cele mai comune ingrediente care creează confuzie între bucătării distincte, apelând `drop()`:
+1. Acum, elimină cele mai comune ingrediente care creează confuzie între bucătăriile distincte, apelând `drop()`: 
 
    Toată lumea iubește orezul, usturoiul și ghimbirul!
 
@@ -227,27 +227,29 @@ Acum poți să te adâncești mai mult în date și să afli care sunt ingredien
     feature_df.head()
     ```
 
-## Echilibrarea setului de date
+## Echilibrează setul de date
 
-Acum că ai curățat datele, folosește [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Tehnica de Supraîncărcare Sintetică a Minorităților" - pentru a le echilibra.
+Acum că ai curățat datele, folosește [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - „Synthetic Minority Over-sampling Technique” (tehnica de supraeșantionare sintetică a claselor minoritare) - pentru a le echilibra.
 
-1. Apelează `fit_resample()`, această strategie generează noi mostre prin interpolare.
+Aceasta este doar o demonstrație: vom salva datele originale curățate, nu aceste eșantioane sintetice. În lecțiile următoare, împarte mai întâi datele și aplică SMOTE doar setului de antrenare. Reeşantionarea înainte de împărțire scurge informații între eșantioanele de antrenare și cele de testare și poate umfla scorurile de evaluare. Setul de testare ar trebui să conțină numai eșantioane originale, cu distribuția naturală a claselor. Pentru validarea încrucișată, folosește un `imblearn` pipeline, astfel încât SMOTE să ruleze numai în interiorul fiecărui subset de antrenare.
+
+1. Apelează `fit_resample()`, această strategie generează eșantioane noi prin interpolare.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Prin echilibrarea datelor, vei obține rezultate mai bune atunci când le clasifici. Gândește-te la o clasificare binară. Dacă majoritatea datelor tale aparțin unei clase, un model de învățare automată va prezice acea clasă mai frecvent, doar pentru că există mai multe date pentru ea. Echilibrarea datelor elimină acest dezechilibru.
+    Echilibrând datele, vei obține rezultate mai bune la clasificare. Gândește-te la o clasificare binară. Dacă majoritatea datelor tale aparține unei clase, un model de învățare automată va prezice mai des acea clasă, pur și simplu pentru că există mai multe date pentru ea. Echilibrarea datelor remediază datele cu distribuții asimetrice și ajută la eliminarea acestui dezechilibru. 
 
-1. Acum poți verifica numărul de etichete per ingredient:
+1. Acum poți verifica numărul de etichete pentru fiecare ingredient:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Rezultatul tău arată astfel:
+    Rezultatul tău va arăta astfel:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Acum că ai curățat datele, folosește [SMOTE](https://imbalanced-learn.org/de
     Name: cuisine, dtype: int64
     ```
 
-    Datele sunt acum curate, echilibrate și foarte delicioase!
+    Datele sunt curate, echilibrate și foarte delicioase! 
 
-1. Ultimul pas este să salvezi datele echilibrate, inclusiv etichetele și caracteristicile, într-un nou dataframe care poate fi exportat într-un fișier:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Poți arunca o ultimă privire asupra datelor folosind `transformed_df.head()` și `transformed_df.info()`. Salvează o copie a acestor date pentru utilizare în lecțiile viitoare:
+1. Ultimul pas este să combini etichetele originale cu caracteristicile curățate, păstrând datele dezechilibrate pentru lecțiile viitoare:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Acest CSV proaspăt poate fi găsit acum în folderul de date rădăcină.
+1. Poți să mai arunci o privire asupra datelor folosind `cleaned_df.head()` și `cleaned_df.info()`. Salvează o copie a acestor date pentru lecțiile viitoare:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Acest fișier CSV proaspăt poate fi găsit acum în folderul rădăcină data.
 
 ---
 
 ## 🚀Provocare
 
-Acest curriculum conține mai multe seturi de date interesante. Răsfoiește folderele `data` și vezi dacă vreunul conține seturi de date care ar fi potrivite pentru clasificare binară sau multiclasă. Ce întrebări ai pune acestui set de date?
+Acest curriculum conține mai multe seturi de date interesante. Explorează `data` folderele și vezi dacă vreunul conține seturi de date potrivite pentru clasificarea binară sau multiclasă. Ce întrebări ai pune despre acest set de date?
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
 ## Recapitulare și studiu individual
 
 Explorează API-ul SMOTE. Pentru ce cazuri de utilizare este cel mai potrivit? Ce probleme rezolvă?
 
-## Temă
+## Temă 
 
 [Explorează metodele de clasificare](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa maternă ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,24 +1,24 @@
-# Analýza sentimentu pomocou recenzií hotelov
+# Analýza sentimentu recenzií hotelov
 
-Teraz, keď ste podrobne preskúmali dataset, je čas filtrovať stĺpce a použiť techniky NLP na získanie nových poznatkov o hoteloch.
+Teraz, keď ste si podrobne prezreli súbor údajov, je čas vyfiltrovať stĺpce a potom v ňom použiť techniky NLP, aby ste získali nové poznatky o hoteloch.
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
 ### Operácie filtrovania a analýzy sentimentu
 
-Ako ste si pravdepodobne všimli, dataset má niekoľko problémov. Niektoré stĺpce sú plné zbytočných informácií, iné sa zdajú byť nesprávne. Ak sú správne, nie je jasné, ako boli vypočítané, a odpovede nemôžete nezávisle overiť vlastnými výpočtami.
+Ako ste si pravdepodobne všimli, súbor údajov má niekoľko problémov. Niektoré stĺpce obsahujú zbytočné informácie, iné sa zdajú byť nesprávne. Ak sú správne, nie je jasné, ako boli vypočítané, a výsledky nemožno nezávisle overiť vlastnými výpočtami.
 
-## Cvičenie: ďalšie spracovanie dát
+## Cvičenie: ešte trochu spracovania údajov
 
-Vyčistite dáta ešte o niečo viac. Pridajte stĺpce, ktoré budú užitočné neskôr, zmeňte hodnoty v iných stĺpcoch a niektoré stĺpce úplne odstráňte.
+Ešte trochu vyčistite údaje. Pridajte stĺpce, ktoré sa vám budú hodiť neskôr, zmeňte hodnoty v iných stĺpcoch a niektoré stĺpce úplne odstráňte.
 
-1. Počiatočné spracovanie stĺpcov
+1. Úvodné spracovanie stĺpcov
 
    1. Odstráňte `lat` a `lng`
 
-   2. Nahraďte hodnoty `Hotel_Address` nasledujúcimi hodnotami (ak adresa obsahuje názov mesta a krajiny, zmeňte ju na iba mesto a krajinu).
+   2. Nahraďte `Hotel_Address` hodnoty nasledujúcimi hodnotami (ak adresa obsahuje názov mesta aj krajiny, zmeňte ju tak, aby obsahovala iba mesto a krajinu).
 
-      Toto sú jediné mestá a krajiny v datasete:
+      Toto sú jediné mestá a krajiny v súbore údajov:
 
       Amsterdam, Holandsko
 
@@ -53,7 +53,7 @@ Vyčistite dáta ešte o niečo viac. Pridajte stĺpce, ktoré budú užitočné
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Teraz môžete dotazovať údaje na úrovni krajiny:
+      Teraz môžete vyhľadávať údaje na úrovni krajín:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,18 +61,18 @@ Vyčistite dáta ešte o niečo viac. Pridajte stĺpce, ktoré budú užitočné
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Holandsko   |    105     |
-      | Barcelona, Španielsko  |    211     |
-      | Londýn, Spojené kráľovstvo | 400     |
-      | Miláno, Taliansko      |    162     |
-      | Paríž, Francúzsko      |    458     |
+      | Amsterdam, Holandsko |    105     |
+      | Barcelona, Španielsko       |    211     |
+      | Londýn, Spojené kráľovstvo |    400     |
+      | Miláno, Taliansko           |    162     |
+      | Paríž, Francúzsko          |    458     |
       | Viedeň, Rakúsko        |    158     |
 
-2. Spracovanie stĺpcov meta-recenzie hotela
+2. Spracujte stĺpce metarecenzií hotelov
 
   1. Odstráňte `Additional_Number_of_Scoring`
 
-  1. Nahraďte `Total_Number_of_Reviews` celkovým počtom recenzií pre daný hotel, ktoré sú skutočne v datasete 
+  1. Nahraďte `Total_Number_of_Reviews` celkovým počtom recenzií daného hotela, ktoré sa v skutočnosti nachádzajú v súbore údajov 
 
   1. Nahraďte `Average_Score` vlastným vypočítaným skóre
 
@@ -84,41 +84,41 @@ Vyčistite dáta ešte o niečo viac. Pridajte stĺpce, ktoré budú užitočné
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Spracovanie stĺpcov recenzií
+3. Spracujte stĺpce recenzií
 
    1. Odstráňte `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` a `days_since_review`
 
-   2. Zachovajte `Reviewer_Score`, `Negative_Review` a `Positive_Review` tak, ako sú,
+   2. Ponechajte `Reviewer_Score`, `Negative_Review`, a `Positive_Review` tak, ako sú,
      
-   3. Zatiaľ ponechajte `Tags`
+   3. Ponechajte `Tags` zatiaľ
 
-     - V ďalšej časti vykonáme ďalšie operácie filtrovania na tagoch a potom tagy odstránime
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Spracovanie stĺpcov recenzentov
+4. Spracujte stĺpce recenzentov
 
   1. Odstráňte `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-  2. Zachovajte `Reviewer_Nationality`
+  2. Ponechajte `Reviewer_Nationality`
 
-### Stĺpce tagov
+### Stĺpce so štítkami
 
-Stĺpec `Tag` je problematický, pretože je to zoznam (vo forme textu) uložený v stĺpci. Bohužiaľ, poradie a počet podsekcií v tomto stĺpci nie sú vždy rovnaké. Je ťažké pre človeka identifikovať správne frázy, ktoré by ho mohli zaujímať, pretože existuje 515 000 riadkov a 1427 hotelov, pričom každý má mierne odlišné možnosti, ktoré si recenzent mohol vybrať. Tu prichádza na rad NLP. Môžete prehľadať text a nájsť najčastejšie frázy a spočítať ich.
+Stĺpec `Tag` je problematický, pretože ide o zoznam (v textovej podobe) uložený v stĺpci. Žiaľ, poradie a počet podsekcií v tomto stĺpci nie sú vždy rovnaké. Pre človeka je ťažké určiť, ktoré frázy sú dôležité, pretože je tu 515 000 riadkov a 1 427 hotelov a každý z nich ponúka recenzentovi mierne odlišné možnosti výberu. Práve tu vyniká NLP. Môžete prehľadať text, nájsť najčastejšie frázy a spočítať ich.
 
-Bohužiaľ, nezaujímajú nás jednotlivé slová, ale viacslovné frázy (napr. *Služobná cesta*). Spustenie algoritmu na frekvenčnú distribúciu viacslovných fráz na takom množstve dát (6762646 slov) by mohlo trvať mimoriadne dlho, ale bez pohľadu na dáta by sa zdalo, že je to nevyhnutný výdavok. Tu je užitočná prieskumná analýza dát, pretože ste videli vzorku tagov, ako napríklad `[' Služobná cesta  ', ' Cestovateľ sólo ', ' Jednolôžková izba ', ' Pobyt na 5 nocí ', ' Odoslané z mobilného zariadenia ']`, môžete začať uvažovať, či je možné výrazne znížiť spracovanie, ktoré musíte vykonať. Našťastie je to možné - ale najprv musíte dodržať niekoľko krokov na určenie zaujímavých tagov.
+Žiaľ, nezaujímajú nás jednotlivé slová, ale viacslovné frázy (napr. *Služobná cesta*). Spustenie algoritmu na výpočet frekvencie viacslovných fráz nad takým množstvom údajov (6 762 646 slov) by mohlo trvať mimoriadne dlho, no bez preskúmania údajov by sa zdalo, že ide o nevyhnutnú námahu. Tu sa hodí prieskumná analýza údajov, pretože ste už videli vzorku štítkov, napríklad `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , a môžete sa začať pýtať, či sa dá množstvo potrebného spracovania výrazne znížiť. Našťastie sa to dá, no najprv musíte vykonať niekoľko krokov, aby ste určili, ktoré štítky sú dôležité.
 
-### Filtrovanie tagov
+### Filtrovanie štítkov
 
-Pamätajte, že cieľom datasetu je pridať sentiment a stĺpce, ktoré vám pomôžu vybrať najlepší hotel (pre seba alebo možno pre klienta, ktorý vás poveril vytvorením bota na odporúčanie hotelov). Musíte sa sami seba opýtať, či sú tagy užitočné alebo nie vo finálnom datasete. Tu je jedna interpretácia (ak by ste dataset potrebovali na iné účely, mohli by zostať/vypadnúť iné tagy):
+Pamätajte, že cieľom súboru údajov je pridať analýzu sentimentu a stĺpce, ktoré vám pomôžu vybrať najlepší hotel (pre seba alebo prípadne pre klienta, ktorý vás poveril vytvorením robota na odporúčanie hotelov). Musíte zvážiť, či sú štítky užitočné v konečnom súbore údajov. Tu je jeden z možných pohľadov (ak by ste potrebovali súbor údajov na iný účel, mohli by ste ponechať aj iné štítky/z vybraných štítkov):
 
-1. Typ cesty je relevantný a mal by zostať
-2. Typ skupiny hostí je dôležitý a mal by zostať
-3. Typ izby, apartmánu alebo štúdia, v ktorom hosť býval, je irelevantný (všetky hotely majú v podstate rovnaké izby)
-4. Zariadenie, na ktorom bola recenzia odoslaná, je irelevantné
-5. Počet nocí, ktoré recenzent zostal, *môže* byť relevantný, ak by ste pripisovali dlhšie pobyty tomu, že sa hosťovi hotel páčil viac, ale je to diskutabilné a pravdepodobne irelevantné
+1. Typ cesty je relevantný, preto by mal zostať
+2. Typ skupiny hostí je dôležitý, preto by mal zostať
+3. Typ izby, apartmánu alebo štúdia, v ktorom bol hosť ubytovaný, nie je relevantný (všetky hotely majú v podstate rovnaké izby)
+4. Zariadenie, z ktorého bola recenzia odoslaná, nie je relevantné
+5. Počet nocí, počas ktorých bol recenzent ubytovaný *mohol* byť relevantný, ak by ste predpokladali, že pri dlhších pobytoch sa hosťovi hotel páčil viac, ale je to trochu pritiahnuté za vlasy a pravdepodobne to nie je relevantné
 
-V súhrne, **ponechajte 2 druhy tagov a ostatné odstráňte**.
+Zhrnutie: **ponechajte 2 druhy štítkov a ostatné odstráňte**.
 
-Najprv nechcete počítať tagy, kým nie sú v lepšom formáte, čo znamená odstránenie hranatých zátvoriek a úvodzoviek. Môžete to urobiť niekoľkými spôsobmi, ale chcete najrýchlejší, pretože spracovanie veľkého množstva dát môže trvať dlho. Našťastie, pandas má jednoduchý spôsob, ako vykonať každý z týchto krokov.
+Najprv nechcete počítať štítky, kým nebudú v lepšom formáte, čo znamená odstrániť hranaté zátvorky a úvodzovky. Dá sa to urobiť viacerými spôsobmi, ale vyberte si najrýchlejší, pretože spracovanie veľkého množstva údajov môže trvať dlho. Našťastie pandas ponúka jednoduchý spôsob, ako vykonať každý z týchto krokov.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Každý tag sa stane niečím ako: `Služobná cesta, Cestovateľ sólo, Jednolôžková izba, Pobyt na 5 nocí, Odoslané z mobilného zariadenia`. 
+Každý štítok bude vyzerať približne takto: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Ďalej narazíme na problém. Niektoré recenzie alebo riadky majú 5 stĺpcov, niektoré 3, niektoré 6. To je výsledok toho, ako bol dataset vytvorený, a je ťažké to opraviť. Chcete získať frekvenčný počet každej frázy, ale sú v rôznom poradí v každej recenzii, takže počet môže byť nesprávny a hotel nemusí dostať tag, ktorý si zaslúžil.
+Ďalej narazíme na problém. Niektoré recenzie alebo riadky majú 5 stĺpcov, niektoré 3 a niektoré 6. Je to dôsledok spôsobu vytvorenia súboru údajov a ťažko sa to opravuje. Chcete spočítať frekvenciu jednotlivých fráz, ale v každej recenzii sú v inom poradí, takže výsledný počet môže byť nesprávny a hotel nemusí dostať štítok, ktorý by mu mal patriť.
 
-Namiesto toho využijete rôzne poradie vo svoj prospech, pretože každý tag je viacslovný, ale tiež oddelený čiarkou! Najjednoduchší spôsob, ako to urobiť, je vytvoriť 6 dočasných stĺpcov, pričom každý tag vložíte do stĺpca zodpovedajúceho jeho poradiu v tagu. Potom môžete zlúčiť 6 stĺpcov do jedného veľkého stĺpca a spustiť metódu `value_counts()` na výslednom stĺpci. Po vytlačení uvidíte, že existovalo 2428 unikátnych tagov. Tu je malá vzorka:
+Namiesto toho využijete rôzne poradie vo svoj prospech, pretože každý štítok pozostáva z viacerých slov, ktoré sú zároveň oddelené čiarkou! Najjednoduchší spôsob, ako to urobiť, je vytvoriť 6 dočasných stĺpcov a vložiť do každého štítok podľa jeho poradia. Potom môžete týchto 6 stĺpcov zlúčiť do jedného veľkého stĺpca a spustiť na výslednom stĺpci metódu `value_counts()` . Keď si ho vypíšete, uvidíte, že existovalo 2 428 jedinečných štítkov. Tu je malá ukážka:
 
-| Tag                            | Počet  |
+| Štítok                            | Počet  |
 | ------------------------------ | ------ |
-| Rekreačná cesta                | 417778 |
+| Voľnočasová cesta                   | 417778 |
 | Odoslané z mobilného zariadenia | 307640 |
-| Pár                            | 252294 |
+| Pár                         | 252294 |
 | Pobyt na 1 noc                 | 193645 |
 | Pobyt na 2 noci                | 133937 |
-| Cestovateľ sólo                | 108545 |
+| Cestujúci sám                  | 108545 |
 | Pobyt na 3 noci                | 95821  |
-| Služobná cesta                 | 82939  |
-| Skupina                        | 65392  |
-| Rodina s malými deťmi          | 61015  |
+| Služobná cesta                  | 82939  |
+| Skupina                          | 65392  |
+| Rodina s malými deťmi     | 61015  |
 | Pobyt na 4 noci                | 47817  |
-| Dvojlôžková izba               | 35207  |
-| Štandardná dvojlôžková izba    | 32248  |
-| Superior dvojlôžková izba      | 31393  |
-| Rodina so staršími deťmi       | 26349  |
-| Deluxe dvojlôžková izba        | 24823  |
-| Dvojlôžková alebo dvojposteľová izba | 22393  |
+| Dvojlôžková izba                    | 35207  |
+| Štandardná dvojlôžková izba           | 32248  |
+| Izba Superior s manželskou posteľou           | 31393  |
+| Rodina so staršími deťmi     | 26349  |
+| Izba Deluxe s manželskou posteľou             | 24823  |
+| Izba s manželskou posteľou alebo oddelenými lôžkami            | 22393  |
 | Pobyt na 5 nocí                | 20845  |
-| Štandardná dvojlôžková alebo dvojposteľová izba | 17483  |
-| Klasická dvojlôžková izba      | 16989  |
-| Superior dvojlôžková alebo dvojposteľová izba | 13570  |
-| 2 izby                         | 12393  |
+| Štandardná izba s manželskou posteľou alebo oddelenými lôžkami   | 17483  |
+| Klasická dvojlôžková izba            | 16989  |
+| Izba Superior s manželskou posteľou alebo oddelenými lôžkami   | 13570  |
+| 2 izby                        | 12393  |
 
-Niektoré z bežných tagov, ako napríklad `Odoslané z mobilného zariadenia`, sú pre nás zbytočné, takže by mohlo byť rozumné ich odstrániť pred počítaním výskytu fráz, ale je to tak rýchla operácia, že ich môžete ponechať a ignorovať.
+Niektoré bežné štítky, napríklad `Submitted from a mobile device` sú pre nás zbytočné, takže by bolo rozumné odstrániť ich pred počítaním výskytov fráz, ale táto operácia je taká rýchla, že ich môžete ponechať a ignorovať.
 
-### Odstránenie tagov o dĺžke pobytu
+### Odstránenie štítkov s dĺžkou pobytu
 
-Odstránenie týchto tagov je krok 1, mierne znižuje celkový počet tagov, ktoré treba zvážiť. Všimnite si, že ich neodstraňujete z datasetu, len sa rozhodnete ich nebrať do úvahy ako hodnoty na počítanie/zachovanie v datasete recenzií.
+Odstránenie týchto štítkov je prvým krokom a mierne zníži celkový počet štítkov, ktoré treba zvážiť. Upozorňujeme, že ich neodstraňujete zo súboru údajov, iba ich vynechávate z výberu hodnôt, ktoré sa majú počítať/a ponechávate ich v súbore údajov recenzií.
 
 | Dĺžka pobytu   | Počet  |
-| -------------- | ------ |
-| Pobyt na 1 noc | 193645 |
-| Pobyt na 2 noci| 133937 |
-| Pobyt na 3 noci| 95821  |
-| Pobyt na 4 noci| 47817  |
-| Pobyt na 5 nocí| 20845  |
-| Pobyt na 6 nocí| 9776   |
-| Pobyt na 7 nocí| 7399   |
-| Pobyt na 8 nocí| 2502   |
-| Pobyt na 9 nocí| 1293   |
-| ...            | ...    |
+| ---------------- | ------ |
+| Pobyt na 1 noc   | 193645 |
+| Pobyt na 2 noci | 133937 |
+| Pobyt na 3 noci  | 95821  |
+| Pobyt na 4 noci | 47817  |
+| Pobyt na 5 nocí  | 20845  |
+| Pobyt na 6 nocí | 9776   |
+| Pobyt na 7 nocí  | 7399   |
+| Pobyt na 8 nocí | 2502   |
+| Pobyt na 9 nocí  | 1293   |
+| ...              | ...    |
 
-Existuje obrovská rozmanitosť izieb, apartmánov, štúdií, bytov a podobne. Všetky znamenajú približne to isté a nie sú pre vás relevantné, takže ich odstráňte z úvahy.
+Existuje obrovské množstvo izieb, apartmánov, štúdií a podobne. Všetky znamenajú približne to isté a nie sú pre vás relevantné, preto ich vynechajte z výberu.
 
-| Typ izby                     | Počet |
-| ---------------------------- | ----- |
-| Dvojlôžková izba             | 35207 |
-| Štandardná dvojlôžková izba  | 32248 |
-| Superior dvojlôžková izba    | 31393 |
-| Deluxe dvojlôžková izba      | 24823 |
-| Dvojlôžková alebo dvojposteľová izba | 22393 |
-| Štandardná dvojlôžková alebo dvojposteľová izba | 17483 |
-| Klasická dvojlôžková izba    | 16989 |
-| Superior dvojlôžková alebo dvojposteľová izba | 13570 |
+| Typ izby                  | Počet |
+| ----------------------------- | ----- |
+| Dvojlôžková izba                   | 35207 |
+| Štandardná dvojlôžková izba         | 32248 |
+| Izba Superior s manželskou posteľou          | 31393 |
+| Izba Deluxe s manželskou posteľou           | 24823 |
+| Izba s manželskou posteľou alebo oddelenými lôžkami           | 22393 |
+| Štandardná izba s manželskou posteľou alebo oddelenými lôžkami | 17483 |
+| Klasická dvojlôžková izba           | 16989 |
+| Izba Superior s manželskou posteľou alebo oddelenými lôžkami | 13570 |
 
-Nakoniec, a to je potešujúce (pretože to nevyžadovalo veľa spracovania), zostanú vám nasledujúce *užitočné* tagy:
+Napokon, a to je skvelé, (pretože to nevyžadovalo takmer žiadne spracovanie), zostanú vám nasledujúce *užitočné* štítky:
 
-| Tag                                           | Počet  |
+| Štítok                                           | Počet  |
 | --------------------------------------------- | ------ |
-| Rekreačná cesta                               | 417778 |
-| Pár                                           | 252294 |
-| Cestovateľ sólo                               | 108545 |
-| Služobná cesta                                | 82939  |
-| Skupina (spojené s Cestovatelia s priateľmi)  | 67535  |
-| Rodina s malými deťmi                         | 61015  |
-| Rodina so staršími deťmi                      | 26349  |
-| S domácim miláčikom                           | 1405   |
+| Voľnočasová cesta                                  | 417778 |
+| Pár                                        | 252294 |
+| Cestujúci sám                                | 108545 |
+| Služobná cesta                                 | 82939  |
+| Skupina (v kombinácii s Cestujúcimi s priateľmi) | 67535  |
+| Rodina s malými deťmi                    | 61015  |
+| Rodina so staršími deťmi                   | 26349  |
+| S domácim zvieraťom                                   | 1405   |
 
-Môžete argumentovať, že `Cestovatelia s priateľmi` je viac-menej to isté ako `Skupina`, a bolo by spravodlivé spojiť tieto dva tagy, ako je uvedené vyššie. Kód na identifikáciu správnych tagov je [notebook Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Dalo by sa namietať, že `Travellers with friends` je viac-menej to isté ako `Group` , a to by bolo opodstatnené, takže tieto dve možnosti možno zlúčiť, ako je uvedené vyššie. Kód na rozpoznanie správnych štítkov nájdete v [zošite Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Posledným krokom je vytvoriť nové stĺpce pre každý z týchto tagov. Potom, pre každý riadok recenzie, ak stĺpec `Tag` zodpovedá jednému z nových stĺpcov, pridajte 1, ak nie, pridajte 0. Konečným výsledkom bude počet recenzentov, ktorí si vybrali tento hotel (v súhrne) napríklad na služobnú cestu, rekreačnú cestu alebo na pobyt s domácim miláčikom, a to sú užitočné informácie pri odporúčaní hotela.
+Posledným krokom je vytvoriť nové stĺpce pre každý z týchto štítkov. Potom pre každý riadok recenzie pridajte hodnotu 1, ak sa stĺpec `Tag` zhoduje s jedným z nových stĺpcov, a hodnotu 0, ak nie. Výsledkom bude počet recenzentov, ktorí si vybrali tento hotel (v súhrne) napríklad na služobnú alebo voľnočasovú cestu či na pobyt s domácim zvieraťom; ide o užitočné informácie pri odporúčaní hotela.
 
 ```python
 # Process the Tags into new columns
@@ -223,9 +223,9 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Uložte svoj súbor
+### Uložte súbor
 
-Nakoniec uložte dataset v aktuálnom stave pod novým názvom.
+Nakoniec uložte súbor údajov v jeho súčasnej podobe pod novým názvom.
 
 ```python
 df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Operácie analýzy sentimentu
 
-V tejto poslednej časti aplikujete analýzu sentimentu na stĺpce recenzií a uložíte výsledky do datasetu.
+V tejto záverečnej časti použijete analýzu sentimentu na stĺpce s recenziami a uložíte výsledky do súboru údajov.
 
-## Cvičenie: načítanie a uloženie filtrovaných dát
+## Cvičenie: načítanie a uloženie filtrovaných údajov
 
-Všimnite si, že teraz načítavate filtrovaný dataset, ktorý bol uložený v predchádzajúcej časti, **nie** pôvodný dataset.
+Všimnite si, že teraz načítavate filtrovaný súbor údajov uložený v predchádzajúcej časti, **nie** pôvodný súbor údajov.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Odstránenie stop slov
+### Odstraňovanie slov bez významu
 
-Ak by ste spustili analýzu sentimentu na stĺpcoch negatívnych a pozitívnych recenzií, mohlo by to trvať dlho. Testované na výkonnom testovacom notebooku s rýchlym CPU, trvalo to 12 - 14 minút v závislosti od použitej knižnice sentimentu. To je (relatívne) dlhý čas, takže stojí za to preskúmať, či sa to dá urýchliť. 
+Analýza sentimentu stĺpcov s negatívnymi a pozitívnymi recenziami by mohla trvať dlho. Pri testovaní na výkonnom testovacom notebooku s rýchlym procesorom to podľa použitej knižnice na analýzu sentimentu trvalo 12 až 14 minút. Je to (pomerne) dlho, preto sa oplatí preskúmať, či sa to dá urýchliť. 
 
-Odstránenie stop slov, alebo bežných anglických slov, ktoré nemenia sentiment vety, je prvým krokom. Ich odstránením by mala analýza sentimentu prebiehať rýchlejšie, ale nebude menej presná (keďže stop slová neovplyvňujú sentiment, ale spomaľujú analýzu). 
+Prvým krokom je odstránenie slov bez významu, teda bežných anglických slov, ktoré nemenia sentiment vety. Ich odstránením by sa analýza sentimentu mala zrýchliť bez zníženia presnosti (keďže slová bez významu sentiment neovplyvňujú, ale spomaľujú analýzu). 
 
-Najdlhšia negatívna recenzia mala 395 slov, ale po odstránení stop slov má 195 slov.
+Najdlhšia negatívna recenzia mala 395 slov, no po odstránení slov bez významu má 195 slov.
 
-Odstránenie stop slov je tiež rýchla operácia, odstránenie stop slov z 2 stĺpcov recenzií cez 515 000 riadkov trvalo 3,3 sekundy na testovacom zariadení. Môže to trvať o niečo viac alebo menej času v závislosti od rýchlosti vášho CPU, RAM, či máte SSD alebo nie, a niektorých ďalších faktorov. Relatívna krátkosť operácie znamená, že ak zlepší čas analýzy sentimentu, potom sa oplatí vykonať.
+Odstraňovanie slov bez významu je tiež rýchla operácia: ich odstránenie z 2 stĺpcov s recenziami v 515 000 riadkoch trvalo na testovacom zariadení 3,3 sekundy. V závislosti od rýchlosti procesora, veľkosti pamäte RAM, toho, či máte SSD, a ďalších faktorov to u vás môže trvať o niečo dlhšie alebo kratšie. Keďže operácia trvá pomerne krátko, oplatí sa ju vykonať, ak tým urýchlite analýzu sentimentu.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,10 +294,11 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Vykonanie analýzy sentimentu
 
-Teraz by ste mali vypočítať analýzu sentimentu pre stĺpce negatívnych a pozitívnych recenzií a uložiť výsledok do 2 nových stĺpcov. Test sentimentu bude porovnať ho so skóre recenzenta pre tú istú recenziu. Napríklad, ak sentiment ukazuje, že negatívna recenzia mala sentiment 1 (extrémne pozitívny sentiment) a pozitívna recenzia sentiment 1, ale recenzent dal hotelu najnižšie možné skóre, potom buď text recenzie nezodpovedá skóre, alebo sentimentový analyzátor nedokázal správne rozpoznať sentiment. Mali by ste očakávať, že niektoré skóre sentimentu budú úplne nesprávne, a často to bude vysvetliteľné, napríklad recenzia môže byť extrémne sarkastická "Samozrejme, že som MILOVAL spanie v izbe bez kúrenia" a sentimentový analyzátor si myslí, že je to pozitívny sentiment, aj keď človek, ktorý to číta, by vedel, že ide o sarkazmus.
-NLTK poskytuje rôzne analyzátory sentimentu, s ktorými sa môžete učiť, a môžete ich zameniť, aby ste zistili, či je sentiment presnejší alebo menej presný. Na analýzu sentimentu sa tu používa VADER.
+Teraz by ste mali vypočítať analýzu sentimentu pre stĺpce s negatívnymi aj pozitívnymi recenziami a uložiť výsledok do 2 nových stĺpcov. Výsledok analýzy sentimentu porovnáte so skóre recenzenta pri tej istej recenzii. Napríklad, ak analýza sentimentu určí, že negatívna recenzia má sentiment 1, (teda mimoriadne pozitívny sentiment,) a sentiment pozitívnej recenzie je 1, no recenzent hotel ohodnotil najnižším možným skóre, potom text recenzie nezodpovedá hodnoteniu alebo analyzátor sentimentu nedokázal správne rozpoznať sentiment. Očakávajte, že niektoré skóre sentimentu bude úplne nesprávne; často sa to dá vysvetliť napríklad tým, že recenzia je mimoriadne sarkastická: „Samozrejme, že som MILOVAL spanie v izbe bez kúrenia“, no analyzátor sentimentu to vyhodnotí ako pozitívny sentiment, hoci človek by pri čítaní rozpoznal sarkazmus. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, jún 2014.
+NLTK ponúka rôzne analyzátory sentimentu, s ktorými sa môžete učiť; môžete ich zamieňať a sledovať, či je analýza sentimentu viac alebo menej presná. Tu sa používa analýza sentimentu VADER.
+
+> Hutto, C.J. a Gilbert, E.E. (2014). VADER: Úsporný model založený na pravidlách na analýzu sentimentu textov zo sociálnych médií. Ôsma medzinárodná konferencia o weblogoch a sociálnych médiách (ICWSM-14). Ann Arbor, MI, jún 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Neskôr vo vašom programe, keď budete pripravení vypočítať sentiment, môžete ho aplikovať na každú recenziu nasledovne:
+Neskôr v programe, keď budete pripravení vypočítať sentiment, môžete ho použiť na každú recenziu takto:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Toto trvá približne 120 sekúnd na mojom počítači, ale na každom počítači sa to môže líšiť. Ak chcete vytlačiť výsledky a zistiť, či sentiment zodpovedá recenzii:
+Na mojom počítači to trvá približne 120 sekúnd, ale na každom počítači to bude iné. Ak chcete výsledky vypísať a zistiť, či sentiment zodpovedá recenzii:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Posledná vec, ktorú treba urobiť so súborom pred jeho použitím vo výzve, je uložiť ho! Mali by ste tiež zvážiť preusporiadanie všetkých nových stĺpcov tak, aby sa s nimi ľahšie pracovalo (pre človeka je to kozmetická zmena).
+Posledná vec, ktorú treba urobiť so súborom pred použitím vo výzve, je uložiť ho! Mali by ste tiež zvážiť zmenu poradia všetkých nových stĺpcov, aby sa s nimi ľahko pracovalo (pre človeka ide len o kozmetickú zmenu).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Mali by ste spustiť celý kód pre [analytický notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (po tom, čo ste spustili [notebook na filtrovanie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) na generovanie súboru Hotel_Reviews_Filtered.csv).
+Mali by ste spustiť celý kód pre [poznámkový blok na analýzu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (po spustení [poznámkového bloku na filtrovanie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) na vytvorenie súboru Hotel_Reviews_Filtered.csv).
 
-Na zhrnutie, kroky sú:
+Pre zopakovanie, postup je takýto:
 
-1. Pôvodný súbor datasetu **Hotel_Reviews.csv** je preskúmaný v predchádzajúcej lekcii pomocou [exploračného notebooku](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv je filtrovaný pomocou [notebooku na filtrovanie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), čo vedie k súboru **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv je spracovaný pomocou [notebooku na analýzu sentimentu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), čo vedie k súboru **Hotel_Reviews_NLP.csv**
-4. Použite Hotel_Reviews_NLP.csv vo výzve NLP nižšie
+1. Súbor pôvodnej množiny údajov **Hotel_Reviews.csv** sa skúma v predchádzajúcej lekcii pomocou [poznámkového bloku na prehliadanie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv sa filtruje pomocou [poznámkového bloku na filtrovanie](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) čím vznikne **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv spracuje [poznámkový blok na analýzu sentimentu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) čím vznikne **Hotel_Reviews_NLP.csv**
+4. Použite Hotel_Reviews_NLP.csv v nižšie uvedenej výzve NLP
 
 ### Záver
 
-Keď ste začínali, mali ste dataset so stĺpcami a údajmi, ale nie všetky z nich mohli byť overené alebo použité. Preskúmali ste údaje, odfiltrovali to, čo nepotrebujete, konvertovali značky na niečo užitočné, vypočítali svoje vlastné priemery, pridali niektoré stĺpce sentimentu a dúfajme, že ste sa naučili niečo zaujímavé o spracovaní prirodzeného textu.
+Na začiatku ste mali množinu údajov so stĺpcami a údajmi, no nie všetky sa dali overiť alebo použiť. Preskúmali ste údaje, odfiltrovali to, čo nepotrebujete, previedli značky na niečo užitočné, vypočítali vlastné priemery, pridali stĺpce so sentimentom a dúfame, že ste sa dozvedeli niečo zaujímavé o spracovaní prirodzeného textu.
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Výzva
 
-Teraz, keď máte dataset analyzovaný na sentiment, skúste použiť stratégie, ktoré ste sa naučili v tomto kurze (napríklad zhlukovanie), aby ste určili vzory okolo sentimentu.
+Teraz, keď ste analyzovali sentiment vo svojej množine údajov, skúste zistiť, či dokážete použiť stratégie, ktoré ste sa naučili v tomto kurze, (napríklad zhlukovanie,) na určenie vzorcov súvisiacich so sentimentom. 
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium
 
-Vezmite si [tento modul Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott), aby ste sa dozvedeli viac a použili rôzne nástroje na skúmanie sentimentu v texte.
+Prejdite si [tento modul Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) a dozviete sa viac a použijete rôzne nástroje na skúmanie sentimentu v texte.
+## Zadanie 
 
-## Zadanie
-
-[Vyskúšajte iný dataset](assignment.md)
+[Skúste inú množinu údajov](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nenesieme zodpovednosť za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

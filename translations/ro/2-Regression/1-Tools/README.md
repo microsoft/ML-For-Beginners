@@ -1,55 +1,55 @@
-# Începe cu Python și Scikit-learn pentru modele de regresie
+# Începe să lucrezi cu Python și Scikit-learn pentru modele de regresie
 
-![Rezumat al regresiilor într-un sketchnote](../../../../translated_images/ro/ml-regression.4e4f70e3b3ed446e.webp)
+![Rezumatul regresiei, într-o schiță vizuală](../../../../translated_images/ro/ml-regression.4e4f70e3b3ed446e.webp)
 
-> Sketchnote de [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Schiță vizuală realizată de [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Chestionar pre-lectură](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
 > ### [Această lecție este disponibilă în R!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Introducere
 
-În aceste patru lecții, vei descoperi cum să construiești modele de regresie. Vom discuta în curând la ce servesc acestea. Dar înainte de a face orice, asigură-te că ai uneltele potrivite pregătite pentru a începe procesul!
+În aceste patru lecții, vei descoperi cum să construiești modele de regresie. Vom discuta în curând la ce folosesc acestea. Dar, înainte de a începe, asigură-te că ai instalate instrumentele necesare!
 
 În această lecție, vei învăța cum să:
 
-- Configurezi calculatorul pentru sarcini locale de învățare automată.
+- Configurezi computerul pentru sarcini locale de învățare automată.
 - Lucrezi cu Jupyter Notebooks.
-- Folosești Scikit-learn, inclusiv instalarea.
+- Folosești Scikit-learn, inclusiv să îl instalezi.
 - Explorezi regresia liniară printr-un exercițiu practic.
 
-## Instalări și configurări
+## Instalare și configurare
 
-[![ML pentru începători - Configurează-ți uneltele pregătite să construiești modele de Machine Learning](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML pentru începători - Configurează-ți uneltele pregătite să construiești modele de Machine Learning")
+[![Învățare automată pentru începători - Configurează-ți instrumentele pentru a crea modele de învățare automată](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Fă click pe imaginea de mai sus pentru un scurt video despre configurarea calculatorului pentru ML.
+> 🎥 Dă clic pe imaginea de mai sus pentru un scurt videoclip care te ghidează prin configurarea computerului pentru învățarea automată.
 
-1. **Instalează Python**. Asigură-te că [Python](https://www.python.org/downloads/) este instalat pe calculatorul tău. Vei folosi Python pentru multe sarcini de știința datelor și învățare automată. Cele mai multe sisteme de calcul au deja instalat Python. Există și [Pachete de codare Python](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) utile disponibile, pentru a ușura configurarea pentru unii utilizatori.
+1. **Instalează Python**. Asigură-te că [Python](https://www.python.org/downloads/) este instalat pe computer. Vei folosi Python pentru multe sarcini de știința datelor și de învățare automată. Majoritatea sistemelor de calcul includ deja o instalare Python. Există și [pachete Python pentru programare](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott) care pot simplifica instalarea pentru unii utilizatori.
 
-   Unele utilizări ale Python necesită o versiune a software-ului, în timp ce altele cer o versiune diferită. Din acest motiv, este util să lucrezi într-un [mediu virtual](https://docs.python.org/3/library/venv.html).
+   Totuși, unele utilizări ale Python necesită o anumită versiune a software-ului, în timp ce altele necesită o versiune diferită. Din acest motiv, este util să lucrezi într-un [mediu virtual](https://docs.python.org/3/library/venv.html).
 
-2. **Instalează Visual Studio Code**. Verifică dacă ai Visual Studio Code instalat pe calculator. Urmează aceste instrucțiuni pentru a [instala Visual Studio Code](https://code.visualstudio.com/) pentru instalarea de bază. Vei folosi Python în Visual Studio Code în acest curs, așa că s-ar putea să vrei să te familiarizezi cu modul de a [configura Visual Studio Code](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) pentru dezvoltarea în Python.
+2. **Instalează Visual Studio Code**. Asigură-te că ai instalat Visual Studio Code pe computer. Urmează aceste instrucțiuni pentru a [instala Visual Studio Code](https://code.visualstudio.com/) pentru instalarea de bază. În acest curs vei folosi Python în Visual Studio Code, așa că poate vrei să recapitulezi cum să [configurezi Visual Studio Code](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) pentru dezvoltarea în Python.
 
-   > Familiarizează-te cu Python lucrând prin această colecție de [module Learn](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
+   > Familiarizează-te cu Python parcurgând această colecție de [module de învățare](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Configurează Python cu Visual Studio Code](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Configurează Python cu Visual Studio Code")
+   > [![Configurează Python cu Visual Studio Code](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Fă click pe imaginea de mai sus pentru un video: utilizarea Python în VS Code.
+   > 🎥 Dă clic pe imaginea de mai sus pentru un videoclip despre utilizarea Python în VS Code.
 
-3. **Instalează Scikit-learn**, urmând [aceste instrucțiuni](https://scikit-learn.org/stable/install.html). Deoarece trebuie să te asiguri că folosești Python 3, este recomandat să folosești un mediu virtual. Notă, dacă instalezi această bibliotecă pe un Mac M1, există instrucțiuni speciale pe pagina legată mai sus.
+3. **Instalează Scikit-learn**, urmând [aceste instrucțiuni](https://scikit-learn.org/stable/install.html). Deoarece trebuie să te asiguri că folosești Python 3, îți recomandăm să utilizezi un mediu virtual. Reține că, dacă instalezi această bibliotecă pe un Mac M1, pe pagina menționată mai sus vei găsi instrucțiuni speciale.
 
 1. **Instalează Jupyter Notebook**. Va trebui să [instalezi pachetul Jupyter](https://pypi.org/project/jupyter/).
 
-## Mediul tău de creare ML
+## Mediul tău de lucru pentru dezvoltarea ML
 
-Vei folosi **notebook-uri** pentru a-ți dezvolta codul Python și a crea modele de învățare automată. Acest tip de fișier este un instrument comun pentru oamenii de știința datelor și poate fi identificat după sufixul sau extensia `.ipynb`.
+Vei folosi **notebookuri** pentru a-ți dezvolta codul Python și a crea modele de învățare automată. Acest tip de fișier este un instrument obișnuit pentru specialiștii în știința datelor și poate fi identificat după sufixul sau extensia sa `.ipynb`.
 
-Notebook-urile sunt un mediu interactiv care permite dezvoltatorului să scrie cod și să adauge note și documentație în jurul codului, ceea ce este foarte util pentru proiecte orientate spre cercetare sau experimentare.
+Notebookurile sunt un mediu interactiv care le permite dezvoltatorilor atât să scrie cod, cât și să adauge note și documentație în jurul acestuia, lucru foarte util pentru proiectele experimentale sau orientate spre cercetare.
 
-[![ML pentru începători - Configurează Jupyter Notebooks pentru a începe să construiești modele de regresie](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML pentru începători - Configurează Jupyter Notebooks pentru a începe să construiești modele de regresie")
+[![Învățare automată pentru începători - Configurează Jupyter Notebooks pentru a începe să creezi modele de regresie](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Fă click pe imaginea de mai sus pentru un scurt video care detaliază acest exercițiu.
+> 🎥 Dă clic pe imaginea de mai sus pentru un scurt videoclip care te ghidează prin acest exercițiu.
 
 ### Exercițiu - lucrează cu un notebook
 
@@ -57,16 +57,16 @@ Notebook-urile sunt un mediu interactiv care permite dezvoltatorului să scrie c
 
 1. Deschide _notebook.ipynb_ în Visual Studio Code.
 
-   Un server Jupyter va porni cu Python 3+ pornit. Vei găsi zone ale notebook-ului care pot fi `run`, bucăți de cod. Poți rula un bloc de cod selectând iconița ce arată ca un buton de redare.
+   Va porni un server Jupyter cu Python 3 sau o versiune ulterioară. Vei găsi în notebook zone care pot fi `run`, fragmente de cod. Poți rula un bloc de cod selectând pictograma care arată ca un buton de redare.
 
-1. Selectează iconița `md` și adaugă puțin markdown și textul următor **# Bine ai venit în notebook-ul tău**.
+1. Selectează pictograma `md` și adaugă puțin text Markdown, apoi următorul text **# Bun venit în notebookul tău**.
 
-   Apoi, adaugă cod Python.
+   Apoi, adaugă niște cod Python.
 
-1. Scrie **print('hello notebook')** în blocul de cod.
+1. Tastează **print('hello notebook')** în blocul de cod.
 1. Selectează săgeata pentru a rula codul.
 
-   Ar trebui să vezi declarația afișată:
+   Ar trebui să vezi instrucțiunea afișată:
 
     ```output
     hello notebook
@@ -74,48 +74,48 @@ Notebook-urile sunt un mediu interactiv care permite dezvoltatorului să scrie c
 
 ![VS Code cu un notebook deschis](../../../../translated_images/ro/notebook.4a3ee31f396b8832.webp)
 
-Poți intercala codul tău cu comentarii pentru a auto-documenta notebook-ul.
+Îți poți intercala codul cu comentarii pentru a documenta notebookul.
 
-✅ Gândește-te pentru o clipă cât de diferit este mediul de lucru al unui dezvoltator web față de cel al unui om de știința datelor.
+✅ Gândește-te un minut cât de diferit este mediul de lucru al unui dezvoltator web față de cel al unui specialist în știința datelor.
 
-## Configurat și gata de lucru cu Scikit-learn
+## Începe să folosești Scikit-learn
 
-Acum că Python este configurat în mediul tău local și ești confortabil cu Jupyter Notebooks, să devenim la fel de confortabili cu Scikit-learn (pronunță-l `sci` ca în `science`). Scikit-learn oferă un [API extins](https://scikit-learn.org/stable/modules/classes.html#api-ref) pentru a te ajuta să efectuezi sarcini de ML.
+Acum că Python este configurat în mediul tău local și te-ai familiarizat cu Jupyter Notebooks, hai să ne familiarizăm la fel de bine și cu Scikit-learn (se pronunță `sci` ca în `science`). Scikit-learn oferă un [API extins](https://scikit-learn.org/stable/modules/classes.html#api-ref) care te ajută să efectuezi sarcini de învățare automată.
 
-Conform site-ului lor [web](https://scikit-learn.org/stable/getting_started.html), "Scikit-learn este o bibliotecă open source de învățare automată care suportă învățarea supravegheată și nesupravegheată. De asemenea, oferă diverse unelte pentru ajustarea modelelor, preprocesarea datelor, selecția și evaluarea modelelor și multe alte utilități."
+Potrivit [site-ului lor](https://scikit-learn.org/stable/getting_started.html), „Scikit-learn este o bibliotecă open source de învățare automată care acceptă învățarea supervizată și nesupervizată. Oferă, de asemenea, diverse instrumente pentru ajustarea modelelor, preprocesarea datelor, selectarea și evaluarea modelelor, precum și multe alte utilitare.”
 
-În acest curs, vei folosi Scikit-learn și alte unelte pentru a construi modele de învățare automată pentru a realiza ceea ce numim sarcini de 'învățare automată tradițională'. Am evitat intenționat rețelele neuronale și deep learning, deoarece acestea sunt mai bine acoperite în curriculumul nostru viitor 'AI pentru începători'.
+În acest curs, vei folosi Scikit-learn și alte instrumente pentru a construi modele de învățare automată și a realiza ceea ce numim sarcini de „învățare automată tradițională”. Am evitat în mod intenționat rețelele neuronale și învățarea profundă, deoarece acestea sunt abordate mai bine în programa noastră viitoare „AI pentru începători”.
 
-Scikit-learn face simplă construirea și evaluarea modelelor pentru utilizare. Se concentrează în special pe folosirea datelor numerice și conține mai multe seturi de date gata făcute pentru învățare. Include și modele predefinite pentru studenți. Haide să explorăm procesul de încărcare a datelor preambalate și utilizarea unui estimator încorporat pentru a crea primul tău model ML cu Scikit-learn cu niște date de bază.
+Scikit-learn facilitează construirea și evaluarea modelelor pentru utilizare. Se concentrează în principal pe folosirea datelor numerice și include mai multe seturi de date gata pregătite, utile pentru învățare. Include, de asemenea, modele predefinite pe care le pot încerca cursanții. Hai să explorăm procesul de încărcare a datelor preambalate și de folosire a unui estimator integrat pentru a crea primul tău model de învățare automată cu Scikit-learn, folosind niște date de bază.
 
 ## Exercițiu - primul tău notebook Scikit-learn
 
 > Acest tutorial a fost inspirat de [exemplul de regresie liniară](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) de pe site-ul Scikit-learn.
 
 
-[![ML pentru începători - Primul tău proiect de regresie liniară în Python](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML pentru începători - Primul tău proiect de regresie liniară în Python")
+[![Învățare automată pentru începători - Primul tău proiect de regresie liniară în Python](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Fă click pe imaginea de mai sus pentru un scurt video care detaliază acest exercițiu.
+> 🎥 Dă clic pe imaginea de mai sus pentru un scurt videoclip care te ghidează prin acest exercițiu.
 
-În fișierul _notebook.ipynb_ atașat acestei lecții, golește toate celulele apăsând iconița „coș de gunoi”.
+În fișierul _notebook.ipynb_ asociat acestei lecții, golește toate celulele apăsând pictograma „coș de gunoi”.
 
-În această secțiune, vei lucra cu un set de date mic despre diabet care este încorporat în Scikit-learn pentru scopuri educaționale. Imaginează-ți că vrei să testezi un tratament pentru pacienții cu diabet. Modelele de învățare automată te-ar putea ajuta să determini care pacienți ar răspunde mai bine la tratament, bazat pe combinații de variabile. Chiar și un model de regresie foarte simplu, când este vizualizat, ar putea arăta informații despre variabile care te-ar ajuta să organizezi teoretic studiile clinice.
+În această secțiune, vei lucra cu un mic set de date despre diabet, inclus în Scikit-learn în scopuri de învățare. Imaginează-ți că ai vrea să testezi un tratament pentru pacienții cu diabet. Modelele de învățare automată te-ar putea ajuta să determini, pe baza unor combinații de variabile, care pacienți ar răspunde mai bine la tratament. Chiar și un model de regresie foarte simplu, atunci când este vizualizat, ar putea evidenția informații despre variabile care te-ar ajuta să-ți organizezi studiile clinice teoretice.
 
-✅ Există multe tipuri de metode de regresie, iar pe care o alegi depinde de răspunsul pe care îl cauți. Dacă vrei să prezici înălțimea probabilă pentru o persoană de o anumită vârstă, vei folosi regresie liniară, deoarece cauți o **valoare numerică**. Dacă te interesează să descoperi dacă un tip de bucătărie ar trebui considerat vegan sau nu, cauți o **alocare într-o categorie**, deci vei folosi regresia logistică. Vei învăța mai multe despre regresia logistică mai târziu. Gândește-te puțin la întrebările pe care le poți pune datelor și care dintre aceste metode ar fi mai potrivită.
+✅ Există multe tipuri de metode de regresie, iar alegerea uneia depinde de răspunsul pe care îl cauți. Dacă vrei să prezici înălțimea probabilă a unei persoane de o anumită vârstă, ai folosi regresia liniară, deoarece urmărești o **valoare numerică**. Dacă vrei să afli dacă un anumit tip de bucătărie ar trebui considerat vegan sau nu, cauți o **încadrare într-o categorie** așadar ai folosi regresia logistică. Vei afla mai multe despre regresia logistică mai târziu. Gândește-te la câteva întrebări pe care le-ai putea adresa datelor și la care dintre aceste metode s-ar potrivi mai bine.
 
-Să începem această sarcină.
+Hai să începem această sarcină.
 
-### Importă biblioteci
+### Importă bibliotecile
 
 Pentru această sarcină vom importa câteva biblioteci:
 
-- **matplotlib**. Este un [instrument de grafică](https://matplotlib.org/) util și îl vom folosi pentru a crea un grafic de linie.
-- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) este o bibliotecă utilă pentru manipularea datelor numerice în Python.
-- **sklearn**. Aceasta este biblioteca [Scikit-learn](https://scikit-learn.org/stable/user_guide.html).
+- **matplotlib**. Este un instrument util pentru [crearea de grafice](https://matplotlib.org/) și îl vom folosi pentru a crea un grafic liniar.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) este o bibliotecă utilă pentru gestionarea datelor numerice în Python.
+- **sklearn**. Aceasta este biblioteca [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) .
 
-Importă câteva biblioteci pentru a te ajuta cu sarcinile tale.
+Importă câteva biblioteci care te vor ajuta în sarcinile tale.
 
-1. Adaugă importurile scriind următorul cod:
+1. Adaugă importurile tastând următorul cod:
 
    ```python
    import matplotlib.pyplot as plt
@@ -123,26 +123,26 @@ Importă câteva biblioteci pentru a te ajuta cu sarcinile tale.
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   Mai sus imporți `matplotlib`, `numpy` și imporți `datasets`, `linear_model` și `model_selection` din `sklearn`. `model_selection` este folosit pentru a împărți datele în seturi de antrenament și test.
+   Mai sus imporți `matplotlib`, `numpy` și imporți `datasets`, `linear_model` și `model_selection` din `sklearn`. `model_selection` este folosit pentru a împărți datele în seturi de antrenare și testare.
 
-### Setul de date diabet
+### Setul de date despre diabet
 
-Setul de date încorporat [diabet](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) include 442 de eșantioane de date despre diabet, cu 10 variabile caracteristice, unele dintre ele fiind:
+Setul integrat de date despre [diabet](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) conține 442 de eșantioane de date despre diabet, cu 10 variabile caracteristice, printre care:
 
-- age: vârsta (ani)
+- age: vârsta în ani
 - bmi: indicele de masă corporală
 - bp: tensiunea arterială medie
 - s1 tc: celule T (un tip de globule albe)
 
-✅ Acest set de date include conceptul de „sex” ca variabilă caracteristică importantă în cercetarea diabetului. Multe seturi medicale includ acest tip de clasificare binară. Gândește-te puțin cum astfel de clasificări pot exclude anumite părți ale populației de la tratamente.
+✅ Acest set de date include conceptul de „sex” ca variabilă caracteristică importantă în cercetarea diabetului. Multe seturi de date medicale includ acest tip de clasificare binară. Gândește-te puțin la modul în care astfel de clasificări ar putea exclude anumite segmente ale populației de la tratamente.
 
 Acum, încarcă datele X și y.
 
-> 🎓 Amintește-ți, aceasta este învățare supravegheată, și avem nevoie de o țintă numită 'y'.
+> 🎓 Reține, aceasta este învățare supervizată și avem nevoie de o variabilă-țintă numită „y”.
 
-Într-o celulă nouă de cod, încarcă setul de date diabet apelând `load_diabetes()`. Input-ul `return_X_y=True` semnalează că `X` va fi o matrice de date, iar `y` va fi ținta regresiei.
+Într-o celulă nouă de cod, încarcă setul de date despre diabet apelând `load_diabetes()`. Intrarea `return_X_y=True` indică faptul că `X` va fi o matrice de date, iar `y` va fi ținta regresiei.
 
-1. Adaugă câteva comenzi print pentru a afișa forma matricei de date și primul său element:
+1. Adaugă câteva comenzi print pentru a afișa forma matricei de date și primul ei element:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ Acum, încarcă datele X și y.
     print(X[0])
     ```
 
-    Ce primești ca răspuns este un tuplu. Ceea ce faci este să atribui primele două valori ale tuplului la `X` și `y`, respectiv. Află mai multe [despre tupluri](https://wikipedia.org/wiki/Tuple).
+    Valoarea returnată este un tuplu. Atribuie primele două valori ale tuplului variabilelor `X` și `y` respectiv. Află mai multe [despre tupluri](https://wikipedia.org/wiki/Tuple).
 
-    Poți vedea că aceste date au 442 de elemente structurate în array-uri de 10 elemente:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ Acum, încarcă datele X și y.
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Gândește-te puțin la relația dintre date și ținta regresiei. Regresia liniară prezice relații între caracteristica X și variabila target y. Poți găsi [ținta](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) pentru setul de date diabet în documentație? Ce demonstrează acest set de date, având în vedere ținta?
+    ✅ Gândește-te puțin la relația dintre date și ținta regresiei. Regresia liniară prezice relațiile dintre caracteristica X și variabila-țintă y. Poți găsi [ținta](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) setului de date despre diabet în documentație? Ce demonstrează acest set de date, având în vedere acea țintă?
 
-2. Apoi, selectează o porțiune din acest set de date pentru a face o plotare, selectând coloana a 3-a a setului. Poți face asta folosind operatorul `:` pentru a selecta toate rândurile, apoi selectând coloana a 3-a prin indexul (2). Poți de asemenea rearanja datele să fie un array 2D—cum e necesar pentru plotare—folosind `reshape(n_rows, n_columns)`. Dacă unul din parametri este -1, dimensiunea corespunzătoare este calculată automat.
+2. Apoi, selectează o parte din acest set de date pentru a o reprezenta grafic, alegând a treia coloană a setului. Poți face acest lucru folosind operatorul `:` pentru a selecta toate rândurile, apoi alegând a treia coloană folosind indexul (2). De asemenea, poți remodela datele într-o matrice bidimensională — așa cum este necesar pentru reprezentarea grafică — folosind `reshape(n_rows, n_columns)`. Dacă unul dintre parametri este -1, dimensiunea corespunzătoare este calculată automat.
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ Oricând, afișează datele pentru a verifica forma lor.
+   ✅ Poți afișa datele oricând pentru a le verifica forma.
 
-3. Acum că ai date pregătite pentru a fi plotate, vezi dacă un calculator poate determina o împărțire logică între numerele din acest set. Pentru asta, trebuie să împarți datele (X) și ținta (y) în seturi de test și antrenament. Scikit-learn oferă un mod simplu de a face asta; poți împărți datele de test la un punct dat.
+3. Acum că ai datele pregătite pentru reprezentarea grafică, poți vedea dacă un algoritm poate ajuta la determinarea unei separări logice între numerele din acest set de date. Pentru aceasta, trebuie să împarți atât datele (X) cât și ținta (y) în seturi de testare și de antrenare. Scikit-learn oferă o metodă simplă pentru a face acest lucru; poți împărți datele de testare într-un anumit punct.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Acum ești gata să-ți antrenezi modelul! Încarcă modelul de regresie liniară și antrenează-l cu seturile tale de antrenament X și y folosind `model.fit()`:
+4. Acum ești gata să-ți antrenezi modelul! Încarcă modelul de regresie liniară și antrenează-l folosind seturile de antrenare X și y, cu ajutorul funcției `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` este o funcție pe care o vei vedea în multe biblioteci de ML, cum ar fi TensorFlow
+    ✅ `model.fit()` este o funcție pe care o vei întâlni în multe biblioteci de învățare automată, precum TensorFlow
 
-5. Apoi, creează o predicție folosind datele de test, folosind funcția `predict()`. Aceasta va fi folosită pentru a desena linia între grupurile de date
+5. Apoi, creează o predicție folosind datele de testare și funcția `predict()`. Aceasta va fi folosită pentru a trasa linia dintre grupurile de date
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Acum este timpul să afișezi datele într-un grafic. Matplotlib este un instrument foarte util pentru această sarcină. Creează un scatterplot cu toate datele de test X și y și folosește predicția pentru a trasa o linie în cel mai potrivit loc, între grupările de date ale modelului.
+6. Acum este timpul să reprezinți datele într-un grafic. Matplotlib este un instrument foarte util pentru această sarcină. Creează o diagramă de dispersie pentru toate datele de testare X și y și folosește predicția pentru a trasa o linie în locul cel mai potrivit, între grupurile de date ale modelului.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,25 +203,25 @@ Acum, încarcă datele X și y.
     plt.show()
     ```
 
-   ![un scatterplot care arată punctele de date despre diabet](../../../../translated_images/ro/scatterplot.ad8b356bcbb33be6.webp)
+   ![o diagramă de dispersie care arată puncte de date despre diabet](../../../../translated_images/ro/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Gândește-te puțin ce se întâmplă aici. O linie dreaptă trece prin multe puncte mici de date, dar ce face exact? Poți vedea cum ar trebui să poți folosi această linie pentru a prezice unde ar trebui să se încadreze un punct de date nou, nevăzut, în relație cu axa y a graficului? Încearcă să exprimi în cuvinte utilizarea practică a acestui model.
+   ✅ Gândește-te puțin la ce se întâmplă aici. O linie dreaptă trece prin multe puncte mici de date, dar ce face mai exact? Îți dai seama cum ai putea folosi această linie pentru a prezice unde s-ar potrivi un punct de date nou, nevăzut, în raport cu axa y a graficului? Încearcă să exprimi în cuvinte utilitatea practică a acestui model.
 
-Felicitări, ți-ai construit primul model de regresie liniară, ai creat o predicție cu el și ai afișat-o într-un grafic!
+Felicitări, ai construit primul tău model de regresie liniară, ai creat o predicție cu ajutorul lui și ai afișat-o într-un grafic!
 
 ---
 ## 🚀Provocare
 
-Plotează o variabilă diferită din acest set de date. Sugestie: editează această linie: `X = X[:,2]`. Având în vedere ținta acestui set de date, ce poți descoperi despre progresia diabetului ca boală?
-## [Chestionar post-lectură](https://ff-quizzes.netlify.app/en/ml/)
+Reprezintă grafic o altă variabilă din acest set de date. Indiciu: editează această linie: `X = X[:,2]`. Având în vedere ținta acestui set de date, ce poți afla despre evoluția diabetului ca boală?
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
-## Recapitulare & Auto-studiu
+## Recapitulare și studiu individual
 
-În acest tutorial, ai lucrat cu regresie liniară simplă, nu cu regresie liniară univariată sau multiplă. Citește puțin despre diferențele dintre aceste metode sau urmărește [acest video](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
+În acest tutorial, ai lucrat cu regresia liniară simplă, nu cu regresia liniară univariată sau multiplă. Citește puțin despre diferențele dintre aceste metode sau urmărește [acest videoclip](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Citiți mai multe despre conceptul de regresie și gândiți-vă la ce fel de întrebări pot fi răspunse prin această tehnică. Parcurgeți acest [tutorial](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) pentru a vă aprofunda înțelegerea.
+Citește mai multe despre conceptul de regresie și gândește-te la ce tipuri de întrebări pot primi răspuns cu această tehnică. Parcurge acest [tutorial](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) pentru a-ți aprofunda înțelegerea.
 
-## Sarcină
+## Temă
 
 [Un set de date diferit](assignment.md)
 

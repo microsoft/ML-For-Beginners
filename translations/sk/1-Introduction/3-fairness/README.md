@@ -1,46 +1,46 @@
-# Budovanie riešení strojového učenia so zodpovednou umelou inteligenciou
+# Vytváranie riešení strojového učenia so zodpovednou AI
  
-![Zhrnutie zodpovednej umelej inteligencie v strojovom učení v sketchnote](../../../../translated_images/sk/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote od [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Zhrnutie zodpovednej AI v strojovom učení v podobe sketchnotu](../../../../translated_images/sk/ml-fairness.ef296ebec6afc98a.webp)
+> Sketchnot od [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Úvod
 
-V tomto učebnom pláne začnete objavovať, ako strojové učenie môže a už vplýva na náš každodenný život. Už teraz sú systémy a modely zapojené do každodenných rozhodovacích úloh, ako sú zdravotné diagnostiky, schvaľovanie pôžičiek alebo detekcia podvodov. Preto je dôležité, aby tieto modely fungovali dobre a poskytovali spoľahlivé výsledky. Rovnako ako každý softvérový program, aj AI systémy môžu nesplniť očakávania alebo mať nežiaduci výsledok. Preto je nevyhnutné vedieť pochopiť a vysvetliť správanie AI modelu.
+V tomto učebnom materiáli začnete objavovať, ako strojové učenie vplýva a môže vplývať na náš každodenný život. Už dnes sa systémy a modely podieľajú na každodenných rozhodnutiach, napríklad pri diagnostike zdravotného stavu, schvaľovaní úverov či odhaľovaní podvodov. Preto je dôležité, aby tieto modely fungovali dobre a prinášali dôveryhodné výsledky. Rovnako ako každá softvérová aplikácia, aj systémy AI môžu nesplniť očakávania alebo priniesť nežiaduci výsledok. Preto je nevyhnutné vedieť pochopiť a vysvetliť správanie modelu AI. 
 
-Predstavte si, čo sa môže stať, keď dáta, ktoré používate na tvorbu týchto modelov, neobsahujú určité demografické skupiny, ako je rasa, pohlavie, politický názor, náboženstvo alebo neprimerane zastupujú tieto skupiny. Čo ak výstup modelu je interpretovaný tak, že uprednostňuje niektorú demografickú skupinu? Aký to má dôsledok pre aplikáciu? Ďalej, čo sa stane, keď model dosiahne nepriaznivý výsledok a škodí ľuďom? Kto je zodpovedný za správanie AI systému? Toto sú niektoré otázky, ktoré budeme skúmať v tomto učebnom pláne.
+Predstavte si, čo sa môže stať, keď v údajoch použitých na vytvorenie týchto modelov chýbajú určité demografické skupiny, napríklad podľa rasy, pohlavia, politického názoru či náboženstva, alebo sú v nich neúmerne zastúpené. Čo ak sa výstup modelu vyhodnotí ako uprednostňujúci určitú demografickú skupinu? Aké to bude mať dôsledky pre aplikáciu? A čo sa stane, keď má model nepriaznivý výsledok a ľuďom škodí? Kto nesie zodpovednosť za správanie systémov AI? Toto sú niektoré z otázok, ktorým sa budeme v tomto učebnom materiáli venovať. 
 
-V tejto lekcii sa naučíte:
+V tejto lekcii: 
 
-- Zvýšiť svoju informovanosť o dôležitosti spravodlivosti v strojovom učení a škodách súvisiacich so spravodlivosťou.
-- Zoznámiť sa s praxou skúmania odľahlých prípadov a nezvyčajných situácií na zabezpečenie spoľahlivosti a bezpečnosti.
-- Pochopiť potrebu posilniť všetkých navrhovaním inkluzívnych systémov.
-- Preskúmať, aké je dôležité chrániť súkromie a bezpečnosť údajov a ľudí.
-- Zdôrazniť význam prístupu "sklenenej krabice" pre vysvetlenie správania AI modelov.
-- Byť si vedomý, ako je zodpovednosť nevyhnutná na vybudovanie dôvery v AI systémy.
+- Uvedomíte si dôležitosť spravodlivosti v strojovom učení a škôd súvisiacich s nespravodlivosťou.
+- Oboznámite sa s postupmi skúmania odľahlých hodnôt a neobvyklých situácií na zaistenie spoľahlivosti a bezpečnosti.
+- Pochopíte potrebu posilňovať postavenie každého prostredníctvom navrhovania inkluzívnych systémov.
+- Preskúmate, aké dôležité je chrániť súkromie a bezpečnosť údajov aj ľudí.
+- Uvidíte, aký význam má prístup „sklenenej skrinky“ na vysvetlenie správania modelov AI.
+- Uvedomíte si, že zodpovednosť je nevyhnutná na budovanie dôvery v systémy AI.
 
 ## Predpoklady
 
-Ako predpoklad je potrebné absolvovať "Princípy zodpovednej AI" v rámci Learning Path a pozrieť si video nižšie o tejto téme:
+Ako prípravu si prejdite vzdelávaciu cestu „Princípy zodpovednej AI“ a pozrite si video na túto tému:
 
-Zistite viac o Zodpovednej AI prostredníctvom tohto [Learning Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Viac sa o zodpovednej AI dozviete, keď si prejdete túto [vzdelávaciu cestu](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoftov prístup k zodpovednej AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoftov prístup k zodpovednej AI")
+[![Prístup spoločnosti Microsoft k zodpovednej AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Kliknite na obrázok vyššie pre video: Microsoftov prístup k zodpovednej AI
+> 🎥 Kliknutím na obrázok vyššie si pozriete video: Prístup spoločnosti Microsoft k zodpovednej AI
 
 ## Spravodlivosť
 
-AI systémy by mali zaobchádzať so všetkými spravodlivo a vyhnúť sa tomu, aby ovplyvňovali podobné skupiny ľudí rôznymi spôsobmi. Napríklad keď AI systémy poskytujú odporúčania v lekárskej liečbe, žiadostiach o pôžičku alebo zamestnaní, mali by dávať rovnaké odporúčania všetkým s podobnými symptómami, finančnými podmienkami alebo odbornou kvalifikáciou. Každý z nás ako človek nesie dedičné predsudky, ktoré ovplyvňujú naše rozhodnutia a konania. Tieto predsudky môžu byť zjavné v dátach, ktoré používame na tréning AI systémov. Takáto manipulácia môže niekedy prebiehať neúmyselne. Často je ťažké vedome vedieť, kedy do dát zavádzame predsudky.
+Systémy AI by mali zaobchádzať so všetkými spravodlivo a nemali by odlišne ovplyvňovať podobné skupiny ľudí. Napríklad pri odporúčaniach týkajúcich sa liečby, žiadostí o úver alebo zamestnania by mali systémy AI poskytovať rovnaké odporúčania všetkým ľuďom s podobnými príznakmi, finančnou situáciou alebo odbornou kvalifikáciou. Každý z nás si so sebou nesie zdedené predsudky, ktoré ovplyvňujú naše rozhodnutia a konanie. Tieto predsudky sa môžu prejaviť v údajoch, ktorými trénujeme systémy AI. Niekedy k takémuto skresleniu dochádza neúmyselne. Často je ťažké uvedomiť si, kedy do údajov vnášame skreslenie. 
 
-**„Nespravodlivosť“** zahŕňa negatívne dopady, alebo "škody", pre skupinu ľudí, napríklad definovaných podľa rasy, pohlavia, veku alebo zdravotného postihnutia. Hlavné škody súvisiace so spravodlivosťou možno klasifikovať ako:
+**“Nespravodlivosť”** zahŕňa negatívne vplyvy alebo „škody“ spôsobené skupine ľudí, napríklad skupine definovanej rasou, pohlavím, vekom alebo zdravotným postihnutím. Hlavné škody súvisiace so spravodlivosťou možno rozdeliť na: 
 
-- **Pridelenie**, ak je napríklad uprednostnené jedno pohlavie alebo etnická skupina pred inou.
-- **Kvalita služby**. Ak trénujete dáta pre jednu konkrétnu situáciu, ale realita je oveľa zložitejšia, vedie to k zle fungujúcej službe. Napríklad dávkovač tekutého mydla, ktorý nedokázal rozpoznať ľudí s tmavou pleťou. [Referencie](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Poškodzovanie**. Nespravodlivo kritizovať a označovať niečo alebo niekoho. Napríklad technológia označovania obrázkov neslávne nesprávne označila obrázky ľudí s tmavou pleťou ako gorily.
-- **Nad- alebo podreprezentácia**. Myšlienka, že určitá skupina sa neobjavuje v určitom povolaní, a každá služba alebo funkcia, ktorá to pokračuje podporovať, prispieva k škode.
-- **Stereotypizácia**. Priraďovanie určitej skupine preddefinovaných vlastností. Napríklad jazykový preklad medzi angličtinou a turečtinou môže mať nepresnosti kvôli slovám s prenesenými stereotypnými súvislosťami s pohlavím.
+- **Rozdeľovanie zdrojov**, ak sa napríklad uprednostňuje jedno pohlavie alebo etnická skupina pred inou.
+- **Kvalita služieb**. Ak údaje trénujete len pre jeden konkrétny scenár, hoci skutočnosť je oveľa zložitejšia, výsledkom sú nekvalitné služby. Napríklad dávkovač mydla, ktorý nedokázal rozpoznať ľudí s tmavou pokožkou. [Odkaz](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Znevažovanie**. Nespravodlivo niečo alebo niekoho kritizovať a označovať. Napríklad technológia na označovanie obrázkov neslávne nesprávne označila obrázky ľudí s tmavou pokožkou ako gorily.
+- **Nadmerné alebo nedostatočné zastúpenie**. Ide o situáciu, keď určitá skupina nie je zastúpená v určitom povolaní, a každá služba alebo funkcia, ktorá tento stav naďalej podporuje, prispieva k škodám.
+- **Stereotypizácia**. Priraďovanie vopred stanovených vlastností určitej skupine. Napríklad systém prekladu medzi angličtinou a turečtinou môže obsahovať nepresnosti spôsobené slovami so stereotypnými rodovými asociáciami.
 
 ![preklad do turečtiny](../../../../translated_images/sk/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > preklad do turečtiny
@@ -48,115 +48,115 @@ AI systémy by mali zaobchádzať so všetkými spravodlivo a vyhnúť sa tomu, 
 ![preklad späť do angličtiny](../../../../translated_images/sk/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > preklad späť do angličtiny
 
-Pri navrhovaní a testovaní AI systémov musíme zabezpečiť, že AI je spravodlivá a nie je naprogramovaná tak, aby robila zaujaté alebo diskriminačné rozhodnutia, ktoré sú tiež zakázané pre ľudí. Zaručovanie spravodlivosti v AI a strojovom učení zostáva zložitou sociotechnickou výzvou.
+Pri navrhovaní a testovaní systémov AI musíme zaistiť, aby boli spravodlivé a neboli naprogramované na skreslené alebo diskriminačné rozhodnutia, ktoré je zakázané robiť aj ľuďom. Zaistenie spravodlivosti v AI a strojovom učení zostáva zložitou sociotechnickou výzvou. 
 
 ### Spoľahlivosť a bezpečnosť
 
-Na vybudovanie dôvery musia byť AI systémy spoľahlivé, bezpečné a konzistentné za normálnych i neočakávaných podmienok. Je dôležité vedieť, ako sa AI systémy budú správať v rôznych situáciách, najmä keď ide o odľahlé prípady. Pri tvorbe AI riešení je potrebné venovať veľkú pozornosť tomu, ako riešiť širokú škálu okolností, s ktorými sa AI riešenia môžu stretnúť. Napríklad autonómne vozidlo musí klásť bezpečnosť ľudí na prvé miesto. Preto musí AI poháňajúca auto zvážiť všetky možné scenáre, s ktorými sa môže auto stretnúť, ako nočná jazda, búrky alebo snehové víchrice, deti bežiace cez cestu, domáce zvieratá, cestné práce atď. Ako dobre dokáže AI systém spoľahlivo a bezpečne zvládnuť rôzne podmienky, odzrkadľuje úroveň predvídavosti, ktorú si dátový vedec alebo AI vývojár zvážil pri navrhovaní alebo testovaní systému.
+Aby sme si získali dôveru, systémy AI musia byť spoľahlivé, bezpečné a konzistentné za bežných aj neočakávaných podmienok. Je dôležité vedieť, ako sa budú systémy AI správať v rôznych situáciách, najmä v tých nezvyčajných. Pri vytváraní riešení AI sa treba výrazne zamerať na to, ako zvládnu širokú škálu situácií, s ktorými sa môžu stretnúť. Napríklad autonómne vozidlo musí klásť bezpečnosť ľudí na prvé miesto. AI, ktorá vozidlo poháňa, preto musí zohľadniť všetky možné situácie, s ktorými sa môže stretnúť, ako je jazda v noci, búrka či fujavica, deti prebiehajúce cez cestu, domáce zvieratá, práce na ceste a podobne. To, ako spoľahlivo a bezpečne systém AI zvláda širokú škálu podmienok, odráža mieru predvídavosti, ktorú dátový vedec alebo vývojár AI zohľadnil pri návrhu a testovaní systému.  
 
-> [🎥 Kliknite tu pre video: Spoľahlivosť a bezpečnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Kliknutím sem si pozriete video: Spoľahlivosť a bezpečnosť AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Inkluzívnosť
 
-AI systémy by mali byť navrhnuté tak, aby zapájali a posilňovali všetkých. Pri navrhovaní a implementácii AI systémov identifikujú dátoví vedci a vývojári AI potenciálne bariéry v systéme, ktoré by mohli neúmyselne vylučovať ľudí. Napríklad na svete je 1 miliarda ľudí so zdravotným postihnutím. Vďaka pokroku AI môžu jednoduchšie pristupovať k širokej škále informácií a príležitostí v každodennom živote. Riešením bariér sa vytvárajú príležitosti na inovácie a vývoj AI produktov s lepšími skúsenosťami, ktoré prospievajú všetkým.
+Systémy AI by mali byť navrhnuté tak, aby zapájali a posilňovali každého. Pri navrhovaní a implementácii systémov AI dátoví vedci a vývojári AI identifikujú a odstraňujú možné prekážky, ktoré by mohli ľudí neúmyselne vylúčiť. Na svete žije napríklad miliarda ľudí so zdravotným postihnutím. Vďaka pokroku v AI majú v každodennom živote jednoduchší prístup k širokej škále informácií a príležitostí. Odstraňovaním prekážok vznikajú príležitosti na inovácie a vývoj produktov AI, ktoré ponúkajú lepšie skúsenosti prospešné pre všetkých. 
 
-> [🎥 Kliknite tu pre video: Inkluzívnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Kliknutím sem si pozriete video: Inkluzívnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Bezpečnosť a súkromie
+### Bezpečnosť a súkromie 
 
-AI systémy by mali byť bezpečné a rešpektovať súkromie ľudí. Ľudia majú menšiu dôveru v systémy, ktoré ohrozujú ich súkromie, informácie alebo životy. Pri trénovaní modelov strojového učenia sa spoliehame na dáta na dosiahnutie najlepších výsledkov. Pri tomto procese je potrebné zvážiť pôvod údajov a ich integritu. Napríklad, či boli dáta podané používateľmi alebo sú verejne dostupné. Ďalej pri práci s dátami je nevyhnutné vyvíjať AI systémy, ktoré dokážu chrániť dôverné informácie a odolávať útokom. Ako AI získava na význame, ochrana súkromia a zabezpečenie dôležitých osobných a firemných informácií sa stáva čoraz kritickejšou a zložitejšou. Problémy s ochranou súkromia a bezpečnosťou dát si vyžadujú osobitnú pozornosť v AI, pretože prístup k dátam je nevyhnutný, aby AI systémy mohli robiť presné a informované predpovede a rozhodnutia o ľuďoch.
+Systémy AI by mali byť bezpečné a rešpektovať súkromie ľudí. Ľudia menej dôverujú systémom, ktoré ohrozujú ich súkromie, informácie alebo životy. Pri trénovaní modelov strojového učenia sa spoliehame na údaje, aby sme dosiahli čo najlepšie výsledky. Pritom treba zohľadniť pôvod a integritu údajov. Poskytol napríklad údaje používateľ alebo sú verejne dostupné? Pri práci s údajmi je potom nevyhnutné vytvárať systémy AI, ktoré dokážu chrániť dôverné informácie a odolávať útokom. S narastajúcim rozšírením AI je ochrana súkromia a zabezpečenie dôležitých osobných a obchodných informácií čoraz kritickejšie a zložitejšie. Otázkam ochrany súkromia a bezpečnosti údajov treba pri AI venovať mimoriadnu pozornosť, pretože prístup k údajom je nevyhnutný na to, aby systémy AI mohli prijímať presné a informované rozhodnutia a predpovede o ľuďoch. 
 
-> [🎥 Kliknite tu pre video: Bezpečnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Kliknutím sem si pozriete video: Bezpečnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Ako odvetvie sme dosiahli významné pokroky v oblasti ochrany súkromia a bezpečnosti, podstatne naštartované reguláciami ako GDPR (Všeobecné nariadenie o ochrane údajov).
-- Napriek tomu pri AI systémoch musíme uznať napätie medzi potrebou viac osobných údajov na zefektívnenie systémov a ochranou súkromia.
-- Rovnako ako pri príchode prepojených počítačov s internetom, dnes zaznamenávame výrazný nárast bezpečnostných problémov súvisiacich s AI.
-- Zároveň sme videli použitie AI na zlepšenie bezpečnosti. Napríklad väčšina moderných antivírusových skenerov dnes funguje pomocou AI heuristiky.
-- Musíme zabezpečiť, aby naše procesy dátovej vedy harmonicky zapadali do najnovších bezpečnostných a súkromných praktík.
+- Ako odvetvie sme dosiahli výrazný pokrok v oblasti súkromia a bezpečnosti, ku ktorému významne prispeli predpisy, ako je GDPR (Všeobecné nariadenie o ochrane údajov). 
+- Pri systémoch AI si však musíme uvedomiť rozpor medzi potrebou väčšieho množstva osobných údajov na vytváranie personalizovanejších a účinnejších systémov a ochranou súkromia. 
+- Podobne ako pri vzniku prepojených počítačov a internetu aj teraz pozorujeme prudký nárast bezpečnostných problémov súvisiacich s AI. 
+- Zároveň sme videli, že AI sa využíva na zlepšenie bezpečnosti. Väčšina moderných antivírusových skenerov dnes napríklad využíva heuristiku založenú na AI. 
+- Musíme zabezpečiť, aby sa naše procesy dátovej vedy hladko prepájali s najnovšími postupmi v oblasti ochrany súkromia a bezpečnosti. 
 
 
 ### Transparentnosť
-AI systémy by mali byť zrozumiteľné. Kľúčovou súčasťou transparentnosti je vysvetlenie správania AI systémov a ich komponentov. Zlepšenie porozumenia AI systémom vyžaduje, aby zainteresované strany pochopili, ako a prečo fungujú, aby mohli identifikovať potenciálne problémy s výkonom, bezpečnostné a súkromné obavy, predsudky, vylučujúce praktiky alebo neúmyselné výsledky. Tiež veríme, že tí, ktorí AI systémy používajú, by mali byť úprimní a otvorení o tom, kedy, prečo a ako ich nasadzujú, ako aj o obmedzeniach systémov, ktoré používajú. Napríklad ak banka používa AI systém na podporu svojich rozhodnutí o spotrebiteľských pôžičkách, je dôležité preskúmať výsledky a pochopiť, ktoré dáta ovplyvňujú odporúčania systému. Vlády začínajú regulovať AI naprieč odvetviami, takže dátoví vedci a organizácie musia vysvetliť, či AI systém spĺňa regulačné požiadavky, najmä keď dôjde k nežiaducemu výsledku.
+Systémy AI by mali byť zrozumiteľné. Kľúčovou súčasťou transparentnosti je vysvetlenie správania systémov AI a ich komponentov. Lepšie pochopenie systémov AI si vyžaduje, aby zainteresované strany rozumeli tomu, ako a prečo fungujú, a mohli tak identifikovať možné problémy s výkonom, obavy o bezpečnosť a súkromie, skreslenie, vylučujúce postupy či neúmyselné dôsledky. Zároveň sa domnievame, že používatelia systémov AI by mali otvorene a úprimne informovať o tom, kedy, prečo a ako sa rozhodli tieto systémy nasadiť, ako aj o ich obmedzeniach. Ak napríklad banka používa systém AI na podporu rozhodovania o spotrebiteľských úveroch, je dôležité preskúmať výsledky a pochopiť, ktoré údaje ovplyvňujú odporúčania systému. Vlády začínajú regulovať AI naprieč odvetviami, preto musia dátoví vedci a organizácie vysvetliť, či systém AI spĺňa regulačné požiadavky, najmä ak dôjde k nežiaducemu výsledku. 
 
-> [🎥 Kliknite tu pre video: Transparentnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Kliknutím sem si pozriete video: Transparentnosť v AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Pretože AI systémy sú také zložité, je ťažké pochopiť, ako fungujú a interpretovať výsledky.
-- Tento nedostatok porozumenia ovplyvňuje spôsob, akým sú tieto systémy spravované, prevádzkované a dokumentované.
-- Tento nedostatok porozumenia najmä ovplyvňuje rozhodnutia prijímané na základe výsledkov, ktoré tieto systémy produkujú.
+- Keďže sú systémy AI veľmi zložité, je ťažké pochopiť, ako fungujú, a interpretovať ich výsledky. 
+- Tento nedostatok porozumenia ovplyvňuje spôsob, akým sa tieto systémy spravujú, prevádzkujú a dokumentujú. 
+- Tento nedostatok porozumenia má ešte dôležitejší vplyv na rozhodnutia prijímané na základe výsledkov týchto systémov. 
 
-### Zodpovednosť
+### Zodpovednosť 
  
-Ľudia, ktorí navrhujú a nasadzujú AI systémy, musia byť zodpovední za to, ako ich systémy fungujú. Potreba zodpovednosti je obzvlášť dôležitá pri citlivých technológiách, ako je rozpoznávanie tváre. Nedávno rástol dopyt po technológii rozpoznávania tváre, najmä zo strany orgánov činných v trestnom konaní, ktoré vidia potenciál tejto technológie pri hľadaní nezvestných detí. Tieto technológie však môžu byť potenciálne zneužité vládou na ohrozenie základných slobôd občanov, napríklad umožnením nepretržitého sledovania určitých jednotlivcov. Preto dátoví vedci a organizácie musia byť zodpovední za to, ako ich AI systém vplýva na jednotlivcov alebo spoločnosť.
+Ľudia, ktorí navrhujú a nasadzujú systémy AI, musia niesť zodpovednosť za ich fungovanie. Zodpovednosť je mimoriadne dôležitá pri technológiách na citlivé účely, ako je rozpoznávanie tváre. V poslednom čase rastie dopyt po technológii rozpoznávania tváre, najmä zo strany orgánov činných v trestnom konaní, ktoré v nej vidia potenciál na účely, ako je hľadanie nezvestných detí. Vláda by však tieto technológie mohla zneužiť a ohroziť základné slobody občanov, napríklad umožnením nepretržitého sledovania konkrétnych osôb. Dátoví vedci a organizácie preto musia zodpovedať za to, ako ich systém AI vplýva na jednotlivcov alebo spoločnosť.
 
-[![Popredný výskumník AI varuje pred masovým sledovaním cez rozpoznávanie tváre](../../../../translated_images/sk/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoftov prístup k zodpovednej AI")
+[![Popredný výskumník v oblasti AI varuje pred masovým sledovaním pomocou rozpoznávania tváre](../../../../translated_images/sk/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Kliknite na obrázok vyššie pre video: Varovania pred masovým sledovaním cez rozpoznávanie tváre
+> 🎥 Kliknutím na obrázok vyššie si pozriete video: Varovanie pred masovým sledovaním pomocou rozpoznávania tváre 
 
-Nakoniec jedna z najväčších otázok pre našu generáciu, ktorá je prvou generáciou prinášajúcou AI do spoločnosti, je, ako zabezpečiť, aby počítače zostali zodpovedné ľuďom a aby ľudia, ktorí počítače navrhujú, zostali zodpovední všetkým ostatným.
+Jednou z najväčších otázok pre našu generáciu, ktorá ako prvá prináša AI do spoločnosti, je napokon to, ako zabezpečiť, aby počítače naďalej podliehali zodpovednosti voči ľuďom, a aby ľudia, ktorí počítače navrhujú, zodpovedali všetkým ostatným.
 
-## Hodnotenie dopadov
+## Posúdenie vplyvu 
 
-Pred trénovaním modelu strojového učenia je dôležité vykonať hodnotenie dopadov, aby ste pochopili účel AI systému; aké je zamýšľané použitie; kde bude nasadený; a kto bude so systémom interagovať. Toto je užitočné pre recenzentov alebo testerov hodnotiacich systém, aby vedeli, aké faktory brať do úvahy pri identifikácii potenciálnych rizík a očakávaných následkov.
+Pred trénovaním modelu strojového učenia je dôležité vykonať posúdenie vplyvu a porozumieť účelu systému AI, jeho zamýšľanému použitiu, miestu nasadenia a tomu, kto s ním bude pracovať. Tieto informácie sú užitočné pre hodnotiteľ(om) alebo testerov, ktorí pri vyhodnocovaní systému potrebujú vedieť, aké faktory zohľadniť pri identifikácii možných rizík a očakávaných dôsledkov.
 
-Nasledovné sú oblasti záujmu pri vykonávaní hodnotenia dopadov:
+Pri posudzovaní vplyvu sa zamerajte na tieto oblasti:
 
-* **Nežiadaný dopad na jednotlivcov**. Byť si vedomý akýchkoľvek obmedzení alebo požiadaviek, nepodporovaného použitia alebo známych limitácií, ktoré by mohli brániť výkonu systému, je kľúčové na zabezpečenie, že systém nebude použitý spôsobom, ktorý by mohol poškodiť jednotlivcov.
-* **Požiadavky na dáta**. Pochopenie, ako a kde systém použije dáta, umožňuje recenzentom preskúmať akékoľvek požiadavky na dáta, na ktoré by ste si mali dávať pozor (napr. GDPR alebo HIPAA regulácie). Ďalej preskúmajte, či zdroj alebo množstvo dát je dostatočné na tréning.
-* **Zhrnutie dopadov**. Zhromaždite zoznam potenciálnych škôd, ktoré by mohli vzniknúť použitím systému. Počas životného cyklu ML kontrolujte, či sú identifikované problémy zmiernené alebo riešené.
-* **Použiteľné ciele** pre každý zo šiestich základných princípov. Zhodnoťte, či sú ciele z každého princípu dosiahnuté a či existujú nejaké medzery.
-
-
-## Ladenie s zodpovednou AI
-
-Podobne ako pri ladení softvérovej aplikácie, ladanie AI systému je nevyhnutný proces identifikácie a riešenia problémov v systéme. Existuje mnoho faktorov, ktoré môžu ovplyvniť, že model nebude fungovať podľa očakávaní či zodpovedne. Väčšina tradičných metrík výkonu modelu sú kvantitatívne agregáty jeho výkonnosti, ktoré nie sú postačujúce na analýzu, ako model porušuje princípy zodpovednej AI. Navyše model strojového učenia je čiernou skrinkou, ktorá sťažuje pochopenie čo riadi jeho výsledok alebo poskytnutie vysvetlenia, keď urobí chybu. Neskôr v tomto kurze sa naučíme používať dashboard Zodpovednej AI na pomoc pri ladení AI systémov. Dashboard poskytuje komplexný nástroj pre dátových vedcov a vývojárov AI na vykonávanie:
-
-* **Analýzu chýb**. Na identifikáciu rozdelenia chýb modelu, ktoré môžu ovplyvniť spravodlivosť alebo spoľahlivosť systému.
-* **Prehľad modelu**. Na objavenie rozdielov vo výkonnosti modelu medzi dátovými skupinami.
-* **Analýzu dát**. Na pochopenie rozdelenia dát a identifikovanie prípadných predsudkov v dátach, ktoré by mohli viesť k problémom so spravodlivosťou, inkluzívnosťou a spoľahlivosťou.
-* **Interpretovateľnosť modelu**. Na pochopenie čo ovplyvňuje predikcie modelu. Pomáha to pri vysvetľovaní správania modelu, čo je dôležité pre transparentnosť a zodpovednosť.
+* **Nepriaznivý vplyv na jednotlivcov**.  Je nevyhnutné poznať všetky obmedzenia či požiadavky, nepodporované spôsoby použitia a známe nedostatky, ktoré bránia výkonu systému, aby sa zaistilo, že sa systém nebude používať spôsobom, ktorý by mohol jednotlivcom uškodiť.
+* **Požiadavky na údaje**.  Pochopenie toho, ako a kde bude systém používať údaje, umožňuje posudzovateľom preskúmať požiadavky na údaje, na ktoré treba myslieť (napr. predpisy o údajoch podľa GDPR alebo HIPAA). Okrem toho preskúmajte, či je zdroj alebo množstvo údajov dostatočné na trénovanie.
+* **Zhrnutie vplyvu**.  Zostavte zoznam možných škôd, ktoré by mohli vzniknúť pri používaní systému. Počas celého životného cyklu strojového učenia posudzujte, či sa identifikované problémy zmiernili alebo vyriešili.
+* **Príslušné ciele** pre každý zo šiestich základných princípov. Posúďte, či sa ciele jednotlivých princípov plnia a či existujú nejaké nedostatky.
 
 
-## 🚀 Výzva
+## Ladenie chýb so zodpovednou AI  
+
+Podobne ako pri ladení softvérovej aplikácie je ladenie systému AI nevyhnutným procesom identifikácie a riešenia problémov v systéme. Výkon modelu, ktorý nezodpovedá očakávaniam alebo zásadám zodpovednosti, môže ovplyvniť mnoho faktorov. Väčšina tradičných metrík výkonu modelu predstavuje súhrnné číselné ukazovatele, ktoré nestačia na analýzu toho, ako model porušuje princípy zodpovednej AI. Model strojového učenia je navyše čierna skrinka, preto je ťažké pochopiť, čo ovplyvnilo jeho výsledok, alebo vysvetliť, prečo urobil chybu. Neskôr v kurze sa naučíme používať panel Responsible AI na pomoc pri ladení systémov AI. Panel poskytuje dátovým vedcom a vývojárom AI komplexný nástroj na vykonávanie týchto úloh:
+
+* **Analýza chýb**.  Identifikácia rozloženia chýb modelu, ktoré môže ovplyvniť spravodlivosť alebo spoľahlivosť systému.
+* **Prehľad modelu**. Zisťovanie rozdielov vo výkone modelu medzi skupinami údajov.
+* **Analýza údajov**.  Pochopenie rozloženia údajov a identifikácia možného skreslenia v údajoch, ktoré by mohlo viesť k problémom so spravodlivosťou, inkluzívnosťou a spoľahlivosťou.
+* **Interpretovateľnosť modelu**. Pochopenie toho, čo ovplyvňuje predpovede modelu. Pomáha to vysvetliť správanie modelu, čo je dôležité pre transparentnosť a zodpovednosť.
+
+
+## 🚀 Výzva 
  
-Aby sme zabránili vzniku škôd už na prvom mieste, mali by sme:
+Aby sme hneď od začiatku predchádzali škodám, mali by sme: 
 
-- mať rozmanité zázemie a pohľady medzi ľuďmi pracujúcimi na systémoch
-- investovať do dátových súborov, ktoré odrážajú rozmanitosť našej spoločnosti
-- vyvíjať lepšie metódy počas celého životného cyklu strojového učenia na odhaľovanie a nápravu nezodpovednej AI, keď k nej dôjde
+- zabezpečiť, aby sa na práci so systémami podieľali ľudia s rôznorodým zázemím a názormi 
+- investovať do súborov údajov, ktoré odrážajú rozmanitosť našej spoločnosti 
+- v priebehu celého životného cyklu strojového učenia vyvíjať lepšie metódy na odhaľovanie a nápravu nezodpovednej AI, keď sa objaví 
 
-Premyslite si reálne situácie, kde je nedôveryhodnosť modelu zjavná pri tvorbe a používaní modelu. Čo ešte by sme mali zvážiť?
+Zamyslite sa nad skutočnými situáciami, v ktorých sa pri vytváraní a používaní modelu prejaví jeho nedôveryhodnosť. Čo ďalšie by sme mali zvážiť? 
 
-## [Po prednáške kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samostatné štúdium 
  
-V tejto lekcii ste sa naučili základy konceptov spravodlivosti a nespravodlivosti v strojovom učení.
+V tejto lekcii ste sa naučili základy pojmov spravodlivosti a nespravodlivosti v strojovom učení.  
  
-Pozrite si tento workshop na hlbšie preskúmanie tém:
+Pozrite si tento workshop a podrobnejšie sa oboznámte s témami: 
 
-- V snahe o zodpovednú AI: prinášanie princípov do praxe od Besmira Nushi, Mehrnoosh Sameki a Amit Sharma
+- V záujme zodpovednej AI: Od princípov k praxi, autori Besmira Nushi, Mehrnoosh Sameki a Amit Sharma
 
-[![Responsible AI Toolbox: Open-source rámec na budovanie zodpovednej AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Open-source rámec na budovanie zodpovednej AI")
+[![Súprava nástrojov Responsible AI: open-source framework na tvorbu zodpovednej umelej inteligencie](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Kliknite na obrázok vyššie pre video: RAI Toolbox: Open-source rámec na budovanie zodpovednej AI od Besmira Nushi, Mehrnoosh Sameki a Amit Sharma
+> 🎥 Kliknutím na obrázok vyššie si pozrite video: Súprava nástrojov Responsible AI: open-source framework na tvorbu zodpovednej umelej inteligencie od Besmiry Nushi, Mehrnoosh Sameki a Amita Sharmu
 
-Tiež si prečítajte: 
+Pozrite si aj: 
 
-- Microsoft centrum zdrojov pre RAI: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Centrum zdrojov Microsoftu pre zodpovednú umelú inteligenciu: [Zdroje o zodpovednej umelej inteligencii – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoft výskumná skupina FATE: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Výskumná skupina FATE spoločnosti Microsoft: [FATE: Férovosť, zodpovednosť, transparentnosť a etika v umelej inteligencii – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-RAI Toolbox: 
+Súprava nástrojov Responsible AI: 
 
-- [GitHub repozitár Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
+- [Úložisko GitHub súpravy nástrojov Responsible AI](https://github.com/microsoft/responsible-ai-toolbox)
 
-Prečítajte si o nástrojoch Azure Machine Learning na zabezpečenie spravodlivosti:
+Prečítajte si o nástrojoch Azure Machine Learning na zabezpečenie férovosti:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Zadanie
 
-[Preskúmajte RAI Toolbox](assignment.md)
+[Preskúmajte súpravu nástrojov Responsible AI](assignment.md)
 
 ---
 

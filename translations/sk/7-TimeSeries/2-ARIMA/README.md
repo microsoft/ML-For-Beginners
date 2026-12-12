@@ -1,44 +1,44 @@
 # Predpovedanie časových radov pomocou ARIMA
 
-V predchádzajúcej lekcii ste sa dozvedeli niečo o predpovedaní časových radov a načítali ste dataset zobrazujúci výkyvy elektrického zaťaženia v priebehu času.
+V predchádzajúcej lekcii ste sa dozvedeli niečo o predpovedaní časových radov a načítali ste súbor údajov znázorňujúci kolísanie elektrického zaťaženia v priebehu určitého obdobia.
 
-[![Úvod do ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Úvod do ARIMA")
+[![Úvod do ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Kliknite na obrázok vyššie pre video: Stručný úvod do modelov ARIMA. Príklad je spracovaný v R, ale koncepty sú univerzálne.
+> 🎥 Kliknutím na obrázok vyššie si pozrite video: Stručný úvod do modelov ARIMA. Príklad je vytvorený v jazyku R, no uvedené koncepty sú univerzálne.
 
-## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Úvod
 
-V tejto lekcii objavíte konkrétny spôsob vytvárania modelov pomocou [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Modely ARIMA sú obzvlášť vhodné na prispôsobenie údajov, ktoré vykazujú [ne-stacionárnosť](https://wikipedia.org/wiki/Stationary_process).
+V tejto lekcii sa oboznámite s konkrétnym spôsobom tvorby modelov pomocou [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Modely ARIMA sú obzvlášť vhodné na prispôsobenie údajom, ktoré vykazujú [nestacionaritu](https://wikipedia.org/wiki/Stationary_process).
 
-## Všeobecné koncepty
+## Všeobecné pojmy
 
-Aby ste mohli pracovať s ARIMA, musíte poznať niektoré základné pojmy:
+Aby ste mohli pracovať s ARIMA, mali by ste poznať niekoľko pojmov:
 
-- 🎓 **Stacionárnosť**. Z pohľadu štatistiky stacionárnosť označuje údaje, ktorých distribúcia sa nemení pri posune v čase. Ne-stacionárne údaje vykazujú výkyvy spôsobené trendmi, ktoré je potrebné transformovať na analýzu. Sezónnosť, napríklad, môže spôsobovať výkyvy v údajoch a môže byť eliminovaná procesom 'sezónneho diferenciovania'.
+- 🎓 **Stacionarita**. Zo štatistického hľadiska stacionarita označuje údaje, ktorých rozdelenie sa pri posune v čase nemení. Nestacionárne údaje teda vykazujú kolísanie spôsobené trendmi, ktoré treba pred analýzou transformovať. Kolísanie údajov môže napríklad spôsobovať sezónnosť, ktorú možno odstrániť procesom „sezónneho diferencovania“.
 
-- 🎓 **[Diferencovanie](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferencovanie údajov, opäť z pohľadu štatistiky, označuje proces transformácie ne-stacionárnych údajov na stacionárne odstránením ich ne-konštantného trendu. "Diferencovanie odstraňuje zmeny v úrovni časového radu, eliminuje trend a sezónnosť a následne stabilizuje priemer časového radu." [Štúdia od Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Diferencovanie](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferencovanie údajov zo štatistického hľadiska označuje proces transformácie nestacionárnych údajov na stacionárne odstránením ich nekonštantného trendu. „Diferencovanie odstraňuje zmeny úrovne časového radu, čím eliminuje trend a sezónnosť a následne stabilizuje priemer časového radu.“ [Článok od Shixionga a kol.](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA v kontexte časových radov
 
-Rozložme časti ARIMA, aby sme lepšie pochopili, ako nám pomáha modelovať časové rady a robiť predpovede.
+Rozoberme si jednotlivé časti ARIMA, aby sme lepšie pochopili, ako nám pomáha modelovať časové rady a predpovedať ich hodnoty.
 
-- **AR - AutoRegresívne**. Autoregresívne modely, ako naznačuje názov, sa pozerajú 'späť' v čase, aby analyzovali predchádzajúce hodnoty vo vašich údajoch a robili o nich predpoklady. Tieto predchádzajúce hodnoty sa nazývajú 'oneskorenia'. Príkladom by mohli byť údaje zobrazujúce mesačný predaj ceruziek. Každý mesačný súčet predaja by sa považoval za 'vyvíjajúcu sa premennú' v datasete. Tento model je postavený tak, že "vyvíjajúca sa premenná záujmu je regresovaná na svoje oneskorené (t.j. predchádzajúce) hodnoty." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – autoregresia**. Autoregresívne modely, ako naznačuje ich názov, sa pri analýze predchádzajúcich hodnôt v údajoch a vytváraní predpokladov o nich pozerajú do minulosti. Tieto predchádzajúce hodnoty sa nazývajú oneskorenia. Príkladom môžu byť údaje o mesačnom predaji ceruziek. Celkový predaj za každý mesiac by sa v súbore údajov považoval za „vyvíjajúcu sa premennú“. Tento model je zostavený tak, že „vyvíjajúca sa premenná, ktorá nás zaujíma, sa regresuje na vlastné oneskorené (t. j. predchádzajúce) hodnoty“. [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integrované**. Na rozdiel od podobných modelov 'ARMA', 'I' v ARIMA označuje jeho *[integrovaný](https://wikipedia.org/wiki/Order_of_integration)* aspekt. Údaje sú 'integrované', keď sa aplikujú kroky diferenciovania na elimináciu ne-stacionárnosti.
+- **I – integrovaná zložka**. Na rozdiel od podobných modelov „ARMA“ sa písmeno „I“ v skratke ARIMA vzťahuje na jej *[integrovanú](https://wikipedia.org/wiki/Order_of_integration)* zložku. Údaje sú „integrované“, keď sa na odstránenie nestacionarity použijú kroky diferencovania.
 
-- **MA - Pohyblivý priemer**. [Pohyblivý priemer](https://wikipedia.org/wiki/Moving-average_model) v tomto modeli označuje výstupnú premennú, ktorá je určená pozorovaním aktuálnych a minulých hodnôt oneskorení.
+- **MA – kĺzavý priemer**. Zložka [kĺzavého priemeru](https://wikipedia.org/wiki/Moving-average_model) tohto modelu označuje výstupnú premennú určenú na základe pozorovania aktuálnych a minulých hodnôt oneskorení.
 
-Zhrnutie: ARIMA sa používa na prispôsobenie modelu špeciálnej forme údajov časových radov čo najpresnejšie.
+Zhrnutie: ARIMA sa používa na čo najpresnejšie prispôsobenie modelu špecifickej forme údajov časového radu.
 
-## Cvičenie - vytvorte model ARIMA
+## Cvičenie – zostavenie modelu ARIMA
 
-Otvorte [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) priečinok v tejto lekcii a nájdite súbor [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Otvorte [_/pracovný_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) priečinok v tejto lekcii a nájdite súbor [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Spustite notebook na načítanie knižnice `statsmodels` pre Python; túto budete potrebovať pre modely ARIMA.
+1. Spustením notebooku načítajte `statsmodels` knižnicu Pythonu; budete ju potrebovať pre modely ARIMA.
 
-1. Načítajte potrebné knižnice.
+1. Načítajte potrebné knižnice
 
 1. Teraz načítajte niekoľko ďalších knižníc užitočných na vykresľovanie údajov:
 
@@ -63,14 +63,14 @@ Otvorte [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Načítajte údaje zo súboru `/data/energy.csv` do Pandas dataframe a pozrite sa na ne:
+1. Načítajte údaje zo súboru `/data/energy.csv` do dátového rámca Pandas a prezrite si ich:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Vykreslite všetky dostupné údaje o energii od januára 2012 do decembra 2014. Nemalo by vás nič prekvapiť, keďže sme tieto údaje videli v predchádzajúcej lekcii:
+1. Vykreslite všetky dostupné údaje o energii za obdobie od januára 2012 do decembra 2014. Nemalo by vás nič prekvapiť, keďže tieto údaje sme videli v predchádzajúcej lekcii:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,20 +79,20 @@ Otvorte [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
     plt.show()
     ```
 
-    Teraz vytvorme model!
+    Teraz zostavme model!
 
-### Vytvorte tréningové a testovacie datasety
+### Vytvorenie tréningovej a testovacej množiny údajov
 
-Keď sú vaše údaje načítané, môžete ich rozdeliť na tréningovú a testovaciu množinu. Model budete trénovať na tréningovej množine. Ako obvykle, po dokončení tréningu modelu vyhodnotíte jeho presnosť pomocou testovacej množiny. Musíte zabezpečiť, aby testovacia množina pokrývala neskoršie obdobie v čase ako tréningová množina, aby ste zabezpečili, že model nezíska informácie z budúcich časových období.
+Údaje sú teraz načítané, takže ich môžete rozdeliť na tréningovú a testovaciu množinu. Model natrénujete na tréningovej množine. Ako zvyčajne po dokončení trénovania vyhodnotíte jeho presnosť pomocou testovacej množiny. Uistite sa, že testovacia množina pokrýva neskoršie obdobie než tréningová množina, aby model nezískal informácie z budúcich časových období.
 
-1. Priraďte dvojmesačné obdobie od 1. septembra do 31. októbra 2014 tréningovej množine. Testovacia množina bude zahŕňať dvojmesačné obdobie od 1. novembra do 31. decembra 2014:
+1. Do tréningovej množiny vyčleňte dvojmesačné obdobie od 1. septembra do 31. októbra 2014. Testovacia množina bude zahŕňať dvojmesačné obdobie od 1. novembra do 31. decembra 2014:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Keďže tieto údaje odrážajú dennú spotrebu energie, existuje silný sezónny vzor, ale spotreba je najviac podobná spotrebe v nedávnych dňoch.
+    Keďže tieto údaje vyjadrujú dennú spotrebu energie, vykazujú výraznú sezónnosť, no spotreba sa najviac podobá spotrebe v posledných dňoch.
 
 1. Vizualizujte rozdiely:
 
@@ -105,17 +105,17 @@ Keď sú vaše údaje načítané, môžete ich rozdeliť na tréningovú a test
     plt.show()
     ```
 
-    ![tréningové a testovacie údaje](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![tréningové a testovacie údaje](../../../../translated_images/sk/train-test.8928d14e5b91fc94.webp)
 
-    Preto by malo byť dostatočné použiť relatívne malé časové okno na tréning údajov.
+    Therefore, using a relatively small window of time for training the data should be sufficient.
 
-    > Poznámka: Keďže funkcia, ktorú používame na prispôsobenie modelu ARIMA, používa validáciu v rámci vzorky počas prispôsobovania, vynecháme validačné údaje.
+    > Note: Since the function we use to fit the ARIMA model uses in-sample validation during fitting, we will omit validation data.
 
-### Pripravte údaje na tréning
+### Príprava údajov na trénovanie
 
-Teraz musíte pripraviť údaje na tréning filtrovaním a škálovaním údajov. Filtrovanie datasetu zahŕňa zahrnutie iba potrebných časových období a stĺpcov, a škálovanie zabezpečuje, že údaje sú projektované v intervale 0,1.
+Teraz treba údaje pripraviť na trénovanie filtrovaním a škálovaním. Filtrujte súbor údajov tak, aby obsahoval iba potrebné časové obdobia a stĺpce, a škálujte ho, aby sa hodnoty nachádzali v intervale 0 až 1.
 
-1. Filtrovanie pôvodného datasetu na zahrnutie iba vyššie uvedených časových období na množinu a zahrnutie iba potrebného stĺpca 'load' plus dátum:
+1. Filtrujte pôvodný súbor údajov tak, aby pre každú množinu obsahoval iba uvedené časové obdobia a len potrebný stĺpec „load“ a dátum:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +125,14 @@ Teraz musíte pripraviť údaje na tréning filtrovaním a škálovaním údajov
     print('Test data shape: ', test.shape)
     ```
 
-    Môžete vidieť tvar údajov:
+    Môžete si pozrieť tvar údajov:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Škálovanie údajov do rozsahu (0, 1).
+1. Škálujte údaje tak, aby boli v rozsahu (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +140,7 @@ Teraz musíte pripraviť údaje na tréning filtrovaním a škálovaním údajov
     train.head(10)
     ```
 
-1. Vizualizujte pôvodné vs. škálované údaje:
+1. Vizualizujte pôvodné a škálované údaje:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +148,40 @@ Teraz musíte pripraviť údaje na tréning filtrovaním a škálovaním údajov
     plt.show()
     ```
 
-    ![pôvodné](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![pôvodné](../../../../translated_images/sk/original.b2b15efe0ce92b87.webp)
 
-    > Pôvodné údaje
+    > The original data
 
-    ![škálované](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/sk/scaled.e35258ca5cd3d43f.webp)
 
-    > Škálované údaje
+    > The scaled data
 
-1. Teraz, keď ste kalibrovali škálované údaje, môžete škálovať testovacie údaje:
+1. Po úprave škálovaných údajov môžete škálovať aj testovacie údaje:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### Implementujte ARIMA
+### Implementácia ARIMA
 
-Je čas implementovať ARIMA! Teraz použijete knižnicu `statsmodels`, ktorú ste nainštalovali skôr.
+Je čas implementovať ARIMA! Teraz použijete knižnicu `statsmodels` ktorú ste nainštalovali skôr.
 
-Teraz musíte postupovať podľa niekoľkých krokov:
+Teraz treba vykonať niekoľko krokov
 
-   1. Definujte model volaním `SARIMAX()` a zadaním parametrov modelu: parametre p, d a q, a parametre P, D a Q.
-   2. Pripravte model na tréningové údaje volaním funkcie fit().
-   3. Vytvorte predpovede volaním funkcie `forecast()` a špecifikovaním počtu krokov (tzv. `horizont`) na predpovedanie.
+   1. Definujte model volaním `SARIMAX()` a zadaním parametrov modelu: p, d a q, ako aj P, D a Q.
+   2. Pripravte model na tréningové údaje volaním funkcie fit() .
+   3. Vytvorte predpovede volaním funkcie `forecast()` a zadaním počtu krokov (ktoré `horizon`) sa majú predpovedať.
 
-> 🎓 Na čo slúžia všetky tieto parametre? V modeli ARIMA existujú 3 parametre, ktoré sa používajú na modelovanie hlavných aspektov časového radu: sezónnosť, trend a šum. Tieto parametre sú:
+> 🎓 Na čo slúžia všetky tieto parametre? Model ARIMA používa tri parametre, ktoré pomáhajú modelovať hlavné vlastnosti časového radu: sezónnosť, trend a šum. Tieto parametre sú:
 
-`p`: parameter spojený s autoregresívnym aspektom modelu, ktorý zahŕňa *minulé* hodnoty.
-`d`: parameter spojený s integrovanou časťou modelu, ktorý ovplyvňuje množstvo *diferencovania* (🎓 pamätáte si diferenciovanie 👆?) aplikovaného na časový rad.
-`q`: parameter spojený s aspektom pohyblivého priemeru modelu.
+`p`: parameter súvisiaci s autoregresívnou zložkou modelu, ktorá zahŕňa *minulé* hodnoty.
+`d`: parameter súvisiaci s integrovanou zložkou modelu, ktorý ovplyvňuje mieru *diferencovania* (🎓 Pamätáte si na diferencovanie 👆?) použitého na časový rad.
+`q`: parameter súvisiaci so zložkou kĺzavého priemeru modelu.
 
-> Poznámka: Ak vaše údaje majú sezónny aspekt - čo tieto majú -, používame sezónny model ARIMA (SARIMA). V takom prípade musíte použiť ďalšiu sadu parametrov: `P`, `D` a `Q`, ktoré opisujú rovnaké asociácie ako `p`, `d` a `q`, ale zodpovedajú sezónnym komponentom modelu.
+> Poznámka: Ak vaše údaje vykazujú sezónnosť – ako je to aj v tomto prípade –, použijeme sezónny model ARIMA (SARIMA). V takom prípade treba použiť ďalšiu skupinu parametrov: `P`, `D`, a `Q` ktoré vyjadrujú rovnaké vzťahy ako `p`, `d`, a `q`, no zodpovedajú sezónnym zložkám modelu.
 
-1. Začnite nastavením preferovanej hodnoty horizontu. Skúsme 3 hodiny:
+1. Najprv nastavte požadovanú hodnotu horizontu. Skúsme 3 hodiny:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +189,9 @@ Teraz musíte postupovať podľa niekoľkých krokov:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Výber najlepších hodnôt pre parametre modelu ARIMA môže byť náročný, pretože je čiastočne subjektívny a časovo náročný. Môžete zvážiť použitie funkcie `auto_arima()` z knižnice [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Výber najlepších hodnôt parametrov modelu ARIMA môže byť náročný, pretože je do istej miery subjektívny a časovo náročný. Môžete zvážiť použitie funkcie `auto_arima()` z knižnice [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Zatiaľ skúste manuálne výbery na nájdenie dobrého modelu.
+1. Zatiaľ skúste manuálne vybrať niekoľko hodnôt a nájsť vhodný model.
 
     ```python
     order = (4, 1, 0)
@@ -203,28 +203,28 @@ Teraz musíte postupovať podľa niekoľkých krokov:
     print(results.summary())
     ```
 
-    Tlačí sa tabuľka výsledkov.
+    Vypíše sa tabuľka výsledkov.
 
 Vytvorili ste svoj prvý model! Teraz musíme nájsť spôsob, ako ho vyhodnotiť.
 
-### Vyhodnoťte svoj model
+### Vyhodnotenie modelu
 
-Na vyhodnotenie modelu môžete použiť tzv. `walk forward` validáciu. V praxi sa modely časových radov pretrénujú vždy, keď sú k dispozícii nové údaje. To umožňuje modelu robiť najlepšiu predpoveď v každom časovom kroku.
+Pri vyhodnocovaní modelu môžete vykonať takzvané `walk forward` overovanie. V praxi sa modely časových radov znova trénujú vždy, keď sú k dispozícii nové údaje. Model tak môže v každom časovom kroku vytvoriť čo najlepšiu predpoveď.
 
-Začnite na začiatku časového radu pomocou tejto techniky, trénujte model na tréningovej množine údajov. Potom urobte predpoveď na ďalší časový krok. Predpoveď sa vyhodnotí oproti známej hodnote. Tréningová množina sa potom rozšíri o známu hodnotu a proces sa opakuje.
+Pomocou tejto techniky začnite na začiatku časového radu a natrénujte model na tréningovej množine údajov. Potom predpovedzte hodnotu v nasledujúcom časovom kroku. Predpoveď sa porovná so známou hodnotou. Tréningová množina sa následne rozšíri o túto známu hodnotu a postup sa zopakuje.
 
-> Poznámka: Mali by ste udržiavať pevné okno tréningovej množiny pre efektívnejší tréning, takže vždy, keď pridáte novú pozorovanie do tréningovej množiny, odstránite pozorovanie zo začiatku množiny.
+> Poznámka: Aby bolo trénovanie efektívnejšie, ponechajte okno tréningovej množiny pevne veľké. Zakaždým, keď do nej pridáte nové pozorovanie, odstráňte pozorovanie zo začiatku množiny.
 
-Tento proces poskytuje robustnejšie odhady toho, ako bude model fungovať v praxi. Avšak, prichádza s výpočtovými nákladmi na vytvorenie toľkých modelov. To je prijateľné, ak sú údaje malé alebo ak je model jednoduchý, ale môže byť problémom pri veľkom rozsahu.
+Tento postup poskytuje spoľahlivejší odhad toho, ako sa bude model správať v praxi. Vyžaduje si však vytvorenie veľkého počtu modelov, čo je výpočtovo náročné. Pri malom objeme údajov alebo jednoduchom modeli to neprekáža, pri veľkom rozsahu však môže ísť o problém.
 
-Walk-forward validácia je zlatým štandardom hodnotenia modelov časových radov a odporúča sa pre vaše vlastné projekty.
+Postupné overovanie vpred je zlatým štandardom vyhodnocovania modelov časových radov a odporúčame ho aj vo vašich projektoch.
 
-1. Najskôr vytvorte testovací dátový bod pre každý krok HORIZONTU.
+1. Najprv vytvorte testovací dátový bod pre každý krok HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
@@ -239,9 +239,9 @@ Walk-forward validácia je zlatým štandardom hodnotenia modelov časových rad
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Údaje sa horizontálne posúvajú podľa bodu horizontu.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Urobte predpovede na testovacích údajoch pomocou tohto prístupu posuvného okna v slučke veľkosti dĺžky testovacích údajov:
+1. Pomocou tohto prístupu s posuvným oknom vytvárajte predpovede pre testovacie údaje v cykle, ktorého počet opakovaní zodpovedá dĺžke testovacích údajov:
 
     ```python
     %%time
@@ -271,7 +271,7 @@ Walk-forward validácia je zlatým štandardom hodnotenia modelov časových rad
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Môžete sledovať, ako prebieha tréning:
+    Môžete sledovať priebeh trénovania:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +296,7 @@ Walk-forward validácia je zlatým štandardom hodnotenia modelov časových rad
     ```
 
     Výstup
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | timestamp | h   | predpoveď | skutočná hodnota   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,18 +304,19 @@ Walk-forward validácia je zlatým štandardom hodnotenia modelov časových rad
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Pozorujte predpoveď hodinových údajov v porovnaní so skutočným zaťažením. Aká presná je táto predpoveď?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### Skontrolujte presnosť modelu
 
-Skontrolujte presnosť svojho modelu testovaním jeho strednej absolútnej percentuálnej chyby (MAPE) na všetkých predpovediach.
-> **🧮 Ukáž mi matematiku**
+Presnosť modelu skontrolujete testovaním jeho priemernej absolútnej percentuálnej chyby (MAPE) vo všetkých predikciách.
+
+> **🧮 Ukážte mi matematiku**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/sk/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) sa používa na zobrazenie presnosti predpovede ako pomeru definovaného vyššie uvedeným vzorcom. Rozdiel medzi skutočnou hodnotou a predpovedanou hodnotou je vydelený skutočnou hodnotou. 
->
-> "Absolútna hodnota v tomto výpočte sa sčíta pre každý predpovedaný bod v čase a vydelí sa počtom prispôsobených bodov n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) sa používa na vyjadrenie presnosti predikcie ako pomeru definovaného vyššie uvedeným vzorcom. Rozdiel medzi skutočnou<sub>t</sub> a predikovanou<sub>t</sub> sa vydelí skutočnou<sub>t</sub>. „Absolútna hodnota v tomto výpočte sa sčíta pre každý predikovaný časový bod a vydelí počtom prispôsobených bodov n.“ [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
 1. Vyjadrite rovnicu v kóde:
 
     ```python
@@ -330,9 +331,9 @@ Skontrolujte presnosť svojho modelu testovaním jeho strednej absolútnej perce
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE predpovede pre jeden krok:  0.5570581332313952 %
+    MAPE predikcie na jeden krok:  0.5570581332313952 %
 
-1. Vytlačte MAPE pre viac krokov:
+1. Vypíšte MAPE viacstupňovej predikcie:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +343,12 @@ Skontrolujte presnosť svojho modelu testovaním jeho strednej absolútnej perce
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Nízke číslo je najlepšie: zvážte, že predpoveď s MAPE 10 je odchýlená o 10 %.
+    Čím nižšie číslo, tým lepšie: predikcia s MAPE 10 sa v priemere líši o 10 %.
 
-1. Ale ako vždy, je jednoduchšie vidieť tento typ merania presnosti vizuálne, takže si to zobrazme na grafe:
+1. Ako vždy, tento druh merania presnosti sa však ľahšie posudzuje vizuálne, preto si ho znázornime v grafe:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +359,8 @@ Skontrolujte presnosť svojho modelu testovaním jeho strednej absolútnej perce
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,27 +373,29 @@ Skontrolujte presnosť svojho modelu testovaním jeho strednej absolútnej perce
     plt.show()
     ```
 
-    ![model časovej rady](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![model časového radu](../../../../translated_images/sk/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Veľmi pekný graf, ktorý ukazuje model s dobrou presnosťou. Skvelá práca!
+🏆 Veľmi pekný graf zobrazujúci model s dobrou presnosťou. Výborne!!
 
 ---
 
 ## 🚀Výzva
 
-Preskúmajte spôsoby testovania presnosti modelu časovej rady. V tejto lekcii sa dotýkame MAPE, ale existujú aj iné metódy, ktoré by ste mohli použiť? Preskúmajte ich a pridajte poznámky. Užitočný dokument nájdete [tu](https://otexts.com/fpp2/accuracy.html)
+Preskúmajte rôzne spôsoby testovania presnosti modelu časového radu. V tejto lekcii sme sa venovali MAPE, ale existujú aj iné metódy? Vyhľadajte ich a urobte si o nich poznámky. Užitočný dokument nájdete [tu](https://otexts.com/fpp2/accuracy.html)
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Prehľad & Samoštúdium
+## Opakovanie a samostatné štúdium
 
-Táto lekcia sa dotýka iba základov predpovedania časových radov pomocou ARIMA. Venujte čas prehĺbeniu svojich znalostí preskúmaním [tohto repozitára](https://microsoft.github.io/forecasting/) a jeho rôznych typov modelov, aby ste sa naučili ďalšie spôsoby vytvárania modelov časových radov.
+Táto lekcia sa zaoberá iba základmi predpovedania časových radov pomocou ARIMA. Nájdite si čas na prehĺbenie svojich vedomostí a preskúmajte [tento repozitár](https://microsoft.github.io/forecasting/) a jeho rôzne typy modelov, aby ste sa dozvedeli o ďalších spôsoboch tvorby modelov časových radov.
 
 ## Zadanie
 
-[Nový ARIMA model](assignment.md)
+[Nový model ARIMA](assignment.md)
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

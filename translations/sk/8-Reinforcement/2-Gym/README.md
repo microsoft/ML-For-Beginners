@@ -1,34 +1,34 @@
-# CartPole korčuľovanie
+# Korčuľovanie v CartPole
 
-Problém, ktorý sme riešili v predchádzajúcej lekcii, sa môže javiť ako odľahčený problém, ktorý nie je naozaj použiteľný v reálnych situáciách. To však nie je pravda, pretože mnohé problémy zo skutočného sveta zdieľajú tento scenár - vrátane hrania šachu alebo Go. Sú podobné, pretože máme šachovnicu s danými pravidlami a **diskrétny stav**.
+Problém, ktorý sme riešili v predchádzajúcej lekcii, sa môže zdať ako hračka, ktorá sa v skutočných situáciách veľmi nehodí. Nie je to tak, pretože podobný scenár majú aj mnohé problémy z reálneho sveta – napríklad hranie šachu alebo hry Go. Sú podobné, pretože aj tu máme hraciu plochu s danými pravidlami a **diskrétny stav**.
 
-## [Prednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Úvod
 
-V tejto lekcii aplikujeme rovnaké princípy Q-Learningu na problém s **kontinuálnym stavom**, teda stavom, ktorý je určený jedným alebo viacerými reálnymi číslami. Budeme riešiť nasledujúci problém:
+V tejto lekcii použijeme rovnaké princípy Q-Learningu na problém so **spojitým stavom**, teda stavom určeným jedným alebo viacerými reálnymi číslami. Budeme sa zaoberať nasledujúcim problémom:
 
-> **Problém**: Ak chce Peter uniknúť vlkovi, musí sa vedieť pohybovať rýchlejšie. Ukážeme si, ako sa Peter môže naučiť korčuľovať, konkrétne ako udržať rovnováhu, pomocou Q-Learningu.
+> **Problém**: Ak chce Peter uniknúť vlkovi, musí sa vedieť pohybovať rýchlejšie. Ukážeme si, ako sa Peter môže naučiť korčuľovať, a najmä udržať rovnováhu pomocou Q-Learningu.
 
-![Veľký únik!](../../../../translated_images/sk/escape.18862db9930337e3.webp)
+![Veľký útek!](../../../../translated_images/sk/escape.18862db9930337e3.webp)
 
-> Peter a jeho priatelia sú kreatívni, aby unikli vlkovi! Obrázok od [Jen Looper](https://twitter.com/jenlooper)
+> Peter a jeho priatelia vymyslia kreatívny spôsob, ako uniknúť vlkovi! Obrázok od [Jen Looper](https://twitter.com/jenlooper)
 
-Použijeme zjednodušenú verziu balančného problému známeho ako **CartPole**. V svete cartpole máme horizontálny posuvník, ktorý sa môže pohybovať doľava alebo doprava, a cieľom je vyvážiť vertikálnu tyč na vrchu posuvníka.
+Použijeme zjednodušenú verziu udržiavania rovnováhy známu ako problém **CartPole** . Vo svete cartpole máme vodorovnú plošinu, ktorá sa môže pohybovať doľava alebo doprava, a cieľom je udržať zvislú tyč v rovnováhe na plošine.
 
-<img alt="cartpole" src="../../../../translated_images/sk/cartpole.b5609cc0494a14f7.webp" width="200"/>
+<img alt="a cartpole" src="../../../../translated_images/sk/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
 ## Predpoklady
 
-V tejto lekcii použijeme knižnicu s názvom **OpenAI Gym** na simuláciu rôznych **prostredí**. Môžete spustiť kód tejto lekcie lokálne (napr. z Visual Studio Code), v takom prípade sa simulácia otvorí v novom okne. Pri spúšťaní kódu online možno bude potrebné urobiť niektoré úpravy kódu, ako je popísané [tu](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+V tejto lekcii budeme používať knižnicu s názvom **OpenAI Gym** na simuláciu rôznych **prostredí**. Kód tejto lekcie môžete spustiť lokálne (napríklad vo Visual Studio Code), pričom sa simulácia otvorí v novom okne. Ak kód spúšťate online, možno budete musieť vykonať niekoľko úprav, ako je opísané [tu](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
 
 ## OpenAI Gym
 
-V predchádzajúcej lekcii nám pravidlá hry a stav definovala trieda `Board`, ktorú sme si definovali sami. Tu použijeme špeciálne **simulačné prostredie**, ktoré bude simulovať fyziku za balančnou tyčou. Jedným z najpopulárnejších simulačných prostredí na trénovanie algoritmov posilňovaného učenia je [Gym](https://gym.openai.com/), ktorý spravuje [OpenAI](https://openai.com/). Použitím tohto gym môžeme vytvárať rôzne **prostredia** od simulácie cartpole až po Atari hry.
+V predchádzajúcej lekcii boli pravidlá hry a stav určené `Board` triedou, ktorú sme definovali sami. Tu použijeme špeciálne **simulačné prostredie**, na simuláciu fyziky tyče udržiavanej v rovnováhe. Jedno z najpopulárnejších simulačných prostredí na trénovanie algoritmov posilňovaného učenia sa nazýva [Gym](https://gym.openai.com/), ktoré spravuje [OpenAI](https://openai.com/). Pomocou tohto Gymu môžeme vytvárať rôzne **prostredia** od simulácie cartpole až po hry Atari.
 
-> **Poznámka**: Ďalšie dostupné prostredia OpenAI Gym môžete vidieť [tu](https://gym.openai.com/envs/#classic_control). 
+> **Poznámka**: Ďalšie prostredia dostupné v OpenAI Gym nájdete [tu](https://gym.openai.com/envs/#classic_control). 
 
-Najskôr si nainštalujme gym a naimportujme potrebné knižnice (kódový blok 1):
+Najprv nainštalujme Gym a importujme potrebné knižnice (blok kódu 1):
 
 ```python
 import sys
@@ -42,13 +42,13 @@ import random
 
 ## Cvičenie – inicializácia prostredia cartpole
 
-Na prácu s problémom balančnej tyče musíme inicializovať zodpovedajúce prostredie. Každé prostredie je spojené s:
+Aby sme mohli pracovať s problémom udržiavania rovnováhy cartpole, musíme inicializovať príslušné prostredie. Každé prostredie má:
 
-- **Prieskumný priestor** (Observation space), ktorý definuje štruktúru informácií, ktoré dostávame z prostredia. Pre cartpole problém dostávame polohu tyče, rýchlosť a niektoré ďalšie hodnoty.
+- **Pozorovací priestor** ktorý určuje štruktúru informácií, ktoré získavame z prostredia. V prípade problému cartpole získavame polohu tyče, rýchlosť a ďalšie hodnoty.
 
-- **Akčný priestor** (Action space), ktorý definuje možné akcie. V našom prípade je akčný priestor diskrétny a skladá sa z dvoch akcií – **doľava** a **doprava**. (kódový blok 2)
+- **Priestor akcií** ktorý určuje možné akcie. V našom prípade je priestor akcií diskrétny a pozostáva z dvoch akcií – **doľava** a **doprava**. (blok kódu 2)
 
-1. Na inicializáciu zadajte nasledujúci kód:
+1. Inicializáciu vykonáte zadaním nasledujúceho kódu:
 
     ```python
     env = gym.make("CartPole-v1")
@@ -57,11 +57,11 @@ Na prácu s problémom balančnej tyče musíme inicializovať zodpovedajúce pr
     print(env.action_space.sample())
     ```
 
-Aby sme videli, ako prostredie funguje, spustime krátku simuláciu na 100 krokov. Na každom kroku vykonáme jednu z akcií – v tejto simulácii náhodne vyberieme akciu z `action_space`. 
+Pozrime sa, ako prostredie funguje, spustením krátkej simulácie so 100 krokmi. V každom kroku zadáme jednu z akcií, ktoré sa majú vykonať – v tejto simulácii len náhodne vyberieme akciu z `action_space`. 
 
-1. Spustite kód nižšie a pozrite sa, čo z toho vyjde.
+1. Spustite nižšie uvedený kód a pozrite sa, k čomu povedie.
 
-    ✅ Pamätajte, že je vhodnejšie spustiť tento kód na lokálnej inštalácii Pythonu! (kódový blok 3)
+    ✅ Tento kód sa odporúča spúšťať v lokálnej inštalácii Pythonu! (blok kódu 3)
 
     ```python
     env.reset()
@@ -72,11 +72,11 @@ Aby sme videli, ako prostredie funguje, spustime krátku simuláciu na 100 kroko
     env.close()
     ```
 
-    Mali by ste vidieť niečo podobné tomuto obrázku:
+    Mali by ste vidieť niečo podobné ako na tomto obrázku:
 
-    ![cartpole bez rovnováhy](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Počas simulácie potrebujeme získať pozorovania, aby sme sa rozhodli, ako konať. Funkcia `step` vráti aktuálne pozorovanie, odmenu a príznak `done`, ktorý označuje, či má zmysel v simulácii pokračovať alebo nie: (kódový blok 4)
+1. Počas simulácie potrebujeme získavať pozorovania, aby sme sa mohli rozhodnúť, ako konať. Funkcia step v skutočnosti vracia aktuálne pozorovania, odmenu a príznak done, ktorý určuje, či má zmysel pokračovať v simulácii: (blok kódu 4)
 
     ```python
     env.reset()
@@ -89,7 +89,7 @@ Aby sme videli, ako prostredie funguje, spustime krátku simuláciu na 100 kroko
     env.close()
     ```
 
-    Výstup v notebooku bude vyzerať nejako takto:
+    Vo výstupe notebooku by ste mali vidieť niečo takéto:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -102,43 +102,43 @@ Aby sme videli, ako prostredie funguje, spustime krátku simuláciu na 100 kroko
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Pozorovací vektor, ktorý sa vracia na každom kroku simulácie, obsahuje nasledujúce hodnoty:
+    Vektor pozorovaní, ktorý sa vracia v každom kroku simulácie, obsahuje tieto hodnoty:
     - Poloha vozíka
     - Rýchlosť vozíka
     - Uhol tyče
-    - Rýchlosť rotácie tyče
+    - Rýchlosť otáčania tyče
 
-1. Zistite minimum a maximum týchto hodnôt: (kódový blok 5)
+1. Získajme minimálnu a maximálnu hodnotu týchto čísel: (blok kódu 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Tiež si môžete všimnúť, že hodnota odmeny pri každom kroku simulácie je vždy 1. Je to preto, že naším cieľom je prežiť čo najdlhšie, teda udržať tyč v primerane vertikálnej polohe čo najdlhšie.
+    Možno si tiež všimnete, že hodnota odmeny je v každom kroku simulácie vždy 1. Je to preto, že naším cieľom je prežiť čo najdlhšie, teda udržať tyč čo najdlhšie v približne zvislej polohe.
 
-    ✅ Simulácia CartPole je považovaná za vyriešenú, ak dosiahneme priemernú odmenu 195 za 100 po sebe nasledujúcich pokusov.
+    ✅ In fact, the CartPole simulation is considered solved if we manage to get the average reward of 195 over 100 consecutive trials.
 
-## Diskretizácia stavu
+## Diskretizácia stavov
 
-V Q-Learningu potrebujeme vytvoriť Q-tabulu, ktorá definuje, čo robiť v každom stave. Aby sme to mohli urobiť, potrebujeme, aby bol stav **diskrétny**, presnejšie, aby obsahoval konečný počet diskrétnych hodnôt. Preto musíme nejako **diskretizovať** naše pozorovania a namapovať ich na konečnú množinu stavov.
+V Q-Learningu musíme vytvoriť Q-tabuľku, ktorá určuje, čo robiť v každom stave. Aby sme to mohli urobiť, stav musí byť **diskrétny**, presnejšie povedané, musí obsahovať konečný počet diskrétnych hodnôt. Preto musíme nejakým spôsobom **diskretizovať** naše pozorovania a zmapovať ich na konečnú množinu stavov.
 
-Existuje niekoľko spôsobov, ako to môžeme robiť:
+Môžeme to urobiť niekoľkými spôsobmi:
 
-- **Rozdeliť do intervalov (bins)**. Ak poznáme interval určitej hodnoty, môžeme tento interval rozdeliť na niekoľko **intervalov (bins)** a následne hodnotu nahradiť číslom intervalu, do ktorého patrí. To sa dá urobiť pomocou numpy metódy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html). V tomto prípade presne poznáme veľkosť stavu, pretože bude závisieť od počtu intervalov, ktoré vyberieme pre digitalizáciu.
+- **Rozdelenie na intervaly**. Ak poznáme interval určitej hodnoty, môžeme ho rozdeliť na niekoľko **intervalov**, a potom nahradiť hodnotu číslom intervalu, do ktorého patrí. Dá sa to urobiť pomocou metódy numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . V takom prípade budeme presne poznať veľkosť stavového priestoru, pretože bude závisieť od počtu intervalov, ktoré zvolíme na digitalizáciu.
   
-✅ Môžeme použiť lineárnu interpoláciu na prenesenie hodnôt do nejakého konečného intervalu (napr. od -20 do 20) a potom čísla previesť na celé čísla zaokrúhlením. Toto nám dá trochu menej kontroly nad veľkosťou stavu, najmä ak nepoznáme presné rozsahy vstupných hodnôt. Napríklad v našom prípade 2 zo 4 hodnôt nemajú horné alebo dolné hranice, čo by mohlo viesť k nekonečnému počtu stavov.
+✅ Pomocou lineárnej interpolácie môžeme hodnoty previesť do nejakého konečného intervalu (napríklad od -20 do 20), a potom čísla zaokrúhliť na celé čísla. Takto máme o niečo menšiu kontrolu nad veľkosťou stavového priestoru, najmä ak nepoznáme presné rozsahy vstupných hodnôt. Napríklad v našom prípade 2 zo 4 hodnôt nemajú hornú/ani dolnú hranicu, čo môže viesť k nekonečnému počtu stavov.
 
-V našom príklade použijeme druhý prístup. Ako si neskôr všimnete, napriek nedefinovaným horným a dolným hraniciam tieto hodnoty zriedkavo nadobúdajú hodnoty mimo určitých konečných intervalov, takže stavy s extrémnymi hodnotami budú veľmi zriedkavé.
+V našom príklade použijeme druhý prístup. Ako si možno neskôr všimnete, napriek neurčeným horným/a dolným hraniciam tieto hodnoty len zriedka prekračujú určité konečné intervaly, takže stavy s extrémnymi hodnotami budú veľmi zriedkavé.
 
-1. Tu je funkcia, ktorá vezme pozorovanie nášho modelu a vráti 4-ticu celých čísel: (kódový blok 6)
+1. Tu je funkcia, ktorá zoberie pozorovanie nášho modelu a vytvorí n-ticu 4 celočíselných hodnôt: (blok kódu 6)
 
     ```python
     def discretize(x):
         return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
     ```
 
-1. Preskúmajme aj druhý spôsob diskretizácie pomocou intervalov: (kódový blok 7)
+1. Preskúmajme aj ďalšiu metódu diskretizácie pomocou intervalov: (blok kódu 7)
 
     ```python
     def create_bins(i,num):
@@ -146,17 +146,17 @@ V našom príklade použijeme druhý prístup. Ako si neskôr všimnete, napriek
     
     print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
     
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervaly hodnôt pre každý parameter
-    nbins = [20,20,10,10] # počet priehradiek pre každý parameter
+    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervals of values for each parameter
+    nbins = [20,20,10,10] # number of bins for each parameter
     bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
     
     def discretize_bins(x):
         return tuple(np.digitize(x[i],bins[i]) for i in range(4))
     ```
 
-1. Teraz spustime krátku simuláciu a pozorujme tieto diskrétne hodnoty prostredia. Kľudne vyskúšajte obe funkcie `discretize` a `discretize_bins` a uvidíte, či je rozdiel.
+1. Teraz spustíme krátku simuláciu a pozorujeme tieto diskrétne hodnoty prostredia. Vyskúšajte obe možnosti `discretize` aj `discretize_bins` a zistite, či je medzi nimi rozdiel.
 
-    ✅ `discretize_bins` vracia číslo intervalu, ktoré je indexované od 0. Preto pre hodnoty vstupnej premennej okolo 0 vracia číslo zo stredu intervalu (10). Vo `discretize` sme nerozlišovali rozsah výstupných hodnôt, ktoré mohli byť aj záporné, takže hodnoty stavu nie sú posunuté a 0 zodpovedá 0. (kódový blok 8)
+    ✅ discretize_bins vracia číslo intervalu, ktoré začína od 0. Preto pri vstupných hodnotách okolo 0 vracia číslo zo stredu intervalu (10). Pri diskretizácii sme sa nezaoberali rozsahom výstupných hodnôt a dovolili sme im byť zápornými, takže hodnoty stavov nie sú posunuté a 0 zodpovedá 0. (blok kódu 8)
 
     ```python
     env.reset()
@@ -165,20 +165,20 @@ V našom príklade použijeme druhý prístup. Ako si neskôr všimnete, napriek
     while not done:
        #env.render()
        obs, rew, done, info = env.step(env.action_space.sample())
-       #print(diskretizované_segmenty(obs))
+       #print(discretize_bins(obs))
        print(discretize(obs))
     env.close()
     ```
 
-    ✅ Odinštalujte riadok začínajúci `env.render`, ak chcete vidieť, ako prostredie vykonáva simuláciu. Inak môžete simuláciu nechať bežať na pozadí, čo je rýchlejšie. Túto „neviditeľnú“ simuláciu použijeme počas Q-Learning procesu.
+    ✅ Ak chcete vidieť, ako sa prostredie vykonáva, odkomentujte riadok začínajúci na env.render. V opačnom prípade ho môžete spustiť na pozadí, čo je rýchlejšie. Tento „neviditeľný“ spôsob vykonávania použijeme počas procesu Q-Learningu.
 
-## Štruktúra Q-tabule
+## Štruktúra Q-tabuľky
 
-V predchádzajúcej lekcii bol stav jednoduchý pár čísel od 0 do 8, preto bolo pohodlné reprezentovať Q-tabulu ako numpy tenzor s tvarom 8x8x2. Ak použijeme diskretizáciu pomocou intervalov, veľkosť nášho vektorového stavu je tiež známa, takže môžeme použiť rovnaký prístup a reprezentovať stav ako pole tvaru 20x20x10x10x2 (tu je 2 rozmer akčného priestoru a prvé rozmery zodpovedajú počtu intervalov, ktoré sme vybrali pre každý parameter v pozorovacom priestore).
+V predchádzajúcej lekcii bol stav jednoduchou dvojicou čísel od 0 do 8, takže bolo vhodné reprezentovať Q-tabuľku ako tenzor numpy s rozmermi 8x8x2. Ak použijeme diskretizáciu na intervaly, poznáme aj veľkosť stavového vektora, a môžeme preto použiť rovnaký prístup a reprezentovať stav poľom s rozmermi 20x20x10x10x2 (kde 2 je rozmer priestoru akcií a prvé rozmery zodpovedajú počtu intervalov, ktoré sme zvolili pre každý z parametrov v priestore pozorovaní).
 
-Niekedy však presné rozmery pozorovacieho priestoru nie sú známe. V prípade funkcie `discretize` nemusíme byť istí, že náš stav zostane v určitých hraniciach, pretože niektoré z pôvodných hodnôt nie sú ohraničené. Preto použijeme trochu iný prístup a budeme reprezentovať Q-tabulu ako slovník.
+Niekedy však nie sú presné rozmery priestoru pozorovaní známe. V prípade funkcie `discretize` si nikdy nemôžeme byť istí, že náš stav zostane v určitých hraniciach, pretože niektoré pôvodné hodnoty nie sú ohraničené. Preto použijeme trochu odlišný prístup a Q-tabuľku budeme reprezentovať slovníkom. 
 
-1. Použite dvojicu *(stav, akcia)* ako kľúč slovníka a hodnota bude zodpovedať hodnote položky v Q-tabuli. (kódový blok 9)
+1. Použite dvojicu *(stav,akcia)* ako kľúč slovníka a hodnotu priradenú tomuto kľúču ako hodnotu položky v Q-tabuľke. (blok kódu 9)
 
     ```python
     Q = {}
@@ -188,38 +188,38 @@ Niekedy však presné rozmery pozorovacieho priestoru nie sú známe. V prípade
         return [Q.get((state,a),0) for a in actions]
     ```
 
-    Tu tiež definujeme funkciu `qvalues()`, ktorá vráti zoznam hodnôt Q-tabule pre daný stav zodpovedajúci všetkým možným akciám. Ak položka v Q-tabuli neexistuje, vrátime 0 ako predvolenú hodnotu.
+    Tu tiež definujeme funkciu `qvalues()`, ktorá vracia zoznam hodnôt Q-tabuľky pre daný stav zodpovedajúcich všetkým možným akciám. Ak položka v Q-tabuľke neexistuje, predvolene vrátime hodnotu 0.
 
-## Začnime Q-Learning
+## Začnime s Q-Learningom
 
-Teraz sme pripravení naučiť Petra, ako udržať rovnováhu!
+Teraz sme pripravení naučiť Petra udržiavať rovnováhu!
 
-1. Najprv nastavme niektoré hyperparametre: (kódový blok 10)
+1. Najprv nastavme niekoľko hyperparametrov: (blok kódu 10)
 
     ```python
-    # hyperparametre
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-    Tu je `alpha` **rýchlosť učenia**, ktorá definuje, do akej miery by sme mali upravovať aktuálne hodnoty Q-tabule na každom kroku. V predchádzajúcej lekcii sme začínali s hodnotou 1 a potom sme postupne znižovali `alpha` počas tréningu. V tomto príklade ju necháme konštantnú, pre jednoduchosť, a môžete si neskôr experimentovať s jej nastavením.
+    Tu, `alpha` je **miera učenia** ktorá určuje, do akej miery máme v každom kroku upravovať aktuálne hodnoty Q-tabuľky. V predchádzajúcej lekcii sme začali s hodnotou 1 a potom sme ju počas trénovania znižovali `alpha` na nižšie hodnoty. V tomto príklade ju pre zjednodušenie ponecháme konštantnú, no neskôr môžete experimentovať s úpravou hodnôt `alpha` .
 
-    `gamma` je **diskontný faktor**, ktorý ukazuje, do akej miery by sme mali uprednostňovať budúce odmeny oproti súčasným.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` je **faktor prieskumu/využitia**, ktorý určuje, či by sme mali uprednostniť prieskum pred využívaním alebo naopak. V našom algoritme v `epsilon` percentách prípadov vyberieme nasledujúcu akciu podľa hodnôt Q-tabule a v ostatných prípadoch vykonáme náhodnú akciu. To nám umožní preskúmať oblasti vyhľadávacieho priestoru, ktoré sme ešte nevideli. 
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Pokiaľ ide o balančné problémy - voľba náhodnej akcie (prieskum) by bola ako náhodný úder zlým smerom a tyč by sa musela naučiť, ako z týchto „chýb“ obnoviť rovnováhu.
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Vylepšiť algoritmus
+### Vylepšenie algoritmu
 
-Môžeme tiež urobiť dve vylepšenia nášho algoritmu z predchádzajúcej lekcie:
+V algoritme z predchádzajúcej lekcie môžeme vykonať aj dve vylepšenia:
 
-- **Vypočítať priemernú kumulatívnu odmenu** za určitý počet simulácií. Budeme tlačiť priebeh každých 5000 iterácií a za toto obdobie vyhladia kumulatívnu odmenu. To znamená, že ak dosiahneme viac ako 195 bodov, môžeme považovať problém za vyriešený, dokonca s ešte lepšou kvalitou.
+- **Výpočet priemernej kumulatívnej odmeny**, za určitý počet simulácií. Priebeh vypíšeme každých 5000 iterácií a za dané obdobie vypočítame priemer kumulatívnej odmeny. Ak teda získame viac ako 195 bodov, môžeme problém považovať za vyriešený, a to dokonca kvalitnejšie, než sa požaduje.
   
-- **Vypočítať maximálny priemerný kumulatívny výsledok**, `Qmax`, a uložíme Q-tabulu príslušnú k tomuto výsledku. Pri tréningu často uvidíte, že priemerný kumulatívny výsledok začne klesať a my chceme uchovať hodnoty Q-tabule, ktoré zodpovedajú najlepšiemu modelu pozorovanému počas tréningu.
+- **Výpočet maximálneho priemerného kumulatívneho výsledku**, `Qmax`, pričom uložíme Q-tabuľku zodpovedajúcu tomuto výsledku. Počas trénovania si všimnete, že niekedy začne priemerný kumulatívny výsledok klesať. Chceme si preto ponechať hodnoty Q-tabuľky zodpovedajúce najlepšiemu modelu pozorovanému počas trénovania.
 
-1. Zhromaždite všetky kumulatívne odmeny pri každej simulácii do vektora `rewards` pre ďalšie znázornenie. (kódový blok 11)
+1. Zhromaždite všetky kumulatívne odmeny z každej simulácie do `rewards` vektora na ďalšie vykreslenie. (blok kódu 11)
 
     ```python
     def probs(v,eps=1e-4):
@@ -234,15 +234,15 @@ Môžeme tiež urobiť dve vylepšenia nášho algoritmu z predchádzajúcej lek
         obs = env.reset()
         done = False
         cum_reward=0
-        # == vykonaj simuláciu ==
+        # == do the simulation ==
         while not done:
             s = discretize(obs)
             if random.random()<epsilon:
-                # vyťaženie - vyber akciu podľa pravdepodobností v Q-tabulke
+                # exploitation - chose the action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
                 a = random.choices(actions,weights=v)[0]
             else:
-                # prieskum - náhodne vyber akciu
+                # exploration - randomly chose the action
                 a = np.random.randint(env.action_space.n)
     
             obs, rew, done, info = env.step(a)
@@ -251,7 +251,7 @@ Môžeme tiež urobiť dve vylepšenia nášho algoritmu z predchádzajúcej lek
             Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Periodicky vypíš výsledky a vypočítaj priemernú odmenu ==
+        # == Periodically print results and calculate average reward ==
         if epoch%5000==0:
             print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
             if np.average(cum_rewards) > Qmax:
@@ -260,17 +260,17 @@ Môžeme tiež urobiť dve vylepšenia nášho algoritmu z predchádzajúcej lek
             cum_rewards=[]
     ```
 
-Čo si môžete všimnúť z týchto výsledkov:
+Z týchto výsledkov si môžete všimnúť:
 
-- **Blízko nášmu cieľu**. Sme veľmi blízko dosiahnutia ciela, ktorý je získať 195 kumulatívnych odmien za 100+ po sebe nasledujúcich spustení simulácie, alebo sme ho možno už dosiahli! Aj keď dostaneme menšie čísla, ešte to nevieme, pretože vyhladzujeme cez 5000 spustení a formálne je potrebných len 100.
+- **Blížime sa k cieľu**. Sme veľmi blízko k dosiahnutiu cieľa, ktorým je získať 195 kumulatívnych odmien počas viac než 100 po sebe nasledujúcich spustení simulácie, alebo sme ho možno už dosiahli! Aj keď získame menšie čísla, stále to nevieme, pretože priemerujeme výsledky z 5000 spustení, zatiaľ čo formálne kritériá vyžadujú iba 100 spustení.
   
-- **Odmena začína klesať**. Niekedy odmena začne klesať, čo znamená, že môžeme „zničiť“ už naučené hodnoty v Q-tabuli novými, ktoré situáciu zhoršujú.
+- **Odmena začína klesať**. Niekedy začne odmena klesať, čo znamená, že už naučené hodnoty v Q-tabuľke môžeme „pokaziť“ hodnotami, ktoré situáciu zhoršujú.
 
-Toto pozorovanie je jasnejšie viditeľné, keď si zobrazíme priebeh tréningu.
+Tento jav je zreteľnejší, keď vykreslíme priebeh trénovania.
 
-## Grafický priebeh tréningu
+## Vykreslenie priebehu trénovania
 
-Počas tréningu sme zhromaždili kumulatívnu odmenu v každej iterácii do vektora `rewards`. Takto to vyzerá, keď vyobrazíme túto hodnotu proti číslu iterácie:
+Počas trénovania sme do vektora zhromaždili hodnotu kumulatívnej odmeny v každej iterácii `rewards` . Takto vyzerá, keď ju vykreslíme v závislosti od čísla iterácie:
 
 ```python
 plt.plot(rewards)
@@ -278,7 +278,7 @@ plt.plot(rewards)
 
 ![surový priebeh](../../../../translated_images/sk/train_progress_raw.2adfdf2daea09c59.webp)
 
-Z tohto grafu nemožno nič vyčítať, pretože vzhľadom na povahu stochastického tréningového procesu sa dĺžka tréningových sekvencií veľmi líši. Aby to dávalo väčší zmysel, môžeme vypočítať **bežiaci priemer** cez sériu experimentov, povedzme 100. To sa dá pohodlne urobiť pomocou `np.convolve`: (kódový blok 12)
+Z tohto grafu sa nedá nič vyčítať, pretože dĺžka trénovania sa v dôsledku stochastickej povahy procesu výrazne líši. Aby bol graf výpovednejší, môžeme vypočítať **kĺzavý priemer** zo série experimentov, napríklad zo 100. Dá sa to jednoducho urobiť pomocou `np.convolve`: (blok kódu 12)
 
 ```python
 def running_average(x,window):
@@ -287,24 +287,23 @@ def running_average(x,window):
 plt.plot(running_average(rewards,100))
 ```
 
-![priebeh tréningu](../../../../translated_images/sk/train_progress_runav.c71694a8fa9ab359.webp)
+![priebeh trénovania](../../../../translated_images/sk/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Menenie hyperparametrov
+## Zmena hyperparametrov
 
-Pre stabilnejšie učenie je rozumné počas tréningu niektoré hyperparametre upravovať. Najmä:
+Aby bolo učenie stabilnejšie, má zmysel počas trénovania upravovať niektoré hyperparametre. Konkrétne:
 
-- **Pre rýchlosť učenia** `alpha` môžeme začať s hodnotami blízkymi 1 a postupne parameter znižovať. Postupom času budeme mať dobré pravdepodobnostné hodnoty v Q-tabuli a preto ich budeme upravovať len mierne, nie úplne meniť na nové hodnoty.
+- **Pri miere učenia**, `alpha`môžeme začať hodnotami blízkymi 1 a potom parameter postupne znižovať. Postupne budeme v Q-tabuľke získavať dobré hodnoty pravdepodobností, preto by sme ich mali upravovať len mierne a nie úplne prepisovať novými hodnotami.
 
-- **Zvýšiť epsilon**. Môžeme postupne zvyšovať `epsilon`, aby sme menej preskúmavali a viac využívali. Pravdepodobne je rozumné začať s nízkou hodnotou `epsilon` a postupne ju zvyšovať takmer na 1.
+- **Zvyšovanie hodnoty epsilon**. Možno budeme chcieť hodnotu `epsilon` postupne zvyšovať, aby sme menej skúmali a viac využívali. Pravdepodobne má zmysel začať s nižšou hodnotou `epsilon`a postupne sa dostať takmer k 1.
 
-> **Úloha 1**: Hrajte sa s hodnotami hyperparametrov a skúste dosiahnuť vyššiu kumulatívnu odmenu. Dosahujete hodnoty nad 195?
+> **Úloha 1**: Experimentujte s hodnotami hyperparametrov a zistite, či dokážete dosiahnuť vyššiu kumulatívnu odmenu. Dostanete sa nad 195?
 
+> **Úloha 2**: Na formálne vyriešenie problému musíte dosiahnuť priemernú odmenu 195 počas 100 po sebe idúcich behov. Merajte to počas tréningu a uistite sa, že ste problém formálne vyriešili!
 
-> **Úloha 2**: Na formálne vyriešenie problému potrebujete dosiahnuť priemernú odmenu 195 za 100 po sebe nasledujúcich behov. Merajte to počas tréningu a uistite sa, že ste problém formálne vyriešili!
+## Pozrite si výsledok v praxi
 
-## Vidieť výsledok v akcii
-
-Bolo by zaujímavé skutočne vidieť, ako sa trénovaný model správa. Spustime simuláciu a použime rovnakú stratégiu výberu akcií ako počas tréningu, vzorkujúc podľa pravdepodobnostného rozdelenia v Q-tabulke: (kódový blok 13)
+Bolo by zaujímavé naozaj vidieť, ako sa natrénovaný model správa. Spustime simuláciu a riaďme sa rovnakou stratégiou výberu akcie ako počas tréningu, pričom budeme vzorkovať podľa rozdelenia pravdepodobnosti v Q-Table: (blok kódu 13)
 
 ```python
 obs = env.reset()
@@ -320,26 +319,26 @@ env.close()
 
 Mali by ste vidieť niečo takéto:
 
-![a balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![vozík s vyvažujúcou sa tyčou](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Výzva
 
-> **Úloha 3**: Tu sme používali finálnu kópiu Q-tabulky, ktorá nemusí byť najlepšia. Pamätajte, že sme uložili najlepšie fungujúcu Q-tabulku do premennej `Qbest`! Skúste ten istý príklad s najlepšie fungujúcou Q-tabulkou tak, že prekopírujete `Qbest` do `Q` a uvidíte, či si všimnete rozdiel.
+> **Úloha 3**: Tu sme použili poslednú kópiu Q-Table, ktorá nemusí byť najlepšia. Pamätajte, že najvýkonnejšiu Q-Table sme uložili do `Qbest` premennej! Skúste rovnaký príklad s najvýkonnejšou Q-Table tak, že skopírujete `Qbest` do `Q` a zistite, či si všimnete rozdiel.
 
-> **Úloha 4**: Tu sme nevyberali najlepšiu akciu v každom kroku, ale vzorkovali sme podľa zodpovedajúceho pravdepodobnostného rozdelenia. Dávalo by väčší zmysel vždy zvoliť najlepšiu akciu, s najvyššou hodnotou Q-tabulky? Toto sa dá urobiť použitím funkcie `np.argmax` na zistenie čísla akcie zodpovedajúcej najvyššej hodnote v Q-tabulke. Implementujte túto stratégiu a uvidíte, či to vylepší balansovanie.
+> **Úloha 4**: Tu sme pri každom kroku nevyberali najlepšiu akciu, ale vzorkovali sme podľa príslušného rozdelenia pravdepodobnosti. Dávalo by väčší zmysel vždy vybrať najlepšiu akciu s najvyššou hodnotou v Q-Table? Dá sa to urobiť pomocou `np.argmax` funkcie na zistenie čísla akcie zodpovedajúceho najvyššej hodnote v Q-Table. Implementujte túto stratégiu a zistite, či zlepšuje udržiavanie rovnováhy.
 
-## [Post-lekčný kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Zadanie
-[Natrénuj Mountain Car](assignment.md)
+[Natrénujte Mountain Car](assignment.md)
 
 ## Záver
 
-Teraz sme sa naučili, ako trénovať agentov na dosahovanie dobrých výsledkov len tým, že im poskytneme odmeňovaciu funkciu, ktorá definuje požadovaný stav hry, a tým, že im umožníme inteligentne skúmať vyhľadávací priestor. Úspešne sme aplikovali algoritmus Q-learning v prípadoch diskrétnych a súvislých prostredí, ale s diskrétnymi akciami.
+Naučili sme sa, ako trénovať agentov na dosahovanie dobrých výsledkov tak, že im poskytneme funkciu odmeny, ktorá určuje požadovaný stav hry, a umožníme im inteligentne preskúmavať priestor možností. Úspešne sme použili algoritmus Q-Learning v diskrétnych aj spojitých prostrediach, v ktorých sú však akcie diskrétne.
 
-Je dôležité tiež študovať situácie, kde je stav akcie tiež súvislý, a keď je pozorovací priestor oveľa zložitejší, napríklad obraz z obrazovky hry Atari. V týchto problémoch často potrebujeme použiť výkonnejšie metódy strojového učenia, ako sú neurónové siete, aby sme dosiahli dobré výsledky. Témy s vyššou náročnosťou sú predmetom nášho pripravovaného pokročilejšieho kurzu AI.
+Dôležité je skúmať aj situácie, v ktorých sú akcie spojité a priestor pozorovaní je oveľa zložitejší, napríklad keď ide o obrazovku hry Atari. Pri takýchto problémoch často potrebujeme na dosiahnutie dobrých výsledkov používať výkonnejšie techniky strojového učenia, napríklad neurónové siete. Týmto pokročilejším témam sa budeme venovať v našom pripravovanom pokročilejšom kurze umelej inteligencie.
 
 ---
 

@@ -1,73 +1,75 @@
 # Regresie logistică pentru a prezice categorii
 
-![Infografic despre regresia logistică vs. regresia liniară](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografic despre regresia logistică și regresia liniară](../../../../translated_images/ro/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Chestionar înainte de lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Această lecție este disponibilă și în R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Această lecție este disponibilă în R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Introducere
 
-În această ultimă lecție despre regresie, una dintre tehnicile clasice de bază ale ML, vom analiza regresia logistică. Această tehnică este utilizată pentru a descoperi modele care prezic categorii binare. Este această bomboană ciocolată sau nu? Este această boală contagioasă sau nu? Va alege acest client produsul sau nu?
+În această ultimă lecție despre regresie, vom analiza una dintre tehnicile de bază _clasice_ de învățare automată: regresia logistică. Această tehnică se folosește pentru a descoperi tipare și a prezice categorii binare. Este această bomboană de ciocolată sau nu? Este această boală contagioasă sau nu? Va alege acest client acest produs sau nu? 
 
 În această lecție, vei învăța:
 
-- O nouă bibliotecă pentru vizualizarea datelor
-- Tehnici pentru regresia logistică
+- O bibliotecă nouă pentru vizualizarea datelor
+- Tehnici de regresie logistică
 
-✅ Aprofundează înțelegerea lucrului cu acest tip de regresie în acest [modul de învățare](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Aprofundează-ți înțelegerea modului de lucru cu acest tip de regresie în acest [modul de învățare](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Prerechizite
+## Cerințe preliminare
 
-După ce am lucrat cu datele despre dovleci, suntem suficient de familiarizați cu ele pentru a realiza că există o categorie binară cu care putem lucra: `Color`.
+După ce am lucrat cu datele despre dovleci, le cunoaștem suficient de bine pentru a observa că există o categorie binară pe care o putem folosi: `Color`.
 
-Să construim un model de regresie logistică pentru a prezice, pe baza unor variabile, _ce culoare este probabil să aibă un dovleac_ (portocaliu 🎃 sau alb 👻).
+Să construim un model de regresie logistică pentru a prezice, pe baza unor variabile, _ce culoare este probabil să aibă un anumit dovleac_ (portocaliu 🎃 sau alb 👻).
 
-> De ce discutăm despre clasificarea binară într-o lecție despre regresie? Doar din comoditate lingvistică, deoarece regresia logistică este [de fapt o metodă de clasificare](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), deși bazată pe regresie liniară. Învață despre alte metode de clasificare a datelor în următorul grup de lecții.
+> De ce discutăm despre clasificarea binară într-un grup de lecții despre regresie? Doar din comoditate lingvistică, deoarece regresia logistică este [de fapt o metodă de clasificare](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), chiar dacă se bazează pe o funcție liniară. Învață despre alte moduri de a clasifica datele în următorul grup de lecții.
 
 ## Definirea întrebării
 
-Pentru scopurile noastre, vom exprima aceasta ca o binară: 'Alb' sau 'Nu Alb'. Există și o categorie 'dungat' în setul nostru de date, dar există puține instanțe ale acesteia, așa că nu o vom folosi. Oricum dispare odată ce eliminăm valorile nule din setul de date.
+În scopul nostru, vom exprima acest lucru binar: „Alb” sau „Nu alb”. Setul nostru de date conține și o categorie „cu dungi”, dar există puține exemple, așa că nu o vom folosi. Oricum, aceasta dispare după ce eliminăm valorile nule din setul de date.
 
-> 🎃 Fapt amuzant: uneori numim dovlecii albi 'dovleci fantomă'. Nu sunt foarte ușor de sculptat, așa că nu sunt la fel de populari ca cei portocalii, dar arată interesant! Așadar, am putea reformula întrebarea noastră astfel: 'Fantoma' sau 'Nu Fantoma'. 👻
+> 🎃 Știați că uneori numim dovlecii albi „dovleci fantomă”? Nu sunt prea ușor de sculptat, așa că nu sunt la fel de populari ca cei portocalii, dar au un aspect interesant! Așadar, am putea reformula întrebarea și astfel: „Fantomă” sau „Nu fantomă”. 👻
 
 ## Despre regresia logistică
 
-Regresia logistică diferă de regresia liniară, pe care ai învățat-o anterior, în câteva moduri importante.
+Regresia logistică diferă de regresia liniară, despre care ai învățat anterior, în câteva privințe importante.
 
-[![ML pentru începători - Înțelegerea regresiei logistice pentru clasificarea în învățarea automată](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML pentru începători - Înțelegerea regresiei logistice pentru clasificarea în învățarea automată")
+[![ML pentru începători - Înțelegerea regresiei logistice pentru clasificarea în învățarea automată](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru un scurt videoclip despre regresia logistică.
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video a regresiei logistice.
 
 ### Clasificare binară
 
-Regresia logistică nu oferă aceleași caracteristici ca regresia liniară. Prima oferă o predicție despre o categorie binară ("alb sau nu alb"), în timp ce cea de-a doua este capabilă să prezică valori continue, de exemplu, având în vedere originea unui dovleac și momentul recoltării, _cât de mult va crește prețul său_.
+Regresia logistică nu oferă aceleași caracteristici ca regresia liniară. Prima oferă o predicție pentru o categorie binară („alb sau nu alb”) în timp ce a doua poate prezice valori continue, de exemplu, pe baza originii unui dovleac și a momentului recoltării, _cu cât îi va crește prețul_.
 
-![Model de clasificare a dovlecilor](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infografic de [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Model de clasificare a dovlecilor](../../../../translated_images/ro/pumpkin-classifier.562771f104ad5436.webp)
+> Infografic realizat de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Alte clasificări
+### Alte tipuri de clasificare
 
-Există alte tipuri de regresie logistică, inclusiv multinomială și ordonată:
+Există și alte tipuri de regresie logistică, inclusiv multinomială și ordinală:
 
-- **Multinomială**, care implică mai multe categorii - "Portocaliu, Alb și Dungat".
-- **Ordonată**, care implică categorii ordonate, utilă dacă dorim să ordonăm rezultatele logic, cum ar fi dovlecii noștri care sunt ordonați după un număr finit de dimensiuni (mini, mic, mediu, mare, XL, XXL).
+- **Multinomială**, care presupune existența mai multor categorii — „Portocaliu, Alb și Cu dungi”.
+- **Ordinală**, care presupune categorii ordonate; este utilă dacă dorim să ordonăm logic rezultatele, de exemplu dovlecii noștri, care sunt ordonați după un număr finit de dimensiuni (mini, sm, med, lg, xl, xxl).
 
-![Regresie multinomială vs ordonată](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Regresie multinomială și ordinală](../../../../translated_images/ro/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
 ### Variabilele NU trebuie să fie corelate
 
-Îți amintești cum regresia liniară funcționa mai bine cu variabile mai corelate? Regresia logistică este opusul - variabilele nu trebuie să fie aliniate. Acest lucru funcționează pentru aceste date care au corelații destul de slabe.
+Îți amintești că regresia liniară funcționa mai bine cu variabile mai corelate? În regresia logistică este invers — variabilele nu trebuie să se alinieze. Acest lucru se potrivește datelor noastre, care au corelații destul de slabe.
 
 ### Ai nevoie de multe date curate
 
-Regresia logistică va oferi rezultate mai precise dacă folosești mai multe date; setul nostru mic de date nu este optim pentru această sarcină, așa că ține cont de acest lucru.
+Regresia logistică oferă rezultate mai precise dacă folosești mai multe date; setul nostru mic de date nu este optim pentru această sarcină, așa că ține cont de acest lucru.
 
-[![ML pentru începători - Analiza și pregătirea datelor pentru regresia logistică](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML pentru începători - Analiza și pregătirea datelor pentru regresia logistică")
+[![ML pentru începători - Analiza și pregătirea datelor pentru regresia logistică](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-✅ Gândește-te la tipurile de date care s-ar potrivi bine regresiei logistice.
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video despre pregătirea datelor pentru regresia liniară
 
-## Exercițiu - curățarea datelor
+✅ Gândește-te la tipurile de date care s-ar potrivi bine pentru regresia logistică
+
+## Exercițiu — curățarea datelor
 
 Mai întâi, curăță puțin datele, eliminând valorile nule și selectând doar câteva coloane:
 
@@ -87,13 +89,13 @@ Mai întâi, curăță puțin datele, eliminând valorile nule și selectând do
     pumpkins.info
     ```
 
-### Vizualizare - grafic categorial
+### Vizualizare — diagramă categorială
 
-Până acum ai încărcat [notebook-ul de început](../../../../2-Regression/4-Logistic/notebook.ipynb) cu datele despre dovleci din nou și le-ai curățat astfel încât să păstrezi un set de date care conține câteva variabile, inclusiv `Color`. Să vizualizăm dataframe-ul în notebook folosind o bibliotecă diferită: [Seaborn](https://seaborn.pydata.org/index.html), care este construită pe Matplotlib pe care l-am folosit anterior.
+Până acum ai încărcat din nou [notebookul de pornire](./notebook.ipynb) cu datele despre dovleci și l-ai curățat astfel încât să păstrezi un set de date cu câteva variabile, inclusiv `Color`. Să vizualizăm dataframe-ul în notebook folosind o altă bibliotecă: [Seaborn](https://seaborn.pydata.org/index.html), care este construită pe Matplotlib, pe care l-am folosit mai devreme. 
 
-Seaborn oferă câteva modalități interesante de a vizualiza datele tale. De exemplu, poți compara distribuțiile datelor pentru fiecare `Variety` și `Color` într-un grafic categorial.
+Seaborn oferă câteva modalități interesante de a vizualiza datele. De exemplu, poți compara distribuțiile datelor pentru fiecare `Variety` și `Color` într-o diagramă categorială.
 
-1. Creează un astfel de grafic folosind funcția `catplot`, utilizând datele noastre despre dovleci `pumpkins` și specificând o mapare de culori pentru fiecare categorie de dovleci (portocaliu sau alb):
+1. Creează o astfel de diagramă folosind `catplot` funcția, cu datele noastre despre dovleci `pumpkins`și specificând o mapare a culorilor pentru fiecare categorie de dovleac (portocaliu sau alb):
 
     ```python
     import seaborn as sns
@@ -109,19 +111,18 @@ Seaborn oferă câteva modalități interesante de a vizualiza datele tale. De e
     )
     ```
 
-    ![O grilă de date vizualizate](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![O grilă de date vizualizate](../../../../translated_images/ro/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Observând datele, poți vedea cum datele despre culoare se raportează la varietate.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Având acest grafic categorial, ce explorări interesante poți imagina?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Pre-procesarea datelor: codificarea caracteristicilor și etichetelor
+### Preprocesarea datelor: codificarea caracteristicilor și a etichetelor
+Setul nostru de date despre dovleci conține valori de tip șir de caractere în toate coloanele. Lucrul cu date categoriale este intuitiv pentru oameni, dar nu și pentru mașini. Algoritmii de învățare automată funcționează bine cu numere. De aceea, codificarea este un pas foarte important în etapa de preprocesare a datelor, deoarece ne permite să transformăm datele categoriale în date numerice fără a pierde informații. O codificare bună contribuie la construirea unui model bun.
 
-Setul nostru de date despre dovleci conține valori de tip string pentru toate coloanele sale. Lucrul cu date categoriale este intuitiv pentru oameni, dar nu pentru mașini. Algoritmii de învățare automată funcționează bine cu numere. De aceea, codificarea este un pas foarte important în faza de pre-procesare a datelor, deoarece ne permite să transformăm datele categoriale în date numerice, fără a pierde informații. O codificare bună duce la construirea unui model bun.
+Pentru codificarea caracteristicilor, există două tipuri principale de codificatoare:
 
-Pentru codificarea caracteristicilor există două tipuri principale de codificatori:
-
-1. Codificator ordinal: se potrivește bine pentru variabile ordinale, care sunt variabile categoriale unde datele lor urmează o ordine logică, cum ar fi coloana `Item Size` din setul nostru de date. Creează o mapare astfel încât fiecare categorie să fie reprezentată de un număr, care este ordinea categoriei în coloană.
+1. Codificator ordinal: se potrivește variabilelor ordinale, adică variabile categoriale ale căror date urmează o ordine logică, precum coloana `Item Size` din setul nostru de date. Acesta creează o mapare în care fiecare categorie este reprezentată printr-un număr, care indică poziția categoriei în coloană.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -131,7 +132,7 @@ Pentru codificarea caracteristicilor există două tipuri principale de codifica
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Codificator categorial: se potrivește bine pentru variabile nominale, care sunt variabile categoriale unde datele lor nu urmează o ordine logică, cum ar fi toate caracteristicile diferite de `Item Size` din setul nostru de date. Este o codificare one-hot, ceea ce înseamnă că fiecare categorie este reprezentată de o coloană binară: variabila codificată este egală cu 1 dacă dovleacul aparține acelei varietăți și 0 altfel.
+2. Codificator categorial: se potrivește variabilelor nominale, adică variabile categoriale ale căror date nu urmează o ordine logică, precum toate caracteristicile diferite de `Item Size` din setul nostru de date. Acesta folosește codificarea one-hot, ceea ce înseamnă că fiecare categorie este reprezentată printr-o coloană binară: variabila codificată are valoarea 1 dacă dovleacul aparține acelei varietăți și 0 în caz contrar.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -139,8 +140,7 @@ Pentru codificarea caracteristicilor există două tipuri principale de codifica
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Apoi, `ColumnTransformer` este utilizat pentru a combina mai mulți codificatori într-un singur pas și a-i aplica coloanelor corespunzătoare.
+Apoi, `ColumnTransformer` este folosit pentru a combina mai multe codificatoare într-un singur pas și pentru a le aplica coloanelor corespunzătoare.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,8 +153,7 @@ Apoi, `ColumnTransformer` este utilizat pentru a combina mai mulți codificatori
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Pe de altă parte, pentru a codifica eticheta, folosim clasa `LabelEncoder` din scikit-learn, care este o clasă utilitară pentru a normaliza etichetele astfel încât să conțină doar valori între 0 și n_classes-1 (aici, 0 și 1).
+Pe de altă parte, pentru a codifica eticheta, folosim clasa `LabelEncoder` din scikit-learn, o clasă utilitară care ne ajută să normalizăm etichetele astfel încât să conțină doar valori între 0 și n_classes-1 (aici, 0 și 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -162,20 +161,17 @@ Pe de altă parte, pentru a codifica eticheta, folosim clasa `LabelEncoder` din 
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-După ce am codificat caracteristicile și eticheta, le putem îmbina într-un nou dataframe `encoded_pumpkins`.
+După ce am codificat caracteristicile și eticheta, le putem îmbina într-un dataframe nou `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
+✅ Care sunt avantajele folosirii unui codificator ordinal pentru coloana `Item Size` ?
 
-✅ Care sunt avantajele utilizării unui codificator ordinal pentru coloana `Item Size`?
+### Analizarea relațiilor dintre variabile
 
-### Analiza relațiilor dintre variabile
-
-Acum că am pre-procesat datele, putem analiza relațiile dintre caracteristici și etichetă pentru a înțelege cât de bine va putea modelul să prezică eticheta pe baza caracteristicilor. 
-
-Cea mai bună modalitate de a efectua acest tip de analiză este să plotăm datele. Vom folosi din nou funcția `catplot` din Seaborn pentru a vizualiza relațiile dintre `Item Size`, `Variety` și `Color` într-un grafic categorial. Pentru a plota mai bine datele, vom folosi coloana codificată `Item Size` și coloana necodificată `Variety`.
+Acum că am preprocesat datele, putem analiza relațiile dintre caracteristici și etichetă pentru a ne face o idee despre cât de bine va putea modelul să prezică eticheta pe baza caracteristicilor.
+Cea mai bună metodă de a efectua acest tip de analiză este reprezentarea grafică a datelor. Vom folosi din nou funcția Seaborn `catplot` pentru a vizualiza relațiile dintre `Item Size`,  `Variety` și `Color` într-o diagramă categorială. Pentru a reprezenta mai bine datele, vom folosi coloana codificată `Item Size` și coloana necodificată `Variety` .
 
 ```python
     palette = {
@@ -194,16 +190,15 @@ Cea mai bună modalitate de a efectua acest tip de analiză este să plotăm dat
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
+![O diagramă catplot cu date vizualizate](../../../../translated_images/ro/pumpkins_catplot_2.87a354447880b388.webp)
 
-![Un grafic categorial al datelor vizualizate](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+### Folosește o diagramă swarm
 
-### Utilizarea unui grafic swarm
+Deoarece Color este o categorie binară (Alb sau nu), este nevoie de o „abordare [specializată](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) pentru vizualizare”. Există și alte modalități de a vizualiza relația acestei categorii cu alte variabile. 
 
-Deoarece `Color` este o categorie binară (Alb sau Nu), necesită 'o [abordare specializată](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) pentru vizualizare'. Există alte modalități de a vizualiza relația acestei categorii cu alte variabile.
+Poți vizualiza variabilele una lângă alta folosind diagramele Seaborn.
 
-Poți vizualiza variabilele una lângă alta cu grafice Seaborn.
-
-1. Încearcă un grafic 'swarm' pentru a arăta distribuția valorilor:
+1. Încearcă o diagramă „swarm” pentru a arăta distribuția valorilor:
 
     ```python
     palette = {
@@ -213,27 +208,28 @@ Poți vizualiza variabilele una lângă alta cu grafice Seaborn.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Un grafic swarm al datelor vizualizate](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Un roi de date vizualizate](../../../../translated_images/ro/swarm_2.efeacfca536c2b57.webp)
 
-**Atenție**: codul de mai sus poate genera un avertisment, deoarece Seaborn nu reușește să reprezinte o cantitate atât de mare de puncte de date într-un grafic swarm. O soluție posibilă este reducerea dimensiunii markerului, utilizând parametrul 'size'. Totuși, fii conștient că acest lucru afectează lizibilitatea graficului.
+**Atenție**: codul de mai sus poate genera un avertisment, deoarece seaborn nu reușește să reprezinte un număr atât de mare de puncte de date într-o diagramă swarm. O posibilă soluție este să micșorezi dimensiunea marcatorului folosind parametrul „size”. Totuși, reține că acest lucru afectează lizibilitatea diagramei.
 
-> **🧮 Arată-mi matematica**
+
+> **🧮 Să vedem matematica**
 >
-> Regresia logistică se bazează pe conceptul de 'maximum likelihood' folosind [funcții sigmoid](https://wikipedia.org/wiki/Sigmoid_function). O 'Funcție Sigmoid' pe un grafic arată ca o formă de 'S'. Aceasta ia o valoare și o mapează undeva între 0 și 1. Curba sa este numită și 'curbă logistică'. Formula sa arată astfel:
+> Regresia logistică se bazează pe conceptul de „verosimilitate maximă”, folosind [funcții sigmoide](https://wikipedia.org/wiki/Sigmoid_function). O „funcție sigmoidă” arată ca litera „S” atunci când este reprezentată grafic. Aceasta preia o valoare și o mapează la o valoare între 0 și 1. Curba sa se mai numește și „curbă logistică”. Formula arată astfel:
 >
-> ![funcția logistică](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![funcție logistică](../../../../translated_images/ro/sigmoid.8b7ba9d095c789cf.webp)
 >
-> unde punctul de mijloc al sigmoidului se află la punctul 0 al lui x, L este valoarea maximă a curbei, iar k este panta curbei. Dacă rezultatul funcției este mai mare de 0.5, eticheta în cauză va fi atribuită clasei '1' din alegerea binară. Dacă nu, va fi clasificată ca '0'.
+> unde punctul de mijloc al sigmoidei este la x = 0, L este valoarea maximă a curbei, iar k este panta acesteia. Dacă rezultatul funcției este mai mare de 0,5, etichetei în cauză i se atribuie clasa „1” din alegerea binară. În caz contrar, aceasta va fi clasificată ca „0”.
 
-## Construiește modelul tău
+## Construiește-ți modelul
 
-Construirea unui model pentru a găsi aceste clasificări binare este surprinzător de simplă în Scikit-learn.
+Construirea unui model pentru a găsi aceste clase binare este surprinzător de simplă în Scikit-learn.
 
-[![ML pentru începători - Regresia logistică pentru clasificarea datelor](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML pentru începători - Regresia logistică pentru clasificarea datelor")
+[![ML pentru începători - Regresie logistică pentru clasificarea datelor](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru un scurt videoclip despre construirea unui model de regresie liniară.
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video despre construirea unui model de regresie liniară
 
-1. Selectează variabilele pe care vrei să le folosești în modelul tău de clasificare și împarte seturile de antrenament și testare apelând `train_test_split()`:
+1. Selectează variabilele pe care vrei să le folosești în modelul de clasificare și împarte seturile de antrenare și testare apelând `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -245,7 +241,7 @@ Construirea unui model pentru a găsi aceste clasificări binare este surprinză
     
     ```
 
-2. Acum poți antrena modelul tău, apelând `fit()` cu datele de antrenament și afișând rezultatul:
+2. Acum îți poți antrena modelul apelând `fit()` cu datele de antrenare și îi poți afișa rezultatul:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -260,7 +256,7 @@ Construirea unui model pentru a găsi aceste clasificări binare este surprinză
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Aruncă o privire asupra scorului modelului tău. Nu este rău, având în vedere că ai doar aproximativ 1000 de rânduri de date:
+    Aruncă o privire asupra tabelului de rezultate al modelului. Nu este rău, având în vedere că ai doar aproximativ 1000 de rânduri de date:
 
     ```output
                        precision    recall  f1-score   support
@@ -281,13 +277,13 @@ Construirea unui model pentru a găsi aceste clasificări binare este surprinză
         F1-score:  0.7457627118644068
     ```
 
-## Înțelegere mai bună printr-o matrice de confuzie
+## Înțelegere mai bună cu ajutorul unei matrice de confuzie
 
-Deși poți obține un raport de scor [termeni](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) prin imprimarea elementelor de mai sus, s-ar putea să înțelegi modelul mai ușor utilizând o [matrice de confuzie](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) pentru a ne ajuta să înțelegem cum performează modelul.
+Deși poți obține un raport cu rezultatele [termenilor](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) imprimând elementele de mai sus, s-ar putea să-ți înțelegi modelul mai ușor folosind o [matrice de confuzie](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) care ne ajută să înțelegem performanța modelului.
 
-> 🎓 O '[matrice de confuzie](https://wikipedia.org/wiki/Confusion_matrix)' (sau 'matrice de eroare') este un tabel care exprimă pozitivele și negativele adevărate vs. false ale modelului tău, evaluând astfel acuratețea predicțiilor.
+> 🎓 O „[matrice de confuzie](https://wikipedia.org/wiki/Confusion_matrix)' (sau „matrice de erori”) este un tabel care prezintă pozitivele și negativele adevărate și false ale modelului, evaluând astfel precizia predicțiilor.
 
-1. Pentru a utiliza o matrice de confuzie, apelează `confusion_matrix()`:
+1. Pentru a folosi o matrice de confuzie, apelează `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
@@ -301,54 +297,55 @@ Deși poți obține un raport de scor [termeni](https://scikit-learn.org/stable/
            [ 11,  22]])
     ```
 
-În Scikit-learn, rândurile (axa 0) sunt etichetele reale, iar coloanele (axa 1) sunt etichetele prezise.
+În Scikit-learn, rândurile matricelor de confuzie (axa 0) reprezintă etichetele reale, iar coloanele (axa 1) reprezintă etichetele prezise.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Ce se întâmplă aici? Să presupunem că modelul nostru este solicitat să clasifice dovlecii între două categorii binare, categoria 'alb' și categoria 'nu alb'.
+Ce se întâmplă aici? Să presupunem că modelului nostru i se cere să clasifice dovlecii în două categorii binare: categoria „alb” și categoria „nu alb”.
 
-- Dacă modelul tău prezice un dovleac ca fiind nu alb și acesta aparține categoriei 'nu alb' în realitate, îl numim negativ adevărat, indicat de numărul din stânga sus.
-- Dacă modelul tău prezice un dovleac ca fiind alb și acesta aparține categoriei 'nu alb' în realitate, îl numim negativ fals, indicat de numărul din stânga jos.
-- Dacă modelul tău prezice un dovleac ca fiind nu alb și acesta aparține categoriei 'alb' în realitate, îl numim pozitiv fals, indicat de numărul din dreapta sus.
-- Dacă modelul tău prezice un dovleac ca fiind alb și acesta aparține categoriei 'alb' în realitate, îl numim pozitiv adevărat, indicat de numărul din dreapta jos.
+- Dacă modelul prezice că un dovleac nu este alb, iar în realitate acesta aparține categoriei „nu alb”, numim acest rezultat negativ adevărat, reprezentat de numărul din stânga sus.
+- Dacă modelul prezice că un dovleac este alb, iar în realitate acesta aparține categoriei „nu alb”, numim acest rezultat negativ fals, reprezentat de numărul din stânga jos. 
+- Dacă modelul prezice că un dovleac nu este alb, iar în realitate acesta aparține categoriei „alb”, numim acest rezultat pozitiv fals, reprezentat de numărul din dreapta sus. 
+- Dacă modelul prezice că un dovleac este alb, iar în realitate acesta aparține categoriei „alb”, numim acest rezultat pozitiv adevărat, reprezentat de numărul din dreapta jos.
 
-După cum probabil ai ghicit, este preferabil să ai un număr mai mare de pozitive adevărate și negative adevărate și un număr mai mic de pozitive false și negative false, ceea ce implică faptul că modelul performează mai bine.
-Cum se leagă matricea de confuzie de precizie și recall? Ține minte, raportul de clasificare afișat mai sus a arătat o precizie de 0.85 și un recall de 0.67.
+După cum probabil ți-ai dat seama, este de preferat să avem un număr mai mare de pozitive adevărate și negative adevărate și un număr mai mic de pozitive false și negative false, ceea ce indică faptul că modelul are o performanță mai bună.
+
+Cum se raportează matricea de confuzie la precizie și recall? Reține că raportul de clasificare afișat mai sus a prezentat precizia (0.85) și recall (0.67).
 
 Precizie = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
 Recall = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ Î: Conform matricei de confuzie, cum s-a descurcat modelul? R: Nu rău; există un număr bun de true negatives, dar și câteva false negatives.
+✅ Î: Conform matricei de confuzie, cum s-a descurcat modelul? R: Nu rău; există un număr mare de rezultate negative adevărate, dar și câteva rezultate negative false. 
 
-Să revenim la termenii pe care i-am văzut mai devreme, cu ajutorul mapării TP/TN și FP/FN din matricea de confuzie:
+Să revedem termenii pe care i-am întâlnit mai devreme, cu ajutorul corespondenței din matricea de confuzie pentru TP/TN și FP/FN:
 
-🎓 Precizie: TP/(TP + FP) Proporția instanțelor relevante dintre cele recuperate (de exemplu, etichetele care au fost bine etichetate)
+🎓 Precizie: TP/(TP + FP) Fracția instanțelor relevante dintre instanțele recuperate (de ex., etichetele care au fost atribuite corect)
 
-🎓 Recall: TP/(TP + FN) Proporția instanțelor relevante care au fost recuperate, indiferent dacă au fost bine etichetate sau nu
+🎓 Rată de recuperare: TP/(TP + FN) Fracția instanțelor relevante care au fost recuperate, indiferent dacă au fost etichetate corect sau nu
 
-🎓 f1-score: (2 * precizie * recall)/(precizie + recall) O medie ponderată a preciziei și recall-ului, cu cel mai bun scor fiind 1 și cel mai slab fiind 0
+🎓 scor f1: (2 * precizie * rată de recuperare)/(precizie + rată de recuperare) O medie ponderată a preciziei și a ratei de recuperare, unde cea mai bună valoare este 1, iar cea mai slabă este 0
 
-🎓 Support: Numărul de apariții ale fiecărei etichete recuperate
+🎓 Suport: Numărul aparițiilor fiecărei etichete recuperate
 
-🎓 Acuratețe: (TP + TN)/(TP + TN + FP + FN) Procentul de etichete prezise corect pentru un eșantion.
+🎓 Acuratețe: (TP + TN)/(TP + TN + FP + FN) Procentul etichetelor prezise corect pentru un eșantion.
 
-🎓 Macro Avg: Calculul mediei neponderate a metricilor pentru fiecare etichetă, fără a ține cont de dezechilibrul etichetelor.
+🎓 Media macro: Calculul mediei neponderate a metricilor pentru fiecare etichetă, fără a ține cont de dezechilibrul dintre etichete.
 
-🎓 Weighted Avg: Calculul mediei metricilor pentru fiecare etichetă, ținând cont de dezechilibrul etichetelor prin ponderarea lor în funcție de support (numărul de instanțe reale pentru fiecare etichetă).
+🎓 Media ponderată: Calculul mediei metricilor pentru fiecare etichetă, ținând cont de dezechilibrul dintre etichete prin ponderarea lor în funcție de suport (numărul instanțelor adevărate pentru fiecare etichetă).
 
-✅ Te poți gândi la ce metrică ar trebui să fii atent dacă vrei ca modelul tău să reducă numărul de false negatives?
+✅ Îți poți da seama ce metrică ar trebui să urmărești dacă vrei ca modelul tău să reducă numărul rezultatelor negative false?
 
 ## Vizualizează curba ROC a acestui model
 
-[![ML pentru începători - Analiza performanței regresiei logistice cu curbe ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML pentru începători - Analiza performanței regresiei logistice cu curbe ROC")
+[![Învățare automată pentru începători - Analizarea performanței regresiei logistice cu ajutorul curbelor ROC](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Fă clic pe imaginea de mai sus pentru o prezentare video scurtă despre curbele ROC
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video a curbelor ROC
 
-Să facem o vizualizare suplimentară pentru a vedea așa-numita 'curbă ROC':
+Să mai facem o vizualizare pentru a vedea așa-numita curbă „ROC”:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -368,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Folosind Matplotlib, plotează [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) sau ROC-ul modelului. Curbele ROC sunt adesea utilizate pentru a obține o imagine de ansamblu asupra ieșirii unui clasificator în termeni de true positives vs. false positives. "Curbele ROC prezintă de obicei rata de true positives pe axa Y și rata de false positives pe axa X." Astfel, abruptul curbei și spațiul dintre linia de mijloc și curbă contează: vrei o curbă care urcă rapid și depășește linia. În cazul nostru, există false positives la început, iar apoi linia urcă și depășește corect:
+Folosind Matplotlib, trasează [Caracteristica de funcționare a receptorului](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) modelului sau ROC. Curbele ROC sunt adesea folosite pentru a obține o imagine a rezultatelor unui clasificator în ceea ce privește rezultatele pozitive adevărate și false. „Curbele ROC reprezintă de obicei rata rezultatelor pozitive adevărate pe axa Y și rata rezultatelor pozitive false pe axa X.” Prin urmare, contează cât de abruptă este curba și spațiul dintre linia mediană și curbă: îți dorești o curbă care urcă rapid și trece deasupra liniei. În cazul nostru, există rezultate pozitive false la început, apoi linia urcă și trece corect deasupra:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/ro/ROC_2.777f20cdfc4988ca.webp)
 
-În final, folosește API-ul [`roc_auc_score`](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) din Scikit-learn pentru a calcula efectiv 'Aria Sub Curbă' (AUC):
+În cele din urmă, folosește [`roc_auc_score` API-ul](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) Scikit-learn pentru a calcula „Aria de sub curbă” propriu-zisă (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Rezultatul este `0.9749908725812341`. Având în vedere că AUC variază între 0 și 1, vrei un scor mare, deoarece un model care este 100% corect în predicțiile sale va avea un AUC de 1; în acest caz, modelul este _destul de bun_.
+Rezultatul este `0.9749908725812341`. Deoarece AUC variază de la 0 la 1, îți dorești un scor mare, întrucât un model care face predicții corecte în 100% din cazuri va avea un AUC de 1; în acest caz, modelul este _destul de bun_. 
 
-În lecțiile viitoare despre clasificări, vei învăța cum să iterezi pentru a îmbunătăți scorurile modelului tău. Dar pentru moment, felicitări! Ai finalizat aceste lecții despre regresie!
+În lecțiile viitoare despre clasificare, vei învăța cum să-ți îmbunătățești iterativ scorurile modelului. Dar, deocamdată, felicitări! Ai terminat aceste lecții despre regresie!
 
 ---
 ## 🚀Provocare
 
-Există mult mai multe de explorat în ceea ce privește regresia logistică! Dar cel mai bun mod de a învăța este să experimentezi. Găsește un set de date care se pretează acestui tip de analiză și construiește un model cu el. Ce ai învățat? sugestie: încearcă [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) pentru seturi de date interesante.
+Mai sunt multe de explorat în legătură cu regresia logistică! Dar cel mai bun mod de a învăța este să experimentezi. Găsește un set de date potrivit pentru acest tip de analiză și construiește un model cu el. Ce afli? Sfat: încearcă [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) pentru seturi de date interesante.
 
-## [Quiz după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Chestionar de după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Recapitulare & Studiu individual
+## Recapitulare și studiu individual
 
-Citește primele câteva pagini din [acest articol de la Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) despre câteva utilizări practice ale regresiei logistice. Gândește-te la sarcini care sunt mai potrivite pentru unul sau altul dintre tipurile de regresie pe care le-am studiat până acum. Ce ar funcționa cel mai bine?
+Citește primele pagini din [această lucrare de la Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) despre câteva utilizări practice ale regresiei logistice. Gândește-te la sarcinile care se potrivesc mai bine unuia sau altuia dintre tipurile de regresie studiate până acum. Care ar funcționa cel mai bine?
 
-## Temă
+## Temă 
 
-[Reia această regresie](assignment.md)
+[Reîncearcă această lecție despre regresie](assignment.md)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim să asigurăm acuratețea, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

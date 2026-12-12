@@ -1,44 +1,44 @@
-# K-Means zhlukovanie
+# Zhlukovanie pomocou K-Means
 
-## [Kvíz pred prednáškou](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz pred lekciou](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-V tejto lekcii sa naučíte, ako vytvárať zhluky pomocou Scikit-learn a datasetu nigérijskej hudby, ktorý ste importovali skôr. Pokryjeme základy K-Means pre zhlukovanie. Pamätajte, že ako ste sa naučili v predchádzajúcej lekcii, existuje mnoho spôsobov, ako pracovať so zhlukmi, a metóda, ktorú použijete, závisí od vašich dát. Skúsime K-Means, pretože je to najbežnejšia technika zhlukovania. Poďme na to!
+V tejto lekcii sa naučíte vytvárať zhluky pomocou knižnice Scikit-learn a súboru údajov o nigérijskej hudbe, ktorý ste importovali v predchádzajúcej lekcii. Preberieme základy zhlukovania pomocou algoritmu K-Means. Majte na pamäti, že ako ste sa dozvedeli v predchádzajúcej lekcii, so zhlukmi možno pracovať rôznymi spôsobmi a výber metódy závisí od vašich údajov. Vyskúšame K-Means, pretože ide o najbežnejšiu techniku zhlukovania. Pustime sa do toho!
 
-Pojmy, o ktorých sa dozviete:
+Pojmy, s ktorými sa oboznámite:
 
 - Silhouette skóre
-- Metóda lakťa
+- Metóda lakťovej krivky
 - Inercia
 - Variancia
 
 ## Úvod
 
-[K-Means zhlukovanie](https://wikipedia.org/wiki/K-means_clustering) je metóda odvodená z oblasti spracovania signálov. Používa sa na rozdelenie a rozčlenenie skupín dát do 'k' zhlukov pomocou série pozorovaní. Každé pozorovanie pracuje na zoskupení daného dátového bodu najbližšie k jeho najbližšiemu 'priemeru', alebo stredovému bodu zhluku.
+[Zhlukovanie pomocou K-Means](https://wikipedia.org/wiki/K-means_clustering) je metóda odvodená z oblasti spracovania signálov. Používa sa na rozdelenie a zoskupenie dát do „k“ zhlukov na základe série pozorovaní. Každé pozorovanie slúži na priradenie daného dátového bodu k najbližšiemu „priemeru“, čiže k stredovému bodu zhluku.
 
-Zhluky je možné vizualizovať ako [Voronoi diagramy](https://wikipedia.org/wiki/Voronoi_diagram), ktoré zahŕňajú bod (alebo 'semienko') a jeho zodpovedajúcu oblasť.
+Zhluky možno znázorniť pomocou [Voroného diagramov](https://wikipedia.org/wiki/Voronoi_diagram), ktoré obsahujú bod (alebo „seed“) a jeho príslušnú oblasť. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voroného diagram](../../../../translated_images/sk/voronoi.1dc1613fb0439b95.webp)
 
-> Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-Proces K-Means zhlukovania [prebieha v trojstupňovom procese](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Proces zhlukovania pomocou K-Means [prebieha v troch krokoch](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritmus vyberie k-počet stredových bodov vzorkovaním z datasetu. Potom cykluje:
-    1. Priradí každú vzorku k najbližšiemu centroidu.
-    2. Vytvorí nové centroidy vypočítaním priemernej hodnoty všetkých vzoriek priradených k predchádzajúcim centroidom.
-    3. Potom vypočíta rozdiel medzi novými a starými centroidmi a opakuje, kým sa centroidy nestabilizujú.
+1. Algoritmus vyberie k stredových bodov zo vzorky údajov. Potom opakuje nasledujúce kroky:
+    1. Každú vzorku priradí k najbližšiemu centroidu.
+    2. Vytvorí nové centroidy výpočtom priemernej hodnoty všetkých vzoriek priradených k predchádzajúcim centroidom.
+    3. Potom vypočíta rozdiel medzi novými a pôvodnými centroidmi a opakuje postup, kým sa poloha centroidov neustáli.
 
-Jednou nevýhodou používania K-Means je fakt, že budete musieť určiť 'k', teda počet centroidov. Našťastie metóda 'lakťa' pomáha odhadnúť dobrú počiatočnú hodnotu pre 'k'. Hneď si to vyskúšate.
+Jednou z nevýhod K-Means je, že musíte určiť hodnotu „k“, teda počet centroidov. Našťastie vám „metóda lakťovej krivky“ pomôže odhadnúť vhodnú počiatočnú hodnotu „k“. O chvíľu si ju vyskúšate.
 
-## Predpoklad
+## Predpoklady
 
-Budete pracovať v súbore [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb), ktorý obsahuje import dát a predbežné čistenie, ktoré ste vykonali v poslednej lekcii.
+V tejto lekcii budete pracovať so súborom [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) , ktorý obsahuje import údajov a ich základné čistenie z predchádzajúcej lekcie.
 
-## Cvičenie - príprava
+## Cvičenie – príprava
 
-Začnite tým, že sa znova pozriete na dáta piesní.
+Najprv sa znova pozrite na údaje o skladbách.
 
-1. Vytvorte boxplot, zavolaním `boxplot()` pre každý stĺpec:
+1. Vytvorte krabicový graf pomocou volania `boxplot()` pre každý stĺpec:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Začnite tým, že sa znova pozriete na dáta piesní.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Tieto dáta sú trochu hlučné: pozorovaním každého stĺpca ako boxplotu môžete vidieť odľahlé hodnoty.
+    Tieto údaje sú trochu zašumené: keď sa na každý stĺpec pozriete ako na krabicový graf, uvidíte odľahlé hodnoty.
 
-    ![odľahlé hodnoty](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/sk/boxplots.8228c29dabd0f292.webp)
 
-Môžete prejsť dataset a odstrániť tieto odľahlé hodnoty, ale to by spravilo dáta dosť minimálne.
+Mohli by ste prejsť celý súbor údajov a odstrániť tieto odľahlé hodnoty, ale zostalo by vám len veľmi málo údajov.
 
-1. Zatiaľ si vyberte, ktoré stĺpce použijete pre vaše cvičenie zhlukovania. Vyberte tie s podobnými rozsahmi a zakódujte stĺpec `artist_top_genre` ako numerické dáta:
+1. Zatiaľ si vyberte stĺpce, ktoré použijete pri cvičení so zhlukovaním. Vyberte tie, ktoré majú podobné rozsahy, a zakódujte stĺpec `artist_top_genre` ako číselné údaje:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Môžete prejsť dataset a odstrániť tieto odľahlé hodnoty, ale to by spravi
     y = le.transform(y)
     ```
 
-1. Teraz musíte vybrať, koľko zhlukov chcete cieliť. Viete, že existujú 3 hudobné žánre, ktoré sme vyčlenili z datasetu, takže skúsme 3:
+1. Teraz si musíte vybrať, na koľko zhlukov sa zameriate. Viete, že v súbore údajov sme vyčlenili 3 hudobné žánre, preto skúsme použiť 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Môžete prejsť dataset a odstrániť tieto odľahlé hodnoty, ale to by spravi
     y_cluster_kmeans
     ```
 
-Vidíte vytlačené pole s predpovedanými zhlukmi (0, 1 alebo 2) pre každý riadok dataframe.
+Vypíše sa pole s predpovedanými zhlukmi (0, 1 alebo 2) pre každý riadok dátového rámca.
 
-1. Použite toto pole na výpočet 'silhouette skóre':
+1. Pomocou tohto poľa vypočítajte „silhouette skóre“:
 
     ```python
     from sklearn import metrics
@@ -130,13 +130,13 @@ Vidíte vytlačené pole s predpovedanými zhlukmi (0, 1 alebo 2) pre každý ri
 
 ## Silhouette skóre
 
-Hľadajte silhouette skóre bližšie k 1. Toto skóre sa pohybuje od -1 do 1, a ak je skóre 1, zhluk je hustý a dobre oddelený od ostatných zhlukov. Hodnota blízka 0 predstavuje prekrývajúce sa zhluky so vzorkami veľmi blízko rozhodovacej hranice susedných zhlukov. [(Zdroj)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Hľadajte silhouette skóre čo najbližšie k hodnote 1. Toto skóre sa pohybuje od -1 do 1. Ak je rovné 1, zhluk je kompaktný a dobre oddelený od ostatných zhlukov. Hodnota blízka 0 predstavuje prekrývajúce sa zhluky, ktorých vzorky ležia veľmi blízko rozhodovacej hranice susedných zhlukov. [(Zdroj)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Naše skóre je **.53**, takže je presne v strede. To naznačuje, že naše dáta nie sú obzvlášť vhodné pre tento typ zhlukovania, ale pokračujme.
+Naše skóre je **.53**, teda presne v strede. Znamená to, že naše údaje nie sú na tento typ zhlukovania obzvlášť vhodné, ale pokračujme.
 
-### Cvičenie - vytvorte model
+### Cvičenie – vytvorenie modelu
 
-1. Importujte `KMeans` a začnite proces zhlukovania.
+1. Importujte `KMeans` a spustite proces zhlukovania.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Naše skóre je **.53**, takže je presne v strede. To naznačuje, že naše dá
     
     ```
 
-    Tu je niekoľko častí, ktoré si zaslúžia vysvetlenie.
+    Niekoľko častí si zaslúži bližšie vysvetlenie.
 
-    > 🎓 range: Toto sú iterácie procesu zhlukovania.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Určuje generovanie náhodných čísel pre inicializáciu centroidov." [Zdroj](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "súčet štvorcov v rámci zhluku" meria štvorcovú priemernú vzdialenosť všetkých bodov v rámci zhluku od centroidu zhluku. [Zdroj](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inercia: Algoritmy K-Means sa snažia vybrať centroidy tak, aby minimalizovali 'inerciu', "mieru toho, ako sú zhluky vnútorne koherentné." [Zdroj](https://scikit-learn.org/stable/modules/clustering.html). Hodnota sa pridáva do premennej wcss pri každej iterácii.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: V [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) môžete použiť optimalizáciu 'k-means++', ktorá "inicializuje centroidy tak, aby boli (zvyčajne) vzdialené od seba, čo vedie k pravdepodobne lepším výsledkom ako náhodná inicializácia."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Metóda lakťa
+### Metóda lakťovej krivky
 
-Predtým ste predpokladali, že keďže ste cielili 3 hudobné žánre, mali by ste zvoliť 3 zhluky. Ale je to tak?
+Predtým ste usúdili, že keďže ste sa zamerali na 3 hudobné žánre, mali by ste vybrať 3 zhluky. Je to však naozaj tak?
 
-1. Použite metódu 'lakťa', aby ste si boli istí.
+1. Overte to pomocou „metódy lakťovej krivky“.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Predtým ste predpokladali, že keďže ste cielili 3 hudobné žánre, mali by 
     plt.show()
     ```
 
-    Použite premennú `wcss`, ktorú ste vytvorili v predchádzajúcom kroku, na vytvorenie grafu, ktorý ukazuje, kde je 'ohyb' v lakti, čo naznačuje optimálny počet zhlukov. Možno je to **naozaj** 3!
+    Použite `wcss` premennú, ktorú ste vytvorili v predchádzajúcom kroku, a vytvorte graf, ktorý ukáže, kde sa nachádza „ohyb“ lakťovej krivky, označujúci optimálny počet zhlukov. Možno **je** 3!
 
-    ![metóda lakťa](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/sk/elbow.72676169eed744ff.webp)
 
-## Cvičenie - zobrazte zhluky
+## Cvičenie – zobrazenie zhlukov
 
-1. Skúste proces znova, tentoraz nastavte tri zhluky a zobrazte zhluky ako scatterplot:
+1. Zopakujte postup, tentoraz nastavte tri zhluky a zobrazte ich v bodovom grafe:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,40 +207,40 @@ Predtým ste predpokladali, že keďže ste cielili 3 hudobné žánre, mali by 
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Presnosť tohto modelu nie je veľmi dobrá a tvar zhlukov vám dáva náznak prečo.
+    Presnosť tohto modelu nie je veľmi dobrá a tvar zhlukov naznačuje, prečo je to tak. 
 
-    ![zhluky](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/sk/clusters.b635354640d8e4fd.webp)
 
-    Tieto dáta sú príliš nevyvážené, málo korelované a medzi hodnotami stĺpcov je príliš veľká variancia na to, aby sa dobre zhlukovali. V skutočnosti sú zhluky, ktoré sa tvoria, pravdepodobne silne ovplyvnené alebo skreslené tromi kategóriami žánrov, ktoré sme definovali vyššie. To bol proces učenia!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    V dokumentácii Scikit-learn môžete vidieť, že model ako tento, s nie veľmi dobre vyznačenými zhlukmi, má problém s 'varianciou':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problémové modely](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografika zo Scikit-learn
+    ![problem models](../../../../translated_images/sk/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Variancia
 
-Variancia je definovaná ako "priemer štvorcových rozdielov od priemeru" [(Zdroj)](https://www.mathsisfun.com/data/standard-deviation.html). V kontexte tohto problému zhlukovania sa vzťahuje na dáta, kde čísla nášho datasetu majú tendenciu odchýliť sa trochu príliš od priemeru.
+Variancia sa definuje ako „priemer štvorcov rozdielov od priemeru“ [(Zdroj)](https://www.mathsisfun.com/data/standard-deviation.html). V kontexte tohto problému zhlukovania ide o to, že hodnoty v našom súbore údajov sa od priemeru odchyľujú o niečo viac, než by mali. 
 
-✅ Toto je skvelý moment na zamyslenie sa nad všetkými spôsobmi, ako by ste mohli tento problém opraviť. Upraviť dáta trochu viac? Použiť iné stĺpce? Použiť iný algoritmus? Tip: Skúste [škálovať vaše dáta](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) na ich normalizáciu a otestovať iné stĺpce.
+✅ Toto je skvelá chvíľa zamyslieť sa nad tým, ako by ste mohli problém vyriešiť. Ešte trochu upraviť údaje? Použiť iné stĺpce? Iný algoritmus? Pomôcka: skúste [škálovať údaje](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) a normalizovať ich, potom otestujte ďalšie stĺpce.
 
-> Skúste tento '[kalkulátor variancie](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)', aby ste lepšie pochopili tento koncept.
+> Vyskúšajte túto „[kalkulačku variancie](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)“, aby ste tomuto pojmu lepšie porozumeli.
 
 ---
 
-## 🚀Výzva
+## 🚀 Výzva
 
-Strávte nejaký čas s týmto notebookom, upravujte parametre. Dokážete zlepšiť presnosť modelu čistením dát (napríklad odstránením odľahlých hodnôt)? Môžete použiť váhy na pridanie väčšej váhy určitým vzorkám dát. Čo ešte môžete urobiť na vytvorenie lepších zhlukov?
+Venujte nejaký čas práci s týmto notebookom a upravujte parametre. Dokážete zlepšiť presnosť modelu dôkladnejším čistením údajov (napríklad odstránením odľahlých hodnôt)? Môžete použiť váhy, aby ste niektorým vzorkám údajov prisúdili väčšiu váhu. Čo ďalšie môžete urobiť, aby ste vytvorili lepšie zhluky?
 
-Tip: Skúste škálovať vaše dáta. V notebooku je komentovaný kód, ktorý pridáva štandardné škálovanie, aby sa stĺpce dát viac podobali z hľadiska rozsahu. Zistíte, že zatiaľ čo silhouette skóre klesá, 'ohyb' v grafe lakťa sa vyhladzuje. Je to preto, že ponechanie dát neškálovaných umožňuje dátam s menšou varianciou niesť väčšiu váhu. Prečítajte si o tomto probléme [tu](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Pomôcka: skúste škálovať údaje. V notebooku je zakomentovaný kód, ktorý pridáva štandardné škálovanie, aby sa rozsahy stĺpcov s údajmi viac podobali. Zistíte, že hoci silhouette skóre klesne, „zlom“ v grafe lakťovej krivky sa vyhladí. Je to preto, že pri neškálovaných údajoch majú údaje s menšou varianciou väčšiu váhu. Viac o tomto probléme si môžete prečítať [tu](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Kvíz po prednáške](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekcii](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Prehľad a samostatné štúdium
+## Opakovanie a samoštúdium
 
-Pozrite sa na simulátor K-Means [ako je tento](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Môžete použiť tento nástroj na vizualizáciu vzoriek dátových bodov a určenie ich centroidov. Môžete upraviť náhodnosť dát, počet zhlukov a počet centroidov. Pomáha vám to získať predstavu o tom, ako môžu byť dáta zoskupené?
+Pozrite si simulátor K-Means [napríklad tento](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Tento nástroj vám umožní vizualizovať ukážkové dátové body a určiť ich centroidy. Môžete upravovať náhodnosť údajov, počet zhlukov aj počet centroidov. Pomôže vám to pochopiť, ako možno údaje zoskupovať?
 
-Tiež sa pozrite na [tento materiál o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) zo Stanfordu.
+Pozrite si aj [tento materiál o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) zo Stanfordu.
 
 ## Zadanie
 
@@ -248,5 +248,7 @@ Tiež sa pozrite na [tento materiál o K-Means](https://stanford.edu/~cpiech/cs2
 
 ---
 
-**Upozornenie**:  
-Tento dokument bol preložený pomocou služby AI prekladu [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, prosím, berte na vedomie, že automatizované preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho pôvodnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za akékoľvek nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,15 @@
 # Chestionare
 
-Aceste chestionare sunt cele de dinaintea și de după cursurile din curriculum-ul ML de la https://aka.ms/ml-beginners
+Aceste chestionare sunt cele dinaintea și de după prelegere pentru curriculumul ML de la https://aka.ms/ml-beginners
 
 ## Configurarea proiectului
 
 ```
-npm install
+npm ci
 ```
+
+Folosiți Node.js 22.12 sau o versiune mai nouă. Aplicația folosește Vue 3, Vue Router 4, Vue I18n 11,
+și Vite. Rezultatul pentru producție rămâne în `dist`.
 
 ### Compilează și reîncarcă automat pentru dezvoltare
 
@@ -20,66 +23,75 @@ npm run serve
 npm run build
 ```
 
-### Verifică și corectează fișierele
+### Verifică fișierele
 
 ```
 npm run lint
 ```
 
-### Personalizează configurația
+Folosiți `npm run lint -- --fix` pentru a aplica remedieri automate.
 
-Vezi [Referința de Configurare](https://cli.vuejs.org/config/).
+### Verifică datele chestionarului și limba de rezervă
+
+```
+npm test
+```
+
+### Personalizarea configurației
+
+Consultați [referința pentru configurarea Vite](https://vite.dev/config/). Pentru o implementare
+într-un subdirector, construiți cu `npm run build -- --base=/your-path/` și configurați
+gazda să servească `index.html` pentru rute de client, precum `/quiz/1`.
 
 Credite: Mulțumiri versiunii originale a acestei aplicații de chestionare: https://github.com/arpan45/simple-quiz-vue
 
-## Publicarea pe Azure
+## Implementarea în Azure
 
-Iată un ghid pas cu pas pentru a te ajuta să începi:
+Iată un ghid pas cu pas pentru a începe:
 
-1. Clonează un Repositoriu GitHub  
-Asigură-te că codul aplicației tale web statice este în repository-ul tău GitHub. Clonează acest repository.
+1. Creați un fork al unui depozit GitHub
+Asigurați-vă că codul aplicației web statice se află în depozitul GitHub. Creați un fork al acestui depozit.
 
-2. Creează o aplicație web statică pe Azure  
-- Creează un [cont Azure](http://azure.microsoft.com)  
-- Accesează [portalul Azure](https://portal.azure.com)  
-- Fă clic pe „Create a resource” și caută „Static Web App”.  
-- Fă clic pe „Create”.
+2. Creați o aplicație web statică Azure
+- Creați un [cont Azure](http://azure.microsoft.com)
+- Accesați [portalul Azure](https://portal.azure.com) 
+- Faceți clic pe „Creați o resursă” și căutați „Static Web App”.
+- Faceți clic pe „Creați”.
 
-3. Configurează aplicația web statică  
-- Bază:  
-  - Subscription: Selectează abonamentul tău Azure.  
-  - Resource Group: Creează un nou grup de resurse sau folosește unul existent.  
-  - Name: Oferă un nume aplicației tale web statice.  
-  - Region: Alege regiunea cea mai apropiată de utilizatorii tăi.
+3. Configurați aplicația web statică
+- Noțiuni de bază: Abonament: Selectați abonamentul Azure.
+- Grup de resurse: Creați un grup de resurse nou sau folosiți unul existent.
+- Nume: Introduceți un nume pentru aplicația web statică.
+- Regiune: Alegeți regiunea cea mai apropiată de utilizatorii dvs.
 
-- #### Detalii despre implementare:  
-  - Source: Selectează „GitHub”.  
-  - GitHub Account: Autorizează Azure să acceseze contul tău GitHub.  
-  - Organization: Selectează organizația ta GitHub.  
-  - Repository: Alege repository-ul care conține aplicația ta web statică.  
-  - Branch: Selectează ramura din care vrei să implementezi.
+- #### Detalii despre implementare:
+- Sursă: Selectați „GitHub”.
+- Cont GitHub: Autorizați Azure să vă acceseze contul GitHub.
+- Organizație: Selectați organizația GitHub.
+- Depozit: Alegeți depozitul care conține aplicația web statică.
+- Ramură: Selectați ramura din care doriți să faceți implementarea.
 
-- #### Detalii despre build:  
-  - Build Presets: Alege framework-ul cu care este construită aplicația ta (de exemplu, React, Angular, Vue etc.).  
-  - App Location: Specifică folderul care conține codul aplicației tale (de exemplu, / dacă este în rădăcină).  
-  - API Location: Dacă ai un API, specifică locația acestuia (opțional).  
-  - Output Location: Specifică folderul unde este generat output-ul build-ului (de exemplu, build sau dist).
+- #### Detalii despre compilare:
+- Presetări de compilare: Alegeți cadrul cu care este construită aplicația dvs. (de ex., React, Angular, Vue etc.).
+- Locația aplicației: Specificați folderul care conține codul aplicației (de ex., / dacă se află în rădăcină).
+- Locația API-ului: Dacă aveți un API, specificați locația acestuia (opțional).
+- Locația rezultatului: Specificați folderul în care este generat rezultatul compilării (de ex., build sau dist).
 
-4. Revizuiește și Creează  
-Revizuiește setările și fă clic pe „Create”. Azure va configura resursele necesare și va crea un workflow GitHub Actions în repository-ul tău.
+4. Revizuiți și creați
+Revizuiți setările și faceți clic pe „Creați”. Azure va configura resursele necesare și va crea un flux de lucru GitHub Actions în depozitul dvs.
 
-5. Workflow GitHub Actions  
-Azure va crea automat un fișier workflow GitHub Actions în repository-ul tău (.github/workflows/azure-static-web-apps-<name>.yml). Acest workflow va gestiona procesul de build și implementare.
+5. Flux de lucru GitHub Actions
+Azure va crea automat un fișier de flux de lucru GitHub Actions în depozitul dvs. (.github/workflows/azure-static-web-apps-<name>.yml). Acest flux de lucru va gestiona procesul de compilare și implementare.
 
-6. Monitorizează Implementarea  
-Accesează fila „Actions” din repository-ul tău GitHub.  
-Ar trebui să vezi un workflow în desfășurare. Acest workflow va construi și implementa aplicația ta web statică pe Azure.  
-După ce workflow-ul se finalizează, aplicația ta va fi live pe URL-ul furnizat de Azure.
+6. Monitorizați implementarea
+Accesați fila „Actions” din depozitul GitHub.
+Ar trebui să vedeți un flux de lucru în execuție. Acesta va compila și implementa aplicația web statică în Azure.
+După finalizarea fluxului de lucru, aplicația dvs. va fi disponibilă la adresa URL Azure furnizată.
 
-### Exemplu de fișier Workflow
+### Exemplu de fișier de flux de lucru
 
-Iată un exemplu de cum ar putea arăta fișierul workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+Iată un exemplu al aspectului posibil al fișierului de flux de lucru GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +120,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Resurse suplimentare  
-- [Documentația Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentația GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Resurse suplimentare
+- [Documentația Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentația GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Declinare de responsabilitate**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși depunem eforturi pentru acuratețe, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa natală ar trebui considerat sursa autoritară. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care pot apărea din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

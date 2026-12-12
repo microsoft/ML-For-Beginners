@@ -1,136 +1,136 @@
-# Construiește un model de regresie folosind Scikit-learn: regresie în patru moduri
+# Creează un model de regresie folosind Scikit-learn: regresia în patru moduri
 
 ## Notă pentru începători
 
-Regresia liniară este folosită atunci când vrem să prezicem o **valoare numerică** (de exemplu, prețul unei case, temperatura sau vânzările).
-Aceasta funcționează prin găsirea unei drepte care reprezintă cel mai bine relația dintre variabilele de intrare și ieșire.
+Regresia liniară este folosită atunci când dorim să prezicem o **valoare numerică** (de exemplu, prețul unei case, temperatura sau vânzările).
+Funcționează prin găsirea unei linii drepte care reprezintă cel mai bine relația dintre caracteristicile de intrare și rezultat.
 
 În această lecție, ne concentrăm pe înțelegerea conceptului înainte de a explora tehnici de regresie mai avansate.
-![Linear vs polynomial regression infographic](../../../../translated_images/ro/linear-polynomial.5523c7cb6576ccab.webp)
-> Infografic de [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Chestionar pre-lectură](https://ff-quizzes.netlify.app/en/ml/)
+![Infografic despre regresia liniară și polinomială](../../../../translated_images/ro/linear-polynomial.5523c7cb6576ccab.webp)
+> Infografic realizat de [Dasani Madipalli](https://twitter.com/dasani_decoded)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
 > ### [Această lecție este disponibilă în R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
-### Introducere
+### Introducere 
 
-Până acum ai explorat ce este regresia folosind un set de date despre prețurile dovlecilor pe care îl vom folosi pe parcursul acestei lecții. Ai vizualizat, de asemenea, datele folosind Matplotlib.
+Până acum, ai explorat ce este regresia folosind date eșantion colectate din setul de date privind prețurile dovlecilor, pe care îl vom folosi pe parcursul acestei lecții. Ai și vizualizat datele folosind Matplotlib.
 
-Acum ești pregătit să aprofundezi regresia pentru ML. În timp ce vizualizarea te ajută să înțelegi datele, adevărata putere a învățării automate vine din _antrenarea modelelor_. Modelele sunt antrenate pe date istorice pentru a captura automat dependențele din date și îți permit să prezici rezultate pentru date noi, pe care modelul nu le-a văzut înainte.
+Acum ești pregătit să aprofundezi regresia în ML. Deși vizualizarea îți permite să înțelegi datele, adevărata putere a învățării automate vine din _antrenarea modelelor_. Modelele sunt antrenate pe date istorice pentru a surprinde automat dependențele dintre date și îți permit să prezici rezultate pentru date noi, pe care modelul nu le-a mai văzut.
 
-În această lecție vei învăța mai multe despre două tipuri de regresie: _regresia liniară de bază_ și _regresia polinomială_, împreună cu unele dintre conceptele matematice din spatele acestor tehnici. Aceste modele ne vor permite să prezicem prețurile dovlecilor în funcție de diferiți parametri de intrare.
+În această lecție, vei afla mai multe despre două tipuri de regresie: _regresia liniară de bază_ și _regresia polinomială_, precum și despre matematica din spatele acestor tehnici. Aceste modele ne vor permite să prezicem prețurile dovlecilor în funcție de diferite date de intrare. 
 
-[![ML for beginners - Understanding Linear Regression](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
+[![ML pentru începători - Înțelegerea regresiei liniare](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Apasă pe imaginea de mai sus pentru un scurt videoclip despre regresia liniară.
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video a regresiei liniare.
 
-> Pe tot parcursul acestui curriculum, presupunem cunoștințe minimale de matematică și căutăm să le facem accesibile studenților veniți din alte domenii, așa că urmărește notele, 🧮 explicațiile, diagramele și alte unelte de învățare pentru a ușura înțelegerea.
+> În acest program, presupunem că ai cunoștințe minime de matematică și încercăm să facem materialul accesibil studenților din alte domenii, așa că urmărește notele, casetele cu 🧮, diagramele și alte instrumente de învățare care te ajută să înțelegi.
 
-### Prerechizite
+### Cerințe preliminare
 
-Ar trebui să fii familiarizat acum cu structura datelor despre dovleci pe care le examinăm. Le poți găsi preîncărcate și preprocesate în fișierul _notebook.ipynb_ din această lecție. În fișier, prețul dovlecilor este afișat per bushel într-un nou data frame. Asigură-te că poți rula aceste notebook-uri în kerneluri în Visual Studio Code.
+Ar trebui să fii deja familiarizat cu structura datelor despre dovleci pe care le examinăm. Le găsești preîncărcate și curățate în prealabil în fișierul _notebook.ipynb_ din această lecție. În fișier, prețul dovlecilor este exprimat per bushel într-un nou cadru de date. Asigură-te că poți rula aceste notebookuri în kerneluri în Visual Studio Code.
 
 ### Pregătire
 
-Ca reminder, încarci aceste date ca să pui întrebări despre ele.
+Ca să-ți reamintim, încarci aceste date pentru a le putea adresa întrebări. 
 
-- Care este cel mai bun moment să cumperi dovleci?
-- Ce preț pot să aștept pentru o cutie de dovleci miniatură?
-- Ar trebui să îi cumpăr în coșuri de jumătate de bushel sau în cutii de 1 1/9 bushel?
-Să continuăm să analizăm aceste date.
+- Când este cel mai bun moment să cumperi dovleci? 
+- La ce preț mă pot aștepta pentru o ladă de dovleci miniaturali?
+- Ar trebui să-i cumpăr în coșuri de jumătate de bushel sau în cutii de 1 1/9 bushel?
+Să continuăm să explorăm aceste date.
 
-În lecția anterioară ai creat un Pandas data frame și l-ai populat cu o parte din setul original de date, standardizând prețul per bushel. Prin asta, însă, ai putut colecta doar vreo 400 de puncte de date și doar pentru lunile de toamnă.
+În lecția anterioară, ai creat un cadru de date Pandas și l-ai populat cu o parte din setul de date original, standardizând prețurile per bushel. Totuși, astfel ai putut obține doar aproximativ 400 de puncte de date și numai pentru lunile de toamnă. 
 
-Aruncă o privire la datele preîncărcate în notebook-ul din această lecție. Datele sunt preîncărcate și un grafic de dispersie inițial este generat pentru a arăta datele lunii. Poate putem obține puțin mai multe detalii despre natura datelor printr-un proces suplimentar de curățare.
+Aruncă o privire asupra datelor preîncărcate în notebookul care însoțește această lecție. Datele sunt preîncărcate, iar o diagramă de dispersie inițială arată datele pe luni. Poate că putem afla mai multe despre natura datelor dacă le curățăm mai bine.
 
 ## O linie de regresie liniară
 
-Așa cum ai învățat în Lecția 1, scopul unui exercițiu de regresie liniară este să poți trasa o linie care să:
+După cum ai învățat în Lecția 1, scopul unui exercițiu de regresie liniară este să poți trasa o linie pentru a:
 
-- **Arate relațiile dintre variabile**. Să arate relația dintre variabile
-- **Facă predicții**. Să facă predicții corecte despre unde s-ar plasa un punct nou în raport cu acea linie.
+- **Arăta relațiile dintre variabile**. Arăta relația dintre variabile
+- **Face predicții**. Face predicții precise privind locul în care s-ar situa un nou punct de date în raport cu acea linie. 
+ 
+Este obișnuit ca **regresia celor mai mici pătrate** să traseze acest tip de linie. Termenul „cele mai mici pătrate” se referă la procesul de minimizare a erorii totale din modelul nostru. Pentru fiecare punct de date, măsurăm distanța verticală (numită reziduu) dintre punctul real și linia noastră de regresie.  
 
-Este tipic pentru **Regresia cu Cele Mai Mici Pătrate** să se deseneze acest tip de linie. Termenul "Cele Mai Mici Pătrate" se referă la procesul de a minimiza eroarea totală din modelul nostru. Pentru fiecare punct de date, măsurăm distanța verticală (numită reziduală) dintre punctul real și linia noastră de regresie.
+Ridicăm la pătrat aceste distanțe din două motive principale:  
 
-Aceste distanțe sunt pătrate din două motive principale:
+1. **Amplitudine, nu direcție:** Dorim să tratăm o eroare de -5 la fel ca o eroare de +5. Ridicarea la pătrat transformă toate valorile în numere pozitive.  
 
-1. **Magnitudine și nu Direcție:** Vrem să tratăm o eroare de -5 la fel ca o eroare de +5. Pătratul face toate valorile pozitive.
+2. **Penalizarea valorilor aberante:** Ridicarea la pătrat acordă o pondere mai mare erorilor mai mari, obligând linia să rămână mai aproape de punctele îndepărtate.  
 
-2. **Penalizarea Outlierilor:** Pătratul dă o greutate mai mare erorilor mari, forțând linia să fie mai aproape de punctele care sunt îndepărtate.
+Apoi adunăm toate aceste valori ridicate la pătrat. Scopul nostru este să găsim linia specifică pentru care suma finală este minimă (cea mai mică valoare posibilă)—de aici și denumirea de „cele mai mici pătrate”.  
 
-Apoi adunăm toate aceste valori pătrate. Obiectivul nostru este să găsim linia specifică pentru care această sumă finală este cea mai mică (valoarea posibilă minimă) — de aici și numele "Cele Mai Mici Pătrate".
-
-> **🧮 Arată-mi matematica**
+> **🧮 Arată-mi matematica** 
 > 
-> Această linie, numită _linia de potrivire cea mai bună_ poate fi exprimată prin [o ecuație](https://en.wikipedia.org/wiki/Simple_linear_regression): 
+> Această linie, numită _linia de potrivire optimă_ poate fi exprimată prin [o ecuație](https://en.wikipedia.org/wiki/Simple_linear_regression): 
 > 
 > ```
 > Y = a + bX
 > ```
 >
-> `X` este 'variabila explicativă'. `Y` este 'variabila dependentă'. Panta liniei este `b` iar `a` este ordonata la origine (intersectia cu axa y), care indică valoarea lui `Y` când `X = 0`.
+> `X` este „variabila explicativă”. `Y` este „variabila dependentă”. Panta liniei este `b` și `a` este ordonata la origine, care se referă la valoarea lui `Y` când `X = 0`. 
 >
 >![calculează panta](../../../../translated_images/ro/slope.f3c9d5910ddbfcf9.webp)
 >
-> Mai întâi, calculează panta `b`. Infografic de [Jen Looper](https://twitter.com/jenlooper)
+> Mai întâi, calculează panta `b`. Infografic realizat de [Jen Looper](https://twitter.com/jenlooper)
 >
-> Cu alte cuvinte, referindu-ne la întrebarea originală legată de datele despre dovleci: "predic prețul unui dovleac pe bushel în funcție de lună", `X` se referă la preț iar `Y` la luna vânzării.
+> Cu alte cuvinte, raportându-ne la întrebarea inițială despre datele noastre privind dovlecii: „prezice prețul unui dovleac per bushel în funcție de lună”, `X` s-ar referi la preț, iar `Y` s-ar referi la luna vânzării. 
 >
 >![completează ecuația](../../../../translated_images/ro/calculation.a209813050a1ddb1.webp)
 >
-> Calculează valoarea lui Y. Dacă plătești în jur de 4 dolari, trebuie să fie aprilie! Infografic de [Jen Looper](https://twitter.com/jenlooper)
+> Calculează valoarea lui Y. Dacă plătești aproximativ $4, trebuie să fie aprilie! Infografic realizat de [Jen Looper](https://twitter.com/jenlooper)
 >
-> Matematica care calculează linia trebuie să demonstreze panta liniei, care depinde și de ordonata la origine, sau locul unde se află `Y` când `X = 0`.
+> Matematica folosită pentru a calcula linia trebuie să țină cont de panta acesteia, care depinde și de interceptare, adică de locul în care `Y` se află atunci când `X = 0`.
 >
-> Poți observa metoda de calcul a acestor valori pe site-ul [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html). Vizitează și [acest calculator pentru Cele Mai Mici Pătrate](https://www.mathsisfun.com/data/least-squares-calculator.html) ca să vezi cum valorile numerice influențează linia.
+> Poți vedea metoda de calcul pentru aceste valori pe site-ul [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) . De asemenea, vizitează [acest calculator al celor mai mici pătrate](https://www.mathsisfun.com/data/least-squares-calculator.html) pentru a vedea cum influențează valorile numerice linia.
 
-## Corelația
+## Corelație
 
-Un termen în plus de înțeles este **Coeficientul de Corelație** între variabilele date X și Y. Folosind un grafic în puncte (scatterplot), poți vizualiza rapid acest coeficient. Un grafic cu punctele împrăștiate într-o linie ordonată are o corelație mare, dar un grafic cu punctele răspândite oriunde între X și Y are o corelație scăzută.
+Un alt termen pe care trebuie să-l înțelegi este **coeficientul de corelație** dintre variabilele X și Y date. Cu ajutorul unei diagrame de dispersie, poți vizualiza rapid acest coeficient. O diagramă în care punctele de date sunt răspândite de-a lungul unei linii regulate indică o corelație mare, dar o diagramă în care punctele sunt împrăștiate peste tot între X și Y indică o corelație mică.
 
-Un model bun de regresie liniară este acela care are un Coeficient de Corelație ridicat (mai aproape de 1 decât de 0) folosind metoda Regresiei cu Cele Mai Mici Pătrate și o linie de regresie.
+Un model bun de regresie liniară va avea un (mai apropiat de 1 decât de 0) coeficient de corelație, folosind metoda regresiei celor mai mici pătrate cu o linie de regresie.
 
-✅ Rulează notebook-ul care însoțește această lecție și uită-te la graficul scatter Month to Price. Datele care asociază Luna cu Prețul pentru vânzările de dovleci par să aibă o corelație mare sau mică, conform interpretării tale vizuale a scatterplotului? Se modifică răspunsul dacă folosești o măsură mai detaliată în loc de `Month`, de exemplu *ziua anului* (adică numărul de zile de la începutul anului)?
+✅ Rulează notebookul care însoțește această lecție și uită-te la diagrama de dispersie Lună-Preț. După interpretarea vizuală a diagramei, datele care asociază luna cu prețul dovlecilor par să aibă o corelație mare sau mică? Se schimbă acest lucru dacă folosești o măsurătoare mai detaliată, precum `Month`, de exemplu, *ziua anului* (adică numărul de zile de la începutul anului)?
 
-În codul de mai jos, vom presupune că am curățat datele și am obținut un data frame numit `new_pumpkins`, similar cu următorul:
+În codul de mai jos, vom presupune că am curățat datele și am obținut un cadru de date numit `new_pumpkins`, similar cu următorul:
 
-ID | Month | DayOfYear | Variety | City | Package | Low Price | High Price | Price
+ID | Lună | ZiuaAnului | Varietate | Oraș | Ambalaj | Preț minim | Preț maxim | Preț
 ---|-------|-----------|---------|------|---------|-----------|------------|-------
-70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
-71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
-72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
-73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 17.0 | 17.0 | 15.454545
-74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
+70 | 9 | 267 | TIP DE PLĂCINTĂ | BALTIMORE | 1 1/cutii de 9 busheli | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | TIP DE PLĂCINTĂ | BALTIMORE | 1 1/cutii de 9 busheli | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | TIP DE PLĂCINTĂ | BALTIMORE | 1 1/cutii de 9 busheli | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | TIP DE PLĂCINTĂ | BALTIMORE | 1 1/cutii de 9 busheli | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | TIP DE PLĂCINTĂ | BALTIMORE | 1 1/cutii de 9 busheli | 15.0 | 15.0 | 13.636364
 
-> Codul pentru curățarea datelor este disponibil în [`notebook.ipynb`](notebook.ipynb). Am efectuat aceiași pași de curățare ca în lecția precedentă și am calculat coloana `DayOfYear` folosind expresia următoare: 
+> Codul pentru curățarea datelor este disponibil în [`notebook.ipynb`](notebook.ipynb). Am efectuat aceiași pași de curățare ca în lecția anterioară și am calculat `DayOfYear` coloana folosind următoarea expresie: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
 
-Acum că ai o înțelegere a matematicii din spatele regresiei liniare, să creăm un model de Regresie ca să vedem dacă putem prezice care pachet de dovleci va avea cele mai bune prețuri. Cineva care cumpără dovleci pentru un patch de dovleci de sărbători ar vrea aceste informații pentru a-și optimiza achizițiile.
+Acum că ai înțeles matematica din spatele regresiei liniare, hai să creăm un model de regresie pentru a vedea dacă putem prezice ce ambalaj de dovleci va avea cele mai bune prețuri. Cineva care cumpără dovleci pentru un petic de dovleci de sărbători ar putea avea nevoie de aceste informații pentru a-și optimiza achizițiile de ambalaje cu dovleci pentru petic.
 
-## Căutând Corelații
+## În căutarea corelației
 
-[![ML for beginners - Looking for Correlation: The Key to Linear Regression](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
+[![ML pentru începători - În căutarea corelației: cheia regresiei liniare](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Apasă pe imaginea de mai sus pentru un scurt videoclip despre corelație.
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video a corelației.
 
-Din lecția anterioară probabil ai văzut că prețul mediu pentru diferite luni arată așa:
+Probabil ai văzut în lecția anterioară că prețul mediu pentru diferite luni arată astfel:
 
 <img alt="Average price by month" src="../../../../translated_images/ro/barchart.a833ea9194346d76.webp" width="50%"/>
 
-Acest lucru sugerează că ar trebui să existe o corelație și putem încerca să antrenăm un model de regresie liniară pentru a prezice relația dintre `Month` și `Price`, sau dintre `DayOfYear` și `Price`. Iată graficul scatter care arată relația din urmă:
+Acest lucru sugerează că ar trebui să existe o anumită corelație și putem încerca să antrenăm un model de regresie liniară pentru a prezice relația dintre `Month` și `Price`, sau dintre `DayOfYear` și `Price`. Iată diagrama de dispersie care arată cea de-a doua relație:
 
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/ro/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/ro/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-Să vedem dacă există o corelație folosind funcția `corr`:
+Să vedem dacă există o corelație folosind funcția `corr` :
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
 
-Se pare că corelația este destul de mică, -0.15 pentru `Month` și -0.17 pentru `DayOfYear`, dar ar putea exista o altă relație importantă. Se pare că există diferite clustere de prețuri corespunzătoare unor varietăți diferite de dovleci. Ca să confirmăm această ipoteză, să afișăm fiecare categorie de dovleac cu o culoare diferită. Prin adăugarea unui parametru `ax` în funcția `scatter` putem desena toate punctele pe același grafic:
+Se pare că valoarea corelației este destul de mică, -0,15 după `Month` și -0,17 după `DayOfYear`, dar ar putea exista o altă relație importantă. Se pare că există grupuri distincte de prețuri corespunzătoare diferitelor varietăți de dovleci. Pentru a confirma această ipoteză, să reprezentăm fiecare categorie de dovleac cu o culoare diferită. Transmițând un parametru `ax` funcției `scatter` de reprezentare grafică, putem afișa toate punctele pe același grafic:
 
 ```python
 ax=None
@@ -140,42 +140,42 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
 
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/ro/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/ro/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-Investigația noastră sugerează că varietatea are un efect mai mare asupra prețului total decât data vânzării. Putem vedea asta și pe un grafic bara:
+Investigația noastră sugerează că varietatea are un efect mai mare asupra prețului general decât data efectivă a vânzării. Putem observa acest lucru într-un grafic cu bare:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
 
-<img alt="Bar graph of price vs variety" src="../../../../translated_images/ro/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/ro/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-Să ne concentrăm pentru moment doar pe o singură varietate de dovleci, tipul 'pie', și să vedem ce efect are data asupra prețului:
+Deocamdată, să ne concentrăm doar asupra unei varietăți de dovleac, „tipul pentru plăcintă”, și să vedem ce efect are data asupra prețului:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/ro/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/ro/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-Dacă acum calculăm corelația dintre `Price` și `DayOfYear` folosind funcția `corr`, vom obține ceva de genul `-0.27` - ceea ce înseamnă că are sens să antrenăm un model predictiv.
+Dacă acum calculăm corelația dintre `Price` și `DayOfYear` folosind funcția `corr` , vom obține ceva de genul `-0.27` - ceea ce înseamnă că are sens să antrenăm un model predictiv.
 
-> Înainte de a antrena un model de regresie liniară, este important să ne asigurăm că datele noastre sunt curate. Regresia liniară nu funcționează bine cu valori lipsă, deci este logic să eliminăm toate celulele goale:
+> Înainte de a antrena un model de regresie liniară, este important să ne asigurăm că datele sunt curate. Regresia liniară nu funcționează bine cu valori lipsă, așa că este logic să eliminăm toate celulele goale:
 
 ```python
 pie_pumpkins.dropna(inplace=True)
 pie_pumpkins.info()
 ```
 
-O altă abordare ar fi să completăm acele valori goale cu valori medii din coloana corespunzătoare.
+O altă abordare ar fi completarea acestor valori lipsă cu valorile medii din coloana corespunzătoare.
 
-## Regresie Liniară Simplă
+## Regresie liniară simplă
 
-[![ML for beginners - Linear and Polynomial Regression using Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
+[![ML pentru începători - Regresie liniară și polinomială folosind Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Apasă pe imaginea de mai sus pentru un scurt videoclip despre regresia liniară și polinomială.
+> 🎥 Dă clic pe imaginea de mai sus pentru o scurtă prezentare video a regresiei liniare și polinomiale.
 
-Pentru a antrena modelul nostru de regresie liniară, vom folosi biblioteca **Scikit-learn**.
+Pentru a ne antrena modelul de regresie liniară, vom folosi biblioteca **Scikit-learn** .
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -183,31 +183,31 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
 
-Începem prin a separa valorile de intrare (caracteristicile) și ieșirea așteptată (eticheta) în matrice numpy separate:
+Începem prin a separa valorile de intrare (caracteristicile) și rezultatul așteptat (eticheta) în tablouri numpy separate:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
 
-> Observă că a trebuit să facem `reshape` asupra datelor de intrare pentru ca pachetul de Regresie Liniară să le înțeleagă corect. Regresia Liniară așteaptă o matrice 2D ca intrare, unde fiecare rând al matricei corespunde unui vector de caracteristici de intrare. În cazul nostru, pentru că avem o singură intrare, avem nevoie de o matrice cu forma N&times;1, unde N este dimensiunea datasetului.
+> Reține că a trebuit să aplicăm `reshape` datelor de intrare pentru ca pachetul de regresie liniară să le poată interpreta corect. Regresia liniară așteaptă ca intrarea să fie un tablou 2D, în care fiecare rând al tabloului corespunde unui vector de caracteristici de intrare. În cazul nostru, deoarece avem o singură intrare, avem nevoie de un tablou cu forma N&times;1, unde N este dimensiunea setului de date.
 
-Apoi, trebuie să împărțim datele în seturi de antrenare și test, pentru a putea valida modelul după antrenare:
+Apoi, trebuie să împărțim datele în seturi de antrenare și de testare, astfel încât să putem valida modelul după antrenare:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
 
-În final, antrenarea modelului efectiv de Regresie Liniară ia doar două linii de cod. Definim obiectul `LinearRegression` și îl potrivim pe date utilizând metoda `fit`:
+În cele din urmă, antrenarea propriu-zisă a modelului de regresie liniară necesită doar două linii de cod. Definim obiectul `LinearRegression` și îl potrivim la datele noastre folosind metoda `fit` :
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-Obiectul `LinearRegression` după ce a fost `fit`-at conține toți coeficienții regresiei, care pot fi accesati folosind proprietatea `.coef_`. În cazul nostru, există doar un coeficient, care ar trebui să fie în jur de `-0.017`. Asta înseamnă că prețurile par să scadă puțin în timp, dar nu prea mult, în jur de 2 cenți pe zi. Putem accesa și punctul de intersecție al regresiei cu axa Y folosind `lin_reg.intercept_` - acesta va fi în jur de `21` în cazul nostru, indicând prețul la începutul anului.
+Instanța `LinearRegression` după `fit`conține toți coeficienții regresiei, care pot fi accesați folosind proprietatea `.coef_` . În cazul nostru, există un singur coeficient, care ar trebui să fie în jur de `-0.017`. Asta înseamnă că prețurile par să scadă puțin în timp, dar nu prea mult, cu aproximativ 2 cenți pe zi. Putem accesa și punctul de intersecție al regresiei cu axa Y folosind `lin_reg.intercept_` — va fi în jur de `21` în cazul nostru, indicând prețul de la începutul anului.
 
-Pentru a vedea cât de precis este modelul nostru, putem prezice prețurile pe un set de date de test și apoi măsura cât de aproape sunt predicțiile noastre de valorile așteptate. Acest lucru poate fi făcut folosind metrica eroarea pătratică medie rădăcină (RMSE), care este rădăcina mediei tuturor diferențelor pătrate dintre valorile așteptate și cele prezise.
+Pentru a vedea cât de precis este modelul nostru, putem prezice prețurile pe un set de date de test și apoi măsura cât de apropiate sunt predicțiile de valorile așteptate. Acest lucru se poate face folosind eroarea pătratică medie a rădăcinii (RMSE) , care este rădăcina mediei tuturor diferențelor pătratice dintre valorile așteptate și cele prezise.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -216,36 +216,36 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-Eroarea noastră pare să fie în jur de 2 puncte, ceea ce reprezintă aproximativ ~17%. Nu foarte bine. Un alt indicator al calității modelului este **coeficientul de determinare**, care poate fi obținut astfel:
+Eroarea noastră pare să fie de aproximativ 2 puncte, adică ~17%. Nu prea bine. Un alt indicator al calității modelului este **coeficientul de determinare**, , care poate fi obținut astfel:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-Dacă valoarea este 0, înseamnă că modelul nu ia în considerare datele de intrare și acționează ca *cel mai slab predictor liniar*, adică un simplu mediu al rezultatelor. Valoarea 1 înseamnă că putem prezice perfect toate valorile așteptate. În cazul nostru, coeficientul este în jur de 0.06, ceea ce este destul de scăzut.
+Dacă valoarea este 0, înseamnă că modelul nu ia în considerare datele de intrare și se comportă ca cel *mai slab predictor liniar*, , care este pur și simplu media valorilor rezultatului. Valoarea 1 înseamnă că putem prezice perfect toate rezultatele așteptate. În cazul nostru, coeficientul este de aproximativ 0,06, ceea ce este destul de mic.
 
-Putem, de asemenea, să reprezentăm grafic datele de test împreună cu linia de regresie pentru a vedea mai bine cum funcționează regresia în cazul nostru:
+Putem, de asemenea, să reprezentăm datele de test împreună cu dreapta de regresie pentru a vedea mai bine cum funcționează regresia în cazul nostru:
 
 ```python
 plt.scatter(X_test,y_test)
 plt.plot(X_test,pred)
 ```
 
-<img alt="Regresie liniară" src="../../../../translated_images/ro/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
+<img alt="Linear regression" src="../../../../translated_images/ro/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
 
-## Regresie polinomială
+## Regresia polinomială
 
-Un alt tip de Regresie Liniară este Regresia Polinomială. Deși uneori există o relație liniară între variabile - cu cât dovleacul este mai mare ca volum, cu atât prețul este mai mare - uneori aceste relații nu pot fi reprezentate printr-o plană sau o linie dreaptă.
+Un alt tip de regresie liniară este regresia polinomială. Uneori există o relație liniară între variabile — cu cât dovleacul este mai mare ca volum, cu atât prețul este mai ridicat —, dar uneori aceste relații nu pot fi reprezentate printr-un plan sau o dreaptă. 
 
-✅ Iată [câteva exemple în plus](https://online.stat.psu.edu/stat501/lesson/9/9.8) de date care pot folosi Regresia Polinomială
+✅ Iată [câteva exemple suplimentare](https://online.stat.psu.edu/stat501/lesson/9/9.8) de date pentru care s-ar putea folosi regresia polinomială
 
-Priviți din nou relația dintre Data și Preț. Acest diagramă de dispersie pare că trebuie neapărat să fie analizată printr-o linie dreaptă? Nu pot prețurile să fluctueze? În acest caz, puteți încerca regresia polinomială.
+Priviți din nou relația dintre dată și preț. Vi se pare că această diagramă de dispersie trebuie neapărat analizată cu o dreaptă? Prețurile nu pot fluctua? În acest caz, puteți încerca regresia polinomială.
 
 ✅ Polinoamele sunt expresii matematice care pot consta din una sau mai multe variabile și coeficienți
 
-Regresia polinomială creează o curbă pentru a se potrivi mai bine datelor neliniare. În cazul nostru, dacă includem o variabilă `DayOfYear` la pătrat în datele de intrare, ar trebui să putem potrivi datele cu o curbă parabolică, care va avea un minim într-un anumit punct din an.
+Regresia polinomială creează o curbă pentru a se potrivi mai bine datelor neliniare. În cazul nostru, dacă includem o variabilă la pătrat `DayOfYear` în datele de intrare, ar trebui să putem potrivi datele cu o curbă parabolică, care va avea un minim într-un anumit punct al anului.
 
-Scikit-learn include un API util [pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) pentru a combina diferitele etape de procesare a datelor împreună. Un **pipeline** este un lanț de **estimatori**. În cazul nostru, vom crea un pipeline care adaugă mai întâi caracteristici polinomiale modelului, apoi antrenează regresia:
+Scikit-learn include un API util pentru [pipeline](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) combinarea diferiților pași de procesare a datelor. Un **pipeline** este un lanț de **estimatori**. . În cazul nostru, vom crea un pipeline care adaugă mai întâi caracteristici polinomiale modelului, apoi antrenează regresia:
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -256,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-Folosind `PolynomialFeatures(2)` înseamnă că vom include toți polinomii de gradul al doilea din datele de intrare. În cazul nostru, asta va însemna doar `DayOfYear`<sup>2</sup>, dar având două variabile de intrare X și Y, se vor adăuga X<sup>2</sup>, XY și Y<sup>2</sup>. Putem folosi și polinoame de grad mai mare dacă dorim.
+Utilizarea `PolynomialFeatures(2)` înseamnă că vom include toate polinoamele de gradul al doilea din datele de intrare. În cazul nostru, va însemna doar `DayOfYear`<sup>2</sup>, dar dacă avem două variabile de intrare, X și Y, se vor adăuga X<sup>2</sup>, XY și Y<sup>2</sup>. Putem folosi și polinoame de grad mai mare, dacă dorim.
 
-Pipeline-urile pot fi folosite în același mod ca obiectul original `LinearRegression`, adică putem `fit` pipeline-ul și apoi folosi `predict` pentru a obține rezultatele predicției:
+Pipeline-urile pot fi folosite în același mod ca obiectul original `LinearRegression` , adică putem `fit` pipeline-ul, apoi putem folosi `predict` pentru a obține rezultatele predicțiilor:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -270,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Pentru a reprezenta grafic curba de aproximare netedă, folosim `np.linspace` pentru a crea un interval uniform de valori de intrare, în loc să reprezentăm direct datele nesortate de test (care ar produce o linie zigzag):
+Pentru a reprezenta curba de aproximare netedă, folosim `np.linspace` pentru a crea un interval uniform de valori de intrare, în loc să reprezentăm direct datele de test neordonate (care ar produce o linie în zigzag):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -280,34 +280,34 @@ plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
 
-Iată graficul care arată datele de test și curba de aproximare:
+Iată graficul care prezintă datele de test și curba de aproximare:
 
-<img alt="Regresie polinomială" src="../../../../translated_images/ro/poly-results.ee587348f0f1f60b.webp" width="50%" />
+<img alt="Polynomial regression" src="../../../../translated_images/ro/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-Folosind Regresie Polinomială, putem obține o eroare RMSE ușor mai mică și un coeficient de determinare mai mare, însă nu semnificativ. Trebuie să luăm în calcul și alte caracteristici!
+Folosind regresia polinomială, putem obține o valoare RMSE puțin mai mică și un coeficient de determinare mai mare, dar diferența nu este semnificativă. Trebuie să luăm în considerare și alte caracteristici!
 
-> Se observă că prețurile minime ale dovlecilor se găsesc în jurul Halloween-ului. Cum explicați acest lucru? 
+> Puteți vedea că prețurile minime ale dovlecilor se înregistrează undeva în jurul Halloweenului. Cum explicați acest lucru? 
 
-🎃 Felicitări, tocmai ați creat un model care poate ajuta la predicția prețului pentru dovlecii de placintă. Probabil puteți repeta aceeași procedură pentru toate tipurile de dovleci, dar ar fi obositor. Haideți să învățăm acum cum să luăm în considerare soiul dovleacului în modelul nostru!
+🎃 Felicitări, tocmai ați creat un model care poate ajuta la prezicerea prețului dovlecilor pentru plăcintă. Probabil puteți repeta aceeași procedură pentru toate soiurile de dovleci, dar ar fi plictisitor. Să învățăm acum cum să luăm în considerare soiul de dovleac în modelul nostru!
 
 ## Caracteristici categorice
 
-În lumea ideală, vrem să putem prezice prețurile pentru diferite soiuri de dovleac folosind același model. Totuși, coloana `Variety` este puțin diferită față de coloane precum `Month`, deoarece conține valori non-numerice. Astfel de coloane se numesc **categorice**.
+Într-o lume ideală, am dori să putem prezice prețurile pentru diferite soiuri de dovleci folosind același model. Totuși, coloana `Variety` este puțin diferită de coloane precum `Month`, deoarece conține valori nenumerice. Astfel de coloane se numesc **categorice**.
 
-[![ML pentru începători - Predicții pentru caracteristici categorice folosind regresia liniară](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML pentru începători - Predicții pentru caracteristici categorice folosind regresia liniară")
+[![Învățare automată pentru începători – Predicții cu caracteristici categorice folosind regresia liniară](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Click pe imaginea de mai sus pentru un scurt video despre folosirea caracteristicilor categorice.
+> 🎥 Faceți clic pe imaginea de mai sus pentru o scurtă prezentare video despre folosirea caracteristicilor categorice.
 
-Aici vedeți cum prețul mediu depinde de soi:
+Aici puteți vedea cum depinde prețul mediu de soi:
 
-<img alt="Preț mediu în funcție de soi" src="../../../../translated_images/ro/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
+<img alt="Average price by variety" src="../../../../translated_images/ro/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-Pentru a lua în calcul soiul, mai întâi trebuie să îl convertim în formă numerică sau să îl **encodăm**. Există mai multe metode prin care putem face asta:
+Pentru a lua în considerare soiul, trebuie mai întâi să-l convertim într-o formă numerică, adică să-l **codificăm** . Există mai multe moduri de a face acest lucru:
 
-* Simplul **cod numeric** va construi un tabel cu diferite soiuri, apoi va înlocui numele soiului cu un index în acel tabel. Aceasta nu este cea mai bună idee pentru regresia liniară, deoarece regresia liniară ia valoarea numerică efectivă a indexului și o adaugă la rezultat, multiplicând cu un coeficient. În cazul nostru, relația dintre numărul indexului și preț este clar neliniară, chiar dacă ne asigurăm că indicii sunt ordonați într-un anume mod.
-* **One-hot encoding** va înlocui coloana `Variety` cu 4 coloane diferite, câte una pentru fiecare soi. Fiecare coloană va conține `1` dacă rândul corespunzător e dintr-un anumit soi, și `0` altfel. Aceasta înseamnă că vor exista patru coeficienți în regresia liniară, câte unul pentru fiecare soi de dovleac, care răspund pentru "prețul de pornire" (sau mai bine zis "prețul suplimentar") pentru acel soi particular.
+* O codificare **numerică simplă** va crea un tabel cu diferitele soiuri, apoi va înlocui numele soiului cu un index din acel tabel. Aceasta nu este cea mai bună idee pentru regresia liniară, deoarece regresia liniară ia valoarea numerică propriu-zisă a indexului și o adună la rezultat, înmulțită cu un coeficient. În cazul nostru, relația dintre numărul indexului și preț este în mod clar neliniară, chiar dacă ne asigurăm că indicii sunt ordonați într-un anumit fel.
+* **Codificarea one-hot** va înlocui coloana `Variety` cu 4 coloane diferite, câte una pentru fiecare soi. Fiecare coloană va conține `1` dacă rândul corespunzător este pentru un anumit soi și `0` în caz contrar. Asta înseamnă că regresia liniară va avea patru coeficienți, câte unul pentru fiecare soi de dovleac, care vor determina „prețul de bază” (sau, mai degrabă, „prețul suplimentar”) pentru soiul respectiv.
 
-Codul de mai jos arată cum putem face one-hot encoding pentru un soi:
+Codul de mai jos arată cum putem codifica un soi folosind one-hot encoding:
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
@@ -324,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-Pentru a antrena regresia liniară folosind variabila codificată one-hot ca intrare, trebuie doar să inițializăm corect datele `X` și `y`:
+Pentru a antrena regresia liniară folosind ca intrare soiul codificat one-hot, trebuie doar să inițializăm `X` și `y` corect datele:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-Restul codului este același pe care l-am folosit mai sus pentru antrenarea regresiei liniare. Dacă încercați, veți vedea că eroarea pătratică medie este aproximativ aceeași, dar coeficientul de determinare este mult mai mare (~77%). Pentru predicții și mai precise, putem lua în calcul mai multe caracteristici categorice, precum și caracteristici numerice, cum ar fi `Month` sau `DayOfYear`. Pentru a obține un singur array mare de caracteristici, putem folosi `join`:
+Restul codului este identic cu cel folosit mai sus pentru a antrena regresia liniară. Dacă îl încercați, veți vedea că eroarea pătratică medie este aproximativ aceeași, dar coeficientul de determinare este mult mai mare (~77%). Pentru a obține predicții și mai precise, putem lua în considerare mai multe caracteristici categorice, precum și caracteristici numerice, cum ar fi `Month` sau `DayOfYear`. Pentru a obține un singur tablou mare de caracteristici, putem folosi `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -341,31 +341,31 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-Aici luăm în considerare și `City` și tipul `Package`, ceea ce ne oferă RMSE 2.84 (10.5%) și determinare 0.94!
+Aici luăm în considerare și `City` și `Package` tipul, ceea ce ne oferă o valoare RMSE de 2,84 (10.5%)și un coeficient de determinare de 0,94!
 
-## Punând totul cap la cap
+## Punerea tuturor elementelor cap la cap
 
-Pentru a face cel mai bun model, putem folosi date combinate (categorice codificate one-hot + numerice) din exemplul de mai sus împreună cu regresia polinomială. Iată codul complet pentru comoditatea dvs.:
+Pentru a crea cel mai bun model, putem combina (datele categorice codificate one-hot cu cele numerice) din exemplul de mai sus și regresia polinomială. Iată codul complet, pentru comoditate:
 
 ```python
-# configurează datele de antrenament
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# realizează împărțirea antrenament-test
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# configurează și antrenează fluxul de procesare
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# prezice rezultatele pentru datele de test
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# calculează RMSE și coeficientul de determinare
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
@@ -373,36 +373,36 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Acest model ar trebui să ne dea cel mai bun coeficient de determinare de aproape 97% și RMSE=2.23 (~8% eroare de predicție).
+Acest lucru ar trebui să ne ofere cel mai bun coeficient de determinare, de aproape 97%, și RMSE=2,23 (~eroare de predicție de 8%).
 
-| Model | RMSE | Determinare |
-|-------|-----|-------------|
+| Model | RMSE | Coeficient de determinare |
+|-------|-----|---------------|
 | `DayOfYear` Liniar | 2.77 (17.2%) | 0.07 |
 | `DayOfYear` Polinomial | 2.73 (17.0%) | 0.08 |
 | `Variety` Liniar | 5.24 (19.7%) | 0.77 |
-| Toate caracteristicile Liniar | 2.84 (10.5%) | 0.94 |
-| Toate caracteristicile Polinomial | 2.23 (8.25%) | 0.97 |
+| Liniar cu toate caracteristicile | 2.84 (10.5%) | 0.94 |
+| Polinomial cu toate caracteristicile | 2.23 (8.25%) | 0.97 |
 
-🏆 Bravo! Ați creat patru modele de regresie într-o singură lecție și ați îmbunătățit calitatea modelului la 97%. În secțiunea finală despre regresie, veți învăța despre regresia logistică pentru determinarea categoriilor.
+🏆 Bravo! Ați creat patru modele de regresie într-o singură lecție și ați îmbunătățit calitatea modelului până la 97%. În secțiunea finală despre regresie, veți învăța despre regresia logistică, folosită pentru a determina categorii. 
 
 ---
-## 🚀Provocare
+## 🚀 Provocare
 
-Testați mai multe variabile diferite în acest notebook pentru a vedea cum corelația corespunde acurateții modelului.
+Testați mai multe variabile diferite în acest notebook pentru a vedea cum se corelează corelația cu precizia modelului.
 
-## [Chestionar după lecție](https://ff-quizzes.netlify.app/en/ml/)
+## [Chestionar de verificare a cunoștințelor](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## Recapitulare și Auto-studiu
+## Recapitulare și studiu individual
 
-În această lecție am învățat despre regresia liniară. Există și alte tipuri importante de regresie. Citiți despre tehnicile Stepwise, Ridge, Lasso și Elasticnet. Un curs bun de studiat pentru a învăța mai mult este [cursul de Învățare Statistică de la Stanford](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
+În această lecție am învățat despre regresia liniară. Există și alte tipuri importante de regresie. Citiți despre tehnicile Stepwise, Ridge, Lasso și Elasticnet. Un curs bun pentru aprofundarea subiectului este [cursul Stanford despre învățarea statistică](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
-## Tema
+## Temă 
 
 [Construiți un model](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare a responsabilității**:  
-Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să fiți conștienți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un specialist uman. Nu ne asumăm nicio responsabilitate pentru eventualele neînțelegeri sau interpretări greșite care pot rezulta din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

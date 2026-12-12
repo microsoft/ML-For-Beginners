@@ -1,40 +1,40 @@
-# Clasificatoare de bucătării 2
+# Clasificatoare pentru bucătării 2
 
-În această a doua lecție de clasificare, vei explora mai multe modalități de a clasifica date numerice. De asemenea, vei afla despre consecințele alegerii unui clasificator în defavoarea altuia.
+În această a doua lecție despre clasificare, vei explora mai multe modalități de clasificare a datelor numerice. Vei afla și care sunt implicațiile alegerii unui clasificator în detrimentul altuia.
 
-## [Chestionar pre-lectură](https://ff-quizzes.netlify.app/en/ml/)
+## [Test înainte de lecție](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
-### Precondiții
+### Cerințe preliminare
 
-Presupunem că ai finalizat lecțiile anterioare și ai un set de date curățat în folderul tău `data` denumit _cleaned_cuisines.csv_ în rădăcina acestui folder cu 4 lecții.
+Presupunem că ai parcurs lecțiile anterioare și că ai un set de date curățat în `data` dosarul numit _curățat_cuisines.csv_ din rădăcina acestui dosar cu 4 lecții.
 
 ### Pregătire
 
-Am încărcat fișierul tău _notebook.ipynb_ cu setul de date curățat și l-am împărțit în dataframuri X și y, gata pentru procesul de construire a modelului.
+Am încărcat fișierul tău _notebook.ipynb_ cu setul de date curățat și l-am împărțit în cadre de date X și y, pregătite pentru procesul de construire a modelului.
 
 ## O hartă a clasificării
 
-Anterior, ai învățat despre opțiunile pe care le ai atunci când clasifici date folosind foaia de trucuri Microsoft. Scikit-learn oferă o foaie de trucuri similară, dar mai granulară, care te poate ajuta să restrângi mai mult estimatorii tăi (un alt termen pentru clasificatori):
+Anterior, ai aflat despre diversele opțiuni pe care le ai la clasificarea datelor folosind fișa de referință Microsoft. Scikit-learn oferă o fișă de referință similară, dar mai detaliată, care te poate ajuta să restrângi și mai mult lista estimatorilor (un alt termen pentru clasificatoare):
 
-![ML Map from Scikit-learn](../../../../translated_images/ro/map.e963a6a51349425a.webp)
-> Sfat: [vizitează această hartă online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) și fă clic de-a lungul traseului pentru a citi documentația.
+![Harta ML de la Scikit-learn](../../../../translated_images/ro/map.e963a6a51349425a.webp)
+> Sfat: [consultă această hartă online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) și urmează traseul făcând clic pentru a citi documentația.
 
 ### Planul
 
-Această hartă este foarte utilă odată ce ai o înțelegere clară a datelor tale, deoarece poți „parcurge” traseele sale către o decizie:
+Această hartă este foarte utilă după ce înțelegi bine datele, deoarece poți „parcurge” traseele până la o decizie:
 
 - Avem >50 de eșantioane
 - Vrem să prezicem o categorie
 - Avem date etichetate
-- Avem mai puțin de 100.000 de eșantioane
+- Avem mai puțin de 100K eșantioane
 - ✨ Putem alege un Linear SVC
-- Dacă nu funcționează, deoarece avem date numerice
-    - Putem încerca un ✨ KNeighbors Classifier
-      - Dacă nu funcționează, încearcă ✨ SVC și ✨ Ensemble Classifiers
+- Dacă nu funcționează, având în vedere că avem date numerice
+    - Putem încerca un clasificator KNeighbors ✨ 
+      - Dacă nu funcționează, încearcă SVC ✨ și clasificatoare de tip Ensemble ✨
 
 Acesta este un traseu foarte util de urmat.
 
-## Exercițiu - împarte datele
+## Exercițiu - împărțirea datelor
 
 Urmând acest traseu, ar trebui să începem prin a importa câteva biblioteci pe care să le folosim.
 
@@ -50,31 +50,38 @@ Urmând acest traseu, ar trebui să începem prin a importa câteva biblioteci p
     import numpy as np
     ```
 
-1. Împarte-ți datele de antrenament și testare:
+1. Împarte datele în seturi de antrenare și de testare:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+Păstrează setul de testare fără reeșantionare, astfel încât să conțină doar rețete originale, cu distribuția naturală a claselor. SMOTE trebuie rulat după împărțire și numai pe datele de antrenare, pentru a evita scurgerea de informații în evaluare. Rezultatele de mai jos sunt exemple; scorurile pot varia în funcție de versiunile bibliotecilor și de aleatoritatea clasificatorului.
 
 ## Clasificator Linear SVC
 
-Support-Vector clustering (SVC) este parte din familia de metode ML Support-Vector machines (afișează mai multe detalii în continuare). În această metodă, poți alege un „kernel” pentru a decide cum să grupezi etichetele. Parametrul „C” se referă la „regularizare” care reglează influența parametrilor. Kernel-ul poate fi unul din [mai multe](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); aici îl setăm pe 'linear' pentru a asigura folosirea Linear SVC. Probabilitatea este implicit 'false'; aici o setăm pe 'true' pentru a obține estimări ale probabilității. Setăm random state la '0' pentru a amesteca datele și a obține probabilități.
+Gruparea cu vectori de suport (SVC) face parte din familia tehnicilor ML bazate pe mașini cu vectori de suport (află mai multe despre acestea mai jos). În această metodă, poți alege un „kernel” pentru a decide cum să grupezi etichetele. Parametrul „C” se referă la „regularizare”, care reglează influența parametrilor. Kernelul poate fi unul dintre [mai multe](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); aici îl setăm la „linear” pentru a folosi SVC liniar. Valoarea implicită pentru probability este „false”; aici o setăm la „true” pentru a obține estimări ale probabilității. Setăm random state la „0” pentru a amesteca datele și a obține probabilități.
 
-### Exercițiu - aplică un Linear SVC
+### Exercițiu - aplicarea unui Linear SVC
 
-Începe prin a crea un array de clasificatori. Vei adăuga progresiv la acest array pe măsură ce testăm.
+Începe prin a crea o listă de clasificatoare. O vei extinde treptat pe măsură ce testăm. 
 
 1. Începe cu un Linear SVC:
 
     ```python
     C = 10
-    # Creează clasificatoare diferite.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. Antrenează-ți modelul folosind Linear SVC și afișează un raport:
+2. Antrenează modelul folosind Linear SVC și afișează un raport:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,36 +91,36 @@ Support-Vector clustering (SVC) este parte din familia de metode ML Support-Vect
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     Rezultatul este destul de bun:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## Clasificator K-Neighbors
 
-K-Neighbors face parte din familia metodelor ML „vecini”, care pot fi folosite atât pentru învățare supervizată cât și nesupervizată. În această metodă se creează un număr predefinit de puncte și datele sunt adunate în jurul acestor puncte astfel încât se pot prezice etichete generalizate pentru date.
+K-Neighbors face parte din familia metodelor ML bazate pe „vecini”, care pot fi folosite atât pentru învățarea supravegheată, cât și pentru cea nesupravegheată. În această metodă, se creează un număr prestabilit de puncte, iar datele sunt adunate în jurul acestor puncte, astfel încât să se poată prezice etichete generalizate pentru date.
 
-### Exercițiu - aplică clasificatorul K-Neighbors
+### Exercițiu - aplicarea clasificatorului K-Neighbors
 
 Clasificatorul anterior a fost bun și a funcționat bine cu datele, dar poate putem obține o acuratețe mai bună. Încearcă un clasificator K-Neighbors.
 
-1. Adaugă o linie în array-ul tău de clasificatori (adaugă o virgulă după elementul Linear SVC):
+1. Adaugă o linie la lista de clasificatoare (adaugă o virgulă după elementul Linear SVC):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
@@ -122,31 +129,31 @@ Clasificatorul anterior a fost bun și a funcționat bine cu datele, dar poate p
     Rezultatul este puțin mai slab:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ Află despre [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ Află mai multe despre [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## Clasificator Support Vector
 
-Clasificatoarele Support-Vector fac parte din familia de metode ML [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) folosită pentru sarcini de clasificare și regresie. SVM-urile „mapază exemplele de antrenament către puncte în spațiu” pentru a maximiza distanța între două categorii. Datele ulterioare sunt mapate în acest spațiu pentru a prezice categoria lor.
+Clasificatoarele cu vectori de suport fac parte din familia [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) de metode ML folosite pentru sarcini de clasificare și regresie. SVM-urile „map-ează exemplele de antrenare în puncte din spațiu” pentru a maximiza distanța dintre două categorii. Datele ulterioare sunt mapate în acest spațiu, astfel încât categoria lor să poată fi prezisă.
 
-### Exercițiu - aplică un Support Vector Classifier
+### Exercițiu - aplicarea unui clasificator Support Vector
 
-Să încercăm o acuratețe puțin mai bună cu un Support Vector Classifier.
+Să încercăm să obținem o acuratețe puțin mai bună cu un clasificator Support Vector.
 
-1. Adaugă o virgulă după itemul K-Neighbors, apoi adaugă această linie:
+1. Adaugă o virgulă după elementul K-Neighbors, apoi adaugă această linie:
 
     ```python
     'SVC': SVC(),
@@ -155,88 +162,88 @@ Să încercăm o acuratețe puțin mai bună cu un Support Vector Classifier.
     Rezultatul este destul de bun!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ Află despre [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ Află mai multe despre [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## Clasificatoare Ensemble
+## Clasificatoare de tip Ensemble
 
-Să urmăm traseul până la capăt, chiar dacă testul anterior a fost destul de bun. Să încercăm niște 'Classificatoare Ensemble', în mod specific Random Forest și AdaBoost:
+Să urmăm traseul până la capăt, chiar dacă testul anterior a avut rezultate destul de bune. Să încercăm câteva clasificatoare de tip Ensemble, mai exact Random Forest și AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Rezultatul este foarte bun, în special pentru Random Forest:
+Rezultatele ne permit să comparăm Random Forest și AdaBoost pe aceleași rețete originale din setul de testare:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Află despre [Clasificatoare Ensemble](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Află mai multe despre [clasificatoare de tip Ensemble](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Această metodă de Învățare Automată „combină predicțiile mai multor estimatori de bază” pentru a îmbunătăți calitatea modelului. În exemplul nostru, am folosit Random Trees și AdaBoost.
+Această metodă de învățare automată „combină predicțiile mai multor estimatori de bază” pentru a îmbunătăți calitatea modelului. În exemplul nostru, am folosit Random Trees și AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), o metodă de mediere, construiește o „pădure” de „arbori de decizie” infuzați cu aleatorietate pentru a evita suprapotrivirea. Parametrul n_estimators este setat la numărul de arbori.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), o metodă de mediere, construiește o „pădure” de „arbori de decizie” cu elemente aleatorii pentru a evita supraînvățarea. Parametrul n_estimators n_estimators este setat la numărul de arbori.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) potrivește un clasificator pe un set de date și apoi potrivește copii ale acelui clasificator pe același set de date. Se concentrează pe greutățile elementelor clasificate incorect și ajustează potrivirea pentru următorul clasificator, pentru a corecta.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) potrivește un clasificator la un set de date, apoi potrivește copii ale acelui clasificator pe același set de date. Se concentrează asupra ponderilor elementelor clasificate incorect și ajustează potrivirea pentru următorul clasificator, astfel încât acesta să corecteze erorile.
 
 ---
 
 ## 🚀Provocare
 
-Fiecare dintre aceste tehnici are un număr mare de parametri pe care îi poți modifica. Cercetează parametrii lor impliciți și gândește-te ce ar însemna să modifici acești parametri pentru calitatea modelului.
+Fiecare dintre aceste tehnici are un număr mare de parametri pe care îi poți ajusta. Documentează-te despre parametrii impliciți ai fiecăreia și gândește-te cum ar putea influența ajustarea lor calitatea modelului.
 
-## [Chestionar post-lectură](https://ff-quizzes.netlify.app/en/ml/)
+## [Test după lecție](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Recapitulare & Studiu individual
+## Recapitulare și studiu individual
 
-Există mult jargon în aceste lecții, așa că ia-ți un minut să revizuiești [această listă](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) de terminologie utilă!
+Aceste lecții conțin mulți termeni de specialitate, așa că acordă-ți un minut pentru a recapitula [această listă](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) de termeni utili!
 
-## Temă
+## Temă 
 
-[Jocul cu parametrii](assignment.md)
+[Experimentarea cu parametrii](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Declinare de responsabilitate**:
-Acest document a fost tradus folosind serviciul de traducere automată AI [Co-op Translator](https://github.com/Azure/co-op-translator). Deși ne străduim pentru acuratețe, vă rugăm să țineți cont că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un traducător uman. Nu ne asumăm responsabilitatea pentru eventuale neînțelegeri sau interpretări eronate rezultate din utilizarea acestei traduceri.
+**Declinare a responsabilității**:
+Acest document a fost tradus folosind serviciul de traducere AI [Co-op Translator](https://github.com/Azure/co-op-translator). În timp ce ne străduim pentru acuratețe, vă rugăm să rețineți că traducerile automate pot conține erori sau inexactități. Documentul original în limba sa nativă trebuie considerat sursa autorizată. Pentru informații critice, se recomandă traducerea profesională realizată de un om. Nu ne asumăm responsabilitatea pentru eventualele neînțelegeri sau interpretări greșite care decurg din utilizarea acestei traduceri.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
