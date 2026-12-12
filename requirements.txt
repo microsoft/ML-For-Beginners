@@ -35,5 +35,5 @@ gymnasium[classic-control]>=1.0,<2
 opencv-python-headless>=4.10
 
 # Running the notebooks
-jupyterlab>=4,<5
+jupyterlab>=4.6.7,<5
 ipykernel>=6
