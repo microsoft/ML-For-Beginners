@@ -96,7 +96,7 @@ cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' -
 ```
 
 - **R lessons:** install packages from `r-packages.txt` with `pak`, then render one with `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
-- **Links:** `lychee` checks English Markdown. The workflow in `.github/workflows/validate-content.yml` shows the exact arguments and exclusions.
+- **Links:** `lychee` checks English Markdown. The workflow in `.github/workflows/validate-content.yml` shows the exact arguments and exclusions. Fix or replace dead links. Add a host to `.lycheeignore` only after confirming the page is live but blocks automated checkers.
 - **Notebook skips:** `.github/scripts/run_notebooks.py` lists samples that cannot run unattended because they are starters or require external datasets or packages. Failures in every executed notebook block validation; remove a skip when its prerequisite is resolved. Its `LONG_RUNNING` table gives the Gymnasium solution, which trains for about 5 to 7 minutes, a longer per-cell timeout.
 
 ## Code style and content conventions

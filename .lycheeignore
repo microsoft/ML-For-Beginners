@@ -1,0 +1,34 @@
+# Links that exist but cannot be checked by automated link checkers.
+# Each entry was confirmed live by another method on 2026-12-12. Add an
+# entry only after confirming the page exists, and remove it once the host
+# can be checked again. Fix or replace dead links instead of listing them.
+
+# GitHub shows watcher and stargazer lists only to signed-in users; logged-out
+# requests get 404 even with a token.
+(?i)^https://github\.com/microsoft/ML-For-Beginners/(watchers|stargazers)/?$
+
+# The server's certificate chain fails OpenSSL and rustls verification
+# (OpenSSL code 21), although the pages load in browsers.
+^https://online\.stat\.psu\.edu/
+
+# Bot protection answers automated clients with 403 or 400 (sometimes
+# intermittently). Pages confirmed with the Stack Exchange API, Crossref,
+# browser requests or a recent search index.
+^https://(stats|datascience|softwareengineering)\.stackexchange\.com/questions/
+^https://cacm\.acm\.org/
+^https://wordnet\.princeton\.edu/
+^https://www\.npmjs\.com/
+^https://nuforc\.org/
+^https://www\.sciencedirect\.com/
+^https://www\.thespruceeats\.com/
+^https://www\.chicagobusiness\.com/
+^https://portal\.azure\.com/
+
+# Springer refuses automated requests; Crossref confirms this DOI is registered
+# to the "Clustering" entry on link.springer.com.
+^https://doi\.org/10\.1007/978-0-387-30164-8_124$
+
+# TLS handshake or HTTP/2 protocol failures with automated clients; both pages
+# are live in a recent search index.
+^https://(www\.)?grammarly\.com/
+^https://business\.adobe\.com/

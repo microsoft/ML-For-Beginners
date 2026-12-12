@@ -158,7 +158,7 @@ Watch this workshop to dive deeper into the topics:
  
 Reference the following materials to learn more about responsible AI and how to build more trustworthy models: 
 
-- Microsoft’s RAI dashboard tools for debugging ML models: [Responsible AI tools resources](https://aka.ms/rai-dashboard)
+- Microsoft’s RAI dashboard tools for debugging ML models: [Responsible AI tools resources](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
 - Explore the Responsible AI toolkit: [Github](https://github.com/microsoft/responsible-ai-toolbox)
 

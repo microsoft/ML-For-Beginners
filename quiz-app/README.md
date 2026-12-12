@@ -55,7 +55,7 @@ Here’s a step-by-step guide to help you get started:
 Ensure your static web app code is in your GitHub repository. Fork this repository.
 
 2. Create an Azure Static Web App
-- Create and [Azure account](http://azure.microsoft.com)
+- Create an [Azure account](https://azure.microsoft.com/)
 - Go to the [Azure portal](https://portal.azure.com) 
 - Click on “Create a resource” and search for “Static Web App”.
 - Click “Create”.

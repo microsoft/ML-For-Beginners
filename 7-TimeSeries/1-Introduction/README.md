@@ -14,7 +14,7 @@ In this lesson and the following one, you will learn a bit about time series for
 
 It's a useful and interesting field with real value to business, given its direct application to problems of pricing, inventory, and supply chain issues. While deep learning techniques have started to be used to gain more insights to better predict future performance, time series forecasting remains a field greatly informed by classic ML techniques.
 
-> Penn State's useful time series curriculum can be found [here](https://online.stat.psu.edu/stat510/lesson/1)
+> Penn State's useful time series curriculum can be found [here](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Introduction
 
@@ -48,7 +48,7 @@ Time series forecasting is the use of a model to predict future values based on 
 
 Time series data is a list of ordered observations, unlike data that can be analyzed by linear regression.   The most common one is ARIMA, an acronym that stands for "Autoregressive Integrated Moving Average".
 
-[ARIMA models](https://online.stat.psu.edu/stat510/lesson/1/1.1) "relate the present value of a series to past values and past prediction errors." They are most appropriate for analyzing time-domain data, where data is ordered over time.
+[ARIMA models](https://online.stat.psu.edu/stat510/Lesson01) "relate the present value of a series to past values and past prediction errors." They are most appropriate for analyzing time-domain data, where data is ordered over time.
 
 > There are several types of ARIMA models, which you can learn about [here](https://people.duke.edu/~rnau/411arim.htm) and which you will touch on in the next lesson.
 
@@ -73,7 +73,7 @@ In the next lesson, you will build an ARIMA model using [Univariate Time Series]
 
 ## Time Series data characteristics to consider
 
-When looking at time series data, you might notice that it has [certain characteristics](https://online.stat.psu.edu/stat510/lesson/1/1.1) that you need to take into account and mitigate to better understand its patterns. If you consider time series data as potentially providing a 'signal' that you want to analyze, these characteristics can be thought of as 'noise'. You often will need to reduce this 'noise' by offsetting some of these characteristics using some statistical techniques.
+When looking at time series data, you might notice that it has [certain characteristics](https://online.stat.psu.edu/stat510/Lesson01) that you need to take into account and mitigate to better understand its patterns. If you consider time series data as potentially providing a 'signal' that you want to analyze, these characteristics can be thought of as 'noise'. You often will need to reduce this 'noise' by offsetting some of these characteristics using some statistical techniques.
 
 Here are some concepts you should know to be able to work with time series:
 

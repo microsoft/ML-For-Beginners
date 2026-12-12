@@ -17,6 +17,7 @@ on:
       - '4-Classification/4-Applied/solution/model.onnx'
       - 'requirements*.txt'
       - 'r-packages.txt'
+      - '.lycheeignore'
       - '.github/scripts/**'
       - '.github/workflows/validate-content.yml'
       - '!translations/**'
@@ -201,6 +202,7 @@ jobs:
             !**/translated_images/
           sparse-checkout-cone-mode: false
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        # lychee also reads .lycheeignore: live pages that block automated checkers.
         with:
           args: >-
             --no-progress --max-retries 2 --accept 200,201,202,206,429
