@@ -72,6 +72,13 @@ Docsify site:
 npx docsify-cli serve              # http://localhost:3000
 ```
 
+PDF export (Node.js 22 or newer, plus Google Chrome or Microsoft Edge). `export-pdf.mjs` turns the lessons listed in `docs/_sidebar.md` into `pdf/readme.pdf`. It never reads, links or requests translation folders, and the browser may load only local English images. Set `PDF_BROWSER_PATH` to use another Chromium-based browser. `pdf/readme.pdf` is the published copy, so don't commit a regenerated PDF with unrelated changes.
+
+```bash
+npm ci
+npm run convert
+```
+
 Codespaces and dev containers: open the repository in a Codespace. `.devcontainer/` provides Python and Node. Run the Python commands above once it starts.
 
 ## Build and test commands
@@ -93,6 +100,9 @@ python .github/scripts/smoke_onnx.py
 
 # Quiz-app source lint only; do not run tests/build because they load excluded locale data
 cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
 - **R lessons:** install packages from `r-packages.txt` with `pak`, then render one with `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
@@ -112,7 +122,7 @@ cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' -
 ## Dependencies and security
 
 - Python packages live in `requirements.txt` (learners), `requirements-dev.txt` (maintainers), and `requirements-onnx.txt` (the optional ONNX Runtime smoke-test dependency). The Flask lesson also has `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
-- Node packages live in `package.json` (root, for the PDF export) and `quiz-app/package.json`, each with a `package-lock.json`. Lockfiles must use public registry URLs.
+- Node packages live in `package.json` (root, for the PDF export: `marked` and `playwright-core`, which drives an installed browser and downloads none) and `quiz-app/package.json`, each with a `package-lock.json`. Lockfiles must use public registry URLs.
 - Look up current versions on PyPI, npm and the project's release notes at run time. Do not rely on remembered versions, and record the source when you change a floor or pin.
 - Bump one theme at a time, run the matching commands above, and keep `npm audit` free of high and critical findings.
 - Never commit secrets, API keys, tokens or private URLs.

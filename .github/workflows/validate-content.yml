@@ -20,6 +20,10 @@ on:
       - '.lycheeignore'
       - '.github/scripts/**'
       - '.github/workflows/validate-content.yml'
+      - 'export-pdf.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/tests/pdf-export.test.mjs'
       - '!translations/**'
       - '!translated_images/**'
       - '!**/translations/**'
@@ -185,6 +189,30 @@ jobs:
             test "${code}" = "200"
           done
           kill "${server}"
+
+  pdf-export:
+    name: PDF export rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # The tests use in-memory English Markdown, so only the exporter is checked out.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /export-pdf.mjs
+            /package.json
+            /package-lock.json
+            /.github/tests/pdf-export.test.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Install the export dependencies
+        run: npm ci --no-audit --fund=false
+      - name: Test sidebar order, link rewriting and translation exclusions
+        run: node --test .github/tests/pdf-export.test.mjs
 
   links:
     name: English Markdown links

@@ -190,7 +190,16 @@ You can run this documentation offline by using [Docsify](https://docsify.js.org
 
 ## PDFs
 
-Find a pdf of the curriculum with links [here](https://microsoft.github.io/ML-For-Beginners/pdf/readme.pdf).
+Download the [curriculum as a PDF with links](https://microsoft.github.io/ML-For-Beginners/pdf/readme.pdf).
+
+To build your own copy of the English lessons, install [Node.js](https://nodejs.org/) 22 or newer and Google Chrome or Microsoft Edge. Then run these commands in the root folder of this repo:
+
+```bash
+npm ci
+npm run convert
+```
+
+The PDF is saved as `pdf/readme.pdf` and follows the lesson order in `docs/_sidebar.md`. To use a different Chromium-based browser, set the `PDF_BROWSER_PATH` environment variable to its program file.
 
 
 ## 🎒 Other Courses 
