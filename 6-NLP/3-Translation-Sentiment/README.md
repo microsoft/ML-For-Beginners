@@ -57,7 +57,7 @@ If an ML model has enough human translations to build a model on, it can improve
 
 `TextBlob.translate()` was removed in TextBlob 0.18.0. Use `GoogleTranslator` from the `deep-translator` library to translate sentences instead. Keep `TextBlob` for the sentiment analysis exercise below.
 
-Install the libraries in your active Python environment:
+Live translation is optional. If you have internet access and Google Translate is available, install the libraries in your active Python environment:
 
 ```bash
 python -m pip install deep-translator textblob
@@ -75,17 +75,24 @@ print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-Google Translate can produce a translation like: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". The exact output may change as the service is updated.
+Google Translate can produce a translation like: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". This is an illustrative sample, not output from your current run; the exact output may change as the service is updated.
 
-It can be argued that this machine translation is far more exact, in fact, than the 1932 French translation of the book by V. Leconte and Ch. Pressoir:
+Compare it with the 1932 French translation of the book by V. Leconte and Ch. Pressoir:
 
 "C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
 
-In this case, the translation informed by ML does a better job than the human translator who is unnecessarily putting words in the original author's mouth for 'clarity'.
+The 1932 version includes details beyond the original sentence. Use the samples to consider how translation choices can affect meaning and context; neither machine nor human translation is always better.
 
 > What's going on here? Behind the scenes, `GoogleTranslator` uses Google Translate, a sophisticated AI able to parse millions of phrases to predict the best strings for the task at hand. This example requires an internet connection but no API key. It sends the text to an external service, so don't use sensitive or private text. Service availability and rate limits can affect the exercise.
 
-✅ Try some more sentences. Which is better, ML or human translation? In which cases?
+If you cannot access Google Translate, or it is unavailable or rate-limited, skip the live example and use the two samples above. You do not need to know French or install a library: the English sentence says a wealthy, unmarried man is expected to want a wife. The 1932 passage goes on to describe neighbors treating him as a possible husband for their daughters. This context helps you discuss meaning, but length alone does not show accuracy or tone. Then consider:
+
+- Which ideas from the English sentence appear in each sample? What extra idea appears in the 1932 passage?
+- How does that added context affect meaning and accuracy?
+- What can you observe about length and phrasing? Which judgments about exact meaning or tone would require knowing French?
+- Does adding detail automatically make a translation better? Why or why not?
+
+✅ If live translation is available, try some more sentences. Compare the results with the provided samples, and discuss when different translation choices might be useful.
 
 ## Sentiment analysis
 
