@@ -15,7 +15,7 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.0",
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/compiler-sfc": "^3.5.45",
     "eslint": "^9.39.0",
