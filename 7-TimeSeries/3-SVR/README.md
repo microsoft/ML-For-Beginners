@@ -384,3 +384,17 @@ This lesson was to introduce the application of SVR for Time Series Forecasting.
 
 [^1]: The text, code and output in this section was contributed by [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
 [^2]: The text, code and output in this section was taken from [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+---
+
+## Applied Lab Extension: Retrieval with Source Attribution (`R37-T002`)
+
+See [applied-labs/r37-t002/README.md](applied-labs/r37-t002/README.md) for a bounded **lexical test double** (not production vector search) demonstrating query normalization, lowercase word-set overlap scoring, deterministic tie-breaking by document ID, and empty-result attribution over a 3-document local fixture (`A="red apple"`, `B="green apple"`, `C="blue sky"`).
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, external services, or GPU).
+- **Invocation:**
+  - `python3 7-TimeSeries/3-SVR/applied-labs/r37-t002/example.py`
+  - `python3 -m unittest discover -s 7-TimeSeries/3-SVR/applied-labs/r37-t002 -p "test_*.py" -v`
+- **Expected output:**
+  - `query='red apple'` -> `doc_ids=['A', 'B']` (`A` ranks before `B` with overlap `2` vs `1`)
+  - `query='ocean'` -> `doc_ids=[]` (no match)
