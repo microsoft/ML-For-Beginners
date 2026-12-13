@@ -312,3 +312,18 @@ While this lesson just touched on the utility of creating a recommendation syste
 ## Assignment 
 
 [Build a new recommender](assignment.md)
+
+
+---
+
+## Applied Concept Example: Binary Classification Evaluation (R37-T001)
+
+See the runnable local concept example in [applied-labs/r37-t001/](./applied-labs/r37-t001/README.md) (example.py and test_example.py), which extends this lesson by computing a binary confusion matrix (TP, FN, FP, TN), precision, and recall with an explicit zero-denominator policy (0.0 when TP + FP == 0).
+
+- Scope & Simulation Note: Uses fixed, simulated binary label fixtures (y_true and y_pred) via the Python 3 standard library only—no trained model weights, dataset download, cloud API, or GPU hardware is used.
+- Fixture & Expected Output: y_true=[1, 1, 0, 0], y_pred=[1, 0, 1, 0] -> TP=1, FN=1, FP=1, TN=1, precision=0.5, recall=0.5; no positive predictions -> precision=0.0.
+- Invocation & Automated Check:
+```bash
+python3 4-Classification/4-Applied/applied-labs/r37-t001/example.py
+python3 -m unittest discover -s 4-Classification/4-Applied/applied-labs/r37-t001 -p "test_*.py"
+```
