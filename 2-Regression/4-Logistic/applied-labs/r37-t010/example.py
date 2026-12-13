@@ -1,8 +1,13 @@
-"""Binary classification threshold & scenario assessment (2-Regression/4-Logistic).
+"""Binary classification confusion matrix, precision/recall, and scenario assessment.
 
-Simulation / fixture notice: Uses Python 3 standard library only and small local
-probability/label fixtures inspired by logistic regression threshold assessment.
-Does not require scikit-learn, pandas, external datasets, or network access.
+Simulation / fixture notice: Uses Python 3 standard library only and small fixed
+binary label fixtures inspired by 2-Regression/4-Logistic. Does not require
+scikit-learn, pandas, external datasets, or network access.
+
+Zero-denominator policy:
+    Under the default ``zero_denominator_policy="zero"``, when ``TP + FP == 0``
+    (no positive predictions), ``precision`` is defined as ``0.0``; similarly,
+    when ``TP + FN == 0`` (no actual positives), ``recall`` is defined as ``0.0``.
 """
 
 from __future__ import annotations
@@ -12,84 +17,128 @@ from typing import Sequence
 
 
 @dataclass(frozen=True)
-class ScenarioAssessment:
-    """Confusion counts, metrics, and threshold policy decision for a scenario."""
+class ClassificationMetrics:
+    """Confusion matrix counts and precision/recall under an explicit zero policy."""
 
-    scenario_name: str
-    threshold: float
     tp: int
     fn: int
     fp: int
     tn: int
     precision: float
     recall: float
-    f1: float
-    false_positive_rate: float
-    approved: bool
+    zero_denominator_policy: str
 
 
-def assess_logistic_scenario(
-    scenario_name: str,
+def _validate_binary_labels(labels: Sequence[int], name: str) -> tuple[int, ...]:
+    if isinstance(labels, (str, bytes)) or not isinstance(labels, Sequence):
+        raise TypeError(f"{name} must be a sequence of binary labels (0 or 1)")
+    if len(labels) == 0:
+        raise ValueError(f"{name} must not be empty")
+    cleaned: list[int] = []
+    for idx, val in enumerate(labels):
+        if isinstance(val, bool) or not isinstance(val, int) or val not in (0, 1):
+            raise ValueError(f"Label at {name}[{idx}] must be integer 0 or 1, got {val!r}")
+        cleaned.append(val)
+    return tuple(cleaned)
+
+
+def evaluate_binary_classification(
     y_true: Sequence[int],
-    y_prob: Sequence[float],
-    threshold: float = 0.5,
-    min_recall: float = 0.70,
-    max_fpr: float = 0.25,
-) -> ScenarioAssessment:
-    """Threshold predicted probabilities and assess recall/FPR operating targets."""
-    if not scenario_name:
-        raise ValueError("scenario_name must be non-empty")
-    if len(y_true) == 0 or len(y_true) != len(y_prob):
-        raise ValueError("y_true and y_prob must be non-empty and equal length")
-    if not (0.0 <= threshold <= 1.0):
-        raise ValueError(f"threshold must be in [0.0, 1.0], got {threshold}")
+    y_pred: Sequence[int],
+    zero_denominator_policy: str = "zero",
+) -> ClassificationMetrics:
+    """Compute confusion matrix (TP, FN, FP, TN), precision, and recall.
+
+    Zero-denominator policy:
+        - ``"zero"`` (default): returns ``0.0`` if ``TP + FP == 0`` (precision) or
+          ``TP + FN == 0`` (recall).
+        - ``"raise"``: raises ``ZeroDivisionError`` on a zero denominator.
+    """
+    if zero_denominator_policy not in ("zero", "raise"):
+        raise ValueError(
+            f"Unsupported zero_denominator_policy {zero_denominator_policy!r}; expected 'zero' or 'raise'"
+        )
+    truth = _validate_binary_labels(y_true, "y_true")
+    pred = _validate_binary_labels(y_pred, "y_pred")
+    if len(truth) != len(pred):
+        raise ValueError(f"Length mismatch: len(y_true)={len(truth)} != len(y_pred)={len(pred)}")
 
     tp = fn = fp = tn = 0
-    for actual, prob in zip(y_true, y_prob):
-        if actual not in (0, 1):
-            raise ValueError(f"y_true values must be 0 or 1, got {actual}")
-        p = float(prob)
-        if not (0.0 <= p <= 1.0):
-            raise ValueError(f"y_prob values must be in [0.0, 1.0], got {p}")
-        pred = 1 if p >= threshold else 0
-        if actual == 1 and pred == 1:
+    for actual, predicted in zip(truth, pred):
+        if actual == 1 and predicted == 1:
             tp += 1
-        elif actual == 1 and pred == 0:
+        elif actual == 1 and predicted == 0:
             fn += 1
-        elif actual == 0 and pred == 1:
+        elif actual == 0 and predicted == 1:
             fp += 1
         else:
             tn += 1
 
-    precision = round(tp / (tp + fp), 6) if (tp + fp) > 0 else 0.0
-    recall = round(tp / (tp + fn), 6) if (tp + fn) > 0 else 0.0
-    f1 = (
-        round(2.0 * precision * recall / (precision + recall), 6)
-        if (precision + recall) > 0
-        else 0.0
-    )
-    fpr = round(fp / (fp + tn), 6) if (fp + tn) > 0 else 0.0
-    approved = (recall >= min_recall) and (fpr <= max_fpr)
+    pos_pred = tp + fp
+    if pos_pred == 0:
+        if zero_denominator_policy == "raise":
+            raise ZeroDivisionError("Precision is undefined when TP + FP == 0")
+        precision = 0.0
+    else:
+        precision = tp / pos_pred
 
-    return ScenarioAssessment(
-        scenario_name=scenario_name,
-        threshold=threshold,
+    pos_true = tp + fn
+    if pos_true == 0:
+        if zero_denominator_policy == "raise":
+            raise ZeroDivisionError("Recall is undefined when TP + FN == 0")
+        recall = 0.0
+    else:
+        recall = tp / pos_true
+
+    return ClassificationMetrics(
         tp=tp,
         fn=fn,
         fp=fp,
         tn=tn,
         precision=precision,
         recall=recall,
-        f1=f1,
-        false_positive_rate=fpr,
-        approved=approved,
+        zero_denominator_policy=zero_denominator_policy,
     )
 
 
+def check_q1_predict_output() -> ClassificationMetrics:
+    """Q1 (Predict an output): verify y_true=[1,1,0,0], y_pred=[1,0,1,0] -> TP=FN=FP=TN=1, P=R=0.5."""
+    res = evaluate_binary_classification([1, 1, 0, 0], [1, 0, 1, 0])
+    assert (res.tp, res.fn, res.fp, res.tn) == (1, 1, 1, 1)
+    assert res.precision == 0.5
+    assert res.recall == 0.5
+    return res
+
+
+def check_q2_diagnose_failure() -> str:
+    """Q2 (Diagnose a failure): explain why naive division fails on all-zero predictions and mismatched lengths."""
+    try:
+        evaluate_binary_classification([1, 1, 0, 0], [0, 0, 0, 0], zero_denominator_policy="raise")
+    except ZeroDivisionError as exc:
+        zero_div_msg = str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Expected ZeroDivisionError under strict policy")
+
+    try:
+        evaluate_binary_classification([1, 0], [1])
+    except ValueError as exc:
+        mismatch_msg = str(exc)
+    else:  # pragma: no cover
+        raise AssertionError("Expected ValueError on mismatched label lengths")
+
+    return f"diagnosed: {zero_div_msg}; {mismatch_msg}"
+
+
+def check_q3_boundary_policy() -> ClassificationMetrics:
+    """Q3 (Choose a boundary policy): all-negative predictions return precision=0.0 safely under 'zero' policy."""
+    res = evaluate_binary_classification([1, 1, 0, 0], [0, 0, 0, 0], zero_denominator_policy="zero")
+    assert res.tp == 0 and res.fp == 0 and res.fn == 2 and res.tn == 2
+    assert res.precision == 0.0
+    assert res.recall == 0.0
+    return res
+
+
 if __name__ == "__main__":
-    y_true_fixture = [1, 1, 1, 0, 0, 0]
-    y_prob_fixture = [0.92, 0.78, 0.45, 0.60, 0.20, 0.10]
-    balanced = assess_logistic_scenario("balanced-0.5", y_true_fixture, y_prob_fixture, threshold=0.5)
-    sensitive = assess_logistic_scenario("high-recall-0.4", y_true_fixture, y_prob_fixture, threshold=0.4)
-    print("BALANCED:", balanced)
-    print("SENSITIVE:", sensitive)
+    print("Q1_PREDICT:", check_q1_predict_output())
+    print("Q2_DIAGNOSE:", check_q2_diagnose_failure())
+    print("Q3_BOUNDARY:", check_q3_boundary_policy())

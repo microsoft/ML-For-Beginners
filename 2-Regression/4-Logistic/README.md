@@ -397,13 +397,15 @@ Read the first few pages of [this paper from Stanford](https://web.stanford.edu/
 
 ---
 
-## Applied Lab Extension: Classification Threshold Scenario Assessment (`R37-T010`)
+## Applied Lab Extension: Classification Evaluation — Scenario Assessment (`R37-T010`)
 
-See [applied-labs/r37-t010/README.md](applied-labs/r37-t010/README.md) for a bounded **logistic classification scenario assessment lab** (Python 3 standard library only; local probability/label fixtures, no scikit-learn required) evaluating `precision`, `recall`, `F1`, and `false_positive_rate` across operating thresholds.
+See [applied-labs/r37-t010/README.md](applied-labs/r37-t010/README.md) for a bounded **binary classification evaluation scenario assessment** (Python 3 standard library only; fixed local label fixtures, no scikit-learn required) computing `TP`, `FN`, `FP`, `TN`, `precision`, and `recall` under an explicit zero-denominator policy (`0.0` when `TP + FP == 0` or `TP + FN == 0`), along with three applied questions and executable checks (`check_q1_predict_output`, `check_q2_diagnose_failure`, `check_q3_boundary_policy`).
 
 - **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
 - **Invocation:**
   - `python3 2-Regression/4-Logistic/applied-labs/r37-t010/example.py`
   - `python3 -m unittest discover -s 2-Regression/4-Logistic/applied-labs/r37-t010 -p "test_*.py" -v`
 - **Expected output:**
-  - `y_true=[1, 1, 1, 0, 0, 0]`, `y_prob=[0.92, 0.78, 0.45, 0.60, 0.20, 0.10]` at `threshold=0.5` -> `tp=2, fn=1, fp=1, tn=2`, `recall=0.666667`, `approved=False`; at `threshold=0.4` -> `tp=3, fn=0, fp=1, tn=2`, `recall=1.0`
+  - `Q1_PREDICT: ClassificationMetrics(tp=1, fn=1, fp=1, tn=1, precision=0.5, recall=0.5, zero_denominator_policy='zero')`
+  - `Q2_DIAGNOSE: diagnosed: Precision is undefined when TP + FP == 0; Length mismatch: len(y_true)=2 != len(y_pred)=1`
+  - `Q3_BOUNDARY: ClassificationMetrics(tp=0, fn=2, fp=0, tn=2, precision=0.0, recall=0.0, zero_denominator_policy='zero')`
