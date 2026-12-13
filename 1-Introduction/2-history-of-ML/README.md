@@ -148,3 +148,18 @@ Here are items to watch and listen to:
 ## Assignment
 
 [Create a timeline](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Security-Scenario Rubric Evaluation (`R37-T009`)
+
+See [applied-labs/r37-t009/README.md](applied-labs/r37-t009/README.md) for a bounded **security-scenario rubric evaluation experiment** (Python 3 standard library only; local fixtures, no external APIs) scoring `data_provenance`, `access_boundary`, and `audit_logging` alongside mandatory control checks.
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 1-Introduction/2-history-of-ML/applied-labs/r37-t009/example.py`
+  - `python3 -m unittest discover -s 1-Introduction/2-history-of-ML/applied-labs/r37-t009 -p "test_*.py" -v`
+- **Expected output:**
+  - `historical-archive-audit` (`0.90, 0.85, 0.80`, controls `["checksum_verified", "read_only_mount"]`) -> `weighted_score=0.8525`, `passed=True`
+  - `unverified-training-dump` (`0.40, 0.85, 0.80`, missing `"checksum_verified"`) -> `passed=False`, `failed_dimensions=('data_provenance',)`, `missing_controls=('checksum_verified',)`
