@@ -339,3 +339,18 @@ You should see something like this:
 We have now learned how to train agents to achieve good results just by providing them a reward function that defines the desired state of the game, and by giving them an opportunity to intelligently explore the search space. We have successfully applied the Q-Learning algorithm in the cases of discrete and continuous environments, but with discrete actions.
 
 It's important to also study situations where action state is also continuous, and when observation space is much more complex, such as the image from the Atari game screen. In those problems we often need to use more powerful machine learning techniques, such as neural networks, in order to achieve good results. Those more advanced topics are the subject of our forthcoming more advanced AI course.
+
+
+---
+
+## Applied Lab Extension: Finite-State Reward Trace (`R37-T003`)
+
+See [applied-labs/r37-t003/README.md](applied-labs/r37-t003/README.md) for a bounded **deterministic simulation** (standard library only; no Gym physics or trained agent) of a 3-state chain (`0`, `1`, `2`) with actions `"left"`/`"right"`, terminal state `2` awarding reward `1` only on entry, and a `5`-step episode cap, comparing step-by-step rollout traces against an independent evaluator and expected-outcome table.
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 8-Reinforcement/2-Gym/applied-labs/r37-t003/example.py`
+  - `python3 -m unittest discover -s 8-Reinforcement/2-Gym/applied-labs/r37-t003 -p "test_*.py" -v`
+- **Expected output:**
+  - `['right', 'right']` -> `final_state=2, total_reward=1, steps_taken=2, done=True`
+  - `['left', 'left', 'left', 'left', 'left']` -> `final_state=0, total_reward=0, steps_taken=5, done=False`
