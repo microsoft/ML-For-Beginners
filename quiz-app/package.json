@@ -6,7 +6,7 @@
     "serve": "vite --port 8080",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test tests/quizzes.test.mjs",
+    "test": "node --test tests/quizzes.test.mjs tests/quizSession.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
