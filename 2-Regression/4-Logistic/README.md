@@ -205,7 +205,7 @@ You can visualize variables side-by-side with Seaborn plots.
     0: 'orange',
     1: 'wheat'
     }
-    sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
+    sns.swarmplot(x="Color", y="ord__Item Size", hue="Color", data=encoded_pumpkins, palette=palette)
     ```
 
     ![A swarm of visualized data](images/swarm_2.png)
@@ -388,7 +388,7 @@ There's a lot more to unpack regarding logistic regression! But the best way to 
 
 ## Review & Self Study
 
-Read the first few pages of [this paper from Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) on some practical uses for logistic regression. Think about tasks that are better suited for one or the other type of regression tasks that we have studied up to this point. What would work best?
+Read the [scikit-learn guide to logistic regression](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression) and look at its classification examples. Think about tasks that are better suited for logistic regression or linear regression. What would work best?
 
 ## Assignment 
 
