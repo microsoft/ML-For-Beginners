@@ -12,7 +12,7 @@
   "dependencies": {
     "vue": "^3.5.47",
     "vue-i18n": "^11.4.29",
-    "vue-router": "^5.7.1"
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
