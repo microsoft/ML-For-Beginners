@@ -205,7 +205,7 @@ You can visualize variables side-by-side with Seaborn plots.
     0: 'orange',
     1: 'wheat'
     }
-    sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
+    sns.swarmplot(x="Color", y="ord__Item Size", hue="Color", data=encoded_pumpkins, palette=palette)
     ```
 
     ![A swarm of visualized data](images/swarm_2.png)
