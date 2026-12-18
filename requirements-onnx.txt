@@ -1,4 +1,4 @@
 # Optional runtime dependency for .github/scripts/smoke_onnx.py.
 # This binary package does not publish compatible wheels for every Python
 # release supported by the notebook suite, so install it only where supported.
-onnxruntime>=1.20
+onnxruntime>=1.32.0
