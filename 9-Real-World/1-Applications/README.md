@@ -95,8 +95,8 @@ Sensors to track movements of farm animals and IoT make use of this type of visu
 
 ### ⚡️ Energy Management
   
-In our lessons on [time series forecasting](../../7-TimeSeries/README.md), we invoked the concept of smart parking meters to generate revenue for a town based on understanding supply and demand. This article discusses in detail how clustering, regression and time series forecasting combined to help predict future energy use in Ireland, based off of smart metering.
-[Reference](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+In our lessons on [time series forecasting](../../7-TimeSeries/README.md), we explored how measurements collected over time can help predict future values. Electricity meter readings are one example: the ElectricityLoadDiagrams20112014 dataset contains consumption recorded every 15 minutes for 370 clients in Portugal. It provides real-world data for practicing regression, clustering and time series forecasting.
+[Reference](https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014)
 
 ## 💼 Insurance
 
