@@ -1,26 +1,28 @@
-# בנה אפליקציית ווב לשימוש במודל ML שלך
+# בנו יישום אינטרנט לשימוש במודל למידת המכונה שלכם
 
-בחלק זה של הקורס, תיחשף לנושא יישומי בתחום למידת מכונה: כיצד לשמור את המודל שלך שנבנה ב-Scikit-learn כקובץ שניתן להשתמש בו כדי לבצע תחזיות בתוך אפליקציית ווב. לאחר שהמודל נשמר, תלמד כיצד להשתמש בו באפליקציית ווב שנבנתה ב-Flask. תחילה תיצור מודל באמצעות נתונים העוסקים בתצפיות על עב"מים! לאחר מכן, תבנה אפליקציית ווב שתאפשר לך להזין מספר שניות יחד עם ערכי קו רוחב וקו אורך כדי לחזות באיזו מדינה דווח על עב"ם.
+בחלק זה של תוכנית הלימודים תתוודעו לנושא יישומי בלמידת מכונה: כיצד לשמור את מודל Scikit-learn שלכם בקובץ שאפשר להשתמש בו כדי לבצע חיזויים בתוך יישום אינטרנט. לאחר שמירת המודל, תלמדו כיצד להשתמש בו ביישום אינטרנט שנבנה באמצעות Flask. תחילה תיצרו מודל באמצעות נתונים שעוסקים כולם בתצפיות עב״מים! לאחר מכן, תבנו יישום אינטרנט שיאפשר לכם להזין מספר שניות וערכי קו רוחב וקו אורך, כדי לחזות איזו מדינה דיווחה על תצפית בעב״ם.
 
-![חניית עב"מים](../../../3-Web-App/images/ufo.jpg)
+![חניית עב״מים](../../../translated_images/he/ufo.9e787f5161da9d4d.webp)
 
-צילום על ידי <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> ב-<a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+צילום מאת <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">מייקל הרן</a> ב־ <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## שיעורים
 
-1. [בנה אפליקציית ווב](1-Web-App/README.md)
+1. [בניית יישום אינטרנט](1-Web-App/README.md)
 
 ## קרדיטים
 
-"בנה אפליקציית ווב" נכתב באהבה על ידי [Jen Looper](https://twitter.com/jenlooper).
+״בניית יישום אינטרנט״ נכתב ♥️ על ידי [ג'ן לופר](https://twitter.com/jenlooper).
 
-♥️ החידונים נכתבו על ידי Rohan Raj.
+♥️ את החידונים כתב רוהאן ראג'.
 
-המאגר נלקח מ-[Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+מערך הנתונים מכיל דיווחים על תצפיות עב״מים שהועברו למרכז הלאומי לדיווח על עב״מים (NUFORC). הוא פורסם במקור ב־ [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (עותק בארכיון), והמאגר הזה כולל אותו בשם [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-ארכיטקטורת אפליקציית הווב הוצעה בחלקה על ידי [המאמר הזה](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) ו-[הריפו הזה](https://github.com/abhinavsagar/machine-learning-deployment) מאת Abhinav Sagar.
+הארכיטקטורה של יישום האינטרנט הוצעה בחלקה על ידי [עבודתו של אבינאב סאגר](https://github.com/abhinavsagar).
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. אנו לא נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

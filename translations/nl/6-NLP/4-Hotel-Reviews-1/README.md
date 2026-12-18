@@ -1,118 +1,118 @@
-# Sentimentanalyse met hotelbeoordelingen - gegevens verwerken
+# Sentimentanalyse met hotelbeoordelingen - de gegevens verwerken
 
-In deze sectie gebruik je de technieken uit de vorige lessen om een verkennende gegevensanalyse uit te voeren op een grote dataset. Zodra je een goed begrip hebt van de bruikbaarheid van de verschillende kolommen, leer je:
+In dit onderdeel gebruik je de technieken uit de vorige lessen om verkennende gegevensanalyse uit te voeren op een grote dataset. Zodra je goed begrijpt waarvoor de verschillende kolommen nuttig zijn, leer je: 
 
-- hoe je onnodige kolommen kunt verwijderen
-- hoe je nieuwe gegevens kunt berekenen op basis van bestaande kolommen
-- hoe je de resulterende dataset kunt opslaan voor gebruik in de laatste uitdaging
+- hoe je de overbodige kolommen verwijdert
+- hoe je nieuwe gegevens berekent op basis van de bestaande kolommen
+- hoe je de resulterende dataset opslaat voor gebruik in de eindopdracht
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
-### Introductie
+### Inleiding
 
-Tot nu toe heb je geleerd dat tekstgegevens heel anders zijn dan numerieke gegevens. Als het tekst is die door een mens is geschreven of gesproken, kan het worden geanalyseerd om patronen en frequenties, sentiment en betekenis te vinden. Deze les introduceert je in een echte dataset met een echte uitdaging: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, inclusief een [CC0: Public Domain-licentie](https://creativecommons.org/publicdomain/zero/1.0/). De gegevens zijn afkomstig van Booking.com en verzameld uit openbare bronnen. De maker van de dataset is Jiashen Liu.
+Tot nu toe heb je geleerd dat tekstgegevens heel anders zijn dan numerieke gegevens. Als het om tekst gaat die door een mens is geschreven of uitgesproken, kun je die analyseren om patronen en frequenties, sentiment en betekenis te vinden. In deze les ga je aan de slag met een echte dataset en een echte uitdaging: **[515K hotelbeoordelingen in Europa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** en bevat een [CC0: licentie voor het publieke domein](https://creativecommons.org/publicdomain/zero/1.0/). De gegevens zijn afkomstig van openbare bronnen op Booking.com. De maker van de dataset is Jiashen Liu.
 
 ### Voorbereiding
 
-Wat je nodig hebt:
+Je hebt het volgende nodig:
 
-* De mogelijkheid om .ipynb-notebooks uit te voeren met Python 3
+* De mogelijkheid om .ipynb-notebooks met Python 3 uit te voeren
 * pandas
 * NLTK, [dat je lokaal moet installeren](https://www.nltk.org/install.html)
-* De dataset, beschikbaar op Kaggle: [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Het bestand is ongeveer 230 MB uitgepakt. Download het naar de root `/data` map die bij deze NLP-lessen hoort.
+* De dataset die beschikbaar is op Kaggle [515K hotelbeoordelingen in Europa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Het bestand is ongeveer 230 MB groot na uitpakken. Download het naar de hoofdmap `/data` die bij deze NLP-lessen hoort.
 
 ## Verkennende gegevensanalyse
 
-Deze uitdaging gaat ervan uit dat je een hotelaanbevelingsbot bouwt met behulp van sentimentanalyse en gastbeoordelingsscores. De dataset die je gebruikt bevat beoordelingen van 1493 verschillende hotels in 6 steden.
+Bij deze uitdaging ga je ervan uit dat je een hotel-aanbevelingsbot bouwt met behulp van sentimentanalyse en scores uit gastenbeoordelingen. De dataset die je gaat gebruiken bevat beoordelingen van 1493 verschillende hotels in 6 steden. 
 
-Met Python, een dataset van hotelbeoordelingen en de sentimentanalyse van NLTK kun je ontdekken:
+Met Python, een dataset met hotelbeoordelingen en de sentimentanalyse van NLTK kun je achterhalen:
 
-* Wat zijn de meest gebruikte woorden en zinnen in beoordelingen?
-* Correleren de officiële *tags* die een hotel beschrijven met beoordelingsscores (bijvoorbeeld: zijn er meer negatieve beoordelingen voor een bepaald hotel van *Gezin met jonge kinderen* dan van *Solo reiziger*, wat misschien aangeeft dat het beter geschikt is voor *Solo reizigers*)?
-* Stemmen de sentiment scores van NLTK overeen met de numerieke score van de hotelbeoordelaar?
+* Welke woorden en woordgroepen komen het vaakst voor in beoordelingen?
+* Komen de officiële *labels* die een hotel beschrijven overeen met de beoordelingsscores (bijvoorbeeld: zijn er meer negatieve beoordelingen voor een bepaald hotel van  *Gezinnen met jonge kinderen* dan van *Alleenreizigers*, wat er misschien op wijst dat het hotel beter is voor *alleenreizigers*?)
+* Komen de sentimenten die NLTK detecteert overeen met de numerieke score van de hotelbeoordelaar?
 
 #### Dataset
 
 Laten we de dataset verkennen die je hebt gedownload en lokaal hebt opgeslagen. Open het bestand in een editor zoals VS Code of zelfs Excel.
 
-De headers in de dataset zijn als volgt:
+De kolomkoppen in de dataset zijn als volgt:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Hier zijn ze gegroepeerd op een manier die gemakkelijker te onderzoeken is:  
+Hier zijn ze gegroepeerd op een manier die misschien makkelijker te bekijken is: 
 ##### Hotelkolommen
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (breedtegraad), `lng` (lengtegraad)
-  * Met *lat* en *lng* kun je een kaart plotten met Python die de hotel locaties toont (misschien kleurgecodeerd voor negatieve en positieve beoordelingen)
-  * Hotel_Address is niet direct nuttig voor ons, en we zullen dat waarschijnlijk vervangen door een land voor gemakkelijker sorteren en zoeken
+  * Met *lat* en *lng* kun je met Python een kaart maken waarop de locaties van de hotels worden weergegeven (eventueel met kleurcodering voor negatieve en positieve beoordelingen)
+  * Hotel_Address is voor ons niet duidelijk nuttig, en waarschijnlijk vervangen we die door een land om makkelijker te kunnen sorteren en zoeken
 
-**Hotel Meta-review kolommen**
+**Meta-beoordelingskolommen van hotels**
 
 * `Average_Score`
-  * Volgens de datasetmaker is deze kolom de *Gemiddelde score van het hotel, berekend op basis van de laatste opmerking in het afgelopen jaar*. Dit lijkt een ongebruikelijke manier om de score te berekenen, maar het zijn de verzamelde gegevens, dus we nemen het voorlopig voor waar aan.
-
-  ✅ Kun je op basis van de andere kolommen in deze dataset een andere manier bedenken om de gemiddelde score te berekenen?
+  * Volgens de maker van de dataset is deze kolom de *gemiddelde score van het hotel, berekend op basis van de meest recente opmerking in het afgelopen jaar*. Dit lijkt een ongebruikelijke manier om de score te berekenen, maar dit zijn de gegevens die zijn verzameld, dus voorlopig nemen we ze maar voor waar aan. 
+  
+  ✅ Kun je op basis van de andere kolommen in deze gegevens een andere manier bedenken om de gemiddelde score te berekenen?
 
 * `Total_Number_of_Reviews`
-  * Het totale aantal beoordelingen dat dit hotel heeft ontvangen - het is niet duidelijk (zonder code te schrijven) of dit verwijst naar de beoordelingen in de dataset.
+  * Het totale aantal beoordelingen dat dit hotel heeft ontvangen — het is niet duidelijk (zonder wat code te schrijven) of dit verwijst naar de beoordelingen in de dataset.
 * `Additional_Number_of_Scoring`
-  * Dit betekent dat er een beoordelingsscore is gegeven, maar geen positieve of negatieve beoordeling is geschreven door de beoordelaar.
+  * Dit betekent dat er een beoordelingsscore is gegeven, maar dat de beoordelaar geen positieve of negatieve beoordeling heeft geschreven
 
 **Beoordelingskolommen**
 
 - `Reviewer_Score`
-  - Dit is een numerieke waarde met maximaal 1 decimaal tussen de minimum- en maximumwaarden 2.5 en 10
-  - Het is niet uitgelegd waarom 2.5 de laagst mogelijke score is
+  - Dit is een numerieke waarde met maximaal één decimaal, tussen de minimum- en maximumwaarden 2.5 en 10
+  - Er wordt niet uitgelegd waarom 2.5 de laagst mogelijke score is
 - `Negative_Review`
-  - Als een beoordelaar niets heeft geschreven, bevat dit veld "**No Negative**"
-  - Merk op dat een beoordelaar een positieve beoordeling kan schrijven in de kolom Negative review (bijvoorbeeld: "er is niets slechts aan dit hotel")
+  - Als een beoordelaar niets heeft geschreven, bevat dit veld "**Geen negatieve beoordeling**"
+  - Let op: een beoordelaar kan een positieve beoordeling schrijven in de kolom voor negatieve beoordelingen (bijvoorbeeld: "er is niets slechts aan dit hotel")
 - `Review_Total_Negative_Word_Counts`
-  - Hogere negatieve woordenaantallen duiden op een lagere score (zonder de sentimentanalyse te controleren)
+  - Hogere aantallen negatieve woorden wijzen op een lagere score (zonder het sentiment te controleren)
 - `Positive_Review`
-  - Als een beoordelaar niets heeft geschreven, bevat dit veld "**No Positive**"
-  - Merk op dat een beoordelaar een negatieve beoordeling kan schrijven in de kolom Positive review (bijvoorbeeld: "er is helemaal niets goeds aan dit hotel")
+  - Als een beoordelaar niets heeft geschreven, bevat dit veld "**Geen positieve beoordeling**"
+  - Let op: een beoordelaar kan een negatieve beoordeling schrijven in de kolom voor positieve beoordelingen (bijvoorbeeld: "er is helemaal niets goeds aan dit hotel")
 - `Review_Total_Positive_Word_Counts`
-  - Hogere positieve woordenaantallen duiden op een hogere score (zonder de sentimentanalyse te controleren)
+  - Hogere aantallen positieve woorden wijzen op een hogere score (zonder het sentiment te controleren)
 - `Review_Date` en `days_since_review`
-  - Een maatstaf voor versheid of veroudering kan worden toegepast op een beoordeling (oudere beoordelingen zijn mogelijk minder accuraat dan nieuwere omdat het hotelmanagement is veranderd, er renovaties zijn uitgevoerd, of er een zwembad is toegevoegd, etc.)
+  - Je kunt een maatstaf voor de actualiteit of ouderdom van een beoordeling toepassen (oudere beoordelingen zijn misschien minder nauwkeurig dan nieuwere, omdat het hotelmanagement is veranderd, er renovaties zijn uitgevoerd of er bijvoorbeeld een zwembad is aangelegd)
 - `Tags`
-  - Dit zijn korte beschrijvingen die een beoordelaar kan selecteren om het type gast dat ze waren te beschrijven (bijvoorbeeld solo of gezin), het type kamer dat ze hadden, de duur van het verblijf en hoe de beoordeling is ingediend.
-  - Helaas is het gebruik van deze tags problematisch, zie de sectie hieronder die hun bruikbaarheid bespreekt.
+  - Dit zijn korte beschrijvingen die een beoordelaar kan selecteren om het type gast aan te geven (bijvoorbeeld alleenreiziger of gezin), het type kamer, de verblijfsduur en de manier waarop de beoordeling is ingediend. 
+  - Helaas is het problematisch om deze labels te gebruiken. Bekijk het gedeelte hieronder waarin hun bruikbaarheid wordt besproken
 
-**Beoordelaar kolommen**
+**Kolommen over beoordelaars**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Dit kan een factor zijn in een aanbevelingsmodel, bijvoorbeeld als je kunt bepalen dat meer productieve beoordelaars met honderden beoordelingen eerder negatief dan positief zijn. Echter, de beoordelaar van een specifieke beoordeling wordt niet geïdentificeerd met een unieke code, en kan daarom niet worden gekoppeld aan een set beoordelingen. Er zijn 30 beoordelaars met 100 of meer beoordelingen, maar het is moeilijk te zien hoe dit het aanbevelingsmodel kan helpen.
+  - Dit kan een factor zijn in een aanbevelingsmodel. Je zou bijvoorbeeld kunnen vaststellen dat beoordelaars die veel beoordelingen hebben geschreven vaker negatief dan positief zijn. De beoordelaar van een specifieke beoordeling wordt echter niet met een unieke code geïdentificeerd en kan daarom niet aan een reeks beoordelingen worden gekoppeld. Er zijn 30 beoordelaars met 100 of meer beoordelingen, maar het is moeilijk te zien hoe dit het aanbevelingsmodel kan helpen.
 - `Reviewer_Nationality`
-  - Sommige mensen denken misschien dat bepaalde nationaliteiten eerder een positieve of negatieve beoordeling geven vanwege een nationale neiging. Wees voorzichtig met het opnemen van dergelijke anekdotische opvattingen in je modellen. Dit zijn nationale (en soms raciale) stereotypen, en elke beoordelaar was een individu die een beoordeling schreef op basis van hun ervaring. Dit kan zijn gefilterd door vele lenzen zoals hun eerdere hotelverblijven, de afgelegde afstand en hun persoonlijke temperament. Denken dat hun nationaliteit de reden was voor een beoordelingsscore is moeilijk te rechtvaardigen.
+  - Sommige mensen denken misschien dat bepaalde nationaliteiten eerder een positieve of negatieve beoordeling geven vanwege een nationale neiging. Wees voorzichtig met het opnemen van zulke anekdotische ideeën in je modellen. Dit zijn nationale (en soms raciale) stereotypen, en elke beoordelaar is een individu dat een beoordeling schreef op basis van eigen ervaringen. Die ervaringen kunnen door allerlei factoren zijn gekleurd, zoals eerdere hotelverblijven, de afgelegde afstand en het persoonlijke temperament. Het is moeilijk te rechtvaardigen dat de nationaliteit de reden was voor een beoordelingsscore.
 
 ##### Voorbeelden
 
-| Gemiddelde Score | Totaal aantal beoordelingen | Beoordelaar Score | Negatieve <br />Beoordeling                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positieve Beoordeling             | Tags                                                                                      |
-| ---------------- | --------------------------- | ----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8              | 1945                        | 2.5               | Dit is momenteel geen hotel maar een bouwplaats. Ik werd van vroeg in de ochtend tot de hele dag geterroriseerd door onacceptabel bouwlawaai terwijl ik probeerde uit te rusten na een lange reis en werken in de kamer. Mensen werkten de hele dag, bijvoorbeeld met drilboren in de aangrenzende kamers. Ik vroeg om een kamerwissel, maar er was geen stille kamer beschikbaar. Om het nog erger te maken, werd ik te veel in rekening gebracht. Ik checkte 's avonds uit omdat ik een vroege vlucht had en kreeg een passende rekening. Een dag later maakte het hotel een andere afschrijving zonder mijn toestemming bovenop de geboekte prijs. Het is een vreselijke plek. Straf jezelf niet door hier te boeken. | Niets. Vreselijke plek. Blijf weg. | Zakenreis                                Koppel Standaard Tweepersoonskamer Verbleef 2 nachten |
+| Gemiddelde score | Totaal aantal beoordelingen | Score van beoordelaar | Negatieve <br />beoordeling                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positieve beoordeling                 | Labels                                                                                      |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | Dit is momenteel geen hotel maar een bouwplaats. Vanaf de vroege ochtend en de hele dag werd ik geterroriseerd door onaanvaardbaar bouwlawaai terwijl ik uitrustte na een lange reis en in de kamer werkte. Mensen waren de hele dag aan het werk, bijvoorbeeld met drilhamers in de aangrenzende kamers. Ik vroeg om een andere kamer, maar er was geen stille kamer beschikbaar. Om het nog erger te maken, werd er te veel in rekening gebracht. Ik checkte 's avonds uit omdat ik heel vroeg moest vertrekken voor mijn vlucht en kreeg een correcte rekening. Een dag later bracht het hotel zonder mijn toestemming opnieuw een bedrag in rekening, hoger dan de geboekte prijs. Het is een verschrikkelijke plek. Doe jezelf geen plezier door hier te boeken | Niets. Verschrikkelijke plek. Blijf weg | Zakenreis                                Stel Standaard tweepersoonskamer 2 nachten verbleven |
 
-Zoals je kunt zien, had deze gast geen prettig verblijf in dit hotel. Het hotel heeft een goede gemiddelde score van 7.8 en 1945 beoordelingen, maar deze beoordelaar gaf het een 2.5 en schreef 115 woorden over hoe negatief hun verblijf was. Als ze niets hadden geschreven in de kolom Positive_Review, zou je kunnen concluderen dat er niets positiefs was, maar ze schreven toch 7 waarschuwende woorden. Als we alleen woorden zouden tellen in plaats van de betekenis of het sentiment van de woorden, zouden we een vertekend beeld kunnen krijgen van de intentie van de beoordelaar. Vreemd genoeg is hun score van 2.5 verwarrend, want als dat hotelverblijf zo slecht was, waarom dan überhaupt punten geven? Bij nader onderzoek van de dataset zul je zien dat de laagst mogelijke score 2.5 is, niet 0. De hoogst mogelijke score is 10.
+Zoals je ziet, heeft deze gast geen prettig verblijf gehad in dit hotel. Het hotel heeft een goede gemiddelde score van 7.8 en 1945 beoordelingen, maar deze beoordelaar gaf het een 2.5 en schreef 115 woorden over hoe negatief het verblijf was. Als de beoordelaar helemaal niets had geschreven in de Positive_Review kolom, zou je kunnen vermoeden dat er niets positiefs was, maar helaas schreef die 7 waarschuwende woorden. Als we alleen woorden telden in plaats van naar de betekenis of het sentiment van de woorden te kijken, zouden we een vertekend beeld kunnen krijgen van de bedoeling van de beoordelaar. Vreemd genoeg is de score van 2.5 verwarrend: als het verblijf in dat hotel zo slecht was, waarom dan toch punten geven? Als je de dataset nauwkeurig onderzoekt, zie je dat de laagst mogelijke score 2.5 is, niet 0. De hoogst mogelijke score is 10.
 
-##### Tags
+##### Labels
 
-Zoals hierboven vermeld, lijkt het idee om `Tags` te gebruiken om de gegevens te categoriseren in eerste instantie logisch. Helaas zijn deze tags niet gestandaardiseerd, wat betekent dat in een bepaald hotel de opties *Eenpersoonskamer*, *Tweepersoonskamer* en *Dubbele kamer* kunnen zijn, maar in het volgende hotel zijn ze *Deluxe Eenpersoonskamer*, *Classic Queen Kamer* en *Executive King Kamer*. Dit kunnen dezelfde dingen zijn, maar er zijn zoveel variaties dat de keuze wordt:
+Zoals hierboven vermeld, lijkt het op het eerste gezicht logisch om `Tags` te gebruiken om de gegevens te categoriseren. Helaas zijn deze labels niet gestandaardiseerd. Dat betekent dat je bij het ene hotel bijvoorbeeld de volgende opties kunt tegenkomen: *Eenpersoonskamer*, *Tweepersoonskamer met twee bedden*, en *Tweepersoonskamer*, maar bij het volgende hotel: *Deluxe eenpersoonskamer*, *Klassieke queensize kamer*, en *Executive kingsize kamer*. Dit kan op hetzelfde neerkomen, maar er zijn zo veel variaties dat je voor de keuze staat:
 
-1. Proberen alle termen te veranderen naar een enkele standaard, wat erg moeilijk is, omdat het niet duidelijk is wat het conversiepad in elk geval zou zijn (bijvoorbeeld: *Classic eenpersoonskamer* wordt *Eenpersoonskamer*, maar *Superior Queen Kamer met Binnenplaats Tuin of Uitzicht op de Stad* is veel moeilijker te mappen)
+1. Alle termen proberen om te zetten naar één standaard. Dat is erg moeilijk, omdat niet duidelijk is hoe de omzetting in elk geval moet plaatsvinden (bijvoorbeeld: *Klassieke eenpersoonskamer* wordt omgezet naar *Eenpersoonskamer* maar *Superior queensize kamer met uitzicht op de binnentuin of de stad* is veel moeilijker om te zetten)
 
-1. We kunnen een NLP-aanpak nemen en de frequentie meten van bepaalde termen zoals *Solo*, *Zakelijke Reiziger* of *Gezin met jonge kinderen* zoals ze van toepassing zijn op elk hotel, en dat meenemen in de aanbeveling.
+1. We kunnen een NLP-benadering gebruiken en de frequentie meten van bepaalde termen, zoals *Alleenreiziger*, *Zakenreiziger*, of *Gezin met jonge kinderen* zoals die bij elk hotel voorkomen, en dit meenemen in de aanbeveling  
 
-Tags zijn meestal (maar niet altijd) een enkel veld dat een lijst bevat van 5 tot 6 komma-gescheiden waarden die overeenkomen met *Type reis*, *Type gasten*, *Type kamer*, *Aantal nachten* en *Type apparaat waarop de beoordeling is ingediend*. Omdat sommige beoordelaars echter niet elk veld invullen (ze kunnen er een leeg laten), zijn de waarden niet altijd in dezelfde volgorde.
+Labels vormen meestal (maar niet altijd) één veld met een lijst van 5 tot 6 door komma's gescheiden waarden die overeenkomen met *Type reis*, *Type gasten*, *Kamertype*, *Aantal nachten*, en *Type apparaat waarop de beoordeling is ingediend*. Omdat sommige beoordelaars echter niet elk veld invullen (kunnen ze er een leeg laten), waardoor de waarden niet altijd in dezelfde volgorde staan.
 
-Als voorbeeld, neem *Type groep*. Er zijn 1025 unieke mogelijkheden in dit veld in de `Tags` kolom, en helaas verwijzen slechts enkele naar een groep (sommige zijn het type kamer, etc.). Als je alleen filtert op de waarden die familie vermelden, bevatten de resultaten veel *Familiekamer* type resultaten. Als je de term *met* opneemt, bijvoorbeeld de waarden *Gezin met*, zijn de resultaten beter, met meer dan 80.000 van de 515.000 resultaten die de zinsnede "Gezin met jonge kinderen" of "Gezin met oudere kinderen" bevatten.
+Neem als voorbeeld *Groepstype*. Er zijn 1025 unieke mogelijkheden voor dit veld in de `Tags` kolom, en helaas verwijst slechts een deel daarvan naar een groep (sommige verwijzen bijvoorbeeld naar het kamertype). Als je alleen de vermeldingen filtert waarin het woord gezin voorkomt, bevatten de resultaten veel *Gezinskamer* resultaten. Als je de term *met*, opneemt, dat wil zeggen dat je de waarden *Gezin met* meetelt, zijn de resultaten beter: meer dan 80.000 van de 515.000 resultaten bevatten de woordgroep "Gezin met jonge kinderen" of "Gezin met oudere kinderen".
 
-Dit betekent dat de tags-kolom niet volledig nutteloos is, maar het zal wat werk kosten om het bruikbaar te maken.
+Dit betekent dat de kolom met labels niet volkomen nutteloos voor ons is, maar dat het wat werk kost om die bruikbaar te maken.
 
 ##### Gemiddelde hotelscore
 
-Er zijn een aantal eigenaardigheden of discrepanties in de dataset die ik niet kan verklaren, maar die hier worden geïllustreerd zodat je je ervan bewust bent bij het bouwen van je modellen. Als je het uitvindt, laat het ons weten in de discussiesectie!
+Er zijn een aantal vreemde zaken of verschillen in de dataset die ik niet kan verklaren. Ik laat ze hier zien zodat je ervan op de hoogte bent wanneer je je modellen bouwt. Als je erachter komt, laat het ons dan weten in het discussieonderdeel!
 
-De dataset heeft de volgende kolommen met betrekking tot de gemiddelde score en het aantal beoordelingen:
+De dataset bevat de volgende kolommen met betrekking tot de gemiddelde score en het aantal beoordelingen: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ De dataset heeft de volgende kolommen met betrekking tot de gemiddelde score en 
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Het hotel met de meeste beoordelingen in deze dataset is *Britannia International Hotel Canary Wharf* met 4789 beoordelingen van de 515.000. Maar als we kijken naar de waarde `Total_Number_of_Reviews` voor dit hotel, is dat 9086. Je zou kunnen concluderen dat er veel meer scores zijn zonder beoordelingen, dus misschien moeten we de waarde in de kolom `Additional_Number_of_Scoring` toevoegen. Die waarde is 2682, en als we die optellen bij 4789 krijgen we 7471, wat nog steeds 1615 tekortschiet ten opzichte van `Total_Number_of_Reviews`.
+Het hotel met de meeste beoordelingen in deze dataset is *Britannia International Hotel Canary Wharf* met 4789 beoordelingen van de 515.000. Maar als we de `Total_Number_of_Reviews` waarde voor dit hotel bekijken, is die 9086. Je zou kunnen vermoeden dat er veel meer scores zonder beoordelingen zijn, dus misschien moeten we de waarde uit de kolom `Additional_Number_of_Scoring` erbij optellen. Die waarde is 2682, en opgeteld bij 4789 komt dat op 7.471. Dat is nog steeds 1615 minder dan het `Total_Number_of_Reviews`. 
 
-Als je de kolom `Average_Score` neemt, zou je kunnen concluderen dat dit het gemiddelde is van de beoordelingen in de dataset, maar de beschrijving van Kaggle is "*Gemiddelde score van het hotel, berekend op basis van de laatste opmerking in het afgelopen jaar*". Dat lijkt niet zo nuttig, maar we kunnen ons eigen gemiddelde berekenen op basis van de beoordelingsscores in de dataset. Als we hetzelfde hotel als voorbeeld nemen, wordt de gemiddelde hotelscore gegeven als 7.1, maar de berekende score (gemiddelde beoordelaarsscore *in* de dataset) is 6.8. Dit is dichtbij, maar niet dezelfde waarde, en we kunnen alleen maar raden dat de scores in de `Additional_Number_of_Scoring` beoordelingen het gemiddelde verhoogden naar 7.1. Helaas, zonder een manier om die bewering te testen of te bewijzen, is het moeilijk om `Average_Score`, `Additional_Number_of_Scoring` en `Total_Number_of_Reviews` te gebruiken of te vertrouwen wanneer ze gebaseerd zijn op, of verwijzen naar, gegevens die we niet hebben.
+Als je de `Average_Score` kolommen bekijkt, zou je kunnen vermoeden dat het gaat om het gemiddelde van de beoordelingen in de dataset, maar de beschrijving op Kaggle luidt: "*Gemiddelde score van het hotel, berekend op basis van de meest recente opmerking in het afgelopen jaar*". Dat lijkt niet erg nuttig, maar we kunnen ons eigen gemiddelde berekenen op basis van de scores in de dataset. Als we hetzelfde hotel als voorbeeld nemen, wordt de gemiddelde hotelscore opgegeven als 7.1, maar de berekende score (gemiddelde beoordelingsscore *in* de dataset) is 6.8. Dat komt in de buurt, maar is niet dezelfde waarde. We kunnen alleen vermoeden dat de scores uit de `Additional_Number_of_Scoring` beoordelingen het gemiddelde hebben verhoogd tot 7.1. Helaas is die bewering moeilijk te gebruiken of te vertrouwen, omdat we haar niet kunnen testen of bewijzen `Average_Score`, `Additional_Number_of_Scoring` en `Total_Number_of_Reviews` wanneer ze gebaseerd zijn op of verwijzen naar gegevens waarover we niet beschikken.
 
-Om het nog ingewikkelder te maken, heeft het hotel met het op één na hoogste aantal beoordelingen een berekende gemiddelde score van 8.12 en de dataset `Average_Score` is 8.1. Is deze correcte score toeval of is het eerste hotel een discrepantie?
+Om het nog ingewikkelder te maken: het hotel met het op één na hoogste aantal beoordelingen heeft een berekende gemiddelde score van 8.12, terwijl de dataset `Average_Score` 8.1 vermeldt. Is deze correcte score toeval, of wijkt het eerste hotel af? 
 
-Op basis van de mogelijkheid dat deze hotels een uitschieter zijn, en dat misschien de meeste waarden wel kloppen (maar sommige om een of andere reden niet), zullen we in de volgende stap een kort programma schrijven om de waarden in de dataset te verkennen en het juiste gebruik (of niet-gebruik) van de waarden te bepalen.
+Als we ervan uitgaan dat dit hotel een uitschieter kan zijn en dat misschien de meeste waarden overeenkomen (maar dat sommige om een of andere reden afwijken) schrijven we hierna een kort programma om de waarden in de dataset te onderzoeken en het juiste gebruik ervan vast te stellen (of juist het niet-gebruiken) van de waarden.
+
 > 🚨 Een waarschuwing
+>
+> Wanneer je met deze dataset werkt, schrijf je code die iets uit de tekst berekent zonder dat je de tekst zelf hoeft te lezen of analyseren. Dat is de essentie van NLP: betekenis of sentiment interpreteren zonder dat een mens dat hoeft te doen. Het is echter mogelijk dat je enkele negatieve reviews zult lezen. Ik raad je aan dat niet te doen, want dat hoeft niet. Sommige reviews zijn onzinnig of bevatten irrelevante negatieve opmerkingen over hotels, zoals „Het weer was niet geweldig”—iets waar het hotel, of eigenlijk wie dan ook, geen invloed op heeft. Maar sommige reviews hebben ook een duistere kant. Soms zijn de negatieve reviews racistisch, seksistisch of leeftijdsdiscriminerend. Dat is jammer, maar te verwachten bij een dataset die van een openbare website is verzameld. Sommige reviewers schrijven dingen die je ongepast, ongemakkelijk of schokkend zou vinden. Het is beter om de code het sentiment te laten meten dan de reviews zelf te lezen en van streek te raken. Dat gezegd hebbende: het gaat om een minderheid die zulke dingen schrijft, maar ze zijn er wel. 
 
-> Bij het werken met deze dataset schrijf je code die iets berekent op basis van de tekst, zonder dat je de tekst zelf hoeft te lezen of te analyseren. Dit is de kern van NLP: betekenis of sentiment interpreteren zonder dat een mens dit hoeft te doen. Het is echter mogelijk dat je enkele negatieve beoordelingen zult lezen. Ik raad je aan dit niet te doen, omdat het niet nodig is. Sommige van deze beoordelingen zijn onzinnig of irrelevante negatieve hotelbeoordelingen, zoals "Het weer was niet goed", iets wat buiten de controle van het hotel, of eigenlijk van iedereen, ligt. Maar er is ook een donkere kant aan sommige beoordelingen. Soms zijn de negatieve beoordelingen racistisch, seksistisch of discriminerend op basis van leeftijd. Dit is jammer, maar te verwachten in een dataset die van een openbare website is gehaald. Sommige reviewers laten beoordelingen achter die je smakeloos, ongemakkelijk of verontrustend zou kunnen vinden. Het is beter om de code het sentiment te laten meten dan ze zelf te lezen en van streek te raken. Dat gezegd hebbende, het is een minderheid die dergelijke dingen schrijft, maar ze bestaan wel degelijk.
-## Oefening - Data verkennen
-### Laad de data
+## Oefening - Gegevens verkennen
+### De gegevens laden
 
-Dat is genoeg visueel onderzoek naar de data, nu ga je wat code schrijven en antwoorden krijgen! Dit gedeelte maakt gebruik van de pandas-bibliotheek. Je eerste taak is ervoor te zorgen dat je de CSV-data kunt laden en lezen. De pandas-bibliotheek heeft een snelle CSV-loader, en het resultaat wordt geplaatst in een dataframe, zoals in eerdere lessen. De CSV die we laden heeft meer dan een half miljoen rijen, maar slechts 17 kolommen. Pandas biedt veel krachtige manieren om met een dataframe te werken, waaronder de mogelijkheid om bewerkingen op elke rij uit te voeren.
+Genoeg gegevens visueel onderzocht; nu ga je code schrijven en antwoorden vinden! In dit onderdeel gebruiken we de pandas-bibliotheek. Je eerste taak is ervoor te zorgen dat je de CSV-gegevens kunt laden en lezen. De pandas-bibliotheek heeft een snelle CSV-lader, die het resultaat in een dataframe plaatst, net als in eerdere lessen. De CSV die we laden bevat meer dan een half miljoen rijen, maar slechts 17 kolommen. Pandas biedt veel krachtige manieren om met een dataframe te werken, waaronder de mogelijkheid om bewerkingen op elke rij uit te voeren. 
 
-Vanaf hier in deze les zullen er codefragmenten zijn, enkele uitleg over de code en discussies over wat de resultaten betekenen. Gebruik het meegeleverde _notebook.ipynb_ voor je code.
+Vanaf nu vind je in deze les codefragmenten, uitleg over de code en bespreking van de betekenis van de resultaten. Gebruik het meegeleverde _notebook.ipynb_ voor je code.
 
-Laten we beginnen met het laden van het databestand dat je gaat gebruiken:
+Laten we beginnen met het laden van het gegevensbestand dat je gaat gebruiken:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Nu de data is geladen, kunnen we enkele bewerkingen uitvoeren. Houd deze code bovenaan je programma voor het volgende deel.
+Nu de gegevens zijn geladen, kunnen we er bewerkingen op uitvoeren. Laat deze code bovenaan je programma staan voor het volgende onderdeel.
 
-## Verken de data
+## De gegevens verkennen
 
-In dit geval is de data al *schoon*, wat betekent dat het klaar is om mee te werken en geen tekens in andere talen bevat die algoritmes, die alleen Engelse tekens verwachten, in de war kunnen brengen.
+In dit geval zijn de gegevens al *opgeschoond*, wat betekent dat ze klaar zijn om mee te werken en geen tekens uit andere talen bevatten die algoritmen die alleen Engelse tekens verwachten in de war kunnen brengen. 
 
-✅ Je zou kunnen werken met data die enige initiële verwerking vereist om het te formatteren voordat je NLP-technieken toepast, maar dat is deze keer niet nodig. Als je dat wel moest doen, hoe zou je omgaan met niet-Engelse tekens?
+✅ Misschien moet je werken met gegevens die eerst moesten worden voorbewerkt voordat je NLP-technieken kon toepassen, maar deze keer is dat niet nodig. Hoe zou je niet-Engelse tekens aanpakken als dat wel nodig was?
 
-Neem even de tijd om ervoor te zorgen dat je, zodra de data is geladen, deze met code kunt verkennen. Het is heel verleidelijk om je te richten op de kolommen `Negative_Review` en `Positive_Review`. Ze zijn gevuld met natuurlijke tekst voor je NLP-algoritmes om te verwerken. Maar wacht! Voordat je begint met NLP en sentimentanalyse, moet je de onderstaande code volgen om te controleren of de waarden in de dataset overeenkomen met de waarden die je berekent met pandas.
+Neem even de tijd om na te gaan of je de gegevens na het laden met code kunt verkennen. Het is heel verleidelijk om je te concentreren op de `Negative_Review` en `Positive_Review` kolommen. Deze bevatten natuurlijke tekst die je NLP-algoritmen kunnen verwerken. Maar wacht even! Voordat je met NLP en sentimentanalyse aan de slag gaat, moet je de onderstaande code uitvoeren om na te gaan of de waarden in de dataset overeenkomen met de waarden die je met pandas berekent.
 
-## Dataframe-bewerkingen
+## Dataframebewerkingen
 
-De eerste taak in deze les is om te controleren of de volgende aannames correct zijn door code te schrijven die het dataframe onderzoekt (zonder het te wijzigen).
+De eerste taak in deze les is om door code te schrijven die het dataframe onderzoekt, te controleren of de volgende beweringen kloppen (zonder het te wijzigen).
 
-> Zoals bij veel programmeertaken zijn er meerdere manieren om dit te voltooien, maar een goed advies is om het op de eenvoudigste, gemakkelijkste manier te doen, vooral als het gemakkelijker te begrijpen is wanneer je later naar deze code terugkeert. Met dataframes is er een uitgebreide API die vaak een efficiënte manier biedt om te doen wat je wilt.
+> Zoals bij veel programmeertaken zijn er verschillende manieren om dit te doen, maar het is verstandig om de eenvoudigste aanpak te kiezen, vooral als die makkelijker te begrijpen is wanneer je later terugkomt bij deze code. Dataframes hebben een uitgebreide API met vaak een efficiënte manier om te doen wat je wilt.
 
-Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder naar de oplossing te kijken.
+Beschouw de volgende vragen als programmeeropdrachten en probeer ze te beantwoorden zonder naar de oplossing te kijken. 
 
-1. Print de *shape* van het dataframe dat je zojuist hebt geladen (de shape is het aantal rijen en kolommen).
-2. Bereken de frequentie van recensent-nationaliteiten:
-   1. Hoeveel unieke waarden zijn er in de kolom `Reviewer_Nationality` en wat zijn ze?
-   2. Welke recensent-nationaliteit komt het meest voor in de dataset (print land en aantal recensies)?
-   3. Wat zijn de volgende top 10 meest voorkomende nationaliteiten en hun frequentie?
-3. Wat was het meest beoordeelde hotel voor elk van de top 10 meest voorkomende recensent-nationaliteiten?
-4. Hoeveel recensies zijn er per hotel (frequentie van hotel) in de dataset?
-5. Hoewel er een kolom `Average_Score` is voor elk hotel in de dataset, kun je ook een gemiddelde score berekenen (het gemiddelde van alle recensent-scores in de dataset voor elk hotel). Voeg een nieuwe kolom toe aan je dataframe met de kolomkop `Calc_Average_Score` die dat berekende gemiddelde bevat.
-6. Hebben hotels dezelfde (afgerond op 1 decimaal) `Average_Score` en `Calc_Average_Score`?
-   1. Probeer een Python-functie te schrijven die een Series (rij) als argument neemt en de waarden vergelijkt, en een bericht print wanneer de waarden niet gelijk zijn. Gebruik vervolgens de `.apply()`-methode om elke rij met de functie te verwerken.
-7. Bereken en print hoeveel rijen de waarde "No Negative" hebben in de kolom `Negative_Review`.
-8. Bereken en print hoeveel rijen de waarde "No Positive" hebben in de kolom `Positive_Review`.
-9. Bereken en print hoeveel rijen de waarde "No Positive" hebben in de kolom `Positive_Review` **en** de waarde "No Negative" in de kolom `Negative_Review`.
+1. Druk de *shape* van het dataframe dat je zojuist hebt geladen af (de shape is het aantal rijen en kolommen)
+2. Bereken de frequentie van de nationaliteiten van reviewers:
+   1. Hoeveel verschillende waarden staan er in de kolom `Reviewer_Nationality` en welke zijn dat?
+   2. Welke nationaliteit van reviewers komt het vaakst voor in de dataset (druk het land en het aantal reviews af)?
+   3. Wat zijn de tien daaropvolgende nationaliteiten die het vaakst voorkomen, en hoe vaak komen ze voor?
+3. Welk hotel had de meeste reviews voor elk van de tien nationaliteiten van reviewers die het vaakst voorkomen?
+4. Hoeveel reviews zijn er per hotel (frequentietelling van hotels) in de dataset?
+5. Hoewel er een `Average_Score` kolom is voor elk hotel in de dataset, kun je ook een gemiddelde score berekenen (door voor elk hotel het gemiddelde te nemen van alle reviewscores in de dataset). Voeg een nieuwe kolom toe aan je dataframe met als kolomkop `Calc_Average_Score` die het berekende gemiddelde bevat. 
+6. Hebben hotels dezelfde (afgerond op één decimaal) `Average_Score` en `Calc_Average_Score`?
+   1. Probeer een Python-functie te schrijven die een Series (rij) als argument gebruikt en de waarden vergelijkt. Laat een bericht afdrukken wanneer de waarden niet gelijk zijn. Gebruik vervolgens de `.apply()` methode om met de functie elke rij te verwerken.
+7. Bereken en druk af hoeveel rijen de kolom `Negative_Review` waarden van "No Negative" heeft 
+8. Bereken en druk af hoeveel rijen de kolom `Positive_Review` waarden van "No Positive" heeft
+9. Bereken en druk af hoeveel rijen de kolom `Positive_Review` waarden van "No Positive" heeft **en** `Negative_Review` waarden van "No Negative"
+### Antwoorden met code
 
-### Code-antwoorden
-
-1. Print de *shape* van het dataframe dat je zojuist hebt geladen (de shape is het aantal rijen en kolommen).
+1. Druk de *shape* van het dataframe dat je zojuist hebt geladen af (de shape is het aantal rijen en kolommen)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Bereken de frequentie van recensent-nationaliteiten:
+2. Bereken de frequentie van de nationaliteiten van reviewers:
 
-   1. Hoeveel unieke waarden zijn er in de kolom `Reviewer_Nationality` en wat zijn ze?
-   2. Welke recensent-nationaliteit komt het meest voor in de dataset (print land en aantal recensies)?
+   1. Hoeveel verschillende waarden staan er in de kolom `Reviewer_Nationality` en welke zijn dat?
+   2. Welke nationaliteit van reviewers komt het vaakst voor in de dataset (druk het land en het aantal reviews af)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Wat zijn de volgende top 10 meest voorkomende nationaliteiten en hun frequentie?
+   3. Wat zijn de tien daaropvolgende nationaliteiten die het vaakst voorkomen, en hoe vaak komen ze voor?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
        France                        7296
       ```
 
-3. Wat was het meest beoordeelde hotel voor elk van de top 10 meest voorkomende recensent-nationaliteiten?
+3. Welk hotel had de meeste reviews voor elk van de tien nationaliteiten van reviewers die het vaakst voorkomen?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Hoeveel recensies zijn er per hotel (frequentie van hotel) in de dataset?
+4. Hoeveel reviews zijn er per hotel (frequentietelling van hotels) in de dataset?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Je zult merken dat de *geteld in de dataset*-resultaten niet overeenkomen met de waarde in `Total_Number_of_Reviews`. Het is onduidelijk of deze waarde in de dataset het totale aantal recensies vertegenwoordigde dat het hotel had, maar niet allemaal werden gescraped, of een andere berekening. `Total_Number_of_Reviews` wordt niet gebruikt in het model vanwege deze onduidelijkheid.
+   Je merkt misschien dat het *aantal in de dataset* resultaat niet overeenkomt met de waarde in `Total_Number_of_Reviews`. Het is onduidelijk of deze waarde in de dataset het totale aantal reviews van het hotel weergeeft, waarvan er niet allemaal zijn verzameld, of dat er een andere berekening achter zit. `Total_Number_of_Reviews` wordt vanwege deze onduidelijkheid niet in het model gebruikt.
 
-5. Hoewel er een kolom `Average_Score` is voor elk hotel in de dataset, kun je ook een gemiddelde score berekenen (het gemiddelde van alle recensent-scores in de dataset voor elk hotel). Voeg een nieuwe kolom toe aan je dataframe met de kolomkop `Calc_Average_Score` die dat berekende gemiddelde bevat. Print de kolommen `Hotel_Name`, `Average_Score` en `Calc_Average_Score`.
+5. Hoewel er een `Average_Score` kolom is voor elk hotel in de dataset, kun je ook een gemiddelde score berekenen (door voor elk hotel het gemiddelde te nemen van alle reviewscores in de dataset). Voeg een nieuwe kolom toe aan je dataframe met als kolomkop `Calc_Average_Score` die het berekende gemiddelde bevat. Druk de kolommen af `Hotel_Name`, `Average_Score`, en `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Je vraagt je misschien af over de waarde `Average_Score` en waarom deze soms verschilt van de berekende gemiddelde score. Omdat we niet kunnen weten waarom sommige waarden overeenkomen, maar andere een verschil hebben, is het in dit geval het veiligst om de recensiescores die we hebben te gebruiken om het gemiddelde zelf te berekenen. Dat gezegd hebbende, zijn de verschillen meestal erg klein. Hier zijn de hotels met de grootste afwijking tussen het datasetgemiddelde en het berekende gemiddelde:
+   Je vraagt je misschien ook af wat de `Average_Score` waarde betekent en waarom die soms afwijkt van de berekende gemiddelde score. Omdat we niet kunnen weten waarom sommige waarden overeenkomen en andere verschillen, is het in dit geval het veiligst om zelf het gemiddelde te berekenen op basis van de reviewscores die we hebben. De verschillen zijn doorgaans erg klein. Dit zijn de hotels met de grootste afwijking tussen het datasetgemiddelde en het berekende gemiddelde:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Met slechts 1 hotel met een scoreverschil groter dan 1, betekent dit dat we het verschil waarschijnlijk kunnen negeren en de berekende gemiddelde score kunnen gebruiken.
+   Omdat slechts één hotel een verschil in score van meer dan 1 heeft, kunnen we dat verschil waarschijnlijk negeren en de berekende gemiddelde score gebruiken.
 
-6. Bereken en print hoeveel rijen de waarde "No Negative" hebben in de kolom `Negative_Review`.
+6. Bereken en druk af hoeveel rijen de kolom `Negative_Review` waarden van "No Negative" heeft 
 
-7. Bereken en print hoeveel rijen de waarde "No Positive" hebben in de kolom `Positive_Review`.
+7. Bereken en druk af hoeveel rijen de kolom `Positive_Review` waarden van "No Positive" heeft
 
-8. Bereken en print hoeveel rijen de waarde "No Positive" hebben in de kolom `Positive_Review` **en** de waarde "No Negative" in de kolom `Negative_Review`.
+8. Bereken en druk af hoeveel rijen de kolom `Positive_Review` waarden van "No Positive" heeft **en** `Negative_Review` waarden van "No Negative"
 
    ```python
    # with lambdas:
@@ -360,7 +361,7 @@ Behandel de volgende vragen als codetaken en probeer ze te beantwoorden zonder n
 
 ## Een andere manier
 
-Een andere manier om items te tellen zonder Lambdas, en gebruik sum om de rijen te tellen:
+Je kunt items ook op een andere manier tellen, zonder lambda's, door sum te gebruiken om de rijen te tellen:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Een andere manier om items te tellen zonder Lambdas, en gebruik sum om de rijen 
    Sum took 0.19 seconds
    ```
 
-   Je hebt misschien gemerkt dat er 127 rijen zijn die zowel "No Negative" als "No Positive" waarden hebben voor de kolommen `Negative_Review` en `Positive_Review` respectievelijk. Dat betekent dat de recensent het hotel een numerieke score heeft gegeven, maar ervoor heeft gekozen om geen positieve of negatieve recensie te schrijven. Gelukkig is dit een klein aantal rijen (127 van 515738, of 0,02%), dus het zal waarschijnlijk ons model of de resultaten niet in een bepaalde richting beïnvloeden, maar je had misschien niet verwacht dat een dataset met recensies rijen zou bevatten zonder recensies, dus het is de moeite waard om de data te verkennen om dergelijke rijen te ontdekken.
+   Je hebt misschien gemerkt dat er 127 rijen zijn met zowel "No Negative" als "No Positive" als waarde voor de kolommen `Negative_Review` en `Positive_Review` respectievelijk. Dat betekent dat de reviewer het hotel een numerieke score heeft gegeven, maar geen positieve of negatieve review heeft geschreven. Gelukkig gaat het om een klein aantal rijen (127 van de 515738, oftewel 0,02%), dus dit zal ons model of onze resultaten waarschijnlijk niet in een bepaalde richting vertekenen. Je had misschien niet verwacht dat een dataset met reviews rijen zonder reviews zou bevatten, dus het is de moeite waard de gegevens te verkennen en zulke rijen op te sporen.
 
-Nu je de dataset hebt verkend, ga je in de volgende les de data filteren en sentimentanalyse toevoegen.
+Nu je de dataset hebt verkend, ga je in de volgende les de gegevens filteren en sentimentanalyse toevoegen.
 
 ---
-## 🚀Uitdaging
+## 🚀 Uitdaging
 
-Deze les laat zien, zoals we in eerdere lessen zagen, hoe cruciaal het is om je data en de eigenaardigheden ervan te begrijpen voordat je bewerkingen uitvoert. Tekstgebaseerde data, in het bijzonder, vereist zorgvuldig onderzoek. Graaf door verschillende tekstrijke datasets en kijk of je gebieden kunt ontdekken die vooringenomenheid of scheve sentimenten in een model kunnen introduceren.
+Deze les laat, net als eerdere lessen, zien hoe belangrijk het is om je gegevens en hun eigenaardigheden goed te begrijpen voordat je bewerkingen uitvoert. Vooral gegevens op basis van tekst verdienen een zorgvuldige beoordeling. Duik in verschillende datasets met veel tekst en kijk of je zaken kunt ontdekken die voor vertekening of een scheef sentiment in een model kunnen zorgen. 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Volg [dit leerpad over NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) om tools te ontdekken die je kunt proberen bij het bouwen van spraak- en tekstrijke modellen.
+Volg [dit leertraject over NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) om hulpmiddelen te ontdekken die je kunt uitproberen bij het bouwen van modellen met veel spraak- en tekstgegevens.
 
 ## Opdracht 
 
@@ -404,5 +405,7 @@ Volg [dit leerpad over NLP](https://docs.microsoft.com/learn/paths/explore-natur
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

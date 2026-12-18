@@ -2,15 +2,17 @@
 
 ## Hướng dẫn
 
-Trong công ty của bạn, trong một nhóm người dùng, hoặc giữa bạn bè hoặc đồng nghiệp, hãy nói chuyện với một người làm việc chuyên nghiệp với vai trò nhà khoa học dữ liệu. Viết một bài luận ngắn (500 từ) về công việc hàng ngày của họ. Họ là chuyên gia hay làm việc theo kiểu 'full stack'?
+Trong công ty của bạn, trong một nhóm người dùng, hoặc giữa bạn bè hay bạn học, hãy trò chuyện với một người làm việc chuyên nghiệp với tư cách là nhà khoa học dữ liệu. Viết một bài luận ngắn (500 từ) về công việc hằng ngày của họ. Họ là chuyên gia trong một lĩnh vực hay làm việc theo kiểu 'full stack'?
 
-## Tiêu chí đánh giá
+## Thang đánh giá
 
-| Tiêu chí  | Xuất sắc                                                                                  | Đạt yêu cầu                                                      | Cần cải thiện         |
-| --------- | ----------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------- |
-|           | Một bài luận đúng độ dài, có nguồn được ghi rõ, được trình bày dưới dạng tệp .doc         | Bài luận có nguồn ghi không rõ ràng hoặc ngắn hơn độ dài yêu cầu | Không có bài luận nào |
+| Tiêu chí | Xuất sắc                                                                            | Đạt yêu cầu                                                           | Cần cải thiện     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Nộp bài luận có độ dài phù hợp, có trích dẫn nguồn, dưới dạng tệp .doc | Bài luận trích dẫn nguồn chưa đầy đủ hoặc ngắn hơn độ dài yêu cầu | Không nộp bài luận |
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

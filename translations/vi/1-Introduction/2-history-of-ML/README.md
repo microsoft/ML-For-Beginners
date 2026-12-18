@@ -1,153 +1,153 @@
 # Lịch sử học máy
 
-![Tóm tắt Lịch sử học máy trong một ghi chú phác thảo](../../../../translated_images/vi/ml-history.a1bdfd4ce1f464d9.webp)
-> Ghi chú phác thảo bởi [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Tóm tắt lịch sử học máy bằng sketchnote](../../../../translated_images/vi/ml-history.a1bdfd4ce1f464d9.webp)
+> Sketchnote của [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Bài kiểm tra trước bài giảng](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![Học máy cho người mới bắt đầu - Lịch sử Học máy](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "Học máy cho người mới bắt đầu - Lịch sử Học máy")
-
-> 🎥 Nhấp vào hình ảnh trên để xem video ngắn đi qua bài học này.
-
-Trong bài học này, chúng ta sẽ cùng đi qua những cột mốc quan trọng trong lịch sử của học máy và trí tuệ nhân tạo.
-
-Lịch sử của trí tuệ nhân tạo (AI) như một lĩnh vực gắn liền với lịch sử học máy, vì các thuật toán và tiến bộ tính toán làm nền tảng cho ML đã đóng góp vào sự phát triển của AI. Cần ghi nhớ rằng, trong khi các lĩnh vực này như các lĩnh vực nghiên cứu riêng biệt bắt đầu định hình vào những năm 1950, những [phát hiện quan trọng về thuật toán, thống kê, toán học, tính toán và kỹ thuật](https://wikipedia.org/wiki/Timeline_of_machine_learning) đã xuất hiện và chồng lấn trước thời đại này. Thực tế, con người đã suy nghĩ về những câu hỏi này trong [hàng trăm năm](https://wikipedia.org/wiki/History_of_artificial_intelligence): bài viết này thảo luận về nền tảng trí tuệ lịch sử của ý tưởng 'máy suy nghĩ.'
-
----
-## Những phát hiện đáng chú ý
-
-- 1763, 1812 [Định lý Bayes](https://wikipedia.org/wiki/Bayes%27_theorem) và các tiền thân của nó. Định lý và ứng dụng của nó làm nền tảng cho suy luận, mô tả xác suất xảy ra một sự kiện dựa trên kiến thức trước đó.
-- 1805 [Lý thuyết Bình phương tối thiểu](https://wikipedia.org/wiki/Least_squares) bởi nhà toán học Pháp Adrien-Marie Legendre. Lý thuyết này, bạn sẽ học trong phần Hồi quy, giúp trong việc phù hợp dữ liệu.
-- 1913 [Chuỗi Markov](https://wikipedia.org/wiki/Markov_chain), được đặt theo tên nhà toán học Nga Andrey Markov, được dùng để mô tả một chuỗi các sự kiện có thể xảy ra dựa trên trạng thái trước đó.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) là một loại bộ phân loại tuyến tính do nhà tâm lý học Mỹ Frank Rosenblatt phát minh, làm nền tảng cho các tiến bộ trong học sâu.
+## [Bài trắc nghiệm trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-- 1967 [Láng giềng gần nhất](https://wikipedia.org/wiki/Nearest_neighbor) là một thuật toán ban đầu thiết kế để lập bản đồ lộ trình. Trong bối cảnh ML, nó được dùng để phát hiện các mẫu.
-- 1970 [Lan truyền ngược](https://wikipedia.org/wiki/Backpropagation) được dùng để huấn luyện [mạng nơ-ron tiến](https://wikipedia.org/wiki/Feedforward_neural_network).
-- 1982 [Mạng nơ-ron hồi tiếp](https://wikipedia.org/wiki/Recurrent_neural_network) là các mạng nơ-ron nhân tạo được phát triển từ mạng nơ-ron tiến tạo thành các đồ thị theo thời gian.
+[![ML cho người mới bắt đầu - Lịch sử học máy](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-✅ Hãy làm một chút nghiên cứu. Những ngày nào khác nổi bật như là bước ngoặt trong lịch sử ML và AI?
+> 🎥 Nhấp vào hình ảnh phía trên để xem video ngắn trình bày bài học này.
+
+Trong bài học này, chúng ta sẽ cùng điểm qua những cột mốc quan trọng trong lịch sử học máy và trí tuệ nhân tạo.
+
+Lịch sử trí tuệ nhân tạo (AI) với tư cách là một lĩnh vực gắn liền với lịch sử học máy, bởi các thuật toán và tiến bộ tính toán làm nền tảng cho ML đã góp phần thúc đẩy sự phát triển của AI. Cần nhớ rằng, dù hai lĩnh vực này bắt đầu định hình thành những ngành nghiên cứu riêng biệt vào thập niên 1950, nhiều khám phá quan trọng về thuật toán, thống kê, toán học, tính toán và kỹ thuật [đã có từ trước và diễn ra song song với thời kỳ này. Trên thực tế, con người đã suy ngẫm về những câu hỏi này trong](https://wikipedia.org/wiki/Timeline_of_machine_learning) hàng trăm năm [; bài viết này bàn về những nền tảng tư tưởng lịch sử của khái niệm “cỗ máy biết suy nghĩ”.](https://wikipedia.org/wiki/History_of_artificial_intelligence)。
 
 ---
-## 1950: Máy tính có thể suy nghĩ
+## Những khám phá nổi bật
 
-Alan Turing, một người thực sự đáng chú ý, được [công chúng bầu chọn vào năm 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) là nhà khoa học vĩ đại nhất của thế kỷ 20, được ghi nhận đã giúp đặt nền móng cho khái niệm 'máy có thể suy nghĩ.' Ông đã đối mặt với những người hoài nghi và nhu cầu của chính mình về bằng chứng thực nghiệm của khái niệm này bằng cách phần nào tạo ra [Bài kiểm tra Turing](https://www.bbc.com/news/technology-18475646), bạn sẽ khám phá trong các bài học NLP của chúng ta.
+- 1763, 1812 [Định lý Bayes](https://wikipedia.org/wiki/Bayes%27_theorem) và những tiền đề của nó. Định lý này cùng các ứng dụng là nền tảng của suy luận, mô tả xác suất một sự kiện xảy ra dựa trên kiến thức có trước.
+- 1805 [Lý thuyết bình phương tối thiểu](https://wikipedia.org/wiki/Least_squares) do nhà toán học người Pháp Adrien-Marie Legendre đề xuất. Lý thuyết này, mà bạn sẽ tìm hiểu trong phần Hồi quy, giúp khớp dữ liệu.
+- 1913 [Chuỗi Markov](https://wikipedia.org/wiki/Markov_chain), được đặt theo tên nhà toán học người Nga Andrey Markov, dùng để mô tả một chuỗi sự kiện có thể xảy ra dựa trên trạng thái trước đó.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) là một dạng bộ phân loại tuyến tính do nhà tâm lý học người Mỹ Frank Rosenblatt phát minh, đặt nền móng cho những tiến bộ trong học sâu.
+
+---
+
+- 1967 [Láng giềng gần nhất](https://wikipedia.org/wiki/Nearest_neighbor) là một thuật toán ban đầu được thiết kế để lập bản đồ tuyến đường. Trong bối cảnh ML, thuật toán này được dùng để phát hiện mẫu.
+- 1970 [Lan truyền ngược](https://wikipedia.org/wiki/Backpropagation) được dùng để huấn luyện [mạng nơ-ron truyền thẳng](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Mạng nơ-ron hồi quy](https://wikipedia.org/wiki/Recurrent_neural_network) là các mạng nơ-ron nhân tạo được phát triển từ mạng nơ-ron truyền thẳng, tạo ra các đồ thị theo thời gian.
+
+✅ Hãy tìm hiểu thêm. Những mốc thời gian nào khác nổi bật trong lịch sử ML và AI?
+
+---
+## 1950: Những cỗ máy biết suy nghĩ
+
+Alan Turing, một con người thực sự phi thường, được công chúng bình chọn là [nhà khoa học vĩ đại nhất thế kỷ 20 vào năm 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) và được ghi nhận là người góp phần đặt nền móng cho khái niệm “cỗ máy có thể suy nghĩ”. Ông đối mặt với những người hoài nghi và nhu cầu tìm bằng chứng thực nghiệm cho khái niệm này, một phần bằng cách tạo ra [Phép thử Turing](https://www.bbc.com/news/technology-18475646), mà bạn sẽ tìm hiểu trong các bài học NLP.
 
 ---
 ## 1956: Dự án nghiên cứu mùa hè Dartmouth
 
-"Dự án nghiên cứu mùa hè Dartmouth về trí tuệ nhân tạo là một sự kiện then chốt cho lĩnh vực trí tuệ nhân tạo," và tại đây thuật ngữ 'trí tuệ nhân tạo' đã được đặt ra ([nguồn](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+“Dự án nghiên cứu mùa hè Dartmouth về trí tuệ nhân tạo là một sự kiện có ý nghĩa nền tảng đối với AI với tư cách là một lĩnh vực”, và chính tại đây thuật ngữ “trí tuệ nhân tạo” được đặt ra ([nguồn](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-> Mọi khía cạnh của việc học hay bất kỳ đặc điểm nào khác của trí tuệ có thể được mô tả chính xác đến mức một cỗ máy có thể được tạo ra để giả lập nó.
-
----
-
-Nhà nghiên cứu chính, giáo sư toán học John McCarthy, hy vọng "tiến hành trên cơ sở giả thuyết rằng mọi khía cạnh của việc học hoặc bất kỳ đặc điểm nào khác của trí tuệ đều có thể được mô tả chính xác đến mức một cỗ máy có thể giả lập nó." Các thành viên tham gia bao gồm một nhân vật nổi bật khác trong lĩnh vực, Marvin Minsky.
-
-Hội thảo được ghi nhận đã khởi xướng và khuyến khích một số cuộc thảo luận bao gồm "sự trỗi dậy của các phương pháp ký hiệu, các hệ thống tập trung vào miền hạn chế (hệ chuyên gia đầu tiên), và hệ suy diễn so với hệ quy nạp." ([nguồn](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: "Những năm vàng"
-
-Từ những năm 1950 đến giữa những năm 70, sự lạc quan rất cao về hy vọng AI có thể giải quyết nhiều vấn đề. Năm 1967, Marvin Minsky tự tin tuyên bố rằng "Trong vòng một thế hệ ... vấn đề tạo ra 'trí tuệ nhân tạo' sẽ được giải quyết phần lớn." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Nghiên cứu xử lý ngôn ngữ tự nhiên phát triển mạnh, tìm kiếm được tinh chỉnh và làm mạnh mẽ hơn, và khái niệm 'thế giới vi mô' được tạo ra, nơi các tác vụ đơn giản được thực hiện bằng các hướng dẫn bằng ngôn ngữ rõ ràng.
+> Về nguyên tắc, mọi khía cạnh của việc học hay bất kỳ đặc điểm nào khác của trí thông minh đều có thể được mô tả chính xác đến mức có thể tạo ra một cỗ máy mô phỏng chúng.
 
 ---
 
-Nghiên cứu được cấp vốn tốt bởi các cơ quan chính phủ, tiến bộ về tính toán và thuật toán được thực hiện, và các bản mẫu của các máy thông minh được xây dựng. Một số máy này bao gồm:
+Trưởng nhóm nghiên cứu, giáo sư toán học John McCarthy, hy vọng “tiến hành dựa trên giả định rằng mọi khía cạnh của việc học hay bất kỳ đặc điểm nào khác của trí thông minh đều có thể được mô tả chính xác đến mức có thể tạo ra một cỗ máy mô phỏng chúng”. Những người tham gia còn có một nhân vật nổi bật khác trong lĩnh vực này là Marvin Minsky.
 
-* [Shakey robot](https://wikipedia.org/wiki/Shakey_the_robot), có thể di chuyển và quyết định cách thực hiện các nhiệm vụ một cách 'thông minh'.
+Hội thảo này được ghi nhận là đã khởi xướng và thúc đẩy nhiều cuộc thảo luận, trong đó có “sự trỗi dậy của các phương pháp biểu tượng, các hệ thống tập trung vào những miền giới hạn (các hệ chuyên gia đầu tiên)và các hệ thống suy diễn so với các hệ thống quy nạp”. ([nguồn](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956 - 1974: “Những năm tháng hoàng kim”
+
+Từ thập niên 1950 đến giữa thập niên 1970, mọi người rất lạc quan, hy vọng AI có thể giải quyết nhiều vấn đề. Năm 1967, Marvin Minsky tự tin tuyên bố rằng “Trong vòng một thế hệ... vấn đề tạo ra ‘trí tuệ nhân tạo’ về cơ bản sẽ được giải quyết.” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+
+Nghiên cứu xử lý ngôn ngữ tự nhiên phát triển mạnh, các phương pháp tìm kiếm được cải tiến và trở nên hiệu quả hơn, đồng thời khái niệm “thế giới vi mô” ra đời, trong đó các nhiệm vụ đơn giản được thực hiện bằng chỉ dẫn ngôn ngữ thông thường.
+
+---
+
+Nghiên cứu được các cơ quan chính phủ tài trợ mạnh mẽ, năng lực tính toán và thuật toán có nhiều tiến bộ, còn các nguyên mẫu máy móc thông minh được chế tạo. Một số máy móc đó gồm:
+
+* [Robot Shakey](https://wikipedia.org/wiki/Shakey_the_robot), có thể di chuyển và quyết định cách thực hiện nhiệm vụ một cách “thông minh”.
 
     ![Shakey, một robot thông minh](../../../../translated_images/vi/shakey.4dc17819c447c05b.webp)
     > Shakey năm 1972
 
 ---
 
-* Eliza, một 'chatterbot' sơ khai, có thể trò chuyện với con người và đóng vai trò như một 'nhà trị liệu' nguyên thủy. Bạn sẽ học thêm về Eliza trong các bài học NLP.
+* Eliza, một “bot trò chuyện” đời đầu, có thể trò chuyện với mọi người và đóng vai một “nhà trị liệu” sơ khai. Bạn sẽ tìm hiểu thêm về Eliza trong các bài học NLP.
 
     ![Eliza, một bot](../../../../translated_images/vi/eliza.84397454cda9559b.webp)
     > Một phiên bản của Eliza, một chatbot
 
 ---
 
-* "Thế giới khối hộp" là một ví dụ về thế giới vi mô nơi các khối có thể được xếp chồng và sắp xếp, và các thí nghiệm trong việc dạy máy ra quyết định có thể được thử nghiệm. Các tiến bộ xây dựng với thư viện như [SHRDLU](https://wikipedia.org/wiki/SHRDLU) đã giúp đẩy mạnh xử lý ngôn ngữ.
+* “Thế giới khối” là một ví dụ về thế giới vi mô, nơi các khối có thể được xếp chồng và sắp xếp, đồng thời có thể thử nghiệm việc dạy máy móc đưa ra quyết định. Những tiến bộ đạt được nhờ các thư viện như [SHRDLU](https://wikipedia.org/wiki/SHRDLU) đã góp phần thúc đẩy xử lý ngôn ngữ phát triển.
 
-    [![thế giới khối hộp với SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "thế giới khối hộp với SHRDLU")
+    [![thế giới khối với SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 Nhấp vào hình ảnh trên cho video: Thế giới khối hộp với SHRDLU
-
----
-## 1974 - 1980: "Mùa đông AI"
-
-Đến giữa những năm 1970, rõ ràng là sự phức tạp của việc tạo ra 'máy thông minh' đã bị đánh giá thấp và lời hứa này, dựa vào sức mạnh tính toán hiện có, đã bị thổi phồng quá mức. Nguồn tài trợ cạn kiệt và niềm tin vào lĩnh vực này giảm xuống. Một số vấn đề ảnh hưởng đến sự tự tin bao gồm:
----
-- **Hạn chế**. Sức mạnh tính toán quá hạn chế.
-- **Nổ tổ hợp**. Số lượng tham số cần huấn luyện tăng theo hàm mũ khi yêu cầu máy tính nhiều hơn, mà sức mạnh và khả năng tính toán không tiến hóa song song.
-- **Thiếu dữ liệu**. Có ít dữ liệu làm cản trở quá trình kiểm thử, phát triển và tinh chỉnh thuật toán.
-- **Chúng ta có đang hỏi đúng câu hỏi không?**. Những câu hỏi đang được đặt ra bắt đầu bị nghi ngờ. Các nhà nghiên cứu bắt đầu nhận chỉ trích về các phương pháp của họ:
-  - Các bài kiểm tra Turing bị đặt câu hỏi với các ý tưởng như 'lý thuyết phòng Trung Quốc' cho rằng, "lập trình một máy tính số có thể tạo vẻ như hiểu ngôn ngữ nhưng không thể tạo ra sự hiểu biết thực sự." ([nguồn](https://plato.stanford.edu/entries/chinese-room/))
-  - Đạo đức khi đưa các trí tuệ nhân tạo như "nhà trị liệu" ELIZA vào xã hội bị thách thức.
+    > 🎥 Nhấp vào hình ảnh phía trên để xem video: Thế giới khối với SHRDLU
 
 ---
+## 1974 - 1980: “Mùa đông AI”
 
-Đồng thời, các trường phái AI khác nhau bắt đầu hình thành. Một sự phân đôi được thiết lập giữa các thực hành ["AI lộn xộn" vs. "AI gọn gàng"](https://wikipedia.org/wiki/Neats_and_scruffies). Phòng thí nghiệm _lộn xộn_ điều chỉnh chương trình hàng giờ cho đến khi đạt kết quả mong muốn. Phòng thí nghiệm _gọn gàng_ "tập trung vào logic và giải quyết vấn đề chính thức." ELIZA và SHRDLU là các hệ thống _lộn xộn_ nổi tiếng. Vào những năm 1980, khi nhu cầu tạo hệ thống ML có thể tái tạo xuất hiện, phương pháp _gọn gàng_ dần chiếm ưu thế vì kết quả của nó dễ giải thích hơn.
+Đến giữa thập niên 1970, người ta nhận ra rằng mức độ phức tạp của việc tạo ra “máy móc thông minh” đã bị đánh giá thấp, còn những lời hứa hẹn về chúng thì bị phóng đại so với năng lực tính toán sẵn có. Nguồn tài trợ cạn kiệt và niềm tin vào lĩnh vực này suy giảm. Một số vấn đề làm giảm niềm tin gồm:
+---
+- **Hạn chế**. Năng lực tính toán quá hạn chế.
+- **Bùng nổ tổ hợp**. Khi người ta đòi hỏi máy tính làm được nhiều việc hơn, số lượng tham số cần huấn luyện tăng theo cấp số nhân, trong khi năng lực và khả năng tính toán không phát triển tương ứng.
+- **Thiếu dữ liệu**. Tình trạng thiếu dữ liệu đã cản trở quá trình kiểm thử, phát triển và tinh chỉnh thuật toán.
+- **Chúng ta có đang đặt đúng câu hỏi không?**. Người ta bắt đầu nghi ngờ chính những câu hỏi đang được đặt ra. Các nhà nghiên cứu bắt đầu phải đối mặt với những chỉ trích về phương pháp tiếp cận của mình:
+  - Các bài kiểm tra Turing bị chất vấn, chẳng hạn qua “lý thuyết căn phòng Trung Quốc”, cho rằng “lập trình một máy tính kỹ thuật số có thể khiến nó trông như hiểu ngôn ngữ, nhưng không thể tạo ra sự hiểu biết thực sự”. ([nguồn](https://plato.stanford.edu/entries/chinese-room/))
+  - Đạo đức của việc đưa những trí tuệ nhân tạo như ELIZA “nhà trị liệu” vào xã hội cũng bị đặt dấu hỏi.
 
 ---
-## Các hệ chuyên gia những năm 1980
 
-Khi lĩnh vực phát triển, lợi ích của nó đối với kinh doanh trở nên rõ ràng hơn, và trong những năm 1980 cũng vậy với sự phổ biến của các 'hệ chuyên gia'. "Các hệ chuyên gia là một trong những phần mềm trí tuệ nhân tạo (AI) đầu tiên thực sự thành công." ([nguồn](https://wikipedia.org/wiki/Expert_system)).
-
-Loại hệ thống này thực sự _lai_, bao gồm một phần là động cơ quy tắc để xác định yêu cầu kinh doanh, và một động cơ suy luận tận dụng hệ thống quy tắc để suy ra các sự thật mới.
-
-Thời kỳ này cũng chứng kiến sự chú ý ngày càng tăng đến mạng nơ-ron.
+Đồng thời, nhiều trường phái tư tưởng AI bắt đầu hình thành. Một sự đối lập được xác lập giữa các phương pháp [“tùy biến” và “chặt chẽ” trong AI](https://wikipedia.org/wiki/Neats_and_scruffies) 。 _Tùy biến_ các phòng thí nghiệm tinh chỉnh chương trình hàng giờ cho đến khi đạt được kết quả mong muốn. _Chặt chẽ_ các phòng thí nghiệm “tập trung vào logic và giải quyết vấn đề theo hình thức”. ELIZA và SHRDLU là những hệ thống _tùy biến_ nổi tiếng. Trong thập niên 1980, khi nhu cầu khiến các hệ thống ML có thể tái lập xuất hiện, phương pháp _chặt chẽ_ dần chiếm ưu thế vì kết quả dễ giải thích hơn.
 
 ---
-## 1987 - 1993: 'Thời kỳ yên tĩnh' của AI
+## Thập niên 1980: Hệ chuyên gia
 
-Việc nhân rộng các thiết bị chuyên dụng cho hệ chuyên gia đã dẫn đến sự quá đặc thù. Sự trỗi dậy của máy tính cá nhân cũng cạnh tranh với các hệ thống lớn, chuyên dụng, tập trung này. Việc dân chủ hóa máy tính đã bắt đầu, và cuối cùng mở đường cho sự bùng nổ dữ liệu lớn hiện đại.
+Khi lĩnh vực này phát triển, lợi ích của nó đối với doanh nghiệp ngày càng rõ ràng; trong thập niên 1980, “hệ chuyên gia” cũng ngày càng phổ biến. “Hệ chuyên gia là một trong những hình thức trí tuệ nhân tạo đầu tiên thực sự thành công (AI) dưới dạng phần mềm.” ([nguồn](https://wikipedia.org/wiki/Expert_system)).
+
+Loại hệ thống này thực chất là một hệ thống _lai_, gồm một phần là bộ máy quy tắc xác định các yêu cầu kinh doanh, và một phần là bộ máy suy luận vận dụng hệ thống quy tắc để suy ra dữ kiện mới.
+
+Thời kỳ này cũng chứng kiến sự quan tâm ngày càng tăng đối với mạng nơ-ron.
+
+---
+## 1987 - 1993: “Giai đoạn nguội lạnh” của AI
+
+Việc các phần cứng dành riêng cho hệ chuyên gia trở nên phổ biến đã dẫn đến hệ quả đáng tiếc là chúng quá chuyên biệt. Sự trỗi dậy của máy tính cá nhân cũng tạo ra sự cạnh tranh với các hệ thống lớn, chuyên biệt và tập trung này. Điện toán bắt đầu được phổ cập, cuối cùng mở đường cho sự bùng nổ dữ liệu lớn hiện đại.
 
 ---
 ## 1993 - 2011
 
-Thời kỳ này chứng kiến kỷ nguyên mới cho ML và AI có thể giải quyết một số vấn đề do thiếu dữ liệu và sức mạnh tính toán trước đó gây ra. Lượng dữ liệu bắt đầu tăng nhanh và trở nên phổ biến hơn, cả tốt và xấu, đặc biệt với sự xuất hiện của điện thoại thông minh khoảng năm 2007. Sức mạnh tính toán mở rộng theo cấp số nhân, và thuật toán phát triển song song. Lĩnh vực bắt đầu trưởng thành khi những ngày tự do của quá khứ bắt đầu định hình thành một ngành khoa học thực thụ.
+Thời kỳ này mở ra một kỷ nguyên mới, trong đó ML và AI có thể giải quyết một số vấn đề từng phát sinh do thiếu dữ liệu và năng lực tính toán. Lượng dữ liệu bắt đầu tăng nhanh và trở nên phổ biến hơn, với cả mặt tích cực lẫn tiêu cực, đặc biệt khi điện thoại thông minh xuất hiện vào khoảng năm 2007. Năng lực tính toán tăng theo cấp số nhân và các thuật toán cũng phát triển theo. Lĩnh vực này bắt đầu trưởng thành khi những ngày tháng phát triển tự do trước đây dần định hình thành một ngành học thực thụ.
 
 ---
 ## Hiện nay
 
-Ngày nay học máy và AI chạm tới hầu như mọi phần trong cuộc sống của chúng ta. Kỷ nguyên này đòi hỏi sự hiểu biết cẩn trọng về các rủi ro và tác động tiềm năng của các thuật toán này đối với cuộc sống con người. Như Brad Smith của Microsoft đã phát biểu, "Công nghệ thông tin đặt ra các vấn đề liên quan đến các quyền cơ bản của con người như quyền riêng tư và tự do ngôn luận. Những vấn đề này nâng cao trách nhiệm của các công ty công nghệ tạo ra các sản phẩm này. Theo quan điểm của chúng tôi, nó cũng đòi hỏi sự điều chỉnh của chính phủ một cách thận trọng và phát triển các chuẩn mực xung quanh việc sử dụng chấp nhận được" ([nguồn](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Ngày nay, học máy và AI tác động đến gần như mọi mặt đời sống. Thời đại này đòi hỏi chúng ta phải hiểu thấu đáo những rủi ro và tác động tiềm tàng của các thuật toán này đối với cuộc sống con người. Như Brad Smith của Microsoft đã nói: “Công nghệ thông tin đặt ra những vấn đề liên quan đến cốt lõi của các quyền cơ bản của con người, như quyền riêng tư và quyền tự do ngôn luận. Những vấn đề này làm tăng trách nhiệm của các công ty công nghệ tạo ra các sản phẩm đó. Theo chúng tôi, chúng cũng đòi hỏi sự quản lý thận trọng của chính phủ và việc xây dựng các chuẩn mực về những cách sử dụng có thể chấp nhận được” ([nguồn](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Chúng ta vẫn còn phải chờ xem tương lai sẽ ra sao, nhưng điều quan trọng là phải hiểu các hệ thống máy tính này và phần mềm cùng các thuật toán mà chúng chạy. Chúng tôi hy vọng chương trình giảng dạy này sẽ giúp bạn hiểu rõ hơn để bạn có thể tự quyết định.
+Tương lai sẽ ra sao vẫn còn phải chờ xem, nhưng điều quan trọng là phải hiểu những hệ thống máy tính này cũng như phần mềm và thuật toán chúng vận hành. Chúng tôi hy vọng chương trình học này sẽ giúp bạn hiểu rõ hơn để có thể tự đưa ra quyết định.
 
-[![Lịch sử học sâu](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Lịch sử học sâu")
-> 🎥 Nhấp vào hình ảnh trên cho video: Yann LeCun thảo luận về lịch sử học sâu trong bài giảng này
+[![Lịch sử học sâu](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Nhấp vào hình ảnh phía trên để xem video: Yann LeCun thảo luận về lịch sử học sâu trong bài giảng này
 
 ---
-## 🚀Thách thức
+## 🚀Thử thách
 
-Tìm hiểu sâu vào một trong những khoảnh khắc lịch sử này và tìm hiểu thêm về những con người đứng sau chúng. Có những nhân vật hấp dẫn, và không có phát hiện khoa học nào từng được tạo ra trong một chân không văn hóa. Bạn phát hiện ra gì?
+Tìm hiểu sâu về một trong những thời khắc lịch sử này và khám phá thêm về những con người đứng sau chúng. Họ là những nhân vật hấp dẫn, và chưa từng có khám phá khoa học nào ra đời trong một khoảng trống văn hóa. Bạn khám phá được điều gì?
 
-## [Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài trắc nghiệm sau bài học](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
 ## Ôn tập & Tự học
 
-Dưới đây là một số nội dung để xem và nghe:
+Sau đây là một số nội dung để xem và nghe:
 
-[Podcast này, nơi Amy Boyd thảo luận về sự phát triển của AI](http://runasradio.com/Shows/Show/739)
+[Podcast này, trong đó Amy Boyd thảo luận về sự phát triển của AI](http://runasradio.com/Shows/Show/739)
 
-[![Lịch sử AI bởi Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Lịch sử AI bởi Amy Boyd")
+[![Lịch sử AI qua lời kể của Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 
 ## Bài tập
 
-[Tạo một dòng thời gian](assignment.md)
+[Tạo dòng thời gian](assignment.md)
 
 ---
 

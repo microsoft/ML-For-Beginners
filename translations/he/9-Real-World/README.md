@@ -1,23 +1,25 @@
-# פוסטסקריפט: יישומים בעולם האמיתי של למידת מכונה קלאסית
+# אחרית דבר: יישומים בעולם האמיתי של למידת מכונה קלאסית
 
-בחלק זה של התוכנית, תיחשפו לכמה יישומים בעולם האמיתי של למידת מכונה קלאסית. חיפשנו ברחבי האינטרנט מאמרים ומחקרים על יישומים שהשתמשו באסטרטגיות אלו, תוך הימנעות מרשתות נוירונים, למידה עמוקה ובינה מלאכותית ככל האפשר. תלמדו כיצד למידת מכונה משמשת במערכות עסקיות, יישומים אקולוגיים, פיננסים, אמנות ותרבות, ועוד.
+בחלק זה של תוכנית הלימודים תכירו כמה יישומים בעולם האמיתי של למידת מכונה קלאסית. סרקנו את האינטרנט כדי למצוא מסמכים ומאמרים על יישומים שהשתמשו באסטרטגיות האלה, תוך הימנעות מרשתות עצביות, למידה עמוקה ובינה מלאכותית ככל האפשר. למדו כיצד משתמשים בלמידת מכונה במערכות עסקיות, ביישומים אקולוגיים, בפיננסים, באמנות ובתרבות ועוד.
 
-![שחמט](../../../9-Real-World/images/chess.jpg)
+![שחמט](../../../translated_images/he/chess.e704a268781bdad8.webp)
 
-> צילום על ידי <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">אלקסיס פובט</a> ב-<a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> צילום מאת <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> ב־ <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## שיעור
 
-1. [יישומים בעולם האמיתי עבור למידת מכונה](1-Applications/README.md)
-2. [ניפוי שגיאות במודלים של למידת מכונה באמצעות רכיבי לוח מחוונים של AI אחראי](2-Debugging-ML-Models/README.md)
+1. [יישומים של למידת מכונה בעולם האמיתי](1-Applications/README.md)
+2. [ניפוי שגיאות במודלים של למידת מכונה באמצעות רכיבי לוח המחוונים Responsible AI](2-Debugging-ML-Models/README.md)
 
-## קרדיטים
+## תודות
 
-"יישומים בעולם האמיתי" נכתב על ידי צוות אנשים, כולל [ג'ן לופר](https://twitter.com/jenlooper) ו-[אורנלה אלטוניאן](https://twitter.com/ornelladotcom).
+"יישומים בעולם האמיתי" נכתב בידי צוות שכלל את [Jen Looper](https://twitter.com/jenlooper) ו־ [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"ניפוי שגיאות במודלים של למידת מכונה באמצעות רכיבי לוח מחוונים של AI אחראי" נכתב על ידי [רות יעקובו](https://twitter.com/ruthieyakubu)
+"ניפוי שגיאות במודלים של למידת מכונה באמצעות רכיבי לוח המחוונים Responsible AI" נכתב בידי [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי דיוקים. המסמך המקורי בשפתו המקורית צריך להיחשב כמקור סמכותי. עבור מידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו נושאים באחריות לאי הבנות או לפרשנויות שגויות הנובעות משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

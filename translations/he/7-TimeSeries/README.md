@@ -1,26 +1,26 @@
-# הקדמה לחיזוי סדרות זמן
+# מבוא לחיזוי סדרות זמן
 
-מהו חיזוי סדרות זמן? זהו תהליך של חיזוי אירועים עתידיים על ידי ניתוח מגמות מהעבר.
+מהו חיזוי סדרות זמן? מדובר בחיזוי אירועים עתידיים באמצעות ניתוח מגמות מהעבר.
 
-## נושא אזורי: שימוש חשמל עולמי ✨
+## נושא אזורי: צריכת חשמל ברחבי העולם ✨
 
-בשיעורים אלו תכירו את חיזוי סדרות הזמן, תחום פחות מוכר במידה מסוימת בלמידת מכונה, אך עם זאת בעל ערך רב לתעשייה ויישומי עסקים, בין תחומים נוספים. בעוד שניתן להשתמש ברשתות עצביות להגברת יעילות המודלים, נבחן אותם בהקשר של למידת מכונה קלאסית, שכן המודלים מסייעים לחזות ביצועים עתידיים בהתבסס על העבר.
+בשני השיעורים האלה תכירו את חיזוי סדרות הזמן, תחום מוכר פחות בלמידת מכונה, אך בעל ערך רב ליישומים בתעשייה ובעסקים, בין היתר. אפשר להשתמש ברשתות נוירונים כדי לשפר את התועלת של המודלים האלה, אך נלמד עליהם בהקשר של למידת מכונה קלאסית, שבה המודלים מסייעים לחזות ביצועים עתידיים על סמך העבר.
 
-מוקד הקורס האזורי שלנו הוא שימוש בחשמל בעולם, אוסף נתונים מעניין ללמידה על חיזוי שימוש עתידי באנרגיה על בסיס דפוסי העומס מהעבר. ניתן לראות כיצד סוג זה של חיזוי יכול להיות מועיל מאוד בסביבת עסק.
+ההתמקדות האזורית שלנו היא בצריכת החשמל בעולם — מערך נתונים מעניין ללמידה על חיזוי צריכת חשמל עתידית על סמך דפוסים של עומסים בעבר. אפשר לראות כיצד חיזוי מסוג זה יכול להועיל מאוד בסביבה עסקית.
 
-![electric grid](../../../translated_images/he/electric-grid.0c21d5214db09ffa.webp)
+![רשת חשמל](../../../translated_images/he/electric-grid.0c21d5214db09ffa.webp)
 
-צילום מאת [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) של מגדלי חשמל על כביש ברג'סתאן ב-[Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+צילום מאת [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) של מגדלי חשמל לצד כביש ברג'סטאן, מתוך [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## שיעורים
 
-1. [הקדמה לחיזוי סדרות זמן](1-Introduction/README.md)
-2. [בניית מודלים ARIMA לסדרות זמן](2-ARIMA/README.md)
-3. [בניית רג'סור וקטור תמיכה (SVR) לחיזוי סדרות זמן](3-SVR/README.md)
+1. [מבוא לחיזוי סדרות זמן](1-Introduction/README.md)
+2. [בניית מודלים של סדרות זמן מסוג ARIMA](2-ARIMA/README.md)
+3. [בניית מודל רגרסיית וקטורי תמיכה לחיזוי סדרות זמן](3-SVR/README.md)
 
 ## קרדיטים
 
-"הקדמה לחיזוי סדרות זמן" נכתבה ב⚡️ על ידי [פרנצ'סקה לזורי](https://twitter.com/frlazzeri) ו[ג'ן לופר](https://twitter.com/jenlooper). המחברות הופיעו לראשונה ברשת ב[מאגר Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) שנכתב במקור על ידי פרנצ'סקה לזורי. שיעור ה-SVR נכתב על ידי [אנירבן מוקהרג'י](https://github.com/AnirbanMukherjeeXD)
+„מבוא לחיזוי סדרות זמן” נכתב ⚡️ על ידי [Francesca Lazzeri](https://twitter.com/frlazzeri) ו [Jen Looper](https://twitter.com/jenlooper). המחברות הופיעו לראשונה באינטרנט במאגר [Azure „Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) שנכתב במקור על ידי Francesca Lazzeri. השיעור על SVR נכתב על ידי [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

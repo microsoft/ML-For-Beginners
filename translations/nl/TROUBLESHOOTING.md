@@ -1,31 +1,31 @@
-# Probleemoplossingsgids
+# Handleiding voor probleemoplossing
 
-Deze gids helpt je bij het oplossen van veelvoorkomende problemen bij het werken met het curriculum Machine Learning voor Beginners. Als je hier geen oplossing vindt, kijk dan op onze [Discord Discussies](https://aka.ms/foundry/discord) of [open een issue](https://github.com/microsoft/ML-For-Beginners/issues).
+Deze handleiding helpt je veelvoorkomende problemen op te lossen bij het werken met het curriculum Machine Learning for Beginners. Als je hier geen oplossing vindt, kijk dan op onze [Discord-discussies](https://aka.ms/foundry/discord) of [meld een probleem](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Inhoudsopgave
 
-- [Installatieproblemen](../..)
-- [Jupyter Notebook Problemen](../..)
-- [Python Pakket Problemen](../..)
-- [R Omgevingsproblemen](../..)
-- [Quiz Applicatie Problemen](../..)
-- [Data- en Bestandspadproblemen](../..)
-- [Veelvoorkomende Foutmeldingen](../..)
-- [Prestatieproblemen](../..)
-- [Omgeving en Configuratie](../..)
+- [Installatieproblemen](#installation-issues)
+- [Problemen met Jupyter Notebooks](#jupyter-notebook-issues)
+- [Problemen met Python-pakketten](#python-package-issues)
+- [Problemen met de R-omgeving](#r-environment-issues)
+- [Problemen met de quizapplicatie](#quiz-application-issues)
+- [Problemen met gegevens en bestandspaden](#data-and-file-path-issues)
+- [Veelvoorkomende foutmeldingen](#common-error-messages)
+- [Prestatieproblemen](#performance-issues)
+- [Omgeving en configuratie](#environment-and-configuration)
 
 ---
 
 ## Installatieproblemen
 
-### Python Installatie
+### Python installeren
 
 **Probleem**: `python: command not found`
 
 **Oplossing**:
-1. Installeer Python 3.8 of hoger via [python.org](https://www.python.org/downloads/)
+1. Installeer Python 3.11 of hoger vanaf [python.org](https://www.python.org/downloads/)
 2. Controleer de installatie: `python --version` of `python3 --version`
-3. Op macOS/Linux moet je mogelijk `python3` gebruiken in plaats van `python`
+3. Op macOS/Linux `python3` in plaats van `python`
 
 **Probleem**: Meerdere Python-versies veroorzaken conflicten
 
@@ -41,23 +41,23 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Jupyter Installatie
+### Jupyter installeren
 
 **Probleem**: `jupyter: command not found`
 
 **Oplossing**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Probleem**: Jupyter opent niet in de browser
+**Probleem**: Jupyter wordt niet geopend in de browser
 
 **Oplossing**:
 ```bash
@@ -68,21 +68,22 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### R Installatie
+### R installeren
 
-**Probleem**: R-pakketten worden niet geïnstalleerd
+**Probleem**: R-pakketten kunnen niet worden geïnstalleerd
 
 **Oplossing**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Probleem**: IRkernel niet beschikbaar in Jupyter
+**Probleem**: IRkernel is niet beschikbaar in Jupyter
 
 **Oplossing**:
 ```r
@@ -93,60 +94,60 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Jupyter Notebook Problemen
+## Problemen met Jupyter Notebooks
 
-### Kernel Problemen
+### Kernelproblemen
 
-**Probleem**: Kernel blijft crashen of opnieuw starten
+**Probleem**: De kernel blijft uitvallen of opnieuw opstarten
 
 **Oplossing**:
-1. Herstart de kernel: `Kernel → Restart`
-2. Wis output en herstart: `Kernel → Restart & Clear Output`
-3. Controleer op geheugenproblemen (zie [Prestatieproblemen](../..))
-4. Voer cellen afzonderlijk uit om problematische code te identificeren
+1. Start de kernel opnieuw: `Kernel → Restart`
+2. Wis de uitvoer en start opnieuw: `Kernel → Restart & Clear Output`
+3. Controleer op geheugenproblemen (zie [Prestatieproblemen](#performance-issues))
+4. Voer cellen afzonderlijk uit om problematische code op te sporen
 
-**Probleem**: Verkeerde Python-kernel geselecteerd
+**Probleem**: De verkeerde Python-kernel is geselecteerd
 
 **Oplossing**:
 1. Controleer de huidige kernel: `Kernel → Change Kernel`
 2. Selecteer de juiste Python-versie
-3. Als de kernel ontbreekt, maak deze aan:
+3. Maak een kernel aan als deze ontbreekt:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Probleem**: Kernel start niet
+**Probleem**: De kernel start niet
 
 **Oplossing**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook Celproblemen
+### Problemen met notebookcellen
 
-**Probleem**: Cellen worden uitgevoerd maar tonen geen output
+**Probleem**: Cellen worden uitgevoerd, maar er verschijnt geen uitvoer
 
 **Oplossing**:
-1. Controleer of de cel nog wordt uitgevoerd (zoek naar de `[*]` indicator)
-2. Herstart de kernel en voer alle cellen uit: `Kernel → Restart & Run All`
+1. Controleer of de cel nog wordt uitgevoerd (let op de `[*]` indicator)
+2. Start de kernel opnieuw en voer alle cellen uit: `Kernel → Restart & Run All`
 3. Controleer de browserconsole op JavaScript-fouten (F12)
 
-**Probleem**: Kan cellen niet uitvoeren - geen reactie bij klikken op "Run"
+**Probleem**: Kan cellen niet uitvoeren — er gebeurt niets wanneer je op ‘Uitvoeren’ klikt
 
 **Oplossing**:
 1. Controleer of de Jupyter-server nog actief is in de terminal
 2. Vernieuw de browserpagina
-3. Sluit en heropen het notebook
-4. Herstart de Jupyter-server
+3. Sluit het notebook en open het opnieuw
+4. Start de Jupyter-server opnieuw
 
 ---
 
-## Python Pakket Problemen
+## Problemen met Python-pakketten
 
 ### Importfouten
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Oplossing**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Probleem**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Oplossing**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Versieconflicten
 
-**Probleem**: Pakketversie incompatibiliteitsfouten
+**Probleem**: Fouten door incompatibele pakketversies
 
 **Oplossing**:
 ```bash
@@ -181,27 +182,29 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Probleem**: `pip install` mislukt met permissiefouten
+**Probleem**: `pip install` mislukt met machtigingsfouten
 
 **Oplossing**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Data Laadproblemen
+### Problemen met het laden van gegevens
 
 **Probleem**: `FileNotFoundError` bij het laden van CSV-bestanden
 
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## R Omgevingsproblemen
+## Problemen met de R-omgeving
 
-### Pakketinstallatie
+### Pakketten installeren
 
-**Probleem**: Pakketinstallatie mislukt met compilatiefouten
+**Probleem**: Het installeren van pakketten mislukt door compilatiefouten
 
 **Oplossing**:
 ```r
@@ -240,42 +243,38 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Probleem**: `tidyverse` wordt niet geïnstalleerd
+**Probleem**: `tidyverse` kan niet worden geïnstalleerd
 
 **Oplossing**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### RMarkdown Problemen
+### Problemen met RMarkdown
 
-**Probleem**: RMarkdown wordt niet gerenderd
+**Probleem**: RMarkdown kan niet worden weergegeven
 
 **Oplossing**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Quiz Applicatie Problemen
+## Problemen met de quizapplicatie
 
-### Build en Installatie
+### Bouwen en installeren
 
 **Probleem**: `npm install` mislukt
 
@@ -310,7 +309,7 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Build Fouten
+### Buildfouten
 
 **Probleem**: `npm run build` mislukt
 
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Probleem**: Linting fouten verhinderen build
+**Probleem**: Lintfouten verhinderen het bouwen
 
 **Oplossing**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## Data- en Bestandspadproblemen
+## Problemen met gegevens en bestandspaden
 
-### Padproblemen
+### Problemen met paden
 
-**Probleem**: Data-bestanden niet gevonden bij het uitvoeren van notebooks
+**Probleem**: Gegevensbestanden worden niet gevonden bij het uitvoeren van notebooks
 
 **Oplossing**:
-1. **Voer notebooks altijd uit vanuit hun eigen map**
+1. **Voer notebooks altijd uit vanuit de map waarin ze staan**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Controleer relatieve paden in de code**
+2. **Controleer de relatieve paden in de code**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,32 +359,32 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Gebruik absolute paden indien nodig**
+3. **Gebruik zo nodig absolute paden**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Ontbrekende Data-bestanden
+### Ontbrekende gegevensbestanden
 
-**Probleem**: Dataset-bestanden ontbreken
+**Probleem**: Datasetbestanden ontbreken
 
 **Oplossing**:
-1. Controleer of de data in de repository moet staan - de meeste datasets zijn inbegrepen
-2. Sommige lessen vereisen het downloaden van data - controleer de README van de les
-3. Zorg ervoor dat je de laatste wijzigingen hebt opgehaald:
+1. Controleer of de gegevens in de repository horen te staan — de meeste datasets zijn inbegrepen
+2. Voor sommige lessen moet je gegevens downloaden — raadpleeg de README van de les
+3. Zorg ervoor dat je de nieuwste wijzigingen hebt opgehaald:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Veelvoorkomende Foutmeldingen
+## Veelvoorkomende foutmeldingen
 
 ### Geheugenfouten
 
-**Fout**: `MemoryError` of kernel crasht bij het verwerken van data
+**Fout**: `MemoryError` of de kernel valt uit tijdens het verwerken van gegevens
 
 **Oplossing**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Convergentie Waarschuwingen
+### Convergentiewaarschuwingen
 
 **Waarschuwing**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Plotproblemen
+### Problemen met grafieken
 
-**Probleem**: Plots worden niet weergegeven in Jupyter
+**Probleem**: Grafieken worden niet weergegeven in Jupyter
 
 **Oplossing**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Probleem**: Seaborn-plots zien er anders uit of geven fouten
+**Probleem**: Seaborn-grafieken zien er anders uit of veroorzaken fouten
 
 **Oplossing**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode/Encoding Fouten
+### Unicode-/coderingsfouten
 
 **Probleem**: `UnicodeDecodeError` bij het lezen van bestanden
 
@@ -467,27 +466,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Prestatieproblemen
 
-### Langzame Notebook Uitvoering
+### Notebook wordt langzaam uitgevoerd
 
-**Probleem**: Notebooks zijn erg traag om uit te voeren
+**Probleem**: Notebooks worden erg langzaam uitgevoerd
 
 **Oplossing**:
-1. **Herstart kernel om geheugen vrij te maken**: `Kernel → Restart`
-2. **Sluit ongebruikte notebooks** om bronnen vrij te maken
-3. **Gebruik kleinere datasamples voor testen**:
+1. **Start de kernel opnieuw om geheugen vrij te maken**: `Kernel → Restart`
+2. **Sluit ongebruikte notebooks** om systeembronnen vrij te maken
+3. **Gebruik kleinere gegevenssteekproeven om te testen**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profiel je code** om knelpunten te vinden:
+4. **Analyseer de prestaties van je code** om knelpunten te vinden:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Hoog Geheugenverbruik
+### Hoog geheugengebruik
 
-**Probleem**: Systeem raakt geheugen kwijt
+**Probleem**: Het systeem heeft onvoldoende geheugen
 
 **Oplossing**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Omgeving en Configuratie
+## Omgeving en configuratie
 
-### Virtuele Omgevingsproblemen
+### Problemen met virtuele omgevingen
 
-**Probleem**: Virtuele omgeving wordt niet geactiveerd
+**Probleem**: De virtuele omgeving wordt niet geactiveerd
 
 **Oplossing**:
 ```bash
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Probleem**: Pakketten geïnstalleerd maar niet gevonden in notebook
+**Probleem**: Pakketten zijn geïnstalleerd, maar worden niet gevonden in het notebook
 
 **Oplossing**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Git Problemen
+### Git-problemen
 
-**Probleem**: Kan laatste wijzigingen niet ophalen - merge conflicten
+**Probleem**: Kan de nieuwste wijzigingen niet ophalen — samenvoegconflicten
 
 **Oplossing**:
 ```bash
@@ -559,24 +558,24 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS Code Integratie
+### Integratie met VS Code
 
-**Probleem**: Jupyter notebooks openen niet in VS Code
+**Probleem**: Jupyter-notebooks worden niet geopend in VS Code
 
 **Oplossing**:
 1. Installeer de Python-extensie in VS Code
 2. Installeer de Jupyter-extensie in VS Code
-3. Selecteer de juiste Python-interpreter: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. Herstart VS Code
+3. Selecteer de juiste Python-interpreter: `Ctrl+Shift+P` → ‘Python: Select Interpreter’
+4. Start VS Code opnieuw
 
 ---
 
-## Aanvullende Bronnen
+## Aanvullende bronnen
 
-- **Discord Discussies**: [Stel vragen en deel oplossingen in het #ml-for-beginners kanaal](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML voor Beginners modules](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Videotutorials**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
-- **Issue Tracker**: [Meld bugs](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord-discussies**: [Stel vragen en deel oplossingen in het #kanaal ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [modules van ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Videohandleidingen**: [YouTube-afspeellijst](https://aka.ms/ml-beginners-videos)
+- **Probleemtracker**: [Meld bugs](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
@@ -584,18 +583,20 @@ git checkout --ours path/to/file    # Keep your version
 
 Als je de bovenstaande oplossingen hebt geprobeerd en nog steeds problemen ondervindt:
 
-1. **Zoek bestaande issues**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Controleer discussies op Discord**: [Discord Discussies](https://aka.ms/foundry/discord)
-3. **Open een nieuw issue**: Voeg het volgende toe:
+1. **Zoek naar bestaande problemen**: [GitHub-problemen](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Bekijk de discussies op Discord**: [Discord-discussies](https://aka.ms/foundry/discord)
+3. **Meld een nieuw probleem**: Vermeld het volgende:
    - Je besturingssysteem en versie
-   - Python/R versie
-   - Foutmelding (volledige traceback)
+   - Python-/versie van R
+   - Foutmelding (volledige stacktrace)
    - Stappen om het probleem te reproduceren
    - Wat je al hebt geprobeerd
 
-We staan klaar om te helpen! 🚀
+We helpen je graag verder! 🚀
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

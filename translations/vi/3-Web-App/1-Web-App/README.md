@@ -1,58 +1,58 @@
-# Xây dựng ứng dụng web sử dụng mô hình ML
+# Xây dựng ứng dụng web để sử dụng mô hình ML
 
-Trong bài học này, bạn sẽ huấn luyện một mô hình ML trên một tập dữ liệu đặc biệt: _Các lần nhìn thấy UFO trong thế kỷ qua_, được lấy từ cơ sở dữ liệu của NUFORC.
+Trong bài học này, bạn sẽ huấn luyện mô hình ML trên một tập dữ liệu ngoài sức tưởng tượng: _các lần nhìn thấy UFO trong thế kỷ vừa qua_, được lấy từ cơ sở dữ liệu của NUFORC.
 
-Bạn sẽ học:
+Bạn sẽ học cách:
 
-- Cách 'pickle' một mô hình đã được huấn luyện
-- Cách sử dụng mô hình đó trong một ứng dụng Flask
+- “pickle” một mô hình đã huấn luyện
+- sử dụng mô hình đó trong ứng dụng Flask
 
-Chúng ta sẽ tiếp tục sử dụng notebook để làm sạch dữ liệu và huấn luyện mô hình, nhưng bạn có thể tiến thêm một bước bằng cách khám phá cách sử dụng mô hình trong thực tế, cụ thể là trong một ứng dụng web.
+Chúng ta sẽ tiếp tục dùng notebook để làm sạch dữ liệu và huấn luyện mô hình, nhưng bạn có thể tiến thêm một bước bằng cách khám phá việc sử dụng mô hình trong thực tế, có thể nói vậy: trong một ứng dụng web.
 
-Để làm điều này, bạn cần xây dựng một ứng dụng web sử dụng Flask.
+Để làm việc này, bạn cần xây dựng một ứng dụng web bằng Flask.
 
-## [Quiz trước bài học](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài trắc nghiệm trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Xây dựng ứng dụng
 
-Có nhiều cách để xây dựng ứng dụng web sử dụng mô hình học máy. Kiến trúc web của bạn có thể ảnh hưởng đến cách mô hình được huấn luyện. Hãy tưởng tượng bạn đang làm việc trong một doanh nghiệp nơi nhóm khoa học dữ liệu đã huấn luyện một mô hình mà họ muốn bạn sử dụng trong ứng dụng.
+Có nhiều cách xây dựng ứng dụng web để sử dụng các mô hình học máy. Kiến trúc web của bạn có thể ảnh hưởng đến cách huấn luyện mô hình. Hãy tưởng tượng bạn đang làm việc trong một doanh nghiệp, nơi nhóm khoa học dữ liệu đã huấn luyện một mô hình và muốn bạn sử dụng nó trong ứng dụng.
 
 ### Những điều cần cân nhắc
 
 Có nhiều câu hỏi bạn cần đặt ra:
 
-- **Đó là ứng dụng web hay ứng dụng di động?** Nếu bạn đang xây dựng một ứng dụng di động hoặc cần sử dụng mô hình trong ngữ cảnh IoT, bạn có thể sử dụng [TensorFlow Lite](https://www.tensorflow.org/lite/) và tích hợp mô hình vào ứng dụng Android hoặc iOS.
-- **Mô hình sẽ được lưu trữ ở đâu?** Trên đám mây hay cục bộ?
+- **Đây là ứng dụng web hay ứng dụng di động?** Nếu đang xây dựng ứng dụng di động hoặc cần sử dụng mô hình trong bối cảnh IoT, bạn có thể dùng [TensorFlow Lite](https://www.tensorflow.org/lite/) và sử dụng mô hình trong ứng dụng Android hoặc iOS.
+- **Mô hình sẽ nằm ở đâu?** Trên đám mây hay trên thiết bị?
 - **Hỗ trợ ngoại tuyến.** Ứng dụng có cần hoạt động ngoại tuyến không?
-- **Công nghệ nào được sử dụng để huấn luyện mô hình?** Công nghệ được chọn có thể ảnh hưởng đến công cụ bạn cần sử dụng.
-    - **Sử dụng TensorFlow.** Nếu bạn huấn luyện mô hình bằng TensorFlow, ví dụ, hệ sinh thái này cung cấp khả năng chuyển đổi mô hình TensorFlow để sử dụng trong ứng dụng web bằng cách sử dụng [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **Sử dụng PyTorch.** Nếu bạn xây dựng mô hình bằng thư viện như [PyTorch](https://pytorch.org/), bạn có tùy chọn xuất mô hình ở định dạng [ONNX](https://onnx.ai/) (Open Neural Network Exchange) để sử dụng trong các ứng dụng web JavaScript có thể sử dụng [Onnx Runtime](https://www.onnxruntime.ai/). Tùy chọn này sẽ được khám phá trong bài học tương lai với mô hình được huấn luyện bằng Scikit-learn.
-    - **Sử dụng Lobe.ai hoặc Azure Custom Vision.** Nếu bạn sử dụng hệ thống ML SaaS (Phần mềm như một dịch vụ) như [Lobe.ai](https://lobe.ai/) hoặc [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) để huấn luyện mô hình, loại phần mềm này cung cấp cách xuất mô hình cho nhiều nền tảng, bao gồm xây dựng API tùy chỉnh để truy vấn trên đám mây bởi ứng dụng trực tuyến của bạn.
+- **Công nghệ nào đã được dùng để huấn luyện mô hình?** Công nghệ được chọn có thể ảnh hưởng đến các công cụ bạn cần dùng.
+    - **Sử dụng TensorFlow.** Ví dụ, nếu bạn huấn luyện mô hình bằng TensorFlow, hệ sinh thái này cho phép chuyển đổi mô hình TensorFlow để sử dụng trong ứng dụng web bằng [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **Sử dụng PyTorch.** Nếu bạn xây dựng mô hình bằng thư viện như [PyTorch](https://pytorch.org/), bạn có thể xuất mô hình sang định dạng [ONNX](https://onnx.ai/) (Open Neural Network Exchange) để sử dụng trong các ứng dụng web JavaScript có thể dùng [Onnx Runtime](https://www.onnxruntime.ai/). Tùy chọn này sẽ được khám phá trong một bài học sau với mô hình được huấn luyện bằng Scikit-learn.
+    - **Sử dụng Lobe.ai hoặc Azure Custom Vision.** Nếu bạn đang sử dụng một dịch vụ ML SaaS (Phần mềm dưới dạng dịch vụ) như [Lobe.ai](https://lobe.ai/) hoặc [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) để huấn luyện mô hình, loại phần mềm này cung cấp cách xuất mô hình cho nhiều nền tảng, bao gồm cả việc tạo API riêng để ứng dụng trực tuyến của bạn có thể gửi yêu cầu trên đám mây.
 
-Bạn cũng có cơ hội xây dựng toàn bộ ứng dụng web Flask có thể tự huấn luyện mô hình ngay trong trình duyệt web. Điều này cũng có thể được thực hiện bằng cách sử dụng TensorFlow.js trong ngữ cảnh JavaScript.
+Bạn cũng có thể xây dựng cả một ứng dụng web Flask có khả năng tự huấn luyện mô hình trong trình duyệt web. Việc này cũng có thể thực hiện bằng TensorFlow.js trong môi trường JavaScript.
 
-Đối với mục đích của chúng ta, vì chúng ta đã làm việc với notebook dựa trên Python, hãy khám phá các bước bạn cần thực hiện để xuất một mô hình đã huấn luyện từ notebook sang định dạng có thể đọc được bởi ứng dụng web xây dựng bằng Python.
+Với mục đích của chúng ta, vì đã làm việc với các notebook dựa trên Python, hãy cùng tìm hiểu các bước cần thực hiện để xuất mô hình đã huấn luyện từ notebook sang định dạng mà ứng dụng web được xây dựng bằng Python có thể đọc.
 
 ## Công cụ
 
-Để thực hiện nhiệm vụ này, bạn cần hai công cụ: Flask và Pickle, cả hai đều chạy trên Python.
+Trong bài tập này, bạn cần hai công cụ: Flask và Pickle; cả hai đều chạy trên Python.
 
-✅ [Flask](https://palletsprojects.com/p/flask/) là gì? Được định nghĩa là 'micro-framework' bởi các nhà sáng tạo, Flask cung cấp các tính năng cơ bản của framework web sử dụng Python và một công cụ tạo mẫu để xây dựng trang web. Hãy xem [module học này](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) để thực hành xây dựng với Flask.
+✅ Còn [Flask](https://palletsprojects.com/p/flask/)? Được những người tạo ra định nghĩa là một “micro-framework”, Flask cung cấp các tính năng cơ bản của khung web bằng Python và một công cụ tạo khuôn mẫu để xây dựng trang web. Hãy xem [mô-đun Learn này](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) để thực hành xây dựng ứng dụng bằng Flask.
 
-✅ [Pickle](https://docs.python.org/3/library/pickle.html) là gì? Pickle 🥒 là một module Python dùng để tuần tự hóa và giải tuần tự hóa cấu trúc đối tượng Python. Khi bạn 'pickle' một mô hình, bạn tuần tự hóa hoặc làm phẳng cấu trúc của nó để sử dụng trên web. Hãy cẩn thận: pickle không an toàn về bản chất, vì vậy hãy cẩn thận nếu được yêu cầu 'un-pickle' một tệp. Một tệp pickled có hậu tố `.pkl`.
+✅ Còn [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 là một mô-đun Python dùng để tuần tự hóa và giải tuần tự cấu trúc đối tượng Python. Khi “pickle” một mô hình, bạn tuần tự hóa hoặc làm phẳng cấu trúc của nó để sử dụng trên web. Hãy cẩn thận: bản thân pickle không an toàn, vì vậy hãy thận trọng nếu được nhắc “un-pickle” một tệp. Tệp đã pickle có phần mở rộng `.pkl`.
 
 ## Bài tập - làm sạch dữ liệu
 
-Trong bài học này, bạn sẽ sử dụng dữ liệu từ 80,000 lần nhìn thấy UFO, được thu thập bởi [NUFORC](https://nuforc.org) (Trung tâm Báo cáo UFO Quốc gia). Dữ liệu này có một số mô tả thú vị về các lần nhìn thấy UFO, ví dụ:
+Trong bài học này, bạn sẽ sử dụng dữ liệu về 80.000 lần nhìn thấy UFO, do [NUFORC](https://nuforc.org) (Trung tâm Báo cáo UFO Quốc gia)thu thập. Dữ liệu này có một số mô tả thú vị về các lần nhìn thấy UFO, chẳng hạn:
 
-- **Mô tả dài.** "Một người đàn ông xuất hiện từ một tia sáng chiếu xuống một cánh đồng cỏ vào ban đêm và chạy về phía bãi đậu xe của Texas Instruments".
-- **Mô tả ngắn.** "những ánh sáng đuổi theo chúng tôi".
+- **Mô tả dài.** “Một người đàn ông bước ra từ luồng sáng chiếu xuống bãi cỏ vào ban đêm rồi chạy về phía bãi đỗ xe của Texas Instruments.”
+- **Mô tả ngắn.** “những ánh đèn đuổi theo chúng tôi.”
 
-Bảng tính [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) bao gồm các cột về `city`, `state` và `country` nơi xảy ra lần nhìn thấy, hình dạng của vật thể (`shape`) và `latitude` và `longitude`.
+Tệp [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) bảng tính bao gồm các cột về `city`, `state` và `country` nơi xảy ra lần nhìn thấy, `shape` của vật thể `latitude` và `longitude`.
 
-Trong [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) trống được bao gồm trong bài học này:
+Trong [notebook trống](notebook.ipynb) được đính kèm trong bài học này:
 
-1. import `pandas`, `matplotlib`, và `numpy` như bạn đã làm trong các bài học trước và import bảng tính ufos. Bạn có thể xem một mẫu tập dữ liệu:
+1. import `pandas`, `matplotlib`và `numpy` như trong các bài học trước, rồi nhập bảng tính ufos. Bạn có thể xem một tập dữ liệu mẫu:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ Trong [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) trống đượ
     ufos.head()
     ```
 
-1. Chuyển đổi dữ liệu ufos thành một dataframe nhỏ với tiêu đề mới. Kiểm tra các giá trị duy nhất trong trường `Country`.
+1. Chuyển dữ liệu ufos thành một dataframe nhỏ với các tiêu đề mới. Kiểm tra các giá trị riêng biệt trong trường `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,17 +70,17 @@ Trong [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) trống đượ
     ufos.Country.unique()
     ```
 
-1. Bây giờ, bạn có thể giảm lượng dữ liệu cần xử lý bằng cách loại bỏ các giá trị null và chỉ import các lần nhìn thấy trong khoảng từ 1-60 giây:
+1. Bây giờ, bạn có thể giảm lượng dữ liệu cần xử lý bằng cách loại bỏ mọi giá trị null và chỉ nhập các lần nhìn thấy kéo dài từ 1 đến 60 giây:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Import thư viện `LabelEncoder` của Scikit-learn để chuyển đổi các giá trị văn bản của quốc gia thành số:
+1. Nhập thư viện `LabelEncoder` của Scikit-learn để chuyển các giá trị văn bản về quốc gia thành số:
 
     ✅ LabelEncoder mã hóa dữ liệu theo thứ tự bảng chữ cái
 
@@ -92,7 +92,7 @@ Trong [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) trống đượ
     ufos.head()
     ```
 
-    Dữ liệu của bạn sẽ trông như thế này:
+    Dữ liệu của bạn sẽ trông như sau:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -105,9 +105,9 @@ Trong [notebook](../../../../3-Web-App/1-Web-App/notebook.ipynb) trống đượ
 
 ## Bài tập - xây dựng mô hình
 
-Bây giờ bạn có thể chuẩn bị huấn luyện mô hình bằng cách chia dữ liệu thành nhóm huấn luyện và kiểm tra.
+Bây giờ, bạn có thể chuẩn bị huấn luyện mô hình bằng cách chia dữ liệu thành nhóm huấn luyện và nhóm kiểm tra.
 
-1. Chọn ba đặc trưng bạn muốn huấn luyện làm vector X, và vector y sẽ là `Country`. Bạn muốn có thể nhập `Seconds`, `Latitude` và `Longitude` và nhận được mã quốc gia để trả về.
+1. Chọn ba đặc trưng bạn muốn dùng để huấn luyện làm vector X; vector y sẽ là `Country`. Bạn cần có thể nhập `Seconds`, `Latitude` và `Longitude` để nhận về mã quốc gia.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,12 +120,12 @@ Bây giờ bạn có thể chuẩn bị huấn luyện mô hình bằng cách ch
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Huấn luyện mô hình của bạn bằng logistic regression:
+1. Huấn luyện mô hình bằng hồi quy logistic:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Bây giờ bạn có thể chuẩn bị huấn luyện mô hình bằng cách ch
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Độ chính xác không tệ **(khoảng 95%)**, không có gì ngạc nhiên, vì `Country` và `Latitude/Longitude` có mối tương quan.
+Độ chính xác khá ổn **(khoảng)**, điều này không có gì đáng ngạc nhiên, vì `Country` và `Latitude/Longitude` có tương quan với nhau.
 
-Mô hình bạn tạo ra không quá đột phá vì bạn có thể suy luận một `Country` từ `Latitude` và `Longitude`, nhưng đây là một bài tập tốt để thử huấn luyện từ dữ liệu thô mà bạn đã làm sạch, xuất ra, và sau đó sử dụng mô hình này trong một ứng dụng web.
+Mô hình bạn tạo ra không có gì đột phá; bạn lẽ ra có thể suy ra `Country` từ `Latitude` và `Longitude`của nó, nhưng đây là một bài tập tốt để thử huấn luyện từ dữ liệu thô mà bạn đã làm sạch, xuất ra, rồi sử dụng mô hình này trong ứng dụng web.
 
-## Bài tập - 'pickle' mô hình của bạn
+## Bài tập - “pickle” mô hình
 
-Bây giờ, đã đến lúc _pickle_ mô hình của bạn! Bạn có thể làm điều đó chỉ trong vài dòng mã. Sau khi _pickled_, tải mô hình đã pickled và kiểm tra nó với một mảng dữ liệu mẫu chứa các giá trị cho seconds, latitude và longitude,
+Bây giờ là lúc _pickle_ mô hình của bạn! Bạn có thể thực hiện việc đó chỉ với vài dòng mã. Sau khi mô hình được _pickle_, hãy tải mô hình đã pickle và kiểm thử bằng một mảng dữ liệu mẫu chứa các giá trị về số giây, vĩ độ và kinh độ,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Mô hình trả về **'3'**, là mã quốc gia của Vương quốc Anh. Thật thú vị! 👽
+Mô hình trả về **'3'**, là mã quốc gia của Vương quốc Anh. Thật kỳ lạ! 👽! 👽
+
+Chỉ tải tệp pickle do chính bạn tạo hoặc lấy từ nguồn đáng tin cậy: việc tải tệp pickle có thể thực thi mã Python. Hãy huấn luyện và lưu mô hình trong cùng môi trường Python mà bạn dùng cho Flask để các phiên bản thư viện khớp nhau.
+
+> **Chỉ dùng ứng dụng này làm bản minh họa học tập cục bộ.** Ứng dụng đặt `debug=False`, nhưng máy chủ phát triển tích hợp của Flask vẫn chỉ dành cho thực hành cục bộ, không phải môi trường sản xuất. Đừng công khai máy chủ này như một dịch vụ; khi triển khai, hãy làm theo [hướng dẫn triển khai Flask lên môi trường sản xuất](https://flask.palletsprojects.com/en/stable/deploying/).
 
 ## Bài tập - xây dựng ứng dụng Flask
 
-Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô hình của bạn và trả về kết quả tương tự, nhưng theo cách trực quan hơn.
+Bây giờ, bạn có thể xây dựng một ứng dụng Flask để gọi mô hình và trả về kết quả tương tự theo cách trực quan hơn.
 
-1. Bắt đầu bằng cách tạo một thư mục tên **web-app** bên cạnh tệp _notebook.ipynb_ nơi tệp _ufo-model.pkl_ của bạn nằm.
+1. Bắt đầu bằng cách tạo một thư mục có tên **web-app** cạnh tệp _notebook.ipynb_ chứa tệp _ufo-model.pkl_ .
 
-1. Trong thư mục đó, tạo thêm ba thư mục: **static**, với một thư mục **css** bên trong, và **templates**. Bạn sẽ có các tệp và thư mục sau:
+1. Trong thư mục đó, tạo thêm ba thư mục: **static**, bên trong có thư mục **css** , và **templates**. Bây giờ, bạn sẽ có các tệp và thư mục sau:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
     ufo-model.pkl
     ```
 
-    ✅ Tham khảo thư mục giải pháp để xem ứng dụng hoàn chỉnh
+    ✅ Tham khảo thư mục solution để xem ứng dụng hoàn chỉnh
 
-1. Tệp đầu tiên cần tạo trong thư mục _web-app_ là tệp **requirements.txt**. Giống như _package.json_ trong ứng dụng JavaScript, tệp này liệt kê các phụ thuộc cần thiết cho ứng dụng. Trong **requirements.txt** thêm các dòng:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Tệp đầu tiên cần tạo trong thư mục _web-app_ là tệp **requirements.txt** . Giống như _package.json_ trong ứng dụng JavaScript, tệp này liệt kê các phần phụ thuộc mà ứng dụng cần. Trong tệp **requirements.txt** hãy thêm các dòng sau:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
     flask
     ```
 
-1. Bây giờ, chạy tệp này bằng cách điều hướng đến _web-app_:
+1. Bây giờ, chạy tệp này bằng cách chuyển đến thư mục _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Trong terminal của bạn, gõ `pip install`, để cài đặt các thư viện được liệt kê trong _requirements.txt_:
+1. Trong terminal, nhập `pip install`để cài đặt các thư viện được liệt kê trong _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Bây giờ, bạn đã sẵn sàng tạo thêm ba tệp để hoàn thành ứng dụng:
+1. Bây giờ, bạn đã sẵn sàng tạo thêm ba tệp để hoàn thiện ứng dụng:
 
-    1. Tạo **app.py** trong thư mục gốc.
-    2. Tạo **index.html** trong thư mục _templates_.
-    3. Tạo **styles.css** trong thư mục _static/css_.
+    1. Tạo **app.py** ở thư mục gốc.
+    2. Tạo **index.html** trong thư mục _templates_ .
+    3. Tạo **styles.css** trong thư mục _static/css_ .
 
-1. Xây dựng tệp _styles.css_ với một vài kiểu:
+1. Hoàn thiện tệp _styles.css_ bằng một vài kiểu định dạng:
 
     ```css
     body {
@@ -233,7 +243,7 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
     }
     ```
 
-1. Tiếp theo, xây dựng tệp _index.html_:
+1. Tiếp theo, hoàn thiện tệp _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
     </html>
     ```
 
-    Hãy xem cách tạo mẫu trong tệp này. Lưu ý cú pháp 'mustache' xung quanh các biến sẽ được cung cấp bởi ứng dụng, như văn bản dự đoán: `{{}}`. Có một biểu mẫu gửi dự đoán đến route `/predict`.
+    Hãy xem cách tạo khuôn mẫu trong tệp này. Lưu ý cú pháp “mustache” quanh các biến do ứng dụng cung cấp, chẳng hạn như văn bản dự đoán: `{{}}`. Ngoài ra còn có một biểu mẫu gửi yêu cầu dự đoán đến tuyến `/predict` .
 
-    Cuối cùng, bạn đã sẵn sàng xây dựng tệp Python điều khiển việc sử dụng mô hình và hiển thị các dự đoán:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. Trong `app.py` thêm:
+1. Trong `app.py` hãy thêm:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,39 +346,42 @@ Bây giờ bạn có thể xây dựng một ứng dụng Flask để gọi mô 
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Mẹo: khi bạn thêm [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) trong khi chạy ứng dụng web bằng Flask, bất kỳ thay đổi nào bạn thực hiện đối với ứng dụng của mình sẽ được phản ánh ngay lập tức mà không cần khởi động lại máy chủ. Lưu ý! Đừng bật chế độ này trong ứng dụng sản xuất.
+    > 💡 Mẹo: hãy tắt chế độ gỡ lỗi trong ví dụ này. Máy chủ tích hợp của Flask dành cho việc học tập cục bộ, không phải để lưu trữ ứng dụng trong môi trường sản xuất.
 
-Nếu bạn chạy `python app.py` hoặc `python3 app.py` - máy chủ web của bạn sẽ khởi động, cục bộ, và bạn có thể điền vào một biểu mẫu ngắn để nhận câu trả lời cho câu hỏi của bạn về nơi UFO đã được nhìn thấy!
+Nếu bạn chạy `python app.py` hoặc `python3 app.py` - máy chủ web sẽ khởi động trên máy của bạn, và bạn có thể điền một biểu mẫu ngắn để tìm câu trả lời cho câu hỏi đang khiến bạn tò mò: UFO đã được nhìn thấy ở đâu!
 
-Trước khi làm điều đó, hãy xem các phần của `app.py`:
+Trước khi làm vậy, hãy xem các phần của `app.py`:
 
-1. Đầu tiên, các phụ thuộc được tải và ứng dụng bắt đầu.
-1. Sau đó, mô hình được import.
-1. Sau đó, index.html được render trên route chính.
+1. Trước tiên, các phần phụ thuộc được tải và ứng dụng khởi động.
+1. Tiếp theo, mô hình được nhập.
+1. Sau đó, index.html được hiển thị trên tuyến trang chủ.
 
-Trên route `/predict`, một số điều xảy ra khi biểu mẫu được gửi:
+Trên `/predict` tuyến này, một số việc sẽ diễn ra khi biểu mẫu được gửi:
 
-1. Các biến biểu mẫu được thu thập và chuyển đổi thành mảng numpy. Sau đó, chúng được gửi đến mô hình và một dự đoán được trả về.
-2. Các quốc gia mà chúng ta muốn hiển thị được render lại dưới dạng văn bản dễ đọc từ mã quốc gia dự đoán, và giá trị đó được gửi lại index.html để render trong mẫu.
+1. Ứng dụng kiểm tra xem biểu mẫu có chứa chính xác một giá trị cho mỗi trường được đặt tên hay không. Số giây phải nằm trong khoảng từ 1 đến 60, khớp với dữ liệu huấn luyện; vĩ độ phải nằm trong khoảng từ -90 đến 90 độ, còn kinh độ từ -180 đến 180 độ. Chấp nhận các giá trị thập phân. Nếu thiếu, thừa, lặp lại, không phải số, không hữu hạn hoặc nằm ngoài phạm vi, biểu mẫu sẽ được trả về kèm lời giải thích và trạng thái HTTP `400` (yêu cầu không hợp lệ).
+1. Các giá trị hợp lệ được đưa vào một DataFrame gồm một hàng, với cùng tên cột và thứ tự như dữ liệu huấn luyện: `Seconds`, `Latitude`, `Longitude`. Thứ tự các trường được gửi trong biểu mẫu không làm thay đổi ý nghĩa của các đặc trưng.
+2. Tên quốc gia cần hiển thị được chuyển từ mã quốc gia dự đoán thành văn bản dễ đọc, rồi giá trị đó được gửi lại cho index.html để hiển thị trong mẫu.
 
-Sử dụng mô hình theo cách này, với Flask và mô hình đã pickled, tương đối đơn giản. Điều khó nhất là hiểu dữ liệu cần gửi đến mô hình để nhận dự đoán có hình dạng như thế nào. Điều đó hoàn toàn phụ thuộc vào cách mô hình được huấn luyện. Mô hình này có ba điểm dữ liệu cần nhập để nhận dự đoán.
+Sử dụng mô hình theo cách này với Flask và mô hình đã pickle tương đối đơn giản. Khó nhất là hiểu dữ liệu cần gửi đến mô hình có cấu trúc ra sao để nhận được dự đoán. Điều đó hoàn toàn phụ thuộc vào cách mô hình được huấn luyện. Với mô hình này, cần nhập ba điểm dữ liệu để đưa ra dự đoán.
 
-Trong môi trường chuyên nghiệp, bạn có thể thấy rằng giao tiếp tốt là cần thiết giữa những người huấn luyện mô hình và những người sử dụng nó trong ứng dụng web hoặc di động. Trong trường hợp của chúng ta, chỉ có một người, chính bạn!
+Để kiểm tra ví dụ hoàn chỉnh, hãy chạy `python -m unittest discover -s solution/web-app -p test_app.py -v` từ thư mục bài học này. Các bài kiểm thử thực thi những ô Python trong notebook lời giải ở một bản sao tạm thời, tự tạo mô hình và kiểm tra các dự đoán hợp lệ, thứ tự trường, dữ liệu đầu vào không hợp lệ, vị trí mô hình và cài đặt gỡ lỗi. Chúng không ghi đè mô hình hay notebook của bạn.
+
+Trong môi trường chuyên nghiệp, bạn sẽ thấy việc giao tiếp tốt giữa những người huấn luyện mô hình và những người sử dụng nó trong ứng dụng web hoặc di động là cần thiết. Trong trường hợp của chúng ta, chỉ có một người, chính là bạn!
 
 ---
 
 ## 🚀 Thử thách
 
-Thay vì làm việc trong notebook và import mô hình vào ứng dụng Flask, bạn có thể huấn luyện mô hình ngay trong ứng dụng Flask! Hãy thử chuyển đổi mã Python của bạn trong notebook, có thể sau khi dữ liệu của bạn được làm sạch, để huấn luyện mô hình từ trong ứng dụng trên một route gọi là `train`. Những ưu và nhược điểm của việc theo đuổi phương pháp này là gì?
+Thay vì làm việc trong notebook rồi nhập mô hình vào ứng dụng Flask, bạn có thể huấn luyện mô hình ngay trong ứng dụng Flask! Hãy thử chuyển đổi mã Python trong notebook của bạn, chẳng hạn sau khi dữ liệu đã được làm sạch, để huấn luyện mô hình ngay trong ứng dụng thông qua một route có tên `train`. Ưu và nhược điểm của phương pháp này là gì?
 
-## [Quiz sau bài học](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra sau bài giảng](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
 ## Ôn tập & Tự học
 
-Có nhiều cách để xây dựng ứng dụng web sử dụng mô hình ML. Hãy lập danh sách các cách bạn có thể sử dụng JavaScript hoặc Python để xây dựng ứng dụng web tận dụng học máy. Xem xét kiến trúc: mô hình nên ở trong ứng dụng hay trên đám mây? Nếu là đám mây, bạn sẽ truy cập nó như thế nào? Vẽ ra một mô hình kiến trúc cho một giải pháp web ML ứng dụng.
+Có nhiều cách để xây dựng ứng dụng web sử dụng các mô hình ML. Hãy liệt kê những cách bạn có thể dùng JavaScript hoặc Python để xây dựng ứng dụng web khai thác machine learning. Hãy cân nhắc về kiến trúc: mô hình nên nằm trong ứng dụng hay trên đám mây? Nếu chọn cách thứ hai, bạn sẽ truy cập mô hình như thế nào? Hãy phác thảo kiến trúc cho một giải pháp web ứng dụng ML.
 
 ## Bài tập
 
@@ -346,5 +389,7 @@ Có nhiều cách để xây dựng ứng dụng web sử dụng mô hình ML. H
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,46 @@
-# Dự đoán chuỗi thời gian với ARIMA
+# Dự báo chuỗi thời gian bằng ARIMA
 
-Trong bài học trước, bạn đã tìm hiểu một chút về dự đoán chuỗi thời gian và tải một tập dữ liệu cho thấy sự biến động của tải điện qua một khoảng thời gian.
+Trong bài học trước, bạn đã tìm hiểu đôi chút về dự báo chuỗi thời gian và tải một tập dữ liệu thể hiện sự dao động của phụ tải điện trong một khoảng thời gian.
 
-[![Giới thiệu về ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Giới thiệu về ARIMA")
+[![Giới thiệu về ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Nhấp vào hình ảnh trên để xem video: Giới thiệu ngắn gọn về mô hình ARIMA. Ví dụ được thực hiện bằng R, nhưng các khái niệm là phổ quát.
+> 🎥 Nhấp vào hình ảnh phía trên để xem video: Giới thiệu ngắn gọn về các mô hình ARIMA. Ví dụ được thực hiện bằng R, nhưng các khái niệm có thể áp dụng phổ quát.
 
-## [Câu hỏi trước bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Giới thiệu
 
-Trong bài học này, bạn sẽ khám phá một cách cụ thể để xây dựng mô hình với [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Mô hình ARIMA đặc biệt phù hợp để xử lý dữ liệu cho thấy [tính không dừng](https://wikipedia.org/wiki/Stationary_process).
+Trong bài học này, bạn sẽ khám phá một phương pháp cụ thể để xây dựng mô hình bằng [ARIMA: *T*ự*H*ồi quy *T*ích phân *T*rượt *T*rung bình](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Các mô hình ARIMA đặc biệt phù hợp để khớp với dữ liệu có [tính không dừng](https://wikipedia.org/wiki/Stationary_process).
 
 ## Các khái niệm chung
 
-Để làm việc với ARIMA, có một số khái niệm bạn cần biết:
+Để có thể làm việc với ARIMA, bạn cần biết một số khái niệm sau:
 
-- 🎓 **Tính dừng**. Trong ngữ cảnh thống kê, tính dừng đề cập đến dữ liệu có phân phối không thay đổi khi dịch chuyển theo thời gian. Dữ liệu không dừng, do đó, cho thấy sự biến động do xu hướng và cần được biến đổi để phân tích. Tính thời vụ, ví dụ, có thể gây ra sự biến động trong dữ liệu và có thể được loại bỏ bằng quá trình 'khác biệt hóa theo mùa'.
+- 🎓 **Tính dừng**. Theo nghĩa thống kê, tính dừng dùng để chỉ dữ liệu có phân phối không thay đổi khi dịch chuyển theo thời gian. Vì vậy, dữ liệu không dừng có những dao động do xu hướng gây ra và cần được biến đổi để phân tích. Chẳng hạn, tính mùa vụ có thể tạo ra dao động trong dữ liệu và có thể được loại bỏ bằng quy trình “sai phân mùa vụ”.
 
-- 🎓 **[Khác biệt hóa](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Khác biệt hóa dữ liệu, trong ngữ cảnh thống kê, đề cập đến quá trình biến đổi dữ liệu không dừng để làm cho nó trở thành dữ liệu dừng bằng cách loại bỏ xu hướng không cố định. "Khác biệt hóa loại bỏ sự thay đổi trong mức độ của chuỗi thời gian, loại bỏ xu hướng và tính thời vụ, và do đó ổn định giá trị trung bình của chuỗi thời gian." [Bài báo của Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Sai phân](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Cũng theo nghĩa thống kê, sai phân dữ liệu là quá trình biến đổi dữ liệu không dừng thành dữ liệu dừng bằng cách loại bỏ xu hướng không cố định. “Sai phân loại bỏ những thay đổi về mức của chuỗi thời gian, loại bỏ xu hướng và tính mùa vụ, qua đó ổn định giá trị trung bình của chuỗi thời gian.” [Bài viết của Shixiong và cộng sự](https://arxiv.org/abs/1904.07632)
 
-## ARIMA trong ngữ cảnh chuỗi thời gian
+## ARIMA trong bối cảnh chuỗi thời gian
 
-Hãy phân tích các phần của ARIMA để hiểu rõ hơn cách nó giúp chúng ta mô hình hóa chuỗi thời gian và đưa ra dự đoán.
+Hãy cùng phân tích các thành phần của ARIMA để hiểu rõ hơn cách mô hình này giúp chúng ta mô hình hóa chuỗi thời gian và đưa ra dự đoán.
 
-- **AR - cho AutoRegressive (tự hồi quy)**. Mô hình tự hồi quy, như tên gọi, nhìn 'lại' thời gian để phân tích các giá trị trước đó trong dữ liệu của bạn và đưa ra giả định về chúng. Các giá trị trước đó này được gọi là 'độ trễ'. Một ví dụ là dữ liệu cho thấy doanh số bán bút chì hàng tháng. Tổng doanh số mỗi tháng sẽ được coi là một 'biến tiến hóa' trong tập dữ liệu. Mô hình này được xây dựng khi "biến tiến hóa được hồi quy trên các giá trị trễ (tức là giá trị trước đó) của chính nó." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR - Tự hồi quy (AutoRegressive)**. Đúng như tên gọi, các mô hình tự hồi quy nhìn “ngược lại” theo thời gian để phân tích những giá trị trước đó trong dữ liệu và đưa ra giả định về chúng. Những giá trị trước đó này được gọi là “độ trễ”. Ví dụ, dữ liệu có thể thể hiện doanh số bút chì hằng tháng. Tổng doanh số của mỗi tháng được xem là một “biến diễn tiến” trong tập dữ liệu. Mô hình này được xây dựng theo cách “biến diễn tiến cần quan tâm được hồi quy theo các giá trị trễ của chính nó (tức là các giá trị trước đó) .” [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - cho Integrated (tích hợp)**. Khác với mô hình 'ARMA' tương tự, 'I' trong ARIMA đề cập đến khía cạnh *[tích hợp](https://wikipedia.org/wiki/Order_of_integration)* của nó. Dữ liệu được 'tích hợp' khi các bước khác biệt hóa được áp dụng để loại bỏ tính không dừng.
+- **I - Tích phân (Integrated)**. Khác với các mô hình “ARMA” tương tự, chữ “I” trong ARIMA chỉ thành phần *[tích phân](https://wikipedia.org/wiki/Order_of_integration)* . Dữ liệu được “tích phân” khi áp dụng các bước sai phân để loại bỏ tính không dừng.
 
-- **MA - cho Moving Average (trung bình động)**. Khía cạnh [trung bình động](https://wikipedia.org/wiki/Moving-average_model) của mô hình này đề cập đến biến đầu ra được xác định bằng cách quan sát các giá trị hiện tại và quá khứ của độ trễ.
+- **MA - Trung bình trượt (Moving Average)**. Thành phần [trung bình trượt](https://wikipedia.org/wiki/Moving-average_model) của mô hình này chỉ biến đầu ra được xác định bằng cách quan sát các giá trị độ trễ hiện tại và trong quá khứ.
 
-Tóm lại: ARIMA được sử dụng để tạo một mô hình phù hợp nhất với dạng đặc biệt của dữ liệu chuỗi thời gian.
+Tóm lại: ARIMA được dùng để xây dựng mô hình khớp sát nhất có thể với dạng đặc thù của dữ liệu chuỗi thời gian.
 
 ## Bài tập - xây dựng mô hình ARIMA
 
-Mở thư mục [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) trong bài học này và tìm tệp [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Mở [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) trong bài học này và tìm tệp [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Chạy notebook để tải thư viện Python `statsmodels`; bạn sẽ cần thư viện này cho mô hình ARIMA.
+1. Chạy sổ tay để tải thư viện `statsmodels` Python; bạn sẽ cần thư viện này để xây dựng mô hình ARIMA.
 
-1. Tải các thư viện cần thiết.
+1. Tải các thư viện cần thiết
 
-1. Bây giờ, tải thêm một số thư viện hữu ích để vẽ dữ liệu:
+1. Tiếp theo, tải thêm một số thư viện hữu ích để vẽ dữ liệu:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Mở thư mục [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Tải dữ liệu từ tệp `/data/energy.csv` vào một dataframe Pandas và xem qua:
+1. Tải dữ liệu từ tệp `/data/energy.csv` vào một dataframe Pandas và xem thử:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Vẽ tất cả dữ liệu năng lượng có sẵn từ tháng 1 năm 2012 đến tháng 12 năm 2014. Không có gì bất ngờ vì chúng ta đã thấy dữ liệu này trong bài học trước:
+1. Vẽ biểu đồ toàn bộ dữ liệu năng lượng hiện có từ tháng 1 năm 2012 đến tháng 12 năm 2014. Kết quả hẳn không có gì bất ngờ vì chúng ta đã xem dữ liệu này trong bài học trước:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Mở thư mục [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/
     plt.show()
     ```
 
-    Bây giờ, hãy xây dựng một mô hình!
+    Giờ hãy xây dựng mô hình!
 
 ### Tạo tập dữ liệu huấn luyện và kiểm tra
 
-Bây giờ dữ liệu của bạn đã được tải, bạn có thể tách nó thành tập huấn luyện và tập kiểm tra. Bạn sẽ huấn luyện mô hình của mình trên tập huấn luyện. Như thường lệ, sau khi mô hình hoàn thành huấn luyện, bạn sẽ đánh giá độ chính xác của nó bằng tập kiểm tra. Bạn cần đảm bảo rằng tập kiểm tra bao phủ một khoảng thời gian sau tập huấn luyện để đảm bảo rằng mô hình không nhận được thông tin từ các khoảng thời gian trong tương lai.
+Chia các số liệu theo giờ theo thời gian, không xáo trộn chúng. Bắt đầu bằng các số liệu cũ hơn để huấn luyện, sau đó đối chiếu dự báo với các số liệu mới hơn chưa có tại thời điểm đưa ra từng dự báo.
 
-1. Phân bổ khoảng thời gian hai tháng từ ngày 1 tháng 9 đến ngày 31 tháng 10 năm 2014 cho tập huấn luyện. Tập kiểm tra sẽ bao gồm khoảng thời gian hai tháng từ ngày 1 tháng 11 đến ngày 31 tháng 12 năm 2014:
+1. Dùng dữ liệu từ ngày 1 tháng 11 đến ngày 29 tháng 12 năm 2014 để huấn luyện. Giữ lại 48 giờ cuối cùng, tức ngày 30 và 31 tháng 12, để kiểm tra:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Vì dữ liệu này phản ánh mức tiêu thụ năng lượng hàng ngày, có một mô hình thời vụ mạnh mẽ, nhưng mức tiêu thụ gần giống nhất với mức tiêu thụ trong những ngày gần đây.
-
-1. Hiển thị sự khác biệt:
+1. Trực quan hóa các khác biệt:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Bây giờ dữ liệu của bạn đã được tải, bạn có thể tách n�
     plt.show()
     ```
 
-    ![dữ liệu huấn luyện và kiểm tra](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
-
-    Do đó, sử dụng một khoảng thời gian tương đối nhỏ để huấn luyện dữ liệu nên đủ.
-
-    > Lưu ý: Vì hàm chúng ta sử dụng để khớp mô hình ARIMA sử dụng xác thực trong mẫu trong quá trình khớp, chúng ta sẽ bỏ qua dữ liệu xác thực.
+    ![dữ liệu huấn luyện và kiểm tra](../../../../translated_images/vi/train-test.8928d14e5b91fc94.webp)
 
 ### Chuẩn bị dữ liệu để huấn luyện
 
-Bây giờ, bạn cần chuẩn bị dữ liệu để huấn luyện bằng cách lọc và chuẩn hóa dữ liệu của mình. Lọc tập dữ liệu của bạn để chỉ bao gồm các khoảng thời gian và cột cần thiết, và chuẩn hóa để đảm bảo dữ liệu được chiếu trong khoảng 0,1.
+Bây giờ, bạn cần chuẩn bị dữ liệu để huấn luyện bằng cách lọc và chuẩn hóa dữ liệu. Lọc tập dữ liệu để chỉ giữ lại những khoảng thời gian và cột cần thiết, đồng thời chuẩn hóa để dữ liệu nằm trong khoảng 0,1.
 
-1. Lọc tập dữ liệu gốc để chỉ bao gồm các khoảng thời gian đã đề cập ở trên cho mỗi tập và chỉ bao gồm cột 'load' cần thiết cùng với ngày:
+1. Lọc tập dữ liệu gốc để chỉ giữ lại các khoảng thời gian đã nêu cho mỗi tập, cùng với cột “load” cần thiết và ngày tháng:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +126,7 @@ Bây giờ, bạn cần chuẩn bị dữ liệu để huấn luyện bằng cá
     Test data shape:  (48, 1)
     ```
 
-1. Chuẩn hóa dữ liệu để nằm trong khoảng (0, 1).
+1. Chuẩn hóa dữ liệu để đưa về phạm vi (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Bây giờ, bạn cần chuẩn bị dữ liệu để huấn luyện bằng cá
     train.head(10)
     ```
 
-1. Hiển thị dữ liệu gốc so với dữ liệu đã chuẩn hóa:
+1. Trực quan hóa dữ liệu gốc và dữ liệu đã chuẩn hóa:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,15 +142,15 @@ Bây giờ, bạn cần chuẩn bị dữ liệu để huấn luyện bằng cá
     plt.show()
     ```
 
-    ![gốc](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![gốc](../../../../translated_images/vi/original.b2b15efe0ce92b87.webp)
 
-    > Dữ liệu gốc
+    > The original data
 
-    ![chuẩn hóa](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/vi/scaled.e35258ca5cd3d43f.webp)
 
-    > Dữ liệu đã chuẩn hóa
+    > The scaled data
 
-1. Bây giờ bạn đã hiệu chỉnh dữ liệu đã chuẩn hóa, bạn có thể chuẩn hóa dữ liệu kiểm tra:
+1. Sau khi đã hiệu chỉnh dữ liệu chuẩn hóa, bạn có thể chuẩn hóa dữ liệu kiểm tra:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -167,21 +161,21 @@ Bây giờ, bạn cần chuẩn bị dữ liệu để huấn luyện bằng cá
 
 Đã đến lúc triển khai ARIMA! Bây giờ bạn sẽ sử dụng thư viện `statsmodels` mà bạn đã cài đặt trước đó.
 
-Bây giờ bạn cần thực hiện một số bước:
+Tiếp theo, bạn cần thực hiện một số bước
 
-   1. Định nghĩa mô hình bằng cách gọi `SARIMAX()` và truyền các tham số mô hình: các tham số p, d, và q, và các tham số P, D, và Q.
-   2. Chuẩn bị mô hình cho dữ liệu huấn luyện bằng cách gọi hàm fit().
-   3. Dự đoán bằng cách gọi hàm `forecast()` và chỉ định số bước (đường chân trời) để dự đoán.
+   1. Xác định mô hình bằng cách gọi `SARIMAX()` và truyền vào các tham số của mô hình: p, d và q, cùng với P, D và Q.
+   2. Chuẩn bị mô hình bằng dữ liệu huấn luyện bằng cách gọi hàm fit() .
+   3. Đưa ra dự đoán bằng cách gọi hàm `forecast()` và chỉ định số bước (mà `horizon`) cần dự báo.
 
-> 🎓 Các tham số này dùng để làm gì? Trong mô hình ARIMA, có 3 tham số được sử dụng để giúp mô hình hóa các khía cạnh chính của chuỗi thời gian: tính thời vụ, xu hướng, và nhiễu. Các tham số này là:
+> 🎓 Các tham số này có ý nghĩa gì? Trong mô hình ARIMA có 3 tham số giúp mô hình hóa các khía cạnh chính của chuỗi thời gian: tính mùa vụ, xu hướng và nhiễu. Các tham số đó là:
 
-`p`: tham số liên quan đến khía cạnh tự hồi quy của mô hình, kết hợp các giá trị *quá khứ*.
-`d`: tham số liên quan đến phần tích hợp của mô hình, ảnh hưởng đến số lượng *khác biệt hóa* (🎓 nhớ khác biệt hóa 👆?) được áp dụng cho chuỗi thời gian.
-`q`: tham số liên quan đến phần trung bình động của mô hình.
+`p`: tham số gắn với thành phần tự hồi quy của mô hình, sử dụng *các giá trị trong quá khứ* .
+`d`: tham số gắn với thành phần tích phân của mô hình, ảnh hưởng đến mức độ *sai phân* (🎓 Còn nhớ sai phân 👆 chứ?) được áp dụng cho chuỗi thời gian.
+`q`: tham số gắn với thành phần trung bình trượt của mô hình.
 
-> Lưu ý: Nếu dữ liệu của bạn có khía cạnh thời vụ - như dữ liệu này - , chúng ta sử dụng mô hình ARIMA thời vụ (SARIMA). Trong trường hợp đó, bạn cần sử dụng một bộ tham số khác: `P`, `D`, và `Q` mô tả các liên kết tương tự như `p`, `d`, và `q`, nhưng tương ứng với các thành phần thời vụ của mô hình.
+> Lưu ý: Nếu dữ liệu có yếu tố mùa vụ — như dữ liệu này — chúng ta dùng mô hình ARIMA mùa vụ (SARIMA). Trong trường hợp đó, bạn cần dùng một bộ tham số khác: `P`, `D`, và `Q` các tham số này mô tả những mối liên hệ tương tự như `p`, `d`, và `q`, nhưng tương ứng với các thành phần mùa vụ của mô hình.
 
-1. Bắt đầu bằng cách đặt giá trị đường chân trời mong muốn của bạn. Hãy thử 3 giờ:
+1. Trước tiên, hãy đặt giá trị chân trời dự báo mong muốn. Thử 3 giờ nhé:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Bây giờ bạn cần thực hiện một số bước:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Việc chọn các giá trị tốt nhất cho các tham số của mô hình ARIMA có thể khó khăn vì nó khá chủ quan và tốn thời gian. Bạn có thể cân nhắc sử dụng hàm `auto_arima()` từ thư viện [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Việc chọn các giá trị phù hợp nhất cho tham số của mô hình ARIMA có thể khó khăn vì phần nào mang tính chủ quan và tốn thời gian. Bạn có thể cân nhắc dùng hàm `auto_arima()` từ thư viện [`pyramid` để chọn](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Hiện tại hãy thử một số lựa chọn thủ công để tìm một mô hình tốt.
+1. Tạm thời, hãy thử chọn thủ công một vài giá trị để tìm mô hình phù hợp.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Bây giờ bạn cần thực hiện một số bước:
     print(results.summary())
     ```
 
-    Một bảng kết quả được in ra.
+    Một bảng kết quả sẽ được in ra.
 
-Bạn đã xây dựng mô hình đầu tiên của mình! Bây giờ chúng ta cần tìm cách đánh giá nó.
+Bạn đã xây dựng mô hình đầu tiên! Giờ chúng ta cần tìm cách đánh giá mô hình.
 
-### Đánh giá mô hình của bạn
+### Đánh giá mô hình
 
-Để đánh giá mô hình của bạn, bạn có thể thực hiện cái gọi là xác thực `walk forward`. Trong thực tế, các mô hình chuỗi thời gian được huấn luyện lại mỗi khi có dữ liệu mới. Điều này cho phép mô hình đưa ra dự đoán tốt nhất tại mỗi bước thời gian.
+Phần tóm tắt phía trên mô tả độ khớp với dữ liệu huấn luyện. Để xem mô hình dự báo các giờ tiếp theo tốt đến đâu, hãy dùng phương pháp **đánh giá cuốn chiếu**. Vòng lặp bên dưới khớp mô hình với 720 số liệu theo giờ gần nhất và dự báo ba giờ tiếp theo trước khi biết phụ tải của các giờ đó.
 
-Bắt đầu từ đầu chuỗi thời gian bằng kỹ thuật này, huấn luyện mô hình trên tập dữ liệu huấn luyện. Sau đó đưa ra dự đoán cho bước thời gian tiếp theo. Dự đoán được đánh giá dựa trên giá trị đã biết. Tập huấn luyện sau đó được mở rộng để bao gồm giá trị đã biết và quá trình được lặp lại.
+Sau mỗi lần dự báo, chỉ thêm phụ tải mới được quan sát đầu tiên và loại bỏ số liệu cũ nhất. Lần dự báo tiếp theo bắt đầu sau đó một giờ, chứ không phải ba giờ. Cách này giữ nguyên kích thước cửa sổ huấn luyện, dù việc khớp lại mô hình ở mỗi bước sẽ tốn thời gian.
 
-> Lưu ý: Bạn nên giữ cửa sổ tập huấn luyện cố định để huấn luyện hiệu quả hơn, để mỗi lần bạn thêm một quan sát mới vào tập huấn luyện, bạn loại bỏ quan sát từ đầu tập.
-
-Quá trình này cung cấp một ước tính mạnh mẽ hơn về cách mô hình sẽ hoạt động trong thực tế. Tuy nhiên, nó đi kèm với chi phí tính toán khi tạo ra nhiều mô hình. Điều này chấp nhận được nếu dữ liệu nhỏ hoặc mô hình đơn giản, nhưng có thể là vấn đề ở quy mô lớn.
-
-Xác thực walk-forward là tiêu chuẩn vàng để đánh giá mô hình chuỗi thời gian và được khuyến nghị cho các dự án của bạn.
-
-1. Đầu tiên, tạo một điểm dữ liệu kiểm tra cho mỗi bước HORIZON.
+1. Trước tiên, tạo một điểm dữ liệu kiểm tra cho mỗi bước HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | phụ tải | phụ tải+1 | phụ tải+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Xác thực walk-forward là tiêu chuẩn vàng để đánh giá mô hình chu
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Dữ liệu được dịch ngang theo điểm đường chân trời của nó.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Dự đoán trên dữ liệu kiểm tra của bạn bằng cách sử dụng cách tiếp cận cửa sổ trượt trong một vòng lặp có kích thước bằng độ dài dữ liệu kiểm tra:
+1. Dự đoán trên dữ liệu kiểm tra bằng phương pháp cửa sổ trượt này, trong một vòng lặp có số lần lặp bằng độ dài dữ liệu kiểm tra:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Xác thực walk-forward là tiêu chuẩn vàng để đánh giá mô hình chu
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Bạn có thể xem quá trình huấn luyện đang diễn ra:
+    Bạn có thể theo dõi quá trình huấn luyện:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Xác thực walk-forward là tiêu chuẩn vàng để đánh giá mô hình chu
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. So sánh các dự đoán với tải thực tế:
+1. So sánh các dự đoán với phụ tải thực tế:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -296,7 +284,7 @@ Xác thực walk-forward là tiêu chuẩn vàng để đánh giá mô hình chu
     ```
 
     Kết quả
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | dấu thời gian | giờ   | dự đoán | thực tế   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,17 +292,20 @@ Xác thực walk-forward là tiêu chuẩn vàng để đánh giá mô hình chu
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Quan sát dự đoán dữ liệu hàng giờ, so với tải thực tế. Độ chính xác của nó như thế nào?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### Kiểm tra độ chính xác của mô hình
 
-Kiểm tra độ chính xác của mô hình của bạn bằng cách kiểm tra lỗi phần trăm tuyệt đối trung bình (MAPE) của nó trên tất cả các dự đoán.
-> **🧮 Hiển thị công thức toán học**
+Kiểm tra độ chính xác của mô hình bằng cách tính sai số phần trăm tuyệt đối trung bình (MAPE) trên tất cả các dự đoán.
+
+> **🧮 Cho tôi xem phép tính**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/vi/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) được sử dụng để thể hiện độ chính xác của dự đoán dưới dạng tỷ lệ được định nghĩa bởi công thức trên. Sự khác biệt giữa giá trị thực tế và giá trị dự đoán được chia cho giá trị thực tế. "Giá trị tuyệt đối trong phép tính này được cộng lại cho mỗi điểm dự đoán theo thời gian và chia cho số lượng điểm được khớp n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Biểu diễn phương trình trong mã:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) được dùng để biểu thị độ chính xác của dự đoán dưới dạng tỷ lệ, theo công thức phía trên. Chênh lệch giữa giá trị thực tế<sub>t</sub> và giá trị dự đoán<sub>t</sub> được chia cho giá trị thực tế<sub>t</sub>. “Giá trị tuyệt đối trong phép tính này được cộng lại cho mọi thời điểm dự báo rồi chia cho số điểm được khớp n.” [Wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Biểu diễn phương trình bằng mã:
 
     ```python
     if(HORIZON > 1):
@@ -322,13 +313,13 @@ Kiểm tra độ chính xác của mô hình của bạn bằng cách kiểm tra
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Tính MAPE của một bước:
+1. Tính MAPE cho một bước:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE dự báo một bước:  0.5570581332313952 %
+    MAPE dự báo một bước: 0.5570581332313952 %
 
 1. In MAPE dự báo nhiều bước:
 
@@ -340,12 +331,12 @@ Kiểm tra độ chính xác của mô hình của bạn bằng cách kiểm tra
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Một con số thấp là tốt: hãy xem xét rằng một dự báo có MAPE là 10 thì sai lệch 10%.
+    MAPE càng thấp càng tốt. Để làm mốc so sánh, hãy thử dự đoán phụ tải được quan sát gần nhất cho cả ba giờ của mỗi lần dự báo. So sánh sai số của cách này với sai số của mô hình trong cùng các giờ kiểm tra, lần lượt theo từng chân trời dự báo.
 
-1. Nhưng như thường lệ, cách dễ nhất để thấy loại đo lường độ chính xác này là trực quan hóa, vì vậy hãy vẽ biểu đồ:
+1. Nhưng như thường lệ, cách dễ nhất để xem dạng đo lường độ chính xác này là trực quan hóa, vậy hãy vẽ biểu đồ:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -356,8 +347,8 @@ Kiểm tra độ chính xác của mô hình của bạn bằng cách kiểm tra
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -370,21 +361,21 @@ Kiểm tra độ chính xác của mô hình của bạn bằng cách kiểm tra
     plt.show()
     ```
 
-    ![một mô hình chuỗi thời gian](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![mô hình chuỗi thời gian](../../../../translated_images/vi/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Một biểu đồ rất đẹp, cho thấy một mô hình với độ chính xác tốt. Làm tốt lắm!
+Dự báo bám sát phụ tải ở những đoạn nào, và bỏ lỡ đỉnh ở những đoạn nào?
 
 ---
 
 ## 🚀Thử thách
 
-Khám phá các cách để kiểm tra độ chính xác của một mô hình chuỗi thời gian. Chúng ta đã đề cập đến MAPE trong bài học này, nhưng liệu có các phương pháp khác mà bạn có thể sử dụng? Nghiên cứu chúng và chú thích lại. Một tài liệu hữu ích có thể được tìm thấy [tại đây](https://otexts.com/fpp2/accuracy.html)
+Tìm hiểu các cách kiểm tra độ chính xác của mô hình chuỗi thời gian. Trong bài học này, chúng ta có đề cập đến MAPE, nhưng còn phương pháp nào khác có thể dùng không? Hãy tìm hiểu và ghi chú về chúng. Bạn có thể tìm thấy một tài liệu hữu ích [tại đây](https://otexts.com/fpp2/accuracy.html)
 
-## [Câu hỏi sau bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Bài học này chỉ đề cập đến những kiến thức cơ bản về Dự báo Chuỗi Thời Gian với ARIMA. Hãy dành thời gian để mở rộng kiến thức của bạn bằng cách khám phá [kho lưu trữ này](https://microsoft.github.io/forecasting/) và các loại mô hình khác nhau để học cách xây dựng các mô hình Chuỗi Thời Gian khác.
+Bài học này chỉ đề cập đến những kiến thức cơ bản về Dự báo chuỗi thời gian bằng ARIMA. Hãy dành thời gian đào sâu kiến thức bằng cách khám phá [kho lưu trữ này](https://microsoft.github.io/forecasting/) và các loại mô hình khác nhau trong đó để tìm hiểu những cách khác để xây dựng mô hình chuỗi thời gian.
 
 ## Bài tập
 
@@ -392,5 +383,7 @@ Bài học này chỉ đề cập đến những kiến thức cơ bản về D�
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

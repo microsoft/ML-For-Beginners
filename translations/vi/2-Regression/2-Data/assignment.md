@@ -1,14 +1,15 @@
-# Khám phá trực quan hóa dữ liệu
+# Khám phá các hình ảnh trực quan
 
-Có nhiều thư viện khác nhau có sẵn để trực quan hóa dữ liệu. Tạo một số biểu đồ trực quan sử dụng dữ liệu Pumpkin trong bài học này với matplotlib và seaborn trong một notebook mẫu. Những thư viện nào dễ sử dụng hơn?
-
+Có một số thư viện khác nhau có thể dùng để trực quan hóa dữ liệu. Trong bài học này, hãy tạo một số hình ảnh trực quan bằng dữ liệu Pumpkin với matplotlib và seaborn trong một sổ tay mẫu. Bạn thấy thư viện nào dễ sử dụng hơn?
 ## Tiêu chí đánh giá
 
 | Tiêu chí | Xuất sắc | Đạt yêu cầu | Cần cải thiện |
-| -------- | --------- | ----------- | ------------- |
-|          | Một notebook được nộp với hai khám phá/trực quan hóa dữ liệu         | Một notebook được nộp với một khám phá/trực quan hóa dữ liệu       | Không có notebook nào được nộp                 |
+| -------- | --------- | -------- | ----------------- |
+|          | Đã nộp sổ tay với hai phần khám phá/hình ảnh trực quan         |   Đã nộp sổ tay với một phần khám phá/hình ảnh trực quan       |  Chưa nộp sổ tay                 |
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

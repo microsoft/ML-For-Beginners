@@ -1,42 +1,42 @@
-# Bộ phân loại ẩm thực 2
+# Bộ phân loại món ăn 2
 
-Trong bài học phân loại thứ hai này, bạn sẽ khám phá thêm nhiều cách để phân loại dữ liệu số. Bạn cũng sẽ tìm hiểu về những hệ quả khi chọn một bộ phân loại thay vì bộ phân loại khác.
+Trong bài học phân loại thứ hai này, bạn sẽ khám phá thêm nhiều cách phân loại dữ liệu dạng số. Bạn cũng sẽ tìm hiểu những hệ quả của việc chọn bộ phân loại này thay vì bộ phân loại khác.
 
-## [Quiz trước bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra trước buổi học](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### Điều kiện tiên quyết
 
-Chúng tôi giả định rằng bạn đã hoàn thành các bài học trước và có một bộ dữ liệu đã làm sạch trong thư mục `data` của bạn có tên là _cleaned_cuisines.csv_ trong thư mục gốc của bộ 4 bài học này.
+Chúng tôi giả định rằng bạn đã hoàn thành các bài học trước và có một tập dữ liệu đã được làm sạch trong thư mục `data` của bạn có tên _cleaned_cuisines.csv_ ở thư mục gốc của thư mục gồm 4 bài học này.
 
 ### Chuẩn bị
 
-Chúng tôi đã tải tệp _notebook.ipynb_ của bạn với bộ dữ liệu đã làm sạch và chia nó thành các dataframe X và y, sẵn sàng cho quá trình xây dựng mô hình.
+Chúng tôi đã tải tệp _notebook.ipynb_ của bạn cùng tập dữ liệu đã được làm sạch và chia dữ liệu thành các khung dữ liệu X và y, sẵn sàng cho quá trình xây dựng mô hình.
 
 ## Bản đồ phân loại
 
-Trước đây, bạn đã học về các tùy chọn khác nhau khi phân loại dữ liệu bằng cheat sheet của Microsoft. Scikit-learn cung cấp một cheat sheet tương tự nhưng chi tiết hơn, giúp thu hẹp các bộ ước lượng của bạn (cũng gọi là bộ phân loại):
+Trước đây, bạn đã tìm hiểu về các tùy chọn khác nhau khi phân loại dữ liệu bằng bảng hướng dẫn của Microsoft. Scikit-learn cũng có một bảng hướng dẫn tương tự nhưng chi tiết hơn, giúp bạn thu hẹp thêm lựa chọn các bộ ước lượng (một thuật ngữ khác chỉ bộ phân loại):
 
-![ML Map from Scikit-learn](../../../../translated_images/vi/map.e963a6a51349425a.webp)
-> Tip: [truy cập bản đồ này trực tuyến](https://scikit-learn.org/stable/tutorial/machine_learning_map/) và nhấp dọc theo các đường đi để đọc tài liệu.
+![Bản đồ ML từ Scikit-learn](../../../../translated_images/vi/map.e963a6a51349425a.webp)
+> Mẹo: [truy cập bản đồ này trực tuyến](https://scikit-learn.org/stable/tutorial/machine_learning_map/) và nhấp theo lộ trình để đọc tài liệu.
 
 ### Kế hoạch
 
-Bản đồ này rất hữu ích khi bạn đã nắm rõ dữ liệu của mình, vì bạn có thể ‘đi’ theo các đường dẫn của nó đến một quyết định:
+Bản đồ này rất hữu ích khi bạn đã nắm rõ dữ liệu của mình, vì bạn có thể 'đi theo' các nhánh để đưa ra quyết định:
 
 - Chúng ta có >50 mẫu
 - Chúng ta muốn dự đoán một danh mục
-- Chúng ta có dữ liệu được gán nhãn
+- Chúng ta có dữ liệu được gắn nhãn
 - Chúng ta có ít hơn 100K mẫu
 - ✨ Chúng ta có thể chọn Linear SVC
-- Nếu điều đó không hiệu quả, vì chúng ta có dữ liệu số
-    - Chúng ta có thể thử ✨ KNeighbors Classifier
-      - Nếu vẫn không hiệu quả, thử ✨ SVC và ✨ Ensemble Classifiers
+- Nếu cách đó không hiệu quả, vì chúng ta có dữ liệu dạng số
+    - Chúng ta có thể thử KNeighbors Classifier ✨ 
+      - Nếu cách đó không hiệu quả, hãy thử SVC ✨ và Ensemble Classifiers ✨
 
-Đây là một con đường rất hữu ích để theo dõi.
+Đây là một lộ trình rất hữu ích để làm theo.
 
 ## Bài tập - chia dữ liệu
 
-Theo con đường này, chúng ta nên bắt đầu bằng cách nhập một số thư viện để sử dụng.
+Theo lộ trình này, trước tiên chúng ta nên nhập một số thư viện cần dùng.
 
 1. Nhập các thư viện cần thiết:
 
@@ -50,31 +50,38 @@ Theo con đường này, chúng ta nên bắt đầu bằng cách nhập một s
     import numpy as np
     ```
 
-1. Chia dữ liệu huấn luyện và kiểm tra của bạn:
+1. Chia dữ liệu huấn luyện và kiểm tra:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+Giữ nguyên tập kiểm tra, không lấy mẫu lại, để tập này chỉ chứa các công thức gốc với phân phối lớp tự nhiên. SMOTE phải được áp dụng sau khi chia dữ liệu và chỉ trên dữ liệu huấn luyện, nhằm tránh rò rỉ thông tin vào quá trình đánh giá. Kết quả bên dưới chỉ là ví dụ; điểm số có thể thay đổi tùy theo phiên bản thư viện và tính ngẫu nhiên của bộ phân loại.
 
 ## Bộ phân loại Linear SVC
 
-Support-Vector clustering (SVC) là một loại trong gia đình kỹ thuật máy học Support-Vector machines (tìm hiểu thêm về chúng bên dưới). Trong phương pháp này, bạn có thể chọn một ‘kernel’ để quyết định cách nhóm nhãn. Tham số ‘C’ liên quan đến ‘regularization’ giúp điều chỉnh ảnh hưởng của các tham số. Kernel có thể là một trong [nhiều](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); ở đây chúng ta đặt là ‘linear’ để đảm bảo sử dụng linear SVC. Giá trị probability mặc định là 'false'; ở đây chúng ta đặt thành 'true' để thu thập ước lượng xác suất. Chúng ta đặt random state là '0' để xáo trộn dữ liệu cho việc tính xác suất.
+Phân cụm Support-Vector (SVC) là một nhánh thuộc nhóm kỹ thuật ML Support-Vector machines (tìm hiểu thêm về các kỹ thuật này bên dưới). Với phương pháp này, bạn có thể chọn một 'kernel' để quyết định cách phân cụm các nhãn. Tham số 'C' chỉ 'regularization', có tác dụng điều chỉnh mức ảnh hưởng của các tham số. Kernel có thể là một trong [một số lựa chọn](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); ở đây, chúng ta đặt giá trị là 'linear' để sử dụng Linear SVC. Mặc định, Probability là 'false'; ở đây, chúng ta đặt thành 'true' để thu thập các ước lượng xác suất. Chúng ta đặt trạng thái ngẫu nhiên là '0' để xáo trộn dữ liệu và nhận được các xác suất.
 
-### Bài tập - áp dụng linear SVC
+### Bài tập - áp dụng Linear SVC
 
-Bắt đầu bằng việc tạo một mảng các bộ phân loại. Bạn sẽ thêm dần vào mảng này khi chúng ta thử nghiệm.
+Bắt đầu bằng cách tạo một mảng các bộ phân loại. Bạn sẽ dần thêm vào mảng này khi chúng ta thử nghiệm. 
 
 1. Bắt đầu với Linear SVC:
 
     ```python
     C = 10
-    # Tạo các bộ phân loại khác nhau.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. Huấn luyện mô hình của bạn bằng Linear SVC và in ra báo cáo:
+2. Huấn luyện mô hình bằng Linear SVC và in báo cáo:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,34 +91,34 @@ Bắt đầu bằng việc tạo một mảng các bộ phân loại. Bạn sẽ
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     Kết quả khá tốt:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## Bộ phân loại K-Neighbors
 
-K-Neighbors là một phần của gia đình phương pháp "neighbors" trong ML, có thể được sử dụng cho cả học có giám sát và không giám sát. Trong phương pháp này, một số điểm được xác định trước được tạo ra và dữ liệu được gom quanh các điểm này sao cho các nhãn tổng quát có thể được dự đoán cho dữ liệu.
+K-Neighbors thuộc nhóm phương pháp ML "neighbors", có thể dùng cho cả học có giám sát lẫn học không giám sát. Với phương pháp này, một số lượng điểm được xác định trước, sau đó dữ liệu được tập hợp xung quanh các điểm đó để có thể dự đoán nhãn tổng quát cho dữ liệu.
 
 ### Bài tập - áp dụng bộ phân loại K-Neighbors
 
-Bộ phân loại trước đó hoạt động tốt và thích hợp với dữ liệu, nhưng có thể chúng ta có thể cải thiện độ chính xác hơn. Thử dùng bộ phân loại K-Neighbors.
+Bộ phân loại trước hoạt động tốt với dữ liệu, nhưng có lẽ chúng ta có thể đạt độ chính xác cao hơn. Hãy thử bộ phân loại K-Neighbors.
 
 1. Thêm một dòng vào mảng bộ phân loại của bạn (thêm dấu phẩy sau mục Linear SVC):
 
@@ -119,32 +126,32 @@ Bộ phân loại trước đó hoạt động tốt và thích hợp với dữ
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    Kết quả hơi kém hơn một chút:
+    Kết quả kém hơn một chút:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
     ✅ Tìm hiểu về [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## Bộ phân loại Support Vector
 
-Support-Vector classifiers là một phần của gia đình phương pháp [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) trong ML, được sử dụng cho các nhiệm vụ phân loại và hồi quy. SVM "ánh xạ các ví dụ huấn luyện thành các điểm trong không gian" để tối đa hóa khoảng cách giữa hai danh mục. Dữ liệu kế tiếp được ánh xạ vào không gian này để dự đoán danh mục của chúng.
+Các bộ phân loại Support-Vector thuộc nhóm [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) các phương pháp ML dùng cho những tác vụ phân loại và hồi quy. SVM "ánh xạ các ví dụ huấn luyện thành các điểm trong không gian" để tối đa hóa khoảng cách giữa hai danh mục. Dữ liệu tiếp theo được ánh xạ vào không gian này để có thể dự đoán danh mục của chúng.
 
 ### Bài tập - áp dụng bộ phân loại Support Vector
 
-Chúng ta thử cải thiện độ chính xác một chút bằng bộ phân loại Support Vector.
+Hãy thử cải thiện đôi chút độ chính xác bằng bộ phân loại Support Vector.
 
 1. Thêm dấu phẩy sau mục K-Neighbors, rồi thêm dòng này:
 
@@ -155,88 +162,88 @@ Chúng ta thử cải thiện độ chính xác một chút bằng bộ phân lo
     Kết quả khá tốt!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
     ✅ Tìm hiểu về [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## Bộ phân loại Ensemble
+## Các bộ phân loại Ensemble
 
-Hãy tiếp tục theo đường dẫn đến cuối cùng, mặc dù thử nghiệm trước khá tốt. Hãy thử một số 'Bộ phân loại Ensemble', cụ thể là Random Forest và AdaBoost:
+Hãy đi theo lộ trình đến tận cùng, dù kết quả thử nghiệm trước đó khá tốt. Hãy thử một số 'Ensemble Classifiers', cụ thể là Random Forest và AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Kết quả rất tốt, đặc biệt với Random Forest:
+Kết quả cho phép chúng ta so sánh Random Forest và AdaBoost trên cùng các công thức gốc trong tập kiểm tra:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Tìm hiểu về [Bộ phân loại Ensemble](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Tìm hiểu về [Ensemble Classifiers](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Phương pháp học máy này "kết hợp dự đoán của nhiều bộ ước lượng cơ sở" để cải thiện chất lượng mô hình. Trong ví dụ của chúng ta, chúng ta sử dụng Random Trees và AdaBoost.
+Phương pháp Machine Learning này "kết hợp các dự đoán từ một số bộ ước lượng cơ sở" để cải thiện chất lượng mô hình. Trong ví dụ của chúng ta, chúng ta đã dùng Random Trees và AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), một phương pháp trung bình, xây dựng một 'rừng' các 'cây quyết định' được thêm ngẫu nhiên để tránh overfitting. Tham số n_estimators được đặt bằng số cây.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), một phương pháp lấy trung bình, tạo ra một 'rừng' gồm các 'cây quyết định' được bổ sung tính ngẫu nhiên để tránh quá khớp. Tham số n_estimators được đặt bằng số lượng cây.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) phù hợp một bộ phân loại với bộ dữ liệu, sau đó phù hợp các bản sao của bộ phân loại đó lên cùng bộ dữ liệu. Phương pháp này tập trung vào trọng số các mục được phân loại sai và điều chỉnh phần phù hợp cho bộ phân loại tiếp theo để sửa lỗi.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) huấn luyện một bộ phân loại trên tập dữ liệu, sau đó huấn luyện các bản sao của bộ phân loại đó trên cùng tập dữ liệu. Phương pháp này tập trung vào trọng số của các mục bị phân loại sai và điều chỉnh quá trình huấn luyện của bộ phân loại tiếp theo để khắc phục.
 
 ---
 
 ## 🚀Thử thách
 
-Mỗi kỹ thuật này có rất nhiều tham số bạn có thể điều chỉnh. Hãy nghiên cứu tham số mặc định của từng kỹ thuật và suy nghĩ về việc điều chỉnh các tham số này sẽ ảnh hưởng như thế nào đến chất lượng mô hình.
+Mỗi kỹ thuật này có rất nhiều tham số mà bạn có thể điều chỉnh. Hãy tìm hiểu các tham số mặc định của từng kỹ thuật và suy nghĩ xem việc điều chỉnh chúng sẽ ảnh hưởng thế nào đến chất lượng mô hình.
 
-## [Quiz sau bài giảng](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra sau buổi học](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
 ## Ôn tập & Tự học
 
-Có rất nhiều thuật ngữ trong các bài học này, vì vậy hãy dành một phút để xem lại [danh sách này](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) các thuật ngữ hữu ích!
+Các bài học này có nhiều thuật ngữ chuyên môn, vì vậy hãy dành chút thời gian xem lại [danh sách này](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) các thuật ngữ hữu ích!
 
-## Bài tập
+## Bài tập 
 
-[Chơi với tham số](assignment.md)
+[Thử nghiệm với tham số](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi nỗ lực đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Văn bản gốc bằng ngôn ngữ gốc nên được xem là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp của con người. Chúng tôi không chịu trách nhiệm về bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

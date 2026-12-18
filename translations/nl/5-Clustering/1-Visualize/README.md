@@ -1,116 +1,115 @@
-# Introductie tot clustering
+# Inleiding tot clustering
 
-Clustering is een type [Ongecontroleerd Leren](https://wikipedia.org/wiki/Unsupervised_learning) dat ervan uitgaat dat een dataset niet gelabeld is of dat de inputs niet gekoppeld zijn aan vooraf gedefinieerde outputs. Het gebruikt verschillende algoritmen om ongelabelde data te sorteren en groepen te maken op basis van patronen die het in de data waarneemt.
+Clustering is een type [unsupervised learning](https://wikipedia.org/wiki/Unsupervised_learning) waarbij ervan wordt uitgegaan dat een dataset niet gelabeld is, of dat de invoer niet overeenkomt met vooraf bepaalde uitvoer. Er worden verschillende algoritmen gebruikt om ongelabelde gegevens te doorzoeken en in groepen in te delen op basis van patronen die in de gegevens worden herkend. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You van PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klik op de afbeelding hierboven voor een video. Terwijl je machine learning met clustering bestudeert, geniet van wat Nigeriaanse Dance Hall tracks - dit is een zeer gewaardeerd nummer uit 2014 van PSquare.
+> 🎥 Klik op de afbeelding hierboven voor een video. Luister tijdens je studie van machine learning met clustering naar Nigeriaanse dancehallmuziek — dit is een hoog gewaardeerd nummer uit 2014 van PSquare.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
-### Introductie
+### Inleiding
 
-[Clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) is erg nuttig voor data verkenning. Laten we zien of het kan helpen bij het ontdekken van trends en patronen in de manier waarop Nigeriaanse publieken muziek consumeren.
+[Clustering](https://doi.org/10.1007/978-0-387-30164-8_124) is erg nuttig om gegevens te verkennen. Laten we kijken of het kan helpen trends en patronen te ontdekken in de manier waarop Nigeriaanse luisteraars muziek consumeren.
 
-✅ Neem een minuut om na te denken over de toepassingen van clustering. In het echte leven gebeurt clustering altijd wanneer je een stapel wasgoed hebt en de kleren van je familieleden moet sorteren 🧦👕👖🩲. In datawetenschap gebeurt clustering wanneer je probeert de voorkeuren van een gebruiker te analyseren, of de kenmerken van een ongelabelde dataset te bepalen. Clustering helpt op een bepaalde manier om chaos te begrijpen, zoals een sokkenla.
+✅ Neem even de tijd om na te denken over de toepassingen van clustering. In het dagelijks leven gebruik je clustering wanneer je een stapel was hebt en de kleding van je gezinsleden moet sorteren 🧦👕👖🩲. In de datawetenschap gebruik je clustering wanneer je de voorkeuren van een gebruiker probeert te analyseren of de kenmerken van een ongelabelde dataset wilt vaststellen. Clustering helpt op een bepaalde manier chaos begrijpelijk te maken, net als een sokkenla.
 
-[![Introductie tot ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introductie tot Clustering")
+[![Inleiding tot ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klik op de afbeelding hierboven voor een video: John Guttag van MIT introduceert clustering
+> 🎥 Klik op de afbeelding hierboven voor een video: John Guttag van MIT geeft een inleiding tot clustering
 
-In een professionele omgeving kan clustering gebruikt worden om dingen te bepalen zoals marksegmentatie, vaststellen welke leeftijdsgroepen welke artikelen kopen, bijvoorbeeld. Een andere toepassing is anomaliedetectie, bijvoorbeeld om fraude te detecteren in een dataset van creditcardtransacties. Of je zou clustering kunnen gebruiken om tumoren te bepalen in een reeks medische scans.
+In een professionele omgeving kan clustering worden gebruikt om bijvoorbeeld marktsegmenten te bepalen en vast te stellen welke leeftijdsgroepen welke artikelen kopen. Een andere toepassing is anomaliedetectie, bijvoorbeeld om fraude op te sporen in een dataset met creditcardtransacties. Je kunt clustering ook gebruiken om tumoren op te sporen in een reeks medische scans. 
 
-✅ Denk een minuut na over hoe je clustering wellicht bent tegengekomen 'in het wild', in een banking-, e-commerce- of zakelijke omgeving.
+✅ Neem even de tijd om na te denken over hoe je clustering misschien bent tegengekomen in de praktijk, bijvoorbeeld in een bank-, e-commerce- of zakelijke omgeving.
 
-> 🎓 Interessant genoeg is clusteranalyse ontstaan in de vakgebieden Antropologie en Psychologie in de jaren 1930. Kun je je voorstellen hoe het toen werd gebruikt?
+> 🎓 Interessant genoeg ontstond clusteranalyse in de jaren 30 van de vorige eeuw in de antropologie en psychologie. Kun je je voorstellen waarvoor het gebruikt kan zijn?
 
-Alternatief kun je het gebruiken voor het groeperen van zoekresultaten - bijvoorbeeld op winkellinks, afbeeldingen of recensies. Clustering is nuttig wanneer je een grote dataset hebt die je wilt verkleinen en waarop je meer gedetailleerde analyse wilt uitvoeren, zodat de techniek gebruikt kan worden om over data te leren voordat andere modellen worden geconstrueerd.
+Je kunt het ook gebruiken om zoekresultaten te groeperen, bijvoorbeeld op basis van winkellinks, afbeeldingen of recensies. Clustering is nuttig wanneer je een grote dataset wilt verkleinen en gedetailleerder wilt analyseren. De techniek kan dus worden gebruikt om gegevens te leren kennen voordat andere modellen worden gebouwd.
 
-✅ Zodra je data is georganiseerd in clusters, ken je elk cluster een ID toe, en deze techniek kan handig zijn bij het waarborgen van de privacy van een dataset; je kunt in plaats daarvan naar een datapunt verwijzen via zijn cluster-ID in plaats van met meer onthullende identificeerbare data. Kun je andere redenen bedenken waarom je naar een cluster-ID zou verwijzen in plaats van naar andere elementen van het cluster om het te identificeren?
+✅ Zodra je gegevens in clusters zijn ingedeeld, ken je er een cluster-ID aan toe. Deze techniek kan nuttig zijn om de privacy van een dataset te beschermen: je kunt dan naar een datapunt verwijzen met het ID van de cluster, in plaats van met meer onthullende, identificerende gegevens. Kun je andere redenen bedenken om een cluster-ID te gebruiken in plaats van andere elementen van de cluster?
 
-Verdiep je in clusteringtechnieken in deze [Leer module](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
-
+Verdiep je kennis van clusteringstechnieken met deze [leermodule](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
 ## Aan de slag met clustering
 
-[Scikit-learn biedt een grote reeks](https://scikit-learn.org/stable/modules/clustering.html) methoden om clustering uit te voeren. De keuze hangt af van je gebruikssituatie. Volgens de documentatie heeft elke methode verschillende voordelen. Hier is een vereenvoudigde tabel van de door Scikit-learn ondersteunde methoden en hun toepassingsgebieden:
+[Scikit-learn biedt een groot aantal](https://scikit-learn.org/stable/modules/clustering.html) methoden om clustering uit te voeren. Welke methode je kiest, hangt af van je toepassing. Volgens de documentatie heeft elke methode verschillende voordelen. Hieronder staat een vereenvoudigde tabel met de methoden die Scikit-learn ondersteunt en de toepassingen waarvoor ze geschikt zijn:
 
-| Naam van methode             | Gebruik                                                                 |
+| Methodenaam                  | Toepassing                                                               |
 | :--------------------------- | :--------------------------------------------------------------------- |
-| K-Means                      | algemeen doel, inductief                                                |
-| Affiniteit propagatie        | veel, ongelijke clusters, inductief                                    |
-| Mean-shift                   | veel, ongelijke clusters, inductief                                    |
-| Spectrale clustering         | weinig, gelijke clusters, transductief                                 |
-| Ward hiërarchische clustering| veel, beperkende clusters, transductief                               |
-| Agglomeratieve clustering    | veel, beperkend, niet-Euclidische afstanden, transductief              |
-| DBSCAN                       | niet-vlakke geometrie, ongelijke clusters, transductief               |
-| OPTICS                       | niet-vlakke geometrie, ongelijke clusters met variabele dichtheid, transductief |
-| Gaussiaanse mengsels         | vlakke geometrie, inductief                                            |
-| BIRCH                        | grote dataset met uitschieters, inductief                              |
+| K-Means                      | algemeen gebruik, inductief                                             |
+| Affiniteitspropagatie         | veel clusters van ongelijke grootte, inductief                                       |
+| Mean-shift                   | veel clusters van ongelijke grootte, inductief                                       |
+| Spectrale clustering          | weinig clusters van gelijke grootte, transductief                                       |
+| Hiërarchische clustering van Ward | veel beperkte clusters, transductief                               |
+| Agglomeratieve clustering     | veel clusters met beperkingen, niet-Euclidische afstanden, transductief               |
+| DBSCAN                       | niet-vlakke geometrie, clusters van ongelijke grootte, transductief                       |
+| OPTICS                       | niet-vlakke geometrie, clusters van ongelijke grootte met variabele dichtheid, transductief |
+| Gaussische mengmodellen            | vlakke geometrie, inductief                                               |
+| BIRCH                        | grote dataset met uitschieters, inductief                                 |
 
-> 🎓 Hoe we clusters maken heeft veel te maken met hoe we de datapunten in groepen verzamelen. Laten we wat vocabulaire uitleggen:
+> 🎓 De manier waarop we clusters maken, hangt sterk samen met hoe we de datapunten in groepen onderbrengen. Laten we een paar begrippen verduidelijken:
 >
-> 🎓 ['Transductief' vs. 'inductief'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 ['Transductief' versus 'inductief'](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transductieve inferentie wordt afgeleid van waargenomen trainingsgevallen die map naar specifieke testgevallen. Inductieve inferentie wordt afgeleid van trainingsgevallen die map naar algemene regels die pas dan worden toegepast op testgevallen.
+> Transductieve gevolgtrekking is afgeleid van waargenomen trainingsgevallen die aan specifieke testgevallen worden gekoppeld. Inductieve gevolgtrekking is afgeleid van trainingsgevallen die leiden tot algemene regels, die pas daarna op testgevallen worden toegepast. 
 > 
-> Een voorbeeld: Stel je hebt een dataset die slechts gedeeltelijk gelabeld is. Sommige dingen zijn 'platen', andere 'cd's', en sommige zijn leeg. Jouw taak is om labels te geven aan de lege plaatsen. Kies je een inductieve aanpak, dan train je een model op 'platen' en 'cd's' en pas je die labels toe op ongelabelde data. Deze aanpak zal moeite hebben met het classificeren van dingen die eigenlijk 'cassettes' zijn. Een transductieve aanpak daarentegen gaat dit onbekende data effectiever aan omdat het werkt om gelijke items te groeperen en een label toe te passen op de groep. In dit geval kunnen clusters 'ronde muziekdingen' en 'vierkante muziekdingen' reflecteren.
+> Een voorbeeld: stel dat je een dataset hebt die slechts gedeeltelijk is gelabeld. Sommige items zijn 'platen', andere 'cd's' en sommige hebben geen label. Jouw taak is om de lege labels in te vullen. Kies je voor een inductieve aanpak, dan train je een model om 'platen' en 'cd's' te herkennen en pas je die labels toe op de ongelabelde gegevens. Deze aanpak heeft moeite met het classificeren van items die eigenlijk 'cassettes' zijn. Een transductieve aanpak kan daarentegen onbekende gegevens effectiever verwerken, omdat deze vergelijkbare items bij elkaar groepeert en vervolgens een label aan een groep toekent. In dit geval kunnen de clusters bijvoorbeeld 'ronde muziekdingen' en 'vierkante muziekdingen' voorstellen. 
 > 
-> 🎓 ['Niet-vlak' vs. 'vlakke' geometrie](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 ['Niet-vlakke' versus 'vlakke' geometrie](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Afgeleid van wiskundige terminologie verwijst niet-vlak vs. vlakke geometrie naar de maat van afstanden tussen punten door middel van 'vlakke' ([Euclidische](https://wikipedia.org/wiki/Euclidean_geometry)) of 'niet-vlakke' (niet-Euclidische) geometrische methoden.
+> Afkomstig uit de wiskundige terminologie verwijst niet-vlakke versus vlakke geometrie naar de manier waarop afstanden tussen punten worden gemeten: met ([Euclidische](https://wikipedia.org/wiki/Euclidean_geometry)) of met 'niet-vlakke' (niet-Euclidische) meetkundige methoden. 
 >
-> 'Vlak' in deze context verwijst naar Euclidische geometrie (onderdelen daarvan worden onderwezen als 'vlakke' geometrie) en niet-vlak verwijst naar niet-Euclidische geometrie. Wat heeft geometrie te maken met machine learning? Nou, aangezien het twee vakgebieden zijn die geworteld zijn in wiskunde, moet er een gemeenschappelijke manier zijn om afstanden tussen punten in clusters te meten, en dat kan op een 'vlakke' of 'niet-vlakke' manier, afhankelijk van de aard van de data. [Euclidische afstanden](https://wikipedia.org/wiki/Euclidean_distance) worden gemeten als de lengte van een lijnstuk tussen twee punten. [Niet-Euclidische afstanden](https://wikipedia.org/wiki/Non-Euclidean_geometry) worden gemeten langs een kromme. Als jouw data, gevisualiseerd, lijkt te bestaan op iets anders dan een vlak, heb je mogelijk een gespecialiseerd algoritme nodig om het aan te kunnen.
+>'Vlak' verwijst in deze context naar de Euclidische meetkunde (waarvan onderdelen worden onderwezen als 'vlaktemeetkunde'), en niet-vlak verwijst naar de niet-Euclidische meetkunde. Wat heeft meetkunde te maken met machine learning? Omdat beide vakgebieden hun wortels in de wiskunde hebben, moet er een gemeenschappelijke manier zijn om afstanden tussen punten in clusters te meten. Dat kan op een 'vlakke' of 'niet-vlakke' manier, afhankelijk van de aard van de gegevens. [Euclidische afstanden](https://wikipedia.org/wiki/Euclidean_distance) worden gemeten als de lengte van een lijnstuk tussen twee punten. [Niet-Euclidische afstanden](https://wikipedia.org/wiki/Non-Euclidean_geometry) worden langs een kromme gemeten. Als je gegevens, wanneer je ze visualiseert, niet op een vlak lijken te liggen, heb je mogelijk een gespecialiseerd algoritme nodig om ermee om te gaan.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/nl/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infographic door [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infographic over vlakke en niet-vlakke geometrie](../../../../translated_images/nl/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infographic van [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
 > 🎓 ['Afstanden'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Clusters worden gedefinieerd door hun afstandsmatrix, bijvoorbeeld de afstanden tussen punten. Deze afstand kan op verschillende manieren worden gemeten. Euclidische clusters worden bepaald door het gemiddelde van de puntwaarden en bevatten een 'centroid' of middelpunt. Afstanden worden dan gemeten als de afstand tot dat centroid. Niet-Euclidische afstanden verwijzen naar 'clustroids', het punt dat het dichtst bij andere punten ligt. Clustroids kunnen op verschillende manieren worden gedefinieerd.
+> Clusters worden bepaald door hun afstandsmatrix, bijvoorbeeld de afstanden tussen punten. Deze afstand kan op een paar manieren worden gemeten. Euclidische clusters worden bepaald door het gemiddelde van de puntwaarden en bevatten een 'centroïde' of middelpunt. Afstanden worden dus gemeten ten opzichte van die centroïde. Bij niet-Euclidische afstanden gaat het om 'clustroïden': het punt dat het dichtst bij de andere punten ligt. Clustroïden kunnen op hun beurt op verschillende manieren worden gedefinieerd.
 > 
-> 🎓 ['Beperkt'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 ['Met beperkingen'](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Beperkte clustering](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) introduceert 'semi-gefundeerd' leren in deze ongecontroleerde methode. De relaties tussen punten worden gemarkeerd als 'mag niet linken' of 'moet linken' zodat regels op de dataset worden afgedwongen.
+> [Clustering met beperkingen](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) voegt 'semi-supervised learning' toe aan deze unsupervised methode. Relaties tussen punten worden gemarkeerd als 'mogen niet worden gekoppeld' of 'moeten worden gekoppeld', zodat bepaalde regels aan de dataset worden opgelegd.
 >
-> Een voorbeeld: Als een algoritme vrij op een batch ongelabelde of semi-gelabelde data wordt losgelaten, kunnen de geproduceerde clusters van slechte kwaliteit zijn. In het bovenstaande voorbeeld kunnen de clusters 'ronde muziekdingen', 'vierkante muziekdingen', 'driehoekige dingen' en 'koekjes' groeperen. Als je enkele beperkingen of regels toevoegt ("het item moet van plastic zijn", "het item moet muziek kunnen maken") kan dit helpen het algoritme te 'beperken' en betere keuzes te bepalen.
+>Een voorbeeld: als een algoritme vrij wordt toegepast op een reeks ongelabelde of gedeeltelijk gelabelde gegevens, kunnen de clusters die het oplevert van slechte kwaliteit zijn. In het bovenstaande voorbeeld zouden de clusters bijvoorbeeld 'ronde muziekdingen', 'vierkante muziekdingen', 'driehoekige dingen' en 'koekjes' kunnen groeperen. Als je bepaalde beperkingen of regels oplegt ("het item moet van plastic zijn", "het item moet muziek kunnen maken") kan dat het algoritme helpen betere keuzes te maken door het te beperken.
 > 
 > 🎓 'Dichtheid'
 > 
-> Data die 'ruis' bevat wordt als 'dicht' beschouwd. De afstanden tussen punten in elk van de clusters kunnen na onderzoek meer of minder dicht zijn, of 'druk' en daarom moet deze data met de juiste clusteringmethode worden geanalyseerd. [Dit artikel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) toont het verschil aan tussen het gebruik van K-Means clustering versus HDBSCAN-algoritmen om een lawaaierige dataset met ongelijke clusterdichtheid te onderzoeken.
+> Gegevens met veel 'ruis' worden als 'dicht' beschouwd. Bij nader onderzoek kunnen de afstanden tussen punten in de clusters meer of minder dicht, oftewel 'opeengepakt', blijken te zijn. Daarom moeten deze gegevens met een geschikte clusteringmethode worden geanalyseerd. [Dit artikel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) laat het verschil zien tussen het gebruik van K-Means-clustering en HDBSCAN-algoritmen om een dataset met ruis en clusters met ongelijke dichtheid te verkennen.
 
-## Clusteringsalgoritmen
+## Clusteringalgoritmen
 
-Er zijn meer dan 100 clusteringalgoritmen en hun gebruik hangt af van de aard van de data. Laten we enkele belangrijke bespreken:
+Er zijn meer dan 100 clusteringalgoritmen. Welk algoritme je gebruikt, hangt af van de aard van de gegevens. Laten we enkele belangrijke algoritmen bespreken:
 
-- **Hiërarchische clustering**. Als een object wordt geclassificeerd op basis van zijn nabijheid tot een naburig object, in plaats van tot een verder weg liggend object, worden clusters gevormd op basis van hun afstand tot en van andere objecten. Agglomeratieve clustering van Scikit-learn is hiërarchisch.
+- **Hiërarchische clustering**. Als een object wordt geclassificeerd op basis van de nabijheid van een nabijgelegen object, in plaats van een verder weg gelegen object, worden clusters gevormd op basis van de afstanden tussen hun leden en andere objecten. De agglomeratieve clustering van Scikit-learn is hiërarchisch.
 
-   ![Hierarchische clustering Infographic](../../../../translated_images/nl/hierarchical.bf59403aa43c8c47.webp)
-   > Infographic door [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infographic over hiërarchische clustering](../../../../translated_images/nl/hierarchical.bf59403aa43c8c47.webp)
+   > Infographic van [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroid clustering**. Dit populaire algoritme vereist het kiezen van 'k', of het aantal clusters dat gevormd moet worden, waarna het algoritme het middelpunt van een cluster bepaalt en data daaromheen verzamelt. [K-means clustering](https://wikipedia.org/wiki/K-means_clustering) is een populaire versie van centroid clustering. Het centrum wordt bepaald door het dichtstbijzijnde gemiddelde, vandaar de naam. De kwadratische afstand tot het cluster wordt geminimaliseerd.
+- **Centroïdeclustering**. Voor dit populaire algoritme moet je eerst 'k' kiezen, oftewel het aantal clusters dat je wilt vormen. Daarna bepaalt het algoritme het middelpunt van een cluster en groepeert het gegevens rond dat punt. [K-means-clustering](https://wikipedia.org/wiki/K-means_clustering) is een populaire vorm van centroïdeclustering. Het middelpunt wordt bepaald door het dichtstbijzijnde gemiddelde; daar komt de naam vandaan. De gekwadrateerde afstand tot het cluster wordt geminimaliseerd.
 
-   ![Centroid clustering Infographic](../../../../translated_images/nl/centroid.097fde836cf6c918.webp)
-   > Infographic door [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infographic over centroïdeclustering](../../../../translated_images/nl/centroid.097fde836cf6c918.webp)
+   > Infographic van [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Op distributie gebaseerde clustering**. Gebaseerd op statistische modellering, richt distributiegebaseerde clustering zich op het bepalen van de waarschijnlijkheid dat een datapunt tot een cluster behoort, en wijst het dienovereenkomstig toe. Gaussiaanse mengsels behoren tot dit type.
+- **Distributiegebaseerde clustering**. Distributiegebaseerde clustering is gebaseerd op statistische modellering en richt zich op het bepalen van de waarschijnlijkheid dat een datapunt tot een cluster behoort. Op basis daarvan wordt het punt aan een cluster toegewezen. Gaussische mengmodellen behoren tot dit type.
 
-- **Dichtheidsgebaseerde clustering**. Datapunten worden toegewezen aan clusters op basis van hun dichtheid, of hun groepering rondom elkaar. Datapunten die ver van de groep liggen, worden beschouwd als uitschieters of ruis. DBSCAN, Mean-shift en OPTICS behoren tot dit type clustering.
+- **Dichtheidsgebaseerde clustering**. Datapunten worden aan clusters toegewezen op basis van hun dichtheid, ofwel de mate waarin ze bij elkaar zijn gegroepeerd. Datapunten die ver van de groep liggen, worden beschouwd als uitschieters of ruis. DBSCAN, Mean-shift en OPTICS behoren tot dit type clustering.
 
-- **Rastersgebaseerde clustering**. Voor multidimensionale datasets wordt een raster gemaakt en wordt de data verdeeld over de cellen van het raster, waardoor clusters ontstaan.
+- **Rastergebaseerde clustering**. Voor multidimensionale datasets wordt een raster gemaakt en worden de gegevens over de cellen van het raster verdeeld. Zo ontstaan clusters.
 
-## Oefening - cluster je data
+## Oefening — cluster je gegevens
 
-Clustering als techniek wordt sterk ondersteund door goede visualisatie, dus laten we beginnen met het visualiseren van onze muziekdata. Deze oefening helpt ons te beslissen welke clusteringmethode we het beste kunnen gebruiken voor de aard van deze data.
+Clustering als techniek werkt veel beter met goede visualisaties. Laten we daarom beginnen met het visualiseren van onze muziekgegevens. Deze oefening helpt ons bepalen welke clusteringmethoden het meest geschikt zijn voor de aard van deze gegevens.
 
 1. Open het [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) bestand in deze map.
 
-1. Importeer het `Seaborn`-pakket voor goede datavisualisatie.
+1. Importeer het `Seaborn` pakket voor goede datavisualisatie.
 
     ```python
     !pip install seaborn
     ```
 
-1. Voeg de songdata toe van [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Laad een dataframe met wat gegevens over de nummers. Maak je klaar om deze data te verkennen door de bibliotheken te importeren en de data uit te dumpen:
+1. Voeg de liedgegevens uit [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Laad een dataframe met enkele gegevens over de liedjes. Bereid je voor om deze gegevens te verkennen door de bibliotheken te importeren en de gegevens weer te geven:
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@ Clustering als techniek wordt sterk ondersteund door goede visualisatie, dus lat
     df.head()
     ```
 
-    Bekijk de eerste paar datalijnen:
+    Bekijk de eerste paar regels met gegevens:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@ Clustering als techniek wordt sterk ondersteund door goede visualisatie, dus lat
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Krijg wat informatie over de dataframe, door `info()` aan te roepen:
+1. Verkrijg informatie over het dataframe met `info()`:
 
     ```python
     df.info()
     ```
 
-   De output ziet er als volgt uit:
+   De uitvoer ziet er als volgt uit:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,7 +163,7 @@ Clustering als techniek wordt sterk ondersteund door goede visualisatie, dus lat
     memory usage: 66.4+ KB
     ```
 
-1. Controleer dubbel op null waarden, door `isnull()` aan te roepen en te verifiëren dat de som 0 is:
+1. Controleer nogmaals op nullwaarden met `isnull()` en controleer of de som 0 is:
 
     ```python
     df.isnull().sum()
@@ -192,7 +191,7 @@ Clustering als techniek wordt sterk ondersteund door goede visualisatie, dus lat
     dtype: int64
     ```
 
-1. Beschrijf de data:
+1. Beschrijf de gegevens:
 
     ```python
     df.describe()
@@ -209,11 +208,11 @@ Clustering als techniek wordt sterk ondersteund door goede visualisatie, dus lat
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Als we werken met clustering, een onbewaakte methode die geen gelabelde data vereist, waarom tonen we deze data dan met labels? In de data-exploratiefase zijn ze handig, maar ze zijn niet noodzakelijk voor de clustering-algoritmes om te werken. Je zou net zo goed de kolomkoppen kunnen verwijderen en naar de data verwijzen op kolomnummer.
+> 🤔 Als we met clustering werken, een ongesuperviseerde methode waarvoor geen gelabelde gegevens nodig zijn, waarom tonen we deze gegevens dan met labels? Tijdens de verkennende gegevensanalyse zijn ze handig, maar voor de clusteringalgoritmen zijn ze niet nodig. Je kunt de kolomkoppen net zo goed verwijderen en naar de gegevens verwijzen aan de hand van kolomnummers. 
 
-Bekijk de algemene waarden van de data. Let op dat populariteit '0' kan zijn, wat nummers toont die geen ranking hebben. Laten we die snel verwijderen.
+Bekijk de algemene waarden van de gegevens. Merk op dat popularity '0' kan zijn; dat betekent dat nummers geen rangschikking hebben. Laten we die straks verwijderen.
 
-1. Gebruik een staafdiagram om de meest populaire genres te vinden:
+1. Gebruik een staafdiagram om de populairste genres te vinden:
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@ Bekijk de algemene waarden van de data. Let op dat populariteit '0' kan zijn, wa
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![meest populair](../../../../translated_images/nl/popular.9c48d84b3386705f.webp)
+    ![populairste](../../../../translated_images/nl/popular.9c48d84b3386705f.webp)
 
-✅ Als je meer topwaarden wilt zien, verander dan de top `[:5]` in een hogere waarde, of verwijder het om alles te zien.
+✅ Als je meer van de hoogste waarden wilt zien, wijzig dan de waarde van top `[:5]` in een hogere waarde, of verwijder deze om alles te zien.
 
-Let op, wanneer het topgenre wordt beschreven als 'Missing', betekent dit dat Spotify het niet heeft geclassificeerd, dus laten we het verwijderen.
+Let op: als het topgenre wordt aangeduid als 'Missing', betekent dat dat Spotify het niet heeft geclassificeerd. Laten we het dus verwijderen.
 
-1. Verwijder missende data door deze eruit te filteren
+1. Verwijder ontbrekende gegevens door ze eruit te filteren
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@ Let op, wanneer het topgenre wordt beschreven als 'Missing', betekent dit dat Sp
     plt.title('Top genres',color = 'blue')
     ```
 
-    Controleer nu opnieuw de genres:
+    Controleer nu de genres opnieuw:
 
-    ![meest populair](../../../../translated_images/nl/all-genres.1d56ef06cefbfcd6.webp)
+    ![most popular](../../../../translated_images/nl/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Bij verreweg domineren de top drie genres deze dataset. Laten we ons concentreren op `afro dancehall`, `afropop` en `nigerian pop`, filter daarnaast de dataset om alles met een populariteitswaarde van 0 te verwijderen (wat betekent dat het niet geclassificeerd werd met een populariteit in de dataset en kan worden beschouwd als ruis voor onze doeleinden):
+1. De drie populairste genres domineren veruit deze dataset. Laten we ons richten op `afro dancehall`, `afropop`, en `nigerian pop`filter daarnaast de dataset zodat alles met een popularity-waarde van 0 wordt verwijderd (wat betekent dat het geen popularity-classificatie in de dataset heeft gekregen en voor onze doeleinden als ruis kan worden beschouwd):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@ Let op, wanneer het topgenre wordt beschreven als 'Missing', betekent dit dat Sp
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Doe een snelle test om te zien of de data op een bijzonder sterke manier correleert:
+1. Voer een snelle test uit om te zien of de gegevens op een bijzonder sterke manier correleren:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -268,19 +269,19 @@ Let op, wanneer het topgenre wordt beschreven als 'Missing', betekent dit dat Sp
 
     ![correlaties](../../../../translated_images/nl/correlation.a9356bb798f5eea5.webp)
 
-    De enige sterke correlatie is tussen `energy` en `loudness`, wat niet zo verrassend is, aangezien harde muziek meestal vrij energiek is. Verder zijn de correlaties relatief zwak. Het zal interessant zijn om te zien wat een clustering-algoritme van deze data kan maken.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Let op dat correlatie geen causaliteit impliceert! We hebben bewijs van correlatie maar geen bewijs van causaliteit. Een [grappige website](https://tylervigen.com/spurious-correlations) heeft enkele visuals die dit punt benadrukken.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Is er enige convergentie in deze dataset rond de waargenomen populariteit en dansbaarheid van een nummer? Een FacetGrid laat zien dat er concentrische cirkels zijn die overeenkomen, ongeacht het genre. Zou het kunnen dat Nigeriaanse smaken convergeren op een bepaald niveau van dansbaarheid voor dit genre?
+Is er in deze dataset sprake van convergentie tussen de waargenomen populariteit en danceability van een nummer? Een FacetGrid laat zien dat er concentrische cirkels zijn die op één lijn liggen, ongeacht het genre. Zou het kunnen dat de Nigeriaanse muzieksmaak voor dit genre samenkomt op een bepaald niveau van danceability?  
 
 ✅ Probeer verschillende datapunten (energy, loudness, speechiness) en meer of andere muziekgenres. Wat kun je ontdekken? Bekijk de `df.describe()` tabel om de algemene spreiding van de datapunten te zien.
 
-### Oefening - datadistributie
+### Oefening - gegevensverdeling
 
-Zijn deze drie genres significant verschillend in de perceptie van hun dansbaarheid, gebaseerd op hun populariteit?
+Verschillen deze drie genres wezenlijk in de waargenomen danceability, op basis van hun populariteit?
 
-1. Onderzoek de datadistributie van onze top drie genres voor populariteit en dansbaarheid langs gegeven x- en y-assen.
+1. Bekijk de verdeling van populariteit en danceability voor onze drie populairste genres langs een gegeven x- en y-as.
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@ Zijn deze drie genres significant verschillend in de perceptie van hun dansbaarh
     )
     ```
 
-    Je kunt concentrische cirkels ontdekken rond een algemeen convergentiepunt, die de spreiding van punten laten zien.
+    Je kunt concentrische cirkels rond een algemeen convergentiepunt ontdekken, die de verdeling van de punten laten zien.
 
-    > 🎓 Let op dat dit voorbeeld een KDE (Kernel Density Estimate) grafiek gebruikt die de data vertegenwoordigt met een continue kansdichtheidscurve. Dit stelt ons in staat data te interpreteren wanneer we met meerdere distributies werken.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Over het algemeen lijnen de drie genres vrij losjes uit in termen van hun populariteit en dansbaarheid. Het bepalen van clusters in deze losjes-uitgelijnde data zal een uitdaging zijn:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
-    ![distributie](../../../../translated_images/nl/distribution.9be11df42356ca95.webp)
+    ![distribution](../../../../translated_images/nl/distribution.9be11df42356ca95.webp)
 
-1. Maak een scatterplot:
+1. Maak een spreidingsdiagram:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,25 +309,25 @@ Zijn deze drie genres significant verschillend in de perceptie van hun dansbaarh
        .add_legend()
     ```
 
-    Een scatterplot van dezelfde assen toont een vergelijkbaar patroon van convergentie
+    Een spreidingsdiagram met dezelfde assen vertoont een vergelijkbaar convergentiepatroon
 
     ![Facetgrid](../../../../translated_images/nl/facetgrid.9b2e65ce707eba1f.webp)
 
-Over het algemeen kun je voor clustering scatterplots gebruiken om clusters van data te tonen, dus het beheersen van dit type visualisatie is erg nuttig. In de volgende les zullen we deze gefilterde data nemen en k-means clustering gebruiken om groepen in deze data te ontdekken die op interessante manieren overlappen.
+Over het algemeen kun je spreidingsdiagrammen gebruiken om clusters van gegevens weer te geven. Daarom is het erg nuttig om dit type visualisatie goed te beheersen. In de volgende les gebruiken we deze gefilterde gegevens voor k-means-clustering om groepen in de gegevens te ontdekken die op interessante manieren lijken te overlappen.
 
 ---
 
-## 🚀Uitdaging
+## 🚀 Uitdaging
 
-Ter voorbereiding op de volgende les, maak een diagram over de verschillende clustering-algoritmes die je kunt ontdekken en gebruiken in een productieomgeving. Welke soorten problemen probeert clustering op te lossen?
+Maak ter voorbereiding op de volgende les een overzicht van de verschillende clusteringalgoritmen die je zou kunnen tegenkomen en gebruiken in een productieomgeving. Welke problemen probeert clustering op te lossen?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Voordat je clustering-algoritmen toepast, is het, zoals we hebben geleerd, een goed idee om de aard van je dataset te begrijpen. Lees meer over dit onderwerp [hier](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Voordat je clusteringalgoritmen toepast, is het zoals we hebben geleerd een goed idee om de aard van je dataset te begrijpen. Lees hier meer over [hier](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Dit nuttige artikel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) leidt je door de verschillende manieren waarop diverse clustering-algoritmes zich gedragen, gegeven verschillende datavormen.
+[Dit nuttige artikel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) leidt je langs de verschillende manieren waarop uiteenlopende clusteringalgoritmen zich gedragen bij verschillende gegevensvormen.
 
 ## Opdracht
 

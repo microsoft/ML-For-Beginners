@@ -1,16 +1,18 @@
-# Maak een Regressiemodel
+# Een regressiemodel maken
 
 ## Instructies
 
-In deze les is uitgelegd hoe je een model kunt bouwen met zowel Lineaire als Polynomiale Regressie. Gebruik deze kennis om een dataset te vinden of gebruik een van de ingebouwde sets van Scikit-learn om een nieuw model te bouwen. Leg in je notebook uit waarom je de gekozen techniek hebt gebruikt en toon de nauwkeurigheid van je model. Als het model niet nauwkeurig is, leg dan uit waarom.
+In deze les heb je gezien hoe je een model bouwt met zowel lineaire als polynomiale regressie. Gebruik deze kennis om een dataset te vinden of een van de ingebouwde datasets van Scikit-learn te gebruiken en een nieuw model te bouwen. Leg in je notebook uit waarom je voor de gekozen techniek hebt gekozen en toon de nauwkeurigheid van je model aan. Als het model niet nauwkeurig is, leg dan uit waarom.
 
-## Rubriek
+## Beoordelingsrubriek
 
-| Criteria | Uitzonderlijk                                                | Voldoende                  | Moet Verbeterd Worden           |
+| Criteria | Uitstekend                                                    | Voldoende                   | Verbetering nodig               |
 | -------- | ------------------------------------------------------------ | -------------------------- | ------------------------------- |
-|          | presenteert een compleet notebook met een goed gedocumenteerde oplossing | de oplossing is incompleet | de oplossing is gebrekkig of bevat fouten |
+|          | presenteert een volledig notebook met een goed gedocumenteerde oplossing | de oplossing is onvolledig | de oplossing bevat fouten of bugs |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,336 +1,148 @@
 # AGENTS.md
 
+הנחיות לסוכני קידוד העובדים ב **Machine Learning for Beginners**. להקדמה המיועדת לבני אדם, קראו את [README.md](README.md). הכללים לאנשים מופיעים ב [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) וב [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## אין לערוך תרגומים
+
+`translations/`, `translated_images/` וכל תיקייה מקוננת בשם `translations` או `translated_images` נוצרות אוטומטית על ידי Co-op Translator.
+
+- לעולם אל תערכו, תבדקו סגנון, תפעילו, תאמתו, תבדקו קישורים, תשנו שם, תעבירו או תמחקו קבצים בנתיבים האלה.
+- לעולם אל תתרגמו תוכן באופן ידני. ערכו רק את המקור באנגלית; צינור התרגום יטפל בו.
+- אל תכללו את הנתיבים האלה באף סקריפט, חיפוש, מסנן נתיבים של תהליך עבודה או דוח שתוסיפו.
+- יש לבקש ממגישי בקשת משיכה שערכו ידנית קבצים מתורגמים להסיר אותם.
+- הכלל הזה חל גם על תיקיות מקוננות המשמשות יישומים, כולל `quiz-app/src/assets/translations/`. אל תבדקו או תריצו פקודות שקוראות קבצים בתיקיות האלה; התייחסו אליהן כלא זמינות ודווחו אם הדבר מונע בדיקה שהתבקשה.
+
 ## סקירת הפרויקט
 
-זהו **למידת מכונה למתחילים**, תוכנית לימודים מקיפה בת 12 שבועות ו-26 שיעורים המכסה מושגים קלאסיים בלמידת מכונה באמצעות Python (בעיקר עם Scikit-learn) ו-R. המאגר נועד להיות משאב לימוד בקצב אישי עם פרויקטים מעשיים, חידונים ומשימות. כל שיעור חוקר מושגים בלמידת מכונה דרך נתונים מעולם האמיתי ממגוון תרבויות ואזורים ברחבי העולם.
+קורס חינמי בן 12 שבועות ו-26 שיעורים בלמידת מכונה קלאסית למתחילים. בכל שיעור משתמשים בנתונים אמיתיים מתרבויות ברחבי העולם, לכן שמרו על הנושא של "מסע מסביב לעולם", על סדר השיעורים ועל הטון הידידותי.
 
-רכיבים מרכזיים:
-- **תוכן חינוכי**: 26 שיעורים המכסים מבוא ללמידת מכונה, רגרסיה, סיווג, אשכולות, NLP, סדרות זמן ולמידת חיזוק
-- **אפליקציית חידונים**: אפליקציה מבוססת Vue.js עם הערכות לפני ואחרי השיעור
-- **תמיכה רב-שפתית**: תרגומים אוטומטיים ליותר מ-40 שפות באמצעות GitHub Actions
-- **תמיכה בשתי שפות**: שיעורים זמינים גם ב-Python (מחברות Jupyter) וגם ב-R (קבצי R Markdown)
-- **למידה מבוססת פרויקטים**: כל נושא כולל פרויקטים ומשימות מעשיות
+| תיקייה | נושא |
+| --- | --- |
+| `1-Introduction/` | יסודות למידת מכונה, היסטוריה, הוגנות, טכניקות |
+| `2-Regression/` | רגרסיה עם Python ו-R |
+| `3-Web-App/` | יישום Flask שמגיש מודל שנשמר באמצעות pickle |
+| `4-Classification/` | מסווגים, וכן יישום ONNX שב `4-Applied/` |
+| `5-Clustering/` | אשכולות |
+| `6-NLP/` | עיבוד שפה טבעית |
+| `7-TimeSeries/` | חיזוי באמצעות ARIMA ו-SVR |
+| `8-Reinforcement/` | Q-learning ו-Gymnasium |
+| `9-Real-World/` | יישומים ובינה מלאכותית אחראית |
+| `quiz-app/` | יישום חידונים עם Vue 3 ו-Vite (52 חידונים) |
+| `index.html` | אתר Docsify (ללא שלב בנייה) |
 
-## מבנה המאגר
-
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
-
-כל תיקיית שיעור מכילה בדרך כלל:
-- `README.md` - תוכן השיעור הראשי
-- `notebook.ipynb` - מחברת Jupyter ב-Python
-- `solution/` - קוד פתרון (גרסאות Python ו-R)
-- `assignment.md` - תרגילים מעשיים
-- `images/` - משאבים חזותיים
+תיקיית שיעור כוללת בדרך כלל `README.md`, `notebook.ipynb`, `solution/` (מחברת Python ו `solution/R/*.rmd`), `assignment.md` ו `images/`. השאירו את scikit-learn כספריית הליבה. למידה עמוקה שייכת ל-AI-for-Beginners, לא לכאן.
 
 ## פקודות התקנה
 
-### לשיעורי Python
-
-רוב השיעורים משתמשים במחברות Jupyter. התקן את התלויות הנדרשות:
+בדקו את המקור באנגלית בלבד (checkout דליל, והריצו פעם אחת לאחר השיבוט):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### לשיעורי R
-
-שיעורי R נמצאים בתיקיות `solution/R/` כקבצי `.rmd` או `.ipynb`:
+סביבת Python (Python 3.11 ואילך):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### לאפליקציית החידונים
+סביבת R (פתחו את הקבצים `.rmd` ב-RStudio או ב-VS Code):
 
-אפליקציית החידונים היא אפליקציה מבוססת Vue.js שנמצאת בתיקיית `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+יישום החידונים (Node.js 22.12 ואילך). בהתאם לאיסור על תרגומים, אל תפעילו את היישום ואל תריצו בדיקות חידונים או את פקודת הבנייה/build: `quiz-app/src/assets/translations/` הן טוענות את התיקייה המקוננת. CI מתקין תלויות ובודק סגנון רק של קובצי מקור שאינם תרגומים.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### לאתר התיעוד
-
-כדי להפעיל את התיעוד באופן מקומי:
+אתר Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## זרימת עבודה לפיתוח
-
-### עבודה עם מחברות שיעור
-
-1. נווט לתיקיית השיעור (לדוגמה, `2-Regression/1-Tools/`)
-2. פתח את מחברת Jupyter:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. עבד דרך תוכן השיעור והתרגילים
-4. בדוק פתרונות בתיקיית `solution/` במידת הצורך
-
-### פיתוח ב-Python
-
-- השיעורים משתמשים בספריות סטנדרטיות של מדעי הנתונים ב-Python
-- מחברות Jupyter ללמידה אינטראקטיבית
-- קוד פתרון זמין בתיקיית `solution/` של כל שיעור
-
-### פיתוח ב-R
-
-- שיעורי R נמצאים בפורמט `.rmd` (R Markdown)
-- פתרונות ממוקמים בתיקיות משנה `solution/R/`
-- השתמש ב-RStudio או Jupyter עם ליבת R להפעלת מחברות R
-
-### פיתוח אפליקציית החידונים
+ייצוא ל-PDF (Node.js 22 ואילך, וכן Google Chrome או Microsoft Edge). `export-pdf.mjs` ממיר את השיעורים המפורטים ב `docs/_sidebar.md` ל `pdf/readme.pdf`. הוא לעולם אינו קורא, מקשר או מבקש תיקיות תרגום, והדפדפן עשוי לטעון תמונות מקומיות באנגלית בלבד. קובצי HTML של השיעורים מנותחים ומנוקים מסקריפטים ומתוכן פעיל אחר, והדף מוצג כאשר JavaScript מושבת. הגדירו את `PDF_BROWSER_PATH` כדי להשתמש בדפדפן אחר מבוסס Chromium. `pdf/readme.pdf` הוא העותק שפורסם, לכן אל תבצעו commit ל-PDF שנוצר מחדש עם שינויים לא קשורים.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## הוראות בדיקה
-
-### בדיקת אפליקציית החידונים
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**הערה**: זהו בעיקר מאגר תוכנית לימודים חינוכית. אין בדיקות אוטומטיות לתוכן השיעורים. האימות מתבצע באמצעות:
-- השלמת תרגילי השיעור
-- הפעלת תאים במחברות בהצלחה
-- בדיקת הפלט מול התוצאות הצפויות בפתרונות
-
-## הנחיות לסגנון קוד
-
-### קוד Python
-- עקוב אחר הנחיות הסגנון של PEP 8
-- השתמש בשמות משתנים ברורים ותיאוריים
-- הוסף הערות לפעולות מורכבות
-- מחברות Jupyter צריכות לכלול תאי Markdown המסבירים מושגים
-
-### JavaScript/Vue.js (אפליקציית חידונים)
-- עקוב אחר מדריך הסגנון של Vue.js
-- תצורת ESLint ב-`quiz-app/package.json`
-- הפעל `npm run lint` לבדיקה ותיקון אוטומטי של בעיות
-
-### תיעוד
-- קבצי Markdown צריכים להיות ברורים ומובנים היטב
-- כלול דוגמאות קוד בבלוקים מוקפים
-- השתמש בקישורים יחסיים להפניות פנימיות
-- עקוב אחר מוסכמות העיצוב הקיימות
-
-## בנייה ופריסה
-
-### פריסת אפליקציית החידונים
-
-ניתן לפרוס את אפליקציית החידונים ל-Azure Static Web Apps:
-
-1. **דרישות מוקדמות**:
-   - חשבון Azure
-   - מאגר GitHub (כבר משוכפל)
-
-2. **פריסה ל-Azure**:
-   - צור משאב Azure Static Web App
-   - התחבר למאגר GitHub
-   - הגדר מיקום אפליקציה: `/quiz-app`
-   - הגדר מיקום פלט: `dist`
-   - Azure יוצר באופן אוטומטי זרימת עבודה של GitHub Actions
-
-3. **זרימת עבודה של GitHub Actions**:
-   - קובץ זרימת עבודה נוצר ב-`.github/workflows/azure-static-web-apps-*.yml`
-   - נבנה ונפרס באופן אוטומטי בעת דחיפה לענף הראשי
-
-### PDF של תיעוד
-
-צור PDF מהתיעוד:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## זרימת עבודה לתרגום
+Codespaces ומכולות פיתוח: פתחו את המאגר ב-Codespace. `.devcontainer/` מספק Python ו-Node. לאחר ההפעלה, הריצו את פקודות Python שלמעלה.
 
-**חשוב**: תרגומים מתבצעים באופן אוטומטי באמצעות GitHub Actions עם Co-op Translator.
+## פקודות בנייה ובדיקה
 
-- תרגומים נוצרים אוטומטית כאשר שינויים נדחפים לענף `main`
-- **אין לתרגם תוכן באופן ידני** - המערכת מטפלת בכך
-- זרימת עבודה מוגדרת ב-`.github/workflows/co-op-translator.yml`
-- משתמש בשירותי Azure AI/OpenAI לתרגום
-- תומך ביותר מ-40 שפות
-
-## הנחיות לתרומה
-
-### עבור תורמי תוכן
-
-1. **שכפל את המאגר** ויצור ענף תכונה
-2. **בצע שינויים בתוכן השיעור** אם מוסיפים/מעדכנים שיעורים
-3. **אין לשנות קבצים מתורגמים** - הם נוצרים אוטומטית
-4. **בדוק את הקוד שלך** - ודא שכל תאי המחברות פועלים בהצלחה
-5. **אמת קישורים ותמונות** פועלים כראוי
-6. **שלח בקשת משיכה** עם תיאור ברור
-
-### הנחיות לבקשת משיכה
-
-- **פורמט כותרת**: `[Section] תיאור קצר של השינויים`
-  - דוגמה: `[Regression] תיקון שגיאת כתיב בשיעור 5`
-  - דוגמה: `[Quiz-App] עדכון תלויות`
-- **לפני שליחה**:
-  - ודא שכל תאי המחברות פועלים ללא שגיאות
-  - הפעל `npm run lint` אם משנים את quiz-app
-  - אמת עיצוב Markdown
-  - בדוק כל דוגמאות קוד חדשות
-- **PR חייב לכלול**:
-  - תיאור השינויים
-  - סיבת השינויים
-  - צילומי מסך אם יש שינויים בממשק המשתמש
-- **קוד התנהגות**: עקוב אחר [קוד ההתנהגות של Microsoft Open Source](CODE_OF_CONDUCT.md)
-- **CLA**: תצטרך לחתום על הסכם רישיון התורם
-
-## מבנה השיעור
-
-כל שיעור עוקב אחר דפוס עקבי:
-
-1. **חידון לפני ההרצאה** - בדיקת ידע בסיסי
-2. **תוכן השיעור** - הוראות והסברים כתובים
-3. **הדגמות קוד** - דוגמאות מעשיות במחברות
-4. **בדיקות ידע** - אימות הבנה לאורך השיעור
-5. **אתגר** - יישום מושגים באופן עצמאי
-6. **משימה** - תרגול מורחב
-7. **חידון לאחר ההרצאה** - הערכת תוצאות הלמידה
-
-## הפניות לפקודות נפוצות
+לפני שתסיימו, הריצו את הפקודות המתאימות לשינוי שלכם. CI משתמש באותן פקודות.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## משאבים נוספים
+- **שיעורי R:** התקינו חבילות מתוך `r-packages.txt` באמצעות `pak`, ואז רנדרו שיעור אחד באמצעות `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **קישורים:** `lychee` בודק Markdown באנגלית. תהליך העבודה ב `.github/workflows/validate-content.yml` מציג את הארגומנטים ואת החרגות הנתיבים המדויקים. תקנו קישורים שבורים או החליפו אותם. הוסיפו כתובת URL מדויקת ל `.lycheeignore` רק לאחר שאישרתם שהדף פעיל אך חוסם בודקים אוטומטיים. הוסיפו עוגן לכל חריגה, כדי שדפים אחרים באותו מארח ימשיכו להיבדק.
+- **דילוג על מחברות:** `.github/scripts/run_notebooks.py` מפרט דוגמאות שאי אפשר להריץ ללא השגחה, משום שהן משמשות כנקודת התחלה או דורשות מערכי נתונים או חבילות חיצוניים. כישלון בכל בלוק של מחברת שהורצה גורם לכישלון האימות; הסירו דילוג לאחר שהתנאי המקדים מתקיים. הטבלה שלה `LONG_RUNNING` מציגה את הפתרון של Gymnasium, שאורך האימון שלו כ-5 עד 7 דקות, עם זמן קצוב ארוך יותר לכל תא.
 
-- **אוסף Microsoft Learn**: [מודולים של למידת מכונה למתחילים](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **אפליקציית חידונים**: [חידונים מקוונים](https://ff-quizzes.netlify.app/en/ml/)
-- **לוח דיונים**: [דיונים ב-GitHub](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **הדרכות וידאו**: [רשימת השמעה ביוטיוב](https://aka.ms/ml-beginners-videos)
+## סגנון קוד ומוסכמות תוכן
 
-## טכנולוגיות מרכזיות
+- כתבו קוד Python לפי PEP 8, עם שמות ברורים והערות קצרות לשלבים מורכבים.
+- השתמשו בממשקי API עדכניים: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` במקום `append`, השמה במקום `inplace=True`, `gymnasium` במקום `gym`, ואל תשתמשו בכינויים שהוסרו מ-NumPy, כגון `np.float` או `np.int`.
+- מחברות: נקו את הפלטים או הריצו אותן מחדש, כך שלא יופיעו בהם עקבות מחסנית או אזהרות על הוצאה משימוש. הגדירו `random_state` לכל דבר אקראי, כדי שהתוצאות יהיו ניתנות לשחזור. לעולם אל תשמרו סודות, אסימונים או נתיבים אישיים.
+- כתיבה: ידידותית למתחילים, מזמינה ומעודדת. הגדירו כל מונח כשהוא מופיע לראשונה, ופַּתחו את הקוד בהדרגה, מפשוט למורכב.
+- שמרו על מבנה השיעור: README, מחברת, פתרון, משימה וחידונים. שמרו על יציבות של מספרי שיעורים, מזהי חידונים, שמות מערכי נתונים וקישורים. אם עליכם לשנות שם של פריט, עדכנו כל הפניה אליו באנגלית.
+- נגישות: טקסט חלופי משמעותי, טקסט תיאורי לקישורים (לעולם לא "כאן"), ורמות כותרת לפי הסדר.
+- שמרו על זהות בין קטעי הקוד שב-README לבין קטעי הקוד במחברת או בפתרון שהם מתארים.
 
-- **Python**: שפת התכנות הראשית לשיעורי למידת מכונה (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: יישום חלופי באמצעות tidyverse, tidymodels, caret
-- **Jupyter**: מחברות אינטראקטיביות לשיעורי Python
-- **R Markdown**: מסמכים לשיעורי R
-- **Vue.js 3**: מסגרת אפליקציית החידונים
-- **Flask**: מסגרת אפליקציות אינטרנט לפריסת מודלים של למידת מכונה
-- **Docsify**: מחולל אתרי תיעוד
-- **GitHub Actions**: CI/CD ותרגומים אוטומטיים
+## תלויות ואבטחה
 
-## שיקולי אבטחה
+- חבילות Python נמצאות ב `requirements.txt` (learners), `requirements-dev.txt` (maintainers), וגם `requirements-onnx.txt` (התלות האופציונלית לבדיקת עשן של ONNX Runtime). לשיעור Flask יש גם `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- חבילות Node נמצאות ב `package.json` (בשורש, עבור ייצוא PDF: `marked`, `parse5`, שמנתחת HTML של שיעורים כדי לאפשר הסרה של תוכן פעיל, וכן `playwright-core`, שמפעילה דפדפן מותקן ואינה מורידה דבר) וגם `quiz-app/package.json`, כל אחת עם `package-lock.json`. קובצי נעילה חייבים להשתמש בכתובות URL של מאגרים ציבוריים.
+- בדקו את הגרסאות העדכניות ב-PyPI, ב-npm ובהערות הגרסה של הפרויקט בזמן העבודה. אל תסתמכו על גרסאות שאתם זוכרים, ותעדו את המקור כשאתם משנים גרסת מינימום או גרסה נעולה.
+- עדכנו נושא אחד בכל פעם, הריצו את הפקודות המתאימות שלמעלה, והשאירו את `npm audit` נקי מממצאים בחומרה גבוהה וקריטית.
+- לעולם אל תבצעו commit לסודות, למפתחות API, לאסימונים או לכתובות URL פרטיות.
+- תהליכי עבודה משתמשים ב `permissions: contents: read` אלא אם משימה זקוקה ליותר, ויש להצמיד פעולות ל-SHA מלא של commit ולציין את הגרסה בהערה.
+- Dependabot פותח עדכונים שבועיים מקובצים עבור pip, npm, devcontainers, Docker ו-GitHub Actions (`.github/dependabot.yml`). מזגו בקשת משיכה של Dependabot רק כאשר הבדיקות עוברות והשינוי הוא עדכון מינורי או תיקון. סמנו עדכונים משמעותיים לבדיקה של מתחזק.
+- Pickle אינו בטוח עבור קבצים שאינם מהימנים. טענו רק מודלים שאימנתם בעצמכם, והשאירו את יישומי האינטרנט כהדגמות לימודיות מקומיות.
 
-- **אין סודות בקוד**: לעולם אל תתחייב מפתחות API או אישורים
-- **תלויות**: שמור על חבילות npm ו-pip מעודכנות
-- **קלט משתמש**: דוגמאות אפליקציות אינטרנט Flask כוללות אימות קלט בסיסי
-- **נתונים רגישים**: מערכי הנתונים לדוגמה הם ציבוריים ולא רגישים
+## הנחיות לבקשות משיכה
 
-## פתרון בעיות
-
-### מחברות Jupyter
-
-- **בעיות ליבה**: הפעל מחדש את הליבה אם תאים נתקעים: Kernel → Restart
-- **שגיאות ייבוא**: ודא שכל החבילות הנדרשות מותקנות עם pip
-- **בעיות נתיב**: הפעל מחברות מתיקייתן המכילה
-
-### אפליקציית חידונים
-
-- **npm install נכשל**: נקה את מטמון npm: `npm cache clean --force`
-- **התנגשויות פורט**: שנה פורט עם: `npm run serve -- --port 8081`
-- **שגיאות בנייה**: מחק `node_modules` והתקן מחדש: `rm -rf node_modules && npm install`
-
-### שיעורי R
-
-- **חבילה לא נמצאה**: התקן עם: `install.packages("package-name")`
-- **המרת RMarkdown**: ודא שחבילת rmarkdown מותקנת
-- **בעיות ליבה**: ייתכן שתצטרך להתקין IRkernel עבור Jupyter
-
-## הערות ספציפיות לפרויקט
-
-- זהו בעיקר **תוכנית לימודים ללמידה**, לא קוד ייצור
-- המיקוד הוא ב-**הבנת מושגים בלמידת מכונה** דרך תרגול מעשי
-- דוגמאות קוד נותנות עדיפות ל-**בהירות על פני אופטימיזציה**
-- רוב השיעורים הם **עצמאיים** וניתן להשלים אותם בנפרד
-- **פתרונות מסופקים** אך הלומדים צריכים לנסות את התרגילים תחילה
-- המאגר משתמש ב-**Docsify** לתיעוד אינטרנטי ללא שלב בנייה
-- **סקצ'נוטים** מספקים סיכומים חזותיים של מושגים
-- **תמיכה רב-שפתית** הופכת את התוכן לנגיש גלובלית
+- צרו ענף מתוך `main` עם שם קצר כמו `fix/regression-lesson-3-typo`. לעולם אל תבצעו force-push אל `main` ואל תעקפו את הגנת הענפים.
+- תבנית כותרת: `[Section] Brief description`, לדוגמה `[Regression] Fix typo in lesson 5`.
+- שמרו על כל בקשת משיכה קטנה וממוקדת בנושא אחד.
+- בתיאור, ציינו מה השתנה ומדוע. קשרו לסוגיות באמצעות `Fixes #123`. תנו קרדיט לתורמים שעל עבודתם התבססתם.
+- לפני פתיחת בקשת משיכה: הריצו את הפקודות הרלוונטיות שלמעלה, בדקו שהקישורים והתמונות פועלים, ואשרו שלא השתנה נתיב תרגום.
+- חתמו על הסכם הרישיון לתורמי Microsoft ופעלו לפי [קוד ההתנהגות](CODE_OF_CONDUCT.md).
+- שינויים ב `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` וב `CONTRIBUTING.md` מחייבים בדיקה של מתחזק אנושי.
 
 ---
 
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עשויים להכיל שגיאות או אי-דיוקים. המסמך המקורי בשפתו המקורית נחשב למקור הסמכותי. למידע קריטי, מומלץ להשתמש בתרגום מקצועי על ידי בני אדם. איננו נושאים באחריות לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

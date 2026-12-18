@@ -1,150 +1,153 @@
-# Postscript: Machine learning in de echte wereld
+# Nawoord: machine learning in de praktijk
 
-![Samenvatting van machine learning in de echte wereld in een sketchnote](../../../../sketchnotes/ml-realworld.png)
+
+![Samenvatting van machine learning in de praktijk in een sketchnote](../../../../translated_images/nl/ml-realworld.26ee274671615577.webp)
 > Sketchnote door [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-In dit curriculum heb je veel manieren geleerd om data voor te bereiden voor training en machine learning-modellen te maken. Je hebt een reeks klassieke regressie-, clustering-, classificatie-, natuurlijke taalverwerking- en tijdreeksmodellen gebouwd. Gefeliciteerd! Nu vraag je je misschien af waar dit allemaal voor dient... wat zijn de toepassingen van deze modellen in de echte wereld?
+In dit curriculum heb je veel manieren geleerd om gegevens voor te bereiden voor training en machinelearningmodellen te maken. Je hebt een reeks klassieke regressie-, clustering-, classificatie-, natuurlijke taalverwerkings- en tijdreeksmodellen gebouwd. Gefeliciteerd! Nu vraag je je misschien af waar dit allemaal voor dient... wat zijn de toepassingen van deze modellen in de praktijk?
 
-Hoewel er in de industrie veel interesse is in AI, die meestal gebruik maakt van deep learning, zijn er nog steeds waardevolle toepassingen voor klassieke machine learning-modellen. Je gebruikt misschien zelfs vandaag al enkele van deze toepassingen! In deze les verken je hoe acht verschillende industrieën en vakgebieden deze soorten modellen gebruiken om hun toepassingen performanter, betrouwbaarder, intelligenter en waardevoller te maken voor gebruikers.
+Hoewel AI, waarvoor doorgaans deep learning wordt gebruikt, veel belangstelling heeft gewekt in de industrie, zijn er nog steeds waardevolle toepassingen voor klassieke machinelearningmodellen. Sommige van deze toepassingen gebruik je misschien vandaag al! In deze les ontdek je hoe acht verschillende bedrijfstakken en vakgebieden dit soort modellen gebruiken om hun toepassingen beter presterend, betrouwbaarder, intelligenter en waardevoller voor gebruikers te maken.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Financiën
 
-De financiële sector biedt veel mogelijkheden voor machine learning. Veel problemen in deze sector lenen zich goed om gemodelleerd en opgelost te worden met ML.
+De financiële sector biedt veel mogelijkheden voor machine learning. Veel problemen op dit gebied lenen zich ervoor om met ML te worden gemodelleerd en opgelost.
 
-### Detectie van creditcardfraude
+### Creditcardfraudedetectie
 
-We hebben eerder in de cursus geleerd over [k-means clustering](../../5-Clustering/2-K-Means/README.md), maar hoe kan dit worden gebruikt om problemen met betrekking tot creditcardfraude op te lossen?
+We hebben eerder in de cursus kennisgemaakt met [k-means-clustering](../../5-Clustering/2-K-Means/README.md) , maar hoe kan dit worden gebruikt om problemen met creditcardfraude op te lossen?
 
-K-means clustering is handig bij een techniek voor het detecteren van creditcardfraude genaamd **outlier detection**. Outliers, of afwijkingen in waarnemingen binnen een dataset, kunnen ons vertellen of een creditcard op normale wijze wordt gebruikt of dat er iets ongewoons gebeurt. Zoals beschreven in het onderstaande artikel, kun je creditcarddata sorteren met een k-means clustering-algoritme en elke transactie toewijzen aan een cluster op basis van hoe afwijkend deze lijkt te zijn. Vervolgens kun je de meest risicovolle clusters evalueren op frauduleuze versus legitieme transacties.
-[Referentie](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+K-means-clustering komt goed van pas bij een techniek voor creditcardfraudedetectie die **uitschieterdetectie**. heet. Uitschieters, of afwijkingen in waarnemingen van een gegevensverzameling, kunnen ons vertellen of een creditcard normaal wordt gebruikt of dat er iets ongebruikelijks aan de hand is. Zoals in het hieronder gelinkte artikel wordt getoond, kun je creditcardgegevens sorteren met een k-means-clusteringsalgoritme en elke transactie toewijzen aan een cluster op basis van de mate waarin deze een uitschieter lijkt. Vervolgens kun je de risicovolste clusters beoordelen op frauduleuze en legitieme transacties.
+[Bron](https://ijariie.com/manuscript/4783)
 
 ### Vermogensbeheer
 
-Bij vermogensbeheer beheert een individu of bedrijf investeringen namens hun klanten. Hun taak is om op lange termijn vermogen te behouden en te laten groeien, dus het is essentieel om investeringen te kiezen die goed presteren.
+Bij vermogensbeheer beheert een persoon of bedrijf beleggingen namens klanten. Het doel is om vermogen op de lange termijn in stand te houden en te laten groeien. Daarom is het essentieel om beleggingen te kiezen die goed presteren.
 
-Een manier om te evalueren hoe een bepaalde investering presteert, is door middel van statistische regressie. [Lineaire regressie](../../2-Regression/1-Tools/README.md) is een waardevol hulpmiddel om te begrijpen hoe een fonds presteert ten opzichte van een benchmark. We kunnen ook afleiden of de resultaten van de regressie statistisch significant zijn, of hoeveel ze de investeringen van een klant zouden beïnvloeden. Je kunt je analyse zelfs verder uitbreiden met meervoudige regressie, waarbij aanvullende risicofactoren worden meegenomen. Voor een voorbeeld van hoe dit zou werken voor een specifiek fonds, bekijk het onderstaande artikel over het evalueren van fondsprestaties met regressie.
-[Referentie](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
+Een manier om te beoordelen hoe een bepaalde belegging presteert, is met statistische regressie. [Lineaire regressie](../../2-Regression/1-Tools/README.md) is een waardevol hulpmiddel om te begrijpen hoe een fonds presteert ten opzichte van een bepaalde benchmark. We kunnen ook afleiden of de regressieresultaten statistisch significant zijn en in welke mate ze van invloed zouden zijn op de beleggingen van een klant. Je kunt je analyse zelfs verder uitbreiden met meervoudige regressie, waarbij aanvullende risicofactoren kunnen worden meegenomen. Bekijk het onderstaande artikel over het evalueren van fondsprestaties met behulp van regressie voor een voorbeeld van hoe dit voor een specifiek fonds werkt.
+[Bron](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Onderwijs
 
-De onderwijssector is ook een zeer interessant gebied waar ML kan worden toegepast. Er zijn interessante problemen aan te pakken, zoals het detecteren van fraude bij toetsen of essays, of het beheren van (onbedoelde) vooringenomenheid in het correctieproces.
+Ook het onderwijs is een zeer interessant gebied voor de toepassing van ML. Er zijn interessante problemen om aan te pakken, zoals het opsporen van fraude bij toetsen of essays, of het beheersen van vooroordelen, al dan niet onbedoeld, tijdens het nakijken.
 
-### Voorspellen van studentengedrag
+### Gedrag van studenten voorspellen
 
-[Coursera](https://coursera.com), een online aanbieder van open cursussen, heeft een geweldige techblog waar ze veel technische beslissingen bespreken. In deze casestudy hebben ze een regressielijn uitgezet om te proberen een correlatie te vinden tussen een lage NPS (Net Promoter Score) en het behoud of uitval van cursisten.
-[Referentie](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
+[Coursera](https://www.coursera.org/), een aanbieder van gratis online cursussen, heeft een interessante technische blog waarin allerlei technische beslissingen worden besproken. In deze casestudy tekenden ze een regressielijn om mogelijke verbanden te onderzoeken tussen een lage NPS (Net Promoter Score) -beoordeling en het afronden of voortijdig afbreken van een cursus.
+[Bron](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Vooringenomenheid verminderen
+### Vooroordelen beperken
 
-[Grammarly](https://grammarly.com), een schrijfassistent die controleert op spelling- en grammaticafouten, gebruikt geavanceerde [natuurlijke taalverwerkingssystemen](../../6-NLP/README.md) in al zijn producten. Ze publiceerden een interessante casestudy in hun techblog over hoe ze omgingen met genderbias in machine learning, wat je hebt geleerd in onze [introductieles over eerlijkheid](../../1-Introduction/3-fairness/README.md).
-[Referentie](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
+[Grammarly](https://grammarly.com), een schrijfassistent die spelling- en grammaticafouten controleert, maakt in zijn producten gebruik van geavanceerde [systemen voor natuurlijke taalverwerking](../../6-NLP/README.md) . Op hun technische blog publiceerden ze een interessante casestudy over hoe ze genderbias in machine learning aanpakten, iets waarover je hebt geleerd in onze [inleidende les over eerlijkheid](../../1-Introduction/3-fairness/README.md).
+[Bron](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
-## 👜 Retail
+## 👜 Detailhandel
 
-De retailsector kan zeker profiteren van het gebruik van ML, van het creëren van een betere klantreis tot het optimaal beheren van voorraad.
+De detailhandel kan zeker profiteren van ML, van het creëren van een betere klantreis tot het optimaal aanvullen van de voorraad.
 
-### Personaliseren van de klantreis
+### De klantreis personaliseren
 
-Bij Wayfair, een bedrijf dat huishoudelijke artikelen zoals meubels verkoopt, is het helpen van klanten om de juiste producten te vinden voor hun smaak en behoeften van groot belang. In dit artikel beschrijven ingenieurs van het bedrijf hoe ze ML en NLP gebruiken om "de juiste resultaten voor klanten naar voren te brengen". Hun Query Intent Engine is gebouwd om entiteiten te extraheren, classifiers te trainen, assets en meningen te extraheren, en sentimenten te taggen in klantbeoordelingen. Dit is een klassiek voorbeeld van hoe NLP werkt in online retail.
-[Referentie](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
+Bij Wayfair, een bedrijf dat woonartikelen zoals meubels verkoopt, is het van essentieel belang om klanten te helpen de juiste producten te vinden die bij hun smaak en behoeften passen. In dit artikel beschrijven ingenieurs van het bedrijf hoe ze ML en NLP gebruiken om "de juiste resultaten voor klanten naar voren te halen". Hun Query Intent Engine is met name ontwikkeld voor entiteitsextractie, het trainen van classificatiemodellen, het extraheren van aspecten en meningen en het labelen van sentiment in klantbeoordelingen. Dit is een klassieke toepassing van NLP in de online detailhandel.
+[Bron](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Voorraadbeheer
 
-Innovatieve, flexibele bedrijven zoals [StitchFix](https://stitchfix.com), een abonnementsservice die kleding naar consumenten verzendt, vertrouwen sterk op ML voor aanbevelingen en voorraadbeheer. Hun stylingteams werken zelfs samen met hun merchandisingteams: "een van onze datawetenschappers experimenteerde met een genetisch algoritme en paste het toe op kleding om te voorspellen wat een succesvol kledingstuk zou zijn dat vandaag nog niet bestaat. We brachten dat naar het merchandisingteam en nu kunnen ze dat als hulpmiddel gebruiken."
-[Referentie](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
+Innovatieve, flexibele bedrijven zoals [StitchFix](https://stitchfix.com), een abonnementsdienst die kleding naar consumenten verstuurt, zijn sterk afhankelijk van ML voor aanbevelingen en voorraadbeheer. Hun stylingteams werken nauw samen met hun merchandisingteams. Zo vertelt het bedrijf: "Een van onze datawetenschappers experimenteerde met een genetisch algoritme en paste het toe op kleding om te voorspellen welk kledingstuk dat vandaag nog niet bestaat succesvol zou zijn. We legden dat voor aan het merchandisingteam en nu kunnen ze het als hulpmiddel gebruiken."
+[Bron](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Gezondheidszorg
 
-De gezondheidszorgsector kan ML gebruiken om onderzoekstaken te optimaliseren en logistieke problemen zoals heropnames van patiënten of het stoppen van de verspreiding van ziekten aan te pakken.
+De gezondheidszorg kan ML inzetten om onderzoekstaken en logistieke problemen te optimaliseren, zoals heropnames van patiënten voorkomen of de verspreiding van ziekten tegengaan.
 
-### Beheer van klinische proeven
+### Klinische onderzoeken beheren
 
-Toxiciteit in klinische proeven is een groot probleem voor medicijnfabrikanten. Hoeveel toxiciteit is acceptabel? In deze studie leidde het analyseren van verschillende methoden voor klinische proeven tot de ontwikkeling van een nieuwe aanpak om de kans op uitkomsten van klinische proeven te voorspellen. Ze konden specifiek random forest gebruiken om een [classifier](../../4-Classification/README.md) te produceren die groepen medicijnen onderscheidt.
-[Referentie](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
+Toxiciteit bij klinische onderzoeken is een belangrijk aandachtspunt voor medicijnfabrikanten. Hoeveel toxiciteit is aanvaardbaar? In dit onderzoek leidde de analyse van verschillende methoden voor klinisch onderzoek tot de ontwikkeling van een nieuwe aanpak om de kans op uitkomsten van klinische onderzoeken te voorspellen. In het bijzonder konden ze random forest gebruiken om een [classificatiemodel](../../4-Classification/README.md) te maken dat groepen medicijnen van elkaar kan onderscheiden.
+[Bron](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Beheer van ziekenhuisheropnames
+### Heropnames in ziekenhuizen beheren
 
-Ziekenhuiszorg is duur, vooral wanneer patiënten opnieuw moeten worden opgenomen. Dit artikel bespreekt een bedrijf dat ML gebruikt om het potentieel voor heropname te voorspellen met behulp van [clustering](../../5-Clustering/README.md) algoritmen. Deze clusters helpen analisten om "groepen heropnames te ontdekken die mogelijk een gemeenschappelijke oorzaak delen".
-[Referentie](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
+Ziekenhuiszorg is duur, vooral wanneer patiënten opnieuw moeten worden opgenomen. Dit artikel bespreekt een bedrijf dat ML gebruikt om de kans op heropname te voorspellen met behulp van [clusterings](../../5-Clustering/README.md) algoritmen. Met deze clusters kunnen analisten "groepen heropnames ontdekken die mogelijk een gemeenschappelijke oorzaak hebben".
+[Bron](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Ziektebeheer
 
-De recente pandemie heeft duidelijk gemaakt hoe machine learning kan helpen bij het stoppen van de verspreiding van ziekten. In dit artikel herken je het gebruik van ARIMA, logistische curves, lineaire regressie en SARIMA. "Dit werk is een poging om de verspreidingssnelheid van dit virus te berekenen en zo de sterfgevallen, herstelgevallen en bevestigde gevallen te voorspellen, zodat we ons beter kunnen voorbereiden en overleven."
-[Referentie](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+Tijdens de COVID-19-pandemie vergeleken onderzoekers SIR-, lineaire regressie-, logistische functie- en ARIMA-modellen om het aantal gevallen te voorspellen.
+[Bron](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
-## 🌲 Ecologie en Groene Technologie
+## 🌲 Ecologie en groene technologie
 
-De natuur en ecologie bestaan uit veel gevoelige systemen waarin de interactie tussen dieren en de natuur centraal staat. Het is belangrijk om deze systemen nauwkeurig te kunnen meten en gepast te handelen als er iets gebeurt, zoals een bosbrand of een daling in de dierenpopulatie.
+De natuur en ecologie bestaan uit veel kwetsbare systemen waarin de wisselwerking tussen dieren en natuur centraal staat. Het is belangrijk om deze systemen nauwkeurig te kunnen meten en passend te handelen als er iets gebeurt, zoals een bosbrand of een afname van de dierenpopulatie.
 
 ### Bosbeheer
 
-Je hebt geleerd over [Reinforcement Learning](../../8-Reinforcement/README.md) in eerdere lessen. Het kan zeer nuttig zijn bij het voorspellen van patronen in de natuur. In het bijzonder kan het worden gebruikt om ecologische problemen zoals bosbranden en de verspreiding van invasieve soorten te volgen. In Canada gebruikte een groep onderzoekers Reinforcement Learning om modellen voor bosbranddynamiek te bouwen op basis van satellietbeelden. Met behulp van een innovatieve "spatially spreading process (SSP)" zagen ze een bosbrand als "de agent op elke cel in het landschap." "De set acties die de brand kan ondernemen vanaf een locatie op elk moment omvat verspreiding naar het noorden, zuiden, oosten of westen, of niet verspreiden."
+Je hebt in eerdere lessen kennisgemaakt met [Reinforcement Learning](../../8-Reinforcement/README.md) . Dit kan erg nuttig zijn om patronen in de natuur te voorspellen. Het kan met name worden gebruikt om ecologische problemen zoals bosbranden en de verspreiding van invasieve soorten te volgen. In Canada gebruikte een groep onderzoekers Reinforcement Learning om modellen voor de dynamiek van bosbranden te bouwen op basis van satellietbeelden. Met behulp van een innovatieve "ruimtelijk verspreidende proces (SSP)" stelden ze zich een bosbrand voor als "de agent in elke cel van het landschap". "De brand kan zich op elk moment vanaf een locatie verspreiden naar het noorden, zuiden, oosten of westen, of zich niet verspreiden."
 
-Deze aanpak keert de gebruikelijke RL-opzet om, aangezien de dynamiek van het bijbehorende Markov Decision Process (MDP) een bekende functie is voor onmiddellijke bosbrandverspreiding. Lees meer over de klassieke algoritmen die door deze groep zijn gebruikt via de onderstaande link.
-[Referentie](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
+Deze aanpak draait de gebruikelijke opzet van RL om, omdat de dynamiek van het bijbehorende Markov-beslissingsproces (MDP) een bekende functie is voor de onmiddellijke verspreiding van een bosbrand." Lees via de onderstaande link meer over de klassieke algoritmen die deze groep heeft gebruikt.
+[Bron](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Bewegingsdetectie van dieren
+### Bewegingen van dieren detecteren
 
-Hoewel deep learning een revolutie heeft veroorzaakt in het visueel volgen van dierbewegingen (je kunt je eigen [ijsbeertracker](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) hier bouwen), heeft klassieke ML nog steeds een plaats in deze taak.
+Hoewel deep learning een revolutie teweeg heeft gebracht in het visueel volgen van dierbewegingen (kun je zelf een [ijsbeertracker](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) bouwen), heeft klassieke ML nog steeds een plaats bij deze taak.
 
-Sensoren om bewegingen van boerderijdieren te volgen en IoT maken gebruik van dit soort visuele verwerking, maar meer basale ML-technieken zijn nuttig om data voor te verwerken. Bijvoorbeeld, in dit artikel werden houdingen van schapen gemonitord en geanalyseerd met verschillende classifier-algoritmen. Je herkent misschien de ROC-curve op pagina 335.
-[Referentie](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
+Sensoren om de bewegingen van boerderijdieren te volgen en IoT maken gebruik van dit soort visuele verwerking, maar ook eenvoudigere ML-technieken zijn nuttig om gegevens voor te bewerken. In dit artikel werden bijvoorbeeld de houdingen van schapen gevolgd en geanalyseerd met verschillende classificatiealgoritmen. Misschien herken je de ROC-curve op pagina 335.
+[Bron](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Energiebeheer
-
-In onze lessen over [tijdreeksvoorspelling](../../7-TimeSeries/README.md) hebben we het concept van slimme parkeermeters gebruikt om inkomsten te genereren voor een stad op basis van het begrijpen van vraag en aanbod. Dit artikel bespreekt in detail hoe clustering, regressie en tijdreeksvoorspelling gecombineerd werden om het toekomstige energiegebruik in Ierland te voorspellen, gebaseerd op slimme meters.
-[Referentie](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+In onze lessen over [tijdreeksvoorspellingen](../../7-TimeSeries/README.md)haalden we slimme parkeermeters aan als voorbeeld van hoe een stad inkomsten kan genereren door vraag en aanbod te begrijpen. Dit artikel bespreekt uitgebreid hoe clustering, regressie en tijdreeksvoorspellingen samen werden ingezet om het toekomstige energieverbruik in Ierland te voorspellen op basis van slimme meters.
+[Bron](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Verzekeringen
 
-De verzekeringssector is een andere sector die ML gebruikt om levensvatbare financiële en actuariële modellen te bouwen en te optimaliseren.
+De verzekeringssector is nog een sector die ML gebruikt om haalbare financiële en actuariële modellen op te stellen en te optimaliseren. 
 
 ### Volatiliteitsbeheer
 
-MetLife, een aanbieder van levensverzekeringen, is open over hoe ze volatiliteit in hun financiële modellen analyseren en verminderen. In dit artikel zie je visualisaties van binaire en ordinale classificatie. Je zult ook visualisaties van voorspellingen ontdekken.
-[Referentie](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+MetLife, een levensverzekeraar, is open over de manier waarop het volatiliteit in zijn financiële modellen analyseert en beperkt. In dit artikel zie je visualisaties van binaire en ordinale classificatie. Je ontdekt er ook visualisaties van voorspellingen.
+[Bron](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (gearchiveerde versie)
 
-## 🎨 Kunst, Cultuur en Literatuur
+## 🎨 Kunst, cultuur en literatuur
 
-In de kunst, bijvoorbeeld in de journalistiek, zijn er veel interessante problemen. Het detecteren van nepnieuws is een groot probleem, omdat bewezen is dat het de mening van mensen kan beïnvloeden en zelfs democratieën kan ondermijnen. Musea kunnen ook profiteren van het gebruik van ML, van het vinden van verbanden tussen artefacten tot resourceplanning.
+In de kunst, bijvoorbeeld in de journalistiek, zijn er veel interessante problemen. Het opsporen van nepnieuws is een groot probleem, omdat is aangetoond dat het de mening van mensen kan beïnvloeden en zelfs democratieën ten val kan brengen. Ook musea kunnen profiteren van ML, bijvoorbeeld om verbanden tussen voorwerpen te vinden en middelen te plannen.
 
-### Detectie van nepnieuws
+### Nepnieuws opsporen
 
-Het detecteren van nepnieuws is tegenwoordig een kat-en-muisspel in de media. In dit artikel stellen onderzoekers voor dat een systeem dat verschillende van de ML-technieken die we hebben bestudeerd combineert, kan worden getest en het beste model kan worden ingezet: "Dit systeem is gebaseerd op natuurlijke taalverwerking om kenmerken uit de data te extraheren en vervolgens worden deze kenmerken gebruikt voor het trainen van machine learning-classifiers zoals Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) en Logistic Regression (LR)."
-[Referentie](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
+Het opsporen van nepnieuws is in de hedendaagse media een kat-en-muisspel geworden. In dit artikel stellen onderzoekers voor om een systeem te testen dat verschillende ML-technieken combineert die we hebben bestudeerd, en vervolgens het beste model in te zetten: "Dit systeem is gebaseerd op natuurlijke taalverwerking om kenmerken uit de gegevens te extraheren. Vervolgens worden deze kenmerken gebruikt om machinelearningclassificatiemodellen te trainen, zoals Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD)en logistische regressie(LR)."
+[Bron](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Dit artikel laat zien hoe het combineren van verschillende ML-domeinen interessante resultaten kan opleveren die kunnen helpen om nepnieuws te stoppen en echte schade te voorkomen; in dit geval was de aanleiding de verspreiding van geruchten over COVID-behandelingen die tot geweld door menigten leidden.
+Dit artikel laat zien hoe het combineren van verschillende ML-domeinen interessante resultaten kan opleveren die kunnen helpen voorkomen dat nepnieuws zich verspreidt en echte schade aanricht. In dit geval was de aanleiding de verspreiding van geruchten over COVID-behandelingen, die tot geweld door menigten leidden.
 
-### Museum ML
+### ML in musea
 
-Musea staan aan de vooravond van een AI-revolutie waarin het catalogiseren en digitaliseren van collecties en het vinden van verbanden tussen artefacten gemakkelijker wordt naarmate technologie vordert. Projecten zoals [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) helpen de mysteries van ontoegankelijke collecties zoals de Vaticaanse archieven te ontsluiten. Maar ook het zakelijke aspect van musea profiteert van ML-modellen.
+Musea staan aan de vooravond van een AI-revolutie: door technologische vooruitgang wordt het steeds eenvoudiger om collecties te catalogiseren en te digitaliseren en verbanden tussen voorwerpen te vinden. Projecten zoals [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) helpen de mysteries van ontoegankelijke collecties, zoals de Vaticaanse archieven, te ontrafelen. Maar ook de bedrijfsvoering van musea kan profiteren van ML-modellen.
 
-Bijvoorbeeld, het Art Institute of Chicago bouwde modellen om te voorspellen waar bezoekers geïnteresseerd in zijn en wanneer ze tentoonstellingen zullen bezoeken. Het doel is om elke keer dat de gebruiker het museum bezoekt een geïndividualiseerde en geoptimaliseerde bezoekerservaring te creëren. "Tijdens het fiscale jaar 2017 voorspelde het model de bezoekersaantallen en toegangsinkomsten met een nauwkeurigheid van 1 procent, zegt Andrew Simnick, senior vice president bij het Art Institute."
-[Referentie](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
+Zo bouwde het Art Institute of Chicago modellen om te voorspellen waar het publiek belangstelling voor heeft en wanneer bezoekers tentoonstellingen zullen bezoeken. Het doel is om bij elk museumbezoek een persoonlijke en geoptimaliseerde bezoekerservaring te creëren. "In het boekjaar 2017 voorspelde het model het bezoekersaantal en de kaartverkoop met een nauwkeurigheid van 99 procent, zegt Andrew Simnick, senior vicepresident van het Art Institute."
+[Bron](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Marketing
 
 ### Klantsegmentatie
 
-De meest effectieve marketingstrategieën richten zich op klanten op verschillende manieren op basis van diverse groeperingen. In dit artikel worden de toepassingen van clustering-algoritmen besproken om gedifferentieerde marketing te ondersteunen. Gedifferentieerde marketing helpt bedrijven hun merkbekendheid te verbeteren, meer klanten te bereiken en meer geld te verdienen.
-[Referentie](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+De meest effectieve marketingstrategieën richten zich op verschillende manieren op klanten, op basis van uiteenlopende indelingen. Clusteranalyse kan helpen klantgroepen te identificeren voor gerichtere marketing. Lees meer in dit [overzicht van clusteranalyse in marketing](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Uitdaging
 
-Identificeer een andere sector die profiteert van enkele van de technieken die je in dit curriculum hebt geleerd, en ontdek hoe deze sector ML gebruikt.
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/)
+Identificeer een andere sector die baat heeft bij enkele technieken uit dit curriculum en ontdek hoe die sector ML gebruikt.
 
-## Herziening & Zelfstudie
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Het data science-team van Wayfair heeft verschillende interessante video's over hoe zij ML gebruiken binnen hun bedrijf. Het is de moeite waard om [een kijkje te nemen](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Herhalen en zelfstudie
+
+Het datawetenschapsteam van Wayfair heeft verschillende interessante video's over het gebruik van ML binnen het bedrijf. Het is de moeite waard om [eens te kijken](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Opdracht
 
-[Een ML-speurtocht](assignment.md)
+[Een speurtocht naar ML](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

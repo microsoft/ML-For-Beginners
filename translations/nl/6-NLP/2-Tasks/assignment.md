@@ -1,16 +1,18 @@
-# Laat een Bot terugpraten
+# Laat een bot terugpraten
 
 ## Instructies
 
-In de afgelopen lessen heb je een eenvoudige bot geprogrammeerd waarmee je kunt chatten. Deze bot geeft willekeurige antwoorden totdat je 'doei' zegt. Kun je de antwoorden iets minder willekeurig maken en reacties activeren als je specifieke dingen zegt, zoals 'waarom' of 'hoe'? Denk eens na over hoe machine learning dit soort werk minder handmatig zou kunnen maken terwijl je je bot uitbreidt. Je kunt de NLTK- of TextBlob-bibliotheken gebruiken om je taken eenvoudiger te maken.
+In de afgelopen lessen heb je een eenvoudige bot geprogrammeerd waarmee je kunt chatten. Deze bot geeft willekeurige antwoorden totdat je 'bye' zegt. Kun je de antwoorden iets minder willekeurig maken en antwoorden laten activeren als je specifieke dingen zegt, zoals 'why' of 'how'? Denk er even over na hoe machine learning dit soort werk minder handmatig kan maken terwijl je je bot uitbreidt. Je kunt de bibliotheken NLTK of TextBlob gebruiken om je taken eenvoudiger te maken.
 
-## Rubric
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend                                   | Voldoende                                         | Moet Verbeteren         |
-| -------- | -------------------------------------------- | ------------------------------------------------ | ----------------------- |
-|          | Een nieuw bot.py-bestand wordt gepresenteerd en gedocumenteerd | Een nieuw bot-bestand wordt gepresenteerd, maar bevat fouten | Er wordt geen bestand gepresenteerd |
+| Criteria | Uitstekend                                     | Voldoende                                         | Moet beter       |
+| -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
+|          | Er wordt een nieuw bot.py-bestand gepresenteerd en gedocumenteerd | Er wordt een nieuw botbestand gepresenteerd, maar het bevat bugs | Er wordt geen bestand gepresenteerd |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
