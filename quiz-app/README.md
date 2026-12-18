@@ -8,8 +8,11 @@ These quizzes are the pre- and post-lecture quizzes for the ML curriculum at htt
 npm ci
 ```
 
-Use Node.js 22.12 or newer. The app uses Vue 3, Vue Router 4, Vue I18n 11,
-and Vite. Its production output remains in `dist`.
+Use Node.js 22.13 or newer in the 22.x series, or Node.js 24 or newer.
+Node.js 23 is not supported by the lint tooling. These versions follow
+[ESLint 10's runtime requirements](https://github.com/eslint/eslint/blob/v10.16.0/package.json).
+The app uses Vue 3, Vue Router 4, Vue I18n 11, and Vite. Its production output
+remains in `dist`.
 
 ### Compiles and hot-reloads for development
 
