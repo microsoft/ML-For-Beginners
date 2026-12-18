@@ -42,6 +42,18 @@ npm test
 
 The GitHub Actions workflow uses Node 26.
 
+### How a quiz works
+
+- The progress line shows which question the learner is on (`Question 1 of 3`).
+- Picking an option locks that question: the correct option is marked, a wrong pick is
+  flagged, and the correct answer is shown right away.
+- After the last question a results view shows the score and lists the missed questions
+  with the learner's answer and the correct one.
+- From the results view the learner can retry only the missed questions or restart the
+  whole quiz. The new quiz UI strings live next to `title`, `complete` and `error` in
+  `src/assets/translations/en.json`; other locales fall back to English for them until
+  they are translated.
+
 ### Customize configuration
 
 See the [Vite configuration reference](https://vite.dev/config/). For a deployment
