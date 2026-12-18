@@ -1,7 +1,7 @@
 # Extra tools for maintainers who check that every lesson still runs.
 # Install with:   python -m pip install -r requirements.txt -r requirements-dev.txt
 
-nbclient>=0.10
+nbclient>=0.11.0
 nbformat>=5.10
 nbmake>=1.5
 pytest>=8
