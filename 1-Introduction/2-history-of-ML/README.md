@@ -39,7 +39,7 @@ Alan Turing, a truly remarkable person who was voted [by the public in 2019](htt
 ---
 ## 1956: Dartmouth Summer Research Project
 
-"The Dartmouth Summer Research Project on artificial intelligence was a seminal event for artificial intelligence as a field," and it was here that the term 'artificial intelligence' was coined ([source](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+The [Dartmouth Summer Research Project on Artificial Intelligence](https://en.wikipedia.org/wiki/Dartmouth_workshop) took place in 1956 and helped establish AI as a field. Its organizers introduced the term 'artificial intelligence' in their 1955 proposal.
 
 > Every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.
 

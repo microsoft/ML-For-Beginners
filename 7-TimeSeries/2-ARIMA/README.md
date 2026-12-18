@@ -375,7 +375,7 @@ Dig into the ways to test the accuracy of a Time Series Model. We touch on MAPE 
 
 ## Review & Self Study
 
-This lesson touches on only the basics of Time Series Forecasting with ARIMA. Take some time to deepen your knowledge by digging into [this repository](https://microsoft.github.io/forecasting/) and its various model types to learn other ways to build Time Series models.
+This lesson touches on only the basics of Time Series Forecasting with ARIMA. Take some time to deepen your knowledge by exploring the [statsmodels time series analysis guide](https://www.statsmodels.org/stable/tsa.html) and its various model types to learn other ways to build Time Series models.
 
 ## Assignment
 
