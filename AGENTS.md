@@ -58,7 +58,7 @@ packages <- trimws(readLines("r-packages.txt"))
 pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-Quiz app (Node.js 22.12 or newer). Under the translation exclusion, do not start the app or run quiz tests/build: they load the nested `quiz-app/src/assets/translations/` folder. CI installs dependencies and lints only non-translation source files.
+Quiz app (Node.js 22.13 or newer in the 22.x series, or Node.js 24 or newer). Node.js 23 is not supported by ESLint 10. Under the translation exclusion, do not start the app or run quiz tests/build: they load the nested `quiz-app/src/assets/translations/` folder. CI installs dependencies and lints only non-translation source files.
 
 ```bash
 cd quiz-app
