@@ -50,7 +50,7 @@ Alternately, you could use it for grouping search results - by shopping links, i
 
 ![Infographic by Dasani Madipalli](../../images/flat-nonflat.png){width="500"}
 
-> 🎓 ['Distances'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [Pairwise distances](https://scikit-learn.org/stable/modules/metrics.html)
 >
 > Clusters are defined by their distance matrix, e.g. the distances between points. This distance can be measured a few ways. Euclidean clusters are defined by the average of the point values, and contain a 'centroid' or center point. Distances are thus measured by the distance to that centroid. Non-Euclidean distances refer to 'clustroids', the point closest to other points. Clustroids in turn can be defined in various ways.
 >
