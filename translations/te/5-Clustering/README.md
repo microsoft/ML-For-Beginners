@@ -1,31 +1,31 @@
-# యాంత్రిక అధ్యయనానికి క్లస్టరింగ్ మోడళ్లను
+# మెషిన్ లెర్నింగ్ కోసం క్లస్టరింగ్ నమూనాలు
 
-క్లస్టరింగ్ అనేది యాంత్రిక అధ్యయనంలో ఒక పని, ఇది ఒకరిని పోలి ఉండే వస్తువులను కనుగొని వాటిని క్లస్టర్లుగా పిలవబడే గుంపులుగా వర్గీకరించడానికి చూస్తుంది. యాంత్రిక అధ్యయనంలోని ఇతర పద్ధతుల నుండి క్లస్టరింగ్ విభిన్నంగా ఉండేది ఏమిటంటే, విషయాలు స్వయంచాలకంగా జరుగుతాయి, వాస్తవానికి ఇది పర్యవేక్షిత అధ్యయనానికి వ్యతిరేకమని చెప్పడం సరైనది.
+క్లస్టరింగ్ అనేది మెషిన్ లెర్నింగ్‌లోని ఒక పని. ఇందులో ఒకదానితో మరొకటి పోలి ఉండే వస్తువులను కనుగొని, వాటిని క్లస్టర్లు అని పిలిచే సమూహాలుగా వర్గీకరిస్తారు. మెషిన్ లెర్నింగ్‌లోని ఇతర విధానాలకు క్లస్టరింగ్‌ను భిన్నంగా చేసేది ఏమిటంటే, ఇందులో ఈ ప్రక్రియ స్వయంచాలకంగా జరుగుతుంది. నిజానికి, ఇది పర్యవేక్షిత అభ్యాసానికి పూర్తి వ్యతిరేకమని చెప్పవచ్చు.
 
-## ప్రాంతీయ విషయం: నైజీరియన్ ఆడియెన్సు సంగీత రుచి కోసం క్లస్టరింగ్ మోడళ్లు 🎧
+## ప్రాంతీయ అంశం: నైజీరియా ప్రేక్షకుల సంగీత అభిరుచుల కోసం క్లస్టరింగ్ నమూనాలు 🎧
 
-నైజీరియాలో వివిధ రకాల ప్రేక్షకులు వివిధ రకాల సంగీత రుచులను కలిగి ఉన్నారు. Spotify నుండి సేకరించిన డేటాను ఉపయోగించి (ఈ వ్యాసం నుంచి ప్రేరణ పొందిన [this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), నైజీరియాలో ప్రాచుర్యంలో ఉన్న కొన్ని పాటలను చూద్దాం. ఈ డేటాసెట్ వివిధ పాటల 'డ్యాన్సబిలిటీ' స్కోరు, 'ఆకస్టిక్‌నెస్', లౌడ్‌నెస్, 'స్పీచినెస్', ప్రాచుర్యం మరియు ఎనర్జీ గురించి డేటాను కలిగి ఉంది. ఈ డేటాలో ప్యాటర్న్‌లు కనుగొనడం ఆసక్తికరంగా ఉంటుంది!
+నైజీరియాలోని విభిన్న ప్రేక్షకులకు విభిన్న సంగీత అభిరుచులు ఉన్నాయి. Spotify నుంచి సేకరించిన డేటాను ఉపయోగించి (స్ఫూర్తిగా తీసుకుని [ఈ వ్యాసాన్ని](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), నైజీరియాలో ప్రాచుర్యం పొందిన కొన్ని పాటలను పరిశీలిద్దాం. ఈ డేటాసెట్‌లో వివిధ పాటల 'danceability' స్కోరు, 'acousticness', loudness, 'speechiness', popularity మరియు energy గురించిన డేటా ఉంది. ఈ డేటాలోని నమూనాలను కనుగొనడం ఆసక్తికరంగా ఉంటుంది!
 
 ![ఒక టర్న్‌టేబుల్](../../../translated_images/te/turntable.f2b86b13c53302dc.webp)
 
-> ఫోటో <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> వారు <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> లోనిది
+> ఫోటో: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">మార్సెలా లాస్కోస్కీ</a> లో <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">అన్‌స్ప్లాష్</a>
   
-ఈ పాఠశ్రేణిలో, మీరు క్లస్టరింగ్ సాంకేతికతలను ఉపయోగించి డేటాను విశ్లేషించే కొత్త మార్గాలను కనుగొంటారు. క్లస్టరింగ్ మీ డేటాసెట్ లేబుల్స్ లేకపోతే ప్రత్యేకంగా ఉపయోగకరం. అది లేబుల్స్ కలిగి ఉంటే, మీరు మాజీ పాఠాలలో నేర్చుకున్న వర్గీకరణ సాంకేతికతలు మరింత ఉపయోగకరంగా ఉండవచ్చు. కానీ లేబుల్తో గాను లేబుల్స్ లేని డేటాను గుంపుగా విడగొట్టాలనుకున్నప్పుడు, క్లస్టరింగ్ మంచి మార్గంగా ప్యాటర్న్‌లను కనుగొనేందుకు అనుకూలం.
+ఈ పాఠాల శ్రేణిలో, క్లస్టరింగ్ పద్ధతులను ఉపయోగించి డేటాను విశ్లేషించే కొత్త మార్గాలను మీరు కనుగొంటారు. మీ డేటాసెట్‌లో లేబుళ్లు లేనప్పుడు క్లస్టరింగ్ ప్రత్యేకంగా ఉపయోగపడుతుంది. లేబుళ్లు ఉంటే, మునుపటి పాఠాల్లో మీరు నేర్చుకున్న వర్గీకరణ వంటి పద్ధతులు మరింత ఉపయోగకరంగా ఉండవచ్చు. అయితే, లేబుళ్లు లేని డేటాను సమూహాలుగా విభజించాలనుకున్నప్పుడు, నమూనాలను కనుగొనడానికి క్లస్టరింగ్ ఒక గొప్ప మార్గం.
 
-> క్లస్టరింగ్ మోడళ్లతో పని చేయడం గురించి నేర్చుకోవడానికి సహాయపడే కొన్ని తక్కువ కోడ్ టూల్స్ ఉన్నాయి. ఈ పనికి [Azure ML ప్రయత్నించండి](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> క్లస్టరింగ్ నమూనాలతో పని చేయడం గురించి తెలుసుకోవడానికి ఉపయోగపడే తక్కువ-కోడ్ సాధనాలు ఉన్నాయి. ఈ పని కోసం [Azure MLని ప్రయత్నించండి](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## పాఠాలు
 
 1. [క్లస్టరింగ్ పరిచయం](1-Visualize/README.md)
-2. [కె-మీన్స్ క్లస్టరింగ్](2-K-Means/README.md)
+2. [K-Means క్లస్టరింగ్](2-K-Means/README.md)
 
-## క్రెడిట్స్
+## కృతజ్ఞతలు
 
-ఈ పాఠాలు 🎶 [జెన్ లూపర్](https://www.twitter.com/jenlooper) ద్వారా రచించబడ్డాయి, సహాయక సమీక్షలు [రిషిత్ దగ్లీ](https://rishit_dagli/) మరియు [ముహమ్మద్ సకిబ్ ఖాన్ ఇనాన్](https://twitter.com/Sakibinan)చే చేయబడ్డాయి.
+ఈ పాఠాలను 🎶తో రచించినవారు [జెన్ లూపర్](https://www.twitter.com/jenlooper) ఉపయోగకరమైన సమీక్షలు అందించినవారు [రిషిత్ దగ్లీ](https://twitter.com/rishit_dagli) మరియు [ముహమ్మద్ సాకిబ్ ఖాన్ ఇనాన్](https://twitter.com/Sakibinan).
 
-[నైజీరియన్ సాంగ్స్](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) డేటాసెట్ Spotify నుండి సేకరించి Kaggle నుండి లభించింది.
+ఈ [నైజీరియన్ పాటల](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) డేటాసెట్, Spotify నుంచి సేకరించిన డేటా ఆధారంగా Kaggle నుంచి పొందబడింది.
 
-ఈ పాఠాన్ని సృష్టించడంలో సహాయపడిన ఉపయోగకరమైన కె-మీన్స్ ఉదాహరణలు ఇందులో ఉన్నాయి: ఈ [ఐరిస్ అన్వేషణ](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ఈ [పరిచయ నోట్‌బుక్](https://www.kaggle.com/prashant111/k-means-clustering-with-python), మరియు ఈ [సంభావ్య NGO ఉదాహరణ](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+ఈ పాఠాన్ని రూపొందించడంలో తోడ్పడిన ఉపయోగకరమైన K-Means ఉదాహరణల్లో ఇవి ఉన్నాయి: [ఐరిస్ అన్వేషణ](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ఇది [ప్రారంభ స్థాయి నోట్‌బుక్](https://www.kaggle.com/prashant111/k-means-clustering-with-python), అలాగే ప్రస్తుతం అందుబాటులో లేని, Kaggle వినియోగదారు ankandash రూపొందించిన ఒక ఊహాత్మక NGO ఉదాహరణ.
 
 ---
 

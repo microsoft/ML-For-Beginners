@@ -1,26 +1,26 @@
-# టైం సిరీస్ ఫోర్కాస్టింగ్ పరిచయం
+# కాల శ్రేణి అంచనాకు పరిచయం
 
-టైం సిరీస్ ఫోర్కాస్టింగ్ అంటే ఏమిటి? ఇది గతం ఉన్న ట్రెండ్‌లను విశ్లేషించడం ద్వారా భవిష్యత్ సంఘటనలను ఊహించడం గురించి.
+కాల శ్రేణి అంచనా అంటే ఏమిటి? గతంలోని ధోరణులను విశ్లేషించి భవిష్యత్ సంఘటనలను అంచనా వేయడం.
 
-## ప్రాంతీయ విషయం: ప్రపంచవ్యాప్త విద్యుత్ వినియోగం ✨
+## ప్రాంతీయ అంశం: ప్రపంచవ్యాప్త విద్యుత్ వినియోగం ✨
 
-ఈ రెండు పాఠాలలో, మీరు టైం సిరీస్ ఫోర్కాస్టింగ్‌ను పరిచయపరచుతారు, ఇది యంత్ర అభ్యాసంలో కొంతమేరగా తక్కువ తెలిసిన ప్రాంతం అయినప్పటికీ వాణిజ్య మరియు వ్యాపార అనువర్తనాలకు మరియు ఇతర రంగాలకు ఎంతో విలువైనది. న్యూరల్ నెట్వర్క్స్‌ను ఈ మోడళ్ల ఉపయోగాన్ని పెంచడానికి ఉపయోగించవచ్చు, కాని మనం క్లాసికల్ యంత్ర అభ్యాసం సందర్భంలో ఈ మోడళ్లను అధ్యయనం చేస్తాము, ఎందుకంటే మోడళ్లు గతం ఆధారంగా భవిష్యత్ ప్రదర్శనను ముందుగానే చెప్పడంలో సహాయపడతాయి.
+ఈ రెండు పాఠాల్లో, కాల శ్రేణి అంచనాకు మీకు పరిచయం కలుగుతుంది. ఇది మెషిన్ లెర్నింగ్‌లో కొంత తక్కువగా తెలిసినప్పటికీ, పరిశ్రమ మరియు వ్యాపార అనువర్తనాలతో సహా అనేక రంగాలకు ఎంతో విలువైన అంశం. ఈ నమూనాల ఉపయోగాన్ని మెరుగుపరచడానికి న్యూరల్ నెట్‌వర్క్‌లను ఉపయోగించవచ్చు; అయితే, గత డేటా ఆధారంగా భవిష్యత్ పనితీరును అంచనా వేయడంలో సహాయపడే నమూనాలుగా, సాంప్రదాయ మెషిన్ లెర్నింగ్ పరిధిలో వీటిని అధ్యయనం చేస్తాము.
 
-మన ప్రాంతీయ దృష్టి బ్రహ్మాండంలో విద్యుత్ వినియోగం, గత లోడ్ నమూనాల ఆధారంగా భవిష్యత్ పవర్ వినియోగాన్ని ఫోర్కాస్ట్ చేయడం నేర్చుకోవడానికి ఆసక్తికరమైన డేటా సెట్. ఈ రకమైన ఫోర్కాస్టింగ్ ఎలా వ్యాపార పరిసరాల్లో చాలా సహాయకారిగా ఉండగలదో మీరు చూడవచ్చు.
+ప్రపంచంలోని విద్యుత్ వినియోగంపై మా ప్రాంతీయ దృష్టి ఉంటుంది. గత లోడ్ నమూనాల ఆధారంగా భవిష్యత్ విద్యుత్ వినియోగాన్ని అంచనా వేయడం నేర్చుకోవడానికి ఇది ఆసక్తికరమైన డేటాసెట్. వ్యాపార వాతావరణంలో ఈ తరహా అంచనా ఎంతగానో ఉపయోగపడుతుందో మీరు చూడవచ్చు.
 
-![electric grid](../../../translated_images/te/electric-grid.0c21d5214db09ffa.webp)
+![విద్యుత్ గ్రిడ్](../../../translated_images/te/electric-grid.0c21d5214db09ffa.webp)
 
-ఫొటో [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) చేత రాజస్థాన్‌లో గొడ్డలి మీద విద్యుత్ టవర్‌లు ఉన్న రోడ్డుపై [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+ఫోటో: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) రాజస్థాన్‌లోని ఒక రహదారిపై ఉన్న విద్యుత్ టవర్ల ఫోటో, [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## పాఠాలు
 
-1. [టైం సిరీస్ ఫోర్కాస్టింగ్ పరిచయం](1-Introduction/README.md)
-2. [ARIMA టైం సిరీస్ మోడళ్ల నిర్మాణం](2-ARIMA/README.md)
-3. [టైం సిరీస్ ఫోర్కాస్టింగ్ కోసం సపోర్ట్ వెక్టర్ రిగ్రెషన్ మోడల్ నిర్మాణం](3-SVR/README.md)
+1. [కాల శ్రేణి అంచనాకు పరిచయం](1-Introduction/README.md)
+2. [ARIMA కాల శ్రేణి నమూనాలను రూపొందించడం](2-ARIMA/README.md)
+3. [కాల శ్రేణి అంచనా కోసం సపోర్ట్ వెక్టర్ రిగ్రెసర్‌ను రూపొందించడం](3-SVR/README.md)
 
-## క్రెడిట్స్
+## కృతజ్ఞతలు
 
-"టైం సిరీస్ ఫోర్కాస్టింగ్ పరిచయం" ని ⚡️ తో రాశారు [Francesca Lazzeri](https://twitter.com/frlazzeri) మరియు [Jen Looper](https://twitter.com/jenlooper). నోట్బుక్‌లు 처음గా ఆన్‌లైన్‌లో కనిపించాయి [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), ఇది ప్రారంభంగా Francesca Lazzeri చేత రాసినవి. SVR పాఠం [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) ద్వారా రాయబడింది.
+“కాల శ్రేణి అంచనాకు పరిచయం” పాఠాన్ని ⚡️తో రచించినవారు [Francesca Lazzeri](https://twitter.com/frlazzeri) మరియు [Jen Looper](https://twitter.com/jenlooper). నోట్‌బుక్‌లు తొలిసారిగా ఆన్‌లైన్‌లో ప్రచురించబడినది [Azure "Deep Learning For Time Series" రెపో](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) దీనిని మొదట Francesca Lazzeri రచించారు. SVR పాఠాన్ని రచించినవారు [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

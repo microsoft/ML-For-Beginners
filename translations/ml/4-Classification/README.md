@@ -1,34 +1,34 @@
-# വർഗ്ഗീകരണവുമായി ആരംഭിക്കുന്നത്
+# വർഗ്ഗീകരണത്തിലേക്കുള്ള തുടക്കം
 
-## പ്രാദേശിക വിഷയം: രുചികരമായ ഏഷ്യൻ, ഇന്ത്യൻ ഭക്ഷണങ്ങൾ 🍜
+## പ്രാദേശിക വിഷയം: രുചികരമായ ഏഷ്യൻ, ഇന്ത്യൻ വിഭവങ്ങൾ 🍜
 
-ഏഷ്യയിലും ഇന്ത്യയിലും ഭക്ഷണപരമ്പരകൾ വളരെ വൈവിധ്യമാർന്നതും, വളരെ രുചികരവുമാണ്! അവയുടെ ഘടകങ്ങൾ മനസ്സിലാക്കാൻ പ്രാദേശിക ഭക്ഷണങ്ങളെക്കുറിച്ചുള്ള ഡാറ്റ നോക്കാം.
+ഏഷ്യയിലും ഇന്ത്യയിലും ഭക്ഷണപാരമ്പര്യങ്ങൾ അത്യന്തം വൈവിധ്യമാർന്നതും വളരെ രുചികരവുമാണ്! അവയുടെ ചേരുവകൾ മനസ്സിലാക്കാൻ പ്രാദേശിക വിഭവങ്ങളെക്കുറിച്ചുള്ള ഡാറ്റ പരിശോധിക്കാം.
 
-![Thai food seller](../../../translated_images/ml/thai-food.c47a7a7f9f05c218.webp)
-> ഫോട്ടോ <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">ലിഷെങ് ചാങ്</a> <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">അൺസ്പ്ലാഷിൽ</a>
+![തായ് ഭക്ഷണം വിൽക്കുന്നയാൾ](../../../translated_images/ml/thai-food.c47a7a7f9f05c218.webp)
+> ഫോട്ടോ എടുത്തത് <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> ൽ <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## നിങ്ങൾ പഠിക്കാനിരിക്കുന്നതെന്ത്
+## നിങ്ങൾ എന്തെല്ലാം പഠിക്കും
 
-ഈ വിഭാഗത്തിൽ, നിങ്ങൾ മുമ്പ് പഠിച്ചിരുന്ന റെഗ്രഷൻ അടിസ്ഥാനമാക്കി, ഡാറ്റയെ കൂടുതൽ മനസ്സിലാക്കാൻ ഉപയോഗിക്കാവുന്ന മറ്റ് വർഗ്ഗീകരണ മോഡലുകൾക്കുറിച്ച് പഠിക്കും.
+ഈ വിഭാഗത്തിൽ, റിഗ്രഷനെക്കുറിച്ചുള്ള നിങ്ങളുടെ മുൻപത്തെ പഠനത്തെ അടിസ്ഥാനമാക്കി മുന്നേറുകയും ഡാറ്റയെ കൂടുതൽ നന്നായി മനസ്സിലാക്കാൻ ഉപയോഗിക്കാവുന്ന മറ്റ് വർഗ്ഗീകരണ അൽഗോരിതങ്ങളെക്കുറിച്ച് പഠിക്കുകയും ചെയ്യും.
 
-> വർഗ്ഗീകരണ മോഡലുകളുമായി പ്രവർത്തിക്കാൻ സഹായിക്കുന്ന ലൊക്കോഡ് ഉപകരണങ്ങൾ ഉണ്ട്. ഈ ടാസ്കിനായി [Azure ML പരീക്ഷിക്കുക](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> വർഗ്ഗീകരണ മോഡലുകൾ ഉപയോഗിച്ച് പ്രവർത്തിക്കുന്നതിനെക്കുറിച്ച് പഠിക്കാൻ സഹായിക്കുന്ന ഉപയോഗപ്രദമായ ലോ-കോഡ് ഉപകരണങ്ങളുണ്ട്. പരീക്ഷിച്ചുനോക്കൂ [ഈ പ്രവർത്തനത്തിനായി Azure ML](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## പാഠങ്ങൾ
 
-1. [വർഗ്ഗീകരണത്തിന് പരിചയം](1-Introduction/README.md)
-2. [കൂടുതൽ വർഗ്ഗീകരണ മോഡലുകൾ](2-Classifiers-1/README.md)
-3. [മറ്റു വർഗ്ഗീകരണ മോഡലുകൾ](3-Classifiers-2/README.md)
-4. [പ്രയോഗം: വെബ് ആപ്പ് നിർമ്മാണം](4-Applied/README.md)
+1. [വർഗ്ഗീകരണത്തിലേക്കുള്ള ആമുഖം](1-Introduction/README.md)
+2. [കൂടുതൽ വർഗ്ഗീകരണ അൽഗോരിതങ്ങൾ](2-Classifiers-1/README.md)
+3. [മറ്റ് ചില വർഗ്ഗീകരണ അൽഗോരിതങ്ങൾ](3-Classifiers-2/README.md)
+4. [പ്രായോഗിക ML: ഒരു വെബ് ആപ്പ് നിർമ്മിക്കുക](4-Applied/README.md)
 
-## ക്രെഡിറ്റുകൾ
+## കടപ്പാട്
 
-"Getting started with classification" സ്നേഹത്തോടെ എഴുതിയത് [കാസ്സി ബ്രെവിയു](https://www.twitter.com/cassiebreviu)യും [ജെൻ ലൂപ്പർ](https://www.twitter.com/jenlooper)യും ആണ്
+"വർഗ്ഗീകരണത്തിലേക്കുള്ള തുടക്കം" ♥️ സഹിതം എഴുതിയത് [Cassie Breviu](https://www.twitter.com/cassiebreviu) കൂടാതെ [Jen Looper](https://www.twitter.com/jenlooper)
 
-രുചികരമായ ഭക്ഷണങ്ങളുടെ ഡാറ്റാസെറ്റ് [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines) നിന്നാണ് ലഭിച്ചത്.
+രുചികരമായ വിഭവങ്ങളുടെ ഡാറ്റാസെറ്റ് ലഭിച്ചത് [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാ**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖയാണ് പ്രാമാണികമായ ഉറവിടം എന്ന് പരിഗണിക്കേണ്ടതാണ്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

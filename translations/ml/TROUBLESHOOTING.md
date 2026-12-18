@@ -1,311 +1,310 @@
-# പ്രശ്നപരിഹാര ഗൈഡ്
+# പ്രശ്നപരിഹാര മാർഗ്ഗദർശിക
 
-Machine Learning for Beginners പാഠ്യപദ്ധതിയുമായി ജോലി ചെയ്യുമ്പോൾ സാധാരണയായി നേരിടുന്ന പ്രശ്നങ്ങൾ പരിഹരിക്കാൻ ഈ ഗൈഡ് സഹായിക്കും. ഇവിടെ പരിഹാരം കണ്ടെത്താനാകുന്നില്ലെങ്കിൽ, ദയവായി ഞങ്ങളുടെ [Discord Discussions](https://aka.ms/foundry/discord) പരിശോധിക്കുക അല്ലെങ്കിൽ [ഒരു പ്രശ്നം തുറക്കുക](https://github.com/microsoft/ML-For-Beginners/issues).
+Machine Learning for Beginners പാഠ്യപദ്ധതിയുമായി പ്രവർത്തിക്കുമ്പോൾ ഉണ്ടാകുന്ന സാധാരണ പ്രശ്നങ്ങൾ പരിഹരിക്കാൻ ഈ മാർഗ്ഗദർശിക സഹായിക്കും. ഇവിടെ പരിഹാരം കണ്ടെത്താനായില്ലെങ്കിൽ, ദയവായി ഞങ്ങളുടെ [Discord ചർച്ചകൾ](https://aka.ms/foundry/discord) അല്ലെങ്കിൽ [ഒരു issue തുറക്കുക](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## ഉള്ളടക്ക പട്ടിക
+## ഉള്ളടക്കപ്പട്ടിക
 
-- [ഇൻസ്റ്റലേഷൻ പ്രശ്നങ്ങൾ](../..)
-- [ജുപിറ്റർ നോട്ട്‌ബുക്ക് പ്രശ്നങ്ങൾ](../..)
-- [പൈത്തൺ പാക്കേജ് പ്രശ്നങ്ങൾ](../..)
-- [ആർ പരിസ്ഥിതി പ്രശ്നങ്ങൾ](../..)
-- [ക്വിസ് അപ്ലിക്കേഷൻ പ്രശ്നങ്ങൾ](../..)
-- [ഡാറ്റയും ഫയൽ പാതയും സംബന്ധിച്ച പ്രശ്നങ്ങൾ](../..)
-- [സാധാരണ പിശക് സന്ദേശങ്ങൾ](../..)
-- [പ്രകടന പ്രശ്നങ്ങൾ](../..)
-- [പരിസ്ഥിതി ക്രമീകരണങ്ങൾ](../..)
+- [ഇൻസ്റ്റലേഷൻ പ്രശ്നങ്ങൾ](#installation-issues)
+- [Jupyter Notebook പ്രശ്നങ്ങൾ](#jupyter-notebook-issues)
+- [Python പാക്കേജ് പ്രശ്നങ്ങൾ](#python-package-issues)
+- [R പരിസ്ഥിതി പ്രശ്നങ്ങൾ](#r-environment-issues)
+- [ക്വിസ് ആപ്ലിക്കേഷൻ പ്രശ്നങ്ങൾ](#quiz-application-issues)
+- [ഡാറ്റയും ഫയൽ പാതകളും സംബന്ധിച്ച പ്രശ്നങ്ങൾ](#data-and-file-path-issues)
+- [സാധാരണ പിശക് സന്ദേശങ്ങൾ](#common-error-messages)
+- [പ്രകടന പ്രശ്നങ്ങൾ](#performance-issues)
+- [പരിസ്ഥിതിയും കോൺഫിഗറേഷനും](#environment-and-configuration)
 
 ---
 
 ## ഇൻസ്റ്റലേഷൻ പ്രശ്നങ്ങൾ
 
-### പൈത്തൺ ഇൻസ്റ്റലേഷൻ
+### Python ഇൻസ്റ്റലേഷൻ
 
 **പ്രശ്നം**: `python: command not found`
 
 **പരിഹാരം**:
-1. [python.org](https://www.python.org/downloads/) ൽ നിന്ന് Python 3.8 അല്ലെങ്കിൽ അതിനുമുകളിൽ ഇൻസ്റ്റാൾ ചെയ്യുക
-2. ഇൻസ്റ്റലേഷൻ സ്ഥിരീകരിക്കുക: `python --version` അല്ലെങ്കിൽ `python3 --version`
-3. macOS/Linux-ൽ, `python` പകരം `python3` ഉപയോഗിക്കേണ്ടതുണ്ടാകാം
+1. ഇതിൽ നിന്ന് Python 3.11 അല്ലെങ്കിൽ അതിലും പുതിയ പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക: [python.org](https://www.python.org/downloads/)
+2. ഇൻസ്റ്റലേഷൻ പരിശോധിക്കുക: `python --version` അല്ലെങ്കിൽ `python3 --version`
+3. macOS-ൽ/Linux-ൽ, പകരം `python3` ഉപയോഗിക്കേണ്ടി വന്നേക്കാം `python`
 
-**പ്രശ്നം**: പല പൈത്തൺ പതിപ്പുകൾ തമ്മിൽ സംഘർഷം ഉണ്ടാകുന്നു
+**പ്രശ്നം**: ഒന്നിലധികം Python പതിപ്പുകൾ തമ്മിൽ പൊരുത്തക്കേടുകൾ ഉണ്ടാക്കുന്നു
 
 **പരിഹാരം**:
 ```bash
-# പ്രോജക്ടുകൾ വേർതിരിക്കാൻ വെർച്വൽ എൻവയോൺമെന്റുകൾ ഉപയോഗിക്കുക
+# Use virtual environments to isolate projects
 python -m venv ml-env
 
-# വെർച്വൽ എൻവയോൺമെന്റ് സജീവമാക്കുക
-# വിൻഡോസ്-ൽ:
+# Activate virtual environment
+# On Windows:
 ml-env\Scripts\activate
-# മാക്‌ഓഎസ്/ലിനക്സ്-ൽ:
+# On macOS/Linux:
 source ml-env/bin/activate
 ```
 
-### ജുപിറ്റർ ഇൻസ്റ്റലേഷൻ
+### Jupyter ഇൻസ്റ്റലേഷൻ
 
 **പ്രശ്നം**: `jupyter: command not found`
 
 **പരിഹാരം**:
 ```bash
-# Jupyter ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# അല്ലെങ്കിൽ pip3 ഉപയോഗിച്ച്
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
-# ഇൻസ്റ്റലേഷൻ സ്ഥിരീകരിക്കുക
+# Verify installation
 jupyter --version
 ```
 
-**പ്രശ്നം**: ജുപിറ്റർ ബ്രൗസറിൽ ആരംഭിക്കുന്നില്ല
+**പ്രശ്നം**: Jupyter ബ്രൗസറിൽ തുറക്കുന്നില്ല
 
 **പരിഹാരം**:
 ```bash
-# ബ്രൗസർ വ്യക്തമാക്കാൻ ശ്രമിക്കുക
+# Try specifying the browser
 jupyter notebook --browser=chrome
 
-# അല്ലെങ്കിൽ ടർമിനലിൽ നിന്നുള്ള ടോക്കൺ ഉള്ള URL കോപ്പി ചെയ്ത് ബ്രൗസറിൽ കൈയോടെ പേസ്റ്റ് ചെയ്യുക
-# ഇതു നോക്കുക: http://localhost:8888/?token=...
+# Or copy the URL with token from terminal and paste in browser manually
+# Look for: http://localhost:8888/?token=...
 ```
 
-### ആർ ഇൻസ്റ്റലേഷൻ
+### R ഇൻസ്റ്റലേഷൻ
 
-**പ്രശ്നം**: ആർ പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയുന്നില്ല
+**പ്രശ്നം**: R പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യാനാകുന്നില്ല
 
 **പരിഹാരം**:
 ```r
-# നിങ്ങൾക്കുള്ള ഏറ്റവും പുതിയ R പതിപ്പ് ഉറപ്പാക്കുക
-# ആശ്രിതങ്ങളോടുകൂടിയ പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്യുക
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
-# സംയോജനം പരാജയപ്പെട്ടാൽ, ബൈനറി പതിപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ ശ്രമിക്കുക
+# If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**പ്രശ്നം**: ജുപിറ്ററിൽ IRkernel ലഭ്യമല്ല
+**പ്രശ്നം**: Jupyter-ൽ IRkernel ലഭ്യമല്ല
 
 **പരിഹാരം**:
 ```r
-# R കൺസോളിൽ
+# In R console
 install.packages('IRkernel')
 IRkernel::installspec(user = TRUE)
 ```
 
 ---
 
-## ജുപിറ്റർ നോട്ട്‌ബുക്ക് പ്രശ്നങ്ങൾ
+## Jupyter Notebook പ്രശ്നങ്ങൾ
 
-### കർണൽ പ്രശ്നങ്ങൾ
+### Kernel പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: കർണൽ തുടർച്ചയായി മരിക്കുന്നു അല്ലെങ്കിൽ പുനരാരംഭിക്കുന്നു
-
-**പരിഹാരം**:
-1. കർണൽ പുനരാരംഭിക്കുക: `Kernel → Restart`
-2. ഔട്ട്പുട്ട് മായ്ച്ചു പുനരാരംഭിക്കുക: `Kernel → Restart & Clear Output`
-3. മെമ്മറി പ്രശ്നങ്ങൾ പരിശോധിക്കുക ([Performance Issues](../..) കാണുക)
-4. പ്രശ്നമുള്ള കോഡ് കണ്ടെത്താൻ സെല്ലുകൾ ഒറ്റയ്ക്ക് ഓടിക്കുക
-
-**പ്രശ്നം**: തെറ്റായ പൈത്തൺ കർണൽ തിരഞ്ഞെടുക്കപ്പെട്ടിരിക്കുന്നു
+**പ്രശ്നം**: Kernel തുടർച്ചയായി നിലയ്ക്കുകയോ പുനരാരംഭിക്കുകയോ ചെയ്യുന്നു
 
 **പരിഹാരം**:
-1. നിലവിലെ കർണൽ പരിശോധിക്കുക: `Kernel → Change Kernel`
-2. ശരിയായ പൈത്തൺ പതിപ്പ് തിരഞ്ഞെടുക്കുക
-3. കർണൽ കാണാനില്ലെങ്കിൽ, സൃഷ്ടിക്കുക:
+1. Kernel പുനരാരംഭിക്കുക: `Kernel → Restart`
+2. ഔട്ട്പുട്ട് മായ്ച്ച് പുനരാരംഭിക്കുക: `Kernel → Restart & Clear Output`
+3. മെമ്മറി പ്രശ്നങ്ങളുണ്ടോയെന്ന് പരിശോധിക്കുക (കാണുക [പ്രകടന പ്രശ്നങ്ങൾ](#performance-issues))
+4. പ്രശ്നമുണ്ടാക്കുന്ന കോഡ് കണ്ടെത്താൻ സെല്ലുകൾ ഓരോന്നായി പ്രവർത്തിപ്പിക്കുക
+
+**പ്രശ്നം**: തെറ്റായ Python kernel തിരഞ്ഞെടുത്തു
+
+**പരിഹാരം**:
+1. നിലവിലെ kernel പരിശോധിക്കുക: `Kernel → Change Kernel`
+2. ശരിയായ Python പതിപ്പ് തിരഞ്ഞെടുക്കുക
+3. Kernel കാണുന്നില്ലെങ്കിൽ, അത് സൃഷ്ടിക്കുക:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**പ്രശ്നം**: കർണൽ ആരംഭിക്കുന്നില്ല
+**പ്രശ്നം**: Kernel ആരംഭിക്കുന്നില്ല
 
 **പരിഹാരം**:
 ```bash
-# ipykernel പുനഃസ്ഥാപിക്കുക
-pip uninstall ipykernel
-pip install ipykernel
+# Reinstall ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
-# കർണൽ വീണ്ടും രജിസ്റ്റർ ചെയ്യുക
+# Register the kernel again
 python -m ipykernel install --user
 ```
 
-### നോട്ട്‌ബുക്ക് സെൽ പ്രശ്നങ്ങൾ
+### Notebook സെൽ പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: സെല്ലുകൾ ഓടുന്നു, പക്ഷേ ഔട്ട്പുട്ട് കാണിക്കുന്നില്ല
-
-**പരിഹാരം**:
-1. സെൽ ഇപ്പോഴും ഓടുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക (`[*]` സൂചകം നോക്കുക)
-2. കർണൽ പുനരാരംഭിച്ച് എല്ലാ സെല്ലുകളും ഓടിക്കുക: `Kernel → Restart & Run All`
-3. ബ്രൗസർ കോൺസോളിൽ ജാവാസ്ക്രിപ്റ്റ് പിശകുകൾ പരിശോധിക്കുക (F12)
-
-**പ്രശ്നം**: സെല്ലുകൾ ഓടിക്കാൻ കഴിയുന്നില്ല - "Run" ക്ലിക്കുചെയ്യുമ്പോൾ പ്രതികരണം ഇല്ല
+**പ്രശ്നം**: സെല്ലുകൾ പ്രവർത്തിക്കുന്നുണ്ടെങ്കിലും ഔട്ട്പുട്ട് കാണിക്കുന്നില്ല
 
 **പരിഹാരം**:
-1. ടർമിനലിൽ ജുപിറ്റർ സർവർ ഇപ്പോഴും ഓടുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക
-2. ബ്രൗസർ പേജ് റിഫ്രഷ് ചെയ്യുക
-3. നോട്ട്‌ബുക്ക് അടച്ച് വീണ്ടും തുറക്കുക
-4. ജുപിറ്റർ സർവർ പുനരാരംഭിക്കുക
+1. സെൽ ഇപ്പോഴും പ്രവർത്തിക്കുന്നുണ്ടോയെന്ന് പരിശോധിക്കുക (തിരയുക `[*]` സൂചകം)
+2. Kernel പുനരാരംഭിച്ച് എല്ലാ സെല്ലുകളും പ്രവർത്തിപ്പിക്കുക: `Kernel → Restart & Run All`
+3. JavaScript പിശകുകൾക്കായി ബ്രൗസർ കൺസോൾ പരിശോധിക്കുക (F12)
+
+**പ്രശ്നം**: സെല്ലുകൾ പ്രവർത്തിപ്പിക്കാനാകുന്നില്ല — "Run" ക്ലിക്ക് ചെയ്യുമ്പോൾ പ്രതികരണമില്ല
+
+**പരിഹാരം**:
+1. ടെർമിനലിൽ Jupyter സെർവർ ഇപ്പോഴും പ്രവർത്തിക്കുന്നുണ്ടോയെന്ന് പരിശോധിക്കുക
+2. ബ്രൗസർ പേജ് പുതുക്കുക
+3. Notebook അടച്ച് വീണ്ടും തുറക്കുക
+4. Jupyter സെർവർ പുനരാരംഭിക്കുക
 
 ---
 
-## പൈത്തൺ പാക്കേജ് പ്രശ്നങ്ങൾ
+## Python പാക്കേജ് പ്രശ്നങ്ങൾ
 
-### ഇറക്കുമതി പിശകുകൾ
+### Import പിശകുകൾ
 
 **പ്രശ്നം**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **പരിഹാരം**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# ഈ കോഴ്‌സിനുള്ള സാധാരണ ML പാക്കേജുകൾ
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **പ്രശ്നം**: `ImportError: cannot import name 'X' from 'sklearn'`
 
 **പരിഹാരം**:
 ```bash
-# scikit-learn ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് അപ്ഡേറ്റ് ചെയ്യുക
-pip install --upgrade scikit-learn
+# Update scikit-learn to latest version
+python -m pip install --upgrade scikit-learn
 
-# പതിപ്പ് പരിശോധിക്കുക
+# Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### പതിപ്പ് സംഘർഷങ്ങൾ
+### പതിപ്പ് പൊരുത്തക്കേടുകൾ
 
-**പ്രശ്നം**: പാക്കേജ് പതിപ്പ് അസമർത്ഥത പിശകുകൾ
+**പ്രശ്നം**: പാക്കേജ് പതിപ്പുകൾ പൊരുത്തപ്പെടാത്തതിനെക്കുറിച്ചുള്ള പിശകുകൾ
 
 **പരിഹാരം**:
 ```bash
-# പുതിയ ഒരു വെർച്വൽ എൻവയോൺമെന്റ് സൃഷ്ടിക്കുക
+# Create a new virtual environment
 python -m venv fresh-env
-source fresh-env/bin/activate  # അല്ലെങ്കിൽ Windows-ൽ fresh-env\Scripts\activate
+source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# പാക്കേജുകൾ പുതുതായി ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# പ്രത്യേക പതിപ്പ് ആവശ്യമെങ്കിൽ
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
 **പ്രശ്നം**: `pip install` അനുമതി പിശകുകളോടെ പരാജയപ്പെടുന്നു
 
 **പരിഹാരം**:
 ```bash
-# നിലവിലെ ഉപയോക്താവിനായി മാത്രമേ ഇൻസ്റ്റാൾ ചെയ്യൂ
-pip install --user package-name
-
-# അല്ലെങ്കിൽ വെർച്വൽ എൻവയോൺമെന്റ് ഉപയോഗിക്കുക (ശുപാർശ ചെയ്യുന്നു)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### ഡാറ്റ ലോഡിംഗ് പ്രശ്നങ്ങൾ
+### ഡാറ്റ ലോഡ് ചെയ്യുന്നതിലെ പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: CSV ഫയലുകൾ ലോഡ് ചെയ്യുമ്പോൾ `FileNotFoundError`
+**പ്രശ്നം**: `FileNotFoundError` CSV ഫയലുകൾ ലോഡ് ചെയ്യുമ്പോൾ
 
 **പരിഹാരം**:
 ```python
 import os
-# നിലവിലെ പ്രവർത്തന ഡയറക്ടറി പരിശോധിക്കുക
+# Check current working directory
 print(os.getcwd())
 
-# നോട്ട്‌ബുക്ക് സ്ഥിതിചെയ്യുന്ന സ്ഥലത്ത് നിന്ന് സാപേക്ഷ പാതകൾ ഉപയോഗിക്കുക
+# Use relative paths from notebook location
 df = pd.read_csv('../../data/filename.csv')
 
-# അല്ലെങ്കിൽ പൂർണ്ണ പാതകൾ ഉപയോഗിക്കുക
+# Or use absolute paths
 df = pd.read_csv('/full/path/to/data/filename.csv')
 ```
 
 ---
 
-## ആർ പരിസ്ഥിതി പ്രശ്നങ്ങൾ
+## R പരിസ്ഥിതി പ്രശ്നങ്ങൾ
 
 ### പാക്കേജ് ഇൻസ്റ്റലേഷൻ
 
-**പ്രശ്നം**: പാക്കേജ് ഇൻസ്റ്റലേഷൻ കോമ്പൈലേഷൻ പിശകുകളോടെ പരാജയപ്പെടുന്നു
+**പ്രശ്നം**: കംപൈലേഷൻ പിശകുകളോടെ പാക്കേജ് ഇൻസ്റ്റലേഷൻ പരാജയപ്പെടുന്നു
 
 **പരിഹാരം**:
 ```r
-# ബൈനറി പതിപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക (Windows/macOS)
+# Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
 
-# പാക്കേജുകൾ ആവശ്യപ്പെടുന്നുവെങ്കിൽ R ഏറ്റവും പുതിയ പതിപ്പിലേക്ക് അപ്ഡേറ്റ് ചെയ്യുക
-# R പതിപ്പ് പരിശോധിക്കുക
+# Update R to latest version if packages require it
+# Check R version
 R.version.string
 
-# സിസ്റ്റം ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക (Linux)
-# Ubuntu/Debian-ക്കായി, ടെർമിനലിൽ:
+# Install system dependencies (Linux)
+# For Ubuntu/Debian, in terminal:
 # sudo apt-get install r-base-dev
 ```
 
-**പ്രശ്നം**: `tidyverse` ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയുന്നില്ല
+**പ്രശ്നം**: `tidyverse` ഇൻസ്റ്റാൾ ആകുന്നില്ല
 
 **പരിഹാരം**:
 ```r
-# ആദ്യം ആശ്രിതങ്ങൾ ഇൻസ്റ്റാൾ ചെയ്യുക
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# പിന്നീട് tidyverse ഇൻസ്റ്റാൾ ചെയ്യുക
-install.packages("tidyverse")
-
-# അല്ലെങ്കിൽ ഘടകങ്ങൾ വ്യക്തിഗതമായി ഇൻസ്റ്റാൾ ചെയ്യുക
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### ആർമാർക്ഡൗൺ പ്രശ്നങ്ങൾ
+### RMarkdown പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: ആർമാർക്ഡൗൺ റെൻഡർ ചെയ്യുന്നില്ല
+**പ്രശ്നം**: RMarkdown റെൻഡർ ചെയ്യുന്നില്ല
 
 **പരിഹാരം**:
 ```r
-# rmarkdown ഇൻസ്റ്റാൾ/അപ്ഡേറ്റ് ചെയ്യുക
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# ആവശ്യമെങ്കിൽ pandoc ഇൻസ്റ്റാൾ ചെയ്യുക
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# PDF ഔട്ട്പുട്ടിനായി tinytex ഇൻസ്റ്റാൾ ചെയ്യുക
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## ക്വിസ് അപ്ലിക്കേഷൻ പ്രശ്നങ്ങൾ
+## ക്വിസ് ആപ്ലിക്കേഷൻ പ്രശ്നങ്ങൾ
 
-### ബിൽഡ് & ഇൻസ്റ്റലേഷൻ
+### ബിൽഡും ഇൻസ്റ്റലേഷനും
 
 **പ്രശ്നം**: `npm install` പരാജയപ്പെടുന്നു
 
 **പരിഹാരം**:
 ```bash
-# npm കാഷെ ക്ലിയർ ചെയ്യുക
+# Clear npm cache
 npm cache clean --force
 
-# node_modules ഉം package-lock.json ഉം നീക്കം ചെയ്യുക
+# Remove node_modules and package-lock.json
 rm -rf node_modules package-lock.json
 
-# വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക
+# Reinstall
 npm install
 
-# ഇതുവരെ പരാജയപ്പെട്ടാൽ, legacy peer deps ഉപയോഗിച്ച് ശ്രമിക്കുക
+# If still fails, try with legacy peer deps
 npm install --legacy-peer-deps
 ```
 
-**പ്രശ്നം**: പോർട്ട് 8080 ഇതിനകം ഉപയോഗത്തിലാണ്
+**പ്രശ്നം**: Port 8080 ഇതിനകം ഉപയോഗത്തിലുണ്ട്
 
 **പരിഹാരം**:
 ```bash
-# വ്യത്യസ്ത പോർട്ട് ഉപയോഗിക്കുക
+# Use different port
 npm run serve -- --port 8081
 
-# അല്ലെങ്കിൽ പോർട്ട് 8080 ഉപയോഗിക്കുന്ന പ്രോസസ് കണ്ടെത്തി നശിപ്പിക്കുക
-# ലിനക്സ്/മാക്‌ഒഎസ്-ൽ:
+# Or find and kill process using port 8080
+# On Linux/macOS:
 lsof -ti:8080 | xargs kill -9
 
-# വിൻഡോസ്-ൽ:
+# On Windows:
 netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
@@ -316,51 +315,51 @@ taskkill /PID <PID> /F
 
 **പരിഹാരം**:
 ```bash
-# നോഡ്.js പതിപ്പ് പരിശോധിക്കുക (14+ ആയിരിക്കണം)
+# Check Node.js version (should be 14+)
 node --version
 
-# ആവശ്യമെങ്കിൽ നോഡ്.js അപ്ഡേറ്റ് ചെയ്യുക
-# പിന്നീട് ക്ലീൻ ഇൻസ്റ്റാൾ ചെയ്യുക
+# Update Node.js if needed
+# Then clean install
 rm -rf node_modules package-lock.json
 npm install
 npm run build
 ```
 
-**പ്രശ്നം**: ലിന്റിംഗ് പിശകുകൾ ബിൽഡ് തടയുന്നു
+**പ്രശ്നം**: ബിൽഡ് തടയുന്ന Linting പിശകുകൾ
 
 **പരിഹാരം**:
 ```bash
-# സ്വയം പരിഹരിക്കാവുന്ന പ്രശ്നങ്ങൾ പരിഹരിക്കുക
+# Fix auto-fixable issues
 npm run lint -- --fix
 
-# അല്ലെങ്കിൽ താൽക്കാലികമായി ബിൽഡിൽ ലിന്റിംഗ് അപ്രാപ്തമാക്കുക
-# (ഉത്പാദനത്തിനായി ശുപാർശ ചെയ്യപ്പെടുന്നില്ല)
+# Or temporarily disable linting in build
+# (not recommended for production)
 ```
 
 ---
 
-## ഡാറ്റയും ഫയൽ പാതയും സംബന്ധിച്ച പ്രശ്നങ്ങൾ
+## ഡാറ്റയും ഫയൽ പാതകളും സംബന്ധിച്ച പ്രശ്നങ്ങൾ
 
-### പാത പ്രശ്നങ്ങൾ
+### പാത സംബന്ധമായ പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: നോട്ട്‌ബുക്കുകൾ ഓടിക്കുമ്പോൾ ഡാറ്റ ഫയലുകൾ കണ്ടെത്താനാകുന്നില്ല
+**പ്രശ്നം**: Notebook-കൾ പ്രവർത്തിപ്പിക്കുമ്പോൾ ഡാറ്റ ഫയലുകൾ കണ്ടെത്താനാകുന്നില്ല
 
 **പരിഹാരം**:
-1. **എപ്പോഴും നോട്ട്‌ബുക്ക് ഉള്ള ഡയറക്ടറിയിൽ നിന്ന് ഓടിക്കുക**
+1. **Notebook-കൾ എല്ലായ്പ്പോഴും അവയുടെ ഫോൾഡറിൽ നിന്ന് പ്രവർത്തിപ്പിക്കുക**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **കോഡിൽ സാപേക്ഷ പാതകൾ പരിശോധിക്കുക**
+2. **കോഡിലെ ആപേക്ഷിക പാതകൾ പരിശോധിക്കുക**
    ```python
-   # നോട്ട്‌ബുക്ക് സ്ഥിതിചെയ്യുന്ന സ്ഥലത്തുനിന്നുള്ള ശരിയായ പാത
+   # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
    
-   # നിങ്ങളുടെ ടെർമിനൽ സ്ഥിതിചെയ്യുന്ന സ്ഥലത്തുനിന്നല്ല
+   # Not from your terminal location
    ```
 
-3. **ആവശ്യമായാൽ പൂർണ്ണ പാതകൾ ഉപയോഗിക്കുക**
+3. **ആവശ്യമെങ്കിൽ സമ്പൂർണ്ണ പാതകൾ ഉപയോഗിക്കുക**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -369,12 +368,12 @@ npm run lint -- --fix
 
 ### ഡാറ്റ ഫയലുകൾ കാണാനില്ല
 
-**പ്രശ്നം**: ഡാറ്റസെറ്റ് ഫയലുകൾ കാണാനില്ല
+**പ്രശ്നം**: ഡാറ്റാസെറ്റ് ഫയലുകൾ കാണാനില്ല
 
 **പരിഹാരം**:
-1. ഡാറ്റ റിപോസിറ്ററിയിൽ ഉണ്ടോ എന്ന് പരിശോധിക്കുക - മിക്ക ഡാറ്റസെറ്റുകളും ഉൾപ്പെടുത്തിയിട്ടുണ്ട്
-2. ചില പാഠങ്ങൾ ഡാറ്റ ഡൗൺലോഡ് ചെയ്യേണ്ടതുണ്ടാകാം - പാഠം README പരിശോധിക്കുക
-3. ഏറ്റവും പുതിയ മാറ്റങ്ങൾ പുൾ ചെയ്തിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക:
+1. ഡാറ്റ ശേഖരം റിപോസിറ്ററിയിൽ ഉണ്ടായിരിക്കേണ്ടതാണോയെന്ന് പരിശോധിക്കുക — മിക്ക ഡാറ്റാസെറ്റുകളും ഉൾപ്പെടുത്തിയിട്ടുണ്ട്
+2. ചില പാഠങ്ങൾക്ക് ഡാറ്റ ഡൗൺലോഡ് ചെയ്യേണ്ടിവന്നേക്കാം — പാഠത്തിലെ README പരിശോധിക്കുക
+3. ഏറ്റവും പുതിയ മാറ്റങ്ങൾ ലഭ്യമാക്കിയിട്ടുണ്ടെന്ന് ഉറപ്പാക്കുക:
    ```bash
    git pull origin main
    ```
@@ -385,24 +384,24 @@ npm run lint -- --fix
 
 ### മെമ്മറി പിശകുകൾ
 
-**പിശക്**: `MemoryError` അല്ലെങ്കിൽ ഡാറ്റ പ്രോസസ്സ് ചെയ്യുമ്പോൾ കർണൽ മരിക്കുന്നു
+**പിശക്**: `MemoryError` അല്ലെങ്കിൽ ഡാറ്റ പ്രോസസ്സ് ചെയ്യുമ്പോൾ kernel നിലയ്ക്കുന്നു
 
 **പരിഹാരം**:
 ```python
-# ഡാറ്റ ചങ്കുകളായി ലോഡ് ചെയ്യുക
+# Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
     process(chunk)
 
-# അല്ലെങ്കിൽ ആവശ്യമായ കോളങ്ങൾ മാത്രം വായിക്കുക
+# Or read only needed columns
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 
-# പൂർത്തിയാക്കിയപ്പോൾ മെമ്മറി മോചനം ചെയ്യുക
+# Free memory when done
 del large_dataframe
 import gc
 gc.collect()
 ```
 
-### കോൺവെർജൻസ് മുന്നറിയിപ്പുകൾ
+### Convergence മുന്നറിയിപ്പുകൾ
 
 **മുന്നറിയിപ്പ്**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -410,56 +409,56 @@ gc.collect()
 ```python
 from sklearn.linear_model import LogisticRegression
 
-# പരമാവധി ആവർത്തനങ്ങൾ വർദ്ധിപ്പിക്കുക
+# Increase max iterations
 model = LogisticRegression(max_iter=1000)
 
-# അല്ലെങ്കിൽ ആദ്യം നിങ്ങളുടെ ഫീച്ചറുകൾ സ്കെയിൽ ചെയ്യുക
+# Or scale your features first
 from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### പ്ലോട്ടിംഗ് പ്രശ്നങ്ങൾ
+### Plotting പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: ജുപിറ്ററിൽ പ്ലോട്ടുകൾ കാണിക്കുന്നില്ല
+**പ്രശ്നം**: Jupyter-ൽ plots കാണുന്നില്ല
 
 **പരിഹാരം**:
 ```python
-# ഇൻലൈൻ പ്ലോട്ടിംഗ് സജ്ജമാക്കുക
+# Enable inline plotting
 %matplotlib inline
 
-# pyplot ഇറക്കുമതി ചെയ്യുക
+# Import pyplot
 import matplotlib.pyplot as plt
 
-# പ്ലോട്ട് വ്യക്തമായി കാണിക്കുക
+# Show plot explicitly
 plt.plot(data)
 plt.show()
 ```
 
-**പ്രശ്നം**: Seaborn പ്ലോട്ടുകൾ വ്യത്യസ്തമായി കാണപ്പെടുന്നു അല്ലെങ്കിൽ പിശകുകൾ കാണിക്കുന്നു
+**പ്രശ്നം**: Seaborn plots വ്യത്യസ്തമായി കാണപ്പെടുകയോ പിശകുകൾ ഉണ്ടാക്കുകയോ ചെയ്യുന്നു
 
 **പരിഹാരം**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# അനുയോജ്യമായ പതിപ്പിലേക്ക് അപ്ഡേറ്റ് ചെയ്യുക
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### യൂണികോഡ്/എൻകോഡിംഗ് പിശകുകൾ
+### Unicode/എൻകോഡിംഗ് പിശകുകൾ
 
-**പ്രശ്നം**: ഫയലുകൾ വായിക്കുമ്പോൾ `UnicodeDecodeError`
+**പ്രശ്നം**: `UnicodeDecodeError` ഫയലുകൾ വായിക്കുമ്പോൾ
 
 **പരിഹാരം**:
 ```python
-# എൻകോഡിംഗ് വ്യക്തമായി വ്യക്തമാക്കുക
+# Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
 
-# അല്ലെങ്കിൽ വ്യത്യസ്ത എൻകോഡിംഗ് പരീക്ഷിക്കുക
+# Or try different encoding
 df = pd.read_csv('file.csv', encoding='latin-1')
 
-# പ്രശ്നമുള്ള അക്ഷരങ്ങൾ ഒഴിവാക്കാൻ errors='ignore' ഉപയോഗിക്കുക
+# For errors='ignore' to skip problematic characters
 df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 ```
 
@@ -467,137 +466,137 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## പ്രകടന പ്രശ്നങ്ങൾ
 
-### നോട്ട്‌ബുക്ക് ഓടിക്കൽ മന്ദഗതിയിലാണ്
+### Notebook പ്രവർത്തനം മന്ദഗതിയിലാണ്
 
-**പ്രശ്നം**: നോട്ട്‌ബുക്കുകൾ ഓടിക്കാൻ വളരെ മന്ദമാണ്
+**പ്രശ്നം**: Notebook-കൾ പ്രവർത്തിപ്പിക്കാൻ വളരെ മന്ദഗതിയിലാണ്
 
 **പരിഹാരം**:
-1. **മെമ്മറി മോചിപ്പിക്കാൻ കർണൽ പുനരാരംഭിക്കുക**: `Kernel → Restart`
-2. **ഉപയോഗിക്കാത്ത നോട്ട്‌ബുക്കുകൾ അടയ്ക്കുക**  
-3. **പരീക്ഷണത്തിനായി ചെറിയ ഡാറ്റ സാമ്പിളുകൾ ഉപയോഗിക്കുക**:
+1. **മെമ്മറി ഒഴിവാക്കാൻ kernel പുനരാരംഭിക്കുക**: `Kernel → Restart`
+2. **ഉപയോഗിക്കാത്ത Notebook-കൾ അടയ്ക്കുക** വിഭവങ്ങൾ ഒഴിവാക്കാൻ
+3. **പരിശോധനയ്ക്ക് ചെറിയ ഡാറ്റാ സാമ്പിളുകൾ ഉപയോഗിക്കുക**:
    ```python
-   # വികസനത്തിനിടെ ഉപസമൂഹത്തോടൊപ്പം പ്രവർത്തിക്കുക
+   # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **ബോട്ടിൽനെക്കുകൾ കണ്ടെത്താൻ നിങ്ങളുടെ കോഡ് പ്രൊഫൈൽ ചെയ്യുക**:
+4. **നിങ്ങളുടെ കോഡ് പ്രൊഫൈൽ ചെയ്യുക** പ്രകടന തടസ്സങ്ങൾ കണ്ടെത്താൻ:
    ```python
-   %time operation()  # ഏകക പ്രവർത്തന സമയം
-   %timeit operation()  # പല റൺസുകളോടെയുള്ള സമയം
+   %time operation()  # Time single operation
+   %timeit operation()  # Time with multiple runs
    ```
 
 ### ഉയർന്ന മെമ്മറി ഉപയോഗം
 
-**പ്രശ്നം**: സിസ്റ്റം മെമ്മറി തീരുന്നു
+**പ്രശ്നം**: സിസ്റ്റത്തിലെ മെമ്മറി തീരുന്നു
 
 **പരിഹാരം**:
 ```python
-# മെമ്മറി ഉപയോഗം പരിശോധിക്കുക
+# Check memory usage
 df.info(memory_usage='deep')
 
-# ഡാറ്റാ ടൈപ്പുകൾ മെച്ചപ്പെടുത്തുക
-df['column'] = df['column'].astype('int32')  # int64 പകരം
+# Optimize data types
+df['column'] = df['column'].astype('int32')  # Instead of int64
 
-# അനാവശ്യ കോളങ്ങൾ ഒഴിവാക്കുക
-df = df[['col1', 'col2']]  # ആവശ്യമായ കോളങ്ങൾ മാത്രം സൂക്ഷിക്കുക
+# Drop unnecessary columns
+df = df[['col1', 'col2']]  # Keep only needed columns
 
-# ബാച്ചുകളായി പ്രോസസ്സ് ചെയ്യുക
+# Process in batches
 for batch in np.array_split(df, 10):
     process(batch)
 ```
 
 ---
 
-## പരിസ്ഥിതി ക്രമീകരണങ്ങൾ
+## പരിസ്ഥിതിയും കോൺഫിഗറേഷനും
 
-### വെർച്വൽ പരിസ്ഥിതി പ്രശ്നങ്ങൾ
+### വിർച്വൽ എൻവയോൺമെന്റ് പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: വെർച്വൽ പരിസ്ഥിതി സജീവമാകുന്നില്ല
+**പ്രശ്നം**: വിർച്വൽ എൻവയോൺമെന്റ് സജീവമാകുന്നില്ല
 
 **പരിഹാരം**:
 ```bash
-# വിൻഡോസ്
+# Windows
 python -m venv venv
 venv\Scripts\activate.bat
 
-# മാക്‌ഒഎസ്/ലിനക്സ്
+# macOS/Linux
 python3 -m venv venv
 source venv/bin/activate
 
-# സജീവമാണോ എന്ന് പരിശോധിക്കുക (പ്രോംപ്റ്റിൽ venv നാമം കാണിക്കണം)
-which python  # venv പൈത്തൺ കാണിക്കണം
+# Check if activated (should show venv name in prompt)
+which python  # Should point to venv python
 ```
 
-**പ്രശ്നം**: പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്തിട്ടും നോട്ട്‌ബുക്കിൽ കാണുന്നില്ല
+**പ്രശ്നം**: പാക്കേജുകൾ ഇൻസ്റ്റാൾ ചെയ്തിട്ടുണ്ടെങ്കിലും Notebook-ൽ കണ്ടെത്താനാകുന്നില്ല
 
 **പരിഹാരം**:
 ```bash
-# നോട്ട്‌ബുക്ക് ശരിയായ കർണൽ ഉപയോഗിക്കുന്നുണ്ടെന്ന് ഉറപ്പാക്കുക
-# നിങ്ങളുടെ വിർച്വൽ എൻവയോൺമെന്റിൽ ipykernel ഇൻസ്റ്റാൾ ചെയ്യുക
-pip install ipykernel
+# Ensure notebook uses the correct kernel
+# Install ipykernel in your venv
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
-# Jupyter-ൽ: Kernel → Change Kernel → Python (ml-env)
+# In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
 ### Git പ്രശ്നങ്ങൾ
 
-**പ്രശ്നം**: ഏറ്റവും പുതിയ മാറ്റങ്ങൾ പുൾ ചെയ്യാൻ കഴിയുന്നില്ല - മർജ് സംഘർഷങ്ങൾ
+**പ്രശ്നം**: ഏറ്റവും പുതിയ മാറ്റങ്ങൾ pull ചെയ്യാനാകുന്നില്ല — merge conflicts
 
 **പരിഹാരം**:
 ```bash
-# നിങ്ങളുടെ മാറ്റങ്ങൾ സ്റ്റാഷ് ചെയ്യുക
+# Stash your changes
 git stash
 
-# ഏറ്റവും പുതിയത് പുൾ ചെയ്യുക
+# Pull latest
 git pull origin main
 
-# നിങ്ങളുടെ മാറ്റങ്ങൾ വീണ്ടും പ്രയോഗിക്കുക
+# Reapply your changes
 git stash pop
 
-# സംഘർഷങ്ങൾ ഉണ്ടെങ്കിൽ, കൈമാറി പരിഹരിക്കുക അല്ലെങ്കിൽ:
-git checkout --theirs path/to/file  # റിമോട്ട് പതിപ്പ് സ്വീകരിക്കുക
-git checkout --ours path/to/file    # നിങ്ങളുടെ പതിപ്പ് നിലനിർത്തുക
+# If conflicts, resolve manually or:
+git checkout --theirs path/to/file  # Take remote version
+git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS കോഡ് ഇന്റഗ്രേഷൻ
+### VS Code സംയോജനം
 
-**പ്രശ്നം**: ജുപിറ്റർ നോട്ട്‌ബുക്കുകൾ VS കോഡിൽ തുറക്കാനാകുന്നില്ല
+**പ്രശ്നം**: VS Code-ൽ Jupyter Notebook-കൾ തുറക്കുന്നില്ല
 
 **പരിഹാരം**:
-1. VS കോഡിൽ Python എക്സ്റ്റൻഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക
-2. VS കോഡിൽ Jupyter എക്സ്റ്റൻഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക
-3. ശരിയായ Python ഇന്റർപ്രിറ്റർ തിരഞ്ഞെടുക്കുക: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS കോഡ് പുനരാരംഭിക്കുക
+1. VS Code-ൽ Python എക്സ്റ്റൻഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക
+2. VS Code-ൽ Jupyter എക്സ്റ്റൻഷൻ ഇൻസ്റ്റാൾ ചെയ്യുക
+3. ശരിയായ Python interpreter തിരഞ്ഞെടുക്കുക: `Ctrl+Shift+P` → "Python: Select Interpreter"
+4. VS Code പുനരാരംഭിക്കുക
 
 ---
 
-## അധിക സ്രോതസുകൾ
+## കൂടുതൽ വിഭവങ്ങൾ
 
-- **Discord Discussions**: [#ml-for-beginners ചാനലിൽ ചോദ്യങ്ങൾ ചോദിക്കുകയും പരിഹാരങ്ങൾ പങ്കുവെക്കുകയും ചെയ്യുക](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners മോഡ്യൂളുകൾ](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Discord ചർച്ചകൾ**: [ഇവിടെ ചോദ്യങ്ങൾ ചോദിക്കുകയും പരിഹാരങ്ങൾ പങ്കിടുകയും ചെയ്യുക: #ml-for-beginners ചാനൽ](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ML for Beginners മൊഡ്യൂളുകൾ](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 - **വീഡിയോ ട്യൂട്ടോറിയലുകൾ**: [YouTube പ്ലേലിസ്റ്റ്](https://aka.ms/ml-beginners-videos)
-- **ഇഷ്യൂ ട്രാക്കർ**: [പിശകുകൾ റിപ്പോർട്ട് ചെയ്യുക](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Issue Tracker**: [ബഗുകൾ റിപ്പോർട്ട് ചെയ്യുക](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## ഇപ്പോഴും പ്രശ്നങ്ങളുണ്ടോ?
 
-മുകളിൽ നൽകിയ പരിഹാരങ്ങൾ പരീക്ഷിച്ചിട്ടും പ്രശ്നങ്ങൾ തുടരുകയാണെങ്കിൽ:
+മുകളിലെ പരിഹാരങ്ങൾ പരീക്ഷിച്ചിട്ടും ഇപ്പോഴും പ്രശ്നങ്ങൾ നേരിടുന്നുണ്ടെങ്കിൽ:
 
-1. **ഇതിനുമുമ്പുള്ള പ്രശ്നങ്ങൾ തിരയുക**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Discord-ൽ ചർച്ചകൾ പരിശോധിക്കുക**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **പുതിയ പ്രശ്നം തുറക്കുക**: ഉൾപ്പെടുത്തുക:
+1. **നിലവിലുള്ള issues തിരയുക**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Discord-ലെ ചർച്ചകൾ പരിശോധിക്കുക**: [Discord ചർച്ചകൾ](https://aka.ms/foundry/discord)
+3. **ഒരു പുതിയ issue തുറക്കുക**: ഇവ ഉൾപ്പെടുത്തുക:
    - നിങ്ങളുടെ ഓപ്പറേറ്റിംഗ് സിസ്റ്റവും പതിപ്പും
-   - Python/R പതിപ്പ്
-   - പിശക് സന്ദേശം (പൂർണ്ണ ട്രേസ്ബാക്ക്)
-   - പ്രശ്നം പുനരാവർത്തിപ്പെടുത്താനുള്ള ഘട്ടങ്ങൾ
+   - Python പതിപ്പ്/R പതിപ്പ്
+   - പിശക് സന്ദേശം (പൂർണ്ണ traceback)
+   - പ്രശ്നം ആവർത്തിച്ചുണ്ടാക്കാനുള്ള ഘട്ടങ്ങൾ
    - നിങ്ങൾ ഇതിനകം പരീക്ഷിച്ച കാര്യങ്ങൾ
 
-ഞങ്ങൾ സഹായിക്കാൻ ഇവിടെ ഉണ്ടാകുന്നു! 🚀
+സഹായിക്കാൻ ഞങ്ങൾ ഇവിടെയുണ്ട്! 🚀
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**അസൂയാപത്രം**:  
-ഈ രേഖ AI വിവർത്തന സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് വിവർത്തനം ചെയ്തതാണ്. നാം കൃത്യതയ്ക്ക് ശ്രമിച്ചിട്ടുണ്ടെങ്കിലും, സ്വയം പ്രവർത്തിക്കുന്ന വിവർത്തനങ്ങളിൽ പിശകുകൾ അല്ലെങ്കിൽ തെറ്റുകൾ ഉണ്ടാകാമെന്ന് ദയവായി ശ്രദ്ധിക്കുക. അതിന്റെ മാതൃഭാഷയിലുള്ള യഥാർത്ഥ രേഖ അധികാരപരമായ ഉറവിടമായി കണക്കാക്കപ്പെടണം. നിർണായക വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ വിവർത്തനം ശുപാർശ ചെയ്യപ്പെടുന്നു. ഈ വിവർത്തനം ഉപയോഗിക്കുന്നതിൽ നിന്നുണ്ടാകുന്ന ഏതെങ്കിലും തെറ്റിദ്ധാരണകൾക്കോ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കോ ഞങ്ങൾ ഉത്തരവാദികളല്ല.
+**അറിയിപ്പ്**:
+ഈ രേഖ AI പരിഭാഷാ സേവനം [Co-op Translator](https://github.com/Azure/co-op-translator) ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്. ഞങ്ങൾ കൃത്യതയ്ക്കായി ശ്രമിക്കുന്നുവെങ്കിലും, ഓട്ടോമേറ്റഡ് പരിഭാഷകളിൽ പിഴവുകൾ അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. അതിന്റെ സ്വാഭാവിക ഭാഷയിലുള്ള അസൽ രേഖയാണ് പ്രാമാണികമായ ഉറവിടമായി പരിഗണിക്കേണ്ടത്. നിർണായകമായ വിവരങ്ങൾക്ക്, പ്രൊഫഷണൽ മനുഷ്യ പരിഭാഷ ശുപാർശ ചെയ്യുന്നു. ഈ പരിഭാഷ ഉപയോഗിച്ച് ഉണ്ടാകുന്ന തെറ്റിദ്ധാരണകൾ അല്ലെങ്കിൽ തെറ്റായ വ്യാഖ്യാനങ്ങൾക്കായി ഞങ്ങൾ ഉത്തരവാദികളല്ല.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
