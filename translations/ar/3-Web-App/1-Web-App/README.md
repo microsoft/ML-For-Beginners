@@ -1,58 +1,58 @@
-# بناء تطبيق ويب لاستخدام نموذج تعلم الآلة
+# إنشاء تطبيق ويب لاستخدام نموذج تعلّم آلي
 
-في هذه الدرس، ستقوم بتدريب نموذج تعلم الآلة على مجموعة بيانات غير مألوفة: _مشاهدات الأجسام الطائرة المجهولة خلال القرن الماضي_، مأخوذة من قاعدة بيانات NUFORC.
+في هذا الدرس، ستدرّب نموذج تعلّم آلي على مجموعة بيانات من عالم آخر: _مشاهدات الأجسام الطائرة المجهولة خلال القرن الماضي_, المستمدة من قاعدة بيانات NUFORC.
 
-ستتعلم:
+ستتعلّم:
 
-- كيفية "تخزين" نموذج مدرب باستخدام Pickle
-- كيفية استخدام هذا النموذج في تطبيق Flask
+- كيفية حفظ نموذج مدرّب باستخدام Pickle
+- كيفية استخدام ذلك النموذج في تطبيق Flask
 
-سنواصل استخدام دفاتر الملاحظات لتنظيف البيانات وتدريب النموذج، ولكن يمكنك أخذ العملية خطوة إضافية من خلال استكشاف استخدام النموذج "في العالم الحقيقي"، أي في تطبيق ويب.
+سنواصل استخدام دفاتر الملاحظات لتنظيف البيانات وتدريب نموذجنا، ولكن يمكنك المضي خطوة أبعد واستكشاف استخدام نموذج «في الميدان»، إن صحّ التعبير: في تطبيق ويب.
 
-للقيام بذلك، تحتاج إلى بناء تطبيق ويب باستخدام Flask.
+للقيام بذلك، ستحتاج إلى إنشاء تطبيق ويب باستخدام Flask.
 
-## [اختبار ما قبل المحاضرة](https://ff-quizzes.netlify.app/en/ml/)
+## [اختبار ما قبل المحاضرة](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
-## بناء التطبيق
+## إنشاء تطبيق
 
-هناك عدة طرق لبناء تطبيقات ويب لاستهلاك نماذج تعلم الآلة. قد تؤثر بنية الويب الخاصة بك على الطريقة التي يتم بها تدريب النموذج. تخيل أنك تعمل في شركة حيث قامت مجموعة علوم البيانات بتدريب نموذج يريدون منك استخدامه في تطبيق.
+هناك عدة طرق لإنشاء تطبيقات ويب لاستخدام نماذج تعلّم الآلة. قد تؤثر بنية الويب لديك في طريقة تدريب النموذج. تخيّل أنك تعمل في شركة درّبت فيها مجموعة علوم البيانات نموذجًا تريد منك استخدامه في تطبيق.
 
 ### اعتبارات
 
-هناك العديد من الأسئلة التي تحتاج إلى طرحها:
+هناك العديد من الأسئلة التي عليك طرحها:
 
-- **هل هو تطبيق ويب أم تطبيق جوال؟** إذا كنت تبني تطبيقًا جوالًا أو تحتاج إلى استخدام النموذج في سياق إنترنت الأشياء، يمكنك استخدام [TensorFlow Lite](https://www.tensorflow.org/lite/) واستخدام النموذج في تطبيق Android أو iOS.
-- **أين سيقيم النموذج؟** في السحابة أم محليًا؟
-- **الدعم دون اتصال.** هل يجب أن يعمل التطبيق دون اتصال؟
-- **ما هي التقنية المستخدمة لتدريب النموذج؟** قد تؤثر التقنية المختارة على الأدوات التي تحتاج إلى استخدامها.
-    - **استخدام TensorFlow.** إذا كنت تدرب نموذجًا باستخدام TensorFlow، على سبيل المثال، يوفر هذا النظام البيئي القدرة على تحويل نموذج TensorFlow للاستخدام في تطبيق ويب باستخدام [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **استخدام PyTorch.** إذا كنت تبني نموذجًا باستخدام مكتبة مثل [PyTorch](https://pytorch.org/)، لديك خيار تصديره بتنسيق [ONNX](https://onnx.ai/) (تبادل الشبكة العصبية المفتوحة) للاستخدام في تطبيقات ويب JavaScript التي يمكنها استخدام [Onnx Runtime](https://www.onnxruntime.ai/). سيتم استكشاف هذا الخيار في درس مستقبلي لنموذج مدرب باستخدام Scikit-learn.
-    - **استخدام Lobe.ai أو Azure Custom Vision.** إذا كنت تستخدم نظام SaaS (البرمجيات كخدمة) مثل [Lobe.ai](https://lobe.ai/) أو [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) لتدريب نموذج، يوفر هذا النوع من البرمجيات طرقًا لتصدير النموذج للعديد من المنصات، بما في ذلك بناء API مخصص للاستعلام عنه في السحابة بواسطة تطبيقك عبر الإنترنت.
+- **هل هو تطبيق ويب أم تطبيق جوّال?** إذا كنت تنشئ تطبيقًا جوّالًا أو تحتاج إلى استخدام النموذج في سياق إنترنت الأشياء، فيمكنك استخدام [TensorFlow Lite](https://www.tensorflow.org/lite/) واستخدام النموذج في تطبيق Android أو iOS.
+- **أين سيُستضاف النموذج?** في السحابة أم محليًا؟
+- **دعم العمل دون اتصال.** هل يجب أن يعمل التطبيق دون اتصال؟
+- **ما التقنية المستخدمة لتدريب النموذج?** قد تؤثر التقنية المختارة في الأدوات التي تحتاج إلى استخدامها.
+    - **استخدام TensorFlow.** إذا كنت تدرّب نموذجًا باستخدام TensorFlow، على سبيل المثال، فإن منظومته تتيح تحويل نموذج TensorFlow لاستخدامه في تطبيق ويب عبر [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **استخدام PyTorch.** إذا كنت تنشئ نموذجًا باستخدام مكتبة مثل [PyTorch](https://pytorch.org/)، فلديك خيار تصديره بتنسيق [ONNX](https://onnx.ai/) (تبادل الشبكات العصبية المفتوح) لاستخدامه في تطبيقات ويب JavaScript التي يمكنها استخدام [Onnx Runtime](https://www.onnxruntime.ai/). سيُستكشف هذا الخيار في درس مستقبلي لنموذج مدرّب باستخدام Scikit-learn.
+    - **استخدام Lobe.ai أو Azure Custom Vision.** إذا كنت تستخدم نظام تعلّم آلي برمجيًا كخدمة ((Software as a Service)) مثل [Lobe.ai](https://lobe.ai/) أو [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) لتدريب نموذج، فإن هذا النوع من البرامج يوفّر طرقًا لتصدير النموذج إلى منصات عديدة، بما في ذلك إنشاء واجهة API مخصصة يمكن لتطبيقك المتصل بالإنترنت الاستعلام عنها عبر السحابة.
 
-لديك أيضًا فرصة لبناء تطبيق ويب كامل باستخدام Flask يمكنه تدريب النموذج نفسه في متصفح الويب. يمكن القيام بذلك أيضًا باستخدام TensorFlow.js في سياق JavaScript.
+يمكنك أيضًا إنشاء تطبيق ويب كامل باستخدام Flask، بحيث يكون قادرًا على تدريب النموذج نفسه في متصفح الويب. ويمكن القيام بذلك أيضًا باستخدام TensorFlow.js في سياق JavaScript.
 
-بالنسبة لأغراضنا، نظرًا لأننا عملنا مع دفاتر ملاحظات تعتمد على Python، دعنا نستكشف الخطوات التي تحتاج إلى اتخاذها لتصدير نموذج مدرب من دفتر ملاحظات إلى تنسيق يمكن قراءته بواسطة تطبيق ويب مبني باستخدام Python.
+لأغراضنا، وبما أننا عملنا باستخدام دفاتر ملاحظات مبنية على Python، فلنستكشف الخطوات اللازمة لتصدير نموذج مدرّب من دفتر كهذا إلى تنسيق يمكن لتطبيق ويب مبني بـPython قراءته.
 
 ## الأدوات
 
-لهذه المهمة، تحتاج إلى أداتين: Flask وPickle، وكلاهما يعمل على Python.
+لهذه المهمة، تحتاج إلى أداتين: Flask وPickle، وكلتاهما تعملان على Python.
 
-✅ ما هو [Flask](https://palletsprojects.com/p/flask/)؟ يُعرف بأنه "إطار عمل صغير" من قبل منشئيه، يوفر Flask الميزات الأساسية لإطارات عمل الويب باستخدام Python ومحرك قوالب لبناء صفحات الويب. ألقِ نظرة على [وحدة التعلم هذه](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) لممارسة البناء باستخدام Flask.
+✅ ما هو [Flask](https://palletsprojects.com/p/flask/)؟ يوفّر Flask، الذي وصفه مطوّروه بأنه «إطار عمل مصغّر»، الميزات الأساسية لأطر عمل الويب باستخدام Python ومحرك قوالب لإنشاء صفحات الويب. ألقِ نظرة على [وحدة التعلّم هذه](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) للتدرّب على إنشاء التطبيقات باستخدام Flask.
 
-✅ ما هو [Pickle](https://docs.python.org/3/library/pickle.html)؟ Pickle 🥒 هو وحدة Python تقوم بتسلسل وإلغاء تسلسل هيكل كائن Python. عندما تقوم "بتخزين" نموذج، فإنك تقوم بتسلسل أو تسطيح هيكله للاستخدام على الويب. كن حذرًا: Pickle ليس آمنًا بطبيعته، لذا كن حذرًا إذا طُلب منك "إلغاء تخزين" ملف. يحتوي الملف المخزن على اللاحقة `.pkl`.
+✅ ما هو [Pickle](https://docs.python.org/3/library/pickle.html)؟ Pickle 🥒 وحدة في Python تقوم بتسلسل بنية كائنات Python وإلغاء تسلسلها. عندما تحفظ نموذجًا باستخدام Pickle، فإنك تسلسل بنيته أو تسطّحها لاستخدامها على الويب. توخَّ الحذر: Pickle ليس آمنًا بطبيعته، لذا كن حذرًا إذا طُلب منك إلغاء تسلسل ملف. امتداد الملف المحفوظ باستخدام Pickle هو `.pkl`.
 
-## تمرين - تنظيف البيانات
+## تمرين - تنظيف بياناتك
 
-في هذا الدرس ستستخدم بيانات من 80,000 مشاهدة للأجسام الطائرة المجهولة، تم جمعها بواسطة [NUFORC](https://nuforc.org) (المركز الوطني للإبلاغ عن الأجسام الطائرة المجهولة). تحتوي هذه البيانات على أوصاف مثيرة للاهتمام لمشاهدات الأجسام الطائرة المجهولة، على سبيل المثال:
+ستستخدم في هذا الدرس بيانات من 80,000 مشاهدة للأجسام الطائرة المجهولة، جمعتها [NUFORC](https://nuforc.org) (المركز الوطني للإبلاغ عن الأجسام الطائرة المجهولة). تتضمن هذه البيانات أوصافًا مثيرة للاهتمام لمشاهدات الأجسام الطائرة المجهولة، مثلًا:
 
-- **وصف طويل كمثال.** "رجل يخرج من شعاع ضوء يضيء على حقل عشبي في الليل ويركض نحو موقف سيارات Texas Instruments".
-- **وصف قصير كمثال.** "الأضواء طاردتنا".
+- **وصف طويل كمثال.** «يخرج رجل من شعاع ضوء يسطع على حقل عشبي ليلًا، ثم يركض باتجاه موقف سيارات شركة Texas Instruments».
+- **وصف قصير كمثال.** «طاردتنا الأضواء».
 
-تشمل جدول البيانات [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) أعمدة حول `المدينة`، `الولاية` و`الدولة` حيث حدثت المشاهدة، شكل الجسم، و`خط العرض` و`خط الطول`.
+يتضمن جدول البيانات [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) أعمدةً عن `city`, `state` و `country` مكان حدوث المشاهدة، و `shape` الجسم، و `latitude` و `longitude`.
 
-في [دفتر الملاحظات](../../../../3-Web-App/1-Web-App/notebook.ipynb) الفارغ المرفق في هذا الدرس:
+في دفتر الملاحظات الفارغ [notebook](notebook.ipynb) المضمّن في هذا الدرس:
 
-1. قم باستيراد `pandas`، `matplotlib`، و`numpy` كما فعلت في الدروس السابقة واستيراد جدول بيانات الأجسام الطائرة المجهولة. يمكنك إلقاء نظرة على مجموعة بيانات نموذجية:
+1. import `pandas`, `matplotlib`، و `numpy` كما فعلت في الدروس السابقة، واستورد جدول بيانات الأجسام الطائرة المجهولة. يمكنك الاطلاع على عينة من مجموعة البيانات:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@
     ufos.head()
     ```
 
-1. قم بتحويل بيانات الأجسام الطائرة المجهولة إلى إطار بيانات صغير مع عناوين جديدة. تحقق من القيم الفريدة في حقل `Country`.
+1. حوّل بيانات الأجسام الطائرة المجهولة إلى إطار بيانات صغير بعناوين جديدة. تحقّق من القيم الفريدة في الحقل `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@
     ufos.Country.unique()
     ```
 
-1. الآن، يمكنك تقليل كمية البيانات التي نحتاج إلى التعامل معها عن طريق حذف أي قيم فارغة واستيراد المشاهدات فقط بين 1-60 ثانية:
+1. يمكنك الآن تقليل كمية البيانات التي علينا التعامل معها بحذف أي قيم فارغة واستيراد المشاهدات التي تتراوح مدتها بين ثانية واحدة و60 ثانية فقط:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. قم باستيراد مكتبة `LabelEncoder` الخاصة بـ Scikit-learn لتحويل القيم النصية للدول إلى أرقام:
+1. استورد مكتبة `LabelEncoder` من Scikit-learn لتحويل القيم النصية الخاصة بالدول إلى أرقام:
 
-    ✅ يقوم LabelEncoder بترميز البيانات أبجديًا
+    ✅ يرمّز LabelEncoder البيانات أبجديًا
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@
     ufos.head()
     ```
 
-    يجب أن تبدو بياناتك كما يلي:
+    ينبغي أن تبدو بياناتك كما يلي:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@
     24	3.0		3		51.783333	-0.783333
     ```
 
-## تمرين - بناء النموذج
+## تمرين - إنشاء نموذجك
 
-الآن يمكنك الاستعداد لتدريب نموذج عن طريق تقسيم البيانات إلى مجموعة التدريب والاختبار.
+يمكنك الآن الاستعداد لتدريب نموذج بتقسيم البيانات إلى مجموعتي التدريب والاختبار.
 
-1. اختر ثلاث ميزات تريد التدريب عليها كمتجه X، وسيكون المتجه y هو `Country`. تريد أن تكون قادرًا على إدخال `Seconds`، `Latitude` و`Longitude` والحصول على معرف الدولة كإجابة.
+1. حدّد الميزات الثلاث التي تريد التدريب عليها بوصفها متجه X، وسيكون المتجه y هو `Country`. ستحتاج إلى إدخال `Seconds`, `Latitude` و `Longitude` لإرجاع معرّف الدولة.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,12 +120,12 @@
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. قم بتدريب النموذج باستخدام الانحدار اللوجستي:
+1. درّب نموذجك باستخدام الانحدار اللوجستي:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-الدقة ليست سيئة **(حوالي 95%)**، وليس من المستغرب، حيث أن `Country` و`Latitude/Longitude` مترابطان.
+الدقة ليست سيئة **((نحو 95%))**, وهو أمر غير مفاجئ، إذ إن `Country` و `Latitude/Longitude` مرتبطان.
 
-النموذج الذي أنشأته ليس ثوريًا جدًا حيث يجب أن تكون قادرًا على استنتاج `Country` من `Latitude` و`Longitude`، ولكنه تمرين جيد لمحاولة التدريب من بيانات خام قمت بتنظيفها وتصديرها، ثم استخدام هذا النموذج في تطبيق ويب.
+النموذج الذي أنشأته ليس ثوريًا جدًا، إذ ينبغي أن تتمكن من استنتاج `Country` من `Latitude` و `Longitude`، لكنه تدريب جيد على استخدام بيانات خام نظّفتها وصدّرتها، ثم استخدام هذا النموذج في تطبيق ويب.
 
-## تمرين - تخزين النموذج
+## تمرين - احفظ نموذجك باستخدام Pickle
 
-الآن، حان الوقت لتخزين النموذج! يمكنك القيام بذلك في بضعة أسطر من التعليمات البرمجية. بمجرد تخزينه، قم بتحميل النموذج المخزن واختبره مقابل مجموعة بيانات نموذجية تحتوي على قيم للثواني، خط العرض وخط الطول.
+حان الآن وقت _حفظ_ نموذجك باستخدام Pickle! يمكنك فعل ذلك ببضعة أسطر من التعليمات البرمجية. بعد _حفظه باستخدام Pickle_, حمّل النموذج المحفوظ باستخدام Pickle واختبره باستخدام مصفوفة بيانات نموذجية تتضمن قيمًا للثواني وخط العرض وخط الطول،
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-النموذج يعيد **'3'**، وهو رمز الدولة للمملكة المتحدة. مذهل! 👽
+يعيد النموذج **'3'**, وهو رمز الدولة للمملكة المتحدة. يا للعجب! 👽
 
-## تمرين - بناء تطبيق Flask
+لا تحمّل إلا ملف Pickle أنشأته بنفسك أو حصلت عليه من مصدر موثوق: فقد يؤدي تحميل ملف Pickle إلى تنفيذ تعليمات Python البرمجية. درّب النموذج واحفظه في بيئة Python نفسها التي تستخدمها مع Flask حتى تتطابق إصدارات المكتبات.
 
-الآن يمكنك بناء تطبيق Flask لاستدعاء النموذج وإرجاع نتائج مشابهة، ولكن بطريقة أكثر جاذبية بصريًا.
+> **اجعل هذا مثالًا تعليميًا محليًا.** يضبط التطبيق `debug=False`، لكن خادم التطوير المضمّن في Flask مخصّص للتدريب المحلي، وليس للإنتاج. لا تعرضه كخدمة عامة؛ وللنشر، اتبع [إرشادات Flask للإنتاج](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. ابدأ بإنشاء مجلد يسمى **web-app** بجانب ملف _notebook.ipynb_ حيث يوجد ملف _ufo-model.pkl_.
+## تمرين - إنشاء تطبيق Flask
 
-1. في هذا المجلد، قم بإنشاء ثلاثة مجلدات أخرى: **static**، مع مجلد **css** بداخله، و**templates**. يجب أن يكون لديك الآن الملفات والمجلدات التالية:
+يمكنك الآن إنشاء تطبيق Flask لاستدعاء نموذجك وإرجاع نتائج مشابهة، ولكن بطريقة أجمل بصريًا.
+
+1. ابدأ بإنشاء مجلد باسم **web-app** بجوار ملف _notebook.ipynb_ الذي يوجد فيه ملف _ufo-model.pkl_ .
+
+1. أنشئ في ذلك المجلد ثلاثة مجلدات أخرى: **static**, وبداخله مجلد **css** ، وداخل هذا المجلد **templates**. ينبغي أن يكون لديك الآن الملفات والمجلدات التالية:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ print(model.predict([[50,44,-12]]))
     ufo-model.pkl
     ```
 
-    ✅ راجع مجلد الحل للحصول على عرض للتطبيق النهائي
+    ✅ راجع مجلد الحل للاطلاع على شكل التطبيق بعد اكتماله
 
-1. أول ملف يتم إنشاؤه في مجلد _web-app_ هو ملف **requirements.txt**. مثل _package.json_ في تطبيق JavaScript، يسرد هذا الملف التبعيات المطلوبة للتطبيق. في **requirements.txt** أضف الأسطر:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. أول ملف ينبغي إنشاؤه في مجلد _web-app_ هو ملف **requirements.txt** . وكما هو الحال مع _package.json_ في تطبيق JavaScript، يسرد هذا الملف التبعيات التي يحتاج إليها التطبيق. أضف الأسطر التالية إلى **requirements.txt** :
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ print(model.predict([[50,44,-12]]))
     flask
     ```
 
-1. الآن، قم بتشغيل هذا الملف عن طريق التنقل إلى _web-app_:
+1. شغّل هذا الملف الآن بالانتقال إلى _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. في الطرفية الخاصة بك، اكتب `pip install`، لتثبيت المكتبات المدرجة في _requirements.txt_:
+1. اكتب في الطرفية `pip install`لتثبيت المكتبات المدرجة في _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. الآن، أنت جاهز لإنشاء ثلاثة ملفات أخرى لإنهاء التطبيق:
+1. أنت الآن جاهز لإنشاء ثلاثة ملفات أخرى لإكمال التطبيق:
 
-    1. قم بإنشاء **app.py** في الجذر.
-    2. قم بإنشاء **index.html** في مجلد _templates_.
-    3. قم بإنشاء **styles.css** في مجلد _static/css_.
+    1. أنشئ **app.py** في المجلد الجذر.
+    2. أنشئ **index.html** في مجلد _templates_ .
+    3. أنشئ **styles.css** في مجلد _static/css_ .
 
-1. قم ببناء ملف _styles.css_ ببعض الأنماط:
+1. أضف بعض التنسيقات إلى ملف _styles.css_ :
 
     ```css
     body {
@@ -233,7 +243,7 @@ print(model.predict([[50,44,-12]]))
     }
     ```
 
-1. بعد ذلك، قم ببناء ملف _index.html_:
+1. بعد ذلك، أكمِل ملف _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ print(model.predict([[50,44,-12]]))
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ print(model.predict([[50,44,-12]]))
     </html>
     ```
 
-    ألقِ نظرة على القوالب في هذا الملف. لاحظ صياغة "mustache" حول المتغيرات التي سيتم توفيرها بواسطة التطبيق، مثل نص التنبؤ: `{{}}`. هناك أيضًا نموذج ينشر تنبؤًا إلى مسار `/predict`.
+    ألقِ نظرة على استخدام القوالب في هذا الملف. لاحظ صياغة «الشوارب» حول المتغيرات التي سيوفّرها التطبيق، مثل نص التنبؤ: `{{}}`. ويوجد أيضًا نموذج يرسل تنبؤًا إلى المسار `/predict` .
 
-    أخيرًا، أنت جاهز لبناء ملف Python الذي يدير استهلاك النموذج وعرض التنبؤات:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. في `app.py` أضف:
+1. في الملف `app.py` أضف:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ print(model.predict([[50,44,-12]]))
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,45 +346,50 @@ print(model.predict([[50,44,-12]]))
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 نصيحة: عند إضافة [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) أثناء تشغيل تطبيق الويب باستخدام Flask، ستنعكس أي تغييرات تجريها على التطبيق فورًا دون الحاجة إلى إعادة تشغيل الخادم. احذر! لا تقم بتمكين هذا الوضع في تطبيق الإنتاج.
+    > 💡 نصيحة: اترك وضع التصحيح معطّلًا في هذا المثال. خادم Flask المضمّن مخصّص للتعلّم المحلي، وليس للاستضافة الإنتاجية.
 
-إذا قمت بتشغيل `python app.py` أو `python3 app.py` - يبدأ خادم الويب الخاص بك محليًا، ويمكنك ملء نموذج قصير للحصول على إجابة لسؤالك الملح حول مكان مشاهدة الأجسام الطائرة المجهولة!
+إذا شغّلت `python app.py` أو `python3 app.py` ، فسيبدأ خادم الويب محليًا، ويمكنك ملء نموذج قصير للحصول على إجابة عن سؤالك الملحّ حول الأماكن التي شوهدت فيها الأجسام الطائرة المجهولة!
 
 قبل القيام بذلك، ألقِ نظرة على أجزاء `app.py`:
 
-1. أولاً، يتم تحميل التبعيات ويبدأ التطبيق.
-1. ثم يتم استيراد النموذج.
-1. ثم يتم عرض index.html على المسار الرئيسي.
+1. أولًا، تُحمّل التبعيات ويبدأ التطبيق.
+1. ثم يُستورد النموذج.
+1. بعد ذلك، يُعرض index.html على المسار الرئيسي.
 
-على مسار `/predict`، تحدث عدة أمور عند نشر النموذج:
+على المسار `/predict` ، تحدث عدة أمور عند إرسال النموذج:
 
-1. يتم جمع متغيرات النموذج وتحويلها إلى مصفوفة numpy. ثم يتم إرسالها إلى النموذج ويتم إرجاع تنبؤ.
-2. يتم إعادة عرض الدول التي نريد عرضها كنص قابل للقراءة من رمز الدولة المتوقع، ويتم إرسال تلك القيمة مرة أخرى إلى index.html ليتم عرضها في القالب.
+1. يتحقق التطبيق من أن النموذج يحتوي على قيمة واحدة بالضبط لكل حقل مسمّى. يجب أن تتراوح الثواني بين 1 و60، بما يتوافق مع بيانات التدريب؛ ويجب أن يتراوح خط العرض بين -90 و90 درجة، وخط الطول بين -180 و180 درجة. تُقبل القيم العشرية. أما القيم المفقودة أو الإضافية أو المكررة أو غير الرقمية أو غير المحدودة أو الخارجة عن النطاق، فتعيد النموذج مع توضيح وحالة HTTP `400` (طلب غير صالح).
+1. تُدرج القيم الصحيحة في إطار بيانات من صف واحد، مع أسماء الأعمدة وترتيبها نفسيهما المستخدمين في بيانات التدريب: `Seconds`, `Latitude`, `Longitude`. لا يغيّر ترتيب الحقول المقدّمة في النموذج معنى الميزات.
+2. تُعاد صياغة أسماء الدول التي نريد عرضها كنص مقروء اعتمادًا على رمز الدولة المتنبأ به، وتُرسل تلك القيمة إلى index.html لعرضها في القالب.
 
-استخدام النموذج بهذه الطريقة، مع Flask ونموذج مخزن، هو أمر بسيط نسبيًا. أصعب شيء هو فهم شكل البيانات التي يجب إرسالها إلى النموذج للحصول على تنبؤ. يعتمد ذلك كله على كيفية تدريب النموذج. يحتوي هذا النموذج على ثلاث نقاط بيانات يجب إدخالها للحصول على تنبؤ.
+إن استخدام نموذج بهذه الطريقة، مع Flask ونموذج محفوظ باستخدام Pickle، أمر بسيط نسبيًا. وأصعب ما في الأمر هو فهم شكل البيانات التي ينبغي إرسالها إلى النموذج للحصول على تنبؤ. فذلك يعتمد كليًا على طريقة تدريب النموذج. يتطلب هذا النموذج إدخال ثلاث نقاط بيانات للحصول على تنبؤ.
 
-في بيئة احترافية، يمكنك أن ترى كيف أن التواصل الجيد ضروري بين الأشخاص الذين يدربون النموذج وأولئك الذين يستهلكونه في تطبيق ويب أو جوال. في حالتنا، هو شخص واحد فقط، أنت!
+للتحقق من المثال المكتمل، شغّل `python -m unittest discover -s solution/web-app -p test_app.py -v` من مجلد هذا الدرس. تنفّذ الاختبارات خلايا Python في دفتر الحل ضمن نسخة مؤقتة، وتنشئ نموذجًا خاصًا بها، وتتحقق من التنبؤات الصحيحة وترتيب الحقول والمدخلات غير الصالحة وموقع النموذج وإعداد التصحيح. وهي لا تستبدل نموذجك أو دفتر الملاحظات.
+
+في بيئة مهنية، يمكنك أن ترى مدى أهمية التواصل الجيد بين من يدرّبون النموذج ومن يستخدمونه في تطبيق ويب أو تطبيق جوّال. أما في حالتنا، فالشخص واحد، وهو أنت!
 
 ---
 
-## 🚀 تحدي
+## 🚀 التحدي
 
-بدلاً من العمل في دفتر ملاحظات واستيراد النموذج إلى تطبيق Flask، يمكنك تدريب النموذج مباشرة داخل تطبيق Flask! حاول تحويل كود Python في دفتر الملاحظات، ربما بعد تنظيف البيانات، لتدريب النموذج من داخل التطبيق على مسار يسمى `train`. ما هي الإيجابيات والسلبيات لمتابعة هذه الطريقة؟
+بدلاً من العمل في دفتر ملاحظات واستيراد النموذج إلى تطبيق Flask، يمكنك تدريب النموذج مباشرةً داخل تطبيق Flask! جرّب تحويل الشيفرة البرمجية بلغة Python في دفتر الملاحظات، ربما بعد تنظيف بياناتك، لتدريب النموذج من داخل التطبيق على مسار يُسمّى `train`. ما إيجابيات اتباع هذه الطريقة وسلبياته؟
 
-## [اختبار ما بعد المحاضرة](https://ff-quizzes.netlify.app/en/ml/)
+## [اختبار ما بعد المحاضرة](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## المراجعة والدراسة الذاتية
+## المراجعة والتعلّم الذاتي
 
-هناك العديد من الطرق لبناء تطبيق ويب لاستهلاك نماذج تعلم الآلة. قم بعمل قائمة بالطرق التي يمكنك من خلالها استخدام JavaScript أو Python لبناء تطبيق ويب للاستفادة من تعلم الآلة. فكر في البنية: هل يجب أن يبقى النموذج في التطبيق أم يعيش في السحابة؟ إذا كان الخيار الأخير، كيف ستصل إليه؟ ارسم نموذجًا معماريًا لحل تعلم الآلة في تطبيق ويب.
+توجد طرق عديدة لبناء تطبيق ويب يستخدم نماذج تعلّم الآلة. أعدّ قائمة بالطرق التي يمكنك بها استخدام JavaScript أو Python لبناء تطبيق ويب يستفيد من تعلّم الآلة. فكّر في البنية: هل ينبغي أن يبقى النموذج داخل التطبيق أم يعمل في السحابة؟ وإذا كان الخيار الأخير، فكيف ستصل إليه؟ ارسم مخططًا معماريًا لحل ويب تطبيقي لتعلّم الآلة.
 
 ## الواجب
 
-[جرب نموذجًا مختلفًا](assignment.md)
+[جرّب نموذجًا مختلفًا](assignment.md)
 
 ---
 
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية هو المصدر الموثوق. للحصول على معلومات حساسة أو هامة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

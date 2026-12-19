@@ -1,45 +1,47 @@
 # Regressionsmodelle für maschinelles Lernen
-## Regionales Thema: Regressionsmodelle für Kürbispreise in Nordamerika 🎃
+## Regionales Thema: Regressionsmodelle für Kürbिसpreise in Nordamerika 🎃
 
-In Nordamerika werden Kürbisse oft zu Halloween in gruselige Gesichter geschnitzt. Lassen Sie uns mehr über dieses faszinierende Gemüse herausfinden!
+In Nordamerika werden Kürbisse zu Halloween oft zu gruseligen Gesichtern geschnitzt. Entdecken wir mehr über dieses faszinierende Gemüse!
 
-![jack-o-lanterns](../../../translated_images/de/jack-o-lanterns.181c661a9212457d.webp)
+![Halloween-Kürbislaternen](../../../translated_images/de/jack-o-lanterns.181c661a9212457d.webp)
 > Foto von <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> auf <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## Was Sie lernen werden
+## Das lernst du
 
-[![Einführung in Regression](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "Einführungsvideo zur Regression - Klicken Sie, um es anzusehen!")
-> 🎥 Klicken Sie auf das Bild oben für ein kurzes Einführungsvideo zu dieser Lektion
+[![Einführung in die Regression](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "Regression Introduction video - Click to Watch!")
+> 🎥 Klicke auf das Bild oben, um ein kurzes Einführungsvideo zu dieser Lektion anzusehen
 
-Die Lektionen in diesem Abschnitt behandeln verschiedene Arten von Regression im Kontext des maschinellen Lernens. Regressionsmodelle können helfen, die _Beziehung_ zwischen Variablen zu bestimmen. Dieser Modelltyp kann Werte wie Länge, Temperatur oder Alter vorhersagen und dabei Beziehungen zwischen Variablen aufdecken, während er Datenpunkte analysiert.
+In diesem Abschnitt behandeln die Lektionen verschiedene Arten der Regression im Kontext des maschinellen Lernens. Regressionsmodelle können dabei helfen, die _Beziehung_ zwischen Variablen zu bestimmen. Dieser Modelltyp kann Werte wie Länge, Temperatur oder Alter vorhersagen und so beim Analysieren von Datenpunkten Zusammenhänge zwischen Variablen aufdecken.
 
-In dieser Serie von Lektionen werden Sie die Unterschiede zwischen linearer und logistischer Regression entdecken und erfahren, wann Sie welche bevorzugen sollten.
+In dieser Lektionenreihe lernst du die Unterschiede zwischen linearer und logistischer Regression kennen und erfährst, wann du die eine der anderen vorziehen solltest.
 
-[![ML für Anfänger - Einführung in Regressionsmodelle für maschinelles Lernen](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "ML für Anfänger - Einführung in Regressionsmodelle für maschinelles Lernen")
+[![ML für Anfänger – Einführung in Regressionsmodelle für maschinelles Lernen](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "ML for beginners - Introduction to Regression models for Machine Learning")
 
-> 🎥 Klicken Sie auf das Bild oben für ein kurzes Video, das Regressionsmodelle vorstellt.
+> 🎥 Klicke auf das Bild oben, um ein kurzes Video zu Regressionsmodellen anzusehen.
 
-In dieser Gruppe von Lektionen werden Sie sich darauf vorbereiten, Aufgaben des maschinellen Lernens zu beginnen, einschließlich der Konfiguration von Visual Studio Code zur Verwaltung von Notebooks, der üblichen Umgebung für Datenwissenschaftler. Sie werden Scikit-learn entdecken, eine Bibliothek für maschinelles Lernen, und Ihre ersten Modelle erstellen, wobei der Schwerpunkt in diesem Kapitel auf Regressionsmodellen liegt.
+In dieser Lektionseinheit bereitest du dich auf Aufgaben des maschinellen Lernens vor. Dazu gehört auch, Visual Studio Code für die Verwaltung von Notebooks einzurichten, der üblichen Arbeitsumgebung von Data Scientists. Du lernst Scikit-learn kennen, eine Bibliothek für maschinelles Lernen, und erstellst deine ersten Modelle. In diesem Kapitel liegt der Schwerpunkt auf Regressionsmodellen.
 
-> Es gibt nützliche Low-Code-Tools, die Ihnen helfen können, mehr über die Arbeit mit Regressionsmodellen zu lernen. Probieren Sie [Azure ML für diese Aufgabe](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott) aus.
+> Es gibt nützliche Low-Code-Tools, mit denen du den Umgang mit Regressionsmodellen kennenlernen kannst. Probiere [Azure ML für diese Aufgabe aus](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ### Lektionen
 
-1. [Werkzeuge der Branche](1-Tools/README.md)
-2. [Datenverwaltung](2-Data/README.md)
+1. [Werkzeuge](1-Tools/README.md)
+2. [Daten verwalten](2-Data/README.md)
 3. [Lineare und polynomiale Regression](3-Linear/README.md)
 4. [Logistische Regression](4-Logistic/README.md)
 
 ---
-### Credits
+### Danksagungen
 
-"ML mit Regression" wurde mit ♥️ geschrieben von [Jen Looper](https://twitter.com/jenlooper)
+„ML mit Regression“ wurde mit ♥️ verfasst von [Jen Looper](https://twitter.com/jenlooper)
 
-♥️ Quiz-Beiträge stammen von: [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) und [Ornella Altunyan](https://twitter.com/ornelladotcom)
+♥️ Zu den Quiz-Mitwirkenden gehören: [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) und [Ornella Altunyan](https://twitter.com/ornelladotcom)
 
-Der Kürbis-Datensatz wird von [diesem Projekt auf Kaggle](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) vorgeschlagen, und seine Daten stammen aus den [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice), die vom Landwirtschaftsministerium der Vereinigten Staaten veröffentlicht werden. Wir haben einige Punkte zur Farbe basierend auf der Sorte hinzugefügt, um die Verteilung zu normalisieren. Diese Daten sind gemeinfrei.
+Der Kürbisdatenbestand wurde vorgeschlagen von [diesem Projekt auf Kaggle](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) und die Daten stammen aus den [Standardberichten der Terminalmärkte für Spezialkulturen](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) des Landwirtschaftsministeriums der Vereinigten Staaten. Wir haben einige Datenpunkte zu Farben je nach Sorte hinzugefügt, um die Verteilung zu normalisieren. Diese Daten sind gemeinfrei.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

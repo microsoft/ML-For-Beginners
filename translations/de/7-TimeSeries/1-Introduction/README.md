@@ -1,58 +1,58 @@
 # Einführung in die Zeitreihenprognose
 
-![Zusammenfassung von Zeitreihen in einer Sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Zusammenfassung zu Zeitreihen als Sketchnote](../../../../translated_images/de/ml-timeseries.fb98d25f1013fc0c.webp)
 
 > Sketchnote von [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-In dieser und der nächsten Lektion wirst du etwas über Zeitreihenprognosen lernen, ein interessantes und wertvolles Werkzeug im Repertoire eines ML-Wissenschaftlers, das weniger bekannt ist als andere Themen. Zeitreihenprognosen sind eine Art „Kristallkugel“: Basierend auf der bisherigen Entwicklung einer Variablen, wie z. B. einem Preis, kannst du ihren potenziellen zukünftigen Wert vorhersagen.
+In dieser und der nächsten Lektion lernst du etwas über Zeitreihenprognosen – einen interessanten und wertvollen, aber weniger bekannten Teil des Repertoires von ML-Wissenschaftler*innen. Zeitreihenprognosen sind eine Art „Kristallkugel“: Auf Grundlage der bisherigen Entwicklung einer Variablen wie etwa eines Preises lässt sich ihr möglicher zukünftiger Wert vorhersagen.
 
-[![Einführung in die Zeitreihenprognose](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Einführung in die Zeitreihenprognose")
+[![Einführung in die Zeitreihenprognose](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
 > 🎥 Klicke auf das Bild oben, um ein Video über Zeitreihenprognosen anzusehen
 
-## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Es ist ein nützliches und interessantes Feld mit echtem Mehrwert für Unternehmen, da es direkt auf Probleme wie Preisgestaltung, Bestandsmanagement und Lieferkettenfragen angewendet werden kann. Während Deep-Learning-Techniken zunehmend eingesetzt werden, um bessere Einblicke zu gewinnen und zukünftige Entwicklungen besser vorherzusagen, bleibt die Zeitreihenprognose ein Bereich, der stark von klassischen ML-Techniken geprägt ist.
+Es handelt sich um ein nützliches und interessantes Fachgebiet mit echtem geschäftlichem Nutzen, da es direkt auf Probleme bei der Preisgestaltung, der Lagerhaltung und in der Lieferkette angewendet werden kann. Zwar werden Deep-Learning-Verfahren zunehmend eingesetzt, um weitere Erkenntnisse zu gewinnen und die zukünftige Entwicklung besser vorherzusagen, doch die Zeitreihenprognose stützt sich nach wie vor stark auf klassische ML-Verfahren.
 
-> Das nützliche Zeitreihen-Curriculum der Penn State University findest du [hier](https://online.stat.psu.edu/stat510/lesson/1)
+> Den nützlichen Lehrplan von Penn State zu Zeitreihen findest du [hier](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Einführung
 
-Angenommen, du verwaltest eine Reihe von intelligenten Parkuhren, die Daten darüber liefern, wie oft und wie lange sie im Laufe der Zeit genutzt werden.
+Angenommen, du betreibst eine Reihe intelligenter Parkuhren, die im Zeitverlauf erfassen, wie oft und wie lange sie genutzt werden.
 
-> Was wäre, wenn du basierend auf der bisherigen Nutzung der Parkuhr ihren zukünftigen Wert gemäß den Gesetzen von Angebot und Nachfrage vorhersagen könntest?
+> Was wäre, wenn du anhand der bisherigen Entwicklung der Parkuhr ihren zukünftigen Wert nach den Gesetzen von Angebot und Nachfrage vorhersagen könntest?
 
-Die genaue Vorhersage, wann gehandelt werden muss, um ein Ziel zu erreichen, ist eine Herausforderung, die mit Zeitreihenprognosen angegangen werden kann. Es würde die Leute zwar nicht glücklich machen, in Stoßzeiten mehr zahlen zu müssen, wenn sie einen Parkplatz suchen, aber es wäre eine sichere Möglichkeit, Einnahmen zu generieren, um die Straßen zu reinigen!
+Den richtigen Zeitpunkt für Maßnahmen genau vorherzusagen, um dein Ziel zu erreichen, ist eine Herausforderung, die sich mit Zeitreihenprognosen angehen lässt. Es würde die Menschen nicht erfreuen, in Zeiten hoher Nachfrage mehr bezahlen zu müssen, wenn sie gerade einen Parkplatz suchen. Doch so ließe sich sicherstellen, dass genügend Einnahmen erzielt werden, um die Straßen zu reinigen!
 
-Lass uns einige Arten von Zeitreihenalgorithmen erkunden und ein Notebook starten, um einige Daten zu bereinigen und vorzubereiten. Die Daten, die du analysieren wirst, stammen aus dem GEFCom2014-Vorhersagewettbewerb. Sie umfassen 3 Jahre stündliche Daten zu Stromverbrauch und Temperatur zwischen 2012 und 2014. Anhand der historischen Muster des Stromverbrauchs und der Temperatur kannst du zukünftige Werte des Stromverbrauchs vorhersagen.
+Sehen wir uns einige Arten von Zeitreihenalgorithmen an und beginnen wir mit einem Notebook, in dem wir Daten bereinigen und vorbereiten. Die Daten, die du analysieren wirst, stammen aus dem Prognosewettbewerb GEFCom2014. Sie umfassen stündliche Werte für Stromlast und Temperatur aus den drei Jahren von 2012 bis 2014. Anhand der historischen Muster bei Stromlast und Temperatur kannst du zukünftige Werte der Stromlast vorhersagen.
 
-In diesem Beispiel lernst du, wie man einen Zeitschritt in die Zukunft vorhersagt, indem nur historische Verbrauchsdaten verwendet werden. Bevor du jedoch beginnst, ist es hilfreich, zu verstehen, was im Hintergrund passiert.
+In dieser Lektion stellst du die historische Stromlast grafisch dar, statt eine Prognose zu erstellen. Für eine einfache Prognose eine Stunde im Voraus könntest du die Stromlast dieser Stunde als Vorhersage für die nächste Stunde verwenden. Das ergibt eine **Baseline**: einfache Prognose, mit der sich ein Modell vergleichen lässt.
 
 ## Einige Definitionen
 
-Wenn du auf den Begriff „Zeitreihe“ stößt, musst du verstehen, wie er in verschiedenen Kontexten verwendet wird.
+Wenn dir der Begriff „Zeitreihe“ begegnet, musst du seine Verwendung in verschiedenen Zusammenhängen verstehen.
 
 🎓 **Zeitreihe**
 
-In der Mathematik ist eine „Zeitreihe eine Reihe von Datenpunkten, die in zeitlicher Reihenfolge indiziert (oder aufgelistet oder grafisch dargestellt) sind. Am häufigsten ist eine Zeitreihe eine Sequenz, die in gleichmäßigen zeitlichen Abständen aufgenommen wurde.“ Ein Beispiel für eine Zeitreihe ist der tägliche Schlusswert des [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Zeitreihendiagramme und statistische Modellierung werden häufig in der Signalverarbeitung, Wettervorhersage, Erdbebenvorhersage und anderen Bereichen verwendet, in denen Ereignisse auftreten und Datenpunkte über die Zeit hinweg dargestellt werden können.
+In der Mathematik ist „eine Zeitreihe eine Folge von Datenpunkten, die zeitlich geordnet, (oder aufgelistet oder grafisch dargestellt) sind. Am häufigsten ist eine Zeitreihe eine Folge von Datenpunkten, die zu aufeinanderfolgenden, gleich weit auseinanderliegenden Zeitpunkten erhoben werden.“ Ein Beispiel für eine Zeitreihe ist der tägliche Schlussstand des [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Zeitreihendiagramme und statistische Modellierung werden häufig in der Signalverarbeitung, der Wettervorhersage, der Erdbebenvorhersage und anderen Bereichen eingesetzt, in denen Ereignisse auftreten und Datenpunkte im Zeitverlauf dargestellt werden können.
 
 🎓 **Zeitreihenanalyse**
 
-Die Zeitreihenanalyse ist die Analyse der oben genannten Zeitreihendaten. Zeitreihendaten können unterschiedliche Formen annehmen, einschließlich „unterbrochener Zeitreihen“, die Muster in der Entwicklung einer Zeitreihe vor und nach einem unterbrechenden Ereignis erkennen. Die Art der Analyse, die für die Zeitreihe erforderlich ist, hängt von der Natur der Daten ab. Zeitreihendaten selbst können in Form von Zahlen- oder Zeichenfolgen vorliegen.
+Die Zeitreihenanalyse ist die Analyse der oben erwähnten Zeitreihendaten. Zeitreihendaten können verschiedene Formen annehmen, darunter „unterbrochene Zeitreihen“, mit denen Muster in der Entwicklung einer Zeitreihe vor und nach einem unterbrechenden Ereignis erkannt werden. Welche Analyse für eine Zeitreihe erforderlich ist, hängt von der Art der Daten ab. Zeitreihendaten selbst können aus Zahlen- oder Zeichenfolgen bestehen.
 
-Die durchzuführende Analyse verwendet eine Vielzahl von Methoden, einschließlich Frequenz- und Zeitbereich, linear und nichtlinear und mehr. [Erfahre mehr](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) über die vielen Möglichkeiten, diese Art von Daten zu analysieren.
+Für die Analyse kommen verschiedene Verfahren zum Einsatz, darunter solche im Frequenz- und Zeitbereich sowie lineare und nichtlineare Verfahren. [Erfahre mehr](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) über die vielen Möglichkeiten, diese Art von Daten zu analysieren.
 
 🎓 **Zeitreihenprognose**
 
-Die Zeitreihenprognose ist die Verwendung eines Modells, um zukünftige Werte basierend auf Mustern vorherzusagen, die aus zuvor gesammelten Daten abgeleitet wurden. Während es möglich ist, Regressionsmodelle zu verwenden, um Zeitreihendaten zu untersuchen, bei denen Zeitindizes als x-Variablen in einem Diagramm dargestellt werden, werden solche Daten am besten mit speziellen Modelltypen analysiert.
+Bei der Zeitreihenprognose wird ein Modell verwendet, um zukünftige Werte anhand von Mustern vorherzusagen, die in zuvor erhobenen Daten aus der Vergangenheit zu erkennen sind. Zwar lassen sich Zeitreihendaten mithilfe von Regressionsmodellen untersuchen, indem Zeitindizes als x-Variablen in einem Diagramm verwendet werden, doch eignen sich für solche Daten spezielle Modelltypen am besten.
 
-Zeitreihendaten sind eine Liste geordneter Beobachtungen, im Gegensatz zu Daten, die durch lineare Regression analysiert werden können. Das am häufigsten verwendete Modell ist ARIMA, ein Akronym für „Autoregressive Integrated Moving Average“.
+Zeitreihendaten sind eine geordnete Folge von Beobachtungen und unterscheiden sich damit von Daten, die sich mit linearer Regression analysieren lassen. Das bekannteste Verfahren ist ARIMA, eine Abkürzung für „Autoregressive Integrated Moving Average“.
 
-[ARIMA-Modelle](https://online.stat.psu.edu/stat510/lesson/1/1.1) „beziehen den aktuellen Wert einer Serie auf vergangene Werte und frühere Vorhersagefehler.“ Sie eignen sich am besten zur Analyse von Zeitbereichsdaten, bei denen Daten in zeitlicher Reihenfolge angeordnet sind.
+[ARIMA-Modelle](https://online.stat.psu.edu/stat510/Lesson01) „setzen den aktuellen Wert einer Reihe mit vergangenen Werten und vergangenen Prognosefehlern in Beziehung“. Sie eignen sich besonders für die Analyse von Daten im Zeitbereich, bei denen die Daten zeitlich geordnet sind.
 
-> Es gibt verschiedene Arten von ARIMA-Modellen, über die du [hier](https://people.duke.edu/~rnau/411arim.htm) mehr erfahren kannst und die in der nächsten Lektion behandelt werden.
+> Es gibt verschiedene Arten von ARIMA-Modellen. Mehr darüber erfährst du [hier](https://people.duke.edu/~rnau/411arim.htm) und wirst in der nächsten Lektion darauf eingehen.
 
-In der nächsten Lektion wirst du ein ARIMA-Modell mit [Univariaten Zeitreihen](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm) erstellen, das sich auf eine Variable konzentriert, deren Wert sich im Laufe der Zeit ändert. Ein Beispiel für diese Art von Daten ist [dieser Datensatz](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), der die monatliche CO2-Konzentration am Mauna Loa Observatory aufzeichnet:
+In der nächsten Lektion erstellst du ein ARIMA-Modell mit [univariaten Zeitreihen](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), bei denen eine Variable ihren Wert im Laufe der Zeit ändert. Ein Beispiel für diese Art von Daten ist [dieser Datensatz](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , in dem die monatliche CO2-Konzentration am Mauna-Loa-Observatorium erfasst wird:
 
 |  CO2   | YearMonth | Year  | Month |
 | :----: | :-------: | :---: | :---: |
@@ -69,51 +69,51 @@ In der nächsten Lektion wirst du ein ARIMA-Modell mit [Univariaten Zeitreihen](
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Identifiziere die Variable, die sich in diesem Datensatz im Laufe der Zeit ändert.
+✅ Bestimme die Variable, die sich in diesem Datensatz im Zeitverlauf ändert
 
-## Zu berücksichtigende Eigenschaften von Zeitreihendaten
+## Zu berücksichtigende Merkmale von Zeitreihendaten
 
-Wenn du Zeitreihendaten betrachtest, wirst du möglicherweise feststellen, dass sie [bestimmte Eigenschaften](https://online.stat.psu.edu/stat510/lesson/1/1.1) aufweisen, die du berücksichtigen und mildern musst, um ihre Muster besser zu verstehen. Wenn du Zeitreihendaten als potenzielles „Signal“ betrachtest, das du analysieren möchtest, können diese Eigenschaften als „Rauschen“ angesehen werden. Oft musst du dieses „Rauschen“ reduzieren, indem du einige statistische Techniken anwendest.
+Bei der Betrachtung von Zeitreihendaten fällt dir vielleicht auf, dass sie [bestimmte Merkmale](https://online.stat.psu.edu/stat510/Lesson01) aufweisen, die du berücksichtigen und ausgleichen musst, um ihre Muster besser zu verstehen. Wenn du Zeitreihendaten als mögliches „Signal“ betrachtest, das du analysieren möchtest, lassen sich diese Merkmale als „Rauschen“ auffassen. Oft musst du dieses „Rauschen“ verringern, indem du einige dieser Merkmale mithilfe statistischer Verfahren ausgleichst.
 
-Hier sind einige Konzepte, die du kennen solltest, um mit Zeitreihen zu arbeiten:
+Hier sind einige Begriffe, die du kennen solltest, um mit Zeitreihen arbeiten zu können:
 
 🎓 **Trends**
 
-Trends sind messbare Zunahmen und Abnahmen im Laufe der Zeit. [Lies mehr](https://machinelearningmastery.com/time-series-trends-in-python). Im Kontext von Zeitreihen geht es darum, wie man Trends nutzt und, falls erforderlich, aus den Zeitreihen entfernt.
+Trends sind messbare Zu- und Abnahmen im Zeitverlauf. [Lies mehr](https://machinelearningmastery.com/time-series-trends-in-python). Im Zusammenhang mit Zeitreihen geht es darum, Trends in deinen Zeitreihen zu nutzen und bei Bedarf zu entfernen.
 
 🎓 **[Saisonalität](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Saisonalität ist definiert als periodische Schwankungen, wie z. B. Feiertagsanstürme, die sich auf den Umsatz auswirken könnten. [Schau dir an](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm), wie verschiedene Diagrammtypen Saisonalität in Daten darstellen.
+Saisonalität bezeichnet regelmäßige Schwankungen, etwa die erhöhte Nachfrage während der Feiertage, die sich beispielsweise auf den Umsatz auswirken kann. [Sieh dir an](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) wie verschiedene Arten von Diagrammen die Saisonalität in Daten darstellen.
 
 🎓 **Ausreißer**
 
-Ausreißer sind Datenpunkte, die weit außerhalb der Standardvarianz liegen.
+Ausreißer liegen weit außerhalb der üblichen Datenstreuung.
 
-🎓 **Langfristige Zyklen**
+🎓 **Langfristiger Zyklus**
 
-Unabhängig von der Saisonalität können Daten langfristige Zyklen aufweisen, wie z. B. eine wirtschaftliche Rezession, die länger als ein Jahr dauert.
+Unabhängig von der Saisonalität können Daten einen langfristigen Zyklus aufweisen, etwa einen wirtschaftlichen Abschwung, der länger als ein Jahr anhält.
 
 🎓 **Konstante Varianz**
 
-Im Laufe der Zeit zeigen einige Daten konstante Schwankungen, wie z. B. der tägliche und nächtliche Energieverbrauch.
+Bei manchen Daten bleiben die Schwankungen im Zeitverlauf konstant, etwa beim Energieverbrauch tagsüber und nachts.
 
-🎓 **Abrupte Änderungen**
+🎓 **Abrupte Veränderungen**
 
-Die Daten können abrupte Änderungen aufweisen, die einer weiteren Analyse bedürfen. Die plötzliche Schließung von Unternehmen aufgrund von COVID führte beispielsweise zu Veränderungen in den Daten.
+Daten können abrupte Veränderungen aufweisen, die möglicherweise genauer untersucht werden müssen. Die plötzliche Schließung von Unternehmen aufgrund von COVID führte beispielsweise zu Veränderungen in den Daten.
 
-✅ Hier ist ein [Beispiel für ein Zeitreihendiagramm](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python), das die täglichen Ausgaben für In-Game-Währung über einige Jahre zeigt. Kannst du eine der oben genannten Eigenschaften in diesen Daten erkennen?
+✅ Hier ist ein [Beispiel für ein Zeitreihendiagramm](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) das die täglich ausgegebene Spielwährung über mehrere Jahre hinweg zeigt. Kannst du in diesen Daten eines der oben aufgeführten Merkmale erkennen?
 
-![In-Game-Währungsausgaben](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Ausgaben von Spielwährung](../../../../translated_images/de/currency.e7429812bfc8c608.webp)
 
-## Übung – Einstieg in Stromverbrauchsdaten
+## Übung – Einstieg in die Daten zum Stromverbrauch
 
-Lass uns beginnen, ein Zeitreihenmodell zu erstellen, um den zukünftigen Stromverbrauch basierend auf vergangenen Verbrauchsdaten vorherzusagen.
+Suchen wir nach Mustern im vergangenen Stromverbrauch, die uns helfen könnten, den zukünftigen Verbrauch vorherzusagen.
 
-> Die Daten in diesem Beispiel stammen aus dem GEFCom2014-Vorhersagewettbewerb. Sie umfassen 3 Jahre stündliche Daten zu Stromverbrauch und Temperaturwerten zwischen 2012 und 2014.
+> Die Daten in diesem Beispiel stammen aus dem Prognosewettbewerb GEFCom2014. Sie umfassen stündliche Werte für Stromlast und Temperatur aus den drei Jahren von 2012 bis 2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli und Rob J. Hyndman, „Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond“, International Journal of Forecasting, vol.32, no.3, pp 896-913, Juli-September, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli und Rob J. Hyndman, „Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond“, International Journal of Forecasting, Bd. 32, Nr. 3, S. 896–913, Juli–September 2016.
 
-1. Öffne im Ordner `working` dieser Lektion die Datei _notebook.ipynb_. Beginne damit, Bibliotheken hinzuzufügen, die dir beim Laden und Visualisieren von Daten helfen:
+1. Öffne im `working` Ordner dieser Lektion die Datei _notebook.ipynb_ . Füge zunächst Bibliotheken hinzu, die dir beim Laden und Visualisieren der Daten helfen
 
     ```python
     import os
@@ -122,9 +122,9 @@ Lass uns beginnen, ein Zeitreihenmodell zu erstellen, um den zukünftigen Stromv
     %matplotlib inline
     ```
 
-    Beachte, dass du die Dateien aus dem enthaltenen Ordner `common` verwendest, die deine Umgebung einrichten und das Herunterladen der Daten übernehmen.
+    Hinweis: Du verwendest die Dateien aus dem mitgelieferten `common` Ordner, der deine Umgebung einrichtet und den Download der Daten übernimmt.
 
-2. Untersuche als Nächstes die Daten als DataFrame, indem du `load_data()` und `head()` aufrufst:
+2. Untersuche als Nächstes die Daten als DataFrame mit dem Aufruf `load_data()` und `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Lass uns beginnen, ein Zeitreihenmodell zu erstellen, um den zukünftigen Stromv
     energy.head()
     ```
 
-    Du kannst sehen, dass es zwei Spalten gibt, die Datum und Verbrauch darstellen:
+    Du siehst zwei Spalten für Datum und Stromlast:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Lass uns beginnen, ein Zeitreihenmodell zu erstellen, um den zukünftigen Stromv
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Zeichne nun die Daten, indem du `plot()` aufrufst:
+3. Stelle nun die Daten grafisch dar, indem du `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Lass uns beginnen, ein Zeitreihenmodell zu erstellen, um den zukünftigen Stromv
     plt.show()
     ```
 
-    ![Energie-Diagramm](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![das Energie-Diagramm](../../../../translated_images/de/energy-plot.5fdac3f397a910bc.webp)
 
-4. Zeichne nun die erste Juliwoche 2014, indem du sie als Eingabe im Muster `[von Datum]:[bis Datum]` an `energy` übergibst:
+4. Stelle nun die erste Juliwoche 2014 grafisch dar, indem du sie als Eingabe für `energy` im `[from date]: [to date]` Muster verwendest:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,23 +162,23 @@ Lass uns beginnen, ein Zeitreihenmodell zu erstellen, um den zukünftigen Stromv
     plt.show()
     ```
 
-    ![Juli](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![Juli](../../../../translated_images/de/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Ein wunderschönes Diagramm! Sieh dir diese Diagramme an und überlege, ob du eine der oben genannten Eigenschaften erkennen kannst. Was können wir durch die Visualisierung der Daten ableiten?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-In der nächsten Lektion wirst du ein ARIMA-Modell erstellen, um einige Vorhersagen zu treffen.
+In der nächsten Lektion erstellst du ein ARIMA-Modell, um Prognosen zu erstellen.
 
 ---
 
 ## 🚀 Herausforderung
 
-Erstelle eine Liste aller Branchen und Forschungsbereiche, die deiner Meinung nach von Zeitreihenprognosen profitieren könnten. Kannst du dir eine Anwendung dieser Techniken in den Künsten vorstellen? In der Ökonometrie? In der Ökologie? Im Einzelhandel? In der Industrie? In der Finanzwelt? Wo noch?
+Erstelle eine Liste aller Branchen und Forschungsbereiche, denen Zeitreihenprognosen deiner Meinung nach zugutekommen könnten. Fallen dir Anwendungen dieser Verfahren in der Kunst ein? In der Ökonometrie? Ökologie? Im Einzelhandel? In der Industrie? Im Finanzwesen? Wo sonst?
 
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Rückblick & Selbststudium
+## Rückblick und Selbststudium
 
-Obwohl wir sie hier nicht behandeln, werden neuronale Netze manchmal verwendet, um klassische Methoden der Zeitreihenprognose zu verbessern. Lies mehr darüber [in diesem Artikel](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412).
+Auch wenn wir sie hier nicht behandeln, werden manchmal neuronale Netze eingesetzt, um klassische Methoden der Zeitreihenprognose zu verbessern. Erfahre mehr darüber [in diesem Artikel](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Aufgabe
 
@@ -186,5 +186,7 @@ Obwohl wir sie hier nicht behandeln, werden neuronale Netze manchmal verwendet, 
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

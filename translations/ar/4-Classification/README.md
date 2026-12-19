@@ -1,32 +1,34 @@
-# البدء مع التصنيف
+# البدء باستخدام التصنيف
 
-## موضوع إقليمي: المأكولات الآسيوية والهندية اللذيذة 🍜
+## موضوع إقليمي: أشهى المأكولات الآسيوية والهندية 🍜
 
-في آسيا والهند، تتميز تقاليد الطعام بتنوعها الكبير ولذتها الفائقة! دعونا نلقي نظرة على بيانات حول المأكولات الإقليمية لفهم مكوناتها بشكل أفضل.
+في آسيا والهند، تقاليد الطعام متنوعة للغاية وشهية جدًا! لنلقِ نظرة على بيانات المأكولات الإقليمية لمحاولة فهم مكوناتها.
 
 ![بائع طعام تايلاندي](../../../translated_images/ar/thai-food.c47a7a7f9f05c218.webp)
 > الصورة بواسطة <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> على <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## ما الذي ستتعلمه
+## ما ستتعلمه
 
-في هذا القسم، ستبني على دراستك السابقة حول الانحدار وستتعلم عن مصنفات أخرى يمكنك استخدامها لفهم البيانات بشكل أفضل.
+في هذا القسم، ستبني على دراستك السابقة للانحدار، وستتعلم عن مصنّفات أخرى يمكنك استخدامها لفهم البيانات بشكل أفضل.
 
-> هناك أدوات منخفضة الكود يمكن أن تساعدك في التعرف على كيفية العمل مع نماذج التصنيف. جرّب [Azure ML لهذه المهمة](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> تتوفر أدوات مفيدة منخفضة البرمجة يمكنها مساعدتك في تعلّم العمل باستخدام نماذج التصنيف. جرّب [Azure ML لهذه المهمة](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## الدروس
 
-1. [مقدمة في التصنيف](1-Introduction/README.md)
-2. [مصنفات إضافية](2-Classifiers-1/README.md)
-3. [مصنفات أخرى](3-Classifiers-2/README.md)
-4. [تطبيق تعلم الآلة: بناء تطبيق ويب](4-Applied/README.md)
+1. [مقدمة إلى التصنيف](1-Introduction/README.md)
+2. [مزيد من المصنّفات](2-Classifiers-1/README.md)
+3. [مصنّفات أخرى](3-Classifiers-2/README.md)
+4. [التعلّم الآلي التطبيقي: إنشاء تطبيق ويب](4-Applied/README.md)
 
-## الشكر
+## الإشادات
 
-تم كتابة "البدء مع التصنيف" بحب ♥️ من قبل [Cassie Breviu](https://www.twitter.com/cassiebreviu) و [Jen Looper](https://www.twitter.com/jenlooper)
+كُتب «البدء باستخدام التصنيف» بكل ♥️ على يد [Cassie Breviu](https://www.twitter.com/cassiebreviu) و [Jen Looper](https://www.twitter.com/jenlooper)
 
-تم الحصول على مجموعة بيانات المأكولات اللذيذة من [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
+مصدر مجموعة بيانات المأكولات الشهية هو [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو معلومات غير دقيقة. يجب اعتبار المستند الأصلي بلغته الأصلية هو المصدر الموثوق. للحصول على معلومات حساسة أو هامة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة تنشأ عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

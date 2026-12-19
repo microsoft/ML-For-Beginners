@@ -1,16 +1,18 @@
-# Erstelle einen Empfehlungsdienst
+# Erstellen Sie ein Empfehlungssystem
 
 ## Anweisungen
 
-Basierend auf deinen Übungen in dieser Lektion weißt du nun, wie man eine JavaScript-basierte Webanwendung mit Onnx Runtime und einem konvertierten Onnx-Modell erstellt. Experimentiere mit dem Aufbau eines neuen Empfehlungsdienstes, indem du Daten aus diesen Lektionen oder aus anderen Quellen verwendest (bitte gib die Quelle an). Du könntest beispielsweise einen Haustier-Empfehlungsdienst basierend auf verschiedenen Persönlichkeitsmerkmalen erstellen oder einen Musikgenre-Empfehlungsdienst basierend auf der Stimmung einer Person. Sei kreativ!
+Auf Grundlage Ihrer Übungen in dieser Lektion wissen Sie nun, wie man eine JavaScript-basierte Web-App mit Onnx Runtime und einem konvertierten Onnx-Modell erstellt. Experimentieren Sie mit dem Bau eines neuen Empfehlungssystems anhand von Daten aus diesen Lektionen oder aus anderen Quellen (bitte geben Sie die Quelle an). Sie könnten ein Empfehlungssystem für Haustiere anhand verschiedener Persönlichkeitsmerkmale oder ein Musikgenre-Empfehlungssystem basierend auf der Stimmung einer Person erstellen. Seien Sie kreativ!
 
 ## Bewertungskriterien
 
-| Kriterien | Vorbildlich                                                             | Angemessen                            | Verbesserungswürdig               |
-| --------- | ----------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|           | Eine Webanwendung und ein Notebook werden präsentiert, beide gut dokumentiert und funktionierend | Eines von beiden fehlt oder ist fehlerhaft | Beide fehlen oder sind fehlerhaft |
+| Kriterien | Hervorragend                                                              | Ausreichend                              | Verbesserungsbedarf                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Eine Web-App und ein Notebook werden präsentiert; beide sind gut dokumentiert und funktionsfähig | Eines der beiden fehlt oder weist Mängel auf | Beide fehlen oder weisen Mängel auf |
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

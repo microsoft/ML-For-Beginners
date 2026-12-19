@@ -1,22 +1,24 @@
 # Unterstützung
-## So melden Sie Probleme und erhalten Hilfe  
+## So reichst du Probleme ein und erhältst Hilfe  
 
-Bevor Sie ein Problem melden, überprüfen Sie bitte unseren [Leitfaden zur Fehlerbehebung](TROUBLESHOOTING.md) für Lösungen zu häufigen Problemen bei Installation, Einrichtung und Durchführung der Lektionen.
+Bitte prüfe vor dem Einreichen eines Problems unseren [Leitfaden zur Fehlerbehebung](TROUBLESHOOTING.md) auf Lösungen für häufige Probleme bei der Installation, Einrichtung und Durchführung von Lektionen.
 
-Dieses Projekt verwendet GitHub Issues, um Fehler und Funktionsanfragen zu verfolgen. Bitte durchsuchen Sie die vorhandenen 
-Issues, bevor Sie neue erstellen, um Duplikate zu vermeiden. Für neue Issues melden Sie Ihren Fehler oder 
-Ihre Funktionsanfrage als neues Issue.
+Dieses Projekt verwendet GitHub Issues, um Fehler und Feature-Anfragen nachzuverfolgen. Bitte durchsuche die vorhandenen 
+Probleme, bevor du neue Probleme einreichst, um Duplikate zu vermeiden. Bei neuen Problemen reiche deinen Fehler oder deine 
+Feature-Anfrage als neues Issue ein.
 
-Für Hilfe und Fragen zur Nutzung dieses Projekts können Sie außerdem:
-- Den [Leitfaden zur Fehlerbehebung](TROUBLESHOOTING.md) überprüfen
-- Unseren [Discord-Diskussionskanal #ml-for-beginners](https://aka.ms/foundry/discord) besuchen
-- Ein Issue erstellen
+Bei Hilfe und Fragen zur Verwendung dieses Projekts kannst du außerdem:
+- Konsultiere den [Leitfaden zur Fehlerbehebung](TROUBLESHOOTING.md)
+- Besuche unsere [Discord-Diskussionen #Kanal ml-for-beginners](https://aka.ms/foundry/discord)
+- Reiche ein Issue ein
 
 ## Microsoft-Support-Richtlinie  
 
-Die Unterstützung für dieses Repository beschränkt sich auf die oben aufgeführten Ressourcen.
+Der Support für dieses Repository beschränkt sich auf die oben aufgeführten Ressourcen.
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

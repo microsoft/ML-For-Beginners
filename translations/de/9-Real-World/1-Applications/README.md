@@ -1,144 +1,145 @@
-# Nachwort: Maschinelles Lernen in der realen Welt
+# Nachwort: Maschinelles Lernen in der Praxis
 
-![Zusammenfassung des maschinellen Lernens in der realen Welt in einer Sketchnote](../../../../sketchnotes/ml-realworld.png)
+
+![Zusammenfassung zu maschinellem Lernen in der Praxis als Sketchnote](../../../../translated_images/de/ml-realworld.26ee274671615577.webp)
 > Sketchnote von [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-In diesem Lehrplan haben Sie viele Möglichkeiten kennengelernt, Daten für das Training vorzubereiten und maschinelle Lernmodelle zu erstellen. Sie haben eine Reihe klassischer Modelle für Regression, Clustering, Klassifikation, Verarbeitung natürlicher Sprache und Zeitreihen erstellt. Herzlichen Glückwunsch! Nun fragen Sie sich vielleicht, wofür das alles gut ist... Welche Anwendungen gibt es für diese Modelle in der realen Welt?
+In diesem Curriculum hast du viele Möglichkeiten kennengelernt, Daten für das Training aufzubereiten und Modelle für maschinelles Lernen zu erstellen. Du hast eine Reihe klassischer Modelle für Regression, Clustering, Klassifikation, Verarbeitung natürlicher Sprache und Zeitreihen erstellt. Glückwunsch! Vielleicht fragst du dich jetzt, wozu das alles gut ist … Was sind die praktischen Einsatzmöglichkeiten dieser Modelle?
 
-Obwohl in der Industrie viel Interesse an KI besteht, die oft auf Deep Learning basiert, gibt es immer noch wertvolle Anwendungen für klassische maschinelle Lernmodelle. Vielleicht nutzen Sie einige dieser Anwendungen bereits heute! In dieser Lektion werden Sie erkunden, wie acht verschiedene Branchen und Fachgebiete diese Modelle nutzen, um ihre Anwendungen leistungsfähiger, zuverlässiger, intelligenter und wertvoller für die Nutzer zu machen.
+Zwar hat KI in der Industrie viel Interesse auf sich gezogen und nutzt häufig Deep Learning, aber auch klassische Modelle des maschinellen Lernens bieten weiterhin wertvolle Anwendungsmöglichkeiten. Vielleicht nutzt du einige davon sogar heute schon! In dieser Lektion erfährst du, wie acht verschiedene Branchen und Fachgebiete solche Modelle nutzen, um ihre Anwendungen leistungsfähiger, zuverlässiger und intelligenter zu machen und den Nutzern mehr Mehrwert zu bieten.
 
-## [Quiz vor der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Finanzen
 
-Der Finanzsektor bietet viele Möglichkeiten für maschinelles Lernen. Viele Probleme in diesem Bereich lassen sich modellieren und mit ML lösen.
+Der Finanzsektor bietet viele Möglichkeiten für maschinelles Lernen. Viele Probleme in diesem Bereich lassen sich mit ML modellieren und lösen.
 
 ### Erkennung von Kreditkartenbetrug
 
-Wir haben früher im Kurs [k-means Clustering](../../5-Clustering/2-K-Means/README.md) kennengelernt, aber wie kann es verwendet werden, um Probleme im Zusammenhang mit Kreditkartenbetrug zu lösen?
+Wir haben [K-means-Clustering](../../5-Clustering/2-K-Means/README.md) bereits früher im Kurs kennengelernt. Doch wie lässt es sich zur Lösung von Problemen im Zusammenhang mit Kreditkartenbetrug einsetzen?
 
-K-means Clustering ist nützlich bei einer Technik zur Erkennung von Kreditkartenbetrug, die als **Ausreißererkennung** bezeichnet wird. Ausreißer oder Abweichungen in Beobachtungen über einen Datensatz können uns zeigen, ob eine Kreditkarte normal verwendet wird oder ob etwas Ungewöhnliches vor sich geht. Wie im unten verlinkten Artikel gezeigt, können Sie Kreditkartendaten mit einem k-means Clustering-Algorithmus sortieren und jede Transaktion einem Cluster zuordnen, basierend darauf, wie sehr sie als Ausreißer erscheint. Anschließend können Sie die riskantesten Cluster auf betrügerische oder legitime Transaktionen bewerten.
-[Referenz](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+K-means-Clustering ist bei einer Methode zur Erkennung von Kreditkartenbetrug hilfreich, die **Ausreißererkennung**. genannt wird. Ausreißer oder Abweichungen in den Beobachtungen eines Datensatzes können darauf hinweisen, ob eine Kreditkarte normal verwendet wird oder ob etwas Ungewöhnliches vor sich geht. Wie in der unten verlinkten Studie gezeigt, lassen sich Kreditkartendaten mit einem K-means-Clustering-Algorithmus sortieren und jeder Transaktion lässt sich anhand ihres Ausreißergrads ein Cluster zuordnen. Anschließend können die risikoreichsten Cluster auf betrügerische und legitime Transaktionen hin untersucht werden.
+[Quelle](https://ijariie.com/manuscript/4783)
 
 ### Vermögensverwaltung
 
-In der Vermögensverwaltung verwaltet eine Einzelperson oder Firma Investitionen im Namen ihrer Kunden. Ihre Aufgabe ist es, langfristig Vermögen zu erhalten und zu vermehren, daher ist es entscheidend, Investitionen auszuwählen, die gut abschneiden.
+Bei der Vermögensverwaltung verwaltet eine Einzelperson oder ein Unternehmen im Auftrag seiner Kunden deren Geldanlagen. Ziel ist es, das Vermögen langfristig zu erhalten und zu vermehren. Daher ist es wichtig, Anlagen auszuwählen, die sich gut entwickeln.
 
-Eine Möglichkeit, die Leistung einer bestimmten Investition zu bewerten, ist die statistische Regression. [Lineare Regression](../../2-Regression/1-Tools/README.md) ist ein wertvolles Werkzeug, um zu verstehen, wie ein Fonds im Vergleich zu einer Benchmark abschneidet. Wir können auch ableiten, ob die Ergebnisse der Regression statistisch signifikant sind oder wie stark sie die Investitionen eines Kunden beeinflussen würden. Sie könnten Ihre Analyse sogar mit multipler Regression erweitern, bei der zusätzliche Risikofaktoren berücksichtigt werden können. Ein Beispiel dafür, wie dies für einen bestimmten Fonds funktionieren würde, finden Sie im unten verlinkten Artikel zur Bewertung der Fondsleistung mithilfe von Regression.
-[Referenz](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
+Eine Möglichkeit, die Wertentwicklung einer bestimmten Anlage zu beurteilen, ist die statistische Regression. [Lineare Regression](../../2-Regression/1-Tools/README.md) ist ein wertvolles Werkzeug, um zu verstehen, wie sich ein Fonds im Vergleich zu einer bestimmten Benchmark entwickelt. Wir können außerdem feststellen, ob die Regressionsergebnisse statistisch signifikant sind und wie stark sie sich auf die Anlagen eines Kunden auswirken würden. Du kannst deine Analyse sogar um eine multiple Regression erweitern, bei der zusätzliche Risikofaktoren berücksichtigt werden. Ein Beispiel dafür, wie das bei einem bestimmten Fonds funktioniert, findest du in der unten verlinkten Studie zur Bewertung der Fondsperformance mithilfe von Regression.
+[Quelle](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Bildung
 
-Der Bildungssektor ist ebenfalls ein sehr interessanter Bereich, in dem ML angewendet werden kann. Es gibt interessante Probleme zu lösen, wie das Erkennen von Betrug bei Tests oder Aufsätzen oder das Verwalten von Vorurteilen, ob absichtlich oder nicht, im Korrekturprozess.
+Auch der Bildungssektor ist ein sehr interessantes Anwendungsgebiet für ML. Hier gibt es spannende Probleme zu lösen, etwa das Erkennen von Betrug bei Tests oder Aufsätzen oder den Umgang mit Voreingenommenheit – ob absichtlich oder nicht – bei der Bewertung.
 
-### Vorhersage des Schülerverhaltens
+### Vorhersage des Verhaltens von Schülern und Studierenden
 
-[Coursera](https://coursera.com), ein Anbieter von Online-Kursen, hat einen großartigen Tech-Blog, in dem viele technische Entscheidungen diskutiert werden. In dieser Fallstudie haben sie eine Regressionslinie geplottet, um eine mögliche Korrelation zwischen einer niedrigen NPS-Bewertung (Net Promoter Score) und Kursbindung oder -abbruch zu untersuchen.
-[Referenz](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
+[Coursera](https://www.coursera.org/), ein Anbieter von offenen Online-Kursen, hat einen großartigen Tech-Blog, in dem zahlreiche technische Entscheidungen erläutert werden. In dieser Fallstudie zeichnete das Team eine Regressionsgerade, um einen möglichen Zusammenhang zwischen einem niedrigen NPS (Net Promoter Score) und dem Verbleib im Kurs oder dem Abbruch des Kurses zu untersuchen.
+[Quelle](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
-### Vorurteile mindern
+### Verringerung von Voreingenommenheit
 
-[Grammarly](https://grammarly.com), ein Schreibassistent, der Rechtschreib- und Grammatikfehler überprüft, verwendet ausgeklügelte [Systeme zur Verarbeitung natürlicher Sprache](../../6-NLP/README.md) in seinen Produkten. Sie haben in ihrem Tech-Blog eine interessante Fallstudie veröffentlicht, wie sie mit Geschlechtervorurteilen im maschinellen Lernen umgegangen sind, was Sie in unserer [Einführungslektion zur Fairness](../../1-Introduction/3-fairness/README.md) gelernt haben.
-[Referenz](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
+[Grammarly](https://grammarly.com), ein Schreibassistent, der Rechtschreib- und Grammatikfehler überprüft, nutzt in seinen Produkten ausgefeilte [Systeme zur Verarbeitung natürlicher Sprache](../../6-NLP/README.md) . In ihrem Tech-Blog veröffentlichten sie eine interessante Fallstudie darüber, wie sie mit geschlechtsspezifischer Voreingenommenheit beim maschinellen Lernen umgegangen sind – ein Thema, das du in unserer [Einführungslektion zu Fairness](../../1-Introduction/3-fairness/README.md).
+[Quelle](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Einzelhandel
 
-Der Einzelhandelssektor kann definitiv von der Nutzung von ML profitieren, sei es durch die Schaffung einer besseren Kundenreise oder die optimale Lagerhaltung.
+Der Einzelhandel kann definitiv vom Einsatz von ML profitieren – von der Verbesserung des Kundenerlebnisses bis hin zur optimalen Lagerhaltung.
 
-### Personalisierung der Kundenreise
+### Personalisierung des Kundenerlebnisses
 
-Bei Wayfair, einem Unternehmen, das Haushaltswaren wie Möbel verkauft, ist es entscheidend, den Kunden zu helfen, die richtigen Produkte für ihren Geschmack und ihre Bedürfnisse zu finden. In diesem Artikel beschreiben Ingenieure des Unternehmens, wie sie ML und NLP nutzen, um "die richtigen Ergebnisse für Kunden zu präsentieren". Insbesondere wurde ihre Query Intent Engine entwickelt, um Entitätsextraktion, Klassifikatortraining, Asset- und Meinungsextraktion sowie Sentiment-Tagging bei Kundenbewertungen zu nutzen. Dies ist ein klassischer Anwendungsfall dafür, wie NLP im Online-Einzelhandel funktioniert.
-[Referenz](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
+Bei Wayfair, einem Unternehmen, das Wohnartikel wie Möbel verkauft, ist es von entscheidender Bedeutung, Kunden dabei zu helfen, die passenden Produkte für ihren Geschmack und ihre Bedürfnisse zu finden. In diesem Artikel beschreiben Ingenieure des Unternehmens, wie sie ML und NLP einsetzen, um „Kunden die passenden Ergebnisse zu präsentieren“. Bemerkenswert ist, dass die Query Intent Engine so entwickelt wurde, dass sie Entitätsextraktion, das Training von Klassifikatoren, die Extraktion von Merkmalen und Meinungen sowie die Kennzeichnung von Stimmungen nutzt. Dies ist ein klassischer Anwendungsfall für NLP im Onlinehandel.
+[Quelle](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
-### Lagerverwaltung
+### Bestandsverwaltung
 
-Innovative, agile Unternehmen wie [StitchFix](https://stitchfix.com), ein Box-Service, der Kleidung an Verbraucher versendet, verlassen sich stark auf ML für Empfehlungen und Lagerverwaltung. Ihre Styling-Teams arbeiten tatsächlich mit ihren Merchandising-Teams zusammen: "Einer unserer Datenwissenschaftler hat mit einem genetischen Algorithmus experimentiert und ihn auf Kleidung angewendet, um vorherzusagen, welches Kleidungsstück erfolgreich sein könnte, das heute noch nicht existiert. Wir haben das dem Merchandising-Team vorgestellt, und jetzt können sie das als Werkzeug nutzen."
-[Referenz](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
+Innovative, agile Unternehmen wie [StitchFix](https://stitchfix.com), ein Service, der Kleidung in Boxen an Verbraucher versendet, setzen stark auf ML für Empfehlungen und die Bestandsverwaltung. Ihre Styling-Teams arbeiten tatsächlich mit den Merchandising-Teams zusammen: „Einer unserer Datenwissenschaftler hat mit einem genetischen Algorithmus experimentiert und ihn auf Kleidung angewendet, um vorherzusagen, welches Kleidungsstück erfolgreich sein könnte, das es heute noch gar nicht gibt. Wir haben das dem Merchandising-Team vorgestellt, und jetzt kann es das als Werkzeug nutzen.“
+[Quelle](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
 ## 🏥 Gesundheitswesen
 
-Der Gesundheitssektor kann ML nutzen, um Forschungsaufgaben und logistische Probleme wie die Wiederaufnahme von Patienten oder die Eindämmung von Krankheiten zu optimieren.
+Der Gesundheitssektor kann ML nutzen, um Forschungsaufgaben sowie logistische Probleme zu optimieren, etwa die Wiederaufnahme von Patienten ins Krankenhaus zu verhindern oder die Ausbreitung von Krankheiten einzudämmen.
 
-### Verwaltung klinischer Studien
+### Management klinischer Studien
 
-Toxizität in klinischen Studien ist ein großes Anliegen für Arzneimittelhersteller. Wie viel Toxizität ist tolerierbar? In dieser Studie führte die Analyse verschiedener klinischer Studienmethoden zur Entwicklung eines neuen Ansatzes zur Vorhersage der Wahrscheinlichkeit von Ergebnissen klinischer Studien. Insbesondere konnten sie Random Forest verwenden, um einen [Klassifikator](../../4-Classification/README.md) zu erstellen, der zwischen Gruppen von Medikamenten unterscheidet.
-[Referenz](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
+Die Toxizität in klinischen Studien ist für Arzneimittelhersteller ein großes Anliegen. Wie viel Toxizität ist tolerierbar? Die Analyse verschiedener Methoden für klinische Studien führte in dieser Studie zur Entwicklung eines neuen Ansatzes, mit dem sich die Wahrscheinlichkeit bestimmter Ergebnisse klinischer Studien vorhersagen lässt. Konkret konnten die Forschenden Random Forest einsetzen, um einen [Klassifikator](../../4-Classification/README.md) zu erstellen, der verschiedene Arzneimittelgruppen voneinander unterscheiden kann.
+[Quelle](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Krankenhaus-Wiederaufnahme-Management
+### Management von Wiederaufnahmen ins Krankenhaus
 
-Krankenhauspflege ist teuer, insbesondere wenn Patienten wieder aufgenommen werden müssen. In diesem Artikel wird ein Unternehmen diskutiert, das ML verwendet, um das Potenzial für Wiederaufnahmen mithilfe von [Clustering](../../5-Clustering/README.md)-Algorithmen vorherzusagen. Diese Cluster helfen Analysten, "Gruppen von Wiederaufnahmen zu entdecken, die möglicherweise eine gemeinsame Ursache teilen".
-[Referenz](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
+Die Krankenhausversorgung ist kostspielig, insbesondere wenn Patienten erneut aufgenommen werden müssen. In dieser Studie wird ein Unternehmen vorgestellt, das mithilfe von ML das Risiko einer Wiederaufnahme anhand von [Clustering-](../../5-Clustering/README.md) Algorithmen vorhersagt. Diese Cluster helfen Analysten dabei, „Gruppen von Wiederaufnahmen zu erkennen, die möglicherweise eine gemeinsame Ursache haben“.
+[Quelle](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Krankheitsmanagement
 
-Die jüngste Pandemie hat deutlich gemacht, wie maschinelles Lernen dazu beitragen kann, die Ausbreitung von Krankheiten zu stoppen. In diesem Artikel erkennen Sie die Verwendung von ARIMA, logistischen Kurven, linearer Regression und SARIMA. "Diese Arbeit ist ein Versuch, die Ausbreitungsrate dieses Virus zu berechnen und somit die Todesfälle, Genesungen und bestätigten Fälle vorherzusagen, damit wir uns besser vorbereiten und überleben können."
-[Referenz](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+Während der COVID-19-Pandemie verglichen Forschende SIR-, lineare Regressions-, logistische Funktions- und ARIMA-Modelle, um die Fallzahlen vorherzusagen.
+[Quelle](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
-## 🌲 Ökologie und grüne Technologie
+## 🌲 Ökologie und grüne Technologien
 
-Die Natur und Ökologie bestehen aus vielen empfindlichen Systemen, bei denen das Zusammenspiel zwischen Tieren und Natur im Fokus steht. Es ist wichtig, diese Systeme genau zu messen und angemessen zu handeln, wenn etwas passiert, wie ein Waldbrand oder ein Rückgang der Tierpopulation.
+Natur und Ökologie umfassen viele empfindliche Systeme, in denen das Zusammenspiel von Tieren und Natur im Mittelpunkt steht. Es ist wichtig, diese Systeme genau zu messen und angemessen zu reagieren, wenn etwas passiert, etwa ein Waldbrand ausbricht oder die Tierpopulation zurückgeht.
 
 ### Waldmanagement
 
-Sie haben in früheren Lektionen [Reinforcement Learning](../../8-Reinforcement/README.md) kennengelernt. Es kann sehr nützlich sein, wenn versucht wird, Muster in der Natur vorherzusagen. Insbesondere kann es verwendet werden, um ökologische Probleme wie Waldbrände und die Ausbreitung invasiver Arten zu verfolgen. In Kanada hat eine Gruppe von Forschern Reinforcement Learning verwendet, um Modelle für die Dynamik von Waldbränden aus Satellitenbildern zu erstellen. Mithilfe eines innovativen "räumlich ausbreitenden Prozesses (SSP)" stellten sie sich einen Waldbrand als "den Agenten an jeder Zelle in der Landschaft" vor. "Die Menge an Aktionen, die das Feuer von einem Standort zu einem beliebigen Zeitpunkt ausführen kann, umfasst die Ausbreitung nach Norden, Süden, Osten oder Westen oder keine Ausbreitung."
+Du hast [bestärkendes Lernen](../../8-Reinforcement/README.md) in früheren Lektionen kennengelernt. Es kann sehr nützlich sein, wenn man Muster in der Natur vorhersagen möchte. Insbesondere lässt es sich einsetzen, um ökologische Probleme wie Waldbrände und die Ausbreitung invasiver Arten zu verfolgen. In Kanada nutzte eine Gruppe von Forschenden bestärkendes Lernen, um anhand von Satellitenbildern Modelle zur Dynamik von Waldbränden zu erstellen. Mit einem innovativen „räumlich ausbreitenden Prozess (SSP)“ betrachteten sie einen Waldbrand als „den Agenten in jeder Zelle der Landschaft“. „Zu jedem Zeitpunkt kann sich das Feuer von einem Ort aus nach Norden, Süden, Osten oder Westen ausbreiten oder sich gar nicht ausbreiten.“
 
-Dieser Ansatz kehrt das übliche RL-Setup um, da die Dynamik des entsprechenden Markov Decision Process (MDP) eine bekannte Funktion für die unmittelbare Ausbreitung von Waldbränden ist. Lesen Sie mehr über die klassischen Algorithmen, die von dieser Gruppe verwendet wurden, unter dem unten stehenden Link.
-[Referenz](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
+Dieser Ansatz kehrt den üblichen RL-Aufbau um, da die Dynamik des entsprechenden Markov-Entscheidungsprozesses (MDP) eine bekannte Funktion für die unmittelbare Ausbreitung eines Waldbrands ist.“ Unter dem folgenden Link erfährst du mehr über die klassischen Algorithmen, die diese Gruppe verwendet hat.
+[Quelle](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Bewegungserkennung von Tieren
+### Bewegungserfassung bei Tieren
 
-Während Deep Learning eine Revolution in der visuellen Verfolgung von Tierbewegungen ausgelöst hat (Sie können Ihren eigenen [Eisbären-Tracker](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) hier erstellen), hat klassisches ML immer noch einen Platz in dieser Aufgabe.
+Auch wenn Deep Learning die visuelle Verfolgung von Tierbewegungen revolutioniert hat, (kannst du hier [einen Eisbär-Tracker](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) bauen), hat klassisches ML bei dieser Aufgabe weiterhin seinen Platz.
 
-Sensoren zur Verfolgung von Bewegungen von Nutztieren und IoT nutzen diese Art der visuellen Verarbeitung, aber grundlegende ML-Techniken sind nützlich, um Daten vorzuverarbeiten. Zum Beispiel wurden in diesem Artikel die Haltungen von Schafen überwacht und analysiert, indem verschiedene Klassifikator-Algorithmen verwendet wurden. Sie könnten die ROC-Kurve auf Seite 335 erkennen.
-[Referenz](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
+Sensoren zur Bewegungsverfolgung von Nutztieren und IoT nutzen diese Art der visuellen Verarbeitung, aber auch einfachere ML-Techniken sind für die Vorverarbeitung von Daten nützlich. In dieser Studie wurden beispielsweise die Körperhaltungen von Schafen mithilfe verschiedener Klassifikationsalgorithmen überwacht und analysiert. Vielleicht erkennst du die ROC-Kurve auf Seite 335 wieder.
+[Quelle](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Energiemanagement
-
-In unseren Lektionen über [Zeitreihenprognosen](../../7-TimeSeries/README.md) haben wir das Konzept intelligenter Parkuhren eingeführt, um Einnahmen für eine Stadt basierend auf dem Verständnis von Angebot und Nachfrage zu generieren. Dieser Artikel diskutiert ausführlich, wie Clustering, Regression und Zeitreihenprognosen kombiniert wurden, um den zukünftigen Energieverbrauch in Irland vorherzusagen, basierend auf intelligenten Zählern.
-[Referenz](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+  
+In unseren Lektionen zur [Zeitreihenprognose](../../7-TimeSeries/README.md)haben wir das Konzept intelligenter Parkuhren herangezogen, mit denen eine Stadt auf Grundlage des Verständnisses von Angebot und Nachfrage Einnahmen erzielen kann. In diesem Artikel wird ausführlich beschrieben, wie Clustering, Regression und Zeitreihenprognose zusammen eingesetzt wurden, um den künftigen Energieverbrauch in Irland anhand intelligenter Stromzähler vorherzusagen.
+[Quelle](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Versicherungen
 
-Der Versicherungssektor ist ein weiterer Bereich, der ML nutzt, um tragfähige finanzielle und versicherungsmathematische Modelle zu erstellen und zu optimieren.
+Auch der Versicherungssektor nutzt ML, um tragfähige Finanz- und Versicherungsmathematikmodelle zu erstellen und zu optimieren. 
 
 ### Volatilitätsmanagement
 
-MetLife, ein Anbieter von Lebensversicherungen, ist offen darüber, wie sie Volatilität in ihren Finanzmodellen analysieren und mindern. In diesem Artikel werden Sie binäre und ordinale Klassifikationsvisualisierungen bemerken. Sie werden auch Prognosevisualisierungen entdecken.
-[Referenz](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+MetLife, ein Lebensversicherer, legt offen dar, wie das Unternehmen Volatilität in seinen Finanzmodellen analysiert und mindert. In diesem Artikel findest du Visualisierungen zur binären und ordinalen Klassifikation. Außerdem entdeckst du Visualisierungen zu Prognosen.
+[Quelle](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (archivierte Kopie)
 
 ## 🎨 Kunst, Kultur und Literatur
 
-In den Künsten, beispielsweise im Journalismus, gibt es viele interessante Probleme. Die Erkennung von Fake News ist ein großes Problem, da nachgewiesen wurde, dass sie die Meinung der Menschen beeinflussen und sogar Demokratien stürzen können. Museen können ebenfalls von der Nutzung von ML profitieren, sei es bei der Suche nach Verbindungen zwischen Artefakten oder der Ressourcenplanung.
+In den Künsten, beispielsweise im Journalismus, gibt es viele interessante Probleme. Die Erkennung von Fake News ist ein großes Problem, da nachweislich die öffentliche Meinung beeinflusst und sogar Demokratien zu Fall gebracht werden können. Auch Museen können ML nutzen – von der Suche nach Verbindungen zwischen Artefakten bis hin zur Ressourcenplanung.
 
 ### Erkennung von Fake News
 
-Die Erkennung von Fake News ist heute ein Katz-und-Maus-Spiel in den Medien. In diesem Artikel schlagen Forscher vor, dass ein System, das mehrere der ML-Techniken kombiniert, die wir studiert haben, getestet und das beste Modell eingesetzt werden kann: "Dieses System basiert auf der Verarbeitung natürlicher Sprache, um Merkmale aus den Daten zu extrahieren, und diese Merkmale werden dann für das Training von maschinellen Lernklassifikatoren wie Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) und Logistic Regression (LR) verwendet."
-[Referenz](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
+Die Erkennung von Fake News ist in den heutigen Medien zu einem Katz-und-Maus-Spiel geworden. In diesem Artikel schlagen Forschende vor, ein System zu testen, das mehrere der von uns untersuchten ML-Techniken kombiniert, und anschließend das beste Modell einzusetzen: „Dieses System basiert auf der Verarbeitung natürlicher Sprache, um Merkmale aus den Daten zu extrahieren. Diese Merkmale werden dann zum Training von Klassifikatoren des maschinellen Lernens wie Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD)und logistischer Regression(LR)."
+[Quelle](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Dieser Artikel zeigt, wie die Kombination verschiedener ML-Bereiche interessante Ergebnisse liefern kann, die helfen können, die Verbreitung von Fake News zu stoppen und echten Schaden zu verhindern; in diesem Fall war der Anstoß die Verbreitung von Gerüchten über COVID-Behandlungen, die zu Gewalt durch Menschenmengen führten.
+Dieser Artikel zeigt, wie die Kombination verschiedener ML-Bereiche interessante Ergebnisse hervorbringen kann, die dazu beitragen, die Verbreitung von Fake News und die dadurch verursachten realen Schäden einzudämmen. In diesem Fall ging es um die Verbreitung von Gerüchten über COVID-Behandlungen, die zu gewalttätigen Ausschreitungen führten.
 
-### Museum ML
+### ML in Museen
 
-Museen stehen am Beginn einer KI-Revolution, bei der das Katalogisieren und Digitalisieren von Sammlungen sowie das Finden von Verbindungen zwischen Artefakten einfacher wird, da die Technologie voranschreitet. Projekte wie [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) helfen, die Geheimnisse unzugänglicher Sammlungen wie der Vatikanischen Archive zu entschlüsseln. Aber auch der geschäftliche Aspekt von Museen profitiert von ML-Modellen.
+Museen stehen an der Schwelle zu einer KI-Revolution: Mit dem technologischen Fortschritt wird es immer einfacher, Sammlungen zu katalogisieren und zu digitalisieren sowie Verbindungen zwischen Artefakten zu finden. Projekte wie [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) helfen dabei, die Geheimnisse unzugänglicher Sammlungen wie der Vatikanischen Archive zu erschließen. Doch auch der betriebswirtschaftliche Bereich von Museen profitiert von ML-Modellen.
 
-Zum Beispiel hat das Art Institute of Chicago Modelle entwickelt, um vorherzusagen, woran Besucher interessiert sind und wann sie Ausstellungen besuchen werden. Das Ziel ist es, jedes Mal, wenn der Nutzer das Museum besucht, individuelle und optimierte Besuchererlebnisse zu schaffen. "Im Geschäftsjahr 2017 sagte das Modell die Besucherzahlen und Einnahmen mit einer Genauigkeit von 1 Prozent voraus, sagt Andrew Simnick, Senior Vice President am Art Institute."
-[Referenz](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
+So entwickelte das Art Institute of Chicago Modelle, um vorherzusagen, wofür sich Besucher interessieren und wann sie Ausstellungen besuchen werden. Ziel ist es, bei jedem Museumsbesuch ein individuelles und optimiertes Besuchserlebnis zu schaffen. „Im Geschäftsjahr 2017 sagte das Modell Besucherzahlen und Eintrittskartenverkäufe mit einer Genauigkeit von 99 Prozent voraus“, sagt Andrew Simnick, Senior Vice President des Art Institute.
+[Quelle](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Marketing
 
 ### Kundensegmentierung
 
-Die effektivsten Marketingstrategien zielen auf Kunden auf unterschiedliche Weise ab, basierend auf verschiedenen Gruppierungen. In diesem Artikel werden die Einsatzmöglichkeiten von Clustering-Algorithmen diskutiert, um differenziertes Marketing zu unterstützen. Differenziertes Marketing hilft Unternehmen, die Markenbekanntheit zu verbessern, mehr Kunden zu erreichen und mehr Geld zu verdienen.
-[Referenz](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+Die wirksamsten Marketingstrategien sprechen verschiedene Kundengruppen gezielt auf unterschiedliche Weise an. Clusteranalysen können dabei helfen, Kundengruppen für ein zielgerichteteres Marketing zu identifizieren. Erfahre mehr in dieser [Übersicht zu Clusteranalysen im Marketing](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Herausforderung
 
-Identifizieren Sie einen weiteren Sektor, der von einigen der Techniken profitiert, die Sie in diesem Lehrplan gelernt haben, und entdecken Sie, wie er ML nutzt.
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+Finde einen weiteren Sektor, der von einigen der in diesem Curriculum behandelten Techniken profitiert, und recherchiere, wie er ML einsetzt.
 
-## Wiederholung & Selbststudium
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Das Data-Science-Team von Wayfair hat mehrere interessante Videos darüber, wie sie ML in ihrem Unternehmen einsetzen. Es lohnt sich, [einen Blick darauf zu werfen](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Wiederholung und Selbststudium
+
+Das Data-Science-Team von Wayfair hat einige interessante Videos darüber veröffentlicht, wie das Unternehmen ML einsetzt. Es lohnt sich, [einen Blick darauf zu werfen](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Aufgabe
 
@@ -146,5 +147,7 @@ Das Data-Science-Team von Wayfair hat mehrere interessante Videos darüber, wie 
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

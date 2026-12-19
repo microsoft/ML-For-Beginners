@@ -1,31 +1,31 @@
 # نماذج التجميع للتعلّم الآلي
 
-التجميع هو مهمة في التعلّم الآلي تهدف إلى إيجاد الأشياء المتشابهة وتجمّعها ضمن مجموعات تُسمى تجمّعات. ما يميّز التجميع عن الأساليب الأخرى في التعلّم الآلي هو أن العمليات تتم تلقائيًا، في الواقع، يمكن القول إنه عكس التعلّم المُشرف.
+التجميع مهمة في التعلّم الآلي تهدف إلى العثور على عناصر متشابهة وتجميعها في مجموعات تُسمّى عناقيد. وما يميّز التجميع عن الأساليب الأخرى في التعلّم الآلي هو أن الأمور تتم تلقائيًا؛ بل يمكن القول إنه نقيض التعلّم الخاضع للإشراف.
 
-## الموضوع الإقليمي: نماذج التجميع لذوق الجمهور النيجيري الموسيقي 🎧
+## موضوع إقليمي: نماذج التجميع لأذواق الجمهور النيجيري الموسيقية 🎧
 
-يمتلك جمهور نيجيريا المتنوع أذواقًا موسيقية متنوعة. باستخدام بيانات تم جمعها من سبوتيفاي (مستلهمة من [هذه المقالة](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))، دعونا نلقي نظرة على بعض الموسيقى الشهيرة في نيجيريا. تتضمن هذه المجموعة بيانات حول درجات 'رقص' الأغاني، و'الصوتية'، والضوضاء، و'الكلامية'، والشعبية والطاقة. سيكون من الممتع اكتشاف الأنماط في هذه البيانات!
+يتميّز الجمهور النيجيري بتنوّع أذواقه الموسيقية. وباستخدام بيانات جُمعت من Spotify (استلهامًا من [هذا المقال](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))، لنلقِ نظرة على بعض الموسيقى الرائجة في نيجيريا. تتضمن مجموعة البيانات معلومات عن درجات «قابلية الرقص» و«الطابع الصوتي» ومستوى الصوت و«كثافة الكلام» والشعبية والطاقة لأغانٍ مختلفة. سيكون من الممتع اكتشاف الأنماط في هذه البيانات!
 
-![طاولة تشغيل الأسطوانات](../../../translated_images/ar/turntable.f2b86b13c53302dc.webp)
+![قرص دوّار](../../../translated_images/ar/turntable.f2b86b13c53302dc.webp)
 
-> صورة بواسطة <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">مارسلا لاسكوسكي</a> على <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">أنسبلاش</a>
+> الصورة من تصوير <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> على <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-في هذه السلسلة من الدروس، ستكتشف طرقًا جديدة لتحليل البيانات باستخدام تقنيات التجميع. يعد التجميع مفيدًا بشكل خاص عندما تفتقر مجموعة بياناتك إلى تسميات. إذا كانت تحتوي على تسميات، فقد تكون تقنيات التصنيف مثل تلك التي تعلمتها في الدروس السابقة أكثر فائدة. ولكن في الحالات التي تسعى فيها لتجميع بيانات غير مصنفة، فإن التجميع هو وسيلة رائعة لاكتشاف الأنماط.
+في هذه السلسلة من الدروس، ستكتشف طرقًا جديدة لتحليل البيانات باستخدام تقنيات التجميع. يكون التجميع مفيدًا على نحو خاص عندما تفتقر مجموعة بياناتك إلى التسميات. وإذا كانت تحتوي على تسميات، فقد تكون تقنيات التصنيف، مثل تلك التي تعلمتها في الدروس السابقة، أكثر فائدة. لكن عندما تريد تجميع بيانات غير مصنّفة، يكون التجميع وسيلة رائعة لاكتشاف الأنماط.
 
-> هناك أدوات منخفضة البرمجة مفيدة يمكن أن تساعدك في تعلم العمل مع نماذج التجميع. جرّب [Azure ML لهذه المهمة](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> تتوفر أدوات مفيدة تتطلب كتابة قدر قليل من التعليمات البرمجية، ويمكنها مساعدتك على تعلّم العمل مع نماذج التجميع. جرّب [Azure ML لهذه المهمة](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## الدروس
 
-1. [مقدمة في التجميع](1-Visualize/README.md)
-2. [تجميع K-Means](2-K-Means/README.md)
+1. [مقدمة إلى التجميع](1-Visualize/README.md)
+2. [التجميع باستخدام K-Means](2-K-Means/README.md)
 
-## الاعتمادات
+## الشكر والتقدير
 
-كُتبت هذه الدروس مع 🎶 بواسطة [جين لوبير](https://www.twitter.com/jenlooper) بمراجعات مفيدة من [ريشيت داغلي](https://rishit_dagli/) و [محمد سكيب خان إنان](https://twitter.com/Sakibinan).
+أُعدّت هذه الدروس بمصاحبة 🎶 على يد [Jen Looper](https://www.twitter.com/jenlooper) وبمراجعات قيّمة من [Rishit Dagli](https://twitter.com/rishit_dagli) و [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-تم الحصول على مجموعة بيانات [الأغاني النيجيرية](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) من Kaggle تم جمعها من سبوتيفاي.
+مجموعة بيانات [الأغاني النيجيرية](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) مستمدة من Kaggle، وهي مبنية على بيانات جُمعت من Spotify.
 
-الأمثلة المفيدة لتجميع K-Means التي ساعدت في إنشاء هذا الدرس تشمل هذا [استكشاف إيريس](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)، وهذا [دفتر تمهيدي](https://www.kaggle.com/prashant111/k-means-clustering-with-python)، وهذا [مثال من منظمة غير حكومية افتراضية](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+من أمثلة K-Means المفيدة التي أسهمت في إعداد هذا الدرس هذا [استكشاف بيانات iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)، وهذا [دفتر الملاحظات التمهيدي](https://www.kaggle.com/prashant111/k-means-clustering-with-python)، ومثال افتراضي لمنظمة غير حكومية قدّمه مستخدم Kaggle ankandash، ولم يعد متاحًا.
 
 ---
 

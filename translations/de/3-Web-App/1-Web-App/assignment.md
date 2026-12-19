@@ -1,16 +1,18 @@
-# Probieren Sie ein anderes Modell aus
+# Ein anderes Modell ausprobieren
 
 ## Anweisungen
 
-Nachdem Sie eine Web-App mit einem trainierten Regressionsmodell erstellt haben, verwenden Sie eines der Modelle aus einer früheren Lektion über Regression, um diese Web-App neu zu erstellen. Sie können den Stil beibehalten oder ihn anders gestalten, um die Kürbisdaten widerzuspiegeln. Achten Sie darauf, die Eingaben so zu ändern, dass sie der Trainingsmethode Ihres Modells entsprechen.
+Nachdem du eine Web-App mit einem trainierten Regressionsmodell erstellt hast, verwende eines der Modelle aus einer früheren Lektion zu Regression, um diese Web-App neu zu erstellen. Du kannst den Stil beibehalten oder sie anders gestalten, damit sie die Kürbisdaten widerspiegelt. Achte darauf, die Eingaben so zu ändern, dass sie der Trainingsmethode deines Modells entsprechen.
 
 ## Bewertungskriterien
 
-| Kriterien                 | Vorbildlich                                               | Angemessen                                                | Verbesserungswürdig                    |
+| Kriterien                   | Hervorragend                                                 | Ausreichend                                                  | Verbesserungsbedarf                      |
 | -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | Die Web-App funktioniert wie erwartet und ist in der Cloud bereitgestellt | Die Web-App enthält Fehler oder zeigt unerwartete Ergebnisse | Die Web-App funktioniert nicht richtig |
+| | Die Web-App funktioniert wie erwartet und ist in der Cloud bereitgestellt | Die Web-App weist Fehler auf oder liefert unerwartete Ergebnisse | Die Web-App funktioniert nicht ordnungsgemäß |
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

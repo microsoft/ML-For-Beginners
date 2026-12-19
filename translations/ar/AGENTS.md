@@ -1,336 +1,148 @@
 # AGENTS.md
 
+تعليمات لوكلاء البرمجة العاملين في **Machine Learning for Beginners**. للمقدمة الموجّهة للبشر، اقرأ [README.md](README.md). توجد قواعد للمساهمين في [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) و [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## يُحظر تعديل الترجمات
+
+`translations/`, `translated_images/` وأي مجلد فرعي باسم `translations` أو `translated_images` ينشئها Co-op Translator تلقائيًا.
+
+- لا تعدّل الملفات الموجودة في هذه المسارات، ولا تُجرِ عليها التدقيق أو التنفيذ أو التحقق أو فحص الروابط أو إعادة التسمية أو النقل أو الحذف.
+- لا تترجم المحتوى يدويًا أبدًا. عدّل المصدر الإنجليزي فقط؛ وسيتولى مسار الترجمة معالجته.
+- استبعد هذه المسارات من كل سكربت أو بحث أو مرشح لمسارات سير العمل أو تقرير تضيفه.
+- ينبغي مطالبة مقدّم طلب السحب بحذف أي ملفات مترجمة عدّلها يدويًا.
+- تنطبق هذه القاعدة أيضًا على المجلدات الفرعية التي تستخدمها التطبيقات، بما فيها `quiz-app/src/assets/translations/`. لا تفحص الملفات في هذه المجلدات ولا تنفّذ أوامر تقرؤها؛ تعامل معها على أنها غير متاحة، وأبلغ عن ذلك إذا حال دون إجراء الفحص المطلوب.
+
 ## نظرة عامة على المشروع
 
-هذا هو **تعلم الآلة للمبتدئين**، منهج شامل لمدة 12 أسبوعًا يتضمن 26 درسًا يغطي مفاهيم تعلم الآلة الكلاسيكية باستخدام Python (بشكل أساسي مع Scikit-learn) وR. تم تصميم المستودع كمورد تعليمي ذاتي مع مشاريع عملية، اختبارات، وتمارين. يستكشف كل درس مفاهيم تعلم الآلة من خلال بيانات واقعية من ثقافات ومناطق مختلفة حول العالم.
+دورة مجانية للمبتدئين في تعلّم الآلة التقليدي، مدتها 12 أسبوعًا وتتألف من 26 درسًا. يستخدم كل درس بيانات حقيقية من ثقافات حول العالم، لذا حافظ على فكرة «السفر حول العالم» وترتيب الدروس والنبرة الودودة.
 
-المكونات الرئيسية:
-- **المحتوى التعليمي**: 26 درسًا تغطي مقدمة في تعلم الآلة، الانحدار، التصنيف، التجميع، معالجة اللغة الطبيعية، السلاسل الزمنية، والتعلم المعزز
-- **تطبيق الاختبارات**: تطبيق اختبارات يعتمد على Vue.js مع تقييمات قبل وبعد الدرس
-- **دعم متعدد اللغات**: ترجمات تلقائية لأكثر من 40 لغة عبر GitHub Actions
-- **دعم لغتين**: الدروس متوفرة باللغتين Python (دفاتر Jupyter) وR (ملفات R Markdown)
-- **تعلم قائم على المشاريع**: كل موضوع يتضمن مشاريع عملية وتمارين
+| المجلد | الموضوع |
+| --- | --- |
+| `1-Introduction/` | أساسيات تعلّم الآلة وتاريخه والإنصاف والتقنيات |
+| `2-Regression/` | الانحدار باستخدام Python وR |
+| `3-Web-App/` | تطبيق Flask يقدّم نموذجًا محفوظًا بتنسيق pickle |
+| `4-Classification/` | المصنّفات، بالإضافة إلى تطبيق ONNX في `4-Applied/` |
+| `5-Clustering/` | التجميع |
+| `6-NLP/` | معالجة اللغة الطبيعية |
+| `7-TimeSeries/` | التنبؤ باستخدام ARIMA وSVR |
+| `8-Reinforcement/` | التعلّم باستخدام Q والتدريب عبر Gymnasium |
+| `9-Real-World/` | التطبيقات والذكاء الاصطناعي المسؤول |
+| `quiz-app/` | تطبيق اختبارات باستخدام Vue 3 وVite (52 اختبارًا) |
+| `index.html` | موقع Docsify (دون الحاجة إلى خطوة بناء) |
 
-## هيكل المستودع
-
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
-
-عادةً ما يحتوي مجلد الدرس على:
-- `README.md` - محتوى الدرس الرئيسي
-- `notebook.ipynb` - دفتر Jupyter بلغة Python
-- `solution/` - كود الحل (إصدارات Python وR)
-- `assignment.md` - تمارين عملية
-- `images/` - موارد بصرية
+يحتوي مجلد الدرس عادةً على `README.md`, `notebook.ipynb`, `solution/` (دفتر ملاحظات Python و `solution/R/*.rmd`), `assignment.md` و `images/`. أبقِ scikit-learn المكتبة الأساسية. مكان التعلّم العميق هو AI-for-Beginners، وليس هنا.
 
 ## أوامر الإعداد
 
-### لدروس Python
-
-تستخدم معظم الدروس دفاتر Jupyter. قم بتثبيت التبعيات المطلوبة:
+تحقّق من المصدر الإنجليزي فقط (الدفع الجزئي (sparse checkout)، ونفّذه مرة واحدة بعد الاستنساخ):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### لدروس R
-
-دروس R موجودة في مجلدات `solution/R/` كملفات `.rmd` أو `.ipynb`:
+بيئة Python (Python 3.11 أو إصدار أحدث):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### لتطبيق الاختبارات
+بيئة R (افتح ملفات `.rmd` في RStudio أو VS Code):
 
-تطبيق الاختبارات هو تطبيق Vue.js موجود في دليل `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+تطبيق الاختبارات (Node.js 22.12 أو إصدار أحدث). وبموجب استثناء الترجمات، لا تشغّل التطبيق أو اختبارات الاختبارات/أو عملية البناء: فهي تحمّل المجلد الفرعي `quiz-app/src/assets/translations/` . يثبّت التكامل المستمر التبعيات ويدقّق ملفات المصدر غير المترجمة فقط.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### لموقع التوثيق
-
-لتشغيل التوثيق محليًا:
+موقع Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## سير العمل التطويري
-
-### العمل مع دفاتر الدروس
-
-1. انتقل إلى دليل الدرس (مثل `2-Regression/1-Tools/`)
-2. افتح دفتر Jupyter:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. اعمل على محتوى الدرس والتمارين
-4. تحقق من الحلول في مجلد `solution/` إذا لزم الأمر
-
-### تطوير Python
-
-- تستخدم الدروس مكتبات Python القياسية لتحليل البيانات
-- دفاتر Jupyter للتعلم التفاعلي
-- كود الحل متوفر في مجلد `solution/` لكل درس
-
-### تطوير R
-
-- دروس R تأتي بصيغة `.rmd` (R Markdown)
-- الحلول موجودة في مجلدات فرعية `solution/R/`
-- استخدم RStudio أو Jupyter مع نواة R لتشغيل دفاتر R
-
-### تطوير تطبيق الاختبارات
+تصدير PDF (Node.js 22 أو إصدار أحدث، بالإضافة إلى Google Chrome أو Microsoft Edge). `export-pdf.mjs` يحوّل الدروس المدرجة في `docs/_sidebar.md` إلى `pdf/readme.pdf`. لا يقرأ مجلدات الترجمة أو يربط بها أو يطلبها مطلقًا، وقد لا يحمّل المتصفح سوى الصور الإنجليزية المحلية. تُحلّل ملفات HTML للدروس وتُنظّف من السكربتات وغيرها من المحتوى النشط، وتُعرض الصفحة مع تعطيل JavaScript. اضبط `PDF_BROWSER_PATH` لاستخدام متصفح آخر مبني على Chromium. `pdf/readme.pdf` هو النسخة المنشورة، لذا لا تودِع ملف PDF مُعاد إنشاؤه مع تغييرات أخرى لا صلة لها به.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## تعليمات الاختبار
-
-### اختبار تطبيق الاختبارات
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**ملاحظة**: هذا المستودع مخصص بشكل أساسي للتعليم. لا توجد اختبارات تلقائية لمحتوى الدروس. يتم التحقق من الصحة من خلال:
-- إكمال تمارين الدروس
-- تشغيل خلايا الدفاتر بنجاح
-- مقارنة النتائج مع الحلول المتوقعة
-
-## إرشادات أسلوب الكود
-
-### كود Python
-- اتبع إرشادات أسلوب PEP 8
-- استخدم أسماء متغيرات واضحة وموصوفة
-- أضف تعليقات للعمليات المعقدة
-- يجب أن تحتوي دفاتر Jupyter على خلايا Markdown تشرح المفاهيم
-
-### JavaScript/Vue.js (تطبيق الاختبارات)
-- يتبع دليل أسلوب Vue.js
-- تكوين ESLint في `quiz-app/package.json`
-- قم بتشغيل `npm run lint` للتحقق من المشكلات وإصلاحها تلقائيًا
-
-### التوثيق
-- يجب أن تكون ملفات Markdown واضحة ومنظمة بشكل جيد
-- تضمين أمثلة الكود في كتل الكود المحددة
-- استخدام الروابط النسبية للإشارات الداخلية
-- اتباع الاتفاقيات التنسيقية الحالية
-
-## البناء والنشر
-
-### نشر تطبيق الاختبارات
-
-يمكن نشر تطبيق الاختبارات على Azure Static Web Apps:
-
-1. **المتطلبات الأساسية**:
-   - حساب Azure
-   - مستودع GitHub (تم نسخه بالفعل)
-
-2. **النشر على Azure**:
-   - إنشاء مورد Azure Static Web App
-   - الاتصال بمستودع GitHub
-   - تحديد موقع التطبيق: `/quiz-app`
-   - تحديد موقع الإخراج: `dist`
-   - يقوم Azure تلقائيًا بإنشاء سير عمل GitHub Actions
-
-3. **سير عمل GitHub Actions**:
-   - يتم إنشاء ملف سير العمل في `.github/workflows/azure-static-web-apps-*.yml`
-   - يتم البناء والنشر تلقائيًا عند الدفع إلى الفرع الرئيسي
-
-### وثيقة PDF
-
-إنشاء PDF من التوثيق:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## سير عمل الترجمة
+Codespaces وحاويات التطوير: افتح المستودع في Codespace. `.devcontainer/` يوفّر Python وNode. شغّل أوامر Python أعلاه بعد بدء التشغيل.
 
-**هام**: يتم تنفيذ الترجمات تلقائيًا عبر GitHub Actions باستخدام Co-op Translator.
+## أوامر البناء والاختبار
 
-- يتم إنشاء الترجمات تلقائيًا عند دفع التغييرات إلى الفرع `main`
-- **لا تقم بترجمة المحتوى يدويًا** - النظام يتولى ذلك
-- يتم تعريف سير العمل في `.github/workflows/co-op-translator.yml`
-- يستخدم خدمات Azure AI/OpenAI للترجمة
-- يدعم أكثر من 40 لغة
-
-## إرشادات المساهمة
-
-### للمساهمين في المحتوى
-
-1. **قم بنسخ المستودع** وأنشئ فرعًا جديدًا
-2. **قم بإجراء تغييرات على محتوى الدرس** إذا كنت تضيف أو تحدث الدروس
-3. **لا تقم بتعديل الملفات المترجمة** - يتم إنشاؤها تلقائيًا
-4. **اختبر الكود الخاص بك** - تأكد من تشغيل جميع خلايا الدفاتر بنجاح
-5. **تحقق من الروابط والصور** للتأكد من عملها بشكل صحيح
-6. **قدم طلب سحب** مع وصف واضح
-
-### إرشادات طلب السحب
-
-- **تنسيق العنوان**: `[القسم] وصف مختصر للتغييرات`
-  - مثال: `[Regression] تصحيح خطأ في الدرس 5`
-  - مثال: `[Quiz-App] تحديث التبعيات`
-- **قبل التقديم**:
-  - تأكد من تنفيذ جميع خلايا الدفاتر دون أخطاء
-  - قم بتشغيل `npm run lint` إذا كنت تعدل تطبيق الاختبارات
-  - تحقق من تنسيق Markdown
-  - اختبر أي أمثلة كود جديدة
-- **يجب أن يتضمن طلب السحب**:
-  - وصف التغييرات
-  - سبب التغييرات
-  - لقطات شاشة إذا كانت هناك تغييرات في واجهة المستخدم
-- **مدونة السلوك**: اتبع [مدونة قواعد السلوك مفتوحة المصدر من Microsoft](CODE_OF_CONDUCT.md)
-- **CLA**: ستحتاج إلى توقيع اتفاقية ترخيص المساهم
-
-## هيكل الدرس
-
-يتبع كل درس نمطًا ثابتًا:
-
-1. **اختبار ما قبل المحاضرة** - اختبار المعرفة الأساسية
-2. **محتوى الدرس** - تعليمات وشروحات مكتوبة
-3. **عروض الكود** - أمثلة عملية في الدفاتر
-4. **فحوصات المعرفة** - التحقق من الفهم خلال الدرس
-5. **التحدي** - تطبيق المفاهيم بشكل مستقل
-6. **التمرين** - ممارسة موسعة
-7. **اختبار ما بعد المحاضرة** - تقييم نتائج التعلم
-
-## مرجع الأوامر الشائعة
+نفّذ الأوامر المناسبة لتغييراتك قبل الانتهاء. يستخدم التكامل المستمر الأوامر نفسها.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## موارد إضافية
+- **دروس R:** ثبّت الحزم من `r-packages.txt` باستخدام `pak`، ثم أنشئ واحدًا باستخدام `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **الروابط:** `lychee` يفحص ملفات Markdown الإنجليزية. يوضّح سير العمل في `.github/workflows/validate-content.yml` الوسيطات والاستثناءات بدقة. أصلح الروابط المعطّلة أو استبدلها. أضف عنوان URL محددًا إلى `.lycheeignore` فقط بعد التأكد من أن الصفحة متاحة لكنها تمنع أدوات الفحص الآلية. حدّد موضع الاستثناء باستخدام رابط مرجعي، كي يستمر فحص الصفحات الأخرى على المضيف نفسه.
+- **استثناءات دفاتر الملاحظات:** `.github/scripts/run_notebooks.py` يسرد عينات لا يمكن تشغيلها دون إشراف لأنها قوالب أولية أو تتطلب مجموعات بيانات أو حزمًا خارجية. تؤدي الإخفاقات في أي كتلة من دفتر الملاحظات المنفّذة إلى فشل التحقق؛ أزل الاستثناء عند استيفاء متطلبه المسبق. يحدّد جدوله `LONG_RUNNING` حل Gymnasium، الذي يستغرق تدريبه نحو 5 إلى 7 دقائق، مهلة أطول لكل خلية.
 
-- **مجموعة Microsoft Learn**: [وحدات تعلم الآلة للمبتدئين](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **تطبيق الاختبارات**: [اختبارات عبر الإنترنت](https://ff-quizzes.netlify.app/en/ml/)
-- **لوحة المناقشة**: [مناقشات GitHub](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **مقاطع الفيديو التوضيحية**: [قائمة تشغيل YouTube](https://aka.ms/ml-beginners-videos)
+## أسلوب البرمجة واتفاقيات المحتوى
 
-## التقنيات الرئيسية
+- اكتب Python وفق PEP 8، مع أسماء واضحة وتعليقات موجزة للخطوات المعقدة.
+- استخدم واجهات برمجة التطبيقات الحالية: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` بدلًا من `append`، واستخدم الإسناد بدلًا من `inplace=True`, `gymnasium` بدلًا من `gym`، وتجنّب أسماء NumPy المستعارة المحذوفة مثل `np.float` أو `np.int`.
+- دفاتر الملاحظات: امسح المخرجات أو أعد تنفيذها بحيث لا تتضمن أيٌّ منها تتبعات أخطاء أو تحذيرات إهمال. عيّن `random_state` لأي شيء عشوائي كي تكون النتائج قابلة للتكرار. لا تحفظ الأسرار أو الرموز المميزة أو المسارات الشخصية مطلقًا.
+- الكتابة: اجعلها ملائمة للمبتدئين ومرحّبة ومشجّعة. عرّف كل مصطلح عند ظهوره أول مرة، وطوّر الشيفرة من البسيط إلى المعقد.
+- حافظ على بنية الدرس: README ودفتر الملاحظات والحل والواجب والاختبارات. أبقِ أرقام الدروس ومعرّفات الاختبارات وأسماء مجموعات البيانات والروابط ثابتة. إذا اضطررت إلى إعادة تسمية شيء، فحدّث جميع الإشارات إليه باللغة الإنجليزية.
+- إمكانية الوصول: نص بديل ذو معنى، ونصوص روابط وصفية (لا تكتب «هنا» مطلقًا)، ومستويات للعناوين بالترتيب.
+- اجعل مقاطع الشيفرة في README مطابقة تمامًا للشيفرة التي تصفها في دفتر الملاحظات أو الحل.
 
-- **Python**: اللغة الأساسية لدروس تعلم الآلة (Scikit-learn، Pandas، NumPy، Matplotlib)
-- **R**: تنفيذ بديل باستخدام tidyverse، tidymodels، caret
-- **Jupyter**: دفاتر تفاعلية لدروس Python
-- **R Markdown**: مستندات لدروس R
-- **Vue.js 3**: إطار عمل تطبيق الاختبارات
-- **Flask**: إطار عمل تطبيقات الويب لنشر نماذج تعلم الآلة
-- **Docsify**: مولد موقع التوثيق
-- **GitHub Actions**: CI/CD وترجمات تلقائية
+## التبعيات والأمان
 
-## اعتبارات الأمان
+- توجد حزم Python في `requirements.txt` (للمتعلمين), `requirements-dev.txt` (للمشرفين)، و `requirements-onnx.txt` (اعتمادية اختبار الدخان الاختياري لـ ONNX Runtime). ويحتوي درس Flask أيضًا على `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- توجد حزم Node في `package.json` (الجذر، لتصدير PDF: `marked`, `parse5`، التي تحلّل HTML للدروس بحيث يمكن إزالة المحتوى النشط، و `playwright-core`، التي تتحكم في متصفح مثبّت ولا تنزّل أيًّا منهما) و `quiz-app/package.json`، ولكل منها `package-lock.json`. يجب أن تستخدم ملفات القفل عناوين URL لمستودعات عامة.
+- تحقّق من الإصدارات الحالية على PyPI وnpm وملاحظات إصدار المشروع وقت التنفيذ. لا تعتمد على إصدارات تتذكرها، وسجّل المصدر عند تغيير حد أدنى أو تثبيت إصدار.
+- حدّث مكوّنًا واحدًا في كل مرة، وشغّل الأوامر المناسبة أعلاه، واحرص على أن يخلو `npm audit` من الثغرات عالية الخطورة والحرجة.
+- لا تودِع الأسرار أو مفاتيح API أو الرموز المميزة أو عناوين URL الخاصة مطلقًا.
+- تستخدم مسارات سير العمل `permissions: contents: read` ما لم تتطلب المهمة عددًا أكبر، وتثبّت الإجراءات على SHA كامل للالتزام مع ذكر الإصدار في تعليق.
+- يفتح Dependabot طلبات تحديث أسبوعية مجمّعة لـ pip وnpm وdevcontainers وDocker وGitHub Actions (`.github/dependabot.yml`). ادمج طلب سحب من Dependabot فقط عند اجتياز الفحوصات وعندما يكون التغيير تحديثًا ثانويًا أو تصحيحيًا. أحِل التحديثات الرئيسية إلى أحد المشرفين.
+- ملفات pickle غير آمنة إذا كانت من مصادر غير موثوقة. حمّل النماذج التي درّبتها بنفسك فقط، وأبقِ تطبيقات الويب عروضًا تعليمية محلية.
 
-- **لا توجد أسرار في الكود**: لا تقم أبدًا بتضمين مفاتيح API أو بيانات اعتماد
-- **التبعيات**: حافظ على تحديث حزم npm وpip
-- **مدخلات المستخدم**: أمثلة تطبيقات الويب باستخدام Flask تتضمن تحققًا أساسيًا من المدخلات
-- **البيانات الحساسة**: مجموعات البيانات المستخدمة عامة وغير حساسة
+## تعليمات طلبات السحب
 
-## استكشاف الأخطاء وإصلاحها
-
-### دفاتر Jupyter
-
-- **مشاكل النواة**: أعد تشغيل النواة إذا توقفت الخلايا: Kernel → Restart
-- **أخطاء الاستيراد**: تأكد من تثبيت جميع الحزم المطلوبة باستخدام pip
-- **مشاكل المسار**: قم بتشغيل الدفاتر من الدليل الذي يحتوي عليها
-
-### تطبيق الاختبارات
-
-- **فشل تثبيت npm**: قم بمسح ذاكرة التخزين المؤقت لـ npm: `npm cache clean --force`
-- **تعارض المنافذ**: قم بتغيير المنفذ باستخدام: `npm run serve -- --port 8081`
-- **أخطاء البناء**: احذف `node_modules` وأعد التثبيت: `rm -rf node_modules && npm install`
-
-### دروس R
-
-- **الحزمة غير موجودة**: قم بالتثبيت باستخدام: `install.packages("package-name")`
-- **عرض RMarkdown**: تأكد من تثبيت حزمة rmarkdown
-- **مشاكل النواة**: قد تحتاج إلى تثبيت IRkernel لـ Jupyter
-
-## ملاحظات خاصة بالمشروع
-
-- هذا في الأساس **منهج تعليمي** وليس كود إنتاج
-- التركيز على **فهم مفاهيم تعلم الآلة** من خلال الممارسة العملية
-- أمثلة الكود تركز على **الوضوح بدلاً من التحسين**
-- معظم الدروس **مستقلة** ويمكن إكمالها بشكل منفصل
-- **الحلول متوفرة** ولكن يجب على المتعلمين محاولة حل التمارين أولاً
-- يستخدم المستودع **Docsify** لتوثيق الويب بدون خطوة البناء
-- **Sketchnotes** توفر ملخصات بصرية للمفاهيم
-- **الدعم متعدد اللغات** يجعل المحتوى متاحًا عالميًا
+- أنشئ فرعًا انطلاقًا من `main` باستخدام اسم قصير مثل `fix/regression-lesson-3-typo`ولا تتجاوز حماية الفروع. `main` تنسيق العنوان:
+- ، على سبيل المثال `[Section] Brief description`اجعل كل طلب سحب صغيرًا ومحصورًا في موضوع واحد. `[Regression] Fix typo in lesson 5`.
+- في الوصف، اذكر ما الذي تغيّر ولماذا. اربط المشكلات باستخدام
+- . امنح الفضل للمساهمين الذين تبني على عملهم. `Fixes #123`قبل فتح الطلب: شغّل الأوامر ذات الصلة أعلاه، وتحقّق من عمل الروابط والصور، وأكّد عدم تغيير أي مسار ترجمة.
+- وقّع اتفاقية ترخيص المساهمين من Microsoft واتبع
+- مدونة السلوك [.](CODE_OF_CONDUCT.md).
+- تتطلب التغييرات في `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` و `CONTRIBUTING.md` مراجعة من مشرف بشري.
 
 ---
 
-**إخلاء المسؤولية**:  
-تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الموثوق. للحصول على معلومات حاسمة، يُوصى بالترجمة البشرية الاحترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
