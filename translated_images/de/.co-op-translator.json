@@ -14,10 +14,11 @@
     "translation_date": "2026-12-19T13:36:53+00:00"
   },
   "9-features-influence.3ead3d3f68a84029.webp": {
-    "language_code": "de",
-    "original_hash": "7a522f0212ca4c9d15c9d3d9f01f86f5",
+    "original_hash": "fd6a542114abdac600e80e2368165d6d7742dcf1b012ccc3230dc80ba6249c11",
+    "translation_date": "2026-12-19T13:56:01+00:00",
     "source_file": "9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png",
-    "translation_date": "2026-01-16T08:29:05+00:00"
+    "language_code": "de",
+    "status": "succeeded"
   },
   "ROC.167a70519c5bf898.webp": {
     "language_code": "de",
