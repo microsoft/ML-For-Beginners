@@ -1,26 +1,28 @@
 # अपने ML मॉडल का उपयोग करने के लिए एक वेब ऐप बनाएं
 
-इस पाठ्यक्रम के इस भाग में, आपको एक व्यावहारिक ML विषय से परिचित कराया जाएगा: कैसे अपने Scikit-learn मॉडल को एक फाइल के रूप में सेव करें जिसे वेब एप्लिकेशन के भीतर भविष्यवाणी करने के लिए उपयोग किया जा सके। एक बार मॉडल सेव हो जाने के बाद, आप सीखेंगे कि इसे Flask में बनाए गए वेब ऐप में कैसे उपयोग करें। सबसे पहले, आप कुछ डेटा का उपयोग करके एक मॉडल बनाएंगे जो UFO देखे जाने के बारे में है! फिर, आप एक वेब ऐप बनाएंगे जो आपको सेकंड की संख्या, अक्षांश और देशांतर मान दर्ज करने की अनुमति देगा ताकि यह भविष्यवाणी की जा सके कि किस देश ने UFO देखने की रिपोर्ट की है।
+पाठ्यक्रम के इस भाग में, आपको मशीन लर्निंग के एक व्यावहारिक विषय से परिचित कराया जाएगा: अपनी Scikit-learn मॉडल को ऐसी फ़ाइल के रूप में कैसे सहेजें जिसका उपयोग वेब एप्लिकेशन में पूर्वानुमान करने के लिए किया जा सके। मॉडल सहेज लेने के बाद, आप सीखेंगे कि Flask में बने वेब ऐप में इसका उपयोग कैसे करें। सबसे पहले आप UFO देखे जाने से जुड़े कुछ डेटा का उपयोग करके एक मॉडल बनाएंगे! इसके बाद, आप एक वेब ऐप बनाएंगे, जिसमें आप सेकंड की संख्या, अक्षांश और देशांतर का मान दर्ज करके यह अनुमान लगा सकेंगे कि किस देश ने UFO देखे जाने की सूचना दी थी।
 
-![UFO Parking](../../../translated_images/hi/ufo.9e787f5161da9d4d.webp)
+![UFO पार्किंग](../../../translated_images/hi/ufo.9e787f5161da9d4d.webp)
 
-फोटो <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">माइकल हेरेन</a> द्वारा <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> पर
+फ़ोटो <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> द्वारा <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash पर</a>
 
 ## पाठ
 
 1. [एक वेब ऐप बनाएं](1-Web-App/README.md)
 
-## क्रेडिट्स
+## श्रेय
 
-"एक वेब ऐप बनाएं" को ♥️ के साथ [जेन लूपर](https://twitter.com/jenlooper) द्वारा लिखा गया था।
+"एक वेब ऐप बनाएं" को ♥️ के साथ लिखा है [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ क्विज़ [रोहन राज](https://twitter.com/rohanraj) द्वारा लिखे गए थे।
+♥️ क्विज़ Rohan Raj ने लिखे थे।
 
-डेटासेट [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings) से लिया गया है।
+इस डेटासेट में नेशनल UFO रिपोर्टिंग सेंटर को सूचित किए गए UFO देखे जाने के मामले शामिल हैं (NUFORC). इसे मूल रूप से यहां प्रकाशित किया गया था [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (संग्रहीत प्रति), और इस रिपॉज़िटरी में यह इस नाम से शामिल है [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-वेब ऐप आर्किटेक्चर आंशिक रूप से [इस लेख](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) और [इस रिपॉजिटरी](https://github.com/abhinavsagar/machine-learning-deployment) द्वारा सुझाया गया था, जिसे अभिनव सागर ने बनाया है।
+वेब ऐप की संरचना का सुझाव आंशिक रूप से इनके काम से लिया गया था [Abhinav Sagar का काम](https://github.com/abhinavsagar).
 
 ---
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयासरत हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को आधिकारिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

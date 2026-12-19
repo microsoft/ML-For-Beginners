@@ -1,33 +1,33 @@
-# समस्या निवारण गाइड
+# समस्या निवारण मार्गदर्शिका
 
-यह गाइड आपको Machine Learning for Beginners पाठ्यक्रम के साथ काम करते समय आम समस्याओं को हल करने में मदद करता है। यदि आपको यहां समाधान नहीं मिलता है, तो कृपया हमारे [Discord Discussions](https://aka.ms/foundry/discord) देखें या [एक समस्या दर्ज करें](https://github.com/microsoft/ML-For-Beginners/issues)।
+यह मार्गदर्शिका Machine Learning for Beginners पाठ्यक्रम पर काम करते समय आने वाली आम समस्याओं को हल करने में आपकी मदद करती है। यदि आपको यहाँ समाधान नहीं मिलता है, तो कृपया देखें [Discord चर्चाएँ](https://aka.ms/foundry/discord) या [समस्या दर्ज करें](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## सामग्री सूची
+## विषय-सूची
 
-- [इंस्टॉलेशन समस्याएं](../..)
-- [Jupyter Notebook समस्याएं](../..)
-- [Python पैकेज समस्याएं](../..)
-- [R एनवायरनमेंट समस्याएं](../..)
-- [क्विज़ एप्लिकेशन समस्याएं](../..)
-- [डेटा और फाइल पथ समस्याएं](../..)
-- [आम त्रुटि संदेश](../..)
-- [प्रदर्शन समस्याएं](../..)
-- [एनवायरनमेंट और कॉन्फ़िगरेशन](../..)
+- [इंस्टॉलेशन संबंधी समस्याएँ](#installation-issues)
+- [Jupyter Notebook संबंधी समस्याएँ](#jupyter-notebook-issues)
+- [Python पैकेज संबंधी समस्याएँ](#python-package-issues)
+- [R परिवेश संबंधी समस्याएँ](#r-environment-issues)
+- [क्विज़ एप्लिकेशन संबंधी समस्याएँ](#quiz-application-issues)
+- [डेटा और फ़ाइल पथ संबंधी समस्याएँ](#data-and-file-path-issues)
+- [आम त्रुटि संदेश](#common-error-messages)
+- [प्रदर्शन संबंधी समस्याएँ](#performance-issues)
+- [परिवेश और कॉन्फ़िगरेशन](#environment-and-configuration)
 
 ---
 
-## इंस्टॉलेशन समस्याएं
+## इंस्टॉलेशन संबंधी समस्याएँ
 
 ### Python इंस्टॉलेशन
 
 **समस्या**: `python: command not found`
 
 **समाधान**:
-1. [python.org](https://www.python.org/downloads/) से Python 3.8 या उच्च संस्करण इंस्टॉल करें।
+1. यहाँ से Python 3.11 या उससे नया संस्करण इंस्टॉल करें [python.org](https://www.python.org/downloads/)
 2. इंस्टॉलेशन सत्यापित करें: `python --version` या `python3 --version`
-3. macOS/Linux पर, आपको `python` के बजाय `python3` का उपयोग करना पड़ सकता है।
+3. macOS पर/Linux पर, आपको इसके बजाय `python3` का उपयोग करना पड़ सकता है `python`
 
-**समस्या**: कई Python संस्करणों के कारण संघर्ष
+**समस्या**: Python के कई संस्करणों के कारण टकराव
 
 **समाधान**:
 ```bash
@@ -47,17 +47,17 @@ source ml-env/bin/activate
 
 **समाधान**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**समस्या**: Jupyter ब्राउज़र में लॉन्च नहीं हो रहा है
+**समस्या**: Jupyter ब्राउज़र में लॉन्च नहीं होता
 
 **समाधान**:
 ```bash
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### R इंस्टॉलेशन
 
-**समस्या**: R पैकेज इंस्टॉल नहीं हो रहे हैं
+**समस्या**: R पैकेज इंस्टॉल नहीं होते
 
 **समाधान**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**समस्या**: IRkernel Jupyter में उपलब्ध नहीं है
+**समस्या**: Jupyter में IRkernel उपलब्ध नहीं है
 
 **समाधान**:
 ```r
@@ -93,71 +94,71 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Jupyter Notebook समस्याएं
+## Jupyter Notebook संबंधी समस्याएँ
 
-### Kernel समस्याएं
+### कर्नेल संबंधी समस्याएँ
 
-**समस्या**: Kernel बार-बार बंद हो रहा है या रीस्टार्ट हो रहा है
-
-**समाधान**:
-1. Kernel को रीस्टार्ट करें: `Kernel → Restart`
-2. आउटपुट साफ करें और रीस्टार्ट करें: `Kernel → Restart & Clear Output`
-3. मेमोरी समस्याओं की जांच करें (देखें [प्रदर्शन समस्याएं](../..))
-4. समस्या वाले कोड की पहचान करने के लिए कोशिकाओं को अलग-अलग चलाएं।
-
-**समस्या**: गलत Python Kernel चुना गया है
+**समस्या**: कर्नेल बार-बार बंद हो जाता है या रीस्टार्ट होता है
 
 **समाधान**:
-1. वर्तमान Kernel की जांच करें: `Kernel → Change Kernel`
-2. सही Python संस्करण चुनें।
-3. यदि Kernel गायब है, तो इसे बनाएं:
+1. कर्नेल रीस्टार्ट करें: `Kernel → Restart`
+2. आउटपुट साफ़ करें और रीस्टार्ट करें: `Kernel → Restart & Clear Output`
+3. मेमोरी संबंधी समस्याओं की जाँच करें (देखें [प्रदर्शन संबंधी समस्याएँ](#performance-issues))
+4. समस्याग्रस्त कोड पहचानने के लिए सेल अलग-अलग चलाकर देखें
+
+**समस्या**: गलत Python कर्नेल चुना गया है
+
+**समाधान**:
+1. वर्तमान कर्नेल जाँचें: `Kernel → Change Kernel`
+2. सही Python संस्करण चुनें
+3. यदि कर्नेल मौजूद नहीं है, तो इसे बनाएँ:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**समस्या**: Kernel शुरू नहीं हो रहा है
+**समस्या**: कर्नेल शुरू नहीं होता
 
 **समाधान**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook कोशिका समस्याएं
+### Notebook सेल संबंधी समस्याएँ
 
-**समस्या**: कोशिकाएं चल रही हैं लेकिन आउटपुट नहीं दिखा रही हैं
-
-**समाधान**:
-1. जांचें कि कोशिका अभी भी चल रही है (देखें `[*]` संकेतक)।
-2. Kernel को रीस्टार्ट करें और सभी कोशिकाएं चलाएं: `Kernel → Restart & Run All`
-3. ब्राउज़र कंसोल में JavaScript त्रुटियों की जांच करें (F12)।
-
-**समस्या**: कोशिकाएं नहीं चल रही हैं - "Run" पर क्लिक करने पर कोई प्रतिक्रिया नहीं
+**समस्या**: सेल चल रहे हैं, लेकिन आउटपुट दिखाई नहीं दे रहा
 
 **समाधान**:
-1. जांचें कि Jupyter सर्वर अभी भी टर्मिनल में चल रहा है।
-2. ब्राउज़र पेज को रिफ्रेश करें।
-3. Notebook को बंद करें और फिर से खोलें।
-4. Jupyter सर्वर को रीस्टार्ट करें।
+1. जाँचें कि सेल अभी भी चल रहा है या नहीं (देखें `[*]` संकेतक)
+2. कर्नेल रीस्टार्ट करें और सभी सेल चलाएँ: `Kernel → Restart & Run All`
+3. JavaScript त्रुटियों के लिए ब्राउज़र कंसोल जाँचें (F12)
+
+**समस्या**: सेल नहीं चला सकते — "Run" पर क्लिक करने पर कोई प्रतिक्रिया नहीं
+
+**समाधान**:
+1. जाँचें कि Jupyter सर्वर अभी भी टर्मिनल में चल रहा है या नहीं
+2. ब्राउज़र पृष्ठ रीफ़्रेश करें
+3. Notebook बंद करके फिर से खोलें
+4. Jupyter सर्वर रीस्टार्ट करें
 
 ---
 
-## Python पैकेज समस्याएं
+## Python पैकेज संबंधी समस्याएँ
 
-### आयात त्रुटियां
+### इम्पोर्ट संबंधी त्रुटियाँ
 
 **समस्या**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **समाधान**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **समस्या**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,15 +166,15 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **समाधान**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### संस्करण संघर्ष
+### संस्करणों के टकराव
 
-**समस्या**: पैकेज संस्करण असंगतता त्रुटियां
+**समस्या**: पैकेज संस्करणों की असंगति संबंधी त्रुटियाँ
 
 **समाधान**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**समस्या**: `pip install` अनुमति त्रुटियों के साथ विफल हो रहा है
+**समस्या**: `pip install` अनुमति संबंधी त्रुटियों के साथ विफल होता है
 
 **समाधान**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### डेटा लोडिंग समस्याएं
+### डेटा लोड करने संबंधी समस्याएँ
 
-**समस्या**: CSV फाइल लोड करते समय `FileNotFoundError`
+**समस्या**: `FileNotFoundError` CSV फ़ाइलें लोड करते समय
 
 **समाधान**:
 ```python
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## R एनवायरनमेंट समस्याएं
+## R परिवेश संबंधी समस्याएँ
 
 ### पैकेज इंस्टॉलेशन
 
-**समस्या**: पैकेज इंस्टॉलेशन संकलन त्रुटियों के साथ विफल हो रहा है
+**समस्या**: कंपाइलेशन संबंधी त्रुटियों के कारण पैकेज इंस्टॉलेशन विफल होता है
 
 **समाधान**:
 ```r
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**समस्या**: `tidyverse` इंस्टॉल नहीं हो रहा है
+**समस्या**: `tidyverse` इंस्टॉल नहीं होता
 
 **समाधान**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### RMarkdown समस्याएं
+### RMarkdown संबंधी समस्याएँ
 
-**समस्या**: RMarkdown रेंडर नहीं हो रहा है
+**समस्या**: RMarkdown रेंडर नहीं होता
 
 **समाधान**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## क्विज़ एप्लिकेशन समस्याएं
+## क्विज़ एप्लिकेशन संबंधी समस्याएँ
 
 ### बिल्ड और इंस्टॉलेशन
 
-**समस्या**: `npm install` विफल हो रहा है
+**समस्या**: `npm install` विफल होता है
 
 **समाधान**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### बिल्ड त्रुटियां
+### बिल्ड संबंधी त्रुटियाँ
 
-**समस्या**: `npm run build` विफल हो रहा है
+**समस्या**: `npm run build` विफल होता है
 
 **समाधान**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**समस्या**: लिंटिंग त्रुटियां बिल्ड को रोक रही हैं
+**समस्या**: लिंटिंग त्रुटियों के कारण बिल्ड रुक रहा है
 
 **समाधान**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## डेटा और फाइल पथ समस्याएं
+## डेटा और फ़ाइल पथ संबंधी समस्याएँ
 
-### पथ समस्याएं
+### पथ संबंधी समस्याएँ
 
-**समस्या**: Notebook चलाते समय डेटा फाइलें नहीं मिल रही हैं
+**समस्या**: Notebook चलाते समय डेटा फ़ाइलें नहीं मिलतीं
 
 **समाधान**:
-1. **हमेशा Notebook को उसकी कंटेनिंग डायरेक्टरी से चलाएं**
+1. **Notebook हमेशा उस निर्देशिका से चलाएँ जिसमें वे मौजूद हैं**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **कोड में रिलेटिव पथ की जांच करें**
+2. **कोड में सापेक्ष पथ जाँचें**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,21 +359,21 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **आवश्यक होने पर पूर्ण पथ का उपयोग करें**
+3. **ज़रूरत पड़ने पर पूर्ण पथों का उपयोग करें**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### गायब डेटा फाइलें
+### डेटा फ़ाइलें मौजूद नहीं हैं
 
-**समस्या**: Dataset फाइलें गायब हैं
+**समस्या**: डेटासेट फ़ाइलें मौजूद नहीं हैं
 
 **समाधान**:
-1. जांचें कि डेटा रिपॉजिटरी में होना चाहिए - अधिकांश डेटा सेट शामिल हैं।
-2. कुछ पाठों में डेटा डाउनलोड करने की आवश्यकता हो सकती है - पाठ README देखें।
-3. सुनिश्चित करें कि आपने नवीनतम परिवर्तन खींचे हैं:
+1. जाँचें कि डेटा रिपॉज़िटरी में होना चाहिए या नहीं — अधिकांश डेटासेट शामिल होते हैं
+2. कुछ पाठों के लिए डेटा डाउनलोड करना पड़ सकता है — पाठ की README देखें
+3. सुनिश्चित करें कि आपने नवीनतम बदलाव प्राप्त किए हैं:
    ```bash
    git pull origin main
    ```
@@ -383,9 +382,9 @@ npm run lint -- --fix
 
 ## आम त्रुटि संदेश
 
-### मेमोरी त्रुटियां
+### मेमोरी संबंधी त्रुटियाँ
 
-**त्रुटि**: `MemoryError` या डेटा प्रोसेसिंग करते समय Kernel बंद हो जाता है
+**त्रुटि**: `MemoryError` या डेटा संसाधित करते समय कर्नेल बंद हो जाता है
 
 **समाधान**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### कन्वर्जेंस चेतावनियां
+### कन्वर्जेन्स चेतावनियाँ
 
 **चेतावनी**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### प्लॉटिंग समस्याएं
+### प्लॉटिंग संबंधी समस्याएँ
 
-**समस्या**: Jupyter में प्लॉट्स नहीं दिख रहे हैं
+**समस्या**: Jupyter में प्लॉट दिखाई नहीं देते
 
 **समाधान**:
 ```python
@@ -436,20 +435,20 @@ plt.plot(data)
 plt.show()
 ```
 
-**समस्या**: Seaborn प्लॉट्स अलग दिख रहे हैं या त्रुटियां दे रहे हैं
+**समस्या**: Seaborn प्लॉट अलग दिखते हैं या त्रुटियाँ देते हैं
 
 **समाधान**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### यूनिकोड/एन्कोडिंग त्रुटियां
+### यूनिकोड/एन्कोडिंग संबंधी त्रुटियाँ
 
-**समस्या**: फाइल पढ़ते समय `UnicodeDecodeError`
+**समस्या**: `UnicodeDecodeError` फ़ाइलें पढ़ते समय
 
 **समाधान**:
 ```python
@@ -465,29 +464,29 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## प्रदर्शन समस्याएं
+## प्रदर्शन संबंधी समस्याएँ
 
-### धीमी Notebook निष्पादन
+### Notebook का धीमा निष्पादन
 
-**समस्या**: Notebook चलाने में बहुत धीमा है
+**समस्या**: Notebook चलने में बहुत धीमे हैं
 
 **समाधान**:
-1. **मेमोरी खाली करने के लिए Kernel को रीस्टार्ट करें**: `Kernel → Restart`
-2. **अप्रयुक्त Notebook बंद करें** ताकि संसाधन मुक्त हों।
+1. **मेमोरी खाली करने के लिए कर्नेल रीस्टार्ट करें**: `Kernel → Restart`
+2. **इस्तेमाल नहीं हो रहे Notebook बंद करें** संसाधन खाली करने के लिए
 3. **परीक्षण के लिए छोटे डेटा नमूनों का उपयोग करें**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **अपने कोड का प्रोफाइल करें** ताकि बाधाओं की पहचान हो सके:
+4. **अपने कोड की प्रोफ़ाइल बनाएँ** अड़चनें खोजने के लिए:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### उच्च मेमोरी उपयोग
+### मेमोरी का अधिक उपयोग
 
-**समस्या**: सिस्टम मेमोरी खत्म हो रही है
+**समस्या**: सिस्टम की मेमोरी खत्म हो रही है
 
 **समाधान**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## एनवायरनमेंट और कॉन्फ़िगरेशन
+## परिवेश और कॉन्फ़िगरेशन
 
-### वर्चुअल एनवायरनमेंट समस्याएं
+### वर्चुअल परिवेश संबंधी समस्याएँ
 
-**समस्या**: वर्चुअल एनवायरनमेंट सक्रिय नहीं हो रहा है
+**समस्या**: वर्चुअल परिवेश सक्रिय नहीं हो रहा
 
 **समाधान**:
 ```bash
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**समस्या**: पैकेज इंस्टॉल हैं लेकिन Notebook में नहीं मिल रहे हैं
+**समस्या**: पैकेज इंस्टॉल हैं, लेकिन Notebook में नहीं मिलते
 
 **समाधान**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Git समस्याएं
+### Git संबंधी समस्याएँ
 
-**समस्या**: नवीनतम परिवर्तन खींचने में असमर्थ - मर्ज संघर्ष
+**समस्या**: नवीनतम बदलाव प्राप्त नहीं कर सकते — मर्ज टकराव
 
 **समाधान**:
 ```bash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS Code इंटीग्रेशन
+### VS Code एकीकरण
 
-**समस्या**: Jupyter Notebook VS Code में नहीं खुल रहे हैं
+**समस्या**: VS Code में Jupyter Notebook नहीं खुलते
 
 **समाधान**:
-1. VS Code में Python एक्सटेंशन इंस्टॉल करें।
-2. VS Code में Jupyter एक्सटेंशन इंस्टॉल करें।
+1. VS Code में Python एक्सटेंशन इंस्टॉल करें
+2. VS Code में Jupyter एक्सटेंशन इंस्टॉल करें
 3. सही Python इंटरप्रेटर चुनें: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS Code को रीस्टार्ट करें।
+4. VS Code रीस्टार्ट करें
 
 ---
 
 ## अतिरिक्त संसाधन
 
-- **Discord Discussions**: [#ml-for-beginners चैनल में प्रश्न पूछें और समाधान साझा करें](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners मॉड्यूल](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **वीडियो ट्यूटोरियल्स**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
-- **इश्यू ट्रैकर**: [बग रिपोर्ट करें](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord चर्चाएँ**: [इसमें प्रश्न पूछें और समाधान साझा करें #ml-for-beginners चैनल](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [शुरुआती लोगों के लिए ML मॉड्यूल](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **वीडियो ट्यूटोरियल**: [YouTube प्लेलिस्ट](https://aka.ms/ml-beginners-videos)
+- **समस्या ट्रैकर**: [बग की रिपोर्ट करें](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## अभी भी समस्याएं हो रही हैं?
+## अब भी समस्याएँ आ रही हैं?
 
-यदि आपने ऊपर दिए गए समाधान आजमाए हैं और अभी भी समस्याओं का सामना कर रहे हैं:
+यदि आपने ऊपर दिए गए समाधान आज़माए हैं और फिर भी समस्याएँ आ रही हैं:
 
-1. **मौजूदा समस्याओं की खोज करें**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Discord में चर्चाओं की जांच करें**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **एक नई समस्या दर्ज करें**: इसमें शामिल करें:
+1. **मौजूदा समस्याएँ खोजें**: [GitHub समस्याएँ](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Discord में चर्चाएँ देखें**: [Discord चर्चाएँ](https://aka.ms/foundry/discord)
+3. **नई समस्या दर्ज करें**: यह जानकारी शामिल करें:
    - आपका ऑपरेटिंग सिस्टम और संस्करण
    - Python/R संस्करण
-   - त्रुटि संदेश (पूर्ण ट्रेसबैक)
-   - समस्या को पुन: उत्पन्न करने के चरण
-   - आपने पहले से क्या प्रयास किया है
+   - त्रुटि संदेश (पूरा ट्रेसबैक)
+   - समस्या को दोबारा उत्पन्न करने के चरण
+   - आपने अब तक क्या-क्या आज़माया है
 
-हम आपकी मदद करने के लिए यहां हैं! 🚀
+हम आपकी मदद के लिए यहाँ हैं! 🚀
 
 ---
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में दस्तावेज़ को प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

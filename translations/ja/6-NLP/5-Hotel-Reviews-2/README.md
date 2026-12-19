@@ -1,31 +1,36 @@
-# ホテルレビューを用いた感情分析
+# ホテルレビューの感情分析
 
-データセットを詳細に調査した後は、列をフィルタリングし、NLP技術を使用してホテルに関する新たな洞察を得る時です。
+データセットを詳しく調べたので、次は列をフィルタリングし、データセットにNLP技術を適用してホテルについての新たな知見を得ましょう。
 
-## [事前講義クイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義前の小テスト](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
 ### フィルタリングと感情分析の操作
 
-おそらく気づいたと思いますが、このデータセットにはいくつかの問題があります。一部の列には無意味な情報が含まれており、他の列は正確性に疑問があります。仮に正確だとしても、それがどのように計算されたのか不明であり、自分自身の計算で独立して検証することができません。
+お気づきかもしれませんが、このデータセットにはいくつか問題があります。役に立たない情報が入力されている列もあれば、正しくないように見える列もあります。正しい場合でも、どのように算出されたのかが不明で、自分で計算して答えを独立して検証することもできません。
 
-## 演習: もう少しデータを処理する
+## 演習：もう少しデータを処理する
 
-データをもう少しクリーンにしましょう。後で役立つ列を追加し、他の列の値を変更し、特定の列を完全に削除します。
+データをもう少しだけクリーンアップしましょう。後で役立つ列を追加し、他の列の値を変更して、特定の列を完全に削除します。
 
-1. 初期の列処理
+1. 最初の列処理
 
-   1. `lat` と `lng` を削除する
+   1. 削除 `lat` および `lng`
 
-   2. `Hotel_Address` の値を以下の値に置き換える（住所に都市名と国名が含まれている場合、それを都市名と国名だけに変更する）。
+   2. 置換 `Hotel_Address` 次の値に (住所に都市名と国名が同じ形で含まれている場合は、都市名と国名だけに変更する).
 
-      データセットに含まれる都市と国は以下の通りです：
+      データセットにある都市と国は次のとおりです。
 
-      アムステルダム, オランダ  
-      バルセロナ, スペイン  
-      ロンドン, イギリス  
-      ミラノ, イタリア  
-      パリ, フランス  
-      ウィーン, オーストリア  
+      アムステルダム、オランダ
+
+      バルセロナ、スペイン
+
+      ロンドン、イギリス
+
+      ミラノ、イタリア
+
+      パリ、フランス
+
+      ウィーン、オーストリア 
 
       ```python
       def replace_address(row):
@@ -48,7 +53,7 @@
       print(df["Hotel_Address"].value_counts())
       ```
 
-      これで国レベルのデータをクエリできます：
+      これで国レベルのデータをクエリできます。
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -56,24 +61,24 @@
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Netherlands |    105     |
-      | Barcelona, Spain       |    211     |
-      | London, United Kingdom |    400     |
-      | Milan, Italy           |    162     |
-      | Paris, France          |    458     |
-      | Vienna, Austria        |    158     |
+      | アムステルダム、オランダ |    105     |
+      | バルセロナ、スペイン       |    211     |
+      | ロンドン、イギリス |    400     |
+      | ミラノ、イタリア           |    162     |
+      | パリ、フランス          |    458     |
+      | ウィーン、オーストリア        |    158     |
 
 2. ホテルのメタレビュー列を処理する
 
-   1. `Additional_Number_of_Scoring` を削除する
+  1. 削除 `Additional_Number_of_Scoring`
 
-   2. `Total_Number_of_Reviews` を、そのホテルに実際に含まれるレビューの総数に置き換える
+  1. 置換 `Total_Number_of_Reviews` そのホテルについて、実際にデータセットに含まれるレビューの総数に 
 
-   3. `Average_Score` を独自に計算したスコアに置き換える
+  1. 置換 `Average_Score` 独自に算出したスコアに
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -81,39 +86,39 @@
 
 3. レビュー列を処理する
 
-   1. `Review_Total_Negative_Word_Counts`、`Review_Total_Positive_Word_Counts`、`Review_Date`、`days_since_review` を削除する
+   1. 削除 `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` および `days_since_review`
 
-   2. `Reviewer_Score`、`Negative_Review`、`Positive_Review` はそのまま保持する
+   2. そのまま残す `Reviewer_Score`, `Negative_Review`、および `Positive_Review` もそのままにする
+     
+   3. 残す `Tags` ひとまず
 
-   3. `Tags` は一時的に保持する
-
-      - 次のセクションでタグに対して追加のフィルタリング操作を行い、その後タグを削除します
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
 4. レビュアー列を処理する
 
-   1. `Total_Number_of_Reviews_Reviewer_Has_Given` を削除する
-
-   2. `Reviewer_Nationality` を保持する
+  1. 削除 `Total_Number_of_Reviews_Reviewer_Has_Given`
+  
+  2. 残す `Reviewer_Nationality`
 
 ### タグ列
 
-`Tag` 列は問題があります。この列にはリスト（テキスト形式）が格納されており、順序やサブセクションの数が常に同じではありません。このため、515,000行、1,427のホテルがあり、それぞれがレビュアーに異なる選択肢を提供しているため、人間が興味のある正しいフレーズを特定するのは困難です。ここでNLPが役立ちます。テキストをスキャンして最も一般的なフレーズを見つけ、それらをカウントすることができます。
+この `Tag` 列はリストであるため問題があります (テキスト形式の) 状態で列に保存されています。残念ながら、この列のサブセクションの順序や数は常に同じとは限りません。515,000行、1,427軒のホテルがあり、それぞれについてレビュアーが選べる項目が少しずつ異なるため、興味のあるフレーズを人間が特定するのは困難です。ここでNLPが力を発揮します。テキストをスキャンして最もよく使われるフレーズを見つけ、数えることができます。
 
-残念ながら、単語単位ではなく、複数単語のフレーズ（例：*Business trip*）に興味があります。このようなデータ（6,762,646語）に対して複数単語の頻度分布アルゴリズムを実行すると、非常に多くの時間がかかる可能性があります。しかし、データを見ずにそれが必要なコストだと判断するのは早計です。ここで探索的データ分析が役立ちます。例えば、`[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` のようなタグのサンプルを見た場合、処理を大幅に削減できる可能性があるかどうかを考え始めることができます。幸いにも、それは可能です。ただし、まずは興味のあるタグを確認するためにいくつかのステップを踏む必要があります。
+残念ながら、関心があるのは単語ではなく、複数の単語からなるフレーズです (たとえば <em>出張</em>)この量のデータに複数単語の頻度分布アルゴリズムを実行すると (6,762,646語) 非常に時間がかかる可能性がありますが、データを見ずに判断するなら、必要なコストに思えるでしょう。ここで探索的データ分析が役立ちます。たとえば `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` のようなタグのサンプルを見たことで、実行する処理を大幅に減らせるかどうかを検討し始められます。幸い、それは可能です。ただし、まず関心のあるタグを特定するために、いくつかの手順を踏む必要があります。
 
 ### タグのフィルタリング
 
-このデータセットの目的は、感情や列を追加して、最適なホテルを選ぶのに役立てることです（自分自身のため、またはホテル推薦ボットを作るよう依頼されたクライアントのため）。タグが最終的なデータセットで有用かどうかを自問する必要があります。以下は一つの解釈です（他の目的でデータセットが必要な場合、異なるタグが選択に含まれる可能性があります）：
+このデータセットの目的は、感情情報と、最適なホテルを選ぶのに役立つ列を追加することだと覚えておきましょう (自分自身のため、あるいはホテル推薦ボットの作成を依頼したクライアントのために)。最終的なデータセットでタグが役立つかどうか、自分で判断する必要があります。ここでは一つの解釈を示します (別の目的でデータセットを使うなら、タグの選択に残すものは変わるかもしれません/選択対象から除外するもの):
 
-1. 旅行の種類は関連性があり、保持すべき
-2. ゲストグループの種類は重要であり、保持すべき
-3. ゲストが宿泊した部屋、スイート、スタジオの種類は無関係（どのホテルも基本的に同じ部屋を持っている）
-4. レビューが送信されたデバイスは無関係
-5. 宿泊日数は、長期滞在がホテルを気に入ったことを示す場合に関連性があるかもしれないが、可能性は低く、おそらく無関係
+1. 旅行の種類は関係があるため、残すべきです
+2. 宿泊客のグループの種類は重要なので、残すべきです
+3. 宿泊客が泊まった部屋、スイート、またはスタジオの種類は関係ありません (どのホテルにも基本的に同じ部屋があるからです)
+4. レビューの投稿に使った端末は関係ありません
+5. レビュアーの宿泊日数は <em>関係する</em> 可能性があります。滞在期間が長いほどホテルを気に入っていると見なすこともできますが、少し無理があり、おそらく関係ありません
 
-要約すると、**2種類のタグを保持し、他を削除する**ということです。
+まとめると、 **2種類のタグを残し、他は削除します**.
 
-まず、タグをカウントする前に、より良い形式にする必要があります。つまり、角括弧や引用符を削除する必要があります。これを行う方法はいくつかありますが、データ量が多いため、最速の方法を選びたいところです。幸いにも、pandasにはこれらのステップを簡単に実行する方法があります。
+まず、タグをより扱いやすい形式にするまでは数えたくありません。そのため、角括弧と引用符を取り除きます。方法はいくつかありますが、大量のデータを処理すると時間がかかるため、最も速い方法を選びましょう。幸い、pandasにはこれらの手順を簡単に実行する方法があります。
 
 ```Python
 # Remove opening and closing brackets
@@ -122,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-各タグは次のようになります：`Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`。
+各タグは次のようになります。 `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-次に問題が発生します。一部のレビュー（行）には5列、他には3列、6列のものもあります。これはデータセットの作成方法によるもので、修正が困難です。各フレーズの頻度をカウントしたいのですが、レビューごとに順序が異なるため、カウントが正確でない可能性があり、ホテルが本来得るべきタグを割り当てられない場合があります。
+次に問題があります。レビュー、つまり行によって、列が5個のものもあれば、3個や6個のものもあります。これはデータセットの作成方法に起因し、修正が困難です。各フレーズの頻度を数えたいところですが、レビューごとに順序が異なるため、カウントがずれる可能性があります。その結果、本来タグが付くべきホテルにタグが割り当てられないこともあります。
 
-しかし、この異なる順序を逆に利用することができます。各タグは複数単語で構成されていますが、カンマで区切られています！最も簡単な方法は、6つの一時的な列を作成し、各タグをその順序に対応する列に挿入することです。その後、6つの列を1つの大きな列にマージし、`value_counts()` メソッドを実行します。これを出力すると、2,428個のユニークなタグがあることがわかります。以下はその一部です：
+そこで、タグの順序が異なることを逆に利用します。各タグは複数の単語からなり、さらにコンマで区切られているためです! 最も簡単な方法は、6つの一時列を作成し、タグの順番に対応する列にそれぞれのタグを入れることです。その後、6つの列を1つの大きな列に結合して、結果の列に `value_counts()` メソッドを適用します。出力すると、タグは2,428種類あることがわかります。以下に一部を示します。
 
-| Tag                            | Count  |
+| タグ                            | 件数  |
 | ------------------------------ | ------ |
-| Leisure trip                   | 417778 |
-| Submitted from a mobile device | 307640 |
-| Couple                         | 252294 |
-| Stayed 1 night                 | 193645 |
-| Stayed 2 nights                | 133937 |
-| Solo traveler                  | 108545 |
-| Stayed 3 nights                | 95821  |
-| Business trip                  | 82939  |
-| Group                          | 65392  |
-| Family with young children     | 61015  |
-| Stayed 4 nights                | 47817  |
-| Double Room                    | 35207  |
-| Standard Double Room           | 32248  |
-| Superior Double Room           | 31393  |
-| Family with older children     | 26349  |
-| Deluxe Double Room             | 24823  |
-| Double or Twin Room            | 22393  |
-| Stayed 5 nights                | 20845  |
-| Standard Double or Twin Room   | 17483  |
-| Classic Double Room            | 16989  |
-| Superior Double or Twin Room   | 13570  |
-| 2 rooms                        | 12393  |
+| レジャー旅行                   | 417778 |
+| モバイル端末から投稿 | 307640 |
+| カップル                         | 252294 |
+| 1泊                 | 193645 |
+| 2泊                | 133937 |
+| 一人旅                  | 108545 |
+| 3泊                | 95821  |
+| 出張                  | 82939  |
+| グループ                          | 65392  |
+| 幼い子ども連れの家族     | 61015  |
+| 4泊                | 47817  |
+| ダブルルーム                    | 35207  |
+| スタンダードダブルルーム           | 32248  |
+| スーペリアダブルルーム           | 31393  |
+| 年長の子ども連れの家族     | 26349  |
+| デラックスダブルルーム             | 24823  |
+| ダブルまたはツインルーム            | 22393  |
+| 5泊                | 20845  |
+| スタンダードダブルまたはツインルーム   | 17483  |
+| クラシックダブルルーム            | 16989  |
+| スーペリアダブルまたはツインルーム   | 13570  |
+| 2部屋                        | 12393  |
 
-`Submitted from a mobile device` のような一般的なタグの一部は役に立たないため、フレーズの出現回数をカウントする前に削除するのが賢明かもしれませんが、操作が非常に高速であるため、それらを残して無視することもできます。
+「 `Submitted from a mobile device` 」のようによく使われるタグの中には役に立たないものもあるため、フレーズの出現頻度を数える前に削除するのが賢明かもしれません。ただし処理は非常に速いので、そのまま残して無視してもかまいません。
 
-### 宿泊日数タグの削除
+### 宿泊日数タグを削除する
 
-これらのタグを削除するのが最初のステップです。これにより、考慮すべきタグの総数が若干減少します。データセットから削除するのではなく、レビューのデータセットでカウント/保持する値として考慮しないだけです。
+これらのタグを削除するのが最初の手順で、対象となるタグの総数を少し減らせます。データセットから削除するのではなく、カウント対象の値から外すだけであることに注意してください。/レビューのデータセットには残しておきます。
 
-| Length of stay   | Count  |
+| 宿泊日数   | 件数  |
 | ---------------- | ------ |
-| Stayed 1 night   | 193645 |
-| Stayed  2 nights | 133937 |
-| Stayed 3 nights  | 95821  |
-| Stayed  4 nights | 47817  |
-| Stayed 5 nights  | 20845  |
-| Stayed  6 nights | 9776   |
-| Stayed 7 nights  | 7399   |
-| Stayed  8 nights | 2502   |
-| Stayed 9 nights  | 1293   |
+| 1泊   | 193645 |
+| 2泊 | 133937 |
+| 3泊  | 95821  |
+| 4泊 | 47817  |
+| 5泊  | 20845  |
+| 6泊 | 9776   |
+| 7泊  | 7399   |
+| 8泊 | 2502   |
+| 9泊  | 1293   |
 | ...              | ...    |
 
-部屋、スイート、スタジオ、アパートメントなどの種類は非常に多様です。これらはほぼ同じ意味を持ち、関連性がないため、考慮から除外します。
+部屋、スイート、スタジオ、アパートなどには非常に多くの種類があります。どれもおおむね同じ意味で、今回の目的には関係ないため、対象から外しましょう。
 
-| Type of room                  | Count |
+| 部屋の種類                  | 件数 |
 | ----------------------------- | ----- |
-| Double Room                   | 35207 |
-| Standard  Double Room         | 32248 |
-| Superior Double Room          | 31393 |
-| Deluxe  Double Room           | 24823 |
-| Double or Twin Room           | 22393 |
-| Standard  Double or Twin Room | 17483 |
-| Classic Double Room           | 16989 |
-| Superior  Double or Twin Room | 13570 |
+| ダブルルーム                   | 35207 |
+| スタンダードダブルルーム         | 32248 |
+| スーペリアダブルルーム          | 31393 |
+| デラックスダブルルーム           | 24823 |
+| ダブルまたはツインルーム           | 22393 |
+| スタンダードダブルまたはツインルーム | 17483 |
+| クラシックダブルルーム           | 16989 |
+| スーペリアダブルまたはツインルーム | 13570 |
 
-最後に、これは非常に簡単な処理で（ほとんど処理を必要としませんでした）、以下の**有用な**タグが残ります：
+最後に、うれしいことに (ほとんど処理が必要なかったため)、次のものが残ります <em>有用な</em> タグです。
 
-| Tag                                           | Count  |
+| タグ                                           | 件数  |
 | --------------------------------------------- | ------ |
-| Leisure trip                                  | 417778 |
-| Couple                                        | 252294 |
-| Solo  traveler                                | 108545 |
-| Business trip                                 | 82939  |
-| Group (combined with Travellers with friends) | 67535  |
-| Family with young children                    | 61015  |
-| Family  with older children                   | 26349  |
-| With a  pet                                   | 1405   |
+| レジャー旅行                                  | 417778 |
+| カップル                                        | 252294 |
+| 一人旅                                | 108545 |
+| 出張                                 | 82939  |
+| グループ (「友人との旅行」と統合) | 67535  |
+| 幼い子ども連れの家族                    | 61015  |
+| 年長の子ども連れの家族                   | 26349  |
+| ペット連れ                                   | 1405   |
 
-`Travellers with friends` は `Group` とほぼ同じ意味であると考えられるため、上記のように2つを統合するのが妥当です。正しいタグを特定するコードは[Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb)にあります。
+「 `Travellers with friends` 」は「 `Group` 」とほぼ同じだと考えることもできます。そのため、上記のように2つをまとめてもよいでしょう。適切なタグを特定するコードは [Tagsノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-最終ステップは、これらのタグごとに新しい列を作成することです。そして、各レビュー行について、`Tag` 列が新しい列のいずれかに一致する場合は1を追加し、一致しない場合は0を追加します。その結果、例えばビジネス目的で選ばれたホテルの数や、レジャー目的で選ばれたホテルの数などを集計することができ、ホテルを推薦する際に有用な情報となります。
+最後に、これらのタグごとに新しい列を作成します。次に、レビューの各行について、 `Tag` 列の値が新しい列のいずれかに一致すれば1を、一致しなければ0を追加します。最終的に、レビュアーがそのホテルを選んだ人数を集計できます (全体として) たとえば、出張とレジャーのどちらで利用するか、あるいはペットを連れて行くかといった情報が得られ、ホテルをおすすめする際に役立ちます。
 
 ```python
 # Process the Tags into new columns
@@ -218,12 +223,12 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### ファイルの保存
+### ファイルを保存する
 
-最後に、現在の状態のデータセットを新しい名前で保存します。
+最後に、データセットを新しい名前で保存します。
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -232,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## 感情分析の操作
 
-この最終セクションでは、レビュー列に感情分析を適用し、その結果をデータセットに保存します。
+最後のセクションでは、レビュー列に感情分析を適用し、結果をデータセットに保存します。
 
-## 演習: フィルタリングされたデータの読み込みと保存
+## 演習：フィルタリング済みデータの読み込みと保存
 
-ここでは、元のデータセットではなく、前のセクションで保存したフィルタリング済みのデータセットを読み込みます。
+ここでは、前のセクションで保存したフィルタリング済みのデータセットを読み込んでいることに注意してください。 <strong>元の</strong> データセットではありません。
 
 ```python
 import time
@@ -259,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### ストップワードの削除
 
-ネガティブおよびポジティブレビュー列で感情分析を実行すると、時間がかかる可能性があります。高速なCPUを搭載したテスト用ノートPCでテストしたところ、使用する感情分析ライブラリによって12～14分かかりました。これは（比較的）長い時間なので、速度を向上させる方法を検討する価値があります。
+否定的レビュー列と肯定的レビュー列に感情分析を実行すると、かなり時間がかかる可能性があります。高速CPUを搭載した高性能なテスト用ノートPCで試したところ、使用する感情分析ライブラリによって12～14分かかりました。これは (比較的) 長い時間なので、短縮できるか調べる価値があります。 
 
-最初のステップとして、ストップワード（英語の一般的な単語で、文の感情に影響を与えないもの）を削除します。これにより、感情分析の速度が向上するはずですが、精度が低下することはありません（ストップワードは感情に影響を与えませんが、分析を遅くします）。
+ストップワード、つまり文の感情を変えない一般的な英単語を削除することが最初の手順です。これらを取り除けば、精度を落とさずに感情分析を高速化できるはずです (ストップワードは感情に影響しませんが、分析を遅くするためです). 
 
-最も長いネガティブレビューは395語でしたが、ストップワードを削除すると195語になりました。
+最も長い否定的レビューは395語でしたが、ストップワードを削除すると195語になります。
 
-ストップワードの削除も高速な操作であり、515,000行の2つのレビュー列からストップワードを削除するのに3.3秒かかりました。デバイスのCPU速度、RAM、SSDの有無、その他の要因によって若干の違いがあるかもしれませんが、操作が短時間で済むため、感情分析の時間が改善されるのであれば実行する価値があります。
+ストップワードの削除自体も高速です。レビュー列2つ、515,000行からストップワードを削除するのに、テスト用端末では3.3秒かかりました。端末のCPU速度、RAM、SSDの有無などによって、多少前後することがあります。この処理は比較的短時間で済むため、感情分析の時間を短縮できるなら、実行する価値があります。
 
 ```python
 from nltk.corpus import stopwords
@@ -287,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### 感情分析の実行
+### 感情分析を実行する
 
-次に、ネガティブおよびポジティブレビュー列の感情分析を計算し、その結果を2つの新しい列に保存します。感情のテストは、同じレビューに対するレビュアースコアと比較することです。例えば、感情分析がネガティブレビューの感情を1（非常にポジティブな感情）と判断し、ポジティブレビューの感情も1と判断したが、レビュアーがホテルに最低スコアを付けた場合、レビューのテキストがスコアと一致していないか、感情分析ツールが感情を正しく認識できなかった可能性があります。一部の感情スコアが完全に間違っていることを予想すべきであり、それはしばしば説明可能です。例えば、レビューが非常に皮肉的である場合（「もちろん、暖房のない部屋で寝るのが大好きでした」）は、感情分析ツールがそれをポジティブな感情と判断するかもしれませんが、人間が読めば皮肉であることがわかります。
-NLTKは、さまざまな感情分析ツールを提供しており、それらを置き換えて感情分析の精度が向上するかどうかを確認することができます。ここではVADER感情分析を使用しています。
+次に、否定的レビュー列と肯定的レビュー列の両方について感情分析を計算し、結果を新しい2つの列に保存します。感情分析の結果は、同じレビューに対するレビュアーのスコアと比較します。たとえば、感情分析で否定的レビューの感情が1だと判定された場合 (非常に肯定的な感情) さらに肯定的レビューの感情も1と判定されたのに、レビュアーがホテルに最低評価を付けていたら、レビューの文章と評価が一致していないか、感情分析器が感情を正しく認識できなかった可能性があります。感情スコアが完全に間違っている場合もあると考えてください。多くの場合、その理由は説明できます。たとえば、「もちろん、暖房のない部屋で寝るのは大好きでした」という非常に皮肉なレビューを、感情分析器が肯定的と判定することがあります。人間が読めば皮肉だとわかる場合でもです。 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, June 2014.
+NLTKには学習に利用できるさまざまな感情分析器が用意されています。別のものに置き換えて、感情分析の精度が多少変わるか確かめることもできます。ここではVADER感情分析を使用します。
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER：ソーシャルメディアテキストの感情分析のための簡潔なルールベースモデル。第8回ウェブログとソーシャルメディア国際会議 (ICWSM-14)。2014年6月、ミシガン州アナーバー。
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -311,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-プログラム内で感情を計算する準備が整ったら、以下のように各レビューに適用することができます。
+プログラムの後半で感情を算出する準備ができたら、各レビューに次のように適用できます。
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -323,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-これには私のコンピュータで約120秒かかりますが、コンピュータによって異なります。結果を印刷して、感情がレビューと一致しているか確認したい場合は以下を実行してください。
+私のコンピューターでは約120秒かかりますが、所要時間はコンピューターごとに異なります。結果を出力して、感情分析の結果がレビューと一致するか確認したい場合は、次のようにします。
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -332,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-チャレンジでファイルを使用する前に最後に行うべきことは、ファイルを保存することです！また、新しい列をすべて並べ替えて、人間が扱いやすいようにすることを検討してください（見た目の変更です）。
+チャレンジで使う前に、このファイルに対して最後に行うことは、保存することです! 新しい列をすべて並べ替えて、扱いやすくすることも検討してください (人が見るための見た目上の変更です).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -342,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-[分析ノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb)のコード全体を実行する必要があります（[フィルタリングノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb)を実行してHotel_Reviews_Filtered.csvファイルを生成した後）。
+次のコード全体を実行してください [分析ノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (を実行した後で [フィルタリングノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) を使って Hotel_Reviews_Filtered.csvファイル).
 
-手順を振り返ると以下の通りです：
+手順を振り返ると、次のとおりです。
 
-1. 元のデータセットファイル **Hotel_Reviews.csv** は、前のレッスンで[エクスプローラーノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)を使用して調査されました。
-2. Hotel_Reviews.csv は[フィルタリングノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb)によってフィルタリングされ、**Hotel_Reviews_Filtered.csv** が生成されます。
-3. Hotel_Reviews_Filtered.csv は[感情分析ノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb)によって処理され、**Hotel_Reviews_NLP.csv** が生成されます。
-4. 以下のNLPチャレンジでHotel_Reviews_NLP.csvを使用します。
+1. 元のデータセットファイル **Hotel_Reviews.csv** は前のレッスンで、次を使って調査しました [エクスプローラーノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csvを次のものでフィルタリングし [フィルタリングノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) その結果、次のファイルが作成されます **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csvを次のもので処理し [感情分析ノートブック](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) その結果、次のファイルが作成されます **Hotel_Reviews_NLP.csv**
+4. 以下を使用して Hotel_Reviews_NLP.csvを下記のNLPチャレンジで使います
 
-### 結論
+### まとめ
 
-最初は列とデータが含まれたデータセットを持っていましたが、そのすべてが検証または使用できるわけではありませんでした。データを調査し、不要な部分をフィルタリングし、タグを有用なものに変換し、独自の平均値を計算し、感情に関する列を追加しました。そして、自然言語テキストを処理することについて興味深いことを学べたのではないでしょうか。
+最初に扱ったデータセットには列とデータが含まれていましたが、そのすべてを検証したり利用したりできるわけではありませんでした。データを調査し、不要なものを取り除き、タグを役立つ形式に変換し、独自の平均値を算出し、感情を示す列を追加しました。自然言語テキストの処理について、興味深いことをいくつか学べたことでしょう。
 
-## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## チャレンジ
 
-感情分析が完了したデータセットを使用して、このカリキュラムで学んだ戦略（例えばクラスタリング）を活用し、感情に関するパターンを特定してみてください。
+データセットの感情分析が完了したので、このカリキュラムで学んだ手法を活用し、 (（たとえばクラスタリングなどで）) 感情に関するパターンを特定できるか試してみましょう。 
 
-## 復習と自己学習
+## 復習と自主学習
 
-[このLearnモジュール](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott)を受講して、さらに学び、異なるツールを使用してテキストの感情を探求してください。
+次の [Learnモジュール](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) を受講して、テキストの感情分析についてさらに学び、さまざまなツールを使って調べてみましょう。
+## 課題 
 
-## 課題
-
-[別のデータセットを試してみる](assignment.md)
+[別のデータセットを試してみましょう](assignment.md)
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期すよう努めておりますが、自動翻訳には誤りや不正確な表現が含まれる可能性があります。元の言語で記載された原文を公式な情報源としてご参照ください。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用に起因する誤解や誤認について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

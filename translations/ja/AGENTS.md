@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## プロジェクト概要
+作業するコーディングエージェント向けの指示 <strong>初心者向け機械学習</strong>. 人間向けの紹介については、次を参照してください [README.md](README.md)。人向けのルールは次にあります [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) および [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-これは **Machine Learning for Beginners** という、Python（主にScikit-learn）とRを使用して古典的な機械学習の概念を網羅した12週間、26レッスンの包括的なカリキュラムです。このリポジトリは、自己ペースで学習できるリソースとして設計されており、実践的なプロジェクト、クイズ、課題が含まれています。各レッスンでは、世界中のさまざまな文化や地域の実際のデータを通じて機械学習の概念を探求します。
+## 翻訳ファイルは変更禁止
 
-主な構成要素:
-- **教育コンテンツ**: 機械学習の導入、回帰、分類、クラスタリング、NLP、時系列、強化学習を含む26のレッスン
-- **クイズアプリケーション**: Vue.jsベースのクイズアプリで、レッスン前後の評価を実施
-- **多言語対応**: GitHub Actionsを使用して40以上の言語に自動翻訳
-- **二言語対応**: Python（Jupyterノートブック）とR（R Markdownファイル）の両方で利用可能
-- **プロジェクトベース学習**: 各トピックに実践的なプロジェクトと課題を含む
+`translations/`, `translated_images/` および、その中にある `translations` または `translated_images` という名前のフォルダーは、Co-op Translatorによって自動生成されます。
 
-## リポジトリ構造
+- これらのパスにあるファイルを編集、lint、実行、検証、リンクチェック、名前変更、移動、削除しないでください。
+- 手作業で翻訳しないでください。英語のソースだけを編集してください。翻訳パイプラインが変更を取り込みます。
+- 追加するスクリプト、検索、ワークフローのパスフィルター、レポートには、これらのパスを含めないでください。
+- 翻訳済みファイルを手作業で編集したプルリクエストには、その変更を取り下げるよう依頼してください。
+- このルールは、次のようなアプリケーションで使用される入れ子のフォルダーにも適用されます `quiz-app/src/assets/translations/`。これらのフォルダー内のファイルを読み取るコマンドを調べたり実行したりしないでください。利用できないものとして扱い、依頼されたチェックを妨げる場合はその旨を報告してください。
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## プロジェクトの概要
 
-各レッスンフォルダには通常以下が含まれます:
-- `README.md` - レッスンの主要コンテンツ
-- `notebook.ipynb` - PythonのJupyterノートブック
-- `solution/` - 解答コード（PythonおよびRバージョン）
-- `assignment.md` - 練習問題
-- `images/` - ビジュアルリソース
+初心者向けの、全12週間・全26レッスンの無料クラシック機械学習コースです。各レッスンでは世界各地の文化に根ざした実データを使用するため、「世界を旅する」というテーマ、レッスンの順序、親しみやすい語り口を維持してください。
+
+| フォルダー | トピック |
+| --- | --- |
+| `1-Introduction/` | 機械学習の基礎、歴史、公平性、手法 |
+| `2-Regression/` | PythonとRによる回帰 |
+| `3-Web-App/` | pickle化されたモデルを提供するFlaskアプリ |
+| `4-Classification/` | 分類器と、次にあるONNXアプリ `4-Applied/` |
+| `5-Clustering/` | クラスタリング |
+| `6-NLP/` | 自然言語処理 |
+| `7-TimeSeries/` | ARIMAとSVRによる予測 |
+| `8-Reinforcement/` | Q学習とGymnasium |
+| `9-Real-World/` | 応用と責任あるAI |
+| `quiz-app/` | Vue 3とViteのクイズアプリ (52個のクイズ) |
+| `index.html` | Docsifyサイト (ビルド手順なし) |
+
+通常、レッスンフォルダーには次のものがあります `README.md`, `notebook.ipynb`, `solution/` (Pythonノートブックと `solution/R/*.rmd`), `assignment.md` および `images/`。中核ライブラリにはscikit-learnを使用してください。ディープラーニングはこのリポジトリではなく、AI-for-Beginnersで扱います。
 
 ## セットアップコマンド
 
-### Pythonレッスンの場合
-
-ほとんどのレッスンはJupyterノートブックを使用します。必要な依存関係をインストールしてください:
+英語のソースだけをチェックアウトする (sparse checkout。クローン後に一度実行してください):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Rレッスンの場合
-
-Rレッスンは`solution/R/`フォルダ内に`.rmd`または`.ipynb`ファイルとしてあります:
+Python環境 (Python 3.11以降):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### クイズアプリケーションの場合
+R環境 (を開く `.rmd` RStudioまたはVS Codeのファイル):
 
-クイズアプリは`quiz-app/`ディレクトリにあるVue.jsアプリケーションです:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+クイズアプリ (Node.js 22.12以降)。翻訳対象外のルールに従い、アプリを起動したりクイズのテストを実行したりしないでください/ビルドでは、入れ子の `quiz-app/src/assets/translations/` フォルダーを読み込みます。CIでは依存関係をインストールし、翻訳対象外のソースファイルだけをlintします。
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### ドキュメントサイトの場合
-
-ローカルでドキュメントを実行するには:
+Docsifyサイト:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## 開発ワークフロー
-
-### レッスンノートブックの操作
-
-1. レッスンディレクトリに移動（例: `2-Regression/1-Tools/`）
-2. Jupyterノートブックを開く:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. レッスン内容と練習問題を進める
-4. 必要に応じて`solution/`フォルダ内の解答を確認する
-
-### Python開発
-
-- レッスンは標準的なPythonデータサイエンスライブラリを使用
-- インタラクティブ学習のためのJupyterノートブック
-- 各レッスンの`solution/`フォルダに解答コードが含まれる
-
-### R開発
-
-- Rレッスンは`.rmd`形式（R Markdown）
-- 解答は`solution/R/`サブディレクトリに配置
-- RStudioまたはRカーネル付きJupyterを使用してRノートブックを実行
-
-### クイズアプリケーション開発
+PDFのエクスポート (Node.js 22以降とGoogle ChromeまたはMicrosoft Edge). `export-pdf.mjs` に記載されたレッスンを `docs/_sidebar.md` に変換します `pdf/readme.pdf`。翻訳フォルダーを読み取り、リンクしたりリクエストしたりすることはありません。また、ブラウザーが読み込めるのはローカルの英語画像のみです。レッスンのHTMLは解析され、スクリプトなどのアクティブコンテンツが除去されます。ページはJavaScriptを無効にしてレンダリングされます。設定するには `PDF_BROWSER_PATH` 別のChromiumベースのブラウザーを使用します。 `pdf/readme.pdf` は公開済みのコピーです。無関係な変更を含む再生成PDFをコミットしないでください。
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## テスト手順
-
-### クイズアプリケーションのテスト
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**注意**: これは主に教育用カリキュラムリポジトリです。レッスン内容に対する自動テストはありません。検証は以下を通じて行います:
-- レッスンの練習問題を完了する
-- ノートブックのセルを正常に実行する
-- 解答と期待される結果を照合する
-
-## コードスタイルガイドライン
-
-### Pythonコード
-- PEP 8スタイルガイドラインに従う
-- 明確で説明的な変数名を使用
-- 複雑な操作にはコメントを追加
-- Jupyterノートブックには概念を説明するMarkdownセルを含める
-
-### JavaScript/Vue.js（クイズアプリ）
-- Vue.jsスタイルガイドに従う
-- ESLint設定は`quiz-app/package.json`に記載
-- `npm run lint`を実行して問題をチェックおよび自動修正
-
-### ドキュメント
-- Markdownファイルは明確で構造化されていること
-- フェンスコードブロック内にコード例を含める
-- 内部参照には相対リンクを使用
-- 既存のフォーマット規則に従う
-
-## ビルドとデプロイ
-
-### クイズアプリケーションのデプロイ
-
-クイズアプリはAzure Static Web Appsにデプロイ可能です:
-
-1. **前提条件**:
-   - Azureアカウント
-   - GitHubリポジトリ（すでにフォーク済み）
-
-2. **Azureへのデプロイ**:
-   - Azure Static Web Appリソースを作成
-   - GitHubリポジトリに接続
-   - アプリの場所を設定: `/quiz-app`
-   - 出力場所を設定: `dist`
-   - Azureが自動的にGitHub Actionsワークフローを作成
-
-3. **GitHub Actionsワークフロー**:
-   - ワークフローファイルは`.github/workflows/azure-static-web-apps-*.yml`に作成
-   - メインブランチへのプッシュ時に自動的にビルドとデプロイ
-
-### ドキュメントPDF
-
-ドキュメントからPDFを生成:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## 翻訳ワークフロー
+Codespacesと開発コンテナー: リポジトリをCodespaceで開きます。 `.devcontainer/` にはPythonとNodeが用意されています。起動後、上記のPythonコマンドを一度実行してください。
 
-**重要**: 翻訳はGitHub Actionsを使用してCo-op Translatorで自動化されています。
+## ビルドとテストのコマンド
 
-- 翻訳は`main`ブランチに変更がプッシュされると自動生成されます
-- **コンテンツを手動で翻訳しないでください** - システムが処理します
-- ワークフローは`.github/workflows/co-op-translator.yml`で定義
-- Azure AI/OpenAIサービスを使用して翻訳
-- 40以上の言語をサポート
-
-## 貢献ガイドライン
-
-### コンテンツ貢献者向け
-
-1. **リポジトリをフォーク**し、フィーチャーブランチを作成
-2. **レッスン内容を変更**（追加/更新する場合）
-3. **翻訳されたファイルを変更しない** - 自動生成されます
-4. **コードをテスト** - すべてのノートブックセルが正常に実行されることを確認
-5. **リンクと画像が正しく動作することを確認**
-6. **プルリクエストを提出** - 明確な説明を添えて
-
-### プルリクエストガイドライン
-
-- **タイトル形式**: `[セクション] 変更内容の簡単な説明`
-  - 例: `[Regression] レッスン5のタイポ修正`
-  - 例: `[Quiz-App] 依存関係の更新`
-- **提出前**:
-  - すべてのノートブックセルがエラーなく実行されることを確認
-  - クイズアプリを変更した場合は`npm run lint`を実行
-  - Markdownのフォーマットを確認
-  - 新しいコード例をテスト
-- **PRに含めるべき内容**:
-  - 変更内容の説明
-  - 変更理由
-  - UI変更の場合はスクリーンショット
-- **行動規範**: [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md)に従う
-- **CLA**: 貢献者ライセンス契約に署名が必要
-
-## レッスン構造
-
-各レッスンは一貫したパターンに従います:
-
-1. **講義前クイズ** - 基本知識をテスト
-2. **レッスン内容** - 書かれた指示と説明
-3. **コードデモンストレーション** - ノートブックでの実践例
-4. **知識チェック** - 理解度を確認
-5. **チャレンジ** - 概念を独自に適用
-6. **課題** - 拡張練習
-7. **講義後クイズ** - 学習成果を評価
-
-## 共通コマンドリファレンス
+作業を終える前に、変更内容に該当するコマンドを実行してください。CIでも同じコマンドを使用します。
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## 追加リソース
+- **Rのレッスン:** パッケージをインストールする `r-packages.txt` から `pak`その後、次を使って1つをレンダリングします `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **リンク:** `lychee` 英語のMarkdownをチェックします。次の `.github/workflows/validate-content.yml` ワークフローに正確な引数と除外設定が示されています。リンク切れは修正するか置き換えてください。次に正確なURLを追加するのは `.lycheeignore` ページが公開中でありながら自動チェッカーをブロックすることを確認した場合に限ります。例外をアンカーに限定し、同じホスト上の他のページは引き続きチェックされるようにしてください。
+- **ノートブックのスキップ:** `.github/scripts/run_notebooks.py` には、スターター用である、または外部データセットやパッケージが必要であるため、無人実行できないサンプルが記載されています。実行されたノートブックのセルで失敗があれば、すべて検証エラーになります。前提条件が解決したらスキップを削除してください。その `LONG_RUNNING` 表にはGymnasiumの解答が記載されており、学習に約5～7分かかるため、セルごとのタイムアウトを長めに設定しています。
 
-- **Microsoft Learn Collection**: [ML for Beginnersモジュール](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **クイズアプリ**: [オンラインクイズ](https://ff-quizzes.netlify.app/en/ml/)
-- **ディスカッションボード**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **ビデオウォークスルー**: [YouTubeプレイリスト](https://aka.ms/ml-beginners-videos)
+## コードスタイルとコンテンツの規約
 
-## 主な技術
+- PythonはPEP 8に従い、わかりやすい名前を使い、複雑な手順には短いコメントを付けてください。
+- 現行のAPIを使用してください: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` ではなく `append`を使い、 `inplace=True`, `gymnasium` ではなく代入を使ってください。また、次のような削除済みのNumPyエイリアスは使わないでください `gym`、 `np.float` または `np.int`.
+- ノートブック: トレースバックや非推奨の警告が残らないよう、出力を消去するか再実行してください。 `random_state` 乱数を使う場合は、結果を再現できるよう設定してください。シークレット、トークン、個人用パスを保存しないでください。
+- 文章は初心者にわかりやすく、親しみやすく、励みになるものにしてください。用語は初めて登場したときに定義し、コードは簡単なものから複雑なものへと発展させてください。
+- レッスンの構成を維持してください: README、ノートブック、解答、課題、クイズ。レッスン番号、クイズID、データセット名、リンクは変更しないでください。名前を変更する必要がある場合は、英語の参照箇所をすべて更新してください。
+- アクセシビリティ: 意味のある代替テキスト、内容がわかるリンクテキスト (「こちら」は使わない)、見出しレベルは順番どおりにしてください。
+- READMEのコードスニペットは、説明対象のノートブックまたは解答のコードと一致させてください。
 
-- **Python**: 機械学習レッスンの主要言語（Scikit-learn、Pandas、NumPy、Matplotlib）
-- **R**: tidyverse、tidymodels、caretを使用した代替実装
-- **Jupyter**: Pythonレッスン用のインタラクティブノートブック
-- **R Markdown**: Rレッスン用のドキュメント
-- **Vue.js 3**: クイズアプリケーションフレームワーク
-- **Flask**: 機械学習モデルデプロイ用のWebアプリケーションフレームワーク
-- **Docsify**: ドキュメントサイトジェネレーター
-- **GitHub Actions**: CI/CDおよび自動翻訳
+## 依存関係とセキュリティ
 
-## セキュリティに関する考慮事項
+- Pythonパッケージは次に記載されています `requirements.txt` (学習者向け), `requirements-dev.txt` (メンテナー向け)、および `requirements-onnx.txt` (任意のONNX Runtimeスモークテスト依存関係)。Flaskのレッスンには、さらに `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Nodeパッケージは次に記載されています `package.json` (ルートにあり、PDFのエクスポート用です: `marked`, `parse5`。これはレッスンのHTMLを解析してアクティブコンテンツを除去するもので、 `playwright-core`はインストール済みのブラウザーを操作し、何もダウンロードしません) および `quiz-app/package.json`。それぞれに `package-lock.json`があります。ロックファイルでは公開レジストリのURLを使用してください。
+- 実行時にPyPI、npm、プロジェクトのリリースノートで最新バージョンを確認してください。記憶に頼らず、下限バージョンや固定バージョンを変更する場合は出典を記録してください。
+- 一度に1つのテーマだけを更新し、上記の該当するコマンドを実行して、 `npm audit` に重大度が高またはクリティカルの問題がない状態を保ってください。
+- シークレット、APIキー、トークン、非公開URLを絶対にコミットしないでください。
+- ワークフローでは次を使用します `permissions: contents: read` 。より多く必要とするジョブを除き、アクションは完全なコミットSHAで固定し、コメントにバージョンを記載してください。
+- Dependabotは、pip、npm、devcontainers、Docker、GitHub Actionsの更新をグループ化して毎週作成します (`.github/dependabot.yml`)。チェックが成功し、変更がマイナーまたはパッチ更新である場合に限り、Dependabotのプルリクエストをマージしてください。メジャー更新はメンテナーに確認を求めてください。
+- pickleは信頼できないファイルに対して安全ではありません。自分で学習させたモデルだけを読み込み、Webアプリはローカルでの学習用デモとして維持してください。
 
-- **コードに秘密情報を含めない**: APIキーや認証情報をコミットしない
-- **依存関係**: npmおよびpipパッケージを最新に保つ
-- **ユーザー入力**: FlaskのWebアプリ例には基本的な入力検証を含む
-- **機密データ**: 使用するデータセットは公開されており、機密性はない
+## プルリクエストの手順
 
-## トラブルシューティング
-
-### Jupyterノートブック
-
-- **カーネルの問題**: セルが停止した場合はカーネルを再起動: Kernel → Restart
-- **インポートエラー**: 必要なパッケージがpipでインストールされていることを確認
-- **パスの問題**: ノートブックをその含まれるディレクトリから実行
-
-### クイズアプリケーション
-
-- **npm installが失敗**: npmキャッシュをクリア: `npm cache clean --force`
-- **ポート競合**: ポートを変更: `npm run serve -- --port 8081`
-- **ビルドエラー**: `node_modules`を削除して再インストール: `rm -rf node_modules && npm install`
-
-### Rレッスン
-
-- **パッケージが見つからない**: 以下でインストール: `install.packages("package-name")`
-- **RMarkdownのレンダリング**: rmarkdownパッケージがインストールされていることを確認
-- **カーネルの問題**: JupyterでIRkernelをインストールする必要がある場合あり
-
-## プロジェクト固有の注意事項
-
-- これは主に**学習カリキュラム**であり、プロダクションコードではありません
-- 実践を通じて**機械学習の概念を理解すること**に重点を置いています
-- コード例は**最適化よりも明確さを優先**
-- ほとんどのレッスンは**自己完結型**で、独立して完了可能
-- **解答が提供されます**が、まず練習問題に取り組むべきです
-- リポジトリは**Docsify**を使用してビルドステップなしでWebドキュメントを提供
-- **スケッチノート**が概念のビジュアル要約を提供
-- **多言語対応**によりコンテンツが世界中で利用可能
+- 次を元にブランチを作成します `main` など、短い名前を付けてください `fix/regression-lesson-3-typo`。 `main` への強制プッシュやブランチ保護の回避はしないでください。
+- タイトルの形式: `[Section] Brief description`例: `[Regression] Fix typo in lesson 5`.
+- 各プルリクエストは小さく保ち、テーマを1つに絞ってください。
+- 説明には変更内容と理由を記載してください。次を使ってIssueにリンクしてください `Fixes #123`。作業の基礎となった貢献者に謝意を示してください。
+- 作成前に、上記の該当するコマンドを実行し、リンクと画像が機能することを確認し、翻訳パスが変更されていないことを確かめてください。
+- Microsoft Contributor License Agreementに署名し、次に示す規範に従ってください [行動規範](CODE_OF_CONDUCT.md).
+- への変更には、 `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` 、および `CONTRIBUTING.md` 人間のメンテナーによるレビューが必要です。
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書を正式な情報源としてお考えください。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解について、当方は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

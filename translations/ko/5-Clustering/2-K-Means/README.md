@@ -1,44 +1,44 @@
-# K-Means 클러스터링
+# K-평균 군집화
 
-## [강의 전 퀴즈](https://ff-quizzes.netlify.app/en/ml/)
+## [강의 전 퀴즈](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-이번 강의에서는 Scikit-learn과 이전에 가져온 나이지리아 음악 데이터셋을 사용하여 클러스터를 만드는 방법을 배웁니다. K-Means를 사용한 클러스터링의 기본 개념을 다룰 것입니다. 이전 강의에서 배운 것처럼 클러스터를 다루는 방법은 여러 가지가 있으며, 사용하는 방법은 데이터에 따라 달라집니다. 이번에는 가장 일반적인 클러스터링 기법인 K-Means를 시도해 보겠습니다. 시작해볼까요?
+이번 단원에서는 Scikit-learn과 앞서 가져온 나이지리아 음악 데이터셋을 사용해 군집을 만드는 방법을 배웁니다. 군집화를 위한 K-평균의 기본 사항을 살펴보겠습니다. 이전 단원에서 배운 것처럼 군집을 다루는 방법은 여러 가지이며, 사용할 방법은 데이터에 따라 달라진다는 점을 기억하세요. 가장 일반적인 군집화 기법인 K-평균을 사용해 보겠습니다. 시작해 봅시다!
 
-이번 강의에서 배우게 될 용어:
+배우게 될 용어:
 
 - 실루엣 점수
-- 엘보우 방법
+- 엘보 방법
 - 관성
 - 분산
 
 ## 소개
 
-[K-Means 클러스터링](https://wikipedia.org/wiki/K-means_clustering)은 신호 처리 분야에서 유래한 방법으로, 데이터를 'k'개의 클러스터로 나누고 분할하는 데 사용됩니다. 각 관측값은 주어진 데이터 포인트를 가장 가까운 '평균값' 또는 클러스터의 중심점에 그룹화하는 역할을 합니다.
+[K-평균 군집화](https://wikipedia.org/wiki/K-means_clustering) 은 신호 처리 분야에서 비롯된 방법입니다. 일련의 관측값을 사용해 데이터 그룹을 'k'개의 군집으로 나누고 분할하는 데 사용됩니다. 각 관측값은 주어진 데이터 포인트를 가장 가까운 '평균', 즉 군집의 중심점에 가까운 그룹에 배정하는 역할을 합니다.
 
-클러스터는 [보로노이 다이어그램](https://wikipedia.org/wiki/Voronoi_diagram)으로 시각화할 수 있으며, 여기에는 점(또는 '시드')과 해당 영역이 포함됩니다.
+군집은 다음과 같이 시각화할 수 있습니다 [보로노이 다이어그램](https://wikipedia.org/wiki/Voronoi_diagram)에는 한 점 (또는 '씨앗') 과 그에 해당하는 영역이 포함됩니다. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![보로노이 다이어그램](../../../../translated_images/ko/voronoi.1dc1613fb0439b95.webp)
 
-> 인포그래픽: [Jen Looper](https://twitter.com/jenlooper)
+> 인포그래픽 제작: [Jen Looper](https://twitter.com/jenlooper)
 
-K-Means 클러스터링 과정은 [세 단계로 실행됩니다](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+K-평균 군집화 과정 [은 세 단계로 실행됩니다](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. 알고리즘이 데이터셋에서 k개의 중심점을 선택합니다. 이후 반복적으로 다음을 수행합니다:
-    1. 각 샘플을 가장 가까운 중심점에 할당합니다.
-    2. 이전 중심점에 할당된 모든 샘플의 평균값을 계산하여 새로운 중심점을 생성합니다.
-    3. 새로운 중심점과 이전 중심점 간의 차이를 계산하고, 중심점이 안정화될 때까지 반복합니다.
+1. 알고리즘은 데이터셋에서 표본을 추출해 k개의 중심점을 선택합니다. 그런 다음 다음 과정을 반복합니다:
+    1. 각 표본을 가장 가까운 중심점에 배정합니다.
+    2. 이전 중심점에 배정된 모든 표본의 평균값을 구해 새로운 중심점을 만듭니다.
+    3. 그런 다음 새 중심점과 기존 중심점의 차이를 계산하고, 중심점이 안정될 때까지 반복합니다.
 
-K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해야 한다는 점입니다. 다행히도 '엘보우 방법'을 사용하면 'k'의 적절한 시작 값을 추정할 수 있습니다. 곧 이를 시도해볼 것입니다.
+K-평균 사용의 한 가지 단점은 'k', 즉 중심점의 개수를 정해야 한다는 것입니다. 다행히 '엘보 방법'을 사용하면 적절한 'k'의 시작값을 추정할 수 있습니다. 잠시 후 직접 해 보겠습니다.
 
 ## 사전 준비
 
-이번 강의에서는 이전 강의에서 데이터 가져오기와 초기 정리를 완료한 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) 파일을 사용합니다.
+이번 단원에서는 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) 파일을 사용합니다. 이 파일에는 지난 단원에서 수행한 데이터 가져오기와 기본적인 정리 작업이 포함되어 있습니다.
 
-## 실습 - 준비 단계
+## 연습 - 준비
 
-우선, 노래 데이터셋을 다시 살펴보세요.
+먼저 노래 데이터를 다시 살펴보세요.
 
-1. 각 열에 대해 `boxplot()`을 호출하여 박스플롯을 생성하세요:
+1. 각 열에 대해 다음을 호출해 상자 그림을 만드세요: `boxplot()` 열마다:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    이 데이터는 약간 노이즈가 있습니다. 각 열을 박스플롯으로 관찰하면 이상치(outlier)를 확인할 수 있습니다.
+    이 데이터에는 약간의 잡음이 있습니다. 각 열을 상자 그림으로 살펴보면 이상치를 확인할 수 있습니다.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/ko/boxplots.8228c29dabd0f292.webp)
 
-데이터셋을 살펴보고 이러한 이상치를 제거할 수도 있지만, 그렇게 하면 데이터가 너무 축소될 수 있습니다.
+데이터셋을 훑어보며 이러한 이상치를 제거할 수도 있지만, 그러면 데이터가 상당히 줄어들게 됩니다.
 
-1. 클러스터링 실습에 사용할 열을 선택하세요. 비슷한 범위를 가진 열을 선택하고 `artist_top_genre` 열을 숫자 데이터로 인코딩하세요:
+1. 우선 군집화 연습에 사용할 열을 선택하세요. 범위가 비슷한 열을 고르고, `artist_top_genre` 열을 숫자 데이터로 인코딩하세요:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
     y = le.transform(y)
     ```
 
-1. 이제 몇 개의 클러스터를 목표로 할지 선택해야 합니다. 데이터셋에서 3개의 노래 장르를 추출했으므로, 3개를 시도해봅시다:
+1. 이제 목표로 삼을 군집의 개수를 정해야 합니다. 데이터셋에서 분류해 둔 노래 장르가 3개이므로 3개로 시도해 봅시다:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
     y_cluster_kmeans
     ```
 
-데이터프레임의 각 행에 대해 예측된 클러스터(0, 1, 2)가 포함된 배열이 출력됩니다.
+각 데이터프레임 행에 대해 예측된 군집이 출력된 배열을 볼 수 있습니다 (0, 1 또는 2) 입니다.
 
-1. 이 배열을 사용하여 '실루엣 점수'를 계산하세요:
+1. 이 배열을 사용해 '실루엣 점수'를 계산하세요:
 
     ```python
     from sklearn import metrics
@@ -130,13 +130,13 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
 
 ## 실루엣 점수
 
-실루엣 점수가 1에 가까운지 확인하세요. 이 점수는 -1에서 1 사이의 값을 가지며, 점수가 1에 가까울수록 클러스터가 밀집되어 있고 다른 클러스터와 잘 분리되어 있음을 나타냅니다. 0에 가까운 값은 클러스터가 겹쳐져 있고 샘플이 이웃 클러스터의 경계에 매우 가까이 있음을 나타냅니다. [(출처)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+실루엣 점수가 1에 가까운지 확인하세요. 이 점수는 -1에서 1까지이며, 점수가 1이면 군집이 조밀하고 다른 군집과 잘 분리되어 있습니다. 0에 가까운 값은 군집이 겹쳐 있고 표본이 이웃 군집의 결정 경계에 매우 가깝다는 뜻입니다. [(출처)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-우리의 점수는 **0.53**으로, 중간 정도입니다. 이는 데이터가 이 유형의 클러스터링에 특히 적합하지 않음을 나타내지만, 계속 진행해봅시다.
+우리의 점수는 **.53**, 중간 정도입니다. 이는 이 데이터가 이런 유형의 군집화에 특별히 적합하지 않다는 것을 보여 주지만, 계속 진행해 봅시다.
 
-### 실습 - 모델 구축
+### 연습 - 모델 만들기
 
-1. `KMeans`를 가져와 클러스터링 프로세스를 시작하세요.
+1. 가져온 다음 `KMeans` 군집화 과정을 시작하세요.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
     
     ```
 
-    여기에는 설명이 필요한 몇 가지 부분이 있습니다.
+    여기서 설명할 만한 부분이 몇 가지 있습니다.
 
-    > 🎓 range: 클러스터링 프로세스의 반복 횟수입니다.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "중심점 초기화를 위한 난수 생성기를 결정합니다." [출처](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "클러스터 내 제곱합"으로, 클러스터 중심점에서 모든 점까지의 평균 제곱 거리를 측정합니다. [출처](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce)
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 관성(Inertia): K-Means 알고리즘은 '관성'을 최소화하도록 중심점을 선택하려고 시도합니다. 관성은 클러스터가 내부적으로 얼마나 일관성 있는지를 측정합니다. [출처](https://scikit-learn.org/stable/modules/clustering.html). 이 값은 각 반복에서 wcss 변수에 추가됩니다.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means)에서는 'k-means++' 최적화를 사용할 수 있습니다. 이는 중심점이 서로 멀리 떨어지도록 초기화하여 무작위 초기화보다 더 나은 결과를 얻을 가능성이 높습니다.
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### 엘보우 방법
+### 엘보 방법
 
-이전에 3개의 노래 장르를 목표로 했으므로 3개의 클러스터를 선택해야 한다고 추측했습니다. 하지만 정말 그럴까요?
+앞서 노래 장르가 3개이므로 군집도 3개를 선택해야 한다고 판단했습니다. 하지만 정말 그럴까요?
 
-1. '엘보우 방법'을 사용하여 확인하세요.
+1. '엘보 방법'을 사용해 확인해 보세요.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
     plt.show()
     ```
 
-    이전 단계에서 생성한 `wcss` 변수를 사용하여 '엘보우'의 꺾이는 지점을 나타내는 차트를 생성하세요. 이 지점이 최적의 클러스터 수를 나타냅니다. 아마도 **3개**일 것입니다!
+    이전 단계에서 만든 `wcss` 변수를 사용해 엘보의 '꺾이는' 지점이 어디인지 보여 주는 차트를 만드세요. 이 지점은 최적의 군집 수를 나타냅니다. 어쩌면 **일 수도 있습니다** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/ko/elbow.72676169eed744ff.webp)
 
-## 실습 - 클러스터 표시
+## 연습 - 군집 표시하기
 
-1. 이번에는 3개의 클러스터를 설정하고, 클러스터를 산점도로 표시하세요:
+1. 이번에는 군집을 세 개로 설정해 과정을 다시 수행하고, 군집을 산점도로 표시해 보세요:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,46 +207,48 @@ K-Means의 단점 중 하나는 'k', 즉 중심점의 개수를 미리 설정해
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    이 모델의 정확도는 그다지 좋지 않으며, 클러스터의 모양이 그 이유를 암시합니다.
+    이 모델의 정확도는 그다지 높지 않습니다. 군집의 모양을 보면 그 이유를 알 수 있습니다. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/ko/clusters.b635354640d8e4fd.webp)
 
-    이 데이터는 너무 불균형하고, 상관관계가 적으며, 열 값 간의 분산이 너무 커서 잘 클러스터링되지 않습니다. 사실, 형성된 클러스터는 우리가 위에서 정의한 세 가지 장르 카테고리에 의해 크게 영향을 받거나 왜곡되었을 가능성이 높습니다. 이것은 학습 과정의 일부였습니다!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Scikit-learn 문서에서는 이 모델처럼 클러스터가 잘 구분되지 않은 경우 '분산' 문제가 있다고 설명합니다:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > 인포그래픽: Scikit-learn
+    ![problem models](../../../../translated_images/ko/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## 분산
 
-분산은 "평균으로부터의 제곱 차이의 평균"으로 정의됩니다 [(출처)](https://www.mathsisfun.com/data/standard-deviation.html). 이 클러스터링 문제의 맥락에서, 이는 데이터셋의 숫자가 평균에서 너무 많이 벗어나는 경향이 있음을 나타냅니다.
+분산은 "평균으로부터의 제곱 차이의 평균"으로 정의됩니다 [(출처)](https://www.mathsisfun.com/data/standard-deviation.html). 이 군집화 문제에서는 데이터셋의 값이 평균에서 다소 크게 벗어나는 경향을 가리킵니다. 
 
-✅ 이 문제를 해결할 수 있는 모든 방법을 생각해볼 좋은 기회입니다. 데이터를 조금 더 조정해볼까요? 다른 열을 사용해볼까요? 다른 알고리즘을 사용해볼까요? 힌트: 데이터를 [스케일링](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/)하여 정규화하고 다른 열을 테스트해보세요.
+✅ 이 문제를 해결할 방법을 생각해 보기 좋은 순간입니다. 데이터를 조금 더 조정해 볼까요? 다른 열을 사용해 볼까요? 다른 알고리즘을 사용해 볼까요? 힌트: [데이터를 스케일링](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) 해 정규화하고 다른 열도 테스트해 보세요.
 
-> '[분산 계산기](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)'를 사용하여 개념을 조금 더 이해해보세요.
+> 이 '[분산 계산기](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)'를 사용해 개념을 좀 더 이해해 보세요.
 
 ---
 
 ## 🚀도전 과제
 
-이 노트북을 사용하여 매개변수를 조정하는 데 시간을 투자해보세요. 데이터를 더 정리(예: 이상치 제거)하여 모델의 정확도를 개선할 수 있나요? 특정 데이터 샘플에 더 많은 가중치를 부여할 수 있습니다. 더 나은 클러스터를 생성하기 위해 무엇을 할 수 있을까요?
+이 노트북에서 매개변수를 조정하며 시간을 보내 보세요. 데이터를 더 정리해 모델의 정확도를 높일 수 있을까요 (예를 들어 이상치를 제거하는 방식으로)? 특정 데이터 표본에 더 큰 가중치를 주도록 가중치를 사용할 수도 있습니다. 더 나은 군집을 만들기 위해 무엇을 더 할 수 있을까요?
 
-힌트: 데이터를 스케일링해보세요. 노트북에는 데이터 열이 범위 면에서 더 비슷해지도록 표준 스케일링을 추가하는 주석 처리된 코드가 있습니다. 데이터를 스케일링하지 않으면 분산이 적은 데이터가 더 큰 가중치를 가지게 됩니다. 이 문제에 대해 더 알아보려면 [여기](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226)를 읽어보세요.
+힌트: 데이터를 스케일링해 보세요. 노트북에는 열의 범위가 서로 더 비슷해지도록 표준 스케일링을 적용하는 주석 처리된 코드가 있습니다. 실루엣 점수는 낮아지지만 엘보 그래프의 '꺾이는 지점'은 완만해지는 것을 확인할 수 있습니다. 데이터를 스케일링하지 않으면 분산이 더 작은 데이터에 더 큰 가중치가 실리기 때문입니다. 이 문제에 관해 더 알아보려면 [여기](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [강의 후 퀴즈](https://ff-quizzes.netlify.app/en/ml/)
+## [강의 후 퀴즈](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
 ## 복습 및 자기 학습
 
-[K-Means 시뮬레이터](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/)를 살펴보세요. 이 도구를 사용하여 샘플 데이터 포인트를 시각화하고 중심점을 결정할 수 있습니다. 데이터의 무작위성, 클러스터 수, 중심점 수를 편집할 수 있습니다. 데이터가 어떻게 그룹화될 수 있는지 이해하는 데 도움이 되나요?
+K-평균 시뮬레이터를 살펴보세요 [예를 들면 이 시뮬레이터](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/)입니다. 이 도구를 사용하면 표본 데이터 포인트를 시각화하고 중심점을 확인할 수 있습니다. 데이터의 무작위성, 군집 수, 중심점 수를 수정할 수 있습니다. 이를 통해 데이터를 어떻게 그룹화할 수 있는지 감을 잡을 수 있나요?
 
-또한, Stanford의 [K-Means 핸드아웃](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html)을 살펴보세요.
+또한 [이 K-평균 자료](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) 도 살펴보세요. Stanford에서 제공한 자료입니다.
 
 ## 과제
 
-[다른 클러스터링 방법 시도하기](assignment.md)
+[다양한 군집화 방법을 시도해 보세요](assignment.md)
 
 ---
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
