@@ -1,85 +1,99 @@
-# Quizzer
+# Frågesporter
 
-Dessa quizzer är för- och efterföreläsningsquizzer för ML-kursplanen på https://aka.ms/ml-beginners
+Dessa frågesporter är frågesporterna före och efter föreläsningarna för ML-läroplanen på https://aka.ms/ml-beginners
 
-## Projektinställning
+## Projektkonfiguration
 
 ```
-npm install
+npm ci
 ```
 
-### Kompilerar och laddar om för utveckling
+Använd Node.js 22.12 eller senare. Appen använder Vue 3, Vue Router 4, Vue I18n 11,
+och Vite. Produktionsbygget finns kvar i `dist`.
+
+### Kompilerar och laddar om automatiskt under utveckling
 
 ```
 npm run serve
 ```
 
-### Kompilerar och minimerar för produktion
+### Kompilerar och minifierar för produktion
 
 ```
 npm run build
 ```
 
-### Lintar och fixar filer
+### Lintar filer
 
 ```
 npm run lint
 ```
 
-### Anpassa konfiguration
+Använd `npm run lint -- --fix` för att tillämpa automatiska korrigeringar.
 
-Se [Konfigurationsreferens](https://cli.vuejs.org/config/).
+### Kontrollerar frågedata och reservspråk
 
-Krediter: Tack till den ursprungliga versionen av denna quizapp: https://github.com/arpan45/simple-quiz-vue
+```
+npm test
+```
 
-## Distribuera till Azure
+GitHub Actions-arbetsflödet använder Node 26.
 
-Här är en steg-för-steg-guide för att hjälpa dig komma igång:
+### Anpassa konfigurationen
 
-1. Forka ett GitHub-repository  
-Se till att din statiska webbappkod finns i ditt GitHub-repository. Forka detta repository.
+Se [referensen för Vite-konfiguration](https://vite.dev/config/). För driftsättning
+i en underkatalog bygger du med `npm run build -- --base=/your-path/` och konfigurerar
+din värd att hantera `index.html` för rutter på klientsidan, till exempel `/quiz/1`.
 
-2. Skapa en Azure Static Web App  
-- Skapa ett [Azure-konto](http://azure.microsoft.com)  
-- Gå till [Azure-portalen](https://portal.azure.com)  
-- Klicka på "Skapa en resurs" och sök efter "Static Web App".  
-- Klicka på "Skapa".  
+Tack: Tack till den ursprungliga versionen av den här frågesportsappen: https://github.com/arpan45/simple-quiz-vue
 
-3. Konfigurera den statiska webbappen  
-- Grundläggande:  
-  - Prenumeration: Välj din Azure-prenumeration.  
-  - Resursgrupp: Skapa en ny resursgrupp eller använd en befintlig.  
-  - Namn: Ange ett namn för din statiska webbapp.  
-  - Region: Välj den region som är närmast dina användare.  
+## Driftsättning på Azure
 
-- #### Distributionsdetaljer:  
-  - Källa: Välj "GitHub".  
-  - GitHub-konto: Auktorisera Azure att få åtkomst till ditt GitHub-konto.  
-  - Organisation: Välj din GitHub-organisation.  
-  - Repository: Välj det repository som innehåller din statiska webbapp.  
-  - Gren: Välj den gren du vill distribuera från.  
+Här är en stegvis guide som hjälper dig att komma igång:
 
-- #### Byggdetaljer:  
-  - Byggförinställningar: Välj det ramverk din app är byggd med (t.ex. React, Angular, Vue, etc.).  
-  - Appens plats: Ange mappen som innehåller din appkod (t.ex. / om den är i roten).  
-  - API-plats: Om du har ett API, ange dess plats (valfritt).  
-  - Utdata-plats: Ange mappen där byggutdata genereras (t.ex. build eller dist).  
+1. Skapa en förgrening av ett GitHub-kodförråd
+Se till att koden för din statiska webbapp finns i ditt GitHub-kodförråd. Skapa en förgrening av det här kodförrådet.
 
-4. Granska och skapa  
-Granska dina inställningar och klicka på "Skapa". Azure kommer att ställa in de nödvändiga resurserna och skapa ett GitHub Actions-arbetsflöde i ditt repository.
+2. Skapa en Azure Static Web App
+- Skapa ett [Azure-konto](https://azure.microsoft.com/)
+- Gå till [Azure-portalen](https://portal.azure.com) 
+- Klicka på ”Skapa en resurs” och sök efter ”Static Web App”.
+- Klicka på ”Skapa”.
 
-5. GitHub Actions-arbetsflöde  
-Azure kommer automatiskt att skapa en GitHub Actions-arbetsflödesfil i ditt repository (.github/workflows/azure-static-web-apps-<name>.yml). Detta arbetsflöde hanterar bygg- och distributionsprocessen.
+3. Konfigurera den statiska webbappen
+- Grundläggande: Prenumeration: Välj din Azure-prenumeration.
+- Resursgrupp: Skapa en ny resursgrupp eller använd en befintlig.
+- Namn: Ange ett namn för din statiska webbapp.
+- Region: Välj den region som ligger närmast dina användare.
 
-6. Övervaka distributionen  
-Gå till fliken "Actions" i ditt GitHub-repository.  
-Du bör se ett arbetsflöde som körs. Detta arbetsflöde kommer att bygga och distribuera din statiska webbapp till Azure.  
-När arbetsflödet är klart kommer din app att vara live på den angivna Azure-URL:en.
+- #### Distributionsinformation:
+- Källa: Välj ”GitHub”.
+- GitHub-konto: Ge Azure behörighet att komma åt ditt GitHub-konto.
+- Organisation: Välj din GitHub-organisation.
+- Kodförråd: Välj kodförrådet som innehåller din statiska webbapp.
+- Gren: Välj grenen som du vill distribuera från.
+
+- #### Bygginformation:
+- Förinställningar för bygget: Välj ramverket som appen är byggd med (t.ex. React, Angular, Vue osv.).
+- Appens plats: Ange mappen som innehåller appens kod (t.ex. / om den ligger i rotmappen).
+- API-plats: Om du har ett API anger du dess plats (valfritt).
+- Utdataplats: Ange mappen där byggutdata skapas (t.ex. build eller dist).
+
+4. Granska och skapa
+Granska inställningarna och klicka på ”Skapa”. Azure konfigurerar de resurser som behövs och skapar ett GitHub Actions-arbetsflöde i ditt kodförråd.
+
+5. GitHub Actions-arbetsflöde
+Azure skapar automatiskt en GitHub Actions-arbetsflödesfil i ditt kodförråd (.github/workflows/azure-static-web-apps-<name>.yml). Arbetsflödet hanterar bygg- och distributionsprocessen.
+
+6. Övervaka distributionen
+Gå till fliken ”Actions” i ditt GitHub-kodförråd.
+Du bör se ett arbetsflöde som körs. Det här arbetsflödet bygger och distribuerar din statiska webbapp till Azure.
+När arbetsflödet har slutförts är appen tillgänglig på den angivna Azure-webbadressen.
 
 ### Exempel på arbetsflödesfil
 
-Här är ett exempel på hur GitHub Actions-arbetsflödesfilen kan se ut:  
-name: Azure Static Web Apps CI/CD  
+Här är ett exempel på hur GitHub Actions-arbetsflödesfilen kan se ut:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Ytterligare resurser  
-- [Azure Static Web Apps-dokumentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions-dokumentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Ytterligare resurser
+- [Dokumentation för Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Dokumentation för GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

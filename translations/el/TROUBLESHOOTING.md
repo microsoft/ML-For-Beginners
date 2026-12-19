@@ -1,33 +1,33 @@
-# Οδηγός Αντιμετώπισης Προβλημάτων
+# Οδηγός αντιμετώπισης προβλημάτων
 
-Αυτός ο οδηγός σας βοηθά να λύσετε κοινά προβλήματα κατά την εργασία με το πρόγραμμα σπουδών Machine Learning for Beginners. Αν δεν βρείτε λύση εδώ, παρακαλούμε ελέγξτε τις [Συζητήσεις στο Discord](https://aka.ms/foundry/discord) ή [ανοίξτε ένα ζήτημα](https://github.com/microsoft/ML-For-Beginners/issues).
+Αυτός ο οδηγός σάς βοηθά να επιλύσετε συνηθισμένα προβλήματα κατά τη χρήση του προγράμματος σπουδών Machine Learning for Beginners. Αν δεν βρείτε εδώ κάποια λύση, ανατρέξτε στις [Συζητήσεις στο Discord](https://aka.ms/foundry/discord) ή [ανοίξτε ένα ζήτημα](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## Πίνακας Περιεχομένων
+## Πίνακας περιεχομένων
 
-- [Προβλήματα Εγκατάστασης](../..)
-- [Προβλήματα με το Jupyter Notebook](../..)
-- [Προβλήματα με Πακέτα Python](../..)
-- [Προβλήματα με το Περιβάλλον R](../..)
-- [Προβλήματα με την Εφαρμογή Κουίζ](../..)
-- [Προβλήματα Δεδομένων και Διαδρομών Αρχείων](../..)
-- [Συνηθισμένα Μηνύματα Σφαλμάτων](../..)
-- [Προβλήματα Απόδοσης](../..)
-- [Περιβάλλον και Ρυθμίσεις](../..)
+- [Προβλήματα εγκατάστασης](#installation-issues)
+- [Προβλήματα με τα Jupyter Notebook](#jupyter-notebook-issues)
+- [Προβλήματα με πακέτα Python](#python-package-issues)
+- [Προβλήματα με το περιβάλλον R](#r-environment-issues)
+- [Προβλήματα με την εφαρμογή κουίζ](#quiz-application-issues)
+- [Προβλήματα με δεδομένα και διαδρομές αρχείων](#data-and-file-path-issues)
+- [Συνηθισμένα μηνύματα σφάλματος](#common-error-messages)
+- [Προβλήματα απόδοσης](#performance-issues)
+- [Περιβάλλον και διαμόρφωση](#environment-and-configuration)
 
 ---
 
-## Προβλήματα Εγκατάστασης
+## Προβλήματα εγκατάστασης
 
-### Εγκατάσταση Python
+### Εγκατάσταση της Python
 
 **Πρόβλημα**: `python: command not found`
 
 **Λύση**:
-1. Εγκαταστήστε Python 3.8 ή νεότερη έκδοση από [python.org](https://www.python.org/downloads/)
+1. Εγκαταστήστε την Python 3.11 ή νεότερη έκδοση από το [python.org](https://www.python.org/downloads/)
 2. Επαληθεύστε την εγκατάσταση: `python --version` ή `python3 --version`
 3. Σε macOS/Linux, ίσως χρειαστεί να χρησιμοποιήσετε `python3` αντί για `python`
 
-**Πρόβλημα**: Πολλαπλές εκδόσεις Python προκαλούν συγκρούσεις
+**Πρόβλημα**: Πολλαπλές εκδόσεις Python προκαλούν διενέξεις
 
 **Λύση**:
 ```bash
@@ -41,23 +41,23 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Εγκατάσταση Jupyter
+### Εγκατάσταση του Jupyter
 
 **Πρόβλημα**: `jupyter: command not found`
 
 **Λύση**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Πρόβλημα**: Το Jupyter δεν ανοίγει στον περιηγητή
+**Πρόβλημα**: Το Jupyter δεν ανοίγει στο πρόγραμμα περιήγησης
 
 **Λύση**:
 ```bash
@@ -68,15 +68,16 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### Εγκατάσταση R
+### Εγκατάσταση της R
 
-**Πρόβλημα**: Τα πακέτα R δεν εγκαθίστανται
+**Πρόβλημα**: Δεν είναι δυνατή η εγκατάσταση πακέτων R
 
 **Λύση**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -93,71 +94,71 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Προβλήματα με το Jupyter Notebook
+## Προβλήματα με τα Jupyter Notebook
 
-### Προβλήματα με τον Kernel
+### Προβλήματα με τον πυρήνα
 
-**Πρόβλημα**: Ο Kernel συνεχώς τερματίζεται ή επανεκκινείται
-
-**Λύση**:
-1. Επανεκκινήστε τον kernel: `Kernel → Restart`
-2. Καθαρίστε την έξοδο και επανεκκινήστε: `Kernel → Restart & Clear Output`
-3. Ελέγξτε για προβλήματα μνήμης (δείτε [Προβλήματα Απόδοσης](../..))
-4. Δοκιμάστε να εκτελέσετε τα κελιά ξεχωριστά για να εντοπίσετε προβληματικό κώδικα
-
-**Πρόβλημα**: Επιλέχθηκε λάθος kernel Python
+**Πρόβλημα**: Ο πυρήνας τερματίζεται ή επανεκκινείται συνεχώς
 
 **Λύση**:
-1. Ελέγξτε τον τρέχοντα kernel: `Kernel → Change Kernel`
+1. Επανεκκινήστε τον πυρήνα: `Kernel → Restart`
+2. Εκκαθαρίστε την έξοδο και επανεκκινήστε: `Kernel → Restart & Clear Output`
+3. Ελέγξτε για προβλήματα μνήμης (δείτε [Προβλήματα απόδοσης](#performance-issues))
+4. Δοκιμάστε να εκτελέσετε τα κελιά μεμονωμένα για να εντοπίσετε τον προβληματικό κώδικα
+
+**Πρόβλημα**: Έχει επιλεγεί λάθος πυρήνας Python
+
+**Λύση**:
+1. Ελέγξτε τον τρέχοντα πυρήνα: `Kernel → Change Kernel`
 2. Επιλέξτε τη σωστή έκδοση Python
-3. Αν λείπει ο kernel, δημιουργήστε τον:
+3. Αν λείπει ο πυρήνας, δημιουργήστε τον:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Πρόβλημα**: Ο Kernel δεν ξεκινά
+**Πρόβλημα**: Ο πυρήνας δεν ξεκινά
 
 **Λύση**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Προβλήματα με τα Κελιά του Notebook
+### Προβλήματα με τα κελιά του Notebook
 
-**Πρόβλημα**: Τα κελιά εκτελούνται αλλά δεν εμφανίζουν έξοδο
-
-**Λύση**:
-1. Ελέγξτε αν το κελί εξακολουθεί να εκτελείται (αναζητήστε τον δείκτη `[*]`)
-2. Επανεκκινήστε τον kernel και εκτελέστε όλα τα κελιά: `Kernel → Restart & Run All`
-3. Ελέγξτε την κονσόλα του περιηγητή για σφάλματα JavaScript (F12)
-
-**Πρόβλημα**: Δεν μπορείτε να εκτελέσετε κελιά - καμία αντίδραση όταν κάνετε κλικ στο "Run"
+**Πρόβλημα**: Τα κελιά εκτελούνται, αλλά δεν εμφανίζουν έξοδο
 
 **Λύση**:
-1. Ελέγξτε αν ο server του Jupyter εξακολουθεί να εκτελείται στο τερματικό
-2. Ανανεώστε τη σελίδα του περιηγητή
-3. Κλείστε και ανοίξτε ξανά το notebook
-4. Επανεκκινήστε τον server του Jupyter
+1. Ελέγξτε αν το κελί εξακολουθεί να εκτελείται (αναζητήστε την `[*]` ένδειξη)
+2. Επανεκκινήστε τον πυρήνα και εκτελέστε όλα τα κελιά: `Kernel → Restart & Run All`
+3. Ελέγξτε την κονσόλα του προγράμματος περιήγησης για σφάλματα JavaScript (F12)
+
+**Πρόβλημα**: Δεν είναι δυνατή η εκτέλεση κελιών — δεν γίνεται τίποτα όταν κάνετε κλικ στο «Run»
+
+**Λύση**:
+1. Ελέγξτε αν ο διακομιστής Jupyter εξακολουθεί να εκτελείται στο τερματικό
+2. Ανανεώστε τη σελίδα του προγράμματος περιήγησης
+3. Κλείστε και ανοίξτε ξανά το Notebook
+4. Επανεκκινήστε τον διακομιστή Jupyter
 
 ---
 
-## Προβλήματα με Πακέτα Python
+## Προβλήματα με πακέτα Python
 
-### Σφάλματα Εισαγωγής
+### Σφάλματα εισαγωγής
 
 **Πρόβλημα**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **Λύση**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Πρόβλημα**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,13 +166,13 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Λύση**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### Συγκρούσεις Εκδόσεων
+### Διενέξεις εκδόσεων
 
 **Πρόβλημα**: Σφάλματα ασυμβατότητας εκδόσεων πακέτων
 
@@ -181,27 +182,29 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Πρόβλημα**: Η εντολή `pip install` αποτυγχάνει λόγω σφαλμάτων δικαιωμάτων
+**Πρόβλημα**: `pip install` αποτυγχάνει με σφάλματα δικαιωμάτων
 
 **Λύση**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Προβλήματα Φόρτωσης Δεδομένων
+### Προβλήματα φόρτωσης δεδομένων
 
 **Πρόβλημα**: `FileNotFoundError` κατά τη φόρτωση αρχείων CSV
 
@@ -220,9 +223,9 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## Προβλήματα με το Περιβάλλον R
+## Προβλήματα με το περιβάλλον R
 
-### Εγκατάσταση Πακέτων
+### Εγκατάσταση πακέτων
 
 **Πρόβλημα**: Η εγκατάσταση πακέτων αποτυγχάνει με σφάλματα μεταγλώττισης
 
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Πρόβλημα**: Το `tidyverse` δεν εγκαθίσταται
+**Πρόβλημα**: `tidyverse` δεν εγκαθίσταται
 
 **Λύση**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### Προβλήματα με το RMarkdown
 
-**Πρόβλημα**: Το RMarkdown δεν αποδίδει
+**Πρόβλημα**: Το RMarkdown δεν αποδίδεται
 
 **Λύση**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Προβλήματα με την Εφαρμογή Κουίζ
+## Προβλήματα με την εφαρμογή κουίζ
 
-### Δημιουργία και Εγκατάσταση
+### Δημιουργία και εγκατάσταση
 
-**Πρόβλημα**: Η εντολή `npm install` αποτυγχάνει
+**Πρόβλημα**: `npm install` αποτυγχάνει
 
 **Λύση**:
 ```bash
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Πρόβλημα**: Η θύρα 8080 είναι ήδη σε χρήση
+**Πρόβλημα**: Η θύρα 8080 χρησιμοποιείται ήδη
 
 **Λύση**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Σφάλματα Δημιουργίας
+### Σφάλματα δημιουργίας
 
-**Πρόβλημα**: Η εντολή `npm run build` αποτυγχάνει
+**Πρόβλημα**: `npm run build` αποτυγχάνει
 
 **Λύση**:
 ```bash
@@ -339,14 +338,14 @@ npm run lint -- --fix
 
 ---
 
-## Προβλήματα Δεδομένων και Διαδρομών Αρχείων
+## Προβλήματα με δεδομένα και διαδρομές αρχείων
 
-### Προβλήματα Διαδρομών
+### Προβλήματα διαδρομών
 
-**Πρόβλημα**: Τα αρχεία δεδομένων δεν βρίσκονται κατά την εκτέλεση notebooks
+**Πρόβλημα**: Δεν εντοπίζονται αρχεία δεδομένων κατά την εκτέλεση των Notebook
 
 **Λύση**:
-1. **Πάντα να εκτελείτε τα notebooks από τον φάκελο που τα περιέχει**
+1. **Εκτελείτε πάντα τα Notebook από τον κατάλογο στον οποίο βρίσκονται**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
@@ -360,32 +359,32 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Χρησιμοποιήστε απόλυτες διαδρομές αν χρειάζεται**
+3. **Χρησιμοποιήστε απόλυτες διαδρομές, αν χρειάζεται**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Ελλείποντα Αρχεία Δεδομένων
+### Αρχεία δεδομένων που λείπουν
 
-**Πρόβλημα**: Λείπουν αρχεία dataset
+**Πρόβλημα**: Λείπουν αρχεία συνόλων δεδομένων
 
 **Λύση**:
-1. Ελέγξτε αν τα δεδομένα πρέπει να βρίσκονται στο αποθετήριο - τα περισσότερα datasets περιλαμβάνονται
-2. Ορισμένα μαθήματα μπορεί να απαιτούν λήψη δεδομένων - ελέγξτε το README του μαθήματος
-3. Βεβαιωθείτε ότι έχετε τραβήξει τις τελευταίες αλλαγές:
+1. Ελέγξτε αν τα δεδομένα πρέπει να βρίσκονται στο αποθετήριο — περιλαμβάνονται τα περισσότερα σύνολα δεδομένων
+2. Για ορισμένα μαθήματα μπορεί να χρειάζεται λήψη δεδομένων — ελέγξτε το README του μαθήματος
+3. Βεβαιωθείτε ότι έχετε λάβει τις πιο πρόσφατες αλλαγές:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Συνηθισμένα Μηνύματα Σφαλμάτων
+## Συνηθισμένα μηνύματα σφάλματος
 
-### Σφάλματα Μνήμης
+### Σφάλματα μνήμης
 
-**Σφάλμα**: `MemoryError` ή ο kernel τερματίζεται κατά την επεξεργασία δεδομένων
+**Σφάλμα**: `MemoryError` ή ο πυρήνας τερματίζεται κατά την επεξεργασία δεδομένων
 
 **Λύση**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Προειδοποιήσεις Σύγκλισης
+### Προειδοποιήσεις σύγκλισης
 
 **Προειδοποίηση**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Προβλήματα Σχεδίασης
+### Προβλήματα σχεδίασης γραφημάτων
 
-**Πρόβλημα**: Τα γραφήματα δεν εμφανίζονται στο Jupyter
+**Πρόβλημα**: Δεν εμφανίζονται γραφήματα στο Jupyter
 
 **Λύση**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Πρόβλημα**: Τα γραφήματα Seaborn φαίνονται διαφορετικά ή εμφανίζουν σφάλματα
+**Πρόβλημα**: Τα γραφήματα Seaborn φαίνονται διαφορετικά ή προκαλούν σφάλματα
 
 **Λύση**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Σφάλματα Unicode/Κωδικοποίησης
+### Unicode/Σφάλματα κωδικοποίησης
 
 **Πρόβλημα**: `UnicodeDecodeError` κατά την ανάγνωση αρχείων
 
@@ -465,27 +464,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## Προβλήματα Απόδοσης
+## Προβλήματα απόδοσης
 
-### Αργή Εκτέλεση Notebook
+### Αργή εκτέλεση Notebook
 
-**Πρόβλημα**: Τα notebooks εκτελούνται πολύ αργά
+**Πρόβλημα**: Η εκτέλεση των Notebook είναι πολύ αργή
 
 **Λύση**:
-1. **Επανεκκινήστε τον kernel για να ελευθερώσετε μνήμη**: `Kernel → Restart`
-2. **Κλείστε αχρησιμοποίητα notebooks** για να ελευθερώσετε πόρους
+1. **Επανεκκινήστε τον πυρήνα για να ελευθερώσετε μνήμη**: `Kernel → Restart`
+2. **Κλείστε τα Notebook που δεν χρησιμοποιείτε** για να ελευθερώσετε πόρους
 3. **Χρησιμοποιήστε μικρότερα δείγματα δεδομένων για δοκιμές**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Προφίλ του κώδικα σας** για να βρείτε σημεία συμφόρησης:
+4. **Καταγράψτε την απόδοση του κώδικά σας** για να εντοπίσετε τα σημεία συμφόρησης:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Υψηλή Χρήση Μνήμης
+### Υψηλή χρήση μνήμης
 
 **Πρόβλημα**: Το σύστημα εξαντλεί τη μνήμη
 
@@ -507,9 +506,9 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Περιβάλλον και Ρυθμίσεις
+## Περιβάλλον και διαμόρφωση
 
-### Προβλήματα Εικονικού Περιβάλλοντος
+### Προβλήματα εικονικού περιβάλλοντος
 
 **Πρόβλημα**: Το εικονικό περιβάλλον δεν ενεργοποιείται
 
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Πρόβλημα**: Τα πακέτα είναι εγκατεστημένα αλλά δεν βρίσκονται στο notebook
+**Πρόβλημα**: Τα πακέτα έχουν εγκατασταθεί, αλλά δεν εντοπίζονται στο Notebook
 
 **Λύση**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Προβλήματα Git
+### Προβλήματα με το Git
 
-**Πρόβλημα**: Δεν μπορείτε να τραβήξετε τις τελευταίες αλλαγές - συγκρούσεις συγχώνευσης
+**Πρόβλημα**: Δεν είναι δυνατή η λήψη των πιο πρόσφατων αλλαγών — διενέξεις συγχώνευσης
 
 **Λύση**:
 ```bash
@@ -561,35 +560,35 @@ git checkout --ours path/to/file    # Keep your version
 
 ### Ενσωμάτωση με το VS Code
 
-**Πρόβλημα**: Τα Jupyter notebooks δεν ανοίγουν στο VS Code
+**Πρόβλημα**: Τα Jupyter Notebook δεν ανοίγουν στο VS Code
 
 **Λύση**:
 1. Εγκαταστήστε την επέκταση Python στο VS Code
 2. Εγκαταστήστε την επέκταση Jupyter στο VS Code
-3. Επιλέξτε τη σωστή Python interpreter: `Ctrl+Shift+P` → "Python: Select Interpreter"
+3. Επιλέξτε τον σωστό διερμηνευτή Python: `Ctrl+Shift+P` → «Python: Select Interpreter»
 4. Επανεκκινήστε το VS Code
 
 ---
 
-## Πρόσθετοι Πόροι
+## Πρόσθετοι πόροι
 
 - **Συζητήσεις στο Discord**: [Κάντε ερωτήσεις και μοιραστείτε λύσεις στο κανάλι #ml-for-beginners](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [Ενότητες ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Βίντεο Tutorials**: [Λίστα αναπαραγωγής στο YouTube](https://aka.ms/ml-beginners-videos)
-- **Παρακολούθηση Ζητημάτων**: [Αναφορά σφαλμάτων](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Εκπαιδευτικά βίντεο**: [Λίστα αναπαραγωγής στο YouTube](https://aka.ms/ml-beginners-videos)
+- **Παρακολούθηση ζητημάτων**: [Αναφέρετε σφάλματα](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Εξακολουθείτε να Έχετε Προβλήματα;
+## Εξακολουθείτε να αντιμετωπίζετε προβλήματα;
 
-Αν έχετε δοκιμάσει τις παραπάνω λύσεις και εξακολουθείτε να αντιμετωπίζετε προβλήματα:
+Αν δοκιμάσατε τις παραπάνω λύσεις και εξακολουθείτε να αντιμετωπίζετε προβλήματα:
 
-1. **Αναζητήστε υπάρχοντα ζητήματα**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Ελέγξτε τις συζητήσεις στο Discord**: [Discord Discussions](https://aka.ms/foundry/discord)
+1. **Αναζητήστε υπάρχοντα ζητήματα**: [Ζητήματα GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Ελέγξτε τις συζητήσεις στο Discord**: [Συζητήσεις στο Discord](https://aka.ms/foundry/discord)
 3. **Ανοίξτε ένα νέο ζήτημα**: Συμπεριλάβετε:
-   - Το λειτουργικό σας σύστημα και την έκδοση
-   - Την έκδοση Python/R
-   - Το μήνυμα σφάλματος (πλήρες traceback)
+   - Το λειτουργικό σας σύστημα και την έκδοσή του
+   - την έκδοση Python/την έκδοση R
+   - το μήνυμα σφάλματος (ολόκληρο το ίχνος στοίβας)
    - Τα βήματα για την αναπαραγωγή του προβλήματος
    - Τι έχετε ήδη δοκιμάσει
 
@@ -597,5 +596,7 @@ git checkout --ours path/to/file    # Keep your version
 
 ---
 
-**Αποποίηση ευθύνης**:  
-Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία αυτόματης μετάφρασης [Co-op Translator](https://github.com/Azure/co-op-translator). Παρόλο που καταβάλλουμε προσπάθειες για ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτόματες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα θα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή εσφαλμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Αποποίηση ευθυνών**:
+Αυτό το έγγραφο έχει μεταφραστεί χρησιμοποιώντας την υπηρεσία μετάφρασης με τεχνητή νοημοσύνη [Co-op Translator](https://github.com/Azure/co-op-translator). Ενώ επιδιώκουμε την ακρίβεια, παρακαλούμε να έχετε υπόψη ότι οι αυτοματοποιημένες μεταφράσεις ενδέχεται να περιέχουν λάθη ή ανακρίβειες. Το πρωτότυπο έγγραφο στη μητρική του γλώσσα πρέπει να θεωρείται η αυθεντική πηγή. Για κρίσιμες πληροφορίες, συνιστάται επαγγελματική ανθρώπινη μετάφραση. Δεν φέρουμε ευθύνη για τυχόν παρεξηγήσεις ή λανθασμένες ερμηνείες που προκύπτουν από τη χρήση αυτής της μετάφρασης.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

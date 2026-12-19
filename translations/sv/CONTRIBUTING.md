@@ -1,21 +1,28 @@
 # Bidra
 
 Det här projektet välkomnar bidrag och förslag. De flesta bidrag kräver att du
-godkänner ett Contributor License Agreement (CLA) som intygar att du har rätt att,
-och faktiskt gör, ge oss rättigheter att använda ditt bidrag. För mer information, besök
+godkänner ett licensavtal för bidragsgivare (CLA) där du intygar att du har rätt att
+och faktiskt gör det, bevilja oss rätt att använda ditt bidrag. Mer information finns på
 https://cla.microsoft.com.
 
-> Viktigt: när du översätter text i detta repo, se till att du inte använder maskinöversättning. Vi kommer att verifiera översättningar via communityn, så vänligen erbjud dig endast att översätta till språk där du är kunnig.
+> Viktigt: när du översätter text i det här kodförrådet ska du se till att inte använda maskinöversättning. Vi kommer att verifiera översättningarna via communityn, så anmäl dig bara för att översätta till språk som du behärskar.
 
-När du skickar in en pull request kommer en CLA-bot automatiskt att avgöra om du behöver
-tillhandahålla en CLA och märka PR:n på lämpligt sätt (t.ex. etikett, kommentar). Följ bara
-instruktionerna som tillhandahålls av boten. Du behöver bara göra detta en gång för alla repositories som använder vår CLA.
+När du skickar in en pull-begäran avgör en CLA-bot automatiskt om du behöver
+tillhandahålla en CLA och märker PR:en på lämpligt sätt (t.ex. etikett, kommentar). Följ bara
+instruktionerna från boten. Du behöver bara göra detta en gång för alla kodförråd som använder vår CLA.
 
-Det här projektet har antagit [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/).
-För mer information, se [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-eller kontakta [opencode@microsoft.com](mailto:opencode@microsoft.com) med eventuella ytterligare frågor eller kommentarer.
+Det här projektet har antagit [Microsofts uppförandekod för öppen källkod](https://opensource.microsoft.com/codeofconduct/).
+Mer information finns i [vanliga frågor om uppförandekoden](https://opensource.microsoft.com/codeofconduct/faq/)
+eller kontakta [opencode@microsoft.com](mailto:opencode@microsoft.com) om du har fler frågor eller kommentarer.
+
+## Återskapa HTML för R-lektionen
+
+När du har renderat en R Markdown-lektion följer du [stegen för att säkra R-HTML](docs/r-html-hardening.md)
+innan du skickar in den återskapade HTML-filen.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,147 +1,147 @@
-# Historien om maskininlärning
+# Maskininlärningens historia
 
-![Sammanfattning av Historien om maskininlärning i en sketchnote](../../../../translated_images/sv/ml-history.a1bdfd4ce1f464d9.webp)
+![Sammanfattning av maskininlärningens historia i en sketchnote](../../../../translated_images/sv/ml-history.a1bdfd4ce1f464d9.webp)
 > Sketchnote av [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
+## [Förkunskapsquiz](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-[![ML för nybörjare - Historien om maskininlärning](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML för nybörjare - Historien om maskininlärning")
+[![Maskininlärning för nybörjare – maskininlärningens historia](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-> 🎥 Klicka på bilden ovan för en kort video som går igenom denna lektion.
+> 🎥 Klicka på bilden ovan för att se en kort video som går igenom den här lektionen.
 
-I denna lektion går vi igenom de stora milstolparna i maskininlärningens och artificiell intelligens historia.
+I den här lektionen går vi igenom de viktigaste milstolparna i maskininlärningens och den artificiella intelligensens historia.
 
-Historien om artificiell intelligens (AI) som ett fält är sammanflätad med maskininlärningens historia, eftersom de algoritmer och beräkningsframsteg som ligger till grund för ML bidrog till utvecklingen av AI. Det är bra att komma ihåg att även om dessa områden som särskilda forskningsfält började kristalliseras på 1950-talet, fanns viktiga [algoritmiska, statistiska, matematiska, beräknings- och tekniska upptäckter](https://wikipedia.org/wiki/Timeline_of_machine_learning) redan innan och överlappade denna era. Faktum är att människor har funderat över dessa frågor i [hundratals år](https://wikipedia.org/wiki/History_of_artificial_intelligence): denna artikel diskuterar de historiska intellektuella grunderna för idén om en ”tänkande maskin.”
-
----
-## Noterbara upptäckter
-
-- 1763, 1812 [Bayes sats](https://wikipedia.org/wiki/Bayes%27_theorem) och dess föregångare. Denna sats och dess tillämpningar utgör grunden för inferens och beskriver sannolikheten för att en händelse inträffar baserat på tidigare kunskap.
-- 1805 [Minsta kvadratmetoden](https://wikipedia.org/wiki/Least_squares) av den franske matematikern Adrien-Marie Legendre. Denna teori, som du kommer att lära dig om i vår avsnitt om Regression, hjälper till med datatanpassning.
-- 1913 [Markovkedjor](https://wikipedia.org/wiki/Markov_chain), uppkallade efter den ryske matematikern Andrey Markov, används för att beskriva en följd av möjliga händelser baserat på ett tidigare tillstånd.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) är en typ av linjär klassificerare uppfunnen av den amerikanske psykologen Frank Rosenblatt, som ligger till grund för framsteg inom djupinlärning.
+Den artificiella intelligensens historia (AI) som forskningsfält är sammanflätat med maskininlärningens historia, eftersom algoritmerna och de beräkningsmässiga framsteg som ligger till grund för maskininlärning bidrog till utvecklingen av AI. Det är bra att komma ihåg att även om dessa fält började utkristalliseras som separata forskningsområden på 1950-talet, hade viktiga [algoritmiska, statistiska, matematiska, beräkningsmässiga och tekniska upptäckter](https://wikipedia.org/wiki/Timeline_of_machine_learning) gjorts före och parallellt med denna era. Människor har faktiskt funderat över de här frågorna i [hundratals år](https://wikipedia.org/wiki/History_of_artificial_intelligence): den här artikeln tar upp de historiska idéer som ligger till grund för konceptet ”en tänkande maskin”.
 
 ---
+## Viktiga upptäckter
 
-- 1967 [Närmaste granne](https://wikipedia.org/wiki/Nearest_neighbor) är en algoritm ursprungligen utformad för att kartlägga rutter. Inom ML används den för att upptäcka mönster.
-- 1970 [Backpropagation](https://wikipedia.org/wiki/Backpropagation) används för att träna [feedforward neurala nätverk](https://wikipedia.org/wiki/Feedforward_neural_network).
-- 1982 [Recurrent Neural Networks (återkommande neurala nätverk)](https://wikipedia.org/wiki/Recurrent_neural_network) är artificiella neurala nätverk härledda från feedforward-neurala nätverk som skapar temporala grafer.
-
-✅ Gör lite egen research. Vilka andra datum är viktiga i ML:s och AI:s historia?
-
----
-## 1950: Maskiner som tänker
-
-Alan Turing, en verkligt anmärkningsvärd person som [av allmänheten 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) röstades fram som 1900-talets största vetenskapsman, tillskrivs äran att ha hjälpt till att lägga grunden för konceptet en 'maskin som kan tänka.' Han kämpade med tvivlare och sin egen behov av empiriska bevis för detta koncept delvis genom att skapa [Turing-testet](https://www.bbc.com/news/technology-18475646), som du kommer att utforska i våra NLP-lektioner.
-
----
-## 1956: Dartmouth Summer Research Project
-
-”Dartmouth Summer Research Project on artificial intelligence var en banbrytande händelse för artificiell intelligens som forskningsfält,” och det var här termen ”artificiell intelligens” myntades ([källa](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
-
-> Varje aspekt av lärande eller någon annan funktion av intelligens kan i princip beskrivas så precist att en maskin kan skapas för att simulera det.
+- 1763, 1812 [Bayes sats](https://wikipedia.org/wiki/Bayes%27_theorem) och dess föregångare. Satsen och dess tillämpningar ligger till grund för statistisk inferens och beskriver sannolikheten för att en händelse inträffar utifrån tidigare kunskap.
+- 1805 [Minsta kvadratmetoden](https://wikipedia.org/wiki/Least_squares) av den franske matematikern Adrien-Marie Legendre. Den här metoden, som du får lära dig om i avsnittet om regression, används för att anpassa data.
+- 1913 [Markovkedjor](https://wikipedia.org/wiki/Markov_chain), uppkallade efter den ryske matematikern Andrey Markov, används för att beskriva en sekvens av möjliga händelser utifrån ett tidigare tillstånd.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) är en typ av linjär klassificerare som uppfanns av den amerikanske psykologen Frank Rosenblatt och som ligger till grund för framsteg inom djupinlärning.
 
 ---
 
-Den ledande forskaren, matematikprofessorn John McCarthy, hoppades ”att fortsätta med antagandet att varje aspekt av lärande eller annan funktion av intelligens i princip kan beskrivas så precist att en maskin kan skapas för att simulera detta.” Deltagarna inkluderade en annan framstående person inom området, Marvin Minsky.
+- 1967 [Närmaste granne](https://wikipedia.org/wiki/Nearest_neighbor) är en algoritm som ursprungligen utformades för att hitta rutter. Inom maskininlärning används den för att upptäcka mönster.
+- 1970 [Backpropagation](https://wikipedia.org/wiki/Backpropagation) används för att träna [framkopplade neurala nätverk](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Rekurrenta neurala nätverk](https://wikipedia.org/wiki/Recurrent_neural_network) är artificiella neurala nätverk som härletts från framkopplade neurala nätverk och som skapar tidsmässiga grafer.
 
-Workshoppen anses ha initierat och uppmuntrat flera diskussioner inklusive ”uppkomsten av symboliska metoder, system fokuserade på begränsade domäner (tidiga expertsystem) och deduktiva system kontra induktiva system.” ([källa](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: ”De gyllene åren”
-
-Från 1950-talet fram till mitten av 70-talet var optimismen hög med hopp om att AI kunde lösa många problem. 1967 uttalade Marvin Minsky sig självsäkert att ”Inom en generation ... kommer problemet att skapa ’artificiell intelligens’ i stort sett att vara löst.” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Forskningen inom naturlig språkbehandling blomstrade, sökmetoder förfinades och gjordes kraftfullare, och konceptet ’mikrovärldar’ skapades där enkla uppgifter kunde lösas med rena språkinstruktioner.
+✅ Gör lite efterforskningar. Vilka andra datum tycker du är avgörande i maskininlärningens och AI:s historia?
 
 ---
+## 1950: Tänkande maskiner
 
-Forskningen finansierades väl av statliga myndigheter, framsteg gjordes inom beräkningar och algoritmer och prototyper av intelligenta maskiner byggdes. Några av dessa maskiner inkluderar:
+Alan Turing, en verkligt anmärkningsvärd person som röstades fram [av allmänheten 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) till 1900-talets främsta vetenskapsman, anses ha bidragit till att lägga grunden för konceptet ”en maskin som kan tänka”. Han brottades med kritiker och sitt eget behov av empiriska bevis för konceptet, bland annat genom att skapa [Turingtestet](https://www.bbc.com/news/technology-18475646), som du kommer att utforska i våra lektioner om NLP.
 
-* [Shakey roboten](https://wikipedia.org/wiki/Shakey_the_robot), som kunde manövrera och själv avgöra hur uppgifter skulle utföras ’intelligent’.
+---
+## 1956: Dartmouths sommarforskningsprojekt
+
+”Dartmouth Summer Research Project on artificial intelligence var en banbrytande händelse för artificiell intelligens som forskningsfält”, och det var där begreppet ”artificiell intelligens” myntades ([källa](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+
+> Varje aspekt av inlärning eller någon annan egenskap hos intelligens kan i princip beskrivas så exakt att en maskin kan fås att simulera den.
+
+---
+
+Huvudforskaren, matematikprofessorn John McCarthy, hoppades ”att utgå från antagandet att varje aspekt av inlärning eller någon annan egenskap hos intelligens i princip kan beskrivas så exakt att en maskin kan fås att simulera den”. Bland deltagarna fanns en annan framstående person inom området, Marvin Minsky.
+
+Workshopen anses ha initierat och uppmuntrat flera diskussioner, bland annat om ”framväxten av symboliska metoder, system inriktade på begränsade domäner (tidiga expertsystem)och deduktiva system jämfört med induktiva system”. ([källa](https://wikipedia.org/wiki/Dartmouth_workshop)).
+
+---
+## 1956–1974: ”Guldåren”
+
+Från 1950-talet till mitten av 1970-talet var optimismen stor och man hoppades att AI skulle kunna lösa många problem. År 1967 sa Marvin Minsky självsäkert: ”Inom en generation … kommer problemet med att skapa ’artificiell intelligens’ i stort sett att vara löst.” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+
+Forskningen inom naturlig språkbehandling blomstrade, sökfunktionerna förfinades och blev kraftfullare, och konceptet ”mikrovärldar” skapades. Där utfördes enkla uppgifter med hjälp av instruktioner på vardagsspråk.
+
+---
+
+Forskningen finansierades väl av myndigheter, beräkningskraften och algoritmerna utvecklades, och prototyper av intelligenta maskiner byggdes. Några av dessa maskiner var:
+
+* [roboten Shakey](https://wikipedia.org/wiki/Shakey_the_robot), som kunde manövrera och bestämma hur uppgifter skulle utföras på ett ”intelligent” sätt.
 
     ![Shakey, en intelligent robot](../../../../translated_images/sv/shakey.4dc17819c447c05b.webp)
     > Shakey år 1972
 
 ---
 
-* Eliza, en tidig ’chatterbot’, kunde samtala med människor och fungera som en primitiv ’terapeut’. Du kommer att lära dig mer om Eliza i NLP-lektionerna.
+* Eliza, en tidig ”chattbot”, kunde samtala med människor och agera som en primitiv ”terapeut”. Du får lära dig mer om Eliza i lektionerna om NLP.
 
     ![Eliza, en bot](../../../../translated_images/sv/eliza.84397454cda9559b.webp)
-    > En version av Eliza, en chatbot
+    > En version av Eliza, en chattbot
 
 ---
 
-* ”Blockvärlden” var ett exempel på en mikrovärld där block kunde staplas och sorteras och experiment i att lära maskiner fatta beslut kunde testas. Framsteg med bibliotek som [SHRDLU](https://wikipedia.org/wiki/SHRDLU) hjälpte till att driva språkbehandling framåt.
+* ”Blockvärlden” var ett exempel på en mikrovärld där block kunde staplas och sorteras, och där man kunde testa experiment med att lära maskiner att fatta beslut. Framsteg med bibliotek som [SHRDLU](https://wikipedia.org/wiki/SHRDLU) bidrog till att driva utvecklingen av språkbehandling framåt.
 
-    [![blockvärlden med SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blockvärlden med SHRDLU")
+    [![blockvärlden med SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 Klicka på bilden ovan för en video: Blockvärlden med SHRDLU
-
----
-## 1974 - 1980: ”AI Vinter”
-
-I mitten av 1970-talet blev det tydligt att komplexiteten i att skapa ’intelligenta maskiner’ hade underskattats och att löftet, med den tillgängliga beräkningskraften, hade överskattats. Finansieringen sinade och förtroendet för området avtog. Några problem som påverkade förtroendet inkluderade:
----
-- **Begränsningar**. Beräkningskraften var för begränsad.
-- **Kombinatorisk explosion**. Antalet parametrar som behövde tränas ökade exponentiellt när mer krävdes av datorerna, utan en parallell utveckling av beräkningskraft och kapacitet.
-- **Brist på data**. Det fanns en brist på data som hindrade processen att testa, utveckla och förbättra algoritmerna.
-- **Ställer vi rätt frågor?**. De frågor som ställdes började ifrågasättas. Forskare fick kritik för sina angreppssätt:
-  - Turing-testet ifrågasattes, bland annat genom ’kinesiska rummet-teorin’ som hävdade att ”programmering av en digital dator kan få det att verka som att datorn förstår språk men kan inte producera verklig förståelse.” ([källa](https://plato.stanford.edu/entries/chinese-room/))
-  - Etiken kring att introducera artificiella intelligenser som ”terapeuten” ELIZA i samhället utmanades.
+    > 🎥 Klicka på bilden ovan för att se en video: Blockvärlden med SHRDLU
 
 ---
+## 1974–1980: ”AI-vintern”
 
-Samtidigt började olika AI-skolor bildas. En dikotomi skapades mellan ["otämjd" och "prydlig AI"](https://wikipedia.org/wiki/Neats_and_scruffies). _Otämjda_ laboratorier tweekade program i timmar tills önskat resultat uppnåddes. _Prydlig_ laboratorier ”fokuserade på logik och formellt problemlösande”. ELIZA och SHRDLU var kända _otämjda_ system. Under 1980-talet, när kravet blev att göra ML-system reproducerbara, tog _prydlig_ metoden successivt ledningen eftersom dess resultat är mer förklarliga.
+I mitten av 1970-talet hade det blivit tydligt att komplexiteten i att skapa ”intelligenta maskiner” hade underskattats och att löftena, med den tillgängliga beräkningskraften, hade överdrivits. Finansieringen sinade och förtroendet för området minskade. Några faktorer som påverkade förtroendet var:
+---
+- **Begränsningar**. Beräkningskraften var alltför begränsad.
+- **Kombinatorisk explosion**. Antalet parametrar som behövde tränas växte exponentiellt i takt med att man krävde mer av datorerna, utan att beräkningskraften och kapaciteten utvecklades i samma takt.
+- **Brist på data**. Det rådde brist på data, vilket försvårade processen att testa, utveckla och förfina algoritmer.
+- **Ställer vi rätt frågor?**. Man började ifrågasätta själva frågorna som ställdes. Forskarna fick kritik för sina tillvägagångssätt:
+  - Turingtestet ifrågasattes bland annat med hjälp av teorin om det ”kinesiska rummet”, som hävdade att ”programmering av en digital dator kan få den att verka förstå ett språk, men kan inte skapa verklig förståelse”. ([källa](https://plato.stanford.edu/entries/chinese-room/))
+  - Man ifrågasatte etiken i att introducera artificiell intelligens som ”terapeuten” ELIZA i samhället.
+
+---
+
+Samtidigt började olika inriktningar inom AI ta form. En uppdelning uppstod mellan [”stökig” och ”prydlig AI”](https://wikipedia.org/wiki/Neats_and_scruffies) metoder. _Stökiga_ laboratorier finjusterade program i timmar tills de fick önskat resultat. _Prydiga_ laboratorier ”fokuserade på logik och formell problemlösning”. ELIZA och SHRDLU var välkända _stökiga_ system. På 1980-talet, när efterfrågan växte på att göra maskininlärningssystem reproducerbara, tog den _prydliga_ inriktningen gradvis över, eftersom dess resultat är mer förklarbara.
 
 ---
 ## 1980-talets expertsystem
 
-När området växte blev dess nytta för affärslivet tydligare, och på 1980-talet ökade även spridningen av ’expertsystem’. ”Expertsystem var bland de första verkliga framgångsrika formerna av mjukvara för artificiell intelligens (AI).” ([källa](https://wikipedia.org/wiki/Expert_system)).
+I takt med att området växte blev nyttan för företag tydligare, och på 1980-talet spreds också ”expertsystem”. ”Expertsystem var bland de första verkligt framgångsrika formerna av programvara för artificiell intelligens (AI) .” ([källa](https://wikipedia.org/wiki/Expert_system)).
 
-Denna typ av system är faktiskt _hybrid_, bestående delvis av en regelmotor som definierar affärskrav och en inferensmotor som använder regelsystemet för att härleda nya fakta.
+Den här typen av system är i själva verket _hybrid_, och består delvis av en regelmotor som definierar verksamhetskrav och en inferensmotor som använder regelsystemet för att härleda nya fakta.
 
-Denna era såg också ökat fokus på neurala nätverk.
+Under den här perioden riktades också allt större uppmärksamhet mot neurala nätverk.
 
 ---
-## 1987 - 1993: AI 'Chill'
+## 1987–1993: AI:s ”kylperiod”
 
-Spridningen av specialiserad expertsystem-hårdvara hade den olyckliga effekten att den blev för specialiserad. Uppkomsten av persondatorer konkurrerade också med dessa stora, specialiserade, centraliserade system. Demokratiseringen av databehandling hade börjat och banade slutligen väg för den moderna explosionen av big data.
+Spridningen av specialiserad hårdvara för expertsystem fick den olyckliga följden att systemen blev alltför specialiserade. Persondatorernas framväxt innebar dessutom konkurrens för de stora, specialiserade och centraliserade systemen. Datoranvändningen blev mer tillgänglig för allmänheten, vilket så småningom banade väg för den moderna explosionen av stordata.
 
 ---
 ## 1993 - 2011
 
-Denna epok innebar en ny era för ML och AI att kunna lösa vissa av de problem som tidigare orsakats av brist på data och beräkningskraft. Mängden data började snabbt öka och bli mer tillgänglig, till det bättre och sämre, särskilt med smarttelefonens framväxt omkring 2007. Beräkningskraften expanderade exponentiellt och algoritmer utvecklades parallellt. Fältet började mogna när de fria dagarna förflöt till en verklig disciplin.
+Den här perioden inledde en ny era då maskininlärning och AI kunde lösa en del av de problem som tidigare orsakats av brist på data och beräkningskraft. Datamängderna började snabbt växa och bli mer lättillgängliga, på gott och ont, särskilt i och med smarttelefonens intåg omkring 2007. Beräkningskraften ökade exponentiellt och algoritmerna utvecklades i samma takt. Området började mogna när de vilda åren började utvecklas till en etablerad disciplin.
 
 ---
 ## Nu
 
-Idag berör maskininlärning och AI nästan varje del av våra liv. Denna era kräver noggrann förståelse av risker och potentiella effekter av dessa algoritmer på människors liv. Som Microsofts Brad Smith sagt: ”Informationsteknologi väcker frågor som går till kärnan i grundläggande mänskliga rättighetsskydd som integritet och yttrandefrihet. Dessa frågor ökar ansvaret för teknikföretag som skapar dessa produkter. Enligt vår mening kräver de också genomtänkt statlig reglering och utveckling av normer för acceptabla användningar” ([källa](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+I dag berör maskininlärning och AI nästan alla delar av våra liv. I den här eran krävs det en noggrann förståelse av vilka risker och möjliga effekter algoritmerna kan ha på människors liv. Som Brad Smith från Microsoft har sagt: ”Informationsteknik väcker frågor som berör själva kärnan i grundläggande skydd för mänskliga rättigheter, såsom integritet och yttrandefrihet. Dessa frågor ökar ansvaret för de teknikföretag som skapar produkterna. Enligt vår uppfattning kräver de också genomtänkt statlig reglering och normer för vad som är godtagbar användning” ([källa](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Det återstår att se vad framtiden har att erbjuda, men det är viktigt att förstå dessa datasystem och den mjukvara och de algoritmer de kör. Vi hoppas att detta kursmaterial hjälper dig att få en bättre förståelse så att du själv kan ta ställning.
+Det återstår att se vad framtiden för med sig, men det är viktigt att förstå dessa datorsystem och den programvara och de algoritmer som de använder. Vi hoppas att den här kursplanen hjälper dig att få en bättre förståelse, så att du kan bilda dig en egen uppfattning.
 
-[![Historien om djupinlärning](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Historien om djupinlärning")
-> 🎥 Klicka på bilden ovan för en video: Yann LeCun diskuterar historien om djupinlärning i denna föreläsning
+[![Djupinlärningens historia](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Klicka på bilden ovan för att se en video: Yann LeCun berättar om djupinlärningens historia i den här föreläsningen
 
 ---
 ## 🚀Utmaning
 
-Fördjupa dig i ett av dessa historiska ögonblick och lär dig mer om personerna bakom dem. Det finns fascinerande karaktärer och ingen vetenskaplig upptäckt skapas någonsin i ett kulturellt vakuum. Vad upptäcker du?
+Fördjupa dig i en av dessa historiska händelser och lär dig mer om personerna bakom den. De är fascinerande personligheter, och ingen vetenskaplig upptäckt har någonsin uppstått i ett kulturellt vakuum. Vad upptäcker du?
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
+## [Efterkunskapsquiz](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
-## Repetition & Självstudier
+## Repetition och självstudier
 
-Här är saker att titta på och lyssna till:
+Här är sådant du kan titta på och lyssna på:
 
-[Denna podcast där Amy Boyd diskuterar AI:s utveckling](http://runasradio.com/Shows/Show/739)
+[Den här podden där Amy Boyd diskuterar AI:s utveckling](http://runasradio.com/Shows/Show/739)
 
-[![Historien om AI av Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Historien om AI av Amy Boyd")
+[![AI:s historia av Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 

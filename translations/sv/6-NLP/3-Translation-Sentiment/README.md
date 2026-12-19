@@ -1,109 +1,124 @@
 # Översättning och sentimentanalys med ML
 
-I de tidigare lektionerna lärde du dig att bygga en grundläggande bot med hjälp av `TextBlob`, ett bibliotek som använder maskininlärning bakom kulisserna för att utföra grundläggande NLP-uppgifter som att extrahera substantivfraser. En annan viktig utmaning inom datalingvistik är att korrekt _översätta_ en mening från ett talat eller skrivet språk till ett annat.
+I de föregående lektionerna lärde du dig att bygga en enkel bot med hjälp av `TextBlob`, ett bibliotek som använder ML i bakgrunden för att utföra grundläggande NLP-uppgifter, till exempel extrahering av nominalfraser. En annan viktig utmaning inom datorlingvistik är korrekt _översättning_ av en mening från ett talat eller skrivet språk till ett annat.
 
-## [Förtest](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Översättning är ett mycket svårt problem, förvärrat av det faktum att det finns tusentals språk, alla med mycket olika grammatiska regler. En metod är att omvandla de formella grammatiska reglerna för ett språk, som engelska, till en språkoberoende struktur och sedan översätta tillbaka till ett annat språk. Denna metod innebär att du skulle ta följande steg:
+Översättning är ett mycket svårt problem, inte minst eftersom det finns tusentals språk och varje språk kan ha helt egna grammatiska regler. Ett sätt är att omvandla de formella grammatikreglerna för ett språk, till exempel engelska, till en struktur som inte är beroende av något särskilt språk och sedan översätta genom att omvandla den tillbaka till ett annat språk. Det innebär att du skulle följa dessa steg:
 
-1. **Identifiering**. Identifiera eller tagga orden i ingångsspråket som substantiv, verb etc.
-2. **Skapa översättning**. Producera en direkt översättning av varje ord i målformatet för det andra språket.
+1. **Identifiering**. Identifiera eller tagga orden i källspråket som substantiv, verb och så vidare.
+2. **Skapa en översättning**. Skapa en direkt översättning av varje ord till målspråkets format.
 
-### Exempelfras, engelska till iriska
+### Exempelmening, från engelska till iriska
 
-På 'engelska' är meningen _I feel happy_ tre ord i ordningen:
+På engelska består meningen _Jag känner mig glad_ av tre ord i följande ordning:
 
-- **subjekt** (I)
-- **verb** (feel)
-- **adjektiv** (happy)
+- **subjekt** (jag)
+- **verb** (känner)
+- **adjektiv** (glad)
 
-Men på 'iriska' har samma mening en mycket annorlunda grammatisk struktur – känslor som "*happy*" eller "*sad*" uttrycks som att de är *på* dig.
+På iriska har samma mening däremot en helt annan grammatisk struktur – känslor som "*glad*" eller "*ledsen*" uttrycks som något som är *på* dig.
 
-Den engelska frasen `I feel happy` skulle på iriska vara `Tá athas orm`. En *bokstavlig* översättning skulle vara `Happy is upon me`.
+Den engelska frasen `I feel happy` på iriska skulle bli `Tá athas orm`. En *ordagrann* översättning skulle vara `Happy is upon me`.
 
-En irisktalande som översätter till engelska skulle säga `I feel happy`, inte `Happy is upon me`, eftersom de förstår meningen med meningen, även om orden och meningsstrukturen är olika.
+En irisktalande person som översätter till engelska skulle säga `I feel happy`, inte `Happy is upon me`, eftersom personen förstår meningens innebörd även om orden och meningsstrukturen är annorlunda.
 
-Den formella ordningen för meningen på iriska är:
+Den formella ordföljden i meningen på iriska är:
 
-- **verb** (Tá eller is)
-- **adjektiv** (athas, eller happy)
-- **subjekt** (orm, eller upon me)
+- **verb** (Tá, eller är)
+- **adjektiv** (áthas, eller glad)
+- **subjekt** (orm, eller på mig)
 
 ## Översättning
 
-Ett naivt översättningsprogram kanske bara översätter ord och ignorerar meningsstrukturen.
+Ett enkelt översättningsprogram kanske bara översätter orden och bortser från meningsstrukturen.
 
-✅ Om du har lärt dig ett andra (eller tredje eller fler) språk som vuxen, kanske du började med att tänka på ditt modersmål, översätta ett koncept ord för ord i huvudet till det andra språket och sedan säga din översättning högt. Detta liknar vad naiva översättningsprogram för datorer gör. Det är viktigt att komma förbi denna fas för att uppnå flyt!
+✅ Om du har lärt dig ett andra (eller tredje eller ännu fler) språk som vuxen kanske du började med att tänka på ditt modersmål, översätta ett begrepp ord för ord i huvudet till det andra språket och sedan säga din översättning högt. Det är ungefär så enkla datorprogram för översättning fungerar. För att bli flytande är det viktigt att komma förbi det här stadiet!
 
-Naiv översättning leder till dåliga (och ibland roliga) felöversättningar: `I feel happy` översätts bokstavligen till `Mise bhraitheann athas` på iriska. Det betyder (bokstavligen) `me feel happy` och är inte en giltig irisk mening. Även om engelska och iriska är språk som talas på två närliggande öar, är de mycket olika språk med olika grammatiska strukturer.
+Enkel ordagrann översättning leder till dåliga (och ibland skrattretande) felöversättningar: `I feel happy` översätts ordagrant till `Mise bhraitheann athas` på iriska. Det betyder (ordagrant) `me feel happy` och är inte en giltig irisk mening. Engelska och iriska talas visserligen på två närliggande öar, men de är mycket olika språk med olika grammatiska strukturer.
 
-> Du kan titta på några videor om iriska språktraditioner, som [den här](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Du kan titta på några videor om iriska språktraditioner, till exempel [den här](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Maskininlärningsmetoder
+### Metoder med maskininlärning
 
-Hittills har du lärt dig om den formella regeltillvägagångssättet för naturlig språkbehandling. Ett annat tillvägagångssätt är att ignorera ordens betydelse och _istället använda maskininlärning för att upptäcka mönster_. Detta kan fungera vid översättning om du har mycket text (en *korpus*) eller texter (*korpora*) på både ursprungs- och målspråket.
+Hittills har du lärt dig om metoden med formella regler för naturlig språkbehandling. Ett annat sätt är att bortse från ordens betydelse och _i stället använda maskininlärning för att hitta mönster_. Det här kan fungera för översättning om du har mycket text (en *korpus*) eller texter (*korpusar*) på både källspråket och målspråket.
 
-Till exempel, tänk på fallet med *Pride and Prejudice*, en välkänd engelsk roman skriven av Jane Austen 1813. Om du konsulterar boken på engelska och en mänsklig översättning av boken till *franska*, kan du upptäcka fraser i den ena som är _idiomatiskt_ översatta till den andra. Det ska du göra om en stund.
+Tänk till exempel på *Stolthet och fördom*, en välkänd engelsk roman skriven av Jane Austen år 1813. Om du jämför den engelska boken med en mänsklig översättning av den till *franska*, kan du upptäcka fraser i den ena som har _idiomatiskt_ översatts till den andra. Det ska du göra om en liten stund.
 
-Till exempel, när en engelsk fras som `I have no money` översätts bokstavligen till franska, kan det bli `Je n'ai pas de monnaie`. "Monnaie" är en knepig fransk 'falsk vän', eftersom 'money' och 'monnaie' inte är synonymer. En bättre översättning som en människa skulle kunna göra är `Je n'ai pas d'argent`, eftersom det bättre förmedlar betydelsen att du inte har några pengar (snarare än 'växel' som är betydelsen av 'monnaie').
+Till exempel kan en engelsk fras som `I have no money` översättas ordagrant till franska och bli `Je n'ai pas de monnaie`. ”Monnaie” är en knepig fransk ”falsk vän”, eftersom ”money” och ”monnaie” inte är synonymer. En bättre översättning som en människa kanske skulle välja är `Je n'ai pas d'argent`, eftersom den bättre förmedlar innebörden att du inte har några pengar (snarare än ”växel”, vilket är betydelsen av ”monnaie”).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/sv/monnaie.606c5fa8369d5c3b.webp)
 
 > Bild av [Jen Looper](https://twitter.com/jenlooper)
 
-Om en ML-modell har tillräckligt många mänskliga översättningar att bygga en modell på, kan den förbättra översättningens noggrannhet genom att identifiera vanliga mönster i texter som tidigare har översatts av experttalare av båda språken.
+Om en ML-modell tränas på tillräckligt många mänskliga översättningar kan den förbättra översättningarnas korrekthet genom att identifiera vanliga mönster i texter som tidigare har översatts av expertöversättare som behärskar båda språken.
 
-### Övning - översättning
+### Valfri övning – maskinöversättning
 
-Du kan använda `TextBlob` för att översätta meningar. Prova den berömda första raden i **Pride and Prejudice**:
+`TextBlob.translate()` togs bort i TextBlob 0.18.0. De lokala sentimentövningarna nedan använder `TextBlob` och kräver ingen översättningstjänst. Om du vill utforska maskinöversättning kan du välja att använda `GoogleTranslator` från `deep-translator` biblioteket.
+
+Direktöversättning är valfritt. Om du har internetåtkomst och Google Translate är tillgängligt installerar du biblioteken i din aktiva Python-miljö:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Prova den berömda första raden i **Stolthet och fördom**. När du kör det här exemplet skickas meningen till Googles externa översättningstjänst. Använd därför endast den här publicerade texten av Jane Austen, aldrig personlig, privat eller känslig text:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` gör ett ganska bra jobb med översättningen: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate kan ge en översättning som: ”C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!”. Det här är ett exempel, inte ett resultat från din aktuella körning. Det exakta resultatet kan ändras när tjänsten uppdateras.
 
-Det kan hävdas att TextBlobs översättning är mycket mer exakt än den franska översättningen från 1932 av V. Leconte och Ch. Pressoir:
+Jämför den med den franska översättningen från 1932 av V. Leconte och Ch. Pressoir:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+”C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.”
 
-I detta fall gör den ML-baserade översättningen ett bättre jobb än den mänskliga översättaren, som onödigt lägger ord i den ursprungliga författarens mun för 'tydlighet'.
+Versionen från 1932 innehåller detaljer utöver den ursprungliga meningen. Använd exemplen för att fundera på hur olika översättningsval kan påverka betydelse och sammanhang. Varken maskinöversättning eller mänsklig översättning är alltid bättre.
 
-> Vad händer här? Och varför är TextBlob så bra på översättning? Jo, bakom kulisserna använder den Google Translate, en sofistikerad AI som kan analysera miljontals fraser för att förutsäga de bästa strängarna för uppgiften. Det finns inget manuellt arbete här, och du behöver en internetanslutning för att använda `blob.translate`.
+> Vad är det som händer här? I bakgrunden `GoogleTranslator` används Google Translate, en avancerad AI som kan analysera miljontals fraser för att förutsäga de bästa formuleringarna för uppgiften. Det här exemplet kräver internetanslutning men ingen API-nyckel. Texten skickas till en extern tjänst, så använd inte känslig eller privat text. Tjänstens tillgänglighet och anropsbegränsningar kan påverka övningen.
 
-✅ Prova några fler meningar. Vilken är bättre, ML eller mänsklig översättning? I vilka fall?
+Om du inte kommer åt Google Translate, eller om tjänsten inte är tillgänglig eller har nått sin anropsgräns, hoppar du över direktöversättningen och använder de två exemplen ovan. Du behöver inte kunna franska eller installera något bibliotek: den engelska meningen säger att en rik, ogift man förväntas vilja ha en hustru. Texten från 1932 fortsätter med att beskriva hur grannarna betraktar honom som en möjlig make åt sina döttrar. Det sammanhanget kan hjälpa dig att diskutera betydelsen, men en längre text är inte i sig ett tecken på korrekthet eller ton. Fundera sedan på följande:
+
+- Vilka idéer från den engelska meningen finns med i respektive exempel? Vilken ytterligare idé finns med i texten från 1932?
+- Hur påverkar det tillagda sammanhanget betydelsen och korrektheten?
+- Vad kan du lägga märke till när det gäller längd och formuleringar? Vilka bedömningar av den exakta betydelsen eller tonen skulle kräva att du kan franska?
+- Blir en översättning automatiskt bättre om man lägger till detaljer? Varför eller varför inte?
+
+✅ Om direktöversättning är tillgänglig kan du prova några fler meningar. Jämför resultaten med exemplen och diskutera när olika översättningsval kan vara användbara.
 
 ## Sentimentanalys
 
-Ett annat område där maskininlärning kan fungera mycket bra är sentimentanalys. Ett icke-ML-tillvägagångssätt för sentiment är att identifiera ord och fraser som är 'positiva' och 'negativa'. Sedan, givet en ny text, beräkna det totala värdet av de positiva, negativa och neutrala orden för att identifiera det övergripande sentimentet. 
+Ett annat område där maskininlärning kan fungera mycket bra är sentimentanalys. Ett sätt att analysera sentiment utan ML är att identifiera ord och fraser som är ”positiva” respektive ”negativa”. När du sedan får en ny text beräknar du det sammanlagda värdet för de positiva, negativa och neutrala orden för att avgöra textens övergripande sentiment. 
 
-Detta tillvägagångssätt är lätt att lura, som du kanske har sett i Marvin-uppgiften – meningen `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` är en sarkastisk, negativ mening, men den enkla algoritmen upptäcker 'great', 'wonderful', 'glad' som positiva och 'waste', 'lost' och 'dark' som negativa. Det övergripande sentimentet påverkas av dessa motstridiga ord.
+Det här tillvägagångssättet är lätt att lura, vilket du kanske såg i Marvin-uppgiften – meningen `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` uttrycker ett sarkastiskt, negativt sentiment, men den enkla algoritmen uppfattar ”great”, ”wonderful” och ”glad” som positiva och ”waste”, ”lost” och ”dark” som negativa. Det övergripande sentimentet påverkas av dessa motstridiga ord.
 
-✅ Stanna upp en stund och fundera på hur vi som människor förmedlar sarkasm. Tonfallet spelar en stor roll. Försök att säga frasen "Well, that film was awesome" på olika sätt för att upptäcka hur din röst förmedlar betydelse.
+✅ Stanna upp en stund och fundera på hur vi människor förmedlar sarkasm. Röstens tonfall spelar en stor roll. Försök säga frasen ”Well, that film was awesome” på olika sätt och upptäck hur rösten förmedlar betydelse.
 
-### ML-metoder
+### Metoder med ML
 
-ML-tillvägagångssättet skulle vara att manuellt samla negativa och positiva textkroppar – tweets, filmrecensioner eller något annat där en människa har gett ett betyg *och* en skriftlig åsikt. Sedan kan NLP-tekniker tillämpas på åsikter och betyg, så att mönster framträder (t.ex. positiva filmrecensioner tenderar att innehålla frasen 'Oscar worthy' oftare än negativa filmrecensioner, eller positiva restaurangrecensioner säger 'gourmet' mycket oftare än 'disgusting').
+Med ML skulle man manuellt samla in positiva och negativa texter – inlägg på sociala medier, filmrecensioner eller vad som helst där en människa har satt ett betyg *och* en skriftlig åsikt. Sedan kan NLP-tekniker tillämpas på åsikterna och betygen, så att mönster framträder (till exempel innehåller positiva filmrecensioner oftare frasen ”Oscar worthy” än negativa filmrecensioner, och positiva restaurangrecensioner använder ”gourmet” mycket oftare än ”disgusting”).
 
-> ⚖️ **Exempel**: Om du arbetade på en politikers kontor och det fanns en ny lag som diskuterades, kanske väljare skrev till kontoret med e-post som stödjer eller motsätter sig den nya lagen. Låt oss säga att du fick i uppdrag att läsa e-posten och sortera dem i två högar, *för* och *emot*. Om det fanns många e-postmeddelanden kanske du skulle känna dig överväldigad av att försöka läsa alla. Skulle det inte vara trevligt om en bot kunde läsa dem åt dig, förstå dem och berätta i vilken hög varje e-postmeddelande hörde hemma? 
+> ⚖️ **Exempel**: Om du arbetade på en politikers kontor och en ny lag diskuterades kanske väljare skulle mejla kontoret både för och emot den aktuella lagen. Anta att du får i uppgift att läsa mejlen och sortera dem i två högar: *för* och *emot*. Om det kom in många mejl skulle det kännas överväldigande att försöka läsa dem allihop. Vore det inte bra om en bot kunde läsa dem åt dig, förstå dem och tala om i vilken hög varje mejl hörde hemma? 
 > 
-> Ett sätt att uppnå detta är att använda maskininlärning. Du skulle träna modellen med en del av *emot*-e-posten och en del av *för*-e-posten. Modellen skulle tendera att associera fraser och ord med emot-sidan och för-sidan, *men den skulle inte förstå något av innehållet*, bara att vissa ord och mönster var mer sannolika att dyka upp i en *emot*- eller en *för*-e-post. Du skulle kunna testa den med några e-postmeddelanden som du inte hade använt för att träna modellen och se om den kom till samma slutsats som du gjorde. Sedan, när du var nöjd med modellens noggrannhet, skulle du kunna bearbeta framtida e-postmeddelanden utan att behöva läsa varje enskilt.
+> Ett sätt att göra det är att använda maskininlärning. Du skulle träna modellen med en del av *emot* mejlen och en del av *för* mejlen. Modellen skulle tendera att koppla fraser och ord till antingen emot- eller för-sidan, *men den skulle inte förstå innehållet*, utan bara att vissa ord och mönster oftare förekom i ett *mejl som var emot* eller ett *mejl som var för* . Du skulle kunna testa den med mejl som du inte använt för att träna modellen och se om den kom fram till samma slutsats som du. När du väl var nöjd med modellens korrekthet skulle du kunna behandla framtida mejl utan att behöva läsa vart och ett.
 
-✅ Låter denna process som processer du har använt i tidigare lektioner?
+✅ Påminner den här processen om sådant du har gjort i tidigare lektioner?
 
-## Övning - sentimentala meningar
+## Övning – meningar med sentiment
 
-Sentiment mäts med en *polaritet* från -1 till 1, där -1 är det mest negativa sentimentet och 1 är det mest positiva. Sentiment mäts också med en 0 - 1-skala för objektivitet (0) och subjektivitet (1).
+Sentiment mäts med en *polaritet* från -1 till 1, där -1 är det mest negativa sentimentet och 1 det mest positiva. Sentiment mäts också med ett värde från 0 till 1 för objektivitet (0) och subjektivitet (1).
 
-Titta igen på Jane Austens *Pride and Prejudice*. Texten finns här på [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Exemplet nedan visar ett kort program som analyserar sentimentet i första och sista meningarna från boken och visar dess sentimentpolaritet och subjektivitets-/objektivitetsvärde.
+Ta en ny titt på Jane Austens *Stolthet och fördom*. Texten finns tillgänglig här på [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Exemplet nedan visar ett kort program som analyserar sentimentet i bokens första och sista mening och visar polariteten och subjektiviteten/samt objektiviteten.
 
-Du bör använda `TextBlob`-biblioteket (beskrivet ovan) för att bestämma `sentiment` (du behöver inte skriva din egen sentimentkalkylator) i följande uppgift.
+Den här övningen körs lokalt med TextBlob, som ingår i [kursens krav](../../../../requirements.txt). Om du bara gör den här övningen installerar du det med `python -m pip install textblob` i din aktiva miljö. Du behöver inte hämta boken eller `deep-translator` beräkna sentimentvärdet för de här två meningarna.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Du ser följande utdata:
+Läs av `polarity` och `subjectivity` värdena som skrivs ut intill varje mening. Vilken mening bedömer TextBlob som mer positiv? Jämför det resultatet med din egen tolkning av orden *good fortune* och *warmest gratitude*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Utmaning – undersök sentimentpolariteten
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Utmaning - kontrollera sentimentpolaritet
-
-Din uppgift är att avgöra, med hjälp av sentimentpolaritet, om *Pride and Prejudice* har fler absolut positiva meningar än absolut negativa. För denna uppgift kan du anta att ett polaritetsvärde på 1 eller -1 är absolut positivt eller negativt.
+Din uppgift är att med hjälp av sentimentpolaritet ta reda på om *Stolthet och fördom* innehåller fler helt positiva meningar än helt negativa. I den här uppgiften kan du anta att ett polaritetsvärde på 1 respektive -1 betyder helt positivt respektive helt negativt.
 
 **Steg:**
 
-1. Ladda ner en [kopia av Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) från Project Gutenberg som en .txt-fil. Ta bort metadata i början och slutet av filen, så att endast originaltexten återstår.
-2. Öppna filen i Python och extrahera innehållet som en sträng.
-3. Skapa en TextBlob med boksträngen.
-4. Analysera varje mening i boken i en loop.
-   1. Om polariteten är 1 eller -1, lagra meningen i en array eller lista med positiva eller negativa meddelanden.
-5. I slutet, skriv ut alla positiva meningar och negativa meningar (separat) och antalet av varje.
+1. Välj **Plain Text UTF-8** på [boksidan på Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Spara den som `pride.txt` bredvid den notebook du ska köra. Ta bort metadata i början och slutet så att bara bokens text återstår. För den här övningen med hela boken behöver TextBlob också NLTK:s engelska meningsdelare: kör `python -m nltk.downloader punkt_tab` en gång i din aktiva miljö.
+2. Öppna filen i Python och hämta innehållet som en sträng
+3. Skapa ett TextBlob-objekt med boksträngen
+4. Analysera varje mening i boken i en loop
+   1. Om polariteten är 1 eller -1 lagrar du meningen i en array eller lista med positiva eller negativa meddelanden
+5. Skriv till sist ut alla positiva och negativa meningar (var för sig) och antalet av varje sort.
 
-Här är en [lösning](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Här är en exempel- [lösning](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Kunskapskontroll
 
-1. Sentimentet baseras på ord som används i meningen, men *förstår* koden orden?
-2. Tycker du att sentimentpolariteten är korrekt, eller med andra ord, håller du *med* om poängen?
-   1. Håller du i synnerhet med eller inte med den absoluta **positiva** polariteten i följande meningar?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentimentet baseras på orden i meningen, men förstår koden *orden* ?
+2. Tycker du att sentimentpolariteten stämmer, eller med andra ord: *håller du med* om värdena?
+   1. I synnerhet, håller du med om eller invänder du mot den helt **positiva** polariteten i följande meningar?
+      * ”Vilken utmärkt far ni har, flickor!”, sade hon när dörren hade stängts.
+      * ”Jag antar att er granskning av mr Darcy är avslutad”, sade miss Bingley. ”Och vad är resultatet, om jag får fråga?” ”Jag är helt övertygad om att mr Darcy inte har något fel.
+      * Så märkligt sådant här kan hända!
+      * Jag avskyr sådant där mer än något annat i världen.
+      * Charlotte är sannerligen en utmärkt hushållerska.
+      * ”Det här är verkligen underbart”!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. De nästa tre meningarna fick en absolut positiv sentiment, men vid närmare granskning är de inte positiva meningar. Varför trodde sentimentanalysen att de var positiva meningar?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Håller du med eller inte med den absoluta **negativa** polariteten i följande meningar?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. De följande tre meningarna fick ett absolut positivt sentimentvärde, men vid närmare läsning är de inte positiva meningar. Varför trodde sentimentanalysen att de var positiva?
+      * Glad blir jag när hans vistelse på Netherfield är över!” ”Jag önskar att jag kunde säga något för att trösta dig”, svarade Elizabeth; ”men det står helt utanför min makt.
+      * Om jag bara kunde se dig lycklig!
+      * Vår bedrövelse, kära Lizzy, är mycket stor.
+   3. Håller du med om eller motsätter du dig den absoluta **negativa** polariteten i följande meningar?
+      - Alla äcklas av hans stolthet.
+      - ”Jag skulle vilja veta hur han beter sig bland främlingar.” ”Det ska du få höra – men bered dig på något mycket förfärligt.”
+      - Pausen var förfärlig för Elizabeth.
+      - Det skulle vara förfärligt!
 
-✅ Alla som är förtjusta i Jane Austen förstår att hon ofta använder sina böcker för att kritisera de mer löjliga aspekterna av det engelska regentsamhället. Elizabeth Bennett, huvudpersonen i *Pride and Prejudice*, är en skarp social observatör (som författaren) och hennes språk är ofta starkt nyanserat. Till och med Mr. Darcy (kärleksintresset i berättelsen) noterar Elizabeths lekfulla och retfulla användning av språket: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Alla Jane Austen-entusiaster vet att hon ofta använder sina böcker för att kritisera de mer löjliga aspekterna av det engelska samhället under regenttiden. Elizabeth Bennett, huvudpersonen i *Stolthet och fördom*, är en skarp iakttagare av samhället (precis som författaren) och hennes språk är ofta rikt på nyanser. Till och med mr Darcy (, berättelsens kärleksintresse,) lägger märke till Elizabeths lekfulla och retfulla språkbruk: ”Jag har känt dig tillräckligt länge för att veta att du finner stort nöje i att då och då hävda åsikter som faktiskt inte är dina egna.”
 
 ---
 
 ## 🚀Utmaning
 
-Kan du göra Marvin ännu bättre genom att extrahera andra funktioner från användarinmatningen?
+Kan du göra Marvin ännu bättre genom att extrahera andra egenskaper från användarens indata?
 
-## [Eftertest](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Recension & Självstudier
-Det finns många sätt att extrahera sentiment från text. Tänk på de affärsapplikationer som kan dra nytta av denna teknik. Fundera på hur det kan gå fel. Läs mer om sofistikerade företagsklara system som analyserar sentiment, såsom [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Testa några av meningarna från Stolthet och fördom ovan och se om det kan upptäcka nyanser.
+## Repetition och självstudier
 
-## Uppgift
+Det finns många sätt att uppskatta sentiment från text. Tänk på affärstillämpningar som skulle kunna använda den här tekniken och hur de skulle kunna gå snett. Gå tillbaka till *Stolthet och fördom* exemplen ovan: vilket sammanhang eller vilken nyans missar en poäng baserad på ord?
+
+## Uppgift 
 
 [Poetisk frihet](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

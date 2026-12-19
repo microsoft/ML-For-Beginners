@@ -1,26 +1,26 @@
-# บทนำสู่การพยากรณ์ลำดับเวลา
+# ความรู้เบื้องต้นเกี่ยวกับการพยากรณ์อนุกรมเวลา
 
-การพยากรณ์ลำดับเวลาคืออะไร? คือการทำนายเหตุการณ์ในอนาคตโดยการวิเคราะห์แนวโน้มจากอดีต
+การพยากรณ์อนุกรมเวลาคืออะไร? เป็นการคาดการณ์เหตุการณ์ในอนาคตโดยวิเคราะห์แนวโน้มจากอดีต
 
-## หัวข้อภูมิภาค: การใช้ไฟฟ้าทั่วโลก ✨
+## หัวข้อประจำภูมิภาค: การใช้ไฟฟ้าทั่วโลก ✨
 
-ในสองบทเรียนนี้ คุณจะได้แนะนำเกี่ยวกับการพยากรณ์ลำดับเวลา ซึ่งเป็นสาขาที่ค่อนข้างไม่ค่อยเป็นที่รู้จักนักในด้านการเรียนรู้ของเครื่อง แต่มีคุณค่าอย่างมากสำหรับอุตสาหกรรมและการใช้งานในธุรกิจ รวมถึงสาขาอื่น ๆ ในขณะที่เครือข่ายประสาทเทียมสามารถใช้เพื่อเสริมประสิทธิภาพของโมเดลเหล่านี้ เราจะศึกษาพวกมันในบริบทของการเรียนรู้ของเครื่องแบบคลาสสิกเนื่องจากโมเดลเหล่านี้ช่วยในการทำนายผลการดำเนินงานในอนาคตจากอดีต
+ในบทเรียนสองบทนี้ คุณจะได้รู้จักการพยากรณ์อนุกรมเวลา ซึ่งเป็นแขนงหนึ่งของแมชชีนเลิร์นนิงที่ไม่ค่อยเป็นที่รู้จักนัก แต่มีคุณค่าอย่างยิ่งต่อการประยุกต์ใช้ในภาคอุตสาหกรรมและธุรกิจ รวมถึงสาขาอื่น ๆ แม้จะสามารถใช้โครงข่ายประสาทเทียมเพื่อเพิ่มประสิทธิภาพของโมเดลเหล่านี้ได้ แต่เราจะศึกษาเรื่องนี้ในบริบทของแมชชีนเลิร์นนิงแบบดั้งเดิม ซึ่งโมเดลจะช่วยคาดการณ์ผลการดำเนินงานในอนาคตจากข้อมูลในอดีต
 
-โฟกัสในภูมิภาคของเราคือการใช้ไฟฟ้าทั่วโลก ชุดข้อมูลที่น่าสนใจในการเรียนรู้เกี่ยวกับการพยากรณ์การใช้พลังงานไฟฟ้าในอนาคตโดยพิจารณาจากรูปแบบการใช้โหลดในอดีต คุณจะเห็นว่าการพยากรณ์ประเภทนี้สามารถช่วยได้อย่างมากในสภาพแวดล้อมธุรกิจ
+หัวข้อระดับภูมิภาคของเราคือการใช้ไฟฟ้าทั่วโลก ซึ่งเป็นชุดข้อมูลที่น่าสนใจสำหรับเรียนรู้การพยากรณ์ปริมาณการใช้ไฟฟ้าในอนาคตจากรูปแบบการใช้ไฟฟ้าในอดีต คุณจะเห็นได้ว่าการพยากรณ์ลักษณะนี้มีประโยชน์อย่างยิ่งในสภาพแวดล้อมทางธุรกิจ
 
-![electric grid](../../../translated_images/th/electric-grid.0c21d5214db09ffa.webp)
+![โครงข่ายไฟฟ้า](../../../translated_images/th/electric-grid.0c21d5214db09ffa.webp)
 
-ภาพโดย [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ของเสาไฟฟ้าบนถนนในรัฐราชสถาน บน [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+ภาพถ่ายโดย [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ของเสาไฟฟ้าริมถนนในรัฐราชสถาน บน [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## บทเรียน
 
-1. [บทนำสู่การพยากรณ์ลำดับเวลา](1-Introduction/README.md)
-2. [การสร้างโมเดลลำดับเวลา ARIMA](2-ARIMA/README.md)
-3. [การสร้างโมเดล Support Vector Regressor สำหรับการพยากรณ์ลำดับเวลา](3-SVR/README.md)
+1. [ความรู้เบื้องต้นเกี่ยวกับการพยากรณ์อนุกรมเวลา](1-Introduction/README.md)
+2. [การสร้างโมเดลอนุกรมเวลา ARIMA](2-ARIMA/README.md)
+3. [การสร้าง Support Vector Regressor สำหรับการพยากรณ์อนุกรมเวลา](3-SVR/README.md)
 
-## เครดิต
+## กิตติกรรมประกาศ
 
-"บทนำสู่การพยากรณ์ลำดับเวลา" เขียนอย่างรวดเร็วโดย ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) และ [Jen Looper](https://twitter.com/jenlooper) โน้ตบุ๊คเหล่านี้เผยแพร่ออนไลน์ครั้งแรกใน [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ซึ่งเขียนโดย Francesca Lazzeri ตอนบทเรียน SVR เขียนโดย [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+"ความรู้เบื้องต้นเกี่ยวกับการพยากรณ์อนุกรมเวลา" เขียนร่วมกับ ⚡️ โดย [Francesca Lazzeri](https://twitter.com/frlazzeri) และ [Jen Looper](https://twitter.com/jenlooper). สมุดบันทึกเหล่านี้เผยแพร่ทางออนไลน์ครั้งแรกใน [คลัง Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ซึ่งเดิมเขียนโดย Francesca Lazzeri บทเรียน SVR เขียนโดย [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

@@ -1,175 +1,178 @@
-# Postscript: Modellfelsökning i maskininlärning med komponenter från Responsible AI-dashboarden
+# Efterskrift: Felsökning av modeller inom maskininlärning med hjälp av komponenter i Responsible AI-instrumentpanelen
+ 
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
+## [Förkunskapstest](https://ff-quizzes.netlify.app/en/ml/)
+ 
 ## Introduktion
 
-Maskininlärning påverkar våra dagliga liv. AI hittar sin väg in i några av de mest betydelsefulla systemen som påverkar oss som individer och vårt samhälle, från sjukvård, finans, utbildning och anställning. Till exempel används system och modeller i dagliga beslutsprocesser, såsom diagnoser inom sjukvården eller att upptäcka bedrägerier. Följaktligen möts framstegen inom AI och dess snabba adoption av förändrade samhällsförväntningar och ökande regleringar. Vi ser ständigt områden där AI-system inte lever upp till förväntningarna; de avslöjar nya utmaningar, och regeringar börjar reglera AI-lösningar. Därför är det viktigt att dessa modeller analyseras för att säkerställa rättvisa, pålitliga, inkluderande, transparenta och ansvarsfulla resultat för alla.
+Maskininlärning påverkar vår vardag. AI hittar in i några av de viktigaste systemen som påverkar oss som individer och vårt samhälle, från hälso- och sjukvård, finans och utbildning till arbetsmarknaden. System och modeller används till exempel för dagliga beslut, som att ställa diagnoser eller upptäcka bedrägerier. Därför möts framstegen inom AI och det snabbare införandet av nya samhällsförväntningar och allt fler regleringar. Vi ser ständigt områden där AI-system inte lever upp till förväntningarna, skapar nya utmaningar och får myndigheter att börja reglera AI-lösningar. Därför är det viktigt att analysera dessa modeller för att uppnå rättvisa, tillförlitliga, inkluderande, transparenta och ansvarsfulla resultat för alla.
 
-I denna kurs kommer vi att titta på praktiska verktyg som kan användas för att bedöma om en modell har problem med ansvarsfull AI. Traditionella felsökningstekniker inom maskininlärning tenderar att baseras på kvantitativa beräkningar, såsom aggregerad noggrannhet eller genomsnittlig felkostnad. Föreställ dig vad som kan hända när datan du använder för att bygga dessa modeller saknar vissa demografiska grupper, såsom ras, kön, politiska åsikter, religion, eller oproportionerligt representerar sådana grupper. Vad händer när modellens resultat tolkas som att gynna vissa demografiska grupper? Detta kan leda till över- eller underrepresentation av dessa känsliga egenskapsgrupper, vilket resulterar i rättvise-, inkluderings- eller tillförlitlighetsproblem från modellen. En annan faktor är att maskininlärningsmodeller ofta betraktas som "svarta lådor", vilket gör det svårt att förstå och förklara vad som driver modellens förutsägelser. Alla dessa är utmaningar som dataforskare och AI-utvecklare står inför när de saknar tillräckliga verktyg för att felsöka och bedöma rättvisan eller tillförlitligheten hos en modell.
+I den här kursplanen tittar vi på praktiska verktyg som kan användas för att bedöma om en modell har problem kopplade till ansvarsfull AI. Traditionella tekniker för felsökning av maskininlärning bygger ofta på kvantitativa beräkningar, till exempel sammanvägd träffsäkerhet eller genomsnittlig felavvikelse. Tänk dig vad som kan hända om data som används för att bygga dessa modeller saknar vissa demografiska grupper, till exempel utifrån ras, kön, politisk åskådning eller religion, eller om sådana grupper är oproportionerligt representerade. Vad händer om modellens resultat tolkas så att de gynnar en viss demografisk grupp? Det kan leda till att dessa känsliga egenskapsgrupper över- eller underrepresenteras, vilket i sin tur skapar problem med modellens rättvisa, inkludering eller tillförlitlighet. En annan faktor är att maskininlärningsmodeller betraktas som svarta lådor, vilket gör det svårt att förstå och förklara vad som ligger bakom en modells förutsägelser. Allt detta är utmaningar som dataforskare och AI-utvecklare ställs inför när de saknar lämpliga verktyg för att felsöka och bedöma en modells rättvisa eller tillförlitlighet.
 
-I denna lektion kommer du att lära dig att felsöka dina modeller med hjälp av:
+I den här lektionen får du lära dig att felsöka dina modeller med hjälp av:
 
-- **Felsanalys**: identifiera var i din datadistribution modellen har höga felfrekvenser.
-- **Modellöversikt**: utför jämförande analyser mellan olika datakohorter för att upptäcka skillnader i modellens prestationsmått.
-- **Dataanalys**: undersök var det kan finnas över- eller underrepresentation i din data som kan snedvrida modellen till att gynna en demografisk grupp framför en annan.
-- **Egenskapsbetydelse**: förstå vilka egenskaper som driver modellens förutsägelser på en global eller lokal nivå.
+-	**Felanalys**: identifiera var i din datafördelning modellen har höga felfrekvenser.
+-	**Modellöversikt**: utföra jämförande analyser mellan olika datakohorter för att upptäcka skillnader i modellens prestandamått.
+-	**Dataanalys**: undersöka var dina data kan vara över- eller underrepresenterade, vilket kan göra att modellen gynnar en demografisk grupp framför en annan.
+-	**Egenskapsvikt**: förstå vilka egenskaper som påverkar modellens förutsägelser på global eller lokal nivå.
 
 ## Förkunskaper
 
-Som förkunskap, vänligen granska [Responsible AI tools for developers](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Ta först del av översikten över [Responsible AI-verktyg för utvecklare](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif om Responsible AI Tools](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF om Responsible AI-verktyg](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
-## Felsanalys
+## Felanalys
 
-Traditionella prestationsmått för modeller som används för att mäta noggrannhet är oftast beräkningar baserade på korrekta kontra felaktiga förutsägelser. Till exempel kan det anses vara en bra prestation att fastställa att en modell är korrekt 89 % av tiden med en felkostnad på 0,001. Fel är dock ofta inte jämnt fördelade i din underliggande dataset. Du kan få en modellnoggrannhet på 89 %, men upptäcka att det finns olika områden i din data där modellen misslyckas 42 % av tiden. Konsekvensen av dessa felmönster med vissa datagrupper kan leda till rättvise- eller tillförlitlighetsproblem. Det är avgörande att förstå områden där modellen presterar bra eller inte. De dataområden där det finns ett högt antal felaktigheter i din modell kan visa sig vara en viktig demografisk grupp.
+Traditionella mått på modellprestanda som används för att mäta träffsäkerhet baseras oftast på beräkningar av korrekta jämfört med felaktiga förutsägelser. Exempelvis kan en modell som är träffsäker i 89 % av fallen och har en felavvikelse på 0,001 anses ha god prestanda. Fel är ofta inte jämnt fördelade i den underliggande datamängden. Modellen kan ha en träffsäkerhet på 89 %, men du kan ändå upptäcka olika delar av dina data där modellen misslyckas i 42 % av fallen. Sådana felmönster i vissa datagrupper kan leda till problem med rättvisa eller tillförlitlighet. Det är viktigt att förstå var modellen presterar bra respektive dåligt. De dataområden där modellen har många felaktigheter kan visa sig motsvara en viktig demografisk grupp.  
 
-![Analysera och felsök modellfel](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analysera och felsöka modelfel](../../../../translated_images/sv/ea-error-distribution.117452e1177c1dd8.webp)
 
-Felsanalyskomponenten på RAI-dashboarden illustrerar hur modellfel är fördelade över olika kohorter med en trädvisualisering. Detta är användbart för att identifiera egenskaper eller områden där det finns en hög felfrekvens i din dataset. Genom att se var de flesta av modellens felaktigheter kommer ifrån kan du börja undersöka grundorsaken. Du kan också skapa datakohorter för att utföra analyser. Dessa datakohorter hjälper i felsökningsprocessen för att avgöra varför modellens prestation är bra i en kohort men felaktig i en annan.
+Komponenten Felanalys på RAI-instrumentpanelen visar med en trädvisualisering hur modellens fel är fördelade mellan olika kohorter. Det är användbart för att identifiera egenskaper eller områden i datamängden där felfrekvensen är hög. När du ser varifrån de flesta av modellens felaktigheter kommer kan du börja undersöka grundorsaken. Du kan också skapa datakohorter att analysera. Dessa datakohorter underlättar felsökningen och hjälper dig att ta reda på varför modellen presterar bra i en kohort men gör fel i en annan.   
 
-![Felsanalys](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Felanalys](../../../../translated_images/sv/ea-error-cohort.6886209ea5d438c4.webp)
 
-De visuella indikatorerna på trädkartan hjälper till att snabbare lokalisera problemområden. Till exempel, ju mörkare röd färg en trädnod har, desto högre är felfrekvensen.
+De visuella markeringarna i trädet hjälper dig att snabbare hitta problemområden. Ju mörkare röd nyans en nod i trädet har, desto högre är exempelvis felfrekvensen.  
 
-Värmekarta är en annan visualiseringsfunktion som användare kan använda för att undersöka felfrekvensen med hjälp av en eller två egenskaper för att hitta bidragande faktorer till modellfel över hela datasetet eller kohorter.
+Värmekartan är en annan visualiseringsfunktion som användare kan använda för att undersöka felfrekvensen utifrån en eller två egenskaper och hitta vad som bidrar till modellens fel i en hel datamängd eller i olika kohorter.
 
-![Felsanalys Värmekarta](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Värmekarta för felanalys](../../../../translated_images/sv/ea-heatmap.8d27185e28cee383.webp)
 
-Använd felsanalys när du behöver:
+Använd felanalys när du behöver:
 
-* Få en djup förståelse för hur modellfel är fördelade över en dataset och över flera indata- och egenskapsdimensioner.
-* Bryta ner de aggregerade prestationsmåtten för att automatiskt upptäcka felaktiga kohorter och informera om dina riktade åtgärdssteg.
+* Få en djup förståelse för hur modellens fel är fördelade i en datamängd och över flera indata- och egenskapsdimensioner.
+* Bryta ned sammanvägda prestandamått för att automatiskt upptäcka kohorter med fel och kunna rikta in åtgärderna.
 
 ## Modellöversikt
 
-Att utvärdera en maskininlärningsmodells prestation kräver en holistisk förståelse av dess beteende. Detta kan uppnås genom att granska mer än ett mått, såsom felfrekvens, noggrannhet, återkallelse, precision eller MAE (Mean Absolute Error) för att hitta skillnader bland prestationsmått. Ett prestationsmått kan se bra ut, men felaktigheter kan avslöjas i ett annat mått. Dessutom hjälper jämförelse av måtten för skillnader över hela datasetet eller kohorter till att belysa var modellen presterar bra eller inte. Detta är särskilt viktigt för att se modellens prestation bland känsliga kontra okänsliga egenskaper (t.ex. patientens ras, kön eller ålder) för att upptäcka potentiell orättvisa modellen kan ha. Till exempel kan upptäckten att modellen är mer felaktig i en kohort med känsliga egenskaper avslöja potentiell orättvisa modellen kan ha.
+För att utvärdera en maskininlärningsmodells prestanda behöver man få en helhetsförståelse för dess beteende. Det kan göras genom att granska flera mått, till exempel felfrekvens, träffsäkerhet, återkallelse, precision eller MAE ((medelabsolutfel)) för att hitta skillnader mellan prestandamåtten. Ett prestandamått kan se mycket bra ut, men ett annat mått kan avslöja felaktigheter. Dessutom hjälper det till att visa var modellen presterar bra eller dåligt om man jämför måtten för att hitta skillnader i hela datamängden eller mellan kohorter. Det är särskilt viktigt när man granskar modellens prestanda för känsliga jämfört med okänsliga egenskaper ((till exempel patientens ras, kön eller ålder)) för att upptäcka eventuell orättvisa i modellen. Om man till exempel upptäcker att modellen gör fler fel i en kohort med känsliga egenskaper kan det tyda på att modellen är orättvis.
 
-Modellöversiktskomponenten på RAI-dashboarden hjälper inte bara till att analysera prestationsmåtten för datarepresentationen i en kohort, utan ger användare möjlighet att jämföra modellens beteende över olika kohorter.
+Komponenten Modellöversikt på RAI-instrumentpanelen hjälper inte bara till att analysera prestandamåtten för datarepresentationen i en kohort, utan låter också användare jämföra modellens beteende mellan olika kohorter.
 
-![Datasetkohorter - modellöversikt i RAI-dashboarden](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Datamängdens kohorter – modellöversikt i RAI-instrumentpanelen](../../../../translated_images/sv/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Komponentens egenskapsbaserade analysfunktion gör det möjligt för användare att begränsa datasubgrupper inom en viss egenskap för att identifiera avvikelser på en detaljerad nivå. Till exempel har dashboarden inbyggd intelligens för att automatiskt generera kohorter för en användarvald egenskap (t.ex. *"time_in_hospital < 3"* eller *"time_in_hospital >= 7"*). Detta gör det möjligt för en användare att isolera en viss egenskap från en större datagrupp för att se om den är en nyckelpåverkare av modellens felaktiga resultat.
+Komponentens funktionsbaserade analysfunktion låter användare avgränsa undergrupper av data inom en viss egenskap för att identifiera avvikelser på en detaljerad nivå. Instrumentpanelen har till exempel inbyggd funktionalitet för att automatiskt skapa kohorter utifrån en egenskap som användaren väljer (till exempel *"time_in_hospital < 3"* eller *"time_in_hospital >= 7"*). På så sätt kan en användare isolera en viss egenskap från en större datagrupp och se om den påverkar modellens felaktiga resultat.
 
-![Egenskapskohorter - modellöversikt i RAI-dashboarden](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Egenskapskohorter – modellöversikt i RAI-instrumentpanelen](../../../../translated_images/sv/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Modellöversiktskomponenten stödjer två klasser av skillnadsmått:
+Komponenten Modellöversikt stöder två klasser av skillnadsmått:
 
-**Skillnad i modellprestation**: Dessa mått beräknar skillnaden i värdena för det valda prestationsmåttet över datagrupper. Här är några exempel:
+**Skillnader i modellens prestanda**: Dessa mått beräknar skillnaden ((differensen)) mellan värdena för det valda prestandamåttet i olika undergrupper av data. Här är några exempel:
 
-* Skillnad i noggrannhetsgrad
+* Skillnad i träffsäkerhet
 * Skillnad i felfrekvens
 * Skillnad i precision
 * Skillnad i återkallelse
-* Skillnad i medelfel (MAE)
+* Skillnad i medelabsolutfel (MAE)
 
-**Skillnad i urvalsfrekvens**: Detta mått innehåller skillnaden i urvalsfrekvens (gynnsam förutsägelse) bland datagrupper. Ett exempel på detta är skillnaden i lånegodkännandefrekvens. Urvalsfrekvens betyder andelen datapunkter i varje klass som klassificeras som 1 (i binär klassificering) eller fördelningen av förutsägelsevärden (i regression).
+**Skillnad i urvalsfrekvens**: Detta mått anger skillnaden i urvalsfrekvens ((gynnsam förutsägelse)) mellan undergrupper. Ett exempel är skillnader i beviljandegrad för lån. Urvalsfrekvensen är andelen datapunkter i varje klass som klassificeras som 1 ((vid binär klassificering)) eller fördelningen av förutsägelsevärden ((vid regression).).
 
 ## Dataanalys
 
-> "Om du torterar datan tillräckligt länge kommer den att erkänna vad som helst" - Ronald Coase
+> ”Om man torterar data tillräckligt länge erkänner den vad som helst” – Ronald Coase
 
-Detta uttalande låter extremt, men det är sant att data kan manipuleras för att stödja vilken slutsats som helst. Sådan manipulation kan ibland ske oavsiktligt. Som människor har vi alla fördomar, och det är ofta svårt att medvetet veta när man introducerar fördomar i data. Att garantera rättvisa inom AI och maskininlärning förblir en komplex utmaning.
+Det här påståendet låter extremt, men det stämmer att data kan manipuleras för att stödja vilken slutsats som helst. Ibland sker sådan manipulation oavsiktligt. Som människor har vi alla fördomar, och det är ofta svårt att medvetet märka när vi för in fördomar i data. Att garantera rättvisa inom AI och maskininlärning är fortfarande en komplex utmaning. 
 
-Data är en stor blind fläck för traditionella prestationsmått för modeller. Du kan ha höga noggrannhetspoäng, men detta återspeglar inte alltid den underliggande databias som kan finnas i din dataset. Till exempel, om en dataset med anställda har 27 % kvinnor i ledande positioner i ett företag och 73 % män på samma nivå, kan en AI-modell för jobbannonsering som tränats på denna data främst rikta sig mot en manlig publik för seniora jobbtjänster. Denna obalans i data snedvrider modellens förutsägelse till att gynna ett kön. Detta avslöjar ett rättviseproblem där det finns en könsbias i AI-modellen.
+Data är en stor blind fläck för traditionella mått på modellprestanda. Du kan ha höga träffsäkerhetsvärden, men det återspeglar inte alltid underliggande snedfördelningar i datamängden. Om en datamängd över anställda exempelvis visar att 27 % av kvinnorna på ett företag har chefsbefattningar, jämfört med 73 % av männen på samma nivå, kan en AI-modell för jobbannonser som tränas på dessa data rikta sig främst till män för chefsjobb på högre nivå. Denna obalans i data snedvred modellens förutsägelser till förmån för ett kön. Det visar på ett problem med rättvisa: AI-modellen har en könsbias.  
 
-Dataanalyskomponenten på RAI-dashboarden hjälper till att identifiera områden där det finns över- och underrepresentation i datasetet. Den hjälper användare att diagnostisera grundorsaken till fel och rättviseproblem som introducerats från dataobalanser eller brist på representation av en viss datagrupp. Detta ger användare möjlighet att visualisera dataset baserat på förutsagda och faktiska resultat, felgrupper och specifika egenskaper. Ibland kan upptäckten av en underrepresenterad datagrupp också avslöja att modellen inte lär sig väl, vilket leder till höga felaktigheter. Att ha en modell med databias är inte bara ett rättviseproblem utan visar att modellen inte är inkluderande eller pålitlig.
+Komponenten Dataanalys på RAI-instrumentpanelen hjälper till att identifiera områden där datamängden är över- eller underrepresenterad. Den hjälper användare att diagnostisera grundorsaken till fel och problem med rättvisa som uppstår på grund av obalanser i data eller att en viss datagrupp saknas. Användare kan visualisera datamängder utifrån förutsagda och faktiska resultat, felgrupper och specifika egenskaper. Ibland kan upptäckten av en underrepresenterad datagrupp också visa att modellen inte lär sig tillräckligt bra, vilket förklarar den höga andelen felaktigheter. En modell med bias i data innebär inte bara ett problem med rättvisa, utan visar också att modellen inte är inkluderande eller tillförlitlig.
 
-![Dataanalyskomponent på RAI-dashboarden](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Komponenten Dataanalys på RAI-instrumentpanelen](../../../../translated_images/sv/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+
 
 Använd dataanalys när du behöver:
 
-* Utforska din datasets statistik genom att välja olika filter för att dela upp din data i olika dimensioner (även kallade kohorter).
-* Förstå fördelningen av din dataset över olika kohorter och egenskapsgrupper.
-* Avgöra om dina upptäckter relaterade till rättvisa, felsanalys och kausalitet (härledda från andra dashboardkomponenter) är ett resultat av din datasets fördelning.
-* Besluta i vilka områden du ska samla in mer data för att minska fel som kommer från representationsproblem, etikettbrus, egenskapsbrus, etikettbias och liknande faktorer.
+* Utforska statistik om datamängden genom att välja olika filter för att dela upp data i olika dimensioner ((så kallade kohorter)).
+* Förstå hur datamängden är fördelad mellan olika kohorter och egenskapsgrupper.
+* Ta reda på om dina resultat om rättvisa, felanalys och kausalitet (som härletts från andra komponenter på instrumentpanelen) beror på hur datamängden är fördelad.
+* Avgöra inom vilka områden mer data bör samlas in för att minska fel som beror på representativitetsproblem, brus i etiketter, brus i egenskaper, etikettbias och liknande faktorer.
 
-## Modelltolkning
+## Modelltolkbarhet
 
-Maskininlärningsmodeller tenderar att vara "svarta lådor". Att förstå vilka nyckeldataegenskaper som driver en modells förutsägelse kan vara utmanande. Det är viktigt att ge transparens kring varför en modell gör en viss förutsägelse. Till exempel, om ett AI-system förutspår att en diabetiker riskerar att bli återinlagd på sjukhus inom mindre än 30 dagar, bör det kunna ge stödjande data som ledde till dess förutsägelse. Att ha stödjande dataindikatorer ger transparens för att hjälpa kliniker eller sjukhus att kunna fatta välgrundade beslut. Dessutom gör det möjligt att förklara varför en modell gjorde en förutsägelse för en enskild patient att ansvarstagande med hälsoregleringar. När du använder maskininlärningsmodeller på sätt som påverkar människors liv är det avgörande att förstå och förklara vad som påverkar en modells beteende. Modellförklarbarhet och tolkning hjälper till att besvara frågor i scenarier såsom:
+Maskininlärningsmodeller betraktas ofta som svarta lådor. Det kan vara svårt att förstå vilka viktiga dataegenskaper som påverkar modellens förutsägelser. Det är viktigt att förklara varför en modell gör en viss förutsägelse. Om ett AI-system till exempel förutsäger att en patient med diabetes riskerar att bli återinlagd på sjukhus inom 30 dagar, bör systemet kunna visa vilka data som ligger bakom förutsägelsen. Sådana underlag ökar transparensen och hjälper kliniker och sjukhus att fatta välgrundade beslut. Att kunna förklara varför modellen gjorde en förutsägelse för en enskild patient bidrar dessutom till ansvarsskyldighet enligt hälsoregleringar. När du använder maskininlärningsmodeller på sätt som påverkar människors liv är det avgörande att förstå och förklara vad som påverkar modellens beteende. Förklarbarhet och tolkbarhet hos modeller hjälper till att besvara frågor i situationer som:
 
-* Modellfelsökning: Varför gjorde min modell detta misstag? Hur kan jag förbättra min modell?
-* Människa-AI-samarbete: Hur kan jag förstå och lita på modellens beslut?
-* Regelöverensstämmelse: Uppfyller min modell juridiska krav?
+* Felsökning av modeller: Varför gjorde modellen det här misstaget? Hur kan jag förbättra modellen?
+* Samarbete mellan människa och AI: Hur kan jag förstå och lita på modellens beslut?
+* Efterlevnad av regler: Uppfyller modellen de juridiska kraven?
 
-Egenskapsbetydelsekomponenten på RAI-dashboarden hjälper dig att felsöka och få en omfattande förståelse för hur en modell gör förutsägelser. Det är också ett användbart verktyg för maskininlärningsproffs och beslutsfattare att förklara och visa bevis på egenskaper som påverkar modellens beteende för regelöverensstämmelse. Nästa steg är att användare kan utforska både globala och lokala förklaringar för att validera vilka egenskaper som driver en modells förutsägelse. Globala förklaringar listar de viktigaste egenskaperna som påverkat modellens övergripande förutsägelse. Lokala förklaringar visar vilka egenskaper som ledde till en modells förutsägelse för ett enskilt fall. Möjligheten att utvärdera lokala förklaringar är också användbar vid felsökning eller granskning av ett specifikt fall för att bättre förstå och tolka varför en modell gjorde en korrekt eller felaktig förutsägelse.
+Komponenten Egenskapsvikt på RAI-instrumentpanelen hjälper dig att felsöka och få en heltäckande förståelse för hur en modell gör förutsägelser. Det är också ett användbart verktyg för yrkesverksamma inom maskininlärning och beslutsfattare, som kan förklara och visa vilka egenskaper som påverkar modellens beteende för att uppfylla regelkrav. Användare kan sedan utforska både globala och lokala förklaringar för att kontrollera vilka egenskaper som påverkar modellens förutsägelser. Globala förklaringar visar de viktigaste egenskaperna som påverkat modellens övergripande förutsägelser. Lokala förklaringar visar vilka egenskaper som ledde till modellens förutsägelse i ett enskilt fall. Möjligheten att utvärdera lokala förklaringar är också användbar vid felsökning eller granskning av ett specifikt fall, så att man bättre kan förstå och tolka varför modellen gjorde en korrekt eller felaktig förutsägelse. 
 
-![Egenskapsbetydelsekomponent på RAI-dashboarden](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Komponenten Egenskapsvikt på RAI-instrumentpanelen](../../../../translated_images/sv/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globala förklaringar: Till exempel, vilka egenskaper påverkar det övergripande beteendet hos en diabetesmodell för sjukhusåterinläggning?
-* Lokala förklaringar: Till exempel, varför förutspåddes en diabetiker över 60 år med tidigare sjukhusvistelser att bli återinlagd eller inte återinlagd inom 30 dagar på ett sjukhus?
+* Globala förklaringar: Vilka egenskaper påverkar till exempel det övergripande beteendet hos en modell som förutsäger återinläggning på sjukhus för diabetespatienter?
+* Lokala förklaringar: Varför förutsågs till exempel att en diabetespatient över 60 år med tidigare sjukhusvistelser skulle bli eller inte bli återinlagd på sjukhus inom 30 dagar?
 
-I felsökningsprocessen för att undersöka en modells prestation över olika kohorter visar Egenskapsbetydelse vilken nivå av påverkan en egenskap har över kohorterna. Den hjälper till att avslöja avvikelser när man jämför nivån av påverkan egenskapen har på att driva modellens felaktiga förutsägelser. Egenskapsbetydelsekomponenten kan visa vilka värden i en egenskap som positivt eller negativt påverkat modellens resultat. Till exempel, om en modell gjorde en felaktig förutsägelse, ger komponenten dig möjlighet att borra ner och identifiera vilka egenskaper eller egenskapsvärden som drev förutsägelsen. Denna detaljnivå hjälper inte bara vid felsökning utan ger transparens och ansvarstagande vid granskningssituationer. Slutligen kan komponenten hjälpa dig att identifiera rättviseproblem. För att illustrera, om en känslig egenskap såsom etnicitet eller kön är mycket inflytelserik i att driva en modells förutsägelse, kan detta vara ett tecken på ras- eller könsbias i modellen.
+När modellens prestanda granskas mellan olika kohorter i felsökningsprocessen visar Egenskapsvikt hur stor påverkan en egenskap har i respektive kohort. Det hjälper till att avslöja avvikelser när man jämför hur mycket egenskapen påverkar modellens felaktiga förutsägelser. Komponenten Egenskapsvikt kan visa vilka värden i en egenskap som påverkade modellens resultat positivt eller negativt. Om modellen exempelvis gör en felaktig förutsägelse kan du gå djupare och identifiera vilka egenskaper eller egenskapsvärden som låg bakom förutsägelsen. Den här detaljnivån underlättar inte bara felsökning, utan ger också transparens och ansvarsskyldighet vid granskningar. Komponenten kan slutligen hjälpa dig att identifiera problem med rättvisa. Om en känslig egenskap, till exempel etnicitet eller kön, har stor påverkan på modellens förutsägelse kan det tyda på ras- eller könsbias i modellen.
 
-![Egenskapsbetydelse](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Egenskapsvikt](../../../../translated_images/sv/9-features-influence.3ead3d3f68a84029.webp)
 
-Använd tolkning när du behöver:
+Använd tolkbarhet när du behöver:
 
-* Avgöra hur pålitliga din AI-systems förutsägelser är genom att förstå vilka egenskaper som är viktigast för förutsägelserna.
-* Närma dig felsökningen av din modell genom att först förstå den och identifiera om modellen använder sunda egenskaper eller bara falska korrelationer.
-* Avslöja potentiella källor till orättvisa genom att förstå om modellen baserar förutsägelser på känsliga egenskaper eller på egenskaper som är starkt korrelerade med dem.
-* Bygga användarförtroende för modellens beslut genom att generera lokala förklaringar för att illustrera deras resultat.
-* Slutföra en regelgranskning av ett AI-system för att validera modeller och övervaka effekten av modellens beslut på människor.
+* Avgöra hur tillförlitliga AI-systemets förutsägelser är genom att förstå vilka egenskaper som är viktigast för förutsägelserna.
+* Felsöka modellen genom att först förstå den och undersöka om den använder relevanta egenskaper eller bara falska samband.
+* Upptäcka möjliga orsaker till orättvisa genom att undersöka om modellen baserar sina förutsägelser på känsliga egenskaper eller egenskaper som har starka samband med dem.
+* Bygga användarnas förtroende för modellens beslut genom att skapa lokala förklaringar som visar hur resultaten uppstod.
+* Genomföra en regelefterlevnadsgranskning av ett AI-system för att validera modeller och övervaka hur modellbeslut påverkar människor.
 
 ## Slutsats
 
-Alla komponenter i RAI-dashboarden är praktiska verktyg för att hjälpa dig bygga maskininlärningsmodeller som är mindre skadliga och mer pålitliga för samhället. De förbättrar förebyggandet av hot mot mänskliga rättigheter; diskriminering eller uteslutning av vissa grupper från livsmöjligheter; och risken för fysisk eller psykologisk skada. De hjälper också till att bygga förtroende för modellens beslut genom att generera lokala förklaringar för att illustrera deras resultat. Några av de potentiella skadorna kan klassificeras som:
+Alla komponenter på RAI-instrumentpanelen är praktiska verktyg som hjälper dig att bygga maskininlärningsmodeller som är mindre skadliga och mer tillförlitliga för samhället. De gör det lättare att förebygga hot mot mänskliga rättigheter, diskriminering eller utestängning av vissa grupper från livets möjligheter samt risk för fysisk eller psykisk skada. De hjälper också till att bygga förtroende för modellens beslut genom att skapa lokala förklaringar som visar hur resultaten uppstod. Några möjliga typer av skada är:
 
-- **Tilldelning**, om ett kön eller en etnicitet till exempel gynnas framför en annan.
-- **Kvalitet på tjänsten**. Om du tränar data för ett specifikt scenario men verkligheten är mycket mer komplex, leder det till en dåligt presterande tjänst.
-- **Stereotypisering**. Att associera en viss grupp med förutbestämda attribut.
-- **Nedvärdering**. Att orättvist kritisera och ge negativa etiketter till något eller någon.
-- **Över- eller underrepresentation**. Tanken är att en viss grupp inte syns inom ett visst yrke, och att varje tjänst eller funktion som fortsätter att främja detta bidrar till skada.
+- **Resursfördelning**, om exempelvis ett kön eller en etnicitet gynnas framför ett annat.
+- **Tjänstekvalitet**. Om du tränar modellen för ett specifikt scenario trots att verkligheten är mycket mer komplex leder det till en tjänst med dålig prestanda.
+- **Stereotypisering**. Att förknippa en viss grupp med förutbestämda egenskaper.
+- **Nedsättande behandling**. Att orättvist kritisera och stämpla något eller någon.
+- **Över- eller underrepresentation**. Tanken är att en viss grupp inte syns inom ett visst yrke, och att alla tjänster eller funktioner som fortsätter att bidra till det orsakar skada.
 
-### Azure RAI-dashboard
+### Azure RAI-instrumentpanel
+ 
+[Azure RAI-instrumentpanel](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) bygger på verktyg med öppen källkod som utvecklats av ledande akademiska institutioner och organisationer, däribland Microsoft, och som är till stor hjälp för dataforskare och AI-utvecklare när de ska förstå modellbeteenden bättre och upptäcka och motverka oönskade problem i AI-modeller.
 
-[Azure RAI-dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) är byggd på öppen källkod utvecklad av ledande akademiska institutioner och organisationer, inklusive Microsoft, och är avgörande för dataforskare och AI-utvecklare för att bättre förstå modellbeteende, upptäcka och åtgärda oönskade problem från AI-modeller.
+- Lär dig använda de olika komponenterna genom att läsa dokumentationen för RAI-instrumentpanelen [dokumentationen.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Lär dig hur du använder de olika komponenterna genom att kolla in RAI-dashboardens [dokumentation.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Kolla in några exempel på RAI-dashboardens [notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) för att felsöka mer ansvarsfulla AI-scenarier i Azure Machine Learning.
-
+- Ta en titt på några [exempelanteckningsböcker för RAI-instrumentpanelen](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) för att felsöka scenarier för mer ansvarsfull AI i Azure Machine Learning. 
+  
 ---
-## 🚀 Utmaning
+## 🚀 Utmaning 
+ 
+För att förhindra att statistiska snedvridningar eller datapartiskhet uppstår från första början bör vi: 
 
-För att förhindra att statistiska eller datamässiga fördomar introduceras från början bör vi:
+- se till att personerna som arbetar med systemen har varierande bakgrunder och perspektiv 
+- investera i datauppsättningar som återspeglar mångfalden i vårt samhälle 
+- utveckla bättre metoder för att upptäcka och korrigera snedvridningar när de uppstår 
 
-- ha en mångfald av bakgrunder och perspektiv bland de personer som arbetar med systemen
-- investera i dataset som speglar mångfalden i vårt samhälle
-- utveckla bättre metoder för att upptäcka och korrigera fördomar när de uppstår
+Tänk på verkliga situationer där orättvisa är tydlig vid utveckling och användning av modeller. Vad mer bör vi ta hänsyn till? 
 
-Fundera på verkliga scenarier där orättvisa är tydlig i modellbyggande och användning. Vad mer bör vi ta hänsyn till?
+## [Kunskapsquiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## Repetition och självstudier 
+ 
+I den här lektionen har du fått lära dig några praktiska verktyg för att integrera ansvarsfull AI i maskininlärning.  
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
-## Granskning & Självstudier
+Titta på den här workshopen för att fördjupa dig i ämnena: 
 
-I denna lektion har du lärt dig några praktiska verktyg för att integrera ansvarsfull AI i maskininlärning.
+- Instrumentpanel för ansvarsfull AI: En samlad plats för att omsätta ansvarsfull AI i praktiken, av Besmira Nushi och Mehrnoosh Sameki
 
-Titta på denna workshop för att fördjupa dig i ämnena:
+[![Instrumentpanel för ansvarsfull AI: En samlad plats för att omsätta ansvarsfull AI i praktiken](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Responsible AI Dashboard: En helhetslösning för att operationalisera RAI i praktiken av Besmira Nushi och Mehrnoosh Sameki
+> 🎥 Klicka på bilden ovan för att se en video: Instrumentpanel för ansvarsfull AI: En samlad plats för att omsätta ansvarsfull AI i praktiken, av Besmira Nushi och Mehrnoosh Sameki
+ 
+Ta hjälp av följande material för att lära dig mer om ansvarsfull AI och hur du bygger mer tillförlitliga modeller: 
 
-[![Responsible AI Dashboard: En helhetslösning för att operationalisera RAI i praktiken](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: En helhetslösning för att operationalisera RAI i praktiken")
+- Microsofts verktyg för RAI-instrumentpanelen för felsökning av maskininlärningsmodeller: [Resurser för verktyg för ansvarsfull AI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
+- Utforska verktygslådan för ansvarsfull AI: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-> 🎥 Klicka på bilden ovan för en video: Responsible AI Dashboard: En helhetslösning för att operationalisera RAI i praktiken av Besmira Nushi och Mehrnoosh Sameki
+- Microsofts resurscenter för RAI: [Resurser om ansvarsfull AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-Referera till följande material för att lära dig mer om ansvarsfull AI och hur man bygger mer pålitliga modeller:
-
-- Microsofts RAI-dashboardverktyg för att felsöka ML-modeller: [Resurser för Responsible AI-verktyg](https://aka.ms/rai-dashboard)
-
-- Utforska Responsible AI-verktygslådan: [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Microsofts RAI-resurscenter: [Resurser för Responsible AI – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Microsofts FATE-forskningsgrupp: [FATE: Rättvisa, Ansvar, Transparens och Etik inom AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Microsofts FATE-forskargrupp: [FATE: Rättvisa, ansvarsskyldighet, transparens och etik inom AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Uppgift
 
-[Utforska RAI-dashboarden](assignment.md)
+[Utforska RAI-instrumentpanelen](assignment.md)
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
