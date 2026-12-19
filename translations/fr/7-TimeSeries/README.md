@@ -1,26 +1,26 @@
-# Introduction à la prévision des séries temporelles
+# Introduction à la prévision des séries chronologiques
 
-Qu'est-ce que la prévision des séries temporelles ? Il s'agit de prédire des événements futurs en analysant les tendances du passé.
+Qu’est-ce que la prévision des séries chronologiques ? Il s’agit de prédire des événements futurs en analysant les tendances passées.
 
-## Sujet régional : consommation mondiale d'électricité ✨
+## Thème régional : consommation mondiale d’électricité ✨
 
-Dans ces deux leçons, vous serez introduit à la prévision des séries temporelles, un domaine quelque peu moins connu de l'apprentissage automatique mais néanmoins extrêmement précieux pour l'industrie et les applications commerciales, parmi d'autres domaines. Bien que les réseaux de neurones puissent être utilisés pour améliorer l'utilité de ces modèles, nous les étudierons dans le contexte de l'apprentissage automatique classique, car les modèles aident à prédire la performance future en se basant sur le passé.
+Dans ces deux leçons, vous découvrirez la prévision des séries chronologiques, un domaine de l’apprentissage automatique relativement peu connu, mais néanmoins extrêmement utile dans l’industrie et les affaires, entre autres. Les réseaux de neurones peuvent améliorer l’utilité de ces modèles, mais nous les étudierons dans le contexte de l’apprentissage automatique classique, où les modèles permettent de prédire les performances futures à partir des données passées.
 
-Notre focus régional est la consommation électrique dans le monde, un ensemble de données intéressant pour apprendre à prévoir la consommation future d'électricité en se basant sur les schémas de charge passés. Vous pouvez voir comment ce type de prévision peut être extrêmement utile dans un environnement commercial.
+Nous nous intéressons à la consommation d’électricité dans le monde, un jeu de données intéressant pour apprendre à prévoir la consommation électrique future à partir des tendances observées dans la demande passée. Vous verrez à quel point ce type de prévision peut être utile dans un contexte professionnel.
 
-![electric grid](../../../translated_images/fr/electric-grid.0c21d5214db09ffa.webp)
+![réseau électrique](../../../translated_images/fr/electric-grid.0c21d5214db09ffa.webp)
 
-Photo par [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) de tours électriques sur une route au Rajasthan sur [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Photo de [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) de pylônes électriques bordant une route au Rajasthan sur [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Leçons
 
-1. [Introduction à la prévision des séries temporelles](1-Introduction/README.md)
-2. [Construction de modèles ARIMA pour séries temporelles](2-ARIMA/README.md)
-3. [Construction d’un régresseur à vecteurs de support pour la prévision des séries temporelles](3-SVR/README.md)
+1. [Introduction à la prévision des séries chronologiques](1-Introduction/README.md)
+2. [Construire des modèles ARIMA de séries chronologiques](2-ARIMA/README.md)
+3. [Construire un régresseur à vecteurs de support pour la prévision de séries chronologiques](3-SVR/README.md)
 
 ## Crédits
 
-"Introduction à la prévision des séries temporelles" a été écrit avec ⚡️ par [Francesca Lazzeri](https://twitter.com/frlazzeri) et [Jen Looper](https://twitter.com/jenlooper). Les notebooks sont apparus en ligne pour la première fois dans le [dépôt Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) initialement écrit par Francesca Lazzeri. La leçon SVR a été écrite par [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+« Introduction à la prévision des séries chronologiques » a été rédigé avec ⚡️ par [Francesca Lazzeri](https://twitter.com/frlazzeri) et [Jen Looper](https://twitter.com/jenlooper). Les notebooks ont d’abord été publiés en ligne dans le [Azure « Deep Learning For Time Series » repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) rédigé à l’origine par Francesca Lazzeri. La leçon sur le SVR a été rédigée par [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

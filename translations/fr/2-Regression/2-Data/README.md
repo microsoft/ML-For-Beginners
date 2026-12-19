@@ -4,7 +4,7 @@
 
 Infographie par [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/11)
+## [Quiz pré-cours](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
 > ### [Cette leçon est disponible en R !](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
@@ -32,7 +32,7 @@ En fait, il est rare qu'on vous donne un jeu de données prêt à l'emploi pour 
 
 ## Étude de cas : 'le marché de la citrouille'
 
-Dans ce dossier, vous trouverez un fichier .csv dans le dossier racine `data` appelé [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) qui comprend 1757 lignes de données sur le marché des citrouilles, triées par ville. Il s’agit de données brutes extraites des [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) distribués par le Département de l'Agriculture des États-Unis.
+Dans ce dossier, vous trouverez un fichier .csv à la racine du `data` appelé [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) qui comprend 1 757 lignes de données sur le marché des citrouilles, classées par ville. Il s’agit de données brutes extraites des [Rapports normalisés des marchés de gros des cultures spécialisées](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) publiés par le département de l’Agriculture des États-Unis.
 
 ### Préparation des données
 
@@ -232,7 +232,6 @@ Une grande partie de l’exploration des données avant de construire un modèle
     Ces données sont assez bruyantes, donc un graphique linéaire n'est pas le choix le plus clair ici — mais cela montre à quel point il est facile de changer le type de graphique dans Seaborn.
 
 ### Histogrammes pour montrer les distributions
-
 
 Plus tôt, vous avez regroupé les données manuellement pour créer un graphique à barres avec Matplotlib. Le [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) de Seaborn (graphique catégoriel) peut effectuer le regroupement et l'agrégation pour vous. Par défaut, `kind="bar"` affiche la moyenne de chaque catégorie avec une ligne noire indiquant l'intervalle de confiance.
 

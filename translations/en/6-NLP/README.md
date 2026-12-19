@@ -1,14 +1,14 @@
 # Getting started with natural language processing
 
-Natural language processing (NLP) is the ability of a computer program to understand human language as it is spoken and written—commonly referred to as natural language. It is a branch of artificial intelligence (AI). NLP has been around for over 50 years and has its origins in the field of linguistics. The entire field focuses on enabling machines to comprehend and process human language. This capability can then be applied to tasks such as spell checking or machine translation. NLP has numerous practical applications across various domains, including medical research, search engines, and business intelligence.
+Natural language processing (NLP) is the ability of a computer program to understand human language as it is spoken and written -- referred to as natural language. It is a component of artificial intelligence (AI). NLP has existed for more than 50 years and has roots in the field of linguistics. The whole field is directed at helping machines understand and process the human language. This can then be used to perform tasks like spell check or machine translation. It has a variety of real-world applications in a number of fields, including medical research, search engines and business intelligence.
 
 ## Regional topic: European languages and literature and romantic hotels of Europe ❤️
 
-In this part of the curriculum, you'll explore one of the most prevalent applications of machine learning: natural language processing (NLP). Rooted in computational linguistics, this area of artificial intelligence serves as the connection between humans and machines through voice or text-based communication.
+In this section of the curriculum, you will be introduced to one of the most widespread uses of machine learning: natural language processing (NLP). Derived from computational linguistics, this category of artificial intelligence is the bridge between humans and machines via voice or textual communication.
 
-Throughout these lessons, we'll cover the fundamentals of NLP by creating small conversational bots to understand how machine learning enhances the intelligence of these interactions. You'll take a journey back in time, engaging in conversations with Elizabeth Bennett and Mr. Darcy from Jane Austen's timeless novel, **Pride and Prejudice**, published in 1813. Afterward, you'll deepen your understanding by exploring sentiment analysis using hotel reviews from Europe.
+In these lessons we'll learn the basics of NLP by building small conversational bots to learn how machine learning aids in making these conversations more and more 'smart'. You'll travel back in time, chatting with Elizabeth Bennett and Mr. Darcy from Jane Austen's classic novel, **Pride and Prejudice**, published in 1813. Then, you'll further your knowledge by learning about sentiment analysis via hotel reviews in Europe.
 
-![Pride and Prejudice book and tea](../../../6-NLP/images/p&p.jpg)
+![Pride and Prejudice book and tea](../../../translated_images/en/p&p.279f1c49ecd88941.webp)
 > Photo by <a href="https://unsplash.com/@elaineh?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Elaine Howlin</a> on <a href="https://unsplash.com/s/photos/pride-and-prejudice?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Lessons
@@ -25,5 +25,7 @@ These natural language processing lessons were written with ☕ by [Stephen Howe
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

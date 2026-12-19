@@ -1,26 +1,28 @@
-## Para Educadores
+## Para docentes
 
-¿Le gustaría usar este plan de estudios en su aula? ¡Por favor, siéntase libre!
+¿Te gustaría usar este plan de estudios en tu aula? ¡No dudes en hacerlo!
 
-De hecho, puede usarlo dentro de GitHub mismo usando GitHub Classroom.
+De hecho, puedes usarlo directamente en GitHub con GitHub Classroom.
 
-Para hacer eso, bifurque este repositorio. Necesitará crear un repositorio para cada lección, por lo que tendrá que extraer cada carpeta en un repositorio separado. De esa manera, [GitHub Classroom](https://classroom.github.com/classrooms) puede tomar cada lección por separado.
+Para hacerlo, crea una bifurcación de este repositorio. Tendrás que crear un repositorio para cada lección, así que deberás extraer cada carpeta y convertirla en un repositorio independiente. De ese modo, [GitHub Classroom](https://classroom.github.com/classrooms) puede detectar cada lección por separado. 
 
-Estas [instrucciones completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) le darán una idea de cómo configurar su aula.
+Estas [instrucciones completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) te darán una idea de cómo configurar tu aula.
 
 ## Usar el repositorio tal como está
 
-Si desea usar este repositorio tal como está actualmente, sin usar GitHub Classroom, eso también se puede hacer. Necesitará comunicarse con sus estudiantes sobre qué lección trabajar juntos.
+Si quieres usar este repositorio tal como está, sin GitHub Classroom, también puedes hacerlo. Tendrás que indicar a tus estudiantes qué lección deben trabajar juntos.
 
-En un formato en línea (Zoom, Teams u otro) podría formar salas de grupos para los cuestionarios, y mentorizar a los estudiantes para ayudarles a prepararse para aprender. Luego invite a los estudiantes a hacer los cuestionarios y enviar sus respuestas como 'issues' en un momento determinado. Podría hacer lo mismo con las tareas, si desea que los estudiantes trabajen colaborativamente de manera abierta.
+Para los cuadernos de Python, pide a los estudiantes que usen Python 3.11 o una versión posterior e instalen los paquetes del curso desde la raíz del repositorio con `python -m pip install -r requirements.txt`. `r-packages.txt` con `pak`; la [guía de primeros pasos](README.md#getting-started) incluye los comandos para ambos entornos. Algunas lecciones también necesitan un conjunto de datos o un paquete adicional que se indica en el README de esa lección.
 
-Si prefiere un formato más privado, pida a sus estudiantes que bifurquen el plan de estudios, lección por lección, a sus propios repositorios GitHub como repositorios privados, y le den acceso. Luego pueden completar cuestionarios y tareas en privado y enviárselos a usted mediante issues en su repositorio del aula.
+En una modalidad en línea ((Zoom, Teams u otra plataforma)) podrías crear salas para grupos pequeños para los cuestionarios y orientar a los estudiantes para ayudarles a prepararse para aprender. Luego, invita a los estudiantes a responder los cuestionarios y enviar sus respuestas como «issues» en un momento determinado. También podrías hacer lo mismo con las tareas si quieres que los estudiantes trabajen en colaboración y de forma abierta.
 
-Hay muchas maneras de hacer que esto funcione en un formato de aula en línea. ¡Por favor, infórmenos qué le funciona mejor!
+Si prefieres una modalidad más privada, pide a tus estudiantes que creen una bifurcación del plan de estudios, lección por lección, en sus propios repositorios privados de GitHub y que te den acceso. Así podrán completar los cuestionarios y las tareas de forma privada y enviártelos mediante issues en el repositorio de tu aula.
 
-## ¡Por favor, danos tu opinión!
+Hay muchas maneras de hacer que esto funcione en un aula en línea. Cuéntanos qué es lo que mejor te funciona!
 
-Queremos que este plan de estudios funcione para usted y sus estudiantes. Por favor, déjenos [comentarios](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Cuéntanos qué opinas!
+
+Queremos que este plan de estudios funcione para ti y tus estudiantes. Envíanos tus [comentarios](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

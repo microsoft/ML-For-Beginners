@@ -2,16 +2,16 @@
 
 ## Regional topic: Delicious Asian and Indian Cuisines 🍜
 
-In Asia and India, food traditions are incredibly diverse and absolutely delicious! Let's explore data about regional cuisines to better understand their ingredients.
+In Asia and India, food traditions are extremely diverse, and very delicious! Let's look at data about regional cuisines to try to understand their ingredients.
 
-![Thai food seller](../../../4-Classification/images/thai-food.jpg)
+![Thai food seller](../../../translated_images/en/thai-food.c47a7a7f9f05c218.webp)
 > Photo by <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> on <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## What you will learn
 
-In this section, you will build on your previous study of Regression and explore other classifiers that can help you gain deeper insights into the data.
+In this section, you will build on your earlier study of Regression and learn about other classifiers that you can use to better understand the data.
 
-> There are helpful low-code tools available to assist you in working with classification models. Check out [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> There are useful low-code tools that can help you learn about working with classification models. Try [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Lessons
 
@@ -22,11 +22,13 @@ In this section, you will build on your previous study of Regression and explore
 
 ## Credits
 
-"Getting started with classification" was created with ♥️ by [Cassie Breviu](https://www.twitter.com/cassiebreviu) and [Jen Looper](https://www.twitter.com/jenlooper)
+"Getting started with classification" was written with ♥️ by [Cassie Breviu](https://www.twitter.com/cassiebreviu) and [Jen Looper](https://www.twitter.com/jenlooper)
 
-The dataset on delicious cuisines was sourced from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
+The delicious cuisines dataset was sourced from [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

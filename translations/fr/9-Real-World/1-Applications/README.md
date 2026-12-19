@@ -1,150 +1,149 @@
-# Post-scriptum : L’apprentissage automatique dans le monde réel
+# Post-scriptum : l’apprentissage automatique dans le monde réel
 
 
 ![Résumé de l’apprentissage automatique dans le monde réel sous forme de sketchnote](../../../../translated_images/fr/ml-realworld.26ee274671615577.webp)
-> Sketchnote par [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnote de [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Dans ce programme, vous avez appris de nombreuses façons de préparer des données pour l’entraînement et de créer des modèles d’apprentissage automatique. Vous avez construit une série de modèles classiques de régression, de regroupement, de classification, de traitement du langage naturel et de séries chronologiques. Félicitations ! Maintenant, vous vous demandez peut-être à quoi tout cela sert... quelles sont les applications concrètes de ces modèles ?
+Dans ce programme, vous avez appris de nombreuses façons de préparer des données pour l’entraînement et de créer des modèles d’apprentissage automatique. Vous avez construit une série de modèles classiques de régression, de regroupement, de classification, de traitement du langage naturel et de séries temporelles. Félicitations! Vous vous demandez peut-être maintenant à quoi tout cela peut bien servir… Quelles sont les applications concrètes de ces modèles ?
 
-Si l’IA, qui s’appuie généralement sur l’apprentissage profond, suscite beaucoup d’intérêt dans l’industrie, les modèles classiques d’apprentissage automatique ont encore de précieuses applications. Vous en utilisez peut-être même certaines aujourd’hui ! Dans cette leçon, vous découvrirez comment huit secteurs et domaines de spécialité différents utilisent ces types de modèles pour rendre leurs applications plus performantes, fiables, intelligentes et utiles pour les utilisateurs.
+L’IA, qui s’appuie généralement sur l’apprentissage profond, suscite beaucoup d’intérêt dans l’industrie, mais les modèles classiques d’apprentissage automatique ont encore des applications précieuses. Vous en utilisez peut-être même certaines aujourd’hui! Dans cette leçon, vous découvrirez comment huit secteurs et domaines d’expertise différents utilisent ces types de modèles pour rendre leurs applications plus performantes, fiables, intelligentes et utiles aux utilisateurs.
 
 ## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Finance
 
-Le secteur financier offre de nombreuses possibilités d’application de l’apprentissage automatique. De nombreux problèmes dans ce domaine se prêtent à une modélisation et à une résolution à l’aide de l’AA.
+Le secteur financier offre de nombreuses possibilités d’application de l’apprentissage automatique. De nombreux problèmes dans ce domaine se prêtent à la modélisation et à la résolution par l’apprentissage automatique.
 
-### Détection de la fraude par carte de crédit
+### Détection de la fraude à la carte bancaire
 
-Nous avons découvert le [regroupement k-means](../../5-Clustering/2-K-Means/README.md) plus tôt dans le cours, mais comment peut-il servir à résoudre des problèmes liés à la fraude par carte de crédit ?
+Nous avons découvert [le regroupement k-means](../../5-Clustering/2-K-Means/README.md) plus tôt dans le cours, mais comment peut-il être utilisé pour résoudre les problèmes liés à la fraude à la carte bancaire ?
 
-Le regroupement k-means est utile dans une technique de détection de la fraude par carte de crédit appelée **détection des valeurs aberrantes**. Les valeurs aberrantes, ou écarts dans les observations d’un ensemble de données, peuvent nous indiquer si une carte de crédit est utilisée normalement ou si quelque chose d’inhabituel se produit. Comme le montre l’article référencé ci-dessous, vous pouvez trier les données de cartes de crédit à l’aide d’un algorithme de regroupement k-means et affecter chaque transaction à un groupe selon son degré d’anomalie. Vous pouvez ensuite évaluer les groupes les plus risqués afin de distinguer les transactions frauduleuses des transactions légitimes.
-[Référence](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+Le regroupement k-means s’avère utile dans une technique de détection de la fraude à la carte bancaire appelée **détection des valeurs aberrantes**. Les valeurs aberrantes, ou les écarts observés dans un ensemble de données, peuvent nous indiquer si une carte bancaire est utilisée normalement ou si quelque chose d’inhabituel se passe. Comme le montre l’article ci-dessous, vous pouvez trier les données de cartes bancaires à l’aide d’un algorithme de regroupement k-means et attribuer chaque transaction à un groupe selon son degré d’anomalie. Vous pouvez ensuite évaluer les groupes les plus risqués afin de distinguer les transactions frauduleuses des transactions légitimes.
+[Référence](https://ijariie.com/manuscript/4783)
 
 ### Gestion de patrimoine
 
-Dans le domaine de la gestion de patrimoine, une personne ou une entreprise gère des investissements pour le compte de ses clients. Son objectif est de préserver et d’accroître le patrimoine à long terme ; il est donc essentiel de choisir des investissements performants.
+Dans le domaine de la gestion de patrimoine, une personne ou une entreprise gère les placements de ses clients. Son rôle consiste à préserver et à faire fructifier leur patrimoine à long terme ; il est donc essentiel de choisir des placements performants.
 
-Une façon d’évaluer la performance d’un investissement particulier consiste à utiliser la régression statistique. La [régression linéaire](../../2-Regression/1-Tools/README.md) est un outil précieux pour comprendre la performance d’un fonds par rapport à un indice de référence. Nous pouvons également déterminer si les résultats de la régression sont statistiquement significatifs, ou dans quelle mesure ils pourraient influer sur les investissements d’un client. Vous pourriez même approfondir votre analyse en utilisant une régression multiple, qui permet de tenir compte de facteurs de risque supplémentaires. Pour voir comment cela fonctionnerait pour un fonds donné, consultez l’article ci-dessous sur l’évaluation de la performance d’un fonds par régression.
+La régression statistique est une façon d’évaluer la performance d’un placement donné. [La régression linéaire](../../2-Regression/1-Tools/README.md) est un outil précieux pour comprendre la performance d’un fonds par rapport à un indice de référence. Nous pouvons aussi déterminer si les résultats de la régression sont statistiquement significatifs, ou dans quelle mesure ils influeraient sur les placements d’un client. Vous pourriez même approfondir votre analyse à l’aide d’une régression multiple, qui permet de prendre en compte des facteurs de risque supplémentaires. Pour voir comment cela fonctionnerait avec un fonds donné, consultez l’article ci-dessous sur l’évaluation de la performance des fonds par la régression.
 [Référence](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Éducation
 
-Le secteur de l’éducation est également un domaine très intéressant pour l’application de l’AA. Il présente des problèmes intéressants à résoudre, comme la détection de la triche aux examens ou dans les dissertations, ou la gestion des biais, intentionnels ou non, dans le processus de correction.
+Le secteur de l’éducation est également un domaine très intéressant pour l’application de l’apprentissage automatique. Il existe des problèmes intéressants à résoudre, comme la détection de la triche aux examens ou dans les dissertations, ou la gestion des biais, intentionnels ou non, dans le processus de correction.
 
-### Prédiction du comportement des élèves
+### Prédiction du comportement des étudiants
 
-[Coursera](https://coursera.com), fournisseur de cours ouverts en ligne, possède un excellent blogue technique où sont abordées de nombreuses décisions d’ingénierie. Dans cette étude de cas, l’équipe a tracé une droite de régression pour tenter d’examiner une éventuelle corrélation entre une faible note NPS (Net Promoter Score) et la poursuite ou l’abandon d’un cours.
+[Coursera](https://www.coursera.org/), une plateforme de cours en ligne ouverts, possède un excellent blogue technique où l’équipe aborde de nombreux choix d’ingénierie. Dans cette étude de cas, elle a tracé une droite de régression pour tenter d’examiner la corrélation entre un faible score NPS (score de recommandation net) et la rétention des étudiants ou leur abandon des cours.
 [Référence](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
 ### Atténuation des biais
 
-[Grammarly](https://grammarly.com), un assistant d’écriture qui vérifie les erreurs d’orthographe et de grammaire, utilise des [systèmes sophistiqués de traitement du langage naturel](../../6-NLP/README.md) dans l’ensemble de ses produits. L’entreprise a publié une étude de cas intéressante sur son blogue technique, expliquant comment elle a traité les biais de genre dans l’apprentissage automatique, un sujet que vous avez abordé dans notre [leçon d’introduction à l’équité](../../1-Introduction/3-fairness/README.md).
+[Grammarly](https://grammarly.com), un assistant de rédaction qui détecte les fautes d’orthographe et de grammaire, utilise des systèmes sophistiqués de [traitement du langage naturel](../../6-NLP/README.md) dans l’ensemble de ses produits. L’entreprise a publié une étude de cas intéressante sur son blogue technique à propos de la façon dont elle a traité les biais liés au genre dans l’apprentissage automatique, un sujet abordé dans notre [leçon d’introduction à l’équité](../../1-Introduction/3-fairness/README.md).
 [Référence](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
 ## 👜 Commerce de détail
 
-Le secteur du commerce de détail peut sans aucun doute tirer parti de l’AA, que ce soit pour améliorer le parcours client ou pour optimiser la gestion des stocks.
+Le secteur du commerce de détail peut assurément tirer parti de l’apprentissage automatique, qu’il s’agisse d’améliorer le parcours client ou d’optimiser la gestion des stocks.
 
 ### Personnalisation du parcours client
 
-Chez Wayfair, une entreprise qui vend des articles pour la maison comme des meubles, aider les clients à trouver les bons produits selon leurs goûts et leurs besoins est primordial. Dans cet article, les ingénieurs de l’entreprise décrivent comment ils utilisent l’AA et le traitement automatique du langage naturel pour « faire ressortir les résultats pertinents pour les clients ». Leur moteur d’intention de requête a notamment été conçu pour utiliser l’extraction d’entités, l’entraînement de classificateurs, l’extraction d’attributs et d’opinions, ainsi que l’étiquetage des sentiments dans les avis des clients. C’est un cas d’utilisation classique du traitement automatique du langage naturel dans le commerce en ligne.
+Chez Wayfair, une entreprise qui vend des articles pour la maison comme des meubles, aider les clients à trouver les produits adaptés à leurs goûts et à leurs besoins est primordial. Dans cet article, les ingénieurs de l’entreprise décrivent comment ils utilisent l’apprentissage automatique et le traitement du langage naturel pour « faire apparaître les résultats pertinents pour les clients ». Leur Query Intent Engine, notamment, a été conçu pour extraire des entités, entraîner des classificateurs, extraire des caractéristiques et des opinions et attribuer des étiquettes de sentiment aux avis des clients. C’est un exemple classique du fonctionnement du traitement du langage naturel dans le commerce en ligne.
 [Référence](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Gestion des stocks
 
-Des entreprises innovantes et agiles comme [StitchFix](https://stitchfix.com), un service qui expédie des boîtes de vêtements aux consommateurs, s’appuient fortement sur l’AA pour les recommandations et la gestion des stocks. Leurs équipes de stylisme collaborent d’ailleurs avec leurs équipes de marchandisage : « l’un de nos scientifiques des données a expérimenté un algorithme génétique et l’a appliqué aux vêtements pour prédire quel type de vêtement pourrait avoir du succès, même s’il n’existe pas encore. Nous avons présenté cette idée à l’équipe de marchandisage, qui peut maintenant l’utiliser comme outil. »
+Des entreprises innovantes et agiles comme [StitchFix](https://stitchfix.com), un service qui expédie des boîtes de vêtements aux consommateurs, s’appuient largement sur l’apprentissage automatique pour les recommandations et la gestion des stocks. En fait, leurs équipes de stylistes travaillent en collaboration avec les équipes de marchandisage : « l’un de nos scientifiques des données a expérimenté un algorithme génétique et l’a appliqué aux vêtements pour prédire quel article inédit pourrait rencontrer le succès. Nous avons présenté cela à l’équipe de marchandisage, qui peut désormais s’en servir comme outil. »
 [Référence](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
-## 🏥 Soins de santé
+## 🏥 Santé
 
-Le secteur des soins de santé peut tirer parti de l’AA pour optimiser les tâches de recherche ainsi que les problèmes logistiques, comme les réadmissions de patients ou la prévention de la propagation des maladies.
+Le secteur de la santé peut tirer parti de l’apprentissage automatique pour optimiser les tâches de recherche ainsi que les problèmes logistiques, comme les réadmissions de patients ou la prévention de la propagation des maladies.
 
 ### Gestion des essais cliniques
 
-La toxicité des essais cliniques est une préoccupation majeure pour les fabricants de médicaments. Quel niveau de toxicité est tolérable ? Dans cette étude, l’analyse de diverses méthodes d’essais cliniques a conduit à l’élaboration d’une nouvelle approche pour prédire les probabilités d’aboutissement des essais cliniques. Plus précisément, les chercheurs ont pu utiliser une forêt aléatoire pour créer un [classificateur](../../4-Classification/README.md) capable de distinguer différents groupes de médicaments.
+La toxicité des traitements au cours des essais cliniques est une préoccupation majeure pour les fabricants de médicaments. Quel niveau de toxicité est acceptable ? Dans cette étude, l’analyse de différentes méthodes d’essais cliniques a conduit à l’élaboration d’une nouvelle approche permettant de prédire les chances de réussite des essais. Plus précisément, les chercheurs ont pu utiliser une forêt aléatoire pour produire un [classificateur](../../4-Classification/README.md) capable de distinguer différents groupes de médicaments.
 [Référence](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
 ### Gestion des réadmissions à l’hôpital
 
-Les soins hospitaliers sont coûteux, surtout lorsque les patients doivent être réadmis. Cet article présente une entreprise qui utilise l’AA pour prédire les risques de réadmission à l’aide d’algorithmes de [regroupement](../../5-Clustering/README.md). Ces groupes aident les analystes à « découvrir des groupes de réadmissions susceptibles d’avoir une cause commune ».
+Les soins hospitaliers coûtent cher, surtout lorsque les patients doivent être réadmis. Cet article présente une entreprise qui utilise l’apprentissage automatique pour prédire le risque de réadmission à l’aide d’algorithmes de [regroupement](../../5-Clustering/README.md) . Ces groupes aident les analystes à « découvrir des groupes de réadmissions qui pourraient avoir une cause commune ».
 [Référence](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Gestion des maladies
 
-La récente pandémie a mis en lumière les façons dont l’apprentissage automatique peut contribuer à enrayer la propagation des maladies. Dans cet article, vous reconnaîtrez l’utilisation d’ARIMA, de courbes logistiques, de la régression linéaire et de SARIMA. « Ce travail vise à calculer le taux de propagation de ce virus et ainsi à prédire les décès, les guérisons et les cas confirmés, afin de nous aider à mieux nous préparer et à survivre. »
-[Référence](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+Pendant la pandémie de COVID-19, des chercheurs ont comparé des modèles SIR, de régression linéaire, de fonction logistique et ARIMA pour prévoir le nombre de cas.
+[Référence](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
 ## 🌲 Écologie et technologies vertes
 
-La nature et l’écologie sont constituées de nombreux systèmes sensibles où les interactions entre les animaux et la nature sont au centre de l’attention. Il est important de pouvoir mesurer ces systèmes avec précision et d’agir de manière appropriée en cas d’incident, comme un incendie de forêt ou une baisse de la population animale.
+La nature et l’écologie comprennent de nombreux systèmes fragiles où les interactions entre les animaux et leur environnement sont au premier plan. Il est important de pouvoir mesurer ces systèmes avec précision et d’agir de manière appropriée en cas de problème, comme un incendie de forêt ou une diminution de la population animale.
 
-### Gestion forestière
+### Gestion des forêts
 
-Vous avez découvert l’[apprentissage par renforcement](../../8-Reinforcement/README.md) dans les leçons précédentes. Il peut s’avérer très utile pour tenter de prédire des phénomènes naturels. En particulier, il peut servir à suivre des problèmes écologiques comme les feux de forêt et la propagation des espèces envahissantes. Au Canada, un groupe de chercheurs a utilisé l’apprentissage par renforcement pour élaborer des modèles de dynamique des feux de forêt à partir d’images satellites. Grâce à un « processus de propagation spatiale (SSP) » novateur, ils ont conceptualisé un feu de forêt comme « l’agent présent dans chaque cellule du paysage ». « À partir d’un emplacement et à tout moment, les actions possibles du feu comprennent la propagation vers le nord, le sud, l’est ou l’ouest, ou l’absence de propagation.
+Vous avez découvert [l’apprentissage par renforcement](../../8-Reinforcement/README.md) dans les leçons précédentes. Il peut s’avérer très utile pour tenter de prédire les phénomènes naturels. Il peut notamment servir à suivre des problèmes écologiques comme les incendies de forêt et la propagation d’espèces envahissantes. Au Canada, un groupe de chercheurs a utilisé l’apprentissage par renforcement pour élaborer des modèles de dynamique des feux de forêt à partir d’images satellite. À l’aide d’un « processus de propagation spatiale (SSP)» novateur, ils ont représenté un feu de forêt comme « l’agent situé dans n’importe quelle cellule du paysage ». « À tout moment, le feu peut se propager vers le nord, le sud, l’est ou l’ouest à partir de sa position, ou ne pas se propager du tout. »
 
-Cette approche inverse la configuration habituelle de l’apprentissage par renforcement, puisque la dynamique du processus décisionnel de Markov (MDP) correspondant est une fonction connue de la propagation immédiate du feu de forêt. » Pour en savoir plus sur les algorithmes classiques utilisés par ce groupe, consultez le lien ci-dessous.
+Cette approche inverse la configuration habituelle de l’apprentissage par renforcement, puisque la dynamique du processus décisionnel de Markov correspondant (MDP) est une fonction connue décrivant la propagation immédiate des incendies de forêt. » Pour en savoir plus sur les algorithmes classiques utilisés par ce groupe, consultez le lien ci-dessous.
 [Référence](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
 ### Détection des mouvements des animaux
 
-Si l’apprentissage profond a révolutionné le suivi visuel des mouvements des animaux (vous pouvez créer votre propre [système de suivi des ours polaires](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) ici), l’apprentissage automatique classique a toujours sa place dans cette tâche.
+Même si l’apprentissage profond a révolutionné le suivi visuel des mouvements des animaux (vous pouvez créer votre propre [suivi d’ours polaires](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) ici), l’apprentissage automatique classique reste utile pour cette tâche.
 
-Les capteurs de suivi des mouvements des animaux d’élevage et l’Internet des objets utilisent ce type de traitement visuel, mais des techniques d’AA plus élémentaires sont utiles pour prétraiter les données. Par exemple, dans cet article, les postures des moutons ont été surveillées et analysées à l’aide de divers algorithmes de classification. Vous reconnaîtrez peut-être la courbe ROC à la page 335.
+Les capteurs de suivi des mouvements des animaux d’élevage et l’Internet des objets utilisent ce type de traitement visuel, mais des techniques d’apprentissage automatique plus simples sont utiles pour le prétraitement des données. Par exemple, dans cet article, les postures des moutons ont été surveillées et analysées à l’aide de divers algorithmes de classification. Vous reconnaîtrez peut-être la courbe ROC à la page 335.
 [Référence](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
 ### ⚡️ Gestion de l’énergie
   
-Dans nos leçons sur la [prévision des séries chronologiques](../../7-TimeSeries/README.md), nous avons évoqué le concept de parcmètres intelligents permettant à une ville de générer des revenus en fonction de l’offre et de la demande. Cet article explique en détail comment le regroupement, la régression et la prévision des séries chronologiques ont été combinés pour prédire la consommation future d’énergie en Irlande à partir des données de compteurs intelligents.
-[Référence](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+Dans nos leçons sur les [prévisions de séries temporelles](../../7-TimeSeries/README.md), nous avons évoqué le concept de parcmètres intelligents permettant à une ville de générer des revenus en comprenant l’offre et la demande. Cet article explique en détail comment le regroupement, la régression et les prévisions de séries temporelles ont été combinés pour prédire la consommation énergétique future en Irlande à partir des données de compteurs intelligents.
+[Référence](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Assurance
 
-Le secteur de l’assurance est un autre secteur qui utilise l’AA pour élaborer et optimiser des modèles financiers et actuariels viables. 
+Le secteur de l’assurance est un autre domaine qui utilise l’apprentissage automatique pour concevoir et optimiser des modèles financiers et actuariels viables. 
 
 ### Gestion de la volatilité
 
-MetLife, un assureur-vie, explique ouvertement la manière dont l’entreprise analyse et atténue la volatilité de ses modèles financiers. Dans cet article, vous remarquerez des visualisations de classifications binaires et ordinales. Vous découvrirez également des visualisations de prévisions.
-[Référence](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+MetLife, un assureur vie, explique ouvertement la manière dont l’entreprise analyse et atténue la volatilité de ses modèles financiers. Dans cet article, vous remarquerez des visualisations de classifications binaires et ordinales. Vous découvrirez également des visualisations de prévisions.
+[Référence](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (copie archivée)
 
 ## 🎨 Arts, culture et littérature
 
-Dans le domaine des arts, par exemple dans le journalisme, de nombreux problèmes intéressants se posent. La détection des fausses nouvelles est un problème majeur, car il a été démontré qu’elles influencent l’opinion des gens et peuvent même renverser des démocraties. Les musées peuvent également tirer parti de l’AA, qu’il s’agisse de trouver des liens entre des artefacts ou de planifier les ressources.
+Dans le domaine des arts, par exemple dans le journalisme, de nombreux problèmes intéressants se posent. La détection des fausses nouvelles est un enjeu majeur, car il a été démontré qu’elles influencent l’opinion publique et peuvent même renverser des démocraties. Les musées peuvent également profiter de l’apprentissage automatique, qu’il s’agisse de trouver des liens entre des artefacts ou de planifier leurs ressources.
 
 ### Détection des fausses nouvelles
 
-La détection des fausses nouvelles est devenue un jeu du chat et de la souris dans les médias d’aujourd’hui. Dans cet article, les chercheurs proposent de tester un système combinant plusieurs des techniques d’AA que nous avons étudiées, puis de déployer le meilleur modèle : « Ce système s’appuie sur le traitement du langage naturel pour extraire des caractéristiques des données, lesquelles sont ensuite utilisées pour entraîner des classificateurs d’apprentissage automatique tels que Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD) et Logistic Regression (LR). »
+La détection des fausses nouvelles est devenue un jeu du chat et de la souris dans les médias d’aujourd’hui. Dans cet article, les chercheurs suggèrent de tester un système combinant plusieurs des techniques d’apprentissage automatique que nous avons étudiées, puis de déployer le meilleur modèle : « Ce système s’appuie sur le traitement du langage naturel pour extraire des caractéristiques des données ; celles-ci servent ensuite à entraîner des classificateurs d’apprentissage automatique, tels que Naive Bayes, les machines à vecteurs de support (SVM), les forêts aléatoires (RF), la descente de gradient stochastique (SGD)et la régression logistique(LR)."
 [Référence](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Cet article montre que la combinaison de différents domaines de l’AA peut produire des résultats intéressants, susceptibles d’aider à empêcher la propagation des fausses nouvelles et les véritables dommages qu’elles peuvent causer ; dans ce cas, le point de départ était la propagation de rumeurs sur des traitements contre la COVID qui ont provoqué des violences collectives.
+Cet article montre que la combinaison de différents domaines de l’apprentissage automatique peut produire des résultats intéressants, susceptibles d’empêcher la propagation des fausses nouvelles et les dommages réels qu’elles causent. Dans ce cas, l’étude a été motivée par la propagation de rumeurs sur les traitements contre la COVID, qui ont provoqué des violences de foule.
 
-### Apprentissage automatique dans les musées
+### L’apprentissage automatique dans les musées
 
-Les musées sont à l’aube d’une révolution de l’IA, qui facilite le catalogage et la numérisation des collections ainsi que la découverte de liens entre les artefacts, à mesure que la technologie progresse. Des projets comme [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) contribuent à percer les mystères de collections inaccessibles telles que les Archives du Vatican. Mais l’AA profite également aux activités commerciales des musées.
+Les musées sont à l’aube d’une révolution de l’IA : avec les progrès technologiques, il devient plus facile de cataloguer et de numériser les collections et de trouver des liens entre les artefacts. Des projets tels que [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) contribuent à percer les secrets de collections difficilement accessibles, comme les archives du Vatican. Mais les modèles d’apprentissage automatique profitent également aux activités commerciales des musées.
 
-Par exemple, l’Art Institute of Chicago a construit des modèles pour prédire ce qui intéresse le public et à quel moment il assistera aux expositions. L’objectif est de créer des expériences personnalisées et optimisées à chaque visite de l’utilisateur au musée. « Au cours de l’exercice 2017, le modèle a prédit la fréquentation et les admissions avec une précision de 1 %, explique Andrew Simnick, vice-président principal à l’Art Institute. »
+Par exemple, l’Art Institute of Chicago a élaboré des modèles pour prédire ce qui intéresse le public et à quel moment il assistera aux expositions. L’objectif est de créer une expérience de visite personnalisée et optimisée à chaque visite de l’utilisateur. « Au cours de l’exercice 2017, le modèle a prédit la fréquentation et le nombre d’entrées avec une précision de 99 %, explique Andrew Simnick, vice-président principal de l’Art Institute. »
 [Référence](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Marketing
 
 ### Segmentation de la clientèle
 
-Les stratégies marketing les plus efficaces ciblent les clients de différentes manières en fonction de divers regroupements. Cet article examine l’utilisation d’algorithmes de regroupement pour soutenir le marketing différencié. Le marketing différencié aide les entreprises à améliorer la reconnaissance de leur marque, à toucher davantage de clients et à gagner plus d’argent.
-[Référence](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+Les stratégies marketing les plus efficaces s’adressent aux clients de différentes manières, en fonction de divers groupes. L’analyse par regroupement peut aider à identifier des segments de clientèle afin de mieux cibler les actions marketing. Pour en savoir plus, consultez cet [aperçu de l’analyse par regroupement en marketing](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Défi
 
-Trouvez un autre secteur qui bénéficie de certaines des techniques apprises dans ce programme, et découvrez comment il utilise l’AA.
+Trouvez un autre secteur qui bénéficie de certaines des techniques abordées dans ce programme et découvrez comment il utilise l’apprentissage automatique.
 
 ## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-## Révision et étude autonome
+## Révision et étude personnelle
 
-L’équipe de science des données de Wayfair a publié plusieurs vidéos intéressantes sur son utilisation de l’AA. Cela vaut la peine [d’y jeter un coup d’œil](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos) !
+L’équipe de science des données de Wayfair a publié plusieurs vidéos intéressantes sur son utilisation de l’apprentissage automatique dans l’entreprise. Cela vaut la peine d’y [jeter un coup d’œil](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Devoir
 
-[Une chasse au trésor sur l’AA](assignment.md)
+[Une chasse au trésor sur l’apprentissage automatique](assignment.md)
 
 ---
 

@@ -1,18 +1,18 @@
 # Troubleshooting Guide
 
-This guide helps you resolve common issues when working with the Machine Learning for Beginners curriculum. If you don't find a solution here, please visit our [Discord Discussions](https://aka.ms/foundry/discord) or [open an issue](https://github.com/microsoft/ML-For-Beginners/issues).
+This guide helps you solve common problems when working with the Machine Learning for Beginners curriculum. If you don't find a solution here, please check our [Discord Discussions](https://aka.ms/foundry/discord) or [open an issue](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Table of Contents
 
-- [Installation Issues](../..)
-- [Jupyter Notebook Issues](../..)
-- [Python Package Issues](../..)
-- [R Environment Issues](../..)
-- [Quiz Application Issues](../..)
-- [Data and File Path Issues](../..)
-- [Common Error Messages](../..)
-- [Performance Issues](../..)
-- [Environment and Configuration](../..)
+- [Installation Issues](#installation-issues)
+- [Jupyter Notebook Issues](#jupyter-notebook-issues)
+- [Python Package Issues](#python-package-issues)
+- [R Environment Issues](#r-environment-issues)
+- [Quiz Application Issues](#quiz-application-issues)
+- [Data and File Path Issues](#data-and-file-path-issues)
+- [Common Error Messages](#common-error-messages)
+- [Performance Issues](#performance-issues)
+- [Environment and Configuration](#environment-and-configuration)
 
 ---
 
@@ -23,7 +23,7 @@ This guide helps you resolve common issues when working with the Machine Learnin
 **Problem**: `python: command not found`
 
 **Solution**:
-1. Install Python 3.8 or higher from [python.org](https://www.python.org/downloads/)
+1. Install Python 3.11 or higher from [python.org](https://www.python.org/downloads/)
 2. Verify installation: `python --version` or `python3 --version`
 3. On macOS/Linux, you may need to use `python3` instead of `python`
 
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **Solution**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -74,9 +74,10 @@ jupyter notebook --browser=chrome
 
 **Solution**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -102,7 +103,7 @@ IRkernel::installspec(user = TRUE)
 **Solution**:
 1. Restart the kernel: `Kernel → Restart`
 2. Clear output and restart: `Kernel → Restart & Clear Output`
-3. Check for memory issues (see [Performance Issues](../..))
+3. Check for memory issues (see [Performance Issues](#performance-issues))
 4. Try running cells individually to identify problematic code
 
 **Problem**: Wrong Python kernel selected
@@ -120,8 +121,8 @@ python -m ipykernel install --user --name=ml-env
 **Solution**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Solution**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Problem**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Solution**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -181,24 +182,26 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
 **Problem**: `pip install` fails with permission errors
 
 **Solution**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Data Loading Issues
@@ -244,14 +247,10 @@ R.version.string
 
 **Solution**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdown Issues
@@ -260,13 +259,13 @@ install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
 
 **Solution**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -443,8 +442,8 @@ plt.show()
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### Unicode/Encoding Errors
@@ -533,7 +532,7 @@ which python  # Should point to venv python
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -597,5 +596,7 @@ We're here to help! 🚀
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

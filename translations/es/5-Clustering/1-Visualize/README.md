@@ -10,7 +10,7 @@ El clustering es un tipo de [Aprendizaje No Supervisado](https://wikipedia.org/w
 
 ### Introducción
 
-[El clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) es muy útil para la exploración de datos. Veamos si puede ayudar a descubrir tendencias y patrones en la forma en que las audiencias nigerianas consumen música.
+[Agrupamiento](https://doi.org/10.1007/978-0-387-30164-8_124) es muy útil para explorar datos. Veamos si puede ayudar a descubrir tendencias y patrones en la forma en que el público nigeriano consume música.
 
 ✅ Tómate un minuto para pensar en los usos del clustering. En la vida real, el clustering ocurre siempre que tienes un montón de ropa y necesitas ordenar la ropa de los miembros de tu familia 🧦👕👖🩲. En ciencia de datos, el clustering ocurre cuando intentas analizar las preferencias de un usuario o determinar las características de cualquier conjunto de datos sin etiquetar. El clustering, en cierto modo, ayuda a dar sentido al caos, como un cajón de calcetines.
 
@@ -29,7 +29,6 @@ Alternativamente, podrías usarlo para agrupar resultados de búsqueda, por ejem
 ✅ Una vez que tus datos estén organizados en clústeres, les asignas un Id de clúster, y esta técnica puede ser útil para preservar la privacidad de un conjunto de datos; en lugar de referirte a un punto de datos por datos identificables más reveladores, puedes referirte a él por su Id de clúster. ¿Puedes pensar en otras razones por las que preferirías usar un Id de clúster en lugar de otros elementos del clúster para identificarlo?
 
 Profundiza tu comprensión de las técnicas de clustering en este [módulo de aprendizaje](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott).
-
 ## Comenzando con el clustering
 
 [Scikit-learn ofrece una gran variedad](https://scikit-learn.org/stable/modules/clustering.html) de métodos para realizar clustering. El tipo que elijas dependerá de tu caso de uso. Según la documentación, cada método tiene varios beneficios. Aquí tienes una tabla simplificada de los métodos admitidos por Scikit-learn y sus casos de uso adecuados:
@@ -242,15 +241,17 @@ Nota, cuando el género principal se describe como 'Missing', significa que Spot
     plt.title('Top genres',color = 'blue')
     ```
 
-    Ahora vuelve a revisar los géneros:
+    Ahora vuelve a comprobar los géneros:
 
     ![most popular](../../../../translated_images/es/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Por mucho, los tres géneros principales dominan este conjunto de datos. Concentrémonos en `afro dancehall`, `afropop` y `nigerian pop`, además filtra el conjunto de datos para eliminar cualquier valor de popularidad 0 (lo que significa que no fue clasificado con una popularidad en el conjunto de datos y puede considerarse ruido para nuestros propósitos):
+1. Con mucha diferencia, los tres géneros principales dominan este conjunto de datos. Centrémonos en `afro dancehall`, `afropop`, y `nigerian pop`, además filtremos el conjunto de datos para eliminar todo lo que tenga un valor de popularidad de 0 (lo que significa que no se le asignó una popularidad en el conjunto de datos y que, para nuestros fines, puede considerarse ruido):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@ Nota, cuando el género principal se describe como 'Missing', significa que Spot
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Realiza una prueba rápida para ver si los datos se correlacionan de manera especialmente fuerte:
+1. Haz una prueba rápida para ver si los datos presentan alguna correlación particularmente fuerte:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,11 +267,11 @@ Nota, cuando el género principal se describe como 'Missing', significa que Spot
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/es/correlation.a9356bb798f5eea5.webp)
+    ![correlaciones](../../../../translated_images/es/correlation.a9356bb798f5eea5.webp)
 
-    La única correlación fuerte es entre `energy` y `loudness`, lo cual no es muy sorprendente, dado que la música alta suele ser bastante energética. Por lo demás, las correlaciones son relativamente débiles. Será interesante ver qué puede hacer un algoritmo de clustering con estos datos.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 ¡Nota que correlación no implica causalidad! Tenemos prueba de correlación pero no de causalidad. Un [sitio web divertido](https://tylervigen.com/spurious-correlations) tiene algunas visualizaciones que enfatizan este punto.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
 ¿Existe alguna convergencia en este conjunto de datos respecto a la popularidad percibida de una canción y su bailabilidad? Un FacetGrid muestra que hay círculos concéntricos que se alinean, sin importar el género. ¿Podría ser que los gustos nigerianos converjan a cierto nivel de bailabilidad para este género?
 
@@ -320,7 +321,7 @@ En general, para clustering, puedes usar diagramas de dispersión para mostrar c
 
 En preparación para la próxima lección, haz un gráfico sobre los distintos algoritmos de clustering que podrías descubrir y usar en un entorno productivo. ¿Qué tipos de problemas intenta abordar el clustering?
 
-## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/quiz/28)
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Revisión y Autoestudio
 

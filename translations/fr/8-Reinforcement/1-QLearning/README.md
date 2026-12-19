@@ -19,7 +19,7 @@ Dans cette leçon, nous allons expérimenter avec du code Python. Vous devriez p
 
 Vous pouvez ouvrir [le notebook de la leçon](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) et suivre cette leçon pour la mettre en pratique.
 
-> **Remarque:** Si vous ouvrez ce code depuis le cloud, vous devez également récupérer le [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) fichier, qui est utilisé dans le code du notebook. Placez-le dans le même répertoire que le notebook.
+> **Remarque:** Si vous ouvrez ce code depuis le cloud, vous devez également récupérer le [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) fichier, utilisé dans le code du notebook. Ajoutez-le au même répertoire que le notebook. Assurez-vous `numpy`, `matplotlib`, et `opencv-python` sont installés (`pip install numpy matplotlib opencv-python`), car `rlboard.py` utilise OpenCV (`cv2`) pour afficher le plateau.
 
 ## Introduction
 
@@ -163,7 +163,7 @@ Un algorithme que nous allons présenter ici s’appelle **Q-Learning**. Dans ce
 On l’appelle une table Q, car il est souvent pratique de la représenter sous forme de tableau ou de tableau multidimensionnel. Comme notre plateau a pour dimensions `width` x `height`, nous pouvons représenter la table Q avec un tableau numpy de forme `width` x `height` x `len(actions)`: (bloc de code 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
 Notez que nous initialisons toutes les valeurs de la table Q avec la même valeur, dans notre cas - 0.25. Cela correspond à la politique de « marche aléatoire », car tous les déplacements sont aussi bons les uns que les autres dans chaque état. Nous pouvons transmettre la table Q à la `plot` fonction afin de visualiser le tableau sur le plateau : `m.plot(Q)`.
@@ -186,7 +186,7 @@ Supposons que nous soyons actuellement dans l’état *s*, et que nous voulions 
 
 Cela nous donne la **formule de Bellman** permettant de calculer la valeur de la table Q dans l’état *s*, pour l’action *a*:
 
-<img src="../../../../translated_images/fr/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/fr/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
 Ici, γ est le facteur dit **d’actualisation** qui détermine dans quelle mesure il faut privilégier la récompense actuelle par rapport à la récompense future, et inversement.
 
@@ -230,35 +230,35 @@ Nous sommes maintenant prêts à implémenter l’algorithme d’apprentissage. 
 
 Exécutez l’algorithme d’apprentissage pendant 5 000 expériences, également appelées **époques**: (bloc de code 8)
 ```python
-    for epoch in range(5000):
-    
-        # Pick initial point
-        m.random_start()
-        
-        # Start travelling
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
 Après l’exécution de cet algorithme, la table Q devrait être mise à jour avec des valeurs qui définissent l’attrait des différentes actions à chaque étape. Nous pouvons essayer de visualiser la table Q en traçant, dans chaque case, un vecteur qui pointe dans la direction de déplacement souhaitée. Pour simplifier, nous dessinons un petit cercle plutôt que la pointe d’une flèche.
 
-<img src="../../../../translated_images/fr/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/fr/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Vérification de la politique
 
@@ -302,7 +302,7 @@ Après avoir exécuté ce code, vous devriez obtenir une longueur moyenne de che
 
 Comme nous l’avons mentionné, le processus d’apprentissage repose sur un équilibre entre l’exploration et l’exploitation des connaissances acquises sur la structure de l’espace du problème. Nous avons vu que les résultats de l’apprentissage (la capacité à aider un agent à trouver un chemin court jusqu’à l’objectif) se sont améliorés, mais il est également intéressant d’observer l’évolution de la longueur moyenne du chemin au cours du processus d’apprentissage :
 
-<img src="../../../../translated_images/fr/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/fr/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
 On peut résumer les résultats de l’apprentissage ainsi :
 
@@ -314,7 +314,7 @@ On peut résumer les résultats de l’apprentissage ainsi :
 
 Dans l’ensemble, il est important de se rappeler que la réussite et la qualité du processus d’apprentissage dépendent fortement de paramètres tels que le taux d’apprentissage, la décroissance du taux d’apprentissage et le facteur d’actualisation. On appelle souvent ces éléments des **hyperparamètres**, pour les distinguer des **paramètres**, que nous optimisons pendant l’entraînement (par exemple, les coefficients de la Q-Table). Le processus de recherche des meilleures valeurs d’hyperparamètres s’appelle l’ **optimisation des hyperparamètres**, et mérite un sujet à part entière.
 
-## [Quiz de fin de cours](https://ff-quizzes.netlify.app/en/ml/quiz/46)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Devoir 
 [Un monde plus réaliste](assignment.md)

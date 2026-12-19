@@ -1,109 +1,124 @@
-# Traduction et analyse des sentiments avec l’apprentissage automatique
+# Traduction et analyse des sentiments avec le ML
 
-Dans les leçons précédentes, vous avez appris à créer un bot de base à l’aide de `TextBlob`, une bibliothèque qui intègre l’apprentissage automatique en coulisses pour effectuer des tâches de base du TAL, comme l’extraction de groupes nominaux. Un autre défi important en linguistique informatique est la _traduction_ précise d’une phrase d’une langue parlée ou écrite vers une autre.
+Dans les leçons précédentes, vous avez appris à créer un bot de base à l’aide de `TextBlob`, une bibliothèque qui intègre le ML en coulisses pour effectuer des tâches de TAL de base, comme l’extraction de groupes nominaux. Un autre défi important en linguistique informatique est la précision de la _traduction_ d’une phrase d’une langue parlée ou écrite vers une autre.
 
 ## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-La traduction est un problème très difficile, notamment parce qu’il existe des milliers de langues, chacune pouvant avoir des règles de grammaire très différentes. Une approche consiste à convertir les règles de grammaire formelle d’une langue, comme l’anglais, en une structure indépendante de toute langue, puis à traduire cette structure en la convertissant dans une autre langue. Cette approche implique de suivre les étapes suivantes :
+La traduction est un problème très difficile, auquel s’ajoute le fait qu’il existe des milliers de langues, chacune pouvant avoir des règles grammaticales très différentes. Une approche consiste à convertir les règles de grammaire formelle d’une langue, comme l’anglais, en une structure indépendante de la langue, puis à traduire en convertissant cette structure vers une autre langue. Cette approche implique les étapes suivantes :
 
-1. **Identification**. Identifier ou étiqueter les mots de la langue source en noms, verbes, etc.
-2. **Créer la traduction**. Produire une traduction directe de chaque mot au format de la langue cible.
+1. **Identification**. Identifiez ou étiquetez les mots de la langue source : noms, verbes, etc.
+2. **Créer la traduction**. Produisez une traduction directe de chaque mot au format de la langue cible.
 
-### Exemple de phrase, de l’anglais à l’irlandais
+### Exemple de phrase : de l’anglais à l’irlandais
 
-En « anglais », la phrase _I feel happy_ contient trois mots, dans cet ordre :
+En « anglais », la phrase _Je me sens heureux_ comporte trois mots, dans l’ordre suivant :
 
-- **sujet** (I)
-- **verbe** (feel)
-- **adjectif** (happy)
+- **sujet** (Je)
+- **verbe** (sens)
+- **adjectif** (heureux)
 
-Cependant, en irlandais, la même phrase a une structure grammaticale très différente : les émotions comme « *heureux* » ou « *triste* » sont exprimées comme étant *sur* vous.
+Cependant, en « irlandais », la même phrase a une structure grammaticale très différente : les émotions comme "*heureux*" ou "*triste*" s’expriment comme quelque chose qui est *sur* vous.
 
-L’expression anglaise `I feel happy` se dit `Tá athas orm` en irlandais. Une traduction *littérale* serait `Happy is upon me`.
+L’expression anglaise `I feel happy` se dit en irlandais `Tá athas orm`. Une *traduction littérale* serait `Happy is upon me`.
 
-Un irlandophone qui traduirait en anglais dirait `I feel happy`, et non `Happy is upon me`, car il comprend le sens de la phrase, même si les mots et la structure de la phrase sont différents.
+Un locuteur irlandais qui traduirait en anglais dirait `I feel happy`, et non `Happy is upon me`, car il comprend le sens de la phrase, même si les mots et la structure de la phrase sont différents.
 
-L’ordre grammatical formel de la phrase en irlandais est le suivant :
+L’ordre formel de la phrase en irlandais est le suivant :
 
-- **verbe** (Tá ou is)
-- **adjectif** (athas, ou heureux)
-- **sujet** (orm, ou sur moi)
+- **verbe** (Tá, ou « est »)
+- **adjectif** (áthas, ou « heureux »)
+- **sujet** (orm, ou « sur moi »)
 
 ## Traduction
 
-Un programme de traduction naïf pourrait ne traduire que les mots, en ignorant la structure de la phrase.
+Un programme de traduction naïf pourrait se contenter de traduire les mots en ignorant la structure de la phrase.
 
-✅ Si vous avez appris une deuxième langue (ou une troisième, voire davantage) à l’âge adulte, vous avez peut-être commencé par penser dans votre langue maternelle, traduire mentalement chaque mot d’un concept dans la deuxième langue, puis exprimer votre traduction à voix haute. C’est comparable au fonctionnement des programmes informatiques de traduction naïfs. Il est important de dépasser cette phase pour atteindre la maîtrise de la langue !
+✅ Si vous avez appris une deuxième (ou une troisième langue, voire davantage,) à l’âge adulte, vous avez peut-être commencé par penser dans votre langue maternelle, en traduisant mentalement chaque concept mot à mot vers la deuxième langue, puis en prononçant votre traduction. C’est ce que font les programmes informatiques de traduction naïfs. Pour parler couramment, il est important de dépasser cette étape!
 
-La traduction naïve entraîne de mauvaises traductions (parfois hilarantes) : `I feel happy` se traduit littéralement par `Mise bhraitheann athas` en irlandais. Cela signifie (littéralement) `me feel happy`, ce qui n’est pas une phrase irlandaise correcte. Même si l’anglais et l’irlandais sont parlés sur deux îles très proches l’une de l’autre, ce sont des langues très différentes, avec des structures grammaticales différentes.
+Une traduction naïve donne lieu à de mauvaises (et parfois hilarantes) traductions erronées : `I feel happy` se traduit littéralement par `Mise bhraitheann athas` en irlandais. Cela signifie (littéralement) `me feel happy` et ne constitue pas une phrase correcte en irlandais. Bien que l’anglais et l’irlandais soient parlés sur deux îles voisines, ces langues sont très différentes et ont des structures grammaticales distinctes.
 
-> Vous pouvez regarder quelques vidéos sur les traditions linguistiques irlandaises, comme [celle-ci](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Vous pouvez regarder des vidéos sur les traditions linguistiques irlandaises, comme [celle-ci](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### Approches d’apprentissage automatique
 
-Jusqu’ici, vous avez découvert l’approche fondée sur les règles formelles du traitement du langage naturel. Une autre approche consiste à ignorer le sens des mots et à _utiliser plutôt l’apprentissage automatique pour détecter des motifs_. Cela peut fonctionner pour la traduction si vous disposez de beaucoup de textes (un *corpus*) ou de plusieurs textes (*corpora*) dans les langues source et cible.
+Jusqu’à présent, vous avez découvert l’approche du traitement automatique du langage naturel fondée sur des règles formelles. Une autre approche consiste à ignorer le sens des mots et à _utiliser plutôt l’apprentissage automatique pour détecter des régularités_. Cela peut fonctionner pour la traduction si vous disposez de beaucoup de textes (un *corpus*) ou de textes (*corpus*) dans les langues source et cible.
 
-Prenons par exemple *Orgueil et Préjugés*, un célèbre roman anglais écrit par Jane Austen en 1813. Si vous consultez le livre en anglais et une traduction humaine du livre en *français*, vous pourriez repérer des expressions qui sont traduites de façon _idiomatique_ dans l’autre langue. Vous allez le faire dans un instant.
+Par exemple, considérons le cas de *Orgueil et Préjugés*, un célèbre roman anglais écrit par Jane Austen en 1813. Si vous consultez le livre en anglais et une traduction humaine du livre en *français*, vous pourriez repérer des expressions qui sont _traduites idiomatiquement_ dans l’autre langue. Vous allez le faire dans un instant.
 
-Par exemple, lorsqu’une expression anglaise comme `I have no money` est traduite littéralement en français, elle pourrait devenir `Je n'ai pas de monnaie`. « Monnaie » est un faux ami français piégeux, car « money » et « monnaie » ne sont pas synonymes. Une meilleure traduction, qu’un humain pourrait proposer, serait `Je n'ai pas d'argent`, car elle exprime mieux le fait que vous n’avez pas d’argent (plutôt que de la « monnaie », qui désigne le « loose change »).
+Par exemple, lorsqu’une expression anglaise comme `I have no money` est traduite littéralement en français, elle peut devenir `Je n'ai pas de monnaie`. « Monnaie » est un faux ami délicat du français, car « money » et « monnaie » ne sont pas synonymes. Une personne pourrait proposer une meilleure traduction, par exemple `Je n'ai pas d'argent`, car elle exprime mieux l’idée que vous n’avez pas d’argent (plutôt que de la « monnaie », au sens de pièces de petite valeur).
 
 ![monnaie](../../../../translated_images/fr/monnaie.606c5fa8369d5c3b.webp)
 
 > Image de [Jen Looper](https://twitter.com/jenlooper)
 
-Si un modèle d’apprentissage automatique dispose d’assez de traductions humaines pour être entraîné, il peut améliorer la précision des traductions en repérant des motifs courants dans des textes précédemment traduits par des locuteurs experts des deux langues.
+Si un modèle de ML dispose d’assez de traductions humaines pour être entraîné, il peut améliorer la précision des traductions en identifiant des régularités courantes dans des textes déjà traduits par des locuteurs experts des deux langues.
 
-### Exercice - traduction
+### Exercice facultatif : traduction automatique
 
-Vous pouvez utiliser `TextBlob` pour traduire des phrases. Essayez la célèbre première phrase d’**Orgueil et Préjugés** :
+`TextBlob.translate()` a été supprimé dans TextBlob 0.18.0. Les exercices d’analyse de sentiments locaux ci-dessous utilisent `TextBlob` et ne nécessitent pas de service de traduction. Si vous souhaitez explorer la traduction automatique, vous pouvez éventuellement utiliser `GoogleTranslator` de la bibliothèque `deep-translator` .
+
+La traduction en direct est facultative. Si vous avez accès à Internet et que Google Traduction est disponible, installez les bibliothèques dans votre environnement Python actif :
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Essayez la célèbre première phrase d’ **Orgueil et Préjugés**. L’exécution de cet exemple envoie la phrase au service de traduction externe de Google. Utilisez donc uniquement ce texte publié de Jane Austen, jamais de texte personnel, privé ou sensible :
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` fait un assez bon travail de traduction : « C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme ! ».
+Google Traduction peut produire une traduction comme celle-ci : « C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!». Il s’agit d’un exemple illustratif, et non du résultat de votre exécution actuelle ; le résultat exact peut changer à mesure que le service est mis à jour.
 
-On pourrait même dire que la traduction de TextBlob est bien plus exacte que la traduction française du livre réalisée en 1932 par V. Leconte et Ch. Pressoir :
+Comparez-la à la traduction française de 1932 du livre par V. Leconte et Ch. Pressoir :
 
 « C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles. »
 
-Dans ce cas, la traduction effectuée par l’apprentissage automatique est meilleure que celle du traducteur humain, qui prête inutilement des mots à l’autrice originale au nom de la « clarté ».
+La version de 1932 contient des détails qui ne figurent pas dans la phrase originale. À l’aide de ces exemples, réfléchissez à la manière dont les choix de traduction peuvent influer sur le sens et le contexte ; une traduction automatique n’est pas toujours meilleure qu’une traduction humaine, ni l’inverse.
 
-> Que se passe-t-il ici ? Et pourquoi TextBlob traduit-il si bien ? En coulisses, il utilise Google Traduction, une IA sophistiquée capable d’analyser des millions d’expressions pour prédire les meilleures chaînes de caractères pour la tâche en cours. Rien n’est fait manuellement et vous avez besoin d’une connexion Internet pour utiliser `blob.translate`.
+> Que se passe-t-il ici ? En coulisses, `GoogleTranslator` utilise Google Traduction, une IA sophistiquée capable d’analyser des millions d’expressions pour prédire les formulations les mieux adaptées à la tâche. Cet exemple nécessite une connexion Internet, mais pas de clé API. Le texte est envoyé à un service externe : n’utilisez donc pas de texte sensible ou privé. La disponibilité du service et les limites de débit peuvent influer sur l’exercice.
 
-✅ Essayez quelques autres phrases. Qu’est-ce qui donne les meilleurs résultats : l’apprentissage automatique ou la traduction humaine ? Dans quels cas ?
+Si vous ne pouvez pas accéder à Google Traduction, ou si le service est indisponible ou soumis à une limite de débit, ignorez l’exemple en direct et utilisez les deux exemples ci-dessus. Vous n’avez pas besoin de connaître le français ni d’installer une bibliothèque : la phrase anglaise indique qu’on s’attend à ce qu’un homme riche et célibataire veuille une épouse. Le passage de 1932 décrit ensuite des voisins qui le considèrent comme un éventuel mari pour leurs filles. Ce contexte vous aide à discuter du sens, mais la longueur à elle seule ne renseigne ni sur la précision ni sur le ton. Réfléchissez ensuite aux questions suivantes :
+
+- Quelles idées de la phrase anglaise apparaissent dans chaque exemple ? Quelle idée supplémentaire figure dans le passage de 1932 ?
+- Quelle incidence ce contexte supplémentaire a-t-il sur le sens et la précision ?
+- Que pouvez-vous observer concernant la longueur et la formulation ? Pour quels jugements sur le sens exact ou le ton faudrait-il connaître le français ?
+- L’ajout de détails améliore-t-il automatiquement une traduction ? Pourquoi ?
+
+✅ Si la traduction en direct est disponible, essayez d’autres phrases. Comparez les résultats aux exemples fournis et discutez des situations dans lesquelles différents choix de traduction pourraient être utiles.
 
 ## Analyse des sentiments
 
-L’analyse des sentiments est un autre domaine où l’apprentissage automatique peut être très efficace. Une approche de l’analyse des sentiments sans apprentissage automatique consiste à repérer les mots et expressions « positifs » et « négatifs ». Ensuite, pour un nouveau texte, on calcule la valeur totale des mots positifs, négatifs et neutres afin de déterminer le sentiment global.
+L’analyse des sentiments est un autre domaine où l’apprentissage automatique peut être très efficace. Une approche non fondée sur le ML consiste à repérer les mots et expressions « positifs » et « négatifs ». Ensuite, pour un nouveau texte, on calcule la valeur totale des mots positifs, négatifs et neutres afin de déterminer le sentiment général. 
 
-Cette approche est facile à tromper, comme vous l’avez peut-être constaté dans l’exercice Marvin : la phrase `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` exprime un sentiment sarcastique et négatif, mais l’algorithme simple détecte « génial », « merveilleux » et « content » comme positifs, et « gaspillage », « perdu » et « sombre » comme négatifs. Le sentiment global est influencé par ces mots contradictoires.
+Cette approche se laisse facilement tromper, comme vous l’avez peut-être constaté dans l’exercice sur Marvin : la phrase `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` exprime un sentiment sarcastique et négatif, mais l’algorithme simple considère « formidable », « merveilleux » et « content » comme positifs, et « gaspillage », « perdu » et « sombre » comme négatifs. Ces mots contradictoires influencent le sentiment global.
 
-✅ Arrêtez-vous un instant et réfléchissez à la manière dont nous exprimons le sarcasme lorsque nous parlons. Les intonations jouent un rôle important. Essayez de dire la phrase « Eh bien, ce film était génial » de différentes façons pour découvrir comment votre voix transmet le sens.
+✅ Arrêtez-vous un instant et réfléchissez à la manière dont nous exprimons le sarcasme à l’oral. L’intonation joue un rôle important. Essayez de dire « Eh bien, ce film était génial » de différentes façons pour découvrir comment votre voix transmet le sens.
 
-### Approches d’apprentissage automatique
+### Approches de ML
 
-L’approche d’apprentissage automatique consisterait à rassembler manuellement des textes positifs et négatifs : des tweets, des critiques de films ou tout autre texte pour lequel une personne a attribué une note *et* exprimé une opinion par écrit. Des techniques de TAL peuvent ensuite être appliquées aux opinions et aux notes afin de faire ressortir des motifs (par exemple, les critiques positives de films contiennent plus souvent l’expression « digne d’un Oscar » que les critiques négatives, ou les critiques positives de restaurants emploient bien plus souvent « gastronomique » que « dégoûtant »).
+L’approche de ML consisterait à recueillir manuellement des textes négatifs et positifs : des tweets, des critiques de films ou tout autre texte auquel une personne a attribué une note *et* une opinion écrite. Des techniques de TAL peuvent ensuite être appliquées aux opinions et aux notes afin de faire ressortir des régularités (par exemple, les critiques de films positives contiennent plus souvent l’expression « digne d’un Oscar » que les critiques négatives, ou les critiques positives de restaurants emploient beaucoup plus souvent « gastronomique » que « dégoûtant »).
 
-> ⚖️ **Exemple** : Si vous travailliez dans le bureau d’un politicien et qu’une nouvelle loi était en cours de débat, les électeurs pourraient écrire au bureau pour soutenir ou contester cette loi. Imaginons que vous soyez chargé de lire les courriels et de les répartir en deux piles : *pour* et *contre*. S’il y avait beaucoup de courriels, vous pourriez être débordé à l’idée de tous les lire. Ce ne serait pas formidable si un bot pouvait tous les lire à votre place, les comprendre et vous indiquer dans quelle pile classer chaque courriel ?
->
-> Une façon d’y parvenir consiste à utiliser l’apprentissage automatique. Vous entraîneriez le modèle avec une partie des courriels *contre* et une partie des courriels *pour*. Le modèle aurait tendance à associer des expressions et des mots au camp du contre et à celui du pour, *mais il ne comprendrait aucun contenu* ; il saurait seulement que certains mots et motifs sont plus susceptibles d’apparaître dans un courriel *contre* ou *pour*. Vous pourriez le tester avec des courriels que vous n’avez pas utilisés pour entraîner le modèle et voir s’il arrivait à la même conclusion que vous. Ensuite, une fois que vous seriez satisfait de la précision du modèle, vous pourriez traiter les courriels suivants sans avoir à les lire un par un.
+> ⚖️ **Exemple**: Si vous travailliez dans le bureau d’un représentant politique et qu’une nouvelle loi était en cours de débat, les électeurs pourraient écrire au bureau pour soutenir cette loi ou s’y opposer. Supposons que vous deviez lire les courriels et les répartir en deux piles, *pour* et *contre*. S’il y avait beaucoup de courriels, vous pourriez être débordé en essayant de tous les lire. Ne serait-il pas pratique qu’un bot les lise tous à votre place, les comprenne et indique dans quelle pile classer chacun ? 
+> 
+> Pour y parvenir, une solution consiste à utiliser l’apprentissage automatique. Vous entraîneriez le modèle avec une partie des courriels *contre* et une partie des courriels *pour* . Le modèle tendrait à associer certaines expressions et certains mots aux avis contre la loi et d’autres aux avis pour la loi, *mais il ne comprendrait pas le contenu*, il saurait seulement que certains mots et certaines structures ont plus de chances d’apparaître dans un courriel *contre* ou *pour* . Vous pourriez le tester sur des courriels qui n’ont pas servi à l’entraînement et vérifier s’il aboutit à la même conclusion que vous. Ensuite, une fois satisfait de la précision du modèle, vous pourriez traiter les futurs courriels sans avoir à les lire un par un.
 
 ✅ Ce processus vous rappelle-t-il des processus utilisés dans les leçons précédentes ?
 
-## Exercice - phrases exprimant des sentiments
+## Exercice : phrases et sentiments
 
-Le sentiment est mesuré par une *polarité* comprise entre -1 et 1 : -1 correspond au sentiment le plus négatif et 1 au plus positif. Le sentiment est également mesuré à l’aide d’un score compris entre 0 et 1 pour l’objectivité (0) et la subjectivité (1).
+Le sentiment est mesuré à l’aide d’une *polarité* comprise entre -1 et 1 : -1 correspond au sentiment le plus négatif et 1 au plus positif. Le sentiment est également mesuré par un score d’objectivité compris entre 0 et 1 (0) et de subjectivité (1).
 
-Reprenez le roman *Orgueil et Préjugés* de Jane Austen. Le texte est disponible ici, sur [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). L’exemple ci-dessous présente un court programme qui analyse le sentiment des première et dernière phrases du livre, puis affiche sa polarité et son score de subjectivité/objectivité.
+Relisez le roman de Jane Austen, *Orgueil et Préjugés*. Le texte est disponible ici, sur le site de [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). L’exemple ci-dessous présente un court programme qui analyse le sentiment des premières et dernières phrases du livre et affiche leur polarité et leur subjectivité/ainsi que leur score d’objectivité.
 
-Vous devriez utiliser la bibliothèque `TextBlob` (décrite ci-dessus) pour déterminer `sentiment` (vous n’avez pas à écrire votre propre calculateur de sentiment) dans l’exercice suivant.
+Cet exercice s’exécute localement avec TextBlob, inclus dans les [dépendances du cours](../../../../requirements.txt). Si vous faites uniquement cet exercice, installez-le avec `python -m pip install textblob` dans votre environnement actif. Vous n’avez pas besoin de télécharger le livre ni `deep-translator` d’évaluer ces deux phrases.
 
 ```python
 from textblob import TextBlob
@@ -119,70 +134,61 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Vous obtenez le résultat suivant :
+Lisez les valeurs `polarity` et `subjectivity` affichées à côté de chaque phrase. Quelle phrase TextBlob évalue-t-il comme étant la plus positive ? Comparez son choix à votre interprétation des mots *bonne fortune* et *la plus chaleureuse gratitude*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Défi : vérifier la polarité des sentiments
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
+Votre tâche consiste à déterminer, à l’aide de la polarité des sentiments, si *Orgueil et Préjugés* contient plus de phrases absolument positives qu’absolument négatives. Pour cet exercice, vous pouvez considérer qu’un score de polarité de 1 ou de -1 est absolument positif ou négatif, respectivement.
 
-## Défi - vérifier la polarité des sentiments
+**Étapes:**
 
-Votre tâche consiste à déterminer, à l’aide de la polarité des sentiments, si *Orgueil et Préjugés* contient plus de phrases absolument positives que de phrases absolument négatives. Pour cet exercice, vous pouvez supposer qu’un score de polarité de 1 ou de -1 correspond respectivement à un sentiment absolument positif ou négatif.
-
-**Étapes :**
-
-1. Téléchargez une [copie d’Orgueil et Préjugés](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) depuis Project Gutenberg sous forme de fichier .txt. Supprimez les métadonnées au début et à la fin du fichier, afin de ne conserver que le texte original
+1. Choisissez **Texte brut UTF-8** sur la [page du livre sur Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Enregistrez-le sous le nom `pride.txt` à côté du notebook que vous allez exécuter. Supprimez les métadonnées au début et à la fin pour ne conserver que le texte du livre. Pour cet exercice portant sur le livre entier, TextBlob a également besoin du tokenizer de phrases en anglais de NLTK : exécutez `python -m nltk.downloader punkt_tab` une fois dans votre environnement actif.
 2. Ouvrez le fichier dans Python et extrayez son contenu sous forme de chaîne
 3. Créez un TextBlob à partir de la chaîne contenant le livre
-4. Analysez chaque phrase du livre dans une boucle
-   1. Si la polarité est de 1 ou de -1, stockez la phrase dans un tableau ou une liste de messages positifs ou négatifs
-5. À la fin, affichez toutes les phrases positives et négatives (séparément), ainsi que le nombre de chacune.
+4. Analysez chaque phrase du livre à l’aide d’une boucle
+   1. Si la polarité vaut 1 ou -1, stockez la phrase dans un tableau ou une liste de messages positifs ou négatifs
+5. À la fin, affichez toutes les phrases positives et négatives (séparément) ainsi que leur nombre.
 
 Voici un exemple de [solution](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ Vérification des connaissances
 
-1. Le sentiment est déterminé à partir des mots utilisés dans la phrase, mais le code *comprend-il* ces mots ?
-2. Pensez-vous que la polarité des sentiments est précise ? Autrement dit, êtes-vous *d’accord* avec les scores ?
-   1. En particulier, êtes-vous d’accord ou non avec la polarité absolument **positive** des phrases suivantes ?
-      * « Quel excellent père vous avez, les filles ! » dit-elle lorsque la porte fut fermée.
-      * « Vous avez terminé votre examen de M. Darcy, je présume, dit Mlle Bingley ; et dites-moi, quel en est le résultat ? » « J’en suis parfaitement convaincue : M. Darcy n’a aucun défaut.
-      * Comme ce genre de choses arrive merveilleusement !
-      * J’ai une aversion profonde pour ce genre de choses.
-      * Charlotte est une excellente intendante, je dois dire.
-      * « C’est vraiment délicieux !
-      * Je suis si heureuse !
-      * Votre idée des poneys est délicieuse.
-   2. Les trois phrases suivantes ont obtenu un score de sentiment absolument positif, mais, à y regarder de plus près, elles ne sont pas positives. Pourquoi l’analyse des sentiments les a-t-elle considérées comme positives ?
-      * Je serai heureuse quand son séjour à Netherfield sera terminé ! » « J’aimerais pouvoir vous dire quelque chose pour vous réconforter, répondit Elizabeth ; mais cela m’est totalement impossible.
-      * Si seulement je pouvais vous voir heureux !
+1. Le sentiment est déterminé à partir des mots employés dans la phrase, mais le code *comprend-il* les mots ?
+2. Pensez-vous que la polarité des sentiments est exacte ? Autrement dit, êtes-vous *d’accord* avec les scores ?
+   1. En particulier, êtes-vous d’accord avec la polarité absolument **positive** des phrases suivantes ?
+      * « Quel père excellent vous avez, les filles!», dit-elle lorsque la porte fut fermée.
+      * « Votre examen de M. Darcy est terminé, je présume », dit Miss Bingley ; « et, je vous prie, quel en est le résultat ? » « Je suis parfaitement convaincue que M. Darcy n'a aucun défaut.
+      * Comme ce genre de choses arrive merveilleusement!
+      * J’ai la plus grande aversion au monde pour ce genre de chose.
+      * Charlotte est, je le sais, une excellente gestionnaire.
+      * « C’est vraiment délicieux »!
+      * I am so happy!
+      * Your idea of the ponies is delightful.
+   2. Les 3 phrases suivantes ont obtenu un score de sentiment absolument positif, mais après une lecture attentive, elles ne sont pas positives. Pourquoi l’analyse des sentiments les a-t-elle considérées comme positives ?
+      * Je serai tellement heureuse quand son séjour à Netherfield sera terminé!» « J’aimerais pouvoir dire quoi que ce soit pour vous réconforter, répondit Elizabeth ; mais cela ne dépend absolument pas de moi.
+      * Si seulement je pouvais vous voir aussi heureuse!
       * Notre détresse, ma chère Lizzy, est très grande.
    3. Êtes-vous d’accord ou non avec la polarité absolument **négative** des phrases suivantes ?
       - Tout le monde est dégoûté par son orgueil.
-      - « J’aimerais savoir comment il se comporte avec les étrangers. » « Vous l’apprendrez alors, mais préparez-vous à quelque chose de vraiment terrible.
+      - « J’aimerais savoir comment il se comporte avec des inconnus. » « Vous allez l’apprendre, mais préparez-vous à quelque chose de vraiment terrible. »
       - La pause fut terrible pour Elizabeth.
-      - Ce serait terrible !
+      - Ce serait terrible!
 
-✅ Tout admirateur de Jane Austen comprendra qu’elle utilise souvent ses livres pour critiquer les aspects les plus ridicules de la société anglaise de la Régence. Elizabeth Bennett, le personnage principal d’*Orgueil et Préjugés*, est une fine observatrice de la société (tout comme l’autrice), et son langage est souvent lourd de nuances. Même M. Darcy (l’amoureux de l’histoire) remarque l’usage espiègle et taquin du langage d’Elizabeth : « J’ai eu le plaisir de vous connaître assez longtemps pour savoir que vous prenez grand plaisir à professer parfois des opinions qui, en réalité, ne sont pas les vôtres. »
+✅ Tout amateur de Jane Austen sait qu’elle utilise souvent ses livres pour critiquer les aspects les plus ridicules de la société anglaise de la Régence. Elizabeth Bennett, le personnage principal de *Orgueil et Préjugés*, est une fine observatrice de la société (comme l’autrice) et son langage est souvent très nuancé. Même M. Darcy (l’intérêt amoureux de l’histoire) remarque l’emploi enjoué et taquin du langage par Elizabeth : « Je vous connais depuis assez longtemps pour savoir que vous prenez grand plaisir à exprimer parfois des opinions qui, en réalité, ne sont pas les vôtres. »
 
 ---
 
 ## 🚀Défi
 
-Pouvez-vous améliorer encore Marvin en extrayant d’autres caractéristiques des messages saisis par l’utilisateur ?
+Pouvez-vous rendre Marvin encore meilleur en extrayant d’autres caractéristiques des entrées utilisateur ?
 
 ## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Révision et étude autonome
+## Révision et travail personnel
 
-Il existe de nombreuses façons d’extraire le sentiment d’un texte. Pensez aux applications professionnelles susceptibles d’utiliser cette technique. Réfléchissez à la façon dont elle peut mal tourner. Pour en savoir plus sur des systèmes sophistiqués, adaptés aux entreprises, qui analysent le sentiment, consultez [Analyse de texte Azure](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Testez quelques-unes des phrases d’Orgueil et Préjugés ci-dessus et voyez si le système peut détecter les nuances.
+Il existe de nombreuses façons d’estimer le sentiment d’un texte. Pensez aux applications commerciales qui pourraient utiliser cette technique et à la manière dont elles pourraient échouer. Revenez aux exemples d’ *Orgueil et Préjugés* ci-dessus : quel contexte ou quelles nuances un score fondé sur les mots ne prend-il pas en compte ?
 
-## Exercice 
+## Devoir 
 
 [Licence poétique](assignment.md)
 

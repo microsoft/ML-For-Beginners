@@ -1,50 +1,50 @@
 # Introduction au traitement automatique du langage naturel
 
-Cette leçon présente un bref historique et les concepts importants du *traitement automatique du langage naturel*, sous-domaine de la *linguistique informatique*.
+Cette leçon présente brièvement l’histoire et les concepts importants du *traitement automatique du langage naturel*, un sous-domaine de la *linguistique informatique*.
 
-## [Quiz avant la leçon](https://ff-quizzes.netlify.app/en/ml/quiz/31)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Introduction
 
-Le TAL, comme on l’appelle communément, est l’un des domaines les plus connus où l’apprentissage automatique a été appliqué et utilisé dans des logiciels de production.
+Le TAL, comme on l’appelle couramment, est l’un des domaines les plus connus où l’apprentissage automatique a été appliqué et utilisé dans des logiciels en production.
 
-✅ Pouvez-vous penser à un logiciel que vous utilisez tous les jours et qui intègre probablement des fonctions de TAL ? Et à vos logiciels de traitement de texte ou aux applications mobiles que vous utilisez régulièrement ?
+✅ Pouvez-vous penser à un logiciel que vous utilisez tous les jours et qui intègre probablement du TAL ? Et vos logiciels de traitement de texte ou les applications mobiles que vous utilisez régulièrement ?
 
 Vous découvrirez :
 
 - **L’idée des langues**. Comment les langues se sont développées et quels ont été les principaux domaines d’étude.
-- **Définition et concepts**. Vous découvrirez également des définitions et des concepts liés au traitement du texte par les ordinateurs, notamment l’analyse syntaxique, la grammaire et l’identification des noms et des verbes. Cette leçon comprend quelques exercices de programmation et présente plusieurs concepts importants que vous apprendrez à programmer dans les leçons suivantes.
+- **Définitions et concepts**. Vous découvrirez également des définitions et des concepts portant sur la façon dont les ordinateurs traitent le texte, notamment l’analyse syntaxique, la grammaire et l’identification des noms et des verbes. Cette leçon comprend quelques exercices de programmation et présente plusieurs concepts importants que vous apprendrez à programmer dans les leçons suivantes.
 
 ## Linguistique informatique
 
-La linguistique informatique est un domaine de recherche et de développement qui existe depuis plusieurs décennies. Elle étudie la façon dont les ordinateurs peuvent traiter les langues, et même les comprendre, les traduire et communiquer dans ces langues. Le traitement automatique du langage naturel (TAL) est un domaine connexe qui se concentre sur la façon dont les ordinateurs peuvent traiter les langues « naturelles », c’est-à-dire humaines.
+La linguistique informatique est un domaine de recherche et de développement qui existe depuis plusieurs décennies et qui étudie comment les ordinateurs peuvent traiter les langues, et même les comprendre, les traduire et communiquer avec elles. Le traitement automatique du langage naturel (TAL) est un domaine connexe qui se concentre sur la façon dont les ordinateurs peuvent traiter les langues « naturelles », c’est-à-dire humaines.
 
-### Exemple : la dictée sur téléphone
+### Exemple : dictée sur téléphone
 
-Si vous avez déjà dicté du texte sur votre téléphone au lieu de le saisir, ou posé une question à un assistant virtuel, votre discours a été converti en texte, puis traité ou *analysé syntaxiquement* à partir de la langue que vous aviez parlée. Les mots-clés détectés ont ensuite été convertis dans un format que le téléphone ou l’assistant pouvait comprendre et auquel il pouvait réagir.
+Si vous avez déjà dicté un texte à votre téléphone au lieu de le saisir, ou posé une question à un assistant virtuel, votre parole a été convertie en texte, puis traitée ou *analysée* à partir de la langue que vous avez parlée. Les mots-clés détectés ont ensuite été convertis dans un format que le téléphone ou l’assistant pouvait comprendre et auquel il pouvait réagir.
 
 ![compréhension](../../../../translated_images/fr/comprehension.619708fc5959b0f6.webp)
 > La véritable compréhension linguistique est difficile! Image de [Jen Looper](https://twitter.com/jenlooper)
 
 ### Comment cette technologie est-elle rendue possible ?
 
-C’est possible parce que quelqu’un a écrit un programme informatique pour le faire. Il y a quelques décennies, des auteurs de science-fiction avaient prédit que les gens parleraient principalement à leurs ordinateurs et que ceux-ci comprendraient toujours exactement ce qu’ils voulaient dire. Malheureusement, le problème s’est révélé plus difficile que beaucoup ne l’imaginaient. Bien qu’il soit aujourd’hui beaucoup mieux compris, parvenir à un traitement « parfait » du langage naturel pose encore des défis importants lorsqu’il s’agit de comprendre le sens d’une phrase. Le problème est particulièrement difficile lorsqu’il faut comprendre l’humour ou détecter des émotions comme le sarcasme dans une phrase.
+C’est possible parce que quelqu’un a écrit un programme informatique pour le faire. Il y a quelques décennies, des auteurs de science-fiction avaient prédit que les gens parleraient surtout à leurs ordinateurs et que ceux-ci comprendraient toujours exactement ce qu’ils voulaient dire. Malheureusement, le problème s’est révélé plus difficile que beaucoup ne l’imaginaient et, même s’il est aujourd’hui bien mieux compris, parvenir à un traitement « parfait » du langage naturel pose d’importants défis lorsqu’il s’agit de comprendre le sens d’une phrase. C’est particulièrement difficile lorsqu’il faut comprendre l’humour ou détecter des émotions comme le sarcasme dans une phrase.
 
-À ce stade, vous vous souvenez peut-être des cours à l’école où l’enseignant abordait les différentes parties de la grammaire d’une phrase. Dans certains pays, les élèves étudient la grammaire et la linguistique comme des matières à part entière, mais dans beaucoup d’autres, ces sujets sont intégrés à l’apprentissage d’une langue : votre langue maternelle, à l’école primaire, pour (apprendre à lire et à écrire) et peut-être une deuxième langue au collège ou au lycée. Ne vous inquiétez pas si vous ne savez pas distinguer les noms des verbes, ou les adverbes des adjectifs!
+À ce stade, vous vous souvenez peut-être des cours à l’école où l’enseignant expliquait les parties grammaticales d’une phrase. Dans certains pays, les élèves étudient la grammaire et la linguistique dans une matière dédiée, mais dans beaucoup d’autres, ces sujets sont abordés dans le cadre de l’apprentissage d’une langue : soit votre langue maternelle à l’école primaire (apprendre à lire et à écrire) et peut-être une deuxième langue dans le secondaire, au collège ou au lycée. Ne vous inquiétez pas si vous ne savez pas parfaitement distinguer les noms des verbes ou les adverbes des adjectifs!
 
-Si vous avez du mal à faire la différence entre le *présent simple* et le *présent progressif*, vous n’êtes pas seul. C’est difficile pour beaucoup de gens, même pour les locuteurs natifs. La bonne nouvelle, c’est que les ordinateurs sont très doués pour appliquer des règles formelles, et vous apprendrez à écrire du code capable d’ *analyser syntaxiquement* une phrase aussi bien qu’un humain. Le plus grand défi, que vous étudierez plus tard, consiste à comprendre le *sens*, et le *sentiment*, d’une phrase.
+Si vous avez du mal à faire la différence entre le *présent simple* et le *présent progressif*, vous n’êtes pas seul. C’est difficile pour beaucoup de gens, même pour les locuteurs natifs d’une langue. La bonne nouvelle, c’est que les ordinateurs sont très doués pour appliquer des règles formelles, et vous apprendrez à écrire du code capable d’ *analyser* une phrase aussi bien qu’un être humain. Le défi plus important que vous étudierez plus tard consiste à comprendre le *sens*, et le *sentiment*, d’une phrase.
 
 ## Prérequis
 
-Pour cette leçon, le principal prérequis est de savoir lire et comprendre la langue dans laquelle elle est rédigée. Il n’y a ni problème de mathématiques ni équation à résoudre. L’auteur d’origine a écrit cette leçon en anglais, mais elle a également été traduite dans d’autres langues : vous pourriez donc lire une traduction. Certains exemples font appel à plusieurs langues différentes (pour comparer les différentes règles de grammaire de ces langues). Ces exemples ne sont *pas* traduits, mais le texte explicatif l’est ; le sens devrait donc être clair.
+Pour cette leçon, le principal prérequis est de pouvoir lire et comprendre la langue dans laquelle elle est rédigée. Il n’y a aucun problème de mathématiques ni aucune équation à résoudre. Bien que l’auteur d’origine ait écrit cette leçon en anglais, elle a aussi été traduite dans d’autres langues ; vous êtes donc peut-être en train de lire une traduction. Des exemples utilisent plusieurs langues différentes (pour comparer les règles grammaticales propres à chacune). Ces exemples ne sont *pas* traduits, contrairement au texte explicatif ; leur sens devrait donc rester clair.
 
-Pour les exercices de programmation, vous utiliserez Python, et les exemples sont écrits en Python 3.8.
+Pour les exercices de programmation, vous utiliserez Python ; les exemples sont écrits en Python 3.8.
 
-Dans cette section, vous aurez besoin des éléments suivants :
+Dans cette section, vous aurez besoin des éléments suivants et les utiliserez :
 
-- **Compréhension de Python 3**.  Compréhension de la programmation en Python 3 : cette leçon utilise les entrées, les boucles, la lecture de fichiers et les tableaux.
-- **Visual Studio Code et une extension**. Nous utiliserons Visual Studio Code et son extension Python. Vous pouvez également utiliser l’environnement de développement Python de votre choix.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) est une bibliothèque simplifiée de traitement de texte pour Python. Suivez les instructions du site de TextBlob pour l’installer sur votre système (installez également les corpus, comme indiqué ci-dessous):
+- **Compréhension de Python 3**.  Compréhension du langage de programmation Python 3 : cette leçon utilise les entrées, les boucles, la lecture de fichiers et les tableaux.
+- **Visual Studio Code + extension**. Nous utiliserons Visual Studio Code et son extension Python. Vous pouvez également utiliser l’environnement de développement Python de votre choix.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) est une bibliothèque simplifiée de traitement de texte pour Python. Suivez les instructions sur le site de TextBlob pour l’installer sur votre système (installez également les corpus, comme indiqué ci-dessous):
 
    ```bash
    pip install -U textblob
@@ -55,51 +55,51 @@ Dans cette section, vous aurez besoin des éléments suivants :
 
 ## Parler aux machines
 
-Les tentatives visant à faire comprendre le langage humain aux ordinateurs remontent à plusieurs décennies. L’un des premiers scientifiques à s’intéresser au traitement automatique du langage naturel fut *Alan Turing*.
+L’histoire des tentatives visant à faire comprendre le langage humain aux ordinateurs remonte à plusieurs décennies. L’un des premiers scientifiques à s’être intéressé au traitement automatique du langage naturel était *Alan Turing*.
 
 ### Le « test de Turing »
 
-Dans les années 1950, alors que Turing étudiait l’ *intelligence artificielle* il s’est demandé si l’on pouvait soumettre un humain et un ordinateur à un test de conversation (par correspondance écrite) dans lequel l’humain ne saurait pas s’il conversait avec un autre humain ou avec un ordinateur.
+Alors que Turing étudiait l’ *intelligence artificielle* dans les années 1950, il s’est demandé si l’on pouvait soumettre un humain et un ordinateur à un test conversationnel (par correspondance écrite) où l’humain participant à la conversation ne savait pas s’il échangeait avec un autre humain ou avec un ordinateur.
 
-Si, après une certaine durée de conversation, l’humain ne pouvait pas déterminer si les réponses provenaient d’un ordinateur, pouvait-on alors dire que l’ordinateur *pensait*?
+Si, au bout d’un certain temps de conversation, l’humain ne pouvait pas déterminer si les réponses venaient d’un ordinateur, pouvait-on alors dire que l’ordinateur *pensait*?
 
-### L’inspiration : « le jeu de l’imitation »
+### L’inspiration : le « jeu de l’imitation »
 
-L’idée s’inspirait d’un jeu de société appelé *Le Jeu de l’imitation* où un interrogateur se trouve seul dans une pièce et doit déterminer lequel de deux participants (se trouvant dans une autre pièce) est un homme et laquelle est une femme. L’interrogateur peut envoyer des notes et doit essayer de poser des questions dont les réponses écrites révéleront le genre de la personne mystère. Bien sûr, les participants dans l’autre pièce cherchent à tromper l’interrogateur en répondant de manière à l’induire en erreur ou à le dérouter, tout en donnant l’impression de répondre honnêtement.
+Cette idée lui est venue d’un jeu de société appelé *Le Jeu de l’imitation* où un interrogateur se trouve seul dans une pièce et doit déterminer lequel de deux individus (situés dans une autre pièce) est un homme et laquelle est une femme. L’interrogateur peut envoyer des notes et doit essayer de poser des questions dont les réponses écrites révèleront le genre de la personne mystère. Bien sûr, les joueurs dans l’autre pièce essaient de tromper l’interrogateur en répondant de manière à l’induire en erreur ou à le dérouter, tout en donnant l’impression de répondre honnêtement.
 
-### La création d’Eliza
+### Le développement d’Eliza
 
-Dans les années 1960, un scientifique du MIT nommé *Joseph Weizenbaum* a créé [*Eliza*](https://wikipedia.org/wiki/ELIZA), un « thérapeute » informatique qui posait des questions à l’humain et donnait l’impression de comprendre ses réponses. Cependant, même si Eliza pouvait analyser une phrase et identifier certaines structures grammaticales et certains mots-clés afin de fournir une réponse plausible, on ne pouvait pas dire qu’elle *comprenait* la phrase. Si on présentait à Eliza une phrase de la forme "**Je suis** <u>triste</u>» elle pouvait réorganiser et remplacer des mots de la phrase pour former la réponse « Depuis combien de temps êtes- **vous** <u>triste</u>". 
+Dans les années 1960, un scientifique du MIT appelé *Joseph Weizenbaum* a développé [*Eliza*](https://wikipedia.org/wiki/ELIZA), un « thérapeute » informatique qui posait des questions à l’humain et donnait l’impression de comprendre ses réponses. Cependant, même si Eliza pouvait analyser une phrase et repérer certaines structures grammaticales et certains mots-clés pour fournir une réponse raisonnable, on ne pouvait pas dire qu’elle *comprenait* la phrase. Si on lui présentait une phrase de la forme "**Je suis** <u>triste</u>», elle pouvait réorganiser et remplacer des mots de la phrase pour formuler la réponse « Depuis combien de temps êtes-vous **triste** <u>? ». Cela donnait l’impression qu’Eliza comprenait l’affirmation et posait une question complémentaire, alors qu’en réalité, elle changeait le temps verbal et ajoutait quelques mots. Si Eliza ne repérait aucun mot-clé auquel elle savait répondre, elle donnait plutôt une réponse aléatoire qui pouvait convenir à de nombreuses affirmations différentes. On pouvait facilement la tromper : par exemple, si un utilisateur écrivait</u>". 
 
-Cela donnait l’impression qu’Eliza avait compris l’énoncé et posait une question complémentaire, alors qu’en réalité, elle changeait le temps verbal et ajoutait quelques mots. Si Eliza ne reconnaissait aucun mot-clé auquel elle pouvait répondre, elle donnait à la place une réponse aléatoire qui pouvait convenir à de nombreux énoncés différents. Il était facile de tromper Eliza : par exemple, si un utilisateur écrivait "**Vous êtes** un <u>vélo</u>» elle pourrait répondre : « Depuis combien de temps **suis-je** un <u>vélo</u>? » au lieu de fournir une réponse plus réfléchie.
+« Vous êtes "**un** vélo <u>», elle pouvait répondre « Depuis combien de temps suis-je</u>un **vélo** ? », au lieu de donner une réponse plus réfléchie. <u>Discuter avec Eliza</u>🎥 Cliquez sur l’image ci-dessus pour regarder une vidéo sur le programme ELIZA original
 
-[![Conversation avec Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
+[![Remarque : vous pouvez lire la description originale d’](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Cliquez sur l’image ci-dessus pour voir une vidéo sur le programme ELIZA original
+> Eliza
 
-> Remarque : vous pouvez lire la description originale d’ [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) publiée en 1966 si vous avez un compte ACM. Vous pouvez également lire l’article sur Eliza sur [Wikipédia](https://wikipedia.org/wiki/ELIZA)
+> publiée en 1966 si vous avez un compte ACM. Vous pouvez aussi lire l’article sur Eliza dans [Wikipédia](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) Exercice : programmer un robot conversationnel simple [Un robot conversationnel, comme Eliza, est un programme qui sollicite les réponses de l’utilisateur et semble les comprendre et y répondre intelligemment. Contrairement à Eliza, notre robot ne comportera pas plusieurs règles lui donnant l’apparence d’une conversation intelligente. Il n’aura qu’une seule capacité : poursuivre la conversation grâce à des réponses aléatoires susceptibles de convenir à presque n’importe quelle conversation banale.](https://wikipedia.org/wiki/ELIZA)
 
-## Exercice : programmer un robot conversationnel élémentaire
-
-Un robot conversationnel, comme Eliza, est un programme qui sollicite les réponses de l’utilisateur et semble comprendre et répondre intelligemment. Contrairement à Eliza, notre robot ne comportera pas plusieurs règles lui donnant l’apparence d’une conversation intelligente. Il n’aura qu’une seule capacité : poursuivre la conversation à l’aide de réponses aléatoires qui pourraient convenir à presque n’importe quelle conversation banale.
-
-### Le plan
+## Le plan
 
 Voici les étapes à suivre pour créer un robot conversationnel :
 
-1. Afficher des instructions expliquant à l’utilisateur comment interagir avec le robot
-2. Démarrer une boucle
-   1. Demander une réponse à l’utilisateur
-   2. Si l’utilisateur a demandé à quitter, sortir de la boucle
-   3. Traiter la réponse de l’utilisateur et déterminer quoi répondre (dans ce cas, choisir au hasard une réponse dans une liste de réponses génériques possibles)
-   4. Afficher la réponse
-3. revenir à l’étape 2
+### Afficher des instructions expliquant à l’utilisateur comment interagir avec le robot
 
-### Créer le robot
+Démarrer une boucle
 
-Créons maintenant le robot. Nous commencerons par définir quelques phrases.
+1. Demander une réponse à l’utilisateur
+2. Si l’utilisateur a demandé à quitter, quitter le programme
+   1. Traiter la réponse de l’utilisateur et déterminer la réponse du robot
+   2. dans ce cas, la réponse est choisie au hasard dans une liste de réponses génériques possibles
+   3. Afficher la réponse (revenir à l’étape 2)
+   4. Créer le robot
+3. Créons maintenant le robot. Nous commencerons par définir quelques phrases.
 
-1. Créez vous-même ce robot en Python à l’aide des réponses aléatoires suivantes :
+### Créez vous-même ce robot en Python à l’aide des réponses aléatoires suivantes :
+
+Voici un exemple de résultat pour vous guider
+
+1. la saisie de l’utilisateur apparaît sur les lignes commençant par
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Créons maintenant le robot. Nous commencerons par définir quelques phrases.
                         "Did you catch the game last night?"]
     ```
 
-    Voici un exemple de résultat pour vous guider (la réponse de l’utilisateur figure sur les lignes qui commencent par `>`):
+    Une solution possible à l’exercice se trouve (ici `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,7 +133,7 @@ Créons maintenant le robot. Nous commencerons par définir quelques phrases.
     It was nice talking to you, goodbye!
     ```
 
-    Une solution possible à l’exercice est disponible [ici](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    🚀Défi [Choisissez l’un des éléments « Arrêtez-vous et réfléchissez » ci-dessus et essayez soit de l’implémenter en code, soit de rédiger une solution sur papier à l’aide de pseudocode.](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
     ✅ Stop and consider
 
@@ -143,26 +143,26 @@ Créons maintenant le robot. Nous commencerons par définir quelques phrases.
 
 ---
 
-## 🚀Défi
+## Dans la prochaine leçon, vous découvrirez plusieurs autres approches de l’analyse syntaxique du langage naturel et de l’apprentissage automatique.
 
-Choisissez l’un des éléments « Arrêtez-vous et réfléchissez » ci-dessus et essayez soit de le programmer, soit de rédiger une solution sur papier à l’aide de pseudocode.
+Quiz après le cours
 
-Dans la prochaine leçon, vous découvrirez plusieurs autres approches de l’analyse syntaxique du langage naturel et de l’apprentissage automatique.
+Révision et étude autonome
 
-## [Quiz après la leçon](https://ff-quizzes.netlify.app/en/ml/quiz/32)
+## [Consultez les références ci-dessous pour approfondir le sujet.](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Révision et travail personnel
+## Références
 
-Consultez les références ci-dessous pour approfondir le sujet.
+Schubert, Lenhart, « Linguistique informatique »,
 
-### Références
+### L’Encyclopédie de philosophie de Stanford
 
-1. Schubert, Lenhart, « Linguistique informatique », *L’Encyclopédie de philosophie de Stanford* (Édition du printemps 2020), Edward N. Zalta (dir.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Université de Princeton, « À propos de WordNet » [WordNet](https://wordnet.princeton.edu/). Université de Princeton. 2010. 
+1. édition du printemps 2020 *, Edward N. Zalta* (éd.), URL = (Princeton University, « À propos de WordNet ».)WordNet <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. . Princeton University. 2010. [Devoir](https://wordnet.princeton.edu/)Recherchez un robot conversationnel 
 
-## Devoir 
+## Quiz après le cours 
 
-[Rechercher un robot conversationnel](assignment.md)
+[Recherchez un robot conversationnel](assignment.md)
 
 ---
 

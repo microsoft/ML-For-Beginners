@@ -1,8 +1,8 @@
-# Postscript: Real-world applications of classical machine learning
+# Postscript: Real world applications of classic machine learning
 
-In this section of the curriculum, you'll explore some practical applications of classical machine learning. We've searched extensively to find whitepapers and articles showcasing how these techniques are applied, while deliberately minimizing the focus on neural networks, deep learning, and AI. Discover how machine learning is utilized in business systems, environmental projects, finance, arts and culture, and more.
+In this section of the curriculum, you will be introduced to some real-world applications of classical ML. We have scoured the internet to find whitepapers and articles about applications that have used these strategies, avoiding neural networks, deep learning and AI as much as possible. Learn about how ML is used in business systems, ecological applications, finance, arts and culture, and more.
 
-![chess](../../../9-Real-World/images/chess.jpg)
+![chess](../../../translated_images/en/chess.e704a268781bdad8.webp)
 
 > Photo by <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> on <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
@@ -13,11 +13,13 @@ In this section of the curriculum, you'll explore some practical applications of
 
 ## Credits
 
-"Real-World Applications" was created by a team including [Jen Looper](https://twitter.com/jenlooper) and [Ornella Altunyan](https://twitter.com/ornelladotcom).
+"Real-World Applications" was written by a team of folks, including [Jen Looper](https://twitter.com/jenlooper) and [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Model Debugging in Machine Learning using Responsible AI dashboard components" was authored by [Ruth Yakubu](https://twitter.com/ruthieyakubu)
+"Model Debugging in Machine Learning using Responsible AI dashboard components" was written by [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

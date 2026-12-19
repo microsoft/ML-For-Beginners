@@ -1,6 +1,6 @@
 # Quiz
 
-Ces quiz sont les quiz précédant et suivant les cours du programme ML à https://aka.ms/ml-beginners
+Ces quiz sont les quiz avant et après les cours du programme ML à https://aka.ms/ml-beginners
 
 ## Configuration du projet
 
@@ -9,21 +9,21 @@ npm ci
 ```
 
 Utilisez Node.js 22.12 ou une version ultérieure. L’application utilise Vue 3, Vue Router 4, Vue I18n 11,
-et Vite. Sa sortie de production reste dans `dist`.
+et Vite. La sortie de production reste dans `dist`.
 
-### Compilation et rechargement à chaud pour le développement
+### Compile et recharge à chaud pour le développement
 
 ```
 npm run serve
 ```
 
-### Compilation et minification pour la production
+### Compile et minifie pour la production
 
 ```
 npm run build
 ```
 
-### Vérification des fichiers
+### Vérifie les fichiers
 
 ```
 npm run lint
@@ -31,66 +31,68 @@ npm run lint
 
 Utilisez `npm run lint -- --fix` pour appliquer des corrections automatiques.
 
-### Vérification des données des quiz et du recours à la langue de repli
+### Vérifie les données des quiz et le mécanisme de repli des paramètres régionaux
 
 ```
 npm test
 ```
 
-### Personnalisation de la configuration
+Le workflow GitHub Actions utilise Node 26.
 
-Consultez la [référence de configuration de Vite](https://vite.dev/config/). Pour un déploiement
-dans un sous-répertoire, créez la version avec `npm run build -- --base=/your-path/` et configurez
-votre hôte pour servir `index.html` pour les routes côté client telles que `/quiz/1`.
+### Personnaliser la configuration
 
-Remerciements : merci aux créateurs de la version originale de cette application de quiz : https://github.com/arpan45/simple-quiz-vue
+Consultez la [documentation de référence sur la configuration de Vite](https://vite.dev/config/). Pour un déploiement
+dans un sous-répertoire, effectuez la compilation avec `npm run build -- --base=/your-path/` et configurez
+votre hébergeur pour qu’il serve `index.html` pour les routes côté client, telles que `/quiz/1`.
+
+Remerciements : merci aux auteurs de la version originale de cette application de quiz : https://github.com/arpan45/simple-quiz-vue
 
 ## Déploiement sur Azure
 
 Voici un guide étape par étape pour vous aider à démarrer :
 
-1. Forker un dépôt GitHub
+1. Forkez un dépôt GitHub
 Assurez-vous que le code de votre application web statique se trouve dans votre dépôt GitHub. Forkez ce dépôt.
 
 2. Créer une application web statique Azure
-- Créez un [compte Azure](http://azure.microsoft.com)
+- Créez un [compte Azure](https://azure.microsoft.com/)
 - Accédez au [portail Azure](https://portal.azure.com) 
 - Cliquez sur « Créer une ressource » et recherchez « Static Web App ».
 - Cliquez sur « Créer ».
 
 3. Configurer l’application web statique
-- Informations de base : Abonnement : Sélectionnez votre abonnement Azure.
-- Groupe de ressources : Créez un groupe de ressources ou utilisez-en un existant.
-- Nom : Attribuez un nom à votre application web statique.
-- Région : Choisissez la région la plus proche de vos utilisateurs.
+- Paramètres de base : Abonnement : sélectionnez votre abonnement Azure.
+- Groupe de ressources : créez un groupe de ressources ou utilisez-en un existant.
+- Nom : donnez un nom à votre application web statique.
+- Région : choisissez la région la plus proche de vos utilisateurs.
 
 - #### Détails du déploiement :
-- Source : Sélectionnez « GitHub ».
-- Compte GitHub : Autorisez Azure à accéder à votre compte GitHub.
-- Organisation : Sélectionnez votre organisation GitHub.
-- Dépôt : Choisissez le dépôt contenant votre application web statique.
-- Branche : Sélectionnez la branche à partir de laquelle vous souhaitez effectuer le déploiement.
+- Source : sélectionnez « GitHub ».
+- Compte GitHub : autorisez Azure à accéder à votre compte GitHub.
+- Organisation : sélectionnez votre organisation GitHub.
+- Dépôt : choisissez le dépôt contenant votre application web statique.
+- Branche : sélectionnez la branche à partir de laquelle effectuer le déploiement.
 
 - #### Détails de la compilation :
-- Préréglages de compilation : Choisissez le framework utilisé pour créer votre application (par exemple, React, Angular, Vue, etc.).
-- Emplacement de l’application : Indiquez le dossier contenant le code de votre application (par exemple, / s’il se trouve à la racine).
-- Emplacement de l’API : Si vous avez une API, indiquez son emplacement (facultatif).
-- Emplacement de sortie : Indiquez le dossier dans lequel la sortie de compilation est générée (par exemple, build ou dist).
+- Préréglages de compilation : choisissez le framework utilisé pour créer votre application (par exemple, React, Angular, Vue, etc.).
+- Emplacement de l’application : indiquez le dossier contenant le code de votre application (par exemple, / si celui-ci se trouve à la racine).
+- Emplacement de l’API : si vous disposez d’une API, indiquez son emplacement (facultatif).
+- Emplacement de sortie : indiquez le dossier dans lequel la sortie de compilation est générée (par exemple, build ou dist).
 
 4. Vérifier et créer
-Vérifiez vos paramètres et cliquez sur « Créer ». Azure configure les ressources nécessaires et crée un workflow GitHub Actions dans votre dépôt.
+Vérifiez vos paramètres et cliquez sur « Créer ». Azure configurera les ressources nécessaires et créera un workflow GitHub Actions dans votre dépôt.
 
 5. Workflow GitHub Actions
-Azure crée automatiquement un fichier de workflow GitHub Actions dans votre dépôt (.github/workflows/azure-static-web-apps-<name>.yml). Ce workflow gère le processus de compilation et de déploiement.
+Azure créera automatiquement un fichier de workflow GitHub Actions dans votre dépôt (.github/workflows/azure-static-web-apps-<name>.yml). Ce workflow gérera le processus de compilation et de déploiement.
 
 6. Surveiller le déploiement
 Accédez à l’onglet « Actions » de votre dépôt GitHub.
-Vous devriez voir un workflow en cours d’exécution. Celui-ci compile et déploie votre application web statique sur Azure.
+Vous devriez voir un workflow en cours d’exécution. Ce workflow compilera et déploiera votre application web statique sur Azure.
 Une fois le workflow terminé, votre application sera accessible à l’URL Azure fournie.
 
 ### Exemple de fichier de workflow
 
-Voici un exemple de ce à quoi pourrait ressembler le fichier de workflow GitHub Actions :
+Voici à quoi pourrait ressembler le fichier de workflow GitHub Actions :
 name: Azure Static Web Apps CI/CD
 ```
 on:

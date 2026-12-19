@@ -1,32 +1,32 @@
 # A More Realistic World
 
-In our scenario, Peter could move around almost endlessly without feeling tired or hungry. In a more realistic world, he would need to sit down and rest occasionally, as well as eat to sustain himself. Let's make our world more realistic by implementing the following rules:
+In our situation, Peter was able to move around almost without getting tired or hungry. In a more realistic world, we have to sit down and rest from time to time, and also feed ourselves. Let's make our world more realistic by implementing the following rules:
 
-1. Moving from one location to another causes Peter to lose **energy** and gain **fatigue**.
+1. By moving from one place to another, Peter loses **energy** and gains some **fatigue**.
 2. Peter can regain energy by eating apples.
-3. Peter can reduce fatigue by resting under a tree or on the grass (i.e., stepping into a board location with a tree or grass - green field).
-4. Peter needs to locate and defeat the wolf.
-5. To defeat the wolf, Peter must have specific levels of energy and fatigue; otherwise, he will lose the battle.
-
+3. Peter can get rid of fatigue by resting under a tree or on the grass (i.e., by moving onto a board tile with a tree or grass—a green field)
+4. Peter needs to find and kill the wolf
+5. To kill the wolf, Peter needs to have certain levels of energy and fatigue; otherwise, he loses the battle.
 ## Instructions
 
-Use the original [notebook.ipynb](../../../../8-Reinforcement/1-QLearning/notebook.ipynb) notebook as the starting point for your solution.
+Use the original [notebook.ipynb](notebook.ipynb) notebook as a starting point for your solution.
 
-Modify the reward function described above according to the game's rules, run the reinforcement learning algorithm to determine the best strategy for winning the game, and compare the results of random walk with your algorithm in terms of the number of games won and lost.
+Modify the reward function above according to the rules of the game, run the reinforcement learning algorithm to learn the best strategy for winning the game, and compare the results of a random walk with your algorithm in terms of the number of games won and lost.
 
-> **Note**: In this new world, the state is more complex and includes not only Peter's position but also his fatigue and energy levels. You can choose to represent the state as a tuple (Board, energy, fatigue), define a class for the state (you may also want to derive it from `Board`), or even modify the original `Board` class inside [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
+> **Note**: In your new world, the state is more complex and, in addition to the human's position, also includes fatigue and energy levels. You may choose to represent the state as a tuple (Board, energy, fatigue), or define a class for the state (you may also want to derive it from `Board`), or even modify the original `Board` class inside [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
 
-In your solution, ensure that the code responsible for the random walk strategy is retained, and compare the results of your algorithm with the random walk strategy at the end.
+In your solution, please keep the code responsible for the random walk strategy, and compare your algorithm's results with those of the random walk at the end.
 
-> **Note**: You may need to adjust hyperparameters to make the algorithm work, especially the number of epochs. Since the game's success (defeating the wolf) is a rare event, you should expect a much longer training time.
-
+> **Note**: You may need to adjust the hyperparameters to make it work, especially the number of epochs. Because winning the game by (fighting the wolf) is a rare event, you can expect a much longer training time.
 ## Rubric
 
 | Criteria | Exemplary                                                                                                                                                                                             | Adequate                                                                                                                                                                                | Needs Improvement                                                                                                                          |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-|          | A notebook is presented with the definition of new world rules, Q-Learning algorithm, and some textual explanations. Q-Learning significantly improves results compared to random walk.                | A notebook is presented, Q-Learning is implemented and improves results compared to random walk, but not significantly; or the notebook is poorly documented and the code is not well-structured. | Some attempt to redefine the world's rules is made, but the Q-Learning algorithm does not work, or the reward function is not fully defined. |
+|          | A notebook is presented with a definition of the new world rules, a Q-Learning algorithm, and some textual explanations. Q-Learning significantly improves the results compared with a random walk. | A notebook is presented and Q-Learning is implemented, but it improves the results compared with a random walk only slightly; or the notebook is poorly documented and the code is not well structured. | An attempt is made to redefine the rules of the world, but the Q-Learning algorithm does not work, or the reward function is not fully defined. |
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
