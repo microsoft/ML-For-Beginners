@@ -1,43 +1,43 @@
-# សៀវភៅ​ជួយ​ដោះស្រាយ​បញ្ហា
+# មគ្គុទ្ទេសក៍ដោះស្រាយបញ្ហា
 
-សៀវភៅ​នេះ​ជួយ​អ្នក​ដោះស្រាយ​បញ្ហាទូទៅ​ពេលធ្វើការជាមួយ​មេរៀន Machine Learning សម្រាប់​អ្នក​ចាប់ផ្ដើម។ ប្រសិន​បើ​អ្នក​មិន​ស្វែងរក​ដំណោះស្រាយ​នៅទីនេះ​បាន សូម​ពិនិត្យមើល [ការពិភាក្សា Discord](https://aka.ms/foundry/discord) របស់យើង ឬ [បើកបញ្ហា](https://github.com/microsoft/ML-For-Beginners/issues)។
+មគ្គុទ្ទេសក៍នេះជួយអ្នកដោះស្រាយបញ្ហាទូទៅ នៅពេលប្រើកម្មវិធីសិក្សា Machine Learning for Beginners។ ប្រសិនបើអ្នករកមិនឃើញដំណោះស្រាយនៅទីនេះទេ សូមពិនិត្យមើល [ការពិភាក្សានៅ Discord](https://aka.ms/foundry/discord) ឬ [បើកបញ្ហាថ្មី](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## តារាង​ខ្លឹម​សារ
+## មាតិកា
 
-- [បញ្ហា​ដំឡើងកម្មវិធី](#បញ្ហា​ដំឡើងកម្មវិធី)
-- [បញ្ហា Jupyter Notebook](#ដំណោះស្រាយ-codeblock4)
-- [បញ្ហា​កញ្ចប់ Python](#បញ្ហា​ក្រឡាចត្រង្គ-notebook)
-- [បញ្ហា​បរិយាកាស R](#បញ្ហា​បញ្ចូលទិន្នន័យ)
-- [បញ្ហា​កម្មវិធី Quiz](#ការដំឡើង​កញ្ចប់)
-- [បញ្ហា​ទិន្នន័យ និង ផ្លូវ​ឯកសារ](#បញ្ហា​កម្មវិធី-quiz)
-- [សារ​ខុស​ប្លែកៗ](#ដំណោះស្រាយ-codeblock18)
-- [បញ្ហា​ប្រតិបត្តិការ](#កំហុស​អង្គចងចាំ)
-- [បរិយាកាស និង ការកំណត់​រចនា](#កំហុស-unicodeencoding)
+- [បញ្ហាក្នុងការដំឡើង](#installation-issues)
+- [បញ្ហា Jupyter Notebook](#jupyter-notebook-issues)
+- [បញ្ហាកញ្ចប់ Python](#python-package-issues)
+- [បញ្ហាបរិស្ថាន R](#r-environment-issues)
+- [បញ្ហាកម្មវិធីសំណួរ](#quiz-application-issues)
+- [បញ្ហាទិន្នន័យ និងផ្លូវឯកសារ](#data-and-file-path-issues)
+- [សារកំហុសទូទៅ](#common-error-messages)
+- [បញ្ហាដំណើរការ](#performance-issues)
+- [បរិស្ថាន និងការកំណត់រចនាសម្ព័ន្ធ](#environment-and-configuration)
 
 ---
 
-## បញ្ហា​ដំឡើងកម្មវិធី
+## បញ្ហាក្នុងការដំឡើង
 
 ### ការដំឡើង Python
 
 **បញ្ហា**: `python: command not found`
 
 **ដំណោះស្រាយ**:
-1. ដំឡើង Python 3.8 ឬ​ខ្ពស់ជាង​ពី [python.org](https://www.python.org/downloads/)
-2. ពិនិត្យ​ការ​ដំឡើង៖ `python --version` ឬ `python3 --version`
-3. នៅលើ macOS/Linux អ្នកប្រហែលជា​ត្រូវប្រើ `python3` ជំនួស `python`
+1. ដំឡើង Python 3.11 ឬថ្មីជាងនេះពី [python.org](https://www.python.org/downloads/)
+2. ផ្ទៀងផ្ទាត់ការដំឡើង៖ `python --version` ឬ `python3 --version`
+3. នៅលើ macOS/Linux អ្នកប្រហែលជាត្រូវប្រើ `python3` ជំនួសឱ្យ `python`
 
-**បញ្ហា**: កំណែក Python ច្រើនបង្កប្រឈម
+**បញ្ហា**: Python ច្រើនកំណែបង្កជម្លោះគ្នា
 
 **ដំណោះស្រាយ**:
 ```bash
-# ប្រើបរិយាកាសវីរុចជាចរាចរ ដើម្បីបំបែកគម្រោង
+# Use virtual environments to isolate projects
 python -m venv ml-env
 
-# បើកបរិយាកាសវីរុច
-# លើ Windows:
+# Activate virtual environment
+# On Windows:
 ml-env\Scripts\activate
-# លើ macOS/Linux:
+# On macOS/Linux:
 source ml-env/bin/activate
 ```
 
@@ -47,46 +47,47 @@ source ml-env/bin/activate
 
 **ដំណោះស្រាយ**:
 ```bash
-# តំឡើង Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# ឬជាមួយ pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
-# ពិនិត្យការតំឡើង
+# Verify installation
 jupyter --version
 ```
 
-**បញ្ហា**: Jupyter មិនចាប់ផ្ដើម​ក្នុង​កម្មវិធីរុករក
+**បញ្ហា**: Jupyter មិនបើកដំណើរការក្នុងកម្មវិធីរុករកទេ
 
 **ដំណោះស្រាយ**:
 ```bash
-# ព្យាយាមបញ្ជាក់កម្មវិធីរកមើលវេបសាយ
+# Try specifying the browser
 jupyter notebook --browser=chrome
 
-# ឬចម្លង URL ជាមួយនឹង token ពី terminal ហើយបិទវាទៅកម្មវិធីរកមើលវេបសាយដោយដៃ
-# ស្វែងរកៈ http://localhost:8888/?token=...
+# Or copy the URL with token from terminal and paste in browser manually
+# Look for: http://localhost:8888/?token=...
 ```
 
 ### ការដំឡើង R
 
-**បញ្ហា**: កញ្ចប់ R មិនអាចដំឡើងបាន
+**បញ្ហា**: មិនអាចដំឡើងកញ្ចប់ R បាន
 
 **ដំណោះស្រាយ**:
 ```r
-# ធ្វើឲ្យប្រាកដថាអ្នកមានកំណែ R ថ្មីបំផុត
-# ដំឡើងកញ្ចប់ជាមួយនឹងការពឹងផ្អែក
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
-# ប្រសិនបើការប្រមូលកូដបរាជ័យ សូមព្យាយាមដំឡើងកំណែប៊ីនុារី
+# If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**បញ្ហា**: IRkernel មិនមាន​ក្នុង Jupyter
+**បញ្ហា**: IRkernel មិនមាននៅក្នុង Jupyter
 
 **ដំណោះស្រាយ**:
 ```r
-# នៅក្នុងកុងសូល R
+# In R console
 install.packages('IRkernel')
 IRkernel::installspec(user = TRUE)
 ```
@@ -97,421 +98,419 @@ IRkernel::installspec(user = TRUE)
 
 ### បញ្ហា Kernel
 
-**បញ្ហា**: Kernel បន្តស្លាប់ឬចាប់ផ្ដើមឡើងវិញ
+**បញ្ហា**: Kernel បន្តឈប់ដំណើរការ ឬចាប់ផ្ដើមឡើងវិញ
 
 **ដំណោះស្រាយ**:
-1. ចាប់ផ្ដើម kernel ថ្មី៖ `Kernel → Restart`
-2. ខ្លះលទ្ធផលនិងចាប់ផ្ដើមឡើងវិញ៖ `Kernel → Restart & Clear Output`
-3. ពិនិត្យបញ្ហា​អង្គចងចាំ (មើល [បញ្ហាប្រតិបត្តិការ](#កំហុស​អង្គចងចាំ))
-4. ព្យាយាម​រត់ក្រឡាចត្រង្គ​តែបន្ទាត់ដើម្បីរកកូដបញ្ហា
+1. ចាប់ផ្ដើម kernel ឡើងវិញ៖ `Kernel → Restart`
+2. សម្អាតលទ្ធផល ហើយចាប់ផ្ដើមឡើងវិញ៖ `Kernel → Restart & Clear Output`
+3. ពិនិត្យមើលបញ្ហាអង្គចងចាំ (មើល [បញ្ហាដំណើរការ](#performance-issues))
+4. សាកល្បងដំណើរការក្រឡានីមួយៗ ដើម្បីកំណត់អត្តសញ្ញាណកូដដែលបង្កបញ្ហា
 
-**បញ្ហា**: ជ្រើស kernel Python មិនត្រឹមត្រូវ
+**បញ្ហា**: បានជ្រើសរើស Python kernel មិនត្រឹមត្រូវ
 
 **ដំណោះស្រាយ**:
 1. ពិនិត្យ kernel បច្ចុប្បន្ន៖ `Kernel → Change Kernel`
-2. ជ្រើសកំណែ Python ត្រឹមត្រូវ
-3. ប្រសិន kernel មិនមាន បង្កើតវា៖
+2. ជ្រើសរើសកំណែ Python ត្រឹមត្រូវ
+3. ប្រសិនបើ kernel បាត់ សូមបង្កើតវា៖
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**បញ្ហា**: Kernel មិនចាប់ផ្ដើម
+**បញ្ហា**: Kernel មិនអាចចាប់ផ្ដើមបាន
 
 **ដំណោះស្រាយ**:
 ```bash
-# ធ្វើការដំឡើង ipykernel ម្តងទៀត
-pip uninstall ipykernel
-pip install ipykernel
+# Reinstall ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
-# ចុះបញ្ជី kernel ម្តងទៀត
+# Register the kernel again
 python -m ipykernel install --user
 ```
 
-### បញ្ហា​ក្រឡាចត្រង្គ Notebook
+### បញ្ហាក្រឡា Notebook
 
-**បញ្ហា**: ក្រឡាចត្រង្គ​កំពុងរត់ប៉ុន្តែមិនបង្ហាញលទ្ធផល
-
-**ដំណោះស្រាយ**:
-1. ពិនិត្យមើលថា​ក្រឡាចត្រង្គ​នៅតែ​រត់ (មើលបំណែក `[*]`)
-2. ចាប់ផ្ដើម kernel ថ្មីនិង​រត់​ក្រឡាចត្រង្គ​ទាំងអស់៖ `Kernel → Restart & Run All`
-3. ពិនិត្យ console របស់ក្រុមហ៊ុន​រុករកសម្រាប់កំហុស JavaScript (F12)
-
-**បញ្ហា**: មិនអាច​រត់​ក្រឡាចត្រង្គ​បាន - មិនមាន ප්ទិសការឆ្លើយតបពេលចុច "Run"
+**បញ្ហា**: ក្រឡាកំពុងដំណើរការ ប៉ុន្តែមិនបង្ហាញលទ្ធផល
 
 **ដំណោះស្រាយ**:
-1. ពិនិត្យមើលថា​សេវាកម្ម Jupyter នៅតែ​ដំណើរការ​នៅក្នុង terminal
-2. ហៅទំព័ររុករកឡើងវិញ
-3. បិទហើយបើកឡើងវិញ notebook
-4. ចាប់ផ្ដើម​សេវាកម្ម Jupyter ថ្មី
+1. ពិនិត្យថាតើក្រឡានៅតែកំពុងដំណើរការឬអត់ (រកមើល `[*]` សូចនាករ)
+2. ចាប់ផ្ដើម kernel ឡើងវិញ ហើយដំណើរការក្រឡាទាំងអស់៖ `Kernel → Restart & Run All`
+3. ពិនិត្យកុងសូលកម្មវិធីរុករករកកំហុស JavaScript (F12)
+
+**បញ្ហា**: មិនអាចដំណើរការក្រឡាបានទេ — គ្មានការឆ្លើយតបនៅពេលចុច "Run"
+
+**ដំណោះស្រាយ**:
+1. ពិនិត្យថាតើម៉ាស៊ីនមេ Jupyter នៅតែដំណើរការក្នុង terminal ឬអត់
+2. ផ្ទុកទំព័រកម្មវិធីរុករកឡើងវិញ
+3. បិទ ហើយបើក notebook ឡើងវិញ
+4. ចាប់ផ្ដើមម៉ាស៊ីនមេ Jupyter ឡើងវិញ
 
 ---
 
-## បញ្ហា​កញ្ចប់ Python
+## បញ្ហាកញ្ចប់ Python
 
-### កំហុស Import
+### បញ្ហា Import
 
 **បញ្ហា**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **ដំណោះស្រាយ**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# កញ្ចប់ ML ទូទៅសម្រាប់វគ្គនេះ
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **បញ្ហា**: `ImportError: cannot import name 'X' from 'sklearn'`
 
 **ដំណោះស្រាយ**:
 ```bash
-# ធ្វើបច្ចុប្បន្នភាព scikit-learn ទៅកំណែក្រឡាប់ថ្មីបំផុត
-pip install --upgrade scikit-learn
+# Update scikit-learn to latest version
+python -m pip install --upgrade scikit-learn
 
-# ពិនិត្យកំណែ
+# Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### បញ្ហា​កំណែ​រំខាន
+### ជម្លោះកំណែ
 
-**បញ្ហា**: កំហុស​អត្រាកញ្ចប់​កំណែ​មិនសម
+**បញ្ហា**: កំហុសភាពមិនឆបគ្នានៃកំណែកញ្ចប់
 
 **ដំណោះស្រាយ**:
 ```bash
-# បង្កើតបរិយាកាសប្រព័ន្ធមេនវីឌួ
+# Create a new virtual environment
 python -m venv fresh-env
-source fresh-env/bin/activate  # ឬ fresh-env\Scripts\activate នៅលើ Windows
+source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# ដំឡើងកញ្ចប់ថ្មី
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# ប្រសិនបើត្រូវការកំណែជាក់លាក់
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**បញ្ហា**: `pip install` បរាជ័យដោយកំហុស​សិទ្ធិ
+**បញ្ហា**: `pip install` បរាជ័យដោយសារកំហុសសិទ្ធិប្រើប្រាស់
 
 **ដំណោះស្រាយ**:
 ```bash
-# ដំឡើងសម្រាប់អ្នកប្រើបច្ចុប្បន្នតែប៉ុណ្ណោះ
-pip install --user package-name
-
-# ឬប្រើបរិយាកាសវឌ្ឍនបត Virtual (សំណូមពរ)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### បញ្ហា​បញ្ចូលទិន្នន័យ
+### បញ្ហាការផ្ទុកទិន្នន័យ
 
-**បញ្ហា**: កំហុស `FileNotFoundError` ពេល​បញ្ចូល​ឯកសារ CSV
+**បញ្ហា**: `FileNotFoundError` នៅពេលផ្ទុកឯកសារ CSV
 
 **ដំណោះស្រាយ**:
 ```python
 import os
-# ពិនិត្យទីតាំងការងារបច្ចុប្បន្ន
+# Check current working directory
 print(os.getcwd())
 
-# ប្រើផ្លូវបញ្ជាមួយទាក់ទងពីទីតាំងសៀវភៅកំណត់ហេតុនេះ
+# Use relative paths from notebook location
 df = pd.read_csv('../../data/filename.csv')
 
-# ឬប្រើផ្លូវបញ្ជាពេញលេញ
+# Or use absolute paths
 df = pd.read_csv('/full/path/to/data/filename.csv')
 ```
 
 ---
 
-## បញ្ហា​បរិយាកាស R
+## បញ្ហាបរិស្ថាន R
 
-### ការដំឡើង​កញ្ចប់
+### ការដំឡើងកញ្ចប់
 
-**បញ្ហា**: ការដំឡើង​កញ្ចប់​បរាជ័យដោយកំហុស​កម្មង់
+**បញ្ហា**: ការដំឡើងកញ្ចប់បរាជ័យ ដោយមានកំហុសក្នុងការចងក្រង
 
 **ដំណោះស្រាយ**:
 ```r
-# តំឡើងជាកំណែទ្វាពីរប្រព័ន្ធ (Windows/macOS)
+# Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
 
-# ធ្វើបច្ចុប្បន្នភាព R ទៅកំណែចុងក្រោយ ប្រសិនបើកញ្ចប់ត្រូវការ
-# ពិនិត្យកំណែ R
+# Update R to latest version if packages require it
+# Check R version
 R.version.string
 
-# តំឡើងភាពពឹងផ្អែករបស់ប្រព័ន្ធ (Linux)
-# សម្រាប់ Ubuntu/Debian, នៅក្នុងផ្ទាំងពាក្យបញ្ជា:
+# Install system dependencies (Linux)
+# For Ubuntu/Debian, in terminal:
 # sudo apt-get install r-base-dev
 ```
 
-**បញ្ហា**: `tidyverse` មិនដំឡើង
+**បញ្ហា**: `tidyverse` មិនអាចដំឡើងបាន
 
 **ដំណោះស្រាយ**:
 ```r
-# ដំឡើងការពឹងផ្អែកជាដំបូង
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# បន្ទាប់មកដំឡើង tidyverse
-install.packages("tidyverse")
-
-# រឺដំឡើងធាតុផ្សំម្នាក់ៗ
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### បញ្ហា RMarkdown
 
-**បញ្ហា**: RMarkdown មិនបង្ហាញលទ្ធផល
+**បញ្ហា**: RMarkdown មិនអាចបង្ហាញលទ្ធផលបាន
 
 **ដំណោះស្រាយ**:
 ```r
-# ដំឡើង/បន្ទាន់សម័យ rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# ដំឡើង pandoc ប្រសិនបើចាំបាច់
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# សម្រាប់លទ្ធផល PDF, ដំឡើង tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## បញ្ហា​កម្មវិធី Quiz
+## បញ្ហាកម្មវិធីសំណួរ
 
-### ការសាងសង់ និង ដំឡើង
+### ការបង្កើត និងការដំឡើង
 
 **បញ្ហា**: `npm install` បរាជ័យ
 
 **ដំណោះស្រាយ**:
 ```bash
-# លុបឃ្លាំង npm
+# Clear npm cache
 npm cache clean --force
 
-# លុប node_modules និង package-lock.json
+# Remove node_modules and package-lock.json
 rm -rf node_modules package-lock.json
 
-# ដំឡើងឡើងវិញ
+# Reinstall
 npm install
 
-# ប្រសិនបើមិនបានសូមព្យាយាមជាមួយ legacy peer deps
+# If still fails, try with legacy peer deps
 npm install --legacy-peer-deps
 ```
 
-**បញ្ហា**: ស្វ័យប្រវត្តិ Port 8080 កំពុងប្រើ
+**បញ្ហា**: Port 8080 កំពុងត្រូវបានប្រើរួចហើយ
 
 **ដំណោះស្រាយ**:
 ```bash
-# ប្រើពួតផ្សេង
+# Use different port
 npm run serve -- --port 8081
 
-# រឺស្វែងរកនិងបញ្ឈប់ដំណើរការប្រើពួត 8080
-# នៅលើ Linux/macOS:
+# Or find and kill process using port 8080
+# On Linux/macOS:
 lsof -ti:8080 | xargs kill -9
 
-# នៅលើ Windows:
+# On Windows:
 netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### កំហុសសាងសង់
+### កំហុសក្នុងការបង្កើត
 
 **បញ្ហា**: `npm run build` បរាជ័យ
 
 **ដំណោះស្រាយ**:
 ```bash
-# ពិនិត្យជំនាន់ Node.js (គួរតែលើស 14)
+# Check Node.js version (should be 14+)
 node --version
 
-# បន្ទាន់សម័យ Node.js ប្រសិនបើចាំបាច់
-# បន្ទាប់មកធ្វើការតម្លើងថ្មី
+# Update Node.js if needed
+# Then clean install
 rm -rf node_modules package-lock.json
 npm install
 npm run build
 ```
 
-**បញ្ហា**: កំហុស linting បង្កការពិបាកសាងសង់
+**បញ្ហា**: កំហុស Linting រារាំងការបង្កើត
 
 **ដំណោះស្រាយ**:
 ```bash
-# ដោះស្រាយបញ្ហាដែលអាចជួសជុលដោយស្វ័យប្រវត្តិ
+# Fix auto-fixable issues
 npm run lint -- --fix
 
-# ឬបិទសកម្មភាពលីនថ៍បណ្ដោះអាសន្ននៅក្នុងការចាក់បញ្ចាំង
-# (មិនផ្ដល់អនុសាសន៍សម្រាប់ផលិតកម្ម)
+# Or temporarily disable linting in build
+# (not recommended for production)
 ```
 
 ---
 
-## បញ្ហា​ទិន្នន័យ និង ផ្លូវ​ឯកសារ
+## បញ្ហាទិន្នន័យ និងផ្លូវឯកសារ
 
-### បញ្ហាផ្លូវ
+### បញ្ហាផ្លូវឯកសារ
 
-**បញ្ហា**: ឯកសារទិន្នន័យមិនត្រូវបានរកឃើញពេល​រត់ notebook
+**បញ្ហា**: រកមិនឃើញឯកសារទិន្នន័យនៅពេលដំណើរការ notebook
 
 **ដំណោះស្រាយ**:
-1. **តែងតែ​រត់ notebook ពីថត​ដែលវាស្ថិត​នៅក្នុង**  
+1. **ដំណើរការ notebook ពីថតដែលផ្ទុកវាជានិច្ច**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **ពិនិត្យ​ផ្លូវទ relatif នៅក្នុងកូដ**  
+2. **ពិនិត្យផ្លូវឯកសារទាក់ទងនៅក្នុងកូដ**
    ```python
-   # ផ្លូវត្រឹមត្រូវពីទីតាំងសៀវភៅកំណត់ត្រា
+   # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
    
-   # មិនមកពីទីតាំងប្រដាប់បញ្ជារបស់អ្នកទេ
+   # Not from your terminal location
    ```
 
-3. **ប្រើផ្លូវ​លេខស្មើ (absolute paths) ប្រសិនបើចាំបាច់**  
+3. **ប្រើផ្លូវឯកសារដាច់ខាត ប្រសិនបើចាំបាច់**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### ឯកសារ​ទិន្នន័យ​អវសាន
+### បាត់ឯកសារទិន្នន័យ
 
-**បញ្ហា**: ឯកសារតំណាងទិន្នន័យបាត់បង់
+**បញ្ហា**: បាត់ឯកសារសំណុំទិន្នន័យ
 
 **ដំណោះស្រាយ**:
-1. ពិនិត្យមើលថាតើទិន្នន័យ​គួរតែ​មាន​ក្នុង repository ​- រាល់ទិន្នន័យភាគច្រើនបានរួមបញ្ចូល
-2. មេរៀនខ្លះត្រូវការទាញយកទិន្នន័យ - ពិនិត្យមើល README មេរៀន
-3. ​ប្រាកដថាអ្នកបានទាញយកការផ្លាស់ប្តូរថ្មីៗ៖  
+1. ពិនិត្យថាតើទិន្នន័យគួរតែមាននៅក្នុងឃ្លាំងឬអត់ — សំណុំទិន្នន័យភាគច្រើនត្រូវបានដាក់បញ្ចូលរួចហើយ
+2. មេរៀនខ្លះអាចតម្រូវឱ្យទាញយកទិន្នន័យ — ពិនិត្យ README របស់មេរៀន
+3. ត្រូវប្រាកដថាអ្នកបានទាញយកការផ្លាស់ប្ដូរថ្មីបំផុត៖
    ```bash
    git pull origin main
    ```
 
 ---
 
-## សារ​ខុស​ប្លែកៗ
+## សារកំហុសទូទៅ
 
-### កំហុស​អង្គចងចាំ
+### កំហុសអង្គចងចាំ
 
-**កំហុស**: `MemoryError` ឬ kernel ស្លាប់ពេល​ដំណើរការ​ទិន្នន័យ
+**កំហុស**: `MemoryError` ឬ kernel ឈប់ដំណើរការនៅពេលកំពុងដំណើរការទិន្នន័យ
 
 **ដំណោះស្រាយ**:
 ```python
-# បញ្ចូលទិន្នន័យជាមួយប្លុក
+# Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
     process(chunk)
 
-# ឬអានព្រឹត្តិការណ៍តែលេខ្វាងទេ
+# Or read only needed columns
 df = pd.read_csv('file.csv', usecols=['col1', 'col2'])
 
-# សម្លឹងចេញពីម៉ឺម៉ូរីពេលបញ្ចប់
+# Free memory when done
 del large_dataframe
 import gc
 gc.collect()
 ```
 
-### ការព្រមាន Convergence
+### ការព្រមានអំពីការសម្របសម្រួល
 
-**ព្រមាន**: `ConvergenceWarning: Maximum number of iterations reached`
+**ការព្រមាន**: `ConvergenceWarning: Maximum number of iterations reached`
 
 **ដំណោះស្រាយ**:
 ```python
 from sklearn.linear_model import LogisticRegression
 
-# បង្កើនចំនួន iteration អតិបរមា
+# Increase max iterations
 model = LogisticRegression(max_iter=1000)
 
-# ឬបង្ហាញលក្ខណៈរបស់អ្នកជាមុនសិន
+# Or scale your features first
 from sklearn.preprocessing import StandardScaler
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### បញ្ហាផ្ទាំងក្រាហ្វិក
+### បញ្ហាការគូសក្រាហ្វ
 
-**បញ្ហា**: ផ្ទាំងក្រាហ្វិកមិនបង្ហាញក្នុង Jupyter
+**បញ្ហា**: ក្រាហ្វមិនបង្ហាញនៅក្នុង Jupyter
 
 **ដំណោះស្រាយ**:
 ```python
-# បើកការរៀបចំគំនូសបន្ទាត់
+# Enable inline plotting
 %matplotlib inline
 
-# នាំចូល pyplot
+# Import pyplot
 import matplotlib.pyplot as plt
 
-# បង្ហាញគំនូសយ៉ាងច្បាស់
+# Show plot explicitly
 plt.plot(data)
 plt.show()
 ```
 
-**បញ្ហា**: ផ្ទាំងក្រាហ្វិក Seaborn មើលខុសឬបង្ហាញកំហុស
+**បញ្ហា**: ក្រាហ្វ Seaborn មើលទៅខុសគ្នា ឬបង្ហាញកំហុស
 
 **ដំណោះស្រាយ**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# បន្ទាន់សម័យទៅកំណែសមត្ថភាព
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### កំហុស Unicode/Encoding
+### យូនីកូដ/កំហុសការអ៊ិនកូដ
 
-**បញ្ហា**: `UnicodeDecodeError` ពេល​អានឯកសារ
+**បញ្ហា**: `UnicodeDecodeError` នៅពេលអានឯកសារ
 
 **ដំណោះស្រាយ**:
 ```python
-# បញ្ជាក់កូដបញ្ចូលឲ្យច្បាស់
+# Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
 
-# ឬសាកល្បងកូដបញ្ចូលផ្សេងទៀត
+# Or try different encoding
 df = pd.read_csv('file.csv', encoding='latin-1')
 
-# សម្រាប់ errors='ignore' ដើម្បីរំលងតួអក្សរដែលមានបញ្ហា
+# For errors='ignore' to skip problematic characters
 df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 ```
 
 ---
 
-## បញ្ហា​ប្រតិបត្តិការ
+## បញ្ហាដំណើរការ
 
-### ការរត់ notebook យឺត
+### ការដំណើរការ Notebook យឺត
 
-**បញ្ហា**: Notebook រត់យឺតខ្លាំង
+**បញ្ហា**: Notebook ដំណើរការយឺតខ្លាំង
 
 **ដំណោះស្រាយ**:
-1. **ចាប់ផ្ដើម kernel ថ្មី ដើម្បីធ្វើអង្គចងចាំមូល**៖ `Kernel → Restart`  
-2. **បិទ notebook មិនប្រើ** ដើម្បីសង្រ្គោះធនធាន  
-3. **ប្រើតំណាងទិន្នន័យតូចសម្រាប់សាកល្បង**:  
+1. **ចាប់ផ្ដើម kernel ឡើងវិញ ដើម្បីបញ្ចេញអង្គចងចាំ**: `Kernel → Restart`
+2. **បិទ notebook ដែលមិនប្រើ** ដើម្បីបញ្ចេញធនធាន
+3. **ប្រើសំណាកទិន្នន័យតូចជាងមុនសម្រាប់ការសាកល្បង**:
    ```python
-   # ធ្វើការ​ជាមួយ​ផ្នែក​តូច​ក្នុងអំឡុងពេលអភិវឌ្ឍន៍
+   # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **រាយការណ៍កម្មវិធីរបស់អ្នក** ដើម្បីរកកន្លែងដាក់ពេលយឺត:  
+4. **វិភាគដំណើរការកូដរបស់អ្នក** ដើម្បីរកចំណុចរាំងស្ទះ៖
    ```python
-   %time operation()  # ពេលវេលាសម្រាប់ប្រតិបត្តិការតែមួយ
-   %timeit operation()  # ពេលវេលាជាមួយការរត់ច្រើនដង
+   %time operation()  # Time single operation
+   %timeit operation()  # Time with multiple runs
    ```
 
 ### ការប្រើប្រាស់អង្គចងចាំខ្ពស់
 
-**បញ្ហា**: ប្រព័ន្ធ​ប្រើអង្គចងចាំ​ច្រើនពេក
+**បញ្ហា**: ប្រព័ន្ធកំពុងអស់អង្គចងចាំ
 
 **ដំណោះស្រាយ**:
 ```python
-# ពិនិត្យមើលការប្រើប្រាស់អង្គចងចាំ
+# Check memory usage
 df.info(memory_usage='deep')
 
-# បង្កើនប្រសិទ្ធភាពប្រភេទទិន្នន័យ
-df['column'] = df['column'].astype('int32')  # ជំនួស int64
+# Optimize data types
+df['column'] = df['column'].astype('int32')  # Instead of int64
 
-# ទម្លាក់ជួរឈរដែលមិនចាំបាច់
-df = df[['col1', 'col2']]  # រក្សាទុកតែជួរឈរដែលចាំបាច់ប៉ុណ្ណោះ
+# Drop unnecessary columns
+df = df[['col1', 'col2']]  # Keep only needed columns
 
-# ដំណើរការជាក្រុម
+# Process in batches
 for batch in np.array_split(df, 10):
     process(batch)
 ```
 
 ---
 
-## បរិយាកាស និង ការកំណត់​រចនា
+## បរិស្ថាន និងការកំណត់រចនាសម្ព័ន្ធ
 
-### បញ្ហាបរិយាកាស Virtual
+### បញ្ហាបរិស្ថាននិម្មិត
 
-**បញ្ហា**: បរិយាកាស Virtual មិនដំណើរការ
+**បញ្ហា**: មិនអាចធ្វើឱ្យបរិស្ថាននិម្មិតសកម្មបាន
 
 **ដំណោះស្រាយ**:
 ```bash
@@ -523,81 +522,81 @@ venv\Scripts\activate.bat
 python3 -m venv venv
 source venv/bin/activate
 
-# ពិនិត្យ​មើល​ថា​តើ​បានបើក​ប្រើ​ហើយ​ឬនៅ (គួរ​តែបង្ហាញឈ្មោះ venv នៅក្នុង prompt)
-which python  # គួរតែបង្ហាញ python របស់ venv
+# Check if activated (should show venv name in prompt)
+which python  # Should point to venv python
 ```
 
-**បញ្ហា**: កញ្ចប់​ដំឡើងហើយប៉ុន្តែមិនរកឃើញ​ក្នុង notebook
+**បញ្ហា**: បានដំឡើងកញ្ចប់ហើយ ប៉ុន្តែមិនឃើញនៅក្នុង notebook
 
 **ដំណោះស្រាយ**:
 ```bash
-# ប្រាកដថា notebook ប្រើ kernel ត្រឹមត្រូវ
-# តំឡើង ipykernel នៅក្នុង venv របស់អ្នក
-pip install ipykernel
+# Ensure notebook uses the correct kernel
+# Install ipykernel in your venv
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
-# នៅក្នុង Jupyter: Kernel → ប្ដូរ Kernel → Python (ml-env)
+# In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
 ### បញ្ហា Git
 
-**បញ្ហា**: មិនអាចទាញយកកំណែថ្មី - ប្រឈមមុខកំហុសបញ្ចូល​ (merge conflicts)
+**បញ្ហា**: មិនអាចទាញយកការផ្លាស់ប្ដូរថ្មីបំផុតបាន — មានជម្លោះពេលបញ្ចូលបញ្ចូលគ្នា
 
 **ដំណោះស្រាយ**:
 ```bash
-# រក្សាទុកការផ្លាស់ប្តូររបស់អ្នក
+# Stash your changes
 git stash
 
-# ទាញយកចុងក្រោយ
+# Pull latest
 git pull origin main
 
-# អនុវត្តបម្លែងរបស់អ្នកម្តងទៀត
+# Reapply your changes
 git stash pop
 
-# ប្រសិនបើមានជម្លោះ សូមដោះស្រាយដោយដៃ ឬ៖
-git checkout --theirs path/to/file  # ទទួលយកកំណែពីចម្ងាយ
-git checkout --ours path/to/file    # រក្សាកំណែរបស់អ្នក
+# If conflicts, resolve manually or:
+git checkout --theirs path/to/file  # Take remote version
+git checkout --ours path/to/file    # Keep your version
 ```
 
-### ការបញ្ចូល VS Code
+### ការរួមបញ្ចូលជាមួយ VS Code
 
-**បញ្ហា**: Jupyter notebook មិនបើកក្នុង VS Code
+**បញ្ហា**: មិនអាចបើក Jupyter notebook នៅក្នុង VS Code បាន
 
 **ដំណោះស្រាយ**:
-1. ដំឡើង ផ្នែកបន្ថែម Python ក្នុង VS Code  
-2. ដំឡើង ផ្នែកបន្ថែម Jupyter ក្នុង VS Code  
-3. ជ្រើសកំណែ Python ត្រឹមត្រូវ៖ `Ctrl+Shift+P` → "Python: Select Interpreter"  
-4. ចាប់ផ្ដើម VS Code ថ្មី  
+1. ដំឡើងផ្នែកបន្ថែម Python នៅក្នុង VS Code
+2. ដំឡើងផ្នែកបន្ថែម Jupyter នៅក្នុង VS Code
+3. ជ្រើសរើសកម្មវិធីបកស្រាយ Python ត្រឹមត្រូវ៖ `Ctrl+Shift+P` → "Python: Select Interpreter"
+4. ចាប់ផ្ដើម VS Code ឡើងវិញ
 
 ---
 
-## ឯកសារជំនួយ​បន្ថែម
+## ធនធានបន្ថែម
 
-- **Discord Discussions**: [សួរជម្លើយ និងចែករំលែកដំណោះស្រាយនៅក្នុងបន្ទប់ #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ម៉ូឌុល ML សម្រាប់អ្នកចាប់ផ្ដើម](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **មេរៀន​វីដេអូ**: [បញ្ជីផ្តល់មេរៀន YouTube](https://aka.ms/ml-beginners-videos)
-- **តាមដានបញ្ហា**: [រាយការណ៍កំហុស](https://github.com/microsoft/ML-For-Beginners/issues)
+- **ការពិភាក្សានៅ Discord**: [សួរសំណួរ និងចែករំលែកដំណោះស្រាយនៅក្នុងឆានែល #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ម៉ូឌុល ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **វីដេអូបង្រៀន**: [បញ្ជីចាក់ YouTube](https://aka.ms/ml-beginners-videos)
+- **កម្មវិធីតាមដានបញ្ហា**: [រាយការណ៍កំហុស](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## តើ​អ្នកនៅតែ​មាន​បញ្ហា?
+## នៅតែមានបញ្ហាមែនទេ?
 
-បើអ្នកបាន​ព្យាយាមដំណោះស្រាយខាងលើហើយក៏នៅតែ​មានបញ្ហា៖
+ប្រសិនបើអ្នកបានសាកល្បងដំណោះស្រាយខាងលើហើយ ប៉ុន្តែនៅតែជួបបញ្ហា៖
 
-1. **ស្វែងរកបញ្ហាមុនមានរួច**៖ [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)  
-2. **ពិនិត្យការពិភាក្សា​នៅ Discord**៖ [Discord Discussions](https://aka.ms/foundry/discord)  
-3. **បើកបញ្ហាថ្មី**៖ រួមបញ្ចូល៖  
-   - ប្រព័ន្ធ​ប្រតិបត្តិការ និងកំណែ​របស់អ្នក  
-   - កំណែ Python/R  
-   - សារខុស (តាមការតាមដានពេញលេញ)  
-   - ជំហាន​ផលិតបញ្ហា  
-   - អ្វីដែលអ្នកបានព្យាយាម​រួចហើយ  
+1. **ស្វែងរកបញ្ហាដែលមានស្រាប់**: [បញ្ហា GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **ពិនិត្យមើលការពិភាក្សានៅ Discord**: [ការពិភាក្សានៅ Discord](https://aka.ms/foundry/discord)
+3. **បើកបញ្ហាថ្មី**: រួមបញ្ចូលព័ត៌មាន៖
+   - ប្រព័ន្ធប្រតិបត្តិការ និងកំណែរបស់អ្នក
+   - កំណែ Python/កំណែ R
+   - សារកំហុស (ដានការហៅពេញលេញ)
+   - ជំហានដើម្បីបង្កើតបញ្ហាឡើងវិញ
+   - អ្វីៗដែលអ្នកបានសាកល្បងរួចហើយ
 
 យើងនៅទីនេះដើម្បីជួយអ្នក! 🚀
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការបដិសេធ** ៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលយើងខិតខំរកភាពត្រឹមត្រូវ សូមយល់ដល់ថាការបកប្រែដោយស្វ័យប្រវត្តិក្នុងមួយពេលអាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមដែលនៅក្នុងភាសាមាតុភូមិគួរត្រូវបានពិចារណាថាជា ប្រភពតែមួយដែលមានសុពលភាព។ សម្រាប់ព័ត៌មានសំខាន់ៗ គឺត្រូវបានណែនាំឲ្យប្រើការបកប្រែដោយមនុស្សអ្នកជំនាញ។ យើងមិនមានកាតព្វកិច្ចរំលោភចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសក្នុងការប្រើប្រាស់បកប្រែនេះឡើយ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

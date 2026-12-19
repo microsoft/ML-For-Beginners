@@ -1,26 +1,26 @@
 # ការណែនាំអំពីការព្យាករណ៍ស៊េរីពេលវេលា
 
-តើការព្យាករណ៍ស៊េរីពេលវេលាអ្វី? វាគឺជាការព្យាករណ៍ព្រឹត្តិកាលអនាគតដោយវិភាគនិន្នាការនៃអតីតកាល។
+តើការព្យាករណ៍ស៊េរីពេលវេលាជាអ្វី? វាជាការព្យាករណ៍ព្រឹត្តិការណ៍នាពេលអនាគត ដោយវិភាគនិន្នាការពីអតីតកាល។
 
-## មុខវិជ្ជាតំបន់៖ ការប្រើប្រាស់អគ្គិសនីទូទាំងពិភពលោក ✨
+## ប្រធានបទតំបន់៖ ការប្រើប្រាស់អគ្គិសនីទូទាំងពិភពលោក ✨
 
-ក្នុងមេរៀនទាំងពីរនេះ អ្នកនឹងបានណែនាំអំពីការព្យាករណ៍ស៊េរីពេលវេលា មុខវិជ្ជាមួយមួយនៃការសិក្សាម៉ាស៊ីនដែលប្រហែលមិនគួរត្រូវបានស្គាល់ច្រើនទេ ប៉ុន្តែមានតម្លៃខ្ពស់សម្រាប់ឧស្សាហកម្ម និងការអនុវត្តអាជីវកម្ម នៅក្នុងវិស័យផ្សេងទៀត។ ខណៈដែលបណ្តាញនឿនអាចត្រូវបានប្រើដើម្បីបង្កើនប្រយោជន៍នៃម៉ូដែលទាំងនេះ យើងនឹងសិក្សាវា​ក្នុងបរិបទនៃការសិក្សាម៉ាស៊ីនសាមញ្ញ ព្រោះម៉ូដែលជួយព្យាករណ៍កម្រិតសមត្ថភាពអនាគតតាមគោលការណ៍ពីអតីតកាល។
+នៅក្នុងមេរៀនទាំងពីរនេះ អ្នកនឹងស្វែងយល់អំពីការព្យាករណ៍ស៊េរីពេលវេលា ដែលជាផ្នែកមួយនៃការរៀនម៉ាស៊ីនដែលមិនសូវល្បី ប៉ុន្តែមានតម្លៃយ៉ាងខ្លាំងសម្រាប់កម្មវិធីក្នុងឧស្សាហកម្ម និងអាជីវកម្ម ព្រមទាំងវិស័យផ្សេងៗទៀត។ ទោះបីជាបណ្ដាញសរសៃប្រសាទអាចប្រើដើម្បីបង្កើនប្រយោជន៍នៃម៉ូដែលទាំងនេះក៏ដោយ យើងនឹងសិក្សាអំពីវាក្នុងបរិបទនៃការរៀនម៉ាស៊ីនបែបបុរាណ ដែលម៉ូដែលជួយព្យាករណ៍លទ្ធផលនាពេលអនាគតដោយផ្អែកលើអតីតកាល។
 
-ការយកចំណូលចិត្តតំបន់របស់យើងគឺការប្រើប្រាស់អគ្គិសនីក្នុងពិភពលោក ជាឈុតទិន្នន័យគួរឱ្យចាប់អារម្មណ៍សម្រាប់រៀនអំពីការព្យាករណ៍ការប្រើប្រាស់ថាមពលអនាគតដោយផ្អែកលើលំនាំការផ្ទុកអតីតកាល។ អ្នកអាចឃើញពីរបៀបដែលការព្យាករណ៍ប្រភេទនេះមានប្រយោជន៍ខ្ពស់ក្នុងបរិវេណអាជីវកម្ម។
+ការផ្តោតតាមតំបន់របស់យើងគឺការប្រើប្រាស់អគ្គិសនីនៅទូទាំងពិភពលោក ដែលជាសំណុំទិន្នន័យគួរឱ្យចាប់អារម្មណ៍សម្រាប់រៀនអំពីការព្យាករណ៍ការប្រើប្រាស់ថាមពលនាពេលអនាគត ដោយផ្អែកលើលំនាំនៃបន្ទុកអគ្គិសនីកន្លងមក។ អ្នកអាចឃើញថាការព្យាករណ៍ប្រភេទនេះអាចមានប្រយោជន៍យ៉ាងខ្លាំងក្នុងបរិយាកាសអាជីវកម្ម។
 
-![electric grid](../../../translated_images/km/electric-grid.0c21d5214db09ffa.webp)
+![បណ្តាញអគ្គិសនី](../../../translated_images/km/electric-grid.0c21d5214db09ffa.webp)
 
-រូបថតដោយ [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) នៃស្ថាបត្យកម្មអគ្គិសនីនៅលើផ្លូវមួយនៅ Rajasthan នៅលើ [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+រូបថតដោយ [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) នៃបង្គោលអគ្គិសនីនៅលើផ្លូវមួយក្នុងរដ្ឋ Rajasthan នៅ [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## មេរៀន
 
 1. [ការណែនាំអំពីការព្យាករណ៍ស៊េរីពេលវេលា](1-Introduction/README.md)
-2. [ការសាងសង់ម៉ូដែលស៊េរីពេលវេលា ARIMA](2-ARIMA/README.md)
-3. [ការសាងសង់ Support Vector Regressor សម្រាប់ការព្យាករណ៍ស៊េរីពេលវេលា](3-SVR/README.md)
+2. [ការបង្កើតម៉ូដែលស៊េរីពេលវេលា ARIMA](2-ARIMA/README.md)
+3. [ការបង្កើតម៉ូដែល Support Vector Regressor សម្រាប់ការព្យាករណ៍ស៊េរីពេលវេលា](3-SVR/README.md)
 
 ## ឥណទាន
 
-"ការណែនាំអំពីការព្យាករណ៍ស៊េរីពេលវេលា" ត្រូវបានសរសេរដោយ ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) និង [Jen Looper](https://twitter.com/jenlooper)។ សៀវភៅកំណត់ត្រានេះបានបង្ហាញជាលើកដំបូងតាមអ៊ិនធឺណេតក្នុង [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ដែលបានសរសេរដើមដោយ Francesca Lazzeri។ មេរៀន SVR ត្រូវបានសរសេរ​ដោយ [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+«ការណែនាំអំពីការព្យាករណ៍ស៊េរីពេលវេលា» ត្រូវបានសរសេរដោយ [Francesca Lazzeri](https://twitter.com/frlazzeri) និង [Jen Looper](https://twitter.com/jenlooper)។ សៀវភៅកំណត់ត្រាកូដទាំងនេះបានបង្ហាញខ្លួនដំបូងលើអ៊ីនធឺណិតក្នុង [ឃ្លាំង Azure «Deep Learning For Time Series»](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) ដែលដើមឡើយសរសេរដោយ Francesca Lazzeri។ មេរៀន SVR ត្រូវបានសរសេរដោយ [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 
