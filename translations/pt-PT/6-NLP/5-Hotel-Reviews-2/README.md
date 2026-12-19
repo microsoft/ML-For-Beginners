@@ -1,24 +1,24 @@
 # Análise de sentimentos com avaliações de hotéis
 
-Agora que exploraste o conjunto de dados em detalhe, é hora de filtrar as colunas e usar técnicas de NLP no conjunto de dados para obter novos insights sobre os hotéis.
+Agora que explorou o conjunto de dados em detalhe, está na altura de filtrar as colunas e, em seguida, utilizar técnicas de PLN no conjunto de dados para obter novas informações sobre os hotéis.
 
-## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Operações de Filtragem e Análise de Sentimentos
+### Operações de filtragem e análise de sentimentos
 
-Como provavelmente já reparaste, o conjunto de dados tem alguns problemas. Algumas colunas estão preenchidas com informações inúteis, outras parecem incorretas. Mesmo que estejam corretas, não é claro como foram calculadas, e as respostas não podem ser verificadas de forma independente pelos teus próprios cálculos.
+Como provavelmente já reparou, o conjunto de dados tem alguns problemas. Algumas colunas estão preenchidas com informações inúteis, outras parecem incorretas. Se estiverem corretas, não é claro como foram calculadas e não é possível verificar as respostas de forma independente através dos seus próprios cálculos.
 
-## Exercício: mais um pouco de processamento de dados
+## Exercício: mais algum processamento de dados
 
-Limpa os dados um pouco mais. Adiciona colunas que serão úteis mais tarde, altera os valores em outras colunas e elimina certas colunas completamente.
+Limpe os dados um pouco mais. Adicione colunas que serão úteis mais tarde, altere os valores de outras colunas e elimine completamente algumas colunas.
 
-1. Processamento inicial de colunas
+1. Processamento inicial das colunas
 
-   1. Elimina `lat` e `lng`
+   1. Eliminar `lat` e `lng`
 
-   2. Substitui os valores de `Hotel_Address` pelos seguintes valores (se o endereço contiver o nome da cidade e do país, altera para apenas a cidade e o país).
+   2. Substituir `Hotel_Address` os valores pelos seguintes valores (se o endereço contiver o nome da cidade e do país, altere-o para incluir apenas a cidade e o país).
 
-      Estas são as únicas cidades e países no conjunto de dados:
+      Estas são as únicas cidades e países do conjunto de dados:
 
       Amesterdão, Países Baixos
 
@@ -53,7 +53,7 @@ Limpa os dados um pouco mais. Adiciona colunas que serão úteis mais tarde, alt
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Agora podes consultar dados a nível de país:
+      Agora pode consultar os dados ao nível do país:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -63,62 +63,62 @@ Limpa os dados um pouco mais. Adiciona colunas que serão úteis mais tarde, alt
       | :--------------------- | :--------: |
       | Amesterdão, Países Baixos |    105     |
       | Barcelona, Espanha       |    211     |
-      | Londres, Reino Unido     |    400     |
-      | Milão, Itália            |    162     |
-      | Paris, França            |    458     |
-      | Viena, Áustria           |    158     |
+      | Londres, Reino Unido |    400     |
+      | Milão, Itália           |    162     |
+      | Paris, França          |    458     |
+      | Viena, Áustria        |    158     |
 
-2. Processar colunas de meta-avaliação dos hotéis
+2. Processar as colunas de meta-avaliação dos hotéis
 
-  1. Elimina `Additional_Number_of_Scoring`
+  1. Eliminar `Additional_Number_of_Scoring`
 
-  1. Substitui `Total_Number_of_Reviews` pelo número total de avaliações para aquele hotel que estão realmente no conjunto de dados 
+  1. Substituir `Total_Number_of_Reviews` pelo número total de avaliações desse hotel que estão efetivamente no conjunto de dados 
 
-  1. Substitui `Average_Score` pela nossa própria pontuação calculada
+  1. Substituir `Average_Score` pela pontuação calculada por nós
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Processar colunas de avaliação
+3. Processar as colunas das avaliações
 
-   1. Elimina `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` e `days_since_review`
+   1. Eliminar `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` e `days_since_review`
 
-   2. Mantém `Reviewer_Score`, `Negative_Review` e `Positive_Review` como estão
+   2. Manter `Reviewer_Score`, `Negative_Review`, e `Positive_Review` tal como estão,
      
-   3. Mantém `Tags` por agora
+   3. Manter `Tags` por agora
 
-     - Faremos algumas operações adicionais de filtragem nas tags na próxima seção e depois as tags serão eliminadas
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Processar colunas de avaliadores
+4. Processar as colunas dos avaliadores
 
-  1. Elimina `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Eliminar `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-  2. Mantém `Reviewer_Nationality`
+  2. Manter `Reviewer_Nationality`
 
-### Colunas de Tags
+### Colunas de etiquetas
 
-A coluna `Tag` é problemática, pois é uma lista (em formato de texto) armazenada na coluna. Infelizmente, a ordem e o número de subsecções nesta coluna nem sempre são os mesmos. É difícil para um humano identificar as frases corretas de interesse, porque há 515.000 linhas e 1427 hotéis, e cada um tem opções ligeiramente diferentes que um avaliador poderia escolher. É aqui que o NLP se destaca. Podes analisar o texto e encontrar as frases mais comuns, e contá-las.
+A `Tag` coluna é problemática, pois é uma lista (em formato de texto) guardada na coluna. Infelizmente, a ordem e o número de subsecções nesta coluna nem sempre são iguais. É difícil para uma pessoa identificar as expressões certas que lhe interessam, porque existem 515 000 linhas e 1427 hotéis, cada um com opções ligeiramente diferentes que um avaliador poderia escolher. É aqui que o PLN se destaca. Pode analisar o texto, encontrar as expressões mais comuns e contá-las.
 
-Infelizmente, não estamos interessados em palavras isoladas, mas em frases compostas (por exemplo, *Viagem de negócios*). Executar um algoritmo de distribuição de frequência de frases compostas em tantos dados (6762646 palavras) poderia levar um tempo extraordinário, mas sem olhar para os dados, pareceria que isso é uma despesa necessária. É aqui que a análise exploratória de dados é útil, porque já viste uma amostra das tags como `[' Viagem de negócios  ', ' Viajante sozinho ', ' Quarto individual ', ' Ficou 5 noites ', ' Enviado de um dispositivo móvel ']`, podes começar a perguntar se é possível reduzir drasticamente o processamento que tens de fazer. Felizmente, é - mas primeiro precisas seguir alguns passos para determinar as tags de interesse.
+Infelizmente, não nos interessam palavras isoladas, mas expressões com várias palavras (por exemplo, *Viagem de negócios*). A execução de um algoritmo de distribuição de frequências para expressões com várias palavras sobre tantos dados (6 762 646 palavras) poderia demorar um tempo extraordinário, mas, sem analisar os dados, pareceria uma despesa necessária. É aqui que a análise exploratória de dados é útil, porque já viu uma amostra das etiquetas, como `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , e pode começar a perguntar-se se é possível reduzir bastante o processamento necessário. Felizmente, é possível — mas primeiro tem de seguir alguns passos para determinar quais são as etiquetas relevantes.
 
-### Filtragem de tags
+### Filtrar as etiquetas
 
-Lembra-te de que o objetivo do conjunto de dados é adicionar sentimentos e colunas que te ajudem a escolher o melhor hotel (para ti ou talvez para um cliente que te encarregue de criar um bot de recomendação de hotéis). Precisas perguntar-te se as tags são úteis ou não no conjunto de dados final. Aqui está uma interpretação (se precisasses do conjunto de dados para outros fins, tags diferentes poderiam permanecer/ser excluídas da seleção):
+Lembre-se de que o objetivo do conjunto de dados é acrescentar a análise de sentimentos e colunas que o ajudem a escolher o melhor hotel (para si ou, talvez, para um cliente que lhe peça para criar um bot de recomendação de hotéis). Tem de se perguntar se as etiquetas são ou não úteis no conjunto de dados final. Eis uma interpretação (se precisasse do conjunto de dados por outros motivos, poderiam ser mantidas etiquetas diferentes/na seleção):
 
-1. O tipo de viagem é relevante e deve permanecer
-2. O tipo de grupo de hóspedes é importante e deve permanecer
-3. O tipo de quarto, suíte ou estúdio em que o hóspede ficou é irrelevante (todos os hotéis têm basicamente os mesmos quartos)
-4. O dispositivo no qual a avaliação foi enviada é irrelevante
-5. O número de noites que o avaliador ficou *poderia* ser relevante se atribuísses estadias mais longas a gostar mais do hotel, mas é um pouco forçado e provavelmente irrelevante
+1. O tipo de viagem é relevante e deve ser mantido
+2. O tipo de grupo de hóspedes é importante e deve ser mantido
+3. O tipo de quarto, suíte ou estúdio em que o hóspede ficou é irrelevante (todos os hotéis têm quartos essencialmente iguais)
+4. O dispositivo utilizado para enviar a avaliação é irrelevante
+5. O número de noites de estadia do avaliador *poderia* ser relevante se associássemos estadias mais longas a uma maior satisfação com o hotel, mas é uma suposição forçada e provavelmente irrelevante
 
-Em resumo, **mantém 2 tipos de tags e remove as outras**.
+Em suma, **mantenha 2 tipos de etiquetas e remova as restantes**.
 
-Primeiro, não queres contar as tags até que estejam num formato melhor, o que significa remover os colchetes e aspas. Podes fazer isso de várias maneiras, mas queres a mais rápida, pois pode levar muito tempo para processar muitos dados. Felizmente, o pandas tem uma maneira fácil de realizar cada um desses passos.
+Em primeiro lugar, não quer contar as etiquetas até estarem num formato melhor; isso significa remover os parênteses retos e as aspas. Pode fazê-lo de várias formas, mas convém escolher a mais rápida, pois o processamento de muitos dados pode demorar bastante. Felizmente, o pandas permite executar cada um destes passos facilmente.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Cada tag torna-se algo como: `Viagem de negócios, Viajante sozinho, Quarto individual, Ficou 5 noites, Enviado de um dispositivo móvel`. 
+Cada etiqueta passa a ser algo como: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-A seguir, encontramos um problema. Algumas avaliações, ou linhas, têm 5 colunas, outras 3, outras 6. Isso é resultado de como o conjunto de dados foi criado e difícil de corrigir. Queres obter uma contagem de frequência de cada frase, mas elas estão em ordens diferentes em cada avaliação, então a contagem pode estar errada e um hotel pode não receber uma tag atribuída que merecia.
+A seguir, encontramos um problema. Algumas avaliações, ou linhas, têm 5 colunas, outras 3 e outras 6. Isto resulta da forma como o conjunto de dados foi criado e é difícil de corrigir. Quer obter uma contagem de frequências de cada expressão, mas estas surgem em ordens diferentes em cada avaliação, pelo que a contagem pode ficar incorreta e um hotel pode não receber uma etiqueta que merecia.
 
-Em vez disso, vais usar a ordem diferente a nosso favor, porque cada tag é composta por várias palavras, mas também separada por uma vírgula! A maneira mais simples de fazer isso é criar 6 colunas temporárias com cada tag inserida na coluna correspondente à sua ordem na tag. Podes então fundir as 6 colunas numa grande coluna e executar o método `value_counts()` na coluna resultante. Ao imprimir isso, verás que havia 2428 tags únicas. Aqui está uma pequena amostra:
+Em vez disso, vai aproveitar a ordem variável, porque cada etiqueta é composta por várias palavras e também está separada por uma vírgula! A forma mais simples de o fazer é criar 6 colunas temporárias e inserir cada etiqueta na coluna correspondente à sua ordem. Depois, pode combinar as 6 colunas numa única coluna grande e executar o `value_counts()` método na coluna resultante. Ao apresentar o resultado, verá que havia 2428 etiquetas únicas. Eis uma pequena amostra:
 
-| Tag                            | Contagem |
-| ------------------------------ | -------- |
-| Viagem de lazer                | 417778   |
-| Enviado de um dispositivo móvel| 307640   |
-| Casal                          | 252294   |
-| Ficou 1 noite                  | 193645   |
-| Ficou 2 noites                 | 133937   |
-| Viajante sozinho               | 108545   |
-| Ficou 3 noites                 | 95821    |
-| Viagem de negócios             | 82939    |
-| Grupo                          | 65392    |
-| Família com crianças pequenas  | 61015    |
-| Ficou 4 noites                 | 47817    |
-| Quarto duplo                   | 35207    |
-| Quarto duplo padrão            | 32248    |
-| Quarto duplo superior          | 31393    |
-| Família com crianças mais velhas| 26349   |
-| Quarto duplo deluxe            | 24823    |
-| Quarto duplo ou twin           | 22393    |
-| Ficou 5 noites                 | 20845    |
-| Quarto duplo ou twin padrão    | 17483    |
-| Quarto duplo clássico          | 16989    |
-| Quarto duplo ou twin superior  | 13570    |
-| 2 quartos                      | 12393    |
+| Etiqueta                            | Contagem  |
+| ------------------------------ | ------ |
+| Viagem de lazer                   | 417778 |
+| Enviada a partir de um dispositivo móvel | 307640 |
+| Casal                         | 252294 |
+| Estadia de 1 noite                 | 193645 |
+| Estadia de 2 noites                | 133937 |
+| Viajante sozinho                  | 108545 |
+| Estadia de 3 noites                | 95821  |
+| Viagem de negócios                  | 82939  |
+| Grupo                          | 65392  |
+| Família com crianças pequenas     | 61015  |
+| Estadia de 4 noites                | 47817  |
+| Quarto Duplo                    | 35207  |
+| Quarto Duplo Standard           | 32248  |
+| Quarto Duplo Superior           | 31393  |
+| Família com filhos mais velhos     | 26349  |
+| Quarto Duplo Deluxe             | 24823  |
+| Quarto Duplo ou Twin            | 22393  |
+| Estadia de 5 noites                | 20845  |
+| Quarto Duplo ou Twin Standard   | 17483  |
+| Quarto Duplo Clássico            | 16989  |
+| Quarto Duplo ou Twin Superior   | 13570  |
+| 2 quartos                        | 12393  |
 
-Algumas das tags comuns como `Enviado de um dispositivo móvel` não são úteis para nós, então pode ser inteligente removê-las antes de contar a ocorrência de frases, mas é uma operação tão rápida que podes deixá-las e ignorá-las.
+Algumas etiquetas comuns, como `Submitted from a mobile device` não nos são úteis, pelo que talvez seja boa ideia removê-las antes de contar a ocorrência das expressões, mas a operação é tão rápida que pode deixá-las e ignorá-las.
 
-### Remover tags de duração da estadia
+### Remover as etiquetas relativas à duração da estadia
 
-Remover estas tags é o passo 1, reduzindo ligeiramente o número total de tags a serem consideradas. Nota que não as removes do conjunto de dados, apenas escolhes removê-las da consideração como valores a contar/manter no conjunto de dados de avaliações.
+A remoção destas etiquetas é o primeiro passo e reduz ligeiramente o número total de etiquetas a considerar. Note que não as remove do conjunto de dados; apenas opta por não as considerar como valores a contar/manter no conjunto de dados das avaliações.
 
-| Duração da estadia | Contagem |
-| ------------------ | -------- |
-| Ficou 1 noite      | 193645   |
-| Ficou 2 noites     | 133937   |
-| Ficou 3 noites     | 95821    |
-| Ficou 4 noites     | 47817    |
-| Ficou 5 noites     | 20845    |
-| Ficou 6 noites     | 9776     |
-| Ficou 7 noites     | 7399     |
-| Ficou 8 noites     | 2502     |
-| Ficou 9 noites     | 1293     |
-| ...                | ...      |
+| Duração da estadia   | Contagem  |
+| ---------------- | ------ |
+| Estadia de 1 noite   | 193645 |
+| Estadia de 2 noites | 133937 |
+| Estadia de 3 noites  | 95821  |
+| Estadia de 4 noites | 47817  |
+| Estadia de 5 noites  | 20845  |
+| Estadia de 6 noites | 9776   |
+| Estadia de 7 noites  | 7399   |
+| Estadia de 8 noites | 2502   |
+| Estadia de 9 noites  | 1293   |
+| ...              | ...    |
 
-Há uma enorme variedade de quartos, suítes, estúdios, apartamentos e assim por diante. Todos significam mais ou menos a mesma coisa e não são relevantes para ti, então remove-os da consideração.
+Existe uma enorme variedade de quartos, suítes, estúdios, apartamentos, entre outros. Todos significam aproximadamente o mesmo e não são relevantes para si, pelo que deve excluí-los da análise.
 
 | Tipo de quarto                  | Contagem |
-| ------------------------------- | -------- |
-| Quarto duplo                    | 35207    |
-| Quarto duplo padrão             | 32248    |
-| Quarto duplo superior           | 31393    |
-| Quarto duplo deluxe             | 24823    |
-| Quarto duplo ou twin            | 22393    |
-| Quarto duplo ou twin padrão     | 17483    |
-| Quarto duplo clássico           | 16989    |
-| Quarto duplo ou twin superior   | 13570    |
+| ----------------------------- | ----- |
+| Quarto Duplo                   | 35207 |
+| Quarto Duplo Standard         | 32248 |
+| Quarto Duplo Superior          | 31393 |
+| Quarto Duplo Deluxe           | 24823 |
+| Quarto Duplo ou Twin           | 22393 |
+| Quarto Duplo ou Twin Standard | 17483 |
+| Quarto Duplo Clássico           | 16989 |
+| Quarto Duplo ou Twin Superior | 13570 |
 
-Finalmente, e isto é encantador (porque não exigiu muito processamento), ficarás com as seguintes tags *úteis*:
+Por fim, e isto é excelente (porque não exigiu muito processamento), ficará com as seguintes *úteis* etiquetas:
 
-| Tag                                           | Contagem |
-| --------------------------------------------- | -------- |
-| Viagem de lazer                               | 417778   |
-| Casal                                         | 252294   |
-| Viajante sozinho                              | 108545   |
-| Viagem de negócios                            | 82939    |
-| Grupo (combinado com Viajantes com amigos)    | 67535    |
-| Família com crianças pequenas                 | 61015    |
-| Família com crianças mais velhas              | 26349    |
-| Com um animal de estimação                    | 1405     |
+| Etiqueta                                           | Contagem  |
+| --------------------------------------------- | ------ |
+| Viagem de lazer                                  | 417778 |
+| Casal                                        | 252294 |
+| Viajante sozinho                                | 108545 |
+| Viagem de negócios                                 | 82939  |
+| Grupo (combinado com Viajantes com amigos) | 67535  |
+| Família com crianças pequenas                    | 61015  |
+| Família com filhos mais velhos                   | 26349  |
+| Com um animal de estimação                                   | 1405   |
 
-Poderias argumentar que `Viajantes com amigos` é o mesmo que `Grupo` mais ou menos, e seria justo combinar os dois como acima. O código para identificar as tags corretas está no [notebook de Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Poderia argumentar que `Travellers with friends` é o mesmo que `Group` mais ou menos, e seria razoável combinar as duas etiquetas como acima. O código para identificar as etiquetas corretas está no [bloco de notas Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-O passo final é criar novas colunas para cada uma destas tags. Depois, para cada linha de avaliação, se a coluna `Tag` corresponder a uma das novas colunas, adiciona um 1, caso contrário, adiciona um 0. O resultado final será uma contagem de quantos avaliadores escolheram este hotel (em agregado) para, por exemplo, negócios vs lazer, ou para levar um animal de estimação, e esta é uma informação útil ao recomendar um hotel.
+O último passo é criar novas colunas para cada uma destas etiquetas. Depois, em cada linha de avaliação, se a coluna `Tag` corresponder a uma das novas colunas, adicione 1; caso contrário, adicione 0. O resultado final será uma contagem de quantos avaliadores escolheram este hotel (no total) por exemplo, para viagens de negócios ou de lazer, ou para levar um animal de estimação, o que constitui informação útil ao recomendar um hotel.
 
 ```python
 # Process the Tags into new columns
@@ -223,25 +223,25 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Salvar o ficheiro
+### Guarde o ficheiro
 
-Finalmente, salva o conjunto de dados como está agora com um novo nome.
+Por fim, guarde o conjunto de dados tal como está agora, com um novo nome.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Operações de Análise de Sentimentos
+## Operações de análise de sentimentos
 
-Nesta última seção, vais aplicar análise de sentimentos às colunas de avaliação e salvar os resultados num conjunto de dados.
+Nesta secção final, vai aplicar a análise de sentimentos às colunas das avaliações e guardar os resultados num conjunto de dados.
 
-## Exercício: carregar e salvar os dados filtrados
+## Exercício: carregar e guardar os dados filtrados
 
-Nota que agora estás a carregar o conjunto de dados filtrado que foi salvo na seção anterior, **não** o conjunto de dados original.
+Note que agora está a carregar o conjunto de dados filtrado que foi guardado na secção anterior, **não** o conjunto de dados original.
 
 ```python
 import time
@@ -264,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### Remover palavras irrelevantes
 
-Se fosses executar a Análise de Sentimentos nas colunas de Avaliação Negativa e Avaliação Positiva, poderia levar muito tempo. Testado num portátil de teste poderoso com CPU rápida, levou 12 - 14 minutos dependendo da biblioteca de sentimentos usada. Esse é um tempo (relativamente) longo, então vale a pena investigar se isso pode ser acelerado. 
+A análise de sentimentos das colunas de avaliações negativas e positivas poderia demorar bastante. Num portátil de teste potente, com um processador rápido, demorou 12 a 14 minutos, consoante a biblioteca de análise de sentimentos utilizada. É um tempo (relativamente) longo, pelo que vale a pena investigar se é possível acelerá-la. 
 
-Remover palavras irrelevantes, ou palavras comuns em inglês que não alteram o sentimento de uma frase, é o primeiro passo. Ao removê-las, a análise de sentimentos deve ser mais rápida, mas não menos precisa (já que as palavras irrelevantes não afetam o sentimento, mas sim desaceleram a análise). 
+A remoção de palavras irrelevantes, ou seja, palavras comuns em inglês que não alteram o sentimento de uma frase, é o primeiro passo. Ao removê-las, a análise de sentimentos deverá ser mais rápida, sem perder precisão (uma vez que essas palavras não afetam o sentimento, mas tornam a análise mais lenta). 
 
-A avaliação negativa mais longa tinha 395 palavras, mas após remover as palavras irrelevantes, ficou com 195 palavras.
+A avaliação negativa mais longa tinha 395 palavras, mas, após remover as palavras irrelevantes, passou a ter 195 palavras.
 
-Remover as palavras irrelevantes também é uma operação rápida, removê-las de 2 colunas de avaliação em mais de 515.000 linhas levou 3,3 segundos no dispositivo de teste. Pode levar um pouco mais ou menos tempo para ti, dependendo da velocidade do CPU do teu dispositivo, RAM, se tens um SSD ou não, e alguns outros fatores. A relativa rapidez da operação significa que, se melhorar o tempo de análise de sentimentos, então vale a pena fazer.
+A remoção das palavras irrelevantes também é rápida: removê-las de 2 colunas de avaliações ao longo de 515 000 linhas demorou 3,3 segundos no dispositivo de teste. No seu caso, poderá demorar um pouco mais ou menos, consoante a velocidade do processador, a memória RAM, a existência ou não de um SSD e outros fatores. Como a operação é relativamente rápida, vale a pena executá-la se melhorar o tempo da análise de sentimentos.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Realizar análise de sentimentos
+### Executar a análise de sentimentos
 
-Agora deves calcular a análise de sentimentos para ambas as colunas de avaliação negativa e positiva, e armazenar o resultado em 2 novas colunas. O teste da análise de sentimentos será compará-lo com a pontuação do avaliador para a mesma avaliação. Por exemplo, se a análise de sentimentos indicar que a avaliação negativa teve um sentimento de 1 (sentimento extremamente positivo) e um sentimento de 1 na avaliação positiva, mas o avaliador deu ao hotel a pontuação mais baixa possível, então ou o texto da avaliação não corresponde à pontuação, ou o analisador de sentimentos não conseguiu reconhecer o sentimento corretamente. Deves esperar que algumas pontuações de sentimentos estejam completamente erradas, e muitas vezes isso será explicável, por exemplo, a avaliação pode ser extremamente sarcástica: "Claro que ADOREI dormir num quarto sem aquecimento" e o analisador de sentimentos pensa que isso é um sentimento positivo, mesmo que um humano ao ler saiba que é sarcasmo.
-NLTK fornece diferentes analisadores de sentimento para aprender, e você pode substituí-los e verificar se o sentimento é mais ou menos preciso. A análise de sentimento VADER é utilizada aqui.
+Agora deve calcular a análise de sentimentos para as colunas de avaliações negativas e positivas e guardar o resultado em 2 novas colunas. O teste da análise de sentimentos consistirá em compará-la com a pontuação atribuída pelo avaliador à mesma avaliação. Por exemplo, se a análise de sentimentos considerar que a avaliação negativa tem um sentimento de 1 (sentimento extremamente positivo) e a avaliação positiva tiver um sentimento de 1, mas o avaliador tiver atribuído ao hotel a pontuação mais baixa possível, então o texto da avaliação não corresponde à pontuação ou o analisador de sentimentos não conseguiu identificar corretamente o sentimento. É de esperar que algumas pontuações de sentimento estejam completamente erradas, e muitas vezes isso terá uma explicação; por exemplo, a avaliação poderá ser extremamente sarcástica: «Claro que ADOREI dormir num quarto sem aquecimento», e o analisador de sentimentos poderá interpretá-la como positiva, embora uma pessoa perceba que se trata de sarcasmo. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, junho de 2014.
+O NLTK disponibiliza diferentes analisadores de sentimentos para experimentar; pode substituí-los e verificar se a análise de sentimentos é mais ou menos precisa. Aqui é utilizada a análise de sentimentos VADER.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Um modelo parcimonioso baseado em regras para a análise de sentimentos em textos das redes sociais. Oitava Conferência Internacional sobre Weblogs e Redes Sociais (ICWSM-14). Ann Arbor, MI, junho de 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Mais tarde, no seu programa, quando estiver pronto para calcular o sentimento, pode aplicá-lo a cada avaliação da seguinte forma:
+Mais à frente no programa, quando estiver pronto para calcular o sentimento, pode aplicá-lo a cada avaliação da seguinte forma:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Isso leva aproximadamente 120 segundos no meu computador, mas pode variar em cada máquina. Se quiser imprimir os resultados e verificar se o sentimento corresponde à avaliação:
+Isto demora cerca de 120 segundos no meu computador, mas o tempo varia consoante o computador. Se quiser imprimir os resultados e verificar se o sentimento corresponde à avaliação:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-A última coisa a fazer com o ficheiro antes de utilizá-lo no desafio é salvá-lo! Também deve considerar reorganizar todas as suas novas colunas para que sejam fáceis de trabalhar (para um humano, é uma mudança estética).
+A última coisa a fazer com o ficheiro antes de o utilizar no desafio é guardá-lo! Também deve considerar reordenar todas as novas colunas para que sejam fáceis de utilizar (por uma pessoa; é uma alteração meramente estética).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Deve executar todo o código do [notebook de análise](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (depois de ter executado [o notebook de filtragem](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) para gerar o ficheiro Hotel_Reviews_Filtered.csv).
+Deve executar todo o código do [bloco de notas de análise](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (depois de executar [o seu bloco de notas de filtragem](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) para gerar o ficheiro Hotel_Reviews_Filtered.csv).
 
-Para recapitular, os passos são:
+Em resumo, os passos são:
 
-1. O ficheiro do conjunto de dados original **Hotel_Reviews.csv** é explorado na lição anterior com [o notebook de exploração](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv é filtrado pelo [notebook de filtragem](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), resultando em **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv é processado pelo [notebook de análise de sentimento](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), resultando em **Hotel_Reviews_NLP.csv**
-4. Utilize Hotel_Reviews_NLP.csv no Desafio de NLP abaixo
+1. Ficheiro do conjunto de dados original **Hotel_Reviews.csv** é explorado na lição anterior com o [bloco de notas de exploração](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv é filtrado pelo [bloco de notas de filtragem](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) dando origem a **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv é processado pelo [bloco de notas de análise de sentimentos](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) dando origem a **Hotel_Reviews_NLP.csv**
+4. Utilize o ficheiro Hotel_Reviews_NLP.csv no desafio de PLN abaixo
 
 ### Conclusão
 
-Quando começou, tinha um conjunto de dados com colunas e informações, mas nem tudo podia ser verificado ou utilizado. Explorou os dados, filtrou o que não precisava, converteu etiquetas em algo útil, calculou as suas próprias médias, adicionou algumas colunas de sentimento e, com sorte, aprendeu coisas interessantes sobre o processamento de texto natural.
+No início, tinha um conjunto de dados com colunas e dados, mas nem tudo podia ser verificado ou utilizado. Explorou os dados, filtrou aquilo de que não precisava, converteu etiquetas em algo útil, calculou as suas próprias médias, adicionou algumas colunas de análise de sentimentos e, esperamos, aprendeu algumas coisas interessantes sobre o processamento de texto em linguagem natural.
 
-## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Desafio
 
-Agora que tem o seu conjunto de dados analisado para sentimento, veja se consegue usar estratégias que aprendeu neste currículo (talvez clustering?) para determinar padrões relacionados ao sentimento.
+Agora que analisou o sentimento do seu conjunto de dados, veja se consegue utilizar as estratégias que aprendeu neste currículo (talvez agrupamento?) para identificar padrões relacionados com o sentimento. 
 
-## Revisão e Estudo Individual
+## Revisão e estudo autónomo
 
-Faça [este módulo do Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) para aprender mais e usar diferentes ferramentas para explorar o sentimento em texto.
-
-## Tarefa
+Consulte [este módulo Learn](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) para saber mais e utilizar diferentes ferramentas para explorar o sentimento em textos.
+## Trabalho 
 
 [Experimente um conjunto de dados diferente](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

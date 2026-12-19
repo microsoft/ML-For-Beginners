@@ -1,85 +1,99 @@
 # Questionários
 
-Esses questionários são os quizzes pré e pós-aula para o currículo de ML em https://aka.ms/ml-beginners
+Estes questionários são os questionários pré e pós-aula do currículo de ML em https://aka.ms/ml-beginners
 
 ## Configuração do projeto
 
 ```
-npm install
+npm ci
 ```
 
-### Compila e recarrega automaticamente para desenvolvimento
+Use Node.js 22.12 ou mais recente. O aplicativo usa Vue 3, Vue Router 4, Vue I18n 11,
+e Vite. A saída de produção permanece em `dist`.
+
+### Compila e recarrega automaticamente durante o desenvolvimento
 
 ```
 npm run serve
 ```
 
-### Compila e minimiza para produção
+### Compila e minifica para produção
 
 ```
 npm run build
 ```
 
-### Verifica e corrige arquivos
+### Analisa os arquivos
 
 ```
 npm run lint
 ```
 
+Use `npm run lint -- --fix` para aplicar correções automaticamente.
+
+### Verifica os dados dos questionários e o fallback de localidade
+
+```
+npm test
+```
+
+O fluxo de trabalho do GitHub Actions usa Node 26.
+
 ### Personalizar configuração
 
-Veja [Referência de Configuração](https://cli.vuejs.org/config/).
+Consulte a [Referência de configuração do Vite](https://vite.dev/config/). Para uma implantação
+em um subdiretório, compile com `npm run build -- --base=/your-path/` e configure
+seu host para servir `index.html` para rotas do lado do cliente, como `/quiz/1`.
 
-Créditos: Agradecimentos à versão original deste aplicativo de questionário: https://github.com/arpan45/simple-quiz-vue
+Créditos: agradecemos à versão original deste aplicativo de questionários: https://github.com/arpan45/simple-quiz-vue
 
-## Implantando no Azure
+## Implantação no Azure
 
-Aqui está um guia passo a passo para ajudá-lo a começar:
+Veja um guia passo a passo para começar:
 
-1. Faça um fork do repositório no GitHub  
-Certifique-se de que o código do seu aplicativo web estático esteja no seu repositório do GitHub. Faça um fork deste repositório.
+1. Faça um fork de um repositório do GitHub
+Certifique-se de que o código do seu aplicativo Web estático esteja no seu repositório do GitHub. Faça um fork deste repositório.
 
-2. Crie um Azure Static Web App  
-- Crie uma [conta no Azure](http://azure.microsoft.com)  
-- Acesse o [portal do Azure](https://portal.azure.com)  
-- Clique em “Criar um recurso” e procure por “Static Web App”.  
+2. Criar um Azure Static Web App
+- Crie uma [conta do Azure](https://azure.microsoft.com/)
+- Acesse o [portal do Azure](https://portal.azure.com) 
+- Clique em “Criar um recurso” e pesquise “Static Web App”.
 - Clique em “Criar”.
 
-3. Configure o Static Web App  
-- Básico:  
-  - Assinatura: Selecione sua assinatura do Azure.  
-  - Grupo de Recursos: Crie um novo grupo de recursos ou use um existente.  
-  - Nome: Forneça um nome para seu aplicativo web estático.  
-  - Região: Escolha a região mais próxima dos seus usuários.  
+3. Configurar o Static Web App
+- Noções básicas: Assinatura: selecione sua assinatura do Azure.
+- Grupo de recursos: crie um novo grupo de recursos ou use um existente.
+- Nome: informe um nome para seu aplicativo Web estático.
+- Região: escolha a região mais próxima dos seus usuários.
 
-- #### Detalhes de Implantação:  
-  - Fonte: Selecione “GitHub”.  
-  - Conta do GitHub: Autorize o Azure a acessar sua conta do GitHub.  
-  - Organização: Selecione sua organização no GitHub.  
-  - Repositório: Escolha o repositório que contém seu aplicativo web estático.  
-  - Branch: Selecione o branch do qual deseja implantar.  
+- #### Detalhes da implantação:
+- Origem: selecione “GitHub”.
+- Conta do GitHub: autorize o Azure a acessar sua conta do GitHub.
+- Organização: selecione sua organização do GitHub.
+- Repositório: escolha o repositório que contém seu aplicativo Web estático.
+- Branch: selecione a branch da qual deseja fazer a implantação.
 
-- #### Detalhes de Build:  
-  - Presets de Build: Escolha o framework com o qual seu aplicativo foi construído (por exemplo, React, Angular, Vue, etc.).  
-  - Localização do App: Especifique a pasta que contém o código do seu aplicativo (por exemplo, / se estiver na raiz).  
-  - Localização da API: Se você tiver uma API, especifique sua localização (opcional).  
-  - Localização de Saída: Especifique a pasta onde a saída do build é gerada (por exemplo, build ou dist).  
+- #### Detalhes da compilação:
+- Predefinições de compilação: escolha o framework usado para criar seu aplicativo (por exemplo, React, Angular, Vue etc.).
+- Local do aplicativo: especifique a pasta que contém o código do seu aplicativo (por exemplo, / se estiver na raiz).
+- Local da API: se você tiver uma API, especifique o local dela (opcional).
+- Local de saída: especifique a pasta onde a saída da compilação é gerada (por exemplo, build ou dist).
 
-4. Revisar e Criar  
-Revise suas configurações e clique em “Criar”. O Azure configurará os recursos necessários e criará um workflow do GitHub Actions no seu repositório.
+4. Revisar e criar
+Revise suas configurações e clique em “Criar”. O Azure configurará os recursos necessários e criará um fluxo de trabalho do GitHub Actions no seu repositório.
 
-5. Workflow do GitHub Actions  
-O Azure criará automaticamente um arquivo de workflow do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<nome>.yml). Esse workflow cuidará do processo de build e implantação.
+5. Fluxo de trabalho do GitHub Actions
+O Azure criará automaticamente um arquivo de fluxo de trabalho do GitHub Actions no seu repositório (.github/workflows/azure-static-web-apps-<name>.yml). Esse fluxo de trabalho cuidará do processo de compilação e implantação.
 
-6. Monitorar a Implantação  
-Acesse a aba “Actions” no seu repositório do GitHub.  
-Você verá um workflow em execução. Esse workflow irá construir e implantar seu aplicativo web estático no Azure.  
-Assim que o workflow for concluído, seu aplicativo estará ativo no URL fornecido pelo Azure.
+6. Monitorar a implantação
+Acesse a guia “Actions” no seu repositório do GitHub.
+Você deverá ver um fluxo de trabalho em execução. Esse fluxo de trabalho compilará e implantará seu aplicativo Web estático no Azure.
+Quando o fluxo de trabalho terminar, seu aplicativo estará disponível no URL do Azure fornecido.
 
-### Exemplo de Arquivo de Workflow
+### Exemplo de arquivo de fluxo de trabalho
 
-Aqui está um exemplo de como pode ser o arquivo de workflow do GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+Veja um exemplo de como pode ser o arquivo de fluxo de trabalho do GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Recursos Adicionais  
-- [Documentação do Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Recursos adicionais
+- [Documentação do Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Documentação do GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

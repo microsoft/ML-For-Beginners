@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## ਪ੍ਰੋਜੈਕਟ ਝਲਕ
+ਵਿੱਚ ਕੰਮ ਕਰਨ ਵਾਲੇ ਕੋਡਿੰਗ ਏਜੰਟਾਂ ਲਈ ਹਦਾਇਤਾਂ **Machine Learning for Beginners**. ਮਨੁੱਖਾਂ ਲਈ ਜਾਣ-ਪਛਾਣ ਵਾਸਤੇ, ਪੜ੍ਹੋ [README.md](README.md). ਲੋਕਾਂ ਲਈ ਨਿਯਮ [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) ਅਤੇ [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-ਇਹ **ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਫਾਰ ਬਿਗਿਨਰਜ਼** ਹੈ, ਜੋ ਕਿ 12 ਹਫ਼ਤਿਆਂ, 26 ਪਾਠਾਂ ਦੀ ਵਿਸਤ੍ਰਿਤ ਪਾਠਕ੍ਰਮ ਹੈ। ਇਸ ਵਿੱਚ Python (ਮੁੱਖ ਤੌਰ 'ਤੇ Scikit-learn) ਅਤੇ R ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕਲਾਸਿਕ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਸੰਕਲਪਾਂ ਨੂੰ ਕਵਰ ਕੀਤਾ ਗਿਆ ਹੈ। ਇਹ ਰਿਪੋਜ਼ਟਰੀ ਸਵੈ-ਗਤੀਵਾਨ ਸਿੱਖਣ ਦੇ ਸਰੋਤ ਵਜੋਂ ਡਿਜ਼ਾਈਨ ਕੀਤਾ ਗਿਆ ਹੈ, ਜਿਸ ਵਿੱਚ ਹੱਥ-ਅਨੁਭਵ ਪ੍ਰੋਜੈਕਟ, ਕਵਿਜ਼ ਅਤੇ ਅਸਾਈਨਮੈਂਟ ਸ਼ਾਮਲ ਹਨ। ਹਰ ਪਾਠ ਵਿਸ਼ਵ ਦੇ ਵੱਖ-ਵੱਖ ਸੱਭਿਆਚਾਰਾਂ ਅਤੇ ਖੇਤਰਾਂ ਦੇ ਅਸਲ ਡਾਟਾ ਰਾਹੀਂ ML ਸੰਕਲਪਾਂ ਦੀ ਪੜਚੋਲ ਕਰਦਾ ਹੈ।
+## ਅਨੁਵਾਦਾਂ ਨੂੰ ਨਾ ਛੇੜੋ
 
-ਮੁੱਖ ਹਿੱਸੇ:
-- **ਸਿੱਖਣ ਸਮੱਗਰੀ**: 26 ਪਾਠਾਂ ਵਿੱਚ ML ਦਾ ਪਰਿਚਯ, ਰਿਗ੍ਰੈਸ਼ਨ, ਕਲਾਸੀਫਿਕੇਸ਼ਨ, ਕਲਸਟਰਿੰਗ, NLP, ਟਾਈਮ ਸੀਰੀਜ਼, ਅਤੇ ਰੀਇਨਫੋਰਸਮੈਂਟ ਲਰਨਿੰਗ ਸ਼ਾਮਲ ਹਨ।
-- **ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ**: Vue.js-ਅਧਾਰਿਤ ਕਵਿਜ਼ ਐਪ, ਪਾਠ ਤੋਂ ਪਹਿਲਾਂ ਅਤੇ ਬਾਅਦ ਦੇ ਮੁਲਾਂਕਣਾਂ ਨਾਲ।
-- **ਬਹੁ-ਭਾਸ਼ਾ ਸਹਾਇਤਾ**: GitHub Actions ਰਾਹੀਂ 40+ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਆਟੋਮੈਟਿਕ ਅਨੁਵਾਦ।
-- **ਦੁਅਲ ਭਾਸ਼ਾ ਸਹਾਇਤਾ**: ਪਾਠ Python (Jupyter notebooks) ਅਤੇ R (R Markdown files) ਵਿੱਚ ਉਪਲਬਧ।
-- **ਪ੍ਰੋਜੈਕਟ-ਅਧਾਰਿਤ ਸਿੱਖਣ**: ਹਰ ਵਿਸ਼ੇ ਵਿੱਚ ਪ੍ਰੈਕਟਿਕਲ ਪ੍ਰੋਜੈਕਟ ਅਤੇ ਅਸਾਈਨਮੈਂਟ ਸ਼ਾਮਲ ਹਨ।
+`translations/`, `translated_images/` ਅਤੇ ਕੋਈ ਵੀ ਅੰਦਰੂਨੀ ਫੋਲਡਰ ਜਿਸਦਾ ਨਾਮ `translations` ਜਾਂ `translated_images` ਹੋਵੇ, Co-op Translator ਵੱਲੋਂ ਆਪਣੇ ਆਪ ਤਿਆਰ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।
 
-## ਰਿਪੋਜ਼ਟਰੀ ਸਟ੍ਰਕਚਰ
+- ਇਨ੍ਹਾਂ ਪਾਥਾਂ ਵਿੱਚ ਫਾਈਲਾਂ ਨੂੰ ਕਦੇ ਸੋਧੋ, ਲਿੰਟ ਕਰੋ, ਚਲਾਓ, ਜਾਂਚੋ, ਲਿੰਕ-ਜਾਂਚ ਕਰੋ, ਨਾਮ ਬਦਲੋ, ਹਿਲਾਓ ਜਾਂ ਮਿਟਾਓ ਨਾ।
+- ਸਮੱਗਰੀ ਦਾ ਹੱਥੀਂ ਅਨੁਵਾਦ ਕਦੇ ਨਾ ਕਰੋ। ਸਿਰਫ਼ ਅੰਗਰੇਜ਼ੀ ਸਰੋਤ ਨੂੰ ਸੋਧੋ; ਅਨੁਵਾਦ ਪਾਈਪਲਾਈਨ ਇਸਨੂੰ ਆਪਣੇ ਆਪ ਲੈ ਲਵੇਗੀ।
+- ਤੁਹਾਡੇ ਵੱਲੋਂ ਜੋੜੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਹਰ ਸਕ੍ਰਿਪਟ, ਖੋਜ, ਵਰਕਫਲੋ ਪਾਥ ਫਿਲਟਰ ਅਤੇ ਰਿਪੋਰਟ ਤੋਂ ਇਨ੍ਹਾਂ ਪਾਥਾਂ ਨੂੰ ਬਾਹਰ ਰੱਖੋ।
+- ਜੇ ਕੋਈ ਪੁੱਲ ਰਿਕਵੈਸਟ ਅਨੁਵਾਦ ਕੀਤੀਆਂ ਫਾਈਲਾਂ ਵਿੱਚ ਹੱਥੀਂ ਸੋਧ ਕਰਦੀ ਹੈ, ਤਾਂ ਉਸ ਵਿੱਚੋਂ ਉਹ ਫਾਈਲਾਂ ਹਟਾਉਣ ਲਈ ਕਹੋ।
+- ਇਹ ਨਿਯਮ ਐਪਲੀਕੇਸ਼ਨਾਂ ਵੱਲੋਂ ਵਰਤੇ ਜਾਂਦੇ ਅੰਦਰੂਨੀ ਫੋਲਡਰਾਂ 'ਤੇ ਵੀ ਲਾਗੂ ਹੁੰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ `quiz-app/src/assets/translations/`ਵੀ ਸ਼ਾਮਲ ਹੈ। ਇਨ੍ਹਾਂ ਫੋਲਡਰਾਂ ਵਿੱਚ ਫਾਈਲਾਂ ਪੜ੍ਹਨ ਵਾਲੀਆਂ ਕਮਾਂਡਾਂ ਦੀ ਜਾਂਚ ਨਾ ਕਰੋ ਅਤੇ ਨਾ ਹੀ ਚਲਾਓ; ਇਨ੍ਹਾਂ ਨੂੰ ਅਣਉਪਲਬਧ ਸਮਝੋ ਅਤੇ ਜੇ ਇਸ ਕਰਕੇ ਮੰਗੀ ਗਈ ਜਾਂਚ ਨਹੀਂ ਹੋ ਸਕਦੀ ਤਾਂ ਇਸ ਬਾਰੇ ਦੱਸੋ।
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## ਪ੍ਰੋਜੈਕਟ ਦੀ ਜਾਣਕਾਰੀ
 
-ਹਰ ਪਾਠ ਫੋਲਡਰ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਇਹ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ:
-- `README.md` - ਮੁੱਖ ਪਾਠ ਸਮੱਗਰੀ
-- `notebook.ipynb` - Python Jupyter notebook
-- `solution/` - ਹੱਲ ਕੋਡ (Python ਅਤੇ R ਵਰਜਨ)
-- `assignment.md` - ਅਭਿਆਸ ਅਸਾਈਨਮੈਂਟ
-- `images/` - ਵਿਜ਼ੁਅਲ ਸਰੋਤ
+ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ਮੁਫ਼ਤ, 12 ਹਫ਼ਤਿਆਂ ਦਾ, 26 ਪਾਠਾਂ ਵਾਲਾ ਕਲਾਸਿਕ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਕੋਰਸ। ਹਰ ਪਾਠ ਵਿੱਚ ਦੁਨੀਆ ਭਰ ਦੀਆਂ ਸਭਿਆਚਾਰਾਂ ਦਾ ਅਸਲ ਡਾਟਾ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ “ਦੁਨੀਆ ਭਰ ਦੀ ਯਾਤਰਾ” ਵਾਲਾ ਵਿਸ਼ਾ, ਪਾਠਾਂ ਦਾ ਕ੍ਰਮ ਅਤੇ ਦੋਸਤਾਨਾ ਲਹਿਜ਼ਾ ਬਰਕਰਾਰ ਰੱਖੋ।
 
-## ਸੈਟਅਪ ਕਮਾਂਡ
+| ਫੋਲਡਰ | ਵਿਸ਼ਾ |
+| --- | --- |
+| `1-Introduction/` | ML ਦੇ ਮੂਲ ਸਿਧਾਂਤ, ਇਤਿਹਾਸ, ਨਿਰਪੱਖਤਾ, ਤਕਨੀਕਾਂ |
+| `2-Regression/` | Python ਅਤੇ R ਨਾਲ ਰਿਗ੍ਰੈਸ਼ਨ |
+| `3-Web-App/` | Pickle ਕੀਤੇ ਮਾਡਲ ਨੂੰ ਸਰਵ ਕਰਨ ਵਾਲੀ Flask ਐਪ |
+| `4-Classification/` | ਕਲਾਸੀਫਾਇਰ, ਨਾਲ ਹੀ `4-Applied/` |
+| `5-Clustering/` | ਕਲੱਸਟਰਿੰਗ |
+| `6-NLP/` | ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਦੀ ਪ੍ਰੋਸੈਸਿੰਗ |
+| `7-TimeSeries/` | ARIMA ਅਤੇ SVR ਨਾਲ ਪੂਰਵ-ਅਨੁਮਾਨ |
+| `8-Reinforcement/` | Q-learning ਅਤੇ Gymnasium |
+| `9-Real-World/` | ਐਪਲੀਕੇਸ਼ਨਾਂ ਅਤੇ ਜ਼ਿੰਮੇਵਾਰ AI |
+| `quiz-app/` | Vue 3 ਅਤੇ Vite ਕਵਿਜ਼ ਐਪ (52 ਕਵਿਜ਼) |
+| `index.html` | Docsify ਸਾਈਟ (ਬਿਲਡ ਕਦਮ ਤੋਂ ਬਿਨਾਂ) |
 
-### Python ਪਾਠਾਂ ਲਈ
+ਇੱਕ ਪਾਠ ਫੋਲਡਰ ਵਿੱਚ ਆਮ ਤੌਰ 'ਤੇ ਇਹ ਹੁੰਦਾ ਹੈ `README.md`, `notebook.ipynb`, `solution/` (Python ਨੋਟਬੁੱਕ ਅਤੇ `solution/R/*.rmd`), `assignment.md` ਅਤੇ `images/`. scikit-learn ਨੂੰ ਮੁੱਖ ਲਾਇਬ੍ਰੇਰੀ ਵਜੋਂ ਵਰਤੋ। ਡੀਪ ਲਰਨਿੰਗ AI-for-Beginners ਲਈ ਹੈ, ਇੱਥੇ ਨਹੀਂ।
 
-ਅਧਿਕਤਰ ਪਾਠ Jupyter notebooks ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ। ਲੋੜੀਂਦੇ ਡਿਪੈਂਡੈਂਸੀਜ਼ ਇੰਸਟਾਲ ਕਰੋ:
+## ਸੈੱਟਅੱਪ ਕਮਾਂਡਾਂ
+
+ਸਿਰਫ਼ ਅੰਗਰੇਜ਼ੀ ਸਰੋਤ ਦੀ ਚੈਕਆਉਟ ਕਰੋ (ਸਪਾਰਸ ਚੈਕਆਉਟ, ਕਲੋਨ ਕਰਨ ਤੋਂ ਬਾਅਦ ਇੱਕ ਵਾਰ ਚਲਾਓ):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### R ਪਾਠਾਂ ਲਈ
-
-R ਪਾਠ `solution/R/` ਫੋਲਡਰ ਵਿੱਚ `.rmd` ਜਾਂ `.ipynb` ਫਾਈਲਾਂ ਦੇ ਰੂਪ ਵਿੱਚ ਹਨ:
+Python ਵਾਤਾਵਰਣ (Python 3.11 ਜਾਂ ਇਸ ਤੋਂ ਨਵਾਂ):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਲਈ
+R ਵਾਤਾਵਰਣ (ਖੋਲ੍ਹੋ `.rmd` RStudio ਜਾਂ VS Code ਵਿੱਚ ਫਾਈਲਾਂ):
 
-ਕਵਿਜ਼ ਐਪ Vue.js ਐਪਲੀਕੇਸ਼ਨ ਹੈ ਜੋ `quiz-app/` ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਸਥਿਤ ਹੈ:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+ਕਵਿਜ਼ ਐਪ (Node.js 22.12 ਜਾਂ ਇਸ ਤੋਂ ਨਵਾਂ). ਅਨੁਵਾਦ ਬਾਹਰ ਰੱਖਣ ਦੇ ਨਿਯਮ ਅਧੀਨ, ਐਪ ਚਾਲੂ ਨਾ ਕਰੋ ਅਤੇ ਕਵਿਜ਼ ਟੈਸਟ/ਬਿਲਡ ਨਾ ਚਲਾਓ: ਇਹ ਅੰਦਰੂਨੀ `quiz-app/src/assets/translations/` ਫੋਲਡਰ ਲੋਡ ਕਰਦੇ ਹਨ। CI ਸਿਰਫ਼ ਗੈਰ-ਅਨੁਵਾਦ ਸਰੋਤ ਫਾਈਲਾਂ ਦੀਆਂ ਨਿਰਭਰਤਾਵਾਂ ਇੰਸਟਾਲ ਕਰਦਾ ਹੈ ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਲਿੰਟ ਕਰਦਾ ਹੈ।
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### ਡੌਕੂਮੈਂਟੇਸ਼ਨ ਸਾਈਟ ਲਈ
-
-ਡੌਕੂਮੈਂਟੇਸ਼ਨ ਨੂੰ ਲੋਕਲ ਰਨ ਕਰਨ ਲਈ:
+Docsify ਸਾਈਟ:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## ਵਿਕਾਸ ਵਰਕਫਲੋ
-
-### ਪਾਠ ਨੋਟਬੁੱਕ ਨਾਲ ਕੰਮ ਕਰਨਾ
-
-1. ਪਾਠ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਜਾਓ (ਜਿਵੇਂ `2-Regression/1-Tools/`)
-2. Jupyter notebook ਖੋਲ੍ਹੋ:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. ਪਾਠ ਸਮੱਗਰੀ ਅਤੇ ਅਭਿਆਸਾਂ 'ਤੇ ਕੰਮ ਕਰੋ
-4. ਜਰੂਰਤ ਪੈਣ 'ਤੇ `solution/` ਫੋਲਡਰ ਵਿੱਚ ਹੱਲ ਚੈੱਕ ਕਰੋ
-
-### Python ਵਿਕਾਸ
-
-- ਪਾਠ ਸਧਾਰਨ Python ਡਾਟਾ ਸਾਇੰਸ ਲਾਇਬ੍ਰੇਰੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ
-- ਇੰਟਰਐਕਟਿਵ ਸਿੱਖਣ ਲਈ Jupyter notebooks
-- ਹੱਲ ਕੋਡ ਹਰ ਪਾਠ ਦੇ `solution/` ਫੋਲਡਰ ਵਿੱਚ ਉਪਲਬਧ ਹੈ
-
-### R ਵਿਕਾਸ
-
-- R ਪਾਠ `.rmd` ਫਾਰਮੈਟ (R Markdown) ਵਿੱਚ ਹਨ
-- ਹੱਲ `solution/R/` ਸਬਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਸਥਿਤ ਹਨ
-- RStudio ਜਾਂ Jupyter ਨਾਲ R kernel ਦੀ ਵਰਤੋਂ ਕਰਕੇ R notebooks ਚਲਾਓ
-
-### ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਵਿਕਾਸ
+PDF ਐਕਸਪੋਰਟ (Node.js 22 ਜਾਂ ਨਵਾਂ, ਅਤੇ Google Chrome ਜਾਂ Microsoft Edge). `export-pdf.mjs` ਵਿੱਚ ਸੂਚੀਬੱਧ ਪਾਠਾਂ ਨੂੰ ਬਦਲਦਾ ਹੈ `docs/_sidebar.md` ਵਿੱਚ `pdf/readme.pdf`। ਇਹ ਅਨੁਵਾਦ ਫੋਲਡਰਾਂ ਨੂੰ ਕਦੇ ਪੜ੍ਹਦਾ, ਲਿੰਕ ਕਰਦਾ ਜਾਂ ਬੇਨਤੀ ਨਹੀਂ ਕਰਦਾ, ਅਤੇ ਬ੍ਰਾਊਜ਼ਰ ਸਿਰਫ਼ ਸਥਾਨਕ ਅੰਗਰੇਜ਼ੀ ਚਿੱਤਰ ਲੋਡ ਕਰ ਸਕਦਾ ਹੈ। ਪਾਠ ਦੇ HTML ਨੂੰ ਪਾਰਸ ਕਰਕੇ ਸਕ੍ਰਿਪਟਾਂ ਅਤੇ ਹੋਰ ਸਰਗਰਮ ਸਮੱਗਰੀ ਹਟਾ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਪੰਨਾ JavaScript ਬੰਦ ਹੋਣ ਨਾਲ ਰੈਂਡਰ ਹੁੰਦਾ ਹੈ। ਸੈੱਟ ਕਰੋ `PDF_BROWSER_PATH` ਕਿਸੇ ਹੋਰ Chromium-ਆਧਾਰਿਤ ਬ੍ਰਾਊਜ਼ਰ ਦੀ ਵਰਤੋਂ ਕਰਨ ਲਈ। `pdf/readme.pdf` ਪ੍ਰਕਾਸ਼ਿਤ ਕਾਪੀ ਹੈ, ਇਸ ਲਈ ਗੈਰ-ਸੰਬੰਧਿਤ ਤਬਦੀਲੀਆਂ ਵਾਲੀ ਮੁੜ-ਤਿਆਰ ਕੀਤੀ PDF ਕਮਿਟ ਨਾ ਕਰੋ।
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## ਟੈਸਟਿੰਗ ਨਿਰਦੇਸ਼
-
-### ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਟੈਸਟਿੰਗ
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**ਨੋਟ**: ਇਹ ਮੁੱਖ ਤੌਰ 'ਤੇ ਇੱਕ ਸਿੱਖਣ ਪਾਠਕ੍ਰਮ ਰਿਪੋਜ਼ਟਰੀ ਹੈ। ਪਾਠ ਸਮੱਗਰੀ ਲਈ ਕੋਈ ਆਟੋਮੈਟਿਕ ਟੈਸਟ ਨਹੀਂ ਹਨ। ਵੈਰੀਫਿਕੇਸ਼ਨ ਇਸ ਤਰ੍ਹਾਂ ਕੀਤੀ ਜਾਂਦੀ ਹੈ:
-- ਪਾਠ ਅਭਿਆਸ ਪੂਰੇ ਕਰਨਾ
-- ਨੋਟਬੁੱਕ ਸੈੱਲਾਂ ਨੂੰ ਸਫਲਤਾਪੂਰਵਕ ਚਲਾਉਣਾ
-- ਹੱਲਾਂ ਵਿੱਚ ਉਮੀਦ ਕੀਤੇ ਨਤੀਜਿਆਂ ਦੇ ਖਿਲਾਫ ਆਉਟਪੁੱਟ ਦੀ ਜਾਂਚ
-
-## ਕੋਡ ਸਟਾਈਲ ਗਾਈਡਲਾਈਨ
-
-### Python ਕੋਡ
-- PEP 8 ਸਟਾਈਲ ਗਾਈਡਲਾਈਨ ਦੀ ਪਾਲਣਾ ਕਰੋ
-- ਸਪਸ਼ਟ, ਵਰਣਨਾਤਮਕ ਵੈਰੀਏਬਲ ਨਾਮ ਵਰਤੋ
-- ਜਟਿਲ ਕਾਰਵਾਈਆਂ ਲਈ ਟਿੱਪਣੀਆਂ ਸ਼ਾਮਲ ਕਰੋ
-- Jupyter notebooks ਵਿੱਚ ਸੰਕਲਪਾਂ ਨੂੰ ਸਮਝਾਉਣ ਵਾਲੇ ਮਾਰਕਡਾਊਨ ਸੈੱਲ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ
-
-### JavaScript/Vue.js (ਕਵਿਜ਼ ਐਪ)
-- Vue.js ਸਟਾਈਲ ਗਾਈਡ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ
-- ESLint ਕਨਫਿਗਰੇਸ਼ਨ `quiz-app/package.json` ਵਿੱਚ
-- ਮੁੱਦੇ ਚੈੱਕ ਕਰਨ ਅਤੇ ਆਟੋ-ਫਿਕਸ ਕਰਨ ਲਈ `npm run lint` ਚਲਾਓ
-
-### ਡੌਕੂਮੈਂਟੇਸ਼ਨ
-- ਮਾਰਕਡਾਊਨ ਫਾਈਲਾਂ ਸਪਸ਼ਟ ਅਤੇ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਟ੍ਰਕਚਰਡ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ
-- ਫੈਂਸਡ ਕੋਡ ਬਲਾਕਾਂ ਵਿੱਚ ਕੋਡ ਉਦਾਹਰਨ ਸ਼ਾਮਲ ਕਰੋ
-- ਅੰਦਰੂਨੀ ਰਿਫਰੰਸਾਂ ਲਈ ਰਿਲੇਟਿਵ ਲਿੰਕ ਵਰਤੋ
-- ਮੌਜੂਦਾ ਫਾਰਮੈਟਿੰਗ ਰਿਵਾਜਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ
-
-## ਬਿਲਡ ਅਤੇ ਡਿਪਲੌਇਮੈਂਟ
-
-### ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਡਿਪਲੌਇਮੈਂਟ
-
-ਕਵਿਜ਼ ਐਪ ਨੂੰ Azure Static Web Apps 'ਤੇ ਡਿਪਲੌਇ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ:
-
-1. **ਪੂਰਵ ਸ਼ਰਤਾਂ**:
-   - Azure ਖਾਤਾ
-   - GitHub ਰਿਪੋਜ਼ਟਰੀ (ਪਹਿਲਾਂ ਹੀ ਫੋਰਕ ਕੀਤਾ ਹੋਇਆ)
-
-2. **Azure 'ਤੇ ਡਿਪਲੌਇ ਕਰੋ**:
-   - Azure Static Web App ਸਰੋਤ ਬਣਾਓ
-   - GitHub ਰਿਪੋਜ਼ਟਰੀ ਨਾਲ ਕਨੈਕਟ ਕਰੋ
-   - ਐਪ ਸਥਾਨ ਸੈਟ ਕਰੋ: `/quiz-app`
-   - ਆਉਟਪੁੱਟ ਸਥਾਨ ਸੈਟ ਕਰੋ: `dist`
-   - Azure ਆਟੋਮੈਟਿਕ ਤੌਰ 'ਤੇ GitHub Actions ਵਰਕਫਲੋ ਬਣਾਉਂਦਾ ਹੈ
-
-3. **GitHub Actions ਵਰਕਫਲੋ**:
-   - ਵਰਕਫਲੋ ਫਾਈਲ `.github/workflows/azure-static-web-apps-*.yml` ਵਿੱਚ ਬਣਾਈ ਜਾਂਦੀ ਹੈ
-   - ਮੁੱਖ ਸ਼ਾਖਾ 'ਤੇ ਪੁਸ਼ ਕਰਨ 'ਤੇ ਆਟੋਮੈਟਿਕ ਤੌਰ 'ਤੇ ਬਿਲਡ ਅਤੇ ਡਿਪਲੌਇ ਕਰਦਾ ਹੈ
-
-### ਡੌਕੂਮੈਂਟੇਸ਼ਨ PDF
-
-ਡੌਕੂਮੈਂਟੇਸ਼ਨ ਤੋਂ PDF ਬਣਾਓ:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## ਅਨੁਵਾਦ ਵਰਕਫਲੋ
+Codespaces ਅਤੇ dev containers: ਰਿਪੋਜ਼ਟਰੀ ਨੂੰ Codespace ਵਿੱਚ ਖੋਲ੍ਹੋ। `.devcontainer/` Python ਅਤੇ Node ਦਿੰਦਾ ਹੈ। ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਬਾਅਦ ਉੱਪਰ ਦਿੱਤੀਆਂ Python ਕਮਾਂਡਾਂ ਇੱਕ ਵਾਰ ਚਲਾਓ।
 
-**ਮਹੱਤਵਪੂਰਨ**: ਅਨੁਵਾਦ GitHub Actions ਰਾਹੀਂ Co-op Translator ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਆਟੋਮੈਟਿਕ ਹਨ।
+## ਬਿਲਡ ਅਤੇ ਟੈਸਟ ਕਮਾਂਡਾਂ
 
-- ਜਦੋਂ `main` ਸ਼ਾਖਾ 'ਤੇ ਬਦਲਾਅ ਪੇਸ਼ ਕੀਤੇ ਜਾਂਦੇ ਹਨ, ਅਨੁਵਾਦ ਆਟੋ-ਜਨਰੇਟ ਹੁੰਦੇ ਹਨ
-- **ਸਮੱਗਰੀ ਨੂੰ ਹੱਥੋਂ ਅਨੁਵਾਦ ਨਾ ਕਰੋ** - ਸਿਸਟਮ ਇਸ ਨੂੰ ਸੰਭਾਲਦਾ ਹੈ
-- ਵਰਕਫਲੋ `.github/workflows/co-op-translator.yml` ਵਿੱਚ ਪਰਿਭਾਸ਼ਿਤ ਹੈ
-- ਅਨੁਵਾਦ ਲਈ Azure AI/OpenAI ਸੇਵਾਵਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ
-- 40+ ਭਾਸ਼ਾਵਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ
-
-## ਯੋਗਦਾਨ ਦੇ ਨਿਰਦੇਸ਼
-
-### ਸਮੱਗਰੀ ਯੋਗਦਾਨਕਰਤਿਆਂ ਲਈ
-
-1. **ਰਿਪੋਜ਼ਟਰੀ ਫੋਰਕ ਕਰੋ** ਅਤੇ ਇੱਕ ਫੀਚਰ ਸ਼ਾਖਾ ਬਣਾਓ
-2. **ਪਾਠ ਸਮੱਗਰੀ ਵਿੱਚ ਬਦਲਾਅ ਕਰੋ** ਜੇਕਰ ਪਾਠ ਸ਼ਾਮਲ/ਅਪਡੇਟ ਕਰ ਰਹੇ ਹੋ
-3. **ਅਨੁਵਾਦ ਕੀਤੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਸੋਧੋ ਨਾ** - ਇਹ ਆਟੋ-ਜਨਰੇਟ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ
-4. **ਆਪਣੇ ਕੋਡ ਦੀ ਜਾਂਚ ਕਰੋ** - ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸਾਰੇ ਨੋਟਬੁੱਕ ਸੈੱਲ ਸਫਲਤਾਪੂਰਵਕ ਚਲਦੇ ਹਨ
-5. **ਲਿੰਕ ਅਤੇ ਚਿੱਤਰਾਂ ਦੀ ਜਾਂਚ ਕਰੋ** ਕਿ ਇਹ ਸਹੀ ਕੰਮ ਕਰ ਰਹੇ ਹਨ
-6. **ਸਪਸ਼ਟ ਵਰਣਨ ਦੇ ਨਾਲ ਪੁਲ ਰਿਕਵੇਸਟ ਪੇਸ਼ ਕਰੋ**
-
-### ਪੁਲ ਰਿਕਵੇਸਟ ਨਿਰਦੇਸ਼
-
-- **ਟਾਈਟਲ ਫਾਰਮੈਟ**: `[Section] ਬਦਲਾਅ ਦਾ ਸੰਖੇਪ ਵਰਣਨ`
-  - ਉਦਾਹਰਨ: `[Regression] ਪਾਠ 5 ਵਿੱਚ ਟਾਈਪੋ ਠੀਕ ਕਰੋ`
-  - ਉਦਾਹਰਨ: `[Quiz-App] ਡਿਪੈਂਡੈਂਸੀਜ਼ ਅਪਡੇਟ ਕਰੋ`
-- **ਪੇਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ**:
-  - ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸਾਰੇ ਨੋਟਬੁੱਕ ਸੈੱਲ ਬਿਨਾਂ ਗਲਤੀ ਦੇ ਚਲਦੇ ਹਨ
-  - ਜੇਕਰ ਕਵਿਜ਼-ਐਪ ਨੂੰ ਸੋਧ ਰਹੇ ਹੋ ਤਾਂ `npm run lint` ਚਲਾਓ
-  - ਮਾਰਕਡਾਊਨ ਫਾਰਮੈਟਿੰਗ ਦੀ ਜਾਂਚ ਕਰੋ
-  - ਕੋਈ ਨਵਾਂ ਕੋਡ ਉਦਾਹਰਨ ਟੈਸਟ ਕਰੋ
-- **PR ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ**:
-  - ਬਦਲਾਅ ਦਾ ਵਰਣਨ
-  - ਬਦਲਾਅ ਦਾ ਕਾਰਨ
-  - ਜੇ UI ਬਦਲਾਅ ਹਨ ਤਾਂ ਸਕ੍ਰੀਨਸ਼ਾਟ
-- **ਕੋਡ ਆਫ ਕੰਡਕਟ**: [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md) ਦੀ ਪਾਲਣਾ ਕਰੋ
-- **CLA**: ਤੁਹਾਨੂੰ Contributor License Agreement 'ਤੇ ਦਸਤਖਤ ਕਰਨੇ ਪੈਣਗੇ
-
-## ਪਾਠ ਸਟ੍ਰਕਚਰ
-
-ਹਰ ਪਾਠ ਇੱਕ ਸਥਿਰ ਪੈਟਰਨ ਦੀ ਪਾਲਣਾ ਕਰਦਾ ਹੈ:
-
-1. **ਪ੍ਰੀ-ਲੈਕਚਰ ਕਵਿਜ਼** - ਬੇਸਲਾਈਨ ਗਿਆਨ ਦੀ ਜਾਂਚ ਕਰੋ
-2. **ਪਾਠ ਸਮੱਗਰੀ** - ਲਿਖਤ ਨਿਰਦੇਸ਼ ਅਤੇ ਵਿਆਖਿਆ
-3. **ਕੋਡ ਡੈਮੋਨਸਟਰੇਸ਼ਨ** - ਨੋਟਬੁੱਕ ਵਿੱਚ ਹੱਥ-ਅਨੁਭਵ ਉਦਾਹਰਨ
-4. **ਗਿਆਨ ਦੀ ਜਾਂਚ** - ਸਮਝ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ
-5. **ਚੈਲੈਂਜ** - ਸੰਕਲਪਾਂ ਨੂੰ ਸਵੈ-ਨਿਰਭਰਤਾ ਨਾਲ ਲਾਗੂ ਕਰੋ
-6. **ਅਸਾਈਨਮੈਂਟ** - ਵਿਆਪਕ ਅਭਿਆਸ
-7. **ਪੋਸਟ-ਲੈਕਚਰ ਕਵਿਜ਼** - ਸਿੱਖਣ ਦੇ ਨਤੀਜੇ ਦਾ ਮੁਲਾਂਕਣ ਕਰੋ
-
-## ਆਮ ਕਮਾਂਡ ਰਿਫਰੈਂਸ
+ਮੁਕੰਮਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ ਤਬਦੀਲੀ ਨਾਲ ਸੰਬੰਧਿਤ ਕਮਾਂਡਾਂ ਚਲਾਓ। CI ਵੀ ਇਹੀ ਕਮਾਂਡਾਂ ਵਰਤਦਾ ਹੈ।
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## ਵਾਧੂ ਸਰੋਤ
+- **R ਪਾਠ:** ਇਸ ਤੋਂ ਪੈਕੇਜ ਇੰਸਟਾਲ ਕਰੋ `r-packages.txt` ਨਾਲ `pak`, ਫਿਰ ਇੱਕ ਨੂੰ ਇਸ ਨਾਲ ਰੈਂਡਰ ਕਰੋ `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **ਲਿੰਕ:** `lychee` ਅੰਗਰੇਜ਼ੀ Markdown ਦੀ ਜਾਂਚ ਕਰਦਾ ਹੈ। `.github/workflows/validate-content.yml` ਵਿੱਚ ਵਰਕਫਲੋ ਵਿੱਚ ਸਹੀ ਆਰਗੂਮੈਂਟ ਅਤੇ ਬਾਹਰ ਰੱਖੇ ਜਾਣ ਵਾਲੇ ਪਾਥ ਦਿਖਾਏ ਗਏ ਹਨ। ਟੁੱਟੇ ਲਿੰਕ ਠੀਕ ਕਰੋ ਜਾਂ ਬਦਲੋ। `.lycheeignore` ਵਿੱਚ ਕੋਈ ਸਹੀ URL ਸਿਰਫ਼ ਇਹ ਪੱਕਾ ਕਰਨ ਤੋਂ ਬਾਅਦ ਜੋੜੋ ਕਿ ਪੰਨਾ ਚਾਲੂ ਹੈ ਪਰ ਸਵੈਚਾਲਿਤ ਜਾਂਚਕਰਤਿਆਂ ਨੂੰ ਰੋਕਦਾ ਹੈ। ਹਰ ਅਪਵਾਦ ਲਈ ਐਂਕਰ ਦਿਓ, ਤਾਂ ਜੋ ਉਸੇ ਹੋਸਟ ਦੇ ਹੋਰ ਪੰਨਿਆਂ ਦੀ ਜਾਂਚ ਹੁੰਦੀ ਰਹੇ।
+- **ਨੋਟਬੁੱਕ ਛੋਟਾਂ:** `.github/scripts/run_notebooks.py` ਉਹ ਨਮੂਨੇ ਸੂਚੀਬੱਧ ਕਰਦਾ ਹੈ ਜੋ ਸ਼ੁਰੂਆਤੀ ਨਮੂਨੇ ਹੋਣ ਜਾਂ ਬਾਹਰੀ ਡਾਟਾਸੈੱਟਾਂ ਜਾਂ ਪੈਕੇਜਾਂ ਦੀ ਲੋੜ ਹੋਣ ਕਰਕੇ ਬਿਨਾਂ ਨਿਗਰਾਨੀ ਨਹੀਂ ਚੱਲ ਸਕਦੇ। ਚਲਾਏ ਗਏ ਕਿਸੇ ਵੀ ਨੋਟਬੁੱਕ ਬਲਾਕ ਦੀ ਅਸਫਲਤਾ ਨਾਲ ਜਾਂਚ ਅਸਫਲ ਹੋ ਜਾਂਦੀ ਹੈ; ਲੋੜੀਂਦੀ ਸ਼ਰਤ ਪੂਰੀ ਹੋਣ 'ਤੇ ਛੋਟ ਹਟਾਓ। ਇਸਦੀ `LONG_RUNNING` ਸਾਰਣੀ ਵਿੱਚ Gymnasium ਹੱਲ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਜਿਸਨੂੰ ਸਿਖਲਾਈ ਲਈ ਲਗਭਗ 5 ਤੋਂ 7 ਮਿੰਟ ਲੱਗਦੇ ਹਨ; ਇਸ ਲਈ ਹਰ ਸੈੱਲ ਦਾ ਟਾਈਮਆਉਟ ਵਧਾਓ।
 
-- **Microsoft Learn Collection**: [ML for Beginners modules](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **ਕਵਿਜ਼ ਐਪ**: [ਆਨਲਾਈਨ ਕਵਿਜ਼](https://ff-quizzes.netlify.app/en/ml/)
-- **ਚਰਚਾ ਬੋਰਡ**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **ਵੀਡੀਓ ਵਾਕਥਰੂ**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
+## ਕੋਡ ਸ਼ੈਲੀ ਅਤੇ ਸਮੱਗਰੀ ਸੰਬੰਧੀ ਰਵਾਇਤਾਂ
 
-## ਮੁੱਖ ਤਕਨਾਲੋਜੀਆਂ
+- Python ਕੋਡ PEP 8 ਅਨੁਸਾਰ ਲਿਖੋ, ਸਪਸ਼ਟ ਨਾਮ ਵਰਤੋ ਅਤੇ ਔਖੇ ਕਦਮਾਂ ਲਈ ਛੋਟੀਆਂ ਟਿੱਪਣੀਆਂ ਦਿਓ।
+- ਮੌਜੂਦਾ API ਵਰਤੋ: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` ਦੀ ਥਾਂ `append`, ਅਸਾਈਨਮੈਂਟ ਦੀ ਥਾਂ `inplace=True`, `gymnasium` ਦੀ ਥਾਂ `gym`, ਅਤੇ ਹਟਾਏ ਗਏ NumPy ਉਪਨਾਮ ਨਾ ਵਰਤੋ, ਜਿਵੇਂ `np.float` ਜਾਂ `np.int`.
+- ਨੋਟਬੁੱਕਾਂ: ਆਉਟਪੁੱਟ ਸਾਫ਼ ਕਰੋ ਜਾਂ ਮੁੜ ਚਲਾਓ, ਤਾਂ ਜੋ ਕਿਸੇ ਵਿੱਚ ਵੀ ਟਰੇਸਬੈਕ ਜਾਂ ਡੀਪ੍ਰੀਕੇਸ਼ਨ ਚੇਤਾਵਨੀਆਂ ਨਾ ਹੋਣ। ਸੈੱਟ ਕਰੋ `random_state` ਕਿਸੇ ਵੀ ਰੈਂਡਮ ਚੀਜ਼ ਲਈ, ਤਾਂ ਜੋ ਨਤੀਜੇ ਦੁਹਰਾਏ ਜਾ ਸਕਣ। ਰਾਜ਼, ਟੋਕਨ ਜਾਂ ਨਿੱਜੀ ਪਾਥ ਕਦੇ ਸੰਭਾਲ ਕੇ ਨਾ ਰੱਖੋ।
+- ਲਿਖਤ: ਸ਼ੁਰੂਆਤ ਕਰਨ ਵਾਲਿਆਂ ਲਈ ਆਸਾਨ, ਸੁਆਗਤਯੋਗ ਅਤੇ ਹੌਸਲਾ ਵਧਾਉਣ ਵਾਲੀ ਹੋਵੇ। ਹਰ ਸ਼ਬਦ ਪਹਿਲੀ ਵਾਰ ਆਉਣ 'ਤੇ ਉਸਦੀ ਪਰਿਭਾਸ਼ਾ ਦਿਓ, ਅਤੇ ਕੋਡ ਨੂੰ ਸੌਖੇ ਤੋਂ ਔਖੇ ਵੱਲ ਵਧਾਓ।
+- ਪਾਠ ਦੀ ਬਣਤਰ ਕਾਇਮ ਰੱਖੋ: README, ਨੋਟਬੁੱਕ, ਹੱਲ, ਅਸਾਈਨਮੈਂਟ ਅਤੇ ਕਵਿਜ਼। ਪਾਠ ਨੰਬਰ, ਕਵਿਜ਼ ID, ਡਾਟਾਸੈੱਟ ਦੇ ਨਾਮ ਅਤੇ ਲਿੰਕ ਸਥਿਰ ਰੱਖੋ। ਜੇ ਕਿਸੇ ਚੀਜ਼ ਦਾ ਨਾਮ ਬਦਲਣਾ ਲਾਜ਼ਮੀ ਹੋਵੇ, ਤਾਂ ਅੰਗਰੇਜ਼ੀ ਦੇ ਹਰ ਹਵਾਲੇ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ।
+- ਪਹੁੰਚਯੋਗਤਾ: ਅਰਥਪੂਰਨ alt text, ਵੇਰਵੇ ਵਾਲਾ ਲਿੰਕ ਟੈਕਸਟ (ਕਦੇ ਵੀ “ਇੱਥੇ” ਨਹੀਂ), ਅਤੇ ਸਿਰਲੇਖ ਪੱਧਰ ਸਹੀ ਕ੍ਰਮ ਵਿੱਚ।
+- README ਦੇ ਕੋਡ ਸਨਿੱਪਟ ਉਸ ਨੋਟਬੁੱਕ ਜਾਂ ਹੱਲ ਦੇ ਕੋਡ ਨਾਲ ਬਿਲਕੁਲ ਇੱਕੋ ਜਿਹੇ ਰੱਖੋ ਜਿਸਦਾ ਉਹ ਵੇਰਵਾ ਦਿੰਦੇ ਹਨ।
 
-- **Python**: ML ਪਾਠਾਂ ਲਈ ਮੁੱਖ ਭਾਸ਼ਾ (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: tidyverse, tidymodels, caret ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਵਿਕਲਪਕ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ
-- **Jupyter**: Python ਪਾਠਾਂ ਲਈ ਇੰਟਰਐਕਟਿਵ ਨੋਟਬੁੱਕ
-- **R Markdown**: R ਪਾਠਾਂ ਲਈ ਦਸਤਾਵੇਜ਼
-- **Vue.js 3**: ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ ਫਰੇਮਵਰਕ
-- **Flask**: ML ਮਾਡਲ ਡਿਪਲੌਇਮੈਂਟ ਲਈ ਵੈਬ ਐਪਲੀਕੇਸ਼ਨ ਫਰੇਮਵਰਕ
-- **Docsify**: ਡੌਕੂਮੈਂਟੇਸ਼ਨ ਸਾਈਟ ਜਨਰੇਟਰ
-- **GitHub Actions**: CI/CD ਅਤੇ ਆਟੋਮੈਟਿਕ ਅਨੁਵਾਦ
+## ਨਿਰਭਰਤਾਵਾਂ ਅਤੇ ਸੁਰੱਖਿਆ
 
-## ਸੁਰੱਖਿਆ ਵਿਚਾਰ
+- Python ਪੈਕੇਜ ਇੱਥੇ ਹਨ `requirements.txt` (ਸਿੱਖਣ ਵਾਲਿਆਂ ਲਈ), `requirements-dev.txt` (ਸੰਭਾਲਕਾਂ ਲਈ), ਅਤੇ `requirements-onnx.txt` (ਵਿਕਲਪਿਕ ONNX Runtime ਸਮੋਕ-ਟੈਸਟ ਨਿਰਭਰਤਾ). Flask ਪਾਠ ਵਿੱਚ ਇਹ ਵੀ ਹੈ `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Node ਪੈਕੇਜ ਇੱਥੇ ਹਨ `package.json` (ਰੂਟ ਵਿੱਚ, PDF ਐਕਸਪੋਰਟ ਲਈ: `marked`, `parse5`, ਜੋ ਪਾਠ ਦੇ HTML ਨੂੰ ਪਾਰਸ ਕਰਦਾ ਹੈ ਤਾਂ ਜੋ ਸਰਗਰਮ ਸਮੱਗਰੀ ਹਟਾਈ ਜਾ ਸਕੇ, ਅਤੇ `playwright-core`, ਜੋ ਇੰਸਟਾਲ ਕੀਤੇ ਬ੍ਰਾਊਜ਼ਰ ਨੂੰ ਚਲਾਉਂਦਾ ਹੈ ਅਤੇ ਕੁਝ ਵੀ ਡਾਊਨਲੋਡ ਨਹੀਂ ਕਰਦਾ) ਅਤੇ `quiz-app/package.json`, ਹਰ ਇੱਕ ਨਾਲ `package-lock.json`। ਲੌਕਫਾਈਲਾਂ ਵਿੱਚ ਜਨਤਕ ਰਜਿਸਟਰੀ URL ਵਰਤਣੇ ਲਾਜ਼ਮੀ ਹਨ।
+- ਚਲਾਉਣ ਵੇਲੇ PyPI, npm ਅਤੇ ਪ੍ਰੋਜੈਕਟ ਦੇ ਰਿਲੀਜ਼ ਨੋਟਾਂ ਵਿੱਚ ਮੌਜੂਦਾ ਵਰਜਨ ਵੇਖੋ। ਯਾਦਦਾਸ਼ਤ ਵਿੱਚ ਰੱਖੇ ਵਰਜਨਾਂ 'ਤੇ ਭਰੋਸਾ ਨਾ ਕਰੋ, ਅਤੇ ਜਦੋਂ ਘੱਟੋ-ਘੱਟ ਲੋੜੀਂਦਾ ਵਰਜਨ ਜਾਂ ਪਿੰਨ ਬਦਲੋ ਤਾਂ ਸਰੋਤ ਦਰਜ ਕਰੋ।
+- ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਥੀਮ ਅੱਪਡੇਟ ਕਰੋ, ਉੱਪਰ ਦਿੱਤੀਆਂ ਸੰਬੰਧਿਤ ਕਮਾਂਡਾਂ ਚਲਾਓ, ਅਤੇ `npm audit` ਨੂੰ ਉੱਚ ਅਤੇ ਗੰਭੀਰ ਖੋਜਾਂ ਤੋਂ ਮੁਕਤ ਰੱਖੋ।
+- ਰਾਜ਼, API ਕੁੰਜੀਆਂ, ਟੋਕਨ ਜਾਂ ਨਿੱਜੀ URL ਕਦੇ ਕਮਿਟ ਨਾ ਕਰੋ।
+- ਵਰਕਫਲੋ ਵਰਤਦੇ ਹਨ `permissions: contents: read` ਜਦ ਤੱਕ ਕਿਸੇ ਜੌਬ ਨੂੰ ਵੱਧ ਦੀ ਲੋੜ ਨਾ ਹੋਵੇ, ਅਤੇ ਕਾਰਵਾਈਆਂ ਨੂੰ ਪੂਰੇ commit SHA ਨਾਲ ਪਿੰਨ ਕਰੋ ਤੇ ਟਿੱਪਣੀ ਵਿੱਚ ਵਰਜਨ ਲਿਖੋ।
+- Dependabot pip, npm, devcontainers, Docker ਅਤੇ GitHub Actions ਲਈ ਹਰ ਹਫ਼ਤੇ ਸਮੂਹਬੱਧ ਅੱਪਡੇਟ ਖੋਲ੍ਹਦਾ ਹੈ (`.github/dependabot.yml`). Dependabot ਪੁੱਲ ਰਿਕਵੈਸਟ ਨੂੰ ਸਿਰਫ਼ ਉਦੋਂ ਮਰਜ ਕਰੋ ਜਦੋਂ ਜਾਂਚਾਂ ਪਾਸ ਹੋਣ ਅਤੇ ਤਬਦੀਲੀ ਮਾਈਨਰ ਜਾਂ ਪੈਚ ਅੱਪਡੇਟ ਹੋਵੇ। ਮੇਜਰ ਅੱਪਡੇਟ ਲਈ ਸੰਭਾਲਕ ਨੂੰ ਸੂਚਿਤ ਕਰੋ।
+- Pickle ਭਰੋਸੇਯੋਗ ਨਾ ਹੋਣ ਵਾਲੀਆਂ ਫਾਈਲਾਂ ਲਈ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਹੈ। ਸਿਰਫ਼ ਆਪਣੇ ਸਿਖਲਾਈ ਦਿੱਤੇ ਮਾਡਲ ਲੋਡ ਕਰੋ, ਅਤੇ ਵੈੱਬ ਐਪਾਂ ਨੂੰ ਸਥਾਨਕ ਸਿੱਖਣ ਡੈਮੋ ਵਜੋਂ ਹੀ ਰੱਖੋ।
 
-- **ਕੋਡ ਵਿੱਚ ਕੋਈ ਗੁਪਤ ਜਾਣਕਾਰੀ ਨਹੀਂ**: API keys ਜਾਂ credentials ਕਦੇ ਵੀ commit ਨਾ ਕਰੋ
-- **ਡਿਪੈਂਡੈਂਸੀਜ਼**: npm ਅਤੇ pip ਪੈਕੇਜ ਨੂੰ ਅਪਡੇਟ ਰੱਖੋ
-- **ਯੂਜ਼ਰ ਇਨਪੁਟ**: Flask ਵੈਬ ਐਪ ਉਦਾਹਰਨਾਂ ਵਿੱਚ ਬੁਨਿਆਦੀ ਇਨਪੁਟ ਵੈਰੀਫਿਕੇਸ਼ਨ ਸ਼ਾਮਲ ਹੈ
-- **ਸੰਵੇਦਨਸ਼ੀਲ ਡਾਟਾ**: ਉਦਾਹਰਨ ਡਾਟਾਸੈਟ ਜਨਤਕ ਅਤੇ ਗੈਰ-ਸੰਵੇਦਨਸ਼ੀਲ ਹਨ
+## ਪੁੱਲ ਰਿਕਵੈਸਟ ਲਈ ਹਦਾਇਤਾਂ
 
-## ਟਰਬਲਸ਼ੂਟਿੰਗ
-
-### Jupyter ਨੋਟਬੁੱਕ
-
-- **Kernel ਸਮੱਸਿਆਵਾਂ**: ਜੇ ਸੈੱਲ ਰੁਕ ਜਾਂਦੇ ਹਨ ਤਾਂ Kernel → Restart ਕਰੋ
-- **Import errors**: ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਸਾਰੇ ਲੋੜੀਂਦੇ ਪੈਕੇਜ pip ਨਾਲ ਇੰਸਟਾਲ ਕੀਤੇ ਗਏ ਹਨ
-- **Path issues**: ਨੋਟਬੁੱਕ ਨੂੰ ਉਸ ਡਾਇਰੈਕਟਰੀ ਤੋਂ ਚਲਾਓ ਜਿਸ ਵਿੱਚ ਇਹ ਸਥਿਤ ਹੈ
-
-### ਕਵਿਜ਼ ਐਪਲੀਕੇਸ਼ਨ
-
-- **npm install ਫੇਲ੍ਹ**: npm cache ਸਾਫ ਕਰੋ: `npm cache clean --force`
-- **Port conflicts**: ਪੋਰਟ ਬਦਲੋ: `npm run serve -- --port 8081`
-- **Build errors**: `node_modules` ਡਿਲੀਟ ਕਰੋ ਅਤੇ ਮੁੜ ਇੰਸਟਾਲ ਕਰੋ: `rm -rf node_modules && npm install`
-
-### R ਪਾਠ
-
-- **ਪੈਕੇਜ ਨਹੀਂ ਮਿਲਿਆ**: `install.packages("package-name")` ਨਾਲ ਇੰਸਟਾਲ ਕਰੋ
-- **RMarkdown rendering**: ਯਕੀਨੀ ਬਣਾਓ ਕਿ rmarkdown ਪੈਕੇਜ ਇੰਸਟਾਲ ਹੈ
-- **Kernel issues**: Jupyter ਲਈ IRkernel ਇੰਸਟਾਲ ਕਰਨ ਦੀ ਲੋੜ ਹੋ ਸਕਦੀ ਹੈ
-
-## ਪ੍ਰੋਜੈਕਟ-ਵਿਸ਼ੇਸ਼ ਨੋਟਸ
-
-- ਇਹ ਮੁੱਖ ਤੌਰ 'ਤੇ **ਸਿੱਖਣ ਪਾਠਕ੍ਰਮ** ਹੈ, ਪ੍ਰੋਡਕਸ਼ਨ ਕੋਡ ਨਹੀਂ
-- ਹੱਥ-ਅਨੁਭਵ ਰਾਹੀਂ **ML ਸੰਕਲਪਾਂ ਨੂੰ ਸਮਝਣ** 'ਤੇ ਧਿਆਨ ਹੈ
-- ਕੋਡ ਉਦਾਹਰਨ **ਸਪਸ਼ਟਤਾ ਨੂੰ ਤਰਜੀਹ ਦਿੰਦੇ ਹਨ** ਨਾ ਕਿ ਅਪਟਿਮਾਈਜ਼ੇਸ਼ਨ ਨੂੰ
-- ਜ਼ਿਆਦਾਤਰ ਪਾਠ **ਸਵੈ-ਨਿਰਭਰ** ਹਨ ਅਤੇ ਵੱਖ-ਵੱਖ ਪੂਰੇ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ
-- **ਹੱਲ ਉਪਲਬਧ ਹਨ** ਪਰ ਸਿੱਖਣ ਵਾਲਿਆਂ ਨੂੰ ਪਹਿਲਾਂ ਅਭਿਆਸ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ
-- ਰਿਪੋਜ਼ਟਰੀ **Docsify** ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ ਵੈਬ ਡੌਕੂਮੈਂਟੇਸ਼ਨ ਲਈ ਬਿਨਾਂ ਬਿਲਡ ਸਟੈਪ ਦੇ
-- **Sketchnotes** ਸੰਕਲਪਾਂ ਦੇ ਵਿਜ਼ੁਅਲ ਸਾਰਾਂ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ
-- **ਬਹੁ-ਭਾਸ਼ਾ ਸਹਾਇਤਾ** ਸਮੱਗਰੀ ਨੂੰ ਵਿਸ਼ਵ ਪੱਧਰ 'ਤੇ ਪਹੁੰਚਯੋਗ ਬਣਾਉਂਦੀ ਹੈ
+- ਇਸ ਤੋਂ ਬ੍ਰਾਂਚ ਬਣਾਓ `main` ਛੋਟੇ ਨਾਮ ਨਾਲ, ਜਿਵੇਂ `fix/regression-lesson-3-typo`. ਕਦੇ ਵੀ `main` 'ਤੇ ਫੋਰਸ-ਪੁਸ਼ ਨਾ ਕਰੋ ਅਤੇ ਨਾ ਹੀ ਬ੍ਰਾਂਚ ਸੁਰੱਖਿਆ ਨੂੰ ਬਾਈਪਾਸ ਕਰੋ।
+- ਸਿਰਲੇਖ ਦਾ ਫਾਰਮੈਟ: `[Section] Brief description`, ਉਦਾਹਰਨ ਲਈ `[Regression] Fix typo in lesson 5`.
+- ਹਰ ਪੁੱਲ ਰਿਕਵੈਸਟ ਛੋਟੀ ਅਤੇ ਇੱਕ ਹੀ ਥੀਮ ਬਾਰੇ ਰੱਖੋ।
+- ਵੇਰਵੇ ਵਿੱਚ ਦੱਸੋ ਕਿ ਕੀ ਬਦਲਿਆ ਅਤੇ ਕਿਉਂ। ਮੁੱਦਿਆਂ ਨੂੰ `Fixes #123`ਨਾਲ ਲਿੰਕ ਕਰੋ। ਜਿਨ੍ਹਾਂ ਯੋਗਦਾਨਕਾਰਾਂ ਦੇ ਕੰਮ 'ਤੇ ਤੁਸੀਂ ਅੱਗੇ ਕੰਮ ਕਰਦੇ ਹੋ, ਉਨ੍ਹਾਂ ਨੂੰ ਸਿਹਰਾ ਦਿਓ।
+- ਖੋਲ੍ਹਣ ਤੋਂ ਪਹਿਲਾਂ: ਉੱਪਰ ਦਿੱਤੀਆਂ ਸੰਬੰਧਿਤ ਕਮਾਂਡਾਂ ਚਲਾਓ, ਲਿੰਕਾਂ ਅਤੇ ਚਿੱਤਰਾਂ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਜਾਂਚੋ, ਅਤੇ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਕੋਈ ਅਨੁਵਾਦ ਪਾਥ ਨਹੀਂ ਬਦਲਿਆ।
+- Microsoft Contributor License Agreement 'ਤੇ ਦਸਤਖ਼ਤ ਕਰੋ ਅਤੇ [ਆਚਾਰ ਸੰਹਿਤਾ](CODE_OF_CONDUCT.md).
+- ਵਿੱਚ ਤਬਦੀਲੀਆਂ ਲਈ `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` ਅਤੇ `CONTRIBUTING.md` ਨੂੰ ਮਨੁੱਖੀ ਸੰਭਾਲਕ ਦੀ ਸਮੀਖਿਆ ਦੀ ਲੋੜ ਹੈ।
 
 ---
 
-**ਅਸਵੀਕਰਤਾ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ AI ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀ ਹੋਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸੁਣੀਕਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਮੌਜੂਦ ਅਸਲ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਅਧਿਕਾਰਤ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੇ ਕਿਸੇ ਵੀ ਗਲਤ ਫਹਿਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

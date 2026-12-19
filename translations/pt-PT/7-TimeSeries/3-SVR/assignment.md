@@ -2,17 +2,20 @@
 
 ## Instruções [^1]
 
-Agora que já construiu um modelo SVR, crie um novo com dados frescos (experimente um destes [conjuntos de dados da Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Documente o seu trabalho num notebook, visualize os dados e o seu modelo, e teste a sua precisão utilizando gráficos apropriados e MAPE. Experimente também ajustar os diferentes hiperparâmetros e usar valores diferentes para os timesteps.
+Agora que construiu um modelo SVR, construa um novo com dados novos (experimente um dos [conjuntos de dados da Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Anote o seu trabalho num caderno, visualize os dados e o seu modelo e teste a respetiva precisão utilizando gráficos adequados e o MAPE. Experimente também ajustar os diferentes hiperparâmetros e utilizar diferentes valores para os passos temporais.
+## Critérios de avaliação [^1]
 
-## Rubrica [^1]
+| Critérios | Excelente                                                    | Adequado                                                  | A melhorar                   |
+| -------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------- |
+|          | É apresentado um caderno com um modelo SVR construído, testado e explicado com visualizações, e com a precisão indicada. | O caderno apresentado não contém anotações ou tem erros. | É apresentado um caderno incompleto |
 
-| Critérios | Exemplar                                                    | Adequado                                                  | Necessita Melhorias                 |
-| --------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------- |
-|           | Um notebook é apresentado com um modelo SVR construído, testado e explicado com visualizações e precisão declarada. | O notebook apresentado não está documentado ou contém erros. | Um notebook incompleto é apresentado |
 
-[^1]: O texto nesta seção foi baseado na [tarefa de ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
+
+[^1]:O texto desta secção baseou-se no [exercício de ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante ter em conta que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

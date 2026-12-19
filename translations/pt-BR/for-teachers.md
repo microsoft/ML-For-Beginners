@@ -1,26 +1,28 @@
-## Para Educadores
+## Para educadores
 
 Gostaria de usar este currículo em sua sala de aula? Fique à vontade!
 
-Na verdade, você pode usá-lo dentro do próprio GitHub usando o GitHub Classroom.
+Na verdade, você pode usá-lo no próprio GitHub, usando o GitHub Classroom.
 
-Para isso, faça um fork deste repositório. Você precisará criar um repositório para cada lição, então precisará extrair cada pasta em um repositório separado. Dessa forma, o [GitHub Classroom](https://classroom.github.com/classrooms) pode capturar cada lição individualmente.
+Para isso, faça um fork deste repositório. Você precisará criar um repositório para cada aula, então terá que extrair cada pasta para um repositório separado. Assim, [GitHub Classroom](https://classroom.github.com/classrooms) pode disponibilizar cada aula separadamente. 
 
-Estas [instruções completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) lhe darão uma ideia de como configurar sua sala de aula.
+Estas [instruções completas](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) darão uma ideia de como configurar sua sala de aula.
 
 ## Usando o repositório como está
 
-Se você quiser usar este repositório do jeito que está, sem usar o GitHub Classroom, isso também pode ser feito. Você precisará comunicar aos seus alunos qual lição trabalhar juntos.
+Se quiser usar este repositório como ele está, sem usar o GitHub Classroom, isso também é possível. Você precisará informar aos alunos qual aula devem fazer juntos.
 
-Em um formato online (Zoom, Teams ou outro), você pode formar salas separadas para os questionários e orientar os alunos para ajudá-los a se prepararem para aprender. Depois, convide os alunos a fazerem os questionários e enviarem as respostas como 'issues' em um determinado horário. Você pode fazer o mesmo com as tarefas, se quiser que os alunos trabalhem colaborativamente de forma aberta.
+Para notebooks de Python, peça aos alunos que usem Python 3.11 ou mais recente e instalem os pacotes do curso a partir da raiz do repositório com `python -m pip install -r requirements.txt`. Para as aulas de R, instale os pacotes listados em `r-packages.txt` com `pak`; o [guia de introdução](README.md#getting-started) inclui os comandos para os dois ambientes. Algumas aulas também precisam de um conjunto de dados ou pacote extra listado no README da aula.
 
-Se preferir um formato mais privado, peça aos seus alunos que façam fork do currículo, lição por lição, para os próprios repositórios GitHub como repositórios privados, e lhe deem acesso. Assim, eles podem completar questionários e tarefas de forma privada e enviá-los para você como issues em seu repositório da sala de aula.
+Em um formato on-line (Zoom, Teams ou outro) você pode criar salas simultâneas para os questionários e orientar os alunos para ajudá-los a se preparar para aprender. Depois, convide-os a fazer os questionários e enviar as respostas como 'issues' em determinado horário. Você pode fazer o mesmo com as tarefas, caso queira que os alunos trabalhem de forma colaborativa e publicamente.
 
-Existem várias formas de fazer isso funcionar em um formato de sala de aula online. Por favor, nos informe o que funciona melhor para você!
+Se preferir um formato mais privado, peça aos alunos que façam um fork do currículo, aula por aula, para seus próprios repositórios privados no GitHub e deem acesso a você. Assim, eles poderão fazer os questionários e as tarefas de forma privada e enviá-los a você por meio de issues no repositório da turma.
 
-## Por favor, nos dê seu feedback!
+Há muitas maneiras de fazer isso funcionar em uma sala de aula on-line. Conte para nós o que funciona melhor para você!
 
-Queremos fazer este currículo funcionar para você e seus alunos. Por favor, nos dê [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Conte-nos o que você pensa!
+
+Queremos que este currículo funcione para você e seus alunos. Envie-nos seu [feedback](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

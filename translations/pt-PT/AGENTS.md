@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## Visão Geral do Projeto
+Instruções para agentes de programação que trabalham em **Machine Learning for Beginners**. Para a introdução destinada a pessoas, leia [README.md](README.md). As regras para pessoas estão em [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Este é o **Machine Learning para Principiantes**, um currículo abrangente de 12 semanas e 26 lições que cobre conceitos clássicos de machine learning utilizando Python (principalmente com Scikit-learn) e R. O repositório foi concebido como um recurso de aprendizagem autodidata, com projetos práticos, questionários e tarefas. Cada lição explora conceitos de ML através de dados reais provenientes de várias culturas e regiões do mundo.
+## As traduções estão fora dos limites
 
-Componentes principais:
-- **Conteúdo Educacional**: 26 lições que abrangem introdução ao ML, regressão, classificação, clustering, NLP, séries temporais e aprendizagem por reforço
-- **Aplicação de Questionários**: Aplicação de questionários baseada em Vue.js com avaliações antes e depois das lições
-- **Suporte Multilíngue**: Traduções automáticas para mais de 40 idiomas via GitHub Actions
-- **Suporte a Duas Linguagens**: Lições disponíveis tanto em Python (notebooks Jupyter) quanto em R (ficheiros R Markdown)
-- **Aprendizagem Baseada em Projetos**: Cada tópico inclui projetos práticos e tarefas
+`translations/`, `translated_images/` e qualquer pasta aninhada com o nome `translations` ou `translated_images` são geradas automaticamente pelo Co-op Translator.
 
-## Estrutura do Repositório
+- Nunca edite, valide, execute, verifique, valide ligações, mude o nome, mova ou elimine ficheiros nestes caminhos.
+- Nunca traduza conteúdo manualmente. Edite apenas o código-fonte em inglês; o processo de tradução irá tratá-lo.
+- Mantenha estes caminhos fora de todos os scripts, pesquisas, filtros de caminhos de fluxos de trabalho e relatórios que adicionar.
+- Deve pedir que uma pull request que edite ficheiros traduzidos manualmente os remova.
+- Esta regra também se aplica a pastas aninhadas utilizadas por aplicações, incluindo `quiz-app/src/assets/translations/`. Não inspecione nem execute comandos que leiam ficheiros nestas pastas; trate-as como indisponíveis e informe quando isso impedir uma verificação solicitada.
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## Visão geral do projeto
 
-Cada pasta de lição geralmente contém:
-- `README.md` - Conteúdo principal da lição
-- `notebook.ipynb` - Notebook Jupyter em Python
-- `solution/` - Código de solução (versões em Python e R)
-- `assignment.md` - Exercícios práticos
-- `images/` - Recursos visuais
+Um curso gratuito de aprendizagem automática clássica, com a duração de 12 semanas e 26 aulas, para principiantes. Cada aula utiliza dados reais de culturas de todo o mundo, por isso mantenha o tema de «viajar pelo mundo», a ordem das aulas e o tom acolhedor.
 
-## Comandos de Configuração
+| Pasta | Tema |
+| --- | --- |
+| `1-Introduction/` | Fundamentos de aprendizagem automática, história, equidade, técnicas |
+| `2-Regression/` | Regressão com Python e R |
+| `3-Web-App/` | Aplicação Flask que disponibiliza um modelo serializado com pickle |
+| `4-Classification/` | Classificadores, além da aplicação ONNX em `4-Applied/` |
+| `5-Clustering/` | Agrupamento |
+| `6-NLP/` | Processamento de linguagem natural |
+| `7-TimeSeries/` | Previsão com ARIMA e SVR |
+| `8-Reinforcement/` | Q-learning e Gymnasium |
+| `9-Real-World/` | Aplicações e IA responsável |
+| `quiz-app/` | Aplicação de questionários com Vue 3 e Vite (52 questionários) |
+| `index.html` | Site Docsify (sem etapa de compilação) |
 
-### Para Lições em Python
+Uma pasta de aula contém normalmente `README.md`, `notebook.ipynb`, `solution/` (um notebook Python e `solution/R/*.rmd`), `assignment.md` e `images/`. Mantenha o scikit-learn como biblioteca principal. A aprendizagem profunda pertence ao AI-for-Beginners, não aqui.
 
-A maioria das lições utiliza notebooks Jupyter. Instale as dependências necessárias:
+## Comandos de configuração
+
+Obter apenas o código-fonte em inglês ((checkout esparso, executar uma vez após a clonagem)):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Para Lições em R
-
-As lições em R estão nas pastas `solution/R/` como ficheiros `.rmd` ou `.ipynb`:
+Ambiente Python (Python 3.11 ou posterior):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Para a Aplicação de Questionários
+Ambiente R (abra os `.rmd` ficheiros no RStudio ou no VS Code):
 
-A aplicação de questionários é uma aplicação Vue.js localizada no diretório `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Aplicação de questionários (Node.js 22.12 ou posterior). Devido à exclusão de traduções, não inicie a aplicação nem execute os testes do questionário ou a compilação/de compilação: estes carregam a pasta aninhada `quiz-app/src/assets/translations/` . A integração contínua instala as dependências e valida apenas os ficheiros-fonte que não sejam de tradução.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Para o Site de Documentação
-
-Para executar a documentação localmente:
+Site Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Fluxo de Trabalho de Desenvolvimento
-
-### Trabalhar com Notebooks de Lição
-
-1. Navegue até ao diretório da lição (ex.: `2-Regression/1-Tools/`)
-2. Abra o notebook Jupyter:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Trabalhe no conteúdo e nos exercícios da lição
-4. Consulte as soluções na pasta `solution/` se necessário
-
-### Desenvolvimento em Python
-
-- As lições utilizam bibliotecas padrão de ciência de dados em Python
-- Notebooks Jupyter para aprendizagem interativa
-- Código de solução disponível na pasta `solution/` de cada lição
-
-### Desenvolvimento em R
-
-- As lições em R estão no formato `.rmd` (R Markdown)
-- Soluções localizadas em subdiretórios `solution/R/`
-- Utilize RStudio ou Jupyter com kernel R para executar os notebooks em R
-
-### Desenvolvimento da Aplicação de Questionários
+Exportação para PDF (Node.js 22 ou posterior, além do Google Chrome ou Microsoft Edge). `export-pdf.mjs` converte as aulas indicadas em `docs/_sidebar.md` em `pdf/readme.pdf`. Nunca lê, cria ligações para nem solicita pastas de tradução, e o navegador pode carregar apenas imagens locais em inglês. O HTML das aulas é analisado e limpo de scripts e outros conteúdos ativos, e a página é apresentada com JavaScript desativado. Configure `PDF_BROWSER_PATH` para utilizar outro navegador baseado no Chromium. `pdf/readme.pdf` é a cópia publicada, por isso não submeta um PDF regenerado com alterações não relacionadas.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Instruções de Teste
-
-### Teste da Aplicação de Questionários
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Nota**: Este é principalmente um repositório de currículo educacional. Não há testes automatizados para o conteúdo das lições. A validação é feita através de:
-- Conclusão dos exercícios das lições
-- Execução bem-sucedida das células dos notebooks
-- Verificação dos resultados contra as soluções esperadas
-
-## Diretrizes de Estilo de Código
-
-### Código em Python
-- Siga as diretrizes de estilo PEP 8
-- Utilize nomes de variáveis claros e descritivos
-- Inclua comentários para operações complexas
-- Os notebooks Jupyter devem conter células markdown explicando os conceitos
-
-### JavaScript/Vue.js (Aplicação de Questionários)
-- Siga o guia de estilo Vue.js
-- Configuração ESLint em `quiz-app/package.json`
-- Execute `npm run lint` para verificar e corrigir automaticamente problemas
-
-### Documentação
-- Os ficheiros markdown devem ser claros e bem estruturados
-- Inclua exemplos de código em blocos de código delimitados
-- Utilize links relativos para referências internas
-- Siga as convenções de formatação existentes
-
-## Construção e Implementação
-
-### Implementação da Aplicação de Questionários
-
-A aplicação de questionários pode ser implementada no Azure Static Web Apps:
-
-1. **Pré-requisitos**:
-   - Conta Azure
-   - Repositório GitHub (já bifurcado)
-
-2. **Implementar no Azure**:
-   - Crie um recurso Azure Static Web App
-   - Conecte ao repositório GitHub
-   - Defina a localização da aplicação: `/quiz-app`
-   - Defina a localização de saída: `dist`
-   - O Azure cria automaticamente o workflow do GitHub Actions
-
-3. **Workflow do GitHub Actions**:
-   - Ficheiro de workflow criado em `.github/workflows/azure-static-web-apps-*.yml`
-   - Constrói e implementa automaticamente ao fazer push para a branch principal
-
-### PDF da Documentação
-
-Gerar PDF a partir da documentação:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Fluxo de Trabalho de Tradução
+Codespaces e contentores de desenvolvimento: abra o repositório num Codespace. `.devcontainer/` disponibiliza Python e Node. Execute os comandos Python acima assim que iniciar.
 
-**Importante**: As traduções são automatizadas via GitHub Actions utilizando o Co-op Translator.
+## Comandos de compilação e teste
 
-- As traduções são geradas automaticamente quando alterações são feitas na branch `main`
-- **NÃO traduza o conteúdo manualmente** - o sistema trata disso
-- Workflow definido em `.github/workflows/co-op-translator.yml`
-- Utiliza serviços Azure AI/OpenAI para tradução
-- Suporta mais de 40 idiomas
-
-## Diretrizes de Contribuição
-
-### Para Contribuidores de Conteúdo
-
-1. **Bifurque o repositório** e crie uma branch de funcionalidade
-2. **Faça alterações no conteúdo das lições** se estiver a adicionar/atualizar lições
-3. **Não modifique ficheiros traduzidos** - eles são gerados automaticamente
-4. **Teste o seu código** - certifique-se de que todas as células dos notebooks são executadas com sucesso
-5. **Verifique se os links e imagens** funcionam corretamente
-6. **Submeta um pull request** com uma descrição clara
-
-### Diretrizes para Pull Requests
-
-- **Formato do título**: `[Seção] Breve descrição das alterações`
-  - Exemplo: `[Regression] Corrigir erro na lição 5`
-  - Exemplo: `[Quiz-App] Atualizar dependências`
-- **Antes de submeter**:
-  - Certifique-se de que todas as células dos notebooks são executadas sem erros
-  - Execute `npm run lint` se estiver a modificar quiz-app
-  - Verifique a formatação markdown
-  - Teste quaisquer novos exemplos de código
-- **O PR deve incluir**:
-  - Descrição das alterações
-  - Razão para as alterações
-  - Capturas de ecrã se houver alterações na interface
-- **Código de Conduta**: Siga o [Código de Conduta de Código Aberto da Microsoft](CODE_OF_CONDUCT.md)
-- **CLA**: Será necessário assinar o Acordo de Licença de Contribuidor
-
-## Estrutura das Lições
-
-Cada lição segue um padrão consistente:
-
-1. **Questionário pré-aula** - Testar conhecimento inicial
-2. **Conteúdo da lição** - Instruções e explicações escritas
-3. **Demonstrações de código** - Exemplos práticos em notebooks
-4. **Verificações de conhecimento** - Confirmar compreensão ao longo da lição
-5. **Desafio** - Aplicar conceitos de forma independente
-6. **Tarefa** - Prática estendida
-7. **Questionário pós-aula** - Avaliar resultados de aprendizagem
-
-## Referência de Comandos Comuns
+Antes de terminar, execute os comandos adequados às suas alterações. A integração contínua utiliza os mesmos comandos.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Recursos Adicionais
+- **Aulas de R:** instale os pacotes de `r-packages.txt` com `pak`, e depois renderize um com `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Ligações:** `lychee` valida o Markdown em inglês. O fluxo de trabalho em `.github/workflows/validate-content.yml` mostra os argumentos e as exclusões exatos. Corrija ou substitua as ligações inativas. Adicione um URL exato a `.lycheeignore` apenas depois de confirmar que a página está ativa, mas bloqueia verificadores automatizados. Associe cada exceção a uma âncora, para que as outras páginas no mesmo anfitrião continuem a ser verificadas.
+- **Exclusões de notebooks:** `.github/scripts/run_notebooks.py` lista exemplos que não podem ser executados sem supervisão por serem exemplos iniciais ou exigirem conjuntos de dados ou pacotes externos. As falhas em qualquer bloco de notebook executado fazem falhar a validação; remova uma exclusão quando o respetivo pré-requisito estiver resolvido. A sua `LONG_RUNNING` tabela indica um tempo limite por célula mais longo para a solução Gymnasium, que demora cerca de 5 a 7 minutos a treinar.
 
-- **Coleção Microsoft Learn**: [Módulos de ML para Principiantes](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Aplicação de Questionários**: [Questionários online](https://ff-quizzes.netlify.app/en/ml/)
-- **Fórum de Discussão**: [Discussões no GitHub](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Tutoriais em Vídeo**: [Playlist no YouTube](https://aka.ms/ml-beginners-videos)
+## Estilo de código e convenções de conteúdo
 
-## Tecnologias Principais
+- Escreva Python de acordo com a PEP 8, utilizando nomes claros e comentários curtos para os passos complexos.
+- Utilize as APIs atuais: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` em vez de `append`, atribuição em vez de `inplace=True`, `gymnasium` em vez de `gym`, e não utilize aliases NumPy removidos, como `np.float` ou `np.int`.
+- Nos notebooks, limpe ou volte a executar os resultados para que não contenham rastos de pilha nem avisos de descontinuação. Defina `random_state` para qualquer elemento aleatório, de modo a que os resultados sejam reproduzíveis. Nunca guarde segredos, tokens ou caminhos pessoais.
+- Escrita: acessível a principiantes, acolhedora e encorajadora. Defina cada termo quando aparecer pela primeira vez e desenvolva o código do simples para o complexo.
+- Mantenha a estrutura das aulas: README, notebook, solução, exercício e questionários. Mantenha estáveis os números das aulas, os IDs dos questionários, os nomes dos conjuntos de dados e as ligações. Se tiver de mudar o nome de algo, atualize todas as referências em inglês.
+- Acessibilidade: texto alternativo significativo, texto descritivo para ligações (nunca «aqui»), e níveis de títulos pela ordem correta.
+- Mantenha os excertos de código do README idênticos ao código do notebook ou da solução que descrevem.
 
-- **Python**: Linguagem principal para lições de ML (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Implementação alternativa utilizando tidyverse, tidymodels, caret
-- **Jupyter**: Notebooks interativos para lições em Python
-- **R Markdown**: Documentos para lições em R
-- **Vue.js 3**: Framework da aplicação de questionários
-- **Flask**: Framework de aplicação web para implementação de modelos de ML
-- **Docsify**: Gerador de sites de documentação
-- **GitHub Actions**: CI/CD e traduções automatizadas
+## Dependências e segurança
 
-## Considerações de Segurança
+- Os pacotes Python estão em `requirements.txt` (para os alunos), `requirements-dev.txt` (para os responsáveis pela manutenção), e `requirements-onnx.txt` (a dependência opcional do ONNX Runtime para testes rápidos). A aula de Flask também inclui `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Os pacotes Node estão em `package.json` (na raiz, para a exportação para PDF: `marked`, `parse5`, que analisa o HTML das aulas para que o conteúdo ativo possa ser removido, e `playwright-core`, que controla um navegador instalado e não transfere quaisquer) e `quiz-app/package.json`, cada um com um `package-lock.json`. Os ficheiros de bloqueio devem utilizar URLs de registos públicos.
+- Consulte as versões atuais no PyPI, no npm e nas notas de lançamento do projeto no momento da execução. Não confie em versões de que se recorda e registe a fonte quando alterar uma versão mínima ou fixada.
+- Atualize uma categoria de cada vez, execute os comandos correspondentes acima e mantenha `npm audit` sem vulnerabilidades de gravidade alta ou crítica.
+- Nunca submeta segredos, chaves de API, tokens ou URLs privadas.
+- Os fluxos de trabalho utilizam `permissions: contents: read` a menos que um trabalho necessite de mais, e fixam as ações a um SHA de commit completo, com a versão num comentário.
+- O Dependabot abre atualizações semanais agrupadas para pip, npm, contentores de desenvolvimento, Docker e GitHub Actions (`.github/dependabot.yml`). Integre uma pull request do Dependabot apenas quando as verificações forem aprovadas e a alteração for uma atualização minor ou patch. Sinalize as atualizações major a um responsável pela manutenção.
+- O pickle não é seguro para ficheiros não fidedignos. Carregue apenas modelos que tenha treinado e mantenha as aplicações Web como demonstrações de aprendizagem locais.
 
-- **Sem segredos no código**: Nunca comprometa chaves de API ou credenciais
-- **Dependências**: Mantenha os pacotes npm e pip atualizados
-- **Entrada do utilizador**: Exemplos de aplicações web Flask incluem validação básica de entrada
-- **Dados sensíveis**: Os conjuntos de dados de exemplo são públicos e não sensíveis
+## Instruções para pull requests
 
-## Resolução de Problemas
-
-### Notebooks Jupyter
-
-- **Problemas com o kernel**: Reinicie o kernel se as células ficarem pendentes: Kernel → Reiniciar
-- **Erros de importação**: Certifique-se de que todos os pacotes necessários estão instalados com pip
-- **Problemas de caminho**: Execute os notebooks a partir do diretório onde estão localizados
-
-### Aplicação de Questionários
-
-- **npm install falha**: Limpe a cache do npm: `npm cache clean --force`
-- **Conflitos de porta**: Altere a porta com: `npm run serve -- --port 8081`
-- **Erros de construção**: Elimine `node_modules` e reinstale: `rm -rf node_modules && npm install`
-
-### Lições em R
-
-- **Pacote não encontrado**: Instale com: `install.packages("nome-do-pacote")`
-- **Renderização de RMarkdown**: Certifique-se de que o pacote rmarkdown está instalado
-- **Problemas com o kernel**: Pode ser necessário instalar IRkernel para Jupyter
-
-## Notas Específicas do Projeto
-
-- Este é principalmente um **currículo de aprendizagem**, não código de produção
-- O foco está em **compreender conceitos de ML** através de prática prática
-- Os exemplos de código priorizam **clareza em vez de otimização**
-- A maioria das lições é **autossuficiente** e pode ser concluída de forma independente
-- **Soluções fornecidas**, mas os alunos devem tentar os exercícios primeiro
-- O repositório utiliza **Docsify** para documentação web sem etapa de construção
-- **Sketchnotes** fornecem resumos visuais dos conceitos
-- **Suporte multilíngue** torna o conteúdo acessível globalmente
+- Crie um ramo a partir de `main` com um nome curto, como `fix/regression-lesson-3-typo`. Nunca force o envio para `main` nem contorne a proteção de ramos.
+- Formato do título: `[Section] Brief description`, por exemplo `[Regression] Fix typo in lesson 5`.
+- Mantenha cada pull request pequena e centrada num tema.
+- Na descrição, indique o que foi alterado e porquê. Faça referência a issues com `Fixes #123`. Dê crédito aos colaboradores cujo trabalho utiliza como base.
+- Antes de a abrir: execute os comandos relevantes acima, verifique se as ligações e imagens funcionam e confirme que nenhum caminho de tradução foi alterado.
+- Assine o Microsoft Contributor License Agreement e siga o [Código de Conduta](CODE_OF_CONDUCT.md).
+- As alterações a `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` e `CONTRIBUTING.md` exigem a revisão de um responsável humano pela manutenção.
 
 ---
 
-**Aviso**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, é importante notar que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autoritária. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,17 @@
-# Cuisine classifiers 1
+# ਪਕਵਾਨ ਵਰਗੀਕਰਤਾ 1
 
-ਇਸ ਪਾਠ ਵਿੱਚ, ਤੁਸੀਂ ਉਹ ਡੇਟਾਸੇਟ ਵਰਤੋਂਗੇ ਜੋ ਤੁਸੀਂ ਪਿਛਲੇ ਪਾਠ ਤੋਂ ਸੰਭਾਲਿਆ ਸੀ, ਜਿਸ ਵਿੱਚ ਕਿਊਜ਼ੀਨਾਂ ਬਾਰੇ ਸੰਤੁਲਿਤ, ਸਾਫ਼ ਡੇਟਾ ਹੈ।
+ਇਸ ਪਾਠ ਵਿੱਚ, ਤੁਸੀਂ ਪਿਛਲੇ ਪਾਠ ਤੋਂ ਸੰਭਾਲੇ ਗਏ ਡੇਟਾਸੈੱਟ ਦੀ ਵਰਤੋਂ ਕਰੋਗੇ, ਜਿਸ ਵਿੱਚ ਪਕਵਾਨਾਂ ਬਾਰੇ ਸਾਫ਼-ਸੁਥਰਾ, ਅਸੰਤੁਲਿਤ ਡੇਟਾ ਹੈ।
 
-ਤੁਸੀਂ ਇਸ ਡੇਟਾਸੇਟ ਨੂੰ ਵੱਖ-ਵੱਖ ਕਲਾਸੀਫਾਇਰਾਂ ਨਾਲ ਵਰਤੋਂਗੇ ਤਾਂ ਜੋ _ਦਿੱਤੇ ਗਏ ਸਮੱਗਰੀਆਂ ਦੇ ਸਮੂਹ ਦੇ ਆਧਾਰ 'ਤੇ ਰਾਸ਼ਟਰੀ ਰਸੋਈ ਦੀ ਭਵਿੱਖਬਾਣੀ ਕੀਤੀ ਜਾ ਸਕੇ_। ਇਸ ਦੌਰਾਨ, ਤੁਸੀਂ ਜਾਣੋਗੇ ਕਿ ਕਿਵੇਂ ਅਲਗੋਰਿਦਮ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਕੰਮਾਂ ਲਈ ਵਰਤੇ ਜਾ ਸਕਦੇ ਹਨ।
+ਤੁਸੀਂ ਇਸ ਡੇਟਾਸੈੱਟ ਨੂੰ ਵੱਖ-ਵੱਖ ਵਰਗੀਕਰਤਾਵਾਂ ਨਾਲ _ਸਮੱਗਰੀਆਂ ਦੇ ਇੱਕ ਸਮੂਹ ਦੇ ਆਧਾਰ ’ਤੇ ਕਿਸੇ ਦਿੱਤੇ ਹੋਏ ਰਾਸ਼ਟਰੀ ਪਕਵਾਨ ਦੀ ਪਛਾਣ ਕਰਨ_. ਲਈ ਵਰਤੋਗੇ। ਅਜਿਹਾ ਕਰਦਿਆਂ, ਤੁਸੀਂ ਵਰਗੀਕਰਨ ਕਾਰਜਾਂ ਲਈ ਐਲਗੋਰਿਦਮ ਵਰਤਣ ਦੇ ਕੁਝ ਤਰੀਕਿਆਂ ਬਾਰੇ ਹੋਰ ਸਿੱਖੋਗੇ।
 
-## [ਪ੍ਰੀ-ਲੈਕਚਰ ਕਵਿਜ਼](https://ff-quizzes.netlify.app/en/ml/)
+## [ਪਾਠ-ਪੂਰਵ ਕਵਿਜ਼](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # ਤਿਆਰੀ
 
-ਮੰਨ ਲਓ ਕਿ ਤੁਸੀਂ [Lesson 1](../1-Introduction/README.md) ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ, ਤਾਂ ਇਹ ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਇੱਕ _cleaned_cuisines.csv_ ਫਾਈਲ ਰੂਟ `/data` ਫੋਲਡਰ ਵਿੱਚ ਮੌਜੂਦ ਹੈ ਇਹਨਾਂ ਚਾਰ ਪਾਠਾਂ ਲਈ।
+ਇਹ ਮੰਨਦਿਆਂ ਕਿ ਤੁਸੀਂ ਪੂਰਾ ਕਰ ਲਿਆ ਹੈ [ਪਾਠ 1](../1-Introduction/README.md), ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਇੱਕ _ਸਾਫ਼ ਕੀਤੀ ਹੋਈ_cuisines.csv_ ਫਾਈਲ ਮੂਲ `/data` ਫੋਲਡਰ ਵਿੱਚ ਮੌਜੂਦ ਹੈ, ਜਿੱਥੇ ਇਹ ਚਾਰੇ ਪਾਠ ਹਨ।
 
-## ਅਭਿਆਸ - ਇੱਕ ਰਾਸ਼ਟਰੀ ਰਸੋਈ ਦੀ ਭਵਿੱਖਬਾਣੀ ਕਰੋ
+## ਅਭਿਆਸ - ਰਾਸ਼ਟਰੀ ਪਕਵਾਨ ਦੀ ਪਛਾਣ ਕਰੋ
 
-1. ਇਸ ਪਾਠ ਦੇ _notebook.ipynb_ ਫੋਲਡਰ ਵਿੱਚ ਕੰਮ ਕਰਦੇ ਹੋਏ, ਉਸ ਫਾਈਲ ਨੂੰ ਅਤੇ Pandas ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਇੰਪੋਰਟ ਕਰੋ:
+1. ਇਸ ਪਾਠ ਦੇ _notebook.ipynb_ ਫੋਲਡਰ ਵਿੱਚ ਕੰਮ ਕਰਦਿਆਂ, Pandas ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਨਾਲ ਉਹ ਫਾਈਲ ਇੰਪੋਰਟ ਕਰੋ:
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@
     cuisines_df.head()
     ```
 
-    ਡੇਟਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿੱਸਦਾ ਹੈ:
+    ਡੇਟਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਸਦਾ ਹੈ:
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -34,20 +34,21 @@
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. X ਅਤੇ y ਕੋਆਰਡੀਨੇਟਾਂ ਨੂੰ ਦੋ ਡੇਟਾ ਫ੍ਰੇਮਾਂ ਵਿੱਚ ਵੰਡੋ। `cuisine` ਲੇਬਲ ਡੇਟਾ ਫ੍ਰੇਮ ਹੋ ਸਕਦਾ ਹੈ:
+1. ਸਿਖਲਾਈ ਲਈ X ਅਤੇ y ਕੋਆਰਡੀਨੇਟਾਂ ਨੂੰ ਦੋ ਡੇਟਾਫ੍ਰੇਮਾਂ ਵਿੱਚ ਵੰਡੋ। `cuisine` ਲੇਬਲਾਂ ਵਾਲਾ ਡੇਟਾਫ੍ਰੇਮ ਹੋ ਸਕਦਾ ਹੈ:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    ਇਹ ਇਸ ਤਰ੍ਹਾਂ ਲੱਗੇਗਾ:
+    ਇਹ ਇਸ ਤਰ੍ਹਾਂ ਦਿਸੇਗਾ:
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. `Unnamed: 0` ਕਾਲਮ ਅਤੇ `cuisine` ਕਾਲਮ ਨੂੰ `drop()` ਕਾਲ ਕਰਕੇ ਹਟਾਓ। ਬਾਕੀ ਡੇਟਾ ਨੂੰ ਟ੍ਰੇnable ਫੀਚਰਾਂ ਵਜੋਂ ਸੁਰੱਖਿਅਤ ਕਰੋ:
+1. ਉਸ `Unnamed: 0` ਕਾਲਮ ਅਤੇ `cuisine` ਕਾਲਮ ਨੂੰ ਹਟਾਓ, ਅਤੇ ਇਸਨੂੰ `drop()`ਨਾਮ ਦਿਓ। ਬਾਕੀ ਡੇਟਾ ਨੂੰ ਸਿਖਲਾਈਯੋਗ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਜੋਂ ਸੰਭਾਲੋ:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    ਤੁਹਾਡੇ ਫੀਚਰ ਏਵੇਂ ਦਿੱਸਦੇ ਹਨ:
+    ਤੁਹਾਡੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਇਸ ਤਰ੍ਹਾਂ ਦਿਸਦੀਆਂ ਹਨ:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,101 +76,108 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-ਹੁਣ ਤੁਸੀਂ ਆਪਣਾ ਮਾਡਲ ਟ੍ਰੇਨ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ!
+ਹੁਣ ਤੁਸੀਂ ਆਪਣੇ ਮਾਡਲ ਨੂੰ ਸਿਖਲਾਈ ਦੇਣ ਲਈ ਤਿਆਰ ਹੋ!
 
-## ਆਪਣੇ ਕਲਾਸੀਫਾਇਰ ਦੀ ਚੋਣ
+## ਆਪਣਾ ਵਰਗੀਕਰਤਾ ਚੁਣਨਾ
 
-ਹੁਣ ਜਦੋਂ ਕਿ ਤੁਹਾਡੇ ਡੇਟਾ ਨੂੰ ਸਾਫ਼ ਅਤੇ ਟ੍ਰੇਨਿੰਗ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਹੈ, ਤੁਹਾਨੂੰ ਇਹ ਫੈਸਲਾ ਕਰਨਾ ਹੈ ਕਿ ਕੰਮ ਲਈ ਕਿਹੜਾ ਅਲਗੋਰਿਦਮ ਵਰਤਣਾ ਹੈ।
+ਹੁਣ ਜਦੋਂ ਤੁਹਾਡਾ ਡੇਟਾ ਸਾਫ਼ ਹੈ ਅਤੇ ਸਿਖਲਾਈ ਲਈ ਤਿਆਰ ਹੈ, ਤਾਂ ਤੁਹਾਨੂੰ ਇਸ ਕੰਮ ਲਈ ਐਲਗੋਰਿਦਮ ਚੁਣਨਾ ਪਵੇਗਾ। 
 
-Scikit-learn ਵਿੱਚ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਨੂੰ Supervised Learning ਦੇ ਅੰਦਰ ਰੱਖਿਆ ਗਿਆ ਹੈ, ਅਤੇ ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਤੁਸੀਂ ਕਈ ਤਰੀਕੇ ਲੱਭੋਗੇ। [ਇਸ ਦੀ ਵੱਧਤਰੀ](https://scikit-learn.org/stable/supervised_learning.html) ਪਹਿਲੀ ਨਜ਼ਰ ਵਿੱਚ ਕਾਫ਼ੀ ਉਲਝਣ ਵਾਲੀ ਹੈ। ਹੇਠਾਂ ਦਿੱਤੇ ਤਰੀਕੇ ਸਾਰਿਆਂ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਤਕਨੀਕਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ:
+Scikit-learn ਵਿੱਚ ਵਰਗੀਕਰਨ ਨੂੰ ਨਿਗਰਾਨੀ ਹੇਠ ਸਿੱਖਣ (Supervised Learning) ਦੇ ਅਧੀਨ ਰੱਖਿਆ ਗਿਆ ਹੈ, ਅਤੇ ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਤੁਹਾਨੂੰ ਵਰਗੀਕਰਨ ਕਰਨ ਦੇ ਕਈ ਤਰੀਕੇ ਮਿਲਣਗੇ। [ਵਿਭਿੰਨਤਾ](https://scikit-learn.org/stable/supervised_learning.html) ਪਹਿਲੀ ਨਜ਼ਰ ਵਿੱਚ ਕਾਫ਼ੀ ਉਲਝਾਉਣ ਵਾਲੀ ਲੱਗਦੀ ਹੈ। ਹੇਠਾਂ ਦਿੱਤੇ ਸਾਰੇ ਤਰੀਕਿਆਂ ਵਿੱਚ ਵਰਗੀਕਰਨ ਦੀਆਂ ਤਕਨੀਕਾਂ ਸ਼ਾਮਲ ਹਨ:
 
-- ਲੀਨੀਅਰ ਮਾਡਲ
-- ਸਪੋਰਟ ਵੇਕਟਰ ਮਸ਼ੀਨਜ਼
-- ਸਟੋਕਾਸਟਿਕ ਗਰੇਡੀਐਂਟ ਡੈਸੈਂਟ
-- ਨੇਰੇਸਟ ਨੇਬਰਸ
-- ਗਾਊਸਿਅਨ ਪ੍ਰਕਿਰਿਆਵਾਂ
-- ਫੈਸਲਾ ਟ੍ਰੀਜ਼
-- ਐਂਸੇਮਬਲ ਤਰੀਕੇ (ਵੋਟਿੰਗ ਕਲਾਸੀਫਾਇਰ)
-- ਮਲਟੀਕਲਾਸ ਅਤੇ ਮਲਟੀਆਉਟਪੁੱਟ ਅਲਗੋਰਿਦਮ (ਮਲਟੀਕਲਾਸ ਅਤੇ ਮਲਟੀਲੈਬਲ ਕਲਾਸੀਫਿਕੇਸ਼ਨ, ਮਲਟੀਕਲਾਸ-ਮਲਟੀਆਉਟਪੁੱਟ ਕਲਾਸੀਫਿਕੇਸ਼ਨ)
+- ਰੇਖੀ ਮਾਡਲ
+- ਸਪੋਰਟ ਵੈਕਟਰ ਮਸ਼ੀਨਾਂ
+- ਸਟੋਕੈਸਟਿਕ ਗਰੇਡੀਐਂਟ ਡੀਸੈਂਟ
+- ਨਜ਼ਦੀਕੀ ਗੁਆਂਢੀ
+- ਗੌਸੀਅਨ ਪ੍ਰਕਿਰਿਆਵਾਂ
+- ਫੈਸਲਾ ਰੁੱਖ
+- ਐਨਸੈਂਬਲ ਤਰੀਕੇ (ਵੋਟਿੰਗ ਵਰਗੀਕਰਤਾ)
+- ਬਹੁ-ਸ਼੍ਰੇਣੀ ਅਤੇ ਬਹੁ-ਆਉਟਪੁੱਟ ਐਲਗੋਰਿਦਮ (ਬਹੁ-ਸ਼੍ਰੇਣੀ ਅਤੇ ਬਹੁ-ਲੇਬਲ ਵਰਗੀਕਰਨ, ਬਹੁ-ਸ਼੍ਰੇਣੀ-ਬਹੁ-ਆਉਟਪੁੱਟ ਵਰਗੀਕਰਨ)
 
-> ਤੁਸੀਂ [ਨਿਊਰਲ ਨੈੱਟਵਰਕਾਂ ਦੇ ਨਾਲ ਡੇਟਾ ਕਲਾਸੀਫਾਈ ਕਰ ਸਕਦੇ ਹੋ](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ਪਰ ਉਹ ਇਸ ਪਾਠ ਦੇ ਦਾਇਰੇ ਤੋਂ ਬਾਹਰ ਹੈ।
+> ਤੁਸੀਂ [ਡੇਟਾ ਦੇ ਵਰਗੀਕਰਨ ਲਈ ਨਿਊਰਲ ਨੈੱਟਵਰਕ ਵੀ ਵਰਤ ਸਕਦੇ ਹੋ](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ਪਰ ਇਹ ਇਸ ਪਾਠ ਦੇ ਦਾਇਰੇ ਤੋਂ ਬਾਹਰ ਹੈ।
 
-### ਕਿਹੜਾ ਕਲਾਸੀਫਾਇਰ ਚੁਣਨਾ ਚਾਹੀਦਾ ਹੈ?
+### ਕਿਹੜਾ ਵਰਗੀਕਰਤਾ ਚੁਣੀਏ?
 
-ਤਾਂ, ਤੁਸੀਂ ਕਿਹੜਾ ਕਲਾਸੀਫਾਇਰ ਚੁਣੋਗੇ? ਅਕਸਰ ਕਈ ਕਲਾਸੀਫਾਇਰ ਚਲਾ ਕੇ ਅਤੇ ਵਧੀਆ ਨਤੀਜੇ ਦੀ ਤਲਾਸ਼ ਕਰ ਕੇ ਟੈਸਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। Scikit-learn ਇੱਕ [ਸਾਈਡ-ਬਾਈ-ਸਾਈਡ ਤੁਲਨਾ](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) ਦਿੰਦਾ ਹੈ ਇੱਕ ਬਣਾਏ ਗਏ ਡੇਟਾਸੇਟ 'ਤੇ, KNeighbors, SVC ਦੋ ਤਰੀਕਿਆਂ ਨਾਲ, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB ਅਤੇ QuadraticDiscrinationAnalysis ਨੂੰ ਤੁਲਨਾ ਕਰਕੇ ਨਤੀਜੇ ਵਿਜ਼ੂਅਲਾਈਜ਼ ਕੀਤੇ ਹਨ:
+ਤਾਂ, ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਵਰਗੀਕਰਤਾ ਚੁਣਨਾ ਚਾਹੀਦਾ ਹੈ? ਅਕਸਰ, ਕਈ ਵਰਗੀਕਰਤਾਵਾਂ ਨੂੰ ਅਜ਼ਮਾ ਕੇ ਅਤੇ ਚੰਗਾ ਨਤੀਜਾ ਲੱਭ ਕੇ ਜਾਂਚ ਕਰਨਾ ਇੱਕ ਤਰੀਕਾ ਹੁੰਦਾ ਹੈ। Scikit-learn ਇੱਕ [ਨਾਲ-ਨਾਲ ਤੁਲਨਾ](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) ਪੇਸ਼ ਕਰਦਾ ਹੈ, ਜੋ ਬਣਾਏ ਗਏ ਡੇਟਾਸੈੱਟ ’ਤੇ KNeighbors, ਦੋ ਤਰੀਕਿਆਂ ਨਾਲ SVC, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB ਅਤੇ QuadraticDiscrinationAnalysis ਦੀ ਤੁਲਨਾ ਕਰਦੀ ਹੈ ਅਤੇ ਨਤੀਜਿਆਂ ਨੂੰ ਦ੍ਰਿਸ਼ਟੀਗਤ ਰੂਪ ਵਿੱਚ ਦਿਖਾਉਂਦੀ ਹੈ: 
 
-![comparison of classifiers](../../../../translated_images/pa/comparison.edfab56193a85e7f.webp)
-> Scikit-learn ਦੀ ਡੌਕਯੂਮੈਂਟੇਸ਼ਨ ਵਿੱਚ ਬਣਾਏ ਗਏ ਪਲਾਟ
+![ਵਰਗੀਕਰਤਾਵਾਂ ਦੀ ਤੁਲਨਾ](../../../../translated_images/pa/comparison.edfab56193a85e7f.webp)
+> Scikit-learn ਦੇ ਦਸਤਾਵੇਜ਼ਾਂ ਤੋਂ ਬਣਾਏ ਗਏ ਪਲਾਟ
 
-> AutoML ਇਹ ਸਮੱਸਿਆ ਕਲਾਊਡ ਵਿੱਚ ਚੱਲਾ ਕੇ ਸੁਚੱਜੇ ਤਰੀਕੇ ਨਾਲ ਹੱਲ ਕਰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਆਪਣੇ ਡੇਟਾ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਅਲਗੋਰਿਦਮ ਚੁਣ ਸਕਦੇ ਹੋ। [ਇੱਥੇ ਕੋਸ਼ਿਸ਼ ਕਰੋ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML ਕਲਾਉਡ ਵਿੱਚ ਇਹ ਤੁਲਨਾਵਾਂ ਚਲਾ ਕੇ ਇਸ ਸਮੱਸਿਆ ਨੂੰ ਸੁਚੱਜੇ ਢੰਗ ਨਾਲ ਹੱਲ ਕਰਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਤੁਸੀਂ ਆਪਣੇ ਡੇਟਾ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ ਐਲਗੋਰਿਦਮ ਚੁਣ ਸਕਦੇ ਹੋ। ਇਸਨੂੰ ਅਜ਼ਮਾਓ [ਇੱਥੇ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### ਇੱਕ ਵਧੀਆ ਤਰੀਕਾ
+### ਇੱਕ ਬਿਹਤਰ ਤਰੀਕਾ
 
-ਅਣਪਛਾਤੇ ਅਨੁਮਾਨ ਲਗਾਉਣ ਨਾਲ ਵਧੀਆ ਤਰੀਕਾ ਹੈ ਇਸ ਡਾਉਨਲੋਡ ਯੋਗ [ML ਚੀਟਸ਼ੀਟ](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) ਦੇ ਵਿਚਾਰਾਂ ਦੀ ਪਾਲਣਾ ਕਰਨੀ। ਇੱਥੇ, ਅਸੀਂ ਪਤਾ ਲਾਉਂਦੇ ਹਾਂ ਕਿ ਸਾਡੇ ਮਲਟੀਕਲਾਸ ਸਮੱਸਿਆ ਲਈ ਸਾਡੇ ਕੋਲ ਕੁਝ ਚੋਣਾਂ ਹਨ:
+ਹਾਲਾਂਕਿ, ਅੰਨ੍ਹੇਵਾਹ ਅੰਦਾਜ਼ੇ ਲਗਾਉਣ ਨਾਲੋਂ ਬਿਹਤਰ ਤਰੀਕਾ ਇਹ ਹੈ ਕਿ ਡਾਊਨਲੋਡ ਕਰਨ ਯੋਗ ਇਸ [ML ਚੀਟ ਸ਼ੀਟ](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)ਵਿੱਚ ਦਿੱਤੇ ਵਿਚਾਰਾਂ ਦੀ ਪਾਲਣਾ ਕਰੋ। ਇੱਥੇ ਸਾਨੂੰ ਪਤਾ ਲੱਗਦਾ ਹੈ ਕਿ ਸਾਡੀ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਸਮੱਸਿਆ ਲਈ ਸਾਡੇ ਕੋਲ ਕੁਝ ਚੋਣਾਂ ਹਨ:
 
-![cheatsheet for multiclass problems](../../../../translated_images/pa/cheatsheet.07a475ea444d2223.webp)
-> Microsoft ਦੇ Algorithm Cheat Sheet ਦਾ ਇੱਕ ਹਿੱਸਾ, ਮਲਟੀਕਲਾਸ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਵਿਕਲਪਾਂ ਦਾ ਵੇਰਵਾ
+![ਬਹੁ-ਸ਼੍ਰੇਣੀ ਸਮੱਸਿਆਵਾਂ ਲਈ ਚੀਟਸ਼ੀਟ](../../../../translated_images/pa/cheatsheet.07a475ea444d2223.webp)
+> Microsoft ਦੀ ਐਲਗੋਰਿਦਮ ਚੀਟ ਸ਼ੀਟ ਦਾ ਇੱਕ ਹਿੱਸਾ, ਜਿਸ ਵਿੱਚ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਵਰਗੀਕਰਨ ਦੇ ਵਿਕਲਪਾਂ ਦਾ ਵੇਰਵਾ ਹੈ
 
-✅ ਇਸ ਚੀਟਸ਼ੀਟ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰੋ, ਛਾਪੋ, ਅਤੇ ਆਪਣੀ ਦਿਵਾਰ ਤੇ ਲਗਾਓ!
+✅ ਇਹ ਚੀਟ ਸ਼ੀਟ ਡਾਊਨਲੋਡ ਕਰੋ, ਇਸਨੂੰ ਛਾਪੋ ਅਤੇ ਆਪਣੀ ਕੰਧ ’ਤੇ ਟੰਗੋ!
 
-### ਤਰਕ
+### ਤਰਕਸੰਗਤ ਵਿਚਾਰ
 
-ਆਓ ਵੇਖੀਏ ਕਿ ਅਸੀਂ ਵੱਖ-ਵੱਖ ਪਹਲੂਆਂ ਨੂੰ ਲੈਕੇ ਸਾਡੇ ਪਾਸ ਜਿੰਨੇ ਸੀਮਤੀਆਂ ਹਨ, ਆਪਣੇ ਤਰਕ ਨਾਲ ਕਿਵੇਂ ਜਾ ਸਕਦੇ ਹਾਂ:
+ਆਓ, ਆਪਣੀਆਂ ਪਾਬੰਦੀਆਂ ਨੂੰ ਧਿਆਨ ਵਿੱਚ ਰੱਖਦਿਆਂ ਵੱਖ-ਵੱਖ ਤਰੀਕਿਆਂ ਬਾਰੇ ਤਰਕ ਨਾਲ ਸੋਚਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ:
 
-- **ਨਿਊਰਲ ਨੈੱਟਵਰਕ ਬਹੁਤ ਭਾਰੀ ਹਨ।** ਸਾਡੇ ਸਾਫ਼, ਪਰ ਘੱਟ ਡੇਟਾਸੇਟ ਦੇ ਮਦਨਜ਼ਰ ਅਤੇ ਇਹ ਗੱਲ ਕਿ ਅਸੀਂ ਟ੍ਰੇਨਿੰਗ ਲੋਕਲ ਨੋਟਬੁੱਕਾਂ ਵਿੱਚ ਕਰ ਰਹੇ ਹਾਂ, ਨਿਊਰਲ ਨੈੱਟਵਰਕ ਇਸ ਕੰਮ ਲਈ ਬਹੁਤ ਭਾਰੀ ਹਨ।
-- **ਕੋਈ ਦੋ-ਕਲਾਸ ਕਲਾਸੀਫਾਇਰ ਨਹੀਂ।** ਅਸੀਂ ਦੋ-ਕਲਾਸ ਕਲਾਸੀਫਾਇਰ ਵਰਤਦੇ ਨਹੀਂ, ਇਸ ਲਈ ਇੱਕ-ਵਰਸਸ-ਆਲ ਖਤਮ ਹੋ ਜਾਂਦਾ ਹੈ।
-- **ਡਿਸਿਜ਼ਨ ਟ੍ਰੀ ਜਾਂ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ।** ਇੱਕ ਫੈਸਲਾ ਟ੍ਰੀ ਜਾਂ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਮਲਟੀਕਲਾਸ ਡੇਟਾ ਲਈ ਕੰਮ ਕਰ ਸਕਦਾ ਹੈ।
-- **ਮਲਟੀਕਲਾਸ ਬੂਸਟਡ ਡਿਸਿਜ਼ਨ ਟ੍ਰੀਜ਼ ਇਕ ਹੋਰ ਸਮੱਸਿਆ ਹੱਲ ਕਰਦੇ ਹਨ।** ਮਲਟੀਕਲਾਸ ਬੂਸਟਡ ਡਿਸਿਜ਼ਨ ਟ੍ਰੀ ਨਾਂਪੈਰਾਮੈਟ੍ਰਿਕ ਕਾਰਜਾਂ ਲਈ ਸਭ ਤੋਂ ਉਚਿਤ ਹੈ, ਜਿਵੇਂ ਕਿ ਰੈਂਕਿੰਗ ਬਣਾਉਣ ਦੇ ਕਾਰਜ, ਇਸ ਲਈ ਸਾਡੇ ਲਈ ਇਹ ਲਾਭਦਾਇਕ ਨਹੀਂ ਹੈ।
+- **ਨਿਊਰਲ ਨੈੱਟਵਰਕ ਬਹੁਤ ਭਾਰੀ ਹਨ**. ਸਾਡੇ ਡੇਟਾਸੈੱਟ ਦੇ ਸਾਫ਼ ਪਰ ਛੋਟੇ ਹੋਣ ਅਤੇ ਨੋਟਬੁੱਕਾਂ ਰਾਹੀਂ ਸਥਾਨਕ ਤੌਰ ’ਤੇ ਸਿਖਲਾਈ ਚਲਾਉਣ ਦੇ ਤੱਥ ਨੂੰ ਦੇਖਦਿਆਂ, ਇਸ ਕੰਮ ਲਈ ਨਿਊਰਲ ਨੈੱਟਵਰਕ ਬਹੁਤ ਭਾਰੀ ਹਨ।
+- **ਦੋ-ਸ਼੍ਰੇਣੀ ਵਰਗੀਕਰਤਾ ਲਈ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਰਣਨੀਤੀ ਦੀ ਲੋੜ ਹੈ**. ਅਸੀਂ ਹਰ ਪਕਵਾਨ ਲਈ ਬਾਕੀ ਸਾਰਿਆਂ ਦੇ ਮੁਕਾਬਲੇ one-vs-rest ਵਰਤ ਕੇ ਇੱਕ ਬਾਈਨਰੀ ਵਰਗੀਕਰਤਾ ਨੂੰ ਸਿਖਲਾਈ ਦੇ ਸਕਦੇ ਹਾਂ।
+- **ਫੈਸਲਾ ਰੁੱਖ ਜਾਂ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ**. ਬਹੁ-ਸ਼੍ਰੇਣੀ ਡੇਟਾ ਲਈ ਫੈਸਲਾ ਰੁੱਖ ਜਾਂ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਕੰਮ ਕਰ ਸਕਦੇ ਹਨ। 
+- **ਬਹੁ-ਸ਼੍ਰੇਣੀ ਬੂਸਟਡ ਫੈਸਲਾ ਰੁੱਖ ਇੱਕ ਵੱਖਰੀ ਸਮੱਸਿਆ ਹੱਲ ਕਰਦੇ ਹਨ**. ਬਹੁ-ਸ਼੍ਰੇਣੀ ਬੂਸਟਡ ਫੈਸਲਾ ਰੁੱਖ ਗੈਰ-ਪੈਰਾਮੈਟ੍ਰਿਕ ਕੰਮਾਂ ਲਈ ਸਭ ਤੋਂ ਢੁੱਕਵਾਂ ਹੈ; ਮਿਸਾਲ ਵਜੋਂ, ਰੈਂਕਿੰਗ ਬਣਾਉਣ ਲਈ ਤਿਆਰ ਕੀਤੇ ਕੰਮਾਂ ਲਈ। ਇਸ ਲਈ ਇਹ ਸਾਡੇ ਲਈ ਲਾਭਦਾਇਕ ਨਹੀਂ ਹੈ।
 
-### Scikit-learn ਵਰਤੋਂ
+### Scikit-learn ਦੀ ਵਰਤੋਂ 
 
-ਅਸੀਂ ਆਪਣਾ ਡੇਟਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਲਈ Scikit-learn ਵਰਤਾਂਗੇ। ਹਾਲਾਂਕਿ, Scikit-learn ਵਿੱਚ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਨੂੰ ਵਰਤਣ ਦੇ ਕਾਫੀ ਤਰੀਕੇ ਹਨ। [ਪੈਰਾਮੀਟਰਾਂ ਦੇਖੋ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression) ਜੋ ਤੁਸੀਂ ਪਾਸ ਕਰ ਸਕਦੇ ਹੋ।  
+ਅਸੀਂ ਆਪਣੇ ਡੇਟਾ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰਨ ਲਈ Scikit-learn ਦੀ ਵਰਤੋਂ ਕਰਾਂਗੇ। ਹਾਲਾਂਕਿ, Scikit-learn ਵਿੱਚ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਵਰਤਣ ਦੇ ਕਈ ਤਰੀਕੇ ਹਨ। ਵੇਖੋ ਕਿ ਕਿਹੜੇ [ਪੈਰਾਮੀਟਰ ਦੇਣੇ ਹਨ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-ਅਸਲ ਵਿੱਚ, ਦੋ ਮੁੱਖ ਪੈਰਾਮੀਟਰ ਹਨ - `multi_class` ਅਤੇ `solver` - ਜਿਨ੍ਹਾਂ ਨੂੰ ਅਸੀਂ Scikit-learn ਵਿੱਚ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਕਰਵਾਉਣ ਦੇ ਸਮੇਂ ਸੈੱਟ ਕਰਨਾ ਪੈਂਦਾ ਹੈ। `multi_class` ਦਾ ਕੀਮਤ ਇੱਕ ਵਿਸ਼ੇਸ਼ ਵਰਤੋਂ ਲਾਉਂਦਾ ਹੈ। solver ਦਾ ਕੀਮਤ ਇਹ ਦੱਸਦਾ ਹੈ ਕਿ ਅਲਗੋਰਿਦਮ ਕਿਹੜਾ ਵਰਤਣਾ ਹੈ। ਸਾਰੇ solver ਸਾਰੇ `multi_class` ਵੈਲਿਊਜ਼ ਨਾਲ ਜੋੜੇ ਨਹੀਂ ਜਾ ਸਕਦੇ।
+ਸਾਨੂੰ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਰਣਨੀਤੀ ਅਤੇ ਇੱਕ `solver` ਚੁਣਨ ਦੀ ਲੋੜ ਹੈ, ਜਦੋਂ ਅਸੀਂ Scikit-learn ਨੂੰ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਕਰਨ ਲਈ ਕਹਿੰਦੇ ਹਾਂ। ਸੋਲਵਰ ਇਹ ਨਿਰਧਾਰਤ ਕਰਦਾ ਹੈ ਕਿ ਮਾਡਲ ਨੂੰ ਫਿੱਟ ਕਰਨ ਲਈ ਕਿਹੜਾ ਐਲਗੋਰਿਦਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। `multi_class` ਪੈਰਾਮੀਟਰ ਨੂੰ Scikit-learn 1.5 ਵਿੱਚ ਹਟਾਉਣ ਲਈ ਪੁਰਾਣਾ ਘੋਸ਼ਿਤ ਕੀਤਾ ਗਿਆ ਸੀ ਅਤੇ ਬਾਅਦ ਵਿੱਚ ਹਟਾ ਦਿੱਤਾ ਗਿਆ, ਇਸ ਲਈ ਅਸੀਂ `OneVsRestClassifier` one-vs-rest ਰਣਨੀਤੀ ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ ’ਤੇ ਚੁਣਨ ਲਈ ਵਰਤਦੇ ਹਾਂ।
 
-ਡਾਕਯੂਮੈਂਟਸ ਦੇ ਅਨੁਸਾਰ, ਮਲਟੀਕਲਾਸ ਵਿੱਚ, ਟ੍ਰੇਨਿੰਗ ਅਲਗੋਰਿਦਮ:
+ਦਸਤਾਵੇਜ਼ਾਂ ਅਨੁਸਾਰ, ਬਹੁ-ਸ਼੍ਰੇਣੀ ਮਾਮਲੇ ਵਿੱਚ ਸਿਖਲਾਈ ਐਲਗੋਰਿਦਮ:
 
-- **one-vs-rest (OvR) ਸਕੀਮ ਵਰਤਦਾ ਹੈ**, ਜੇ `multi_class` ਵਿਕਲਪ `ovr` ਤੇ ਸੈੱਟ ਹੈ
-- **ਕ੍ਰਾਸ-ਐਂਟਰੋਪੀ ਲਾਸ ਵਰਤਦਾ ਹੈ**, ਜੇ `multi_class` ਵਿਕਲਪ `multinomial` ਤੇ ਸੈੱਟ ਹੈ। (ਹੁਣੇ ਲਈ `multinomial` ਵਿਕਲਪ ਸਿਰਫ਼ ‘lbfgs’, ‘sag’, ‘saga’ ਅਤੇ ‘newton-cg’ solvers ਦੁਆਰਾ ਸਮਰਥਿਤ ਹੈ.)"
+- **one-vs-rest (OvR) ਯੋਜਨਾ ਵਰਤਦਾ ਹੈ** ਜਦੋਂ `LogisticRegression` ਨੂੰ ਇਸ ਵਿੱਚ ਲਪੇਟਿਆ ਜਾਂਦਾ ਹੈ [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). ਇਹ ਹਰ ਸ਼੍ਰੇਣੀ ਲਈ ਇੱਕ ਬਾਈਨਰੀ ਵਰਗੀਕਰਤਾ ਨੂੰ ਸਿਖਲਾਈ ਦਿੰਦਾ ਹੈ ਅਤੇ ਸਾਨੂੰ ਉਹ `liblinear` ਸੋਲਵਰ ਵਰਤਣ ਦਿੰਦਾ ਹੈ, ਜੋ ਸਿਰਫ਼ ਬਾਈਨਰੀ ਵਰਗੀਕਰਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ।
+- **ਮਲਟੀਨੋਮਿਅਲ ਕਰਾਸ-ਐਂਟਰੋਪੀ ਨੁਕਸਾਨ ਵਰਤਦਾ ਹੈ** ਜਦੋਂ `LogisticRegression` ਨੂੰ ਸਿੱਧੇ ਤੌਰ ’ਤੇ ਅਜਿਹੇ ਸੋਲਵਰ ਨਾਲ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜੋ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਵਰਗੀਕਰਨ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ, ਜਿਵੇਂ ਕਿ `lbfgs`, `sag`, `saga`, ਜਾਂ `newton-cg`.
 
-> 🎓 ਇੱਥੇ 'ਸਕੀਮ' ਜਾ ਤਾਂ 'ovr' (one-vs-rest) ਜਾਂ 'multinomial' ਹੋ ਸਕਦਾ ਹੈ। ਕਿਉਂਕਿ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਅਸਲ ਵਿੱਚ ਬਾਈਨਰੀ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ, ਇਨ੍ਹਾਂ ਸਕੀਮਾਂ ਨਾਲ ਇਹ ਮਲਟੀਕਲਾਸ ਕਲਾਸੀਫਿਕੇਸ਼ਨ ਕੰਮਾਂ ਨੂੰ ਬਿਹਤਰ ਸੰਭਾਲਦਾ ਹੈ। [ਸਰੋਤ](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 ਇੱਥੇ ‘ਯੋਜਨਾ’ ਜਾਂ ਤਾਂ ‘ovr’ ਹੋ ਸਕਦੀ ਹੈ (one-vs-rest) ਜਾਂ ‘multinomial’। ਕਿਉਂਕਿ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਅਸਲ ਵਿੱਚ ਬਾਈਨਰੀ ਵਰਗੀਕਰਨ ਦੇ ਸਮਰਥਨ ਲਈ ਬਣਾਇਆ ਗਿਆ ਹੈ, ਇਹ ਯੋਜਨਾਵਾਂ ਇਸਨੂੰ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਵਰਗੀਕਰਨ ਦੇ ਕੰਮ ਬਿਹਤਰ ਢੰਗ ਨਾਲ ਸੰਭਾਲਣ ਵਿੱਚ ਮਦਦ ਕਰਦੀਆਂ ਹਨ। [ਸਰੋਤ](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' ਨੂੰ "ਆਪਟਿਮਾਈਜ਼ੇਸ਼ਨ ਸਮੱਸਿਆ ਵਿੱਚ ਵਰਤਿਆ ਜਾਣ ਵਾਲਾ ਅਲਗੋਰਿਦਮ" ਵਜੋਂ ਪਰਿਭਾਸ਼ਿਤ ਕੀਤਾ ਗਿਆ ਹੈ। [ਸਰੋਤ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 ‘ਸੋਲਵਰ’ ਦੀ ਪਰਿਭਾਸ਼ਾ “ਅਨੁਕੂਲਨ ਸਮੱਸਿਆ ਵਿੱਚ ਵਰਤਣ ਵਾਲਾ ਐਲਗੋਰਿਦਮ” ਵਜੋਂ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। [ਸਰੋਤ](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn ਇਹ ਟੇਬਲ ਦਿੰਦਾ ਹੈ ਕਿ ਕਿਵੇਂ ਸਾਲਵਰ ਵੱਖਰੇ ਤਰ੍ਹਾਂ ਦੇ ਡੇਟਾ ਸਟ੍ਰਕਚਰਾਂ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਨੂੰ ਹੱਲ ਕਰਦੇ ਹਨ:
+Scikit-learn ਇਹ ਸਾਰਣੀ ਦਿੰਦਾ ਹੈ, ਜੋ ਸਮਝਾਉਂਦੀ ਹੈ ਕਿ ਵੱਖ-ਵੱਖ ਕਿਸਮਾਂ ਦੇ ਡੇਟਾ ਢਾਂਚਿਆਂ ਨਾਲ ਜੁੜੀਆਂ ਵੱਖ-ਵੱਖ ਚੁਣੌਤੀਆਂ ਨੂੰ ਸੋਲਵਰ ਕਿਵੇਂ ਸੰਭਾਲਦੇ ਹਨ:
 
-![solvers](../../../../translated_images/pa/solvers.5fc648618529e627.webp)
+![ਸੋਲਵਰ](../../../../translated_images/pa/solvers.5fc648618529e627.webp)
 
-## ਅਭਿਆਸ - ਡੇਟਾ ਵੰਡੋ
+## ਅਭਿਆਸ - ਡੇਟਾ ਨੂੰ ਵੰਡੋ
 
-ਅਸੀਂ ਆਪਣੀ ਪਹਿਲੀ ਟ੍ਰੇਨਿੰਗ ਕੋਸ਼ਿਸ਼ ਲਈ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ‘ਤੇ ਧਿਆਨ ਕੇਂਦਰਿਤ ਕਰ ਸਕਦੇ ਹਾਂ ਕਿਉਂਕਿ ਤੁਸੀਂ ਇਹ ਪਹਿਲਾ ਪਾਠ ਵਿੱਚ ਹਾਲ-ਹਾਲੇ ਸਿੱਖਿਆ ਸੀ।  
-`train_test_split()` ਕਾਲ ਕਰਕੇ ਆਪਣੇ ਡੇਟਾ ਨੂੰ ਟ੍ਰੇਨਿੰਗ ਅਤੇ ਟੈਸਟਿੰਗ ਗਰੁੱਪਾਂ ਵਿੱਚ ਵੰਡੋ:
+ਆਪਣੇ ਪਹਿਲੇ ਸਿਖਲਾਈ ਪ੍ਰਯੋਗ ਲਈ ਅਸੀਂ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ’ਤੇ ਧਿਆਨ ਦੇ ਸਕਦੇ ਹਾਂ, ਕਿਉਂਕਿ ਤੁਸੀਂ ਪਿਛਲੇ ਪਾਠ ਵਿੱਚ ਇਸ ਬਾਰੇ ਸਿੱਖਿਆ ਸੀ।
+ਕਾਲ ਕਰਕੇ ਆਪਣੇ ਡੇਟਾ ਨੂੰ ਸਿਖਲਾਈ ਅਤੇ ਜਾਂਚ ਸਮੂਹਾਂ ਵਿੱਚ ਵੰਡੋ `train_test_split()`, ਅਤੇ ਸ਼੍ਰੇਣੀਆਂ ਦੇ ਅਨੁਪਾਤ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖੋ `stratify`. ਫਿਰ SMOTE ਸਿਰਫ਼ ਸਿਖਲਾਈ ਡੇਟਾ ’ਤੇ ਲਾਗੂ ਕਰੋ:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
+
+ਜਾਂਚ ਸੈੱਟ ਨੂੰ ਕਦੇ ਵੀ ਮੁੜ-ਨਮੂਨਾਕ੍ਰਿਤ ਨਾ ਕਰੋ: ਇਸ ਵਿੱਚ ਸਿਰਫ਼ ਕੁਦਰਤੀ ਸ਼੍ਰੇਣੀ-ਵੰਡ ਵਾਲੀਆਂ ਮੂਲ ਰੈਸਿਪੀਆਂ ਹੀ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ। ਵੰਡਣ ਤੋਂ ਪਹਿਲਾਂ SMOTE ਲਾਗੂ ਕਰਨ ਨਾਲ ਸਿਖਲਾਈ ਅਤੇ ਜਾਂਚ ਸੈੱਟਾਂ ਵਿਚਕਾਰ ਜਾਣਕਾਰੀ ਲੀਕ ਹੁੰਦੀ ਹੈ ਅਤੇ ਮੁਲਾਂਕਣ ਦੇ ਅੰਕ ਵਧੇ ਹੋਏ ਦਿਸ ਸਕਦੇ ਹਨ।
 
 ## ਅਭਿਆਸ - ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਲਾਗੂ ਕਰੋ
 
-ਕਿਉਂਕਿ ਤੁਸੀਂ ਮਲਟੀਕਲਾਸ ਕੇਸ ਵਰਤ ਰਹੇ ਹੋ, ਤੁਹਾਨੂੰ ਇਹ ਚੁਣਨਾ ਹੈ ਕਿ ਕਿਸ _ਸਕੀਮ_ ਨੂੰ ਵਰਤਣਾ ਹੈ ਅਤੇ ਕਿਹੜਾ _solver_ ਸੈੱਟ ਕਰਨਾ ਹੈ। LogisticRegression ਨੂੰ ਮਲਟੀਕਲਾਸ ਸੈਟਿੰਗ ਅਤੇ **liblinear** solver ਨਾਲ ਟ੍ਰੇਨ ਕਰੋ।
+ਕਿਉਂਕਿ ਤੁਸੀਂ ਬਹੁ-ਸ਼੍ਰੇਣੀ ਮਾਮਲੇ ਦੀ ਵਰਤੋਂ ਕਰ ਰਹੇ ਹੋ, ਤੁਹਾਨੂੰ ਚੁਣਨਾ ਪਵੇਗਾ ਕਿ ਕਿਹੜੀ _ਯੋਜਨਾ_ ਵਰਤਣੀ ਹੈ ਅਤੇ ਕਿਹੜਾ _ਸੋਲਵਰ_ ਸੈੱਟ ਕਰਨਾ ਹੈ। LogisticRegression ਨੂੰ OneVsRestClassifier ਵਿੱਚ ਲਪੇਟੋ ਅਤੇ **liblinear** ਸੋਲਵਰ ਨਾਲ ਸਿਖਲਾਈ ਦਿਓ।
 
-1. multi_class `ovr` ਤੇ ਅਤੇ solver `liblinear` ਤੇ ਸੈੱਟ ਕਰਕੇ ਇੱਕ ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਬਣਾਓ:
+1. ਸੋਲਵਰ ਨੂੰ ਇਸ ’ਤੇ ਸੈੱਟ ਕਰਕੇ one-vs-rest ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਬਣਾਓ `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ ਇੱਕ ਹੋਰ solver `lbfgs` ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ, ਜੋ ਅਕਸਰ ਡਿਫਾਲਟ ਹੁੰਦਾ ਹੈ
+    ✅ ਕੋਈ ਹੋਰ ਸੋਲਵਰ ਅਜ਼ਮਾਓ, ਜਿਵੇਂ `lbfgs`, ਜੋ ਅਕਸਰ ਡਿਫਾਲਟ ਵਜੋਂ ਸੈੱਟ ਹੁੰਦਾ ਹੈ
 
-    > ਨੋਟ ਕਰੋ, ਜਦੋਂ ਜ਼ਰੂਰਤ ਹੋਵੇ ਤਾਂ ਆਪਣਾ ਡੇਟਾ ਫਲੈੱਟ ਕਰਨ ਲਈ Pandas ਦੀ [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) ਫੰਕਸ਼ਨ ਵਰਤੋਂ।
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    ਸਹੀਤਾ 80% ਤੋਂ ਉਪਰ ਚੰਗੀ ਹੈ!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. ਤੁਸੀਂ ਇਹ ਮਾਡਲ ਕਾਰਗੁਜ਼ਾਰੀ ਨੂੰ ਇੱਕ ਡੇਟਾ ਦੀ ਲਾਈਨ (#50) ਦੀ ਜਾਂਚ ਕਰਕੇ ਵੇਖ ਸਕਦੇ ਹੋ:
+1. ਡਾਟਾ ਦੀ ਇੱਕ ਕਤਾਰ ਦੀ ਜਾਂਚ ਕਰਕੇ ਤੁਸੀਂ ਇਸ ਮਾਡਲ ਨੂੰ ਕੰਮ ਕਰਦੇ ਹੋਏ ਦੇਖ ਸਕਦੇ ਹੋ (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
@@ -179,12 +187,16 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     ਨਤੀਜਾ ਪ੍ਰਿੰਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ ਇੱਕ ਵੱਖਰਾ ਕਤਾਰ ਨੰਬਰ ਚੁਣੋ ਅਤੇ ਨਤੀਜੇ ਚੈੱਕ ਕਰੋ
-1. Digging deeper, you can check for the accuracy of this prediction:
+   ✅ ਕੋਈ ਹੋਰ ਕਤਾਰ ਨੰਬਰ ਅਜ਼ਮਾਓ ਅਤੇ ਨਤੀਜੇ ਜਾਂਚੋ
+
+1. ਹੋਰ ਡੂੰਘਾਈ ਨਾਲ ਵੇਖਣ ਲਈ, ਤੁਸੀਂ ਇਸ ਭਵਿੱਖਬਾਣੀ ਦੀ ਸ਼ੁੱਧਤਾ ਜਾਂਚ ਸਕਦੇ ਹੋ:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,53 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    The result is printed - Indian cuisine is its best guess, with good probability:
+    ਨਤੀਜਾ ਪ੍ਰਿੰਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ — ਕੋਰੀਆਈ ਪਕਵਾਨ ਇਸਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਅਨੁਮਾਨ ਹੈ, ਅਤੇ ਇਸਦੀ ਸੰਭਾਵਨਾ ਵੀ ਕਾਫ਼ੀ ਚੰਗੀ ਹੈ:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Can you explain why the model is pretty sure this is an Indian cuisine?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Get more detail by printing a classification report, as you did in the regression lessons:
+1. ਜਿਵੇਂ ਤੁਸੀਂ ਰਿਗ੍ਰੈਸ਼ਨ ਵਾਲੇ ਪਾਠਾਂ ਵਿੱਚ ਕੀਤਾ ਸੀ, ਵਰਗੀਕਰਨ ਰਿਪੋਰਟ ਪ੍ਰਿੰਟ ਕਰਕੇ ਹੋਰ ਵੇਰਵੇ ਪ੍ਰਾਪਤ ਕਰੋ:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | ਸਟੀਕਤਾ | ਰੀਕਾਲ | F1-ਸਕੋਰ | ਸਮਰਥਨ |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | ਚੀਨੀ      | 0.72      | 0.71   | 0.72     | 133     |
+    | ਭਾਰਤੀ       | 0.92      | 0.95   | 0.94     | 179     |
+    | ਜਾਪਾਨੀ     | 0.62      | 0.68   | 0.65     | 96      |
+    | ਕੋਰੀਆਈ       | 0.85      | 0.77   | 0.81     | 240     |
+    | ਥਾਈ         | 0.70      | 0.77   | 0.73     | 87      |
+    | ਸਟੀਕਤਾ     |           |        | 0.79     | 735     |
+    | ਮੈਕਰੋ ਔਸਤ    | 0.76      | 0.78   | 0.77     | 735     |
+    | ਭਾਰਿਤ ਔਸਤ | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀ਚੁਣੌਤੀ
 
-ਇਸ ਪਾਠ ਵਿੱਚ, ਤੁਸੀਂ ਆਪਣਾ ਸਾਫ ਕੀਤਾ ਡਾਟਾ ਇਸਤੇਮਾਲ ਕਰਕੇ ਇੱਕ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਮਾਡਲ ਬਣਾਇਆ ਜੋ ਕਿ ਸਮੱਗਰੀਆਂ ਦੀ ਇੱਕ ਸੀਰੀਜ਼ ਦੇ ਅਧਾਰ 'ਤੇ ਰਾਸ਼ਟਰੀ ਖਾਣਾ ਭਣਾ ਕਰਨ ਦੀ ਭਵਿੱਖਬਾਣੀ ਕਰ ਸਕਦਾ ਹੈ। ਡਾਟਾ ਨੂੰ ਵਰਗੀਕ੍ਰਿਤ ਕਰਨ ਲਈ ਸਕਾਈਕਿਟ-ਲਰਨ ਦੁਆਰਾ ਦਿੱਤੀਆਂ ਕਈ ਵਿਕਲਪਾਂ ਨੂੰ ਪੜ੍ਹਨ ਲਈ ਕੁਝ ਸਮਾਂ ਲਓ। 'solver' ਦੀ ਸੰਕਲਪਨਾ ਵਿੱਚ ਹੋਰ ਗਹਿਰਾਈ ਨਾਲ ਜਾਓ ਤਾਂ ਜੋ ਇਹ ਸਮਝਿਆ ਜਾ ਸਕੇ ਕਿ ਹੀਨਦੋੜੇ ਪਿੱਛੇ ਕੀ ਹੁੰਦਾ ਹੈ।
+ਇਸ ਪਾਠ ਵਿੱਚ, ਤੁਸੀਂ ਆਪਣੇ ਸਾਫ਼ ਕੀਤੇ ਡਾਟੇ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਇੱਕ ਮਸ਼ੀਨ ਲਰਨਿੰਗ ਮਾਡਲ ਬਣਾਇਆ ਹੈ, ਜੋ ਸਮੱਗਰੀਆਂ ਦੀ ਇੱਕ ਲੜੀ ਦੇ ਆਧਾਰ 'ਤੇ ਕਿਸੇ ਦੇਸ਼ ਦੇ ਪਕਵਾਨ ਦੀ ਭਵਿੱਖਬਾਣੀ ਕਰ ਸਕਦਾ ਹੈ। ਡਾਟੇ ਦਾ ਵਰਗੀਕਰਨ ਕਰਨ ਲਈ Scikit-learn ਵੱਲੋਂ ਦਿੱਤੇ ਕਈ ਵਿਕਲਪਾਂ ਨੂੰ ਪੜ੍ਹਨ ਲਈ ਕੁਝ ਸਮਾਂ ਕੱਢੋ। ਪਰਦੇ ਪਿੱਛੇ ਕੀ ਹੁੰਦਾ ਹੈ, ਇਹ ਸਮਝਣ ਲਈ 'solver' ਦੀ ਧਾਰਨਾ ਨੂੰ ਹੋਰ ਡੂੰਘਾਈ ਨਾਲ ਜਾਣੋ।
 
-## [ਪੋਸਟ-ਲੇਕਚਰ ਕੁਇਜ਼](https://ff-quizzes.netlify.app/en/ml/)
+## [ਲੈਕਚਰ ਤੋਂ ਬਾਅਦ ਦੀ ਕਵਿਜ਼](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## ਸਮੀਖਿਆ ਅਤੇ ਸਵੈ-ਅਧਿਐਨ
+## ਦੁਹਰਾਈ ਅਤੇ ਸਵੈ-ਅਧਿਐਨ
 
-ਲੋਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਦੇ ਪਿਛੋਕੜ ਵਿਚ ਗਣਿਤ ਨੂੰ ਹੋਰ ਵਧੀਕ ਸਮਝਣ ਲਈ [ਇਸ ਪਾਠ](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf) ਵਿੱਚ ਖੋਜ ਕਰੋ।
-
+ਲੌਜਿਸਟਿਕ ਰਿਗ੍ਰੈਸ਼ਨ ਦੇ ਪਿੱਛੇ ਦੇ ਗਣਿਤ ਬਾਰੇ ਥੋੜ੍ਹਾ ਹੋਰ ਜਾਣੋ [ਇਸ ਪਾਠ ਵਿੱਚ](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
 ## ਅਸਾਈਨਮੈਂਟ 
 
-[ਸੋਲਵਰਾਂ ਦਾ ਅਧਿਐਨ ਕਰੋ](assignment.md)
+[solvers ਦਾ ਅਧਿਐਨ ਕਰੋ](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ਅਸਵੀਕਰਣ**:  
-ਇਹ ਦਸਤਾਵੇਜ਼ ਆਈਏਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਅਨੁਵਾਦ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਿਵੇਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾ ਲਈ ਕੋਸ਼ਿਸ਼ ਕਰਦੇ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਦਿਓ ਕਿ ਆਟੋਮੇਟਿਡ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮਰਥਤਾਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਇਸ ਦੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਸਲੀ ਦਸਤਾਵੇਜ਼ ਤਕੜਾ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਣ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਇਸ ਅਨੁਵਾਦ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਮੀ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਅਸੀਂ ਜ਼ਿੰਮੇਵਾਰ ਨਹੀਂ ਹਾਂ।
+**ਅਸਵੀਕਾਰੋਪਣ**:
+ਇਸ ਦਸਤਾਵੇਜ਼ ਦਾ ਅਨੁਵਾਦ ਏਆਈ ਅਨੁਵਾਦ ਸੇਵਾ [Co-op Translator](https://github.com/Azure/co-op-translator) ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਕੀਤਾ ਗਿਆ ਹੈ। ਜਦੋਂ ਕਿ ਅਸੀਂ ਸਹੀਤਾਵਾਂ ਲਈ ਯਤਨਸ਼ੀਲ ਹਾਂ, ਕਿਰਪਾ ਕਰਕੇ ਧਿਆਨ ਰੱਖੋ ਕਿ ਸਵੈਚਾਲਿਤ ਅਨੁਵਾਦਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਜਾਂ ਅਸਮੱਤਿਆਵਾਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਮੂਲ ਦਸਤਾਵੇਜ਼ ਆਪਣੀ ਮੂਲ ਭਾਸ਼ਾ ਵਿੱਚ ਅਧਿਕਾਰਕ ਸਰੋਤ ਮੰਨਿਆ ਜਾਣਾ ਚਾਹੀਦਾ ਹੈ। ਜਰੂਰੀ ਜਾਣਕਾਰੀ ਲਈ, ਪੇਸ਼ੇਵਰ ਮਨੁੱਖੀ ਅਨੁਵਾਦ ਦੀ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਸੀਂ ਇਸ ਅਨੁਵਾਦ ਦੇ ਉਪਯੋਗ ਤੋਂ ਪੈਦਾ ਹੋਣ ਵਾਲੀਆਂ ਕਿਸੇ ਵੀ ਗਲਤਫਹਿਮੀਆਂ ਜਾਂ ਗਲਤ ਵਿਆਖਿਆਵਾਂ ਲਈ ਜਵਾਬਦੇਹ ਨਹੀਂ ਹਾਂ।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,23 +1,25 @@
-# Pós-escrito: Aplicações reais de aprendizado de máquina clássico
+# Pós-escrito: aplicações do mundo real do aprendizado de máquina clássico
 
-Nesta seção do currículo, você será apresentado a algumas aplicações reais do aprendizado de máquina clássico. Pesquisamos na internet para encontrar artigos e publicações sobre aplicações que utilizam essas estratégias, evitando ao máximo redes neurais, aprendizado profundo e IA. Descubra como o aprendizado de máquina é usado em sistemas empresariais, aplicações ecológicas, finanças, artes e cultura, entre outros.
+Nesta seção do currículo, você conhecerá algumas aplicações reais do aprendizado de máquina clássico. Pesquisamos na internet artigos e documentos técnicos sobre aplicações que usam essas estratégias, evitando redes neurais, aprendizado profundo e inteligência artificial tanto quanto possível. Saiba como o aprendizado de máquina é usado em sistemas empresariais, aplicações ecológicas, finanças, artes e cultura, entre outras áreas.
 
-![chess](../../../translated_images/pt-BR/chess.e704a268781bdad8.webp)
+![xadrez](../../../translated_images/pt-BR/chess.e704a268781bdad8.webp)
 
-> Foto por <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> no <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto de <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> no <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## Aula
+## Lição
 
-1. [Aplicações Reais de Aprendizado de Máquina](1-Applications/README.md)  
-2. [Depuração de Modelos de Aprendizado de Máquina usando componentes do painel de IA Responsável](2-Debugging-ML-Models/README.md)
+1. [Aplicações reais do aprendizado de máquina](1-Applications/README.md)
+2. [Depuração de modelos em aprendizado de máquina usando componentes do painel de IA responsável](2-Debugging-ML-Models/README.md)
 
 ## Créditos
 
-"Aplicações Reais" foi escrito por uma equipe de pessoas, incluindo [Jen Looper](https://twitter.com/jenlooper) e [Ornella Altunyan](https://twitter.com/ornelladotcom).
+"Aplicações reais" foi escrito por uma equipe que inclui [Jen Looper](https://twitter.com/jenlooper) e [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Depuração de Modelos de Aprendizado de Máquina usando componentes do painel de IA Responsável" foi escrito por [Ruth Yakubu](https://twitter.com/ruthieyakubu)
+"Depuração de modelos em aprendizado de máquina usando componentes do painel de IA responsável" foi escrito por [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

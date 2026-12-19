@@ -1,16 +1,18 @@
-# Construa um recomendador
+# Crie um sistema de recomendação
 
 ## Instruções
 
-Com base nos exercícios desta lição, você agora sabe como construir um aplicativo web em JavaScript usando o Onnx Runtime e um modelo Onnx convertido. Experimente criar um novo recomendador utilizando dados destas lições ou de outras fontes (dê os devidos créditos, por favor). Você pode criar, por exemplo, um recomendador de animais de estimação com base em diferentes atributos de personalidade, ou um recomendador de gêneros musicais baseado no humor de uma pessoa. Seja criativo!
+Com base nos exercícios desta lição, agora você sabe como criar um aplicativo Web em JavaScript usando o Onnx Runtime e um modelo Onnx convertido. Experimente criar um novo sistema de recomendação usando dados destas lições ou obtidos em outro lugar (dê os créditos, por favor). Você pode criar um sistema de recomendação de animais de estimação com base em vários atributos de personalidade ou um sistema de recomendação de gêneros musicais com base no humor de uma pessoa. Seja criativo!
 
 ## Rubrica
 
-| Critério  | Exemplário                                                              | Adequado                              | Precisa de Melhorias              |
-| --------- | ----------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|           | Um aplicativo web e um notebook são apresentados, ambos bem documentados e funcionando | Um dos dois está ausente ou com falhas | Ambos estão ausentes ou com falhas |
+| Critérios | Excelente                                                              | Adequado                              | Precisa melhorar                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Um aplicativo Web e um notebook são apresentados, ambos bem documentados e funcionando | Um dos dois está ausente ou apresenta problemas | Ambos estão ausentes ou apresentam problemas |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

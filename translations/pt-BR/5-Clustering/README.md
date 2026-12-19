@@ -1,31 +1,31 @@
-# Modelos de clustering para aprendizado de máquina
+# Modelos de agrupamento para aprendizado de máquina
 
-Clustering é uma tarefa de aprendizado de máquina que busca encontrar objetos que se parecem entre si e agrupá-los em grupos chamados clusters. O que diferencia o clustering de outras abordagens em aprendizado de máquina é que as coisas acontecem automaticamente, na verdade, é justo dizer que é o oposto do aprendizado supervisionado.
+O agrupamento é uma tarefa de aprendizado de máquina que busca encontrar objetos semelhantes entre si e reuni-los em grupos chamados clusters. O que diferencia o agrupamento de outras abordagens de aprendizado de máquina é que tudo acontece automaticamente; na verdade, podemos dizer que ele é o oposto do aprendizado supervisionado.
 
-## Tópico regional: modelos de clustering para o gosto musical do público nigeriano 🎧
+## Tema regional: modelos de agrupamento para os gostos musicais do público nigeriano 🎧
 
-O público diversificado da Nigéria tem gostos musicais variados. Usando dados extraídos do Spotify (inspirados por [este artigo](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), vamos analisar algumas músicas populares na Nigéria. Este conjunto de dados inclui informações sobre a pontuação de 'dançabilidade', 'acústica', volume, 'fala', popularidade e energia de várias músicas. Será interessante descobrir padrões nesses dados!
+O público diversificado da Nigéria tem gostos musicais variados. Usando dados extraídos do Spotify, inspirados por (inspirado por [este artigo](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), vamos conferir algumas músicas populares na Nigéria. Este conjunto de dados inclui informações sobre a pontuação de “dançabilidade” de várias músicas, “acusticidade”, volume, “presença de fala”, popularidade e energia. Será interessante descobrir padrões nesses dados!
 
-![Um toca-discos](../../../translated_images/pt-BR/turntable.f2b86b13c53302dc.webp)
+![Uma vitrola](../../../translated_images/pt-BR/turntable.f2b86b13c53302dc.webp)
 
-> Foto por <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> em <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto de <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> no <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Nesta série de lições, você descobrirá novas formas de analisar dados usando técnicas de clustering. Clustering é particularmente útil quando o seu conjunto de dados não possui rótulos. Se ele tiver rótulos, então técnicas de classificação como as que você aprendeu nas lições anteriores podem ser mais úteis. Mas nos casos em que você quer agrupar dados não rotulados, o clustering é uma ótima maneira de descobrir padrões.
+Nesta série de aulas, você vai descobrir novas maneiras de analisar dados usando técnicas de agrupamento. O agrupamento é particularmente útil quando seu conjunto de dados não tem rótulos. Se ele tiver rótulos, técnicas de classificação, como as que você aprendeu em aulas anteriores, podem ser mais úteis. Mas, quando você quiser agrupar dados sem rótulos, o agrupamento é uma ótima maneira de descobrir padrões.
 
-> Existem ferramentas low-code úteis que podem ajudar você a aprender a trabalhar com modelos de clustering. Experimente [Azure ML para esta tarefa](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Há ferramentas úteis de baixo código que podem ajudar você a aprender a trabalhar com modelos de agrupamento. Experimente [o Azure ML para esta tarefa](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
-## Lições
+## Aulas
 
-1. [Introdução ao clustering](1-Visualize/README.md)
-2. [Clustering K-Means](2-K-Means/README.md)
+1. [Introdução ao agrupamento](1-Visualize/README.md)
+2. [Agrupamento K-Means](2-K-Means/README.md)
 
 ## Créditos
 
-Estas lições foram escritas com 🎶 por [Jen Looper](https://www.twitter.com/jenlooper) com revisões úteis de [Rishit Dagli](https://rishit_dagli/) e [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Estas aulas foram escritas com 🎶 por [Jen Looper](https://www.twitter.com/jenlooper) com revisões úteis de [Rishit Dagli](https://twitter.com/rishit_dagli) e [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-O conjunto de dados [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) foi obtido do Kaggle, extraído do Spotify.
+O conjunto de dados [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) foi obtido no Kaggle e extraído do Spotify.
 
-Exemplos úteis de K-Means que auxiliaram na criação desta lição incluem esta [exploração do índris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), este [notebook introdutório](https://www.kaggle.com/prashant111/k-means-clustering-with-python) e este [exemplo hipotético de ONG](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Entre os exemplos úteis de K-Means que ajudaram na criação desta aula estão esta [exploração do conjunto de dados iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), este [notebook introdutório](https://www.kaggle.com/prashant111/k-means-clustering-with-python)e um exemplo hipotético de ONG, criado pelo usuário do Kaggle ankandash, que não está mais disponível.
 
 ---
 

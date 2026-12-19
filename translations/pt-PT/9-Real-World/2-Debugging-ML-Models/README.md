@@ -1,174 +1,178 @@
-# Pós-escrito: Depuração de Modelos de Machine Learning usando componentes do painel de IA Responsável
+# Pós-escrito: Depuração de modelos de aprendizagem automática com componentes do painel de IA responsável
+ 
 
 ## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/)
-
+ 
 ## Introdução
 
-O machine learning impacta as nossas vidas diariamente. A IA está a integrar-se em alguns dos sistemas mais importantes que nos afetam como indivíduos e como sociedade, desde a saúde, finanças, educação e emprego. Por exemplo, sistemas e modelos estão envolvidos em tarefas de tomada de decisão diária, como diagnósticos médicos ou deteção de fraude. Consequentemente, os avanços na IA, juntamente com a sua adoção acelerada, estão a ser acompanhados por expectativas sociais em evolução e regulamentações crescentes em resposta. Continuamos a observar áreas onde os sistemas de IA não correspondem às expectativas; expõem novos desafios; e os governos estão a começar a regulamentar soluções de IA. Por isso, é essencial que estes modelos sejam analisados para fornecer resultados justos, confiáveis, inclusivos, transparentes e responsáveis para todos.
+A aprendizagem automática tem impacto no nosso dia a dia. A IA está a integrar alguns dos sistemas mais importantes que afetam tanto cada um de nós como a sociedade, desde os cuidados de saúde, as finanças, a educação e o emprego. Por exemplo, os sistemas e os modelos são utilizados em tarefas de tomada de decisões diárias, como diagnósticos médicos ou deteção de fraude. Consequentemente, os avanços na IA e a sua adoção acelerada têm sido acompanhados por expectativas sociais em evolução e por uma regulamentação crescente. Vemos constantemente áreas em que os sistemas de IA continuam a não corresponder às expectativas: expõem novos desafios e os governos começam a regulamentar as soluções de IA. Por isso, é importante analisar estes modelos para obter resultados equitativos, fiáveis, inclusivos, transparentes e responsáveis para todos.
 
-Neste currículo, iremos explorar ferramentas práticas que podem ser usadas para avaliar se um modelo apresenta problemas relacionados com IA responsável. As técnicas tradicionais de depuração de machine learning tendem a basear-se em cálculos quantitativos, como precisão agregada ou perda média de erro. Imagine o que pode acontecer quando os dados que está a usar para construir esses modelos carecem de certos grupos demográficos, como raça, género, visão política, religião, ou representam desproporcionalmente esses grupos demográficos. E quando a saída do modelo é interpretada de forma a favorecer um grupo demográfico? Isso pode introduzir uma representação excessiva ou insuficiente desses grupos sensíveis, resultando em problemas de justiça, inclusão ou confiabilidade no modelo. Outro fator é que os modelos de machine learning são considerados caixas pretas, o que dificulta a compreensão e explicação do que impulsiona as previsões de um modelo. Todos estes são desafios enfrentados por cientistas de dados e desenvolvedores de IA quando não possuem ferramentas adequadas para depurar e avaliar a justiça ou confiabilidade de um modelo.
+Neste currículo, vamos analisar ferramentas práticas que podem ser utilizadas para avaliar se um modelo apresenta problemas relacionados com IA responsável. As técnicas tradicionais de depuração da aprendizagem automática tendem a basear-se em cálculos quantitativos, como a precisão agregada ou a perda média de erro. Imagine o que pode acontecer quando os dados utilizados para criar estes modelos não incluem determinados grupos demográficos, como os definidos por raça, género, orientação política ou religião, ou representam esses grupos de forma desproporcionada. E se os resultados do modelo forem interpretados de modo a favorecer um determinado grupo demográfico? Isto pode levar a uma representação excessiva ou insuficiente destes grupos de características sensíveis, causando problemas de equidade, inclusão ou fiabilidade no modelo. Outro fator é o facto de os modelos de aprendizagem automática serem considerados caixas negras, o que dificulta a compreensão e a explicação do que determina as previsões de um modelo. Estes são alguns dos desafios enfrentados pelos cientistas de dados e pelos programadores de IA quando não dispõem de ferramentas adequadas para depurar e avaliar a equidade ou a fiabilidade de um modelo.
 
-Nesta lição, irá aprender a depurar os seus modelos usando:
+Nesta lição, vai aprender a depurar os seus modelos utilizando:
 
-- **Análise de Erros**: identificar onde na distribuição dos seus dados o modelo apresenta taxas de erro elevadas.
-- **Visão Geral do Modelo**: realizar análises comparativas entre diferentes coortes de dados para descobrir disparidades nas métricas de desempenho do modelo.
-- **Análise de Dados**: investigar onde pode haver representação excessiva ou insuficiente nos seus dados que podem enviesar o modelo para favorecer um grupo demográfico em detrimento de outro.
-- **Importância das Features**: compreender quais features estão a impulsionar as previsões do modelo a nível global ou local.
+-	**Análise de erros**: identificar as áreas da distribuição dos dados em que o modelo apresenta taxas de erro elevadas.
+-	**Descrição geral do modelo**: realizar análises comparativas entre diferentes coortes de dados para detetar disparidades nas métricas de desempenho do modelo.
+-	**Análise de dados**: investigar onde pode existir uma representação excessiva ou insuficiente dos dados que leve o modelo a favorecer um grupo demográfico em detrimento de outro.
+-	**Importância das características**: compreender quais as características que determinam as previsões do modelo, a nível global ou local.
 
 ## Pré-requisito
 
-Como pré-requisito, reveja [Ferramentas de IA Responsável para desenvolvedores](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Como pré-requisito, consulte a análise [Ferramentas de IA responsável para programadores](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif sobre Ferramentas de IA Responsável](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF sobre ferramentas de IA responsável](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
-## Análise de Erros
+## Análise de erros
 
-As métricas tradicionais de desempenho de modelos usadas para medir a precisão são, na maioria das vezes, cálculos baseados em previsões corretas versus incorretas. Por exemplo, determinar que um modelo é preciso 89% das vezes com uma perda de erro de 0.001 pode ser considerado um bom desempenho. No entanto, os erros nem sempre estão distribuídos uniformemente no seu conjunto de dados subjacente. Pode obter uma pontuação de precisão de 89% no modelo, mas descobrir que existem diferentes regiões nos seus dados onde o modelo falha 42% das vezes. As consequências desses padrões de falha em certos grupos de dados podem levar a problemas de justiça ou confiabilidade. É essencial compreender as áreas onde o modelo está a ter um bom desempenho ou não. As regiões de dados onde há um número elevado de imprecisões no modelo podem revelar-se um grupo demográfico importante.
+As métricas tradicionais de desempenho dos modelos utilizadas para medir a precisão são, na sua maioria, cálculos baseados em previsões corretas e incorretas. Por exemplo, considerar que um modelo tem 89% de precisão e uma perda de erro de 0,001 pode ser visto como um bom desempenho. Os erros não estão muitas vezes distribuídos uniformemente no conjunto de dados subjacente. Pode obter uma pontuação de precisão de 89% para o modelo e descobrir, ainda assim, que existem diferentes regiões dos dados em que o modelo falha 42% das vezes. As consequências destes padrões de falha em determinados grupos de dados podem levar a problemas de equidade ou fiabilidade. É essencial compreender as áreas em que o modelo tem um bom ou mau desempenho. As regiões dos dados em que o modelo apresenta muitas imprecisões podem corresponder a um grupo demográfico importante.  
 
-![Analisar e depurar erros do modelo](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analisar e depurar erros do modelo](../../../../translated_images/pt-PT/ea-error-distribution.117452e1177c1dd8.webp)
 
-O componente de Análise de Erros no painel de IA Responsável ilustra como as falhas do modelo estão distribuídas entre vários coortes com uma visualização em árvore. Isto é útil para identificar features ou áreas onde há uma taxa de erro elevada no seu conjunto de dados. Ao ver de onde vêm a maioria das imprecisões do modelo, pode começar a investigar a causa raiz. Também pode criar coortes de dados para realizar análises. Esses coortes de dados ajudam no processo de depuração para determinar porque o desempenho do modelo é bom num coorte, mas apresenta erros noutro.
+O componente Análise de erros do painel de IA responsável ilustra, através de uma visualização em árvore, como as falhas do modelo se distribuem por várias coortes. Isto é útil para identificar características ou áreas do conjunto de dados em que a taxa de erro é elevada. Ao ver de onde provém a maioria das imprecisões do modelo, pode começar a investigar a causa principal. Também pode criar coortes de dados para analisar. Estas coortes ajudam no processo de depuração, permitindo determinar por que razão o desempenho do modelo é bom numa coorte, mas apresenta erros noutra.   
 
-![Análise de Erros](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Análise de erros](../../../../translated_images/pt-PT/ea-error-cohort.6886209ea5d438c4.webp)
 
-Os indicadores visuais no mapa de árvore ajudam a localizar as áreas problemáticas mais rapidamente. Por exemplo, quanto mais escuro for o tom de vermelho num nó da árvore, maior será a taxa de erro.
+Os indicadores visuais no mapa em árvore ajudam a localizar mais rapidamente as áreas problemáticas. Por exemplo, quanto mais escura for a tonalidade de vermelho de um nó da árvore, maior será a taxa de erro.  
 
-O mapa de calor é outra funcionalidade de visualização que os utilizadores podem usar para investigar a taxa de erro usando uma ou duas features para encontrar contribuintes para os erros do modelo em todo o conjunto de dados ou coortes.
+O mapa de calor é outra funcionalidade de visualização que os utilizadores podem utilizar para investigar a taxa de erro com uma ou duas características e encontrar fatores que contribuem para os erros do modelo em todo o conjunto de dados ou em determinadas coortes.
 
-![Mapa de Calor da Análise de Erros](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Mapa de calor da análise de erros](../../../../translated_images/pt-PT/ea-heatmap.8d27185e28cee383.webp)
 
-Use a análise de erros quando precisar de:
+Utilize a análise de erros quando precisar de:
 
-* Obter uma compreensão profunda de como as falhas do modelo estão distribuídas num conjunto de dados e em várias dimensões de entrada e features.
-* Dividir as métricas de desempenho agregadas para descobrir automaticamente coortes com erros e informar os seus passos de mitigação direcionados.
+* Compreender em profundidade como as falhas do modelo se distribuem por um conjunto de dados e por várias dimensões de entrada e de características.
+* Decompor as métricas de desempenho agregadas para detetar automaticamente coortes com erros e orientar medidas de mitigação específicas.
 
-## Visão Geral do Modelo
+## Descrição geral do modelo
 
-Avaliar o desempenho de um modelo de machine learning requer uma compreensão holística do seu comportamento. Isto pode ser alcançado ao rever mais de uma métrica, como taxa de erro, precisão, recall, precisão ou MAE (Erro Absoluto Médio), para encontrar disparidades entre as métricas de desempenho. Uma métrica de desempenho pode parecer ótima, mas imprecisões podem ser expostas noutra métrica. Além disso, comparar as métricas para disparidades em todo o conjunto de dados ou coortes ajuda a esclarecer onde o modelo está a ter um bom desempenho ou não. Isto é especialmente importante para observar o desempenho do modelo entre features sensíveis versus insensíveis (por exemplo, raça, género ou idade de pacientes) para descobrir potenciais injustiças que o modelo possa ter. Por exemplo, descobrir que o modelo é mais impreciso num coorte que possui features sensíveis pode revelar potenciais injustiças no modelo.
+Avaliar o desempenho de um modelo de aprendizagem automática exige uma compreensão abrangente do seu comportamento. Para tal, pode analisar mais do que uma métrica, como a taxa de erro, a precisão, a revocação, a precisão ou o MAE (Erro Absoluto Médio) para encontrar disparidades entre métricas de desempenho. Uma métrica de desempenho pode parecer excelente, mas as imprecisões podem ser reveladas por outra métrica. Além disso, a comparação das métricas para detetar disparidades em todo o conjunto de dados ou entre coortes ajuda a perceber em que áreas o modelo tem um bom ou mau desempenho. Isto é especialmente importante para observar o desempenho do modelo relativamente a características sensíveis e não sensíveis (por exemplo, raça, género ou idade do paciente) e identificar potenciais situações de injustiça no modelo. Por exemplo, descobrir que o modelo apresenta mais erros numa coorte com características sensíveis pode revelar uma possível injustiça no modelo.
 
-O componente Visão Geral do Modelo do painel de IA Responsável ajuda não apenas a analisar as métricas de desempenho da representação de dados num coorte, mas também dá aos utilizadores a capacidade de comparar o comportamento do modelo entre diferentes coortes.
+O componente Descrição geral do modelo do painel de IA responsável não só ajuda a analisar as métricas de desempenho da representação dos dados numa coorte, como também permite aos utilizadores comparar o comportamento do modelo entre diferentes coortes.
 
-![Coortes de conjunto de dados - visão geral do modelo no painel de IA Responsável](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Coortes do conjunto de dados — descrição geral do modelo no painel de IA responsável](../../../../translated_images/pt-PT/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-A funcionalidade de análise baseada em features do componente permite que os utilizadores reduzam subgrupos de dados dentro de uma feature específica para identificar anomalias a um nível granular. Por exemplo, o painel possui inteligência integrada para gerar automaticamente coortes para uma feature selecionada pelo utilizador (ex., *"tempo_no_hospital < 3"* ou *"tempo_no_hospital >= 7"*). Isto permite que o utilizador isole uma feature específica de um grupo de dados maior para ver se é um influenciador chave dos resultados errados do modelo.
+A funcionalidade de análise baseada em características do componente permite aos utilizadores restringir a análise a subgrupos de dados de uma determinada característica, para identificar anomalias a um nível granular. Por exemplo, o painel tem inteligência integrada para gerar automaticamente coortes com base numa característica selecionada pelo utilizador (por exemplo, *"time_in_hospital < 3"* ou *"time_in_hospital >= 7"*). Isto permite ao utilizador isolar uma característica específica de um grupo de dados mais vasto para verificar se esta influencia de forma determinante os resultados erróneos do modelo.
 
-![Coortes de features - visão geral do modelo no painel de IA Responsável](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Coortes de características — descrição geral do modelo no painel de IA responsável](../../../../translated_images/pt-PT/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-O componente Visão Geral do Modelo suporta duas classes de métricas de disparidade:
+O componente Descrição geral do modelo suporta duas classes de métricas de disparidade:
 
-**Disparidade no desempenho do modelo**: Estes conjuntos de métricas calculam a disparidade (diferença) nos valores da métrica de desempenho selecionada entre subgrupos de dados. Aqui estão alguns exemplos:
+**Disparidade no desempenho do modelo**: Estes conjuntos de métricas calculam a disparidade (diferença) nos valores da métrica de desempenho selecionada entre subgrupos de dados. Eis alguns exemplos:
 
 * Disparidade na taxa de precisão
 * Disparidade na taxa de erro
 * Disparidade na precisão
-* Disparidade no recall
+* Disparidade na revocação
 * Disparidade no erro absoluto médio (MAE)
 
-**Disparidade na taxa de seleção**: Esta métrica contém a diferença na taxa de seleção (previsão favorável) entre subgrupos. Um exemplo disso é a disparidade nas taxas de aprovação de empréstimos. A taxa de seleção refere-se à fração de pontos de dados em cada classe classificados como 1 (em classificação binária) ou à distribuição de valores de previsão (em regressão).
+**Disparidade na taxa de seleção**: Esta métrica corresponde à diferença na taxa de seleção (previsão favorável) entre subgrupos. Um exemplo é a disparidade nas taxas de aprovação de empréstimos. A taxa de seleção corresponde à fração de pontos de dados de cada classe classificados como 1 (em classificação binária) ou à distribuição dos valores previstos (em regressão).
 
-## Análise de Dados
+## Análise de dados
 
-> "Se torturar os dados o suficiente, eles confessarão qualquer coisa" - Ronald Coase
+> «Se torturarmos os dados durante tempo suficiente, eles confessam qualquer coisa» — Ronald Coase
 
-Esta afirmação parece extrema, mas é verdade que os dados podem ser manipulados para apoiar qualquer conclusão. Tal manipulação pode, por vezes, acontecer de forma não intencional. Como humanos, todos temos preconceitos, e é frequentemente difícil saber conscientemente quando estamos a introduzir preconceitos nos dados. Garantir justiça na IA e no machine learning continua a ser um desafio complexo.
+Esta afirmação parece extrema, mas é verdade que os dados podem ser manipulados para apoiar qualquer conclusão. Por vezes, essa manipulação pode ocorrer sem intenção. Enquanto seres humanos, todos temos preconceitos e é muitas vezes difícil perceber conscientemente quando estamos a introduzir preconceitos nos dados. Garantir a equidade na IA e na aprendizagem automática continua a ser um desafio complexo. 
 
-Os dados são um grande ponto cego para as métricas tradicionais de desempenho de modelos. Pode ter pontuações de precisão elevadas, mas isso nem sempre reflete o preconceito subjacente nos dados que pode estar no seu conjunto de dados. Por exemplo, se um conjunto de dados de funcionários tem 27% de mulheres em posições executivas numa empresa e 73% de homens no mesmo nível, um modelo de IA de publicidade de emprego treinado com esses dados pode direcionar principalmente um público masculino para posições de nível sénior. Ter este desequilíbrio nos dados enviesou a previsão do modelo para favorecer um género. Isto revela um problema de justiça onde há preconceito de género no modelo de IA.
+Os dados constituem um enorme ponto cego nas métricas tradicionais de desempenho dos modelos. Pode obter pontuações de precisão elevadas, mas isso nem sempre reflete os preconceitos subjacentes nos dados do seu conjunto de dados. Por exemplo, se um conjunto de dados de trabalhadores indicar que 27% dos cargos executivos de uma empresa são ocupados por mulheres e 73% por homens, um modelo de IA para anúncios de emprego treinado com esses dados poderá direcionar-se sobretudo a homens para cargos de nível sénior. Este desequilíbrio nos dados enviesou as previsões do modelo, levando-o a favorecer um género. Isto revela um problema de equidade: existe um preconceito de género no modelo de IA.  
 
-O componente de Análise de Dados no painel de IA Responsável ajuda a identificar áreas onde há representação excessiva ou insuficiente no conjunto de dados. Ajuda os utilizadores a diagnosticar a causa raiz de erros e problemas de justiça introduzidos por desequilíbrios nos dados ou falta de representação de um grupo de dados específico. Isto dá aos utilizadores a capacidade de visualizar conjuntos de dados com base em resultados previstos e reais, grupos de erros e features específicas. Por vezes, descobrir um grupo de dados sub-representado também pode revelar que o modelo não está a aprender bem, daí as imprecisões elevadas. Ter um modelo com preconceito nos dados não é apenas um problema de justiça, mas mostra que o modelo não é inclusivo ou confiável.
+O componente Análise de dados do painel de IA responsável ajuda a identificar áreas em que existe uma representação excessiva ou insuficiente no conjunto de dados. Ajuda os utilizadores a diagnosticar a causa principal dos erros e dos problemas de equidade introduzidos por desequilíbrios nos dados ou pela falta de representação de um determinado grupo de dados. Permite aos utilizadores visualizar conjuntos de dados com base nos resultados previstos e reais, nos grupos de erros e em características específicas. Por vezes, descobrir um grupo de dados sub-representado também pode revelar que o modelo não está a aprender bem, o que explica o elevado número de imprecisões. Um modelo com enviesamento nos dados não constitui apenas um problema de equidade: também demonstra que o modelo não é inclusivo nem fiável.
 
-![Componente de Análise de Dados no painel de IA Responsável](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Componente Análise de dados no painel de IA responsável](../../../../translated_images/pt-PT/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Use a análise de dados quando precisar de:
 
-* Explorar as estatísticas do seu conjunto de dados selecionando diferentes filtros para dividir os seus dados em diferentes dimensões (também conhecidos como coortes).
-* Compreender a distribuição do seu conjunto de dados entre diferentes coortes e grupos de features.
-* Determinar se as suas descobertas relacionadas com justiça, análise de erros e causalidade (derivadas de outros componentes do painel) são resultado da distribuição do seu conjunto de dados.
-* Decidir em quais áreas coletar mais dados para mitigar erros que surgem de problemas de representação, ruído de rótulos, ruído de features, preconceito de rótulos e fatores semelhantes.
+Utilize a análise de dados quando precisar de:
 
-## Interpretabilidade do Modelo
+* Explorar as estatísticas do conjunto de dados, selecionando diferentes filtros para dividir os dados em dimensões distintas (também conhecidas como coortes).
+* Compreender a distribuição do conjunto de dados entre diferentes coortes e grupos de características.
+* Determinar se as conclusões relacionadas com a equidade, a análise de erros e a causalidade (obtidas a partir de outros componentes do painel) resultam da distribuição do conjunto de dados.
+* Decidir em que áreas recolher mais dados para atenuar os erros decorrentes de problemas de representação, ruído nos rótulos, ruído nas características, enviesamento dos rótulos e fatores semelhantes.
 
-Os modelos de machine learning tendem a ser caixas pretas. Compreender quais features de dados chave impulsionam a previsão de um modelo pode ser desafiador. É importante fornecer transparência sobre porque um modelo faz uma determinada previsão. Por exemplo, se um sistema de IA prevê que um paciente diabético está em risco de ser readmitido num hospital em menos de 30 dias, deve ser capaz de fornecer dados de suporte que levaram à sua previsão. Ter indicadores de suporte traz transparência para ajudar os clínicos ou hospitais a tomar decisões bem informadas. Além disso, ser capaz de explicar porque um modelo fez uma previsão para um paciente individual permite responsabilidade com regulamentos de saúde. Quando está a usar modelos de machine learning de formas que afetam a vida das pessoas, é crucial compreender e explicar o que influencia o comportamento de um modelo. A explicabilidade e interpretabilidade do modelo ajudam a responder a perguntas em cenários como:
+## Interpretabilidade do modelo
 
-* Depuração do modelo: Por que o meu modelo cometeu este erro? Como posso melhorar o meu modelo?
-* Colaboração humano-IA: Como posso compreender e confiar nas decisões do modelo?
-* Conformidade regulatória: O meu modelo cumpre os requisitos legais?
+Os modelos de aprendizagem automática tendem a ser caixas negras. Pode ser difícil compreender quais são as principais características dos dados que determinam as previsões de um modelo. É importante explicar de forma transparente por que razão um modelo faz uma determinada previsão. Por exemplo, se um sistema de IA prever que um paciente diabético corre o risco de voltar a ser internado num hospital em menos de 30 dias, deverá ser capaz de apresentar os dados que sustentam essa previsão. A existência de indicadores de suporte baseados em dados promove a transparência e ajuda os médicos ou os hospitais a tomar decisões bem fundamentadas. Além disso, explicar por que razão um modelo fez uma previsão sobre um determinado paciente permite assegurar a responsabilização no âmbito da regulamentação dos cuidados de saúde. Quando se utilizam modelos de aprendizagem automática de formas que afetam a vida das pessoas, é fundamental compreender e explicar o que influencia o comportamento de um modelo. A explicabilidade e a interpretabilidade dos modelos ajudam a responder a perguntas em cenários como:
 
-O componente Importância das Features do painel de IA Responsável ajuda a depurar e obter uma compreensão abrangente de como um modelo faz previsões. Também é uma ferramenta útil para profissionais de machine learning e tomadores de decisão explicarem e mostrarem evidências das features que influenciam o comportamento do modelo para conformidade regulatória. Em seguida, os utilizadores podem explorar explicações globais e locais para validar quais features impulsionam a previsão do modelo. As explicações globais listam as principais features que afetaram a previsão geral do modelo. As explicações locais mostram quais features levaram à previsão do modelo para um caso individual. A capacidade de avaliar explicações locais também é útil na depuração ou auditoria de um caso específico para compreender e interpretar melhor porque um modelo fez uma previsão precisa ou imprecisa.
+* Depuração do modelo: Porque é que o meu modelo cometeu este erro? Como posso melhorar o meu modelo?
+* Colaboração entre pessoas e IA: Como posso compreender e confiar nas decisões do modelo?
+* Conformidade regulamentar: O meu modelo cumpre os requisitos legais?
 
-![Componente Importância das Features no painel de IA Responsável](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+O componente Importância das características do painel de IA responsável ajuda a depurar o modelo e a compreender de forma abrangente como este faz previsões. É também uma ferramenta útil para os profissionais de aprendizagem automática e para os decisores explicarem e demonstrarem que características influenciam o comportamento de um modelo, no âmbito da conformidade regulamentar. Em seguida, os utilizadores podem explorar explicações globais e locais para validar quais as características que determinam as previsões de um modelo. As explicações globais apresentam as principais características que afetaram a previsão geral de um modelo. As explicações locais mostram quais as características que levaram à previsão do modelo num caso individual. A possibilidade de avaliar explicações locais também é útil para depurar ou auditar um caso específico, de modo a compreender e interpretar melhor por que razão o modelo fez uma previsão correta ou incorreta. 
 
-* Explicações globais: Por exemplo, quais features afetam o comportamento geral de um modelo de readmissão hospitalar para diabetes?
-* Explicações locais: Por exemplo, porque foi previsto que um paciente diabético com mais de 60 anos e hospitalizações anteriores seria readmitido ou não readmitido num hospital dentro de 30 dias?
+![Componente Importância das características do painel de IA responsável](../../../../translated_images/pt-PT/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-No processo de depuração ao examinar o desempenho de um modelo entre diferentes coortes, a Importância das Features mostra o nível de impacto que uma feature tem entre os coortes. Ajuda a revelar anomalias ao comparar o nível de influência que a feature tem em impulsionar previsões erradas do modelo. O componente Importância das Features pode mostrar quais valores numa feature influenciaram positivamente ou negativamente o resultado do modelo. Por exemplo, se um modelo fez uma previsão imprecisa, o componente dá-lhe a capacidade de aprofundar e identificar quais features ou valores de features impulsionaram a previsão. Este nível de detalhe ajuda não apenas na depuração, mas também fornece transparência e responsabilidade em situações de auditoria. Finalmente, o componente pode ajudá-lo a identificar problemas de justiça. Para ilustrar, se uma feature sensível como etnia ou género é altamente influente em impulsionar a previsão do modelo, isso pode ser um sinal de preconceito de raça ou género no modelo.
+* Explicações globais: por exemplo, que características afetam o comportamento geral de um modelo que prevê o regresso de pacientes diabéticos ao hospital?
+* Explicações locais: por exemplo, por que razão se previu que um paciente diabético com mais de 60 anos e internamentos anteriores voltaria ou não a ser internado num hospital nos 30 dias seguintes?
 
-![Importância das features](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+No processo de depuração, ao analisar o desempenho de um modelo entre diferentes coortes, a funcionalidade Importância das características mostra o nível de impacto de uma característica em cada coorte. Ajuda a revelar anomalias ao comparar o grau de influência que a característica exerce na origem das previsões erróneas do modelo. O componente Importância das características pode mostrar quais os valores de uma característica que influenciaram positiva ou negativamente o resultado do modelo. Por exemplo, se o modelo tiver feito uma previsão incorreta, o componente permite aprofundar a análise e identificar as características ou os valores das características que determinaram essa previsão. Este nível de detalhe não só ajuda na depuração, como também proporciona transparência e responsabilização em situações de auditoria. Por último, o componente pode ajudar a identificar problemas de equidade. Por exemplo, se uma característica sensível, como a etnia ou o género, tiver uma influência elevada na previsão do modelo, isso poderá indicar um preconceito racial ou de género no modelo.
 
-Use a interpretabilidade quando precisar de:
+![Importância das características](../../../../translated_images/pt-PT/9-features-influence.3ead3d3f68a84029.webp)
 
-* Determinar quão confiáveis são as previsões do seu sistema de IA ao compreender quais features são mais importantes para as previsões.
-* Abordar a depuração do seu modelo ao compreendê-lo primeiro e identificar se o modelo está a usar features saudáveis ou apenas correlações falsas.
-* Descobrir potenciais fontes de injustiça ao compreender se o modelo está a basear previsões em features sensíveis ou em features altamente correlacionadas com elas.
-* Construir confiança do utilizador nas decisões do modelo ao gerar explicações locais para ilustrar os seus resultados.
-* Completar uma auditoria regulatória de um sistema de IA para validar modelos e monitorizar o impacto das decisões do modelo nas pessoas.
+Utilize a interpretabilidade quando precisar de:
+
+* Determinar até que ponto as previsões do seu sistema de IA são fiáveis, compreendendo quais as características mais importantes para essas previsões.
+* Abordar a depuração do seu modelo começando por compreendê-lo e identificando se utiliza características relevantes ou apenas correlações espúrias.
+* Detetar possíveis fontes de injustiça, compreendendo se o modelo baseia as previsões em características sensíveis ou em características altamente correlacionadas com estas.
+* Inspirar confiança nas decisões do seu modelo, gerando explicações locais que ilustrem os resultados.
+* Realizar uma auditoria regulamentar de um sistema de IA para validar os modelos e monitorizar o impacto das decisões dos modelos nas pessoas.
 
 ## Conclusão
 
-Todos os componentes do painel de IA Responsável são ferramentas práticas para ajudá-lo a construir modelos de machine learning que sejam menos prejudiciais e mais confiáveis para a sociedade. Melhoram a prevenção de ameaças aos direitos humanos; discriminação ou exclusão de certos grupos de oportunidades de vida; e o risco de danos físicos ou psicológicos. Também ajudam a construir confiança nas decisões do modelo ao gerar explicações locais para ilustrar os seus resultados. Alguns dos potenciais danos podem ser classificados como:
+Todos os componentes do painel de IA responsável são ferramentas práticas que ajudam a criar modelos de aprendizagem automática menos prejudiciais e mais fiáveis para a sociedade. Contribuem para prevenir ameaças aos direitos humanos, a discriminação ou a exclusão de determinados grupos de oportunidades de vida e o risco de danos físicos ou psicológicos. Também ajudam a inspirar confiança nas decisões do modelo, gerando explicações locais que ilustram os resultados. Alguns dos possíveis danos podem ser classificados como:
 
-- **Alocação**, se um género ou etnia, por exemplo, for favorecido em detrimento de outro.
-- **Qualidade do serviço**. Se treinar os dados para um cenário específico, mas a realidade for muito mais complexa, isso leva a um serviço de desempenho inferior.
-- **Estereotipagem**. Associar um determinado grupo a atributos pré-atribuídos.
-- **Denigração**. Criticar injustamente e rotular algo ou alguém.
-- **Representação excessiva ou insuficiente**. A ideia é que um determinado grupo não seja visto em uma certa profissão, e qualquer serviço ou função que continue a promover isso está a contribuir para o problema.
+- **Atribuição**, quando, por exemplo, um género ou uma etnia é favorecido em detrimento de outro.
+- **Qualidade do serviço**. Se treinar os dados para um cenário específico, mas a realidade for muito mais complexa, o serviço terá um desempenho fraco.
+- **Estereotipagem**. Associar um determinado grupo a atributos predefinidos.
+- **Difamação**. Criticar e rotular injustamente algo ou alguém.
+- **Sobre-representação ou sub-representação**. A ideia é que determinado grupo não esteja representado numa determinada profissão, e que qualquer serviço ou funcionalidade que continue a promover essa situação esteja a contribuir para causar danos.
 
-### Azure RAI dashboard
+### Painel RAI do Azure
+ 
+[Painel RAI do Azure](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) é desenvolvido com base em ferramentas de código aberto criadas pelas principais instituições académicas e organizações, incluindo a Microsoft, e que são fundamentais para os cientistas de dados e os programadores de IA compreenderem melhor o comportamento dos modelos e descobrirem e mitigarem problemas indesejáveis nos modelos de IA.
 
-[Azure RAI dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) é construído com ferramentas de código aberto desenvolvidas por instituições académicas e organizações líderes, incluindo a Microsoft, que são fundamentais para cientistas de dados e desenvolvedores de IA compreenderem melhor o comportamento dos modelos, descobrirem e mitigarem problemas indesejáveis nos modelos de IA.
+- Saiba como utilizar os diferentes componentes consultando a [documentação](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Aprenda a usar os diferentes componentes consultando a [documentação do RAI dashboard.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Veja alguns [notebooks de exemplo do RAI dashboard](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) para depurar cenários de IA mais responsáveis no Azure Machine Learning.
-
+- Consulte alguns [blocos de notas de exemplo do painel RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) para depurar cenários de IA mais responsável no Azure Machine Learning. 
+  
 ---
-## 🚀 Desafio
+## 🚀 Desafio 
+ 
+Para evitar, desde o início, a introdução de enviesamentos estatísticos ou nos dados, devemos: 
 
-Para evitar que vieses estatísticos ou de dados sejam introduzidos desde o início, devemos:
+- garantir diversidade de origens e perspetivas entre as pessoas que trabalham em sistemas 
+- investir em conjuntos de dados que reflitam a diversidade da nossa sociedade 
+- desenvolver melhores métodos para detetar e corrigir enviesamentos quando ocorrem 
 
-- ter uma diversidade de origens e perspetivas entre as pessoas que trabalham nos sistemas
-- investir em conjuntos de dados que reflitam a diversidade da nossa sociedade
-- desenvolver melhores métodos para detetar e corrigir vieses quando eles ocorrem
-
-Pense em cenários da vida real onde a injustiça é evidente na construção e utilização de modelos. O que mais devemos considerar?
+Pense em situações da vida real em que a injustiça é evidente na criação e utilização de modelos. Que mais devemos ter em conta? 
 
 ## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/)
-## Revisão e Autoestudo
+## Revisão e estudo autónomo 
+ 
+Nesta aula, aprendeu a utilizar algumas das ferramentas práticas para incorporar a IA responsável na aprendizagem automática.  
 
-Nesta lição, aprendeu algumas ferramentas práticas para incorporar IA responsável em machine learning.
+Veja este workshop para aprofundar os temas: 
 
-Veja este workshop para aprofundar os tópicos:
+- Painel de IA Responsável: solução única para operacionalizar a IA responsável na prática, por Besmira Nushi e Mehrnoosh Sameki
 
-- Responsible AI Dashboard: Uma solução completa para operacionalizar IA responsável na prática, por Besmira Nushi e Mehrnoosh Sameki
+[![Painel de IA Responsável: solução única para operacionalizar a IA responsável na prática](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-[![Responsible AI Dashboard: Uma solução completa para operacionalizar IA responsável na prática](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: Uma solução completa para operacionalizar IA responsável na prática")
+> 🎥 Clique na imagem acima para ver um vídeo: Painel de IA Responsável: solução única para operacionalizar a IA responsável na prática, por Besmira Nushi e Mehrnoosh Sameki
+ 
+Consulte os seguintes materiais para saber mais sobre IA responsável e como criar modelos mais fiáveis: 
 
-> 🎥 Clique na imagem acima para ver o vídeo: Responsible AI Dashboard: Uma solução completa para operacionalizar IA responsável na prática, por Besmira Nushi e Mehrnoosh Sameki
+- Ferramentas do painel RAI da Microsoft para depurar modelos de aprendizagem automática: [Recursos sobre as ferramentas de IA responsável](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-Consulte os seguintes materiais para aprender mais sobre IA responsável e como construir modelos mais confiáveis:
+- Explore o conjunto de ferramentas de IA responsável: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-- Ferramentas do RAI dashboard da Microsoft para depurar modelos de ML: [Recursos de ferramentas de IA responsável](https://aka.ms/rai-dashboard)
+- Centro de recursos de IA responsável da Microsoft: [Recursos de IA responsável – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Explore o toolkit de IA responsável: [Github](https://github.com/microsoft/responsible-ai-toolbox)
+- Grupo de investigação FATE da Microsoft: [FATE: imparcialidade, responsabilização, transparência e ética na IA – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-- Centro de recursos de IA responsável da Microsoft: [Recursos de IA Responsável – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+## Trabalho
 
-- Grupo de pesquisa FATE da Microsoft: [FATE: Justiça, Responsabilidade, Transparência e Ética em IA - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
-
-## Tarefa
-
-[Explore o RAI dashboard](assignment.md)
+[Explore o painel RAI](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

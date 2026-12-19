@@ -1,12 +1,14 @@
-# Treinar Carro na Montanha
+# Treinar Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) foi projetado de forma que todos os ambientes fornecem a mesma API - ou seja, os mesmos métodos `reset`, `step` e `render`, e as mesmas abstrações de **espaço de ação** e **espaço de observação**. Assim, deve ser possível adaptar os mesmos algoritmos de aprendizagem por reforço a diferentes ambientes com mudanças mínimas no código.
+[Gymnasium](https://gymnasium.farama.org/) foi concebido de modo a que todos os ambientes disponibilizem a mesma API, ou seja, os mesmos métodos `reset`, `step` e `render`, bem como as mesmas abstrações de **espaço de ações** e **espaço de observações**. Mais especificamente, `reset()` devolve `(observation, info)`, `step(action)` devolve `(observation, reward, terminated, truncated, info)`, e a renderização é configurada através de `render_mode` ao chamar `gym.make(...)`. Assim, deverá ser possível adaptar os mesmos algoritmos de aprendizagem por reforço a diferentes ambientes com alterações mínimas no código.
 
-## Um Ambiente de Carro na Montanha
+## Um ambiente Mountain Car
 
-O [ambiente Mountain Car](https://gym.openai.com/envs/MountainCar-v0/) contém um carro preso num vale:
+[O ambiente Mountain Car](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) contém um carro preso num vale:
 
-O objetivo é sair do vale e capturar a bandeira, realizando em cada passo uma das seguintes ações:
+<img src="../../../../translated_images/pt-PT/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+O objetivo é sair do vale e alcançar a bandeira, realizando uma das seguintes ações em cada passo:
 
 | Valor | Significado |
 |---|---|
@@ -14,35 +16,34 @@ O objetivo é sair do vale e capturar a bandeira, realizando em cada passo uma d
 | 1 | Não acelerar |
 | 2 | Acelerar para a direita |
 
-O principal truque deste problema, no entanto, é que o motor do carro não é forte o suficiente para escalar a montanha numa única tentativa. Portanto, a única maneira de ter sucesso é dirigir para frente e para trás para ganhar impulso.
+No entanto, o principal desafio deste problema é que o motor do carro não tem potência suficiente para subir a montanha numa única tentativa. Por isso, a única forma de conseguir fazê-lo é conduzir para trás e para a frente para ganhar balanço.
 
-O espaço de observação consiste em apenas dois valores:
+O espaço de observações é composto apenas por dois valores:
 
-| Num | Observação    | Min | Max |
+| N.º | Observação  | Mín. | Máx. |
 |-----|--------------|-----|-----|
 |  0  | Posição do carro | -1.2| 0.6 |
 |  1  | Velocidade do carro | -0.07 | 0.07 |
 
-O sistema de recompensa para o carro na montanha é bastante peculiar:
+O sistema de recompensas do Mountain Car é bastante peculiar:
 
- * Uma recompensa de 0 é atribuída se o agente alcançar a bandeira (posição = 0.5) no topo da montanha.
- * Uma recompensa de -1 é atribuída se a posição do agente for menor que 0.5.
+ * O agente recebe uma recompensa de `-1` em cada passo temporal até ao fim do episódio, o que o incentiva a alcançar a bandeira no menor número de passos possível (o limiar de recompensa registado é `-110`).
 
-O episódio termina se a posição do carro for maior que 0.5 ou se o comprimento do episódio for superior a 200.
-
+O episódio termina quando o carro alcança a bandeira na posição `>= 0.5` (`terminated=True`), ou quando se atinge o limite de 200 passos (`truncated=True`).
 ## Instruções
 
-Adapte o nosso algoritmo de aprendizagem por reforço para resolver o problema do carro na montanha. Comece com o código existente no [notebook.ipynb](notebook.ipynb), substitua o ambiente, altere as funções de discretização de estado e tente fazer o algoritmo existente treinar com modificações mínimas no código. Otimize o resultado ajustando os hiperparâmetros.
+Adapte o nosso algoritmo de aprendizagem por reforço para resolver o problema do Mountain Car. Comece com o código existente em [notebook.ipynb](notebook.ipynb) , substitua o ambiente, altere as funções de discretização do estado e tente treinar o algoritmo existente com o mínimo de alterações ao código. Otimize o resultado ajustando os hiperparâmetros.
 
-> **Nota**: É provável que seja necessário ajustar os hiperparâmetros para que o algoritmo converja.
+> **Nota**: É provável que seja necessário ajustar os hiperparâmetros para que o algoritmo convirja. 
+## Critérios de avaliação
 
-## Rubrica
-
-| Critério | Exemplar | Adequado | Necessita Melhorias |
-| -------- | --------- | -------- | ------------------- |
-|          | O algoritmo de Q-Learning foi adaptado com sucesso a partir do exemplo CartPole, com modificações mínimas no código, sendo capaz de resolver o problema de capturar a bandeira em menos de 200 passos. | Um novo algoritmo de Q-Learning foi adotado da Internet, mas está bem documentado; ou o algoritmo existente foi adotado, mas não alcança os resultados desejados. | O estudante não conseguiu adotar nenhum algoritmo com sucesso, mas deu passos substanciais em direção à solução (implementou discretização de estado, estrutura de dados da Q-Table, etc.) |
+| Critérios | Excelente | Adequado | A melhorar |
+| -------- | --------- | -------- | ----------------- |
+|          | O algoritmo Q-Learning foi adaptado com sucesso a partir do exemplo CartPole, com alterações mínimas ao código, e consegue resolver o problema de alcançar a bandeira em menos de 200 passos. | Foi adotado um novo algoritmo Q-Learning da Internet, mas este está bem documentado; ou foi adaptado um algoritmo existente, mas não alcança os resultados pretendidos | O aluno não conseguiu adotar qualquer algoritmo com sucesso, mas fez progressos substanciais na direção de uma solução (implementou a discretização do estado, a estrutura de dados Q-Table, etc.) |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original no seu idioma nativo deve ser considerado a fonte oficial. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

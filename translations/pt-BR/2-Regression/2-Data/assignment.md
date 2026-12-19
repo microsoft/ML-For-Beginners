@@ -1,14 +1,15 @@
-# Explorando Visualizações
+# Explorando visualizações
 
-Existem várias bibliotecas disponíveis para visualização de dados. Crie algumas visualizações usando os dados de Pumpkin nesta lição com matplotlib e seaborn em um notebook de exemplo. Quais bibliotecas são mais fáceis de usar?
-
+Há várias bibliotecas diferentes disponíveis para visualização de dados. Nesta lição, crie algumas visualizações usando os dados de abóbora com matplotlib e seaborn em um notebook de exemplo. Quais bibliotecas são mais fáceis de usar?
 ## Rubrica
 
-| Critério | Exemplary | Adequado | Precisa de Melhorias |
-| -------- | --------- | -------- | -------------------- |
-|          | Um notebook é enviado com duas explorações/visualizações         | Um notebook é enviado com uma exploração/visualização       | Um notebook não é enviado                 |
+| Critérios | Exemplar | Adequado | Precisa melhorar |
+| -------- | --------- | -------- | ----------------- |
+|          | Um notebook é enviado com duas explorações/visualizações         |   Um notebook é enviado com uma exploração/visualizações       |  Um notebook não é enviado                 |
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autoritativa. Para informações críticas, recomenda-se a tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações equivocadas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido usando o serviço de tradução por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, por favor, esteja ciente de que traduções automatizadas podem conter erros ou imprecisões. O documento original em seu idioma nativo deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas decorrentes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

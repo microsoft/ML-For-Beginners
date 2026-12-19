@@ -1,67 +1,67 @@
 # Introdução à classificação
 
-Nestes quatro módulos, vais explorar um dos focos fundamentais do machine learning clássico - _classificação_. Vamos utilizar vários algoritmos de classificação com um conjunto de dados sobre as brilhantes culinárias da Ásia e da Índia. Espero que estejas com fome!
+Nestas quatro lições, irá explorar um dos temas fundamentais da aprendizagem automática clássica: a _classificação_. Vamos percorrer a utilização de vários algoritmos de classificação com um conjunto de dados sobre as brilhantes cozinhas da Ásia e da Índia. Esperamos que tenha apetite!
 
-![uma pitada!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![só uma pitada!](../../../../translated_images/pt-PT/pinch.1b035ec9ba7e0d40.webp)
 
-> Celebra as culinárias pan-asiáticas nestas lições! Imagem por [Jen Looper](https://twitter.com/jenlooper)
+> Celebre as cozinhas pan-asiáticas nestas lições! Imagem de [Jen Looper](https://twitter.com/jenlooper)
 
-Classificação é uma forma de [aprendizagem supervisionada](https://wikipedia.org/wiki/Supervised_learning) que tem muito em comum com técnicas de regressão. Se o machine learning consiste em prever valores ou nomes para coisas utilizando conjuntos de dados, então a classificação geralmente divide-se em dois grupos: _classificação binária_ e _classificação multicategorias_.
+A classificação é uma forma de [aprendizagem supervisionada](https://wikipedia.org/wiki/Supervised_learning) que tem muito em comum com as técnicas de regressão. Se a aprendizagem automática consiste em prever valores ou nomes de elementos com recurso a conjuntos de dados, a classificação divide-se geralmente em dois grupos: _classificação binária_ e _classificação multiclasse_.
 
-[![Introdução à classificação](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introdução à classificação")
+[![Introdução à classificação](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Clica na imagem acima para ver um vídeo: John Guttag do MIT apresenta a classificação
+> 🎥 Clique na imagem acima para ver um vídeo: John Guttag, do MIT, apresenta a classificação
 
-Lembra-te:
+Lembre-se:
 
-- **Regressão linear** ajudou-te a prever relações entre variáveis e a fazer previsões precisas sobre onde um novo ponto de dados se encaixaria em relação a essa linha. Por exemplo, podias prever _qual seria o preço de uma abóbora em setembro vs. dezembro_.
-- **Regressão logística** ajudou-te a descobrir "categorias binárias": a este preço, _esta abóbora é laranja ou não-laranja_?
+- **A regressão linear** ajudou-o a prever relações entre variáveis e a fazer previsões precisas sobre a posição de um novo ponto de dados em relação a essa linha. Por exemplo, podia prever _qual seria o preço de uma abóbora em setembro, comparado com dezembro_, por exemplo.
+- **A regressão logística** ajudou-o a descobrir «categorias binárias»: a este preço, _esta abóbora é cor de laranja ou não_?
 
-A classificação utiliza vários algoritmos para determinar outras formas de identificar o rótulo ou classe de um ponto de dados. Vamos trabalhar com estes dados sobre culinárias para ver se, ao observar um grupo de ingredientes, conseguimos determinar a sua origem culinária.
+A classificação utiliza vários algoritmos para encontrar outras formas de determinar o rótulo ou a classe de um ponto de dados. Vamos trabalhar com estes dados sobre cozinhas para perceber se, observando um conjunto de ingredientes, conseguimos determinar a cozinha de origem.
 
-## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário prévio à lição](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
 > ### [Esta lição está disponível em R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Introdução
 
-Classificação é uma das atividades fundamentais do investigador de machine learning e do cientista de dados. Desde a classificação básica de um valor binário ("este email é spam ou não?"), até à classificação e segmentação complexa de imagens utilizando visão computacional, é sempre útil conseguir organizar dados em classes e fazer perguntas sobre eles.
+A classificação é uma das atividades fundamentais dos investigadores de aprendizagem automática e dos cientistas de dados. Desde a classificação básica de um valor binário («este e-mail é spam ou não?»), até à classificação e segmentação complexas de imagens com visão por computador, é sempre útil conseguir organizar os dados em classes e fazer perguntas sobre eles.
 
-De forma mais científica, o teu método de classificação cria um modelo preditivo que te permite mapear a relação entre variáveis de entrada e variáveis de saída.
+Em termos mais científicos, o seu método de classificação cria um modelo preditivo que lhe permite mapear a relação entre as variáveis de entrada e as variáveis de saída.
 
-![classificação binária vs. multicategorias](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![classificação binária vs. multiclasse](../../../../translated_images/pt-PT/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Problemas binários vs. multicategorias para algoritmos de classificação. Infográfico por [Jen Looper](https://twitter.com/jenlooper)
+> Problemas binários vs. multiclasse que os algoritmos de classificação têm de resolver. Infografia de [Jen Looper](https://twitter.com/jenlooper)
 
-Antes de começar o processo de limpeza dos dados, visualizá-los e prepará-los para as nossas tarefas de ML, vamos aprender um pouco sobre as várias formas como o machine learning pode ser utilizado para classificar dados.
+Antes de começarmos a limpar os dados, a visualizá-los e a prepará-los para as nossas tarefas de aprendizagem automática, vamos conhecer um pouco melhor as várias formas de utilizar a aprendizagem automática para classificar dados.
 
-Derivada da [estatística](https://wikipedia.org/wiki/Statistical_classification), a classificação utilizando machine learning clássico usa características, como `fumador`, `peso` e `idade`, para determinar _probabilidade de desenvolver X doença_. Como técnica de aprendizagem supervisionada semelhante aos exercícios de regressão que realizaste anteriormente, os teus dados estão rotulados e os algoritmos de ML utilizam esses rótulos para classificar e prever classes (ou 'características') de um conjunto de dados e atribuí-las a um grupo ou resultado.
+Derivada da [estatística](https://wikipedia.org/wiki/Statistical_classification), a classificação com aprendizagem automática clássica utiliza características, como `smoker`, `weight`, e `age` para determinar a _probabilidade de desenvolver a doença X_. Enquanto técnica de aprendizagem supervisionada, semelhante aos exercícios de regressão que realizou anteriormente, os seus dados estão rotulados e os algoritmos de aprendizagem automática utilizam esses rótulos para classificar e prever classes (ou «características») de um conjunto de dados e atribuí-las a um grupo ou resultado.
 
-✅ Tira um momento para imaginar um conjunto de dados sobre culinárias. Que tipo de perguntas um modelo multicategorias poderia responder? E um modelo binário? E se quisesses determinar se uma determinada culinária provavelmente utiliza feno-grego? E se quisesses ver se, dado um saco de compras cheio de anis-estrelado, alcachofras, couve-flor e rábano, conseguirias criar um prato típico indiano?
+✅ Imagine por um momento um conjunto de dados sobre cozinhas. A que perguntas poderia responder um modelo multiclasse? E um modelo binário? E se quisesse determinar se é provável que uma dada cozinha utilize feno-grego? E se quisesse saber se, tendo recebido um saco de compras cheio de anis-estrelado, alcachofras, couve-flor e rábano, conseguiria preparar um prato típico indiano?
 
-[![Cestos misteriosos malucos](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Cestos misteriosos malucos")
+[![Cestos misteriosos e insólitos](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Clica na imagem acima para ver um vídeo. Todo o conceito do programa 'Chopped' é o 'cesto misterioso', onde os chefs têm de criar um prato com uma escolha aleatória de ingredientes. Certamente um modelo de ML teria ajudado!
+> 🎥 Clique na imagem acima para ver um vídeo. A premissa do programa «Chopped» é a «cesta mistério», na qual os chefs têm de preparar um prato com uma seleção aleatória de ingredientes. Um modelo de aprendizagem automática teria certamente ajudado!
 
-## Olá 'classificador'
+## Olá, «classificador»
 
-A pergunta que queremos fazer sobre este conjunto de dados de culinárias é, na verdade, uma **questão multicategorias**, já que temos várias possíveis culinárias nacionais com que trabalhar. Dado um conjunto de ingredientes, a qual destas muitas classes os dados pertencem?
+A pergunta que queremos fazer sobre este conjunto de dados de cozinhas é, na verdade, uma pergunta **multiclasse**, porque temos várias cozinhas nacionais possíveis para considerar. Dado um conjunto de ingredientes, a que destas classes pertencerão os dados?
 
-O Scikit-learn oferece vários algoritmos diferentes para classificar dados, dependendo do tipo de problema que queres resolver. Nas próximas duas lições, vais aprender sobre alguns desses algoritmos.
+O Scikit-learn disponibiliza vários algoritmos diferentes para classificar dados, consoante o tipo de problema que pretende resolver. Nas duas lições seguintes, irá conhecer alguns destes algoritmos.
 
-## Exercício - limpar e equilibrar os dados
+## Exercício — limpar e equilibrar os dados
 
-A primeira tarefa, antes de começar este projeto, é limpar e **equilibrar** os teus dados para obter melhores resultados. Começa com o ficheiro vazio _notebook.ipynb_ na raiz desta pasta.
+A primeira tarefa, antes de começar este projeto, é limpar os dados e explorar como os pode **equilibrar** . Comece pelo ficheiro em branco _notebook.ipynb_ na raiz desta pasta.
 
-A primeira coisa a instalar é [imblearn](https://imbalanced-learn.org/stable/). Este é um pacote do Scikit-learn que te permitirá equilibrar melhor os dados (vais aprender mais sobre esta tarefa em breve).
+A primeira coisa a instalar é o [imblearn](https://imbalanced-learn.org/stable/). Este é um pacote do Scikit-learn que lhe permitirá equilibrar melhor os dados (irá aprender mais sobre esta tarefa daqui a pouco).
 
-1. Para instalar `imblearn`, executa `pip install`, assim:
+1. Para instalar `imblearn`, execute `pip install`, assim:
 
     ```python
     pip install imblearn
     ```
 
-1. Importa os pacotes necessários para importar os teus dados e visualizá-los, e também importa `SMOTE` de `imblearn`.
+1. Importe os pacotes de que precisa para importar e visualizar os dados; importe também `SMOTE` de `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,9 +71,9 @@ A primeira coisa a instalar é [imblearn](https://imbalanced-learn.org/stable/).
     from imblearn.over_sampling import SMOTE
     ```
 
-    Agora estás pronto para importar os dados.
+    Agora está tudo preparado para ler e importar os dados.
 
-1. A próxima tarefa será importar os dados:
+1. A tarefa seguinte é importar os dados:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
@@ -81,13 +81,13 @@ A primeira coisa a instalar é [imblearn](https://imbalanced-learn.org/stable/).
 
    Utilizar `read_csv()` irá ler o conteúdo do ficheiro csv _cusines.csv_ e colocá-lo na variável `df`.
 
-1. Verifica a forma dos dados:
+1. Verifique a forma dos dados:
 
     ```python
     df.head()
     ```
 
-   As primeiras cinco linhas têm este aspeto:
+   As cinco primeiras linhas são semelhantes a estas:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ A primeira coisa a instalar é [imblearn](https://imbalanced-learn.org/stable/).
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Obtém informações sobre estes dados chamando `info()`:
+1. Obtenha informações sobre estes dados chamando `info()`:
 
     ```python
     df.info()
     ```
 
-    O teu output será semelhante a:
+    O resultado será semelhante a este:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ A primeira coisa a instalar é [imblearn](https://imbalanced-learn.org/stable/).
     memory usage: 7.2+ MB
     ```
 
-## Exercício - aprender sobre culinárias
+## Exercício — conhecer os dados sobre cozinhas
 
-Agora o trabalho começa a tornar-se mais interessante. Vamos descobrir a distribuição dos dados, por culinária.
+Agora começa a parte mais interessante. Vamos descobrir a distribuição dos dados por cozinha 
 
-1. Representa os dados como barras chamando `barh()`:
+1. Represente os dados num gráfico de barras chamando `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![distribuição de dados de culinárias](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![distribuição dos dados por cozinha](../../../../translated_images/pt-PT/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Existem um número finito de culinárias, mas a distribuição dos dados é desigual. Podes corrigir isso! Antes de o fazer, explora um pouco mais.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Descobre a quantidade de dados disponível por culinária e imprime-a:
+1. Descubra a quantidade de dados disponível por cozinha e apresente-a:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Agora o trabalho começa a tornar-se mais interessante. Vamos descobrir a distri
     print(f'korean df: {korean_df.shape}')
     ```
 
-    o output será semelhante a:
+    o resultado será semelhante a este:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Agora o trabalho começa a tornar-se mais interessante. Vamos descobrir a distri
     korean df: (799, 385)
     ```
 
-## Descobrir ingredientes
+## Descobrir os ingredientes
 
-Agora podes aprofundar os dados e aprender quais são os ingredientes típicos por culinária. Deves limpar dados recorrentes que criam confusão entre culinárias, então vamos aprender sobre este problema.
+Agora pode explorar os dados em maior profundidade e descobrir quais são os ingredientes típicos de cada cozinha. Deve remover os dados recorrentes que criam confusão entre cozinhas; vamos, por isso, conhecer melhor este problema.
 
-1. Cria uma função `create_ingredient()` em Python para criar um dataframe de ingredientes. Esta função começará por eliminar uma coluna inútil e organizar os ingredientes pelo seu número:
+1. Crie uma função `create_ingredient()` em Python para criar um dataframe de ingredientes. Esta função começa por eliminar uma coluna pouco útil e ordenar os ingredientes pela respetiva contagem:
 
     ```python
     def create_ingredient_df(df):
@@ -170,56 +170,56 @@ Agora podes aprofundar os dados e aprender quais são os ingredientes típicos p
         return ingredient_df
     ```
 
-   Agora podes usar essa função para ter uma ideia dos dez ingredientes mais populares por culinária.
+   Agora pode utilizar essa função para ter uma ideia dos dez ingredientes mais populares de cada cozinha.
 
-1. Chama `create_ingredient()` e representa os dados chamando `barh()`:
+1. Chame `create_ingredient()` e represente os dados num gráfico chamando `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![tailandesa](../../../../translated_images/pt-PT/thai.0269dbab2e78bd38.webp)
 
-1. Faz o mesmo para os dados japoneses:
+1. Faça o mesmo para os dados japoneses:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanese](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japonesa](../../../../translated_images/pt-PT/japanese.30260486f2a05c46.webp)
 
-1. Agora para os ingredientes chineses:
+1. Agora, os ingredientes chineses:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![chinese](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![chinesa](../../../../translated_images/pt-PT/chinese.e62cafa5309f111a.webp)
 
-1. Representa os ingredientes indianos:
+1. Represente os ingredientes indianos num gráfico:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indian](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indiana](../../../../translated_images/pt-PT/indian.2c4292002af1a1f9.webp)
 
-1. Finalmente, representa os ingredientes coreanos:
+1. Por fim, represente os ingredientes coreanos num gráfico:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korean](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![coreana](../../../../translated_images/pt-PT/korean.4a4f0274f3d9805a.webp)
 
-1. Agora, elimina os ingredientes mais comuns que criam confusão entre culinárias distintas, chamando `drop()`:
+1. Agora, elimine os ingredientes mais comuns que criam confusão entre cozinhas distintas, chamando `drop()`: 
 
-   Toda a gente adora arroz, alho e gengibre!
+   Toda a gente gosta de arroz, alho e gengibre!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -229,25 +229,27 @@ Agora podes aprofundar os dados e aprender quais são os ingredientes típicos p
 
 ## Equilibrar o conjunto de dados
 
-Agora que limpaste os dados, utiliza [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Técnica de Sobreamostragem Sintética de Minorias" - para equilibrá-los.
+Agora que limpou os dados, utilize o [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) — «Synthetic Minority Over-sampling Technique» — para os equilibrar.
 
-1. Chama `fit_resample()`, esta estratégia gera novas amostras por interpolação.
+Esta é apenas uma demonstração: vamos guardar os dados originais limpos, não estas amostras sintéticas. Nas lições seguintes, divida primeiro os dados e aplique o SMOTE apenas ao conjunto de treino. A reamostragem antes da divisão causa fuga de informação entre as amostras de treino e de teste e pode inflacionar as pontuações de avaliação. O conjunto de teste deve conter apenas amostras originais com a distribuição natural das classes. Para a validação cruzada, utilize um `imblearn` pipeline para que o SMOTE seja executado apenas dentro de cada partição de treino.
+
+1. Chame `fit_resample()`, esta estratégia gera novas amostras por interpolação.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Ao equilibrar os teus dados, vais obter melhores resultados ao classificá-los. Pensa numa classificação binária. Se a maior parte dos teus dados pertence a uma classe, um modelo de ML vai prever essa classe com mais frequência, apenas porque há mais dados para ela. O equilíbrio dos dados elimina esta desigualdade.
+    Ao equilibrar os dados, obterá melhores resultados na sua classificação. Pense numa classificação binária. Se a maioria dos seus dados pertencer a uma classe, um modelo de aprendizagem automática irá prever essa classe com maior frequência, simplesmente porque existem mais dados para ela. Equilibrar os dados corrige eventuais enviesamentos e ajuda a eliminar este desequilíbrio. 
 
-1. Agora podes verificar os números de rótulos por ingrediente:
+1. Agora pode verificar o número de rótulos por ingrediente:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    O teu output será semelhante a:
+    O resultado será semelhante a este:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Agora que limpaste os dados, utiliza [SMOTE](https://imbalanced-learn.org/dev/re
     Name: cuisine, dtype: int64
     ```
 
-    Os dados estão limpos, equilibrados e muito deliciosos!
+    Os dados estão impecavelmente limpos, equilibrados e são muito deliciosos! 
 
-1. O último passo é guardar os teus dados equilibrados, incluindo rótulos e características, num novo dataframe que pode ser exportado para um ficheiro:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Podes dar mais uma olhada nos dados utilizando `transformed_df.head()` e `transformed_df.info()`. Guarda uma cópia destes dados para uso em lições futuras:
+1. O último passo consiste em combinar os rótulos originais com as características limpas, preservando os dados não equilibrados para as lições futuras:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Este novo CSV pode agora ser encontrado na pasta de dados raiz.
+1. Pode voltar a observar os dados utilizando `cleaned_df.head()` e `cleaned_df.info()`. Guarde uma cópia destes dados para utilizar nas lições futuras:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Este ficheiro CSV atualizado está agora disponível na pasta de dados da raiz.
 
 ---
 
 ## 🚀Desafio
 
-Este currículo contém vários conjuntos de dados interessantes. Explora as pastas `data` e vê se alguma contém conjuntos de dados que seriam apropriados para classificação binária ou multicategorias. Que perguntas farias a este conjunto de dados?
+Este currículo inclui vários conjuntos de dados interessantes. Explore as `data` pastas e veja se alguma contém conjuntos de dados adequados à classificação binária ou multiclasse. Que perguntas faria sobre estes dados?
 
-## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário após a lição](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Revisão & Estudo Individual
+## Revisão e estudo autónomo
 
-Explora a API do SMOTE. Para que casos de uso é mais adequado? Que problemas resolve?
+Explore a API do SMOTE. Para que casos de utilização é mais adequado? Que problemas resolve?
 
-## Tarefa 
+## Trabalho prático 
 
-[Explora métodos de classificação](assignment.md)
+[Explore os métodos de classificação](assignment.md)
 
 ---
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos para garantir a precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte oficial. Para informações críticas, recomenda-se uma tradução profissional realizada por humanos. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes do uso desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

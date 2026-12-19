@@ -1,62 +1,62 @@
-# Construir um modelo de regressão usando Scikit-learn: preparar e visualizar dados
+# Criar um modelo de regressão com Scikit-learn: preparar e visualizar dados
 
-![Infográfico de visualização de dados](../../../../translated_images/pt-PT/data-visualization.54e56dded7c1a804.webp)
+![Infografia sobre visualização de dados](../../../../translated_images/pt-PT/data-visualization.54e56dded7c1a804.webp)
 
-Infográfico por [Dasani Madipalli](https://twitter.com/dasani_decoded)
+Infografia de [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pré-aula](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
 > ### [Esta lição está disponível em R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Introdução
 
-Agora que tem configuradas as ferramentas necessárias para começar a abordar a construção de modelos de machine learning com Scikit-learn, está pronto para começar a fazer perguntas aos seus dados. À medida que trabalha com dados e aplica soluções de ML, é muito importante compreender como fazer a pergunta certa para desbloquear corretamente o potencial do seu conjunto de dados.
+Agora que tem as ferramentas necessárias para começar a criar modelos de aprendizagem automática com Scikit-learn, está pronto para começar a fazer perguntas aos seus dados. Ao trabalhar com dados e aplicar soluções de aprendizagem automática, é muito importante saber fazer as perguntas certas para desbloquear devidamente o potencial do seu conjunto de dados.
 
-Nesta lição, irá aprender:
+Nesta lição, vai aprender:
 
-- Como preparar os seus dados para a construção do modelo.
-- Como usar Matplotlib para visualização de dados.
-- Como usar Seaborn para uma visualização de dados mais expressiva.
+- Como preparar os dados para criar modelos.
+- Como utilizar Matplotlib para visualizar dados.
+- Como utilizar Seaborn para criar visualizações de dados mais expressivas.
 
-## Fazer a pergunta certa aos seus dados
+## Fazer as perguntas certas aos seus dados
 
-A pergunta que precisa de responder irá determinar que tipo de algoritmos de ML irá usar. E a qualidade da resposta que obtém dependerá fortemente da natureza dos seus dados.
+A pergunta à qual precisa de obter resposta determinará o tipo de algoritmos de aprendizagem automática que irá utilizar. E a qualidade da resposta que obtiver dependerá em grande medida da natureza dos seus dados.
 
-Dê uma vista de olhos aos [dados](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) fornecidos para esta lição. Pode abrir este ficheiro .csv no VS Code. Uma rápida análise mostra imediatamente que existem espaços em branco e uma mistura de dados numéricos e de texto. Há também uma coluna estranha chamada 'Package' onde os dados são uma mistura entre 'sacks', 'bins' e outros valores. De facto, os dados estão um pouco confusos.
+Observe os [dados](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) disponibilizados para esta lição. Pode abrir este ficheiro .csv no VS Code. Uma rápida leitura mostra logo que existem células vazias e uma mistura de cadeias de caracteres e dados numéricos. Existe também uma coluna estranha chamada 'Package', que contém uma mistura de valores como 'sacks', 'bins' e outros. Na verdade, os dados estão um pouco desorganizados.
 
-[![ML para iniciantes - Como Analisar e Limpar um Conjunto de Dados](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML para iniciantes - Como Analisar e Limpar um Conjunto de Dados")
+[![Aprendizagem automática para principiantes - Como analisar e limpar um conjunto de dados](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Clique na imagem acima para um vídeo curto a trabalhar a preparação dos dados para esta lição.
+> 🎥 Clique na imagem acima para ver um vídeo breve sobre a preparação dos dados para esta lição.
 
-De facto, não é muito comum receber um conjunto de dados completamente pronto para usar diretamente na criação de um modelo de ML. Nesta lição, irá aprender como preparar um conjunto de dados bruto usando bibliotecas padrão do Python. Também aprenderá várias técnicas para visualizar os dados.
+Na verdade, não é muito comum receber um conjunto de dados totalmente pronto a utilizar na criação de um modelo de aprendizagem automática. Nesta lição, vai aprender a preparar um conjunto de dados em bruto com bibliotecas Python padrão. Também vai aprender várias técnicas para visualizar os dados.
 
-## Estudo de caso: 'o mercado da abóbora'
+## Estudo de caso: «o mercado das abóboras»
 
-Nesta pasta encontrará um ficheiro .csv na pasta raiz `data` chamado [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) que inclui 1757 linhas de dados sobre o mercado das abóboras, organizados por cidade. Estes são dados brutos extraídos dos [Relatórios Padrão dos Mercados de Terminais de Culturas Especializadas](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) distribuídos pelo Departamento de Agricultura dos Estados Unidos.
+Nesta pasta, encontrará um ficheiro .csv na pasta de raiz `data` chamado [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) que inclui 1757 linhas de dados sobre o mercado das abóboras, agrupadas por cidade. Estes são dados em bruto extraídos dos [Relatórios padrão dos mercados terminais de culturas especializadas](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) distribuídos pelo Departamento de Agricultura dos Estados Unidos.
 
 ### Preparar os dados
 
-Estes dados estão em domínio público. Podem ser descarregados em muitos ficheiros separados, distribuídos por cidade, no site do USDA. Para evitar ficheiros separados a mais, concatenámos todos os dados das cidades num único ficheiro, assim já _preparámos_ um pouco os dados. A seguir, vamos analisar os dados mais detalhadamente.
+Estes dados são de domínio público. Podem ser descarregados em vários ficheiros separados, um por cidade, a partir do site do USDA. Para evitar ter demasiados ficheiros separados, concatenámos todos os dados das cidades numa única folha de cálculo, pelo que já _preparámos_ um pouco os dados. De seguida, vamos analisá-los mais atentamente.
 
-### Dados das abóboras - primeiras conclusões
+### Os dados das abóboras: primeiras conclusões
 
-O que notou sobre estes dados? Já viu que há uma mistura de texto, números, espaços em branco e valores estranhos que precisa de compreender.
+O que nota nestes dados? Já viu que existe uma mistura de cadeias de caracteres, números, células vazias e valores estranhos que precisa de interpretar.
 
-Que pergunta pode fazer acerca destes dados, usando uma técnica de Regressão? Que tal "Prever o preço de uma abóbora à venda durante um mês específico". Olhando novamente para os dados, existem algumas alterações a fazer para criar a estrutura de dados necessária para esta tarefa.
+Que pergunta pode fazer a estes dados utilizando uma técnica de regressão? Que tal «Prever o preço de uma abóbora à venda num determinado mês»? Ao voltar a analisar os dados, verá que tem de fazer algumas alterações para criar a estrutura de dados necessária para esta tarefa.
 ## Exercício - analisar os dados das abóboras
 
-Vamos usar [Pandas](https://pandas.pydata.org/) (o nome significa `Python Data Analysis`), uma ferramenta muito útil para modelar dados, para analisar e preparar estes dados das abóboras.
+Vamos utilizar [Pandas](https://pandas.pydata.org/), (o nome significa `Python Data Analysis`) uma ferramenta muito útil para estruturar, analisar e preparar estes dados das abóboras.
 
-### Primeiro, verificar datas em falta
+### Primeiro, verifique se há datas em falta
 
-Primeiramente, precisa tomar medidas para verificar se existem datas em falta:
+Primeiro, terá de tomar medidas para verificar se há datas em falta:
 
-1. Converter as datas para um formato de mês (são datas dos EUA, então o formato é `MM/DD/YYYY`).
-2. Extrair o mês para uma nova coluna.
+1. Converta as datas para o formato de mês (estas são datas dos EUA, por isso o formato é `MM/DD/YYYY`).
+2. Extraia o mês para uma nova coluna.
 
 Abra o ficheiro _notebook.ipynb_ no Visual Studio Code e importe a folha de cálculo para um novo dataframe Pandas.
 
-1. Use a função `head()` para ver as primeiras cinco linhas.
+1. Utilize a `head()` função para ver as primeiras cinco linhas.
 
     ```python
     import pandas as pd
@@ -64,28 +64,28 @@ Abra o ficheiro _notebook.ipynb_ no Visual Studio Code e importe a folha de cál
     pumpkins.head()
     ```
 
-    ✅ Que função usaria para ver as últimas cinco linhas?
+    ✅ Que função utilizaria para ver as últimas cinco linhas?
 
-1. Verifique se existe dados em falta no dataframe atual:
+1. Verifique se há dados em falta no dataframe atual:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Existem dados em falta, mas talvez isso não importe para a tarefa em mãos.
+    Há dados em falta, mas talvez isso não seja relevante para a tarefa em questão.
 
-1. Para tornar o seu dataframe mais fácil de trabalhar, selecione apenas as colunas que precisa, usando a função `loc` que extrai do dataframe original um grupo de linhas (passado como primeiro parâmetro) e colunas (passado como segundo parâmetro). A expressão `:` no exemplo abaixo significa "todas as linhas".
+1. Para facilitar o trabalho com o dataframe, selecione apenas as colunas necessárias, utilizando a `loc` função que extrai do dataframe original um grupo de linhas (passado como primeiro parâmetro) e colunas (passado como segundo parâmetro). A expressão `:` no exemplo abaixo significa «todas as linhas».
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### Segundo, determinar o preço médio da abóbora
+### Segundo, determine o preço médio das abóboras
 
-Pense em como determinar o preço médio de uma abóbora num dado mês. Que colunas escolheria para esta tarefa? Dica: vai precisar de 3 colunas.
+Pense em como determinar o preço médio de uma abóbora num determinado mês. Que colunas escolheria para esta tarefa? Sugestão: vai precisar de 3 colunas.
 
-Solução: faça a média das colunas `Low Price` e `High Price` para preencher a nova coluna Price, e converta a coluna Date para mostrar apenas o mês. Felizmente, de acordo com a verificação acima, não há dados em falta para datas ou preços.
+Solução: calcule a média das colunas `Low Price` e `High Price` para preencher a nova coluna Price e converta a coluna Date para apresentar apenas o mês. Felizmente, segundo a verificação acima, não há dados em falta nas datas nem nos preços.
 
 1. Para calcular a média, adicione o seguinte código:
 
@@ -96,37 +96,37 @@ Solução: faça a média das colunas `Low Price` e `High Price` para preencher 
 
     ```
 
-   ✅ Sinta-se à vontade para imprimir qualquer dado que queira verificar usando `print(month)`.
+   ✅ Se quiser, imprima quaisquer dados que pretenda verificar utilizando `print(month)`.
 
-2. Agora, copie os seus dados convertidos para um dataframe Pandas novo:
+2. Agora, copie os dados convertidos para um dataframe Pandas novo:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Imprimir o seu dataframe mostrará um conjunto de dados limpo e arrumado sobre o qual poderá construir o seu novo modelo de regressão.
+    Ao imprimir o dataframe, verá um conjunto de dados limpo e organizado no qual poderá criar o novo modelo de regressão.
 
-### Mas espere! Há algo estranho aqui
+### Mas espere! Há aqui algo estranho
 
-Se olhar para a coluna `Package`, as abóboras são vendidas de várias formas. Algumas são vendidas em medidas de '1 1/9 bushel', outras de '1/2 bushel', algumas por abóbora, outras por libra, e algumas em caixas grandes com larguras variadas.
+Se observar a coluna `Package` , verá que as abóboras são vendidas em muitos formatos diferentes. Algumas são vendidas em medidas de '1 1/9 bushels', outras em medidas de '1/2 bushels'; algumas são vendidas à unidade, outras à libra e outras ainda em grandes caixas com larguras variadas.
 
-> Parece ser muito difícil pesar abóboras de forma consistente
+> Parece ser muito difícil pesar as abóboras de forma consistente
 
-Analisando os dados originais, é interessante que qualquer coisa com `Unit of Sale` igual a 'EACH' ou 'PER BIN' também tenha o tipo de `Package` por polegada, por caixa ou 'cada'. Parece realmente difícil pesar abóboras de forma consistente, por isso vamos filtrá-las selecionando apenas as abóboras com a string 'bushel' na coluna `Package`.
+Ao analisar os dados originais, é curioso que tudo o que tem `Unit of Sale` igual a 'EACH' ou 'PER BIN' também tenha o tipo `Package` por polegada, por caixa ou «cada». Parece ser muito difícil pesar as abóboras de forma consistente, por isso vamos filtrá-las, selecionando apenas as que têm a cadeia de caracteres «bushel» na coluna `Package` .
 
-1. Adicione um filtro no topo do ficheiro, sob a importação inicial do .csv:
+1. Adicione um filtro no início do ficheiro, por baixo da importação inicial do .csv:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Se imprimir os dados agora, verá que está a obter apenas cerca de 415 linhas de dados contendo abóboras vendidas por bushel.
+    Se imprimir os dados agora, verá que está a obter apenas cerca de 415 linhas de dados com abóboras vendidas por bushel.
 
-### Mas espere! Ainda há mais a fazer
+### Mas espere! Ainda falta mais uma coisa
 
-Reparou que a quantia de bushel varia por linha? Precisa de normalizar o preço para mostrar o preço por bushel, então faça alguns cálculos para padronizar isso.
+Reparou que a quantidade em bushels varia de linha para linha? Tem de normalizar os preços para os apresentar por bushel, por isso faça alguns cálculos para os uniformizar.
 
-1. Adicione estas linhas depois do bloco que cria o dataframe new_pumpkins:
+1. Adicione estas linhas depois do bloco que cria o dataframe new_pumpkins :
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Reparou que a quantia de bushel varia por linha? Precisa de normalizar o preço 
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Segundo [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), o peso de um bushel depende do tipo de produto, pois é uma medida de volume. "Um bushel de tomates, por exemplo, deve pesar 56 libras... Folhas e verdes ocupam mais espaço com menos peso, por isso um bushel de espinafres pesa apenas 20 libras." É tudo bastante complicado! Vamos deixar de lado a conversão de bushel para libra e, em vez disso, preço por bushel. Todo este estudo de bushels de abóboras, porém, demonstra a importância de compreender a natureza dos seus dados!
+✅ De acordo com [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), o peso de um bushel depende do tipo de produto, pois trata-se de uma medida de volume. «Um bushel de tomates, por exemplo, deverá pesar 56 libras... As folhas e as verduras ocupam mais espaço e pesam menos, por isso um bushel de espinafres pesa apenas 20 libras.» É tudo bastante complicado! Não vamos preocupar-nos em converter bushels em libras; em vez disso, vamos calcular o preço por bushel. Todo este estudo dos bushels de abóboras serve, porém, para mostrar como é importante compreender a natureza dos seus dados!
 
-Agora pode analisar o preço por unidade baseado na medida de bushel. Se imprimir os dados mais uma vez, verá como estão padronizados.
+Agora, pode analisar os preços por unidade com base na medida em bushels. Se voltar a imprimir os dados, verá que estão uniformizados.
 
-✅ Reparou que as abóboras vendidas por meio bushel são muito caras? Consegue perceber porquê? Dica: as abóboras pequenas são muito mais caras do que as grandes, provavelmente porque há muito mais delas por bushel, dado o espaço inutilizado ocupado por uma grande abóbora oca para torta.
+✅ Reparou que as abóboras vendidas em meios bushels são muito caras? Consegue perceber porquê? Sugestão: as abóboras pequenas são muito mais caras do que as grandes, provavelmente porque cabem muitas mais num bushel, devido ao espaço não utilizado que uma grande abóbora oca para tartes ocupa.
 
-## Estratégias de Visualização
+## Estratégias de visualização
 
-Parte do papel do cientista de dados é demonstrar a qualidade e a natureza dos dados com que trabalha. Para isso, frequentemente cria visualizações interessantes, ou gráficos, diagramas e gráficos, mostrando vários aspetos dos dados. Desta forma, conseguem mostrar visualmente relações e lacunas que, de outro modo, são difíceis de detectar.
+Uma das funções de um cientista de dados é demonstrar a qualidade e a natureza dos dados com que trabalha. Para isso, cria frequentemente visualizações interessantes, como gráficos e diagramas, que mostram diferentes aspetos dos dados. Desta forma, consegue apresentar visualmente relações e lacunas que, de outro modo, seriam difíceis de detetar.
 
-[![ML para iniciantes - Como Visualizar Dados com Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML para iniciantes - Como Visualizar Dados com Matplotlib")
+[![Aprendizagem automática para principiantes - Como visualizar dados com Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Clique na imagem acima para um vídeo curto a trabalhar a visualização dos dados para esta lição.
+> 🎥 Clique na imagem acima para ver um vídeo breve sobre a visualização dos dados desta lição.
 
-As visualizações também podem ajudar a determinar a técnica de machine learning mais apropriada para os dados. Um gráfico de dispersão que parece seguir uma linha, por exemplo, indica que os dados são bons candidatos para um exercício de regressão linear.
+As visualizações também podem ajudar a determinar a técnica de aprendizagem automática mais adequada aos dados. Por exemplo, um gráfico de dispersão que parece seguir uma linha indica que os dados são adequados para um exercício de regressão linear.
 
-Uma biblioteca de visualização de dados que funciona bem em notebooks Jupyter é [Matplotlib](https://matplotlib.org/) (que também viu na lição anterior).
+Uma biblioteca de visualização de dados que funciona bem em notebooks Jupyter é a [Matplotlib](https://matplotlib.org/) (que também viu na lição anterior).
 
-> Ganhe mais experiência em visualização de dados nestes [tutoriais](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Pratique mais a visualização de dados com [estes tutoriais](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Exercício - experimente com Matplotlib
+## Exercício - experimentar com Matplotlib
 
-Tente criar alguns gráficos básicos para exibir o novo dataframe que acabou de criar. O que mostraria um gráfico de linha básico?
+Experimente criar alguns gráficos básicos para apresentar o novo dataframe que acabou de criar. O que mostraria um gráfico de linhas básico?
 
-1. Importe Matplotlib no topo do ficheiro, abaixo da importação do Pandas:
+1. Importe Matplotlib no início do ficheiro, por baixo da importação de Pandas:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Corra novamente todo o notebook para atualizar.
-1. No final do notebook, adicione uma célula para plotar os dados como um boxplot:
+1. Volte a executar o notebook inteiro para atualizar os dados.
+1. Na parte inferior do notebook, adicione uma célula para representar os dados num diagrama de caixa:
 
     ```python
     price = new_pumpkins.Price
@@ -174,34 +174,34 @@ Tente criar alguns gráficos básicos para exibir o novo dataframe que acabou de
     plt.show()
     ```
 
-    ![Um gráfico de dispersão mostrando a relação entre preço e mês](../../../../translated_images/pt-PT/scatterplot.b6868f44cbd2051c.webp)
+    ![Gráfico de dispersão que mostra a relação entre o preço e o mês](../../../../translated_images/pt-PT/scatterplot.b6868f44cbd2051c.webp)
 
-    Este é um gráfico útil? Algo nele o surpreende?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Não é particularmente útil, pois tudo o que faz é mostrar os seus dados como uma dispersão de pontos num dado mês.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Torná-lo útil
+### Torne-o útil
 
-Para que os gráficos exibam dados úteis, normalmente é preciso agrupar os dados de alguma forma. Vamos tentar criar um gráfico onde o eixo y mostra os meses e os dados demonstram a distribuição dos valores.
+Para que os gráficos apresentem dados úteis, geralmente é necessário agrupar os dados de alguma forma. Vamos tentar criar um gráfico em que o eixo y apresenta os meses e os dados mostram a distribuição dos valores.
 
-1. Adicione uma célula para criar um gráfico de barras agrupado:
+1. Adicione uma célula para criar um gráfico de barras agrupadas:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Um gráfico de barras mostrando a relação entre preço e mês](../../../../translated_images/pt-PT/barchart.a833ea9194346d76.webp)
+    ![Gráfico de barras que mostra a relação entre o preço e o mês](../../../../translated_images/pt-PT/barchart.a833ea9194346d76.webp)
 
-    Esta é uma visualização de dados mais útil! Parece indicar que o preço mais alto das abóboras ocorre em setembro e outubro. Isso corresponde à sua expectativa? Porquê?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Exercício - experimente com Seaborn
+## Exercício - experimentar com Seaborn
 
-O Matplotlib é poderoso, mas pode exigir muito código para produzir um gráfico polido. [Seaborn](https://seaborn.pydata.org/) é uma biblioteca construída _em cima de_ Matplotlib desenhada para visualização estatística de dados. Trabalha diretamente com dataframes Pandas, aplica estilos padrão atraentes, e deixa criar gráficos informativos com muito menos código. Como o Seaborn retorna objetos Matplotlib, pode ainda usar tudo o que já sabe sobre Matplotlib para ajustar o resultado.
+Matplotlib é uma ferramenta poderosa, mas pode exigir muito código para produzir um gráfico bem apresentado. [Seaborn](https://seaborn.pydata.org/) é uma biblioteca criada _sobre a_ Matplotlib, concebida para a visualização estatística de dados. Funciona diretamente com dataframes Pandas, aplica estilos predefinidos apelativos e permite criar gráficos informativos com muito menos código. Como Seaborn devolve objetos Matplotlib, continua a poder utilizar tudo o que já sabe sobre Matplotlib para aperfeiçoar o resultado.
 
-> Se ainda não instalou o Seaborn, instale-o com `pip install seaborn`.
+> Se ainda não tiver Seaborn instalado, instale-o com `pip install seaborn`.
 
-1. Importe Seaborn no topo do notebook, abaixo das outras importações. Convencionalmente é importado como `sns`:
+1. Importe Seaborn no início do notebook, por baixo das outras importações. Por convenção, é importado como `sns`:
 
     ```python
     import seaborn as sns
@@ -209,48 +209,47 @@ O Matplotlib é poderoso, mas pode exigir muito código para produzir um gráfic
 
 ### Gráficos de dispersão para mostrar relações
 
-Uma grande parte da exploração de dados antes de construir um modelo é procurar _relações_ entre variáveis. Um [gráfico de dispersão](https://en.wikipedia.org/wiki/Scatter_plot) é uma das melhores ferramentas para isso: se os pontos parecem seguir uma linha, as duas variáveis podem estar correlacionadas, o que é um bom sinal de que um modelo de regressão linear pode funcionar.
+Uma parte importante da exploração dos dados antes de criar um modelo consiste em procurar _relações_ entre variáveis. Um [gráfico de dispersão](https://en.wikipedia.org/wiki/Scatter_plot) é uma das melhores ferramentas para isso: se os pontos parecerem seguir uma linha, as duas variáveis poderão estar correlacionadas, o que é um bom indício de que um modelo de regressão linear poderá funcionar.
 
-1. Recrie o gráfico de dispersão preço-mês anterior, desta vez usando a função [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) do Seaborn (gráfico relacional), que trabalha diretamente com as colunas do seu dataframe:
+1. Recrie o gráfico de dispersão da relação entre o preço e o mês apresentado anteriormente, desta vez utilizando o [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (gráfico relacional)do Seaborn, que funciona diretamente com as colunas do dataframe:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Um gráfico de dispersão Seaborn mostrando a relação entre preço e mês](../../../../translated_images/pt-PT/relplot.a03837d8f0329cec.webp)
+    ![Gráfico de dispersão do Seaborn que mostra a relação entre o preço e o mês](../../../../translated_images/pt-PT/relplot.a03837d8f0329cec.webp)
 
-    Repare como passa os _nomes das colunas_ e o dataframe, e o Seaborn cuida dos rótulos dos eixos para si.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Pode mudar para um gráfico de linha passando `kind="line"`. O Seaborn até desenha uma banda sombreada mostrando o intervalo de confiança em torno da linha:
+2. Pode mudar para um gráfico de linhas passando `kind="line"`. O Seaborn também desenha uma faixa sombreada que mostra o intervalo de confiança em torno da linha:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Um gráfico de linhas Seaborn mostrando a relação entre preço e mês](../../../../translated_images/pt-PT/lineplot.f9034ba47b1e30ee.webp)
+    ![Gráfico de linhas do Seaborn que mostra a relação entre o preço e o mês](../../../../translated_images/pt-PT/lineplot.f9034ba47b1e30ee.webp)
 
-    Estes dados em particular são bastante ruidosos, então um gráfico de linhas não é a escolha mais clara aqui — mas mostra como é fácil mudar o tipo de gráfico no Seaborn.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
 ### Gráficos de barras para mostrar distribuições
 
+Anteriormente, agrupou os dados manualmente para criar um gráfico de barras com o Matplotlib. O [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (gráfico categórico) pode fazer o agrupamento e a agregação por si. Por predefinição, `kind="bar"` mostra a média de cada categoria, juntamente com uma linha preta que indica o intervalo de confiança.
 
-Anteriormente, agrupaste os dados manualmente para criar um gráfico de barras com Matplotlib. O [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (gráfico categórico) do Seaborn pode fazer o agrupamento e agregação por ti. Por defeito, `kind="bar"` mostra a média de cada categoria juntamente com uma linha preta indicando o intervalo de confiança.
-
-1. Cria um gráfico de barras do preço médio por mês:
+1. Crie um gráfico de barras do preço médio por mês:
 
     ```python
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Um gráfico de barras do Seaborn que mostra a distribuição do preço por mês](../../../../translated_images/pt-PT/catplot.e73fc35fdf96242b.webp)
+    ![Um gráfico de barras do Seaborn que mostra a distribuição dos preços por mês](../../../../translated_images/pt-PT/catplot.e73fc35fdf96242b.webp)
 
-    Isto confirma o que viste com Matplotlib — os preços atingem o pico em setembro e outubro — mas o Seaborn também visualiza o quanto o preço _varia_ dentro de cada mês.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
 ### Mapas de calor para mostrar correlações
 
-Gráficos de dispersão comparam duas variáveis de cada vez. Quando tens várias colunas numéricas, um [mapa de calor](https://en.wikipedia.org/wiki/Heat_map) permite ver a força da relação entre _todos_ os pares de colunas ao mesmo tempo. Esta é uma forma comum de identificar quais as características mais correlacionadas antes de escolher o que alimentar num modelo (e o mesmo tipo de gráfico é depois usado para mostrar matrizes de confusão em classificação).
+Os gráficos de dispersão comparam duas variáveis de cada vez. Quando tem várias colunas numéricas, um [mapa de calor](https://en.wikipedia.org/wiki/Heat_map) permite-lhe ver a intensidade da relação entre _cada_ par de colunas de uma só vez. Esta é uma forma comum de identificar as características mais correlacionadas antes de escolher quais fornecer a um modelo (e o mesmo tipo de gráfico é utilizado mais tarde para apresentar matrizes de confusão em tarefas de classificação).
 
-1. Constrói uma matriz de correlação com Pandas, depois desenha-a com o [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html) do Seaborn. A opção `annot=True` imprime os valores de correlação em cada célula:
+1. Crie uma matriz de correlação com o Pandas e, em seguida, represente-a com o [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html)do Seaborn. A opção `annot=True` apresenta os valores de correlação em cada célula:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
@@ -259,32 +258,32 @@ Gráficos de dispersão comparam duas variáveis de cada vez. Quando tens vária
 
     ![Um mapa de calor do Seaborn que mostra as correlações entre as colunas numéricas](../../../../translated_images/pt-PT/heatmap.bd98dce43b404c57.webp)
 
-    Valores próximos de `1` (ou `-1`) significam que as colunas estão fortemente correlacionadas _linearmente_. Repara como `Low Price` e `High Price` estão quase perfeitamente correlacionados. `Month`, por outro lado, mostra apenas uma fraca correlação linear com o preço — apesar do gráfico de barras acima revelar um claro pico sazonal em setembro e outubro. Essa é uma lição importante: o coeficiente de correlação mede apenas relações _em linha reta_, pelo que pode não detetar padrões sazonais ou outros não lineares. ✅ Por que é útil olhar para um mapa de calor *e* gráficos como o gráfico de barras antes de decidir quais colunas usar?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib ou Seaborn?
 
-Ambas as bibliotecas valem a pena conhecer:
+Vale a pena conhecer ambas as bibliotecas:
 
-- **Matplotlib** dá-te controlo detalhado sobre cada elemento de um gráfico e é a base sobre a qual quase todas as outras bibliotecas Python de plotagem são construídas.
-- **Seaborn** fornece funções de nível superior e padrões atraentes para gráficos estatísticos, funciona diretamente com dataframes e é frequentemente mais rápido para análise exploratória de dados.
+- **O Matplotlib** oferece-lhe um controlo minucioso sobre cada elemento de um gráfico e é a base sobre a qual se apoiam quase todas as outras bibliotecas de gráficos Python.
+- **O Seaborn** disponibiliza funções de nível superior e predefinições apelativas para gráficos estatísticos, funciona diretamente com DataFrames e é muitas vezes mais rápido para a análise exploratória de dados.
 
-Um fluxo de trabalho comum é usar o Seaborn para explorar rapidamente os dados, depois passar para Matplotlib quando precisares de personalizar os detalhes.
+Um fluxo de trabalho comum consiste em recorrer ao Seaborn para explorar rapidamente os dados e, depois, passar para o Matplotlib quando precisar de personalizar os detalhes.
 
 ---
 
 ## 🚀Desafio
 
-Explora os diferentes tipos de visualização que Matplotlib e Seaborn oferecem. Quais os tipos mais apropriados para problemas de regressão?
+Explore os diferentes tipos de visualização disponibilizados pelo Matplotlib e pelo Seaborn. Que tipos são mais adequados para problemas de regressão?
 
-## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/)
+## [Questionário pós-aula](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Revisão & Auto-estudo
+## Revisão e estudo autónomo
 
-Dá uma vista de olhos nas várias formas de visualizar dados. Faz uma lista das várias bibliotecas disponíveis e nota quais são melhores para certos tipos de tarefas, por exemplo visualizações 2D vs. visualizações 3D. O que descobres?
+Explore as muitas formas de visualizar dados. Faça uma lista das várias bibliotecas disponíveis e indique quais são as melhores para cada tipo de tarefa, por exemplo, visualizações 2D ou 3D. O que descobre?
 
-## Tarefa
+## Trabalho prático
 
-[Explorar visualização](assignment.md)
+[Explorar a visualização de dados](assignment.md)
 
 ---
 
