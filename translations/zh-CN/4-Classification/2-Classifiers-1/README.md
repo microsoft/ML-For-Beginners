@@ -1,17 +1,17 @@
-# Cuisine classifiers 1
+# 美食分类器 1
 
-在本课中，您将使用上一课中保存的关于菜系的平衡、干净数据集。
+在本课中，你将使用上一课保存的数据集，其中包含经过清理且类别不平衡的美食数据。
 
-您将使用该数据集和各种分类器来_根据一组食材预测给定的国家菜系_。在此过程中，您将进一步了解算法在分类任务中的一些应用方式。
+你将使用此数据集和多种分类器来 _根据一组食材预测某个国家或地区的美食_. 在此过程中，你还将进一步了解算法如何用于分类任务。
 
-## [课前测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课前测验](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # 准备工作
 
-假设您已经完成了[第1课](../1-Introduction/README.md)，请确保在这四节课的根目录 `/data` 文件夹下存在一个_cleaned_cuisines.csv_文件。
+假设你已完成 [第 1 课](../1-Introduction/README.md)，请确保有一个 _已清理的_cuisines.csv_ 文件位于这四节课的根 `/data` 目录中。
 
-## 练习 - 预测国家菜系
+## 练习 - 预测某个国家或地区的美食
 
-1. 在本课的_notebook.ipynb_文件夹中，导入该文件以及 Pandas 库：
+1. 在本课的 _notebook.ipynb_ 文件夹中，导入该文件和 Pandas 库：
 
     ```python
     import pandas as pd
@@ -30,24 +30,25 @@
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. 现在，导入更多库：
+1. 现在，再导入几个库：
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. 将X和y变量划分为两个数据框用于训练。`cuisine` 可以作为标签数据框：
+1. 将 X 和 y 坐标拆分到两个数据框中，用于训练。 `cuisine` 可以作为标签数据框：
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    它看起来像这样：
+    结果如下所示：
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. 删除 `Unnamed: 0` 和 `cuisine` 列，调用 `drop()`。将剩余数据另存为训练特征：
+1. 删除该 `Unnamed: 0` 列和 `cuisine` 列，并将其命名为 `drop()`。将其余数据保存为可训练特征：
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    你的特征看起来像这样：
+    你的特征如下所示：
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,115 +76,127 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-现在，您已经准备好训练模型了！
+现在，你已准备好训练模型了!
 
 ## 选择分类器
 
-既然数据已经清理好并准备好训练，您需要决定使用哪种算法。
+现在，数据已经清理完毕并可用于训练，你需要决定使用哪种算法。 
 
-Scikit-learn 将分类归类为监督学习，在该类别下您会发现许多分类方法。[种类繁多](https://scikit-learn.org/stable/supervised_learning.html) 初看令人眼花缭乱。以下方法都包括分类技术：
+Scikit-learn 将分类归入监督学习，在这一类别中，你会发现许多分类方法。 [种类繁多](https://scikit-learn.org/stable/supervised_learning.html) 乍看之下令人眼花缭乱。以下方法都包含分类技术：
 
 - 线性模型
 - 支持向量机
 - 随机梯度下降
-- 最近邻居
+- 最近邻
 - 高斯过程
 - 决策树
-- 集成方法（投票分类器）
-- 多类和多输出算法（多类和多标签分类，多类-多输出分类）
+- 集成方法 (投票分类器)
+- 多类别和多输出算法 (多类别和多标签分类、多类别多输出分类)
 
-> 您也可以使用[神经网络进行分类](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)，但这超出本课范围。
+> 你还可以使用 [神经网络对数据进行分类](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)，但这超出了本课的范围。
 
-### 选择哪个分类器？
+### 该选择哪种分类器？
 
-那么，应该选择哪个分类器？通常，运行多个分类器然后寻找好的结果是测试方法之一。Scikit-learn 提供了一个[并排比较](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html)的示例数据集，对比了 KNeighbors、两种 SVC、GaussianProcessClassifier、DecisionTreeClassifier、RandomForestClassifier、MLPClassifier、AdaBoostClassifier、GaussianNB 和 QuadraticDiscrinationAnalysis，并以图形方式展示结果：
+那么，你应该选择哪种分类器？通常，逐一尝试几种分类器并寻找效果良好的结果是一种测试方法。Scikit-learn 提供了一个 [并排比较](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) ，在创建的数据集上比较 KNeighbors、两种 SVC、GaussianProcessClassifier、DecisionTreeClassifier、RandomForestClassifier、MLPClassifier、AdaBoostClassifier、GaussianNB 和 QuadraticDiscrinationAnalysis，并以可视化方式展示结果： 
 
-![comparison of classifiers](../../../../translated_images/zh-CN/comparison.edfab56193a85e7f.webp)
-> 由 Scikit-learn 文档生成的图表
+![分类器比较](../../../../translated_images/zh-CN/comparison.edfab56193a85e7f.webp)
+> 根据 Scikit-learn 文档生成的图表
 
-> AutoML 通过在云端运行这些比较问题，帮你轻松解决此问题，助你为数据选择最佳算法。试试[这里](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML 通过在云端运行这些比较，妥善解决了这个问题，让你可以为数据选择最佳算法。点击 [此处](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### 更好的方法
 
-不过，比胡乱猜测更好的方法是参考这个可下载的[机器学习备忘单](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)。在这里，我们发现针对多类问题，有一些选择：
+不过，比起盲目猜测，更好的方法是参考这份可下载的 [机器学习速查表](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)。在这里，我们会发现，对于多类别问题，有几种可选方案：
 
-![cheatsheet for multiclass problems](../../../../translated_images/zh-CN/cheatsheet.07a475ea444d2223.webp)
-> 微软算法备忘单中的一部分，详述多类分类选项
+![多类别问题速查表](../../../../translated_images/zh-CN/cheatsheet.07a475ea444d2223.webp)
+> Microsoft 算法速查表中的一部分，介绍了多类别分类选项
 
-✅ 下载此备忘单，打印并挂在墙上！
+✅ 下载这份速查表，将它打印出来并挂在墙上!
 
-### 推理
+### 分析思路
 
-让我们看是否可以根据已有的限制推理不同的方法：
+让我们根据现有的限制，尝试推理出不同方法是否可行：
 
-- <strong>神经网络过于庞大</strong>。鉴于我们干净但数据量少的数据集，以及局域笔记本的本地训练，神经网络过于庞大，不适合此任务。
-- <strong>不是两类分类器</strong>。我们不使用二分类器，所以排除了一对多方法。
-- <strong>决策树或逻辑回归可能适用</strong>。决策树可能行得通，或者使用逻辑回归处理多类数据。
-- <strong>多类提升决策树解决不同问题</strong>。多类提升决策树更适合非参数任务，例如设计排名的任务，因此对我们并不适用。
+- <strong>神经网络的开销过大</strong>. 考虑到我们的数据集干净但规模很小，而且我们通过笔记本在本地运行训练，神经网络对于这项任务来说开销过大。
+- <strong>二分类器需要采用多类别策略</strong>. 我们可以使用一对多策略，为每种美食训练一个二分类器，将该类与其他所有类别区分开。
+- <strong>决策树或逻辑回归可能适用</strong>. 决策树可能适用，多类别数据也可以使用逻辑回归。 
+- <strong>多类别提升决策树解决的是不同的问题</strong>. 多类别提升决策树最适用于非参数任务，例如旨在构建排名的任务，因此不适用于我们。
 
-### 使用 Scikit-learn
+### 使用 Scikit-learn 
 
-我们将使用 Scikit-learn 来分析数据。但 Scikit-learn 中逻辑回归有多种用法。请看看它的[参数说明](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)。
+我们将使用 Scikit-learn 分析数据。不过，在 Scikit-learn 中使用逻辑回归有许多方法。请查看要传入的 [参数](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-实质上有两个重要参数需要指定：`multi_class` 和 `solver`，分别用于控制多分类方案和求解算法。并非所有 `solver` 都能与所有 `multi_class` 组合使用。
+我们需要选择一种多类别策略，并设置一个 `solver` 参数，然后让 Scikit-learn 执行逻辑回归。求解器决定使用哪种算法来拟合模型。 `multi_class` 参数在 Scikit-learn 1.5 中已弃用，之后也已移除，因此我们使用 `OneVsRestClassifier` 来显式选择一对多策略。
 
-文档说明，在多类情况下，训练算法：
+根据文档，在多类别情况下，训练算法会：
 
-- **使用一对多（OvR）方案**，如果 `multi_class` 设为 `ovr`
-- <strong>使用交叉熵损失</strong>，如果 `multi_class` 设为 `multinomial`。（当前 `multinomial` 仅被 `'lbfgs'`, `'sag'`, `'saga'`, `'newton-cg'` 求解器支持）"
+- **在 (OvR) 方案中使用一对多** 当 `LogisticRegression` 被封装在 [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)中时。此方法会为每个类别训练一个二分类器，使我们能够使用只支持二分类的 `liblinear` 求解器。
+- <strong>使用多项式交叉熵损失</strong> 当 `LogisticRegression` 直接与支持多类别分类的求解器搭配使用时，例如 `lbfgs`, `sag`, `saga`或 `newton-cg`.
 
-> 🎓 此处的“scheme”（方案）可以是“ovr”（一对多）或“multinomial”（多项式）。由于逻辑回归本质上设计为二分类，这些方案帮助它更好地处理多类分类任务。[来源](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 此处的“方案”可以是“ovr”（ (一对多) ）或“multinomial”（多项式）。由于逻辑回归本质上是为支持二分类而设计的，这些方案可以帮助它更好地处理多类别分类任务。 [来源](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 “solver” 指的是“在优化问题中使用的算法”。[来源](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)
+> 🎓 “求解器”定义为“优化问题中要使用的算法”。 [来源](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn 提供下表说明不同求解器如何处理不同数据结构带来的挑战：
+Scikit-learn 提供了下表，用于说明求解器如何应对不同类型数据结构所带来的挑战：
 
-![solvers](../../../../translated_images/zh-CN/solvers.5fc648618529e627.webp)
+![求解器](../../../../translated_images/zh-CN/solvers.5fc648618529e627.webp)
 
 ## 练习 - 拆分数据
 
-由于您最近在前一课学习了逻辑回归，我们可专注于逻辑回归作为首次训练尝试。调用 `train_test_split()` 将数据拆分为训练组和测试组：
+在第一次训练尝试中，我们可以重点使用逻辑回归，因为你最近在之前的一课中学过它。
+通过调用 `train_test_split()`将数据拆分为训练集和测试集，同时使用 `stratify`保留各类别的比例。然后仅对训练数据应用 SMOTE：
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
+
+切勿对测试集重新采样：测试集应只包含具有自然类别分布的原始配方。在拆分之前应用 SMOTE 会导致训练集和测试集之间的信息泄漏，并可能使评估分数虚高。
 
 ## 练习 - 应用逻辑回归
 
-由于使用的是多分类情况，需要选择使用哪个_方案_以及设置哪个_求解器_。使用带有多类设置和<strong>liblinear</strong>求解器的 LogisticRegression 进行训练。
+由于你处理的是多类别情况，因此需要选择要使用的 _方案_ 以及要设置的 _求解器_ 。将 LogisticRegression 封装在 OneVsRestClassifier 中，并使用 **liblinear** 求解器进行训练。
 
-1. 创建一个 `multi_class` 设为 `ovr`，`solver` 设为 `liblinear` 的逻辑回归：
+1. 创建一个一对多逻辑回归模型，并将求解器设置为 `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ 尝试使用 `lbfgs` 这类常被设为默认的求解器
+    ✅ 尝试使用其他求解器，例如 `lbfgs`，它通常是默认设置
 
-    > 注意，当需要时，使用 Pandas 的[`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html)函数将数据扁平化。
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    准确率超过 **80%**，效果不错！
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. 通过测试一行数据（第50行）来查看该模型的实际表现：
+1. 你可以通过测试一行数据来查看该模型的实际表现 (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    打印结果如下：
+    结果如下：
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ 尝试使用不同行号并检查结果
-1. 深入挖掘，您可以检查此预测的准确性：
+   ✅ 尝试其他行号并查看结果
+
+1. 深入探究一下，你可以检查此预测的准确性：
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -195,52 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    结果被打印出来——印度菜是模型的最佳猜测，且概率较高：
+    结果如下——模型最有可能的预测是韩餐，且概率较高：
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ 你能解释为什么模型相当确信这是印度菜吗？
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. 通过打印分类报告获取更多细节，就像你在回归课程中所做的那样：
+1. 像在回归课程中那样，打印分类报告以获取更多详细信息：
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | 精确率 | 召回率 | F1 分数 | 支持数 |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | 中餐      | 0.72      | 0.71   | 0.72     | 133     |
+    | 印度菜       | 0.92      | 0.95   | 0.94     | 179     |
+    | 日本料理     | 0.62      | 0.68   | 0.65     | 96      |
+    | 韩餐       | 0.85      | 0.77   | 0.81     | 240     |
+    | 泰餐         | 0.70      | 0.77   | 0.73     | 87      |
+    | 准确率     |           |        | 0.79     | 735     |
+    | 宏平均    | 0.76      | 0.78   | 0.77     | 735     |
+    | 加权平均 | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀挑战
 
-在本课中，您使用清理过的数据构建了一个机器学习模型，该模型可以根据一系列配料预测国家菜系。花些时间阅读 Scikit-learn 提供的众多数据分类选项。深入了解“solver”的概念，以理解其背后的工作原理。
+在本课中，你使用清理后的数据构建了一个机器学习模型，该模型可以根据一系列食材预测菜肴所属的国家或地区。花些时间阅读 Scikit-learn 提供的各种数据分类方法。深入了解“求解器”这一概念，以理解幕后发生的事情。
 
-## [课后测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课后测验](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
 ## 复习与自学
 
-深入研究[这节课](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)中逻辑回归背后的数学原理  
-## 作业
+进一步了解逻辑回归背后的数学原理，请参阅 [本课](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## 作业 
 
-[学习解算器](assignment.md)
+[学习各种求解器](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文档使用 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保准确性，但请注意，自动翻译可能包含错误或不准确之处。原始文档的母语版本应被视为权威来源。对于重要信息，建议采用专业人工翻译。对于因使用本翻译而引起的任何误解或误释，我们不承担任何责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
