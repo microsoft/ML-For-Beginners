@@ -1,18 +1,21 @@
-# Mfano Mpya wa SVR
+# Muundo mpya wa SVR
 
 ## Maelekezo [^1]
 
-Sasa kwa kuwa umeunda mfano wa SVR, unda mwingine mpya ukitumia data mpya (jaribu mojawapo ya [seti za data kutoka Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Eleza kazi yako katika daftari, onyesha data na mfano wako, na jaribu usahihi wake kwa kutumia michoro inayofaa na MAPE. Pia jaribu kurekebisha vigezo mbalimbali vya mfano na kutumia thamani tofauti za timesteps.
+Sasa kwa kuwa umeunda muundo wa SVR, unda mwingine kwa kutumia data mpya (jaribu mojawapo ya [seti hizi za data kutoka Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Andika maelezo ya kazi yako kwenye daftari, onyesha data na muundo wako kwa michoro, na ujaribu usahihi wake kwa kutumia michoro inayofaa na MAPE. Pia jaribu kubadilisha vigezo tofauti vya hyperparameter na kutumia thamani tofauti za vipindi vya muda.
+## Vigezo vya tathmini [^1]
 
-## Rubric [^1]
-
-| Kigezo   | Kiwango cha Juu                                              | Kiwango cha Kutosha                                      | Kinahitaji Kuboreshwa              |
+| Vigezo | Bora kabisa                                                    | Inayokubalika                                                  | Inahitaji kuboreshwa                   |
 | -------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------- |
-|          | Daftari linaonyeshwa likiwa na mfano wa SVR ulioundwa, kujaribiwa na kuelezwa kwa michoro na usahihi ulioonyeshwa. | Daftari linaloonyeshwa halijafafanuliwa au lina makosa. | Daftari lisilokamilika linaonyeshwa |
+|          | Daftari limewasilishwa likiwa na muundo wa SVR uliojengwa, uliojaribiwa na kuelezwa kwa michoro, pamoja na usahihi wake uliotajwa. | Daftari lililowasilishwa halina maelezo au lina hitilafu. | Daftari lisilokamilika limewasilishwa |
 
-[^1]: Maandishi katika sehemu hii yalitokana na [kazi kutoka ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
+
+
+[^1]:Maandishi katika sehemu hii yalitokana na [zoezi kutoka ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

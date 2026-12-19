@@ -2,15 +2,17 @@
 
 ## Pokyny
 
-Ve vaší firmě, uživatelské skupině nebo mezi vašimi přáteli či spolužáky si promluvte s někým, kdo pracuje profesionálně jako datový vědec. Napište krátkou práci (500 slov) o jejich každodenních činnostech. Jsou specialisté, nebo pracují jako „full stack“?
+Ve své firmě, ve skupině uživatelů nebo mezi přáteli či spolužáky si promluvte s někým, kdo pracuje jako datový vědec. Napište krátkou esej (500 slov) o jeho každodenní pracovní náplni. Je specialistou, nebo pracuje „full stack“?
 
-## Hodnotící kritéria
+## Kritéria hodnocení
 
-| Kritéria | Vynikající                                                                         | Přiměřené                                                        | Vyžaduje zlepšení     |
-| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------- |
-|          | Esej správné délky, s uvedenými zdroji, je předložena jako .doc soubor             | Esej má špatně uvedené zdroje nebo je kratší než požadovaná délka | Esej není předložena |
+| Kritéria | Vynikající                                                                            | Dostačující                                                           | Je třeba zlepšit     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Je odevzdána esej správného rozsahu s uvedenými zdroji ve formátu .doc | Esej má nedostatečně uvedené zdroje nebo je kratší, než je požadovaný rozsah | Esej nebyla odevzdána |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

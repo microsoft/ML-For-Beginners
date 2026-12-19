@@ -1,33 +1,33 @@
-# Mwongozo wa Kutatua Shida
+# Mwongozo wa Utatuzi wa Matatizo
 
-Mwongozo huu utakusaidia kutatua matatizo ya kawaida unayoweza kukutana nayo unapofanya kazi na mtaala wa Kujifunza Mashine kwa Kompyuta za Kuanza. Ikiwa huwezi kupata suluhisho hapa, tafadhali angalia [Majadiliano ya Discord](https://aka.ms/foundry/discord) au [fungua suala](https://github.com/microsoft/ML-For-Beginners/issues).
+Mwongozo huu utakusaidia kutatua matatizo ya kawaida unapofanya kazi na mtaala wa Machine Learning for Beginners. Ikiwa hutapata suluhisho hapa, tafadhali angalia [Majadiliano ya Discord](https://aka.ms/foundry/discord) au [fungua suala](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## Jedwali la Yaliyomo
+## Yaliyomo
 
-- [Masuala ya Usakinishaji](../..)
-- [Masuala ya Jupyter Notebook](../..)
-- [Masuala ya Vifurushi vya Python](../..)
-- [Masuala ya Mazingira ya R](../..)
-- [Masuala ya Programu ya Maswali](../..)
-- [Masuala ya Data na Njia za Faili](../..)
-- [Ujumbe wa Makosa ya Kawaida](../..)
-- [Masuala ya Utendaji](../..)
-- [Mazingira na Usanidi](../..)
+- [Matatizo ya Usakinishaji](#installation-issues)
+- [Matatizo ya Jupyter Notebook](#jupyter-notebook-issues)
+- [Matatizo ya Vifurushi vya Python](#python-package-issues)
+- [Matatizo ya Mazingira ya R](#r-environment-issues)
+- [Matatizo ya Programu ya Maswali](#quiz-application-issues)
+- [Matatizo ya Data na Njia za Faili](#data-and-file-path-issues)
+- [Ujumbe wa Kawaida wa Makosa](#common-error-messages)
+- [Matatizo ya Utendaji](#performance-issues)
+- [Mazingira na Mipangilio](#environment-and-configuration)
 
 ---
 
-## Masuala ya Usakinishaji
+## Matatizo ya Usakinishaji
 
 ### Usakinishaji wa Python
 
 **Tatizo**: `python: command not found`
 
 **Suluhisho**:
-1. Sakinisha Python 3.8 au toleo la juu zaidi kutoka [python.org](https://www.python.org/downloads/)
+1. Sakinisha Python 3.11 au toleo jipya zaidi kutoka [python.org](https://www.python.org/downloads/)
 2. Thibitisha usakinishaji: `python --version` au `python3 --version`
 3. Kwenye macOS/Linux, huenda ukahitaji kutumia `python3` badala ya `python`
 
-**Tatizo**: Matoleo mengi ya Python yanayosababisha migongano
+**Tatizo**: Matoleo mengi ya Python yanasababisha migongano
 
 **Suluhisho**:
 ```bash
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **Suluhisho**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -74,15 +74,16 @@ jupyter notebook --browser=chrome
 
 **Suluhisho**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Tatizo**: IRkernel haipatikani kwenye Jupyter
+**Tatizo**: IRkernel haipatikani katika Jupyter
 
 **Suluhisho**:
 ```r
@@ -93,24 +94,24 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Masuala ya Jupyter Notebook
+## Matatizo ya Jupyter Notebook
 
-### Masuala ya Kernel
+### Matatizo ya Kernel
 
-**Tatizo**: Kernel inazima au kuanzisha upya mara kwa mara
+**Tatizo**: Kernel huacha kufanya kazi au huanza upya mara kwa mara
 
 **Suluhisho**:
 1. Anzisha upya kernel: `Kernel → Restart`
 2. Futa matokeo na uanzishe upya: `Kernel → Restart & Clear Output`
-3. Angalia masuala ya kumbukumbu (tazama [Masuala ya Utendaji](../..))
-4. Jaribu kuendesha seli moja moja ili kubaini msimbo wenye tatizo
+3. Angalia matatizo ya kumbukumbu (tazama [Matatizo ya Utendaji](#performance-issues))
+4. Jaribu kuendesha visanduku kimoja baada ya kingine ili kutambua msimbo wenye tatizo
 
-**Tatizo**: Kernel isiyo sahihi imechaguliwa
+**Tatizo**: Kernel isiyo sahihi ya Python imechaguliwa
 
 **Suluhisho**:
 1. Angalia kernel ya sasa: `Kernel → Change Kernel`
 2. Chagua toleo sahihi la Python
-3. Ikiwa kernel haipo, tengeneza:
+3. Ikiwa kernel haipo, iunde:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
@@ -120,44 +121,44 @@ python -m ipykernel install --user --name=ml-env
 **Suluhisho**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Masuala ya Seli za Notebook
+### Matatizo ya Visanduku vya Notebook
 
-**Tatizo**: Seli zinaendesha lakini hazionyeshi matokeo
-
-**Suluhisho**:
-1. Angalia ikiwa seli bado inaendesha (angalia kiashiria cha `[*]`)
-2. Anzisha upya kernel na uendeshe seli zote: `Kernel → Restart & Run All`
-3. Angalia console ya kivinjari kwa makosa ya JavaScript (F12)
-
-**Tatizo**: Seli haziwezi kuendeshwa - hakuna majibu unapobofya "Run"
+**Tatizo**: Visanduku vinaendeshwa lakini havionyeshi matokeo
 
 **Suluhisho**:
-1. Angalia ikiwa seva ya Jupyter bado inaendesha kwenye terminal
-2. Pakia upya ukurasa wa kivinjari
+1. Angalia kama kisanduku bado kinaendeshwa (tafuta `[*]` kiashiria)
+2. Anzisha upya kernel na uendeshe visanduku vyote: `Kernel → Restart & Run All`
+3. Angalia hitilafu za JavaScript kwenye dashibodi ya kivinjari (F12)
+
+**Tatizo**: Haiwezekani kuendesha visanduku - hakuna kinachotokea unapobofya "Run"
+
+**Suluhisho**:
+1. Angalia kama seva ya Jupyter bado inaendeshwa kwenye terminal
+2. Onyesha upya ukurasa wa kivinjari
 3. Funga na ufungue tena notebook
 4. Anzisha upya seva ya Jupyter
 
 ---
 
-## Masuala ya Vifurushi vya Python
+## Matatizo ya Vifurushi vya Python
 
-### Makosa ya Uingizaji
+### Hitilafu za Uingizaji
 
 **Tatizo**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **Suluhisho**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Tatizo**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Suluhisho**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Migongano ya Matoleo
 
-**Tatizo**: Makosa ya kutokubaliana kwa matoleo ya vifurushi
+**Tatizo**: Hitilafu za kutopatana kwa matoleo ya vifurushi
 
 **Suluhisho**:
 ```bash
@@ -181,27 +182,29 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Tatizo**: `pip install` inashindwa kwa makosa ya ruhusa
+**Tatizo**: `pip install` inashindwa kutokana na hitilafu za ruhusa
 
 **Suluhisho**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Masuala ya Kupakia Data
+### Matatizo ya Kupakia Data
 
 **Tatizo**: `FileNotFoundError` wakati wa kupakia faili za CSV
 
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## Masuala ya Mazingira ya R
+## Matatizo ya Mazingira ya R
 
 ### Usakinishaji wa Vifurushi
 
-**Tatizo**: Usakinishaji wa kifurushi unashindwa kwa makosa ya uundaji
+**Tatizo**: Usakinishaji wa kifurushi unashindwa kutokana na hitilafu za ukusanyaji wa msimbo
 
 **Suluhisho**:
 ```r
@@ -244,38 +247,34 @@ R.version.string
 
 **Suluhisho**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### Masuala ya RMarkdown
+### Matatizo ya RMarkdown
 
-**Tatizo**: RMarkdown haionyeshi
+**Tatizo**: RMarkdown haitoi matokeo
 
 **Suluhisho**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Masuala ya Programu ya Maswali
+## Matatizo ya Programu ya Maswali
 
-### Ujenzi na Usakinishaji
+### Uundaji na Usakinishaji
 
 **Tatizo**: `npm install` inashindwa
 
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Tatizo**: Bandari 8080 tayari inatumika
+**Tatizo**: Lango 8080 tayari linatumika
 
 **Suluhisho**:
 ```bash
@@ -310,7 +309,7 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Makosa ya Ujenzi
+### Hitilafu za Uundaji
 
 **Tatizo**: `npm run build` inashindwa
 
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Tatizo**: Makosa ya linting yanazuia ujenzi
+**Tatizo**: Hitilafu za ukaguzi wa msimbo zinazuia uundaji
 
 **Suluhisho**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## Masuala ya Data na Njia za Faili
+## Matatizo ya Data na Njia za Faili
 
-### Masuala ya Njia
+### Matatizo ya Njia
 
-**Tatizo**: Faili za data hazipatikani wakati wa kuendesha notebooks
+**Tatizo**: Faili za data hazipatikani wakati wa kuendesha notebook
 
 **Suluhisho**:
-1. **Daima endesha notebooks kutoka kwenye folda yake**
+1. **Endesha notebook kila mara ukiwa kwenye saraka iliyo na notebook hiyo**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Angalia njia za jamaa kwenye msimbo**
+2. **Angalia njia za faili zinazohusiana kwenye msimbo**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,20 +359,20 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Tumia njia kamili ikiwa inahitajika**
+3. **Tumia njia kamili za faili inapohitajika**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Faili za Data Zinazokosekana
+### Faili za Data Zilizokosekana
 
-**Tatizo**: Faili za dataset zinakosekana
+**Tatizo**: Faili za seti ya data hazipo
 
 **Suluhisho**:
-1. Angalia ikiwa data inapaswa kuwa kwenye hifadhi - datasets nyingi zimejumuishwa
-2. Masomo mengine yanaweza kuhitaji kupakua data - angalia README ya somo
+1. Angalia kama data inapaswa kuwa kwenye hazina - seti nyingi za data zimejumuishwa
+2. Baadhi ya masomo yanaweza kuhitaji kupakua data - angalia README ya somo
 3. Hakikisha umepakua mabadiliko ya hivi karibuni:
    ```bash
    git pull origin main
@@ -381,11 +380,11 @@ npm run lint -- --fix
 
 ---
 
-## Ujumbe wa Makosa ya Kawaida
+## Ujumbe wa Kawaida wa Makosa
 
-### Makosa ya Kumbukumbu
+### Hitilafu za Kumbukumbu
 
-**Kosa**: `MemoryError` au kernel inakufa wakati wa kuchakata data
+**Hitilafu**: `MemoryError` au kernel huacha kufanya kazi wakati wa kuchakata data
 
 **Suluhisho**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Onyo la Mkutano
+### Maonyo ya Kutokufikia Muunganiko
 
 **Onyo**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Masuala ya Kuchora Michoro
+### Matatizo ya Kuchora Grafu
 
-**Tatizo**: Michoro haionyeshwi kwenye Jupyter
+**Tatizo**: Grafu hazionekani kwenye Jupyter
 
 **Suluhisho**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Tatizo**: Michoro ya Seaborn inaonekana tofauti au inatoa makosa
+**Tatizo**: Grafu za Seaborn zinaonekana tofauti au husababisha hitilafu
 
 **Suluhisho**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Makosa ya Unicode/Kodifikesheni
+### Unicode/Hitilafu za Usimbaji
 
 **Tatizo**: `UnicodeDecodeError` wakati wa kusoma faili
 
@@ -465,21 +464,21 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## Masuala ya Utendaji
+## Matatizo ya Utendaji
 
-### Utekelezaji Polepole wa Notebook
+### Uendeshaji Polepole wa Notebook
 
-**Tatizo**: Notebooks zinaendesha polepole sana
+**Tatizo**: Notebook zinaendeshwa polepole sana
 
 **Suluhisho**:
 1. **Anzisha upya kernel ili kuachilia kumbukumbu**: `Kernel → Restart`
-2. **Funga notebooks zisizotumika** ili kuachilia rasilimali
+2. **Funga notebook zisizotumika** ili kuachilia rasilimali
 3. **Tumia sampuli ndogo za data kwa majaribio**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Pima msimbo wako** ili kubaini sehemu zenye matatizo:
+4. **Changanua utendaji wa msimbo wako** ili kupata sehemu zinazosababisha ucheleweshaji:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### Matumizi Makubwa ya Kumbukumbu
 
-**Tatizo**: Mfumo unakosa kumbukumbu
+**Tatizo**: Mfumo unakaribia kukosa kumbukumbu
 
 **Suluhisho**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Mazingira na Usanidi
+## Mazingira na Mipangilio
 
-### Masuala ya Mazingira ya Kawaida
+### Matatizo ya Mazingira Pepe
 
-**Tatizo**: Mazingira ya kawaida hayafanyi kazi
+**Tatizo**: Mazingira pepe hayawashwi
 
 **Suluhisho**:
 ```bash
@@ -533,15 +532,15 @@ which python  # Should point to venv python
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Masuala ya Git
+### Matatizo ya Git
 
-**Tatizo**: Huwezi kupakua mabadiliko ya hivi karibuni - migogoro ya kuunganisha
+**Tatizo**: Haiwezekani kupakua mabadiliko ya hivi karibuni - migongano ya kuunganisha
 
 **Suluhisho**:
 ```bash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### Ushirikiano wa VS Code
+### Muunganisho wa VS Code
 
-**Tatizo**: Jupyter notebooks hazifunguki kwenye VS Code
+**Tatizo**: Jupyter notebook hazifunguki kwenye VS Code
 
 **Suluhisho**:
 1. Sakinisha kiendelezi cha Python kwenye VS Code
 2. Sakinisha kiendelezi cha Jupyter kwenye VS Code
-3. Chagua tafsiri sahihi ya Python: `Ctrl+Shift+P` → "Python: Select Interpreter"
+3. Chagua mkalimani sahihi wa Python: `Ctrl+Shift+P` → "Python: Select Interpreter"
 4. Anzisha upya VS Code
 
 ---
 
 ## Rasilimali za Ziada
 
-- **Majadiliano ya Discord**: [Uliza maswali na shiriki suluhisho kwenye kituo cha #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [Moduli za ML kwa Kompyuta](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Mafunzo ya Video**: [Orodha ya YouTube](https://aka.ms/ml-beginners-videos)
+- **Majadiliano ya Discord**: [Uliza maswali na ushiriki suluhisho kwenye #chaneli ya ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Moduli za ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Mafunzo ya Video**: [Orodha ya Video za YouTube](https://aka.ms/ml-beginners-videos)
 - **Kifuatiliaji cha Masuala**: [Ripoti hitilafu](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Bado Unakutana na Shida?
+## Bado Unakumbana na Matatizo?
 
-Ikiwa umejaribu suluhisho zilizo hapo juu na bado unakutana na matatizo:
+Ikiwa umejaribu suluhisho zilizo hapo juu na bado unakumbana na matatizo:
 
 1. **Tafuta masuala yaliyopo**: [Masuala ya GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
 2. **Angalia majadiliano kwenye Discord**: [Majadiliano ya Discord](https://aka.ms/foundry/discord)
 3. **Fungua suala jipya**: Jumuisha:
    - Mfumo wako wa uendeshaji na toleo lake
-   - Toleo la Python/R
-   - Ujumbe wa kosa (traceback kamili)
-   - Hatua za kuzalisha tatizo
-   - Kile ambacho tayari umejaribu
+   - Python/toleo la R
+   - Ujumbe wa hitilafu (rekodi kamili ya maelezo ya hitilafu)
+   - Hatua za kuzalisha tena tatizo
+   - Mambo ambayo tayari umejaribu
 
-Tuko hapa kusaidia! 🚀
+Tuko hapa kukusaidia! 🚀
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

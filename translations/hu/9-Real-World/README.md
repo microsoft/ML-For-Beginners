@@ -1,23 +1,25 @@
-# Utószó: Klasszikus gépi tanulás valós alkalmazásai
+# Utóirat: A klasszikus gépi tanulás valós alkalmazásai
 
-A tananyag ezen részében megismerkedhetsz a klasszikus gépi tanulás néhány valós alkalmazásával. Az internetet átkutatva olyan tanulmányokat és cikkeket gyűjtöttünk össze, amelyek ezekkel a stratégiákkal dolgoztak, miközben a neurális hálózatokat, mélytanulást és mesterséges intelligenciát a lehető legnagyobb mértékben elkerülték. Ismerd meg, hogyan használják a gépi tanulást üzleti rendszerekben, ökológiai alkalmazásokban, pénzügyekben, művészetekben és kultúrában, valamint sok más területen.
+A tananyag ezen részében megismerkedhetsz a klasszikus gépi tanulás néhány valós alkalmazásával. Alaposan átböngésztük az internetet olyan tanulmányokért és cikkekért, amelyek ezeknek a módszereknek az alkalmazásáról szólnak, és lehetőség szerint kerültük a neurális hálózatokat, a mélytanulást és a mesterséges intelligenciát. Megtudhatod, hogyan használják a gépi tanulást üzleti rendszerekben, ökológiai alkalmazásokban, a pénzügyekben, a művészetben és a kultúrában, és még sok más területen.
 
-![sakk](../../../9-Real-World/images/chess.jpg)
+![sakk](../../../translated_images/hu/chess.e704a268781bdad8.webp)
 
-> Fotó: <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> az <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a> oldalán
+> Fotó: <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> az <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplashen</a>
   
 ## Lecke
 
-1. [Gépi tanulás valós alkalmazásai](1-Applications/README.md)
-2. [Modellek hibakeresése gépi tanulásban a Responsible AI dashboard komponenseivel](2-Debugging-ML-Models/README.md)
+1. [A gépi tanulás valós alkalmazásai](1-Applications/README.md)
+2. [Modellhibakeresés a gépi tanulásban a Responsible AI irányítópult-összetevőinek használatával](2-Debugging-ML-Models/README.md)
 
 ## Köszönetnyilvánítás
 
-A "Gépi tanulás valós alkalmazásai" című anyagot egy csapat írta, amelynek tagjai többek között [Jen Looper](https://twitter.com/jenlooper) és [Ornella Altunyan](https://twitter.com/ornelladotcom).
+A „Valós alkalmazások” című írást egy csapat készítette, többek között [Jen Looper](https://twitter.com/jenlooper) és [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-A "Modellek hibakeresése gépi tanulásban a Responsible AI dashboard komponenseivel" című anyagot [Ruth Yakubu](https://twitter.com/ruthieyakubu) írta.
+A „Modellhibakeresés a gépi tanulásban a Responsible AI irányítópult-összetevőinek használatával” című írást írta [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,33 @@
 # Hibaelhárítási útmutató
 
-Ez az útmutató segít megoldani a gyakori problémákat a Machine Learning for Beginners tananyag használata során. Ha itt nem talál megoldást, nézze meg a [Discord Beszélgetéseket](https://aka.ms/foundry/discord) vagy [nyisson egy hibajegyet](https://github.com/microsoft/ML-For-Beginners/issues).
+Ez az útmutató segít megoldani a Machine Learning for Beginners tananyag használata során felmerülő gyakori problémákat. Ha itt nem találsz megoldást, kérjük, tekintsd meg a [Discord-beszélgetéseket](https://aka.ms/foundry/discord) vagy [jelents be egy hibát](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Tartalomjegyzék
 
-- [Telepítési problémák](../..)
-- [Jupyter Notebook problémák](../..)
-- [Python csomag problémák](../..)
-- [R környezet problémák](../..)
-- [Kvíz alkalmazás problémák](../..)
-- [Adat- és fájlútvonal problémák](../..)
-- [Gyakori hibaüzenetek](../..)
-- [Teljesítmény problémák](../..)
-- [Környezet és konfiguráció](../..)
+- [Telepítési problémák](#installation-issues)
+- [Jupyter Notebook-problémák](#jupyter-notebook-issues)
+- [Python-csomagokkal kapcsolatos problémák](#python-package-issues)
+- [R-környezeti problémák](#r-environment-issues)
+- [Kvízalkalmazással kapcsolatos problémák](#quiz-application-issues)
+- [Adatokkal és fájlútvonalakkal kapcsolatos problémák](#data-and-file-path-issues)
+- [Gyakori hibaüzenetek](#common-error-messages)
+- [Teljesítményproblémák](#performance-issues)
+- [Környezet és konfiguráció](#environment-and-configuration)
 
 ---
 
 ## Telepítési problémák
 
-### Python telepítés
+### A Python telepítése
 
 **Probléma**: `python: command not found`
 
 **Megoldás**:
-1. Telepítse a Python 3.8 vagy újabb verzióját innen: [python.org](https://www.python.org/downloads/)
-2. Ellenőrizze a telepítést: `python --version` vagy `python3 --version`
-3. macOS/Linux rendszeren lehet, hogy `python3`-at kell használnia `python` helyett
+1. Telepítsd a Python 3.11-es vagy újabb verzióját innen: [python.org](https://www.python.org/downloads/)
+2. Ellenőrizd a telepítést: `python --version` vagy `python3 --version`
+3. macOS rendszeren/Linux rendszeren előfordulhat, hogy ezt kell használnod: `python3` helyett `python`
 
-**Probléma**: Több Python verzió konfliktust okoz
+**Probléma**: Több Python-verzió ütközést okoz
 
 **Megoldás**:
 ```bash
@@ -41,17 +41,17 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Jupyter telepítés
+### A Jupyter telepítése
 
 **Probléma**: `jupyter: command not found`
 
 **Megoldás**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -68,15 +68,16 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### R telepítés
+### Az R telepítése
 
-**Probléma**: R csomagok nem települnek
+**Probléma**: Az R-csomagok telepítése nem sikerül
 
 **Megoldás**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -93,24 +94,24 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Jupyter Notebook problémák
+## Jupyter Notebook-problémák
 
-### Kernel problémák
+### Kernellel kapcsolatos problémák
 
 **Probléma**: A kernel folyamatosan leáll vagy újraindul
 
 **Megoldás**:
-1. Indítsa újra a kernelt: `Kernel → Restart`
-2. Törölje a kimenetet és indítsa újra: `Kernel → Restart & Clear Output`
-3. Ellenőrizze a memória problémákat (lásd [Teljesítmény problémák](../..))
-4. Próbálja meg egyenként futtatni a cellákat, hogy azonosítsa a problémás kódot
+1. Indítsd újra a kernelt: `Kernel → Restart`
+2. Töröld a kimenetet, majd indítsd újra: `Kernel → Restart & Clear Output`
+3. Ellenőrizd, hogy van-e memóriaprobléma (lásd: [Teljesítményproblémák](#performance-issues))
+4. Futtasd egyenként a cellákat a problémát okozó kód azonosításához
 
-**Probléma**: Rossz Python kernel van kiválasztva
+**Probléma**: Nem a megfelelő Python-kernel van kiválasztva
 
 **Megoldás**:
-1. Ellenőrizze az aktuális kernelt: `Kernel → Change Kernel`
-2. Válassza ki a megfelelő Python verziót
-3. Ha a kernel hiányzik, hozza létre:
+1. Az aktuális kernel ellenőrzése: `Kernel → Change Kernel`
+2. Válaszd ki a megfelelő Python-verziót
+3. Ha hiányzik a kernel, hozd létre:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
@@ -120,44 +121,44 @@ python -m ipykernel install --user --name=ml-env
 **Megoldás**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook cella problémák
+### Notebook-cellákkal kapcsolatos problémák
 
-**Probléma**: A cellák futnak, de nem jelenítenek meg kimenetet
-
-**Megoldás**:
-1. Ellenőrizze, hogy a cella még fut-e (keresse a `[*]` jelzést)
-2. Indítsa újra a kernelt és futtassa az összes cellát: `Kernel → Restart & Run All`
-3. Ellenőrizze a böngésző konzolt JavaScript hibákért (F12)
-
-**Probléma**: Nem lehet futtatni a cellákat - nincs válasz a "Run" gombra kattintva
+**Probléma**: A cellák lefutnak, de nem jelenik meg a kimenet
 
 **Megoldás**:
-1. Ellenőrizze, hogy a Jupyter szerver még fut-e a terminálban
-2. Frissítse a böngésző oldalt
-3. Zárja be és nyissa meg újra a notebookot
-4. Indítsa újra a Jupyter szervert
+1. Ellenőrizd, hogy fut-e még a cella (keresd a `[*]` jelzést)
+2. Indítsd újra a kernelt, és futtasd az összes cellát: `Kernel → Restart & Run All`
+3. Ellenőrizd a böngésző konzoljában, vannak-e JavaScript-hibák (F12)
+
+**Probléma**: Nem futtathatók a cellák – a „Futtatás” gombra kattintva nem történik semmi
+
+**Megoldás**:
+1. Ellenőrizd a terminálban, hogy fut-e még a Jupyter-kiszolgáló
+2. Frissítsd a böngészőoldalt
+3. Zárd be, majd nyisd meg újra a notebookot
+4. Indítsd újra a Jupyter-kiszolgálót
 
 ---
 
-## Python csomag problémák
+## Python-csomagokkal kapcsolatos problémák
 
-### Import hibák
+### Importálási hibák
 
 **Probléma**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **Megoldás**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Probléma**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,15 +166,15 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Megoldás**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### Verzió konfliktusok
+### Verzióütközések
 
-**Probléma**: Csomag verzió összeférhetetlenségi hibák
+**Probléma**: A csomagverziók inkompatibilitásával kapcsolatos hibák
 
 **Megoldás**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Probléma**: `pip install` engedélyezési hibákkal meghiúsul
+**Probléma**: `pip install` engedélyekkel kapcsolatos hibával leáll
 
 **Megoldás**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Adatbetöltési problémák
 
-**Probléma**: `FileNotFoundError` CSV fájlok betöltésekor
+**Probléma**: `FileNotFoundError` CSV-fájlok betöltésekor
 
 **Megoldás**:
 ```python
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## R környezet problémák
+## R-környezeti problémák
 
-### Csomag telepítés
+### Csomagtelepítés
 
-**Probléma**: A csomag telepítése fordítási hibákkal meghiúsul
+**Probléma**: A csomag telepítése fordítási hibák miatt nem sikerül
 
 **Megoldás**:
 ```r
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Probléma**: A `tidyverse` nem települ
+**Probléma**: `tidyverse` telepítése nem sikerül
 
 **Megoldás**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### RMarkdown problémák
+### RMarkdown-problémák
 
-**Probléma**: Az RMarkdown nem jelenik meg
+**Probléma**: Az RMarkdown nem renderelődik
 
 **Megoldás**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Kvíz alkalmazás problémák
+## Kvízalkalmazással kapcsolatos problémák
 
-### Építés és telepítés
+### Összeállítás és telepítés
 
-**Probléma**: `npm install` meghiúsul
+**Probléma**: `npm install` nem sikerül
 
 **Megoldás**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Építési hibák
+### Összeállítási hibák
 
-**Probléma**: `npm run build` meghiúsul
+**Probléma**: `npm run build` nem sikerül
 
 **Megoldás**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Probléma**: Linting hibák akadályozzák az építést
+**Probléma**: A lintelési hibák megakadályozzák az összeállítást
 
 **Megoldás**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## Adat- és fájlútvonal problémák
+## Adatokkal és fájlútvonalakkal kapcsolatos problémák
 
-### Útvonal problémák
+### Útvonalproblémák
 
 **Probléma**: Az adatfájlok nem találhatók a notebookok futtatásakor
 
 **Megoldás**:
-1. **Mindig a notebookok tartalmazó könyvtárából futtassa őket**
+1. **A notebookokat mindig az őket tartalmazó könyvtárból futtasd**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Ellenőrizze a relatív útvonalakat a kódban**
+2. **Ellenőrizd a kódban a relatív útvonalakat**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,7 +359,7 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Használjon abszolút útvonalakat, ha szükséges**
+3. **Szükség esetén használj abszolút útvonalakat**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -369,12 +368,12 @@ npm run lint -- --fix
 
 ### Hiányzó adatfájlok
 
-**Probléma**: Hiányoznak az adatfájlok
+**Probléma**: Hiányoznak az adatkészlet fájljai
 
 **Megoldás**:
-1. Ellenőrizze, hogy az adatoknak a repóban kell-e lenniük - a legtöbb dataset benne van
-2. Néhány lecke megkövetelheti az adatok letöltését - nézze meg a lecke README fájlját
-3. Győződjön meg róla, hogy a legfrissebb változásokat lehúzta:
+1. Ellenőrizd, hogy az adatoknak szerepelniük kell-e a tárolóban – a legtöbb adatkészlet mellékelve van
+2. Egyes leckék adatletöltést igényelhetnek – nézd meg a lecke README-fájlját
+3. Győződj meg róla, hogy letöltötted a legújabb módosításokat:
    ```bash
    git pull origin main
    ```
@@ -383,9 +382,9 @@ npm run lint -- --fix
 
 ## Gyakori hibaüzenetek
 
-### Memória hibák
+### Memóriahibák
 
-**Hiba**: `MemoryError` vagy a kernel leáll adatfeldolgozás közben
+**Hiba**: `MemoryError` vagy a kernel leáll az adatok feldolgozásakor
 
 **Megoldás**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Konvergencia figyelmeztetések
+### Konvergenciával kapcsolatos figyelmeztetések
 
 **Figyelmeztetés**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Probléma**: A Seaborn ábrák eltérően néznek ki vagy hibát dobnak
+**Probléma**: A Seaborn-ábrák máshogy néznek ki, vagy hibát okoznak
 
 **Megoldás**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode/kódolási hibák
+### Unicode-/kódolási hibák
 
 **Probléma**: `UnicodeDecodeError` fájlok olvasásakor
 
@@ -465,21 +464,21 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## Teljesítmény problémák
+## Teljesítményproblémák
 
-### Lassú notebook futtatás
+### A notebook lassú végrehajtása
 
-**Probléma**: A notebookok nagyon lassan futnak
+**Probléma**: A notebookok futtatása nagyon lassú
 
 **Megoldás**:
-1. **Indítsa újra a kernelt a memória felszabadításához**: `Kernel → Restart`
-2. **Zárja be a nem használt notebookokat** a források felszabadításához
-3. **Használjon kisebb adatmintákat teszteléshez**:
+1. **A memória felszabadításához indítsd újra a kernelt**: `Kernel → Restart`
+2. **Zárd be a nem használt notebookokat** az erőforrások felszabadításához
+3. **Teszteléshez használj kisebb mintákat az adatokból**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profilozza a kódját**, hogy megtalálja a szűk keresztmetszeteket:
+4. **Profilozd a kódot** a szűk keresztmetszetek megtalálásához:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### Magas memóriahasználat
 
-**Probléma**: A rendszer kifogy a memóriából
+**Probléma**: A rendszer memóriája elfogy
 
 **Megoldás**:
 ```python
@@ -509,7 +508,7 @@ for batch in np.array_split(df, 10):
 
 ## Környezet és konfiguráció
 
-### Virtuális környezet problémák
+### Virtuális környezettel kapcsolatos problémák
 
 **Probléma**: A virtuális környezet nem aktiválódik
 
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Probléma**: A csomagok telepítve vannak, de nem találhatók a notebookban
+**Probléma**: A csomagok telepítve vannak, de a notebookban nem találhatók
 
 **Megoldás**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Git problémák
+### Git-problémák
 
-**Probléma**: Nem lehet lehúzni a legfrissebb változásokat - összeolvasztási konfliktusok
+**Probléma**: Nem tölthetők le a legújabb módosítások – összeolvasztási ütközések
 
 **Megoldás**:
 ```bash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS Code integráció
+### VS Code-integráció
 
-**Probléma**: A Jupyter notebookok nem nyílnak meg a VS Code-ban
+**Probléma**: A Jupyter-notebookok nem nyílnak meg a VS Code-ban
 
 **Megoldás**:
-1. Telepítse a Python kiterjesztést a VS Code-ban
-2. Telepítse a Jupyter kiterjesztést a VS Code-ban
-3. Válassza ki a megfelelő Python értelmezőt: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. Indítsa újra a VS Code-ot
+1. Telepítsd a Python-bővítményt a VS Code-ban
+2. Telepítsd a Jupyter-bővítményt a VS Code-ban
+3. Válaszd ki a megfelelő Python-értelmezőt: `Ctrl+Shift+P` → „Python: Select Interpreter”
+4. Indítsd újra a VS Code-ot
 
 ---
 
 ## További források
 
-- **Discord Beszélgetések**: [Tegyen fel kérdéseket és ossza meg megoldásait a #ml-for-beginners csatornán](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners modulok](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Videó oktatóanyagok**: [YouTube lejátszási lista](https://aka.ms/ml-beginners-videos)
-- **Hibajegy követő**: [Jelentsen hibákat](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord-beszélgetések**: [Tegyél fel kérdéseket, és oszd meg a megoldásokat az alábbi csatornán: #ml-for-beginners csatorna](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ML for Beginners-modulok](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Videós oktatóanyagok**: [YouTube-lejátszási lista](https://aka.ms/ml-beginners-videos)
+- **Hibajegykezelő**: [Hibák bejelentése](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Még mindig problémái vannak?
+## Továbbra is problémáid vannak?
 
-Ha kipróbálta a fenti megoldásokat, és még mindig problémákat tapasztal:
+Ha kipróbáltad a fenti megoldásokat, de továbbra is problémákat tapasztalsz:
 
-1. **Keressen meglévő hibajegyeket**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Nézze meg a Discord beszélgetéseket**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **Nyisson egy új hibajegyet**: Tartalmazza:
-   - Az operációs rendszerét és verzióját
-   - Python/R verzióját
-   - Hibaüzenetet (teljes traceback)
-   - A probléma reprodukálásának lépéseit
-   - Amit már kipróbált
+1. **Keress rá a már meglévő hibajegyekre**: [GitHub-hibajegyek](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Nézd meg a Discord-beszélgetéseket**: [Discord-beszélgetések](https://aka.ms/foundry/discord)
+3. **Nyiss új hibajegyet**: Add meg a következőket:
+   - Az operációs rendszered és annak verziója
+   - Python/az R verziója
+   - Hibaüzenet (teljes veremkivonat)
+   - A probléma reprodukálásának lépései
+   - Amit eddig már kipróbáltál
 
 Segítünk! 🚀
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

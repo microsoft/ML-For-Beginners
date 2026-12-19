@@ -1,16 +1,18 @@
-# Kutatás más vizualizációs módszerekről klaszterezéshez
+# Más vizualizációk kutatása klaszterezéshez
 
-## Útmutató
+## Utasítások
 
-Ebben a leckében néhány vizualizációs technikával dolgoztál, hogy felkészülj az adatok klaszterezés előtti ábrázolására. Különösen a szórásdiagramok hasznosak az objektumcsoportok megtalálásához. Kutass különböző módszereket és könyvtárakat szórásdiagramok készítéséhez, és dokumentáld a munkádat egy jegyzetfüzetben. Használhatod az ebben a leckében szereplő adatokat, más leckék adatait, vagy saját magad által beszerzett adatokat (kérlek, tüntesd fel az adat forrását a jegyzetfüzetben). Ábrázolj néhány adatot szórásdiagramok segítségével, és magyarázd el, mit fedeztél fel.
+Ebben a leckében néhány vizualizációs technikával ismerkedtél meg, amelyek segítenek átlátni, hogyan ábrázold az adataidat a klaszterezés előkészítéseként. A pontdiagramok különösen hasznosak az objektumcsoportok felismerésére. Kutass fel különböző módszereket és könyvtárakat pontdiagramok készítéséhez, és dokumentáld a munkádat egy jegyzetfüzetben. Felhasználhatod az ebben a leckében vagy más leckékben szereplő adatokat, illetve saját magad által gyűjtött adatokat (azonban kérjük, tüntesd fel a forrását a jegyzetfüzetedben). Ábrázolj néhány adatot pontdiagramokkal, és magyarázd el, mire jutottál.
 
 ## Értékelési szempontok
 
-| Kritérium | Kiemelkedő                                                    | Megfelelő                                                                               | Fejlesztésre szorul                 |
-| --------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------- |
-|           | Egy jegyzetfüzet öt jól dokumentált szórásdiagrammal          | Egy jegyzetfüzet kevesebb mint öt szórásdiagrammal, kevésbé jól dokumentálva           | Hiányos jegyzetfüzet kerül bemutatásra |
+| Szempontok | Kiváló                                                      | Megfelelő                                                                                 | Fejlesztendő                   |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
+|          | A bemutatott jegyzetfüzet öt, jól dokumentált pontdiagramot tartalmaz | A bemutatott jegyzetfüzet ötnél kevesebb pontdiagramot tartalmaz, és a dokumentációja kevésbé alapos | A bemutatott jegyzetfüzet hiányos |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

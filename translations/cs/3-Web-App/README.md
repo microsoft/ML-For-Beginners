@@ -1,26 +1,28 @@
-# Vytvořte webovou aplikaci pro použití vašeho ML modelu
+# Vytvořte webovou aplikaci, která využívá váš ML model
 
-V této části kurzu se seznámíte s praktickým tématem strojového učení: jak uložit váš Scikit-learn model jako soubor, který lze použít k predikcím v rámci webové aplikace. Jakmile je model uložen, naučíte se, jak ho použít ve webové aplikaci postavené ve Flasku. Nejprve vytvoříte model pomocí dat, která se týkají pozorování UFO! Poté vytvoříte webovou aplikaci, která vám umožní zadat počet sekund spolu s hodnotami zeměpisné šířky a délky, abyste mohli předpovědět, která země hlásila pozorování UFO.
+V této části kurzu se seznámíte s tématem aplikovaného strojového učení: jak uložit model Scikit-learn jako soubor, který lze použít k vytváření predikcí ve webové aplikaci. Po uložení modelu se naučíte, jak jej používat ve webové aplikaci vytvořené ve Flasku. Nejprve vytvoříte model pomocí dat o pozorováních UFO! Poté vytvoříte webovou aplikaci, která vám umožní zadat počet sekund, zeměpisnou šířku a délku a předpovědět, která země nahlásila pozorování UFO.
 
-![UFO Parking](../../../3-Web-App/images/ufo.jpg)
+![Parkování UFO](../../../translated_images/cs/ufo.9e787f5161da9d4d.webp)
 
-Foto od <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michaela Herrena</a> na <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+Foto od <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> na <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## Lekce
 
-1. [Vytvořte webovou aplikaci](1-Web-App/README.md)
+1. [Vytvoření webové aplikace](1-Web-App/README.md)
 
 ## Poděkování
 
-"Vytvořte webovou aplikaci" bylo napsáno s ♥️ od [Jen Looper](https://twitter.com/jenlooper).
+„Vytvoření webové aplikace“ napsala s ♥️ [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ Kvízy byly napsány Rohanem Rajem.
+♥️ Kvízy napsal Rohan Raj.
 
-Dataset pochází z [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+Datová sada obsahuje hlášení o pozorování UFO nahlášených Národním centrem pro hlášení UFO (NUFORC). Původně byla zveřejněna na [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (archivovaná kopie), a toto úložiště ji obsahuje jako [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-Architektura webové aplikace byla částečně inspirována [tímto článkem](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) a [tímto repozitářem](https://github.com/abhinavsagar/machine-learning-deployment) od Abhinava Sagara.
+Architektura webové aplikace byla částečně navržena podle [práce Abhinava Sagara](https://github.com/abhinavsagar).
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,136 +1,136 @@
-# Regressziós modell készítése Scikit-learn segítségével: regresszió négy módon
+# Regressziós modell készítése Scikit-learn használatával: a regresszió négy módja
 
-## Kezdő megjegyzés
+## Megjegyzés kezdőknek
 
-A lineáris regressziót akkor használjuk, ha egy **numerikus értéket** szeretnénk előrejelezni (például házár, hőmérséklet vagy eladás).
-Ez úgy működik, hogy megtalálja azt a egyenes vonalat, amely a legjobban reprezentálja a bemeneti jellemzők és a kimenet közötti kapcsolatot.
+Lineáris regressziót akkor használunk, ha egy **numerikus értéket** (szeretnénk előre jelezni, például egy ház árát, a hőmérsékletet vagy az értékesítést).
+Úgy működik, hogy megkeresi azt az egyenest, amely a legjobban írja le a bemeneti jellemzők és a kimenet közötti kapcsolatot.
 
-Ebben az órában arra fókuszálunk, hogy megértsük a fogalmat, mielőtt átfogóbb regressziós technikákat fedeznénk fel.
-![Lineáris vs polinomiális regresszió infografika](../../../../translated_images/hu/linear-polynomial.5523c7cb6576ccab.webp)
-> Infografika készítője: [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+Ebben a leckében a fogalom megértésére összpontosítunk, mielőtt áttérnénk a fejlettebb regressziós technikákra.
+![Lineáris és polinomiális regressziót bemutató infografika](../../../../translated_images/hu/linear-polynomial.5523c7cb6576ccab.webp)
+> Az infografikát készítette: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-> ### [Ez az óra R nyelven is elérhető!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
-### Bevezetés
+> ### [Ez a lecke R nyelven is elérhető!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+### Bevezetés 
 
-Eddig megtanultad, hogy mi a regresszió a tök árképzési adatain keresztül, amelyeket ezen az órán végig használni fogunk. Ezt Matplotlib segítségével vizualizáltad is.
+Eddig a tökár-adatkészletből származó példadatok segítségével vizsgáltad meg, mi a regresszió. Ezt az adatkészletet az egész lecke során használni fogjuk. Az adatokat Matplotlib segítségével is megjelenítetted.
 
-Most készen állsz arra, hogy mélyebben elmerülj a gépi tanulás regressziójában. Míg a vizualizáció lehetővé teszi az adatok értelmezését, a gépi tanulás valódi ereje az _modellek tanításában_ rejlik. A modelleket történelmi adatokon tanítják, hogy automatikusan felismerjék az adatok közötti összefüggéseket, és lehetővé teszik új adatok (amelyeket a modell korábban nem látott) kimenetének előrejelzését.
+Most készen állsz arra, hogy mélyebben megismerkedj a gépi tanulásban használt regresszióval. Az adatok megjelenítése segít megérteni őket, a gépi tanulás valódi ereje azonban abban rejlik, hogy _modelleket tanítunk_. A modelleket korábbi adatokon tanítjuk, hogy automatikusan felismerjék az adatok közötti összefüggéseket. Segítségükkel olyan új adatok kimenetei is előre jelezhetők, amelyeket a modell korábban még nem látott.
 
-Ebben az órában két regressziótípusról tanulsz: _alap lineáris regresszió_ és _polinomiális regresszió_, valamint az ezek mögött álló matematikai háttérről. Ezek a modellek lehetővé teszik, hogy megjósoljuk a tök árát különböző bemeneti adatok alapján.
+Ebben a leckében a regresszió két típusáról tanulsz: _az egyszerű lineáris regresszióról_ és a _polinomiális regresszióról_, valamint az ezek alapjául szolgáló matematikáról. Ezekkel a modellekkel különböző bemeneti adatok alapján jelezhetjük előre a tökárakat. 
 
-[![Gépi tanulás kezdőknek - Lineáris regresszió megértése](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "Gépi tanulás kezdőknek - Lineáris regresszió megértése")
+[![Gépi tanulás kezdőknek – A lineáris regresszió megértése](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Kattints a fenti képre egy rövid videós áttekintéshez a lineáris regresszióról.
+> 🎥 Kattints a fenti képre a lineáris regresszió rövid videós áttekintéséért.
 
-> Az oktatóanyag során minimális matematikai előzetes tudással számolunk, és a cél, hogy elérhető legyen más területekről érkező diákok számára, ezért figyeld a megjegyzéseket, 🧮 hívásokat, ábrákat és egyéb tanulást segítő eszközöket.
+> A tananyagban azt feltételezzük, hogy csak minimális matematikai ismeretekkel rendelkezel, és igyekszünk a más területekről érkező diákok számára is érthetővé tenni az anyagot. A megértést megjegyzések, 🧮 matematikai kiemelések, ábrák és más tanulást segítő eszközök támogatják.
 
 ### Előfeltétel
 
-Mostanra ismerned kell a tök adatainak szerkezetét, amelyet vizsgálunk. Ezeket előre betöltve és megtisztítva megtalálod a dolgozat _notebook.ipynb_ fájljában. Ebben a fájlban a tök ára bushelenként jelenik meg egy új adatkeretben. Győződj meg róla, hogy ezek a notebookok futtathatóak Visual Studio Code környezetben.
+Mostanra már ismerned kell a vizsgált tökadatok szerkezetét. Az adatok előre betöltve és megtisztítva találhatók a lecke _notebook.ipynb_ fájljában. A fájlban egy új adatkeret mutatja a tök vékánkénti árát. Ügyelj arra, hogy a jegyzetfüzeteket Visual Studio Code-ban futtathasd.
 
-### Előkészület
+### Előkészületek
 
-Emlékeztetőül: ezt az adatot azért töltöd be, hogy kérdéseket tegyél fel vele kapcsolatban.
+Emlékeztetőül: azért töltöd be ezeket az adatokat, hogy kérdéseket tehess fel velük kapcsolatban. 
 
-- Mikor a legjobb idő tököt vásárolni?
-- Milyen árat várhatok egy doboz miniatűr tökre?
-- Érdemes fél bushel kosárban vagy 1 1/9 busheles dobozban vásárolni?
-Térjünk vissza az adatok mélyebb vizsgálatához.
+- Mikor érdemes tököt venni? 
+- Milyen árat várhatok egy láda apró tökért?
+- Félvékás kosarakban vegyem meg őket, vagy egy 1 1/9 vékás dobozban?
+Folytassuk az adatok vizsgálatát.
 
-Az előző órában létrehoztál egy Pandas adatkeretet, és feltöltötted az eredeti adatok egy részével, egységesítve az árakat bushel szerint. Ezáltal azonban csak körülbelül 400 adatpontot gyűjtöttél össze, és csak az őszi hónapokra.
+Az előző leckében létrehoztál egy Pandas-adatkeretet, és feltöltötted az eredeti adatkészlet egy részével, az árakat vékánként egységesítve. Ezzel azonban csak körülbelül 400 adatpontot sikerült összegyűjtened, ráadásul csak az őszi hónapokra vonatkozóan. 
 
-Nézd meg az adatokat, amelyeket előre betöltöttünk ebben az óra jegyzetfüzetében. Az adatok előre betöltöttek, és az első szórt diagram már megmutatja a hónap adatokat. Talán több részletet tudunk kinyerni az adatok természetéről, ha jobban megtisztítjuk őket.
+Nézd meg az adatokat, amelyeket előre betöltöttünk a leckéhez tartozó jegyzetfüzetbe. Az adatok betöltve találhatók, és egy kezdeti szórásdiagram is készült a havi adatok bemutatására. Az adatok további tisztításával talán részletesebben megismerhetjük azok jellegét.
 
 ## Lineáris regressziós egyenes
 
-Ahogy az 1. órában megtanultad, a lineáris regresszió célja, hogy képes legyél felrajzolni egy olyan egyenest, amely:
+Ahogy az 1. leckében tanultad, a lineáris regressziós feladat célja, hogy olyan egyenest ábrázoljunk, amely:
 
-- **Mutatja a változók kapcsolatát**. Megjeleníti a változók közötti kapcsolatot
-- **Képes előrejelzésekre**. Pontos előrejelzéseket ad arról, hogy egy új adatpont hol eshet az egyeneshez képest.
+- **Megmutatja a változók közötti kapcsolatot**. Bemutatja a változók közötti kapcsolatot
+- **Előrejelzéseket tesz lehetővé**. Pontos előrejelzést ad arról, hogy egy új adatpont hol helyezkedne el az egyeneshez képest. 
  
-A **Legkisebb négyzetes regresszió** típusú vonalat szokás így húzni. A "Legkisebb négyzetes" kifejezés azt a folyamatot jelenti, amikor minimalizáljuk a modellünkben az összes hibát. Minden adatpontnál mérjük a függőleges távolságot (reziduális néven ismert) az adott pont és a regressziós vonal között.  
+A **legkisebb négyzetek módszerén alapuló regresszióra** jellemző, hogy ilyen egyenest húzunk. A „legkisebb négyzetek” kifejezés arra az eljárásra utal, amellyel minimalizáljuk a modellünk teljes hibáját. Minden adatpontnál megmérjük a függőleges távolságot (ezt reziduumnak nevezzük) az adatpont és a regressziós egyenes között.  
 
-Ezeket a távolságokat négyzetre emeljük két fő okból:  
+Ezeket a távolságokat két fő okból négyzetre emeljük:  
 
-1. **Nagyobb jelentőség a nagyságra, irány helyett:** Egy -5-ös hibaértéket ugyanolyan fontosnak akarunk kezelni, mint egy +5-öst. A négyzetre emelés miatt minden érték pozitív lesz.  
+1. **A nagyság számít, nem az előjel:** Azt szeretnénk, hogy a -5-ös hibát ugyanúgy kezeljük, mint az +5-ös hibát. A négyzetre emelés minden értéket pozitívvá tesz.  
 
-2. **Kiszámíthatatlan kiugrók megszűrése:** A négyzetre emelés súlyosabb következményeket ad a nagyobb hibáknak, így az egyenes közelebb húzódik a távolabb eső pontokhoz is.  
+2. **A kiugró értékek nagyobb büntetése:** A négyzetre emelés nagyobb súlyt ad a nagyobb hibáknak, így az egyenes közelebb kerül a távol eső pontokhoz.  
 
-Ezután összeadjuk az összes négyzetre emelt értéket. A célunk megtalálni azt az egyenest, amelynél az összeg a legalacsonyabb (a lehető legkisebb)—innen ered a "Legkisebb négyzetek" elnevezés.  
+Ezután összeadjuk az összes négyzetre emelt értéket. Azt az egyenest keressük, amelynél ez az összeg a lehető legkisebb (a lehető legkisebb érték)— innen ered a „legkisebb négyzetek” elnevezés.  
 
-> **🧮 Mutasd meg a képletet** 
+> **🧮 Mutasd a matematikát** 
 > 
-> Ez az egyenes, amit _legjobb illeszkedő egyenesnek_ hívunk, az alábbi [egyenlettel fejezhető ki](https://en.wikipedia.org/wiki/Simple_linear_regression): 
+> Ez az egyenes, amelyet _legjobban illeszkedő egyenesnek_ nevezünk, a következőképpen fejezhető ki: [egy egyenlettel:](https://en.wikipedia.org/wiki/Simple_linear_regression): 
 > 
 > ```
 > Y = a + bX
 > ```
 >
-> `X` az 'magyarázó változó'. `Y` a 'függő változó'. Az egyenes meredeksége `b`, és `a` az y-tengely metszéspontja, ami `Y` értékét adja `X = 0` esetén.
+> `X` a „magyarázó változó”. `Y` a „függő változó”. Az egyenes meredeksége `b` és `a` az y-tengelymetszet, vagyis annak az értéke, hogy `Y` amikor `X = 0`. 
 >
->![meredekség kiszámítása](../../../../translated_images/hu/slope.f3c9d5910ddbfcf9.webp)
+>![a meredekség kiszámítása](../../../../translated_images/hu/slope.f3c9d5910ddbfcf9.webp)
 >
-> Először kiszámoljuk a `b` meredekséget. Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
+> Először számítsd ki a meredekséget `b`. Az infografikát készítette: [Jen Looper](https://twitter.com/jenlooper)
 >
-> Másként fogalmazva, és hivatkozva a tök adataink eredeti kérdésére: "jósoljuk meg a tök árát bushelenként hónap alapján", az `X` lenne az ár és az `Y` az eladás hónapja.
+> Más szóval, a tökadatokkal kapcsolatos eredeti kérdésünkre utalva: „jelezd előre a tök vékánkénti árát a hónap alapján”, `X` az árra utalna, `Y` pedig az értékesítés hónapjára. 
 >
->![egyenlet kitöltése](../../../../translated_images/hu/calculation.a209813050a1ddb1.webp)
+>![az egyenlet felírása](../../../../translated_images/hu/calculation.a209813050a1ddb1.webp)
 >
-> Számítsuk ki az Y értékét. Ha $4 körül fizetsz, akkor április lehet! Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
+> Számítsd ki Y értékét. Ha körülbelül $4-et fizetsz, akkor április van! Az infografikát készítette: [Jen Looper](https://twitter.com/jenlooper)
 >
-> Az egyenes meghatározásának matematikája demonstrálja a meredekséget, amely a metszési ponttól is függ, vagyis attól, hogy `Y` hol helyezkedik el, ha `X = 0`.
+> Az egyenest meghatározó matematikai számításnak figyelembe kell vennie az egyenes meredekségét és a tengelymetszetet is, vagyis azt, hogy hol helyezkedik el `Y` amikor `X = 0`.
 >
-> Az értékek kiszámítását megfigyelheted a [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) weboldalon. Látogasd meg továbbá ezt a [Legkisebb négyzetes számológépet](https://www.mathsisfun.com/data/least-squares-calculator.html), hogy lásd, hogyan hatnak a számértékek az egyenesre.
+> Ezeknek az értékeknek a kiszámítási módját a következő oldalon találod: [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) . Nézd meg ezt az oldalt is: [legkisebb négyzetek kalkulátora](https://www.mathsisfun.com/data/least-squares-calculator.html) , ahol megfigyelheted, hogyan hatnak a számértékek az egyenesre.
 
 ## Korreláció
 
-Még egy kifejezést kell megérteni: ez a **Korrelációs együttható** az adott X és Y változók között. Szórt diagram segítségével gyorsan vizualizálhatod ezt az együtthatót. Ha az adatpontok szépen rendezett vonalban helyezkednek el, a korreláció magas, de ha szétszórtan vannak, a korreláció alacsony.
+Egy másik megértendő fogalom a **korrelációs együttható** az adott X és Y változók között. Ezt az együtthatót gyorsan megjelenítheted egy szórásdiagramon. Ha az adatpontok rendezett egyenest alkotnak, erős a korreláció; ha az X és Y értékek közötti pontok mindenfelé szétszóródnak, gyenge a korreláció.
 
-Egy jó lineáris regressziós modell az lesz, amely Legkisebb négyzetes regresszió módszerrel egy magas (inkább 1-hez közel, mint 0-hoz) Korrelációs együtthatót mutat.
+Egy jó lineáris regressziós modell korrelációs együtthatója (inkább 1-hez, mint 0-hoz közeli) a legkisebb négyzetek módszerén alapuló regresszióval kapott korrelációs együttható.
 
-✅ Futtasd le az óra kísérő jegyzetfüzetét, és nézd meg a Hónap és Ár szórt diagramját. Úgy tűnik a hónap-ár kapcsolat a tök eladásoknál magas vagy alacsony korrelációt mutat? Ez változik, ha az `Hónap` helyett finomabb felbontást használsz, például az év napját (azaz hányadik napja az évnek)?
+✅ Futtasd a leckéhez tartozó jegyzetfüzetet, és nézd meg a Hónap és Ár szórásdiagramját. A tökök értékesítésénél a hónap és az ár közötti kapcsolat a diagram vizuális értelmezése alapján erős vagy gyenge korrelációt mutat? Változik az eredmény, ha a hónap helyett részletesebb mérőszámot használsz, például `Month`helyett, például *az év napját* (azaz az év kezdetétől eltelt napok számát)?
 
-A lentebbi kódban feltételezzük, hogy megtisztítottuk az adatokat, és rendelkezünk egy `new_pumpkins` nevű adatkerettel, amely hasonló a következőhöz:
+Az alábbi kódban feltételezzük, hogy megtisztítottuk az adatokat, és létrehoztunk egy `new_pumpkins`nevű adatkeretet, az alábbihoz hasonlóan:
 
-ID | Month | DayOfYear | Variety | City | Package | Low Price | High Price | Price
+Azonosító | Hónap | Az év napja | Változat | Város | Csomagolás | Legalacsonyabb ár | Legmagasabb ár | Ár
 ---|-------|-----------|---------|------|---------|-----------|------------|-------
-70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
-71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
-72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
-73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 17.0 | 17.0 | 15.454545
-74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
+70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 vékás kartondoboz | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 vékás kartondoboz | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 vékás kartondoboz | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 vékás kartondoboz | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 vékás kartondoboz | 15.0 | 15.0 | 13.636364
 
-> A tisztításhoz használt kód megtalálható a [`notebook.ipynb`](notebook.ipynb) fájlban. Ugyanazokat a tisztítási lépéseket hajtottuk végre, mint az előző órában, és kiszámoltuk a `DayOfYear` oszlopot a következő kifejezéssel:
+> Az adatok tisztítására szolgáló kód itt található: [`notebook.ipynb`](notebook.ipynb). Ugyanazokat a tisztítási lépéseket hajtottuk végre, mint az előző leckében, és kiszámítottuk a `DayOfYear` oszlopot a következő kifejezéssel: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
 
-Most, hogy érted a lineáris regresszió mögötti matematikát, hozzunk létre egy regressziós modellt, hogy megnézzük, tudjuk-e előre jelezni, melyik tökcsomag ára lesz a legjobb. Valaki, aki tököt vásárol farsangi tökkiállításra, ezt az információt felhasználhatja, hogy optimalizálja a vásárlását.
+Most, hogy megismerted a lineáris regresszió matematikai hátterét, hozzunk létre egy regressziós modellt, és nézzük meg, meg tudjuk-e jósolni, melyik tökcsomag ára lesz a legkedvezőbb. A tököt ünnepi tökös kerthez vásárlókat érdekelheti ez az információ, hogy optimális csomagokat választhassanak a kertjükhöz.
 
 ## Korreláció keresése
 
-[![Gépi tanulás kezdőknek - Korreláció keresése: a lineáris regresszió kulcsa](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "Gépi tanulás kezdőknek - Korreláció keresése: a lineáris regresszió kulcsa")
+[![Gépi tanulás kezdőknek – Korreláció keresése: a lineáris regresszió kulcsa](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Kattints a fenti képre egy rövid videós áttekintéshez a korrelációról.
+> 🎥 Kattints a fenti képre a korreláció rövid videós áttekintéséért.
 
-Az előző órából valószínűleg láttad, hogy a havi átlagárak így néznek ki:
+Az előző leckéből valószínűleg már láttad, hogy a különböző hónapok átlagárai így alakulnak:
 
-<img alt="Átlagár hónapok szerint" src="../../../../translated_images/hu/barchart.a833ea9194346d76.webp" width="50%"/>
+<img alt="Average price by month" src="../../../../translated_images/hu/barchart.a833ea9194346d76.webp" width="50%"/>
 
-Ez arra utal, hogy kell lennie némi korrelációnak, és megpróbálhatunk lineáris regressziós modellt tanítani, hogy előre jelezzük a `Hónap` és `Ár` vagy a `DayOfYear` és `Ár` kapcsolatot. Itt egy szórt diagram, amely az utóbbi kapcsolatot mutatja:
+Ez arra utal, hogy lehet valamilyen korreláció, ezért megpróbálhatunk egy lineáris regressziós modellt tanítani a következők közötti kapcsolat előrejelzésére: `Month` és `Price`között, illetve `DayOfYear` és `Price`között. Az utóbbi kapcsolatot bemutató szórásdiagram így néz ki:
 
-<img alt="Ár és év napja szórt diagram" src="../../../../translated_images/hu/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/hu/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-Nézzük meg, van-e korreláció a `corr` függvénnyel:
+Nézzük meg, van-e korreláció a következő függvény használatával: `corr` függvény:
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
 
-Úgy tűnik, a korreláció meglehetősen kicsi, -0,15 a `Hónap` szerint, és -0,17 a `DayOfYear` szerint, de lehet, hogy van egy másik fontos kapcsolat. Úgy tűnik, különböző ár clusteringek vannak, amelyek különböző tökfajtákhoz kapcsolódnak. Ennek megerősítéséhez ábrázoljuk minden tökkategóriát más színnel. Az `ax` paraméter átadásával a `scatter` függvénynek minden pont ugyanazon a grafikonon jelenik meg:
+Úgy tűnik, a korreláció meglehetősen gyenge: `Month` a `DayOfYear`alapján -0,15, a alapján pedig -0,17, de más fontos összefüggés is lehet. Úgy tűnik, az egyes tökfajtákhoz eltérő árhalmazok tartoznak. A feltevés ellenőrzéséhez ábrázoljuk az egyes tökkategóriákat különböző színekkel. Ha átadunk egy `ax` paramétert a `scatter` ábrázolási függvénynek, az összes pontot ugyanazon a grafikonon jeleníthetjük meg:
 
 ```python
 ax=None
@@ -140,42 +140,42 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
 
-<img alt="Ár és év napja szórt diagram színek szerint" src="../../../../translated_images/hu/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/hu/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-A vizsgálatunk arra utal, hogy a tökfajta jobban befolyásolja az árat, mint az eladási időpont. Ezt látjuk egy oszlopdiagramon is:
+A vizsgálatunk arra utal, hogy a fajta nagyobb hatással van az összárra, mint az értékesítés tényleges időpontja. Ezt egy oszlopdiagramon is láthatjuk:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
 
-<img alt="Ár és fajta oszlopdiagram" src="../../../../translated_images/hu/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/hu/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-Most fókuszáljunk csak az egyik tökfajtára, az "pie type"-ra, és nézzük meg, milyen hatással van a dátum az árra:
+Egyelőre összpontosítsunk egyetlen tökfajtára, a „süteménytípusra”, és nézzük meg, hogyan hat a dátum az árra:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Ár és év napja szórt diagram pie típusú tökök" src="../../../../translated_images/hu/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/hu/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-Ha most kiszámoljuk a korrelációt a `Price` és `DayOfYear` között a `corr` függvénnyel, az körülbelül `-0,27` lesz - ami azt jelenti, hogy érdemes prediktív modellt tanítani.
+Ha most kiszámítjuk a korrelációt a `Price` és a `DayOfYear` között a `corr` függvény használatával, valami ilyesmit kapunk: `-0.27` — vagyis érdemes prediktív modellt tanítani.
 
-> A lineáris regressziós modell betanítása előtt fontos, hogy az adataink tiszták legyenek. A lineáris regresszió nem működik jól hiányzó értékekkel, ezért érdemes eltávolítani az összes üres cellát:
+> A lineáris regressziós modell tanítása előtt fontos meggyőződnünk arról, hogy adataink tiszták. A lineáris regresszió nem működik jól hiányzó értékekkel, ezért érdemes eltávolítani az összes üres cellát:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
-Egy másik megközelítés, ha ezeket az üres értékeket az adott oszlop átlagával töltjük ki.
+Egy másik megoldás, ha az üres értékeket a megfelelő oszlop átlagával helyettesítjük.
 
 ## Egyszerű lineáris regresszió
 
-[![Gépi tanulás kezdőknek - Lineáris és polinomiális regresszió Scikit-learn segítségével](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "Gépi tanulás kezdőknek - Lineáris és polinomiális regresszió Scikit-learn segítségével")
+[![Gépi tanulás kezdőknek – Lineáris és polinomiális regresszió a Scikit-learn használatával](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Kattints a fenti képre egy rövid videós összefoglalóhoz a lineáris és polinomiális regresszióról.
+> 🎥 Kattints a fenti képre a lineáris és polinomiális regresszió rövid videós áttekintéséért.
 
-A lineáris regressziós modellünk betanításához a **Scikit-learn** könyvtárat használjuk.
+A lineáris regressziós modell tanításához a **Scikit-learn** könyvtárat használjuk.
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -183,31 +183,31 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
 
-Először szétválasztjuk a bemeneti értékeket (jellemzőket) és a várt kimenetet (címkét) külön-numpy tömbökbe:
+Először különválasztjuk a bemeneti értékeket (jellemzők) és a várt kimenetet (címke) külön numpy-tömbökbe:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
 
-> Figyeljük meg, hogy a bemeneti adatokat át kellett alakítanunk a `reshape` segítségével, hogy a Lineáris Regressziós csomag helyesen értse azokat. A lineáris regresszió 2D tömböt vár bemenetként, ahol a tömb minden sora egy bemeneti jellemző vektort reprezentál. Jelen esetben egyetlen bemenet van, ezért egy N×1 alakú tömböt kell létrehoznunk, ahol N az adatkészlet mérete.
+> Megjegyzendő, hogy a bemeneti adatokon `reshape` műveletet kellett végrehajtanunk ahhoz, hogy a lineáris regressziós csomag megfelelően értelmezze őket. A lineáris regresszió bemenetként 2D-s tömböt vár, amelynek minden sora a bemeneti jellemzők egy vektorának felel meg. Mivel esetünkben csak egy bemenetünk van, N&times;× 1 alakú tömbre van szükségünk, ahol N az adatkészlet mérete.
 
-Ezután fel kell osztanunk az adatokat tanító és teszt adatokra, hogy a modellt a tanítás után tudjuk validálni:
+Ezután az adatokat tanító- és tesztadatkészletekre kell bontanunk, hogy a tanítás után ellenőrizhessük a modellünket:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
 
-Végül az lineáris regressziós modell tényleges betanítása csak két sor kódot vesz igénybe. Definiáljuk a `LinearRegression` objektumot, és az adatainkra illesztjük a `fit` módszerrel:
+Végül a tényleges lineáris regressziós modell tanítása mindössze két sornyi kódot igényel. Meghatározzuk az `LinearRegression` objektumot, majd a `fit` metódussal illesztjük az adatainkra:
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-A `LinearRegression` objektum a `fit`-elés után tartalmazza a regresszió összes együtthatóját, amelyek az `.coef_` tulajdonsággal érhetőek el. Esetünkben csak egy együttható van, amely körülbelül `-0.017` körül kell legyen. Ez azt jelenti, hogy az árak idővel valamennyire csökkenni látszanak, de nem túl sokat, körülbelül 2 cent naponta. A regressziós egyenes Y-tengellyel való metszéspontjához az `lin_reg.intercept_` segítségével férhetünk hozzá - ez nálunk körülbelül `21` lesz, amely az év eleji árat jelzi.
+A `LinearRegression` objektum a `fit`illesztése után tartalmazza a regresszió összes együtthatóját, amelyek a `.coef_` tulajdonsággal érhetők el. A mi esetünkben csak egy együttható van, amelynek körülbelül `-0.017`kell lennie. Ez azt jelenti, hogy az árak az idő múlásával kissé csökkenni látszanak, de nem túlságosan: naponta körülbelül 2 centtel. A regressziós egyenes és az Y tengely metszéspontját is lekérhetjük a `lin_reg.intercept_` segítségével – az értéke körülbelül `21` lesz a mi esetünkben, ami az év eleji árat jelzi.
 
-Ahhoz, hogy lássuk, mennyire pontos a modellünk, először az árakat megjósolhatjuk egy teszt adathalmazon, majd megmérhetjük, milyen közel vannak a becslések a várt értékekhez. Ezt az úgynevezett gyökös átlagos négyzetes hibával (RMSE) mérjük, ami az elvárt és becsült értékek közötti négyzetes különbségek átlagának gyöke.
+Ahhoz, hogy lássuk, mennyire pontos a modellünk, teszthalmazon megjósolhatjuk az árakat, majd megmérhetjük, mennyire állnak közel a becsléseink a várt értékekhez. Ehhez a négyzetes középgyök hiba (RMSE) metrika használható, amely a várt és a becsült értékek közötti különbségek négyzeteinek átlagából vont négyzetgyök.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -216,15 +216,15 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-Hibaértékünk körülbelül 2 pont körül van, ami nagyjából 17%. Nem túl jó. A modell minőségének másik mutatója a **determinációs együttható**, amely így számítható ki:
+Úgy tűnik, a hibánk körülbelül 2 pont, ami ~17%. Nem túl jó. A modell minőségének egy másik mutatója a **determinációs együttható**, amelyet így kaphatunk meg:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-Ha az érték 0, az azt jelenti, hogy a modell nem veszi figyelembe a bemeneti adatokat, és a *legrosszabb lineáris becslőként* működik, amely egyszerűen az eredmény átlagértéke. Az 1-es érték azt jelenti, hogy tökéletesen meg tudjuk jósolni az összes várt kimenetet. Nálunk az együttható körülbelül 0.06, ami elég alacsony.
+Ha az értéke 0, az azt jelenti, hogy a modell nem veszi figyelembe a bemeneti adatokat, és úgy működik, mint a *legrosszabb lineáris becslő*, amely egyszerűen az eredmény átlagértéke. Az 1-es érték azt jelenti, hogy minden várt kimenetet tökéletesen meg tudunk jósolni. A mi esetünkben az együttható körülbelül 0,06, ami meglehetősen alacsony.
 
-Meg is rajzolhatjuk a tesztadatokat a regressziós egyenessel együtt, hogy jobban lássuk a regresszió működését:
+A tesztadatokat a regressziós egyenessel együtt is ábrázolhatjuk, hogy jobban lássuk, hogyan működik a regresszió a mi esetünkben:
 
 ```python
 plt.scatter(X_test,y_test)
@@ -235,17 +235,17 @@ plt.plot(X_test,pred)
 
 ## Polinomiális regresszió
 
-A lineáris regresszió egy másik típusa a polinomiális regresszió. Bár néha lineáris kapcsolat van a változók között – például minél nagyobb egy tök térfogata, annál magasabb az ára –, néha ezek a kapcsolatok nem ábrázolhatók síkkal vagy egyenes vonallal.
+A lineáris regresszió egy másik típusa a polinomiális regresszió. Bár a változók között olykor lineáris kapcsolat van – minél nagyobb a sütőtök térfogata, annál magasabb az ára –, néha ezeket a kapcsolatokat nem lehet síkkal vagy egyenessel ábrázolni. 
 
-✅ Itt vannak [további példák](https://online.stat.psu.edu/stat501/lesson/9/9.8) olyan adatokra, amelyek polinomiális regressziót igényelhetnek.
+✅ Íme [néhány további példa](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) olyan adatokra, amelyeknél alkalmazható a polinomiális regresszió
 
-Nézzük meg újra a Dátum és Ár közötti kapcsolatot. Ez a pontfelhő valóban úgy néz ki, hogy feltétlenül egy egyenes vonallal kell elemezni? Nem ingadozhatnak az árak? Ilyen esetben polinomiális regressziót használhatunk.
+Nézd meg újra a dátum és az ár közötti kapcsolatot. Szerinted ezt a szórásdiagramot feltétlenül egyenessel kellene elemezni? Nem ingadozhatnak az árak? Ebben az esetben kipróbálhatod a polinomiális regressziót.
 
-✅ A polinomok olyan matematikai kifejezések, amelyek egy vagy több változót és együtthatót tartalmazhatnak.
+✅ A polinomok olyan matematikai kifejezések, amelyek egy vagy több változóból és együtthatóból állhatnak
 
-A polinomiális regresszió ívelt görbét hoz létre, hogy jobban illeszkedjen a nemlineáris adatokra. Esetünkben, ha a bemeneti adatok közé beillesztünk egy négyzetes `DayOfYear` változót, akkor egy parabolikus görbét tudunk illeszteni, amelynek lesz minimuma az év egy bizonyos pontján.
+A polinomiális regresszió görbe vonalat hoz létre, hogy jobban illeszkedjen a nemlineáris adatokhoz. A mi esetünkben, ha négyzetre emelt `DayOfYear` változót is felveszünk a bemeneti adatok közé, parabolikus görbét illeszthetünk az adatainkra, amelynek az év egy adott pontján lesz a minimuma.
 
-A Scikit-learn egy hasznos [pipeline API-t](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) kínál a különböző adatfeldolgozási lépések összekapcsolására. Egy **pipeline** egy láncolata az **estimátoroknak**. Esetünkben egy olyan csővezetéket hozunk létre, amely először polinomiális jellemzőket ad a modellhez, majd megtanítja a regressziót:
+A Scikit-learn hasznos [pipeline API-t](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) tartalmaz a különböző adatfeldolgozási lépések összekapcsolására. A **pipeline** becslők **láncolata**. A mi esetünkben olyan pipeline-t hozunk létre, amely először polinomiális jellemzőket ad a modellhez, majd betanítja a regressziót:
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -256,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-A `PolynomialFeatures(2)` használata azt jelenti, hogy minden másodfokú polinomot belefoglalunk a bemeneti adatokból. Esetünkben ez csak a `DayOfYear`<sup>2</sup> lesz, de ha két bemeneti változónk van X és Y, akkor ez hozzáadja az X<sup>2</sup>, XY és Y<sup>2</sup> kifejezéseket. Szükség esetén magasabb fokú polinomokat is használhatunk.
+A `PolynomialFeatures(2)` használatával a bemeneti adatok összes másodfokú polinomját felvesszük. A mi esetünkben ez csak annyit jelent, hogy hozzáadjuk a `DayOfYear`<sup>2</sup>-t, de két bemeneti változó, X és Y esetén hozzáadódik az X<sup>2</sup>-et, az XY-t és az Y<sup>2</sup>-t is. Ha szeretnénk, magasabb fokú polinomokat is használhatunk.
 
-A pipeline-ok ugyanúgy használhatók, mint az eredeti `LinearRegression` objektum, azaz `fit`-elhetjük őket, és azután `predict`-tel kérhetjük le az előrejelzés eredményét:
+A pipeline-ok az eredeti `LinearRegression` objektumhoz hasonlóan használhatók, vagyis `fit` illeszthetjük a pipeline-t, majd a `predict` segítségével lekérhetjük a becslési eredményeket:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -270,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-A sima közelítő görbe megrajzolásához a `np.linspace`-t használjuk, hogy egyenletes bemeneti értéktartományt hozzunk létre, nem pedig közvetlenül a rendezetlen tesztadatokra rajzolunk (ami cikcakkos vonalat eredményezne):
+A sima közelítő görbe ábrázolásához a `np.linspace` segítségével egyenletes bemenetiérték-tartományt hozunk létre, ahelyett, hogy közvetlenül a rendezetlen tesztadatokat ábrázolnánk (amelyek cikkcakkos vonalat eredményeznének):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -280,40 +280,40 @@ plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
 
-Itt látható a grafikon, amely a tesztadatokat és a közelítő görbét mutatja:
+Íme a tesztadatokat és a közelítő görbét bemutató grafikon:
 
 <img alt="Polynomial regression" src="../../../../translated_images/hu/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-A polinomiális regresszió használatával kicsit alacsonyabb RMSE-t és magasabb determinációt érhetünk el, de nem jelentősen. Más jellemzőket is figyelembe kell vennünk!
+A polinomiális regresszióval valamivel alacsonyabb RMSE-t és magasabb determinációs együtthatót érhetünk el, de a javulás nem jelentős. Más jellemzőket is figyelembe kell vennünk!
 
-> Látható, hogy a legkisebb tökárak valahol Halloween környékén fordulnak elő. Hogyan magyaráznád ezt? 
+> Látható, hogy a sütőtök legalacsonyabb árait valamikor Halloween környékén figyelhetjük meg. Hogyan magyaráznád ezt? 
 
-🎃 Gratulálok, most készítettél egy olyan modellt, amely segíthet a pitetök árának előrejelzésében. Valószínűleg ugyanígy megismételheted ugyanezt az eljárást az összes tökfajtára, de az fárasztó lenne. Most tanuljuk meg, hogyan lehet figyelembe venni a tökfajtát a modellünkben!
+🎃 Gratulálunk, létrehoztál egy modellt, amely segíthet a pitéhez való sütőtök árának előrejelzésében. Valószínűleg ugyanezt az eljárást az összes sütőtökfajtára megismételhetnéd, de ez fárasztó lenne. Most tanuljuk meg, hogyan vehetjük figyelembe a sütőtök fajtáját a modellünkben!
 
-## Kategóriák jellemzői
+## Kategorikus jellemzők
 
-Az ideális világban ugyanazzal a modellel szeretnénk képesek lenni az árak előrejelzésére különböző tökfajták esetén is. Azonban a `Variety` oszlop valamiben különbözik az olyan oszlopoktól, mint a `Month`, mert nem numerikus értékeket tartalmaz. Az ilyen oszlopokat **kategóriálisnak** nevezzük.
+Ideális esetben ugyanazzal a modellel szeretnénk különböző sütőtökfajták árait megjósolni. A `Variety` oszlop azonban némileg eltér az olyan oszlopoktól, mint a `Month`oszlop, mert nem numerikus értékeket tartalmaz. Az ilyen oszlopokat **kategorikusnak**.
 
-[![ML for beginners - Categorical Feature Predictions with Linear Regression](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
+[![Gépi tanulás kezdőknek – Kategorikus jellemzők alapján végzett előrejelzés lineáris regresszióval](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Kattints a fenti képre egy rövid videós áttekintésért a kategóriális jellemzők használatáról.
+> 🎥 Kattints a fenti képre, ha rövid videós áttekintést szeretnél a kategorikus jellemzők használatáról.
 
-Itt láthatod, hogy az átlagár hogyan függ a fajtától:
+Itt láthatod, hogyan függ az átlagár a fajtától:
 
 <img alt="Average price by variety" src="../../../../translated_images/hu/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-A fajták figyelembevételéhez először át kell alakítani őket numerikus formára, vagyis **kódolni** kell őket. Többféle módon tehetjük ezt meg:
+Ahhoz, hogy figyelembe vegyük a fajtát, először numerikus formára kell alakítanunk, vagyis **kódolnunk** kell. Ezt többféleképpen is megtehetjük:
 
-* Az egyszerű **numerikus kódolás** egy táblázatot épít a különböző fajtákról, majd a fajtanév helyére egy indexet ír. Ez lineáris regresszió esetén nem a legjobb megoldás, mert a lineáris regresszió az index számértékét veszi figyelembe, és valamilyen együtthatóval szorozva adja hozzá az eredményhez. Esetünkben az indexek számszerű értéke és az ár közötti kapcsolat egyértelműen nemlineáris, még akkor is, ha az indexeket valamilyen speciális sorrendbe állítjuk.
-* A **one-hot kódolás** a `Variety` oszlopot négy külön oszlopra bontja, egyre minden fajtához. Minden oszlop `1` értéket tartalmaz, ha az adott sor az adott fajtához tartozik, különben `0`-t. Ez azt jelenti, hogy négy együttható lesz a lineáris regresszióban, egy-egy minden tökfajtára, amelyek az adott fajta kezdeti árát (vagy inkább "kiegészítő árát") képviselik.
+* Az egyszerű **numerikus kódolás** létrehoz egy táblázatot a különböző fajtákról, majd a fajta nevét a táblázatban szereplő indexére cseréli. Lineáris regresszióhoz ez nem a legjobb megoldás, mert a lineáris regresszió az index tényleges számértékét veszi figyelembe, és egy együtthatóval megszorozva hozzáadja az eredményhez. A mi esetünkben az index és az ár közötti kapcsolat egyértelműen nemlineáris, még akkor is, ha ügyelünk arra, hogy az indexeket valamilyen meghatározott sorrendbe rendezzük.
+* **Az one-hot kódolás** a `Variety` oszlopot 4 különböző oszlopra cseréli, minden fajtához egyet. Minden oszlop értéke `1` lesz, ha az adott sor az adott fajtához tartozik, különben pedig `0` . Ez azt jelenti, hogy a lineáris regresszióban négy együttható szerepel, minden sütőtökfajtához egy, amelyek az adott fajta „kezdőáráért” felelnek (vagy pontosabban a „felárért”) .
 
-Az alábbi kód megmutatja, hogyan lehet one-hot kódolni a fajtát:
+Az alábbi kód bemutatja, hogyan kódolhatunk egy fajtát one-hot módon:
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
 ```
 
- ID | FAIRYTALE | MINIATURE | MIXED HEIRLOOM VARIETIES | PIE TYPE
+ AZONOSÍTÓ | FAIRYTALE | MINIATURE | MIXED HEIRLOOM VARIETIES | PIE TYPE
 ----|-----------|-----------|--------------------------|----------
 70 | 0 | 0 | 0 | 1
 71 | 0 | 0 | 0 | 1
@@ -324,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-Lineáris regresszió tanításához one-hot kódolt fajta bemenettel, helyesen kell inicializálni az `X` és `y` adatokat:
+Ahhoz, hogy a lineáris regressziót one-hot kódolással előállított fajtával tanítsuk be bemenetként, csak a `X` értékét kell inicializálnunk, és az `y` adatokat megfelelően megadnunk:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-A többi kód ugyanolyan, mint fent a lineáris regresszió tanításánál. Ha kipróbálod, látni fogod, hogy az átlagos négyzetes hiba nagyjából ugyanaz, de a determinációs együttható sokkal magasabb (körülbelül 77%). Még pontosabb előrejelzésekhez több kategóriás jellemzőt és numerikus jellemzőket is figyelembe vehetünk, például a `Month` vagy a `DayOfYear`. Ahhoz, hogy egy nagy jellemzőtömböt kapjunk, használhatjuk a `join`-t:
+A kód többi része megegyezik azzal, amit korábban a lineáris regresszió betanításához használtunk. Ha kipróbálod, látni fogod, hogy a négyzetes hiba átlaga nagyjából ugyanakkora, viszont a determinációs együttható jóval magasabb (~77%). Még pontosabb becslésekhez több kategorikus jellemzőt is figyelembe vehetünk, valamint numerikus jellemzőket, például a `Month` -t vagy a `DayOfYear`-t. Egyetlen nagy jellemzőtömb létrehozásához használhatjuk a `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -341,31 +341,31 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-Itt figyelembe vesszük a `City` és a `Package` típust is, ami 2.84-es (10.5%) RMSE-t és 0.94-es determinációs értéket eredményez!
+Itt a `City` -t és a `Package` típust is figyelembe vesszük, így az RMSE 2,84 (10.5%), a determinációs együttható pedig 0,94!
 
-## Mindent egybevetve
+## Az egész összeállítása
 
-A legjobb modellhez az előző példából származó kombinált (one-hot kódolt kategóriás + numerikus) adatokat használhatjuk a polinomiális regresszióval együtt. Íme a teljes kód a kényelmedért:
+A legjobb modell létrehozásához kombinálhatjuk a (one-hot kódolású kategorikus és numerikus) adatokat a fenti példából a polinomiális regresszióval. A kényelem kedvéért itt a teljes kód:
 
 ```python
-# tanítóadatok előkészítése
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# tanító-teszt felosztás készítése
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# a folyamat beállítása és betanítása
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# tesztadatokra eredmények előrejelzése
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# RMSE és determináció számítása
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
@@ -373,36 +373,36 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Ennek a modellnek a determinációs együtthatója majdnem 97% lesz, az RMSE pedig 2.23 (kb. 8% előrejelzési hiba).
+Ezzel majdnem 97%-os determinációs együtthatót és 2,23-as RMSE-t kell kapnunk (~8%-os becslési hiba).
 
-| Modell | RMSE | Determináció |
+| Modell | RMSE | Determinációs együttható |
 |-------|-----|---------------|
-| `DayOfYear` lineáris | 2.77 (17.2%) | 0.07 |
-| `DayOfYear` polinomiális | 2.73 (17.0%) | 0.08 |
-| `Variety` lineáris | 5.24 (19.7%) | 0.77 |
-| Minden jellemző lineáris | 2.84 (10.5%) | 0.94 |
-| Minden jellemző polinomiális | 2.23 (8.25%) | 0.97 |
+| `DayOfYear` Lineáris | 2.77 (17.2%) | 0.07 |
+| `DayOfYear` Polinomiális | 2.73 (17.0%) | 0.08 |
+| `Variety` Lineáris | 5.24 (19.7%) | 0.77 |
+| Lineáris, összes jellemző | 2.84 (10.5%) | 0.94 |
+| Polinomiális, összes jellemző | 2.23 (8.25%) | 0.97 |
 
-🏆 Szép munka! Egy leckében négy regressziós modellt készítettél, és a modell pontosságát 97%-ra javítottad. A regresszió befejező szakaszában megismerkedhetsz a logisztikus regresszióval kategóriák meghatározásához.
+🏆 Szép munka! Egyetlen leckében négy regressziós modellt hoztál létre, és 97%-ra javítottad a modell minőségét. A regresszióról szóló utolsó részben a logisztikus regresszióról tanulsz majd, amellyel kategóriákat határozhatsz meg. 
 
 ---
 ## 🚀Kihívás
 
-Tesztelj több különböző változót ebben a jegyzetfüzetben, hogy lásd, hogyan korrelál a változók közötti kapcsolat a modell pontosságával.
+Próbálj ki több különböző változót ebben a jegyzetfüzetben, és figyeld meg, hogyan függ össze a korreláció a modell pontosságával.
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Ebben a leckében a lineáris regresszióval ismerkedtünk meg. Vannak más fontos regressziótípusok is. Olvass a lépcsőzetes, Ridge, Lasso és Elasticnet technikákról. Jó tanfolyam a témában a [Stanford Statisztikai tanulás kurzus](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning).
+Ebben a leckében a lineáris regresszióról tanultunk. A regressziónak más fontos típusai is vannak. Olvass a lépésenkénti, Ridge-, Lasso- és Elasticnet-módszerekről. Ha többet szeretnél megtudni, jó tananyag a [Stanford statisztikai tanulás kurzusa](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
-## Feladat
+## Feladat 
 
-[Modell készítése](assignment.md)
+[Készíts egy modellt](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Nyilatkozat**:  
-Ezt a dokumentumot az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével fordítottuk le. Bár igyekszünk pontosságra törekedni, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum anyanyelvű változata tekintendő hivatalos forrásnak. Fontos információk esetén professzionális, emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy félreértelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

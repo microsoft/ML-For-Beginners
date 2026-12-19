@@ -1,153 +1,153 @@
-# Utangulizi wa kujifunza mashine
+# Utangulizi wa ujifunzaji wa mashine
 
-## [Mtihani kabla ya somo](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![ML kwa wanaoanza - Utangulizi wa Kujifunza Mashine kwa Waanzisha](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML kwa wanaoanza - Utangulizi wa Kujifunza Mashine kwa Waanzisha")
-
-> 🎥 Bonyeza picha hapo juu kuona video fupi inayofundisha somo hili.
-
-Karibu katika kozi hii ya kujifunza mashine za kale kwa wanaoanza! Iwe wewe ni mpya kabisa kwenye mada hii, au mtaalamu wa ML mwenye uzoefu anayetaka kukagua eneo fulani, tunafurahi kuwa na wewe! Tunataka kuunda mahali pazuri pa kuanza kwa kujifunza ML na tungefurahi kupokea, kujibu, na kuingiza [maoni yako](https://github.com/microsoft/ML-For-Beginners/discussions).
-
-[![Utangulizi wa ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Utangulizi wa ML")
-
-> 🎥 Bonyeza picha hapo juu kuona video: John Guttag wa MIT anatoa utangulizi wa kujifunza mashine
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
-## Kuanzia na kujifunza mashine
 
-Kabla ya kuanza na mtaala huu, unahitaji kuwa na kompyuta yako imesanidiwa na iko tayari kuendesha daftari za kumbukumbu kwa ndani.
+[![ML kwa wanaoanza - Utangulizi wa Ujifunzaji wa Mashine kwa Wanaoanza](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-- **Sanidi kifaa chako kwa kutumia video hizi**. Tumia viungo vifuatavyo kujifunza [jinsi ya kusakinisha Python](https://youtu.be/CXZYvNRIAKM) kwenye mfumo wako na [kusanidi mhariri wa maandishi](https://youtu.be/EU8eayHWoZg) kwa maendeleo.
-- **Jifunze Python**. Pia inashauriwa kuwa na uelewa wa msingi wa [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), lugha ya programu inayotumika na wanasayansi wa data ambayo tunatumia katika kozi hii.
-- **Jifunze Node.js na JavaScript**. Tunatumia JavaScript mara kadhaa katika kozi hii tunapotengeneza programu za mtandao, hivyo utahitaji kuwa na [node](https://nodejs.org) na [npm](https://www.npmjs.com/) vimesakinishwa, pamoja na [Visual Studio Code](https://code.visualstudio.com/) kwa maendeleo ya Python na JavaScript.
-- **Tengeneza akaunti ya GitHub**. Kwa kuwa ulinipata hapa kwenye [GitHub](https://github.com), unaweza kuwa tayari una akaunti, lakini kama huna, tengeneza moja kisha foka mtaala huu kutumia kwa ajili yako binafsi. (Pia jisikie huru kutupa nyota 😊)
-- **Chunguza Scikit-learn**. Jadiliana na [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), seti ya maktaba za ML tunayorejelea katika masomo haya.
+> 🎥 Bofya picha iliyo hapo juu kutazama video fupi inayoeleza somo hili.
 
----
-## Nini maana ya kujifunza mashine?
+Karibu kwenye kozi hii ya ujifunzaji wa mashine wa kawaida kwa wanaoanza! Iwe wewe ni mgeni kabisa katika mada hii, au mtaalamu wa ML mwenye uzoefu unayetaka kujikumbusha eneo fulani, tunafurahi kujiunga nawe! Tunataka kuunda sehemu rafiki ya kuanzia masomo yako ya ML, na tutafurahi kutathmini, kujibu na kujumuisha [maoni yako](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-Neno 'kujifunza mashine' ni mojawapo ya maneno maarufu zaidi na yanayotumika mara nyingi leo. Kuna uwezekano mkubwa kuwa umewahi kusikia neno hili angalau mara moja ikiwa una ujuzi fulani na teknolojia, haijalishi unafanya kazi katika sekta gani. Hata hivyo, mienendo ya kujifunza mashine ni fumbo kwa wengi. Kwa mwanzilishi wa kujifunza mashine, mada inaweza mara nyingine kujisikia kuzidi uwezo. Kwa hiyo, ni muhimu kuelewa kweli ni nini kujifunza mashine, na kujifunza hatua kwa hatua, kwa mfano wa vitendo.
+[![Utangulizi wa ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+
+> 🎥 Bofya picha iliyo hapo juu kutazama video: John Guttag wa MIT anatanguliza ujifunzaji wa mashine
 
 ---
-## Msururu wa hango ya shauku
+## Kuanza na ujifunzaji wa mashine
 
-![ml hype curve](../../../../translated_images/sw/hype.07183d711a17aafe.webp)
+Kabla ya kuanza mtaala huu, unahitaji kusanidi kompyuta yako ili iwe tayari kuendesha daftari za msimbo ndani ya kompyuta yako.
 
-> Google Trends inaonyesha 'msururu wa hango ya shauku' wa neno 'kujifunza mashine' hivi karibuni
+- **Sanidi kompyuta yako kwa kutumia video hizi**. Tumia viungo vifuatavyo kujifunza [jinsi ya kusakinisha Python](https://youtu.be/CXZYvNRIAKM) kwenye mfumo wako na [kuseti kihariri maandishi](https://youtu.be/EU8eayHWoZg) kwa ajili ya uendelezaji.
+- **Jifunze Python**. Pia inapendekezwa uwe na uelewa wa msingi wa [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), lugha ya programu inayowafaa wanasayansi wa data na tunayoitumia katika kozi hii.
+- **Jifunze Node.js na JavaScript**. Pia tunatumia JavaScript mara kadhaa katika kozi hii tunapounda programu za wavuti, kwa hivyo utahitaji kuwa na [node](https://nodejs.org) na [npm](https://www.npmjs.com/) zilizosakinishwa, pamoja na [Visual Studio Code](https://code.visualstudio.com/) vinavyopatikana kwa ajili ya uendelezaji wa Python na JavaScript.
+- **Fungua akaunti ya GitHub**. Kwa kuwa umetupata hapa kwenye [GitHub](https://github.com), huenda tayari una akaunti, lakini kama huna, fungua moja kisha uunde nakala yako mwenyewe ya mtaala huu kwa kutumia fork. (Unaweza pia kutupatia nyota 😊)
+- **Jifunze kuhusu Scikit-learn**. Jifahamishe na [Scikit-learn](https://scikit-learn.org/stable/user_guide.html), mkusanyiko wa maktaba za ML tunazotaja katika masomo haya.
 
 ---
-## Ulimwengu wa fumbo
+## Ujifunzaji wa mashine ni nini?
 
-Tunaishi katika ulimwengu uliojaa mafumbo ya kuvutia. Wanasayansi wakubwa kama Stephen Hawking, Albert Einstein, na wengine wengi wamejitoa kutafuta taarifa zenye maana zinazoifunua fumbo za dunia inayotuzunguka. Hali hii ni hali ya kibinadamu ya kujifunza: mtoto wa binadamu hujifunza mambo mapya na kugundua muundo wa dunia yao mwaka baada ya mwaka wanapokua hadi kufikia utu uzima.
+Neno 'ujifunzaji wa mashine' ni mojawapo ya maneno maarufu na yanayotumiwa mara kwa mara siku hizi. Kuna uwezekano mkubwa kwamba umewahi kusikia neno hili angalau mara moja ikiwa una ufahamu wowote wa teknolojia, bila kujali unafanya kazi katika eneo gani. Hata hivyo, jinsi ujifunzaji wa mashine unavyofanya kazi ni fumbo kwa watu wengi. Kwa anayeanza kujifunza ujifunzaji wa mashine, mada hii wakati mwingine inaweza kuonekana kuwa ngumu kupita kiasi. Kwa hivyo, ni muhimu kuelewa maana halisi ya ujifunzaji wa mashine na kujifunza kuihusu hatua kwa hatua kupitia mifano ya vitendo.
+
+---
+## Mwelekeo wa msisimko
+
+![mwelekeo wa msisimko kuhusu ML](../../../../translated_images/sw/hype.07183d711a17aafe.webp)
+
+> Google Trends inaonyesha 'mwelekeo wa msisimko' wa hivi karibuni kuhusu neno 'ujifunzaji wa mashine'
+
+---
+## Ulimwengu wa mafumbo
+
+Tunaishi katika ulimwengu uliojaa mafumbo ya kuvutia. Wanasayansi wakubwa kama Stephen Hawking, Albert Einstein na wengine wengi wamejitolea maisha yao kutafuta taarifa zenye maana zinazofichua mafumbo ya ulimwengu unaotuzunguka. Hii ndiyo hali ya binadamu ya kujifunza: mtoto hujifunza mambo mapya na kugundua muundo wa ulimwengu wake mwaka baada ya mwaka anapokua hadi utu uzima.
 
 ---
 ## Ubongo wa mtoto
 
-Ubongo na hisia za mtoto hugundua matukio ya mazingira yao na polepole hujifunza mifumo iliyofichwa ya maisha ambayo huwasaidia watoto kutengeneza sheria za mantiki za kutambua mifumo waliyojifunza. Mchakato wa kujifunza wa ubongo wa binadamu unawafanya wanadamu viumbe wenye werevu zaidi duniani. Kujifunza kwa kuendelea kugundua mifumo iliyofichwa na kisha kuiboresha kunaturuhusu kuboresha maisha yetu kila wakati tunapozidi kukua. Uwezo huu wa kujifunza na kuendelea una uhusiano na dhana inayojulikana kama [ubadilika wa ubongo](https://www.simplypsychology.org/brain-plasticity.html). Kwa sura, tunaweza kuchora ulinganifu wa kuhamasisha kati ya mchakato wa kujifunza wa ubongo wa binadamu na dhana za kujifunza mashine.
+Ubongo na hisi za mtoto hutambua mambo yaliyo katika mazingira yake na hujifunza taratibu mifumo fiche ya maisha, ambayo humsaidia mtoto kuunda kanuni za kimantiki za kutambua mifumo aliyoijifunza. Mchakato wa kujifunza wa ubongo wa binadamu huwafanya wanadamu kuwa viumbe hai walio na uwezo wa hali ya juu zaidi ulimwenguni. Kujifunza bila kukoma kwa kugundua mifumo fiche na kisha kubuni mambo mapya kutokana na mifumo hiyo hutuwezesha kuendelea kujiboresha katika maisha yetu yote. Uwezo huu wa kujifunza na kukua unahusiana na dhana inayoitwa [unyumbufu wa ubongo](https://www.simplypsychology.org/brain-plasticity.html). Kwa mtazamo wa juu juu, tunaweza kuona mfanano wa kutia moyo kati ya mchakato wa kujifunza wa ubongo wa binadamu na dhana za ujifunzaji wa mashine.
 
 ---
 ## Ubongo wa binadamu
 
-[Ubongo wa binadamu](https://www.livescience.com/29365-human-brain.html) hugundua mambo kutoka kwa ulimwengu halisi, hufanyia kazi taarifa zilizogunduliwa, hufanya maamuzi ya mantiki, na kutekeleza vitendo fulani kulingana na hali. Hii ndio tunaiita tabia ya werevu. Tunapompprograma mashine kupiga mfano wa mchakato wa tabia ya werevu, huitwa akili bandia (AI).
+Ubongo wa [binadamu](https://www.livescience.com/29365-human-brain.html) hutambua mambo katika ulimwengu halisi, huchakata taarifa zilizotambuliwa, hufanya maamuzi ya kimantiki na kutekeleza vitendo fulani kulingana na hali. Huu ndio tunaouita utendaji wenye akili. Tunapopanga mashine ifuate mfano wa mchakato huu wa tabia yenye akili, huitwa akili bandia (AI).
 
 ---
 ## Baadhi ya istilahi
 
-Ingawa maneno haya yanaweza kuchanganywa, kujifunza mashine (ML) ni sehemu muhimu ya akili bandia. **ML inahusiana na kutumia algoriti maalum kugundua taarifa zenye maana na kupata mifumo iliyofichwa kutoka kwa data iliyogunduliwa ili kuimarisha mchakato wa kufanya maamuzi ya mantiki**.
+Ingawa istilahi hizi zinaweza kuchanganywa, ujifunzaji wa mashine (ML) ni sehemu muhimu ya akili bandia. **ML inahusu kutumia algoriti maalumu kufichua taarifa zenye maana na kupata mifumo fiche katika data iliyotambuliwa ili kuthibitisha mchakato wa kufanya maamuzi ya kimantiki**.
 
 ---
-## AI, ML, Kujifunza kwa Kina
+## AI, ML, Ujifunzaji wa Kina
 
-![AI, ML, deep learning, data science](../../../../translated_images/sw/ai-ml-ds.537ea441b124ebf6.webp)
+![AI, ML, ujifunzaji wa kina, sayansi ya data](../../../../translated_images/sw/ai-ml-ds.537ea441b124ebf6.webp)
 
-> Mchoro unaoonyesha uhusiano kati ya AI, ML, kujifunza kwa kina, na sayansi ya data. Infographics na [Jen Looper](https://twitter.com/jenlooper) iliyoongozwa na [graphic hii](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+> Mchoro unaoonyesha uhusiano kati ya AI, ML, ujifunzaji wa kina na sayansi ya data. Infografia ya [Jen Looper](https://twitter.com/jenlooper) iliyochochewa na [mchoro huu](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Dhana za kufunika
+## Dhana tutakazojifunza
 
-Katika mtaala huu, tutashughulikia tu dhana za msingi za kujifunza mashine ambazo mwanzilishi anapaswa kujua. Tunashughulikia kile tunachokiita 'kujifunza mashine za kale' hasa kwa kutumia Scikit-learn, maktaba bora ambayo wanafunzi wengi hutumia kujifunza misingi. Ili kuelewa dhana pana za akili bandia au kujifunza kwa kina, uelewa thabiti wa msingi wa kujifunza mashine ni muhimu, na hivyo tunapenda kutoa hapa.
+Katika mtaala huu, tutajifunza dhana kuu tu za ujifunzaji wa mashine ambazo anayeanza anapaswa kuzijua. Tutashughulikia kile tunachokiita 'ujifunzaji wa mashine wa kawaida', hasa kwa kutumia Scikit-learn, maktaba bora ambayo wanafunzi wengi hutumia kujifunza misingi. Ili kuelewa dhana pana zaidi za akili bandia au ujifunzaji wa kina, ni muhimu kuwa na uelewa thabiti wa msingi wa ujifunzaji wa mashine, kwa hivyo tungependa kuutoa hapa.
 
 ---
 ## Katika kozi hii utajifunza:
 
-- dhana za msingi za kujifunza mashine
+- dhana kuu za ujifunzaji wa mashine
 - historia ya ML
-- ML na usawa
-- mbinu za ML za regression
+- ML na haki
+- mbinu za ML za urejeshaji
 - mbinu za ML za uainishaji
-- mbinu za ML za kuyasanya makundi
-- mbinu za ML za usindikaji wa lugha asilia
+- mbinu za ML za upangaji katika makundi
+- mbinu za ML za uchakataji wa lugha asilia
 - mbinu za ML za utabiri wa mfululizo wa wakati
-- kujifunza kwa kuimarisha
-- matumizi halisi ya ML
+- ujifunzaji wa kuimarisha
+- matumizi ya ML katika ulimwengu halisi
 
 ---
-## Kile ambacho hatutashughulikia
+## Yasiyoshughulikiwa
 
-- kujifunza kwa kina
+- ujifunzaji wa kina
 - mitandao ya neva
 - AI
 
-Ili kupata uzoefu bora wa kujifunza, tutaepuka mchanganyiko wa mitandao ya neva, 'kujifunza kwa kina' - ujenzi wa modeli zenye tabaka nyingi kwa kutumia mitandao ya neva - na AI, ambayo tutajadili katika mtaala mwingine. Pia tutatoa mtaala mtarajiwa wa sayansi ya data kulenga upande huo wa fani hii kubwa.
+Ili kuboresha uzoefu wa kujifunza, tutaepuka utata wa mitandao ya neva, 'ujifunzaji wa kina'—ujenzi wa modeli zenye tabaka nyingi kwa kutumia mitandao ya neva—na AI, ambayo tutaijadili katika mtaala mwingine. Pia tutatoa mtaala wa sayansi ya data baadaye ili kuangazia kipengele hicho cha uwanja huu mpana.
 
 ---
-## Kwanini kujifunza kujifunza mashine?
+## Kwa nini ujifunze ujifunzaji wa mashine?
 
-Kujifunza mashine, kwa mtazamo wa mifumo, huwekwa kama uundaji wa mifumo ya moja kwa moja inayoweza kujifunza mifumo iliyofichwa kutoka kwa data kusaidia kufanya maamuzi ya werevu.
+Kwa mtazamo wa mifumo, ujifunzaji wa mashine hufafanuliwa kama uundaji wa mifumo ya kiotomatiki inayoweza kujifunza mifumo fiche kutoka kwenye data ili kusaidia kufanya maamuzi yenye akili.
 
-Mmotisho huu umeongozwa kwa sehemu na jinsi ubongo wa binadamu unavyojifunza mambo fulani kwa msingi wa data inayogunduliwa kutoka kwa ulimwengu wa nje.
+Msukumo huu umetokana kwa kiasi fulani na jinsi ubongo wa binadamu hujifunza mambo fulani kutokana na data inayotambua kutoka ulimwengu wa nje.
 
-✅ Fikiria kwa sekunde kwa nini biashara itataka kutumia mbinu za kujifunza mashine badala ya kuunda injini ya sheria ngumu.
-
----
-## Kwanini ubora wa data ni muhimu
-
-Data yenye ubora wa juu huongeza utendaji wa modeli. Data duni au yenye kelele inaweza kusababisha utabiri usio sahihi, hata wakati unatumia algoriti za kujifunza mashine za hali ya juu.
+✅ Tafakari kwa dakika moja kwa nini biashara inaweza kutaka kutumia mbinu za ujifunzaji wa mashine badala ya kuunda injini inayotegemea kanuni zilizowekwa moja kwa moja kwenye msimbo.
 
 ---
-## Matumizi ya kujifunza mashine
+## Kwa nini ubora wa data ni muhimu
 
-Matumizi ya kujifunza mashine sasa karibu kila mahali, na ni kama data zinazotiririka katika jamii zetu, zinazozalishwa na simu zetu smart, vifaa vilivyowekwa mtandaoni, na mifumo mingine. Kwa kuzingatia uwezo mkubwa wa algoriti za kujifunza mashine za kisasa, watafiti wamekuwa wakichunguza uwezo wao kutatua matatizo ya maisha halisi yenye vipimo vingi na taaluma nyingi kwa matokeo mazuri sana.
+Data yenye ubora wa juu huboresha utendaji wa modeli. Data duni au yenye kelele inaweza kusababisha utabiri usio sahihi, hata unapotumia algoriti za hali ya juu za ujifunzaji wa mashine.
 
 ---
-## Mifano ya ML iliyotumika
+## Matumizi ya ujifunzaji wa mashine
 
-**Unaweza kutumia kujifunza mashine kwa njia nyingi**:
+Siku hizi, matumizi ya ujifunzaji wa mashine yanapatikana karibu kila mahali na yameenea kama data inayosambaa katika jamii zetu, inayozalishwa na simu janja, vifaa vilivyounganishwa na mifumo mingine. Kwa kuzingatia uwezo mkubwa wa algoriti za kisasa za ujifunzaji wa mashine, watafiti wamekuwa wakichunguza uwezo wake wa kutatua matatizo ya maisha halisi yenye vipimo na taaluma nyingi, kwa matokeo mazuri sana.
 
-- Kutabiri uwezekano wa ugonjwa kutoka kwa historia ya matibabu au ripoti za mgonjwa.
+---
+## Mifano ya matumizi ya ML
+
+**Unaweza kutumia ujifunzaji wa mashine kwa njia nyingi**:
+
+- Kutabiri uwezekano wa ugonjwa kutokana na historia ya matibabu au ripoti za mgonjwa.
 - Kutumia data ya hali ya hewa kutabiri matukio ya hali ya hewa.
-- Kuelewa hisia za maandishi.
-- Kugundua habari za uongo kuzuia kusambaa kwa propaganda.
+- Kuelewa hisia zinazoonyeshwa katika maandishi.
+- Kugundua habari za uongo ili kuzuia kuenea kwa propaganda.
 
-Fedha, uchumi, sayansi ya dunia, uchunguzi wa anga, uhandisi wa biomedical, sayansi ya fahamu, na hata nyanja za wanadamu wamekubali kujifunza mashine kutatua matatizo magumu ya usanifu wa data katika fani zao.
+Fedha, uchumi, sayansi ya dunia, uchunguzi wa anga, uhandisi wa tiba ya viumbe, sayansi tambuzi na hata taaluma za ubinadamu zimeanza kutumia ujifunzaji wa mashine kutatua matatizo magumu ya nyanja zao yanayohitaji uchakataji mkubwa wa data.
 
 ---
 ## Hitimisho
 
-Kujifunza mashine huendesha mchakato wa kugundua mifumo kwa kupata maarifa yenye maana kutoka kwa data halisi au inayotengenezwa. Imethibitisha kuwa ni ya thamani kubwa katika biashara, afya, na matumizi ya kifedha, miongoni mwa mengine.
+Ujifunzaji wa mashine huendesha kiotomatiki mchakato wa kugundua mifumo kwa kupata maarifa yenye maana kutoka kwenye data ya ulimwengu halisi au data iliyozalishwa. Umejidhihirisha kuwa na thamani kubwa katika matumizi ya biashara, afya na fedha, miongoni mwa mengine.
 
-Katika siku zijazo za karibu, kuelewa misingi ya kujifunza mashine kutakuwa lazima kwa watu kutoka nyanja yoyote kutokana na matumizi yake makubwa.
+Katika siku za usoni, kuelewa misingi ya ujifunzaji wa mashine kutakuwa jambo la lazima kwa watu wa nyanja zote kutokana na matumizi yake yanayoenea kwa kasi.
 
 ---
 # 🚀 Changamoto
 
-Chora, kwa karatasi au ukitumia programu mtandaoni kama [Excalidraw](https://excalidraw.com/), uelewa wako wa tofauti kati ya AI, ML, kujifunza kwa kina, na sayansi ya data. Ongeza mawazo ya matatizo ambayo kila moja ya mbinu hizi ni nzuri kuyatatua.
+Chora kwenye karatasi au tumia programu ya mtandaoni kama [Excalidraw](https://excalidraw.com/), uonyeshe uelewa wako kuhusu tofauti kati ya AI, ML, ujifunzaji wa kina na sayansi ya data. Ongeza mawazo kuhusu aina za matatizo ambayo kila mojawapo ya mbinu hizi hufaa kutatua.
 
-# [Mtihani baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+# [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Mapitio & Kujifunza Binafsi
+# Marudio na kujisomea
 
-Ili kujifunza zaidi kuhusu jinsi unavyoweza kufanya kazi na algoriti za ML katika wingu, fuata [Njia ya Kujifunza](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Ili kujifunza zaidi kuhusu jinsi unavyoweza kutumia algoriti za ML kwenye wingu, fuata [Njia hii ya Kujifunza](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Chukua [Njia ya Kujifunza](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) kuhusu misingi ya ML.
+Fuata [Njia ya Kujifunza](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) kuhusu misingi ya ML.
 
 ---
 # Kazi ya nyumbani
 
-[Pata kuanza na kuendeshwa](assignment.md)
+[Anza na ujiandae](assignment.md)
 
 ---
 

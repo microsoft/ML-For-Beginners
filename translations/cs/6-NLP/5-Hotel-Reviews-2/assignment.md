@@ -1,16 +1,18 @@
-# Vyzkoušejte jiný dataset
+# Vyzkoušejte jinou datovou sadu
 
 ## Pokyny
 
-Nyní, když jste se naučili používat NLTK k přiřazování sentimentu textu, vyzkoušejte jiný dataset. Pravděpodobně budete muset provést určité zpracování dat, takže vytvořte notebook a zdokumentujte svůj myšlenkový proces. Co objevíte?
+Nyní, když jste se naučili používat NLTK k přiřazování sentimentu textu, vyzkoušejte jinou datovou sadu. Pravděpodobně bude potřeba data zpracovat, proto vytvořte notebook a zdokumentujte svůj postup. Co zjistíte?
 
-## Hodnocení
+## Kritéria hodnocení
 
-| Kritéria | Vynikající                                                                                                       | Dostatečné                              | Vyžaduje zlepšení      |
-| -------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------- |
-|          | Kompletní notebook a dataset jsou prezentovány s dobře zdokumentovanými buňkami vysvětlujícími, jak je sentiment přiřazen | Notebook postrádá dobrá vysvětlení      | Notebook má nedostatky |
+| Kritéria | Vynikající                                                                                                         | Dostatečné                                  | Je třeba zlepšit      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | Je předložen úplný notebook i datová sada; jeho buňky jsou dobře zdokumentované a vysvětlují, jak se přiřazuje sentiment | V notebooku chybí kvalitní vysvětlení | Notebook obsahuje chyby |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

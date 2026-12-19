@@ -1,67 +1,67 @@
 # Bevezetés az osztályozásba
 
-Ebben a négy leckében a klasszikus gépi tanulás egyik alapvető területét, az _osztályozást_ fogod megismerni. Különböző osztályozási algoritmusokat fogunk alkalmazni egy adatállományon, amely Ázsia és India csodálatos konyháiról szól. Reméljük, éhes vagy!
+Ebben a négy leckében a klasszikus gépi tanulás egyik alapvető területét fogod megismerni: _az osztályozást_. Végigvesszük, hogyan használhatók különféle osztályozó algoritmusok egy Ázsia és India ragyogó konyháit bemutató adatkészleten. Reméljük, megjött az étvágyad!
 
-![csak egy csipet!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![csak egy csipetnyi!](../../../../translated_images/hu/pinch.1b035ec9ba7e0d40.webp)
 
-> Ünnepeld a pán-ázsiai konyhákat ezekben a leckékben! Kép: [Jen Looper](https://twitter.com/jenlooper)
+> Ünnepeld meg a pánázsiai konyhákat ezekben a leckékben! A kép készítője: [Jen Looper](https://twitter.com/jenlooper)
 
-Az osztályozás a [felügyelt tanulás](https://wikipedia.org/wiki/Supervised_learning) egyik formája, amely sok hasonlóságot mutat a regressziós technikákkal. Ha a gépi tanulás lényege az, hogy adatállományok segítségével értékeket vagy neveket jósoljunk meg, akkor az osztályozás általában két csoportba sorolható: _bináris osztályozás_ és _többosztályos osztályozás_.
+Az osztályozás a [felügyelt tanulás](https://wikipedia.org/wiki/Supervised_learning) egyik formája, amely sok közös vonást mutat a regressziós módszerekkel. Ha a gépi tanulás lényege az értékek vagy nevek adatok alapján történő előrejelzése, akkor az osztályozás általában két csoportba sorolható: _bináris osztályozásra_ és _többosztályos osztályozásra_.
 
-[![Bevezetés az osztályozásba](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Bevezetés az osztályozásba")
+[![Bevezetés az osztályozásba](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Kattints a fenti képre egy videóért: MIT John Guttag bemutatja az osztályozást
+> 🎥 Kattints a fenti képre a videó megtekintéséhez: John Guttag, az MIT munkatársa bemutatja az osztályozást
 
-Emlékezz:
+Ne feledd:
 
-- **Lineáris regresszió** segített megjósolni a változók közötti kapcsolatokat, és pontos előrejelzéseket készíteni arról, hogy egy új adatpont hol helyezkedne el a vonalhoz viszonyítva. Például meg tudtad jósolni, _milyen árú lesz egy tök szeptemberben vagy decemberben_.
-- **Logisztikus regresszió** segített felfedezni "bináris kategóriákat": ezen az árponton _ez a tök narancssárga vagy nem narancssárga_?
+- **A lineáris regresszió** segített előre jelezni a változók közötti kapcsolatokat, és pontosan megjósolni, hol helyezkedne el egy új adatpont az egyeneshez képest. Így például meg tudtad jósolni, _mennyibe kerülne egy tök szeptemberben a decemberi árhoz képest_, például.
+- **A logisztikus regresszió** segített felfedezni a „bináris kategóriákat”: ennél az árnál _narancssárga-e ez a tök vagy sem_?
 
-Az osztályozás különböző algoritmusokat használ annak meghatározására, hogy egy adatpont milyen címkét vagy osztályt kapjon. Dolgozzunk ezzel a konyhai adatállománnyal, hogy megállapítsuk, egy összetevőcsoport alapján melyik konyha eredetéhez tartozik.
+Az osztályozás különféle algoritmusokkal határozza meg, hogy milyen címkét vagy osztályt kapjon egy adatpont. Dolgozzunk ezzel az ételkonyhákat bemutató adatkészlettel, és nézzük meg, hogy az összetevők egy csoportját megfigyelve meg tudjuk-e állapítani, melyik konyhához tartoznak.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Ez a lecke elérhető R-ben is!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Ez a lecke R nyelven érhető el!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Bevezetés
 
-Az osztályozás a gépi tanulás kutatójának és adatkutatójának egyik alapvető tevékenysége. Az egyszerű bináris értékek osztályozásától ("ez az e-mail spam vagy nem?") a komplex képosztályozásig és szegmentálásig számítógépes látás segítségével, mindig hasznos az adatokat osztályokba rendezni és kérdéseket feltenni róluk.
+Az osztályozás a gépi tanulással foglalkozó kutatók és adattudósok egyik alapvető tevékenysége. Az egyszerű bináris értékek osztályozásától kezdve („Ez az e-mail levélszemét vagy sem?”)egészen a számítógépes látás segítségével végzett összetett képbesorolásig és -szegmentálásig mindig hasznos az adatokat osztályokba sorolni, és kérdéseket feltenni velük kapcsolatban.
 
-Tudományosabb megfogalmazásban az osztályozási módszered egy prediktív modellt hoz létre, amely lehetővé teszi, hogy az input változók és az output változók közötti kapcsolatot feltérképezd.
+Tudományosabban megfogalmazva: az osztályozási módszered egy prediktív modellt hoz létre, amely lehetővé teszi a bemeneti változók és a kimeneti változók közötti kapcsolat feltérképezését.
 
-![bináris vs. többosztályos osztályozás](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![bináris és többosztályos osztályozás](../../../../translated_images/hu/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Bináris vs. többosztályos problémák, amelyeket az osztályozási algoritmusok kezelnek. Infografika: [Jen Looper](https://twitter.com/jenlooper)
+> Bináris és többosztályos feladatok az osztályozó algoritmusok számára. Infografika készítője: [Jen Looper](https://twitter.com/jenlooper)
 
-Mielőtt elkezdenénk az adatok tisztítását, vizualizálását és előkészítését a gépi tanulási feladatokhoz, ismerjük meg, hogyan lehet a gépi tanulást különböző módokon alkalmazni az adatok osztályozására.
+Mielőtt nekilátnánk az adatok tisztításának, megjelenítésének és a gépi tanulási feladatokra való előkészítésének, ismerkedjünk meg azzal, hogy a gépi tanulás milyen különböző módokon használható az adatok osztályozására.
 
-A [statisztikából](https://wikipedia.org/wiki/Statistical_classification) származó klasszikus gépi tanulási osztályozás olyan jellemzőket használ, mint például `dohányos`, `súly` és `életkor`, hogy meghatározza _X betegség kialakulásának valószínűségét_. A korábban végzett regressziós gyakorlatokhoz hasonló felügyelt tanulási technikaként az adataid címkézettek, és a gépi tanulási algoritmusok ezeket a címkéket használják az adatok osztályainak (vagy 'jellemzőinek') osztályozására és előrejelzésére, majd egy csoporthoz vagy eredményhez rendelésére.
+A [statisztika](https://wikipedia.org/wiki/Statistical_classification)alapján a klasszikus gépi tanulással végzett osztályozás jellemzőket, például `smoker`, `weight`és `age` használ a következők meghatározásához: _az X betegség kialakulásának valószínűsége_. A korábban végrehajtott regressziós gyakorlatokhoz hasonlóan ez is felügyelt tanulási módszer: az adataid címkézettek, a gépi tanulási algoritmusok pedig ezeket a címkéket használják az osztályok besorolására és előrejelzésére (vagy „jellemzőire”) egy adatkészletnek, és egy csoporthoz vagy eredményhez rendelik azokat.
 
-✅ Képzelj el egy konyhákról szóló adatállományt. Milyen kérdéseket tudna megválaszolni egy többosztályos modell? Milyen kérdéseket tudna megválaszolni egy bináris modell? Mi lenne, ha meg akarnád határozni, hogy egy adott konyha valószínűleg használ-e görögszénát? Mi lenne, ha azt akarnád kideríteni, hogy egy élelmiszerkosárban található csillagánizs, articsóka, karfiol és torma alapján készíthetsz-e egy tipikus indiai ételt?
+✅ Gondolj egy pillanatra az ételkonyhákat bemutató adatkészletre. Milyen kérdésre tudna választ adni egy többosztályos modell? És egy bináris modell? Mi lenne, ha azt szeretnéd megállapítani, hogy egy adott konyha valószínűleg használ-e görögszénát? Vagy azt szeretnéd kideríteni, hogy egy csillagánizzsal, articsókával, karfiollal és tormával teli bevásárlószatyornyi alapanyagból készíthető-e tipikus indiai étel?
 
-[![Őrült rejtélyes kosarak](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Őrült rejtélyes kosarak")
+[![Őrült titokkosarak](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Kattints a fenti képre egy videóért. A 'Chopped' című műsor egész koncepciója a 'rejtélyes kosár', ahol a séfeknek egy véletlenszerű összetevőkből kell ételt készíteniük. Biztosan segített volna egy gépi tanulási modell!
+> 🎥 Kattints a fenti képre a videó megtekintéséhez. A Chopped című műsor lényege a „titokkosár”: a séfeknek véletlenszerűen kiválasztott alapanyagokból kell valamilyen ételt készíteniük. Biztosan jól jött volna egy gépi tanulási modell!
 
-## Helló 'osztályozó'
+## Helló, „osztályozó”!
 
-Az a kérdés, amit a konyhai adatállománytól szeretnénk megkérdezni, valójában egy **többosztályos kérdés**, mivel több lehetséges nemzeti konyhával dolgozunk. Egy adag összetevő alapján, melyik osztályba illik az adat?
+Az ételkonyhákat bemutató adatkészlettel kapcsolatban felteendő kérdésünk valójában **többosztályos kérdés**, mivel több lehetséges nemzeti konyhával dolgozunk. Egy adag alapanyag esetén melyik osztályba sorolhatók az adatok?
 
-A Scikit-learn több különböző algoritmust kínál az adatok osztályozására, attól függően, hogy milyen problémát szeretnél megoldani. A következő két leckében megismerhetsz néhányat ezek közül az algoritmusok közül.
+A Scikit-learn számos különféle algoritmust kínál az adatok osztályozására, attól függően, milyen problémát szeretnél megoldani. A következő két leckében ezek közül ismerhetsz meg néhányat.
 
-## Gyakorlat - tisztítsd és egyensúlyozd ki az adataidat
+## Gyakorlat – az adatok tisztítása és kiegyensúlyozása
 
-Az első feladat, mielőtt elkezdenénk ezt a projektet, az adatok tisztítása és **kiegyensúlyozása**, hogy jobb eredményeket érjünk el. Kezdd a _notebook.ipynb_ üres fájllal a mappa gyökerében.
+A projekt megkezdése előtt az első teendő az adatok tisztítása és annak feltárása, hogyan lehet **kiegyensúlyozni** azokat. Kezdd a mappa gyökerében található üres _notebook.ipynb_ fájllal.
 
-Az első telepítendő csomag az [imblearn](https://imbalanced-learn.org/stable/). Ez egy Scikit-learn csomag, amely lehetővé teszi az adatok jobb kiegyensúlyozását (erről a feladatról hamarosan többet fogsz tanulni).
+Először telepítsd a [imblearn](https://imbalanced-learn.org/stable/)csomagot. Ez a Scikit-learn egyik csomagja, amely segít jobban kiegyensúlyozni az adatokat (erről a feladatról mindjárt többet is megtudhatsz).
 
-1. Az `imblearn` telepítéséhez futtasd a `pip install` parancsot, így:
+1. A telepítéshez `imblearn`futtasd a következőt: `pip install`például így:
 
     ```python
     pip install imblearn
     ```
 
-1. Importáld a szükséges csomagokat az adatok importálásához és vizualizálásához, valamint importáld a `SMOTE`-ot az `imblearn`-ből.
+1. Importáld az adatok betöltéséhez és megjelenítéséhez szükséges csomagokat, valamint ezt is: `SMOTE` a következőből: `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,23 +71,23 @@ Az első telepítendő csomag az [imblearn](https://imbalanced-learn.org/stable/
     from imblearn.over_sampling import SMOTE
     ```
 
-    Most készen állsz az adatok importálására.
+    Most már készen állsz az adatok beolvasására.
 
-1. A következő feladat az adatok importálása:
+1. A következő teendő az adatok betöltése:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   A `read_csv()` segítségével beolvashatod a _cusines.csv_ fájl tartalmát, és elhelyezheted a `df` változóban.
+   A `read_csv()` beolvassa a csv-fájl tartalmát _cusines.csv_ fájlba, és az értékeket a következő változóba helyezi: `df`.
 
-1. Ellenőrizd az adatok alakját:
+1. Ellenőrizd az adatok méretét:
 
     ```python
     df.head()
     ```
 
-   Az első öt sor így néz ki:
+   Így néz ki az első öt sor:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ Az első telepítendő csomag az [imblearn](https://imbalanced-learn.org/stable/
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Szerezz információt az adatokról az `info()` hívásával:
+1. Kérj információkat ezekről az adatokról a következő meghívásával: `info()`:
 
     ```python
     df.info()
     ```
 
-    Az eredményed hasonló lesz:
+    A kimenet ehhez hasonló:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Az első telepítendő csomag az [imblearn](https://imbalanced-learn.org/stable/
     memory usage: 7.2+ MB
     ```
 
-## Gyakorlat - konyhák megismerése
+## Gyakorlat – ismerkedés az ételkonyhákkal
 
-Most kezd igazán érdekessé válni a munka. Fedezzük fel az adatok eloszlását konyhánként.
+Most kezd igazán érdekessé válni a munka. Nézzük meg az adatok konyhánkénti eloszlását 
 
-1. Ábrázold az adatokat oszlopokként a `barh()` hívásával:
+1. Ábrázold az adatokat oszlopdiagramként a következő meghívásával: `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![konyhai adatok eloszlása](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![az ételkonyhák adatainak eloszlása](../../../../translated_images/hu/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Véges számú konyha van, de az adatok eloszlása egyenetlen. Ezt kijavíthatod! Mielőtt ezt megtennéd, fedezz fel egy kicsit többet.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Derítsd ki, mennyi adat áll rendelkezésre konyhánként, és írasd ki:
+1. Derítsd ki, mennyi adat áll rendelkezésre konyhánként, és jelenítsd meg az eredményt:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Most kezd igazán érdekessé válni a munka. Fedezzük fel az adatok eloszlás�
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Az eredmény így néz ki:
+    a kimenet így néz ki:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Most kezd igazán érdekessé válni a munka. Fedezzük fel az adatok eloszlás�
     korean df: (799, 385)
     ```
 
-## Összetevők felfedezése
+## Az összetevők felfedezése
 
-Most mélyebben belemerülhetsz az adatokba, és megtudhatod, melyek a tipikus összetevők konyhánként. Tisztítsd ki az ismétlődő adatokat, amelyek zavart okoznak a konyhák között, hogy jobban megértsd ezt a problémát.
+Most mélyebben megvizsgálhatod az adatokat, és megtudhatod, melyek az egyes konyhákra jellemző összetevők. Tisztítsd ki a konyhák közötti különbségeket elmosó, ismétlődő adatokat, és ismerkedjünk meg ezzel a problémával.
 
-1. Hozz létre egy `create_ingredient()` nevű függvényt Pythonban, amely egy összetevő adatkeretet hoz létre. Ez a függvény egy haszontalan oszlop elhagyásával kezd, majd az összetevőket azok számossága szerint rendezi:
+1. Hozz létre egy függvényt `create_ingredient()` Pythonban egy összetevőket tartalmazó adatkeret létrehozásához. A függvény először elhagy egy haszontalan oszlopot, majd az összetevőket az előfordulásuk száma szerint rendezi:
 
     ```python
     def create_ingredient_df(df):
@@ -170,34 +170,34 @@ Most mélyebben belemerülhetsz az adatokba, és megtudhatod, melyek a tipikus �
         return ingredient_df
     ```
 
-   Most már használhatod ezt a függvényt, hogy képet kapj a tíz legnépszerűbb összetevőről konyhánként.
+   Most a függvénnyel kiderítheted, melyik a tíz legnépszerűbb összetevő az egyes konyhákban.
 
-1. Hívd meg a `create_ingredient()` függvényt, és ábrázold az adatokat a `barh()` hívásával:
+1. Hívd meg a `create_ingredient()` függvényt, majd ábrázold az adatokat a következő meghívásával: `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![thai](../../../../translated_images/hu/thai.0269dbab2e78bd38.webp)
 
-1. Ugyanezt tedd meg a japán adatokkal:
+1. Végezd el ugyanezt a japán adatokkal:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japán](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japán](../../../../translated_images/hu/japanese.30260486f2a05c46.webp)
 
-1. Most a kínai összetevők:
+1. Most következzenek a kínai összetevők:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![kínai](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![kínai](../../../../translated_images/hu/chinese.e62cafa5309f111a.webp)
 
 1. Ábrázold az indiai összetevőket:
 
@@ -206,7 +206,7 @@ Most mélyebben belemerülhetsz az adatokba, és megtudhatod, melyek a tipikus �
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indiai](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![indiai](../../../../translated_images/hu/indian.2c4292002af1a1f9.webp)
 
 1. Végül ábrázold a koreai összetevőket:
 
@@ -215,11 +215,11 @@ Most mélyebben belemerülhetsz az adatokba, és megtudhatod, melyek a tipikus �
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![koreai](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![koreai](../../../../translated_images/hu/korean.4a4f0274f3d9805a.webp)
 
-1. Most hagyd el a leggyakoribb összetevőket, amelyek zavart okoznak a különböző konyhák között, a `drop()` hívásával: 
+1. Most a következő meghívásával hagyd el azokat a leggyakoribb összetevőket, amelyek összemossák az egyes konyhák közötti különbségeket: `drop()`: 
 
-   Mindenki szereti a rizst, fokhagymát és gyömbért!
+   A rizst, a fokhagymát és a gyömbért mindenki szereti!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -227,27 +227,29 @@ Most mélyebben belemerülhetsz az adatokba, és megtudhatod, melyek a tipikus �
     feature_df.head()
     ```
 
-## Az adatállomány kiegyensúlyozása
+## Az adatkészlet kiegyensúlyozása
 
-Most, hogy megtisztítottad az adatokat, használd a [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Synthetic Minority Over-sampling Technique" - technikát az adatok kiegyensúlyozására.
+Most, hogy megtisztítottad az adatokat, használd a [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) eszközt – azaz a „kisebbségi osztályok szintetikus túlmintavételezését” – az adatok kiegyensúlyozásához.
 
-1. Hívd meg a `fit_resample()` függvényt, amely interpolációval új mintákat generál.
+Ez csak bemutató: a megtisztított eredeti adatokat mentjük el, nem ezeket a szintetikus mintákat. A következő leckékben először bontsd fel az adatokat, és csak a tanítóhalmazon alkalmazd a SMOTE-ot. Ha a felosztás előtt végzel újramintavételezést, információ szivárog a tanító- és tesztminták között, ami felfelé torzíthatja az értékelési pontszámokat. A teszthalmaz csak eredeti mintákat tartalmazzon, azok természetes osztályeloszlásával. Keresztvalidáláshoz használj egy `imblearn` folyamatláncot, hogy a SMOTE csak az egyes tanító felosztásokon belül fusson le.
+
+1. Hívd meg a `fit_resample()`függvényt; ez a stratégia interpolációval új mintákat hoz létre.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Az adatok kiegyensúlyozásával jobb eredményeket érhetsz el az osztályozás során. Gondolj egy bináris osztályozásra. Ha az adataid többsége egy osztályba tartozik, a gépi tanulási modell gyakrabban fogja azt az osztályt előre jelezni, egyszerűen azért, mert több adat áll rendelkezésre róla. Az adatok kiegyensúlyozása segít eltávolítani ezt az egyensúlyhiányt.
+    Az adatok kiegyensúlyozásával jobb eredményeket érhetsz el az osztályozás során. Gondolj egy bináris osztályozási feladatra. Ha az adatok többsége egyetlen osztályba tartozik, a gépi tanulási modell gyakrabban fogja ezt az osztályt megjósolni, egyszerűen azért, mert több adat áll róla rendelkezésre. Az adatok kiegyensúlyozása segít mérsékelni a torz eloszlást és megszüntetni ezt az egyensúlytalanságot. 
 
-1. Most ellenőrizheted az összetevők címkéinek számát:
+1. Most ellenőrizheted az egyes összetevők címkéinek számát:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Az eredményed így néz ki:
+    A kimenet így néz ki:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Most, hogy megtisztítottad az adatokat, használd a [SMOTE](https://imbalanced-
     Name: cuisine, dtype: int64
     ```
 
-    Az adatok szépek, tiszták, kiegyensúlyozottak és nagyon ínycsiklandóak!
+    Az adatok szépek, tiszták, kiegyensúlyozottak és nagyon finomak! 
 
-1. Az utolsó lépés az, hogy a kiegyensúlyozott adatokat, beleértve a címkéket és jellemzőket, egy új adatkeretbe mentsd, amelyet fájlba exportálhatsz:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Még egyszer megnézheted az adatokat a `transformed_df.head()` és `transformed_df.info()` hívásával. Ments egy másolatot ezekről az adatokból, hogy a jövőbeli leckékben használhasd:
+1. Utolsó lépésként egyesítsd az eredeti címkéket és a megtisztított jellemzőket, az adatokat pedig hagyd kiegyensúlyozatlanul a későbbi leckékhez:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Ez a friss CSV most megtalálható az adatállomány mappájának gyökerében.
+1. Még egyszer megtekintheted az adatokat a `cleaned_df.head()` és a `cleaned_df.info()`használatával. Ments el egy másolatot az adatokról a későbbi leckékhez:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Ez a friss CSV-fájl mostantól az adatokat tartalmazó gyökérmappában található.
 
 ---
 
 ## 🚀Kihívás
 
-Ez a tananyag számos érdekes adatállományt tartalmaz. Nézd át a `data` mappákat, és nézd meg, hogy van-e olyan adatállomány, amely bináris vagy többosztályos osztályozásra alkalmas? Milyen kérdéseket tennél fel ennek az adatállománynak?
+Ez a tananyag több érdekes adatkészletet tartalmaz. Nézd át a `data` mappákat, és derítsd ki, van-e köztük bináris vagy többosztályos osztályozásra alkalmas adatkészlet. Milyen kérdéseket tennél fel az adatkészlettel kapcsolatban?
 
-## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Fedezd fel a SMOTE API-t. Milyen felhasználási esetekre a legalkalmasabb? Milyen problémákat old meg?
+Fedezd fel a SMOTE API-ját. Milyen felhasználási esetekben a leghasznosabb? Milyen problémákat old meg?
 
 ## Feladat 
 
-[Fedezd fel az osztályozási módszereket](assignment.md)
+[Ismerkedj meg az osztályozási módszerekkel](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

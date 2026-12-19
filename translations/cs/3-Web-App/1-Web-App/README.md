@@ -1,58 +1,58 @@
-# Vytvořte webovou aplikaci pro použití ML modelu
+# Vytvoření webové aplikace pro využití modelu ML
 
-V této lekci budete trénovat ML model na datové sadě, která je doslova mimo tento svět: _pozorování UFO za poslední století_, získané z databáze NUFORC.
+V této lekci natrénujete model ML na datové sadě, která je opravdu z jiného světa: _pozorování UFO za poslední století_, získaná z databáze NUFORC.
 
 Naučíte se:
 
-- Jak 'pickle' trénovaný model
-- Jak použít tento model v aplikaci Flask
+- Jak „serializovat“ natrénovaný model pomocí pickle
+- Jak tento model použít v aplikaci Flask
 
-Pokračujeme v používání notebooků pro čištění dat a trénování modelu, ale můžete proces posunout o krok dál tím, že prozkoumáte použití modelu „v terénu“, tak říkajíc: v webové aplikaci.
+Budeme dál používat notebooky k čištění dat a trénování modelu, ale můžete tento proces posunout ještě o krok dál a vyzkoušet si použití modelu „v terénu“, tedy ve webové aplikaci.
 
-K tomu je potřeba vytvořit webovou aplikaci pomocí Flask.
+K tomu je potřeba vytvořit webovou aplikaci pomocí Flasku.
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Vytvoření aplikace
 
-Existuje několik způsobů, jak vytvořit webové aplikace, které využívají modely strojového učení. Vaše webová architektura může ovlivnit způsob, jakým je model trénován. Představte si, že pracujete ve firmě, kde skupina datových vědců vytrénovala model, který chtějí použít ve vaší aplikaci.
+Existuje několik způsobů, jak vytvářet webové aplikace využívající modely strojového učení. Architektura webové aplikace může ovlivnit způsob trénování modelu. Představte si, že pracujete ve firmě, kde skupina datových vědců natrénovala model, který chcete použít v aplikaci.
 
-### Úvahy
+### Co je třeba zvážit
 
-Je třeba si položit mnoho otázek:
+Musíte si položit řadu otázek:
 
-- **Je to webová aplikace nebo mobilní aplikace?** Pokud vytváříte mobilní aplikaci nebo potřebujete model použít v kontextu IoT, můžete použít [TensorFlow Lite](https://www.tensorflow.org/lite/) a použít model v aplikaci pro Android nebo iOS.
-- **Kde bude model umístěn?** V cloudu nebo lokálně?
+- **Jde o webovou, nebo mobilní aplikaci?** Pokud vytváříte mobilní aplikaci nebo potřebujete model používat v kontextu IoT, můžete využít [TensorFlow Lite](https://www.tensorflow.org/lite/) a použít model v aplikaci pro Android nebo iOS.
+- **Kde bude model umístěn?** V cloudu, nebo lokálně?
 - **Podpora offline režimu.** Musí aplikace fungovat offline?
-- **Jaká technologie byla použita k trénování modelu?** Zvolená technologie může ovlivnit nástroje, které budete muset použít.
-    - **Použití TensorFlow.** Pokud trénujete model pomocí TensorFlow, například tento ekosystém poskytuje možnost převést model TensorFlow pro použití ve webové aplikaci pomocí [TensorFlow.js](https://www.tensorflow.org/js/).
-    - **Použití PyTorch.** Pokud vytváříte model pomocí knihovny jako [PyTorch](https://pytorch.org/), máte možnost exportovat jej ve formátu [ONNX](https://onnx.ai/) (Open Neural Network Exchange) pro použití ve webových aplikacích JavaScriptu, které mohou používat [Onnx Runtime](https://www.onnxruntime.ai/). Tuto možnost prozkoumáme v budoucí lekci pro model trénovaný pomocí Scikit-learn.
-    - **Použití Lobe.ai nebo Azure Custom Vision.** Pokud používáte ML SaaS (Software as a Service) systém, jako je [Lobe.ai](https://lobe.ai/) nebo [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) k trénování modelu, tento typ softwaru poskytuje způsoby exportu modelu pro mnoho platforem, včetně vytvoření vlastního API, které lze dotazovat v cloudu vaší online aplikací.
+- **Jaká technologie byla použita k trénování modelu?** Zvolená technologie může ovlivnit, jaké nástroje budete potřebovat.
+    - **Použití TensorFlow.** Pokud například trénujete model pomocí TensorFlow, tento ekosystém umožňuje převést model TensorFlow pro použití ve webové aplikaci pomocí [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **Použití PyTorch.** Pokud vytváříte model pomocí knihovny, jako je [PyTorch](https://pytorch.org/), můžete ho exportovat ve formátu [ONNX](https://onnx.ai/) (Open Neural Network Exchange) pro použití ve webových aplikacích JavaScriptu, které mohou využívat [Onnx Runtime](https://www.onnxruntime.ai/). Tuto možnost pro model natrénovaný pomocí Scikit-learn prozkoumáme v některé z dalších lekcí.
+    - **Použití Lobe.ai nebo Azure Custom Vision.** Pokud k trénování modelu používáte systém ML SaaS (software jako služba) jako například [Lobe.ai](https://lobe.ai/) nebo [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) , tento typ softwaru nabízí možnosti exportu modelu pro různé platformy, včetně vytvoření vlastního API, které může vaše online aplikace volat v cloudu.
 
-Máte také možnost vytvořit celou webovou aplikaci Flask, která by byla schopna model trénovat přímo v webovém prohlížeči. To lze také provést pomocí TensorFlow.js v kontextu JavaScriptu.
+Můžete také vytvořit celou webovou aplikaci Flask, která dokáže model natrénovat přímo ve webovém prohlížeči. To lze provést také pomocí TensorFlow.js v prostředí JavaScriptu.
 
-Pro naše účely, protože jsme pracovali s notebooky založenými na Pythonu, pojďme prozkoumat kroky, které musíte podniknout, abyste exportovali trénovaný model z takového notebooku do formátu čitelného webovou aplikací vytvořenou v Pythonu.
+V našem případě jsme pracovali s notebooky založenými na Pythonu, proto si projdeme kroky potřebné k exportu natrénovaného modelu z takového notebooku do formátu, který dokáže číst webová aplikace vytvořená v Pythonu.
 
 ## Nástroje
 
-Pro tento úkol potřebujete dva nástroje: Flask a Pickle, oba běžící na Pythonu.
+K tomuto úkolu potřebujete dva nástroje: Flask a Pickle. Oba fungují v Pythonu.
 
-✅ Co je [Flask](https://palletsprojects.com/p/flask/)? Flask je definován jako 'mikro-rámec' svými tvůrci. Poskytuje základní funkce webových rámců pomocí Pythonu a šablonovacího enginu pro vytváření webových stránek. Podívejte se na [tento modul Learn](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott), abyste si vyzkoušeli práci s Flask.
+✅ Co je [Flask](https://palletsprojects.com/p/flask/)? Flask jeho tvůrci označují jako „mikroframework“. Poskytuje základní funkce webových frameworků v Pythonu a šablonovací engine pro tvorbu webových stránek. Podívejte se na [tento výukový modul](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) a procvičte si tvorbu aplikací pomocí Flasku.
 
-✅ Co je [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 je modul Pythonu, který serializuje a deserializuje strukturu objektů Pythonu. Když 'pickle' model, serializujete nebo zplošťujete jeho strukturu pro použití na webu. Buďte opatrní: pickle není inherentně bezpečný, takže buďte opatrní, pokud budete vyzváni k 'un-pickle' souboru. Pickled soubor má příponu `.pkl`.
+✅ Co je [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 je modul Pythonu, který serializuje a deserializuje strukturu objektů Pythonu. Když model „serializujete“ pomocí pickle, převedete jeho strukturu do podoby vhodné pro použití na webu. Buďte opatrní: pickle není ze své podstaty bezpečné, proto dávejte pozor, pokud budete vyzváni k „deserializaci“ souboru. Soubor serializovaný pomocí pickle má příponu `.pkl`.
 
-## Cvičení - vyčistěte svá data
+## Cvičení – vyčistěte data
 
-V této lekci použijete data z 80 000 pozorování UFO, shromážděná [NUFORC](https://nuforc.org) (Národní centrum pro hlášení UFO). Tato data obsahují zajímavé popisy pozorování UFO, například:
+V této lekci budete pracovat s údaji o 80 000 pozorováních UFO, které shromáždila organizace [NUFORC](https://nuforc.org) (Národní centrum pro hlášení UFO). Tato data obsahují zajímavé popisy pozorování UFO, například:
 
-- **Dlouhý příklad popisu.** "Muž se objeví z paprsku světla, který svítí na travnaté pole v noci, a běží směrem k parkovišti Texas Instruments".
-- **Krátký příklad popisu.** "světla nás pronásledovala".
+- **Dlouhý příklad popisu.** „Muž vystoupí z paprsku světla, který v noci ozařuje travnaté pole, a rozběhne se k parkovišti společnosti Texas Instruments.“
+- **Krátký příklad popisu.** „Světla nás pronásledovala.“
 
-Tabulka [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) obsahuje sloupce o `městě`, `státu` a `zemi`, kde k pozorování došlo, tvaru objektu `shape` a jeho `zeměpisné šířce` a `zeměpisné délce`.
+Tabulka [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) obsahuje sloupce s údaji o `city`, `state` a `country` místě pozorování, `shape` objektu `latitude` a `longitude`.
 
-V prázdném [notebooku](../../../../3-Web-App/1-Web-App/notebook.ipynb) zahrnutém v této lekci:
+V prázdném [notebooku](notebook.ipynb) přiloženém k této lekci:
 
-1. importujte `pandas`, `matplotlib` a `numpy`, jak jste to udělali v předchozích lekcích, a importujte tabulku ufos. Můžete se podívat na vzorovou datovou sadu:
+1. naimportujte `pandas`, `matplotlib`, jak jste to dělali v předchozích lekcích, a načtěte tabulku UFO. Můžete se podívat na ukázkovou datovou sadu: `numpy` stejně jako v předchozích lekcích a naimportujte tabulku UFO. Můžete si prohlédnout ukázkovou datovou sadu:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ V prázdném [notebooku](../../../../3-Web-App/1-Web-App/notebook.ipynb) zahrnut
     ufos.head()
     ```
 
-1. Převést data ufos na malý dataframe s novými názvy. Zkontrolujte unikátní hodnoty v poli `Country`.
+1. Převeďte data UFO na malý DataFrame s novými názvy sloupců. Zkontrolujte jedinečné hodnoty ve sloupci `Country` .
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@ V prázdném [notebooku](../../../../3-Web-App/1-Web-App/notebook.ipynb) zahrnut
     ufos.Country.unique()
     ```
 
-1. Nyní můžete snížit množství dat, se kterými musíme pracovat, odstraněním všech nulových hodnot a importováním pouze pozorování mezi 1-60 sekundami:
+1. Nyní můžete zmenšit objem dat, se kterými budeme pracovat, odstraněním všech prázdných hodnot a načtením pouze pozorování trvajících 1–60 sekund:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Importujte knihovnu Scikit-learn `LabelEncoder` pro převod textových hodnot zemí na čísla:
+1. Naimportujte knihovnu `LabelEncoder` Scikit-learn, která převede textové hodnoty zemí na čísla:
 
-    ✅ LabelEncoder kóduje data abecedně
+    ✅ LabelEncoder kóduje data v abecedním pořadí
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -103,11 +103,11 @@ V prázdném [notebooku](../../../../3-Web-App/1-Web-App/notebook.ipynb) zahrnut
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Cvičení - vytvořte svůj model
+## Cvičení – sestavte model
 
 Nyní se můžete připravit na trénování modelu rozdělením dat na trénovací a testovací skupinu.
 
-1. Vyberte tři funkce, na kterých chcete trénovat jako svůj X vektor, a y vektor bude `Country`. Chcete být schopni zadat `Seconds`, `Latitude` a `Longitude` a získat id země jako výstup.
+1. Vyberte tři příznaky, na kterých chcete model trénovat, jako vektor X. Vektor y bude obsahovat `Country`. Měli byste být schopni zadat `Seconds`, `Latitude` a `Longitude` a získat odpovídající ID země.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -120,12 +120,12 @@ Nyní se můžete připravit na trénování modelu rozdělením dat na trénova
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
     ```
 
-1. Trénujte svůj model pomocí logistické regrese:
+1. Natrénujte model pomocí logistické regrese:
 
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Nyní se můžete připravit na trénování modelu rozdělením dat na trénova
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Přesnost není špatná **(kolem 95%)**, což není překvapivé, protože `Country` a `Latitude/Longitude` spolu korelují.
+Přesnost není špatná **(zhruba 95 %)**, což není překvapivé, protože `Country` a `Latitude/Longitude` spolu souvisejí.
 
-Model, který jste vytvořili, není příliš revoluční, protože byste měli být schopni odvodit `Country` z jeho `Latitude` a `Longitude`, ale je to dobré cvičení, jak se pokusit trénovat z neupravených dat, která jste vyčistili, exportovali a poté použili tento model ve webové aplikaci.
+Vytvořený model není nijak převratný, protože byste měli být schopni odvodit `Country` z jeho `Latitude` a `Longitude`, ale je to dobré cvičení, při kterém natrénujete model z nezpracovaných dat, která jste vyčistili a exportovali, a pak ho použijete ve webové aplikaci.
 
-## Cvičení - 'pickle' váš model
+## Cvičení – serializujte model pomocí pickle
 
-Nyní je čas _pickle_ váš model! Můžete to udělat v několika řádcích kódu. Jakmile je _pickled_, načtěte svůj pickled model a otestujte jej proti vzorovému datovému poli obsahujícímu hodnoty pro sekundy, zeměpisnou šířku a zeměpisnou délku.
+Nyní je čas _serializovat pomocí pickle_ váš model! Můžete to udělat pomocí několika řádků kódu. Jakmile bude _serializovaný pomocí pickle_, , načtěte serializovaný model a otestujte ho na ukázkovém poli dat obsahujícím hodnoty sekund, zeměpisné šířky a délky,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Model vrací **'3'**, což je kód země pro Spojené království. Neuvěřitelné! 👽
+Model vrátí **'3'**, , což je kód země pro Spojené království. To je ale divočina! 👽
 
-## Cvičení - vytvořte Flask aplikaci
+Načítejte pouze soubor pickle, který jste sami vytvořili nebo získali z důvěryhodného zdroje: při načtení souboru pickle se může spustit kód Pythonu. Model natrénujte a uložte ve stejném prostředí Pythonu, ve kterém používáte Flask, aby se verze knihoven shodovaly.
 
-Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet podobné výsledky, ale vizuálně přívětivějším způsobem.
+> **Považujte tuto aplikaci za místní ukázku pro výuku.** Aplikace nastavuje `debug=False`, ale vestavěný vývojový server Flasku je určen pouze k místnímu procvičování, nikoli k produkčnímu nasazení. Nezpřístupňujte ho jako veřejnou službu; při nasazování postupujte podle [pokynů Flasku pro produkční prostředí](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. Začněte vytvořením složky **web-app** vedle souboru _notebook.ipynb_, kde se nachází váš soubor _ufo-model.pkl_.
+## Cvičení – vytvořte aplikaci Flask
 
-1. V této složce vytvořte další tři složky: **static**, s podsložkou **css** uvnitř, a **templates**. Nyní byste měli mít následující soubory a adresáře:
+Nyní můžete vytvořit aplikaci Flask, která zavolá váš model a vrátí podobné výsledky, ale vizuálně příjemnější formou.
+
+1. Nejprve vytvořte složku s názvem **web-app** vedle souboru _notebook.ipynb_ , ve kterém se nachází váš soubor _ufo-model.pkl_ .
+
+1. V této složce vytvořte další tři složky: **static**, a uvnitř ní složku **css** a také složku **templates**. Nyní byste měli mít následující soubory a adresáře:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
     ufo-model.pkl
     ```
 
-    ✅ Podívejte se na složku řešení pro pohled na hotovou aplikaci
+    ✅ Dokončenou aplikaci si můžete prohlédnout ve složce s řešením
 
-1. První soubor, který vytvoříte ve složce _web-app_, je soubor **requirements.txt**. Stejně jako _package.json_ v aplikaci JavaScript, tento soubor uvádí závislosti požadované aplikací. Do **requirements.txt** přidejte řádky:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Prvním souborem, který vytvoříte ve složce _web-app_ , je soubor **requirements.txt** . Stejně jako _package.json_ v aplikaci JavaScriptu obsahuje tento soubor seznam závislostí, které aplikace potřebuje. Do souboru **requirements.txt** přidejte tyto řádky:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
     flask
     ```
 
-1. Nyní spusťte tento soubor navigací do _web-app_:
+1. Nyní spusťte tento soubor tak, že přejdete do složky _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Ve vašem terminálu zadejte `pip install`, abyste nainstalovali knihovny uvedené v _requirements.txt_:
+1. V terminálu zadejte `pip install`, čímž nainstalujete knihovny uvedené v souboru _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Nyní jste připraveni vytvořit další tři soubory k dokončení aplikace:
+1. Nyní můžete vytvořit další tři soubory potřebné k dokončení aplikace:
 
-    1. Vytvořte **app.py** v kořenovém adresáři.
-    2. Vytvořte **index.html** ve složce _templates_.
-    3. Vytvořte **styles.css** ve složce _static/css_.
+    1. V kořenové složce vytvořte soubor **app.py** .
+    2. Vytvořte soubor **index.html** ve složce _templates_ .
+    3. Vytvořte soubor **styles.css** ve složce _static/css_ .
 
-1. Vytvořte soubor _styles.css_ s několika styly:
+1. Doplňte soubor _styles.css_ několika styly:
 
     ```css
     body {
@@ -233,7 +243,7 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
     }
     ```
 
-1. Dále vytvořte soubor _index.html_:
+1. Dále doplňte soubor _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
     </html>
     ```
 
-    Podívejte se na šablonování v tomto souboru. Všimněte si syntaxe 'mustache' kolem proměnných, které budou poskytovány aplikací, jako je text predikce: `{{}}`. Je zde také formulář, který odesílá predikci na trasu `/predict`.
+    Podívejte se na šablonování v tomto souboru. Všimněte si syntaxe „mustache“ kolem proměnných, které dodá aplikace, například textu s předpovědí: `{{}}`. K dispozici je také formulář, který odešle předpověď na trasu `/predict` .
 
-    Nakonec jste připraveni vytvořit pythonový soubor, který řídí spotřebu modelu a zobrazení predikcí:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. Do `app.py` přidejte:
+1. Do souboru `app.py` přidejte:
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,39 +346,42 @@ Nyní můžete vytvořit Flask aplikaci, která bude volat váš model a vracet 
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Tip: když přidáte [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) při spuštění webové aplikace pomocí Flask, jakékoli změny, které provedete ve své aplikaci, se okamžitě projeví bez nutnosti restartovat server. Pozor! Tento režim nezapínejte v produkční aplikaci.
+    > 💡 Tip: V tomto příkladu nechte ladicí režim vypnutý. Vestavěný server Flasku je určen k místnímu procvičování, nikoli k produkčnímu hostování.
 
-Pokud spustíte `python app.py` nebo `python3 app.py` - váš webový server se spustí lokálně a můžete vyplnit krátký formulář, abyste získali odpověď na svou naléhavou otázku o tom, kde byla UFO pozorována!
+Pokud spustíte `python app.py` nebo `python3 app.py` – webový server se spustí místně a vy můžete vyplnit krátký formulář, abyste získali odpověď na palčivou otázku, kde byla spatřena UFO!
 
-Než to uděláte, podívejte se na části `app.py`:
+Než to uděláte, podívejte se na části souboru `app.py`:
 
-1. Nejprve se načtou závislosti a aplikace se spustí.
-1. Poté se importuje model.
-1. Poté se na domovské trase vykreslí index.html.
+1. Nejprve se načtou závislosti a spustí aplikace.
+1. Poté se naimportuje model.
+1. Nakonec se na domovské trase vykreslí soubor index.html.
 
-Na trase `/predict` se při odeslání formuláře děje několik věcí:
+Na trase `/predict` se po odeslání formuláře odehraje několik věcí:
 
-1. Proměnné formuláře se shromáždí a převedou na numpy pole. Poté jsou odeslány modelu a vrátí se predikce.
-2. Země, které chceme zobrazit, jsou znovu vykresleny jako čitelný text z jejich předpovězeného kódu země a tato hodnota je odeslána zpět do index.html, aby byla vykreslena v šabloně.
+1. Aplikace ověří, že formulář obsahuje právě jednu hodnotu pro každé pojmenované pole. Počet sekund musí být v rozmezí 1 až 60, stejně jako v trénovacích datech; zeměpisná šířka musí být v rozmezí −90 až 90 stupňů a zeměpisná délka v rozmezí −180 až 180 stupňů. Desetinné hodnoty jsou povolené. Pokud některá hodnota chybí, je navíc, opakuje se, není číselná, není konečná nebo je mimo povolený rozsah, formulář se vrátí s vysvětlením a stavovým kódem HTTP `400` (bad request).
+1. Platné hodnoty se vloží do jednořádkového DataFrame se stejnými názvy a pořadím sloupců, jako mají trénovací data: `Seconds`, `Latitude`, `Longitude`. Pořadí polí odeslaného formuláře nemění význam příznaků.
+2. Názvy zemí, které chceme zobrazit, se převedou z předpovězeného kódu země na čitelný text a tato hodnota se odešle zpět do souboru index.html, kde se vykreslí v šabloně.
 
-Použití modelu tímto způsobem, s Flask a pickled modelem, je relativně přímočaré. Nejtěžší je pochopit, jaký tvar mají data, která musí být odeslána modelu, aby se získala predikce. To vše závisí na tom, jak byl model trénován. Tento model má tři datové body, které je třeba zadat, aby se získala predikce.
+Použití modelu tímto způsobem, tedy s Flaskem a modelem serializovaným pomocí pickle, je poměrně jednoduché. Nejtěžší je pochopit, jaký tvar mají mít data odesílaná modelu, aby vytvořil předpověď. To závisí na způsobu, jakým byl model natrénován. V tomto případě je třeba zadat tři datové body, aby bylo možné získat předpověď.
 
-V profesionálním prostředí vidíte, jak je dobrá komunikace nezbytná mezi lidmi, kteří model trénují, a těmi, kteří jej používají ve webové nebo mobilní aplikaci. V našem případě je to jen jedna osoba, vy!
+Dokončený příklad ověříte spuštěním `python -m unittest discover -s solution/web-app -p test_app.py -v` z adresáře této lekce. Testy spustí buňky Pythonu z notebooku s řešením v dočasné kopii, vygenerují vlastní model a ověří platné předpovědi, pořadí polí, neplatné vstupy, umístění modelu a nastavení ladění. Váš model ani notebook nepřepíší.
+
+V profesionálním prostředí je vidět, jak důležitá je dobrá komunikace mezi lidmi, kteří model trénují, a těmi, kteří ho používají ve webové nebo mobilní aplikaci. V našem případě jde jen o jednu osobu: vás!
 
 ---
 
 ## 🚀 Výzva
 
-Místo práce v notebooku a importování modelu do Flask aplikace byste mohli model trénovat přímo v Flask aplikaci! Zkuste převést svůj Python kód z notebooku, možná po vyčištění dat, na trénování modelu přímo v aplikaci na trase nazvané `train`. Jaké jsou výhody a nevýhody tohoto přístupu?
+Místo práce v notebooku a importování modelu do aplikace Flask můžete model natrénovat přímo v aplikaci Flask! Zkuste převést svůj kód v Pythonu z notebooku, třeba až po vyčištění dat, abyste model natrénovali přímo v aplikaci na trase s názvem `train`. Jaké jsou výhody a nevýhody tohoto přístupu?
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Existuje mnoho způsobů, jak vytvořit webovou aplikaci pro využití ML modelů. Udělejte si seznam způsobů, jak byste mohli použít JavaScript nebo Python k vytvoření webové aplikace pro využití strojového učení. Zvažte architekturu: měl by model zůstat v aplikaci nebo být v cloudu? Pokud je to druhé, jak byste k němu přistupovali? Nakreslete architektonický model pro aplikované ML webové řešení.
+Webovou aplikaci využívající modely strojového učení lze vytvořit mnoha způsoby. Sepište, jakými způsoby byste mohli pomocí JavaScriptu nebo Pythonu vytvořit webovou aplikaci využívající strojové učení. Zvažte architekturu: měl by model zůstat v aplikaci, nebo běžet v cloudu? Pokud v cloudu, jak byste k němu přistupovali? Znázorněte architekturu webového řešení využívajícího strojové učení.
 
 ## Úkol
 
@@ -346,5 +389,7 @@ Existuje mnoho způsobů, jak vytvořit webovou aplikaci pro využití ML model�
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,46 @@
-# Idősorok előrejelzése ARIMA-val
+# Idősorelemzés ARIMA-val
 
-Az előző leckében megismerkedtél az idősorok előrejelzésének alapjaival, és betöltöttél egy adatállományt, amely az elektromos terhelés ingadozásait mutatja egy időszak alatt.
+Az előző leckében tanultál egy keveset az idősorok előrejelzéséről, és betöltöttél egy olyan adatkészletet, amely egy adott időszak elektromos terhelésének ingadozásait mutatja.
 
-[![Bevezetés az ARIMA-ba](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Bevezetés az ARIMA-ba")
+[![Bevezetés az ARIMA-ba](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Kattints a fenti képre egy videóért: Rövid bevezetés az ARIMA modellekbe. Az példa R-ben készült, de a koncepciók univerzálisak.
+> 🎥 Kattints a fenti képre a videóért: Rövid bevezetés az ARIMA-modellekbe. A példa R-ben készült, de a fogalmak általános érvényűek.
 
-## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Bevezetés
 
-Ebben a leckében megismerkedsz az [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average) modellek építésének egy konkrét módjával. Az ARIMA modellek különösen alkalmasak olyan adatok illesztésére, amelyek [nem állomásosak](https://wikipedia.org/wiki/Stationary_process).
+Ebben a leckében megismerkedsz egy konkrét módszerrel, amellyel modelleket építhetsz [ARIMA: *A*uto*R*egresszív *I*ntegrált *M*ozgó *A*tlag](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Az ARIMA-modellek különösen alkalmasak olyan adatok illesztésére, amelyek [nem stacionáriusak](https://wikipedia.org/wiki/Stationary_process).
 
 ## Általános fogalmak
 
-Ahhoz, hogy ARIMA-val dolgozhass, néhány alapfogalmat ismerned kell:
+Az ARIMA használatához ismerned kell néhány fogalmat:
 
-- 🎓 **Állomásosság**. Statisztikai értelemben az állomásosság olyan adatokra utal, amelyek eloszlása nem változik időbeli eltolás esetén. A nem állomásos adatok ingadozásokat mutatnak trendek miatt, amelyeket át kell alakítani az elemzéshez. Például a szezonális hatások ingadozásokat okozhatnak az adatokban, amelyeket 'szezonális differenciálás' révén lehet eltávolítani.
+- 🎓 **Stacionaritás**. Statisztikai értelemben a stacionaritás olyan adatokra utal, amelyek eloszlása az időbeli eltolás hatására nem változik. A nem stacionárius adatok ezzel szemben trendekből eredő ingadozásokat mutatnak, ezért az elemzéshez transzformálni kell őket. A szezonalitás például ingadozásokat okozhat az adatokban, és „szezonális differenciálással” kiküszöbölhető.
 
-- 🎓 **[Differenciálás](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. A differenciálás statisztikai értelemben az a folyamat, amely során a nem állomásos adatokat állomásossá alakítjuk az állandó trend eltávolításával. "A differenciálás eltávolítja az idősor szintjének változásait, megszünteti a trendet és a szezonális hatásokat, ezáltal stabilizálja az idősor átlagát." [Shixiong et al tanulmánya](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Differenciálás](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Statisztikai értelemben az adatok differenciálása a nem stacionárius adatok stacionáriussá alakításának folyamata, amely során eltávolítjuk a nem állandó trendet. „A differenciálás megszünteti az idősor szintjének változásait, eltávolítja a trendet és a szezonalitást, ezáltal stabilizálja az idősor átlagát.” [Shixiong és munkatársai tanulmánya](https://arxiv.org/abs/1904.07632)
 
-## ARIMA az idősorok kontextusában
+## Az ARIMA az idősorok kontextusában
 
-Nézzük meg az ARIMA részeit, hogy jobban megértsük, hogyan segít az idősorok modellezésében és előrejelzések készítésében.
+Bontsuk részekre az ARIMA-t, hogy jobban megértsük, hogyan segít az idősorok modellezésében és az előrejelzések készítésében.
 
-- **AR - AutoRegresszív**. Az autoregresszív modellek, ahogy a nevük is sugallja, visszatekintenek az időben, hogy elemezzék az adatok korábbi értékeit, és feltételezéseket tegyenek róluk. Ezeket a korábbi értékeket 'késéseknek' nevezzük. Példa lehet a havi ceruzaeladások adatai. Minden hónap eladási összesítése az adathalmazban egy 'változó' lenne. Ez a modell úgy épül fel, hogy "az érdeklődésre számot tartó változót saját késleltetett (azaz korábbi) értékeire regresszálják." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – az autoregresszív modell**. Az autoregresszív modellek – nevükhöz híven – visszatekintenek az időben, hogy elemezzék az adataid korábbi értékeit, és feltételezéseket tegyenek róluk. Ezeket a korábbi értékeket késleltetéseknek nevezik. Példaként szolgálhat egy olyan adatsor, amely a ceruzák havi eladásait mutatja. Az egyes hónapok teljes eladását az adatkészlet „változó értékének” tekintjük. Ez a modell úgy épül fel, hogy „az érdeklődésre számot tartó változó értékét a saját késleltetett (azaz korábbi) értékeire regresszáljuk.” [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integrált**. Az ARIMA modellekben az 'I' az *[integrált](https://wikipedia.org/wiki/Order_of_integration)* aspektusra utal. Az adatok 'integrálása' a differenciálási lépések alkalmazásával történik, hogy megszüntessük a nem állomásosságot.
+- **I – az integrált modell**. A hasonló „ARMA”-modellektől eltérően az ARIMA-ban az „I” az *[integrált](https://wikipedia.org/wiki/Order_of_integration)* aspektusra utal. Az adatok akkor „integráltak”, ha differenciálási lépéseket alkalmazunk a nem stacionaritás megszüntetésére.
 
-- **MA - Mozgó Átlag**. A [mozgó átlag](https://wikipedia.org/wiki/Moving-average_model) aspektus az output változóra utal, amelyet a késések aktuális és korábbi értékeinek megfigyelésével határozunk meg.
+- **MA – a mozgóátlag-modell**. A modell [mozgóátlag](https://wikipedia.org/wiki/Moving-average_model) aspektusa arra a kimeneti változóra utal, amelyet a késleltetések jelenlegi és korábbi értékeinek megfigyelésével határozunk meg.
 
-Összefoglalva: Az ARIMA-t arra használjuk, hogy a modell minél jobban illeszkedjen az idősorok speciális formájához.
+Röviden: az ARIMA segítségével az idősoradatok speciális formájához a lehető legjobban illeszkedő modellt készíthetünk.
 
-## Gyakorlat - ARIMA modell építése
+## Feladat – ARIMA-modell készítése
 
-Nyisd meg a [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) mappát ebben a leckében, és keresd meg a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) fájlt.
+Nyisd meg a lecke [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) mappáját, és keresd meg a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) fájlt.
 
-1. Futtasd a notebookot, hogy betöltsd a `statsmodels` Python könyvtárat; erre szükséged lesz az ARIMA modellekhez.
+1. Futtasd a notebookot a `statsmodels` Python-könyvtár betöltéséhez; erre lesz szükséged az ARIMA-modellekhez.
 
-1. Töltsd be a szükséges könyvtárakat.
+1. Töltsd be a szükséges könyvtárakat
 
-1. Most tölts be néhány további könyvtárat, amelyek hasznosak az adatok ábrázolásához:
+1. Most tölts be még néhány, az adatok ábrázolásához hasznos könyvtárat:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Nyisd meg a [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Töltsd be az adatokat a `/data/energy.csv` fájlból egy Pandas dataframe-be, és nézd meg:
+1. Töltsd be az adatokat a `/data/energy.csv` fájlból egy Pandas-adatkeretbe, majd tekintsd meg:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Ábrázold az összes elérhető energiaadatot 2012 januárjától 2014 decemberéig. Nem lesz meglepetés, hiszen ezt az adatot láttuk az előző leckében:
+1. Ábrázold az összes rendelkezésre álló energiával kapcsolatos adatot 2012 januárjától 2014 decemberéig. Nem kell meglepődnöd, hiszen ezt az adatot már láttuk az előző leckében:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -81,20 +81,18 @@ Nyisd meg a [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
 
     Most építsünk egy modellt!
 
-### Képzési és tesztelési adathalmazok létrehozása
+### Tanító- és tesztadatkészletek létrehozása
 
-Most, hogy betöltötted az adatokat, szétválaszthatod őket képzési és tesztelési halmazokra. A modell képzését a képzési halmazon végzed. Szokás szerint, miután a modell befejezte a képzést, a tesztelési halmazzal értékeled annak pontosságát. Biztosítanod kell, hogy a tesztelési halmaz egy későbbi időszakot fed le, mint a képzési halmaz, hogy a modell ne szerezzen információt a jövőbeli időszakokról.
+Oszd fel az óránkénti leolvasásokat idő szerint, keverés nélkül. Kezdd a korábbi leolvasásokkal a tanításhoz, majd ellenőrizd az előrejelzéseket a későbbi adatokon, amelyek az előrejelzés készítésekor még nem álltak rendelkezésre.
 
-1. Jelölj ki egy két hónapos időszakot 2014. szeptember 1-től október 31-ig a képzési halmaz számára. A tesztelési halmaz a 2014. november 1-től december 31-ig tartó két hónapos időszakot foglalja magában:
+1. A tanításhoz használd a 2014. november 1. és december 29. közötti adatokat. A teszteléshez tartsd meg az utolsó 48 órát, december 30-át és 31-ét:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Mivel ezek az adatok az energia napi fogyasztását tükrözik, erős szezonális mintázat figyelhető meg, de a fogyasztás leginkább a legutóbbi napok fogyasztásához hasonló.
-
-1. Vizualizáld a különbségeket:
+1. Jelenítsd meg az eltéréseket:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Most, hogy betöltötted az adatokat, szétválaszthatod őket képzési és tes
     plt.show()
     ```
 
-    ![képzési és tesztelési adatok](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![tanító- és tesztadatok](../../../../translated_images/hu/train-test.8928d14e5b91fc94.webp)
 
-    Ezért viszonylag kis időablak használata elegendő lehet az adatok képzéséhez.
+### Az adatok előkészítése a tanításhoz
 
-    > Megjegyzés: Mivel az ARIMA modell illesztéséhez használt függvény a fitting során mintán belüli validációt alkalmaz, kihagyjuk a validációs adatokat.
+Most elő kell készítened az adatokat a tanításhoz szűréssel és skálázással. Szűrd az adatkészletet úgy, hogy csak a szükséges időszakokat és oszlopokat tartalmazza, majd skálázd az adatokat, hogy a 0 és 1 közötti intervallumba kerüljenek.
 
-### Az adatok előkészítése a képzéshez
-
-Most elő kell készítened az adatokat a képzéshez, szűréssel és skálázással. Szűrd az adathalmazt, hogy csak a szükséges időszakokat és oszlopokat tartalmazza, és skálázd az adatokat, hogy az értékek a 0 és 1 közötti intervallumba essenek.
-
-1. Szűrd az eredeti adathalmazt, hogy csak az említett időszakokat és a szükséges 'load' oszlopot, valamint a dátumot tartalmazza:
+1. Szűrd az eredeti adatkészletet úgy, hogy az csak a fent említett időszakokat tartalmazza adathalmazok szerint, és csak a szükséges „load” oszlopot, valamint a dátumot tartsa meg:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Most elő kell készítened az adatokat a képzéshez, szűréssel és skáláz�
     print('Test data shape: ', test.shape)
     ```
 
-    Megnézheted az adatok alakját:
+    Láthatod az adatok alakját:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Skálázd az adatokat, hogy a (0, 1) tartományba essenek.
+1. Skálázd az adatokat a megadott tartományba (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Most elő kell készítened az adatokat a képzéshez, szűréssel és skáláz�
     train.head(10)
     ```
 
-1. Vizualizáld az eredeti és a skálázott adatokat:
+1. Jelenítsd meg az eredeti és a skálázott adatokat:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ Most elő kell készítened az adatokat a képzéshez, szűréssel és skáláz�
     plt.show()
     ```
 
-    ![eredeti](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![eredeti](../../../../translated_images/hu/original.b2b15efe0ce92b87.webp)
 
-    > Az eredeti adatok
+    > The original data
 
-    ![skálázott](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/hu/scaled.e35258ca5cd3d43f.webp)
 
-    > A skálázott adatok
+    > The scaled data
 
-1. Most, hogy kalibráltad a skálázott adatokat, skálázd a tesztadatokat is:
+1. Most, hogy a skálázott adatokat beállítottad, a tesztadatokat is skálázhatod:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### ARIMA megvalósítása
+### Az ARIMA megvalósítása
 
-Elérkezett az idő az ARIMA megvalósítására! Most használni fogod a korábban telepített `statsmodels` könyvtárat.
+Itt az ideje megvalósítani az ARIMA-t! Most a korábban telepített `statsmodels` könyvtárat fogod használni.
 
-Kövesd az alábbi lépéseket:
+Most több lépést kell követned
 
-   1. Határozd meg a modellt a `SARIMAX()` meghívásával, és add meg a modell paramétereit: p, d, és q paraméterek, valamint P, D, és Q paraméterek.
-   2. Készítsd elő a modellt a képzési adatokhoz a fit() függvény meghívásával.
-   3. Készíts előrejelzéseket a `forecast()` függvény meghívásával, és add meg az előrejelzés lépéseinek számát (a `horizontot`).
+   1. Határozd meg a modellt a `SARIMAX()` meghívásával, és add meg a modell paramétereit: a p, d és q paramétereket, valamint a P, D és Q paramétereket.
+   2. Készítsd elő a modellt a tanítóadatokhoz a fit() függvény meghívásával.
+   3. Készíts előrejelzéseket a `forecast()` függvény meghívásával, és add meg a lépések számát (amelyre `horizon`) előrejelzést készítesz.
 
-> 🎓 Mire valók ezek a paraméterek? Az ARIMA modellben három paramétert használunk, amelyek segítenek az idősorok főbb aspektusainak modellezésében: szezonális hatások, trendek és zaj. Ezek a paraméterek:
+> 🎓 Mire valók ezek a paraméterek? Az ARIMA-modellben 3 paraméter segít az idősor fő jellemzőinek – a szezonalitásnak, a trendnek és a zajnak – a modellezésében. Ezek a paraméterek:
 
-`p`: az autoregresszív aspektushoz kapcsolódó paraméter, amely a *múltbeli* értékeket veszi figyelembe.
-`d`: az integrált részhez kapcsolódó paraméter, amely meghatározza, hogy mennyi *differenciálást* (🎓 emlékszel a differenciálásra 👆?) kell alkalmazni az idősorra.
-`q`: a mozgó átlag részhez kapcsolódó paraméter.
+`p`: a modell autoregresszív részéhez kapcsolódó paraméter, amely figyelembe veszi a *korábbi* értékeket.
+`d`: a modell integrált részéhez kapcsolódó paraméter, amely a *differenciálás* (🎓 Emlékszel a differenciálásra 👆?) idősorra történő alkalmazásának mértékét befolyásolja.
+`q`: a modell mozgóátlag-részéhez kapcsolódó paraméter.
 
-> Megjegyzés: Ha az adatok szezonális aspektussal rendelkeznek - mint ezek -, akkor szezonális ARIMA modellt (SARIMA) használunk. Ebben az esetben egy másik paraméterkészletet kell használni: `P`, `D`, és `Q`, amelyek ugyanazokat az összefüggéseket írják le, mint `p`, `d`, és `q`, de a modell szezonális komponenseire vonatkoznak.
+> Megjegyzés: Ha az adataid szezonális jellemzőkkel rendelkeznek – ahogy ezek is –, szezonális ARIMA-modellt használunk (SARIMA). Ebben az esetben egy további paraméterkészletet kell megadnod: `P`, `D`, valamint `Q` amelyek ugyanazokat az összefüggéseket írják le, mint `p`, `d`, valamint `q`, de a modell szezonális összetevőinek felelnek meg.
 
-1. Kezdd azzal, hogy beállítod a preferált horizontértéket. Próbáljunk ki 3 órát:
+1. Kezdésként állítsd be a kívánt előrejelzési horizontot. Próbáljunk ki 3 órát:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Kövesd az alábbi lépéseket:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Az ARIMA modell paramétereinek legjobb értékeinek kiválasztása kihívást jelenthet, mivel ez némileg szubjektív és időigényes. Érdemes lehet használni az `auto_arima()` függvényt a [`pyramid` könyvtárból](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Az ARIMA-modell paramétereinek legjobb értékeit nehéz kiválasztani, mivel ez némileg szubjektív és időigényes feladat. Érdemes lehet egy `auto_arima()` függvényt használni a [`pyramid` könyvtárból](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Egyelőre próbálj ki néhány manuális beállítást, hogy jó modellt találj.
+1. Egyelőre próbálj ki néhány kézi beállítást, hogy megtaláld a megfelelő modellt.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Kövesd az alábbi lépéseket:
     print(results.summary())
     ```
 
-    Egy eredménytábla jelenik meg.
+    Megjelenik egy eredménytáblázat.
 
-Elkészítetted az első modelledet! Most meg kell találnunk egy módot annak értékelésére.
+Elkészítetted az első modelledet! Most meg kell találnunk a kiértékelés módját.
 
-### A modell értékelése
+### A modell kiértékelése
 
-A modell értékeléséhez alkalmazhatod az úgynevezett `lépésről lépésre` validációt. A gyakorlatban az idősor modelleket minden alkalommal újra kell tanítani, amikor új adatok válnak elérhetővé. Ez lehetővé teszi, hogy a modell minden időlépésnél a legjobb előrejelzést készítse.
+A fenti összefoglaló a tanítóadatokra való illesztést írja le. Ha szeretnéd látni, mennyire jól jelez előre a modell a későbbi órákra, használj **lépésenkénti előrejelzéses kiértékelést**. Az alábbi ciklus a legutóbbi 720 óránkénti leolvasásra illeszti a modellt, és előrejelzi a következő három órát, mielőtt azok terhelési adatai rendelkezésre állnának.
 
-Ezzel a technikával az idősor elején kezdve tanítsd a modellt a képzési adathalmazon. Ezután készíts előrejelzést a következő időlépésre. Az előrejelzést összehasonlítjuk az ismert értékkel. A képzési halmazt ezután kibővítjük az ismert értékkel, és a folyamatot megismételjük.
+Minden előrejelzés után csak az első újonnan megfigyelt terhelési értéket add hozzá, a legrégebbi leolvasást pedig távolítsd el. A következő előrejelzés egy órával később kezdődik, nem három órával később. Így a tanítóablak mérete állandó marad, bár a modell minden lépésnél történő újraillesztése időigényes.
 
-> Megjegyzés: A képzési halmaz ablakát érdemes fixen tartani a hatékonyabb képzés érdekében, így minden alkalommal, amikor új megfigyelést adsz hozzá a képzési halmazhoz, eltávolítod az ablak elejéről a megfigyelést.
-
-Ez a folyamat robusztusabb becslést nyújt arról, hogy a modell hogyan fog teljesíteni a gyakorlatban. Ugyanakkor számítási költséggel jár, mivel sok modellt kell létrehozni. Ez elfogadható, ha az adatok kicsik vagy a modell egyszerű, de problémát jelenthet nagyobb léptékben.
-
-A lépésről lépésre validáció az idősor modellek értékelésének arany standardja, és ajánlott saját projektjeidhez.
-
-1. Először hozz létre egy tesztadatpontot minden HORIZONT lépéshez.
+1. Először hozz létre egy tesztadatpontot minden HORIZON-lépéshez.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | terhelés | terhelés+1 | terhelés+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ A lépésről lépésre validáció az idősor modellek értékelésének arany 
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Az adatok vízszintesen eltolódnak a horizont pontja szerint.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Készíts előrejelzéseket a tesztadatokon ezzel a csúszó ablak megközelítéssel, a tesztadatok hosszának megfelelő méretű ciklusban:
+1. Készíts előrejelzéseket a tesztadatokra ezzel a csúszóablakos módszerrel, a tesztadatok hosszának megfelelő számú ciklusban:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ A lépésről lépésre validáció az idősor modellek értékelésének arany 
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Nézheted a képzés folyamatát:
+    Megfigyelheted a tanítás folyamatát:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +284,7 @@ A lépésről lépésre validáció az idősor modellek értékelésének arany 
     ```
 
     Kimenet
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | időbélyeg | óra   | előrejelzés | tényleges   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,18 +292,20 @@ A lépésről lépésre validáció az idősor modellek értékelésének arany 
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Figyeld meg az óránkénti adatok előrejelzését, összehasonlítva a tényleges terheléssel. Mennyire pontos ez?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### A modell pontosságának ellenőrzése
 
-Ellenőrizd a modell pontosságát az összes előrejelzés átlagos abszolút százalékos hibájának (MAPE) tesztelésével.
-> **🧮 Mutasd a matematikát**
+Ellenőrizd a modell pontosságát az átlagos abszolút százalékos hiba (MAPE) segítségével, az összes előrejelzésre vonatkozóan.
+
+> **🧮 Mutasd a képletet**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/hu/mape.fd87bbaf4d346846.webp)
 >
-> A [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) a predikció pontosságát mutatja egy arányként, amelyet a fenti képlet határoz meg. A tényleges és az előrejelzett érték közötti különbséget elosztjuk a tényleges értékkel.  
-> "Ennek a számításnak az abszolút értékét minden előrejelzett időpontra összegezzük, majd elosztjuk az illesztett pontok számával, n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Fejezd ki az egyenletet kódban:
+>  [A MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) az előrejelzés pontosságát a fenti képlettel meghatározott arányként mutatja meg. A tényleges<sub>t</sub> és az előrejelzett<sub>t</sub> érték közötti különbséget elosztjuk a tényleges<sub>t</sub>értékkel. „A számítás során az abszolút értéket összegezzük minden előrejelzett időpontra, majd elosztjuk az illesztett pontok n számával.” [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Írd fel a képletet kódként:
 
     ```python
     if(HORIZON > 1):
@@ -323,15 +313,15 @@ Ellenőrizd a modell pontosságát az összes előrejelzés átlagos abszolút s
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Számítsd ki az egy lépésre vonatkozó MAPE értéket:
+1. Számítsd ki a MAPE-t egy lépésre:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    Egy lépés előrejelzés MAPE:  0.5570581332313952 %
+    Az egylépéses előrejelzés MAPE-értéke: 0.5570581332313952 %
 
-1. Nyomtasd ki a több lépésre vonatkozó előrejelzés MAPE értékét:
+1. Írd ki a többlépéses előrejelzés MAPE-értékét:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -341,12 +331,12 @@ Ellenőrizd a modell pontosságát az összes előrejelzés átlagos abszolút s
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Egy alacsony szám a legjobb: gondolj arra, hogy egy előrejelzés, amelynek MAPE értéke 10, 10%-kal tér el.
+    Az alacsonyabb MAPE jobb. Alapértékként próbáld meg az egyes előrejelzések mindhárom órájára az utolsó megfigyelt terhelési értéket használni. Hasonlítsd össze a hibáját a modell hibájával ugyanazokra a tesztórákra, előrejelzési horizontonként.
 
-1. De mint mindig, az ilyen pontosságmérést vizuálisan könnyebb megérteni, ezért ábrázoljuk:
+1. Mint mindig, az ilyen pontosságmérést könnyebb vizuálisan áttekinteni, ezért ábrázoljuk:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -357,8 +347,8 @@ Ellenőrizd a modell pontosságát az összes előrejelzés átlagos abszolút s
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -371,27 +361,29 @@ Ellenőrizd a modell pontosságát az összes előrejelzés átlagos abszolút s
     plt.show()
     ```
 
-    ![idősor modell](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![egy idősormodell](../../../../translated_images/hu/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Egy nagyon szép ábra, amely egy jó pontosságú modellt mutat. Szép munka!
+Hol követi szorosan az előrejelzés a terhelést, és hol marad le egy csúcsértékről?
 
 ---
 
 ## 🚀Kihívás
 
-Merülj el az idősor modellek pontosságának tesztelési módjaiban. Ebben a leckében érintjük a MAPE-t, de vannak más módszerek, amelyeket használhatnál? Kutass utána, és jegyzeteld le őket. Egy hasznos dokumentumot itt találhatsz: [itt](https://otexts.com/fpp2/accuracy.html)
+Járj utána, hogyan lehet tesztelni egy idősormodell pontosságát. Ebben a leckében érintettük a MAPE-t, de vannak más módszerek is? Kutass utánuk, és jegyzeteld le őket. Egy hasznos dokumentumot [itt](https://otexts.com/fpp2/accuracy.html)
 
-## [Utó-leckekvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Ez a lecke csak az ARIMA-val történő idősor előrejelzés alapjait érinti. Szánj időt arra, hogy elmélyítsd tudásodat, és nézd meg [ezt a repót](https://microsoft.github.io/forecasting/) és annak különböző modell típusait, hogy megtanuld, hogyan lehet más módokon idősor modelleket építeni.
+Ez a lecke csak az ARIMA-val végzett idősor-előrejelzés alapjaival foglalkozik. Szánj időt ismereteid elmélyítésére, és fedezd fel [ezt a kódtárat](https://microsoft.github.io/forecasting/) és annak különböző modelljeit, hogy megismerd az idősormodellek létrehozásának más módjait.
 
 ## Feladat
 
-[Egy új ARIMA modell](assignment.md)
+[Egy új ARIMA-modell](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

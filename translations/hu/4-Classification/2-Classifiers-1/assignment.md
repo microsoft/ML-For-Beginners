@@ -1,14 +1,16 @@
 # Tanulmányozd a megoldókat
-## Útmutató
+## Utasítások
 
-Ebben a leckében megismerkedtél a különböző megoldókkal, amelyek algoritmusokat párosítanak egy gépi tanulási folyamattal, hogy pontos modellt hozzanak létre. Nézd át a leckében felsorolt megoldókat, és válassz ki kettőt. Saját szavaiddal hasonlítsd össze és állítsd szembe ezt a két megoldót. Milyen típusú problémákat oldanak meg? Hogyan működnek különböző adatstruktúrákkal? Miért választanád az egyiket a másik helyett? 
+Ebben a leckében megismerkedtél azokkal a különféle megoldókkal, amelyek algoritmusokat kapcsolnak össze gépi tanulási folyamatokkal, hogy pontos modellt hozzanak létre. Tekintsd át a leckében felsorolt megoldókat, és válassz ki kettőt. Hasonlítsd össze ezt a két megoldót a saját szavaiddal, kitérve a különbségeikre is. Milyen típusú problémákat kezelnek? Hogyan működnek együtt a különféle adatstruktúrákkal? Miért választanád az egyiket a másik helyett? 
 ## Értékelési szempontok
 
-| Kritérium | Kiváló                                                                                         | Megfelelő                                       | Fejlesztésre szorul          |
-| --------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
-|           | Egy .doc fájl van bemutatva, amely két bekezdést tartalmaz, mindegyik egy-egy megoldóról, gondosan összehasonlítva őket. | Egy .doc fájl van bemutatva, amely csak egy bekezdést tartalmaz | A feladat hiányos           |
+| Szempontok | Kiváló                                                                                      | Megfelelő                                         | Fejlesztésre szorul            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | Egy .doc fájl két bekezdést tartalmaz, mindegyik egy-egy megoldóról szól, és alaposan összehasonlítja őket. | Egy .doc fájl mindössze egy bekezdést tartalmaz. | A feladat hiányos |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

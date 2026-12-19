@@ -1,46 +1,46 @@
 # Utabiri wa mfululizo wa muda kwa kutumia ARIMA
 
-Katika somo lililopita, ulijifunza kidogo kuhusu utabiri wa mfululizo wa muda na ukapakia seti ya data inayoonyesha mabadiliko ya mzigo wa umeme kwa kipindi fulani cha muda.
+Katika somo lililopita, ulijifunza kidogo kuhusu utabiri wa mfululizo wa muda na kupakia seti ya data inayoonyesha mabadiliko ya mzigo wa umeme katika kipindi fulani.
 
-[![Utangulizi wa ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Utangulizi wa ARIMA")
+[![Utangulizi wa ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Bofya picha hapo juu kwa video: Utangulizi mfupi wa mifano ya ARIMA. Mfano umefanywa kwa R, lakini dhana ni za ulimwengu wote.
+> 🎥 Bofya picha iliyo hapo juu ili kutazama video: Utangulizi mfupi wa miundo ya ARIMA. Mfano umetengenezwa kwa R, lakini dhana zake zinatumika kwa jumla.
 
-## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Utangulizi
 
-Katika somo hili, utagundua njia maalum ya kujenga mifano kwa kutumia [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Mifano ya ARIMA inafaa hasa kwa data inayoonyesha [kutokuwa na stationarity](https://wikipedia.org/wiki/Stationary_process).
+Katika somo hili, utajifunza njia mahususi ya kuunda miundo kwa kutumia [ARIMA: *U*t*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Miundo ya ARIMA inafaa hasa kulinganisha data inayoonyesha [kutokuwa thabiti](https://wikipedia.org/wiki/Stationary_process).
 
 ## Dhana za jumla
 
-Ili uweze kufanya kazi na ARIMA, kuna dhana kadhaa unazohitaji kujua:
+Ili uweze kutumia ARIMA, kuna baadhi ya dhana unazohitaji kuzifahamu:
 
-- 🎓 **Stationarity**. Katika muktadha wa takwimu, stationarity inahusu data ambayo usambazaji wake hauwezi kubadilika inapohamishwa kwa muda. Data isiyo na stationarity, basi, inaonyesha mabadiliko kutokana na mwenendo ambayo lazima ibadilishwe ili kuchambuliwa. Msimu, kwa mfano, unaweza kuleta mabadiliko katika data na inaweza kuondolewa kwa mchakato wa 'seasonal-differencing'.
+- 🎓 **Uthabiti**. Katika muktadha wa takwimu, uthabiti hurejelea data ambayo mgawanyo wake haubadiliki inapohamishwa katika muda. Kwa hiyo, data isiyo thabiti huonyesha mabadiliko yanayotokana na mielekeo ambayo lazima ibadilishwe ili ichanganuliwe. Kwa mfano, msimu unaweza kusababisha mabadiliko katika data, na mchakato wa 'kutofautisha kwa msimu' unaweza kuyaondoa.
 
-- 🎓 **[Differencing](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Differencing ya data, tena kutoka muktadha wa takwimu, inahusu mchakato wa kubadilisha data isiyo na stationarity ili kuifanya iwe stationary kwa kuondoa mwenendo wake usio wa mara kwa mara. "Differencing huondoa mabadiliko katika kiwango cha mfululizo wa muda, kuondoa mwenendo na msimu na hivyo kuimarisha wastani wa mfululizo wa muda." [Karatasi ya Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Utofautishaji](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Katika muktadha wa takwimu, utofautishaji wa data ni mchakato wa kubadilisha data isiyo thabiti ili iwe thabiti kwa kuondoa mwelekeo wake usiobadilika. "Utofautishaji huondoa mabadiliko katika kiwango cha mfululizo wa muda, na kuondoa mielekeo na msimu, hivyo kufanya wastani wa mfululizo wa muda kuwa thabiti." [Makala ya Shixiong na wenzake](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA katika muktadha wa mfululizo wa muda
 
-Hebu tuchambue sehemu za ARIMA ili kuelewa vyema jinsi inavyotusaidia kuunda mifano ya mfululizo wa muda na kutusaidia kufanya utabiri dhidi yake.
+Hebu tuchanganue sehemu za ARIMA ili kuelewa vyema jinsi inavyotusaidia kuunda miundo ya mfululizo wa muda na kufanya utabiri wake.
 
-- **AR - kwa AutoRegressive**. Mifano ya autoregressive, kama jina linavyopendekeza, huangalia 'nyuma' kwa muda ili kuchambua thamani za awali katika data yako na kufanya dhana kuhusu thamani hizo. Thamani hizi za awali zinaitwa 'lags'. Mfano ungekuwa data inayoonyesha mauzo ya kila mwezi ya penseli. Jumla ya mauzo ya kila mwezi ingechukuliwa kama 'kigezo kinachobadilika' katika seti ya data. Mfano huu unajengwa kama "kigezo kinachobadilika cha maslahi kinatabiriwa kwa thamani zake za awali zilizocheleweshwa (yaani, za awali)." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR - kwa AutoRegressive**. Miundo ya autoregressive, kama jina linavyodokeza, hutazama nyuma katika muda ili kuchanganua thamani za awali za data yako na kufanya makisio kuzihusu. Thamani hizi za awali huitwa 'lags'. Kwa mfano, data inaweza kuonyesha mauzo ya penseli ya kila mwezi. Jumla ya mauzo ya kila mwezi huzingatiwa kuwa 'kigezo kinachobadilika' katika seti ya data. Muundo huu huundwa kwa kurejesha "kigezo kinachobadilika kinachovutia dhidi ya thamani zake za lag zilizocheleweshwa (yaani, za awali) za thamani." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - kwa Integrated**. Tofauti na mifano inayofanana ya 'ARMA', 'I' katika ARIMA inahusu kipengele chake cha *[integrated](https://wikipedia.org/wiki/Order_of_integration)*. Data inakuwa 'integrated' wakati hatua za differencing zinatumika ili kuondoa kutokuwa na stationarity.
+- **I - kwa Integrated**. Tofauti na miundo inayofanana ya 'ARMA', 'I' katika ARIMA hurejelea *[kipengele jumuishi](https://wikipedia.org/wiki/Order_of_integration)* . Data 'huunganishwa' hatua za utofautishaji zinapotumika ili kuondoa kutokuwa thabiti.
 
-- **MA - kwa Moving Average**. Kipengele cha [moving-average](https://wikipedia.org/wiki/Moving-average_model) cha mfano huu kinahusu kigezo cha matokeo ambacho kinaamuliwa kwa kuzingatia thamani za sasa na za awali za lags.
+- **MA - kwa Moving Average**. Kipengele cha [wastani wa kusonga](https://wikipedia.org/wiki/Moving-average_model) cha muundo huu hurejelea kigezo cha matokeo kinachoamuliwa kwa kuchunguza thamani za sasa na za awali za lags.
 
-Kwa ufupi: ARIMA hutumika kuunda mfano unaofaa zaidi kwa aina maalum ya data ya mfululizo wa muda.
+Jambo kuu: ARIMA hutumika kufanya muundo ulingane kwa karibu iwezekanavyo na umbo maalumu la data ya mfululizo wa muda.
 
-## Zoezi - unda mfano wa ARIMA
+## Zoezi - unda muundo wa ARIMA
 
-Fungua folda [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) katika somo hili na pata faili [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Fungua folda ya [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) katika somo hili na utafute faili ya [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Endesha notebook ili kupakia maktaba ya Python `statsmodels`; utahitaji hii kwa mifano ya ARIMA.
+1. Endesha daftari ili kupakia maktaba ya `statsmodels` Python; utaihitaji kwa miundo ya ARIMA.
 
-1. Pakia maktaba muhimu.
+1. Pakia maktaba zinazohitajika
 
-1. Sasa, pakia maktaba zaidi zinazofaa kwa kuchora data:
+1. Sasa, pakia maktaba nyingine kadhaa zinazofaa kwa kuchora data:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Fungua folda [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/mai
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Pakia data kutoka faili `/data/energy.csv` kwenye dataframe ya Pandas na uitazame:
+1. Pakia data kutoka kwenye faili ya `/data/energy.csv` kwenye dataframe ya Pandas na uitazame:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Chora data yote ya nishati inayopatikana kutoka Januari 2012 hadi Desemba 2014. Hakutakuwa na mshangao kwani tuliona data hii katika somo lililopita:
+1. Chora data yote ya nishati inayopatikana kuanzia Januari 2012 hadi Desemba 2014. Hakupaswi kuwa na mshangao wowote, kwani tuliona data hii katika somo lililopita:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Fungua folda [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/mai
     plt.show()
     ```
 
-    Sasa, hebu tujenge mfano!
+    Sasa, tuunde muundo!
 
-### Unda seti za mafunzo na majaribio
+### Unda seti za data za mafunzo na majaribio
 
-Sasa data yako imepakiwa, unaweza kuigawanya katika seti za mafunzo na majaribio. Utaufundisha mfano wako kwenye seti ya mafunzo. Kama kawaida, baada ya mfano kumaliza mafunzo, utatathmini usahihi wake kwa kutumia seti ya majaribio. Unahitaji kuhakikisha kuwa seti ya majaribio inashughulikia kipindi cha baadaye kutoka seti ya mafunzo ili kuhakikisha kuwa mfano haupati taarifa kutoka vipindi vya baadaye.
+Gawa usomaji wa kila saa kwa wakati, bila kuuchanganya. Anza kwa kutumia usomaji wa awali kwa mafunzo, kisha linganisha utabiri na usomaji wa baadaye ambao haukupatikana wakati kila utabiri ulipofanywa.
 
-1. Toa kipindi cha miezi miwili kutoka Septemba 1 hadi Oktoba 31, 2014 kwa seti ya mafunzo. Seti ya majaribio itajumuisha kipindi cha miezi miwili kutoka Novemba 1 hadi Desemba 31, 2014:
+1. Tumia kipindi cha Novemba 1 hadi Desemba 29, 2014 kwa mafunzo. Hifadhi saa 48 za mwisho, Desemba 30 na 31, kwa majaribio:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Kwa kuwa data hii inaonyesha matumizi ya nishati ya kila siku, kuna muundo wa msimu wenye nguvu, lakini matumizi yanafanana zaidi na matumizi ya siku za hivi karibuni.
-
-1. Onyesha tofauti:
+1. Onyesha tofauti kwa mchoro:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Sasa data yako imepakiwa, unaweza kuigawanya katika seti za mafunzo na majaribio
     plt.show()
     ```
 
-    ![data ya mafunzo na majaribio](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![data ya mafunzo na majaribio](../../../../translated_images/sw/train-test.8928d14e5b91fc94.webp)
 
-    Kwa hivyo, kutumia dirisha ndogo ya muda kwa mafunzo ya data inapaswa kutosha.
+### Andaa data kwa ajili ya mafunzo
 
-    > Kumbuka: Kwa kuwa kazi tunayotumia kufaa mfano wa ARIMA hutumia uthibitishaji wa ndani ya sampuli wakati wa kufaa, tutapuuza data ya uthibitishaji.
+Sasa, unahitaji kuandaa data kwa ajili ya mafunzo kwa kuchuja na kuongeza skeli kwenye data yako. Chuja seti yako ya data ili ijumuishe vipindi vya muda na safu wima unazohitaji pekee, na uongeze skeli ili kuhakikisha data inabadilishwa kuwa katika masafa ya 0 hadi 1.
 
-### Andaa data kwa mafunzo
-
-Sasa, unahitaji kuandaa data kwa mafunzo kwa kufanya uchujaji na upimaji wa data yako. Chuja seti yako ya data ili kujumuisha tu vipindi vya muda na safu ulizohitaji, na upimaji ili kuhakikisha data inaonyeshwa katika kipimo cha 0,1.
-
-1. Chuja seti ya data ya awali ili kujumuisha tu vipindi vya muda vilivyotajwa kwa kila seti na kujumuisha tu safu inayohitajika 'load' pamoja na tarehe:
+1. Chuja seti ya awali ya data ili ijumuishe vipindi vya muda vilivyotajwa hapo juu kwa kila seti, na safu wima inayohitajika ya 'load' pamoja na tarehe pekee:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +126,7 @@ Sasa, unahitaji kuandaa data kwa mafunzo kwa kufanya uchujaji na upimaji wa data
     Test data shape:  (48, 1)
     ```
 
-1. Pima data ili iwe katika kipimo cha (0, 1).
+1. Weka skeli ya data iwe katika masafa ya (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Sasa, unahitaji kuandaa data kwa mafunzo kwa kufanya uchujaji na upimaji wa data
     train.head(10)
     ```
 
-1. Onyesha data ya awali dhidi ya data iliyopimwa:
+1. Onyesha data ya awali na ile iliyowekewa skeli kwa mchoro:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,15 +142,15 @@ Sasa, unahitaji kuandaa data kwa mafunzo kwa kufanya uchujaji na upimaji wa data
     plt.show()
     ```
 
-    ![awali](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![ya awali](../../../../translated_images/sw/original.b2b15efe0ce92b87.webp)
 
-    > Data ya awali
+    > The original data
 
-    ![iliyopimwa](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/sw/scaled.e35258ca5cd3d43f.webp)
 
-    > Data iliyopimwa
+    > The scaled data
 
-1. Sasa kwa kuwa umepima data iliyopimwa, unaweza kupima data ya majaribio:
+1. Sasa kwa kuwa umeweka skeli kwenye data, unaweza kuweka skeli kwenye data ya majaribio:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -165,23 +159,23 @@ Sasa, unahitaji kuandaa data kwa mafunzo kwa kufanya uchujaji na upimaji wa data
 
 ### Tekeleza ARIMA
 
-Ni wakati wa kutekeleza ARIMA! Sasa utatumia maktaba ya `statsmodels` ambayo uliweka awali.
+Ni wakati wa kutekeleza ARIMA! Sasa utatumia maktaba ya `statsmodels` uliyosakinisha awali.
 
-Sasa unahitaji kufuata hatua kadhaa:
+Sasa unahitaji kufuata hatua kadhaa
 
-   1. Fafanua mfano kwa kupiga `SARIMAX()` na kupitisha vigezo vya mfano: vigezo vya p, d, na q, na vigezo vya P, D, na Q.
-   2. Andaa mfano kwa data ya mafunzo kwa kupiga kazi ya fit().
-   3. Fanya utabiri kwa kupiga kazi ya `forecast()` na kutaja idadi ya hatua (horizon) za kutabiri.
+   1. Fafanua muundo kwa kuita `SARIMAX()` na kupitisha vigezo vya muundo: vigezo p, d, na q, pamoja na vigezo P, D, na Q.
+   2. Andaa muundo kwa ajili ya data ya mafunzo kwa kuita kitendakazi cha fit() .
+   3. Fanya utabiri kwa kuita kitendakazi cha `forecast()` na kubainisha idadi ya hatua (za `horizon`) kutabiri.
 
-> 🎓 Vigezo hivi vyote ni vya nini? Katika mfano wa ARIMA kuna vigezo 3 vinavyotumika kusaidia kuunda vipengele vikuu vya mfululizo wa muda: msimu, mwenendo, na kelele. Vigezo hivi ni:
+> 🎓 Vigezo hivi vyote vina kazi gani? Katika muundo wa ARIMA, kuna vigezo 3 vinavyotumika kusaidia kuunda muundo wa vipengele vikuu vya mfululizo wa muda: msimu, mwelekeo na kelele. Vigezo hivi ni:
 
-`p`: kigezo kinachohusiana na kipengele cha autoregressive cha mfano, ambacho kinajumuisha thamani za *zamani*.
-`d`: kigezo kinachohusiana na kipengele cha integrated cha mfano, ambacho kinaathiri kiwango cha *differencing* (🎓 kumbuka differencing 👆?) kinachotumika kwa mfululizo wa muda.
-`q`: kigezo kinachohusiana na kipengele cha moving-average cha mfano.
+`p`: kigezo kinachohusishwa na kipengele cha autoregressive cha muundo, kinachojumuisha thamani za *awali* .
+`d`: kigezo kinachohusishwa na sehemu jumuishi ya muundo, kinachoathiri kiasi cha *utofautishaji* (🎓 unakumbuka utofautishaji 👆?) kitakachotumika kwenye mfululizo wa muda.
+`q`: kigezo kinachohusishwa na sehemu ya wastani wa kusonga ya muundo.
 
-> Kumbuka: Ikiwa data yako ina kipengele cha msimu - ambacho data hii inacho - , tunatumia mfano wa ARIMA wa msimu (SARIMA). Katika hali hiyo unahitaji kutumia seti nyingine ya vigezo: `P`, `D`, na `Q` vinavyoelezea uhusiano sawa na `p`, `d`, na `q`, lakini vinahusiana na vipengele vya msimu vya mfano.
+> Dokezo: Ikiwa data yako ina kipengele cha msimu — kama ilivyo hapa — tunatumia muundo wa ARIMA wa msimu (SARIMA). Katika hali hiyo unahitaji kutumia seti nyingine ya vigezo: `P`, `D`, na `Q` vinavyoeleza mahusiano yale yale kama `p`, `d`, na `q`, lakini vinahusiana na vipengele vya msimu vya muundo.
 
-1. Anza kwa kuweka thamani yako ya horizon unayopendelea. Hebu jaribu masaa 3:
+1. Anza kwa kuweka thamani ya upeo unayopendelea. Tujaribu saa 3:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Sasa unahitaji kufuata hatua kadhaa:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Kuchagua thamani bora kwa vigezo vya mfano wa ARIMA inaweza kuwa changamoto kwani ni ya kibinafsi na inachukua muda. Unaweza kuzingatia kutumia kazi ya `auto_arima()` kutoka maktaba ya [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
+    Kuchagua thamani bora zaidi za vigezo vya muundo wa ARIMA kunaweza kuwa kugumu, kwa kuwa ni jambo la kiasi fulani la kibinafsi na hutumia muda mwingi. Unaweza kufikiria kutumia kitendakazi cha `auto_arima()` kutoka kwenye maktaba ya [`pyramid` .](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Kwa sasa jaribu chaguo za mwongozo ili kupata mfano mzuri.
+1. Kwa sasa, jaribu kuchagua thamani mwenyewe ili kupata muundo mzuri.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Sasa unahitaji kufuata hatua kadhaa:
     print(results.summary())
     ```
 
-    Jedwali la matokeo linachapishwa.
+    Jedwali la matokeo limechapishwa.
 
-Umeunda mfano wako wa kwanza! Sasa tunahitaji kupata njia ya kuutathmini.
+Umeunda muundo wako wa kwanza! Sasa tunahitaji kutafuta njia ya kuutathmini.
 
-### Tathmini mfano wako
+### Tathmini muundo wako
 
-Ili kutathmini mfano wako, unaweza kufanya uthibitishaji unaoitwa `walk forward`. Kwa vitendo, mifano ya mfululizo wa muda hufundishwa upya kila wakati data mpya inapatikana. Hii inaruhusu mfano kufanya utabiri bora zaidi kwa kila hatua ya muda.
+Muhtasari ulio hapo juu unaeleza ulinganifu wa data ya mafunzo. Ili kuona jinsi muundo unavyotabiri saa za baadaye, tumia **tathmini ya hatua kwa hatua**. Mzunguko ulio hapa chini huweka muundo kulingana na usomaji wa hivi karibuni zaidi wa saa 720 na kutabiri saa tatu zinazofuata kabla ya kuona mzigo wake wowote.
 
-Kuanzia mwanzo wa mfululizo wa muda kwa kutumia mbinu hii, fundisha mfano kwenye seti ya mafunzo. Kisha fanya utabiri kwa hatua inayofuata ya muda. Utabiri unatathminiwa dhidi ya thamani inayojulikana. Seti ya mafunzo kisha inapanuliwa kujumuisha thamani inayojulikana na mchakato unarudiwa.
+Baada ya kila utabiri, ongeza mzigo wa kwanza tu ulioonekana hivi karibuni na uondoe usomaji wa zamani zaidi. Utabiri unaofuata huanza saa moja baadaye, si saa tatu baadaye. Hii hudumisha ukubwa uleule wa dirisha la mafunzo, ingawa kuweka muundo upya katika kila hatua huchukua muda.
 
-> Kumbuka: Unapaswa kuweka dirisha la seti ya mafunzo likiwa thabiti kwa mafunzo yenye ufanisi zaidi ili kila wakati unapoongeza uchunguzi mpya kwenye seti ya mafunzo, unatoa uchunguzi kutoka mwanzo wa seti.
-
-Mchakato huu hutoa makadirio thabiti zaidi ya jinsi mfano utakavyofanya kazi kwa vitendo. Hata hivyo, inakuja na gharama ya hesabu ya kuunda mifano mingi. Hii inakubalika ikiwa data ni ndogo au ikiwa mfano ni rahisi, lakini inaweza kuwa tatizo kwa kiwango kikubwa.
-
-Uthibitishaji wa walk-forward ni kiwango cha dhahabu cha tathmini ya mifano ya mfululizo wa muda na kinapendekezwa kwa miradi yako mwenyewe.
-
-1. Kwanza, unda data ya majaribio kwa kila hatua ya HORIZON.
+1. Kwanza, unda kipimo cha data cha majaribio kwa kila hatua ya HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | mzigo | mzigo+1 | mzigo+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Uthibitishaji wa walk-forward ni kiwango cha dhahabu cha tathmini ya mifano ya m
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Data inahamishwa kwa usawa kulingana na hatua yake ya horizon.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Fanya utabiri kwenye data yako ya majaribio kwa kutumia mbinu hii ya dirisha linalosonga katika mzunguko wa ukubwa wa urefu wa data ya majaribio:
+1. Fanya utabiri kwenye data yako ya majaribio kwa kutumia mbinu hii ya dirisha linalosogea ndani ya mzunguko wenye idadi ya hatua inayolingana na urefu wa data ya majaribio:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Uthibitishaji wa walk-forward ni kiwango cha dhahabu cha tathmini ya mifano ya m
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Unaweza kuona mafunzo yakifanyika:
+    Unaweza kutazama mafunzo yakifanyika:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +284,7 @@ Uthibitishaji wa walk-forward ni kiwango cha dhahabu cha tathmini ya mifano ya m
     ```
 
     Matokeo
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | muhuri wa muda | saa   | utabiri | halisi   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,20 +292,20 @@ Uthibitishaji wa walk-forward ni kiwango cha dhahabu cha tathmini ya mifano ya m
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Angalia utabiri wa data ya kila saa, ukilinganisha na mzigo halisi. Je, ni sahihi kiasi gani?
 
-### Angalia usahihi wa mfano
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Angalia usahihi wa mfano wako kwa kujaribu kosa la asilimia ya wastani (MAPE) kwa utabiri wote.
-> **🧮 Onyesha hesabu**
+### Kagua usahihi wa muundo
+
+Kagua usahihi wa muundo wako kwa kupima kosa lake la wastani la asilimia kamili (MAPE) katika utabiri wote.
+
+> **🧮 Nionyeshe hesabu**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/sw/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) hutumika kuonyesha usahihi wa utabiri kama uwiano unaofafanuliwa na fomula iliyo juu. Tofauti kati ya halisi  
-na iliyotabiriwa  
-inagawanywa na halisi.  
-"Thamani ya absolute katika hesabu hii hujumlishwa kwa kila nukta iliyotabiriwa kwa wakati na kugawanywa na idadi ya nukta zilizolingana n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Eleza hesabu katika msimbo:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) hutumika kuonyesha usahihi wa utabiri kama uwiano unaofafanuliwa na fomula iliyo hapo juu. Tofauti kati ya thamani halisi<sub>t</sub> na iliyotabiriwa<sub>t</sub> hugawanywa kwa thamani halisi<sub>t</sub>. "Thamani kamili katika hesabu hii hujumlishwa kwa kila wakati uliotabiriwa na kugawanywa kwa idadi ya vipimo vilivyolinganishwa n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Andika mlinganyo katika msimbo:
 
     ```python
     if(HORIZON > 1):
@@ -331,7 +319,7 @@ inagawanywa na halisi.
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE ya utabiri wa hatua moja:  0.5570581332313952 %
+    MAPE ya utabiri wa hatua moja: 0.5570581332313952 %
 
 1. Chapisha MAPE ya utabiri wa hatua nyingi:
 
@@ -343,12 +331,12 @@ inagawanywa na halisi.
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Nambari ndogo nzuri ni bora: fikiria kwamba utabiri wenye MAPE ya 10 unakosea kwa 10%.
+    Kadiri MAPE inavyokuwa ndogo, ndivyo ilivyo bora. Kama kipimo cha msingi, jaribu kutabiri mzigo wa mwisho ulioonekana kwa saa zote tatu za kila utabiri. Linganisha kosa lake na kosa la muundo kwa saa zilezile za majaribio, ukichunguza upeo mmoja wa utabiri kwa wakati mmoja.
 
-1. Lakini kama kawaida, ni rahisi kuona kipimo cha usahihi wa aina hii kwa njia ya kuona, kwa hivyo hebu tuweke grafu:
+1. Lakini kama kawaida, ni rahisi kuona aina hii ya kipimo cha usahihi kwa mchoro, kwa hiyo hebu tuchore:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -359,8 +347,8 @@ inagawanywa na halisi.
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -373,27 +361,29 @@ inagawanywa na halisi.
     plt.show()
     ```
 
-    ![mfano wa mfululizo wa muda](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![muundo wa mfululizo wa muda](../../../../translated_images/sw/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Grafu nzuri sana, ikionyesha mfano wenye usahihi mzuri. Hongera!
+Utabiri unafuatana kwa karibu na mzigo wapi, na unakosa kilele wapi?
 
 ---
 
 ## 🚀Changamoto
 
-Chunguza njia za kupima usahihi wa Mfano wa Mfululizo wa Muda. Tumegusia MAPE katika somo hili, lakini kuna njia nyingine unazoweza kutumia? Fanya utafiti na uzitambue. Hati ya msaada inaweza kupatikana [hapa](https://otexts.com/fpp2/accuracy.html)
+Chunguza njia za kupima usahihi wa Muundo wa Mfululizo wa Muda. Katika somo hili tunagusia MAPE, lakini je, kuna mbinu nyingine unazoweza kutumia? Zifanyie utafiti na uzieleze. Hati inayoweza kukusaidia inapatikana [hapa](https://otexts.com/fpp2/accuracy.html)
 
-## [Jaribio baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Mapitio & Kujifunza Binafsi
+## Mapitio na kujisomea
 
-Somo hili linagusia tu misingi ya Utabiri wa Mfululizo wa Muda kwa kutumia ARIMA. Chukua muda wa kuimarisha maarifa yako kwa kuchunguza [hifadhi hii](https://microsoft.github.io/forecasting/) na aina zake mbalimbali za mifano ili kujifunza njia nyingine za kujenga mifano ya Mfululizo wa Muda.
+Somo hili linagusia tu misingi ya Utabiri wa Mfululizo wa Muda kwa kutumia ARIMA. Chukua muda kuongeza ujuzi wako kwa kuchunguza [hazina hii](https://microsoft.github.io/forecasting/) na aina zake mbalimbali za modeli ili kujifunza njia nyingine za kuunda modeli za Mfululizo wa Muda.
 
-## Kazi
+## Zoezi
 
-[Mfano mpya wa ARIMA](assignment.md)
+[Modeli mpya ya ARIMA](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

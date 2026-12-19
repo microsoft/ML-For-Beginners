@@ -1,77 +1,77 @@
-# Logistická regrese pro predikci kategorií
+# Logistická regrese pro předpovídání kategorií
 
-![Infografika: Logistická vs. lineární regrese](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografika o logistické a lineární regresi](../../../../translated_images/cs/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Tato lekce je dostupná v R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Tato lekce je dostupná v jazyce R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Úvod
 
-V této poslední lekci o regresi, jedné ze základních _klasických_ technik strojového učení, se podíváme na logistickou regresi. Tuto techniku byste použili k odhalení vzorců pro predikci binárních kategorií. Je tato cukrovinka čokoládová nebo ne? Je tato nemoc nakažlivá nebo ne? Vybere si tento zákazník tento produkt nebo ne?
+V této závěrečné lekci o regresi se podíváme na jednu ze základních _klasických_ technik ML: logistickou regresi. Tuto techniku použijete k odhalování vzorců, které umožňují předpovídat binární kategorie. Je tato cukrovinka čokoládová, nebo ne? Je tato nemoc nakažlivá, nebo ne? Vybere si tento zákazník tento produkt, nebo ne? 
 
 V této lekci se naučíte:
 
-- Novou knihovnu pro vizualizaci dat
-- Techniky logistické regrese
+- novou knihovnu pro vizualizaci dat
+- techniky logistické regrese
 
-✅ Prohlubte své znalosti práce s tímto typem regrese v tomto [modulu Learn](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Prohlubte své znalosti práce s tímto typem regrese v tomto [výukovém modulu](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Předpoklady
 
-Po práci s daty o dýních jsme nyní dostatečně obeznámeni s tím, že existuje jedna binární kategorie, se kterou můžeme pracovat: `Barva`.
+Po práci s daty o dýních už je dobře známe a uvědomujeme si, že můžeme pracovat s jednou binární kategorií: `Color`.
 
-Postavme model logistické regrese, který bude predikovat, na základě některých proměnných, _jakou barvu bude mít daná dýně_ (oranžová 🎃 nebo bílá 👻).
+Sestavme logistický regresní model, který předpoví, _jakou barvu bude daná dýně pravděpodobně mít_ (oranžovou 🎃, nebo bílou 👻).
 
-> Proč mluvíme o binární klasifikaci v lekci o regresi? Pouze z jazykového pohodlí, protože logistická regrese je [ve skutečnosti klasifikační metoda](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), i když založená na lineární regresi. O dalších způsobech klasifikace dat se dozvíte v další skupině lekcí.
+> Proč mluvíme o binární klasifikaci v lekci zaměřené na regresi? Jen kvůli jazykovému zjednodušení: logistická regrese je [ve skutečnosti klasifikační metoda](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), byť založená na lineárním modelu. O dalších způsobech klasifikace dat se dozvíte v následující skupině lekcí.
 
-## Definujte otázku
+## Vymezte otázku
 
-Pro naše účely to vyjádříme jako binární: 'Bílá' nebo 'Ne bílá'. V našem datasetu je také kategorie 'pruhovaná', ale má málo záznamů, takže ji nebudeme používat. Stejně zmizí, jakmile odstraníme nulové hodnoty z datasetu.
+Pro naše účely to vyjádříme binárně: „Bílá“, nebo „Není bílá“. V naší datové sadě je také kategorie „pruhovaná“, ale vyskytuje se jen zřídka, takže ji nepoužijeme. Po odstranění prázdných hodnot stejně zmizí.
 
-> 🎃 Zajímavost: bílé dýně někdy nazýváme 'duchové' dýně. Nejsou příliš snadné na vyřezávání, takže nejsou tak populární jako oranžové, ale vypadají zajímavě! Mohli bychom tedy také formulovat naši otázku jako: 'Duch' nebo 'Ne duch'. 👻
+> 🎃 Zajímavost: bílým dýním někdy říkáme „duchovské“ dýně. Nevyřezávají se zrovna snadno, takže nejsou tak oblíbené jako oranžové, ale vypadají skvěle! Naši otázku bychom tedy mohli přeformulovat také takto: „Duch“, nebo „Není duch“. 👻
 
 ## O logistické regresi
 
-Logistická regrese se liší od lineární regrese, kterou jste se naučili dříve, v několika důležitých ohledech.
+Logistická regrese se od lineární regrese, o které jste se učili dříve, v několika důležitých ohledech liší.
 
-[![ML pro začátečníky - Porozumění logistické regresi pro klasifikaci strojového učení](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML pro začátečníky - Porozumění logistické regresi pro klasifikaci strojového učení")
+[![ML pro začátečníky – porozumění logistické regresi pro klasifikaci pomocí strojového učení](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Klikněte na obrázek výše pro krátký video přehled logistické regrese.
+> 🎥 Kliknutím na obrázek výše si pustíte krátký přehled logistické regrese.
 
 ### Binární klasifikace
 
-Logistická regrese nenabízí stejné funkce jako lineární regrese. První z nich nabízí predikci binární kategorie ("bílá nebo ne bílá"), zatímco druhá je schopna predikovat kontinuální hodnoty, například na základě původu dýně a času sklizně, _o kolik se zvýší její cena_.
+Logistická regrese nenabízí stejné možnosti jako lineární regrese. První z nich předpovídá binární kategorii („bílá, nebo ne bílá“) zatímco druhá dokáže předpovídat spojité hodnoty, například na základě původu dýně a doby sklizně předpovědět, _o kolik se zvýší její cena_.
 
-![Model klasifikace dýní](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Model klasifikace dýní](../../../../translated_images/cs/pumpkin-classifier.562771f104ad5436.webp)
+> Infografika od uživatele [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Další klasifikace
+### Další typy klasifikace
 
-Existují i jiné typy logistické regrese, včetně multinomiální a ordinální:
+Existují i další typy logistické regrese, například multinomická a ordinální:
 
-- **Multinomiální**, která zahrnuje více než jednu kategorii - "Oranžová, Bílá a Pruhovaná".
-- **Ordinální**, která zahrnuje uspořádané kategorie, užitečné, pokud bychom chtěli uspořádat naše výsledky logicky, například naše dýně, které jsou uspořádány podle konečného počtu velikostí (mini, sm, med, lg, xl, xxl).
+- **Multinomická**, pracuje s více než jednou kategorií – „oranžová, bílá a pruhovaná“.
+- **Ordinální**, pracuje s uspořádanými kategoriemi. Hodí se, pokud chceme výsledky logicky seřadit, například naše dýně podle konečného počtu velikostí (mini,sm,med,lg,xl,xxl).
 
-![Multinomiální vs ordinální regrese](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomická a ordinální regrese](../../../../translated_images/cs/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Proměnné NEMUSÍ být korelované
+### Proměnné spolu NEMUSÍ korelovat
 
-Pamatujete si, jak lineární regrese fungovala lépe s více korelovanými proměnnými? Logistická regrese je opakem - proměnné nemusí být v souladu. To funguje pro tato data, která mají poměrně slabé korelace.
+Vzpomeňte si, že lineární regrese fungovala lépe, když proměnné více korelovaly. U logistické regrese je tomu naopak – proměnné se nemusejí shodovat. To se hodí pro tato data, která vykazují poměrně slabé korelace.
 
 ### Potřebujete hodně čistých dat
 
-Logistická regrese poskytne přesnější výsledky, pokud použijete více dat; náš malý dataset není pro tento úkol optimální, takže to mějte na paměti.
+Logistická regrese poskytne přesnější výsledky, pokud použijete více dat. Naše malá datová sada není pro tento úkol ideální, mějte to proto na paměti.
 
-[![ML pro začátečníky - Analýza a příprava dat pro logistickou regresi](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML pro začátečníky - Analýza a příprava dat pro logistickou regresi")
+[![ML pro začátečníky – analýza a příprava dat pro logistickou regresi](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Klikněte na obrázek výše pro krátký video přehled přípravy dat pro lineární regresi
+> 🎥 Kliknutím na obrázek výše si pustíte krátký přehled přípravy dat pro lineární regresi
 
-✅ Zamyslete se nad typy dat, které by se dobře hodily pro logistickou regresi
+✅ Zamyslete se, jaké typy dat se hodí pro logistickou regresi
 
-## Cvičení - úprava dat
+## Cvičení – vyčištění dat
 
-Nejprve data trochu vyčistěte, odstraňte nulové hodnoty a vyberte pouze některé sloupce:
+Nejprve data trochu vyčistěte: odstraňte prázdné hodnoty a vyberte jen některé sloupce:
 
 1. Přidejte následující kód:
 
@@ -80,22 +80,22 @@ Nejprve data trochu vyčistěte, odstraňte nulové hodnoty a vyberte pouze něk
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Vždy se můžete podívat na svůj nový dataframe:
+    Nový datový rámec si můžete kdykoli prohlédnout:
 
     ```python
     pumpkins.info
     ```
 
-### Vizualizace - kategorický graf
+### Vizualizace – kategoriální graf
 
-Nyní jste načetli [startovací notebook](../../../../2-Regression/4-Logistic/notebook.ipynb) s daty o dýních a vyčistili jej tak, aby obsahoval dataset s několika proměnnými, včetně `Barva`. Vizualizujme dataframe v notebooku pomocí jiné knihovny: [Seaborn](https://seaborn.pydata.org/index.html), která je postavena na Matplotlib, který jsme použili dříve.
+Nyní jste znovu načetli [úvodní poznámkový blok](./notebook.ipynb) s daty o dýních a vyčistili je tak, aby zůstala datová sada s několika proměnnými, včetně sloupce `Color`. Vizualizujme datový rámec v poznámkovém bloku pomocí jiné knihovny: [Seaborn](https://seaborn.pydata.org/index.html), která je postavena na knihovně Matplotlib, kterou jsme použili dříve. 
 
-Seaborn nabízí zajímavé způsoby vizualizace vašich dat. Například můžete porovnat distribuce dat pro každou `Variety` a `Color` v kategorickém grafu.
+Seaborn nabízí několik šikovných způsobů vizualizace dat. Můžete například porovnat rozložení dat pro každou hodnotu `Variety` a `Color` v kategoriálním grafu.
 
-1. Vytvořte takový graf pomocí funkce `catplot`, použijte naše data o dýních `pumpkins` a specifikujte barevné mapování pro každou kategorii dýní (oranžová nebo bílá):
+1. Takový graf vytvořte pomocí `catplot` funkce a našich dat o dýních `pumpkins`, přičemž pro každou kategorii dýní určete barevné mapování (oranžová, nebo bílá):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seaborn nabízí zajímavé způsoby vizualizace vašich dat. Například může
     )
     ```
 
-    ![Mřížka vizualizovaných dat](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Mřížka vizualizovaných dat](../../../../translated_images/cs/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Pozorováním dat můžete vidět, jak se data o barvě vztahují k odrůdě.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Na základě tohoto kategorického grafu, jaké zajímavé průzkumy si dokážete představit?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Předzpracování dat: kódování vlastností a štítků
-Náš dataset o dýních obsahuje textové hodnoty pro všechny své sloupce. Práce s kategorickými daty je intuitivní pro lidi, ale ne pro stroje. Algoritmy strojového učení dobře pracují s čísly. Proto je kódování velmi důležitým krokem ve fázi předzpracování dat, protože nám umožňuje převést kategorická data na číselná data, aniž bychom ztratili jakékoli informace. Dobré kódování vede k vytvoření dobrého modelu.
+### Předzpracování dat: kódování příznaků a štítků
+Naše datová sada dýní obsahuje ve všech sloupcích řetězcové hodnoty. Pro lidi je práce s kategoriálními daty intuitivní, ale pro stroje nikoli. Algoritmům strojového učení vyhovují čísla. Proto je kódování velmi důležitým krokem předzpracování dat, protože umožňuje převést kategoriální data na číselná, aniž bychom ztratili jakékoli informace. Správné kódování vede k vytvoření kvalitního modelu.
 
-Pro kódování vlastností existují dva hlavní typy kodérů:
+Pro kódování příznaků existují dva hlavní typy kodérů:
 
-1. Ordinal encoder: hodí se dobře pro ordinální proměnné, což jsou kategorické proměnné, kde jejich data následují logické pořadí, jako je sloupec `Item Size` v našem datasetu. Vytváří mapování tak, že každá kategorie je reprezentována číslem, které odpovídá pořadí kategorie ve sloupci.
+1. Ordinální kodér: hodí se pro ordinální proměnné, tedy kategoriální proměnné, jejichž hodnoty mají logické pořadí, jako například sloupec `Item Size` v naší datové sadě. Vytvoří mapování, v němž je každá kategorie zastoupena číslem odpovídajícím jejímu pořadí ve sloupci.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Pro kódování vlastností existují dva hlavní typy kodérů:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Categorical encoder: hodí se dobře pro nominální proměnné, což jsou kategorické proměnné, kde jejich data nenásledují logické pořadí, jako všechny vlastnosti kromě `Item Size` v našem datasetu. Jedná se o one-hot kódování, což znamená, že každá kategorie je reprezentována binárním sloupcem: kódovaná proměnná je rovna 1, pokud dýně patří do dané odrůdy, a 0 jinak.
+2. Kategoriální kodér: hodí se pro nominální proměnné, tedy kategoriální proměnné, jejichž hodnoty nemají logické pořadí, jako všechny příznaky kromě `Item Size` v naší datové sadě. Jde o kódování one-hot, což znamená, že každou kategorii zastupuje binární sloupec: zakódovaná proměnná má hodnotu 1, pokud dýně patří do dané hodnoty Variety, a jinak 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Pro kódování vlastností existují dva hlavní typy kodérů:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Poté se `ColumnTransformer` použije k kombinaci více kodérů do jednoho kroku a jejich aplikaci na příslušné sloupce.
+Poté se `ColumnTransformer` použije ke sloučení více kodérů do jediného kroku a k jejich aplikaci na příslušné sloupce.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Poté se `ColumnTransformer` použije k kombinaci více kodérů do jednoho krok
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-Na druhou stranu, pro kódování štítku používáme třídu `LabelEncoder` ze scikit-learn, což je užitečná třída pro normalizaci štítků tak, aby obsahovaly pouze hodnoty mezi 0 a n_classes-1 (zde 0 a 1).
+Na druhou stranu ke kódování štítku použijeme třídu scikit-learn `LabelEncoder` , což je pomocná třída, která normalizuje štítky tak, aby obsahovaly pouze hodnoty od 0 do n_classes-1 (zde 0 a 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ Na druhou stranu, pro kódování štítku používáme třídu `LabelEncoder` z
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Jakmile jsme zakódovali vlastnosti a štítek, můžeme je sloučit do nového dataframe `encoded_pumpkins`.
+Po zakódování příznaků a štítku je můžeme sloučit do nového datového rámce `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Jaké jsou výhody použití ordinal encoderu pro sloupec `Item Size`?
+✅ Jaké jsou výhody použití ordinálního kodéru pro sloupec `Item Size` ?
 
-### Analýza vztahů mezi proměnnými
+### Analyzujte vztahy mezi proměnnými
 
-Nyní, když jsme předzpracovali naše data, můžeme analyzovat vztahy mezi vlastnostmi a štítkem, abychom získali představu o tom, jak dobře bude model schopen predikovat štítek na základě vlastností.
-Nejlepší způsob, jak provést tento typ analýzy, je vykreslení dat. Opět použijeme funkci `catplot` ze Seaborn, abychom vizualizovali vztahy mezi `Item Size`, `Variety` a `Color` v kategorickém grafu. Pro lepší vykreslení dat použijeme zakódovaný sloupec `Item Size` a nezakódovaný sloupec `Variety`.
+Nyní, když jsme data předzpracovali, můžeme analyzovat vztahy mezi příznaky a štítkem a získat představu o tom, jak dobře bude model schopen předpovědět štítek na základě příznaků.
+Nejlépe tento typ analýzy provedeme vykreslením dat. Opět použijeme funkci Seaborn `catplot` , abychom vizualizovali vztahy mezi `Item Size`,  `Variety` a `Color` v kategoriálním grafu. Pro lepší vykreslení dat použijeme zakódovaný sloupec `Item Size` a nezakódovaný sloupec `Variety` .
 
 ```python
     palette = {
@@ -190,15 +190,15 @@ Nejlepší způsob, jak provést tento typ analýzy, je vykreslení dat. Opět p
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Kategorický graf vizualizovaných dat](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Kategorický graf vizualizovaných dat](../../../../translated_images/cs/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Použití swarm plotu
+### Použijte swarm graf
 
-Protože `Color` je binární kategorie (Bílá nebo Ne), potřebuje '[specializovaný přístup](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) k vizualizaci'. Existují i jiné způsoby vizualizace vztahu této kategorie s ostatními proměnnými.
+Protože Color je binární kategorie (Bílá, nebo ne), vyžaduje „ [specializovaný přístup](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) k vizualizaci“. Vztah této kategorie k ostatním proměnným lze zobrazit i jinými způsoby. 
 
-Můžete vizualizovat proměnné vedle sebe pomocí grafů Seaborn.
+Proměnné můžete zobrazit vedle sebe pomocí grafů Seaborn.
 
-1. Vyzkoušejte 'swarm' plot pro zobrazení distribuce hodnot:
+1. Vyzkoušejte swarm graf, který zobrazí rozložení hodnot:
 
     ```python
     palette = {
@@ -208,27 +208,28 @@ Můžete vizualizovat proměnné vedle sebe pomocí grafů Seaborn.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Swarm plot vizualizovaných dat](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Roj vizualizovaných dat](../../../../translated_images/cs/swarm_2.efeacfca536c2b57.webp)
 
-**Pozor**: výše uvedený kód může generovat varování, protože Seaborn nedokáže reprezentovat takové množství datových bodů ve swarm plotu. Možným řešením je zmenšení velikosti markeru pomocí parametru 'size'. Mějte však na paměti, že to ovlivňuje čitelnost grafu.
+**Pozor**: výše uvedený kód může vyvolat varování, protože seaborn nedokáže zobrazit takové množství datových bodů ve swarm grafu. Jedním z možných řešení je zmenšit značky pomocí parametru 'size'. Mějte však na paměti, že tím ovlivníte čitelnost grafu.
 
-> **🧮 Matematika**
+
+> **🧮 Ukážeme si matematiku**
 >
-> Logistická regrese se opírá o koncept 'maximální věrohodnosti' pomocí [sigmoidních funkcí](https://wikipedia.org/wiki/Sigmoid_function). 'Sigmoidní funkce' na grafu vypadá jako tvar 'S'. Bere hodnotu a mapuje ji na něco mezi 0 a 1. Její křivka se také nazývá 'logistická křivka'. Její vzorec vypadá takto:
+> Logistická regrese vychází z konceptu „maximální věrohodnosti“ a používá [sigmoidní funkce](https://wikipedia.org/wiki/Sigmoid_function). „Sigmoidní funkce“ má v grafu tvar písmene „S“. Přijme hodnotu a převede ji na hodnotu mezi 0 a 1. Její křivka se také nazývá logistická křivka. Její vzorec vypadá takto:
 >
-> ![logistická funkce](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistická funkce](../../../../translated_images/cs/sigmoid.8b7ba9d095c789cf.webp)
 >
-> kde střed sigmoidní křivky se nachází na bodě 0 osy x, L je maximální hodnota křivky a k je strmost křivky. Pokud je výsledek funkce větší než 0,5, daný štítek bude přiřazen třídě '1' binární volby. Pokud ne, bude klasifikován jako '0'.
+> Střed sigmoidní funkce se nachází v bodě x = 0, L označuje maximální hodnotu křivky a k její strmost. Pokud je výsledek funkce vyšší než 0,5, bude příslušnému štítku přiřazena třída „1“ z binární dvojice. Jinak bude zařazen do třídy „0“.
 
-## Vytvořte svůj model
+## Sestavte model
 
-Vytvoření modelu pro nalezení těchto binárních klasifikací je překvapivě jednoduché ve Scikit-learn.
+Sestavení modelu pro tuto binární klasifikaci je v knihovně Scikit-learn překvapivě jednoduché.
 
-[![ML pro začátečníky - Logistická regrese pro klasifikaci dat](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML pro začátečníky - Logistická regrese pro klasifikaci dat")
+[![ML pro začátečníky – logistická regrese pro klasifikaci dat](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Klikněte na obrázek výše pro krátký video přehled vytvoření modelu lineární regrese
+> 🎥 Kliknutím na obrázek výše si pustíte krátký přehled sestavení modelu lineární regrese
 
-1. Vyberte proměnné, které chcete použít ve svém klasifikačním modelu, a rozdělte trénovací a testovací sady pomocí `train_test_split()`:
+1. Vyberte proměnné, které chcete použít v klasifikačním modelu, a rozdělte data na trénovací a testovací sady zavoláním `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -240,7 +241,7 @@ Vytvoření modelu pro nalezení těchto binárních klasifikací je překvapiv�
     
     ```
 
-2. Nyní můžete trénovat svůj model, zavolejte `fit()` s trénovacími daty a vytiskněte jeho výsledek:
+2. Nyní můžete model natrénovat zavoláním `fit()` s trénovacími daty a vypsat jeho výsledek:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -255,7 +256,7 @@ Vytvoření modelu pro nalezení těchto binárních klasifikací je překvapiv�
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Podívejte se na skóre svého modelu. Není špatné, vzhledem k tomu, že máte pouze asi 1000 řádků dat:
+    Podívejte se na výsledky svého modelu. Nejsou špatné, když vezmete v úvahu, že máte jen asi 1 000 řádků dat:
 
     ```output
                        precision    recall  f1-score   support
@@ -276,13 +277,13 @@ Vytvoření modelu pro nalezení těchto binárních klasifikací je překvapiv�
         F1-score:  0.7457627118644068
     ```
 
-## Lepší pochopení pomocí matice záměn
+## Lepší porozumění pomocí matice záměn
 
-Zatímco můžete získat zprávu o skóre [termíny](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) vytištěním výše uvedených položek, můžete svůj model lépe pochopit pomocí [matice záměn](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix), která nám pomůže pochopit, jak model funguje.
+Přehled výsledků můžete získat [výrazy](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) vypsáním výše uvedených položek, ale modelu možná snáze porozumíte pomocí [matice záměn](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) , která nám pomůže zjistit, jak si model vede.
 
-> 🎓 '[Matice záměn](https://wikipedia.org/wiki/Confusion_matrix)' (nebo 'matice chyb') je tabulka, která vyjadřuje skutečné vs. falešné pozitivní a negativní výsledky vašeho modelu, čímž hodnotí přesnost predikcí.
+> 🎓 „[Matice záměn](https://wikipedia.org/wiki/Confusion_matrix)' (neboli „matice chyb“) je tabulka, která vyjadřuje správně a nesprávně určené pozitivní a negativní výsledky modelu, a umožňuje tak posoudit přesnost předpovědí.
 
-1. Pro použití matice záměn zavolejte `confusion_matrix()`:
+1. Chcete-li použít matici záměn, zavolejte `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
@@ -296,55 +297,55 @@ Zatímco můžete získat zprávu o skóre [termíny](https://scikit-learn.org/s
            [ 11,  22]])
     ```
 
-Ve Scikit-learn matice záměn: řádky (osa 0) jsou skutečné štítky a sloupce (osa 1) jsou predikované štítky.
+V knihovně Scikit-learn představují řádky matice (osu 0) skutečné štítky a sloupce (osu 1) předpovězené štítky.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Co se zde děje? Řekněme, že náš model je požádán, aby klasifikoval dýně mezi dvě binární kategorie, kategorii 'bílá' a kategorii 'ne bílá'.
+Co se tu děje? Představme si, že náš model má za úkol zařadit dýně do jedné ze dvou binárních kategorií: „bílá“ a „není bílá“.
 
-- Pokud váš model predikuje dýni jako ne bílou a ve skutečnosti patří do kategorie 'ne bílá', nazýváme to pravý negativní výsledek, zobrazený horním levým číslem.
-- Pokud váš model predikuje dýni jako bílou a ve skutečnosti patří do kategorie 'ne bílá', nazýváme to falešný negativní výsledek, zobrazený dolním levým číslem.
-- Pokud váš model predikuje dýni jako ne bílou a ve skutečnosti patří do kategorie 'bílá', nazýváme to falešný pozitivní výsledek, zobrazený horním pravým číslem.
-- Pokud váš model predikuje dýni jako bílou a ve skutečnosti patří do kategorie 'bílá', nazýváme to pravý pozitivní výsledek, zobrazený dolním pravým číslem.
+- Pokud model předpoví, že dýně není bílá, a ve skutečnosti patří do kategorie „není bílá“, říkáme tomu pravdivě negativní výsledek, který je znázorněn číslem vlevo nahoře.
+- Pokud model předpoví, že dýně je bílá, ale ve skutečnosti patří do kategorie „není bílá“, říkáme tomu falešně negativní výsledek, který je znázorněn číslem vlevo dole. 
+- Pokud model předpoví, že dýně není bílá, ale ve skutečnosti patří do kategorie „bílá“, říkáme tomu falešně pozitivní výsledek, který je znázorněn číslem vpravo nahoře. 
+- Pokud model předpoví, že dýně je bílá, a ve skutečnosti patří do kategorie „bílá“, říkáme tomu pravdivě pozitivní výsledek, který je znázorněn číslem vpravo dole.
 
-Jak jste možná uhodli, je preferováno mít větší počet pravých pozitivních a pravých negativních výsledků a nižší počet falešných pozitivních a falešných negativních výsledků, což znamená, že model funguje lépe.
-Jak souvisí matice záměny s přesností a úplností? Pamatujte, že výše uvedená zpráva o klasifikaci ukázala přesnost (0,85) a úplnost (0,67).
+Jak jste asi uhodli, je žádoucí mít více pravdivě pozitivních a pravdivě negativních výsledků a méně falešně pozitivních a falešně negativních výsledků. To znamená, že si model vede lépe.
 
-Přesnost = tp / (tp + fp) = 22 / (22 + 4) = 0,8461538461538461
+Jak matice záměn souvisí s přesností a úplností? Vzpomeňte si, že výše vypsaná zpráva o klasifikaci uváděla přesnost (0.85) a úplnost. (0.67).
 
-Úplnost = tp / (tp + fn) = 22 / (22 + 11) = 0,6666666666666666
+Přesnost = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ Otázka: Jak si model vedl podle matice záměny? Odpověď: Docela dobře; je zde značný počet správně negativních, ale také několik falešně negativních.
+Úplnost = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-Pojďme si znovu projít pojmy, které jsme viděli dříve, s pomocí mapování TP/TN a FP/FN v matici záměny:
+✅ Q: Jak si model vedl podle matice záměn? A: Ne špatně; má poměrně hodně pravých negativních případů, ale také několik falešně negativních. 
 
-🎓 Přesnost: TP/(TP + FP) Podíl relevantních instancí mezi získanými instancemi (např. které štítky byly správně označeny)
+Vraťme se k pojmům, které jsme viděli dříve, s pomocí mapování matice záměn pro TP/TN a FP/FN:
 
-🎓 Úplnost: TP/(TP + FN) Podíl relevantních instancí, které byly získány, ať už správně označené nebo ne
+🎓 Přesnost: TP/(TP + FP) Podíl relevantních instancí mezi nalezenými instancemi (např. které štítky byly správně označeny)
 
-🎓 f1-skóre: (2 * přesnost * úplnost)/(přesnost + úplnost) Vážený průměr přesnosti a úplnosti, přičemž nejlepší je 1 a nejhorší 0
+🎓 Úplnost: TP/(TP + FN) Podíl relevantních instancí, které byly nalezeny, ať už byly správně označeny, nebo ne
 
-🎓 Podpora: Počet výskytů každého získaného štítku
+🎓 Skóre F1: (2 * přesnost * úplnost)/(přesnost + úplnost) Vážený průměr přesnosti a úplnosti, kde nejlepší hodnota je 1 a nejhorší 0
 
-🎓 Přesnost: (TP + TN)/(TP + TN + FP + FN) Procento štítků správně předpovězených pro vzorek.
+🎓 Podpora: Počet výskytů každého nalezeného štítku
 
-🎓 Makro průměr: Výpočet neváženého průměru metrik pro každý štítek, bez ohledu na nerovnováhu štítků.
+🎓 Přesnost: (TP + TN)/(TP + TN + FP + FN) Procento štítků, které byly pro vzorek předpovězeny správně.
 
-🎓 Vážený průměr: Výpočet průměru metrik pro každý štítek, přičemž se bere v úvahu nerovnováha štítků jejich vážením podle podpory (počtu skutečných instancí pro každý štítek).
+🎓 Makro průměr: Výpočet neváženého průměru metrik pro každý štítek bez zohlednění nevyváženosti štítků.
 
-✅ Dokážete si představit, kterou metriku byste měli sledovat, pokud chcete, aby váš model snížil počet falešně negativních?
+🎓 Vážený průměr: Výpočet průměru metrik pro každý štítek se zohledněním nevyváženosti štítků pomocí jejich vážení podle podpory (počet skutečných instancí pro každý štítek).
+
+✅ Dokážete určit, kterou metriku byste měli sledovat, pokud chcete, aby váš model snížil počet falešně negativních případů?
 
 ## Vizualizace ROC křivky tohoto modelu
 
-[![ML pro začátečníky - Analýza výkonu logistické regrese pomocí ROC křivek](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML pro začátečníky - Analýza výkonu logistické regrese pomocí ROC křivek")
+[![Strojové učení pro začátečníky – analýza výkonu logistické regrese pomocí ROC křivek](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
+> 🎥 Kliknutím na obrázek výše si přehrajete krátké video s přehledem ROC křivek
 
-> 🎥 Klikněte na obrázek výše pro krátký video přehled ROC křivek
-
-Pojďme udělat ještě jednu vizualizaci, abychom viděli tzv. 'ROC' křivku:
+Vytvořme ještě jednu vizualizaci a podívejme se na takzvanou křivku „ROC“:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -364,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Pomocí Matplotlibu vykreslete [Receiver Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) nebo ROC modelu. ROC křivky se často používají k získání pohledu na výstup klasifikátoru z hlediska jeho správně vs. falešně pozitivních. "ROC křivky obvykle zobrazují míru správně pozitivních na ose Y a míru falešně pozitivních na ose X." Proto záleží na strmosti křivky a prostoru mezi středovou čarou a křivkou: chcete křivku, která rychle stoupá a přechází přes čáru. V našem případě jsou na začátku falešně pozitivní, a poté čára správně stoupá a přechází přes čáru:
+Pomocí Matplotlib vykreslete modelovu křivku [Charakteristika provozních vlastností](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) neboli ROC. ROC křivky se často používají k zobrazení výstupu klasifikátoru z hlediska jeho pravých a falešných pozitivních případů. „ROC křivky obvykle zobrazují míru pravých pozitivních případů na ose Y a míru falešných pozitivních případů na ose X.“ Důležitá je tedy strmost křivky a prostor mezi ní a středovou čarou: chcete křivku, která rychle stoupá vzhůru a překoná tuto čáru. V našem případě se nejprve objevují falešně pozitivní případy a poté křivka správně stoupá vzhůru a překonává čáru:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/cs/ROC_2.777f20cdfc4988ca.webp)
 
-Nakonec použijte Scikit-learn [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) k výpočtu skutečné 'plochy pod křivkou' (AUC):
+Nakonec pomocí [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) knihovny Scikit-learn vypočítejte skutečnou „plochu pod křivkou“ (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Výsledek je `0.9749908725812341`. Vzhledem k tomu, že AUC se pohybuje od 0 do 1, chcete vysoké skóre, protože model, který je ve svých předpovědích 100% správný, bude mít AUC 1; v tomto případě je model _docela dobrý_. 
+Výsledek je `0.9749908725812341`. Vzhledem k tomu, že AUC nabývá hodnot od 0 do 1, chcete dosáhnout vysokého skóre, protože model, který ve svých předpovědích dosahuje 100% správnosti, bude mít AUC 1; v tomto případě je model _poměrně dobrý_. 
 
-V budoucích lekcích o klasifikacích se naučíte, jak iterovat a zlepšovat skóre svého modelu. Ale prozatím gratulujeme! Dokončili jste tyto lekce o regresi!
+V budoucích lekcích o klasifikaci se naučíte, jak postupným vylepšováním zlepšit skóre svého modelu. Zatím vám ale gratulujeme! Dokončili jste tyto lekce o regresi!
 
 ---
 ## 🚀Výzva
 
-Logistická regrese nabízí mnoho dalších možností! Nejlepší způsob, jak se učit, je experimentovat. Najděte datovou sadu, která se hodí k tomuto typu analýzy, a vytvořte s ní model. Co jste se naučili? tip: zkuste [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) pro zajímavé datové sady.
+O logistické regresi toho lze probrat ještě mnohem víc! Nejlépe se ale naučíte experimentováním. Najděte datovou sadu vhodnou pro tento typ analýzy a vytvořte pomocí ní model. Co zjistíte? Tip: zkuste [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) a najděte tam zajímavé datové sady.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Přečtěte si první několik stránek [tohoto článku ze Stanfordu](https://web.stanford.edu/~jurafsky/slp3/5.pdf) o některých praktických využitích logistické regrese. Přemýšlejte o úlohách, které jsou lépe vhodné pro jeden nebo druhý typ regresních úloh, které jsme dosud studovali. Co by fungovalo nejlépe?
+Přečtěte si prvních několik stránek [tohoto článku ze Stanfordu](https://web.stanford.edu/~jurafsky/slp3/5.pdf) o některých praktických využitích logistické regrese. Zamyslete se nad úlohami, pro které je vhodnější jeden či druhý typ regresních úloh, jimiž jsme se dosud zabývali. Co by fungovalo nejlépe?
 
-## Úkol 
+## Zadání 
 
-[Znovu vyzkoušejte tuto regresi](assignment.md)
+[Opakování této regrese](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

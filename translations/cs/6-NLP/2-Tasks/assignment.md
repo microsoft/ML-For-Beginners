@@ -1,16 +1,18 @@
 # Naučte bota odpovídat
 
-## Instrukce
+## Pokyny
 
-V předchozích lekcích jste naprogramovali základního bota, se kterým si můžete povídat. Tento bot dává náhodné odpovědi, dokud neřeknete 'bye'. Dokážete udělat odpovědi méně náhodné a nastavit, aby reagoval na konkrétní věci, jako například 'proč' nebo 'jak'? Zamyslete se, jak by strojové učení mohlo tento typ práce učinit méně manuálním, když budete svého bota rozšiřovat. Můžete použít knihovny NLTK nebo TextBlob, aby byly vaše úkoly jednodušší.
+V několika předchozích lekcích jste naprogramovali základního bota, se kterým si můžete povídat. Tento bot poskytuje náhodné odpovědi, dokud neřeknete „bye“. Dokážete zařídit, aby jeho odpovědi byly o něco méně náhodné a aby reagoval, když řeknete něco konkrétního, například „why“ nebo „how“? Zamyslete se nad tím, jak by strojové učení mohlo při rozšiřování vašeho bota omezit množství ruční práce. K usnadnění práce můžete použít knihovny NLTK nebo TextBlob.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající                                  | Přiměřené                                      | Potřebuje zlepšení      |
-| -------- | ------------------------------------------- | ---------------------------------------------- | ----------------------- |
-|          | Je předložen nový soubor bot.py a je zdokumentován | Je předložen nový soubor bot.py, ale obsahuje chyby | Soubor není předložen  |
+| Kritéria | Vynikající                                     | Dostačující                                         | Je třeba zlepšit       |
+| -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
+|          | Je předložen a zdokumentován nový soubor bot.py | Je předložen nový soubor bota, ale obsahuje chyby | Soubor není předložen |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

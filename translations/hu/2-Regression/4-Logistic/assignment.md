@@ -1,16 +1,17 @@
-# Néhány regresszió újrapróbálása
+# Próbálkozz újra a regresszióval
 
-## Útmutató
+## Utasítások
 
-A leckében a tök adatainak egy részhalmazát használtad. Most térj vissza az eredeti adatokhoz, és próbáld meg az összeset, megtisztítva és standardizálva, felhasználni egy Logisztikus Regresszió modell felépítéséhez.
-
+A leckében a tökadatok egy részhalmazát használtad. Most térj vissza az eredeti adatokhoz, és próbáld meg az összeset felhasználni — megtisztítva és standardizálva — egy logisztikus regressziós modell felépítéséhez.
 ## Értékelési szempontok
 
-| Kritérium | Kiváló                                                                  | Megfelelő                                                    | Fejlesztésre szoruló                                       |
-| --------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------- |
-|           | Egy jegyzetfüzet van bemutatva jól magyarázott és jól teljesítő modellel | Egy jegyzetfüzet van bemutatva minimálisan teljesítő modellel | Egy jegyzetfüzet van bemutatva gyengén teljesítő modellel vagy nincs |
+| Szempontok | Kiváló                                                               | Megfelelő                                                     | Fejlesztésre szorul                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | A notebook egy jól működő, alaposan bemutatott modellt tartalmaz | A notebook egy minimálisan elfogadható teljesítményű modellt tartalmaz | A notebook egy gyengén teljesítő modellt tartalmaz, vagy egyáltalán nem tartalmaz modellt |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

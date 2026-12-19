@@ -1,26 +1,26 @@
 # Utangulizi wa utabiri wa mfululizo wa wakati
 
-Utabiri wa mfululizo wa wakati ni nini? Ni kuhusu kutabiri matukio ya baadaye kwa kuchambua mwelekeo wa yaliyopita.
+Utabiri wa mfululizo wa wakati ni nini? Ni kuhusu kutabiri matukio yajayo kwa kuchanganua mielekeo ya zamani.
 
 ## Mada ya kikanda: matumizi ya umeme duniani kote ✨
 
-Katika masomo haya mawili, utatambulishwa kwa utabiri wa mfululizo wa wakati, eneo ambalo linafahamika kidogo katika kujifunza mashine lakini ni muhimu sana kwa matumizi ya viwanda na biashara, miongoni mwa nyanja zingine. Wakati mitandao ya neva inaweza kutumika kuongeza ufanisi wa modeli hizi, tutaizunguza katika muktadha wa kujifunza mashine za jadi kwani modeli husaidia kutabiri utendaji wa baadaye kulingana na yaliyopita.
+Katika masomo haya mawili, utatambulishwa kwa utabiri wa mfululizo wa wakati, eneo la kujifunza kwa mashine ambalo halijulikani sana lakini lina thamani kubwa kwa matumizi ya viwanda na biashara, miongoni mwa nyanja nyingine. Ingawa mitandao ya neva inaweza kutumika kuboresha manufaa ya miundo hii, tutajifunza kuihusu katika muktadha wa ujifunzaji wa mashine wa kitamaduni, ambapo miundo husaidia kutabiri utendaji wa siku zijazo kwa kutegemea yaliyopita.
 
-Mwelekeo wetu wa kikanda ni matumizi ya umeme duniani, seti ya data ya kuvutia kujifunza kuhusu utabiri wa matumizi ya nguvu za baadaye kulingana na mifumo ya mzigo wa zamani. Unaweza kuona jinsi aina hii ya utabiri inaweza kusaidia sana katika mazingira ya biashara.
+Lengo letu la kikanda ni matumizi ya umeme duniani, mkusanyiko wa data unaovutia wa kujifunza utabiri wa matumizi ya umeme ya baadaye kwa kutegemea mifumo ya mzigo wa zamani. Unaweza kuona jinsi utabiri wa aina hii unavyoweza kuwa na manufaa makubwa katika mazingira ya biashara.
 
-![electric grid](../../../translated_images/sw/electric-grid.0c21d5214db09ffa.webp)
+![gridi ya umeme](../../../translated_images/sw/electric-grid.0c21d5214db09ffa.webp)
 
-Picha na [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ya minara ya umeme kwenye barabara huko Rajasthan kwenye [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Picha na [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) ya minara ya umeme kando ya barabara huko Rajasthan kwenye [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Masomo
 
 1. [Utangulizi wa utabiri wa mfululizo wa wakati](1-Introduction/README.md)
-2. [Ujenzi wa modeli za ARIMA za mfululizo wa wakati](2-ARIMA/README.md)
-3. [Ujenzi wa Support Vector Regressor kwa utabiri wa mfululizo wa wakati](3-SVR/README.md)
+2. [Kuunda miundo ya mfululizo wa wakati ya ARIMA](2-ARIMA/README.md)
+3. [Kuunda Regressor ya Vekta za Usaidizi kwa utabiri wa mfululizo wa wakati](3-SVR/README.md)
 
-## Mikopo
+## Shukrani
 
-"Utangulizi wa utabiri wa mfululizo wa wakati" ulitengenezwa kwa ⚡️ na [Francesca Lazzeri](https://twitter.com/frlazzeri) na [Jen Looper](https://twitter.com/jenlooper). Vitabu vya kumbukumbu vilionekana mtandaoni katika [hifadhidata ya Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) iliyoandikwa awali na Francesca Lazzeri. Somo la SVR liliandikwa na [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+"Utangulizi wa utabiri wa mfululizo wa wakati" uliandikwa kwa ushirikiano na ⚡️ na [Francesca Lazzeri](https://twitter.com/frlazzeri) na [Jen Looper](https://twitter.com/jenlooper). Madaftari haya yalichapishwa kwa mara ya kwanza mtandaoni katika hazina ya [Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) iliyoandikwa awali na Francesca Lazzeri. Somo la SVR liliandikwa na [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

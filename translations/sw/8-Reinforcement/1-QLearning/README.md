@@ -1,47 +1,47 @@
-# Utangulizi wa Kujifunza kwa Uimarishaji na Q-Learning
+# Utangulizi wa Ujifunzaji kwa Uimarishaji na Q-Learning
 
-![Muhtasari wa uimarishaji katika ujifunzaji wa mashine kwa sketchnote](../../../../translated_images/sw/ml-reinforcement.94024374d63348db.webp)
-> Sketchnote na [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Muhtasari wa uimarishaji katika ujifunzaji wa mashine kwenye mchoro wa maandishi](../../../../translated_images/sw/ml-reinforcement.94024374d63348db.webp)
+> Mchoro wa maandishi umechorwa na [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Kujifunza kwa uimarishaji kunahusisha dhana muhimu tatu: wakala, baadhi ya hali, na seti ya vitendo kwa kila hali. Kwa kutekeleza kitendo katika hali iliyotajwa, wakala hupata zawadi. Tena fikiria mchezo wa kompyuta Super Mario. Wewe ni Mario, uko kwenye kiwango cha mchezo, unasimama karibu na kingo ya mto. Juu yako kuna sarafu. Wewe ukiwa Mario, katika kiwango cha mchezo, katika nafasi maalum ... hiyo ni hali yako. Kusonga hatua moja kulia (kitendo) kutakupeleka juu ya kingo, na hiyo itakupatia alama ya chini ya nambari. Hata hivyo, kubonyeza kitufe cha kuruka kungekupa alama na ungebaki hai. Hiyo ni matokeo mazuri na inapaswa kukupatia alama nzuri za nambari.
+Ujifunzaji kwa uimarishaji unahusisha dhana tatu muhimu: wakala, hali fulani na seti ya vitendo kwa kila hali. Kwa kutekeleza kitendo katika hali maalum, wakala hupewa tuzo. Hebu fikiria tena mchezo wa kompyuta wa Super Mario. Wewe ni Mario, uko kwenye ngazi ya mchezo, umesimama karibu na ukingo wa jabali. Juu yako kuna sarafu. Wewe kuwa Mario, katika ngazi ya mchezo, kwenye nafasi maalum ... hiyo ndiyo hali yako. Kusonga hatua moja kwenda kulia (ni kitendo) kitakachokupeleka ukingoni, na hilo litakupa alama ndogo ya nambari. Hata hivyo, kubonyeza kitufe cha kuruka kutakuwezesha kupata pointi na kubaki hai. Huo ni matokeo chanya na unapaswa kupata alama chanya ya nambari.
 
-Kwa kutumia kujifunza kwa uimarishaji na kielelezo (mchezo), unaweza kujifunza jinsi ya kucheza mchezo ili kuongeza zawadi ambayo ni kubaki hai na kupata alama nyingi iwezekanavyo.
+Kwa kutumia ujifunzaji kwa uimarishaji na kiigaji (mchezo), unaweza kujifunza jinsi ya kucheza mchezo ili kuongeza tuzo, yaani kubaki hai na kupata pointi nyingi iwezekanavyo.
 
-[![Utangulizi wa Kujifunza kwa Uimarishaji](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Utangulizi wa Ujifunzaji kwa Uimarishaji](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Bofya picha hapo juu kusikiliza Dmitry akijadili Kujifunza kwa Uimarishaji
+> 🎥 Bofya picha iliyo juu ili kumsikiliza Dmitry akijadili Ujifunzaji kwa Uimarishaji
 
-## [Mtihani wa kabla ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Masharti ya awali na Usanidi
+## Mahitaji ya Awali na Usanidi
 
-Katika somo hili, tutajaribu baadhi ya msimbo wa Python. Unapaswa kuwa na uwezo wa kuendesha msimbo wa Jupyter Notebook kutoka somo hili, iwe kwenye kompyuta yako au mahali fulani kwenye wingu.
+Katika somo hili, tutajaribu kutumia msimbo fulani wa Python. Unapaswa kuweza kuendesha msimbo wa Jupyter Notebook kutoka kwenye somo hili, kwenye kompyuta yako au mahali fulani kwenye wingu.
 
-Unaweza kufungua [daftari la somo](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) na kupitia somo hili kujifunza.
+Unaweza kufungua [notibuku ya somo](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) na kufuata hatua za somo hili ili kujenga.
 
-> **Kumbuka:** Ikiwa unafungua msimbo huu kutoka kwenye wingu, pia unahitaji kupakua faili la [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), ambalo linatumika kwenye msimbo wa daftari. Liaweke kwenye saraka ile ile kama daftari.
+> **Kumbuka:** Ikiwa unafungua msimbo huu kutoka kwenye wingu, unahitaji pia kupata [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) faili, inayotumiwa kwenye msimbo wa notibuku. Iongeze kwenye saraka sawa na notibuku. Hakikisha kwamba `numpy`, `matplotlib`, na `opencv-python` vimesakinishwa (`pip install numpy matplotlib opencv-python`), kwani `rlboard.py` hutumia OpenCV (`cv2`) kuonyesha ubao.
 
 ## Utangulizi
 
-Katika somo hili, tutachunguza dunia ya **[Peter na Wolf](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, iliyohamasishwa na hadithi ya muziki na mtunzi kutoka Urusi, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Tutatumia **Kujifunza kwa Uimarishaji** kumruhusu Peter kuchunguza mazingira yake, kukusanya tufaha tamu na kuepuka kukutana na mbwa mwitu.
+Katika somo hili, tutachunguza ulimwengu wa **[Peter na Mbwa Mwitu](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, uliochochewa na hadithi ya muziki ya watoto ya mtunzi wa Kirusi, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Tutatumia **Ujifunzaji kwa Uimarishaji** kumruhusu Peter kuchunguza mazingira yake, kukusanya tufaha tamu na kuepuka kukutana na mbwa mwitu.
 
-**Kujifunza kwa Uimarishaji** (RL) ni mbinu ya kujifunza inayoturuhusu kujifunza tabia bora ya **wakala** katika **mazingira** fulani kwa kufanya majaribio mengi. Wakala katika mazingira haya anapaswa kuwa na **lengo**, linaloelezwa na **kazi ya zawadi**.
+**Ujifunzaji kwa Uimarishaji** (UJ) ni mbinu ya ujifunzaji inayotuwezesha kujifunza tabia bora zaidi ya **wakala** katika **mazingira** fulani kwa kufanya majaribio mengi. Wakala katika mazingira haya anapaswa kuwa na **lengo**, linalofafanuliwa na **kazi ya tuzo**.
 
 ## Mazingira
 
-Kwa urahisi, tuchukulie dunia ya Peter kuwa safu ya mstatili yenye ukubwa wa `width` x `height`, kama hii:
+Kwa urahisi, tuchukulie ulimwengu wa Peter kuwa ubao wa mraba wenye ukubwa wa `width` kwa `height`, kama huu:
 
-![Mazingiari ya Peter](../../../../translated_images/sw/environment.40ba3cb66256c93f.webp)
+![Mazingira ya Peter](../../../../translated_images/sw/environment.40ba3cb66256c93f.webp)
 
-Kila kisanduku kwenye bamba hili linaweza kuwa:
+Kila kisanduku kwenye ubao huu kinaweza kuwa:
 
 * **ardhi**, ambayo Peter na viumbe wengine wanaweza kutembea juu yake.
-* **maji**, ambayo wazi hutaweza kutembea juu yake.
-* **mti** au **nyasi**, mahali pa kupumzika.
-* **tufaha**, kinachowakilisha kitu ambacho Peter atafurahia kupata ili kujilisha.
-* **mbwa mwitu**, ambaye ni hatari na anapaswa kuepukwa.
+* **maji**, ambayo bila shaka huwezi kutembea juu yake.
+* mti **mti** au **nyasi**, mahali ambapo unaweza kupumzika.
+* tufaha **tufaha**, ambalo linawakilisha kitu ambacho Peter angefurahi kukipata ili kujilisha.
+* mbwa **mwitu**, ambaye ni hatari na anapaswa kuepukwa.
 
-Kuna moduli tofauti ya Python, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), ambayo ina msimbo wa kufanya kazi na mazingira haya. Kwa kuwa msimbo huu hauhitaji kueleweka kwa dhana zetu, tutaleta moduli hii na kuitumia kutengeneza bamba la mfano (kifungu cha msimbo 1):
+Kuna moduli tofauti ya Python, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), iliyo na msimbo wa kufanya kazi na mazingira haya. Kwa kuwa msimbo huu si muhimu kwa kuelewa dhana zetu, tutaiingiza moduli hiyo na kuitumia kuunda ubao wa mfano (kipande cha msimbo 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Msimbo huu unapaswa kuchapisha picha ya mazingira yanayofanana na ile hapo juu.
+Msimbo huu unapaswa kuchapisha picha ya mazingira inayofanana na iliyo hapo juu.
 
-## Vitendo na sera
+## Vitendo na mkakati
 
-Katika mfano wetu, lengo la Peter litakuwa kupata tufaha, huku akiiepuka mbwa mwitu na vikwazo vingine. Kwa kufanya hivyo, anaweza kutembea hadi apate tufaha.
+Katika mfano wetu, lengo la Peter litakuwa kupata tufaha huku akiepuka mbwa mwitu na vizuizi vingine. Ili kufanya hivyo, anaweza kutembea huku na huku hadi apate tufaha.
 
-Kwa hivyo, katika nafasi yoyote, anaweza kuchagua moja ya vitendo vifuatavyo: juu, chini, kushoto na kulia.
+Kwa hiyo, katika kila nafasi, anaweza kuchagua mojawapo ya vitendo vifuatavyo: juu, chini, kushoto na kulia.
 
-Tutafafanua vitendo hivyo kama kamusi, na kuviweka kwenye mabadiliko ya viwango vinavyohusiana. Kwa mfano, kusogea kulia (`R`) kutafanana na jozi `(1,0)`. (kifungu cha msimbo 2):
+Tutafafanua vitendo hivyo kama kamusi, na kuvihusisha na jozi za mabadiliko yanayolingana ya kuratibu. Kwa mfano, kusogea kulia (`R`) kutalingana na jozi `(1,0)`. (kipande cha msimbo 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Kuhitimisha, mkakati na lengo la sinia hii ni kama ifuatavyo:
+Kwa muhtasari, mkakati na lengo la hali hii ni kama ifuatavyo:
 
-- **Mkakati**, wa wakala wetu (Peter) unafafanuliwa na kinachoitwa **sera**. Sera ni kazi inayorejesha kitendo katika hali yoyote iliyotolewa. Katika kesi yetu, hali ya tatizo inaonyeshwa na bamba, ikiwa ni pamoja na nafasi ya sasa ya mchezaji.
+- **Mkakati**, wa wakala wetu (Peter) unafafanuliwa na kile kinachoitwa **sera**. Sera ni chaguo za kukokotoa linalorejesha kitendo katika hali yoyote ile. Katika mfano wetu, hali ya tatizo inawakilishwa na ubao, ukiwemo nafasi ya sasa ya mchezaji.
 
-- **Lengo**, la kujifunza kwa uimarishaji ni hatimaye kujifunza sera nzuri itakayoruhusu kutatua tatizo kwa ufanisi. Hata hivyo, kama msingi, tuchukulie sera rahisi kabisa inayoitwa **kutembea kwa nasibu**.
+- **Lengo**, la ujifunzaji kwa uimarishaji ni hatimaye kujifunza sera nzuri itakayotuwezesha kutatua tatizo kwa ufanisi. Hata hivyo, kama msingi wa kulinganisha, tuchunguze sera rahisi zaidi inayoitwa **mwendo wa nasibu**.
 
-## Kutembea kwa nasibu
+## Mwendo wa nasibu
 
-Hebu kwanza tatua tatizo letu kwa kutekeleza mkakati wa kutembea kwa nasibu. Kwa kutembea kwa nasibu, tutachagua kitendo kijacho kwa bahati kutoka vitendo vinavyoruhusiwa, hadi tufikie tufaha (kifungu cha msimbo 3).
+Kwanza tutatue tatizo letu kwa kutekeleza mkakati wa mwendo wa nasibu. Kwa mwendo wa nasibu, tutachagua kitendo kinachofuata bila mpangilio kutoka kwenye vitendo vinavyoruhusiwa hadi tufike kwenye tufaha (kipande cha msimbo 3).
 
-1. Tekeleza kutembea kwa nasibu kwa msimbo unaofuata:
+1. Tekeleza mwendo wa nasibu kwa kutumia msimbo ulio hapa chini:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # idadi ya hatua
-        # weka nafasi ya mwanzo
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # mafanikio!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # kuliwa na mbwa mwitu au kuzama
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # fanya mwelekeo halisi
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Wito kwa `walk` unapaswa kurejesha urefu wa njia inayohusiana, ambayo inaweza kutofautiana kutoka mara moja hadi nyingine.
+    Wito wa `walk` unapaswa kurejesha urefu wa njia inayolingana, ambao unaweza kutofautiana kutoka jaribio moja hadi jingine. 
 
-1. Endesha jaribio la kutembea mara kadhaa (tuseme, 100), na chapisha takwimu zinazotokana (kifungu cha msimbo 4):
+1. Endesha jaribio la matembezi mara kadhaa (kwa mfano, mara 100), na uchapishe takwimu zilizopatikana (kipande cha msimbo 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Hebu kwanza tatua tatizo letu kwa kutekeleza mkakati wa kutembea kwa nasibu. Kwa
     print_statistics(random_policy)
     ```
 
-    Kumbuka kuwa urefu wa wastani wa njia ni hatua 30-40, ambayo ni mengi, ikizingatiwa kwamba umbali wa wastani hadi tufaha ulio karibu ni hatua 5-6.
+    Kumbuka kwamba urefu wa wastani wa njia ni takriban hatua 30–40, ambao ni mwingi kiasi, ikizingatiwa kuwa umbali wa wastani hadi tufaha lililo karibu zaidi ni takriban hatua 5–6.
 
-    Pia unaweza kuona muonekano wa mwendo wa Peter wakati wa kutembea kwa nasibu:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Kutembea kwa Nasibu kwa Peter](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
-## Kazi ya zawadi
+## Kazi ya tuzo
 
-Ili kufanya sera yetu kuwa na akili zaidi, tunahitaji kuelewa ni ngapi hatua ni "bora" kuliko nyingine. Kufanya hivyo, tunahitaji kufafanua lengo letu.
+Ili kufanya sera yetu iwe na akili zaidi, tunahitaji kuelewa ni hatua zipi zilizo "bora" kuliko nyingine. Ili kufanya hivyo, tunahitaji kufafanua lengo letu.
 
-Lengo linaweza kufafanuliwa kwa matumizi ya **kazi ya zawadi**, ambayo itarejesha baadhi ya alama kwa kila hali. Idadi kubwa ya nambari, ni kazi bora ya zawadi. (kifungu cha msimbo 5)
+Lengo linaweza kufafanuliwa kwa kutumia **kazi ya tuzo**, itakayorejesha thamani fulani ya alama kwa kila hali. Kadiri nambari inavyokuwa kubwa, ndivyo kazi ya tuzo inavyokuwa bora zaidi. (kipande cha msimbo 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Jambo la kuvutia kuhusu kazi za zawadi ni kwamba katika kesi nyingi, *tunapewa tu zawadi kubwa mwishoni mwa mchezo*. Hii inamaanisha kuwa algoriti yetu inapaswa kukumbuka "hatua nzuri" zinazosababisha zawadi nzuri mwishoni, na kuongeza umuhimu wake. Vivyo hivyo, hatua zote zinazotuletea matokeo mabaya zinapaswa kuzuiwa.
+Jambo la kuvutia kuhusu kazi za tuzo ni kwamba katika hali nyingi, *tunapewa tuzo kubwa mwishoni mwa mchezo*. Hii inamaanisha kwamba algoriti yetu inapaswa kwa namna fulani kukumbuka hatua "nzuri" zinazoongoza kwenye tuzo chanya mwishoni, na kuongeza umuhimu wake. Vivyo hivyo, hatua zote zinazoongoza kwenye matokeo mabaya zinapaswa kukatishwa tamaa.
 
 ## Q-Learning
 
-Algoriti tutakayojadili hapa inaitwa **Q-Learning**. Katika algoriti hii, sera inafafanuliwa na kazi (au muundo wa data) unaoitwa **Meza ya Q**. Inarekodi "ubora" wa kila kitendo katika hali fulani.
+Algoriti tutakayojadili hapa inaitwa **Q-Learning**. Katika algoriti hii, sera hufafanuliwa na chaguo za kukokotoa (au muundo wa data) unaoitwa **Q-Table**. Hurekodi "ubora" wa kila kitendo katika hali fulani.
 
-Inaitwa Meza ya Q kwa sababu mara nyingi ni rahisi kuionyesha kama meza, au safu nyingi za vipimo. Tukiwa na bamba lenye vipimo `width` x `height`, tunaweza kuwakilisha Meza ya Q kwa kutumia numpy array yenye sura `width` x `height` x `len(actions)`: (kifungu cha msimbo 6)
+Inaitwa Q-Table kwa sababu mara nyingi ni rahisi kuiwakilisha kama jedwali au safu ya vipimo vingi. Kwa kuwa ubao wetu una vipimo vya `width` kwa `height`, tunaweza kuwakilisha Q-Table kwa kutumia safu ya numpy yenye umbo `width` kwa `height` kwa `len(actions)`: (kipande cha msimbo 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Tazama kuwa tunaanzisha thamani zote za Meza ya Q kwa thamani sawa, katika kesi yetu - 0.25. Hii inahusiana na sera ya "kutembea kwa nasibu", kwa sababu hatua zote katika kila hali ni sawa. Tunaweza kuipasa Meza ya Q kwa kazi ya `plot` ili kukuonyesha meza kwenye bamba: `m.plot(Q)`.
+Ona kwamba tunaanzisha thamani zote za Q-Table kwa thamani sawa, ambayo katika mfano wetu ni 0.25. Hii inalingana na sera ya "mwendo wa nasibu", kwa sababu hatua zote katika kila hali zina ubora sawa. Tunaweza kupitisha Q-Table kwenye `plot` chaguo za kukokotoa ili kuibua jedwali kwenye ubao: `m.plot(Q)`.
 
 ![Mazingira ya Peter](../../../../translated_images/sw/env_init.04e8f26d2d60089e.webp)
 
-Katikati ya kila kisanduku kuna "mshale" unaoashiria mwelekeo unaopendelea wa mwendo. Kwa kuwa mwelekeo yote ni sawa, alama ya doa inaonyeshwa.
+Katikati ya kila kisanduku kuna "mshale" unaoonyesha mwelekeo unaopendelewa wa kusogea. Kwa kuwa mielekeo yote ina thamani sawa, nukta huonyeshwa.
 
-Sasa tunahitaji kuendesha maonyesho, kuchunguza mazingira yetu, na kujifunza sehemu bora ya thamani za Meza ya Q, ambazo zitaturuhusu kupata njia hadi tufaha haraka zaidi.
+Sasa tunahitaji kuendesha uigaji, kuchunguza mazingira yetu na kujifunza usambazaji bora zaidi wa thamani za Q-Table, ambao utatuwezesha kupata njia ya kufika kwenye tufaha kwa haraka zaidi.
 
-## Muhtasari wa Q-Learning: Mlinganyo wa Bellman
+## Kiini cha Q-Learning: Mlinganyo wa Bellman
 
-Mara tu tunapoanza kusonga, kila kitendo kitaambatana na zawadi inayojitokeza mara moja, yaani tunaweza kuchagua kitendo kijacho kulingana na zawadi ya haraka zaidi. Hata hivyo, katika hali nyingi, hatua itashindwa kufanikisha lengo letu la kufikia tufaha, hivyo hatuwezi kuamua mara moja mwelekeo gani ni bora.
+Tunapoanza kusogea, kila kitendo kitakuwa na tuzo inayolingana, yaani kinadharia tunaweza kuchagua kitendo kinachofuata kulingana na tuzo ya papo hapo iliyo kubwa zaidi. Hata hivyo, katika hali nyingi, hatua haitafikia lengo letu la kupata tufaha, kwa hiyo hatuwezi kuamua mara moja ni mwelekeo upi ulio bora zaidi.
 
-> Kumbuka kuwa si matokeo ya mara moja yanayohesabiwa, bali matokeo ya mwisho, ambayo tutayapata mwishoni mwa maonyesho.
+> Kumbuka kwamba si matokeo ya papo hapo yaliyo muhimu, bali matokeo ya mwisho tutakayopata mwishoni mwa uigaji.
 
-Ili kuzingatia zawadi hii ya kuchelewa, tunahitaji kutumia kanuni za **[programu ya mabadiliko](https://en.wikipedia.org/wiki/Dynamic_programming)**, ambazo zinatuwezesha kufikiria tatizo letu kwa mzunguko.
+Ili kuzingatia tuzo hii inayochelewa, tunahitaji kutumia kanuni za **[programu inayobadilika](https://en.wikipedia.org/wiki/Dynamic_programming)**, zinazotuwezesha kufikiri kuhusu tatizo letu kwa njia ya kujirudia.
 
-Fikiria kuwa sasa tuko katika hali *s*, na tunataka kusonga hadi hali inayofuata *s'*. Kwa kufanya hivyo, tutapokea zawadi ya mara moja *r(s,a)*, inayofafanuliwa na kazi ya zawadi, pamoja na zawadi ya baadaye. Ikiwa tunadhani kuwa Meza yetu ya Q inaonyesha vyema "mvuto" wa kitendo chochote, basi katika hali *s'* tutachagua kitendo *a* kinacholingana na thamani kubwa zaidi ya *Q(s',a')*. hivyo, zawadi bora zaidi ya baadaye ambayo tunaweza kupata katika hali *s* itafafanuliwa kama `max`<sub>a'</sub>*Q(s',a')* (kinachotumiwa hapa ni thamani kubwa zaidi kati ya vitendo vyote vinavyowezekana *a'* katika hali *s'*).
+Tuseme sasa tuko katika hali *s*, na tunataka kusogea hadi hali inayofuata *s'*. Kwa kufanya hivyo, tutapokea tuzo ya papo hapo *r(s,a)*, inayofafanuliwa na kazi ya tuzo, pamoja na tuzo fulani ya baadaye. Tukidhani kwamba Q-Table yetu inaonyesha kwa usahihi "mvuto" wa kila kitendo, basi katika hali *s'* tutachagua kitendo *a* kinacholingana na thamani ya juu zaidi ya *Q(s',a')*. Kwa hiyo, tuzo bora zaidi ya baadaye tunayoweza kupata katika hali *s* itafafanuliwa kama `max`<sub>a'</sub>*Q(s',a')* (thamani ya juu zaidi hapa huhesabiwa kwa vitendo vyote vinavyowezekana *a'* katika hali *s'*).
 
-Huu ndio **mlinganyo wa Bellman** kwa kuhesabu thamani ya Meza ya Q katika hali *s*, ikizingatiwa kitendo *a*:
+Hii inatoa **fomula ya Bellman** ya kukokotoa thamani ya Q-Table katika hali *s*, kwa kitendo kilichotolewa *a*:
 
-<img src="../../../../translated_images/sw/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/sw/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Hapa γ ni kinachoitwa **kipimo cha punguzo** kinachobainisha kiwango ambacho unapaswa kupendelea zawadi ya sasa kuliko zawadi ya baadaye na kinyume chake.
+Hapa γ ni kile kinachoitwa **kipengele cha punguzo** kinachoamua ni kwa kiwango gani unapaswa kupendelea tuzo ya sasa kuliko tuzo ya baadaye na kinyume chake.
 
-## Algoriti ya Kujifunza
+## Algoriti ya Ujifunzaji
 
-Kutokana na mlinganyo hapo juu, sasa tunaweza kuandika pseudokodi kwa algoriti yetu ya kujifunza:
+Kwa kuzingatia mlinganyo ulio hapo juu, sasa tunaweza kuandika msimbo bandia wa algoriti yetu ya ujifunzaji:
 
-* Anzisha Meza ya Q na nambari sawa kwa kila hali na kitendo
-* Weka kiwango cha kujifunza α ← 1
-* Rudia maonyesho mara nyingi
+* Anzisha Q-Table Q kwa nambari zinazofanana kwa hali na vitendo vyote
+* Weka kiwango cha ujifunzaji α ← 1
+* Rudia uigaji mara nyingi
    1. Anza katika nafasi ya nasibu
    1. Rudia
         1. Chagua kitendo *a* katika hali *s*
-        2. Tekeleza kitendo kwa kusonga hadi hali mpya *s'*
-        3. Ikiwa tukutana na hali ya mwisho wa mchezo, au jumla ya zawadi ni ndogo sana - toka maonyeshoni  
-        4. Hesabu zawadi *r* katika hali mpya
-        5. Sasisha Kazi ya Q kulingana na mlinganyo wa Bellman: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        2. Tekeleza kitendo kwa kusogea hadi hali mpya *s'*
+        3. Tukikumbana na hali ya mwisho wa mchezo, au tuzo ya jumla ikiwa ndogo mno, toka kwenye uigaji  
+        4. Kokotoa tuzo *r* katika hali mpya
+        5. Sasisha Q-Function kulingana na mlinganyo wa Bellman: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Sasisha jumla ya zawadi na punguza α.
+        7. Sasisha tuzo ya jumla na upunguze α.
 
-## Kutumia vs. kuchunguza
+## Tumia kilichojulikana au chunguza
 
-Katika algoriti hapo juu, hatukufafanua jinsi ilivyo kamili unapaswa kuchagua kitendo katika hatua 2.1. Ikiwa tunachagua kitendo kwa bahati, tutachunguza mazingira kwa bahati, na pia kuna uwezekano mkubwa wa kufa mara nyingi na kuchunguza maeneo ambayo kawaida hatutapita. Njia mbadala itakuwa kutumia thamani za Meza ya Q ambazo tayari tunazijua, na hivyo kuchagua kitendo bora (chenye thamani kubwa ya Meza ya Q) katika hali *s*. Hata hivyo, hii itakuzuia kuchunguza hali nyingine, na kuna uwezekano usipate suluhisho bora kabisa.
+Katika algoriti iliyo hapo juu, hatukubainisha hasa jinsi tunavyopaswa kuchagua kitendo katika hatua ya 2.1. Tukichagua kitendo bila mpangilio, tutakuwa tunachunguza **mazingira** kwa nasibu, na kuna uwezekano mkubwa pia wa kufa mara nyingi na kuchunguza maeneo ambayo kwa kawaida tusingeenda. Njia mbadala ni **kutumia** thamani za Q-Table tunazozijua tayari, na hivyo kuchagua kitendo bora zaidi (chenye thamani ya juu zaidi katika Q-Table) katika hali *s*. Hata hivyo, hili litatuzuia kuchunguza hali nyingine, na kuna uwezekano tusipate suluhisho bora zaidi.
 
-Hivyo, njia bora ni kupata usawa kati ya kuchunguza na kutumia. Hii inaweza kufanyika kwa kuchagua kitendo katika hali *s* kwa uwezekano unaolingana na thamani zilizoko katika Meza ya Q. Mwanzo, thamani za Meza ya Q zikiwa sawa zote, itakuwa sawa na uchaguzi wa nasibu, lakini tunapojifunza zaidi kuhusu mazingira yetu, tuna uwezekano mkubwa zaidi wa kufuata njia bora huku tukiruhusu wakala kuchagua njia ambayo haijachunguzwa mara kwa mara.
+Kwa hiyo, njia bora zaidi ni kuweka uwiano kati ya kuchunguza na kutumia yale tuliyojifunza. Hili linaweza kufanywa kwa kuchagua kitendo katika hali *s* kwa uwezekano unaolingana na thamani zilizo kwenye Q-Table. Mwanzoni, thamani zote za Q-Table zikiwa sawa, chaguo litakuwa la nasibu; lakini tunapojifunza zaidi kuhusu mazingira yetu, tutakuwa na uwezekano mkubwa zaidi wa kufuata njia bora huku tukimruhusu wakala kuchagua njia ambayo haijachunguzwa mara kwa mara.
 
 ## Utekelezaji wa Python
 
-Sasa tuko tayari kutekeleza algoriti ya kujifunza. Kabla ya kufanya hivyo, tunahitaji pia kazi inayobadilisha nambari zozote katika Meza ya Q kuwa sehemu za uwezekano kwa vitendo vinavyolingana.
+Sasa tuko tayari kutekeleza algoriti ya ujifunzaji. Kabla ya kufanya hivyo, tunahitaji pia chaguo fulani la kukokotoa litakalobadilisha nambari za kiholela katika Q-Table kuwa vekta ya uwezekano wa vitendo vinavyolingana.
 
-1. Tengeneza kazi `probs()`:
+1. Unda chaguo la kukokotoa `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,43 +226,43 @@ Sasa tuko tayari kutekeleza algoriti ya kujifunza. Kabla ya kufanya hivyo, tunah
         return v
     ```
 
-    Tunaongeza `eps` chache kwenye vector ya awali ili kuepuka kugawanya kwa 0 katika kesi ya awali, wakati vipengele vyote vya vector ni sawa.
+    Tunaongeza thamani chache za `eps` kwenye vekta asilia ili kuepuka kugawanya kwa 0 katika hali ya mwanzo, wakati vijenzi vyote vya vekta vinafanana.
 
-Endesha algoriti ya kujifunza kupitia majaribio 5000, pia yanayoitwa **epocha**: (kifungu cha msimbo 8)
+Endesha algoriti ya ujifunzaji kupitia majaribio 5000, yanayoitwa pia **epochs**: (kipande cha msimbo 8)
 ```python
-    for epoch in range(5000):
-    
-        # Chagua sehemu ya awali
-        m.random_start()
-        
-        # Anza kusafiri
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # tunaruhusu mchezaji kusogea nje ya ubao, ambayo huumaliza kipindi
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Baada ya kutekeleza algoriti hii, Meza ya Q inapaswa kusasishwa na thamani zinazofafanua mvuto wa vitendo tofauti katika kila hatua. Tunaweza kujaribu kuonyesha Meza ya Q kwa kuchora vector katika kila kisanduku inayoelekeza mwelekeo unaotakiwa wa mwendo. Kwa urahisi, tunachora duara ndogo badala ya kichwa cha mshale.
+Baada ya kutekeleza algoriti hii, Q-Table inapaswa kusasishwa kwa thamani zinazoonyesha mvuto wa vitendo tofauti katika kila hatua. Tunaweza kujaribu kuibua Q-Table kwa kuchora vekta katika kila kisanduku inayoelekeza upande unaotakiwa wa kusogea. Kwa urahisi, tunachora duara dogo badala ya ncha ya mshale.
 
-<img src="../../../../translated_images/sw/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/sw/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Kukagua sera
 
-Kwa kuwa Meza ya Q inaorodhesha "mvuto" wa kitendo chochote katika kila hali, ni rahisi kuitumia kufafanua njia bora ya kuvinjari katika dunia yetu. Katika kesi rahisi, tunaweza kuchagua kitendo kinacholingana na thamani kubwa zaidi ya Meza ya Q: (kifungu cha msimbo 9)
+Kwa kuwa Q-Table huorodhesha “mvuto” wa kila kitendo katika kila hali, ni rahisi sana kuitumia kufafanua urambazaji bora katika ulimwengu wetu. Katika hali rahisi zaidi, tunaweza kuchagua kitendo kinacholingana na thamani ya juu zaidi ya Q-Table: (kizuizi cha msimbo 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Ikiwa uta jaribu nambari hapo juu mara kadhaa, unaweza kugundua kwamba mara nyingine "inakwama", na unahitaji kubonyeza kitufe cha STOP kwenye daftari kuizuia. Hii hutokea kwa sababu kunaweza kuwa na hali ambazo hali mbili "zinatumia ishara" kati yao kulingana na thamani bora ya Q-Value, ambapo wakala hukaa akiendelea kusogea kati ya hali hizo wasio na kikomo.
+> Ukijaribu msimbo ulio juu mara kadhaa, unaweza kugundua kwamba wakati mwingine “hukwama”, na unahitaji kubonyeza kitufe cha STOP kwenye daftari ili kuukomesha. Hili hutokea kwa sababu kunaweza kuwa na hali mbili ambazo “zinaelekeza” moja kwa nyingine kulingana na thamani bora ya Q, ambapo mawakala huishia kusogea kati ya hali hizo bila kikomo.
 
 ## 🚀Changamoto
 
-> **Kazi 1:** Badilisha kazi ya `walk` ili kuzuia urefu wa njia hadi hatua fulani (semka, 100), na angalia nambari hapo juu kurudisha thamani hii mara kwa mara.
+> **Jukumu la 1:** Rekebisha `walk` kazi ili kupunguza urefu wa juu zaidi wa njia hadi idadi fulani ya hatua (tuseme, 100), kisha uangalie msimbo ulio juu ukirudisha thamani hii mara kwa mara.
 
-> **Kazi 2:** Badilisha kazi ya `walk` ili isirudi kwenye maeneo ambayo tayari imeshawahi kwenda hapo awali. Hii itazuia `walk` kuzunguka zunguka, lakini, wakala bado anaweza kuishia "kukamatwa" mahali ambapo hawezi kutoka.
+> **Jukumu la 2:** Rekebisha `walk` kazi ili isirudi kwenye maeneo ambayo tayari imewahi kuyatembelea. Hili litazuia `walk` isijirudie kwa mizunguko, hata hivyo, wakala bado anaweza kuishia “kunaswa” mahali ambapo hawezi kutoroka.
 
-## Uongozaji
+## Urambazaji
 
-Sera bora ya uongozaji itakuwa ile tuliyotumia wakati wa mafunzo, inayochanganya matumizi na utafutaji. Katika sera hii, tutachagua kila kitendo kwa uwezekano fulani, kulingana na thamani kwenye Jedwali la Q. Mkakati huu bado unaweza kusababisha wakala kurudi kwenye nafasi ambayo tayari ameisafiri, lakini, kama unavyoweza kuona kutoka kwa nambari hapo chini, hutoa njia fupi sana kwa wastani kuelekea eneo linalotakiwa (kumbuka kwamba `print_statistics` inaendesha majaribio 100): (kifungu cha nambari 10)
+Sera bora zaidi ya urambazaji ingekuwa ile tuliyotumia wakati wa mafunzo, inayochanganya unyonyaji na uchunguzi. Katika sera hii, tutachagua kila kitendo kwa uwezekano fulani, unaolingana na thamani katika Q-Table. Mkakati huu bado unaweza kumfanya wakala arudi kwenye nafasi ambayo tayari ameichunguza, lakini, kama unavyoona kwenye msimbo ulio hapa chini, husababisha njia ya wastani iliyo fupi sana hadi eneo tunalolenga (kumbuka kwamba `print_statistics` huendesha uigaji mara 100): (kizuizi cha msimbo 10)
 
 ```python
 def qpolicy(m):
@@ -297,28 +296,28 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Baada ya kuendesha nambari hii, unapaswa kupata urefu wa njia wa wastani mdogo sana kuliko awali, katika kiwango cha 3-6.
+Baada ya kuendesha msimbo huu, unapaswa kupata urefu wa wastani wa njia ulio mfupi zaidi kuliko awali, kati ya 3 na 6.
 
-## Kuchunguza mchakato wa kujifunza
+## Kuchunguza mchakato wa ujifunzaji
 
-Kama tulivyosema, mchakato wa kujifunza ni usawa kati ya utafutaji na matumizi ya maarifa yaliyopatikana kuhusu muundo wa eneo la tatizo. Tumeona kwamba matokeo ya kujifunza (uwezo wa kusaidia wakala kupata njia fupi kuelekea lengo) yameboreshwa, lakini pia ni muhimu kuangalia jinsi urefu wa njia wa wastani unavyojibadilisha wakati wa mchakato wa kujifunza:
+Kama tulivyotaja, mchakato wa ujifunzaji ni uwiano kati ya uchunguzi na matumizi ya maarifa yaliyopatikana kuhusu muundo wa eneo la tatizo. Tumeona kwamba matokeo ya ujifunzaji (yaani, uwezo wa kumsaidia wakala kupata njia fupi hadi lengo) umeimarika, lakini pia inafurahisha kuchunguza jinsi urefu wa wastani wa njia unavyobadilika wakati wa mchakato wa ujifunzaji:
 
-<img src="../../../../translated_images/sw/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/sw/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Mafunzo yanaweza kufupishwa kama:
+Mambo tuliyojifunza yanaweza kufupishwa hivi:
 
-- **Urefu wa njia wa wastani unaongezeka**. Tunachoona hapa ni kuwa mwanzoni, urefu wa njia wa wastani unaongezeka. Hii labda ni kwa sababu wakati hatujui chochote kuhusu mazingira, tuna uwezekano wa kukamata katika hali mbaya, kama maji au mbwa mwitu. Tunapoendelea kujifunza na kuanza kutumia maarifa haya, tunaweza kuchunguza mazingira kwa muda mrefu zaidi, lakini bado hatujui vizuri ambapo tufaha ziko.
+- **Urefu wa wastani wa njia huongezeka**. Tunachoona hapa ni kwamba mwanzoni, urefu wa wastani wa njia huongezeka. Huenda hii inatokana na kwamba tusipojua chochote kuhusu mazingira, kuna uwezekano wa kunaswa katika hali mbaya, kama vile maji au mbwa mwitu. Tunapojifunza zaidi na kuanza kutumia maarifa hayo, tunaweza kuchunguza mazingira kwa muda mrefu zaidi, lakini bado hatujui vizuri mahali zilipo tufaha.
 
-- **Urefu wa njia unashuka, tunapoendelea kujifunza**. Mara tunapojifunza vya kutosha, inakuwa rahisi kwa wakala kufikia lengo, na urefu wa njia unaanza kushuka. Hata hivyo, bado tuko wazi kwa utafutaji, hivyo mara nyingi tunatoka kwenye njia bora, na kuchunguza chaguzi mpya, na kufanya njia kuwa ndefu zaidi kuliko ilivyopaswa.
+- **Urefu wa njia hupungua tunapojifunza zaidi**. Baada ya kujifunza vya kutosha, inakuwa rahisi zaidi kwa wakala kufikia lengo, na urefu wa njia huanza kupungua. Hata hivyo, bado tunafanya uchunguzi, kwa hiyo mara nyingi tunaiacha njia bora na kuchunguza chaguo mpya, jambo linalofanya njia iwe ndefu kuliko inavyohitajika.
 
-- **Urefu unaongezeka ghafla**. Pia tunavyoona kwenye mchoro huu ni kwamba wakati fulani, urefu uliongezeka ghafla. Hii inaonyesha tabia isiyotabirika ya mchakato, na kwamba tunaweza wakati fulani "kuharibu" viwango vya Jedwali la Q kwa kuvitumia thamani mpya. Hii kwa kawaida inapaswa kupunguzwa kwa kupunguza kiwango cha kujifunza (kwa mfano, mwishoni mwa mafunzo, tunarekebisha thamani za Jedwali la Q kidogo tu).
+- **Urefu huongezeka ghafla**. Jambo jingine tunaloona kwenye grafu hii ni kwamba wakati fulani, urefu uliongezeka ghafla. Hili linaonyesha hali ya kubahatisha ya mchakato huu, na kwamba wakati fulani tunaweza “kuharibu” vigawo vya Q-Table kwa kuvibadilisha na thamani mpya. Kwa kweli, hili linapaswa kupunguzwa kwa kupunguza kiwango cha ujifunzaji (kwa mfano, kuelekea mwisho wa mafunzo, tunarekebisha thamani za Q-Table kwa kiasi kidogo tu).
 
-Kwa ujumla, ni muhimu kukumbuka kwamba mafanikio na ubora wa mchakato wa kujifunza hutegemea sana vigezo, kama kiwango cha kujifunza, kupungua kwa kiwango cha kujifunza, na kigezo cha punguzo. Hivi mara nyingi huitwa **vigezo vikuu**, kutofautisha na **vigezo**, ambavyo tunairekebisha wakati wa mafunzo (kwa mfano, viwango vya Jedwali la Q). Mchakato wa kutafuta thamani bora za vigezo vikuu huitwa **urekebishaji wa vigezo vikuu**, na ni mada tofauti kabisa.
+Kwa ujumla, ni muhimu kukumbuka kwamba mafanikio na ubora wa mchakato wa ujifunzaji hutegemea kwa kiasi kikubwa vigezo kama vile kiwango cha ujifunzaji, upunguzaji wa kiwango cha ujifunzaji na kipengele cha punguzo. Hivi mara nyingi huitwa **hiperparameta**, ili kuvitofautisha na **parameta**, tunazoboresha wakati wa mafunzo (kwa mfano, vigawo vya Q-Table). Mchakato wa kutafuta thamani bora zaidi za hiperparameta huitwa **ub优化aji wa hiperparameta**, na unastahili mada tofauti.
 
-## [Jaribio baada ya mihadhara](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
-## Kazi ya Nyumbani
-[Dunia Yenye Maishazidi Hale Halisi](assignment.md)
+## Kazi ya kufanya 
+[Ulimwengu Halisi Zaidi](assignment.md)
 
 ---
 

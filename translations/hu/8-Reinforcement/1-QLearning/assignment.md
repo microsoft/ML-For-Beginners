@@ -1,32 +1,32 @@
-# Egy Reálisabb Világ
+# Realisztikusabb világ
 
-A mi helyzetünkben Péter szinte fáradtság vagy éhség nélkül tudott mozogni. Egy reálisabb világban időnként le kell ülnie pihenni, és ennie is kell. Tegyük világunkat reálisabbá az alábbi szabályok bevezetésével:
+A mi helyzetünkben Peter szinte fáradtság vagy éhség nélkül tudott mozogni. Egy realisztikusabb világban időről időre le kell ülnünk pihenni, és ennie is kell. Tegyük realisztikusabbá a világunkat a következő szabályok bevezetésével:
 
-1. Amikor Péter egyik helyről a másikra mozog, **energiát** veszít és **fáradtságot** szerez.
-2. Péter több energiát nyerhet, ha almát eszik.
-3. Péter megszabadulhat a fáradtságtól, ha a fa alatt vagy a füvön pihen (azaz olyan mezőre lép, ahol fa vagy fű van - zöld mező).
-4. Péternek meg kell találnia és le kell győznie a farkast.
-5. Ahhoz, hogy legyőzze a farkast, Péternek bizonyos energiaszinttel és fáradtsági szinttel kell rendelkeznie, különben elveszíti a csatát.
+1. Az egyik helyről a másikra való mozgással Peter **energiát** veszít, és valamennyi **fáradtságot**.
+2. Peter almák evésével több energiához juthat.
+3. Peter úgy szabadulhat meg a fáradtságtól, ha a fa alatt vagy a füvön pihen (azaz olyan táblamezőre lép, ahol fa vagy fű található – egy zöld mezőre)
+4. Peternek meg kell találnia és meg kell ölnie a farkast
+5. A farkas megöléséhez Peternek megfelelő energiaszinttel és fáradtságszinttel kell rendelkeznie, különben elveszíti a csatát.
+## Utasítások
 
-## Útmutató
+Megoldásod kiindulópontjaként használd az eredeti [notebook.ipynb](notebook.ipynb) notebookot.
 
-Használd az eredeti [notebook.ipynb](../../../../8-Reinforcement/1-QLearning/notebook.ipynb) jegyzetfüzetet kiindulópontként a megoldáshoz.
+Módosítsd a fenti jutalmazási függvényt a játék szabályainak megfelelően, futtasd a megerősítéses tanulási algoritmust a játék megnyeréséhez legjobb stratégia megtanulásához, majd hasonlítsd össze a véletlenszerű bolyongás és az algoritmusod eredményeit a megnyert és elveszített játékok száma alapján.
 
-Módosítsd a jutalomfüggvényt a játék szabályai szerint, futtasd a megerősítéses tanulási algoritmust, hogy megtaláld a legjobb stratégiát a játék megnyeréséhez, és hasonlítsd össze az eredményeket a véletlenszerű lépésekkel az alapján, hogy hány játékot nyertél vagy vesztettél.
+> **Megjegyzés**: Az új világban az állapot összetettebb, és az ember pozícióján kívül a fáradtság és az energiaszintet is tartalmazza. Az állapotot egy tuple-ként is ábrázolhatod (Board,energy,fatigue), vagy definiálhatsz egy osztályt az állapothoz (akár ebből is származtathatod `Board`), vagy akár módosíthatod az eredeti `Board` osztályt a [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
 
-> **Note**: Az új világban az állapot összetettebb, és az ember pozíciója mellett magában foglalja a fáradtság és az energiaszinteket is. Az állapotot ábrázolhatod egy tuple formájában (Board,energy,fatigue), definiálhatsz egy osztályt az állapothoz (akár származtathatod a `Board` osztályból), vagy módosíthatod az eredeti `Board` osztályt a [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py) fájlban.
+A megoldásodban tartsd meg a véletlenszerű bolyongás stratégiájáért felelős kódot, és a végén hasonlítsd össze az algoritmusod eredményeit a véletlenszerű bolyongáséval.
 
-A megoldásodban tartsd meg a véletlenszerű lépés stratégiájáért felelős kódot, és hasonlítsd össze az algoritmusod eredményeit a véletlenszerű lépésekkel a végén.
+> **Megjegyzés**: Előfordulhat, hogy a működéshez módosítanod kell a hiperparamétereket, különösen az epochok számát. Mivel a játék sikeres teljesítése (a farkassal való küzdelem) ritka esemény, jóval hosszabb tanítási időre számíthatsz.
+## Értékelési szempontok
 
-> **Note**: Lehet, hogy módosítanod kell a hiperparamétereket, hogy működjön, különösen az epochok számát. Mivel a játék sikere (a farkassal való harc) ritka esemény, sokkal hosszabb tanulási időre számíthatsz.
-
-## Értékelési Szempontok
-
-| Kritérium | Kiváló                                                                                                                                                                                                 | Megfelelő                                                                                                                                                                              | Fejlesztésre Szorul                                                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-|           | Egy jegyzetfüzet bemutatja az új világ szabályait, a Q-Learning algoritmust és néhány szöveges magyarázatot. A Q-Learning jelentősen javítja az eredményeket a véletlenszerű lépésekhez képest.         | Jegyzetfüzet bemutatva, Q-Learning implementálva és javítja az eredményeket a véletlenszerű lépésekhez képest, de nem jelentősen; vagy a jegyzetfüzet rosszul dokumentált, a kód nem jól strukturált | Kísérlet történt a világ szabályainak újradefiniálására, de a Q-Learning algoritmus nem működik, vagy a jutalomfüggvény nincs teljesen definiálva |
+| Kritériumok | Kiváló                                                                                                                                                                                             | Megfelelő                                                                                                                                                                                | Fejlesztendő                                                                                                                          |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+|          | A notebook bemutatja az új világszabályok meghatározását, a Q-Learning algoritmust és néhány szöveges magyarázatot. A Q-Learning jelentősen javítja az eredményeket a véletlenszerű bolyongáshoz képest. | A notebook elkészült, a Q-Learning megvalósítása javítja az eredményeket a véletlenszerű bolyongáshoz képest, de nem jelentősen; vagy a notebook dokumentációja hiányos, a kód pedig nem megfelelően strukturált. | Történt kísérlet a világ szabályainak újradefiniálására, de a Q-Learning algoritmus nem működik, vagy a jutalmazási függvény nincs teljesen meghatározva. |
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
