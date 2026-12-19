@@ -1,17 +1,17 @@
 # Cuisine classifiers 1
 
-For dis lesson, you go use di dataset wey you save from di last lesson wey full wit balanced, clean data wey dey all about cuisines.
+For dis lesson, you go use di dataset wey you save from di last lesson, wey full of clean, unbalanced data about cuisines.
 
-You go use dis dataset wit plenty classifiers dem to _predict one kain national cuisine based on one group of ingredients_. While you dey do am, you go learn more about some of di ways wey algorithms fit take help for classification tasks.
+You go use dis dataset wit different classifiers to _predict di cuisine of one country based on one group of ingredients_. As you dey do am, you go learn more about some ways wey algorithms fit help wit classification tasks.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Preparation
 
-Assuming say you don finish [Lesson 1](../1-Introduction/README.md), make sure say one _cleaned_cuisines.csv_ file dey for di root `/data` folder for dis four lessons.
+If you don complete [Lesson 1](../1-Introduction/README.md), make sure say one _wey don clean_cuisines.csv_ file dey inside di main `/data` folder for dese four lessons.
 
-## Exercise - predict one national cuisine
+## Exercise - predict di cuisine of one country
 
-1. For dis lesson's _notebook.ipynb_ folder, import dat file plus di Pandas library:
+1. As you dey work inside dis lesson _notebook.ipynb_ folder, import dat file along wit di Pandas library:
 
     ```python
     import pandas as pd
@@ -30,17 +30,18 @@ Assuming say you don finish [Lesson 1](../1-Introduction/README.md), make sure s
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Now, import more libraries:
+1. Now, import some more libraries:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Divide X and y coordinates into two dataframes for training. `cuisine` fit be labels dataframe:
+1. Divide di X and y coordinates into two dataframes for training. `cuisine` fit be di labels dataframe:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,7 +59,7 @@ Assuming say you don finish [Lesson 1](../1-Introduction/README.md), make sure s
     Name: cuisine, dtype: object
     ```
 
-1. Drop dat `Unnamed: 0` column and di `cuisine` column by using `drop()`. Save di rest data as trainable features:
+1. Comot dat `Unnamed: 0` column and di `cuisine` column, call am `drop()`. Save di rest of di data as features wey you fit use for training:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
@@ -75,13 +76,13 @@ Assuming say you don finish [Lesson 1](../1-Introduction/README.md), make sure s
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Now you ready to train your model!
+Now you don ready to train your model!
 
-## Choosing your classifier
+## Choose your classifier
 
-Now wey your data clean and don ready for training, you gats make decision which algorithm you go use for di work. 
+Now wey your data don clean and ready for training, you need decide which algorithm to use for di work. 
 
-Scikit-learn put classification under Supervised Learning, and for dat category you go find plenty ways to classify. [Di variety](https://scikit-learn.org/stable/supervised_learning.html) dey confuse small for first look. Di methods wey follow dey include classification techniques:
+Scikit-learn put classification under Supervised Learning, and for dat category you go find plenty ways to classify. [Di variety](https://scikit-learn.org/stable/supervised_learning.html) fit confuse person well-well at first. All dese methods include classification techniques:
 
 - Linear Models
 - Support Vector Machines
@@ -92,99 +93,110 @@ Scikit-learn put classification under Supervised Learning, and for dat category 
 - Ensemble methods (voting Classifier)
 - Multiclass and multioutput algorithms (multiclass and multilabel classification, multiclass-multioutput classification)
 
-> You fit also use [neural networks to classify data](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), but dat one no dey inside dis lesson scope.
+> You fit also use [neural networks to classify data](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), but dis one no dey inside wetin dis lesson cover.
 
-### Which classifier to choose?
+### Which classifier you go choose?
 
-So, which classifier you go choose? Most times, you fit run several classifiers and see wey one get better result. Scikit-learn get [side-by-side comparison](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) for one created dataset, wey compare KNeighbors, SVC two ways, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB and QuadraticDiscrinationAnalysis, and dem show di results as visual:
+So, which classifier you suppose choose? Plenty times, you fit test by trying several ones and checking which one give good result. Scikit-learn get one [comparison side by side](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) for dataset wey dem create, wey compare KNeighbors, SVC for two ways, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB and QuadraticDiscrinationAnalysis, and show di results as picture: 
 
 ![comparison of classifiers](../../../../translated_images/pcm/comparison.edfab56193a85e7f.webp)
-> Charts wey Scikit-learn documentation generate
+> Plots wey dem generate for Scikit-learn documentation
 
-> AutoML fit solve dis kind wahala well well by to run these comparisons for cloud, so dat you fit choose di best algorithm for your data. Try am [here](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML solve dis problem well by running dese comparisons for cloud, so you fit choose di best algorithm for your data. Try am [here](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### Better approach
+### One better approach
 
-Better pass just guess work na to follow di ideas wey dey inside dis downloadable [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). For here, we see sey for our multiclass problem, we get some choices:
+But instead of just guessing anyhow, better make you follow di ideas for dis downloadable [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). For here, we see say for our multiclass problem, we get some options:
 
 ![cheatsheet for multiclass problems](../../../../translated_images/pcm/cheatsheet.07a475ea444d2223.webp)
-> One part of Microsoft Algorithm Cheat Sheet, wey show multiclass classification options
+> One section of Microsoft's Algorithm Cheat Sheet, wey explain options for multiclass classification
 
-✅ Download dis cheat sheet, print am come hang am for wall!
+✅ Download dis cheat sheet, print am, and hang am for your wall!
 
 ### Reasoning
 
-Make we try reason our way through different approaches based on wetin we get:
+Make we see whether we fit reason our way through different approaches based on di limits we get:
 
-- **Neural networks too heavy**. Based on our clean but small dataset, plus the fact say we dey run training local for notebooks, neural networks too heavy for dis task.
-- **No two-class classifier**. We no dey use two-class classifier, so we no go use one-vs-all. 
+- **Neural networks too heavy**. Because our dataset clean but small, and we dey run training locally through notebooks, neural networks too heavy for dis task.
+- **Classifier wey get two classes need multiclass strategy**. We fit use one-vs-rest to train one binary classifier for each cuisine against all di others.
 - **Decision tree or logistic regression fit work**. Decision tree fit work, or logistic regression for multiclass data. 
-- **Multiclass Boosted Decision Trees solve other kinds problem**. Dis multiclass boosted decision tree best for nonparametric tasks, e.g. tasks wey dey build rankings, so e no concern us.
+- **Multiclass Boosted Decision Trees dey solve different problem**. Multiclass boosted decision tree dey work best for nonparametric tasks, for example tasks wey dem design to build rankings, so e no useful for us.
 
-### Using Scikit-learn 
+### Use Scikit-learn 
 
-We go use Scikit-learn analyze our data. But, many ways dey to use logistic regression for Scikit-learn. Look di [parameters wey you fit pass](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
+We go use Scikit-learn to analyze our data. But Scikit-learn get plenty ways to use logistic regression. Check di [parameters wey you go pass](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Basically, two parameters matter - `multi_class` and `solver` - we need to specify when we ask Scikit-learn to do logistic regression. Di value of `multi_class` determine how e go behave. Di solver na wetin algorithm to use be dat. No all solvers fit with all `multi_class` values.
+We need choose multiclass strategy and one `solver` when we ask Scikit-learn to run logistic regression. Di solver decide which algorithm dem go use to fit di model. Di `multi_class` parameter dem stop using for Scikit-learn 1.5 and dem don remove am since then, so we use `OneVsRestClassifier` to choose di one-vs-rest strategy directly.
 
-According to docs, for multiclass case, di training algorithm:
+According to di docs, for multiclass case, di training algorithm:
 
-- **Use one-vs-rest (OvR) scheme**, if `multi_class` option set to `ovr`
-- **Use cross-entropy loss**, if `multi_class` option set to `multinomial`. (Currently `multinomial` option dey supported only by ‘lbfgs’, ‘sag’, ‘saga’ and ‘newton-cg’ solvers.)"
+- **Use di one-vs-rest (OvR) scheme** when `LogisticRegression` dem wrap am inside [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Dis train one binary classifier for each class and allow us to use di `liblinear` solver, wey only support binary classification.
+- **Use multinomial cross-entropy loss** when `LogisticRegression` dem use am directly wit solver wey support multiclass classification, like `lbfgs`, `sag`, `saga`, or `newton-cg`.
 
-> 🎓 Di 'scheme' fit be 'ovr' (one-vs-rest) or 'multinomial'. Because logistic regression na to support binary classification, these schemes help am better handle multiclass classification tasks. [source](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 Di 'scheme' here fit be either 'ovr' (one-vs-rest) or 'multinomial'. Since logistic regression na really for binary classification, dese schemes help am handle multiclass classification tasks better. [source](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 Di 'solver' na "di algorithm to use inside di optimization problem". [source](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 Dem define 'solver' as "di algorithm wey dem go use for di optimization problem". [source](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn get table to explain how solvers dey handle different challenges from many kinds data structures:
+Scikit-learn get dis table to explain how solvers handle different challenges wey different kinds of data structures bring:
 
 ![solvers](../../../../translated_images/pcm/solvers.5fc648618529e627.webp)
 
 ## Exercise - split di data
 
-We fit focus on logistic regression for our first training because you just learn am for previous lesson.
-Split your data into training and testing groups by calling `train_test_split()`:
+We fit focus on logistic regression for our first training trial, since you recently learn about am for one earlier lesson.
+Split your data into training and testing groups by calling `train_test_split()`, while you keep di class proportions wit `stratify`. Then apply SMOTE to di training data only:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Exercise - use logistic regression
+No resample di test set: e suppose contain only original recipes wit their natural class distribution. If you apply SMOTE before splitting, e go leak information between di training and test sets and fit make evaluation scores look higher than dem suppose be.
 
-Since you dey use multiclass case, you gats choose which _scheme_ to use and which _solver_ to set. Use LogisticRegression with multiclass setting and **liblinear** solver for train.
+## Exercise - apply logistic regression
 
-1. Create logistic regression wit multi_class set to `ovr` and solver set to `liblinear`:
+Since you dey use multiclass case, you need choose which _scheme_ to use and which _solver_ to set. Wrap LogisticRegression inside OneVsRestClassifier and use di **liblinear** solver to train.
+
+1. Create one-vs-rest logistic regression and set di solver to `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Try different solver like `lbfgs`, wey dem dey use as default many times
+    ✅ Try another solver like `lbfgs`, wey dem often set as default
 
-    > Note, use Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) function to flatten your data when e needed.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Di accuracy good pass **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. You fit see dis model dey work by testing one row of data (#50):
+1. You fit see how dis model dey work by testing one row of data (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Di result go print:
+    Dem print di result:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Try different row number come check di results
-1. Diggin deep, you fit check the accuracy of dis prediction:
+   ✅ Try another row number and check di results
+
+1. To check am well-well, you fit see how accurate dis prediction be:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,19 +208,19 @@ Since you dey use multiclass case, you gats choose which _scheme_ to use and whi
     topPrediction.head()
     ```
 
-    Di result e print - Indian cuisine na di best guess, wit good probability:
+    Dem print di result - Korean cuisine na wetin e guess pass, and e get good probability:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ You fit explain why di model sure sey na Indian cuisine dis be?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Get more detail by printing classification report, like how you do for regression lessons:
+1. To get more details, print classification report, just as you do for di regression lessons:
 
     ```python
     y_pred = model.predict(X_test)
@@ -217,31 +229,31 @@ Since you dey use multiclass case, you gats choose which _scheme_ to use and whi
 
     |              | precision | recall | f1-score | support |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | chinese      | 0.72      | 0.71   | 0.72     | 133     |
+    | indian       | 0.92      | 0.95   | 0.94     | 179     |
+    | japanese     | 0.62      | 0.68   | 0.65     | 96      |
+    | korean       | 0.85      | 0.77   | 0.81     | 240     |
+    | thai         | 0.70      | 0.77   | 0.73     | 87      |
+    | accuracy     |           |        | 0.79     | 735     |
+    | macro avg    | 0.76      | 0.78   | 0.77     | 735     |
+    | weighted avg | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Challenge
 
-For dis lesson, you use your clean data to build machine learning model wey fit predict national cuisine based on series of ingredients dem. Take some time read through all di options wey Scikit-learn provide to classify data. Dig deep inside di concept of 'solver' to understand wetin dey happen behind di scenes.
+For dis lesson, you use your cleaned data build machine learning model wey fit predict national cuisine based on different ingredients. Take some time read through di plenty options wey Scikit-learn provide to classify data. Learn more about di idea of 'solver' to understand wetin dey happen behind di scenes.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after di lecture](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
 ## Review & Self Study
 
-Dig small more inside di math behind logistic regression inside [this lesson](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+Learn small more about di maths wey dey behind logistic regression for [dis lesson](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
 ## Assignment 
 
-[Study the solvers](assignment.md)
+[Study di solvers](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dis document dem don translate am wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg sabi say automated translations fit get errors or mistakes. Di original document for im own language na di correct source. For important matter, e better make person wey sabi do professional translation handle am. We no go take responsibility for any misunderstanding or wrong meaning wey fit show from dis translation.
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

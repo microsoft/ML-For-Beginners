@@ -1,58 +1,60 @@
 # Sissejuhatus tugevdusõppesse
 
-Tugevdusõpe, RL, on üks põhilisi masinõppe paradigmasid, kõrvuti juhendatud ja juhendamata õppega. RL keskendub otsustele: õigete otsuste tegemisele või vähemalt nende õppimisele.
+Tugevdusõpet (RL) peetakse üheks põhiliseks masinõppe paradigmadest juhendatud ja juhendamata õppe kõrval. RL-i keskmes on otsuste tegemine: õigete otsuste tegemine või vähemalt neist õppimine.
 
-Kujutlege, et teil on simuleeritud keskkond, näiteks aktsiaturg. Mis juhtub, kui kehtestate teatud regulatsiooni? Kas sellel on positiivne või negatiivne mõju? Kui juhtub midagi negatiivset, peate võtma selle _negatiivse tugevduse_, sellest õppima ja suunda muutma. Kui tulemus on positiivne, peate sellele _positiivsele tugevdusele_ tuginedes edasi liikuma.
+Kujuta ette simuleeritud keskkonda, näiteks aktsiaturgu. Mis juhtub, kui kehtestad mingi regulatsiooni? Kas sellel on positiivne või negatiivne mõju? Kui juhtub midagi halba, pead seda võtma kui _negatiivset kinnistust_, sellest õppima ja suunda muutma. Kui tulemus on positiivne, tuleks sellele rajada _positiivne kinnistus_.
 
 ![Peeter ja hunt](../../../translated_images/et/peter.779730f9ba3a8a8d.webp)
 
-> Peeter ja tema sõbrad peavad põgenema näljase hundi eest! Pildi autor [Jen Looper](https://twitter.com/jenlooper)
+> Peeter ja tema sõbrad peavad näljase hundi eest põgenema! Pildi autor [Jen Looper](https://twitter.com/jenlooper)
 
-## Regionaalne teema: Peeter ja hunt (Venemaa)
+## Piirkondlik teema: Peeter ja hunt (Venemaa)
 
-[Peeter ja hunt](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) on muinasjutt, mille kirjutas vene helilooja [Sergei Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). See on lugu noorest pioneerist Peetrist, kes julgesti lahkub oma kodust, et metsas hundiga silmitsi seista. Selles osas treenime masinõppe algoritme, mis aitavad Peetril:
+[Peeter ja hunt](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) on vene helilooja kirjutatud muinasjutt muusikas [Sergei Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). See on lugu noorest pioneerist Peetrist, kes läheb vapralt kodust metsalagendikule hunti taga ajama. Selles osas treenime masinõppe algoritme, mis Peetrit aitavad:
 
-- **Avastada** ümbritsevat ala ja koostada optimaalne navigeerimiskaart
-- **Õppida** kasutama rulaga tasakaalu hoidmist, et kiiremini liikuda.
+- **Avastada** ümbruskonda ja koostada optimaalne liikumiskaart
+- **Õppida** rula kasutama ja sellel tasakaalu hoidma, et kiiremini ringi liikuda.
 
 [![Peeter ja hunt](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
 
-> 🎥 Klõpsake ülaloleval pildil, et kuulata Prokofjevi "Peeter ja hunt"
+> 🎥 Kuula Prokofjevi teost „Peeter ja hunt”, klõpsates ülaloleval pildil
 
 ## Tugevdusõpe
 
-Eelnevates osades olete näinud kahte masinõppe probleemi näidet:
+Eelmistes osades nägid kahte näidet masinõppe ülesannetest:
 
-- **Juhendatud õpe**, kus meil on andmekogumid, mis pakuvad näidislahendusi probleemile, mida soovime lahendada. [Klassifikatsioon](../4-Classification/README.md) ja [regressioon](../2-Regression/README.md) on juhendatud õppe ülesanded.
-- **Juhendamata õpe**, kus meil ei ole märgistatud treeningandmeid. Juhendamata õppe peamine näide on [klasterdamine](../5-Clustering/README.md).
+- **Juhendatud õpe**, mille puhul on meil andmestikud, mis pakuvad näidislahendusi probleemile, mida soovime lahendada. [Klassifitseerimine](../4-Classification/README.md) ja [regressioon](../2-Regression/README.md) on juhendatud õppe ülesanded.
+- **Juhendamata õpe**, mille puhul meil pole märgendatud treeningandmeid. Juhendamata õppe peamine näide on [klasterdamine](../5-Clustering/README.md).
 
-Selles osas tutvustame teile uut tüüpi õppeprobleemi, mis ei vaja märgistatud treeningandmeid. Selliseid probleeme on mitut tüüpi:
+Selles osas tutvustame sulle uut tüüpi õppeülesannet, mille jaoks pole märgendatud treeningandmeid vaja. Selliseid ülesandeid on mitut tüüpi:
 
-- **[Pooljuhendatud õpe](https://wikipedia.org/wiki/Semi-supervised_learning)**, kus meil on palju märgistamata andmeid, mida saab kasutada mudeli eeltreenimiseks.
-- **[Tugevdusõpe](https://wikipedia.org/wiki/Reinforcement_learning)**, kus agent õpib käitumist, tehes katseid mingis simuleeritud keskkonnas.
+- **[Pooljuhendatud õpe](https://wikipedia.org/wiki/Semi-supervised_learning)**, mille puhul on meil palju märgendamata andmeid, mida saab kasutada mudeli eeltreenimiseks.
+- **[Tugevdusõpe](https://wikipedia.org/wiki/Reinforcement_learning)**, mille puhul agent õpib käituma, katsetades mingis simuleeritud keskkonnas.
 
-### Näide - arvutimäng
+### Näide – arvutimäng
 
-Oletame, et soovite õpetada arvutit mängima mängu, näiteks malet või [Super Mario](https://wikipedia.org/wiki/Super_Mario). Selleks, et arvuti mängu mängiks, peame õpetama seda ennustama, millist käiku teha igas mängu seisus. Kuigi see võib tunduda klassifikatsiooniprobleemina, ei ole see nii - sest meil ei ole andmekogumit, mis sisaldaks seisusid ja vastavaid tegevusi. Kuigi meil võib olla mõningaid andmeid, nagu olemasolevad malemängud või Super Mario mängijate salvestused, ei kata need andmed tõenäoliselt piisavalt suurt hulka võimalikke seisusid.
+Oletame, et tahad õpetada arvutile mängu mängima, näiteks malet või [Super Mariot](https://wikipedia.org/wiki/Super_Mario). Selleks et arvuti saaks mängu mängida, peab ta igas mänguolukorras ennustama, millise käigu teha. See võib näida klassifitseerimisülesandena, kuid seda see pole, sest meil pole andmestikku, mis sisaldaks mänguolukordi ja neile vastavaid käike. Kuigi meil võib olla andmeid olemasolevate malepartiide või Super Mariot mängivate mängijate salvestiste näol, ei kata need tõenäoliselt piisavalt suurt hulka võimalikke mänguolukordi.
 
-Selle asemel, et otsida olemasolevaid mänguandmeid, põhineb **Tugevdusõpe** (RL) ideel *lasta arvutil mängida* mitu korda ja jälgida tulemust. Seega, et rakendada tugevdusõpet, vajame kahte asja:
+Selle asemel et otsida olemasolevaid mänguandmeid, **tugevdusõpe** ((RL)) põhineb ideel, et *arvuti mängib* palju kordi ning me jälgime tulemust. Seega vajame tugevdusõppe rakendamiseks kahte asja:
 
-- **Keskkonda** ja **simulaatorit**, mis võimaldavad meil mängu mitu korda mängida. See simulaator määratleks kõik mängureeglid, samuti võimalikud seisud ja tegevused.
+- **keskkonda** ja **simulaatorit,** mis võimaldavad meil mängu mitu korda mängida. See simulaator määratleks kõik mängureeglid ning võimalikud mänguolukorrad ja käigud.
 
-- **Tasu funktsiooni**, mis ütleks meile, kui hästi meil iga käigu või mängu ajal läks.
+- **tasufunktsiooni,**, mis ütleks meile, kui hästi meil iga käigu või mängu jooksul läks.
 
-Peamine erinevus teiste masinõppe tüüpide ja RL vahel on see, et RL-is me tavaliselt ei tea, kas võidame või kaotame, kuni mäng on lõppenud. Seega ei saa me öelda, kas teatud käik iseenesest on hea või mitte - me saame tasu alles mängu lõpus. Meie eesmärk on kujundada algoritme, mis võimaldavad meil treenida mudelit ebakindlates tingimustes. Õpime tundma ühte RL algoritmi, mida nimetatakse **Q-õppeks**.
+Peamine erinevus teiste masinõppe tüüpide ja RL-i vahel on see, et RL-i puhul ei tea me tavaliselt, kas võidame või kaotame, enne kui mäng on lõppenud. Seega ei saa me öelda, kas üks konkreetne käik on hea või mitte – tasu saame alles mängu lõpus. Meie eesmärk on kavandada algoritme, mis võimaldavad mudelit treenida ebakindlates tingimustes. Õpime tundma üht RL-algoritmi, mida nimetatakse **Q-õppeks**.
 
 ## Õppetunnid
 
 1. [Sissejuhatus tugevdusõppesse ja Q-õppesse](1-QLearning/README.md)
-2. [Simulatsioonikeskkonna kasutamine Gymis](2-Gym/README.md)
+2. [Gymnasiumi simulatsioonikeskkonna kasutamine](2-Gym/README.md)
 
 ## Autorid
 
-"Sissejuhatus tugevdusõppesse" on kirjutatud ♥️ poolt [Dmitry Soshnikov](http://soshnikov.com)
+„Sissejuhatuse tugevdusõppesse” kirjutas ♥️ [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

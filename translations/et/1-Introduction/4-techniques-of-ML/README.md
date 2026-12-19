@@ -1,125 +1,125 @@
 # Masinõppe tehnikad
 
-Masinõppemudelite loomise, kasutamise ja hooldamise protsess ning andmed, mida nad kasutavad, on väga erinev paljudest teistest arendusvoogudest. Selles õppetükis demüstifitseerime protsessi ja anname ülevaate peamistest tehnikatest, mida on vaja teada. Sa:
+Masinõppemudelite ja nende kasutatavate andmete loomise, kasutamise ning hooldamise protsess erineb paljudest teistest arendustöövoogudest märkimisväärselt. Selles õppetunnis selgitame protsessi ning kirjeldame peamisi tehnikaid, mida pead teadma. Sa saad:
 
-- Mõistad masinõppe alusprotsesse ülevaatlikult.
-- Uurite põhimõisteid nagu „mudelid“, „ennustused“ ja „õppematerjalid“.
+- üldise arusaama masinõppe aluseks olevatest protsessidest.
+- tutvuda põhimõistetega, nagu „mudelid“, „ennustused“ ja „treeningandmed“.
 
-## [Eelõppe viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Eeltest](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML algajatele - Masinõppe tehnikad](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML algajatele - Masinõppe tehnikad")
+[![Masinõppe tehnikad algajatele](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata lühikest videot, mis läbib selle õppetüki.
+> 🎥 Selle õppetunni lühivideo vaatamiseks klõpsa ülaloleval pildil.
 
 ## Sissejuhatus
 
-Kõrgemal tasemel koosneb masinõppe (ML) protsesside loomine mitmest etapist:
+Üldiselt koosneb masinõppe loomise kunst (ML) protsess mitmest etapist:
 
-1. **Küsimuse valimine**. Enamik ML protsesse algab küsimusest, millele ei saa vastata lihtsa tingimusprogrammi või reeglitel põhineva mootoriga. Need küsimused keerlevad sageli andmekogumi põhjal tehtavate ennustuste ümber.
-2. **Andmete kogumine ja ettevalmistamine**. Küsimusele vastamiseks on vaja andmeid. Andmete kvaliteet ja mõnikord ka hulk määravad, kui hästi saate oma algset küsimust vastata. Andmete visualiseerimine on selle etapi oluline osa. Käesolev etapp hõlmab ka andmete jagamist treening- ja testimisrühmadeks mudeli ehitamiseks.
-3. **Õppemeetodi valimine**. Sõltuvalt küsimusest ja andmete olemusest peate valima, kuidas mudelit treenida, et kõige paremini andmeid kajastada ja teha täpseid ennustusi. See on ML protsessi osa, mis nõuab eriteadmisi ja sageli ka rohkelt katsetamist.
-4. **Mudeli treenimine**. Kasutades treeningandmeid, kasutate erinevaid algoritme, et treenida mudelit, mis tunneb ära mustreid andmetes. Mudel võib kasutada sisemisi kaalusid, mida saab kohandada, et anda teatud andmeosadele eelistust parema mudeli loomiseks.
-5. **Mudeli hindamine**. Kasutate esmakordselt nägemata andmeid (testandmed) oma kogumist, et näha, kuidas mudel toimib.
-6. **Parameetrite häälestamine**. Tuginedes mudeli jõudlusele, saate protsessi läbi teha uuesti, kasutades erinevaid parameetreid või muutujaid, mis kontrollivad algoritmide käitumist mudeli treenimiseks.
-7. **Ennustamine**. Kasutage uusi sisendeid, et testida mudeli täpsust.
+1. **Otsusta, millisele küsimusele vastata**. Enamik masinõppeprotsesse algab küsimusest, millele ei saa vastata lihtsa tingimusprogrammi või reeglipõhise süsteemiga. Need küsimused puudutavad sageli andmekogumi põhjal tehtavaid ennustusi.
+2. **Kogu ja valmista andmed ette**. Küsimusele vastamiseks on vaja andmeid. Andmete kvaliteet ja mõnikord ka hulk määravad, kui hästi suudad algsele küsimusele vastata. Andmete visualiseerimine on selle etapi oluline osa. Selles etapis jagatakse andmed ka treening- ja testandmeteks, mille põhjal mudel luua.
+3. **Vali treeningmeetod**. Olenevalt küsimusest ja andmete laadist tuleb valida, kuidas mudelit treenida, et see peegeldaks andmeid võimalikult hästi ja teeks nende põhjal täpseid ennustusi. See on masinõppeprotsessi osa, mis nõuab eriteadmisi ja sageli märkimisväärselt katsetamist.
+4. **Treeni mudelit**. Mudel õpib treeningandmete põhjal eri algoritmide abil andmetes mustreid ära tundma. Mudel võib kasutada sisemisi kaalusid, mida saab kohandada nii, et mõned andmeosad mõjutaksid tulemust teistest rohkem, ning seeläbi parema mudeli luua.
+5. **Hinda mudelit**. Kasuta seni nägemata andmeid (oma testandmeid) kogutud andmestikust, et näha, kuidas mudel toimib.
+6. **Parameetrite häälestamine**. Mudeli toimivuse põhjal saad protsessi korrata, kasutades teistsuguseid parameetreid ehk muutujaid, mis juhivad mudeli treenimiseks kasutatavate algoritmide käitumist.
+7. **Tee ennustusi**. Kasuta uusi sisendeid, et kontrollida mudeli täpsust.
 
-## Millist küsimust küsida
+## Millist küsimust esitada
 
-Arvutid on eriti osavad varjatud mustrite avastamisel andmetes. See omadus on väga kasulik teadlastele, kellel on küsimusi antud valdkonna kohta, millele ei saa lihtsalt tingimusel põhineva reeglimootoriga vastata. Näiteks aktuaariülesandes võib andmeteadlane koostada käsitsi loodud reegleid suitsetajate ja mitte-suitsetajate suremuse kohta.
+Arvutid on eriti osavad andmetes peituvate mustrite avastamisel. See omadus on väga kasulik teadlastele, kellel on mõne valdkonna kohta küsimusi, millele ei saa hõlpsasti vastata tingimuspõhiste reeglite süsteemi loomisega. Näiteks aktuaarse ülesande puhul võiks andmeteadlane käsitsi koostada reeglid suitsetajate ja mittesuitsetajate suremuse kohta.
 
-Kui võetakse arvesse palju teisi muutujaid, võib masinõppemudel olla efektiivsem tulevaste suremusmäärade ennustamiseks varasema terviseandmete põhjal. Rõõmsam näide võib olla aprilli kuu ilmaennustuse tegemine antud asukoha kohta, põhinedes andmetel, mis sisaldavad laiust, pikkust, kliimamuutust, lähedust ookeanile, jetivoolu mustreid ja palju muud.
+Kui aga arvesse võtta palju muid muutujaid, võib masinõppemudel olla tõhusam viis tulevase suremuse ennustamiseks varasema terviseajaloo põhjal. Rõõmsam näide oleks aprillikuu ilma ennustamine mingis kindlas kohas andmete põhjal, mis hõlmavad laius- ja pikkuskraadi, kliimamuutusi, ookeani lähedust, jugavoolu mustreid ja muud.
 
-✅ See [slaidikomplekt](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) ilma mudelite kohta pakub ajaloolist perspektiivi masinõppe kasutamise kohta ilmaanalüüsis.  
+✅ See [slaidiesitlus](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) ilmamudelite kohta annab ajaloolise ülevaate masinõppe kasutamisest ilma analüüsimisel.  
 
-## Enne ehitamise ülesanded
+## Ettevalmistavad ülesanded
 
-Enne mudeli ehitamise alustamist tuleb sooritada mitu ülesannet. Selleks, et testida oma küsimust ja vormida hüpoteesi mudeli ennustuste põhjal, peate kindlaks tegema ja seadistama mitmed elemendid.
+Enne mudeli loomise alustamist tuleb teha mitu ettevalmistustööd. Küsimuse kontrollimiseks ja mudeli ennustustele tugineva hüpoteesi sõnastamiseks pead tuvastama ja seadistama mitu elementi.
 
 ### Andmed
 
-Et küsimusele kindlusega vastata, on vaja head kogust andmeid õiges formaadis. Sel hetkel tuleb teha kaks asja:
+Küsimusele piisava kindlusega vastamiseks on vaja piisavalt palju õiget tüüpi andmeid. Selles etapis tuleb teha kaks asja:
 
-- **Koguge andmed**. Pidades meeles eelmist õppetundi õiglusest andmeanalüüsis, koguge andmed hoolikalt. Olge teadlik andmete allikatest, võimalike kallutatuste olemasolust ja dokumenteerige selle päritolu.
-- **Valmistage andmed ette**. Andmete ettevalmistamise protsessis on mitu sammu. Võite vajada andmete kogumist ja normaliseerimist, kui need pärinevad erinevatest allikatest. Andmete kvaliteeti ja hulka saab parandada erinevate meetoditega, näiteks konverteerides stringid numbriteks (nagu teeme [klastris](../../5-Clustering/1-Visualize/README.md)). Samuti võite genereerida uusi andmeid, lähtudes algsetest andmetest (nagu teeme [klassifitseerimises](../../4-Classification/1-Introduction/README.md)). Andmeid saab puhastada ja redigeerida (nagu teeme enne [veebirakenduse](../../3-Web-App/README.md) õpetust). Lõpuks võib olla vajalik andmete juhuslikustamine ja segamine, sõltuvalt teie õppetehnikatest.
+- **Kogu andmeid**. Andmeanalüüsi õigluse teemal eelmist õppetundi meeles pidades kogu andmeid hoolikalt. Tee kindlaks nende allikad, võimalikud kallutatused ning dokumenteeri nende päritolu.
+- **Valmista andmed ette**. Andmete ettevalmistamisel tuleb teha mitu sammu. Kui andmed pärinevad eri allikatest, võib olla vaja need kokku koondada ja normaliseerida. Andmete kvaliteeti ja hulka saab parandada mitmesuguste meetoditega, näiteks stringide arvudeks teisendamisega (nagu me teeme [Klasterdamise](../../5-Clustering/1-Visualize/README.md))õppetunnis. Samuti võid algandmete põhjal uusi andmeid luua (nagu me teeme [Klassifitseerimise](../../4-Classification/1-Introduction/README.md))õppetunnis. Andmeid saab puhastada ja muuta (nagu teeme enne [veebirakenduse](../../3-Web-App/README.md) õppetundi). Olenevalt treeningmeetoditest võib olla vaja andmed ka juhuslikku järjekorda panna ja segada.
 
-✅ Pärast andmete kogumist ja töötlemist võtke hetk, et hinnata, kas andmete kuju võimaldab teil esitatud küsimusele vastata. Võib-olla ei sobi andmed teie ülesande jaoks hästi, nagu avastame meie [klastrite](../../5-Clustering/1-Visualize/README.md) õppetundides!
+✅ Pärast andmete kogumist ja töötlemist vaata, kas nende kuju võimaldab sul soovitud küsimusele vastata. Võib selguda, et andmed ei sobi sinu ülesande jaoks hästi, nagu näeme [Klasterdamise](../../5-Clustering/1-Visualize/README.md) õppetundides!
 
-### Tunnused ja sihtmärk
+### Tunnused ja sihtmuutuja
 
-[Tunnus](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) on andmete mõõdetav omadus. Paljudes andmekogumites väljendub see veerupäisena nagu „kuupäev“, „suurus“ või „värv“. Teie tunnuse muutuja, tavaliselt koodis tähistatud `X`-ga, esindab sisendmuutujat, mida kasutatakse mudeli treenimiseks.
+Üks [tunnus](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) on sinu andmete mõõdetav omadus. Paljudes andmestikes on see esitatud veerupäisena, näiteks „kuupäev“, „suurus“ või „värv“. Tunnusmuutuja, mida tavaliselt tähistatakse `X` koodis, on sisendmuutuja, mida kasutatakse mudeli treenimiseks.
 
-Sihtmärk on see, mida püüate ennustada. Sihtmärk, tavaliselt tähistatud koodis `y`-ga, esindab küsimusele, mida esitate oma andmetele, vastust: detsembris, mis värvi kõrvitsad on odavaimad? San Franciscos, millistel linnaosadel on parim kinnisvara hind? Mõnikord nimetatakse sihtmärki ka sildi atribuudi nimega.
+Sihtmuutuja on see, mida püüad ennustada. Sihtmuutuja, mida tavaliselt tähistatakse `y` koodis, on vastus küsimusele, mida soovid andmetele esitada: millist **värvi** kõrvitsad detsembris kõige odavamad on? Millistes San Francisco linnaosades on kinnisvara **hind**? Mõnikord nimetatakse sihtmuutujat ka tunnussildiks.
 
-### Tunnuse muutuja valimine
+### Tunnusmuutuja valimine
 
-🎓 **Tunnuse valik ja tunnuse ekstraheerimine** Kuidas valida muutuja mudeli ehitamisel? Tõenäoliselt läbite tunnuse valiku või tunnuse ekstraheerimise protsessi, et valida kõige sobivamad muutujad parima jõudlusega mudeli jaoks. Need pole siiski sama asi: "Tunnuse ekstraheerimine loob uusi tunnuseid originaaltunnuste funktsioonidest, samas kui tunnuse valik tagastab tunnuste alamhulga." ([allikas](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Tunnuste valimine ja tunnuste eraldamine** Kuidas teada, millist muutujat mudelit luues valida? Tõenäoliselt valid sobivaima mudeli jaoks õiged muutujad tunnuste valimise või tunnuste eraldamise teel. Need pole siiski üks ja sama: „Tunnuste eraldamisel luuakse algsete tunnuste funktsioonide põhjal uued tunnused, tunnuste valimisel aga valitakse tunnuste alamhulk.“ ([allikas](https://wikipedia.org/wiki/Feature_selection))
 
 ### Visualiseeri oma andmeid
 
-Andmeteadlase tööriistakasti oluline aspekt on võime visualiseerida andmeid, kasutades mitmeid suurepäraseid raamistikke nagu Seaborn või MatPlotLib. Andmete visuaalne esitamine võib aidata teil avastada varjatud korrelatsioone, mida saate ära kasutada. Teie visualiseeringud võivad aidata ka avastada kallutatust või ebatasakaalustatud andmeid (nagu avastame [klassifitseerimises](../../4-Classification/2-Classifiers-1/README.md)).
+Andmeteadlase tööriistakomplekti oluline osa on võime andmeid visualiseerida, kasutades suurepäraseid teeke, nagu Seaborn või MatPlotLib. Andmete visuaalne esitamine võib aidata avastada varjatud seoseid, mida saad ära kasutada. Visualiseeringud võivad samuti aidata tuvastada kallutatust või tasakaalustamata andmeid (nagu näeme [Klassifitseerimise](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Jagage oma andmekogum
+### Jaga andmestik osadeks
 
-Enne treenimist peate jagama oma andmekogu kahte või enamasse ebavõrdsesse ossa, mis siiski andmeid hästi esindavad.
+Enne treenimist tuleb andmestik jagada kaheks või enamaks eri suurusega osaks, mis esindavad andmeid siiski hästi.
 
-- **Treening**. See osa andmekogumist sobitub mudeliga selle treenimiseks. See komplekt moodustab enamikku algsest andmekogumist.
-- **Testimine**. Testandmekogu on sõltumatu andmed rühm, sageli kogutud algsetest andmetest, mida kasutatakse ehitatud mudeli jõudluse kinnitamiseks.
-- **Kinnitamine**. Kinnitamise komplekt on väiksem sõltumatu näidiste kogum, mida kasutatakse mudeli hüperparameetrite või arhitektuuri häälestamiseks mudeli parandamiseks. Sõltuvalt andmete suurusest ja küsimusest, mida esitate, ei pruugi olla vaja seda kolmandat komplekti luua (nagu märgime [aegrea ennustamises](../../7-TimeSeries/1-Introduction/README.md)).
+- **Treeningandmed**. Seda andmestiku osa kasutatakse mudeli treenimiseks. See moodustab suurema osa algsest andmestikust.
+- **Testandmed**. Testandmestik on sõltumatu andmerühm, mis on sageli kogutud algandmetest ja mille abil kontrollitakse loodud mudeli toimivust.
+- **Valideerimine**. Valideerimiskogum on väiksem sõltumatu näidete kogum, mida kasutatakse mudeli hüperparameetrite või arhitektuuri häälestamiseks ja mudeli täiustamiseks. Olenevalt andmete hulgast ja esitatud küsimusest ei pruugi seda kolmandat kogumit vaja minna (nagu märgime [aegridade prognoosimise](../../7-TimeSeries/1-Introduction/README.md)).
 
-## Mudeli ehitamine
+## Mudeli loomine
 
-Kasutades treeningandmeid, on eesmärgiks ehitada mudel ehk statistiline andmete esitlus, kasutades erinevaid algoritme selle **treenimiseks**. Mudeli treenimine eksponeerib seda andmetele ja võimaldab tal teha oletusi avastatud mustrite kohta, kinnitada neid ja vastu võtta või tagasi lükata.
+Treeningandmete abil on sinu eesmärk luua mudel ehk oma andmete statistiline esitus, kasutades selleks eri algoritme, et seda **treenida** . Mudeli treenimisel antakse sellele andmeid ja lastakse teha oletusi leitud mustrite kohta, neid mustreid kontrollida ning kas kinnitada või tagasi lükata.
 
-### Õppemeetodi valimine
+### Vali treeningmeetod
 
-Sõltuvalt küsimusest ja andmete olemusest valite, kuidas mudelit treenida. Läbides [Scikit-learni dokumentatsiooni](https://scikit-learn.org/stable/user_guide.html) – mida selles kursuses kasutame – saate uurida mitmeid viise, kuidas mudelit treenida. Oma kogemuse põhjal võib teil olla vaja proovida mitut erinevat meetodit parima mudeli ehitamiseks. Tõenäoliselt läbite protsessi, kus andmeteadlased hindavad mudeli jõudlust, pakkudes sellele nägemata andmeid, kontrollides täpsust, kallutatust ja muid kvaliteeti halvendavaid tegureid ning valides ülesande jaoks kõige sobivama õppemeetodi.
+Olenevalt küsimusest ja andmete laadist valid mudeli treenimiseks sobiva meetodi. Sirvides [Scikit-learni dokumentatsiooni](https://scikit-learn.org/stable/user_guide.html) — mida selles kursuses kasutame — saad tutvuda paljude mudeli treenimise viisidega. Olenevalt oma kogemustest pead võib-olla proovima mitut meetodit, et luua parim mudel. Tõenäoliselt hindavad andmeteadlased mudeli toimivust sellele seni nägemata andmeid ette andes, kontrollivad täpsust, kallutatust ja muid kvaliteeti halvendavaid probleeme ning valivad käsiloleva ülesande jaoks sobivaima treeningmeetodi.
 
-### Mudeli treenimine
+### Treeni mudelit
 
-Varustatuna treeningandmetega olete valmis mudelit „sobitama“. Paljuski leiab paljudes ML raamistikus koodi 'model.fit' – just sel hetkel saadate oma tunnuse muutuja väärtuste massiivi (tavaliselt 'X') ja sihtmuutuja (tavaliselt 'y').
+Treeningandmed olemas, saad mudeli loomiseks need sobitada. Paljudes masinõppeteekides kohtad koodi „model.fit“ — just siis edastad tunnusmuutuja väärtuste massiivina (tavaliselt „X“) ja sihtmuutuja (tavaliselt „y“).
 
-### Mudeli hindamine
+### Hinda mudelit
 
-Kui treenimisprotsess on lõpule jõudnud (suurte mudelite treenimine võib võtta mitu iteratsiooni ehk "epohhi"), saate mudeli kvaliteeti hinnata, kasutades testandmeid tema jõudluse mõõtmiseks. Need andmed on alamhulk algsetest andmetest, mida mudel pole varem analüüsinud. Saate printida mudeli kvaliteedi mõõdikute tabeli.
+Kui treening on lõppenud (suure mudeli treenimiseks võib kuluda palju iteratsioone ehk epohhe), saad testandmete abil mudeli kvaliteeti hinnata. Need andmed on algse andmestiku alamhulk, mida mudel pole varem analüüsinud. Saad väljastada tabeli mudeli kvaliteedinäitajatega.
 
 🎓 **Mudeli sobitamine**
 
-Masinõppe kontekstis viitab mudeli sobitamine mudeli aluseks oleva funktsiooni täpsusele, kui ta proovib analüüsida andmeid, millega tal veel kogemusi pole.
+Masinõppe kontekstis tähendab mudeli sobitamine selle aluseks oleva funktsiooni täpsust, kui mudel analüüsib andmeid, mida ta varem näinud pole.
 
-🎓 **Alasobitamine** ja **ülesobitamine** on levinud probleemid, mis vähendavad mudeli kvaliteeti, kui mudel kas ei sobitu piisavalt hästi või sobitub liiga täpselt. Selline olukord põhjustab, et mudel teeb ennustusi kas liiga rangelt või liiga vabalt sobitudes oma treeningandmetega. Ülesobitatud mudel ennustab treeningandmeid liiga hästi, kuna on õppinud andmete detailid ja müra liiga põhjalikult. Alasobitatud mudel ei ole täpne, kuna ei suuda täpselt analüüsida ei oma treeningandmeid ega ka varem "nägemata" andmeid.
+🎓 **Alasobitamine** ja **ülesobitamine** on levinud probleemid, mis halvendavad mudeli kvaliteeti: mudel sobitub andmetega kas liiga vähe või liiga hästi. Seetõttu on mudeli ennustused treeningandmetega kas liiga tihedalt või liiga lõdvalt seotud. Ülesobitatud mudel ennustab treeningandmeid liiga hästi, sest on õppinud nende üksikasju ja müra liigagi hästi. Alasobitatud mudel pole täpne, sest ei suuda täpselt analüüsida ei treeningandmeid ega andmeid, mida ta pole veel „näinud“.
 
 ![ülesobitatud mudel](../../../../translated_images/et/overfitting.1c132d92bfd93cb6.webp)
-> Infograafika autor: [Jen Looper](https://twitter.com/jenlooper)
+> Infograafika autor [Jen Looper](https://twitter.com/jenlooper)
 
 ## Parameetrite häälestamine
 
-Kui esmane treening on tehtud, jälgige mudeli kvaliteeti ja kaalutlege selle parandamist, häälestades selle „hüperparameetreid“. Selle protsessi kohta lugege rohkem [dokumentatsioonist](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Kui esmane treening on lõppenud, jälgi mudeli kvaliteeti ja mõtle selle parandamisele „hüperparameetreid“ muutes. Loe protsessi kohta lähemalt [dokumentatsioonist](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
 ## Ennustamine
 
-See on hetk, kus saate kasutada täiesti uusi andmeid, et testida mudeli täpsust. Rakendusliku ML keskkonnas, kus ehitate veebivarasid mudeli kasutamiseks tootmises, võib see protsess hõlmata kasutajasisendi kogumist (näiteks nupu vajutuse) muutuja seadmiseks ja mudelile edastamiseks inferentsiks ehk hinnanguks.
+Nüüd saad mudeli täpsuse kontrollimiseks kasutada täiesti uusi andmeid. Rakendusliku masinõppe puhul, kui lood mudelit tootmises kasutavaid veebirakendusi, võib see protsess hõlmata kasutaja sisendi kogumist (näiteks nupuvajutust) muutuja määramiseks ja mudelile järelduse tegemiseks või hindamiseks saatmiseks.
 
-Nendes õppetundides avastate, kuidas neid samme kasutada ettevalmistamiseks, ehitamiseks, testimiseks, hindamiseks ja ennustamiseks – kõik need on andmeteadlase žestid ja palju muud – kui te arendate end ‘täispaketi’ masinõppe inseneriks.
+Nendes õppetundides saad teada, kuidas neid samme kasutada ettevalmistamiseks, loomiseks, testimiseks, hindamiseks ja ennustamiseks — kõigeks, mida andmeteadlane teeb, ja enamakski, kui jätkad teekonda täispinu masinõppeinseneriks saamise poole.
 
 ---
 
 ## 🚀Väljakutse
 
-Joonista vooskeem, mis peegeldab masinõppe praktikandi samme. Kus sa hetkel protsessis seisad? Kus arvad, et võivad tekkida raskused? Mis tundub sulle kerge?
+Joonista vooskeem, mis kajastab masinõppe praktikandi töö etappe. Kus sa enda arvates praegu selles protsessis oled? Millises osas võib sul raskusi tekkida? Mis tundub lihtne?
 
-## [Pärastloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Järeltund](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Kordamine ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Otsi internetist intervjuusid andmeteadlastega, kes räägivad oma igapäevatööst. Siin on [üks](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Otsi internetist intervjuusid andmeteadlastega, kes räägivad oma igapäevatööst. Siin on [üks näide](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
-## Kodune ülesanne
+## Ülesanne
 
 [Intervjueeri andmeteadlast](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame täpsust, palun pange tähele, et automatiseeritud tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument oma emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste ega valesti tõlgendamise eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

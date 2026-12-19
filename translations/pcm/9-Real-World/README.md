@@ -1,25 +1,25 @@
-# Postscript: Real world applications of classic machine learning
+# Postscript: How dem dey use classic machine learning for real life
 
-For dis part of di curriculum, you go sabi some real-world ways wey dem dey use classical ML. We don waka internet well well find whitepapers and articles wey talk about how dem don use dis strategies, we dey try avoid neural networks, deep learning and AI as much as we fit. You go learn how ML dey work for business systems, ecological applications, finance, arts and culture, and plenty other areas.
+For dis part of curriculum, dem go introduce you to some real-life ways wey people dey use classical ML. We don search internet well-well to find white papers and articles about how people don use these methods, and we avoid neural networks, deep learning, and AI as much as we fit. Learn how people dey use ML for business systems, ecological applications, finance, arts and culture, and plenty more.
 
 ![chess](../../../translated_images/pcm/chess.e704a268781bdad8.webp)
 
-> Foto by <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> for <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto wey <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> take for <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Lesson
 
-1. [Real-World Applications for ML](1-Applications/README.md)
-2. [Model Debugging in Machine Learning using Responsible AI dashboard components](2-Debugging-ML-Models/README.md)
+1. [How dem dey use ML for real life](1-Applications/README.md)
+2. [How to debug models for Machine Learning with Responsible AI dashboard components](2-Debugging-ML-Models/README.md)
 
 ## Credits
 
-"Real-World Applications" na work wey team of people write, including [Jen Looper](https://twitter.com/jenlooper) and [Ornella Altunyan](https://twitter.com/ornelladotcom).
+Team of people write “Real-World Applications,” and some of dem na [Jen Looper](https://twitter.com/jenlooper) plus [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Model Debugging in Machine Learning using Responsible AI dashboard components" na work wey [Ruth Yakubu](https://twitter.com/ruthieyakubu) write.
+Na [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di main source wey you go trust. For important information, e better make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

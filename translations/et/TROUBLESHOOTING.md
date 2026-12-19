@@ -1,33 +1,33 @@
 # Tõrkeotsingu juhend
 
-See juhend aitab lahendada levinumaid probleeme, mis võivad tekkida algajatele mõeldud masinõppe õppekava kasutamisel. Kui siit lahendust ei leia, vaadake meie [Discordi arutelusid](https://aka.ms/foundry/discord) või [avage probleem](https://github.com/microsoft/ML-For-Beginners/issues).
+See juhend aitab lahendada levinud probleeme, mis võivad tekkida algajatele mõeldud masinõppe õppekava läbimisel. Kui te siit lahendust ei leia, vaadake palun meie [Discordi arutelusid](https://aka.ms/foundry/discord) või [teatage probleemist](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Sisukord
 
-- [Paigaldusprobleemid](../..)
-- [Jupyter Notebooki probleemid](../..)
-- [Pythoni pakettide probleemid](../..)
-- [R-keskkonna probleemid](../..)
-- [Viktoriinirakenduse probleemid](../..)
-- [Andmete ja failiteede probleemid](../..)
-- [Levinud veateated](../..)
-- [Jõudlusprobleemid](../..)
-- [Keskkond ja konfiguratsioon](../..)
+- [Paigaldamisega seotud probleemid](#installation-issues)
+- [Jupyter Notebooki probleemid](#jupyter-notebook-issues)
+- [Pythoni pakettidega seotud probleemid](#python-package-issues)
+- [R-keskkonna probleemid](#r-environment-issues)
+- [Viktoriinirakenduse probleemid](#quiz-application-issues)
+- [Andmete ja failiteede probleemid](#data-and-file-path-issues)
+- [Levinud veateated](#common-error-messages)
+- [Jõudlusprobleemid](#performance-issues)
+- [Keskkond ja konfiguratsioon](#environment-and-configuration)
 
 ---
 
-## Paigaldusprobleemid
+## Paigaldamisega seotud probleemid
 
 ### Pythoni paigaldamine
 
 **Probleem**: `python: command not found`
 
 **Lahendus**:
-1. Paigalda Python 3.8 või uuem versioon [python.org](https://www.python.org/downloads/) lehelt.
-2. Kontrolli paigaldust: `python --version` või `python3 --version`.
-3. macOS/Linuxi puhul võib olla vajalik kasutada `python3` asemel `python`.
+1. Paigaldage Python 3.11 või uuem versioon saidilt [python.org](https://www.python.org/downloads/)
+2. Kontrollige paigaldust: `python --version` või `python3 --version`
+3. macOS-is/Linuxis peate võib-olla kasutama `python3` asemel `python`
 
-**Probleem**: Mitme Pythoni versiooni konfliktid
+**Probleem**: Mitu Pythoni versiooni põhjustavad konflikte
 
 **Lahendus**:
 ```bash
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **Lahendus**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -70,13 +70,14 @@ jupyter notebook --browser=chrome
 
 ### R-i paigaldamine
 
-**Probleem**: R-pakette ei saa paigaldada
+**Probleem**: R-i pakette ei õnnestu paigaldada
 
 **Lahendus**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -95,58 +96,58 @@ IRkernel::installspec(user = TRUE)
 
 ## Jupyter Notebooki probleemid
 
-### Tuuma probleemid
+### Kerneli probleemid
 
-**Probleem**: Tuum jookseb pidevalt kokku või taaskäivitub
-
-**Lahendus**:
-1. Taaskäivita tuum: `Kernel → Restart`.
-2. Tühjenda väljund ja taaskäivita: `Kernel → Restart & Clear Output`.
-3. Kontrolli mäluprobleeme (vt [Jõudlusprobleemid](../..)).
-4. Proovi käivitada lahtrid ükshaaval, et tuvastada probleemne kood.
-
-**Probleem**: Vale Pythoni tuum on valitud
+**Probleem**: Kernel jookseb pidevalt kokku või taaskäivitub
 
 **Lahendus**:
-1. Kontrolli praegust tuuma: `Kernel → Change Kernel`.
-2. Vali õige Pythoni versioon.
-3. Kui tuum puudub, loo see:
+1. Taaskäivitage kernel: `Kernel → Restart`
+2. Tühjendage väljund ja taaskäivitage: `Kernel → Restart & Clear Output`
+3. Kontrollige mäluprobleeme (vt [Jõudlusprobleemid](#performance-issues))
+4. Probleemse koodi tuvastamiseks proovige käivitada lahtreid ükshaaval
+
+**Probleem**: Valitud on vale Pythoni kernel
+
+**Lahendus**:
+1. Kontrollige praegust kernelit: `Kernel → Change Kernel`
+2. Valige õige Pythoni versioon
+3. Kui kernel puudub, looge see:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Probleem**: Tuum ei käivitu
+**Probleem**: Kernel ei käivitu
 
 **Lahendus**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebooki lahtrite probleemid
+### Märkmiku lahtrite probleemid
 
-**Probleem**: Lahtrid töötavad, kuid ei näita väljundit
-
-**Lahendus**:
-1. Kontrolli, kas lahter on endiselt töös (otsige `[*]` indikaatorit).
-2. Taaskäivita tuum ja käivita kõik lahtrid: `Kernel → Restart & Run All`.
-3. Kontrolli brauseri konsooli JavaScripti vigade osas (F12).
-
-**Probleem**: Lahtrid ei tööta - "Run" klõpsamisel ei reageeri
+**Probleem**: Lahtrid töötavad, kuid väljundit ei kuvata
 
 **Lahendus**:
-1. Kontrolli, kas Jupyteri server töötab endiselt terminalis.
-2. Värskenda brauseri lehte.
-3. Sulge ja ava notebook uuesti.
-4. Taaskäivita Jupyteri server.
+1. Kontrollige, kas lahter töötab endiselt (otsige `[*]` tähist)
+2. Taaskäivitage kernel ja käivitage kõik lahtrid: `Kernel → Restart & Run All`
+3. Kontrollige brauseri konsoolist JavaScripti vigu (F12)
+
+**Probleem**: Lahtrite käivitamine ei õnnestu – nupul „Käivita“ klõpsamisel ei juhtu midagi
+
+**Lahendus**:
+1. Kontrollige, kas Jupyteri server töötab terminalis endiselt
+2. Värskendage brauseri lehte
+3. Sulgege märkmik ja avage see uuesti
+4. Taaskäivitage Jupyteri server
 
 ---
 
-## Pythoni pakettide probleemid
+## Pythoni pakettidega seotud probleemid
 
 ### Importimise vead
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Lahendus**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Probleem**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Lahendus**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Versioonikonfliktid
 
-**Probleem**: Paketi versiooni ühilduvuse vead
+**Probleem**: Pakettide versioonide ühildumatuse vead
 
 **Lahendus**:
 ```bash
@@ -181,24 +182,26 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Probleem**: `pip install` ebaõnnestub õiguste vigade tõttu
+**Probleem**: `pip install` annab õiguste vea
 
 **Lahendus**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### Andmete laadimise probleemid
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### Pakettide paigaldamine
 
-**Probleem**: Paketi paigaldamine ebaõnnestub kompileerimisvigade tõttu
+**Probleem**: Paketi paigaldamine nurjub kompileerimisvigade tõttu
 
 **Lahendus**:
 ```r
@@ -244,29 +247,25 @@ R.version.string
 
 **Lahendus**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdowni probleemid
 
-**Probleem**: RMarkdown ei renderdu
+**Probleem**: RMarkdowni renderdamine ei õnnestu
 
 **Lahendus**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -275,9 +274,9 @@ tinytex::install_tinytex()
 
 ## Viktoriinirakenduse probleemid
 
-### Ehitamine ja paigaldamine
+### Järk ja paigaldamine
 
-**Probleem**: `npm install` ebaõnnestub
+**Probleem**: `npm install` nurjub
 
 **Lahendus**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Ehitamisvead
+### Järgu vead
 
-**Probleem**: `npm run build` ebaõnnestub
+**Probleem**: `npm run build` nurjub
 
 **Lahendus**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**Probleem**: Lintimise vead takistavad ehitamist
+**Probleem**: Lintimise vead takistavad järgu loomist
 
 **Lahendus**:
 ```bash
@@ -341,18 +340,18 @@ npm run lint -- --fix
 
 ## Andmete ja failiteede probleemid
 
-### Teede probleemid
+### Teeprobleemid
 
-**Probleem**: Andmefaile ei leita, kui käivitatakse notebooke
+**Probleem**: Märkmike käivitamisel ei leita andmefaile
 
 **Lahendus**:
-1. **Käivita notebooke alati nende kaustast**
+1. **Käivitage märkmikud alati nende asukohakaustast**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Kontrolli koodis suhtelisi teid**
+2. **Kontrollige koodis suhtelisi failiteid**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,7 +359,7 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Kasuta vajadusel absoluutseid teid**
+3. **Vajaduse korral kasutage absoluutseid failiteid**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -369,12 +368,12 @@ npm run lint -- --fix
 
 ### Puuduvad andmefailid
 
-**Probleem**: Andmefailid puuduvad
+**Probleem**: Andmestikufailid puuduvad
 
 **Lahendus**:
-1. Kontrolli, kas andmed peaksid olema repositooriumis - enamik andmestikke on kaasas.
-2. Mõned õppetunnid võivad nõuda andmete allalaadimist - vaata õppetunni README-d.
-3. Veendu, et oled tõmmanud viimased muudatused:
+1. Kontrollige, kas andmed peaksid olema hoidlas – enamik andmestikke on kaasas
+2. Mõne õppetunni jaoks tuleb andmed alla laadida – vaadake õppetunni README-faili
+3. Veenduge, et olete hankinud uusimad muudatused:
    ```bash
    git pull origin main
    ```
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### Mäluga seotud vead
 
-**Viga**: `MemoryError` või tuum jookseb andmete töötlemisel kokku
+**Viga**: `MemoryError` või kernel jookseb andmete töötlemisel kokku
 
 **Lahendus**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Konvergentsi hoiatused
+### Koondumishoiatused
 
 **Hoiatus**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Graafikute probleemid
+### Graafikute kuvamise probleemid
 
-**Probleem**: Graafikud ei ilmu Jupyteris
+**Probleem**: Jupyteris graafikuid ei kuvata
 
 **Lahendus**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**Probleem**: Seaborn graafikud näevad erinevad välja või annavad vigu
+**Probleem**: Seaborniga loodud graafikud näevad teistsugused välja või põhjustavad vigu
 
 **Lahendus**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode'i/kodeeringu vead
+### Unicode'i/kodeeringuvead
 
 **Probleem**: `UnicodeDecodeError` failide lugemisel
 
@@ -467,27 +466,27 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Jõudlusprobleemid
 
-### Aeglane notebookide täitmine
+### Märkmiku aeglane käivitamine
 
-**Probleem**: Notebookid töötavad väga aeglaselt
+**Probleem**: Märkmikud töötavad väga aeglaselt
 
 **Lahendus**:
-1. **Taaskäivita tuum, et vabastada mälu**: `Kernel → Restart`.
-2. **Sulge kasutamata notebookid**, et vabastada ressursse.
-3. **Kasuta testimiseks väiksemaid andmeproove**:
+1. **Vaba mälu vabastamiseks taaskäivitage kernel**: `Kernel → Restart`
+2. **Sulgege kasutamata märkmikud** ressursside vabastamiseks
+3. **Kasutage testimisel väiksemaid andmenäidiseid**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profiili oma koodi**, et leida kitsaskohad:
+4. **Profileerige oma koodi** kitsaskohtade leidmiseks:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Kõrge mälukasutus
+### Suur mälukasutus
 
-**Probleem**: Süsteemil saab mälu otsa
+**Probleem**: Süsteemi mälu hakkab otsa saama
 
 **Lahendus**:
 ```python
@@ -509,9 +508,9 @@ for batch in np.array_split(df, 10):
 
 ## Keskkond ja konfiguratsioon
 
-### Virtuaalse keskkonna probleemid
+### Virtuaalkeskkonna probleemid
 
-**Probleem**: Virtuaalset keskkonda ei saa aktiveerida
+**Probleem**: Virtuaalkeskkond ei aktiveeru
 
 **Lahendus**:
 ```bash
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Probleem**: Paketid on paigaldatud, kuid notebookis neid ei leita
+**Probleem**: Paketid on paigaldatud, kuid neid ei leita märkmikust
 
 **Lahendus**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Git-i probleemid
+### Giti probleemid
 
-**Probleem**: Ei saa viimaseid muudatusi tõmmata - liitmisvead
+**Probleem**: Uusimate muudatuste tõmbamine ei õnnestu – ühendamiskonfliktid
 
 **Lahendus**:
 ```bash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### VS Code integratsioon
+### VS Code'i integratsioon
 
-**Probleem**: Jupyter notebooke ei saa avada VS Code'is
+**Probleem**: Jupyteri märkmikud ei avane VS Code'is
 
 **Lahendus**:
-1. Paigalda VS Code'i Python laiendus.
-2. Paigalda VS Code'i Jupyteri laiendus.
-3. Vali õige Pythoni tõlk: `Ctrl+Shift+P` → "Python: Select Interpreter".
-4. Taaskäivita VS Code.
+1. Paigaldage VS Code'is Pythoni laiendus
+2. Paigaldage VS Code'is Jupyteri laiendus
+3. Valige õige Pythoni interpretaator: `Ctrl+Shift+P` → „Python: Select Interpreter“
+4. Taaskäivitage VS Code
 
 ---
 
-## Lisamaterjalid
+## Lisaressursid
 
-- **Discordi arutelud**: [Esita küsimusi ja jaga lahendusi #ml-for-beginners kanalil](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML algajatele moodulid](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Videotutvustused**: [YouTube'i esitusloend](https://aka.ms/ml-beginners-videos)
-- **Probleemide jälgija**: [Teata vigadest](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discordi arutelud**: [Esitage küsimusi ja jagage lahendusi kanalis #ml-for-beginners](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [Algajatele mõeldud masinõppe moodulid](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Videoõpetused**: [YouTube'i esitusloend](https://aka.ms/ml-beginners-videos)
+- **Probleemide jälgija**: [Teatage vigadest](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Kas probleemid püsivad?
+## Probleemid ei lahene ikka?
 
-Kui olete proovinud ülaltoodud lahendusi ja probleemid püsivad:
+Kui olete ülaltoodud lahendusi proovinud, kuid probleemid püsivad:
 
-1. **Otsi olemasolevaid probleeme**: [GitHubi probleemid](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Kontrolli Discordi arutelusid**: [Discordi arutelud](https://aka.ms/foundry/discord)
-3. **Ava uus probleem**: Lisa:
+1. **Otsige olemasolevatest probleemiteadetest**: [GitHubi probleemiteated](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Vaadake Discordi arutelusid**: [Discordi arutelud](https://aka.ms/foundry/discord)
+3. **Avage uus probleemiteade**: Lisage järgmine teave:
    - Teie operatsioonisüsteem ja versioon
-   - Python/R versioon
-   - Veateade (täielik jälg)
-   - Sammud probleemi taastamiseks
+   - Pythoni/R-i versioon
+   - Veateade (täielik virnajälg)
+   - Probleemi taastekitamise juhised
    - Mida olete juba proovinud
 
 Oleme siin, et aidata! 🚀
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,37 +1,37 @@
 # Introduction to clustering
 
-Clustering na kain [Unsupervised Learning](https://wikipedia.org/wiki/Unsupervised_learning) wey dey assume say dataset no get label or say im inputs no match any predefined outputs. E dey use different algorithms take sort through unlabeled data come give groupings based on patterns wey e sabi for the data. 
+Clustering na kind of [Unsupervised Learning](https://wikipedia.org/wiki/Unsupervised_learning) wey dey assume say dataset no get label or say e no match the inputs with outputs wey don set before. E dey use different algorithms take sort data wey no get label and group am according to patterns wey e see for the data. 
 
 [![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Click di picture wey dey above for video. As you dey study machine learning with clustering, enjoy some Nigerian Dance Hall tracks - dis na highly rated song from 2014 by PSquare.
+> 🎥 Click the image wey dey up for video. As you dey study machine learning with clustering, enjoy some Nigerian Dance Hall tracks - na highly rated song from 2014 by PSquare be this.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introduction
 
-[Clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) dey very useful for data exploration. Make we see if e fit help find trends and patterns for how Nigerian people dey consume music.
+[Clustering](https://doi.org/10.1007/978-0-387-30164-8_124) dey useful well-well for exploring data. Make we see whether e fit help discover trends and patterns for how Nigerian audiences dey listen to music.
 
-✅ Take one minute think about wetin you fit use clustering do. For real life, clustering dey happen anytime you get pile of laundry and you need to sort out your family members clothes 🧦👕👖🩲. For data science, clustering dey happen when you dey try analyze user preferences, or determine characteristics for any unlabeled dataset. Clustering, for one way, dey help make sense of chaos, like sock drawer.
+✅ Take one minute think about wetin person fit use clustering do. For real life, clustering dey happen any time you get plenty laundry and need sort your family members' clothes 🧦👕👖🩲. For data science, clustering dey happen when person dey try analyze wetin user like, or find the features of any dataset wey no get label. Clustering, somehow, dey help make sense from confusion, like sock drawer.
 
 [![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Click di picture wey dey above for video: MIT John Guttag dey introduce clustering
+> 🎥 Click the image wey dey up for video: John Guttag from MIT dey introduce clustering
 
-For professional side, clustering fit help determine tins like market segmentation, find which age group dey buy which item. Another use na anomaly detection, maybe to detect fraud from credit card transactions dataset. Or you fit use clustering find tumors inside medical scans batch. 
+For professional setting, person fit use clustering find things like market segmentation, or determine which age groups dey buy which items, for example. Another use na anomaly detection, maybe to detect fraud from dataset of credit card transactions. Or you fit use clustering find tumors for batch of medical scans. 
 
-✅ Think small about how clustering fit show for banking, e-commerce, or business setting.
+✅ Take one minute think about where you fit don see clustering 'in the wild', for bank, e-commerce, or business setting.
 
-> 🎓 Interesting, cluster analysis come from Anthropology and Psychology for 1930s. You fit imagine how dem fit use am?
+> 🎓 E interesting say cluster analysis start for Anthropology and Psychology fields for 1930s. You fit imagine how dem fit don use am?
 
-Alternatively, you fit use am group search results - by shopping links, images, or reviews, for example. Clustering dey useful if you get big dataset wey you want reduce and also perform detailed analysis, so you fit use am learn about data before you build other models.
+Another option, you fit use am group search results - for example, by shopping links, images, or reviews. Clustering dey useful when you get large dataset wey you wan reduce and do more detailed analysis on top, so person fit use the technique learn about data before dem build other models.
 
-✅ Once your data organize inside clusters, you assign am cluster Id, and dis technique fit help protect privacy for dataset; you fit refer to data point by cluster Id instead of using more sensitive identifiable data. You fit think why e good to use cluster Id instead of other cluster elements to identify am?
+✅ Once you don arrange your data into clusters, you go give am cluster Id, and this technique fit help protect the privacy of dataset; instead, you fit refer to data point by im cluster id, instead of using data wey fit show im identity more clearly. You fit think of other reasons why you go refer to cluster Id instead of other things inside the cluster to identify am?
 
-Deepen your understanding of clustering techniques for this [Learn module](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+Understand clustering techniques better with this [Learn module](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
 ## Getting started with clustering
 
-[Scikit-learn get plenty methods](https://scikit-learn.org/stable/modules/clustering.html) to do clustering. Di type wey you choose go depend on your use case. According to documentation, each method get different benefits. Here na simple table of methods wey Scikit-learn support plus their correct use cases:
+[Scikit-learn get plenty different](https://scikit-learn.org/stable/modules/clustering.html) methods wey person fit use do clustering. The kind wey you choose go depend on wetin you wan use am do. According to the documentation, each method get different benefits. Na here simplified table show the methods wey Scikit-learn support and the kind work wey dem fit use am do:
 
 | Method name                  | Use case                                                               |
 | :--------------------------- | :--------------------------------------------------------------------- |
@@ -46,70 +46,70 @@ Deepen your understanding of clustering techniques for this [Learn module](https
 | Gaussian mixtures            | flat geometry, inductive                                               |
 | BIRCH                        | large dataset with outliers, inductive                                 |
 
-> 🎓 How we take create clusters relate well with how we gather data points inside groups. Make we talk some vocabulary:
+> 🎓 The way wey we take create clusters get plenty to do with how we gather data points into groups. Make we explain some vocabulary:
 >
 > 🎓 ['Transductive' vs. 'inductive'](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transductive inference come from observed training cases wey map to specific test cases. Inductive inference come from training cases wey map to general rules wey na only later e dey apply for test cases. 
+> Transductive inference dey come from training cases wey person don observe and wey match specific test cases. Inductive inference dey come from training cases wey match general rules, and na after that dem apply the rules to test cases. 
 > 
-> Example: Imagine dataset wey partly get label. Some tins na 'records', some 'cds', others na blank. Your work na provide labels for blank ones. If you choose inductive approach, you go train model to find 'records' and 'cds', then put those labels for unlabeled data. This one go get wahala if e meet tins wey really be 'cassettes'. Transductive approach go handle this unknown data better as e dey group similar tins together, then assign label to the group. For this case, clusters fit show 'round musical tins' and 'square musical tins'. 
+> Example: Imagine say you get dataset wey only some parts get label. Some things na 'records', some na 'cds', and some no get label. Your work na to give the blank ones label. If you choose inductive approach, you go train model to find 'records' and 'cds', then apply those labels to your data wey no get label. E go hard for this approach to classify things wey actually be 'cassettes'. But transductive approach fit handle this unknown data better because e dey group similar items together first, then e go give group label. For this example, clusters fit show 'round musical things' and 'square musical things'. 
 > 
 > 🎓 ['Non-flat' vs. 'flat' geometry](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> From mathematical talk, non-flat vs. flat geometry na how we measure distance between points either by 'flat' ([Euclidean](https://wikipedia.org/wiki/Euclidean_geometry)) or 'non-flat' (non-Euclidean) geometrical ways. 
+> Based on mathematical terminology, non-flat vs. flat geometry mean how person dey measure distance between points, either with 'flat' ([Euclidean](https://wikipedia.org/wiki/Euclidean_geometry)) or 'non-flat' (non-Euclidean) geometrical methods. 
 >
->'Flat' here mean Euclidean geometry (like 'plane' geometry), non-flat mean non-Euclidean geometry. Wetin geometry get to do with machine learning? As math dey the root of both, e sure say we need one way to measure distances between points for clusters, and dis fit be 'flat' or 'non-flat' based on data nature. [Euclidean distances](https://wikipedia.org/wiki/Euclidean_distance) na length of straight line between two points. [Non-Euclidean distances](https://wikipedia.org/wiki/Non-Euclidean_geometry) na measurement along curve. If data no dey for plane, you go need special algorithm to handle am.
+>'Flat' for this context mean Euclidean geometry (some parts of am dem dey teach as 'plane' geometry), and non-flat mean non-Euclidean geometry. Wetin geometry get to do with machine learning? Well, since both fields get root for mathematics, dem suppose get common way to measure distance between points inside clusters, and person fit do am in 'flat' or 'non-flat' way, depending on the kind of data. [Euclidean distances](https://wikipedia.org/wiki/Euclidean_distance) dem dey measure am as the length of line segment between two points. [Non-Euclidean distances](https://wikipedia.org/wiki/Non-Euclidean_geometry) dem dey measure am along curve. If e look like your data no dey on plane when you visualize am, you fit need use special algorithm to handle am.
 >
 ![Flat vs Nonflat Geometry Infographic](../../../../translated_images/pcm/flat-nonflat.d1c8c6e2a96110c1.webp)
 > Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
 > 🎓 ['Distances'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Clusters dey defined by their distance matrix, like distance between points. You fit measure dis distance in different ways. Euclidean clusters define by average of point values and get 'centroid' or center point. Distances na how far the point dey from that centroid. Non-Euclidean distances na 'clustroids', point wey close to other points. Clustroids fit get different definitions.
+> Distance matrix dey define clusters, for example, the distances between points. Person fit measure this distance in a few ways. Euclidean clusters dey define am with the average of the point values, and dem get 'centroid' or center point. So dem dey measure distance from that centroid. Non-Euclidean distances mean 'clustroids', the point wey dey closest to the other points. Person fit define clustroids in different ways.
 > 
 > 🎓 ['Constrained'](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Constrained Clustering](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) dey add 'semi-supervised' learning inside this unsupervised method. Relationships between points fit get tags like 'cannot link' or 'must-link' so rules go control dataset.
+> [Constrained Clustering](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) dey bring 'semi-supervised' learning enter this unsupervised method. Dem dey mark the relationships between points as 'cannot link' or 'must-link' so some rules go apply to the dataset.
 >
->Example: If algorithm loose for batch of unlabelled or semi-labelled data, the clusters e produce fit no dey good quality. For example, clusters fit group 'round music tins', 'square music tins', 'triangular tins', and 'cookies'. If rules dey like ("item must be plastic", "item fit produce music"), e fit help algorithm make better choices.
+>Example: If person leave algorithm make e work freely on batch of data wey no get label or get label for only some parts, the clusters wey e produce fit no good. For the example above, the clusters fit group 'round music things', 'square music things', 'triangular things' and 'cookies'. If person give am some limits, or rules to follow ("the item must be made of plastic", "the item needs to be able to produce music") this fit help 'constrain' the algorithm to make better choices.
 > 
 > 🎓 'Density'
 > 
-> Data wey noisy dey considered 'dense'. The distances between points for each cluster fit show more or less density, or 'crowded', so data go need the correct clustering method. [Dis article](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) show difference between K-Means clustering vs. HDBSCAN algorithms to explore noisy dataset wey get uneven cluster density.
+> Dem dey call data wey get 'noise' 'dense'. When person check am, the distances between points for each cluster fit show say dem dey more or less dense, or 'crowded', so dem need analyze this data with the right clustering method. [This article](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) dey show the difference between using K-Means clustering and HDBSCAN algorithms to explore noisy dataset wey get uneven cluster density.
 
 ## Clustering algorithms
 
-Over 100 clustering algorithms dey, and how you go use dem depend on data nature. Make we yarn some major ones:
+More than 100 clustering algorithms dey, and the one wey person go use depend on the kind data wey e get. Make we talk about some important ones:
 
-- **Hierarchical clustering**. If object classify based on how near e be another object, instead of one far, clusters form based on members distance to and from other objects. Scikit-learn agglomerative clustering na hierarchical.
+- **Hierarchical clustering**. If person classify one object based on how near e dey to another object, instead of one wey far away, clusters go form based on how far their members dey from other objects. Scikit-learn's agglomerative clustering na hierarchical.
 
    ![Hierarchical clustering Infographic](../../../../translated_images/pcm/hierarchical.bf59403aa43c8c47.webp)
    > Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroid clustering**. Dis popular algorithm need you choose 'k', the number of clusters to form, then e go find center point of cluster and gather data around am. [K-means clustering](https://wikipedia.org/wiki/K-means_clustering) na popular centroid clustering version. Center na nearest mean, so na im get the name. Squared distance from cluster minimise.
+- **Centroid clustering**. To use this popular algorithm, person need choose 'k', or the number of clusters to create. After that, the algorithm go find the center point of one cluster and gather data around that point. [K-means clustering](https://wikipedia.org/wiki/K-means_clustering) na popular kind of centroid clustering. Dem dey find the center using the nearest mean, na why dem call am that name. Dem dey minimize the squared distance from the cluster.
 
    ![Centroid clustering Infographic](../../../../translated_images/pcm/centroid.097fde836cf6c918.webp)
    > Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Distribution-based clustering**. Based on statistical modeling, distribution-based clustering go fit find probability say data point belong to cluster, then assign am correct. Gaussian mixture methods dey here.
+- **Distribution-based clustering**. This clustering method dey based on statistical modeling and dey focus on finding the probability say data point belong to one cluster, then assign am there. Gaussian mixture methods dey belong to this type.
 
-- **Density-based clustering**. Data points assign to clusters based on their density, or how dem group together. Points far from group count as outliers or noise. DBSCAN, Mean-shift and OPTICS na this one.
+- **Density-based clustering**. Dem dey assign data points to clusters based on their density, or how dem group around one another. Data points wey far from the group dem dey consider as outliers or noise. DBSCAN, Mean-shift and OPTICS dey belong to this kind of clustering.
 
-- **Grid-based clustering**. For multi-dimensional datasets, grid dey created and data divide inside grid cells, create clusters.
+- **Grid-based clustering**. For datasets wey get many dimensions, dem dey create grid and divide the data between the grid cells, so clusters go form.
 
 ## Exercise - cluster your data
 
-Clustering as technique dey well supported by good visualization, so make we start by visualizing our music data. Dis exercise go help us decide which clustering method make sense for this data nature.
+Correct visualization dey help clustering technique well-well, so make we start by visualizing our music data. This exercise go help us decide which clustering methods we fit use best for this kind of data.
 
-1. Open [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) file for dis folder.
+1. Open the [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) file wey dey this folder.
 
-1. Import `Seaborn` package for better data visualization.
+1. Import the `Seaborn` package wey go help visualize data well.
 
     ```python
     !pip install seaborn
     ```
 
-1. Append song data from [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Load dataframe with some data about di songs. Get ready to explore dis data by importing libraries and dumping out data:
+1. Add the song data from [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Load dataframe wey get some information about the songs. Make you ready to explore this data by importing the libraries and showing the data:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,7 +119,7 @@ Clustering as technique dey well supported by good visualization, so make we sta
     df.head()
     ```
 
-    Check first few lines of data:
+    Check the first few lines of data:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -129,13 +129,13 @@ Clustering as technique dey well supported by good visualization, so make we sta
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Mek we find some information about di dataframe, call `info()`:
+1. Get some information about the dataframe by calling `info()`:
 
     ```python
     df.info()
     ```
 
-   Di output go look like dis:
+   The output go look like this:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -163,13 +163,13 @@ Clustering as technique dey well supported by good visualization, so make we sta
     memory usage: 66.4+ KB
     ```
 
-1. Check well-well for null values, call `isnull()` then verify say di sum na 0:
+1. Double-check say null values no dey by calling `isnull()` and confirm say the sum na 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    E dey good:
+    E look good:
 
     ```output
     name                0
@@ -191,7 +191,7 @@ Clustering as technique dey well supported by good visualization, so make we sta
     dtype: int64
     ```
 
-1. Make we describe di data:
+1. Describe the data:
 
     ```python
     df.describe()
@@ -208,11 +208,11 @@ Clustering as technique dey well supported by good visualization, so make we sta
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 If we dey work wit clustering, wey na unsupervised method wey no need labeled data, why this data get labels for dis phase? For data exploration time, dem dey important, but clustering algorithm no need di labels. You fit just remove di column headers den you refer di data by di column number.
+> 🤔 If we dey work with clustering, wey be unsupervised method wey no need labeled data, why we dey show this data with labels? For the data exploration stage, dem dey useful, but clustering algorithms no need dem to work. You fit remove the column headers and refer to the data by column number instead. 
 
-Make we look di general values of di data. Note say popularity fit be '0', wey mean say di song no get ranking. Make we remove dem small time.
+Look the general values of the data. Note say popularity fit be '0', wey show songs wey no get ranking. Make we remove those soon.
 
-1. Use barplot find di most popular genres:
+1. Use barplot find out the genres wey popular pass:
 
     ```python
     import seaborn as sns
@@ -226,9 +226,9 @@ Make we look di general values of di data. Note say popularity fit be '0', wey m
 
     ![most popular](../../../../translated_images/pcm/popular.9c48d84b3386705f.webp)
 
-✅ If you want see more top values, change di top `[:5]` go bigger number, or remove am to see all.
+✅ If you wan see more top values, change the top `[:5]` to bigger value, or remove am to see everything.
 
-Note, when top genre write as 'Missing', e mean say Spotify no classify am, so make we remove am.
+Note, when the top genre show as 'Missing', e mean say Spotify no classify am, so make we remove am.
 
 1. Remove missing data by filtering am out
 
@@ -241,15 +241,17 @@ Note, when top genre write as 'Missing', e mean say Spotify no classify am, so m
     plt.title('Top genres',color = 'blue')
     ```
 
-    Now check di genres again:
+    Now check the genres again:
 
     ![most popular](../../../../translated_images/pcm/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Di top three genres control dis dataset well well. Make we focus on `afro dancehall`, `afropop`, and `nigerian pop`, plus filter di dataset to remove all wey get 0 popularity (meaning dem no get popularity rank for di dataset and fit consider as noise for our work):
+1. The top three genres dey dominate this dataset by far. Make we focus on `afro dancehall`, `afropop`and `nigerian pop`, plus filter the dataset to remove anything wey get 0 popularity value (meaning say dem no classify am with popularity for the dataset, so we fit treat am as noise for wetin we dey do):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Note, when top genre write as 'Missing', e mean say Spotify no classify am, so m
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Do quick test to see if data get strong correlation anywhere:
+1. Do quick test to see whether the data get any especially strong correlation:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -267,19 +269,19 @@ Note, when top genre write as 'Missing', e mean say Spotify no classify am, so m
 
     ![correlations](../../../../translated_images/pcm/correlation.a9356bb798f5eea5.webp)
 
-    Di only strong correlation na between `energy` and `loudness`, wey no surprise, becos loud music dey usually get energy. Di other correlations na small small. E go interesting to see wetin clustering algorithm fit do wit dis data.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Note say correlation no mean causation! We get proof say dem correlate but no proof say one cause the other. One [fun website](https://tylervigen.com/spurious-correlations) get visuals wey show dis point well.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Di dataset get any pattern wey show say song popularity and danceability dey relate? One FacetGrid dey show say dem get circles wey dey line up well, no matter di genre. E fit be say Nigerian taste dey converge for one level of danceability for dis genre?
+Any convergence dey for this dataset around how people see one song popularity and danceability? A FacetGrid show say concentric circles dey line up, no matter the genre. E fit be say Nigerian taste dey converge at one level of danceability for this genre?  
 
-✅ Try other datapoints (energy, loudness, speechiness) and different musical genres. Wetin you fit discover? Check `df.describe()` table to see general data spread.
+✅ Try different datapoints (energy, loudness, speechiness) and more or different music genres. Wetin you fit discover? Check the `df.describe()` table to see the general spread of the data points.
 
 ### Exercise - data distribution
 
-These three genres differ well-well in how we dey perceive their danceability, based on their popularity?
+Based on their popularity, do people see these three genres as significantly different in their danceability?
 
-1. Check our top three genres data distribution for popularity and danceability for given x and y axis.
+1. Check how popularity and danceability data for our top three genres dey distribute along one x and y axis.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,15 +293,15 @@ These three genres differ well-well in how we dey perceive their danceability, b
     )
     ```
 
-    You go fit discover concentric circles around one general convergence point, wey show di distribution.
+    You fit discover concentric circles around one general convergence point, wey show how the points dey distribute.
 
-    > 🎓 Note say dis example dey use KDE (Kernel Density Estimate) graph wey represent data wit continuous probability density curve. E help make sense of multiple distributions.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Generally, di three genres dey loosely align for popularity and danceability. To find clusters for dis loosely-aligned data go be challenge:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/pcm/distribution.9be11df42356ca95.webp)
 
-1. Make scatter plot:
+1. Create scatter plot:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -307,25 +309,25 @@ These three genres differ well-well in how we dey perceive their danceability, b
        .add_legend()
     ```
 
-    Scatterplot of same axes show similar convergence pattern
+    Scatterplot of the same axes show similar convergence pattern
 
     ![Facetgrid](../../../../translated_images/pcm/facetgrid.9b2e65ce707eba1f.webp)
 
-For clustering, you fit use scatterplots show data clusters, so to sabi dis type visualization na important. For next lesson, we go use dis filtered data take k-means clustering find groups wey get interesting overlaps.
+Generally, for clustering, you fit use scatterplots to show clusters of data, so e dey very useful to master this kind visualization. For the next lesson, we go use this filtered data with k-means clustering to find groups in the data wey seem to overlap in interesting ways.
 
 ---
 
 ## 🚀Challenge
 
-To prepare for next lesson, make chart about different clustering algorithms wey you fit find and use for production environment. Wetin clustering dey try solve?
+As preparation for the next lesson, make chart about the different clustering algorithms wey you fit discover and use for production environment. Wetin kind problems the clustering dey try solve?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Review & Self Study
 
-Before you begin clustering algorithms, as we don learn, e good make you understand your dataset well-well. Read more on dis topic [here](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Before you use clustering algorithms, as we don learn, e good make you understand the nature of your dataset. Read more about this topic [here](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[This helpful article](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) go show you different way clustering algorithms dey behave for different data shapes.
+[This helpful article](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) go guide you through the different ways various clustering algorithms dey behave, based on different data shapes.
 
 ## Assignment
 

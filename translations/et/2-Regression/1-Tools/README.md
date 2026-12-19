@@ -1,121 +1,121 @@
-# Alustamine Pythoniga ja Scikit-learniga regressioonimudelite jaoks
+# Alustamine Pythoni ja Scikit-learniga regressioonimudelite jaoks
 
-![Regressioonide kokkuvõte sketchnote’is](../../../../translated_images/et/ml-regression.4e4f70e3b3ed446e.webp)
+![Regressioonide kokkuvõte visuaalmärkmikus](../../../../translated_images/et/ml-regression.4e4f70e3b3ed446e.webp)
 
-> Sketchnote autor [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Visuaalmärkmete autor [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [See õppetund on saadaval ka R-is!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [See õppetund on saadaval R-is!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
 ## Sissejuhatus
 
-Nendes neljas õppetunnis avastate, kuidas ehitada regressioonimudeleid. Peagi arutleme, milleks need vajalikud on. Kuid enne kui midagi ette võtate, veenduge, et teil oleks õige tööriistakomplekt protsessi alustamiseks olemas!
+Nendes neljas õppetunnis saad teada, kuidas regressioonimudeleid luua. Räägime peagi, milleks neid kasutatakse. Enne alustamist veendu aga, et sul on protsessi käivitamiseks vajalikud tööriistad olemas!
 
-Selles õppetunnis õpite:
+Selles õppetunnis õpid, kuidas:
 
-- Konfigureerima oma arvutit kohalike masinõppetöödeks.
-- Töötama Jupyter Notebook’idega.
-- Kasutama Scikit-learn’i, sealhulgas selle installimist.
-- Uurima lineaarset regressiooni praktilise ülesande abil.
+- Seadistada oma arvuti kohaliku masinõppe ülesannete jaoks.
+- Töötada Jupyter Notebookidega.
+- Kasutada Scikit-learni, sealhulgas seda installida.
+- Uurida lineaarset regressiooni praktilise harjutuse abil.
 
-## Installatsioonid ja seadistused
+## Installimine ja seadistamine
 
-[![ML algajatele - Seadista oma tööriistad masinõppe mudelite loomiseks](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML algajatele - Seadista oma tööriistad masinõppe mudelite loomiseks")
+[![Masinõpe algajatele – seadista tööriistad masinõppemudelite loomiseks](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 Klõpsake ülaloleval pildil, et vaadata lühikest videot arvuti masinõppeks seadistamisest.
+> 🎥 Klõpsa ülaloleval pildil, et vaadata lühikest videot arvuti masinõppe jaoks seadistamisest.
 
-1. **Paigalda Python**. Veendu, et [Python](https://www.python.org/downloads/) on arvutisse paigaldatud. Pythonit kasutatakse paljudes andmeteaduse ja masinõppe töödes. Enamik arvutisüsteeme sisaldab juba Pythonit. Samuti on saadaval kasulikud [Python programmeerimise paketid](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott), mis võivad mõnele kasutajale seadistamist lihtsustada.
+1. **Installi Python**. Veendu, et [Python](https://www.python.org/downloads/) oleks sinu arvutisse installitud. Kasutad Pythonit paljudes andmeteaduse ja masinõppe ülesannetes. Enamikus arvutisüsteemides on Python juba installitud. Juhendatud seadistamiseks järgi [Visual Studio Code’i Pythoni õpetust](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   Mõningates Pythoni kasutusvaldkondades on vaja üht tarkvara versiooni, teistes aga teist. Seetõttu on kasulik töötada [virtuaalkeskkonnas](https://docs.python.org/3/library/venv.html).
+   Mõne Pythoni kasutusviisi jaoks on aga vaja üht tarkvaraversiooni, teiste jaoks teist. Seetõttu on kasulik töötada [virtuaalkeskkonnas](https://docs.python.org/3/library/venv.html).
 
-2. **Paigalda Visual Studio Code**. Veendu, et Visual Studio Code on arvutisse paigaldatud. Järgi nende juhiste abil [Visual Studio Code’i paigaldamist](https://code.visualstudio.com/) põhipaigalduseks. Käesolevas kursuses kasutad Pythoni Visual Studio Code’is, seega võib olla kasulik harjutada, kuidas [Visual Studio Code’i seadistada](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott) Python-arenduseks.
+2. **Installi Visual Studio Code**. Veendu, et Visual Studio Code oleks sinu arvutisse installitud. Järgi neid juhiseid, et [installida Visual Studio Code](https://code.visualstudio.com/) põhiseadistuse jaoks. Selle kursuse käigus kasutad Pythonit Visual Studio Codes, seega tasub õppida, kuidas [kasutada Pythonit Visual Studio Codes](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   > Tundu end Pythoni osas mugavalt, läbides selle [õppemoodulite](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott) kogu.
+   > Õpi Pythonit paremini tundma, läbides selle [õppemoodulite kogu](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![Python'i seadistamine Visual Studio Code'is](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Python'i seadistamine Visual Studio Code'is")
+   > [![Pythoni seadistamine Visual Studio Code’iga](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 Klõpsake ülaloleval pildil, et vaadata videot Pythoniga VS Code’is töötamisest.
+   > 🎥 Klõpsa ülaloleval pildil, et vaadata videot Pythoni kasutamisest VS Codes.
 
-3. **Paigalda Scikit-learn**, järgides [neid juhiseid](https://scikit-learn.org/stable/install.html). Kuna on vajalik Python 3 kasutamine, soovitatakse kasutada virtuaalkeskkonda. Pane tähele, et kui paigaldate seda teeki M1 Macile, on vastavas lingitud lehel erijuhised.
+3. **Installi Scikit-learn**, järgides [neid juhiseid](https://scikit-learn.org/stable/install.html). Kuna pead kasutama Python 3, soovitame kasutada virtuaalkeskkonda. Pane tähele, et kui installid selle teegi M1 Maci, leiad ülal lingitud lehelt erijuhised.
 
-1. **Paigalda Jupyter Notebook**. Sul tuleb [paigaldada Jupyter’i pakett](https://pypi.org/project/jupyter/).
+1. **Installi Jupyter Notebook**. Sul tuleb [Jupyteri pakett installida](https://pypi.org/project/jupyter/).
 
-## Teie masinõppe keskkond
+## Sinu masinõppe arenduskeskkond
 
-Sa kasutad **notebook’e** oma Pythoni koodi arendamiseks ja masinõppemudelite loomiseks. Sellist tüüpi failid on andmeteadlaste seas tavalised ja neid tuvastatakse laiendi `.ipynb` järgi.
+Kasutad **märkmikke** Pythoni koodi kirjutamiseks ja masinõppemudelite loomiseks. Seda tüüpi fail on andmeteadlaste seas levinud tööriist ning selle tunneb ära failinime lõpu ehk laiendi järgi `.ipynb`.
 
-Notebook’id on interaktiivne keskkond, mis võimaldab arendajal nii kodeerida kui ka lisada märkmeid ja kirjutada dokumentatsiooni, mis on eriti kasulik eksperimendi- või uurimuseesmärkidel.
+Märkmikud on interaktiivne keskkond, kus arendaja saab koodi kirjutada, lisada märkmeid ja dokumenteerida koodi. See on väga kasulik katse- ja uurimistööga seotud projektide puhul.
 
-[![ML algajatele - Seadista Jupyter Notebook’id regressioonimudelite loomiseks](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML algajatele - Seadista Jupyter Notebook’id regressioonimudelite loomiseks")
+[![Masinõpe algajatele – seadista Jupyter Notebookid, et alustada regressioonimudelite loomist](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 Klõpsake ülaloleval pildil, et vaadata lühikest videot selle ülesande läbiviimisest.
+> 🎥 Klõpsa ülaloleval pildil, et vaadata lühikest videot selle harjutuse läbimisest.
 
-### Ülesanne - töötamine notebook’iga
+### Harjutus – tööta märkmikuga
 
-Selles kaustas leiate faili _notebook.ipynb_.
+Sellest kaustast leiad faili _notebook.ipynb_.
 
-1. Ava _notebook.ipynb_ Visual Studio Code’is.
+1. Ava _notebook.ipynb_ Visual Studio Codes.
 
-   Käivitub Jupyter server Python 3+ versiooniga. Notebook’is on alasid, mida saab `käivitada`, koodilõike. Koodiploki jooksutamiseks vali ikoon, mis näeb välja nagu mängunupp.
+   Käivitub Jupyteri server, kus töötab Python 3 või uuem versioon. Märkmikust leiad alasid, mida saab `run`, koodilõikudeks muuta. Koodiploki käivitamiseks vali ikoon, mis näeb välja nagu esitusnupp.
 
-1. Vali `md` sümbol ja lisa natuke markdown-koodi, ning tekst **# Tere tulemast sinu notebook’i**.
+1. Vali `md` ikoon ja lisa veidi Markdowni ning järgmine tekst **# Tere tulemast oma märkmikku**.
 
-   Seejärel lisa natuke Python-koodi.
+   Seejärel lisa veidi Pythoni koodi.
 
-1. Tippige koodiplokki **print('hello notebook')**.
-1. Käivita koodivahetuse ikooni abil.
+1. Sisesta **print('hello notebook')** koodiplokki.
+1. Koodi käivitamiseks vali nool.
 
-   Peaksid nägema trükitud väljundit:
+   Näed prinditud lauset:
 
     ```output
     hello notebook
     ```
 
-![VS Code avatud notebook’iga](../../../../translated_images/et/notebook.4a3ee31f396b8832.webp)
+![Avatud märkmikuga VS Code](../../../../translated_images/et/notebook.4a3ee31f396b8832.webp)
 
-Võid oma koodi miksida kommentaaridega, et notebook iseend dokumenteeriks.
+Saad koodi vahele lisada enda jaoks kommentaare, et märkmiku sisu paremini dokumenteerida.
 
-✅ Mõtle korraks, kui erinev on veebiarendaja töökeskkond võrreldes andmeteadlase omaga.
+✅ Mõtle hetkeks, kui erinev on veebiarendaja töökeskkond andmeteadlase omast.
 
-## Scikit-learniga töövalmis
+## Alustamine Scikit-learniga
 
-Nüüd, kui Python on su kohalikus keskkonnas paigas ja Sinu mugavus Jupyter Notebook’idega on suurenenud, tutvume sama kindlalt Scikit-learn’iga (hääldus `sai` nagu `science`). Scikit-learn pakub [ulatuslikku API-d](https://scikit-learn.org/stable/modules/classes.html#api-ref), mis aitab sul teostada ML-töid.
+Nüüd, kui Python on sinu kohalikus keskkonnas seadistatud ja oled Jupyter Notebookidega tuttav, õpime ka Scikit-learni kasutama (häälda seda `sci` nagu `science`). Scikit-learn pakub [ulatuslikku API-t](https://scikit-learn.org/stable/modules/classes.html#api-ref) masinõppeülesannete täitmiseks.
 
-Vastavalt nende [veebisaidile](https://scikit-learn.org/stable/getting_started.html), „Scikit-learn on avatud lähtekoodiga masinõppe teek, mis toetab juhendatud ja juhendamata õppimist. Samuti pakub see erinevaid tööriistu mudeli sobitamiseks, andmete eeltöötluseks, mudeli valikuks ja hindamiseks ning paljusid teisi abivahendeid.“
+Nende [veebisaidi](https://scikit-learn.org/stable/getting_started.html)kohaselt on Scikit-learn avatud lähtekoodiga masinõppeteek, mis toetab juhendatud ja juhendamata õppimist. Samuti pakub see mitmesuguseid tööriistu mudelite sobitamiseks, andmete eeltöötlemiseks, mudelite valimiseks ja hindamiseks ning palju muud.
 
-Selles kursuses kasutad Scikit-learn’i ja teisi tööriistu, et luua masinõppemudeleid, mis täidavad nii-öelda „traditsioonilise masinõppe“ ülesandeid. Oleme teadlikult kõrvale hoidnud närvivõrke ja süvaõpet, sest neist räägitakse põhjalikumalt meie tulevases „AI algajatele“ õppekavas.
+Sellel kursusel kasutad Scikit-learni ja teisi tööriistu, et luua masinõppemudeleid nn traditsioonilise masinõppe ülesannete täitmiseks. Oleme sihilikult jätnud kõrvale närvivõrgud ja süvaõppe, sest neid käsitletakse põhjalikumalt peagi ilmuvas õppekavas „Tehisintellekt algajatele“.
 
-Scikit-learn muudab mudelite loomise ja nende hindamise lihtsaks. See keskendub peamiselt numbrilistele andmetele ja sisaldab mitmeid valmisandmekogumeid õppematerjalideks. Samuti sisaldab see eelvalmis mudeleid, mida õpilased saavad proovida. Uurime nüüd, kuidas laadida valmisandmeid ja kasutada sisseehitatud hinnangut, et luua oma esimene ML mudel Scikit-learn’iga mõne lihtsa andmega.
+Scikit-learniga on mudelite loomine ja kasutusvalmiduse hindamine lihtne. See keskendub peamiselt arvandmetega töötamisele ning sisaldab mitut õppimiseks mõeldud valmisandmestikku. Lisaks on seal valmis mudeleid, mida õpilased saavad katsetada. Uurime, kuidas laadida pakendatud andmeid ja kasutada sisseehitatud hindajat, et luua Scikit-learniga põhiandmete abil oma esimene masinõppemudel.
 
-## Ülesanne - sinu esimene Scikit-learn notebook
+## Harjutus – sinu esimene Scikit-learni märkmik
 
-> See juhend põhineb Scikit-learn’i veebisaidil oleval [lineaarse regressiooni näitel](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py).
+> See õpetus sai inspiratsiooni [lineaarse regressiooni näitest](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) Scikit-learni veebisaidil.
 
 
-[![ML algajatele - Sinu esimene lineaarse regressiooni projekt Pythoni abil](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML algajatele - Sinu esimene lineaarse regressiooni projekt Pythoni abil")
+[![Masinõpe algajatele – sinu esimene lineaarse regressiooni projekt Pythonis](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 Klõpsake ülaloleval pildil, et vaadata lühikest videot selle ülesande läbiviimisest.
+> 🎥 Klõpsa ülaloleval pildil, et vaadata lühikest videot selle harjutuse läbimisest.
 
-Kustuta kõigist lahtritest sisu, vajutades prügikastiikoonile, failis _notebook.ipynb_, mis on selle õppetunniga seotud.
+Selle õppetunniga seotud failis _notebook.ipynb_ tühjenda kõik lahtrid, klõpsates prügikastiikoonil.
 
-Selles jaotises töötad väikese andmekogumiga diabeedi kohta, mis on Scikit-learn’i sisse ehitatud õppimise eesmärgil. Kujuta ette, et sooviksid testida ravi diabeediga patsientide jaoks. Masinõppemudelid võivad aidata sul määrata, millised patsiendid reageeriksid ravile paremini, põhinedes erinevate muutujate kombinatsioonidel. Isegi väga lihtne regressioonimudel, kui seda visualiseerida, võib näidata infot, mis aitab teoreetilisi kliinilisi uuringuid paremini korraldada.
+Selles jaotises töötad väikese diabeeti käsitleva andmestikuga, mis on Scikit-learnis õppimise eesmärgil olemas. Kujutle, et soovid diabeedihaigetele mõeldud ravi katsetada. Masinõppemudelid võivad aidata kindlaks teha, millised patsiendid ravile tõenäolisemalt reageerivad, lähtudes muutujate kombinatsioonidest. Isegi väga lihtne regressioonimudel võib visualiseerituna näidata muutujate kohta teavet, mis aitaks sul kavandada teoreetilisi kliinilisi uuringuid.
 
-✅ Regresioonimeetodeid on mitut tüüpi ja valik sõltub küsimusest, millele vastust otsid. Kui soovid ennustada isiku tõenäolist kõrgust antud vanuses, kasutad lineaarset regressiooni, sest otsid **numbrilist väärtust**. Kui aga tahad välja selgitada, kas mingi köögi stiil peaks olema vegan või mitte, siis otsid **kategooriatähistust** ja kasutad logistilist regressiooni. Logistilise regressiooni kohta õpid hiljem rohkem. Mõtle veidi küsimustele, mida andmetest võid küsida, ja milline meetod neist sobiks paremini.
+✅ Regressioonimeetodeid on palju ning valik sõltub sellest, millist vastust otsid. Kui soovid ennustada inimese tõenäolist pikkust tema vanuse põhjal, kasutaksid lineaarset regressiooni, sest otsid **arvväärtust**. Kui tahad teada, kas mõnd kööki tuleks pidada veganlikuks või mitte, otsid **kategooria määramist** ja kasutaksid seega logistilist regressiooni. Logistilise regressiooni kohta saad hiljem rohkem teada. Mõtle veidi, milliseid küsimusi saad andmete kohta esitada ja milline neist meetoditest sobiks paremini.
 
-Alustame sellest ülesandest.
+Alustame selle ülesandega.
 
-### Impordi raamatukogud
+### Teekide importimine
 
-Selle ülesande jaoks impordime mõned raamatukogud:
+Selle ülesande jaoks impordime mõned teegid:
 
-- **matplotlib**. See on kasulik [graafikutööriist](https://matplotlib.org/), mida kasutame joondiagrammi loomiseks.
-- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) on kasulik raamatukogu numbriliste andmete haldamiseks Pythonis.
+- **matplotlib**. See on kasulik [graafikute koostamise tööriist](https://matplotlib.org/) ning kasutame seda joondiagrammi loomiseks.
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) on kasulik teek arvandmete töötlemiseks Pythonis.
 - **sklearn**. See on [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) teek.
 
-Impordi mõned raamatukogud, mis aitavad sul ülesandeid lahendada.
+Impordi ülesannete täitmiseks mõned teegid.
 
-1. Lisa impordikäsklused, tippides järgmise koodi:
+1. Lisa impordid, sisestades järgmise koodi:
 
    ```python
    import matplotlib.pyplot as plt
@@ -123,26 +123,26 @@ Impordi mõned raamatukogud, mis aitavad sul ülesandeid lahendada.
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   Ülaltoodud koodis impordid `matplotlib`, `numpy` ja `sklearn` alt `datasets`, `linear_model` ning `model_selection`. `model_selection` aitab jagada andmeid treening- ja testijääkideks.
+   Ülal impordid `matplotlib`, `numpy` ja impordid `datasets`, `linear_model` ning `model_selection` teegist `sklearn`. `model_selection` kasutatakse andmete jaotamiseks treening- ja testandmeteks.
 
-### Diabeedi andmestik
+### Diabeediandmestik
 
-Sisseehitatud [diabeedi andmekogum](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) sisaldab 442 näidist diabeedi kohta koos 10 tunnusega, millest mõned on:
+Sisseehitatud [diabeediandmestik](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) sisaldab 442 diabeediga seotud andmenäidist ja 10 tunnusmuutujat, sealhulgas:
 
 - age: vanus aastates
 - bmi: kehamassiindeks
 - bp: keskmine vererõhk
-- s1 tc: T-rakud (valgete vereliblede tüüp)
+- s1 tc: T-rakud (teatud tüüpi valged verelibled)
 
-✅ See andmekogum sisaldab tunnusena ka „sugu“, mis on diabeedi uurimisel oluline. Paljud meditsiinilised andmestikud sisaldavad sellist binaarset klassifikatsiooni. Mõtle veidi, kuidas sellised kategooriad võivad teatud elanikkonnaliikmeid ravist välistada.
+✅ See andmestik sisaldab tunnusmuutujana mõistet „sugu“, mis on diabeediuuringute seisukohast oluline. Paljud meditsiinilised andmestikud kasutavad sellist binaarset klassifikatsiooni. Mõtle veidi, kuidas sellised kategooriad võivad jätta osa elanikkonnast ravist kõrvale.
 
-Nüüd laadi andmed X ja y muutujatesse.
+Nüüd laadi X- ja y-andmed.
 
-> 🎓 Pea meeles, et tegemist on juhendatud õppimisega (supervised learning) ja meil peab olema nimetatud sihtmuutuja `y`.
+> 🎓 Pea meeles, et see on juhendatud õpe ja meil on vaja nimetatud sihtmuutujat „y“.
 
-Uues koodilõigus lae diabeedi andmekogum, kutsudes välja `load_diabetes()`. Sisendi `return_X_y=True` tähendus on, et `X` saab andmemaatriksi ja `y` regressiooni sihtmärgi.
+Laadi uues koodilahtris diabeediandmestik, kutsudes välja `load_diabetes()`. Sisend `return_X_y=True` näitab, et `X` on andmemaatriks ja `y` on regressiooni sihtmuutuja.
 
-1. Lisa mõningad print-käsud, mis näitavad andmemaatriksi kuju ja esimest elementi:
+1. Lisa mõned print-käsud, et kuvada andmemaatriksi kuju ja selle esimene element:
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ Uues koodilõigus lae diabeedi andmekogum, kutsudes välja `load_diabetes()`. Si
     print(X[0])
     ```
 
-    Vastusena saad tupel, millest esimese ja teise väärtuse omistad vastavalt `X`-ile ja `y`-le. Loe rohkem [tupel’itest](https://wikipedia.org/wiki/Tuple).
+    Tagastatav tulemus on korteež. Määrad korteeži kaks esimest väärtust vastavalt muutujatele `X` ja `y` . Loe rohkem [korteežide kohta](https://wikipedia.org/wiki/Tuple).
 
-    Näed, et andmestikus on 442 objekti, igaühes 10 tunnusega:
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ Uues koodilõigus lae diabeedi andmekogum, kutsudes välja `load_diabetes()`. Si
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ Mõtle veidi andmete ja regressiooni sihtmärgi omavahelisele seosele. Lineaarne regressioon ennustab seoseid tunnuse X ja sihtmuutuja y vahel. Kas leiad dokumentatsioonist diabeedi andmestiku [sihtmärgi](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset)? Mida see andmestik näitab, arvestades seda sihtmärki?
+    ✅ Mõtle veidi andmete ja regressiooni sihtmuutuja seosele. Lineaarne regressioon ennustab tunnuse X ja sihtmuutuja y vahelisi seoseid. Kas leiad dokumentatsioonist diabeediandmestiku [sihtmuutuja](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) ? Mida see andmestik seda sihtmuutujat arvestades näitab?
 
-2. Vali nüüd osa sellest andmestikust, mida joonistada, valides andmestiku 3. veeru. Seda saab teha kasutades `:` operaatorit kõigi ridade valimiseks ja seejärel valides indeksi (2) 3. veeru. Andmeid saab ka ümber vormindada 2D maatriksiks, nagu nõutud joonistamisel, kasutades `reshape(n_rows, n_columns)`. Kui üks parameetritest on -1, arvutatakse vastav dimensioon automaatselt.
+2. Seejärel vali joonistamiseks osa sellest andmestikust, valides andmestiku 3. veeru. Selleks saad kasutada `:` tehet, et valida kõik read, ja seejärel valida 3. veeru indeksi abil (2). Samuti saad andmed joonistamiseks vajalikuks kahemõõtmeliseks massiiviks ümber kujundada, kasutades `reshape(n_rows, n_columns)`. Kui üks parameetritest on -1, arvutatakse vastav mõõde automaatselt.
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ Vahepeal prindi andmed välja, et kontrollida nende kuju.
+   ✅ Kontrolli andmeid nende kuju vaatamiseks igal ajal välja printides.
 
-3. Kui andmed on joonistamiseks valmis, vaata, kas masin saab aidata leida loogilise jaotuse arvude vahel selles andmestikus. Selleks tuleb jagada nii andmed (X) kui ka sihtmärgid (y) test- ja treeningandmeteks. Scikit-learn’il on lihtne viis selleks: testandmed saab jagada valitud punkti juurest.
+3. Nüüd, kui andmed on joonistamiseks valmis, saad uurida, kas masin suudab selle andmestiku arvude vahel mõistliku piiri leida. Selleks pead jaotama nii andmed (X) kui ka sihtmuutuja (y) test- ja treeningandmeteks. Scikit-learn pakub selleks lihtsat võimalust; saad testandmed kindla piiri järgi jaotada.
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. Nüüd oled valmis oma mudelit treenima! Laadi lineaarse regressiooni mudel ja treeni seda oma X ja y treeningandmetega, kasutades `model.fit()`:
+4. Nüüd oled valmis oma mudelit treenima! Laadi lineaarse regressiooni mudel ja treeni seda X- ja y-treeningandmetega, kasutades `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` on funktsioon, mida näed paljudes ML raamatukogudes nagu TensorFlow.
+    ✅ `model.fit()` on funktsioon, mida kohtad paljudes masinõppeteekides, näiteks TensorFlow's
 
-5. Seejärel loo ennustus testandmete abil, kasutades funktsiooni `predict()`. Sellega saab joonistada joone andmegruppide vahele.
+5. Seejärel loo testandmete põhjal ennustus, kasutades funktsiooni `predict()`. Seda kasutatakse andmerühmade vahele joone joonistamiseks
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. Nüüd joonista andmed graafikule. Matplotlib on selleks väga kasulik tööriist. Loo hajuvusdiagramm kõigist X ja y testandmetest ning kasuta ennustust, et joonistada joone modelleeritud andmegruppide vahele kõige sobivamasse kohta.
+6. Nüüd on aeg andmed diagrammil kuvada. Matplotlib on selle ülesande jaoks väga kasulik tööriist. Koosta kõigist X- ja y-testandmetest hajuvusdiagramm ning kasuta ennustust joone tõmbamiseks sobivasse kohta, mudeli andmerühmade vahele.
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ Uues koodilõigus lae diabeedi andmekogum, kutsudes välja `load_diabetes()`. Si
     plt.show()
     ```
 
-   ![hajuvusdiagramm, mis kuvab diabeedi andmepunkte](../../../../translated_images/et/scatterplot.ad8b356bcbb33be6.webp)
+   ![hajuvusdiagramm, millel on diabeediga seotud andmepunktid](../../../../translated_images/et/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ Mõtle veidi, mis siin toimub. Sirge joon läbib palju väikeseid andmepunkte, kuid mida see täpselt teeb? Kas näed, kuidas selle joone abil peaks olema võimalik ennustada, kuhu uus, nähtamata andmepunkt paigutuks diagrammi y-teljega seoses? Püüa sõnadesse panna selle mudeli praktiline kasutus.
+   ✅ Mõtle veidi, mis siin toimub. Paljudest väikestest andmepunktidest jookseb läbi sirge joon, aga mida see täpselt teeb? Kas näed, kuidas saad selle joone abil ennustada, kuhu peaks graafikul y-telje suhtes paigutuma uus, seni nägemata andmepunkt? Püüa sõnastada selle mudeli praktiline kasutus.
 
-Palju õnne, sa ehitasid oma esimese lineaarse regressioonimudeli, lõid selle abil ennustuse ja kuvasid selle graafikul!
+Palju õnne! Lõid oma esimese lineaarse regressiooni mudeli, tegid selle abil ennustuse ja kuvasid selle diagrammil!
 
 ---
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-Ploti selle andmestiku mõni teine muutuja. Vihje: muuda rida: `X = X[:,2]`. Arvestades selle andmestiku sihtmärki, mida saad avastada diabeedi progresseerumise kohta haigusena?
-## [Järg-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+Joonista sellest andmestikust mõni teine muutuja. Vihje: muuda seda rida: `X = X[:,2]`. Mida saad selle andmestiku sihtmuutuja põhjal teada diabeedi kui haiguse kulgemise kohta?
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
 ## Kordamine ja iseseisev õpe
 
-Selles juhendis töötasid lihtsa lineaarse regressiooniga, mitte univariatsiooni ega mitmiklineaarse regressiooniga. Loe veidi erinevustest nende meetodite vahel või vaata [seda videot](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
+Selles õpetuses kasutasid lihtsat lineaarset regressiooni, mitte ühe tunnusega või mitme tunnusega lineaarset regressiooni. Loe veidi nende meetodite erinevuste kohta või vaata [seda videot](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-Loe rohkem regressiooni kontseptsioonist ja mõtle, milliseid küsimusi seda tehnikat kasutades saab vastata. Võta see [õpetus](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott), et süvendada oma arusaamist.
+Loe lähemalt regressioonist ja mõtle, millistele küsimustele saab selle meetodiga vastata. Kasuta seda [õpetust](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) oma arusaamise süvendamiseks.
 
 ## Ülesanne
 
-[Teine andmestik](assignment.md)
+[Teistsugune andmestik](assignment.md)
 
 ---
 

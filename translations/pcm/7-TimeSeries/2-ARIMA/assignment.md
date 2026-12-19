@@ -1,18 +1,17 @@
-# New ARIMA Model
+# A new ARIMA model
 
-## Wetin you go do
+## Instructions
 
-Since you don build ARIMA model before, try build new one wit fresh data (you fit use one of [dis datasets from Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html). Make sure say you write wetin you dey do for notebook, show di data and di model for graph, and test di accuracy wit MAPE.
+Now wey you don build ARIMA model, build another one with fresh data (try one of [dis datasets from Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html). Put notes for your work inside notebook, show the data and your model with visuals, and test how accurate e be using MAPE.
+## Rubric
 
-## Marking Guide
-
-| Criteria | Ogbonga                                                                                                           | Okay                                                 | E no good                   |
+| Criteria | Excellent                                                                                                           | Okay                                                 | Needs improvement                   |
 | -------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
-|          | Notebook dey show new ARIMA model wey dem build, test am, explain am wit graph and talk di accuracy. | Notebook wey dem show no get explanation or e get wahala | Notebook wey no complete dem show |
+|          | Dem present notebook wey get new ARIMA model wey dem build, test and explain with visuals, and state how accurate e be. | The notebook wey dem present no get notes or e get bugs | Dem present notebook wey no complete |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even as we dey try make sure say e correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di main source wey you go fit trust. For important mata, e good make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

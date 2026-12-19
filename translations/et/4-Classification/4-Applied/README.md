@@ -1,57 +1,57 @@
-# Ehita köögi soovitaja veebirakendus
+# Loo köögi soovitamise veebirakendus
 
-Selles õppetükis ehitad klassifikatsioonimudeli, kasutades mõningaid tehnikaid, mida oled õppinud eelnevates tundides, ja maitsvat köögidatasetit, mida on kasutatud kogu selle sarja jooksul. Lisaks ehitad väikese veebirakenduse, et kasutada salvestatud mudelit, kasutades Onnxi veebiruntime'i.
+Selles õppetunnis lood klassifitseerimismudeli, kasutades mõningaid eelmistes õppetundides õpitud tehnikaid ja selles sarjas läbivalt kasutatud maitsvate roogade andmestikku. Lisaks lood väikese veebirakenduse, mis kasutab salvestatud mudelit Onnxi veebikäituskeskkonna abil.
 
-Masinõppe üks kasulikumaid praktilisi rakendusi on soovitussüsteemide loomine, ja täna saad teha esimese sammu selles suunas!
+Masinõppe üks kasulikumaid praktilisi rakendusi on soovitussüsteemide loomine ning täna saad astuda esimese sammu selles suunas!
 
-[![Selle veebirakenduse tutvustamine](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Rakendatud ML")
+[![Tutvustame seda veebirakendust](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot: Jen Looper ehitab veebirakenduse, kasutades klassifitseeritud köögidatasetit
+> 🎥 Video vaatamiseks klõpsa ülaloleval pildil: Jen Looper loob klassifitseeritud köögiandmeid kasutava veebirakenduse
 
-## [Eeltesti küsimustik](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengu-eelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-Selles õppetükis õpid:
+Selles õppetunnis õpid:
 
-- Kuidas ehitada mudelit ja salvestada see Onnx mudelina
-- Kuidas kasutada Netronit mudeli kontrollimiseks
+- Kuidas mudelit luua ja Onnxi mudelina salvestada
+- Kuidas Netroni abil mudelit uurida
 - Kuidas kasutada oma mudelit veebirakenduses järelduste tegemiseks
 
-## Ehita oma mudel
+## Loo oma mudel
 
-Rakendatud ML-süsteemide ehitamine on oluline osa nende tehnoloogiate kasutamisest ärisüsteemides. Sa saad kasutada mudeleid oma veebirakendustes (ja seega kasutada neid vajadusel ka võrguühenduseta kontekstis), kasutades Onnxi.
+Rakendusliku masinõppe süsteemide loomine on oluline osa nende tehnoloogiate kasutamisest ärisüsteemides. Saad kasutada mudeleid oma veebirakendustes (ja seega vajaduse korral ka võrguühenduseta) Onnxi abil.
 
-[Varasemas õppetükis](../../3-Web-App/1-Web-App/README.md) ehitasid regressioonimudeli UFO vaatlustest, "marineerisid" selle ja kasutasid seda Flaski rakenduses. Kuigi see arhitektuur on väga kasulik, on see täisstack Python rakendus, ja sinu nõuded võivad hõlmata JavaScripti rakenduse kasutamist.
+Ühes [eelmises õppetunnis](../../3-Web-App/1-Web-App/README.md)lõid UFO-vaatluste põhjal regressioonimudeli, „marineerisid” selle ja kasutasid Flaski rakenduses. Kuigi seda arhitektuuri on väga kasulik tunda, on tegemist tervikliku Pythoni rakendusega ning sinu vajadused võivad hõlmata JavaScripti rakenduse kasutamist. 
 
-Selles õppetükis saad ehitada lihtsa JavaScript-põhise süsteemi järelduste tegemiseks. Kõigepealt pead aga treenima mudeli ja konverteerima selle Onnxi jaoks.
+Selles õppetunnis saad luua lihtsa JavaScripti-põhise järeldussüsteemi. Kõigepealt pead aga mudeli treenima ja Onnxiga kasutamiseks teisendama.
 
-## Harjutus - treeni klassifikatsioonimudel
+## Harjutus – klassifitseerimismudeli treenimine
 
-Kõigepealt treeni klassifikatsioonimudel, kasutades puhastatud köögidatasetit, mida me kasutasime.
+Kõigepealt treeni klassifitseerimismudel, kasutades puhastatud köökide andmestikku, mida varem kasutasime. 
 
-1. Alusta kasulike teekide importimisega:
+1. Alusta vajalike teekide importimisega:
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-   Vajad '[skl2onnx](https://onnx.ai/sklearn-onnx/)', et aidata oma Scikit-learn mudelit Onnx formaati konverteerida.
+    Vajad teeki '[skl2onnx](https://onnx.ai/sklearn-onnx/)' Scikit-learniga loodud mudeli Onnxi vormingusse teisendamiseks.
 
-1. Seejärel töötle oma andmeid samamoodi nagu eelnevates tundides, lugedes CSV-faili `read_csv()` abil:
+1. Seejärel töötle oma andmeid samamoodi nagu eelmistes õppetundides, lugedes CSV-faili funktsiooniga `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Eemalda esimesed kaks mittevajalikku veergu ja salvesta ülejäänud andmed kui 'X':
+1. Eemalda kaks esimest mittevajalikku veergu ja salvesta ülejäänud andmed muutujasse 'X':
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Salvesta sildid kui 'y':
+1. Salvesta sildid muutujasse 'y':
 
     ```python
     y = data[['cuisine']]
@@ -59,11 +59,11 @@ Kõigepealt treeni klassifikatsioonimudel, kasutades puhastatud köögidatasetit
     
     ```
 
-### Alusta treeningrutiiini
+### Alusta treeningprotsessi
 
-Kasutame 'SVC' teeki, millel on hea täpsus.
+Kasutame teeki 'SVC', mille täpsus on hea.
 
-1. Impordi sobivad teegid Scikit-learnist:
+1. Impordi Scikit-learnist sobivad teegid:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@ Kasutame 'SVC' teeki, millel on hea täpsus.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Eralda treening- ja testkomplektid:
+1. Jaga andmed treening- ja testandmestikuks, säilitades klasside osakaalud, ning tasakaalusta seejärel ainult treeningandmestik:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Ehita SVC klassifikatsioonimudel nagu tegid eelnevas õppetükis:
+    SMOTE rakendamine enne andmete jagamist võib põhjustada andmeleket ja tulemusi kunstlikult parandada. Jäta testandmestik muutmata: see peaks sisaldama ainult algseid retsepte nende loomulikus klassijaotuses.
+
+1. Loo SVC klassifitseerimismudel, nagu tegid eelmises õppetunnis:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Nüüd testi oma mudelit, kutsudes `predict()`:
+1. Nüüd testi oma mudelit, kutsudes välja funktsiooni `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Prindi välja klassifikatsiooniraport, et kontrollida mudeli kvaliteeti:
+1. Prindi klassifitseerimisraport, et kontrollida mudeli kvaliteeti:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-   Nagu nägime varem, on täpsus hea:
+    Siin on näidisraport algsete testretseptide kohta (tulemused võivad teegi versioonist sõltuvalt erineda):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Konverteeri oma mudel Onnxi formaati
+### Teisenda oma mudel Onnxi vormingusse
 
-Veendu, et konverteerimine toimub õige tensorarvuga. Selles datasetis on loetletud 380 koostisosa, seega pead märkima selle arvu `FloatTensorType`-is:
+Veendu, et kasutad teisendamisel õiget tensori suurust. Selles andmestikus on loetletud 380 koostisosa, seega pead selle arvu määrama väärtuses `FloatTensorType`:
 
-1. Konverteeri, kasutades tensorarvuna 380.
+1. Teisenda, kasutades tensori suurust 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Veendu, et konverteerimine toimub õige tensorarvuga. Selles datasetis on loetle
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Loo onx ja salvesta failina **model.onnx**:
+1. Loo onx ja salvesta see failina **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Veendu, et konverteerimine toimub õige tensorarvuga. Selles datasetis on loetle
         f.write(onx.SerializeToString())
     ```
 
-   > Märkus: Sa saad oma konverteerimisskripti [valikuid](https://onnx.ai/sklearn-onnx/parameterized.html) edastada. Selles näites edastasime 'nocl', et see oleks True, ja 'zipmap', et see oleks False. Kuna tegemist on klassifikatsioonimudeliga, on sul võimalus eemaldada ZipMap, mis toodab loendi sõnastikest (pole vajalik). `nocl` viitab klassiinfo kaasamisele mudelisse. Vähenda oma mudeli suurust, määrates `nocl` väärtuseks 'True'.
+    > Pane tähele, et saad teisendusskriptis edastada [valikuid](https://onnx.ai/sklearn-onnx/parameterized.html) Sellisel juhul määrasime 'nocl' väärtuseks True ja 'zipmap' väärtuseks False. Kuna tegemist on klassifitseerimismudeliga, saad ZipMapi eemaldada. See loob sõnastike loendi (pole vajalik). `nocl` näitab, et mudel sisaldab klassiteavet. Vähenda mudeli suurust, määrates `nocl` väärtuseks 'True'. 
 
-Kui käivitad kogu märkmiku, ehitatakse Onnx mudel ja salvestatakse see kausta.
+Kogu märkmiku käivitamisel luuakse nüüd Onnxi mudel ja salvestatakse see sellesse kausta.
 
 ## Vaata oma mudelit
 
-Onnx mudelid ei ole Visual Studio koodis väga nähtavad, kuid on olemas väga hea tasuta tarkvara, mida paljud teadlased kasutavad mudeli visualiseerimiseks, et veenduda selle õiges ehitamises. Laadi alla [Netron](https://github.com/lutzroeder/Netron) ja ava oma model.onnx fail. Näed oma lihtsat mudelit visualiseerituna, koos selle 380 sisendi ja klassifikaatoriga:
+Onnxi mudelid pole Visual Studio Code'is kuigi hästi vaadeldavad, kuid olemas on väga hea tasuta tarkvara, mida paljud teadlased mudeli visualiseerimiseks kasutavad, et veenduda selle korrektses loomises. Laadi alla [Netron](https://github.com/lutzroeder/Netron) ja ava oma fail model.onnx. Näed oma lihtsat mudelit visualiseerituna, koos selle 380 sisendi ja klassifikaatoriga:
 
-![Netron visual](../../../../translated_images/et/netron.a05f39410211915e.webp)
+![Netroni vaade](../../../../translated_images/et/netron.a05f39410211915e.webp)
 
 Netron on kasulik tööriist mudelite vaatamiseks.
 
-Nüüd oled valmis kasutama seda lahedat mudelit veebirakenduses. Ehita rakendus, mis tuleb kasuks, kui vaatad oma külmkappi ja püüad välja mõelda, millist kombinatsiooni oma ülejäänud koostisosadest saad kasutada, et valmistada mudeli määratud kööki.
+Nüüd oled valmis seda vahvat mudelit veebirakenduses kasutama. Loome rakenduse, mis on abiks külmkappi vaadates ja mõeldes, millise ülejäänud koostisosade kombinatsiooniga saaks valmistada mudeli määratud köögile omase roa.
 
-## Ehita soovitaja veebirakendus
+## Loo soovitav veebirakendus
 
-Sa saad oma mudelit otse veebirakenduses kasutada. See arhitektuur võimaldab seda ka kohapeal ja isegi võrguühenduseta kasutada, kui vaja. Alusta, luues `index.html` faili samasse kausta, kuhu salvestasid oma `model.onnx` faili.
+Saad oma mudelit kasutada otse veebirakenduses. See arhitektuur võimaldab seda käitada ka kohapeal ja vajaduse korral isegi võrguühenduseta. Alusta faili `index.html` loomisest samasse kausta, kuhu salvestasid oma `model.onnx` faili.
 
-1. Selles failis _index.html_ lisa järgmine märgistus:
+1. Selles failis _index.html_, lisa järgmine märgistus:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Sa saad oma mudelit otse veebirakenduses kasutada. See arhitektuur võimaldab se
     </html>
     ```
 
-1. Nüüd, töötades `body` tagide sees, lisa veidi märgistust, et näidata koostisosade loendit märkeruutudena:
+1. Nüüd lisa `body` siltide vahele veidi märgistust, et kuvada koostisosade loend märkeruutudena:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Sa saad oma mudelit otse veebirakenduses kasutada. See arhitektuur võimaldab se
             </div> 
     ```
 
-   Pane tähele, et igale märkeruudule on antud väärtus. See kajastab indeksit, kus koostisosa datasetis asub. Näiteks õun, selles tähestikulises loendis, asub viiendas veerus, seega on selle väärtus '4', kuna loendamine algab nullist. Sa saad vaadata [koostisosade tabelit](../../../../4-Classification/data/ingredient_indexes.csv), et leida konkreetse koostisosa indeks.
+    Pane tähele, et igale märkeruudule on määratud väärtus. See näitab andmestiku veergu, kus koostisosa asub. Näiteks selles tähestikulises loendis asub õun viiendas veerus, seega on selle väärtus '4', sest loendamine algab nullist. Konkreetse koostisosa indeksi leidmiseks vaata [koostisosade tabelit](../../../../4-Classification/data/ingredient_indexes.csv) .
 
-   Jätkates tööd index.html failis, lisa skriptiplokk, kus mudel kutsutakse pärast viimast sulgemist `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Kõigepealt impordi [Onnx Runtime](https://www.onnxruntime.ai/):
+1. Kõigepealt impordi [Onnxi käituskeskkond](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-   > Onnx Runtime võimaldab käitada Onnx mudeleid laias valikus riistvaraplatvormidel, sealhulgas optimeerimised ja API kasutamiseks.
+    > Onnxi käituskeskkond võimaldab käitada Onnxi mudeleid paljudel riistvaraplatvormidel ning pakub optimeerimisi ja kasutatavat API-t.
 
-1. Kui Runtime on paigas, saad seda kutsuda:
+1. Kui käituskeskkond on lisatud, saad selle välja kutsuda:
 
     ```html
     <script>
@@ -278,42 +284,44 @@ Sa saad oma mudelit otse veebirakenduses kasutada. See arhitektuur võimaldab se
 
 Selles koodis toimub mitu asja:
 
-1. Lood 380 võimaliku väärtuse (1 või 0) massiivi, mis määratakse ja saadetakse mudelile järelduste tegemiseks, sõltuvalt sellest, kas koostisosa märkeruut on märgitud.
-2. Lood märkeruutude massiivi ja viisi, kuidas määrata, kas need on märgitud, funktsioonis `init`, mida kutsutakse rakenduse käivitamisel. Kui märkeruut on märgitud, muudetakse `ingredients` massiivi, et kajastada valitud koostisosa.
-3. Lood funktsiooni `testCheckboxes`, mis kontrollib, kas mõni märkeruut on märgitud.
-4. Kasutad `startInference` funktsiooni, kui nuppu vajutatakse, ja kui mõni märkeruut on märgitud, alustad järelduste tegemist.
-5. Järelduste tegemise rutiin sisaldab:
-   1. Mudeli asünkroonse laadimise seadistamist
-   2. Tensorstruktuuri loomist, mida mudelile saata
-   3. 'feeds' loomist, mis kajastab `float_input` sisendit, mille lõid mudeli treenimisel (sa saad Netronit kasutada selle nime kontrollimiseks)
-   4. Nende 'feeds' mudelile saatmist ja vastuse ootamist
+1. Lõid massiivi 380 võimaliku väärtusega (1 või 0) mis määratakse ja saadetakse mudelile järelduste tegemiseks vastavalt sellele, kas koostisosa märkeruut on märgitud.
+2. Lõid märkeruutude massiivi ja võimaluse kontrollida, kas need olid märgitud, kasutades `init` funktsiooni, mis kutsutakse välja rakenduse käivitamisel. Kui märkeruut märgitakse, muudetakse `ingredients` massiivi, et see kajastaks valitud koostisosa.
+3. Lõid `testCheckboxes` funktsiooni, mis kontrollib, kas mõni märkeruut on märgitud.
+4. Kasutad nupu vajutamisel funktsiooni `startInference` ning kui mõni märkeruut on märgitud, käivitad järelduste tegemise.
+5. Järelduste tegemise protseduur hõlmab järgmist:
+   1. Mudeli asünkroonse laadimise ettevalmistamine
+   2. Mudelile saadetava Tensori struktuuri loomine
+   3. Mudelile saadetavaid 'feeds'-väärtusi, mis kajastavad `float_input` sisendit, mille lõid mudelit treenides (selle nime saad Netroni abil kontrollida)
+   4. Nende 'feeds'-väärtuste mudelile saatmine ja vastuse ootamine
 
 ## Testi oma rakendust
 
-Ava terminal Visual Studio Code'is kaustas, kus asub sinu index.html fail. Veendu, et sul on [http-server](https://www.npmjs.com/package/http-server) globaalselt installitud, ja kirjuta käsureale `http-server`. Avaneb localhost, kus saad oma veebirakendust vaadata. Kontrolli, millist kööki soovitatakse erinevate koostisosade põhjal:
+Ava Visual Studio Code'is terminal selle kausta jaoks, kus asub sinu fail index.html. Veendu, et [http-server](https://www.npmjs.com/package/http-server) on globaalselt installitud, ning sisesta käsuviibale `http-server` . Avanema peaks localhost, kus saad vaadata oma veebirakendust. Kontrolli, millist kööki erinevate koostisosade põhjal soovitatakse:
 
 ![koostisosade veebirakendus](../../../../translated_images/et/web-app.4c76450cabe20036.webp)
 
-Palju õnne, oled loonud soovitaja veebirakenduse mõne väljaga. Võta aega, et seda süsteemi edasi arendada!
-## 🚀Väljakutse
+Palju õnne! Lõid mõne väljaga „soovitusrakenduse”. Võta aega selle süsteemi edasiarendamiseks!
+## 🚀 Väljakutse
 
-Sinu veebirakendus on väga minimaalne, seega jätka selle arendamist, kasutades koostisosi ja nende indekseid [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) andmetest. Millised maitsekooslused sobivad konkreetse rahvusroa loomiseks?
+Sinu veebirakendus on väga lihtne, seega arenda seda edasi, kasutades koostisosi ja nende indekseid [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) . Millised maitsekombinatsioonid sobivad mingi rahvustoidu valmistamiseks?
 
-## [Järgneva testi küsimustik](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Kuigi see õppetund puudutas vaid toidu koostisosade soovitussüsteemi loomise kasulikkust, on see ML-rakenduste valdkond väga rikas näidete poolest. Loe rohkem, kuidas neid süsteeme ehitatakse:
+Selles õppetunnis käsitleti vaid põgusalt toidu koostisosade soovitussüsteemi loomise võimalusi, kuid see masinõppe rakenduste valdkond pakub väga palju näiteid. Loe lähemalt, kuidas neid süsteeme luuakse:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## Ülesanne
+## Ülesanne 
 
-[Ehita uus soovitaja](assignment.md)
+[Loo uus soovitussüsteem](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

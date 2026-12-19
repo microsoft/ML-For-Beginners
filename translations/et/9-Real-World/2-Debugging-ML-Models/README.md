@@ -1,168 +1,178 @@
-# Postscript: Masinõppe mudelite silumine vastutustundliku AI armatuurlaua komponentide abil
+# Järelsõna: mudelite silumine masinõppes vastutustundliku tehisintellekti armatuurlaua komponentide abil
+ 
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
-
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+ 
 ## Sissejuhatus
 
-Masinõpe mõjutab meie igapäevaelu. Tehisintellekt leiab tee mõningatesse kõige olulisematesse süsteemidesse, mis mõjutavad meid nii üksikisikutena kui ka ühiskonnana, alates tervishoiust, rahandusest, haridusest ja tööhõivest. Näiteks kasutatakse süsteeme ja mudeleid igapäevastes otsustusprotsessides, nagu tervishoiudiagnoosid või pettuste tuvastamine. Seetõttu kaasnevad AI edusammud ja kiirenenud kasutuselevõtt muutuvate ühiskondlike ootuste ja kasvava regulatsiooniga. Me näeme pidevalt valdkondi, kus AI-süsteemid ei vasta ootustele, tekitavad uusi väljakutseid ja valitsused hakkavad AI-lahendusi reguleerima. Seetõttu on oluline, et neid mudeleid analüüsitaks, et tagada kõigile õiglane, usaldusväärne, kaasav, läbipaistev ja vastutustundlik tulemus.
+Masinõpe mõjutab meie igapäevaelu. Tehisintellekt leiab üha enam kasutust mõnes kõige olulisemas süsteemis, mis mõjutavad meid nii üksikisikutena kui ka ühiskonnana – tervishoius, rahanduses, hariduses ja tööhõives. Näiteks osalevad süsteemid ja mudelid igapäevastes otsustusülesannetes, näiteks tervisediagnooside panemisel või pettuste tuvastamisel. Seetõttu kaasnevad tehisintellekti arenguga ja selle kiirema kasutuselevõtuga ühiskonna muutuvad ootused ning vastuseks üha rangem regulatsioon. Näeme pidevalt valdkondi, kus tehisintellektisüsteemid ei vasta ootustele, tekitavad uusi probleeme ning kus valitsused hakkavad tehisintellektilahendusi reguleerima. Seepärast on oluline neid mudeleid analüüsida, et tagada kõigile õiglased, usaldusväärsed, kaasavad, läbipaistvad ja vastutustundlikud tulemused.
 
-Selles õppekavas vaatleme praktilisi tööriistu, mida saab kasutada mudeli vastutustundliku AI probleemide hindamiseks. Traditsioonilised masinõppe silumistehnikad põhinevad tavaliselt kvantitatiivsetel arvutustel, nagu koondatud täpsus või keskmine veakadu. Kujutage ette, mis võib juhtuda, kui andmed, mida te nende mudelite loomiseks kasutate, ei sisalda teatud demograafilisi andmeid, nagu rass, sugu, poliitilised vaated, religioon, või esindavad neid ebaproportsionaalselt. Mis juhtub siis, kui mudeli väljund eelistab teatud demograafilist gruppi? See võib põhjustada nende tundlike tunnuste gruppide üle- või alarepresentatsiooni, mis toob kaasa mudeli õiglus-, kaasavus- või usaldusväärsusprobleeme. Teine tegur on see, et masinõppe mudelid on sageli mustad kastid, mis muudab keeruliseks mõista ja selgitada, mis juhib mudeli ennustusi. Kõik need on väljakutsed, millega andmeteadlased ja AI arendajad silmitsi seisavad, kui neil puuduvad piisavad tööriistad mudeli õiglus- või usaldusväärsuse hindamiseks ja silumiseks.
+Selles õppekavas vaatleme praktilisi tööriistu, mille abil hinnata, kas mudelil on vastutustundliku tehisintellektiga seotud probleeme. Traditsioonilised masinõppe silumismeetodid põhinevad sageli kvantitatiivsetel arvutustel, näiteks koondtäpsusel või keskmisel veakaol. Mõelge, mis võib juhtuda, kui nende mudelite loomiseks kasutatavatest andmetest puuduvad teatud demograafilised rühmad, näiteks rassi, soo, poliitiliste vaadete või usutunnistuse alusel määratletud rühmad, või kui need rühmad on ebaproportsionaalselt esindatud. Mis saab siis, kui mudeli väljundit tõlgendatakse nii, et see soosib mõnda demograafilist rühma? See võib põhjustada tundlike tunnuserühmade ala- või üleesindatust ning tuua kaasa õigluse, kaasatuse või usaldusväärsusega seotud probleeme. Teine asjaolu on see, et masinõppemudeleid peetakse mustadeks kastideks, mistõttu on raske mõista ja selgitada, mis mõjutab mudeli ennustust. Kõigi nende probleemidega seisavad andmeteadlased ja tehisintellekti arendajad silmitsi siis, kui neil pole piisavaid tööriistu mudeli õigluse või usaldusväärsuse silumiseks ja hindamiseks.
 
-Selles õppetükis õpite oma mudeleid siluma, kasutades:
+Selles õppetunnis õpid oma mudeleid siluma järgmiste tööriistade abil:
 
-- **Vigade analüüs**: tuvastage, kus teie andmejaotuses on mudelil kõrged veamäärad.
-- **Mudeli ülevaade**: tehke võrdlev analüüs erinevate andmekohtade vahel, et avastada erinevusi mudeli jõudlusmõõdikutes.
-- **Andmeanalüüs**: uurige, kus teie andmed võivad olla üle- või alarepresentatsioonis, mis võib kallutada mudelit eelistama üht demograafilist gruppi teise ees.
-- **Tunnuste olulisus**: mõistke, millised tunnused juhivad mudeli ennustusi globaalsel või lokaalsel tasemel.
+-	**Vigade analüüs**: tuvastada, millistes andmejaotuse osades on mudeli veamäär suur.
+-	**Mudeli ülevaade**: teha eri andmekohortide võrdlevat analüüsi, et avastada erinevusi mudeli toimivusmõõdikutes.
+-	**Andmeanalüüs**: uurida, kus andmed võivad olla ala- või üleesindatud ja kallutada mudelit üht demograafilist rühma teisele eelistama.
+-	**Tunnuste olulisus**: mõista, millised tunnused mõjutavad mudeli ennustusi üldisel või kohalikul tasandil.
 
-## Eeldused
+## Eeltingimus
 
-Eeldusena vaadake üle [Vastutustundliku AI tööriistad arendajatele](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Eeltingimusena palun läbige ülevaade [Vastutustundliku tehisintellekti tööriistad arendajatele](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif vastutustundliku AI tööriistadest](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF vastutustundliku tehisintellekti tööriistadest](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Vigade analüüs
 
-Traditsioonilised mudeli jõudlusmõõdikud, mida kasutatakse täpsuse mõõtmiseks, põhinevad peamiselt õigete ja valede ennustuste arvutustel. Näiteks võib mudelit, mis on täpne 89% ajast ja mille veakadu on 0,001, pidada heaks. Vead ei ole sageli jaotatud ühtlaselt teie aluseks olevas andmestikus. Võite saada 89% mudeli täpsuse skoori, kuid avastada, et on olemas andmejaotuse piirkonnad, kus mudel ebaõnnestub 42% ajast. Nende ebaõnnestumismustrite tagajärjed teatud andmegruppidega võivad viia õiglus- või usaldusväärsusprobleemideni. On oluline mõista, kus mudel toimib hästi ja kus mitte. Andmejaotuse piirkonnad, kus mudelil on palju ebatäpsusi, võivad osutuda oluliseks demograafiliseks andmegrupiks.
+Täpsuse mõõtmiseks kasutatavad traditsioonilised mudeli toimivusmõõdikud põhinevad enamasti õigete ja valede ennustuste arvutamisel. Näiteks võib mudeli toimivust pidada heaks, kui selle täpsus on 89% ja veakadu 0,001. Vead ei jaotu alusandmestikus sageli ühtlaselt. Mudeli täpsus võib olla 89%, kuid selguda võib, et andmete eri osades eksib mudel 42% ajast. Sellised veamustrid teatud andmerühmades võivad põhjustada õigluse või usaldusväärsusega seotud probleeme. Oluline on mõista, millistes valdkondades mudel toimib hästi ja millistes mitte. Andmeosad, kus mudelis esineb palju ebatäpsusi, võivad osutuda oluliseks demograafiliseks rühmaks.  
 
-![Analüüsige ja siluge mudeli vigu](../../../../translated_images/et/ea-error-distribution.117452e1177c1dd8.webp)
+![Mudeli vigade analüüsimine ja silumine](../../../../translated_images/et/ea-error-distribution.117452e1177c1dd8.webp)
 
-RAI armatuurlaua vigade analüüsi komponent illustreerib, kuidas mudeli ebaõnnestumised jaotuvad erinevate kohtade vahel puu visualiseerimise abil. See on kasulik tunnuste või piirkondade tuvastamiseks, kus teie andmestikus on kõrge veamäär. Nägemine, kust enamik mudeli ebatäpsusi pärineb, võimaldab teil alustada juurpõhjuse uurimist. Samuti saate luua andmekohti analüüsi tegemiseks. Need andmekohad aitavad silumisprotsessis kindlaks teha, miks mudeli jõudlus on ühes kohas hea, kuid teises vigane.
+RAI armatuurlaua vigade analüüsi komponent illustreerib puuvaate abil, kuidas mudeli vead eri kohortide vahel jaotuvad. See aitab tuvastada andmestiku tunnuseid või piirkondi, kus veamäär on suur. Kui näete, kust pärineb enamik mudeli ebatäpsustest, saate hakata uurima nende algpõhjust. Analüüsimiseks saate luua ka andmekohorte. Need andmekohordid aitavad silumisprotsessis välja selgitada, miks mudel toimib ühes kohordis hästi, kuid teises eksib.   
 
 ![Vigade analüüs](../../../../translated_images/et/ea-error-cohort.6886209ea5d438c4.webp)
 
-Puu kaardil olevad visuaalsed indikaatorid aitavad probleemipiirkondi kiiremini leida. Näiteks mida tumedam punane värv puu sõlmel on, seda kõrgem on veamäär.
+Puu visualiseerimise värviindikaatorid aitavad probleemseid piirkondi kiiremini leida. Näiteks mida tumedam punane on puu sõlm, seda suurem on veamäär.  
 
-Kuumuskaart on veel üks visualiseerimisfunktsioon, mida kasutajad saavad kasutada veamäära uurimiseks ühe või kahe tunnuse abil, et leida mudeli vigade panustaja kogu andmestikus või kohtades.
+Soojusskeem on veel üks visualiseerimisvõimalus, mille abil saab ühe või kahe tunnuse põhjal uurida veamäära ning leida mudeli vigade põhjustajaid kogu andmestikus või kohortides.
 
-![Vigade analüüsi kuumuskaart](../../../../translated_images/et/ea-heatmap.8d27185e28cee383.webp)
+![Vigade analüüsi soojusskeem](../../../../translated_images/et/ea-heatmap.8d27185e28cee383.webp)
 
-Kasutage vigade analüüsi, kui peate:
+Kasuta vigade analüüsi, kui soovid:
 
-* Saama sügava arusaama, kuidas mudeli ebaõnnestumised jaotuvad andmestikus ja mitme sisendi ning tunnuse dimensiooni vahel.
-* Jagama koondatud jõudlusmõõdikud, et automaatselt avastada vigaseid kohti ja teavitada sihipärastest leevendamismeetmetest.
+* mõista põhjalikult, kuidas mudeli vead jaotuvad andmestikus ning mitme sisend- ja tunnusedimensiooni lõikes.
+* jaotada koondatud toimivusmõõdikud osadeks, et avastada automaatselt vigased kohordid ja suunata sihipäraseid leevendusmeetmeid.
 
 ## Mudeli ülevaade
 
-Masinõppe mudeli jõudluse hindamine nõuab terviklikku arusaamist selle käitumisest. Seda saab saavutada, vaadates rohkem kui ühte mõõdikut, nagu veamäär, täpsus, tagasikutsumine, täpsus või MAE (keskmine absoluutne viga), et leida erinevusi jõudlusmõõdikutes. Üks jõudlusmõõdik võib tunduda suurepärane, kuid ebatäpsused võivad ilmneda teises mõõdikus. Lisaks aitab mõõdikute võrdlemine erinevuste leidmiseks kogu andmestikus või kohtades valgustada, kus mudel toimib hästi või mitte. See on eriti oluline mudeli jõudluse nägemiseks tundlike ja mittetundlike tunnuste (nt patsiendi rass, sugu või vanus) vahel, et paljastada võimalik ebaõiglus, mis mudelil võib olla. Näiteks avastades, et mudel on tundlike tunnustega kohtades vigasem, võib paljastada mudeli võimaliku ebaõigluse.
+Masinõppemudeli toimivuse hindamiseks tuleb saada selle käitumisest terviklik ülevaade. Selleks saab vaadata mitut mõõdikut, näiteks veamäära, täpsust, saagist, täpsusmäära või MAE-d (keskmine absoluutviga) et leida toimivusmõõdikute erinevusi. Üks toimivusmõõdik võib näida suurepärane, kuid mõni teine mõõdik võib paljastada ebatäpsusi. Lisaks aitab mõõdikute erinevuste võrdlemine kogu andmestiku või kohortide lõikes mõista, kus mudel toimib hästi ja kus mitte. See on eriti oluline mudeli toimivuse hindamisel tundlike ja mittetundlike tunnuste korral (nt patsiendi rass, sugu või vanus) ning mudeli võimaliku ebaõigluse avastamisel. Näiteks võib tundlike tunnustega kohordis esinevate suuremate mudelivigade avastamine paljastada mudeli võimaliku ebaõigluse.
 
-RAI armatuurlaua mudeli ülevaate komponent aitab mitte ainult analüüsida andmekohtade esindatuse jõudlusmõõdikuid, vaid annab kasutajatele võimaluse võrrelda mudeli käitumist erinevate kohtade vahel.
+RAI armatuurlaua mudeli ülevaate komponent aitab analüüsida mitte ainult kohordi andmeesituse toimivusmõõdikuid, vaid võimaldab kasutajatel ka võrrelda mudeli käitumist eri kohortides.
 
-![Andmekohtade ülevaade - mudeli ülevaade RAI armatuurlaual](../../../../translated_images/et/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
+![Andmestiku kohordid – mudeli ülevaade RAI armatuurlaual](../../../../translated_images/et/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Komponendi tunnusepõhine analüüsifunktsioon võimaldab kasutajatel kitsendada andmealamgruppe konkreetse tunnuse piires, et tuvastada anomaaliaid detailsemal tasemel. Näiteks on armatuurlaual sisseehitatud intelligentsus, mis automaatselt genereerib kohtade jaoks kasutaja valitud tunnuse (nt *"time_in_hospital < 3"* või *"time_in_hospital >= 7"*) põhjal. See võimaldab kasutajal eraldada konkreetse tunnuse suuremast andmegrupist, et näha, kas see on mudeli vigaste tulemuste võtmetegur.
+Komponendi tunnusepõhise analüüsi funktsioon võimaldab kasutajatel piiritleda kindla tunnuse andmete alarühmi ja tuvastada anomaaliaid üksikasjalikul tasandil. Näiteks oskab armatuurlaud automaatselt luua kasutaja valitud tunnuse põhjal kohorte (nt *"time_in_hospital < 3"* või *"time_in_hospital >= 7"*). Nii saab kasutaja eraldada suuremast andmerühmast konkreetse tunnuse, et näha, kas see mõjutab oluliselt mudeli ekslikke tulemusi.
 
-![Tunnuste kohad - mudeli ülevaade RAI armatuurlaual](../../../../translated_images/et/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
+![Tunnusekohordid – mudeli ülevaade RAI armatuurlaual](../../../../translated_images/et/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Mudeli ülevaate komponent toetab kahte klassi erinevusmõõdikuid:
+Mudeli ülevaate komponent toetab kahte erinevuste mõõdikute klassi:
 
-**Erinevus mudeli jõudluses**: Need mõõdikud arvutavad erinevuse (vahe) valitud jõudlusmõõdiku väärtustes andmealamgruppide vahel. Siin on mõned näited:
+**Erinevused mudeli toimivuses**: Need mõõdikute rühmad arvutavad erinevuse (erinevuse) valitud toimivusmõõdiku väärtustes andmete alarühmade lõikes. Siin on mõned näited:
 
-* Täpsuse määra erinevus
-* Veamäära erinevus
-* Täpsuse erinevus
-* Tagasikutsumise erinevus
-* Keskmise absoluutse vea (MAE) erinevus
+* Erinevus täpsusmääras
+* Erinevus veamääras
+* Erinevus täpsuses
+* Erinevus saagises
+* Erinevus keskmises absoluutses veas (MAE)
 
-**Valiku määra erinevus**: See mõõdik sisaldab valiku määra (soodne ennustus) erinevust alamgruppide vahel. Näiteks laenu heakskiitmise määrade erinevus. Valiku määr tähendab andmepunktide osakaalu igas klassis, mis on klassifitseeritud kui 1 (binaarses klassifikatsioonis) või ennustusväärtuste jaotust (regressioonis).
+**Erinevus valikumääras**: See mõõdik näitab valikumäära erinevust (soodsa ennustuse) korral alarühmade lõikes. Näiteks võib võrrelda laenutaotluste heakskiitmise määrade erinevust. Valikumäär tähendab igas klassis väärtusega 1 liigitatud andmepunktide osakaalu (binaarses klassifitseerimises) või ennustuste väärtuste jaotust (regressioonis).
 
 ## Andmeanalüüs
 
-> "Kui piinata andmeid piisavalt kaua, tunnistavad need kõike" - Ronald Coase
+> „Kui piinata andmeid piisavalt kaua, tunnistavad need üles mida tahes.” – Ronald Coase
 
-See väide kõlab äärmuslikult, kuid on tõsi, et andmeid saab manipuleerida, et toetada mis tahes järeldust. Selline manipuleerimine võib mõnikord juhtuda tahtmatult. Inimestena on meil kõigil eelarvamused ja sageli on raske teadlikult teada, millal te andmetesse eelarvamusi lisate. Õigluse tagamine AI-s ja masinõppes jääb keeruliseks väljakutseks.
+See väide kõlab äärmuslikult, kuid on tõsi, et andmeid saab manipuleerida nii, et need toetaksid mis tahes järeldust. Mõnikord võib selline manipuleerimine toimuda tahtmatult. Inimestena oleme kõik kallutatud ning sageli on raske teadlikult märgata, millal me andmetesse kallutatust sisse toome. Õigluse tagamine tehisintellektis ja masinõppes on jätkuvalt keeruline probleem. 
 
-Andmed on traditsiooniliste mudeli jõudlusmõõdikute jaoks suur pimeala. Teil võib olla kõrge täpsuse skoor, kuid see ei kajasta alati aluseks olevat andmebiasi, mis võib teie andmestikus olla. Näiteks kui töötajate andmestikus on 27% naisi juhtivatel ametikohtadel ettevõttes ja 73% mehi samal tasemel, võib töökuulutuste AI mudel, mis on treenitud nende andmete põhjal, sihtida peamiselt meessoost publikut kõrgema taseme töökohtadele. Selline andmete tasakaalustamatus kallutas mudeli ennustuse eelistama üht sugu. See paljastab õigluse probleemi, kus AI mudelil on sooline eelarvamus.
+Andmed on traditsiooniliste mudeli toimivusmõõdikute jaoks suur pimeala. Täpsusskoorid võivad olla kõrged, kuid see ei kajasta alati andmestikus esineda võivat varjatud kallutatust. Näiteks kui ettevõtte töötajate andmestikus on juhtivatel ametikohtadel 27% naisi ja 73% mehi, võib nendel andmetel treenitud töökuulutuste tehisintellektimudel sihtida kõrgema taseme ametikohtade puhul peamiselt meessoost sihtrühma. Andmete tasakaalustamatus kallutas mudeli ennustusi ühe soo kasuks. See paljastab õiglusega seotud probleemi: tehisintellektimudel on sooliselt kallutatud.  
 
-RAI armatuurlaua andmeanalüüsi komponent aitab tuvastada piirkondi, kus andmestikus on üle- ja alarepresentatsioon. See aitab kasutajatel diagnoosida vigade ja õigluse probleemide juurpõhjuseid, mis on põhjustatud andmete tasakaalustamatusest või konkreetse andmegrupi esindatuse puudumisest. See annab kasutajatele võimaluse visualiseerida andmestikke ennustatud ja tegelike tulemuste, veagruppide ja konkreetsete tunnuste põhjal. Mõnikord võib alarepresentatsiooni avastamine paljastada, et mudel ei õpi hästi, mistõttu on kõrged ebatäpsused. Mudel, millel on andmebias, ei ole mitte ainult õigluse probleem, vaid näitab, et mudel ei ole kaasav ega usaldusväärne.
+RAI armatuurlaua andmeanalüüsi komponent aitab tuvastada andmestikus üle- ja alaesindatuse valdkondi. See aitab kasutajatel diagnoosida andmete tasakaalustamatusest või mõne andmerühma alaesindatusest tingitud vigade ja õiglusega seotud probleemide algpõhjuseid. Kasutajad saavad andmestikke visualiseerida ennustatud ja tegelike tulemuste, veagruppide ning kindlate tunnuste põhjal. Mõnikord võib alaesindatud andmerühma avastamine näidata ka seda, et mudel ei õpi hästi, millest tulenevad suured ebatäpsused. Andmete kallutatusega mudel ei ole probleemne ainult õigluse seisukohast, vaid näitab ka, et mudel pole kaasav ega usaldusväärne.
 
-![Andmeanalüüsi komponent RAI armatuurlaual](../../../../translated_images/et/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+![RAI armatuurlaua andmeanalüüsi komponent](../../../../translated_images/et/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Kasutage andmeanalüüsi, kui peate:
 
-* Uurima oma andmestiku statistikat, valides erinevaid filtreid, et jaotada oma andmeid erinevatesse dimensioonidesse (tuntud ka kui kohad).
-* Mõistma oma andmestiku jaotust erinevate kohtade ja tunnuste gruppide vahel.
-* Määrama, kas teie leiud, mis on seotud õigluse, vigade analüüsi ja põhjuslikkusega (tuletatud teistest armatuurlaua komponentidest), tulenevad teie andmestiku jaotusest.
-* Otsustama, millistes piirkondades koguda rohkem andmeid, et leevendada vigu, mis tulenevad esindatuse probleemidest, sildi mürast, tunnuse mürast, sildi eelarvamusest ja sarnastest teguritest.
+Kasuta andmeanalüüsi, kui soovid:
+
+* uurida andmestiku statistikat ja valida eri filtreid, et jaotada andmed eri dimensioonide järgi (ehk kohortideks).
+* mõista andmestiku jaotust eri kohortides ja tunnuserühmades.
+* teha kindlaks, kas õigluse, vigade analüüsi ja põhjuslikkusega seotud järeldused (mis pärinevad armatuurlaua teistest komponentidest) tulenevad andmestiku jaotusest.
+* otsustada, millistes valdkondades koguda rohkem andmeid, et leevendada esindatuse probleemidest, sildimürast, tunnusemürast, sildikallutatusest ja muudest sarnastest teguritest tingitud vigu.
 
 ## Mudeli tõlgendatavus
 
-Masinõppe mudelid kipuvad olema mustad kastid. Mõistmine, millised olulised andmetunnused juhivad mudeli ennustust, võib olla keeruline. On oluline pakkuda läbipaistvust, miks mudel teeb teatud ennustuse. Näiteks kui AI-süsteem ennustab, et diabeediga patsient on ohus, et ta võetakse haiglasse tagasi vähem kui 30 päeva jooksul, peaks see suutma pakkuda toetavaid andmeid, mis viisid selle ennustuseni. Toetavate andmeindikaatorite olemasolu toob läbipaistvuse, mis aitab arstidel või haiglatel teha hästi informeeritud otsuseid. Lisaks võimaldab mudeli ennustuse selgitamine individuaalse patsiendi puhul vastutust tervishoiureeglitega. Kui kasutate masinõppe mudeleid viisil, mis mõjutab inimeste elu, on ülioluline mõista ja selgitada, mis mõjutab mudeli käitumist. Mudeli selgitatavus ja tõlgendatavus aitavad vastata küsimustele sellistes olukordades nagu:
+Masinõppemudelid on sageli mustad kastid. Võib olla keeruline mõista, millised olulised andmetunnused mõjutavad mudeli ennustust. Oluline on selgitada, miks mudel teatud ennustuse teeb. Näiteks kui tehisintellektisüsteem ennustab, et diabeeti põdeval patsiendil on oht sattuda vähem kui 30 päeva jooksul uuesti haiglasse, peaks see suutma esitada ennustust toetavad andmed. Toetavate andmeindikaatorite olemasolu tagab läbipaistvuse ja aitab arstidel või haiglatel teha teadlikke otsuseid. Lisaks aitab üksikpatsiendi puhul mudeli ennustuse põhjuse selgitamine tagada vastutuse tervishoiualaste eeskirjade järgimisel. Kui kasutate masinõppemudeleid viisil, mis mõjutab inimeste elu, on ülioluline mõista ja selgitada, mis mudeli käitumist mõjutab. Mudeli selgitatavus ja tõlgendatavus aitavad vastata näiteks järgmistele küsimustele:
 
-* Mudeli silumine: Miks mu mudel tegi selle vea? Kuidas ma saan oma mudelit parandada?
-* Inimese ja AI koostöö: Kuidas ma saan mõista ja usaldada mudeli otsuseid?
-* Regulatiivne vastavus: Kas minu mudel vastab seaduslikele nõuetele?
+* Mudeli silumine: miks mu mudel selle vea tegi? Kuidas saan oma mudelit täiustada?
+* Inimese ja tehisintellekti koostöö: kuidas mõista ja usaldada mudeli otsuseid?
+* Õigusnormide järgimine: kas mu mudel vastab seadusest tulenevatele nõuetele?
 
-RAI armatuurlaua tunnuste olulisuse komponent aitab teil siluda ja saada põhjalikku arusaama, kuidas mudel teeb ennustusi. See on kasulik tööriist masinõppe spetsialistidele ja otsustajatele, et selgitada ja näidata tõendeid tunnuste mõjust mudeli käitumisele regulatiivse vastavuse jaoks. Järgmisena saavad kasutajad uurida nii globaalseid kui ka kohalikke selgitusi, et valideerida, millised tunnused juhivad mudeli ennustust. Globaalsed selgitused loetlevad peamised tunnused, mis mõjutasid mudeli üldist ennustust. Kohalikud selgitused näitavad, millised tunnused viisid mudeli ennustuseni individuaalse juhtumi puhul. Kohalike selgituste hindamise võime on kasulik ka konkreetse juhtumi silumisel või auditeerimisel, et paremini mõista ja tõlgendada, miks mudel tegi täpse või ebatäpse ennustuse.
+RAI armatuurlaua tunnuste olulisuse komponent aitab mudelit siluda ja saada põhjaliku ülevaate sellest, kuidas mudel ennustusi teeb. See on kasulik tööriist ka masinõppe spetsialistidele ja otsustajatele, et selgitada ning tõendada, millised tunnused mõjutavad mudeli käitumist õigusnormide järgimise seisukohast. Seejärel saavad kasutajad uurida nii üldisi kui ka kohalikke selgitusi ja kontrollida, millised tunnused mudeli ennustust mõjutavad. Üldised selgitused loetlevad peamised tunnused, mis mõjutasid mudeli ennustusi tervikuna. Kohalikud selgitused näitavad, millised tunnused viisid mudeli konkreetse juhtumi puhul ennustuseni. Kohalike selgituste hindamise võimalus on kasulik ka konkreetse juhtumi silumiseks või auditeerimiseks ning aitab paremini mõista ja tõlgendada, miks mudel tegi õige või vale ennustuse. 
 
 ![Tunnuste olulisuse komponent RAI armatuurlaual](../../../../translated_images/et/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globaalsed selgitused: Näiteks millised tunnused mõjutavad diabeedi haigla tagasivõtmise mudeli üldist käitumist?
-* Kohalikud selgitused: Näiteks miks ennustati, et diabeediga patsient, kes on üle 60-aastane ja kellel on olnud varasemad hospitaliseerimised, võetakse tagasi haiglasse või ei võeta tagasi 30 päeva jooksul?
+* Üldised selgitused: näiteks millised tunnused mõjutavad diabeediga patsientide haiglasse tagasivõtmise mudeli üldist käitumist?
+* Kohalikud selgitused: näiteks miks ennustati, et üle 60-aastane diabeeti põdev patsient, kes on varem haiglas viibinud, võetakse 30 päeva jooksul uuesti haiglasse või mitte?
 
-Mudeli jõudluse uurimise protsessis erinevate kohtade vahel näitab tunnuste olulisus, millisel tasemel tunnus mõjutab kohtade vahel mudeli ennustusi. See aitab paljastada anomaaliaid, kui võrrelda tunnuse mõju taset mudeli vigaste ennustuste juhtimisel. Tunnuste olulisuse komponent võib näidata, millised tunnuse väärtused mõjutasid mudeli tulemust positiivselt või negatiivselt. Näiteks kui mudel tegi ebatäpse ennustuse, annab komponent võimaluse süveneda ja tuvastada, millised tunnused või tunnuse väärtused viisid ennustuseni. See detailide tase aitab mitte ainult silumisel, vaid pakub läbipaistvust ja vastutust auditeerimissituatsioonides. Lõpuks võib komponent aidata tuvastada õigluse probleeme. Näiteks kui tundlik tunnus, nagu etniline kuuluvus või sugu, mõjutab tugevalt mudeli ennustust, võib see viidata rassilise või soolise eelarvamuse olemasolule mudelis.
+Mudeli toimivuse uurimisel eri kohortides näitab tunnuste olulisus, kui suur mõju on tunnusel igas kohordis. See aitab tuvastada anomaaliaid, kui võrrelda, kui palju mõjutab tunnus mudeli ekslikke ennustusi. Tunnuste olulisuse komponent näitab, millised tunnuse väärtused mõjutasid mudeli tulemust positiivselt või negatiivselt. Näiteks kui mudel tegi vale ennustuse, saate selle komponendi abil uurida, millised tunnused või tunnuste väärtused seda mõjutasid. Selline üksikasjalikkus aitab mudelit siluda ning tagab läbipaistvuse ja vastutuse auditeerimisel. Lisaks aitab komponent tuvastada õiglusega seotud probleeme. Näiteks kui tundlik tunnus, näiteks rahvus või sugu, mõjutab oluliselt mudeli ennustust, võib see viidata mudeli rassilisele või soolisele kallutatusele.
 
 ![Tunnuste olulisus](../../../../translated_images/et/9-features-influence.3ead3d3f68a84029.webp)
 
-Kasutage tõlgendatavust, kui peate:
+Kasuta tõlgendatavust, kui soovid:
 
-* Määrama, kui usaldusväärsed on teie AI-süsteemi ennustused, mõistes, millised tunnused on ennustuste jaoks kõige olulisemad.
-* Lähenema mudeli silumisele, mõistes seda esmalt ja tuvastades, kas mudel kasutab tervislikke tunnuseid või lihtsalt valesid korrelatsioone.
-* Paljastama võimalikke ebaõigluse allikaid, mõistes, kas mudel põhineb ennustustes tundlikel tunnustel või tunnustel, mis on nendega tugevalt korrelatsioonis.
-* Looma kasutajate usaldust mudeli otsuste vastu, genereerides kohalikke selgitusi, et illustreerida nende tulemusi.
-* Lõpetama AI-süsteemi regulatiivse auditi, et valideerida mudeleid ja jälgida mudeli otsuste mõju inimestele.
+* teha kindlaks, kui usaldusväärsed on tehisintellektisüsteemi ennustused, mõistes, millised tunnused on nende jaoks kõige olulisemad.
+* läheneda mudeli silumisele nii, et mõistad kõigepealt mudelit ja selgitad välja, kas see kasutab asjakohaseid tunnuseid või üksnes valeseoseid.
+* avastada võimalikke ebaõigluse allikaid, selgitades välja, kas mudel teeb ennustusi tundlike tunnuste või nendega tugevalt seotud tunnuste põhjal.
+* suurendada kasutajate usaldust mudeli otsuste vastu, luues nende tulemusi illustreerivaid kohalikke selgitusi.
+* viia lõpule tehisintellektisüsteemi regulatiivne audit, et valideerida mudeleid ja jälgida mudeliotsuste mõju inimestele.
 
-## Kokkuvõ
-- **Halvustamine**. Ebaõiglane kriitika ja kellegi või millegi sildistamine.
-- **Üle- või alarepresentatsioon**. Idee, et teatud gruppi ei nähta teatud ametis, ja iga teenus või funktsioon, mis seda jätkuvalt edendab, aitab kaasa kahju tekkimisele.
+## Kokkuvõte
 
-### Azure RAI armatuurlaud
+Kõik RAI armatuurlaua komponendid on praktilised tööriistad, mis aitavad luua masinõppemudeleid, mis põhjustavad ühiskonnale vähem kahju ja on usaldusväärsemad. Need aitavad paremini ennetada inimõiguste ohustamist, teatud rühmade diskrimineerimist või nende kõrvalejätmist eluvõimalustest ning füüsilise või psühholoogilise kahju ohtu. Samuti aitavad need suurendada usaldust mudeli otsuste vastu, luues nende tulemusi illustreerivaid kohalikke selgitusi. Mõned võimalikud kahjud võib liigitada järgmiselt:
 
-[Azure RAI armatuurlaud](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) põhineb avatud lähtekoodiga tööriistadel, mille on välja töötanud juhtivad akadeemilised asutused ja organisatsioonid, sealhulgas Microsoft. Need tööriistad aitavad andmeteadlastel ja tehisintellekti arendajatel paremini mõista mudelite käitumist, avastada ja leevendada soovimatuid probleeme tehisintellekti mudelites.
+- **Ressursside jaotamine**, näiteks ühe soo või rahvuse eelistamine teisele.
+- **Teenuse kvaliteet**. Kui treenite mudelit ühe kindla stsenaariumi jaoks, kuid tegelikkus on palju keerulisem, on teenuse toimivus kehv.
+- **Stereotüpiseerimine**. Rühma seostamine etteantud omadustega.
+- **Halvustamine**. Millegi või kellegi ebaõiglane kritiseerimine ja sildistamine.
+- **Üle- või alaesindatus**. Mõte on selles, et teatud rühm ei ole mingil elukutsel esindatud ning iga teenus või funktsioon, mis seda olukorda jätkuvalt soodustab, aitab kahju tekitada.
 
-- Õpi, kuidas kasutada erinevaid komponente, vaadates RAI armatuurlaua [dokumentatsiooni.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+### Azure’i RAI armatuurlaud
+ 
+[Azure’i RAI armatuurlaud](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) põhineb juhtivate akadeemiliste asutuste ja organisatsioonide, sealhulgas Microsofti välja töötatud avatud lähtekoodiga tööriistadel, mis aitavad andmeteadlastel ja tehisintellekti arendajatel mudelite käitumist paremini mõista ning tehisintellekti mudelite soovimatuid probleeme tuvastada ja leevendada.
 
-- Vaata mõningaid RAI armatuurlaua [näidisnotebooke](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks), et lahendada vastutustundliku tehisintellekti stsenaariume Azure Machine Learningus.
+- Vaadake, kuidas erinevaid komponente kasutada, tutvudes RAI armatuurlaua [dokumentatsiooniga.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
+- Tutvuge mõne RAI armatuurlaua [näidismärkmikuga](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) vastutustundlikuma tehisintellekti stsenaariumide silumiseks Azure Machine Learningus. 
+  
 ---
-## 🚀 Väljakutse
+## 🚀 Väljakutse 
+ 
+Et vältida statistilise või andmetest tuleneva kallutatuse tekkimist, peaksime: 
 
-Et vältida statistiliste või andmebiaside tekkimist, peaksime:
+- tagama, et süsteemide kallal töötavatel inimestel oleks mitmekesine taust ja erinevad vaatenurgad 
+- investeerima andmestikesse, mis kajastavad meie ühiskonna mitmekesisust 
+- töötama välja paremaid meetodeid kallutatuse tuvastamiseks ja korrigeerimiseks, kui see ilmneb 
 
-- kaasama süsteemide loomisse erineva tausta ja vaatenurgaga inimesi
-- investeerima andmekogumitesse, mis peegeldavad meie ühiskonna mitmekesisust
-- arendama paremaid meetodeid biaside tuvastamiseks ja parandamiseks, kui need ilmnevad
+Mõelge päriselulistele olukordadele, kus ebaõiglus on mudelite loomisel ja kasutamisel ilmne. Millega peaksime veel arvestama? 
 
-Mõtle päriselulistele olukordadele, kus ebaõiglus mudelite loomisel ja kasutamisel on ilmne. Mida veel peaksime arvesse võtma?
+## [Loengu lõpu test](https://ff-quizzes.netlify.app/en/ml/)
+## Kordamine ja iseseisev õppimine 
+ 
+Selles õppetükis tutvusite praktiliste tööriistadega, mille abil vastutustundlikku tehisintellekti masinõppesse kaasata.  
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
-## Ülevaade ja iseseisev õppimine
+Süvenege teemadesse selle töötoa abil: 
 
-Selles tunnis õppisid praktilisi tööriistu vastutustundliku tehisintellekti integreerimiseks masinõppesse.
+- Vastutustundliku tehisintellekti armatuurlaud: ühtne keskkond vastutustundliku tehisintellekti rakendamiseks praktikas, autorid Besmira Nushi ja Mehrnoosh Sameki
 
-Vaata seda töötuba, et teemadesse sügavamalt süveneda:
+[![Vastutustundliku tehisintellekti armatuurlaud: ühtne keskkond vastutustundliku tehisintellekti rakendamiseks praktikas](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Vastutustundliku tehisintellekti armatuurlaud: Ühe peatuse lahendus RAI praktiliseks rakendamiseks, autorid Besmira Nushi ja Mehrnoosh Sameki
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil: Vastutustundliku tehisintellekti armatuurlaud: ühtne keskkond vastutustundliku tehisintellekti rakendamiseks praktikas, autorid Besmira Nushi ja Mehrnoosh Sameki
+ 
+Vastutustundliku tehisintellekti ja usaldusväärsemate mudelite loomise kohta lisateabe saamiseks tutvuge järgmiste materjalidega: 
 
-[![Vastutustundliku tehisintellekti armatuurlaud: Ühe peatuse lahendus RAI praktiliseks rakendamiseks](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Vastutustundliku tehisintellekti armatuurlaud: Ühe peatuse lahendus RAI praktiliseks rakendamiseks")
+- Microsofti RAI armatuurlaua tööriistad ML-mudelite silumiseks: [Vastutustundliku tehisintellekti tööriistade ressursid](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot: Vastutustundliku tehisintellekti armatuurlaud: Ühe peatuse lahendus RAI praktiliseks rakendamiseks, autorid Besmira Nushi ja Mehrnoosh Sameki
+- Tutvuge vastutustundliku tehisintellekti tööriistakomplektiga: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-Viita järgmistele materjalidele, et õppida rohkem vastutustundliku tehisintellekti kohta ja kuidas luua usaldusväärsemaid mudeleid:
+- Microsofti vastutustundliku tehisintellekti ressursside keskus: [Vastutustundliku tehisintellekti ressursid – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsofti RAI armatuurlaua tööriistad ML mudelite silumiseks: [Vastutustundliku tehisintellekti tööriistade ressursid](https://aka.ms/rai-dashboard)
-
-- Uuri vastutustundliku tehisintellekti tööriistakomplekti: [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Microsofti RAI ressursikeskus: [Vastutustundliku tehisintellekti ressursid – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Microsofti FATE uurimisrühm: [FATE: Õiglus, vastutus, läbipaistvus ja eetika tehisintellektis - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Microsofti FATE uurimisrühm: [FATE: õiglus, vastutus, läbipaistvus ja eetika tehisintellektis – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Ülesanne
 
-[Uuri RAI armatuurlauda](assignment.md)
+[Tutvuge RAI armatuurlauaga](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,46 +1,46 @@
-# Time series forecasting wit ARIMA
+# Forecastin time series wit ARIMA
 
-For di last lesson, you don learn small about time series forecasting and you don load one dataset wey dey show how electrical load dey change for one time period.
+For di lesson wey pass, you don learn small about forecastin time series, and load one dataset wey show how electrical load dey change over some time.
 
 [![Introduction to ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Click di image wey dey up for one video: Small introduction to ARIMA models. Di example na for R, but di idea na di same.
+> 🎥 Click di image wey dey on top make you watch video: Small introduction to ARIMA models. Dem do di example for R, but di ideas fit everywhere.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz before di lecture](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Introduction
 
-For dis lesson, you go learn one special way to build models wit [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA models dey good for data wey get [non-stationarity](https://wikipedia.org/wiki/Stationary_process).
+For dis lesson, you go learn one particular way to build models wit [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA models dey especially good for fitting data wey show [non-stationarity](https://wikipedia.org/wiki/Stationary_process).
 
-## General concepts
+## General ideas
 
-To fit ARIMA well, you need sabi some things:
+To fit work wit ARIMA, you need know some ideas:
 
-- 🎓 **Stationarity**. For statistics, stationarity mean say di data distribution no dey change if you shift am for time. Non-stationary data dey show changes because of trends wey you need transform before you fit analyze am. For example, seasonality fit bring changes for data, but you fit remove am wit 'seasonal-differencing'.
+- 🎓 **Stationarity**. For statistics, stationarity mean say di way data dey spread no dey change wen you shift am for time. So, non-stationary data dey show changes because of trends wey you must transform before you fit analyze am. Seasonality, for example, fit make data change, and you fit remove am through one process wey dem dey call 'seasonal-differencing'.
 
-- 🎓 **[Differencing](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Differencing na di process wey dey change non-stationary data to stationary by removing di trend wey no dey constant. "Differencing dey remove di changes for di level of time series, e dey remove trend and seasonality, and e dey make di mean stable." [Paper by Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Differencing](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. For statistics, differencing data mean di process of changing non-stationary data make e stationary by removing trend wey no stay constant. “Differencing dey remove di changes for di level of one time series, remove trend and seasonality, and so make di mean of di time series stable.” [Paper wey Shixiong and others write](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA for time series
 
-Make we break di ARIMA parts down so we go understand how e dey help us model time series and make predictions.
+Make we break down di parts of ARIMA so we fit understand better how e dey help us model time series and make predictions from am.
 
-- **AR - AutoRegressive**. Autoregressive models dey look 'back' for time to check di past values for your data and make assumptions. Di past values na 'lags'. Example na data wey show monthly pencil sales. Each month sales total na 'evolving variable' for di dataset. Di model dey build as di "evolving variable of interest dey regress on di lagged (i.e., past) values." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR - for AutoRegressive**. As di name show, autoregressive models dey look 'back' for time to analyze old values for your data and make guesses about dem. Dem dey call dis old values 'lags'. For example, data fit show monthly sales of pencils. Dem go count each month's total sales as one 'evolving variable' for di dataset. Dem build dis model as “di evolving variable wey dem dey interested in, dem dey regress against its own lagged (wey mean, previous) values.” [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integrated**. Unlike di similar 'ARMA' models, di 'I' for ARIMA mean di *[integrated](https://wikipedia.org/wiki/Order_of_integration)* part. Di data dey 'integrated' when you apply differencing steps to remove non-stationarity.
+- **I - for Integrated**. Different from similar 'ARMA' models, di 'I' for ARIMA mean di model's *[integrated](https://wikipedia.org/wiki/Order_of_integration)* part. Data don become 'integrated' wen dem apply differencing steps to remove non-stationarity.
 
-- **MA - Moving Average**. Di [moving-average](https://wikipedia.org/wiki/Moving-average_model) part of di model dey use di current and past values of lags to determine di output variable.
+- **MA - for Moving Average**. Di [moving-average](https://wikipedia.org/wiki/Moving-average_model) part of dis model mean di output variable wey dem decide by looking at current and past lag values.
 
-Bottom line: ARIMA dey help make model fit di special type of time series data well.
+In short: dem dey use ARIMA make model fit di special type of time-series data as close as possible.
 
-## Exercise - build ARIMA model
+## Exercise - build one ARIMA model
 
 Open di [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) folder for dis lesson and find di [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) file.
 
 1. Run di notebook to load di `statsmodels` Python library; you go need am for ARIMA models.
 
-1. Load di libraries wey you need.
+1. Load di libraries wey you need
 
-1. Now, load more libraries wey go help you plot data:
+1. Now load some more libraries wey go help you plot data:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Open di [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Load di data from `/data/energy.csv` file into Pandas dataframe and check am:
+1. Load di data from di `/data/energy.csv` file enter one Pandas dataframe, then check am:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Plot all di energy data wey dey from January 2012 to December 2014. You no go surprise as we don see dis data for di last lesson:
+1. Plot all di energy data wey dey available from January 2012 go reach December 2014. No surprise suppose show, because we don see dis data for di last lesson:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Open di [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
     plt.show()
     ```
 
-    Now, make we build di model!
+    Now, make we build one model!
 
 ### Create training and testing datasets
 
-Now we don load di data, so we fit separate am into train and test sets. You go train di model wit di train set. As usual, after di model don train finish, you go check how accurate e be wit di test set. You need make sure say di test set dey cover later time period from di train set so di model no go get info from future time periods.
+Divide di hourly readings according to time, no shuffle dem. Start with di earlier readings for training, then check forecasts against later readings wey never dey available wen dem make each forecast.
 
-1. Use two-month period from September 1 to October 31, 2014 for di training set. Di test set go get di two-month period of November 1 to December 31, 2014:
+1. Use November 1 reach December 29, 2014 for training. Keep di last 48 hours, December 30 and 31, for testing:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Since dis data dey show daily energy consumption, e get strong seasonal pattern, but di consumption dey similar to di recent days consumption.
-
-1. Show di differences:
+1. Show di differences for picture:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -107,15 +105,11 @@ Now we don load di data, so we fit separate am into train and test sets. You go 
 
     ![training and testing data](../../../../translated_images/pcm/train-test.8928d14e5b91fc94.webp)
 
-    So, using small time window for training di data go dey okay.
-
-    > Note: Di function wey we dey use to fit di ARIMA model dey use in-sample validation during fitting, so we no go use validation data.
-
 ### Prepare di data for training
 
-Now, you need prepare di data for training by filtering and scaling di data. Filter di dataset to only get di time periods and columns wey you need, and scale am to make sure di data dey between 0,1.
+Now, you need prepare di data for training by filtering and scaling am. Filter your dataset make e only include di time periods and columns wey you need, and scale am make di data fall between 0 and 1.
 
-1. Filter di original dataset to only get di time periods wey we talk for each set and only di column 'load' plus di date:
+1. Filter di original dataset make e only include di time periods wey we mention for each set, and only di column wey we need, 'load', plus di date:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +126,7 @@ Now, you need prepare di data for training by filtering and scaling di data. Fil
     Test data shape:  (48, 1)
     ```
 
-1. Scale di data to dey between (0, 1).
+1. Scale di data make e dey between (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Now, you need prepare di data for training by filtering and scaling di data. Fil
     train.head(10)
     ```
 
-1. Show di original vs. scaled data:
+1. Show di original data and di scaled data for picture:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -150,36 +144,36 @@ Now, you need prepare di data for training by filtering and scaling di data. Fil
 
     ![original](../../../../translated_images/pcm/original.b2b15efe0ce92b87.webp)
 
-    > Di original data
+    > The original data
 
     ![scaled](../../../../translated_images/pcm/scaled.e35258ca5cd3d43f.webp)
 
-    > Di scaled data
+    > The scaled data
 
-1. Now we don calibrate di scaled data, you fit scale di test data:
+1. Now wey you don adjust di scaled data, you fit scale di test data:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### Implement ARIMA
+### Use ARIMA
 
-E don reach time to implement ARIMA! You go use di `statsmodels` library wey you don install before.
+Na time to use ARIMA! You go now use di `statsmodels` library wey you install earlier.
 
-Now you need follow some steps:
+Now you need follow some steps
 
-   1. Define di model by calling `SARIMAX()` and put di model parameters: p, d, and q parameters, and P, D, and Q parameters.
+   1. Define di model by calling `SARIMAX()` and pass di model parameters inside: p, d, and q parameters, plus P, D, and Q parameters.
    2. Prepare di model for di training data by calling di fit() function.
-   3. Make predictions by calling di `forecast()` function and put di number of steps (di `horizon`) wey you wan forecast.
+   3. Make predictions by calling di `forecast()` function and set how many steps (di `horizon`) to forecast.
 
-> 🎓 Wetin all dis parameters mean? For ARIMA model, e get 3 parameters wey dey help model di main parts of time series: seasonality, trend, and noise. Di parameters be:
+> 🎓 Wetin all dis parameters dey do? For ARIMA model, dem dey use 3 parameters to help model di main parts of time series: seasonality, trend, and noise. Di parameters na:
 
-`p`: di parameter wey dey for di auto-regressive part of di model, wey dey use *past* values.
-`d`: di parameter wey dey for di integrated part of di model, wey dey affect di amount of *differencing* (🎓 remember differencing 👆?) wey you go apply to di time series.
-`q`: di parameter wey dey for di moving-average part of di model.
+`p`: di parameter wey connect to di auto-regressive part of di model, wey include *past* values.
+`d`: di parameter wey connect to di integrated part of di model, wey affect how much *differencing* (🎓 remember differencing 👆?) to apply to one time series.
+`q`: di parameter wey connect to di moving-average part of di model.
 
-> Note: If your data get seasonal part - like dis one - , we go use seasonal ARIMA model (SARIMA). For dat case, you go need another set of parameters: `P`, `D`, and `Q` wey dey mean di same thing as `p`, `d`, and `q`, but e dey for di seasonal parts of di model.
+> Note: If your data get seasonal pattern - and dis one get am - we dey use seasonal ARIMA model (SARIMA). For dat case, you need use another set of parameters: `P`, `D`, and `Q` wey get di same connections as `p`, `d`, and `q`, but dem connect to di seasonal parts of di model.
 
 1. Start by setting di horizon value wey you prefer. Make we try 3 hours:
 
@@ -189,9 +183,9 @@ Now you need follow some steps:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    To choose di best values for ARIMA model parameters fit hard because e dey subjective and e dey take time. You fit try use `auto_arima()` function from di [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
+    To choose di best values for ARIMA model parameters fit hard because e depend small on personal judgment, and e dey take time. You fit consider using one `auto_arima()` function from di [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. For now, try select manually to find better model.
+1. For now, try some manual choices make you find one good model.
 
     ```python
     order = (4, 1, 0)
@@ -203,28 +197,22 @@ Now you need follow some steps:
     print(results.summary())
     ```
 
-    Di result table go show.
+    One table of results go show.
 
-You don build your first model! Now we need find way to check am.
+You don build your first model! Now we need find one way to check am.
 
-### Evaluate your model
+### Check your model
 
-To check di model, you fit use di `walk forward` validation. For real life, time series models dey re-train every time new data dey available. Dis dey help di model make better forecast for each time step.
+Di summary wey dey above describe how di model fit di training data. To see how well di model forecast later hours, use **walk-forward evaluation**. Di loop down here go fit one model to di latest 720 hourly readings, then forecast di next three hours before e see any of dia loads.
 
-Start from di beginning of di time series wit dis method, train di model wit di train data set. Then make prediction for di next time step. Di prediction go dey check wit di known value. Di training set go dey expand to include di known value and di process go repeat.
+After each forecast, add only di first load wey just become available, then remove di oldest reading. Di next forecast go start one hour later, no be three hours later. Dis one keep di training window di same size, but e go take time to fit di model again at every step.
 
-> Note: You suppose keep di training set window fixed for better training so dat every time you add new observation to di training set, you go remove di observation from di beginning of di set.
-
-Dis process dey give better estimation of how di model go work for real life. But e dey take more computation time because you go create plenty models. E dey okay if di data small or di model simple, but e fit be problem if e big.
-
-Walk-forward validation na di best way to check time series model and e dey recommended for your own projects.
-
-1. First, create test data point for each HORIZON step.
+1. First, create one test data point for each HORIZON step.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
@@ -239,9 +227,9 @@ Walk-forward validation na di best way to check time series model and e dey reco
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Di data dey shift horizontally according to di horizon point.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Make predictions for di test data wit dis sliding window method for loop wey dey di size of di test data length:
+1. Use dis sliding-window method inside one loop wey get di same length as di test data, make predictions on your test data:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward validation na di best way to check time series model and e dey reco
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    You fit see di training dey happen:
+    You fit watch as di training dey happen:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Walk-forward validation na di best way to check time series model and e dey reco
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. Compare di predictions wit di actual load:
+1. Compare di predictions wit di real load:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -304,19 +292,20 @@ Walk-forward validation na di best way to check time series model and e dey reco
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Check di hourly data prediction, compare am wit di actual load. How accurate e be?
 
-### Check model accuracy
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Check di accuracy of di model by testing di mean absolute percentage error (MAPE) for all di predictions.
+### Check how accurate di model be
 
-> **🧮 Show me di math**
+Check how accurate your model be by testing its mean absolute percentage error (MAPE) for all di predictions.
+
+> **🧮 Show me di maths**
 >
 > ![MAPE](../../../../translated_images/pcm/mape.fd87bbaf4d346846.webp)
 >
->  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) na wetin dem dey use to show how prediction accurate dey as ratio wey dem define by di formula wey dey up. Di difference wey dey between actual<sub>t</sub> and predicted<sub>t</sub> dem dey divide am by di actual<sub>t</sub>. "Di absolute value for dis calculation na di sum for every forecasted point for time, and dem go divide am by di number of fitted points n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) dey show prediction accuracy as one ratio wey di formula above define. Di difference between di real<sub>t</sub> and predicted<sub>t</sub> dem divide by di real<sub>t</sub>. “Dem dey add di absolute value for dis calculation for every time point wey dem forecast, then divide am by di number of fitted points n.” [Wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
 
-1. Write di equation for code:
+1. Write di equation as code:
 
     ```python
     if(HORIZON > 1):
@@ -324,15 +313,15 @@ Check di accuracy of di model by testing di mean absolute percentage error (MAPE
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Calculate one step MAPE:
+1. Calculate MAPE for one step:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    One step forecast MAPE:  0.5570581332313952 %
+    MAPE for one-step forecast:  0.5570581332313952 %
 
-1. Print di multi-step forecast MAPE:
+1. Print MAPE for di forecast wey get many steps:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ Check di accuracy of di model by testing di mean absolute percentage error (MAPE
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Di smaller di number, di better: if forecast get MAPE of 10, e mean say e miss di mark by 10%.
+    Lower MAPE dey better. As one baseline, try predict di last load wey you observe for all three hours of each forecast. Compare its error wit di model error for di same test hours, one forecast horizon at a time.
 
-1. But as usual, e dey easier to see dis kain accuracy measurement for graph, so make we plot am:
+1. But as always, e dey easier to see dis kind accuracy measurement for picture, so make we plot am:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ Check di accuracy of di model by testing di mean absolute percentage error (MAPE
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,29 +361,29 @@ Check di accuracy of di model by testing di mean absolute percentage error (MAPE
     plt.show()
     ```
 
-    ![a time series model](../../../../translated_images/pcm/accuracy.2c47fe1bf15f44b3.webp)
+    ![one time series model](../../../../translated_images/pcm/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Dis graph fine well well, e show say di model get good accuracy. Good job!
+For which places di forecast dey follow di load closely, and for which places e miss one peak?
 
 ---
 
 ## 🚀Challenge
 
-Try check di different ways wey you fit take test di accuracy of Time Series Model. We talk small about MAPE for dis lesson, but you fit find other methods wey you fit use? Do research and write about dem. One helpful document dey [here](https://otexts.com/fpp2/accuracy.html)
+Find out di different ways to test how accurate one Time Series Model be. We talk about MAPE for dis lesson, but na any other methods you fit use? Research dem and add notes. You fit find one useful document [here](https://otexts.com/fpp2/accuracy.html)
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after di lecture](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Review & Self Study
+## Review and study by yourself
 
-Dis lesson na just di basics of Time Series Forecasting with ARIMA. Use time learn more by checking [dis repository](https://microsoft.github.io/forecasting/) and di different model types wey dey dia to sabi other ways to build Time Series models.
+Dis lesson touch only di basics of Time Series Forecasting wit ARIMA. Take small time make you sabi am well by checking [dis repository](https://microsoft.github.io/forecasting/) and im different model types to learn other ways to build Time Series models.
 
-## Assignment
+## Task
 
-[A new ARIMA model](assignment.md)
+[One new ARIMA model](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transleto service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am correct, abeg sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make professional human transleto check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

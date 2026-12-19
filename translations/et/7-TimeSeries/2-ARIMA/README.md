@@ -1,46 +1,46 @@
-# Ajaarvude prognoosimine ARIMA-ga
+# Aegridade prognoosimine ARIMA abil
 
-Eelmises õppetükis õppisite veidi ajaarvude prognoosimisest ja laadisite andmekogumi, mis näitab elektrikoormuse kõikumisi ajaperioodi jooksul.
+Eelmises õppetunnis õppisite veidi aegridade prognoosimise kohta ja laadisite andmestiku, mis näitab elektrikoormuse kõikumist teatud ajavahemikul.
 
-[![Sissejuhatus ARIMA-sse](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Sissejuhatus ARIMA-sse")
+[![ARIMA sissejuhatus](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Klõpsake ülaloleval pildil, et vaadata videot: Lühike sissejuhatus ARIMA mudelitesse. Näide on tehtud R-is, kuid kontseptsioonid on universaalsed.
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil: lühike sissejuhatus ARIMA-mudelitesse. Näide on tehtud R-is, kuid mõisted on universaalsed.
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Sissejuhatus
 
-Selles õppetükis avastate konkreetse viisi mudelite loomiseks [ARIMA: *A*uto*R*egressiivne *I*ntegratsiooniga *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA mudelid sobivad eriti hästi andmete jaoks, mis näitavad [mittejaamalisust](https://wikipedia.org/wiki/Stationary_process).
+Selles õppetunnis tutvute konkreetse viisiga luua mudeleid, kasutades [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA-mudelid sobivad eriti hästi selliste andmete sobitamiseks, millel esineb [mittestatsionaarsus](https://wikipedia.org/wiki/Stationary_process).
 
-## Üldised kontseptsioonid
+## Üldmõisted
 
-ARIMA-ga töötamiseks peate teadma mõningaid kontseptsioone:
+ARIMA-ga töötamiseks peate tundma mõningaid mõisteid:
 
-- 🎓 **Jaamalisus**. Statistilises kontekstis viitab jaamalisus andmetele, mille jaotus ei muutu ajas nihutamisel. Mittejaamalised andmed näitavad kõikumisi trendide tõttu, mis tuleb analüüsimiseks ümber kujundada. Näiteks hooajalisus võib põhjustada andmete kõikumisi, mida saab kõrvaldada protsessiga, mida nimetatakse 'hooajaline diferentseerimine'.
+- 🎓 **Statsionaarsus**. Statistika kontekstis tähendab statsionaarsus andmeid, mille jaotus ajas nihutamisel ei muutu. Mittestatsionaarsed andmed kõiguvad trendide tõttu ning neid tuleb analüüsimiseks teisendada. Näiteks võib sesoonsus andmetes kõikumisi põhjustada ning selle saab kõrvaldada hooajalise diferentsimise abil.
 
-- 🎓 **[Diferentseerimine](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Diferentseerimine viitab statistilises kontekstis protsessile, kus mittejaamalised andmed muudetakse jaamaliseks, eemaldades nende mittekonstantsed trendid. "Diferentseerimine eemaldab ajaarvude taseme muutused, kõrvaldades trendi ja hooajalisuse ning stabiliseerides seeläbi ajaarvude keskmise." [Shixiongi jt. artikkel](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Diferentsimine](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Statistika kontekstis tähendab andmete diferentsimine mittestatsionaarsete andmete teisendamist statsionaarseteks, eemaldades nende muutuva trendi. „Diferentsimine eemaldab aegridade taseme muutused, kõrvaldades trendi ja sesoonsuse ning stabiliseerides seeläbi aegridade keskmise.“ [Shixiong jt artikkel](https://arxiv.org/abs/1904.07632)
 
-## ARIMA ajaarvude kontekstis
+## ARIMA aegridade kontekstis
 
-Vaatame ARIMA osi lähemalt, et paremini mõista, kuidas see aitab meil ajaarvude modelleerimisel ja prognooside tegemisel.
+Vaatame ARIMA osad lähemalt üle, et paremini mõista, kuidas see aitab aegridasid modelleerida ja nende põhjal prognoose teha.
 
-- **AR - AutoRegressiivne**. Autoregressiivsed mudelid, nagu nimigi viitab, vaatavad ajas tagasi, et analüüsida teie andmete varasemaid väärtusi ja teha nende kohta oletusi. Neid varasemaid väärtusi nimetatakse 'viivitusteks'. Näiteks andmed, mis näitavad igakuist pliiatsimüüki. Iga kuu müügisumma oleks andmekogumis 'muutuv väärtus'. See mudel ehitatakse nii, et "huvipakkuv muutuv väärtus regresseeritakse oma viivitatud (st varasemate) väärtuste suhtes." [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – autoregressiivne**. Autoregressiivsed mudelid vaatavad, nagu nimigi ütleb, ajas „tagasi“, et analüüsida teie andmete varasemaid väärtusi ja teha nende kohta oletusi. Neid varasemaid väärtusi nimetatakse viitaegadeks. Näiteks andmed, mis näitavad pliiatsite igakuist müüki. Iga kuu müügi kogusummat käsitletaks andmestikus „muutuva muutujana“. See mudel koostatakse nii, et „huvipakkuv muutuv muutuja regresseeritakse omaenda viitajaga (st varasema) väärtusega.“ [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integreeritud**. Erinevalt sarnastest 'ARMA' mudelitest viitab ARIMA-s 'I' selle *[integreeritud](https://wikipedia.org/wiki/Order_of_integration)* aspektile. Andmed integreeritakse, kui rakendatakse diferentseerimise samme, et kõrvaldada mittejaamalisus.
+- **I – integreeritud**. Sarnaselt ARMA-mudelitele viitab ARIMA-tähis „I“ selle *[integreeritud](https://wikipedia.org/wiki/Order_of_integration)* aspektile. Andmed on „integreeritud“, kui mittestatsionaarsuse kõrvaldamiseks rakendatakse diferentsimise etappe.
 
-- **MA - Liikuv Keskmine**. Mudeli [liikuva keskmise](https://wikipedia.org/wiki/Moving-average_model) aspekt viitab väljundmuutujale, mis määratakse kindlaks, jälgides viivituste praeguseid ja varasemaid väärtusi.
+- **MA – libisev keskmine**. Selle mudeli [libiseva keskmise](https://wikipedia.org/wiki/Moving-average_model) aspekt viitab väljundmuutujale, mis määratakse kindlaks praeguste ja varasemate viitaegade väärtuste vaatlemise teel.
 
-Kokkuvõte: ARIMA-d kasutatakse mudeli kohandamiseks ajaarvude erivormiga nii täpselt kui võimalik.
+Kokkuvõtteks: ARIMA abil sobitatakse mudel aegridade andmete erivormiga võimalikult hästi.
 
-## Harjutus - ARIMA mudeli loomine
+## Harjutus – ARIMA-mudeli loomine
 
-Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) kaust ja leidke [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) fail.
+Avage selle õppetunni [_/töökataloog_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) ja leidke sealt fail [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Käivitage märkmik, et laadida `statsmodels` Python'i teek; seda vajate ARIMA mudelite jaoks.
+1. Käivitage märkmik, et laadida `statsmodels` Pythoni teek; seda läheb ARIMA-mudelite jaoks vaja.
 
-1. Laadige vajalikud teegid.
+1. Laadige vajalikud teegid
 
-1. Nüüd laadige veel mõned teegid, mis on kasulikud andmete visualiseerimiseks:
+1. Nüüd laadige andmete visualiseerimiseks veel mõned kasulikud teegid:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginner
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Laadige andmed `/data/energy.csv` failist Pandase andmeraamistikku ja vaadake neid:
+1. Laadige andmed failist `/data/energy.csv` Pandas DataFrame'i ja vaadake neid:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Joonistage kõik saadaval olevad energiatarbimise andmed ajavahemikus jaanuar 2012 kuni detsember 2014. Üllatusi ei tohiks olla, kuna nägime neid andmeid eelmises õppetükis:
+1. Joonistage kogu saadaoleva energia andmed ajavahemikul jaanuarist 2012 kuni detsembrini 2014. Üllatusi ei tohiks olla, sest nägime neid andmeid eelmises õppetunnis:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -81,18 +81,16 @@ Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginner
 
     Nüüd loome mudeli!
 
-### Treening- ja testandmekogumite loomine
+### Treening- ja testandmestike loomine
 
-Nüüd, kui andmed on laaditud, saate need jagada treening- ja testandmekogumiteks. Treenite oma mudelit treeningkogumil. Nagu tavaliselt, pärast mudeli treenimist hindate selle täpsust testkogumi abil. Peate tagama, et testkogum hõlmaks hilisemat ajaperioodi kui treeningkogum, et mudel ei saaks tuleviku ajaperioodidest teavet.
+Jagage tunnipõhised näidud aja järgi, neid segamata. Alustage varasematest näitudest treeningu jaoks ning kontrollige seejärel prognoose hilisemate näitude põhjal, mis polnud iga prognoosi tegemise ajal veel kättesaadavad.
 
-1. Eraldage treeningkogumile kahekuuline periood 1. septembrist kuni 31. oktoobrini 2014. Testkogum hõlmab kahekuulist perioodi 1. novembrist kuni 31. detsembrini 2014:
+1. Kasutage treeninguks ajavahemikku 1. novembrist kuni 29. detsembrini 2014. Jätke viimased 48 tundi, 30. ja 31. detsember, testimiseks:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
-
-    Kuna need andmed kajastavad igapäevast energiatarbimist, on tugev hooajaline muster, kuid tarbimine on kõige sarnasem hiljutiste päevade tarbimisega.
 
 1. Visualiseerige erinevused:
 
@@ -107,15 +105,11 @@ Nüüd, kui andmed on laaditud, saate need jagada treening- ja testandmekogumite
 
     ![treening- ja testandmed](../../../../translated_images/et/train-test.8928d14e5b91fc94.webp)
 
-    Seetõttu peaks suhteliselt väikese ajavahemiku kasutamine treeningandmete jaoks olema piisav.
+### Andmete ettevalmistamine treeninguks
 
-    > Märkus: Kuna funktsioon, mida kasutame ARIMA mudeli sobitamiseks, kasutab sobitamise ajal sisemist valideerimist, jätame valideerimisandmed välja.
+Nüüd peate andmed treeninguks ette valmistama, neid filtreerides ja skaleerides. Filtreerige andmestik nii, et alles jääksid ainult vajalikud ajavahemikud ja veerud, ning skaleerige andmed vahemikku 0–1.
 
-### Andmete ettevalmistamine treenimiseks
-
-Nüüd peate andmed treenimiseks ette valmistama, filtreerides ja skaleerides oma andmeid. Filtreerige oma andmekogum, et sisaldada ainult vajalikke ajaperioode ja veerge, ning skaleerige andmed, et need oleksid vahemikus 0,1.
-
-1. Filtreerige algne andmekogum, et sisaldada ainult eelmainitud ajaperioode ja ainult vajalikke veerge 'load' ja kuupäev:
+1. Filtreerige algset andmestikku nii, et iga jaotuse jaoks jääks alles ainult eespool nimetatud ajavahemik ning vajalik veerg „load“ ja kuupäev:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -140,7 +134,7 @@ Nüüd peate andmed treenimiseks ette valmistama, filtreerides ja skaleerides om
     train.head(10)
     ```
 
-1. Visualiseerige algsed vs. skaleeritud andmed:
+1. Visualiseerige algandmed ja skaleeritud andmed:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -150,13 +144,13 @@ Nüüd peate andmed treenimiseks ette valmistama, filtreerides ja skaleerides om
 
     ![algne](../../../../translated_images/et/original.b2b15efe0ce92b87.webp)
 
-    > Algne andmestik
+    > The original data
 
-    ![skaleeritud](../../../../translated_images/et/scaled.e35258ca5cd3d43f.webp)
+    ![scaled](../../../../translated_images/et/scaled.e35258ca5cd3d43f.webp)
 
-    > Skaleeritud andmestik
+    > The scaled data
 
-1. Nüüd, kui olete skaleeritud andmed kalibreerinud, saate skaleerida testandmed:
+1. Nüüd, kui olete skaleeritud andmed kalibreerinud, saate skaleerida ka testandmed:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -165,23 +159,23 @@ Nüüd peate andmed treenimiseks ette valmistama, filtreerides ja skaleerides om
 
 ### ARIMA rakendamine
 
-On aeg ARIMA rakendada! Kasutate nüüd varem installitud `statsmodels` teeki.
+On aeg ARIMA rakendada! Nüüd kasutate teeki `statsmodels` mille varem installisite.
 
-Nüüd peate järgima mitmeid samme:
+Nüüd tuleb järgida mitut sammu
 
-   1. Määratlege mudel, kutsudes `SARIMAX()` ja edastades mudeli parameetrid: p, d ja q parameetrid ning P, D ja Q parameetrid.
-   2. Valmistage mudel treeningandmete jaoks, kutsudes funktsiooni `fit()`.
-   3. Tehke prognoosid, kutsudes funktsiooni `forecast()` ja määrates prognoosimiseks sammude arvu (horisont).
+   1. Määratlege mudel, kutsudes välja funktsiooni `SARIMAX()` ja edastades sellele mudeli parameetrid: p, d ja q ning P, D ja Q.
+   2. Valmistage mudel treeningandmete jaoks ette, kutsudes välja fit() funktsiooni.
+   3. Tehke prognoose, kutsudes välja funktsiooni `forecast()` ja määrates sammude arvu (mille kohta `horizon`) prognoosida.
 
-> 🎓 Milleks kõik need parameetrid? ARIMA mudelis on 3 parameetrit, mida kasutatakse ajaarvude peamiste aspektide modelleerimiseks: hooajalisus, trend ja müra. Need parameetrid on:
+> 🎓 Milleks kõik need parameetrid on? ARIMA-mudelis kasutatakse kolme parameetrit aegridade põhiaspektide modelleerimiseks: sesoonsus, trend ja müra. Need parameetrid on järgmised:
 
-`p`: parameeter, mis on seotud mudeli autoregressiivse aspektiga, mis hõlmab *varasemaid* väärtusi.
-`d`: parameeter, mis on seotud mudeli integreeritud osaga, mis mõjutab ajaarvude *diferentseerimise* (🎓 mäletate diferentseerimist 👆?) hulka.
-`q`: parameeter, mis on seotud mudeli liikuva keskmise osaga.
+`p`: mudeli autoregressiivse aspektiga seotud parameeter, mis hõlmab *varasemaid* väärtusi.
+`d`: mudeli integreeritud osaga seotud parameeter, mis mõjutab *diferentsimise* (🎓 mäletate diferentsimist 👆?) hulka, mida aegridadele rakendada.
+`q`: mudeli libiseva keskmise osaga seotud parameeter.
 
-> Märkus: Kui teie andmetel on hooajaline aspekt - nagu sellel andmestikul -, kasutame hooajalist ARIMA mudelit (SARIMA). Sel juhul peate kasutama teist parameetrite komplekti: `P`, `D` ja `Q`, mis kirjeldavad samu seoseid nagu `p`, `d` ja `q`, kuid vastavad mudeli hooajalistele komponentidele.
+> Märkus. Kui teie andmetel on sesoonne aspekt – nagu neil andmetel –, kasutame sesoonset ARIMA-mudelit (SARIMA). Sel juhul tuleb kasutada teist parameetrite komplekti: `P`, `D`, ja `Q` mis kirjeldavad samu seoseid mis `p`, `d`, ja `q`, kuid vastavad mudeli sesoonsetele komponentidele.
 
-1. Alustage oma eelistatud horisondi väärtuse määramisest. Proovime 3 tundi:
+1. Alustage, määrates eelistatud prognoosihorisondi. Proovime kolme tundi:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Nüüd peate järgima mitmeid samme:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    ARIMA mudeli parimate väärtuste valimine võib olla keeruline, kuna see on mõnevõrra subjektiivne ja aeganõudev. Võite kaaluda `auto_arima()` funktsiooni kasutamist [`pyramid` teegist](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    ARIMA-mudeli parameetrite parimate väärtuste valimine võib olla keeruline, sest see on mõnevõrra subjektiivne ja aeganõudev. Võiksite kasutada teegi `auto_arima()` funktsiooni [`pyramid` teegist](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Praegu proovige mõningaid käsitsi valikuid, et leida hea mudel.
+1. Proovige praegu käsitsi väärtusi valida, et leida hea mudel.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Nüüd peate järgima mitmeid samme:
     print(results.summary())
     ```
 
-    Tulemuste tabel trükitakse.
+    Tulemused väljastatakse tabelina.
 
 Olete loonud oma esimese mudeli! Nüüd peame leidma viisi selle hindamiseks.
 
 ### Mudeli hindamine
 
-Mudeli hindamiseks saate kasutada nn `edasi liikumise` valideerimist. Praktikas treenitakse ajaarvude mudeleid iga kord, kui uued andmed muutuvad kättesaadavaks. See võimaldab mudelil teha parima prognoosi igal ajasammul.
+Ülaltoodud kokkuvõte kirjeldab sobitust treeningandmetele. Et näha, kui hästi mudel prognoosib hilisemaid tunde, kasutage **libiseva prognoosimise hindamist**. Allolev tsükkel sobitab mudeli viimase 720 tunninäidu põhjal ja prognoosib järgmised kolm tundi, enne kui nende tundide koormusväärtused teada on.
 
-Selle tehnika abil alustades ajaarvude algusest, treenige mudelit treeningandmekogumil. Seejärel tehke prognoos järgmisel ajasammul. Prognoosi hinnatakse teadaoleva väärtuse suhtes. Treeningkogumit laiendatakse, et lisada teadaolev väärtus, ja protsessi korratakse.
+Lisage pärast iga prognoosi ainult esimene äsja vaadeldud koormusväärtus ja eemaldage vanim näit. Järgmine prognoos algab tund hiljem, mitte kolme tunni pärast. Nii püsib treeningaken sama suurusega, kuigi igas etapis uuesti sobitamine võtab aega.
 
-> Märkus: Treeningkogumi akna fikseerimine tõhusamaks treenimiseks on soovitatav, nii et iga kord, kui lisate treeningkogumile uue vaatluse, eemaldate kogumi algusest vaatluse.
-
-See protsess annab tugevama hinnangu sellele, kuidas mudel praktikas toimib. Kuid see toob kaasa arvutusliku kulu nii paljude mudelite loomisel. See on vastuvõetav, kui andmed on väikesed või mudel on lihtne, kuid võib olla probleemiks suuremahuliste andmete korral.
-
-Edasi liikumise valideerimine on ajaarvude mudelite hindamise kuldstandard ja seda soovitatakse teie enda projektide jaoks.
-
-1. Kõigepealt looge testandmepunkt iga HORISONT-sammu jaoks.
+1. Kõigepealt looge iga HORISONT-sammu kohta üks testandmepunkt.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | koormus | koormus+1 | koormus+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Edasi liikumise valideerimine on ajaarvude mudelite hindamise kuldstandard ja se
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Andmed nihutatakse horisontaalselt vastavalt horisont-punktile.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Tehke prognoosid oma testandmetele, kasutades seda libiseva akna lähenemist testandmete pikkuse suuruses tsüklis:
+1. Tehke testandmete põhjal prognoose, kasutades libiseva akna lähenemist ja tsüklit, mille pikkus võrdub testandmete arvuga:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Edasi liikumise valideerimine on ajaarvude mudelite hindamise kuldstandard ja se
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Näete treeningu toimumist:
+    Saate jälgida treeningu käiku:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +284,7 @@ Edasi liikumise valideerimine on ajaarvude mudelite hindamise kuldstandard ja se
     ```
 
     Väljund
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | ajatempel | h   | prognoos | tegelik   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,19 +292,20 @@ Edasi liikumise valideerimine on ajaarvude mudelite hindamise kuldstandard ja se
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Vaadake tunnipõhiste andmete prognoosi võrreldes tegeliku koormusega. Kui täpne see on?
 
-### Kontrollige mudeli täpsust
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Kontrollige oma mudeli täpsust, testides selle keskmist absoluutset protsentviga (MAPE) kõigi prognooside puhul.
+### Mudeli täpsuse kontrollimine
 
-> **🧮 Näidake mulle matemaatikat**
+Kontrollige mudeli täpsust, arvutades keskmise absoluutse protsentuaalse vea (MAPE) kõigi prognooside põhjal.
+
+> **🧮 Näita matemaatikat**
 >
 > ![MAPE](../../../../translated_images/et/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) kasutatakse ennustustäpsuse näitamiseks suhtarvuna, mis on määratletud ülaltoodud valemi järgi. Erinevus tegeliku<sub>t</sub> ja prognoositud<sub>t</sub> vahel jagatakse tegeliku<sub>t</sub> väärtusega. "Selle arvutuse absoluutväärtus summeeritakse iga prognoositud ajahetke kohta ja jagatakse sobitatud punktide arvuga n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) kasutatakse prognoosi täpsuse näitamiseks suhtarvuna, mis on määratletud ülaltoodud valemiga. Tegeliku väärtuse<sub>t</sub> ja prognoositud väärtuse<sub>t</sub> vahe jagatakse tegeliku väärtusega<sub>t</sub>. „Selle arvutuse absoluutväärtused liidetakse kokku iga prognoositud ajahetke kohta ning jagatakse sobitatud punktide arvuga n.“ [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
 
-1. Väljenda valem koodis:
+1. Esitage võrrand koodina:
 
     ```python
     if(HORIZON > 1):
@@ -324,7 +313,7 @@ Kontrollige oma mudeli täpsust, testides selle keskmist absoluutset protsentvig
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Arvuta ühe sammu MAPE:
+1. Arvutage ühe sammu MAPE:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
@@ -332,7 +321,7 @@ Kontrollige oma mudeli täpsust, testides selle keskmist absoluutset protsentvig
 
     Ühe sammu prognoosi MAPE:  0.5570581332313952 %
 
-1. Väljasta mitme sammu prognoosi MAPE:
+1. Väljastage mitme sammu prognoosi MAPE:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ Kontrollige oma mudeli täpsust, testides selle keskmist absoluutset protsentvig
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Madal number on parim: arvestage, et prognoos, mille MAPE on 10, eksib 10%.
+    Väiksem MAPE on parem. Võrdluseks proovige prognoosida iga prognoosi kõigi kolme tunni jaoks viimast vaadeldud koormusväärtust. Võrrelge selle viga mudeli veaga samade testtundide puhul, üks prognoosihorisont korraga.
 
-1. Kuid nagu alati, on sellist täpsuse mõõtmist lihtsam visuaalselt näha, seega joonistame selle:
+1. Kuid nagu ikka, on sellist täpsusmõõtu lihtsam visuaalselt hinnata, seega joonistame selle:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ Kontrollige oma mudeli täpsust, testides selle keskmist absoluutset protsentvig
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,27 +361,29 @@ Kontrollige oma mudeli täpsust, testides selle keskmist absoluutset protsentvig
     plt.show()
     ```
 
-    ![aegrea mudel](../../../../translated_images/et/accuracy.2c47fe1bf15f44b3.webp)
+    ![aegridade mudel](../../../../translated_images/et/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Väga kena graafik, mis näitab mudelit hea täpsusega. Tubli töö!
+Millistes kohtades järgib prognoos koormust täpselt ja millistes ei taba see tippu?
 
 ---
 
 ## 🚀Väljakutse
 
-Uurige erinevaid viise, kuidas testida aegrea mudeli täpsust. Selles tunnis käsitleme MAPE-d, kuid kas on olemas ka teisi meetodeid, mida saaksite kasutada? Uurige neid ja lisage märkusi. Kasulik dokument on leitav [siit](https://otexts.com/fpp2/accuracy.html)
+Uurige, kuidas aegridade mudeli täpsust testida. Selles õppetunnis käsitleme MAPE-t, kuid kas on veel muid meetodeid, mida saaksite kasutada? Uurige neid ja tehke märkmeid. Abiks oleva dokumendi leiate [siit](https://otexts.com/fpp2/accuracy.html)
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-See tund käsitleb ainult aegrea prognoosimise põhialuseid ARIMA-ga. Võtke aega, et süvendada oma teadmisi, uurides [seda repositooriumi](https://microsoft.github.io/forecasting/) ja selle erinevaid mudelitüüpe, et õppida teisi viise aegrea mudelite loomiseks.
+See õppetund käsitleb ainult ARIMA abil aegridade prognoosimise põhitõdesid. Süvenda oma teadmisi, uurides [seda hoidlat](https://microsoft.github.io/forecasting/) ja selle erinevaid mudelitüüpe, et õppida muid viise aegridade mudelite loomiseks.
 
 ## Ülesanne
 
-[Uus ARIMA mudel](assignment.md)
+[Uus ARIMA-mudel](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

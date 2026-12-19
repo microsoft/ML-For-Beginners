@@ -1,16 +1,18 @@
-# Parameetrite Mäng
+# Parameetritega mängimine
 
 ## Juhised
 
-Nende klassifikaatoritega töötades on palju parameetreid, mis on vaikimisi seadistatud. VS Code'i Intellisense aitab teil neid uurida. Valige üks ML klassifikatsioonitehnikaid sellest õppetunnist ja treenige mudeleid uuesti, muutes erinevaid parameetrite väärtusi. Koostage märkmik, kus selgitate, miks mõned muudatused parandavad mudeli kvaliteeti, samas kui teised seda halvendavad. Olge oma vastuses põhjalik.
+Nende klassifikaatoritega töötades määratakse paljudele parameetritele vaikeväärtused. VS Code’i IntelliSense aitab nende kohta rohkem teada saada. Valige selles õppetunnis käsitletud masinõppe klassifitseerimistehnikatest üks ja treenige mudeleid uuesti, muutes erinevate parameetrite väärtusi. Koostage märkmik, milles selgitate, miks mõned muudatused parandavad mudeli kvaliteeti, teised aga halvendavad seda. Põhjendage oma vastust üksikasjalikult.
 
-## Hindamiskriteeriumid
+## Hindamisjuhend
 
-| Kriteerium | Näidislik                                                                                                              | Piisav                                               | Vajab parandamist             |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------------- |
-|            | Esitatakse märkmik, kus klassifikaator on täielikult üles ehitatud, parameetrid muudetud ja muudatused tekstikastides selgitatud | Märkmik on osaliselt esitatud või halvasti selgitatud | Märkmik on vigane või puudulik |
+| Kriteeriumid | Suurepärane                                                                                                              | Piisav                                              | Vajab parandamist             |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
+|          | Esitatakse märkmik, milles on klassifikaator täielikult üles ehitatud, selle parameetreid on muudetud ning muudatusi selgitatakse tekstikastides | Märkmik on esitatud osaliselt või selgitused on puudulikud | Märkmik sisaldab vigu või on puudulik |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

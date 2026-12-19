@@ -1,18 +1,18 @@
-# Create Regression Model
+# Make one Regression Model
 
 ## Instructions
 
-For dis lesson, dem show you how to build model wit both Linear and Polynomial Regression. Use wetin you don learn, find one dataset or use one of Scikit-learn built-in sets to build new model. For your notebook, explain why you choose di technique wey you use, and show how accurate your model be. If e no accurate, explain why.
+For dis lesson, dem show you how to build model using both Linear and Polynomial Regression. Use wetin you don learn to find dataset or use one of Scikit-learn built-in sets make you build new model. For your notebook, explain why you choose the technique wey you use, and show how accurate your model be. If e no accurate, explain why.
 
 ## Rubric
 
-| Criteria | Exemplary                                                    | Adequate                   | Needs Improvement               |
+| Criteria | Excellent                                                    | E dey okay                   | E need improvement               |
 | -------- | ------------------------------------------------------------ | -------------------------- | ------------------------------- |
-|          | show complete notebook wey get well-documented solution      | di solution no complete    | di solution get problem or e no dey work well |
+|          | e present complete notebook wey get solution wey dem document well | the solution no complete | the solution get mistake or bug |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am accurate, abeg make you sabi say AI translet fit get mistake or no dey correct well. Di original dokyument for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transletor. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

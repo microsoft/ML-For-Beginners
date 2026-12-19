@@ -1,32 +1,32 @@
-# Ajasarja prognoosimine toetavate vektorite regressori abil
+# Aegridade prognoosimine tugivektorregressoriga
 
-Eelmises õppetükis õppisite, kuidas kasutada ARIMA mudelit ajasarjade prognoosimiseks. Nüüd vaatame toetavate vektorite regressori mudelit, mis on regressioonimudel pidevate andmete ennustamiseks.
+Eelmises õppetükis õppisite, kuidas kasutada ARIMA-mudelit aegridade ennustamiseks. Nüüd vaatleme tugivektorregressori mudelit, mida kasutatakse pidevate andmete ennustamiseks.
 
-## [Eeltesti viktoriin](https://ff-quizzes.netlify.app/en/ml/) 
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Sissejuhatus
 
-Selles õppetükis avastate konkreetse viisi mudelite loomiseks [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) regressiooni jaoks ehk **SVR: Support Vector Regressor**.
+Selles õppetükis tutvute ühe kindla viisiga, kuidas koostada mudeleid, kasutades [**SVM-i**: **T**ugivektor **V**ektor **M**asinat](https://en.wikipedia.org/wiki/Support-vector_machine) regressiooniks ehk **SVR-i ehk tugivektorregressoriga**. 
 
-### SVR ajasarjade kontekstis [^1]
+### SVR aegridade kontekstis [^1]
 
-Enne kui mõistate SVR-i tähtsust ajasarjade prognoosimisel, on siin mõned olulised mõisted, mida peate teadma:
+Enne SVR-i olulisuse mõistmist aegridade ennustamisel tutvuge mõne tähtsa mõistega:
 
-- **Regressioon:** Juhendatud õppetehnika pidevate väärtuste ennustamiseks antud sisendite põhjal. Idee seisneb kõvera (või joone) sobitamises tunnuste ruumis, mis sisaldab maksimaalset arvu andmepunkte. [Klõpsake siin](https://en.wikipedia.org/wiki/Regression_analysis), et saada rohkem teavet.
-- **Toetavate vektorite masin (SVM):** Juhendatud masinõppe mudel, mida kasutatakse klassifitseerimiseks, regressiooniks ja kõrvalekallete tuvastamiseks. Mudel on hüpertasand tunnuste ruumis, mis klassifitseerimise korral toimib piirina ja regressiooni korral parima sobivusega joonena. SVM-is kasutatakse tavaliselt kernel-funktsiooni, et teisendada andmekogum kõrgema dimensioonide arvuga ruumi, et need oleksid kergemini eristatavad. [Klõpsake siin](https://en.wikipedia.org/wiki/Support-vector_machine), et saada rohkem teavet SVM-ide kohta.
-- **Toetavate vektorite regressor (SVR):** SVM-i tüüp, mis leiab parima sobivusega joone (mis SVM-i puhul on hüpertasand), millel on maksimaalne arv andmepunkte.
+- **Regressioon:** Juhendatud õppe meetod pidevate väärtuste ennustamiseks etteantud sisendite põhjal. Eesmärk on sobitada kõver (või sirge) tunnusruumis nii, et see läbiks võimalikult palju andmepunkte. [Klõpsake siin](https://en.wikipedia.org/wiki/Regression_analysis) lisateabe saamiseks.
+- **Tugivektormasin (SVM):** Juhendatud masinõppe mudel, mida kasutatakse klassifitseerimiseks, regressiooniks ja erindite tuvastamiseks. Mudel on tunnusruumis hüpertasand, mis toimib klassifitseerimise puhul piirina ja regressiooni puhul kõige paremini sobituva sirgena. SVM-is kasutatakse andmestiku suurema mõõtmete arvuga ruumi teisendamiseks tavaliselt tuumafunktsiooni, et andmeid oleks lihtsam eraldada. [Klõpsake siin](https://en.wikipedia.org/wiki/Support-vector_machine) lisateabe saamiseks SVM-ide kohta.
+- **Tugivektorregressor (SVR):** SVM-i tüüp, millega leitakse kõige paremini sobituv sirge (mis on SVM-i puhul hüpertasand) ja läbib võimalikult palju andmepunkte.
 
 ### Miks SVR? [^1]
 
-Eelmises õppetükis õppisite ARIMA-st, mis on väga edukas statistiline lineaarne meetod ajasarjade andmete prognoosimiseks. Kuid paljudel juhtudel on ajasarjade andmetel *mittelineaarsus*, mida lineaarsete mudelitega ei saa kaardistada. Sellistel juhtudel muudab SVM-i võime arvestada andmete mittelineaarsust regressioonülesannetes SVR-i edukaks ajasarjade prognoosimisel.
+Eelmises õppetükis tutvusite ARIMA-ga, mis on väga edukas statistiline lineaarne meetod aegridade andmete prognoosimiseks. Paljudel juhtudel on aegridade andmed aga *mittelineaarsed*, ning lineaarsed mudelid ei suuda neid esitada. Sellistel juhtudel muudab SVM-i võime arvestada regressiooniülesannetes andmete mittelineaarsusega SVR-i aegridade prognoosimisel edukaks.
 
-## Harjutus - SVR-mudeli loomine
+## Harjutus – SVR-mudeli koostamine
 
-Esimesed sammud andmete ettevalmistamiseks on samad, mis eelmises õppetükis [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA) kohta.
+Andmete ettevalmistamise esimesed sammud on samad mis eelmises õppetükis, kus käsitleti [ARIMA-t](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) kaust ja leidke [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) fail.[^2]
+Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) kaust ja leidke sealt fail [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) .[^2]
 
-1. Käivitage märkmik ja importige vajalikud teegid: [^2]
+1. Käivitage märkmik ja importige vajalikud teegid:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginner
    from common.utils import load_data, mape
    ```
 
-2. Laadige andmed `/data/energy.csv` failist Pandase andmeraami ja vaadake neid: [^2]
+2. Laadige andmed failist `/data/energy.csv` Pandas DataFrame'i ja vaadake neid:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Joonistage kõik saadaval olevad energiandmed ajavahemikus jaanuar 2012 kuni detsember 2014: [^2]
+3. Kujutage graafikul kõiki saadaolevaid energiaandmeid perioodist jaanuar 2012 kuni detsember 2014: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -64,20 +64,20 @@ Avage selle õppetüki [_/working_](https://github.com/microsoft/ML-For-Beginner
 
    ![täielikud andmed](../../../../translated_images/et/full-data.a82ec9957e580e97.webp)
 
-   Nüüd loome oma SVR-mudeli.
+   Nüüd koostame SVR-mudeli.
 
-### Treening- ja testandmekogumite loomine
+### Treening- ja testandmestike loomine
 
-Nüüd on teie andmed laaditud, nii et saate need jagada treening- ja testandmekogumiteks. Seejärel muudate andmed ajasammude põhjal loodud andmekogumiks, mida SVR vajab. Treenite oma mudelit treeningkogumil. Pärast mudeli treenimist hindate selle täpsust treeningkogumil, testkogumil ja seejärel kogu andmekogumil, et näha üldist jõudlust. Peate tagama, et testkogum hõlmaks hilisemat ajavahemikku treeningkogumist, et mudel ei saaks teavet tulevaste ajaperioodide kohta [^2] (olukord, mida nimetatakse *üleõppeks*).
+Jagage tunnipõhised näidud aja järgi enne sisendakende loomist. Treenige varasemate näitudega ja testige hilisematega. Näitude juhuslik segamine enne jagamist võib lasta mudelil õppida kuupäevadest, mis prognoosi tegemise ajal olid alles tulevikus. [^2]
 
-1. Eraldage treeningkogumile kahekuuline periood 1. septembrist kuni 31. oktoobrini 2014. Testkogum hõlmab kahekuulist perioodi 1. novembrist kuni 31. detsembrini 2014: [^2]
+1. Kasutage treenimiseks perioodi 1. novembrist kuni 29. detsembrini 2014. Jätke testimiseks viimased 48 tundi ehk 30. ja 31. detsember: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Visualiseerige erinevused: [^2]
+2. Kujutage erinevusi: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -90,11 +90,13 @@ Nüüd on teie andmed laaditud, nii et saate need jagada treening- ja testandmek
 
    ![treening- ja testandmed](../../../../translated_images/et/train-test.ead0cecbfc341921.webp)
 
+
+
 ### Andmete ettevalmistamine treenimiseks
 
-Nüüd peate andmed treenimiseks ette valmistama, tehes andmete filtreerimise ja skaleerimise. Filtreerige oma andmekogum, et kaasata ainult vajalikud ajavahemikud ja veerud, ning skaleerige andmed, et need oleksid vahemikus 0,1.
+Nüüd tuleb andmed treenimiseks ette valmistada, filtreerides ja skaleerides neid. Filtreerige andmestikku, et kaasata ainult vajalikud ajavahemikud ja veerud, ning skaleerige andmed nii, et nende väärtused jääksid vahemikku 0–1.
 
-1. Filtreerige algne andmekogum, et kaasata ainult ülalmainitud ajavahemikud ja ainult vajalik veerg 'load' koos kuupäevaga: [^2]
+1. Filtreerige algset andmestikku nii, et iga komplekt sisaldaks ainult eespool nimetatud ajavahemikke ning vajalikku veergu „load“ ja kuupäeva: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -122,9 +124,9 @@ Nüüd peate andmed treenimiseks ette valmistama, tehes andmete filtreerimise ja
    test['load'] = scaler.transform(test)
    ```
 
-### Andmete loomine ajasammudega [^1]
+### Ajasammudega andmete loomine [^1]
 
-SVR-i jaoks teisendate sisendandmed vormingusse `[batch, timesteps]`. Seega muudate olemasolevad `train_data` ja `test_data` selliselt, et tekib uus dimensioon, mis viitab ajasammudele.
+SVR-i jaoks teisendate sisendandmed järgmisele kujule `[batch, timesteps]`. Seega kujundate olemasolevad andmed ümber `train_data` ja `test_data` nii, et tekiks uus mõõde, mis tähistab ajasamme. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Selles näites võtame `timesteps = 5`. Seega on mudeli sisendid andmed esimese 4 ajasammu kohta ja väljundiks on andmed 5. ajasammu kohta.
+Selles näites kasutame väärtust `timesteps = 5`. Seega on mudeli sisenditeks andmed nelja esimese ajasammu kohta ja väljundiks viienda ajasammu andmed.
 
 ```python
 timesteps=5
 ```
 
-Treeningandmete teisendamine 2D tensoriks, kasutades pesastatud loendite mõistmist:
+Treeningandmete teisendamine 2D-tensoriks pesastatud list comprehension'i abil:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Testandmete teisendamine 2D tensoriks:
+Testandmete teisendamine 2D-tensoriks:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Treening- ja testandmete sisendite ja väljundite valimine:
+ Treening- ja testandmetest sisendite ja väljundite valimine:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### SVR-i rakendamine [^1]
 
-Nüüd on aeg SVR-i rakendada. Selle rakenduse kohta lisateabe saamiseks võite viidata [sellele dokumentatsioonile](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Meie rakenduse jaoks järgime neid samme:
+Nüüd on aeg SVR-i rakendada. Selle rakenduse kohta lisateabe saamiseks vaadake [seda dokumentatsiooni](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Rakendamisel järgime järgmisi samme:
 
-  1. Määratlege mudel, kutsudes `SVR()` ja edastades mudeli hüperparameetrid: kernel, gamma, c ja epsilon
-  2. Valmistage mudel treeningandmete jaoks, kutsudes `fit()` funktsiooni
-  3. Tehke ennustusi, kutsudes `predict()` funktsiooni
+  1. Määratlege mudel, kutsudes välja `SVR()` ja edastades mudeli hüperparameetrid: kernel, gamma, c ja epsilon
+  2. Valmistage mudel treeningandmete jaoks ette, kutsudes välja `fit()` funktsiooni
+  3. Tehke ennustused, kutsudes välja `predict()` funktsiooni
 
-Nüüd loome SVR-mudeli. Siin kasutame [RBF kernelit](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel) ja määrame hüperparameetrid gamma, C ja epsilon vastavalt 0.5, 10 ja 0.05.
+Nüüd loome SVR-mudeli. Kasutame [RBF-tuuma](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel)ning määrame hüperparameetrite gamma, C ja epsilon väärtusteks vastavalt 0,5, 10 ja 0,05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Mudeli sobitamine treeningandmetele [^1]
+#### Mudelile treeningandmete sobitamine [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Mudeli ennustuste tegemine [^1]
+#### Mudeliga ennustuste tegemine [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Olete oma SVR-i ehitanud! Nüüd peame seda hindama.
+`y_train_pred` sisaldab sobitatud väärtusi ehk ennustusi samade akende kohta, mille põhjal mudel õppis. `y_test_pred` sisaldab 44 eraldi ühe tunni võrra ette tehtud prognoosi. Iga prognoos kasutab nelja eelnevat **vaadeldud** koormusväärtust, seega pole tegemist ühe 44-tunnise prognoosiga.
 
 ### Mudeli hindamine [^1]
 
-Hindamiseks skaleerime kõigepealt andmed tagasi algsele skaalale. Seejärel, et kontrollida jõudlust, joonistame algse ja prognoositud ajasarjade graafiku ning prindime ka MAPE tulemuse.
+Hindamiseks skaleerime esmalt andmed tagasi algsesse skaalasse. Seejärel joonistame toimivuse kontrollimiseks algse ja ennustatud aegrida ning kuvame ka MAPE tulemuse.
 
-Skaleerige prognoositud ja algne väljund:
+Skaleerige ennustatud ja algne väljund tagasi:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Kontrollige mudeli jõudlust treening- ja testandmetel [^1]
+#### Mudeli toimivuse kontrollimine treening- ja testandmetel [^1]
 
-Ekstraheerime ajatempleid andmekogumist, et näidata neid graafiku x-teljel. Pange tähele, et kasutame esimesi ```timesteps-1``` väärtusi esimese väljundi sisendina, nii et väljundi ajatempleid alustatakse pärast seda.
+Võtame ajatemplid andmestikust, et kuvada need graafiku x-teljel. Pange tähele, et kasutame esimese väljundi sisendina esimesi ```timesteps-1``` väärtusi, seega algavad väljundi ajatemplid pärast neid.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Joonistage treeningandmete prognoosid:
+Kujutage treeningandmete ennustusi:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![treeningandmete prognoos](../../../../translated_images/et/train-data-predict.3c4ef4e78553104f.webp)
+![treeningandmete ennustus](../../../../translated_images/et/train-data-predict.3c4ef4e78553104f.webp)
 
-Prindige MAPE treeningandmete jaoks
+Kuvage treeningandmete MAPE
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Joonistage testandmete prognoosid
+Kujutage testandmete ennustusi
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![testandmete prognoos](../../../../translated_images/et/test-data-predict.8afc47ee7e52874f.webp)
+![testandmete ennustus](../../../../translated_images/et/test-data-predict.8afc47ee7e52874f.webp)
 
-Prindige MAPE testandmete jaoks
+Kuvage testandmete MAPE
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Teil on testandmekogumil väga hea tulemus!
+Kas lihtsalt viimase koormusväärtuse ennustamine annaks sama hea tulemuse? Kasutage iga testakna puhul neljandat koormusväärtust viienda ennustamiseks. Võrrelge selle baastaseme MAPE-t SVR-i MAPE-ga samade 44 testtunni puhul, kasutades algseid koormusühikuid.
 
-### Kontrollige mudeli jõudlust kogu andmekogumil [^1]
+### Mudeli toimivuse kontrollimine kogu andmestikul [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![kogu andmekogumi prognoos](../../../../translated_images/et/full-data-predict.4f0fed16a131c8f3.webp)
+![täielike andmete ennustus](../../../../translated_images/et/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -354,32 +356,38 @@ MAPE:  2.0572089029888656 %
 ```
 
 
-🏆 Väga ilusad graafikud, mis näitavad mudelit hea täpsusega. Tubli töö!
+
+Kogu aegrida kujutav graafik aitab märgata ajavahemikke, kus mudel ei taba koormuse muutusi. Selle MAPE sisaldab ka treeningandmeid, seega hinnake mudeli hilisemate tundide prognoosivõimet eraldi testtulemuse põhjal.
 
 ---
 
 ## 🚀Väljakutse
 
-- Proovige mudelit luues hüperparameetreid (gamma, C, epsilon) muuta ja hinnake andmeid, et näha, milline hüperparameetrite komplekt annab testandmetel parima tulemuse. Nende hüperparameetrite kohta lisateabe saamiseks võite viidata [sellele dokumendile](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Proovige mudeli jaoks kasutada erinevaid kernel-funktsioone ja analüüsige nende jõudlust andmekogumil. Kasulik dokument on saadaval [siin](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Proovige mudeli jaoks kasutada erinevaid `timesteps` väärtusi, et teha prognoose.
+- Erinevate seadistuste proovimiseks jätke treeningperioodi viimane osa valideerimiseks. Treenige mudelit varasema perioodi põhjal ning valige valideerimistundide abil gamma, C ja epsilon väärtused. Pärast seadistuste valimist jätke testperiood lõplikuks kontrolliks. [Lugege nende hüperparameetrite kohta lähemalt](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Proovige mudelis erinevaid tuumafunktsioone ja analüüsige nende toimivust andmestikul. Abiks oleva dokumendi leiate [siit](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Proovige mudeli jaoks erinevaid `timesteps` väärtusi, et määrata, kui kaugele tagasi ennustamisel vaadata.
 
-## [Järeltesti viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Ülevaade ja iseseisev õppimine
+## Kokkuvõte ja iseseisev õpe
 
-See õppetund tutvustas SVR-i rakendust ajasarjade prognoosimiseks. SVR-i kohta lisateabe saamiseks võite viidata [sellele blogile](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). See [scikit-learn'i dokumentatsioon](https://scikit-learn.org/stable/modules/svm.html) pakub põhjalikumat selgitust SVM-ide kohta üldiselt, [SVR-ide](https://scikit-learn.org/stable/modules/svm.html#regression) kohta ja ka muid rakenduse üksikasju, nagu erinevad [kernel-funktsioonid](https://scikit-learn.org/stable/modules/svm.html#kernel-functions), mida saab kasutada, ja nende parameetrid.
+Selle õppetüki eesmärk oli tutvustada SVR-i kasutamist aegridade prognoosimisel. SVR-i kohta lisateabe saamiseks vaadake [seda blogipostitust](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). See [scikit-learni dokumentatsioon](https://scikit-learn.org/stable/modules/svm.html) annab põhjalikuma selgituse SVM-ide kohta üldiselt, [SVR-ide](https://scikit-learn.org/stable/modules/svm.html#regression) ning ka muude rakenduse üksikasjade, näiteks erinevate [tuumafunktsioonide](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) ja nende parameetrite kohta.
 
 ## Ülesanne
 
 [Uus SVR-mudel](assignment.md)
 
+
+
 ## Autorid
 
-[^1]: Selle jaotise tekst, kood ja väljund on panustanud [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Selle jaotise tekst, kood ja väljund on võetud [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+[^1]: Selle jaotise teksti, koodi ja väljundi panustas [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Selle jaotise tekst, kood ja väljund pärinevad allikast [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

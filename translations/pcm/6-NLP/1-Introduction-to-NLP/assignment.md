@@ -1,18 +1,18 @@
-# Look for Bot
+# Find one bot
 
-## Wetin You Go Do
+## Wetin you go do
 
-Bots dey everywhere. Your work na to find one bot and carry am join body! You fit see dem for websites, inside banking apps, and even for phone, like when you call financial service company to ask for advice or account info. Check how the bot dey work and try confuse am. If you fit confuse the bot, why you think say e happen? Write small paper about wetin you experience.
+Bots dey everywhere. Your assignment na to find one and adopt am! You fit find dem for websites, inside banking apps, and for phone, for example when you call financial services companies to ask for advice or information about your account. Study the bot and see if you fit confuse am. If you fit confuse the bot, why you think say e happen? Write small paper about wetin you experience.
 
-## How Dem Go Mark Am
+## Marking guide
 
-| Criteria | Ogbonga                                                                                                     | E Manage                                     | E No Try              |
-| -------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- |
-|          | Full one page paper dey, wey explain how dem build the bot and talk about wetin you experience with am       | Paper no complete or e no get better research | No paper at all       |
+| Criteria | Excellent                                                                                                     | E dey okay                                     | Needs improvement     |
+| -------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- |
+|          | A full-page paper dey written, wey explain how dem think say the bot dey work and describe wetin you experience with am | The paper no complete or dem no research am well | Dem no submit any paper |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go trust. For important mata, na beta make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

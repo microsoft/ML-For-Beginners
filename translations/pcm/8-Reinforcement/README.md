@@ -1,60 +1,60 @@
 # Introduction to reinforcement learning
 
-Reinforcement learning, RL, na one of di main machine learning style, e dey follow supervised learning and unsupervised learning. RL na all about decision: how to make correct decision or at least learn from di one wey you don make.
+Reinforcement learning, RL, dem dey see am as one of the basic machine learning ways, alongside supervised learning and unsupervised learning. RL na all about making decisions: to make the correct decisions, or at least learn from dem.
 
-Imagine say you get one simulated environment like stock market. Wetin go happen if you put one regulation? E go get positive or negative effect? If e get negative effect, you go need take di _negative reinforcement_, learn from am, and change wetin you dey do. If e get positive result, you go need build on top di _positive reinforcement_.
+Imagine say you get one simulated environment, like stock market. Wetin go happen if you bring one regulation come? E go get positive or negative effect? If something bad happen, you need to take dis _negative reinforcement_, learn from am, and change direction. If na good result, you need to build on top of dat _positive reinforcement_.
 
 ![peter and the wolf](../../../translated_images/pcm/peter.779730f9ba3a8a8d.webp)
 
-> Peter and im friends wan run comot from di hungry wolf! Image by [Jen Looper](https://twitter.com/jenlooper)
+> Peter and im friends need escape from the hungry wolf! Image by [Jen Looper](https://twitter.com/jenlooper)
 
 ## Regional topic: Peter and the Wolf (Russia)
 
-[Peter and the Wolf](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) na one musical fairy tale wey Russian composer [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev) write. Di story na about young pioneer Peter, wey get courage go forest clearing to chase wolf. For dis section, we go train machine learning algorithms wey go help Peter:
+[Peter and the Wolf](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) na musical fairy tale wey one Russian composer write [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Na story about young pioneer Peter, wey bravely comot im house go the forest clearing to chase the wolf. For dis section, we go train machine learning algorithms wey go help Peter:
 
-- **Explore** di area wey dey around and create one better navigation map
-- **Learn** how to use skateboard and balance on top am, so e go fit waka fast.
+- **Explore** the area around am and build the best navigation map
+- **Learn** how to use skateboard and balance on top am, so e fit move around faster.
 
 [![Peter and the Wolf](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
 
-> 🎥 Click di image above to hear Peter and the Wolf by Prokofiev
+> 🎥 Click the image above to listen to Peter and the Wolf by Prokofiev
 
 ## Reinforcement learning
 
-For di previous sections, you don see two examples of machine learning problems:
+For the sections before dis one, you don see two examples of machine learning problems:
 
-- **Supervised**, wey we get datasets wey dey show sample solutions to di problem wey we wan solve. [Classification](../4-Classification/README.md) and [regression](../2-Regression/README.md) na supervised learning tasks.
-- **Unsupervised**, wey we no get labeled training data. Di main example of unsupervised learning na [Clustering](../5-Clustering/README.md).
+- **Supervised**, where we get datasets wey show sample solutions to the problem we wan solve. [Classification](../4-Classification/README.md) and [regression](../2-Regression/README.md) na supervised learning tasks.
+- **Unsupervised**, where we no get training data wey get labels. The main example of unsupervised learning na [Clustering](../5-Clustering/README.md).
 
-For dis section, we go show you one new type of learning problem wey no need labeled training data. Dis type get different kinds:
+For dis section, we go introduce you to one new type of learning problem wey no need training data wey get labels. E get different types of dis kind problem:
 
-- **[Semi-supervised learning](https://wikipedia.org/wiki/Semi-supervised_learning)**, wey we get plenty unlabeled data wey fit help pre-train di model.
-- **[Reinforcement learning](https://wikipedia.org/wiki/Reinforcement_learning)**, wey agent go learn how to behave by doing experiments for one simulated environment.
+- **[Semi-supervised learning](https://wikipedia.org/wiki/Semi-supervised_learning)**, where we get plenty data wey no get labels, wey we fit use to pre-train the model.
+- **[Reinforcement learning](https://wikipedia.org/wiki/Reinforcement_learning)**, where one agent learn how to behave by doing experiments for some simulated environment.
 
 ### Example - computer game
 
-Imagine say you wan teach computer how to play game, like chess, or [Super Mario](https://wikipedia.org/wiki/Super_Mario). For di computer to play di game, e go need predict di move wey e go make for each game state. Even though e fit look like classification problem, e no be - because we no get dataset wey get states and di actions wey follow. Even if we get data like chess matches or recording of people wey dey play Super Mario, e no go cover enough possible states.
+Suppose say you wan teach computer to play game, like chess, or [Super Mario](https://wikipedia.org/wiki/Super_Mario). Make computer fit play game, we need am to predict which move e go make for each state of the game. E fit look like classification problem, but e no be so—because we no get dataset wey get states and the actions wey match dem. We fit get some data, like chess matches wey don happen or recordings of people playing Super Mario, but e likely say the data no go cover enough of all the possible states.
 
-Instead of looking for existing game data, **Reinforcement Learning** (RL) dey base on di idea of *making di computer play* plenty times and check di result. So, to use Reinforcement Learning, we need two things:
+Instead of searching for game data wey already dey, **Reinforcement Learning** (RL) dey based on the idea of *making the computer play* many times and observing the result. So, to use Reinforcement Learning, we need two things:
 
-- **Environment** and **simulator** wey go allow us play di game plenty times. Dis simulator go define all di game rules plus di possible states and actions.
+- **An environment** and **a simulator** wey go allow us to play game many times. This simulator go define all the game rules, and all the possible states and actions.
 
-- **Reward function**, wey go tell us how well we do for each move or game.
+- **A reward function**, wey go tell us how well we do for each move or game.
 
-Di main difference between other types of machine learning and RL be say for RL, we no dey know whether we go win or lose until di game finish. So, we no fit talk whether one move alone good or bad - we go only get reward when di game finish. Our goal na to design algorithms wey go help us train model for uncertain conditions. We go learn about one RL algorithm wey dem dey call **Q-learning**.
+The main difference between other types of machine learning and RL na say for RL, most times we no know whether we win or lose until we finish the game. So, we no fit talk whether one particular move by itself good or bad—we only get reward at the end of the game. Our goal na to design algorithms wey go let us train model when things no certain. We go learn about one RL algorithm wey dem call **Q-learning**.
 
 ## Lessons
 
 1. [Introduction to reinforcement learning and Q-Learning](1-QLearning/README.md)
-2. [Using a gym simulation environment](2-Gym/README.md)
+2. [Using a Gymnasium simulation environment](2-Gym/README.md)
 
 ## Credits
 
-"Introduction to Reinforcement Learning" na work wey [Dmitry Soshnikov](http://soshnikov.com) write with ♥️
+Dem write "Introduction to Reinforcement Learning" with ♥️, and [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don dey translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey 100% correct. Di original document for im native language na di main correct source. For important information, e better make una use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

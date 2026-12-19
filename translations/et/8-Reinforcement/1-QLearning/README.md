@@ -1,47 +1,47 @@
 # Sissejuhatus tugevdusõppesse ja Q-õppesse
 
-![Tugevdusõppe kokkuvõte masinõppes sketchnote'is](../../../../translated_images/et/ml-reinforcement.94024374d63348db.webp)
-> Sketchnote autor: [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Kokkuvõte masinõppe tugevdusõppest visuaalses konspektis](../../../../translated_images/et/ml-reinforcement.94024374d63348db.webp)
+> Visuaalse konspekti autor [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Tugevdusõpe hõlmab kolme olulist mõistet: agent, teatud seisundid ja tegevuste kogum iga seisundi kohta. Kui agent sooritab kindlas seisundis tegevuse, saab ta tasu. Kujutle näiteks arvutimängu Super Mario. Sina oled Mario, oled mängutasemel ja seisad kaljuserval. Sinu kohal on münt. Sina, olles Mario, mängutasemel kindlas asukohas ... see on sinu seisund. Kui liigud ühe sammu paremale (tegevus), kukud kaljult alla ja saad madala punktisumma. Kui aga vajutad hüppenuppu, saad punkti ja jääd ellu. See on positiivne tulemus ja selle eest peaksid saama positiivse punktisumma.
+Tugevdusõppes on kolm olulist mõistet: agent, mõned olekud ja igas olekus saadaolevate tegevuste hulk. Määratud olekus tegevuse sooritamisel saab agent tasu. Kujuta taas ette arvutimängu Super Mario. Sina oled Mario, mängutasemel kaljuserva kõrval. Sinu kohal on münt. Sina kui Mario mängutasemel kindlas asukohas ... see on sinu olek. Liikumine ühe sammu võrra paremale (on tegevus) viib sind üle serva ja selle eest saad väikese arvulise skoori. Kui aga vajutad hüppenuppu, saad punkti ja jääd ellu. See on positiivne tulemus ja selle eest peaks saama positiivse arvulise skoori.
 
-Kasutades tugevdusõpet ja simulaatorit (mängu), saad õppida, kuidas mängu mängida, et maksimeerida tasu, mis tähendab ellu jäämist ja võimalikult paljude punktide kogumist.
+Tugevdusõppe ja simulaatori abil (mängu)saad õppida mängu mängima nii, et maksimeerida tasu, milleks on ellujäämine ja võimalikult suure hulga punktide kogumine.
 
-[![Sissejuhatus tugevdusõppesse](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Tugevdusõppe tutvustus](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Klõpsa ülaloleval pildil, et kuulata Dmitryt rääkimas tugevdusõppest
+> 🎥 Klõpsa ülaloleval pildil, et kuulata Dmitry arutelu tugevdusõppe teemal
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Eeltingimused ja seadistamine
+## Eeldused ja seadistamine
 
-Selles õppetükis katsetame mõningaid Pythonis kirjutatud koode. Sa peaksid suutma käivitada selle õppetüki Jupyter Notebooki koodi kas oma arvutis või pilves.
+Selles tunnis katsetame Pythonis kirjutatud koodiga. Sul peaks olema võimalik käivitada selle tunni Jupyter Notebooki koodi kas oma arvutis või pilves.
 
-Sa saad avada [õppetüki märkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) ja järgida seda õppetükki, et ehitada.
+Saad avada [tunni märkmiku](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) ja läbida tunni, et seda koostada.
 
-> **Märkus:** Kui avad selle koodi pilvest, pead alla laadima ka faili [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), mida kasutatakse märkmiku koodis. Lisa see samasse kausta, kus märkmik asub.
+> **Märkus:** Kui avad selle koodi pilvest, pead hankima ka faili [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) ; seda kasutatakse märkmiku koodis. Lisa see märkmikuga samasse kataloogi. Veendu, et `numpy`, `matplotlib`ja `opencv-python` on installitud (`pip install numpy matplotlib opencv-python`), kuna `rlboard.py` kasutab OpenCV-d (`cv2`) mängulaua kuvamiseks.
 
 ## Sissejuhatus
 
-Selles õppetükis uurime **[Peeter ja hunt](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)** maailma, mis on inspireeritud vene helilooja [Sergei Prokofjevi](https://en.wikipedia.org/wiki/Sergei_Prokofiev) muusikalisest muinasjutust. Kasutame **tugevdusõpet**, et lasta Peetril oma keskkonda avastada, maitsvaid õunu korjata ja hundiga kohtumist vältida.
+Selles tunnis uurime maailma, kus tegutsevad **[Peeter ja hunt](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, mis on inspireeritud vene helilooja muusikalisest muinasjutust, [Sergei Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Kasutame **tugevdusõpet** selleks, et Peeter saaks oma keskkonda uurida, maitsvaid õunu koguda ja hundiga kohtumist vältida.
 
-**Tugevdusõpe** (RL) on õppetehnika, mis võimaldab meil õppida **agendi** optimaalset käitumist mingis **keskkonnas**, viies läbi palju katseid. Agent peaks selles keskkonnas omama mingit **eesmärki**, mis on määratletud **tasufunktsiooni** kaudu.
+**Tugevdusõpe** (RL) on õppemeetod, mis võimaldab meil õppida agendi optimaalset käitumist **agendi** mõnes **keskkonnas** paljude katsete abil. Selles keskkonnas peaks agendil olema mingi **eesmärk**, mille määrab **tasufunktsioon**.
 
 ## Keskkond
 
-Lihtsuse huvides kujutame ette, et Peetri maailm on ruudukujuline laud mõõtmetega `laius` x `kõrgus`, mis näeb välja selline:
+Lihtsuse huvides kujutame ette, et Peetri maailm on ruudukujuline mängulaud mõõtmetega `width` x `height`, nagu siin:
 
 ![Peetri keskkond](../../../../translated_images/et/environment.40ba3cb66256c93f.webp)
 
-Iga laua ruut võib olla:
+Selle mängulaua iga ruut võib olla üks järgmistest:
 
 * **maa**, millel Peeter ja teised olendid saavad kõndida.
-* **vesi**, millel ilmselgelt ei saa kõndida.
-* **puu** või **rohi**, koht, kus saab puhata.
-* **õun**, mida Peeter oleks rõõmus leida, et end toita.
-* **hunt**, mis on ohtlik ja mida tuleks vältida.
+* **vesi**, millel ilmselgelt kõndida ei saa.
+* üks **puu** või **rohi**, koht, kus saab puhata.
+* üks **õun**, mis tähistab midagi, mida Peetril oleks hea leida, et end toita.
+* üks **hunt**, mis on ohtlik ja mida tuleks vältida.
 
-On olemas eraldi Python moodul, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), mis sisaldab koodi selle keskkonnaga töötamiseks. Kuna see kood ei ole meie kontseptsioonide mõistmiseks oluline, impordime mooduli ja kasutame seda näidislaua loomiseks (koodilõik 1):
+Eraldi Pythoni moodul [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py)sisaldab selle keskkonnaga töötamiseks vajalikku koodi. Kuna see kood pole meie mõistete mõistmiseks oluline, impordime mooduli ja kasutame seda näidislaua loomiseks (koodiplokk 1):
 
 ```python
 from rlboard import *
@@ -52,32 +52,32 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-See kood peaks printima keskkonna pildi, mis sarnaneb ülaltooduga.
+See kood peaks väljastama keskkonnast pildi, mis sarnaneb ülalolevaga.
 
 ## Tegevused ja poliitika
 
-Meie näites on Peetri eesmärk leida õun, vältides samal ajal hunti ja muid takistusi. Selleks saab ta põhimõtteliselt ringi liikuda, kuni leiab õuna.
+Meie näites on Peetri eesmärk leida õun, vältides samal ajal hunti ja muid takistusi. Selleks võib ta lihtsalt ringi kõndida, kuni leiab õuna.
 
-Seega võib ta igas asukohas valida ühe järgmistest tegevustest: üles, alla, vasakule ja paremale.
+Seega saab ta igas asukohas valida järgmiste tegevuste seast: üles, alla, vasakule ja paremale.
 
-Määratleme need tegevused sõnastikuna ja seome need vastavate koordinaatide muutustega. Näiteks paremale liikumine (`R`) vastab paarile `(1,0)`. (koodilõik 2):
+Määratleme need tegevused sõnastikuna ning seome need vastavate koordinaadimuutuste paaridega. Näiteks paremale liikumine (`R`) vastaks paarile `(1,0)`. (koodiplokk 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Kokkuvõtteks on selle stsenaariumi strateegia ja eesmärk järgmised:
+Kokkuvõttes on selle olukorra strateegia ja eesmärk järgmised:
 
-- **Strateegia**, meie agendi (Peetri) jaoks on määratletud nn **poliitikaga**. Poliitika on funktsioon, mis tagastab tegevuse igas antud seisundis. Meie puhul on probleemi seisund esindatud laua ja mängija praeguse asukohaga.
+- **Meie agendi**, strateegia (Peetri) määrab nn **poliitika**. Poliitika on funktsioon, mis tagastab mis tahes antud olekus tegevuse. Meie puhul tähistab probleemi olekut mängulaud, sealhulgas mängija praegune asukoht.
 
-- **Eesmärk**, tugevdusõppe eesmärk on lõpuks õppida hea poliitika, mis võimaldab meil probleemi tõhusalt lahendada. Kuid alustuseks kaalume kõige lihtsamat poliitikat, mida nimetatakse **juhuslikuks kõndimiseks**.
+- **Tugevdusõppe**, eesmärk on lõpuks õppida hea poliitika, mis võimaldab meil probleemi tõhusalt lahendada. Alustuseks vaatleme aga kõige lihtsamat poliitikat, mida nimetatakse **juhuslikuks kõnniks**.
 
-## Juhuslik kõndimine
+## Juhuslik kõnd
 
-Lahendame oma probleemi esmalt juhusliku kõndimise strateegia abil. Juhusliku kõndimise korral valime lubatud tegevuste hulgast juhuslikult järgmise tegevuse, kuni jõuame õunani (koodilõik 3).
+Kõigepealt lahendame probleemi juhusliku kõnni strateegia abil. Juhusliku kõnni korral valime lubatud tegevuste seast järgmise tegevuse juhuslikult, kuni jõuame õunani (koodiplokk 3).
 
-1. Rakenda juhuslik kõndimine alloleva koodiga:
+1. Rakenda juhuslikku kõndi alloleva koodiga:
 
     ```python
     def random_policy(m):
@@ -106,9 +106,9 @@ Lahendame oma probleemi esmalt juhusliku kõndimise strateegia abil. Juhusliku k
     walk(m,random_policy)
     ```
 
-   `walk`-funktsiooni väljakutse peaks tagastama vastava tee pikkuse, mis võib ühest käivituskorrast teise varieeruda.
+    Väljakutse `walk` peaks tagastama vastava teekonna pikkuse, mis võib eri käivitustel erineda. 
 
-1. Käivita kõndimiskatse mitu korda (näiteks 100) ja prindi tulemuste statistika (koodilõik 4):
+1. Käivita kõnnieksperimenti mitu korda (näiteks 100 korda)ja väljasta saadud statistika (koodiplokk 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Lahendame oma probleemi esmalt juhusliku kõndimise strateegia abil. Juhusliku k
     print_statistics(random_policy)
     ```
 
-   Pane tähele, et tee keskmine pikkus on umbes 30-40 sammu, mis on üsna palju, arvestades, et keskmine kaugus lähima õunani on umbes 5-6 sammu.
+    Pane tähele, et teekonna keskmine pikkus on umbes 30–40 sammu, mida on üsna palju, arvestades, et lähima õunani on keskmiselt umbes 5–6 sammu.
 
-   Samuti saad vaadata, kuidas Peetri liikumine juhusliku kõndimise ajal välja näeb:
+    You can also see what Peter's movement looks like during the random walk:
 
-   ![Peetri juhuslik kõndimine](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
 ## Tasufunktsioon
 
-Selleks, et meie poliitika oleks intelligentsem, peame mõistma, millised liigutused on "paremad" kui teised. Selleks peame määratlema oma eesmärgi.
+Et muuta meie poliitika arukamaks, peame mõistma, millised käigud on teistest „paremad“. Selleks peame määratlema oma eesmärgi.
 
-Eesmärki saab määratleda **tasufunktsiooni** kaudu, mis tagastab iga seisundi kohta mingi punktisumma. Mida suurem on number, seda parem on tasufunktsioon. (koodilõik 5)
+Eesmärgi saab määratleda **tasufunktsiooni**, abil, mis tagastab iga oleku kohta skooriväärtuse. Mida suurem arv, seda parem on tasufunktsiooni hinnang. (koodiplokk 5)
 
 ```python
 move_reward = -0.1
@@ -154,68 +154,68 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Huvitav on see, et tasufunktsioonide puhul antakse enamikul juhtudel *oluline tasu alles mängu lõpus*. See tähendab, et meie algoritm peaks kuidagi meelde jätma "head" sammud, mis viivad positiivse tasuni lõpus, ja suurendama nende tähtsust. Samamoodi tuleks kõik liigutused, mis viivad halva tulemuseni, maha suruda.
+Tasufunktsioonide puhul on huvitav see, et enamasti *saame märkimisväärse tasu alles mängu lõpus*. See tähendab, et meie algoritm peaks kuidagi meeles pidama „häid“ samme, mis viivad mängu lõpus positiivse tasuni, ja suurendama nende tähtsust. Samuti tuleks vältida kõiki käike, mis viivad halbade tulemusteni.
 
 ## Q-õpe
 
-Algoritmi, mida siin arutame, nimetatakse **Q-õppeks**. Selles algoritmis on poliitika määratletud funktsiooni (või andmestruktuuri) kaudu, mida nimetatakse **Q-tabeliks**. See salvestab iga tegevuse "headuse" antud seisundis.
+Siin käsitleme algoritmi, mida nimetatakse **Q-õppeks**. Selles algoritmis määrab poliitika funktsioon (või andmestruktuur) nimega **Q-tabel**. See salvestab kõigi antud olekus võimalike tegevuste „headuse“.
 
-Seda nimetatakse Q-tabeliks, kuna seda on sageli mugav esitada tabelina või mitmemõõtmelise massiivina. Kuna meie laual on mõõtmed `laius` x `kõrgus`, saame Q-tabelit esitada numpy massiivina kujuga `laius` x `kõrgus` x `len(actions)`: (koodilõik 6)
+Seda nimetatakse Q-tabeliks, sest sageli on mugav esitada seda tabeli või mitmemõõtmelise massiivina. Kuna meie mängulaua mõõtmed on `width` x `height`, saame esitada Q-tabeli numpy-massiivina kujuga `width` x `height` x `len(actions)`: (koodiplokk 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Pange tähele, et algväärtustame kõik Q-tabeli väärtused võrdse väärtusega, meie puhul - 0.25. See vastab "juhusliku kõndimise" poliitikale, kuna kõik liigutused igas seisundis on võrdselt head. Saame Q-tabeli edastada `plot` funktsioonile, et visualiseerida tabelit laual: `m.plot(Q)`.
+Pane tähele, et lähtestame Q-tabeli kõik väärtused sama arvuga, meie näites on selleks 0,25. See vastab „juhusliku kõnni“ poliitikale, sest kõik käigud on igas olekus sama head. Saame anda Q-tabeli edasi `plot` funktsioonile, et tabel mängulaual visualiseerida: `m.plot(Q)`.
 
 ![Peetri keskkond](../../../../translated_images/et/env_init.04e8f26d2d60089e.webp)
 
-Iga ruudu keskel on "nooleke", mis näitab eelistatud liikumissuunda. Kuna kõik suunad on võrdsed, kuvatakse punkt.
+Iga ruudu keskel on „nool“, mis näitab eelistatud liikumissuunda. Kuna kõik suunad on võrdsed, kuvatakse punkt.
 
-Nüüd peame käivitama simulatsiooni, uurima oma keskkonda ja õppima paremat Q-tabeli väärtuste jaotust, mis võimaldab meil õunani jõuda palju kiiremini.
+Nüüd peame käivitama simulatsiooni, uurima keskkonda ja õppima Q-tabeli väärtuste parema jaotuse, mis aitab meil leida tee õunani palju kiiremini.
 
 ## Q-õppe olemus: Bellmani võrrand
 
-Kui hakkame liikuma, on igal tegevusel vastav tasu, st me saame teoreetiliselt valida järgmise tegevuse, lähtudes kõrgeimast kohesest tasust. Kuid enamikus seisundites ei saavuta liigutus meie eesmärki jõuda õunani, mistõttu ei saa me kohe otsustada, milline suund on parem.
+Kui hakkame liikuma, vastab igale tegevusele mingi tasu, st teoreetiliselt saame valida järgmise tegevuse suurima vahetu tasu põhjal. Enamikus olekutes ei vii käik aga õunani jõudmise eesmärgini, mistõttu ei saa me kohe otsustada, milline suund on parem.
 
-> Pea meeles, et oluline pole kohene tulemus, vaid lõpptulemus, mille saame simulatsiooni lõpus.
+> Pea meeles, et oluline pole vahetu tulemus, vaid lõpptulemus, mille saavutame simulatsiooni lõpus.
 
-Selleks, et arvestada viivitusega tasu, peame kasutama **[dünaamilise programmeerimise](https://en.wikipedia.org/wiki/Dynamic_programming)** põhimõtteid, mis võimaldavad meil probleemi käsitleda rekursiivselt.
+Selle viivitusega tasu arvestamiseks peame kasutama **[dünaamilise programmeerimise](https://en.wikipedia.org/wiki/Dynamic_programming)**, põhimõtteid, mis võimaldavad meil probleemile rekursiivselt läheneda.
 
-Oletame, et oleme nüüd seisundis *s* ja tahame liikuda järgmisesse seisundisse *s'*. Seda tehes saame kohese tasu *r(s,a)*, mis on määratletud tasufunktsiooni kaudu, pluss mingi tulevane tasu. Kui eeldame, et meie Q-tabel kajastab õigesti iga tegevuse "atraktiivsust", siis seisundis *s'* valime tegevuse *a*, mis vastab maksimaalsele väärtusele *Q(s',a')*. Seega on parim võimalik tulevane tasu, mida me seisundis *s* saame, määratletud kui `max`<sub>a'</sub>*Q(s',a')* (maksimum arvutatakse siin kõigi võimalike tegevuste *a'* üle seisundis *s'*).
+Oletame, et oleme praegu olekus *s*, ja soovime liikuda järgmisse olekusse *s'*. Seda tehes saame vahetu tasu *r(s,a)*, mille määrab tasufunktsioon, ning lisaks tulevikus saadava tasu. Oletame, et meie Q-tabel kajastab õigesti iga tegevuse „atraktiivsust“. Siis valime olekus *s'* tegevuse *a* mis vastab väärtuse *Q(s',a')*. maksimumile. Seega määrab parima võimaliku tulevikus saadava tasu, mille saame olekus *s* väärtus `max`<sub>a'</sub>*Q(s',a')* (siin arvutatakse maksimum kõigi võimalike tegevuste seast *a'* olekus *s'*).
 
-See annab **Bellmani valemi**, mille abil arvutada Q-tabeli väärtust seisundis *s*, arvestades tegevust *a*:
+See annab **Bellmani valemi** Q-tabeli väärtuse arvutamiseks olekus *s*, tegevuse *a*:
 
-<img src="../../../../translated_images/et/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/et/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Siin γ on nn **diskonteerimistegur**, mis määrab, mil määral peaks eelistama praegust tasu tulevase tasu ees ja vastupidi.
+Siin on γ nn **diskontotegur** mis määrab, mil määral tuleks eelistada praegust tasu tulevasele ja vastupidi.
 
-## Õppealgoritm
+## Õppimisalgoritm
 
-Eeltoodud valemi põhjal saame nüüd kirjutada oma õppealgoritmi pseudokoodi:
+Ülaltoodud võrrandi põhjal saame nüüd kirjutada õppimisalgoritmi pseudokoodi:
 
-* Algväärtusta Q-tabel Q võrdsete numbritega kõigi seisundite ja tegevuste jaoks
-* Määra õppemäär α ← 1
+* Lähtesta Q-tabel Q, kasutades kõigi olekute ja tegevuste jaoks võrdseid arve
+* Määra õppimiskiiruseks α ← 1
 * Korda simulatsiooni mitu korda
    1. Alusta juhuslikust asukohast
    1. Korda
-        1. Vali tegevus *a* seisundis *s*
-        2. Soorita tegevus, liikudes uude seisundisse *s'*
-        3. Kui kohtame mängu lõpu tingimust või kogutud tasu on liiga väike - lõpeta simulatsioon  
-        4. Arvuta tasu *r* uues seisundis
-        5. Uuenda Q-funktsiooni vastavalt Bellmani valemile: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        1. Vali tegevus *a* olekus *s*
+        2. Soorita tegevus, liikudes uude olekusse *s'*
+        3. Kui mäng lõpeb või kogutud tasu on liiga väike, lõpeta simulatsioon  
+        4. Arvuta tasu *r* uues olekus
+        5. Uuenda Q-funktsiooni Bellmani võrrandi järgi: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Uuenda kogutud tasu ja vähenda α.
+        7. Uuenda kogutud tasu ja vähenda α väärtust.
 
-## Kasutamine vs. avastamine
+## Ära kasuta või uuri
 
-Ülaltoodud algoritmis ei täpsustanud me, kuidas täpselt peaksime valima tegevuse sammus 2.1. Kui valime tegevuse juhuslikult, **avastame** me keskkonda juhuslikult ja tõenäoliselt sureme sageli ning uurime ka piirkondi, kuhu me tavaliselt ei läheks. Alternatiivne lähenemine oleks **kasutada** Q-tabeli väärtusi, mida me juba teame, ja valida seega parim tegevus (kõrgema Q-tabeli väärtusega) seisundis *s*. See aga takistab meil uurida teisi seisundeid ja tõenäoliselt ei leia me optimaalset lahendust.
+Ülaltoodud algoritmis ei täpsustanud me, kuidas täpselt valida 2.1. sammus tegevus. Kui valime tegevuse juhuslikult, siis uurime keskkonda juhuslikult ning tõenäoliselt sureme sageli ja uurime ka piirkondi, kuhu me muidu ei läheks. Alternatiivne lähenemisviis oleks **uurida** keskkonda ning **kasutada ära** juba teadaolevaid Q-tabeli väärtusi ja valida seega parim tegevus (suurema Q-tabeli väärtusega) olekus *s*. See aga takistab meil teisi olekuid uurimast ja tõenäoliselt ei leia me optimaalset lahendust.
 
-Seega on parim lähenemine leida tasakaal avastamise ja kasutamise vahel. Seda saab teha, valides tegevuse seisundis *s* tõenäosustega, mis on proportsionaalsed Q-tabeli väärtustega. Alguses, kui Q-tabeli väärtused on kõik ühesugused, vastab see juhuslikule valikule, kuid mida rohkem me oma keskkonna kohta õpime, seda tõenäolisemalt järgime optimaalset teed, lubades agendil aeg-ajalt valida ka uurimata tee.
+Seega on parim lähenemisviis leida tasakaal uurimise ja ärakasutamise vahel. Selleks saab olekus *s* tegevuse valida Q-tabeli väärtustega proportsionaalsete tõenäosuste alusel. Alguses, kui kõik Q-tabeli väärtused on võrdsed, vastab see juhuslikule valikule. Keskkonna kohta rohkem õppides valime aga tõenäolisemalt optimaalse marsruudi, lubades samal ajal agendil aeg-ajalt valida ka uurimata tee.
 
-## Pythoni implementatsioon
+## Pythoni teostus
 
-Nüüd oleme valmis õppealgoritmi rakendama. Enne seda vajame ka mõnda funktsiooni, mis teisendab Q-tabeli suvalised numbrid vastavate tegevuste tõenäosusvektoriks.
+Nüüd oleme valmis õppimisalgoritmi teostama. Enne seda vajame ka funktsiooni, mis teisendab Q-tabeli suvalised arvud vastavate tegevuste tõenäosusvektoriks.
 
 1. Loo funktsioon `probs()`:
 
@@ -226,43 +226,43 @@ Nüüd oleme valmis õppealgoritmi rakendama. Enne seda vajame ka mõnda funktsi
         return v
     ```
 
-   Lisame algsele vektorile mõned `eps`, et vältida jagamist nulliga algses olukorras, kui kõik vektori komponendid on identsed.
+    Lisame mõned `eps` algsele vektorile, et vältida jagamist nulliga algjuhul, kui kõik vektori komponendid on identsed.
 
-Käivita õppealgoritm läbi 5000 eksperimendi, mida nimetatakse ka **epohhideks**: (koodilõik 8)
+Käivita õppimisalgoritm 5000 eksperimendiga ehk **epohhiga**: (koodiplokk 8)
 ```python
-    for epoch in range(5000):
-    
-        # Pick initial point
-        m.random_start()
-        
-        # Start travelling
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Pärast selle algoritmi täitmist peaks Q-tabel olema uuendatud väärtustega, mis määratlevad erinevate tegevuste atraktiivsuse igas etapis. Saame proovida Q-tabelit visualiseerida, joonistades igasse ruutu vektori, mis osutab soovitud liikumissuunda. Lihtsuse huvides joonistame noolepea asemel väikese ringi.
+Pärast selle algoritmi käivitamist peaks Q-tabel uuenema väärtustega, mis määravad eri tegevuste atraktiivsuse igal sammul. Saame proovida Q-tabelit visualiseerida, joonistades igas ruudus vektori, mis osutab soovitud liikumissuunas. Lihtsuse huvides joonistame nooleotsa asemel väikese ringi.
 
-<img src="../../../../translated_images/et/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/et/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Poliitika kontrollimine
 
-Kuna Q-tabel loetleb iga tegevuse "atraktiivsuse" igas seisundis, on seda üsna lihtne kasutada tõhusa navigeerimise määratlemiseks meie maailmas. Lihtsaimas variandis saame valida tegevuse, mis vastab kõrgeimale Q-tabeli väärtusele: (koodilõik 9)
+Kuna Q-tabel loetleb iga oleku iga tegevuse „atraktiivsuse“, on selle abil üsna lihtne määratleda meie maailmas tõhusat navigeerimist. Kõige lihtsamal juhul saame valida tegevuse, millele vastab Q-tabeli suurim väärtus: (koodiplokk 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,17 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-> Kui proovite ülaltoodud koodi mitu korda, võite märgata, et see mõnikord "hangub" ja peate vajutama märkmikus STOP-nuppu, et see katkestada. See juhtub, kuna võivad tekkida olukorrad, kus kaks olekut "osutavad" üksteisele optimaalse Q-väärtuse osas, mille tulemusel liigub agent nende olekute vahel lõputult edasi-tagasi.
+> Kui käivitate ülaltoodud koodi mitu korda, võite märgata, et mõnikord see „jääb kinni“ ning peate selle katkestamiseks märkmikus vajutama nuppu STOP. See juhtub, sest võib ette tulla olukordi, kus kaks olekut „viitavad“ optimaalse Q-väärtuse mõttes teineteisele; sel juhul jääb agent nende olekute vahel lõputult liikuma.
 
 ## 🚀Väljakutse
 
-> **Ülesanne 1:** Muutke funktsiooni `walk`, et piirata maksimaalset teekonna pikkust teatud arvu sammudega (näiteks 100) ja vaadake, kuidas ülaltoodud kood aeg-ajalt selle väärtuse tagastab.
+> **Ülesanne 1:** Muuda `walk` funktsiooni, et piirata teekonna maksimaalset pikkust kindla arvu sammudega (näiteks 100), ning jälgi, kuidas ülalolev kood aeg-ajalt selle väärtuse tagastab.
 
-> **Ülesanne 2:** Muutke funktsiooni `walk`, et see ei läheks tagasi kohtadesse, kus ta on juba varem olnud. See takistab `walk` funktsiooni tsüklisse jäämist, kuid agent võib siiski sattuda olukorda, kus ta ei suuda asukohast välja pääseda.
+> **Ülesanne 2:** Muuda `walk` funktsiooni nii, et see ei läheks tagasi kohtadesse, kus see on juba varem käinud. See takistab `walk` lõputult tsüklisse jäämast, kuid agent võib siiski sattuda kohta, kust tal pole võimalik põgeneda.
 
 ## Navigeerimine
 
-Parem navigeerimispoliitika oleks see, mida kasutasime treeningu ajal, mis ühendab ekspluateerimise ja uurimise. Selle poliitika puhul valime iga tegevuse teatud tõenäosusega, mis on proportsionaalne Q-tabeli väärtustega. See strateegia võib siiski viia agendi tagasi positsioonile, mida ta on juba uurinud, kuid nagu näete allolevast koodist, viib see väga lühikese keskmise teekonna pikkuseni soovitud asukohta (pidage meeles, et `print_statistics` käivitab simulatsiooni 100 korda): (koodiplokk 10)
+Parem navigeerimisstrateegia oleks see, mida kasutasime treeningu ajal ning mis ühendab ekspluateerimise ja uurimise. Selle strateegia puhul valime iga tegevuse kindla tõenäosusega, mis on võrdeline Q-tabeli väärtustega. Selle tulemusel võib agent endiselt naasta varem uuritud asukohta, kuid nagu allolevast koodist näha, on keskmine teekond soovitud sihtkohani väga lühike (pea meeles, et `print_statistics` käivitab simulatsiooni 100 korda): (koodiplokk 10)
 
 ```python
 def qpolicy(m):
@@ -296,30 +296,32 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Pärast selle koodi käivitamist peaksite saama palju väiksema keskmise teekonna pikkuse kui varem, vahemikus 3–6.
+Pärast selle koodi käivitamist peaks keskmine teekonna pikkus olema varasemast palju väiksem, vahemikus 3–6.
 
 ## Õppimisprotsessi uurimine
 
-Nagu mainitud, on õppimisprotsess tasakaal uurimise ja olemasoleva teadmise rakendamise vahel probleemiruumi struktuuri kohta. Oleme näinud, et õppimise tulemused (võime aidata agenti leida lühike tee eesmärgini) on paranenud, kuid huvitav on ka jälgida, kuidas keskmine teekonna pikkus käitub õppimisprotsessi ajal:
+Nagu mainisime, on õppimisprotsess tasakaalu leidmine uurimise ja probleemiruumi struktuuri kohta omandatud teadmiste rakendamise vahel. Oleme näinud, et õppimise tulemusena on paranenud (agendi võime leida eesmärgini lühike tee) , kuid huvitav on jälgida ka seda, kuidas keskmine teekonna pikkus õppimise käigus muutub:
 
-<img src="../../../../translated_images/et/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/et/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Õppimisprotsessi saab kokku võtta järgmiselt:
+Õppimise võib kokku võtta nii:
 
-- **Keskmine teekonna pikkus suureneb**. Alguses suureneb keskmine teekonna pikkus. Tõenäoliselt on see tingitud asjaolust, et kui me ei tea keskkonnast midagi, jääme tõenäoliselt kinni halbadest olekutest, nagu vesi või hunt. Kui õpime rohkem ja hakkame seda teadmist kasutama, saame keskkonda kauem uurida, kuid me ei tea veel hästi, kus õunad asuvad.
+- **Keskmine teekonna pikkus suureneb**. Siin näeme, et alguses keskmine teekonna pikkus suureneb. Tõenäoliselt on põhjuseks see, et kui me keskkonnast veel midagi ei tea, satume tõenäoliselt halbadesse olekutesse, näiteks vette või hundi juurde. Mida rohkem õpime ja neid teadmisi kasutama hakkame, seda kauem saame keskkonda uurida, kuid me ei tea ikka veel kuigi hästi, kust õunu leida.
 
-- **Teekonna pikkus väheneb, kui õpime rohkem**. Kui oleme piisavalt õppinud, muutub agendil eesmärgi saavutamine lihtsamaks ja teekonna pikkus hakkab vähenema. Kuid oleme endiselt avatud uurimisele, mistõttu kaldume sageli parimast teest kõrvale ja uurime uusi võimalusi, muutes teekonna pikemaks kui optimaalne.
+- **Teekonna pikkus väheneb, kui õpime rohkem**. Kui oleme piisavalt õppinud, suudab agent eesmärgini jõuda hõlpsamini ja teekond hakkab lühenema. Oleme aga endiselt valmis uurima, mistõttu kaldume sageli parimast teekonnast kõrvale ja katsetame uusi võimalusi, nii et teekond kujuneb optimaalsest pikemaks.
 
-- **Pikkus suureneb järsult**. Graafikul näeme ka, et mingil hetkel pikkus suurenes järsult. See näitab protsessi juhuslikku olemust ja seda, et võime mingil hetkel "rikkuda" Q-tabeli koefitsiendid, kirjutades neile uued väärtused üle. Seda tuleks ideaalis minimeerida õppemäära vähendamisega (näiteks treeningu lõpus kohandame Q-tabeli väärtusi ainult väikese väärtusega).
+- **Pikkus suureneb järsult**. Sellel graafikul näeme ka, et ühel hetkel suurenes teekonna pikkus järsult. See näitab protsessi stohhastilist olemust ning seda, et võime mingil hetkel Q-tabeli koefitsiente „ära rikkuda“, kirjutades need uute väärtustega üle. Ideaaljuhul tuleks seda minimeerida, vähendades õppimiskiirust (näiteks treeningu lõpu poole muudame Q-tabeli väärtusi vaid vähesel määral).
 
-Üldiselt on oluline meeles pidada, et õppimisprotsessi edu ja kvaliteet sõltuvad oluliselt parameetritest, nagu õppemäär, õppemäära kahanemine ja diskontomäär. Neid nimetatakse sageli **hüperparameetriteks**, et eristada neid **parameetritest**, mida optimeerime treeningu ajal (näiteks Q-tabeli koefitsiendid). Parimate hüperparameetrite väärtuste leidmise protsessi nimetatakse **hüperparameetrite optimeerimiseks** ja see väärib eraldi teemat.
+Üldiselt on oluline meeles pidada, et õppimisprotsessi edukus ja kvaliteet sõltuvad märkimisväärselt sellistest parameetritest nagu õppimiskiirus, õppimiskiiruse vähenemine ja diskontotegur. Neid nimetatakse sageli **hüperparameetriteks**, et eristada neid **parameetritest**, mida optimeerime treeningu käigus (näiteks Q-tabeli koefitsiente). Parimate hüperparameetrite väärtuste leidmise protsessi nimetatakse **hüperparameetrite optimeerimiseks**, ning see väärib eraldi käsitlemist.
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengu lõpu viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Ülesanne 
 [Realistlikum maailm](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,44 +1,44 @@
-# Köögikliidid 2
+# Köökide klassifitseerijad 2
 
-Selles teises klassifitseerimise õppetükis uurite rohkem viise, kuidas numbrilisi andmeid klassifitseerida. Samuti õpite, millised on tagajärjed ühe klassifikaatori valimisel teise asemel.
+Selles teises klassifitseerimist käsitlevas õppetunnis tutvud veel võimalustega arvandmete klassifitseerimiseks. Samuti saad teada, millised tagajärjed on ühe klassifitseerija eelistamisel teisele.
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### Eeltingimus
 
-Eeldame, et olete lõpetanud eelnevad õppetükid ja teil on puhas andmestik kaustas `data` nimega _cleaned_cuisines.csv_ selle nelja õppetüki kausta juures.
+Eeldame, et oled eelmised õppetunnid läbinud ja sul on puhastatud andmestik `data` kaustas nimega _puhastatud_cuisines.csv_ selle nelja õppetunni kausta juurkaustas.
 
 ### Ettevalmistus
 
-Oleme laadinud teie _notebook.ipynb_ faili puhta andmestikuga ning jaganud selle X ja y andmeraamistikeks, valmis mudeli loomise protsessiks.
+Oleme laadinud sinu _notebook.ipynb_ faili, mis sisaldab puhastatud andmestikku, ja jaganud andmed X- ja y-andmetabeliteks, mis on mudeli loomise protsessiks valmis.
 
-## Klassifitseerimise kaart
+## Klassifitseerimise teekaart
 
-Varem õppisite, millised võimalused teil on andmete klassifitseerimiseks Microsofti petutabelit kasutades. Scikit-learn pakub sarnast, kuid detailsemat petutabelit, mis aitab teil veelgi täpsemalt kitsendada oma hinnanguid (teine nimetus klassifikaatorite kohta):
+Eelnevalt tutvusid Microsofti spikrilehe abil erinevate andmete klassifitseerimise võimalustega. Scikit-learn pakub sarnast, kuid üksikasjalikumat spikrilehte, mis aitab sobivate hindajate valikut veelgi kitsendada (teine nimetus klassifitseerijate kohta):
 
-![ML Map from Scikit-learn](../../../../translated_images/et/map.e963a6a51349425a.webp)
-> Näpunäide: [külastage seda kaarti veebis](https://scikit-learn.org/stable/tutorial/machine_learning_map/) ja klõpsake rada, et lugeda dokumentatsiooni.
+![Scikit-learni ML-i teekaart](../../../../translated_images/et/map.e963a6a51349425a.webp)
+> Nõuanne: [vaata seda teekaarti veebis](https://scikit-learn.org/stable/tutorial/machine_learning_map/) ja klõpsa dokumentatsiooni lugemiseks teekonnal edasi.
 
 ### Plaan
 
-See kaart on väga abiks, kui teil on andmetest selge arusaam, sest saate selle radadel "liikuda" otsuse tegemiseks:
+See teekaart on väga kasulik, kui oled oma andmetest juba selge ülevaate saanud, sest saad selle harudel „liikuda” otsuseni:
 
-- Meil on >50 proovi
+- Meil on >50 näidist
 - Soovime ennustada kategooriat
-- Meil on märgistatud andmed
-- Meil on vähem kui 100K proovi
-- ✨ Võime valida Linear SVC
-- Kui see ei tööta, kuna meil on numbrilised andmed
-    - Võime proovida ✨ KNeighbors Klassifikaatorit
-      - Kui see ei tööta, proovime ✨ SVC ja ✨ Ensemble Klassifikaatoreid
+- Meil on märgendatud andmed
+- Meil on vähem kui 100 000 näidist
+- ✨ Saame valida Linear SVC
+- Kui see ei toimi, siis kuna meil on arvandmed
+    - võime proovida ✨ KNeighbors Classifierit 
+      - Kui see ei toimi, proovi ✨ SVC-d ja ✨ ansambelklassifitseerijaid
 
-See on väga kasulik rada järgida.
+See on väga kasulik teekond, mida järgida.
 
-## Harjutus - andmete jagamine
+## Harjutus – andmete jagamine
 
-Sellele rajale järgides peaksime alustama vajalike raamatukogude importimisega.
+Seda teekonda järgides peaksime alustama mõne vajaliku teegi importimisest.
 
-1. Importige vajalikud raamatukogud:
+1. Impordi vajalikud teegid:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -50,31 +50,38 @@ Sellele rajale järgides peaksime alustama vajalike raamatukogude importimisega.
     import numpy as np
     ```
 
-1. Jagage oma treening- ja testandmed:
+1. Jaga andmed treening- ja testandmeteks:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-## Lineaarne SVC klassifikaator
+Jäta testandmestik ülevalimendamata, nii et see sisaldaks ainult algseid retsepte nende loomuliku klassijaotusega. Teabe lekkimise vältimiseks peab SMOTE käivituma pärast andmete jagamist ja ainult treeningandmetel. Allpool toodud tulemused on näited; skoorid võivad teegi versioonist ja klassifitseerija juhuslikkusest olenevalt erineda.
 
-Toetava vektori klasterdamine (SVC) kuulub Toetava vektori masinate perekonda ML tehnikaid (loetle allpool lisaks). Selles meetodis saate valida 'tuuma' ehk kerneli, et otsustada, kuidas siltide klastreid moodustada. Parameeter 'C' viitab 'regularisatsioonile', mis reguleerib parameetrite mõju. Kerneli valikud on [mitmed](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); siin määrame selle väärtuseks 'linear', et kasutada lineaarset SVC-d. Tõenäosus on vaikimisi 'false'; siin seame selle 'true' väärtuseks, et saada tõenäosuse hinnanguid. Määrasime juhuse seisundi '0', et andmeid segada tõenäosuste saamiseks.
+## Linear SVC klassifitseerija
 
-### Harjutus - rakenda lineaarset SVC-d
+Tugivektorite klasterdamine (SVC) on masinõppe tehnikate tugivektormasinate perekonna alamhulk (loe nende kohta lähemalt allpool). Selle meetodi puhul saad valida „tuuma”, mis määrab, kuidas märgendeid klasterdada. Parameeter „C” tähistab regulaarimist, mis piirab parameetrite mõju. Tuum võib olla üks [mitmest](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); siin määrame selle väärtuseks „linear”, et kasutada lineaarset SVC-d. Vaikimisi on tõenäosuse arvutamine välja lülitatud; siin lülitame selle sisse, et saada tõenäosushinnangud. Seame juhuarvu algväärtuseks „0”, et andmeid tõenäosuste saamiseks segada.
 
-Alusta klassifikaatorite massiivi loomisega. Selle massiivi lisad järjest, kui testime.
+### Harjutus – kasuta lineaarset SVC-d
 
-1. Alusta Linear SVC-d kasutades:
+Alusta klassifitseerijate massiivi loomisega. Testimise käigus lisad sellesse järk-järgult uusi klassifitseerijaid. 
+
+1. Alusta Linear SVC-ga:
 
     ```python
     C = 10
-    # Loo erinevaid klassifikaatoreid.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. Treeni mudelit Linear SVC-ga ja prindi raport:
+2. Treeni oma mudelit Linear SVC abil ja väljasta aruanne:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,69 +91,69 @@ Alusta klassifikaatorite massiivi loomisega. Selle massiivi lisad järjest, kui 
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     Tulemus on päris hea:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-## K-naabrid klassifikaator
+## K-Neighborsi klassifitseerija
 
-K-naabrid kuuluvad "naabrid" perekonda ML meetodites, mida saab kasutada nii juhendatud kui juhendamata õppes. Selles meetodis luuakse ette määratud arv punkte ja andmed kogutakse nende punktide ümber, et andmete jaoks üldistatud silte ennustada.
+K-Neighbors kuulub masinõppemeetodite perekonda „neighbors”, mida saab kasutada nii juhendatud kui ka juhendamata õppeks. Selle meetodi puhul määratakse kindlaks punktide arv ning nende ümber koondatakse andmeid, et ennustada andmete üldistatud märgendeid.
 
-### Harjutus - rakenda K-naabrite klassifikaator
+### Harjutus – kasuta K-Neighborsi klassifitseerijat
 
-Eelmine klassifikaator oli hea ja töötas andmetega hästi, kuid võib-olla saame parema täpsuse. Proovi K-naabrite klassifikaatorit.
+Eelmine klassifitseerija oli hea ja töötas andmetega hästi, kuid ehk saame täpsust veel parandada. Proovi K-Neighborsi klassifitseerijat.
 
-1. Lisa rida klassifikaatorite massiivi (pane koma Linear SVC rea järel):
+1. Lisa klassifitseerijate massiivi üks rida (lisa Linear SVC üksuse järele koma):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    Tulemus on natuke kehvem:
+    Tulemus on veidi kehvem:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ Õpi lähemalt [K-naabritest](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ Loe lähemalt [K-Neighborsi kohta](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
-## Toetava vektori klassifikaator
+## Support Vector Classifier
 
-Toetava vektori klassifikaatorid on Toetava vektori masina (Support-Vector Machine) ML meetodite perekond, mida kasutatakse klassifitseerimise ja regressiooni ülesannetes. SVM-id „määratlevad treeningnäited ruumipunktidena”, et maksimeerida kahe kategooria vahelist kaugust. Järgnevaid andmeid kaardistatakse sellesse ruumi, et ennustada nende kategooriat.
+Tugivektorklassifitseerijad kuuluvad [tugivektormasinate](https://wikipedia.org/wiki/Support-vector_machine) masinõppemeetodite perekonda, mida kasutatakse klassifitseerimis- ja regressiooniülesannete jaoks. SVM-id „kaardistavad treeningnäited ruumipunktideks”, et kahe kategooria vahelist kaugust maksimeerida. Seejärel paigutatakse uued andmed sellesse ruumi, et nende kategooriat saaks ennustada.
 
-### Harjutus - rakenda Toetava vektori klassifikaator
+### Harjutus – kasuta Support Vector Classifierit
 
-Proovime veidi paremat täpsust Toetava vektori klassifikaatoriga.
+Proovime Support Vector Classifieriga täpsust veidi parandada.
 
-1. Lisa koma K-naabrite rea järel, seejärel lisa see rida:
+1. Lisa K-Neighborsi üksuse järele koma ja seejärel lisa see rida:
 
     ```python
     'SVC': SVC(),
@@ -155,88 +162,88 @@ Proovime veidi paremat täpsust Toetava vektori klassifikaatoriga.
     Tulemus on üsna hea!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ Õpi lähemalt [Toetavast vektorist](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ Loe lähemalt [tugivektorite kohta](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## Ansambli klassifikaatorid
+## Ansambelklassifitseerijad
 
-Järgneme rajale lõpuni, kuigi eelmine test oli juba päris hea. Proovime ansambli klassifikaatoreid, eriti Random Forestit ja AdaBoosti:
+Jätkame teekonna lõpuni, kuigi eelmine test läks päris hästi. Proovime mõnda ansambelklassifitseerijat, täpsemalt Random Forestit ja AdaBoosti:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Tulemus on väga hea, eriti Random Foresti puhul:
+Tulemuste põhjal saame võrrelda Random Forestit ja AdaBoosti samade algsete testretseptidega:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Õpi lähemalt [Ansambli klassifikaatoritest](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Loe lähemalt [ansambelklassifitseerijate kohta](https://scikit-learn.org/stable/modules/ensemble.html)
 
-See Masinõppe meetod „ühendab mitme baas-hinnangu tegija ennustused”, et mudeli kvaliteeti parandada. Meie näites kasutasime juhuslikke puid ja AdaBoosti.
+See masinõppemeetod „ühendab mitme põhihindaja ennustused”, et mudeli kvaliteeti parandada. Meie näites kasutasime Random Treesi ja AdaBoosti. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), keskmistamismeetod, ehitab 'puude metsa', mis on juhuslikkusega infundeeritud otsustuspuud, et vältida üleõppimist. n_estimators parameeter määrab puudede arvu.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), keskmistamismeetod, loob juhuslikkusega rikastatud „otsustuspuudest” „metsa”, et vältida üleõppimist. Parameetri n_estimators väärtuseks määratakse puude arv.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) sobitab klassifikaatori andmestikule ja seejärel sobitab selle klassifikaatori koopiad sama andmestikuga. See keskendub valesti klassifitseeritud esemete kaaludele ja kohandab järgmise klassifikaatori sobivust, et vea parandada.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) sobitab andmestikule klassifitseerija ning seejärel sobitab selle klassifitseerija koopiad samale andmestikule. See keskendub valesti klassifitseeritud üksuste kaaludele ja kohandab sobitust järgmise klassifitseerija jaoks, et vead parandada.
 
 ---
 
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-Iga selle meetodi puhul on palju parameetreid, mida saate häälestada. Uurige iga meetodi vaikeparameetreid ja mõelge, mida nende parameetrite häälestamine mudeli kvaliteedi jaoks tähendaks.
+Igal neist tehnikatest on suur hulk parameetreid, mida saad kohandada. Uuri iga tehnika vaikeparameetreid ja mõtle, mida nende kohandamine mudeli kvaliteedile tähendaks.
 
-## [Pärast loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Ülevaade ja iseseisev õpe
+## Kordamine ja iseseisev õpe
 
-Nendes õppetükkides on palju erialatermineid, seega võtke hetk ja vaadake üle [see nimekiri](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) kasulikust terminoloogiast!
+Nendes õppetundides on palju erialatermineid, seega võta hetk aega, et vaadata üle [see loend](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) kasulikest terminitest!
 
-## Kodune ülesanne
+## Ülesanne 
 
-[Parameetrite mäng](assignment.md)
+[Parameetrite katsetamine](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud kasutades tehisintellektil põhinevat tõlke teenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame täpsust, tuleb arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta ühegi arusaamatuse ega tõlgenduse eest, mis võivad selle tõlke kasutamisest tekkida.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,97 +1,97 @@
-# Build a regression model using Scikit-learn: regression four ways
+# Build regression model wit Scikit-learn: regression for four ways
 
-## Beginner Note
+## Note for beginners
 
-Linear regression na wen we wan predict **numerical value** (for example, house price, temperature, or sales).
-E dey work by finding straight line wey go represent beta di relationship between input features and output.
+Dem dey use linear regression wen we wan predict one **number value** (for example, house price, temperature, or sales).
+E dey work by finding one straight line wey represent the relationship between input features and the output pass well.
 
-For dis lesson, we go focus on to sabi the concept before we explore more advanced regression techniques.
-![Linear vs polynomial regression infographic](../../../../translated_images/pcm/linear-polynomial.5523c7cb6576ccab.webp)
-> Infographic by [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+For dis lesson, we go focus on understanding the idea before we explore more advanced regression techniques.
+![Infographic about linear regression and polynomial regression](../../../../translated_images/pcm/linear-polynomial.5523c7cb6576ccab.webp)
+> Infographic na by [Dasani Madipalli](https://twitter.com/dasani_decoded)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-> ### [This lesson dey available for R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+> ### [Dis lesson dey available for R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
 ### Introduction 
 
-So far, you don explore wetin regression be with sample data wey we gather from pumpkin pricing dataset wey we go take use for dis whole lesson. You don also use Matplotlib do visualisation.
+So far, you don explore wetin regression mean using sample data wey we gather from the pumpkin pricing dataset wey we go use throughout dis lesson. You don also show am with Matplotlib.
 
-Now you ready to go deeper for regression for ML. Even though visualisation dey help you understand data, the real power of Machine Learning na from _training models_. Models dey trained on historic data to automatically capture data dependencies, and dem allow you predict outcomes for new data, wey model never see before.
+Now you ready to learn more about regression for ML. Visualization dey help you understand data, but the real power of Machine Learning come from _training models_. Dem dey train models with old data so dem fit automatically capture how data dey relate, and dem dey help you predict results for new data wey the model never see before.
 
-For dis lesson, you go learn more about two types of regression: _basic linear regression_ and _polynomial regression_, plus some of di math wey dey behind these techniques. Those models go allow us predict pumpkin prices depending on the different input data. 
+For dis lesson, you go learn more about two types of regression: _basic linear regression_ and _polynomial regression_, together with some of the maths wey dey behind these techniques. These models go help us predict pumpkin prices based on different input data. 
 
 [![ML for beginners - Understanding Linear Regression](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Click di picture above for short video wey go explain linear regression.
+> 🎥 Click the image above to watch short video wey explain linear regression.
 
-> Throughout dis curriculum, we dey assume say people no too sabi math, and we wan make am easy for students from different fields, so watch for notes, 🧮 callouts, diagrams, and other learning tools wey go help you understand.
+> Throughout dis curriculum, we assume say you sabi small maths, and we dey try make am easy for students wey come from other fields, so look out for notes, 🧮 maths callouts, diagrams, and other learning tools wey go help you understand.
 
-### Prerequisite
+### Wetin you need to know first
 
-By now, you suppose don sabi the structure of di pumpkin data we dey look. You fit see am preloaded and pre-cleaned for this lesson's _notebook.ipynb_ file. For di file, pumpkin price dey show per bushel inside new data frame. Make sure say you fit run dis notebook dem for kernels for Visual Studio Code.
+You suppose don sabi the structure of the pumpkin data wey we dey examine by now. You fit find am already loaded and cleaned inside the _notebook.ipynb_ file. Inside the file, the pumpkin price dey show per bushel inside one new data frame. Make sure say you fit run these notebooks inside kernels for Visual Studio Code.
 
 ### Preparation
 
-Just to remind you, you dey load this data so you fit ask questions about am.
+As reminder, you dey load dis data so you fit ask am questions. 
 
-- When be di best time to buy pumpkins?
-- Wetin price I fit expect for case of miniature pumpkins?
-- Make I buy dem for half-bushel baskets or for the 1 1/9 bushel box?
-Make we continue dig this data.
+- Wetin time best to buy pumpkins? 
+- Wetin price I fit expect for one case of miniature pumpkins?
+- Make I buy dem for half-bushel baskets or one 1 1/9 bushel box?
+Make we continue to dig into dis data.
 
-For di previous lesson, you create Pandas data frame and fill am with part of di original dataset, dem standardize price by bushel. But as you do am, you fit only gather about 400 datapoints and na only for fall months.
+For the previous lesson, you create one Pandas data frame and put part of the original dataset inside am, making the prices standard per bushel. But by doing dat, you fit gather only about 400 data points, and only for the fall months. 
 
-Make you check di data wey we preloaded inside this lesson's notebook. Di data dey preloaded and initial scatterplot dey show month data. Maybe we fit get small extra detail about di data by cleaning am more.
+Check the data wey we don load inside the notebook wey come with dis lesson. The data don load already, and dem don draw one scatterplot first to show month data. Maybe we fit get more details about the kind of data by cleaning am more.
 
-## A linear regression line
+## One linear regression line
 
-As you learn for Lesson 1, the goal of linear regression exercise na to fit line wey go:
+As you learn for Lesson 1, the aim of linear regression exercise na to fit draw one line wey go:
 
-- **Show variable relationships**. Show di relationship between variables
-- **Make predictions**. Make correct predictions about where new datapoint fit fall compared to dat line.
+- **Show how variables relate**. Show the relationship between variables
+- **Make predictions**. Make accurate predictions about where one new data point go fall compared with that line. 
+ 
+E dey common for **Least-Squares Regression** to draw dis kind line. The term "Least-Squares" mean the process of reducing the total error for our model. For every data point, we measure the up-and-down distance (wey dem call residual) between the real point and our regression line.  
 
-E normal for **Least-Squares Regression** to draw line like dis. Di term "Least-Squares" mean say na di process to reduce total error for our model. For every data point, we measure di vertical distance (we go call am residual) between the real point and our regression line.
+We square these distances for two main reasons:  
 
-We dey square these distances for two main reasons:
+1. **Size pass direction:** We wan treat error of -5 the same way as error of +5. Squaring make all values positive.  
 
-1. **Magnitude over Direction:** We wan treat error of -5 same as error of +5. Squaring go make all values positive.
+2. **Punish outliers:** Squaring give bigger errors more weight, so the line go stay closer to points wey dey far away.  
 
-2. **Punish Outliers:** Squaring dey put more weight for bigger errors, so di line go stay close to points wey dey far.
+Then we go add all these squared values together. Our aim na to find the exact line wey this final sum go be the smallest (the smallest value wey possible)—na why dem call am "Least-Squares".  
 
-Then we put all dis squared values join. Our goal na to find dat line wey get smallest total sum—na why dem call am "Least-Squares".
-
-> **🧮 Show me the math**
+> **🧮 Show me the maths** 
 > 
-> Dis line, wey dem call _line of best fit_ fit express by [equation](https://en.wikipedia.org/wiki/Simple_linear_regression):
+> Dem dey call dis line _line of best fit_ and we fit write am as [one equation](https://en.wikipedia.org/wiki/Simple_linear_regression): 
 > 
 > ```
 > Y = a + bX
 > ```
 >
-> `X` na di 'explanatory variable'. `Y` na di 'dependent variable'. Di slope of di line na `b` and `a` na y-intercept, wey mean di value of `Y` when `X = 0`.
+> `X` na the 'explanatory variable'. `Y` na the 'dependent variable'. The slope of the line na `b` and `a` na the y-intercept, wey mean the value of `Y` wen `X = 0`. 
 >
 >![calculate the slope](../../../../translated_images/pcm/slope.f3c9d5910ddbfcf9.webp)
 >
-> First, calculate slope `b`. Infographic by [Jen Looper](https://twitter.com/jenlooper)
+> First, calculate the slope `b`. Infographic na by [Jen Looper](https://twitter.com/jenlooper)
 >
-> For example, regarding our pumpkin data question: "predict price of pumpkin per bushel by month", `X` go mean price, and `Y` go mean di month of sale.
+> In other words, if we refer to the original question about our pumpkin data: "predict the price of pumpkin per bushel by month", `X` go mean the price and `Y` go mean the month wey dem sell am. 
 >
 >![complete the equation](../../../../translated_images/pcm/calculation.a209813050a1ddb1.webp)
 >
-> Calculate di value of Y. If you dey pay around $4, e must be April! Infographic by [Jen Looper](https://twitter.com/jenlooper)
+> Calculate the value of Y. If you dey pay around $4, e suppose be April! Infographic na by [Jen Looper](https://twitter.com/jenlooper)
 >
-> Di math wey calculate di line must show slope of di line, wey also depend on intercept, or di place wey `Y` dey when `X = 0`.
+> The maths wey calculate the line suppose show the slope of the line, and the intercept dey affect am too, or where `Y` dey when `X = 0`.
 >
-> You fit see how to calculate these values from [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) website. You fit also try [this Least-squares calculator](https://www.mathsisfun.com/data/least-squares-calculator.html) to see how numbers fit affect di line.
+> You fit see how dem calculate these values for [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) website. Also visit [this Least-squares calculator](https://www.mathsisfun.com/data/least-squares-calculator.html) to see how the values of the numbers dey affect the line.
 
 ## Correlation
 
-One more term wey you suppose sabi na **Correlation Coefficient** between X and Y variables. Using scatterplot, you fit quickly see dis coefficient. When datapoints dey scatter nicely for line, e mean high correlation, but if dem scatter everywhere between X and Y, na low correlation.
+One more term wey you need understand na the **Correlation Coefficient** between given X and Y variables. You fit quickly see this coefficient with scatterplot. Plot wey the data points arrange for one neat line get high correlation, but plot wey the data points scatter everywhere between X and Y get low correlation.
 
-Good linear regression model go get high (near 1, no be 0) Correlation Coefficient with Least-Squares Regression line.
+One good linear regression model go get high (wey near 1 pass 0) Correlation Coefficient using the Least-Squares Regression method with one regression line.
 
-✅ Run di lesson notebook and check Month to Price scatterplot. Di data wey connect Month to Price for pumpkin sales get high or low correlation, based on how you see di scatterplot? E go change if you use detailed measure instead of `Month`, e.g. *day of the year* (number of days since beginning of year)?
+✅ Run the notebook wey come with dis lesson and check the Month-to-Price scatterplot. From wetin you see for the scatterplot, e look like say the data wey connect Month to Price for pumpkin sales get high or low correlation? E go change if you use more detailed measure instead of `Month`, for example *day of the year* (wey mean number of days since the year start)?
 
-For code below, we assume say data don clean and we get data frame name `new_pumpkins`, similar to di one below:
+For the code wey dey below, we go assume say we don clean the data and get one data frame wey dem call `new_pumpkins`, like dis one:
 
 ID | Month | DayOfYear | Variety | City | Package | Low Price | High Price | Price
 ---|-------|-----------|---------|------|---------|-----------|------------|-------
@@ -101,36 +101,36 @@ ID | Month | DayOfYear | Variety | City | Package | Low Price | High Price | Pri
 73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 17.0 | 17.0 | 15.454545
 74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
 
-> Code to clean data dey inside [`notebook.ipynb`](notebook.ipynb). We follow same cleaning steps like before and calculate `DayOfYear` column with this expression: 
+> You fit find the code wey dey clean the data for [`notebook.ipynb`](notebook.ipynb). We don do the same cleaning steps as the previous lesson, and calculate `DayOfYear` column with this expression: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
 
-Now we don understand the math behind linear regression, make we create Regression model to see if we fit predict which pumpkin package go get best price. Person wey wan buy pumpkins for holiday pumpkin patch fit like get this info to optimise their pumpkin package purchases.
+Now wey you don understand the maths behind linear regression, make we create Regression model to see if we fit predict which pumpkin package go get the best pumpkin prices. Person wey dey buy pumpkins for holiday pumpkin patch fit want this information so dem fit make the best choices when buying pumpkin packages for the patch.
 
-## Looking for Correlation
+## Searching for Correlation
 
 [![ML for beginners - Looking for Correlation: The Key to Linear Regression](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Click di picture above for quick video overview of correlation.
+> 🎥 Click the image above to watch short video wey explain correlation.
 
-From the previous lesson, you don notice say average price for different months look like dis:
+From the previous lesson, you don probably see say the average price for different months dey look like dis:
 
 <img alt="Average price by month" src="../../../../translated_images/pcm/barchart.a833ea9194346d76.webp" width="50%"/>
 
-Dis one mean say correlation dey, and we fit try train linear regression model to predict di relationship between `Month` and `Price`, or between `DayOfYear` and `Price`. Below na scatter plot wey show dat latter relation:
+This one suggest say some correlation suppose dey, and we fit try train linear regression model to predict the relationship between `Month` and `Price`, or between `DayOfYear` and `Price`. Na dis scatter plot show the second relationship:
 
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/pcm/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/pcm/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-Let’s check if correlation dey using `corr` function:
+Make we check whether correlation dey with the `corr` function:
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
 
-E be like say correlation small, -0.15 by `Month` and -0.17 by `DayOfYear`, but maybe another important connection dey. E be like different price clusters dey based on pumpkin varieties. To confirm, make we plot each pumpkin category with different color. By passing `ax` parameter to `scatter` function, we fit plot all points for same graph:
+E look like say the correlation small well-well, -0.15 with `Month` and -0.17 with the `DayOfYear`, but another important relationship fit dey. E look like say different pumpkin types get different groups of prices. To confirm this idea, make we plot each pumpkin category with different color. If we pass one `ax` parameter to the `scatter` plotting function, we fit plot all points for the same graph:
 
 ```python
 ax=None
@@ -140,42 +140,42 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
 
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/pcm/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/pcm/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-Our observation show say variety get more effect on price than di day wey dem sell am. We fit see am with bar graph:
+Our investigation show say variety dey affect the total price pass the actual selling date. We fit see am with bar graph:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
 
-<img alt="Bar graph of price vs variety" src="../../../../translated_images/pcm/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/pcm/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-Make we focus for while on one pumpkin variety, 'pie type', to see how date dey affect price:
+For now, make we focus only on one pumpkin variety, the 'pie type', and see how the date dey affect the price:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/pcm/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/pcm/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-If we calculate correlation between `Price` and `DayOfYear` with `corr` function, e fit be about `-0.27`—which mean training model make sense.
+If we calculate the correlation between `Price` and `DayOfYear` using `corr` function, we go get something like `-0.27` - wey mean say e make sense to train predictive model.
 
-> Before you train linear regression model, make sure data clean well. Linear regression no dey work well with missing values, so e good to clear all empty cells:
+> Before we train linear regression model, e important to make sure say our data clean. Linear regression no dey work well with missing values, so e make sense to remove all empty cells:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
-Another way na to fill them empty cells with mean values of di column.
+Another way na to fill those empty values with the mean values from the matching column.
 
 ## Simple Linear Regression
 
 [![ML for beginners - Linear and Polynomial Regression using Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Click di picture above for short video about linear and polynomial regression.
+> 🎥 Click the image above to watch short video wey explain linear and polynomial regression.
 
-To train our Linear Regression model, we go use **Scikit-learn** library.
+To train our Linear Regression model, we go use the **Scikit-learn** library.
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -183,31 +183,31 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
 
-We start by separating input values (features) and expected output (label) into separate numpy arrays:
+We go start by separating input values (features) and the output wey we expect (label) into different numpy arrays:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
 
-> Note say we do `reshape` on the input data so that Linear Regression package go understand am well. Linear Regression expect 2D-array as input, where each row be vector of input features. For our case, we get only one input so we need array with shape N×1, where N be dataset size.
+> Note say we need do `reshape` on the input data so the Linear Regression package fit understand am properly. Linear Regression dey expect 2D-array as input, where each row of the array match one vector of input features. For our case, since we get only one input, we need array wey get shape N&times;1, where N na the size of the dataset.
 
-Then, we wan split data into train and test datasets, so we fit validate our model after training:
+Then, we need divide the data into train and test datasets, so we fit check our model after training am:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
 
-Finally, training the actual Linear Regression model dey only take two lines of code. We define `LinearRegression` object, then fit am to data using `fit` method:
+Last, e go take only two lines of code to train the real Linear Regression model. We go define the `LinearRegression` object, then fit am to our data with the `fit` method:
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-Di `LinearRegression` object afta `fit`-ting get all di coefficients of di regression, we fit access wit `.coef_` property. For our case, e get just one coefficient wey suppose dey around `-0.017`. E mean say di prices dey like dey drop small wit time, but no too much, like 2 cents per day. We fit also access di intersection point of di regression wit Y-axis wit `lin_reg.intercept_` - e go be like `21` for our case, wey mean di price for di beginning of di year.
+Di `LinearRegression` object wey come after `fit`-ting get all di coefficients for di regression, wey you fit access wit `.coef_` property. For our case, na just one coefficient dey, and e suppose dey around `-0.017`. E mean say e look like say prices dey drop small as time dey go, but no too much—around 2 cents every day. We fit still access di point wey di regression cross Y-axis wit `lin_reg.intercept_` —e go dey around `21` for our case, wey dey show di price for di beginning of di year.
 
-To see how correct our model be, we fit predict prices for test dataset, den measure how near our predictions be to di values wey we suppose get. Dis one fit use root mean square error (RMSE) metrics, wey be di root of di mean of all squared difference between di expected and predicted value.
+To see how accurate our model be, we fit predict prices for test dataset, then measure how close our predictions dey to di expected values. We fit do dis wit root mean square error (RMSE) metrics, wey be di square root of di average of all di squared differences between di expected and predicted value.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -216,15 +216,15 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-Our error dey around 2 points, wey be ~17%. No too good. Another sign of model quality na di **coefficient of determination**, wey fit get like dis:
+Our error look like say e dey around 2 points, wey be ~17%. E no too good. Another sign of di model quality na di **coefficient of determination**, wey we fit get like dis:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-If di value be 0, e mean say di model no dey consider di input data at all, e dey behave as di *worst linear predictor*, wey be just mean value of di result. If di value be 1, e mean say we fit predict di expected outputs perfectly. For our case, di coefficient dey around 0.06, wey low well well.
+If di value na 0, e mean say di model no dey use di input data, and e dey work like di *worst linear predictor*, wey simply be di average value of di result. Value of 1 mean say we fit predict every expected output perfectly. For our case, di coefficient dey around 0.06, wey no high at all.
 
-We fit plot di test data togida wit di regression line make we fit see well how di regression dey work for our case:
+We fit also draw di test data together wit di regression line to see better how regression dey work for our case:
 
 ```python
 plt.scatter(X_test,y_test)
@@ -235,17 +235,17 @@ plt.plot(X_test,pred)
 
 ## Polynomial Regression
 
-Another Kind of Linear Regression na Polynomial Regression. Sometimes, di relationship between variables be linear - di bigger di pumpkin volume, di higher di price - but sometimes di relationship no dey fit plot as plane or straight line. 
+Another kind of Linear Regression na Polynomial Regression. Sometimes variables get linear relationship—di bigger di pumpkin for volume, di higher di price—but sometimes we no fit draw dese relationships as plane or straight line. 
 
-✅ Here be [some more examples](https://online.stat.psu.edu/stat501/lesson/9/9.8) of data wey Polynomial Regression fit use
+✅ Here be [some more examples](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) of data wey fit use Polynomial Regression
 
-Make you check di relationship between Date and Price again. Dis scatterplot be like e suppose analyze by straight line? Prices no fit dey change? For dis kain case, you fit try polynomial regression.
+Look again at di relationship between Date and Price. You tink say we must analyze dis scatterplot wit straight line? Prices no fit dey change up and down? For dis case, you fit try polynomial regression.
 
-✅ Polynomials na mathematical expressions wey fit get one or more variables and coefficients
+✅ Polynomials na mathematical expressions wey fit contain one or more variables and coefficients
 
-Polynomial regression dey create curved line to fit nonlinear data better. For our case, if we add squared `DayOfYear` variable inside input data, we suppose fit plot our data with parabolic curve, wey get minimum point somewhere inside di year.
+Polynomial regression dey create curved line to fit nonlinear data better. For our case, if we add one squared `DayOfYear` variable to di input data, we suppose fit our data wit parabolic curve, wey go get one minimum point somewhere inside di year.
 
-Scikit-learn get beta [pipeline API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) wey combine different steps of data processing together. A **pipeline** na chain of **estimators**. For our case, we go create pipeline wey first add polynomial features to our model, then train di regression:
+Scikit-learn get one useful [pipeline API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) to join different data processing steps together. One **pipeline** na chain of **estimators**. For our case, we go create pipeline wey first add polynomial features to our model, then train di regression:
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -256,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-Using `PolynomialFeatures(2)` mean say we go include all second-degree polynomials from di input data. For our case, e mean `DayOfYear`<sup>2</sup>, but if we get two variables X and Y, e go add X<sup>2</sup>, XY, and Y<sup>2</sup>. We fit still use higher degree polynomials if we want.
+To use `PolynomialFeatures(2)` mean say we go include all second-degree polynomials from di input data. For our case, e go just mean `DayOfYear`<sup>2</sup>, but if we get two input variables X and Y, dis go add X<sup>2</sup>, XY and Y<sup>2</sup>. We fit also use higher-degree polynomials if we want.
 
-Pipelines fit work same way as original `LinearRegression` object, so we fit `fit` di pipeline, and then use `predict` to get prediction results:
+We fit use pipelines di same way as di original `LinearRegression` object; dat is, we fit `fit` di pipeline, then use `predict` to get di prediction results:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -270,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-To plot smooth approximation curve, we dey use `np.linspace` to create uniform input values range, no just plot directly on unordered test data (wey fit produce zigzag line):
+To draw di smooth approximation curve, we use `np.linspace` to create one even range of input values, instead of drawing straight from di test data wey no dey ordered (wey go make di line zigzag):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -280,34 +280,34 @@ plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
 
-Na here di graph wey show test data, plus di approximation curve:
+Here be di graph wey show di test data and di approximation curve:
 
 <img alt="Polynomial regression" src="../../../../translated_images/pcm/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-Using Polynomial Regression, we fit get small lower RMSE and higher determination but no too much. We need consider other features!
+If we use Polynomial Regression, we fit get small lower RMSE and higher determination, but no be by much. We need consider other features!
 
-> You fit see say di minimal pumpkin prices dey around Halloween. How you fit explain dis?
+> You fit see say dem dey observe di lowest pumpkin prices around Halloween. How you go explain dis? 
 
-🎃 Congrats! You just create model wey fit predict pie pumpkin price. You fit do same for all pumpkin types but e go hard. Make we learn now how pumpkin variety fit enter our model!
+🎃 Congratulations, you don create model wey fit help predict di price of pie pumpkins. You fit repeat di same steps for all pumpkin types, but dat one go tire person. Make we learn now how to include pumpkin variety for our model!
 
 ## Categorical Features
 
-For perfect world, we wan fit predict prices for different pumpkin varieties inside di same model. But di `Variety` column different small from columns like `Month`, because e get non-numeric values. Such column dem dey call **categorical**.
+For perfect world, we want fit predict prices for different pumpkin varieties wit di same model. But di `Variety` column dey somehow different from columns like `Month`, because e get values wey no be numbers. Dem dey call dis kind columns **categorical**.
 
 [![ML for beginners - Categorical Feature Predictions with Linear Regression](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Click di picture above to watch short video about using categorical features.
+> 🎥 Click di image wey dey above to watch short video wey explain how to use categorical features.
 
-Here you fit see how di average price depend on variety:
+Here you fit see how average price depend on variety:
 
 <img alt="Average price by variety" src="../../../../translated_images/pcm/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-To take variety enter account, we first gats convert am to numeric form, or **encode** am. We get some ways to do am:
+To include variety, first we need change am to number form, or **encode** am. We fit do dis in different ways:
 
-* Simple **numeric encoding** go build table of different varieties, then replace di variety name wit index for dat table. Dis no be good plan for linear regression, because linear regression go take actual numeric value of index, den add am to result, wey dem go multiply by some coefficient. For our case, di relationship between index number and price no linear, even if we arrange di indices in one specific order.
-* **One-hot encoding** go replace di `Variety` column wit 4 different columns, one for each variety. Each column go contain `1` if dat row belong to dat particular variety, else `0`. Dis mean say di linear regression go get four coefficients, one for each pumpkin variety, wey dey responsible for "starting price" (or "additional price") for dat variety.
+* Simple **numeric encoding** go make table of different varieties, then replace each variety name wit index for di table. Dis no be di best idea for linear regression, because linear regression dey take di actual number value of di index, then add am to di result after multiplying am by some coefficient. For our case, di relationship between di index number and price no be linear at all, even if we make sure say di indices follow one particular order.
+* **One-hot encoding** go replace di `Variety` column wit 4 different columns, one for each variety. Each column go contain `1` if di corresponding row na one particular variety, and `0` otherwise. Dis mean say linear regression go get four coefficients, one for each pumpkin variety, wey go set di “starting price” (or better put, “extra price”) for dat particular variety.
 
-Code below show how to one-hot encode variety:
+Di code wey dey below show how we fit one-hot encode one variety:
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
@@ -324,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-To train linear regression wit one-hot encoded variety as input, we just need initialize `X` and `y` data well:
+To train linear regression wit one-hot encoded variety as input, na only to initialize `X` and `y` data the right way:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-Rest of di code be di same as we use before to train Linear Regression. If you try am, you go see say mean squared error still about de same, but we get much higher coefficient of determination (~77%). To get more accurate predictions, we fit also take more categorical features into account, plus numeric features like `Month` or `DayOfYear`. To get one big features array, we fit use `join`:
+Di rest of di code na di same one we use above to train Linear Regression. If you try am, you go see say di mean squared error dey about di same, but di coefficient of determination don high well well (~77%). To make predictions even more accurate, we fit include more categorical features, plus numeric features like `Month` or `DayOfYear`. To get one big array of features, we fit use `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -341,11 +341,11 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-Here we also consider `City` and `Package` type, wey give RMSE 2.84 (10.5%), and determination 0.94!
+Here we also include `City` and `Package` type, wey give us RMSE 2.84 (10.5%), and determination 0.94!
 
-## Put am all together
+## Put Everything Together
 
-To make di best model, we fit use combined (one-hot encoded categorical + numeric) data from di example above together wit Polynomial Regression. Here na complete code for your convenience:
+To make di best model, we fit combine (one-hot encoded categorical + numeric) data from di example above wit Polynomial Regression. Here be di complete code wey you fit use:
 
 ```python
 # set up training data
@@ -373,36 +373,36 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Dis one suppose give best determination coefficient close to 97%, and RMSE=2.23 (~8% error for prediction).
+Dis suppose give us di best determination coefficient, almost 97%, and RMSE=2.23 (~8% prediction error).
 
 | Model | RMSE | Determination |
 |-------|-----|---------------|
 | `DayOfYear` Linear | 2.77 (17.2%) | 0.07 |
 | `DayOfYear` Polynomial | 2.73 (17.0%) | 0.08 |
 | `Variety` Linear | 5.24 (19.7%) | 0.77 |
-| All features Linear | 2.84 (10.5%) | 0.94 |
-| All features Polynomial | 2.23 (8.25%) | 0.97 |
+| All Features Linear | 2.84 (10.5%) | 0.94 |
+| All Features Polynomial | 2.23 (8.25%) | 0.97 |
 
-🏆 Well done! You create four Regression models inside one lesson, and improve model quality to 97%. For final section about Regression, you go learn Logistic Regression to find categories. 
+🏆 Well done! You don create four Regression models for one lesson, and improve di model quality reach 97%. For di last section about Regression, you go learn about Logistic Regression to identify categories. 
 
 ---
 ## 🚀Challenge
 
-Try different variables inside dis notebook to see how correlation relate to model accuracy.
+Test different variables for dis notebook to see how correlation dey match model accuracy.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after di lesson](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
 ## Review & Self Study
 
-For dis lesson, we learn about Linear Regression. Other important Regression types dey. Read about Stepwise, Ridge, Lasso and Elasticnet techniques. One good course to study na di [Stanford Statistical Learning course](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
+For dis lesson, we learn about Linear Regression. Other important kinds of Regression dey too. Read about Stepwise, Ridge, Lasso and Elasticnet techniques. One good course wey fit teach you more na di [Stanford Statistical Learning course](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
 ## Assignment 
 
-[Build a Model](assignment.md)
+[Build one Model](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis document don be translated by AI translation service wey dem dey call [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am correct, abeg sabi say automated translation fit get some error or mistake. The original document for im own language na im be the correct and original source. For important mata, e better make person wey sabi do professional human translation look am. We no go responsible for any kasala or misunderstanding wey fit happen because of how dis translation be.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

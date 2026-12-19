@@ -1,14 +1,14 @@
-# Treeni Mountain Car
+# Mountain Cari treenimine
 
-[OpenAI Gym](http://gym.openai.com) on loodud nii, et kõik keskkonnad pakuvad sama API-d – st samu meetodeid `reset`, `step` ja `render` ning samu **tegevusruumi** ja **vaatlusruumi** abstraktsioone. Seetõttu peaks olema võimalik kohandada sama tugevdusõppe algoritmi erinevatele keskkondadele minimaalsete koodimuudatustega.
+[Gymnasium](https://gymnasium.farama.org/) on kujundatud nii, et kõik keskkonnad pakuvad sama API-t – st samu meetodeid `reset`, `step` ja `render`samu abstraktsioone **tegevusruum** ja **vaatlusruum**. Täpsemalt, `reset()` tagastab `(observation, info)`, `step(action)` tagastab `(observation, reward, terminated, truncated, info)`ning renderdamine seadistatakse funktsiooni kaudu `render_mode` kutsumisel `gym.make(...)`. Seega peaks olema võimalik kohandada samu tugevdatud õppimise algoritme erinevate keskkondade jaoks minimaalsete koodimuudatustega.
 
-## Mountain Car keskkond
+## Mägiauto keskkond
 
-[Mountain Car keskkond](https://gym.openai.com/envs/MountainCar-v0/) sisaldab orgu kinni jäänud autot:
+[Mägiauto keskkond](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) sisaldab orus lõksus olevat autot:
 
-<img src="../../../../translated_images/et/mountaincar.43d56e588ce581c2.webp" width="300"/>
+<img src="../../../../translated_images/et/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
 
-Eesmärk on orust välja pääseda ja lippu kätte saada, tehes igal sammul ühte järgmistest tegevustest:
+Eesmärk on orust välja sõita ja lipp kätte saada, tehes igal sammul ühe järgmistest toimingutest:
 
 | Väärtus | Tähendus |
 |---|---|
@@ -16,33 +16,34 @@ Eesmärk on orust välja pääseda ja lippu kätte saada, tehes igal sammul üht
 | 1 | Ära kiirenda |
 | 2 | Kiirenda paremale |
 
-Selle probleemi peamine trikk seisneb aga selles, et auto mootor ei ole piisavalt tugev, et mäest ühe korraga üles sõita. Seetõttu on ainus viis edu saavutamiseks sõita edasi-tagasi, et hoogu koguda.
+Selle ülesande peamine konks on aga see, et auto mootor pole piisavalt võimas, et ühe hooga mäkke sõita. Seetõttu on ainus viis edu saavutamiseks edasi-tagasi sõita ja hoogu koguda.
 
 Vaatlusruum koosneb vaid kahest väärtusest:
 
-| Nr | Vaatlus       | Min | Max |
-|----|--------------|-----|-----|
-|  0 | Auto asukoht | -1.2| 0.6 |
-|  1 | Auto kiirus  | -0.07 | 0.07 |
+| Nr | Vaatlus  | Min | Max |
+|-----|--------------|-----|-----|
+|  0  | Auto asukoht | -1.2| 0.6 |
+|  1  | Auto kiirus | -0.07 | 0.07 |
 
-Mountain Car'i preemiasüsteem on üsna keeruline:
+Mägiauto tasustamissüsteem on üsna keeruline:
 
- * Preemia 0 antakse, kui agent jõuab lipuni (asukoht = 0.5) mäe tipus.
- * Preemia -1 antakse, kui agendi asukoht on väiksem kui 0.5.
+ * Agent saab tasu `-1` igal ajahetkel kuni episoodi lõpuni, mis julgustab teda jõudma lipuni võimalikult väheste sammudega (registreeritud tasulävend on `-110`).
 
-Episood lõppeb, kui auto asukoht on suurem kui 0.5 või episoodi pikkus ületab 200.
+Episood lõpeb, kui auto jõuab lipuni asukohas `>= 0.5` (`terminated=True`)või kui 200 sammu ajalimiit saab täis (`truncated=True`).
 ## Juhised
 
-Kohanda meie tugevdusõppe algoritmi, et lahendada Mountain Car'i probleem. Alusta olemasoleva [notebook.ipynb](notebook.ipynb) koodiga, asenda uus keskkond, muuda olekute diskreetimise funktsioone ja proovi olemasolevat algoritmi treenida minimaalsete koodimuudatustega. Optimeeri tulemus, kohandades hüperparameetreid.
+Kohanda meie tugevdatud õppimise algoritmi, et lahendada mägiauto probleem. Alusta olemasolevast [notebook.ipynb](notebook.ipynb) koodist, vaheta keskkond, muuda oleku diskretiseerimise funktsioone ja proovi panna olemasolev algoritm treenima minimaalsete koodimuudatustega. Optimeeri tulemust hüperparameetreid kohandades.
 
-> **Märkus**: Hüperparameetrite kohandamine on tõenäoliselt vajalik, et algoritm konvergeeruks.
+> **Märkus**: Algoritmi koondumiseks võib olla vaja hüperparameetreid kohandada. 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik | Piisav | Vajab parandamist |
-| ---------- | --------- | ------ | ----------------- |
-|            | Q-õppe algoritm on edukalt kohandatud CartPole näitest, minimaalsete koodimuudatustega, mis suudab lahendada lipu kättesaamise probleemi alla 200 sammu. | Uus Q-õppe algoritm on internetist võetud, kuid hästi dokumenteeritud; või olemasolev algoritm on kohandatud, kuid ei saavuta soovitud tulemusi. | Õpilane ei suutnud edukalt kohandada ühtegi algoritmi, kuid on teinud olulisi samme lahenduse suunas (rakendanud olekute diskreetimise, Q-tabeli andmestruktuuri jne). |
+| Kriteeriumid | Suurepärane | Piisav | Vajab parandamist |
+| -------- | --------- | -------- | ----------------- |
+|          | Q-õppe algoritm on CartPole'i näite põhjal edukalt kohandatud minimaalsete koodimuudatustega ning suudab lahendada lipu hõivamise ülesande vähem kui 200 sammuga. | Internetist on kasutusele võetud uus Q-õppe algoritm, kuid see on hästi dokumenteeritud; või on kohandatud olemasolevat algoritmi, kuid see ei saavuta soovitud tulemusi | Õpilane ei suutnud ühtegi algoritmi edukalt kohandada, kuid on astunud märkimisväärseid samme lahenduse suunas (rakendatud oleku diskretiseerimine, Q-tabeli andmestruktuur jne.) |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algkeeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

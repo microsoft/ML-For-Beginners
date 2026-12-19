@@ -1,16 +1,18 @@
-# Visualiseeri veel mõned ajaread
+# Visualiseeri veel aegridasid
 
 ## Juhised
 
-Oled alustanud ajarealise prognoosimise õppimist, uurides andmetüüpe, mis vajavad seda erilist modelleerimist. Oled visualiseerinud energiaalaseid andmeid. Nüüd otsi veel mõningaid andmeid, mis võiksid ajarealise prognoosimise abil kasu saada. Leia kolm näidet (proovi [Kaggle](https://kaggle.com) ja [Azure Open Datasets](https://azure.microsoft.com/en-us/services/open-datasets/catalog/?WT.mc_id=academic-77952-leestott)) ning loo märkmik nende visualiseerimiseks. Märgi märkmikus ära kõik erilised omadused (hooajalisus, järsud muutused või muud trendid).
+Oled hakanud õppima aegridade prognoosimist, uurides seda eritüüpi modelleerimist vajavaid andmeid. Oled visualiseerinud mõningaid energiaandmeid. Nüüd otsi muid andmeid, mille puhul oleks aegridade prognoosimisest kasu. Leia kolm näidet (vaadates näiteks [Kaggle](https://kaggle.com) ja [Azure Open Datasets](https://azure.microsoft.com/en-us/services/open-datasets/catalog/?WT.mc_id=academic-77952-leestott)) ning loo nende visualiseerimiseks märkmik. Pane kirja nende erilised omadused (hooajalisus, järsud muutused või muud suundumused) märkmikus.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik                                              | Piisav                                              | Vajab parandamist                                                                         |
-| ---------- | ------------------------------------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-|            | Kolm andmekogumit on märkmikus visualiseeritud ja selgitatud | Kaks andmekogumit on märkmikus visualiseeritud ja selgitatud | Vähesed andmekogumid on märkmikus visualiseeritud või selgitatud või esitatud andmed on ebapiisavad |
+| Kriteeriumid | Suurepärane                                              | Piisav                                             | Vajab parandamist                                                                         |
+| -------- | ------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+|          | Kolm andmestikku on märkmikus joonistena esitatud ja selgitatud | Kaks andmestikku on märkmikus joonistena esitatud ja selgitatud | Mõni üksik andmestik on märkmikus joonistena esitatud või selgitatud või esitatud andmed pole piisavad |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

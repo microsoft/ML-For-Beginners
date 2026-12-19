@@ -1,34 +1,32 @@
-# A More Realistic World
+# Wurld Wey Realistic Pass
 
-For dis our situation, Peter fit waka around almost without dey tire or hungry. But for more realistic world, e go need siddon rest from time to time, and also chop food. Make we make our world more realistic, by wey we go add dis rules:
+For our situation, Peter fit move around almost without getting tired or hungry. For one wurld wey realistic pass, we gats sit down rest from time to time, and also feed amself. Make we make our wurld realistic pass by implementing these rules:
 
-1. As Peter dey waka from one place go another, e go dey lose **energy** and e go dey gain **fatigue**.
-2. Peter fit get more energy if e chop apple.
-3. Peter fit remove fatigue if e rest under tree or for grass (like if e waka enter board location wey get tree or grass - green field).
-4. Peter need find and kill wolf.
-5. To fit kill wolf, Peter go need get certain level of energy and fatigue, if not e go lose the fight.
-
+1. As Peter dey move from one place go another, e dey lose **energy** and e dey gain small **fatigue**.
+2. Peter fit gain more energy by eating apples.
+3. Peter fit get rid of fatigue by resting under the tree or on the grass (meaning say e walk enter one board location wey get tree or grass - green field)
+4. Peter need find and kill the wolf
+5. To kill the wolf, Peter need get certain levels of energy and fatigue; otherwise, e go lose the battle.
 ## Instructions
 
 Use the original [notebook.ipynb](notebook.ipynb) notebook as starting point for your solution.
 
-Change the reward function wey dey above to match the rules of the game, run the reinforcement learning algorithm to learn the best strategy wey go help win the game, and compare the results of random walk with your algorithm based on how many games e win and lose.
+Change the reward function above according to the game rules, run the reinforcement learning algorithm to learn the best strategy to win the game, and compare the results of random walk with your algorithm based on the number of games wey dem win and lose.
 
-> **Note**: For dis new world, the state go dey more complex, and apart from human position, e go also include fatigue and energy levels. You fit decide to represent the state as tuple (Board, energy, fatigue), or you fit define class for the state (you fit also wan derive am from `Board`), or even change the original `Board` class inside [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
+> **Note**: For your new wurld, the state get more details, and apart from human position, e also include fatigue and energy levels. You fit choose to represent the state as one tuple (Board,energy,fatigue), abi define one class for the state (you fit still wan derive am from `Board`), or even change the original `Board` class wey dey inside [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
 
-For your solution, abeg keep the code wey dey responsible for random walk strategy, and compare the results of your algorithm with random walk for the end.
+For your solution, abeg keep the code wey handle random walk strategy, and compare your algorithm results with random walk for the end.
 
-> **Note**: You fit need adjust hyperparameters to make am work, especially the number of epochs. Because the success of the game (fighting the wolf) na rare event, you fit expect say e go take longer time to train.
-
+> **Note**: You fit need adjust hyperparameters make e work, especially the number of epochs. Because the game success (to fight the wolf) no dey happen often, expect say the training go take much more time.
 ## Rubric
 
-| Criteria | Exemplary                                                                                                                                                                                             | Adequate                                                                                                                                                                                | Needs Improvement                                                                                                                          |
+| Criteria | Excellent                                                                                                                                                                                             | Good Enough                                                                                                                                                                                | Need Improvement                                                                                                                          |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-|          | Notebook dey show new world rules, Q-Learning algorithm and some explanation. Q-Learning fit improve results well well compared to random walk.                                                       | Notebook dey show Q-Learning wey e implement and e improve results compared to random walk, but e no too dey significant; or notebook no dey well documented and code no dey well arranged | Some try dey to re-define the rules of the world, but Q-Learning algorithm no work, or reward function no dey complete                                                          |
+|          | Dem don present one notebook wey define new wurld rules, Q-Learning algorithm and some written explanations. Q-Learning fit improve the results well well compared with random walk. | Dem don present notebook, implement Q-Learning and e improve results compared with random walk, but no too much; or notebook no get enough documentation and code no well-organized | Dem try redefine the wurld rules, but Q-Learning algorithm no work, or dem no define the reward function completely |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shun service [Co-op Translator](https://github.com/Azure/co-op-translator) take do di transle-shun. Even though we dey try make am correct, abeg no forget say AI transle-shun fit get mistake or no dey 100% accurate. Di original dokyument for di language wey dem take write am first na di main correct one. If na somtin wey serious or important, e go beta make una use professional human transle-shun. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because of dis transle-shun.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

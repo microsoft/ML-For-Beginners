@@ -1,28 +1,28 @@
-# Build Web App to Use Your ML Model
+# Build one web app wey go use your ML model
 
-For dis part of di curriculum, dem go show you one practical ML topic: how you go fit save your Scikit-learn model as file wey you fit use to make predictions inside web application. Once you don save di model, you go learn how to use am for web app wey dem build with Flask. First, you go create one model using some data wey dey about UFO sightings! After dat, you go build one web app wey go allow you put di number of seconds, latitude, and longitude value to predict which country report say dem see UFO.
+For dis section of the curriculum, dem go introduce you to one applied ML topic: how to save your Scikit-learn model as one file wey fit make predictions inside one web application. Once dem save the model, you go learn how to use am for one web app wey dem build with Flask. First, you go create one model using some data wey concern UFO sightings! Then, you go build one web app wey go let you enter number of seconds plus latitude and longitude values, to predict which country report say dem see UFO.
 
 ![UFO Parking](../../../translated_images/pcm/ufo.9e787f5161da9d4d.webp)
 
-Photo by <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> on <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+Foto na from <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> for <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## Lessons
 
-1. [Build a Web App](1-Web-App/README.md)
+1. [Build one Web App](1-Web-App/README.md)
 
 ## Credits
 
-"Build a Web App" na Jen Looper write am with ♥️. You fit follow am for [Twitter](https://twitter.com/jenlooper).
+“Build a Web App” na dem write am with ♥️ by [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ Rohan Raj na im write di quizzes.
+♥️ Rohan Raj write the quizzes.
 
-Di dataset na from [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+The dataset get UFO sightings wey people report give the National UFO Reporting Center (NUFORC). Dem first publish am for [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (copy wey dem archive), and dis repository include am as [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-Di web app architecture get some inspiration from [dis article](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) and [dis repo](https://github.com/abhinavsagar/machine-learning-deployment) by Abhinav Sagar.
+Part of the web app architecture idea come from [the work wey Abhinav Sagar do](https://github.com/abhinavsagar).
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI transle-shon service [Co-op Translator](https://github.com/Azure/co-op-translator) do di transle-shon. Even as we dey try make am accurate, abeg make you sabi say machine transle-shon fit get mistake or no dey correct well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human transle-shon. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis transle-shon.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

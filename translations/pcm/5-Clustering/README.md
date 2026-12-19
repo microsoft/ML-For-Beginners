@@ -1,18 +1,18 @@
 # Clustering models for machine learning
 
-Clustering na machine learning waka weh e dey look for tins weh dey look like each oda and put dem together for groups weh dem dey call clusters. Wetin make clustering different from oda ways for machine learning na say e dey happen automatic, true true, e fit be say e be opposit of supervised learning.
+Clustering na im task for machine learning wey e dey find objects wey resemble one another, come group dem into groups wey dem dey call clusters. Wetin make clustering different from other machine learning methods na say e dey happen automatically; in fact, e fair to talk say na the opposite of supervised learning.
 
 ## Regional topic: clustering models for a Nigerian audience's musical taste 🎧
 
-Nigeria get plenty kind different people wey get different music weh dem like. Using data we dem scrap for Spotify (wey come from [this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421), mek we check some music wey people for Nigeria dey like. Dis data get info about different songs danceability score, acousticness, loudness, speechiness, popularity and energy. E go sweet to find wetin dey common for dis data!
+Nigeria get different kinds of people, and dem get different musical tastes. Using data wey dem scrape from Spotify (wey take inspiration from [this article](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), make we look some music wey popular for Nigeria. This dataset get data about different songs’ ‘danceability’ score, ‘acousticness’, loudness, ‘speechiness’, popularity and energy. E go interesting to discover patterns for this data!
 
 ![A turntable](../../../translated_images/pcm/turntable.f2b86b13c53302dc.webp)
 
-> Photo by <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> on <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Photo by <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> for <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-For dis lesson series, you go learn new ways to sabi data using clustering ways. Clustering dey very useful when your data no get labels. If e get labels, den classification ways like dem wey you don learn before fit make sense pass. But if you dey find to group data wey no get label, clustering na beta way to find different pattern.
+For this series of lessons, you go discover new ways to analyze data using clustering techniques. Clustering dey especially useful when your dataset no get labels. If e get labels, classification techniques like the ones wey you learn for previous lessons fit dey more useful. But for cases wey you wan group data wey no get labels, clustering na great way to discover patterns.
 
-> E get beta low-code tools wey fit help you sabi how to work with clustering models. Try [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Some useful low-code tools fit help you learn how to work with clustering models. Try [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Lessons
 
@@ -21,11 +21,11 @@ For dis lesson series, you go learn new ways to sabi data using clustering ways.
 
 ## Credits
 
-Dis lessons dem write with 🎶 by [Jen Looper](https://www.twitter.com/jenlooper) wit helpful reviews from [Rishit Dagli](https://rishit_dagli/) and [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+🎶 na the sound wey accompany these lessons wey [Jen Looper](https://www.twitter.com/jenlooper) with helpful reviews by [Rishit Dagli](https://twitter.com/rishit_dagli) and [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-The [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) data dem collect am for Kaggle as e come from Spotify.
+The [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) dataset come from Kaggle, as dem scrape am from Spotify.
 
-Useful K-Means examples wey help dem create dis lesson na dis [iris exploration](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), dis [introductory notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), and dis [hypothetical NGO example](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Some useful K-Means examples wey help with creating this lesson include this [iris exploration](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), this [introductory notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python), and one hypothetical NGO example by Kaggle user ankandash wey no dey available again.
 
 ---
 
