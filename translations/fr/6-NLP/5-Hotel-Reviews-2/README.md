@@ -1,12 +1,12 @@
 # Analyse des sentiments à partir des avis sur les hôtels
 
-Maintenant que vous avez exploré le jeu de données en détail, il est temps de filtrer les colonnes, puis d'utiliser des techniques de TAL sur le jeu de données pour obtenir de nouvelles informations sur les hôtels.
+Maintenant que vous avez exploré le jeu de données en détail, il est temps de filtrer les colonnes, puis d'utiliser des techniques de TAL sur le jeu de données afin d'obtenir de nouvelles informations sur les hôtels.
 
-## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/39)
+## [Quiz préalable au cours](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
 ### Opérations de filtrage et d'analyse des sentiments
 
-Comme vous l'avez probablement remarqué, le jeu de données présente quelques problèmes. Certaines colonnes contiennent des informations inutiles, tandis que d'autres semblent incorrectes. Si elles sont correctes, on ne sait pas clairement comment elles ont été calculées, et vos propres calculs ne permettent pas de vérifier les réponses de manière indépendante.
+Comme vous l'avez probablement remarqué, le jeu de données présente quelques problèmes. Certaines colonnes contiennent des informations inutiles, d'autres semblent incorrectes. Si elles sont exactes, on ne sait pas comment elles ont été calculées, et il est impossible de vérifier les réponses indépendamment à l'aide de vos propres calculs.
 
 ## Exercice : un peu plus de traitement des données
 
@@ -16,9 +16,9 @@ Nettoyez encore un peu les données. Ajoutez des colonnes qui seront utiles plus
 
    1. Supprimez `lat` et `lng`
 
-   2. Remplacez `Hotel_Address` les valeurs par les valeurs suivantes (si l'adresse contient le nom de la ville et du pays, remplacez-la par la ville et le pays uniquement).
+   2. Remplacez `Hotel_Address` les valeurs par les valeurs suivantes (si l'adresse contient le nom de la ville et du pays, remplacez-la par simplement la ville et le pays).
 
-      Voici les seules villes et les seuls pays présents dans le jeu de données :
+      Voici les seules villes et pays présents dans le jeu de données :
 
       Amsterdam, Pays-Bas
 
@@ -53,7 +53,7 @@ Nettoyez encore un peu les données. Ajoutez des colonnes qui seront utiles plus
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Vous pouvez maintenant interroger les données au niveau du pays :
+      Vous pouvez maintenant interroger les données à l'échelle nationale :
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -68,17 +68,17 @@ Nettoyez encore un peu les données. Ajoutez des colonnes qui seront utiles plus
       | Paris, France          |    458     |
       | Vienne, Autriche        |    158     |
 
-2. Traitez les colonnes de méta-avis sur les hôtels
+2. Traitez les colonnes de méta-évaluation des hôtels
 
   1. Supprimez `Additional_Number_of_Scoring`
 
-  1. Remplacez `Total_Number_of_Reviews` par le nombre total d'avis de cet hôtel qui figurent réellement dans le jeu de données 
+  1. Remplacez `Total_Number_of_Reviews` par le nombre total d'avis sur cet hôtel qui figurent réellement dans le jeu de données 
 
-  1. Remplacez `Average_Score` par le score que nous avons calculé nous-mêmes
+  1. Remplacez `Average_Score` par le score calculé par nos soins
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -88,37 +88,37 @@ Nettoyez encore un peu les données. Ajoutez des colonnes qui seront utiles plus
 
    1. Supprimez `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` et `days_since_review`
 
-   2. Conservez `Reviewer_Score`, `Negative_Review`, et `Positive_Review` telles quelles,
+   2. Conservez `Reviewer_Score`, `Negative_Review`, ainsi que `Positive_Review` telles quelles,
      
    3. Conservez `Tags` pour le moment
 
      - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Traitez les colonnes des évaluateurs
+4. Traitez les colonnes des auteurs d'avis
 
   1. Supprimez `Total_Number_of_Reviews_Reviewer_Has_Given`
   
   2. Conservez `Reviewer_Nationality`
 
-### Colonnes des étiquettes
+### Colonnes d'étiquettes
 
-La `Tag` colonne pose problème, car il s'agit d'une liste (sous forme de texte) stockée dans la colonne. Malheureusement, l'ordre et le nombre de sous-sections de cette colonne ne sont pas toujours les mêmes. Il est difficile pour une personne d'identifier les expressions qui l'intéressent, car il y a 515 000 lignes et 1 427 hôtels, et les options parmi lesquelles un évaluateur peut choisir varient légèrement pour chaque hôtel. C'est là que le TAL excelle. Vous pouvez parcourir le texte, repérer les expressions les plus fréquentes et les compter.
+La colonne `Tag` pose problème, car il s'agit d'une liste (sous forme de texte) stockée dans la colonne. Malheureusement, l'ordre et le nombre de sous-sections de cette colonne ne sont pas toujours les mêmes. Il est difficile pour une personne de repérer les expressions pertinentes, car il y a 515 000 lignes et 1 427 hôtels, chacun proposant des options légèrement différentes parmi lesquelles les auteurs d'avis peuvent choisir. C'est là que le TAL excelle. Vous pouvez parcourir le texte pour trouver les expressions les plus fréquentes et les compter.
 
-Malheureusement, ce ne sont pas les mots seuls qui nous intéressent, mais les expressions de plusieurs mots (par exemple, *voyage d'affaires*). Exécuter un algorithme de distribution de fréquence sur des expressions de plusieurs mots avec autant de données (6 762 646 mots) pourrait prendre énormément de temps, mais sans examiner les données, cela semblerait être une dépense nécessaire. C'est là que l'analyse exploratoire des données se révèle utile : vous avez vu un échantillon d'étiquettes telles que `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , vous pouvez commencer à vous demander s'il est possible de réduire considérablement le traitement nécessaire. Heureusement, c'est possible, mais vous devez d'abord suivre quelques étapes pour déterminer quelles étiquettes vous intéressent.
+Malheureusement, ce ne sont pas les mots isolés qui nous intéressent, mais les expressions composées de plusieurs mots (par ex. *Voyage d'affaires*). L'exécution d'un algorithme de distribution de fréquence sur des expressions de plusieurs mots et sur une telle quantité de données (6 762 646 mots) pourrait prendre énormément de temps, mais sans examiner les données, cela semblerait être une dépense nécessaire. C'est là que l'analyse exploratoire des données devient utile, car vous avez déjà vu un échantillon d'étiquettes telles que `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , vous pouvez commencer à vous demander s'il est possible de réduire considérablement le traitement nécessaire. Heureusement, oui, mais vous devez d'abord suivre quelques étapes pour déterminer quelles étiquettes vous intéressent.
 
 ### Filtrage des étiquettes
 
-N'oubliez pas que l'objectif du jeu de données est d'ajouter des colonnes de sentiment et d'autres colonnes qui vous aideront à choisir le meilleur hôtel (pour vous-même ou, éventuellement, pour un client qui vous a demandé de créer un robot de recommandation d'hôtels). Vous devez vous demander si les étiquettes sont utiles ou non dans le jeu de données final. Voici une interprétation possible (si vous aviez besoin du jeu de données pour d'autres raisons, d'autres étiquettes pourraient être conservées/dans la sélection):
+N'oubliez pas que l'objectif du jeu de données est d'ajouter des informations sur les sentiments et des colonnes qui vous aideront à choisir le meilleur hôtel (pour vous-même ou, éventuellement, pour un client qui vous demande de créer un robot de recommandation d'hôtels). Vous devez vous demander si les étiquettes sont utiles ou non dans le jeu de données final. Voici une interprétation possible (si vous aviez besoin du jeu de données pour d'autres raisons, d'autres étiquettes pourraient être conservées/ou exclues de la sélection):
 
 1. Le type de voyage est pertinent et doit être conservé
 2. Le type de groupe de voyageurs est important et doit être conservé
-3. Le type de chambre, de suite ou de studio dans lequel le client a séjourné n'est pas pertinent (tous les hôtels proposent essentiellement les mêmes chambres)
+3. Le type de chambre, de suite ou de studio occupé par le client n'est pas pertinent (tous les hôtels ont essentiellement les mêmes chambres)
 4. L'appareil utilisé pour envoyer l'avis n'est pas pertinent
-5. Le nombre de nuits passées par l'évaluateur *pourrait* être pertinent si vous considériez que les personnes ayant séjourné plus longtemps ont davantage apprécié l'hôtel, mais c'est une hypothèse un peu tirée par les cheveux et probablement sans pertinence
+5. Le nombre de nuits passées par l'auteur de l'avis *pourrait* être pertinent si vous considériez les séjours plus longs comme un signe que la personne a davantage apprécié l'hôtel, mais c'est tiré par les cheveux et probablement sans intérêt
 
 En résumé, **conservez 2 types d'étiquettes et supprimez les autres**.
 
-Tout d'abord, vous ne voulez pas compter les étiquettes avant qu'elles soient dans un format plus adapté. Il faut donc supprimer les crochets et les guillemets. Vous pouvez procéder de plusieurs façons, mais choisissez la plus rapide, car le traitement d'un grand volume de données peut prendre beaucoup de temps. Heureusement, pandas permet d'effectuer facilement chacune de ces étapes.
+Tout d'abord, vous ne voulez pas compter les étiquettes avant qu'elles soient dans un format plus adapté ; il faut donc supprimer les crochets et les guillemets. Il existe plusieurs façons de procéder, mais il vous faut la plus rapide, car le traitement d'une grande quantité de données peut prendre longtemps. Heureusement, pandas permet d'effectuer facilement chacune de ces étapes.
 
 ```Python
 # Remove opening and closing brackets
@@ -129,9 +129,9 @@ df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 
 Chaque étiquette devient quelque chose comme : `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Nous constatons ensuite un problème. Certains avis, ou certaines lignes, comportent 5 colonnes, d'autres 3, et d'autres encore 6. Cela vient de la façon dont le jeu de données a été créé et il est difficile d'y remédier. Vous voulez obtenir le nombre d'occurrences de chaque expression, mais elles apparaissent dans un ordre différent dans chaque avis : le décompte risque donc d'être erroné, et un hôtel pourrait ne pas recevoir une étiquette qu'il mérite.
+Ensuite, nous rencontrons un problème. Certains avis, ou certaines lignes, comportent 5 colonnes, d'autres 3, d'autres encore 6. Cela vient de la façon dont le jeu de données a été créé et il est difficile d'y remédier. Vous voulez compter la fréquence de chaque expression, mais leur ordre varie d'un avis à l'autre ; le décompte risque donc d'être erroné, et un hôtel pourrait ne pas recevoir une étiquette qu'il aurait méritée.
 
-Vous allez plutôt tirer parti de cet ordre variable, car chaque étiquette comporte plusieurs mots et les étiquettes sont aussi séparées par une virgule! La méthode la plus simple consiste à créer 6 colonnes temporaires, en plaçant chaque étiquette dans la colonne correspondant à sa position. Vous pouvez ensuite fusionner ces 6 colonnes en une seule grande colonne et exécuter la `value_counts()` méthode sur la colonne obtenue. En affichant le résultat, vous verrez qu'il y avait 2 428 étiquettes uniques. En voici un petit échantillon :
+Vous allez plutôt tirer parti de l'ordre variable, car chaque étiquette est composée de plusieurs mots, mais séparée des autres par une virgule! La méthode la plus simple consiste à créer 6 colonnes temporaires et à insérer chaque étiquette dans la colonne correspondant à son ordre dans la liste. Vous pouvez ensuite fusionner les 6 colonnes en une seule grande colonne et appliquer la méthode `value_counts()` à la colonne obtenue. En affichant le résultat, vous verrez qu'il y avait 2 428 étiquettes distinctes. En voici un petit échantillon :
 
 | Étiquette                            | Nombre  |
 | ------------------------------ | ------ |
@@ -140,7 +140,7 @@ Vous allez plutôt tirer parti de cet ordre variable, car chaque étiquette comp
 | Couple                         | 252294 |
 | Séjour d'une nuit                 | 193645 |
 | Séjour de 2 nuits                | 133937 |
-| Voyageur solo                  | 108545 |
+| Voyageur seul                  | 108545 |
 | Séjour de 3 nuits                | 95821  |
 | Voyage d'affaires                  | 82939  |
 | Groupe                          | 65392  |
@@ -158,11 +158,11 @@ Vous allez plutôt tirer parti de cet ordre variable, car chaque étiquette comp
 | Chambre double ou lits jumeaux supérieure   | 13570  |
 | 2 chambres                        | 12393  |
 
-Certaines étiquettes courantes comme `Submitted from a mobile device` ne nous sont d'aucune utilité. Il pourrait donc être judicieux de les supprimer avant de compter les occurrences des expressions, mais cette opération est si rapide que vous pouvez les laisser et ne pas en tenir compte.
+Certaines étiquettes courantes, comme `Submitted from a mobile device` ne nous sont d'aucune utilité. Il serait donc judicieux de les supprimer avant de compter la fréquence des expressions, mais l'opération est si rapide que vous pouvez aussi les conserver et les ignorer.
 
-### Suppression des étiquettes relatives à la durée du séjour
+### Suppression des étiquettes indiquant la durée du séjour
 
-La suppression de ces étiquettes constitue l'étape 1 et réduit légèrement le nombre total d'étiquettes à examiner. Notez que vous ne les supprimez pas du jeu de données ; vous choisissez simplement de ne pas les prendre en compte comme valeurs à compter/à conserver dans le jeu de données des avis.
+La suppression de ces étiquettes constitue la première étape et réduit légèrement le nombre total d'étiquettes à prendre en compte. Notez que vous ne les supprimez pas du jeu de données, vous choisissez simplement de ne pas les compter parmi les valeurs à/conserver dans le jeu de données des avis.
 
 | Durée du séjour   | Nombre  |
 | ---------------- | ------ |
@@ -177,7 +177,7 @@ La suppression de ces étiquettes constitue l'étape 1 et réduit légèrement l
 | Séjour de 9 nuits  | 1293   |
 | ...              | ...    |
 
-Il existe une grande variété de chambres, de suites, de studios, d'appartements, etc. Tout cela signifie à peu près la même chose et ne vous intéresse pas ; excluez donc ces éléments de l'analyse.
+Il existe une très grande variété de chambres, de suites, de studios, d'appartements, etc. Tout cela signifie à peu près la même chose et n'est pas pertinent pour vous ; excluez donc ces éléments de la sélection.
 
 | Type de chambre                  | Nombre |
 | ----------------------------- | ----- |
@@ -190,22 +190,22 @@ Il existe une grande variété de chambres, de suites, de studios, d'appartement
 | Chambre double classique           | 16989 |
 | Chambre double ou lits jumeaux supérieure | 13570 |
 
-Enfin, et c'est une bonne nouvelle (car le traitement nécessaire était très limité), il ne vous restera que les étiquettes suivantes *utiles* :
+Enfin, et c'est une excellente nouvelle (car le traitement nécessaire était minime), il ne vous restera que les *étiquettes* utiles suivantes :
 
 | Étiquette                                           | Nombre  |
 | --------------------------------------------- | ------ |
 | Voyage d'agrément                                  | 417778 |
 | Couple                                        | 252294 |
-| Voyageur solo                                | 108545 |
+| Voyageur seul                                | 108545 |
 | Voyage d'affaires                                 | 82939  |
-| Groupe (combiné à « Voyageurs avec des amis ») | 67535  |
+| Groupe (combiné avec Voyageurs avec des amis) | 67535  |
 | Famille avec de jeunes enfants                    | 61015  |
 | Famille avec des enfants plus âgés                   | 26349  |
 | Avec un animal de compagnie                                   | 1405   |
 
-On pourrait soutenir que `Travellers with friends` est à peu près équivalent à `Group` , et il serait raisonnable de fusionner les deux, comme ci-dessus. Le code permettant d'identifier les bonnes étiquettes se trouve dans [le notebook Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+On pourrait soutenir que `Travellers with friends` revient plus ou moins au même que `Group` , et il serait tout à fait raisonnable de fusionner les deux, comme ci-dessus. Le code permettant d'identifier les bonnes étiquettes se trouve dans [le notebook Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-La dernière étape consiste à créer une nouvelle colonne pour chacune de ces étiquettes. Ensuite, pour chaque ligne d'avis, si la colonne `Tag` correspond à l'une des nouvelles colonnes, ajoutez 1 ; sinon, ajoutez 0. Au final, vous obtiendrez le nombre d'évaluateurs qui ont choisi cet hôtel (au total) pour, par exemple, un voyage d'affaires plutôt que d'agrément, ou pour venir avec un animal de compagnie. Ces informations sont utiles pour recommander un hôtel.
+La dernière étape consiste à créer une nouvelle colonne pour chacune de ces étiquettes. Ensuite, pour chaque ligne d'avis, si la colonne `Tag` correspond à l'une des nouvelles colonnes, ajoutez 1 ; sinon, ajoutez 0. Au final, vous obtiendrez le nombre d'auteurs d'avis qui ont choisi cet hôtel (au total) pour un voyage d'affaires ou d'agrément, par exemple, ou pour y séjourner avec un animal de compagnie. Ces informations sont utiles pour recommander un hôtel.
 
 ```python
 # Process the Tags into new columns
@@ -225,10 +225,10 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ### Enregistrez votre fichier
 
-Enfin, enregistrez le jeu de données tel qu'il est maintenant sous un nouveau nom.
+Enfin, enregistrez le jeu de données dans son état actuel sous un nouveau nom.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -237,7 +237,7 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Opérations d'analyse des sentiments
 
-Dans cette dernière section, vous allez appliquer l'analyse des sentiments aux colonnes d'avis et enregistrer les résultats dans un jeu de données.
+Dans cette dernière section, vous appliquerez l'analyse des sentiments aux colonnes d'avis et enregistrerez les résultats dans un jeu de données.
 
 ## Exercice : charger et enregistrer les données filtrées
 
@@ -264,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### Suppression des mots vides
 
-Si vous exécutiez une analyse des sentiments sur les colonnes d'avis négatifs et positifs, cela pourrait prendre beaucoup de temps. Les tests effectués sur un ordinateur portable de test puissant doté d'un processeur rapide ont pris de 12 à 14 minutes, selon la bibliothèque d'analyse des sentiments utilisée. C'est un (temps relativement) long, et il vaut donc la peine de chercher à accélérer le processus. 
+L'analyse des sentiments appliquée aux colonnes d'avis négatifs et positifs pourrait prendre beaucoup de temps. Lors d'un test sur un ordinateur portable de test puissant doté d'un processeur rapide, elle a pris entre 12 et 14 minutes, selon la bibliothèque d'analyse des sentiments utilisée. C'est un délai (relativement) long ; il vaut donc la peine de chercher s'il est possible de l'accélérer. 
 
-La première étape consiste à supprimer les mots vides, c'est-à-dire les mots courants de l'anglais qui ne modifient pas le sentiment d'une phrase. Leur suppression devrait accélérer l'analyse des sentiments sans la rendre moins précise (car les mots vides n'influent pas sur le sentiment, mais ralentissent l'analyse). 
+La première étape consiste à supprimer les mots vides, c'est-à-dire les mots anglais courants qui ne modifient pas le sentiment d'une phrase. En les supprimant, l'analyse des sentiments devrait être plus rapide sans être moins précise (car les mots vides n'influencent pas le sentiment, mais ralentissent l'analyse). 
 
-L'avis négatif le plus long comptait 395 mots, mais il n'en compte plus que 195 après la suppression des mots vides.
+L'avis négatif le plus long comptait 395 mots, mais n'en compte plus que 195 après suppression des mots vides.
 
-La suppression des mots vides est également rapide : supprimer les mots vides de 2 colonnes d'avis sur 515 000 lignes a pris 3,3 secondes sur l'appareil de test. Selon la vitesse du processeur de votre appareil, sa mémoire vive, la présence ou non d'un SSD et d'autres facteurs, cela pourrait prendre un peu plus ou un peu moins de temps. Comme cette opération est relativement courte, elle vaut la peine si elle permet de réduire le temps d'analyse des sentiments.
+La suppression des mots vides est également rapide : supprimer ces mots de 2 colonnes d'avis couvrant 515 000 lignes a pris 3,3 secondes sur l'appareil de test. Le temps peut être légèrement plus ou moins long selon la vitesse du processeur de votre appareil, sa mémoire vive, la présence ou non d'un SSD et d'autres facteurs. Comme cette opération est relativement courte, elle vaut la peine si elle accélère l'analyse des sentiments.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,11 +292,11 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Effectuer l'analyse des sentiments
+### Réalisation de l'analyse des sentiments
 
-Vous devez maintenant calculer le sentiment des colonnes d'avis négatifs et positifs, puis stocker le résultat dans 2 nouvelles colonnes. Pour vérifier les résultats de l'analyse des sentiments, vous les comparerez au score attribué par l'évaluateur au même avis. Par exemple, si l'analyse estime que l'avis négatif a un sentiment de 1 ( (extrêmement positif) ) et qu'un avis positif a également un sentiment de 1, mais que l'évaluateur a attribué à l'hôtel la note la plus basse possible, alors le texte de l'avis ne correspond pas à la note, ou l'analyseur de sentiments n'a pas correctement reconnu le sentiment. Vous devez vous attendre à ce que certains scores de sentiment soient complètement erronés, ce qui s'explique souvent : l'avis peut être extrêmement sarcastique (« Bien sûr, j'ai ADORÉ dormir dans une chambre sans chauffage ») et l'analyseur de sentiments peut le considérer comme positif, alors qu'un lecteur humain comprendrait qu'il s'agit de sarcasme. 
+Vous devez maintenant calculer l'analyse des sentiments pour les colonnes d'avis négatifs et positifs, puis enregistrer le résultat dans 2 nouvelles colonnes. Pour tester l'analyse des sentiments, vous comparerez son résultat à la note attribuée par l'auteur au même avis. Par exemple, si l'analyse des sentiments estime que l'avis négatif exprime un sentiment de 1 (extrêmement positif) et que l'avis positif obtient un sentiment de 1, mais que l'auteur a attribué à l'hôtel la note la plus basse possible, alors le texte de l'avis ne correspond pas à la note ou l'analyseur de sentiments n'a pas correctement reconnu le sentiment. Certains scores de sentiment seront forcément complètement erronés, et cela s'expliquera souvent ; par exemple, l'avis pourrait être extrêmement sarcastique : « Bien sûr, j'ai ADORÉ dormir dans une chambre sans chauffage », et l'analyseur de sentiments le considérerait comme positif, alors qu'une personne comprendrait qu'il s'agit de sarcasme. 
 
-NLTK fournit différents analyseurs de sentiments à essayer. Vous pouvez les remplacer et vérifier si les résultats sont plus ou moins précis. L'analyse des sentiments VADER est utilisée ici.
+NLTK fournit différents analyseurs de sentiments à découvrir. Vous pouvez les remplacer et voir si les résultats sont plus ou moins précis. L'analyse des sentiments VADER est utilisée ici.
 
 > Hutto, C.J. et Gilbert, E.E. (2014). VADER : un modèle parcimonieux fondé sur des règles pour l’analyse des sentiments dans les textes des réseaux sociaux. Huitième conférence internationale sur les weblogs et les médias sociaux (ICWSM-14). Ann Arbor, Michigan, juin 2014.
 
@@ -317,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Plus tard, lorsque vous serez prêt à calculer le sentiment dans votre programme, vous pourrez l’appliquer à chaque avis comme suit :
+Plus tard dans votre programme, lorsque vous serez prêt à calculer les sentiments, vous pouvez l’appliquer à chaque avis comme suit :
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -338,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-La toute dernière chose à faire avec le fichier avant de l’utiliser dans le défi est de l’enregistrer! Vous devriez également envisager de réorganiser toutes vos nouvelles colonnes pour qu’elles soient faciles à utiliser (pour une personne ; il s’agit d’un changement purement esthétique).
+La toute dernière chose à faire avec le fichier avant de l’utiliser pour le défi est de l’enregistrer! Vous devriez également envisager de réorganiser toutes vos nouvelles colonnes afin qu’elles soient faciles à manipuler (pour une personne, c’est un changement esthétique).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -348,24 +348,24 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Vous devriez exécuter l’ensemble du code de [la bibliothèque d’analyse](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (après avoir exécuté [votre bibliothèque de filtrage](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) pour générer le fichier Hotel_Reviews_Filtered.csv).
+Vous devriez exécuter l’intégralité du code du [bloc-notes d’analyse](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (après avoir exécuté [votre bloc-notes de filtrage](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) pour générer le fichier Hotel_Reviews_Filtered.csv).
 
 Pour récapituler, voici les étapes :
 
-1. Le fichier du jeu de données d’origine **Hotel_Reviews.csv** est exploré dans la leçon précédente avec [le notebook d’exploration](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv est filtré par [le notebook de filtrage](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ce qui donne **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv est traité par [le notebook d’analyse des sentiments](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) ce qui donne **Hotel_Reviews_NLP.csv**
+1. Le fichier du jeu de données d’origine **Hotel_Reviews.csv** est exploré dans la leçon précédente avec [le bloc-notes d’exploration](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv est filtré par [le bloc-notes de filtrage](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ce qui produit **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv est traité par [le bloc-notes d’analyse des sentiments](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) ce qui produit **Hotel_Reviews_NLP.csv**
 4. Utilisez Hotel_Reviews_NLP.csv dans le défi de NLP ci-dessous
 
 ### Conclusion
 
-Au départ, vous disposiez d’un jeu de données avec des colonnes et des données, mais toutes ne pouvaient pas être vérifiées ou utilisées. Vous avez exploré les données, éliminé ce dont vous n’aviez pas besoin, converti les balises en quelque chose d’utile, calculé vos propres moyennes, ajouté des colonnes de sentiment et, espérons-le, appris des choses intéressantes sur le traitement du langage naturel.
+Au départ, vous disposiez d’un jeu de données contenant des colonnes et des données, mais tout ne pouvait pas être vérifié ni utilisé. Vous avez exploré les données, éliminé ce dont vous n’aviez pas besoin, converti les balises en éléments utiles, calculé vos propres moyennes, ajouté des colonnes de sentiment et, espérons-le, appris des choses intéressantes sur le traitement du langage naturel.
 
 ## [Quiz de fin de cours](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Défi
 
-Maintenant que vous avez analysé le sentiment dans votre jeu de données, voyez si vous pouvez utiliser les stratégies apprises dans ce programme (le clustering, peut-être ?) pour déterminer les tendances liées au sentiment. 
+Maintenant que vous avez analysé le sentiment de votre jeu de données, voyez si vous pouvez utiliser les stratégies apprises dans ce programme (le regroupement, peut-être ?) pour déterminer les tendances liées au sentiment. 
 
 ## Révision et étude personnelle
 

@@ -1,22 +1,22 @@
-# Sentimentanalyse met hotelbeoordelingen
+# Sentimentanalyse van hotelbeoordelingen
 
-Nu je de dataset in detail hebt verkend, is het tijd om de kolommen te filteren en vervolgens NLP-technieken toe te passen op de dataset om nieuwe inzichten over de hotels te verkrijgen.
+Nu je de dataset in detail hebt verkend, is het tijd om de kolommen te filteren en vervolgens NLP-technieken op de dataset toe te passen om nieuwe inzichten over de hotels te verkrijgen.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Filteren & Sentimentanalyse-operaties
+### Filter- en sentimentanalysebewerkingen
 
-Zoals je waarschijnlijk hebt gemerkt, heeft de dataset een paar problemen. Sommige kolommen bevatten nutteloze informatie, andere lijken incorrect. Als ze correct zijn, is het onduidelijk hoe ze zijn berekend, en antwoorden kunnen niet onafhankelijk worden geverifieerd door je eigen berekeningen.
+Zoals je waarschijnlijk hebt gemerkt, bevat de dataset enkele problemen. Sommige kolommen bevatten nutteloze informatie, andere lijken onjuist. Als ze wel kloppen, is het onduidelijk hoe ze zijn berekend en kunnen de antwoorden niet onafhankelijk worden gecontroleerd met je eigen berekeningen.
 
-## Oefening: een beetje meer gegevensverwerking
+## Oefening: nog wat gegevens verwerken
 
-Maak de gegevens nog wat schoner. Voeg kolommen toe die later nuttig zullen zijn, wijzig de waarden in andere kolommen en verwijder bepaalde kolommen volledig.
+Maak de gegevens nog iets schoner. Voeg kolommen toe die later van pas komen, wijzig de waarden in andere kolommen en verwijder bepaalde kolommen volledig.
 
-1. Eerste verwerking van kolommen
+1. Eerste verwerking van de kolommen
 
    1. Verwijder `lat` en `lng`
 
-   2. Vervang de waarden in `Hotel_Address` door de volgende waarden (als het adres de naam van de stad en het land bevat, verander het dan naar alleen de stad en het land).
+   2. Vervang `Hotel_Address` de waarden door de volgende waarden (als het adres zowel de stad als het land bevat, verander het dan in alleen de stad en het land).
 
       Dit zijn de enige steden en landen in de dataset:
 
@@ -61,64 +61,64 @@ Maak de gegevens nog wat schoner. Voeg kolommen toe die later nuttig zullen zijn
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Nederland   |    105     |
-      | Barcelona, Spanje      |    211     |
-      | Londen, Verenigd Koninkrijk | 400   |
-      | Milaan, Italië         |    162     |
-      | Parijs, Frankrijk      |    458     |
-      | Wenen, Oostenrijk      |    158     |
+      | Amsterdam, Nederland |    105     |
+      | Barcelona, Spanje       |    211     |
+      | Londen, Verenigd Koninkrijk |    400     |
+      | Milaan, Italië           |    162     |
+      | Parijs, Frankrijk          |    458     |
+      | Wenen, Oostenrijk        |    158     |
 
-2. Verwerk Hotel Meta-review kolommen
+2. Verwerk de metakolommen met hotelbeoordelingen
 
   1. Verwijder `Additional_Number_of_Scoring`
 
   1. Vervang `Total_Number_of_Reviews` door het totale aantal beoordelingen voor dat hotel dat daadwerkelijk in de dataset staat 
 
-  1. Vervang `Average_Score` door onze eigen berekende score
+  1. Vervang `Average_Score` door onze zelf berekende score
 
   ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Verwerk reviewkolommen
+3. Verwerk de beoordelingskolommen
 
    1. Verwijder `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` en `days_since_review`
 
-   2. Behoud `Reviewer_Score`, `Negative_Review` en `Positive_Review` zoals ze zijn,
+   2. Behoud `Reviewer_Score`, `Negative_Review`, en `Positive_Review` zoals ze zijn,
      
    3. Behoud `Tags` voorlopig
 
-     - We zullen in de volgende sectie enkele aanvullende filterbewerkingen uitvoeren op de tags en daarna worden de tags verwijderd
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Verwerk reviewer kolommen
+4. Verwerk de beoordelaarskolommen
 
   1. Verwijder `Total_Number_of_Reviews_Reviewer_Has_Given`
   
   2. Behoud `Reviewer_Nationality`
 
-### Tag-kolommen
+### Tagkolommen
 
-De `Tag`-kolom is problematisch omdat het een lijst (in tekstvorm) is die in de kolom is opgeslagen. Helaas is de volgorde en het aantal subsecties in deze kolom niet altijd hetzelfde. Het is moeilijk voor een mens om de juiste zinnen te identificeren die interessant zijn, omdat er 515.000 rijen en 1427 hotels zijn, en elk heeft iets andere opties die een beoordelaar zou kunnen kiezen. Hier komt NLP goed van pas. Je kunt de tekst scannen en de meest voorkomende zinnen vinden en tellen.
+De `Tag` kolom is problematisch, omdat het een lijst is (in tekstvorm) die in de kolom is opgeslagen. Helaas zijn de volgorde en het aantal subsecties in deze kolom niet altijd hetzelfde. Het is voor een mens lastig om de juiste zinnen te vinden die relevant zijn, omdat er 515.000 rijen en 1427 hotels zijn, en elk hotel iets andere opties heeft waaruit een beoordelaar kan kiezen. Dit is waar NLP goed van pas komt. Je kunt de tekst doorzoeken en de meest voorkomende zinnen vinden en tellen.
 
-Helaas zijn we niet geïnteresseerd in losse woorden, maar in meerwoordige zinnen (bijv. *Zakenreis*). Het uitvoeren van een frequentieverdelingsalgoritme voor meerwoordige zinnen op zoveel gegevens (6762646 woorden) kan buitengewoon veel tijd kosten, maar zonder naar de gegevens te kijken, lijkt dat een noodzakelijke uitgave. Hier komt verkennende data-analyse van pas, omdat je een voorbeeld van de tags hebt gezien, zoals `[' Zakenreis  ', ' Soloreiziger ', ' Eenpersoonskamer ', ' Verbleef 5 nachten ', ' Ingediend vanaf een mobiel apparaat ']`, kun je beginnen te vragen of het mogelijk is om de verwerking die je moet doen aanzienlijk te verminderen. Gelukkig is dat zo - maar eerst moet je een paar stappen volgen om de interessante tags vast te stellen.
+Helaas zijn we niet geïnteresseerd in losse woorden, maar in woordgroepen (bijv. *Zakenreis*). Een algoritme voor de frequentieverdeling van woordgroepen uitvoeren op zoveel gegevens (6.762.646 woorden) kan buitengewoon veel tijd kosten, maar zonder naar de gegevens te kijken lijkt dat misschien een noodzakelijke investering. Hier komt verkennende gegevensanalyse goed van pas: je hebt voorbeelden gezien van tags zoals `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , dus kun je je afvragen of je de hoeveelheid verwerking aanzienlijk kunt verminderen. Gelukkig kan dat, maar eerst moet je een paar stappen volgen om te bepalen welke tags relevant zijn.
 
 ### Tags filteren
 
-Onthoud dat het doel van de dataset is om sentiment en kolommen toe te voegen die je helpen het beste hotel te kiezen (voor jezelf of misschien een klant die je vraagt een hotelaanbevelingsbot te maken). Je moet jezelf afvragen of de tags nuttig zijn of niet in de uiteindelijke dataset. Hier is een interpretatie (als je de dataset om andere redenen nodig had, zouden verschillende tags in/uit de selectie kunnen blijven):
+Bedenk dat het doel van de dataset is om sentiment en kolommen toe te voegen die je helpen het beste hotel te kiezen (voor jezelf of misschien voor een klant die je vraagt een hoteladviesbot te maken). Je moet jezelf afvragen of de tags nuttig zijn in de uiteindelijke dataset. Een mogelijke interpretatie is (als je de dataset om andere redenen nodig had, zouden andere tags misschien behouden blijven/of buiten de selectie vallen):
 
-1. Het type reis is relevant en moet blijven
-2. Het type gastgroep is belangrijk en moet blijven
-3. Het type kamer, suite of studio waarin de gast verbleef is irrelevant (alle hotels hebben in principe dezelfde kamers)
-4. Het apparaat waarop de beoordeling is ingediend is irrelevant
-5. Het aantal nachten dat de beoordelaar verbleef *zou* relevant kunnen zijn als je langere verblijven associeert met het meer waarderen van het hotel, maar dat is twijfelachtig en waarschijnlijk irrelevant
+1. Het type reis is relevant en moet behouden blijven
+2. Het type reisgezelschap is belangrijk en moet behouden blijven
+3. Het type kamer, suite of studio waarin de gast verbleef, is niet relevant (alle hotels hebben in principe dezelfde kamers)
+4. Het apparaat waarmee de beoordeling is ingediend, is niet relevant
+5. Het aantal nachten dat de beoordelaar verbleef *zou* relevant kunnen zijn als je een langer verblijf zou koppelen aan een grotere waardering voor het hotel, maar dat is vergezocht en waarschijnlijk niet relevant
 
-Samenvattend, **behoud 2 soorten tags en verwijder de andere**.
+Kortom, **behoud 2 soorten tags en verwijder de overige**.
 
-Eerst wil je de tags niet tellen totdat ze in een beter formaat zijn, dus dat betekent dat je de vierkante haken en aanhalingstekens verwijdert. Je kunt dit op verschillende manieren doen, maar je wilt de snelste manier omdat het lang kan duren om veel gegevens te verwerken. Gelukkig heeft pandas een eenvoudige manier om elk van deze stappen uit te voeren.
+Je wilt de tags eerst tellen nadat ze in een beter formaat zijn gezet. Dat betekent dat je de vierkante haakjes en aanhalingstekens moet verwijderen. Je kunt dit op verschillende manieren doen, maar kies de snelste, want het verwerken van veel gegevens kan lang duren. Gelukkig biedt pandas een eenvoudige manier om elk van deze stappen uit te voeren.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Elke tag wordt iets als: `Zakenreis, Soloreiziger, Eenpersoonskamer, Verbleef 5 nachten, Ingediend vanaf een mobiel apparaat`. 
+Elke tag wordt iets als: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Vervolgens vinden we een probleem. Sommige beoordelingen, of rijen, hebben 5 kolommen, sommige 3, sommige 6. Dit is een resultaat van hoe de dataset is gemaakt en moeilijk te corrigeren. Je wilt een frequentietelling krijgen van elke zin, maar ze staan in verschillende volgorde in elke beoordeling, dus de telling kan verkeerd zijn en een hotel krijgt mogelijk geen tag toegewezen die het verdiende.
+Vervolgens zien we een probleem. Sommige beoordelingen, oftewel rijen, hebben 5 kolommen, sommige 3 en sommige 6. Dit komt door de manier waarop de dataset is gemaakt en is lastig op te lossen. Je wilt de frequentie van elke woordgroep tellen, maar ze staan in elke beoordeling in een andere volgorde. Daardoor kan de telling onjuist zijn en krijgt een hotel misschien niet de tag toegewezen die het verdient.
 
-In plaats daarvan gebruik je de verschillende volgorde in ons voordeel, omdat elke tag meerwoordig is maar ook gescheiden door een komma! De eenvoudigste manier om dit te doen is om 6 tijdelijke kolommen te maken met elke tag ingevoegd in de kolom die overeenkomt met de volgorde in de tag. Je kunt vervolgens de 6 kolommen samenvoegen tot één grote kolom en de `value_counts()`-methode uitvoeren op de resulterende kolom. Als je dat afdrukt, zie je dat er 2428 unieke tags waren. Hier is een kleine steekproef:
+In plaats daarvan maak je gebruik van de verschillende volgordes, omdat elke tag uit meerdere woorden bestaat en de tags ook door komma's van elkaar zijn gescheiden! De eenvoudigste manier is om 6 tijdelijke kolommen te maken en elke tag in de kolom te plaatsen die overeenkomt met de volgorde van de tag. Vervolgens kun je de 6 kolommen samenvoegen tot één grote kolom en de `value_counts()` methode toepassen op de resulterende kolom. Als je die afdrukt, zie je dat er 2428 unieke tags waren. Hier is een klein voorbeeld:
 
-| Tag                            | Count  |
+| Tag                            | Aantal  |
 | ------------------------------ | ------ |
-| Vrijetijdsreis                | 417778 |
+| Vakantiereis                   | 417778 |
 | Ingediend vanaf een mobiel apparaat | 307640 |
-| Koppel                         | 252294 |
-| Verbleef 1 nacht               | 193645 |
-| Verbleef 2 nachten             | 133937 |
-| Soloreiziger                   | 108545 |
-| Verbleef 3 nachten             | 95821  |
-| Zakenreis                      | 82939  |
+| Paar                         | 252294 |
+| 1 nacht verbleven                 | 193645 |
+| 2 nachten verbleven                | 133937 |
+| Alleenreizende                  | 108545 |
+| 3 nachten verbleven                | 95821  |
+| Zakenreis                  | 82939  |
 | Groep                          | 65392  |
-| Gezin met jonge kinderen       | 61015  |
-| Verbleef 4 nachten             | 47817  |
-| Tweepersoonskamer              | 35207  |
-| Standaard tweepersoonskamer    | 32248  |
-| Superior tweepersoonskamer     | 31393  |
-| Gezin met oudere kinderen      | 26349  |
-| Deluxe tweepersoonskamer       | 24823  |
-| Tweepersoons- of twin-kamer    | 22393  |
-| Verbleef 5 nachten             | 20845  |
-| Standaard tweepersoons- of twin-kamer | 17483  |
-| Klassieke tweepersoonskamer    | 16989  |
-| Superior tweepersoons- of twin-kamer | 13570 |
-| 2 kamers                       | 12393  |
+| Gezin met jonge kinderen     | 61015  |
+| 4 nachten verbleven                | 47817  |
+| Tweepersoonskamer                    | 35207  |
+| Standaard tweepersoonskamer           | 32248  |
+| Superior tweepersoonskamer           | 31393  |
+| Gezin met oudere kinderen     | 26349  |
+| Deluxe tweepersoonskamer             | 24823  |
+| Tweepersoonskamer met tweepersoonsbed of 2 aparte bedden            | 22393  |
+| 5 nachten verbleven                | 20845  |
+| Standaard tweepersoonskamer met tweepersoonsbed of 2 aparte bedden   | 17483  |
+| Klassieke tweepersoonskamer            | 16989  |
+| Superior tweepersoonskamer met tweepersoonsbed of 2 aparte bedden   | 13570  |
+| 2 kamers                        | 12393  |
 
-Sommige van de veelvoorkomende tags zoals `Ingediend vanaf een mobiel apparaat` zijn voor ons niet nuttig, dus het kan slim zijn om ze te verwijderen voordat je de zinnen gaat tellen, maar het is zo'n snelle operatie dat je ze erin kunt laten en negeren.
+Sommige veelvoorkomende tags, zoals `Submitted from a mobile device` zijn voor ons niet nuttig. Het kan dus verstandig zijn ze te verwijderen voordat je het voorkomen van woordgroepen telt, maar dit gaat zo snel dat je ze ook kunt laten staan en negeren.
 
-### Verwijderen van tags over verblijfsduur
+### Tags voor de verblijfsduur verwijderen
 
-Het verwijderen van deze tags is stap 1, het vermindert het totale aantal tags dat moet worden overwogen enigszins. Merk op dat je ze niet uit de dataset verwijdert, maar ervoor kiest om ze niet mee te nemen als waarden om te tellen/behouden in de beoordelingsdataset.
+Het verwijderen van deze tags is stap 1 en vermindert het totale aantal tags dat moet worden overwogen enigszins. Let op: je verwijdert ze niet uit de dataset, maar kiest ervoor ze buiten beschouwing te laten bij het tellen van waarden/die in de beoordelingsdataset behouden blijven.
 
-| Verblijfsduur   | Count  |
+| Verblijfsduur   | Aantal  |
 | ---------------- | ------ |
-| Verbleef 1 nacht | 193645 |
-| Verbleef 2 nachten | 133937 |
-| Verbleef 3 nachten | 95821  |
-| Verbleef 4 nachten | 47817  |
-| Verbleef 5 nachten | 20845  |
-| Verbleef 6 nachten | 9776   |
-| Verbleef 7 nachten | 7399   |
-| Verbleef 8 nachten | 2502   |
-| Verbleef 9 nachten | 1293   |
+| 1 nacht verbleven   | 193645 |
+| 2 nachten verbleven | 133937 |
+| 3 nachten verbleven  | 95821  |
+| 4 nachten verbleven | 47817  |
+| 5 nachten verbleven  | 20845  |
+| 6 nachten verbleven | 9776   |
+| 7 nachten verbleven  | 7399   |
+| 8 nachten verbleven | 2502   |
+| 9 nachten verbleven  | 1293   |
 | ...              | ...    |
 
-Er is een enorme variëteit aan kamers, suites, studio's, appartementen enzovoort. Ze betekenen allemaal ongeveer hetzelfde en zijn niet relevant voor jou, dus verwijder ze uit de overweging.
+Er zijn enorm veel verschillende kamers, suites, studio's, appartementen enzovoort. Ze betekenen allemaal ongeveer hetzelfde en zijn voor jou niet relevant, dus laat ze buiten beschouwing.
 
-| Type kamer                  | Count |
+| Kamertype                  | Aantal |
 | ----------------------------- | ----- |
-| Tweepersoonskamer            | 35207 |
-| Standaard tweepersoonskamer  | 32248 |
-| Superior tweepersoonskamer   | 31393 |
-| Deluxe tweepersoonskamer     | 24823 |
-| Tweepersoons- of twin-kamer  | 22393 |
-| Standaard tweepersoons- of twin-kamer | 17483 |
-| Klassieke tweepersoonskamer  | 16989 |
-| Superior tweepersoons- of twin-kamer | 13570 |
+| Tweepersoonskamer                   | 35207 |
+| Standaard tweepersoonskamer         | 32248 |
+| Superior tweepersoonskamer          | 31393 |
+| Deluxe tweepersoonskamer           | 24823 |
+| Tweepersoonskamer met tweepersoonsbed of 2 aparte bedden           | 22393 |
+| Standaard tweepersoonskamer met tweepersoonsbed of 2 aparte bedden | 17483 |
+| Klassieke tweepersoonskamer           | 16989 |
+| Superior tweepersoonskamer met tweepersoonsbed of 2 aparte bedden | 13570 |
 
-Ten slotte, en dit is geweldig (omdat het niet veel verwerking kostte), blijf je over met de volgende *nuttige* tags:
+Tot slot, en dit is prettig (omdat het nauwelijks verwerking kostte), houd je de volgende *nuttige* tags over:
 
-| Tag                                           | Count  |
+| Tag                                           | Aantal  |
 | --------------------------------------------- | ------ |
-| Vrijetijdsreis                                | 417778 |
-| Koppel                                        | 252294 |
-| Soloreiziger                                  | 108545 |
-| Zakenreis                                     | 82939  |
+| Vakantiereis                                  | 417778 |
+| Paar                                        | 252294 |
+| Alleenreizende                                | 108545 |
+| Zakenreis                                 | 82939  |
 | Groep (gecombineerd met Reizigers met vrienden) | 67535  |
-| Gezin met jonge kinderen                      | 61015  |
-| Gezin met oudere kinderen                     | 26349  |
-| Met een huisdier                              | 1405   |
+| Gezin met jonge kinderen                    | 61015  |
+| Gezin met oudere kinderen                   | 26349  |
+| Met een huisdier                                   | 1405   |
 
-Je zou kunnen stellen dat `Reizigers met vrienden` min of meer hetzelfde is als `Groep`, en dat zou eerlijk zijn om de twee te combineren zoals hierboven. De code voor het identificeren van de juiste tags is [de Tags notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Je zou kunnen stellen dat `Travellers with friends` hetzelfde is als `Group` ongeveer, en dat het dus redelijk zou zijn om ze zoals hierboven samen te voegen. De code om de juiste tags te identificeren staat in [het Tags-notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-De laatste stap is om nieuwe kolommen te maken voor elk van deze tags. Vervolgens, voor elke beoordelingsrij, als de `Tag`-kolom overeenkomt met een van de nieuwe kolommen, voeg een 1 toe, zo niet, voeg een 0 toe. Het eindresultaat zal een telling zijn van hoeveel beoordelaars dit hotel (in totaal) kozen voor bijvoorbeeld zaken versus vrije tijd, of om een huisdier mee te nemen, en dit is nuttige informatie bij het aanbevelen van een hotel.
+De laatste stap is om voor elk van deze tags een nieuwe kolom te maken. Voeg vervolgens voor elke beoordelingsrij een 1 toe als de `Tag` kolom overeenkomt met een van de nieuwe kolommen, en anders een 0. Het eindresultaat is een telling van het aantal beoordelaars dat dit hotel heeft gekozen (in totaal) bijvoorbeeld voor zakenreizen versus vakanties, of om een huisdier mee te nemen. Dit is nuttige informatie bij het aanbevelen van een hotel.
 
 ```python
 # Process the Tags into new columns
@@ -225,23 +225,23 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ### Sla je bestand op
 
-Sla ten slotte de dataset op zoals deze nu is met een nieuwe naam.
+Sla de dataset ten slotte op zoals die nu is, onder een nieuwe naam.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Sentimentanalyse-operaties
+## Sentimentanalysebewerkingen
 
-In deze laatste sectie ga je sentimentanalyse toepassen op de beoordelingskolommen en de resultaten opslaan in een dataset.
+In dit laatste gedeelte pas je sentimentanalyse toe op de beoordelingskolommen en sla je de resultaten op in een dataset.
 
-## Oefening: laad en sla de gefilterde gegevens op
+## Oefening: de gefilterde gegevens laden en opslaan
 
-Merk op dat je nu de gefilterde dataset laadt die in de vorige sectie is opgeslagen, **niet** de originele dataset.
+Houd er rekening mee dat je nu de gefilterde dataset laadt die in het vorige gedeelte is opgeslagen, **niet** de oorspronkelijke dataset.
 
 ```python
 import time
@@ -264,13 +264,13 @@ df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 
 ### Stopwoorden verwijderen
 
-Als je sentimentanalyse zou uitvoeren op de negatieve en positieve beoordelingskolommen, kan dat lang duren. Getest op een krachtige testlaptop met snelle CPU, duurde het 12 - 14 minuten, afhankelijk van welke sentimentbibliotheek werd gebruikt. Dat is een (relatief) lange tijd, dus het is de moeite waard om te onderzoeken of dat kan worden versneld. 
+Sentimentanalyse uitvoeren op de negatieve en positieve beoordelingskolommen kan lang duren. Een test op een krachtige testlaptop met een snelle CPU duurde 12 tot 14 minuten, afhankelijk van de gebruikte sentimentbibliotheek. Dat is een (relatief) lange tijd, dus het is de moeite waard om te onderzoeken of dit sneller kan. 
 
-Stopwoorden verwijderen, of veelvoorkomende Engelse woorden die de sentiment van een zin niet veranderen, is de eerste stap. Door ze te verwijderen, zou de sentimentanalyse sneller moeten verlopen, maar niet minder nauwkeurig (aangezien de stopwoorden de sentiment niet beïnvloeden, maar ze vertragen wel de analyse). 
+Stopwoorden verwijderen, oftewel veelvoorkomende Engelse woorden die het sentiment van een zin niet veranderen, is de eerste stap. Door ze te verwijderen, zou de sentimentanalyse sneller moeten verlopen, zonder minder nauwkeurig te worden (omdat de stopwoorden het sentiment niet beïnvloeden, maar de analyse wel vertragen). 
 
-De langste negatieve beoordeling was 395 woorden, maar na het verwijderen van de stopwoorden zijn het er 195.
+De langste negatieve beoordeling telde 395 woorden, maar na het verwijderen van de stopwoorden zijn dat er 195.
 
-Het verwijderen van de stopwoorden is ook een snelle operatie, het verwijderen van de stopwoorden uit 2 beoordelingskolommen over 515.000 rijen duurde 3,3 seconden op het testapparaat. Het kan iets meer of minder tijd kosten voor jou, afhankelijk van de snelheid van je apparaat CPU, RAM, of je een SSD hebt of niet, en enkele andere factoren. De relatief korte duur van de operatie betekent dat als het de sentimentanalyse tijd verbetert, het de moeite waard is om te doen.
+Stopwoorden verwijderen gaat ook snel: het verwijderen ervan uit 2 beoordelingskolommen met meer dan 515.000 rijen duurde op het testapparaat 3,3 seconden. Afhankelijk van de CPU-snelheid van je apparaat, het RAM-geheugen, of je een SSD hebt en enkele andere factoren kan het iets korter of langer duren. Omdat de bewerking relatief weinig tijd kost, is het de moeite waard als ze de sentimentanalyse versnelt.
 
 ```python
 from nltk.corpus import stopwords
@@ -294,10 +294,11 @@ df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 
 ### Sentimentanalyse uitvoeren
 
-Nu moet je de sentimentanalyse berekenen voor zowel negatieve als positieve beoordelingskolommen en het resultaat opslaan in 2 nieuwe kolommen. De test van de sentiment zal zijn om het te vergelijken met de score van de beoordelaar voor dezelfde beoordeling. Bijvoorbeeld, als de sentiment denkt dat de negatieve beoordeling een sentiment van 1 had (extreem positieve sentiment) en een positieve beoordeling sentiment van 1, maar de beoordelaar gaf het hotel de laagste score mogelijk, dan komt de tekst van de beoordeling niet overeen met de score, of kon de sentimentanalyse de sentiment niet correct herkennen. Je kunt verwachten dat sommige sentiment scores volledig verkeerd zijn, en vaak zal dat verklaarbaar zijn, bijvoorbeeld de beoordeling kan extreem sarcastisch zijn: "Natuurlijk VOND ik het GEWELDIG om te slapen in een kamer zonder verwarming" en de sentimentanalyse denkt dat dat positieve sentiment is, terwijl een mens die het leest zou weten dat het sarcasme is.
-NLTK biedt verschillende sentimentanalysatoren om mee te experimenteren, en je kunt ze vervangen en zien of de sentimentanalyse meer of minder nauwkeurig is. Hier wordt de VADER-sentimentanalyse gebruikt.
+Bereken nu de sentimentanalyse voor zowel de negatieve als de positieve beoordelingskolommen en sla het resultaat op in 2 nieuwe kolommen. Je kunt de resultaten van de sentimentanalyse vergelijken met de score die de beoordelaar aan dezelfde beoordeling heeft gegeven. Als de sentimentanalyse bijvoorbeeld aangeeft dat de negatieve beoordeling een sentimentwaarde van 1 heeft (een extreem positief sentiment) en de positieve beoordeling een sentimentwaarde van 1 heeft, maar de beoordelaar het hotel de laagst mogelijke score heeft gegeven, dan komt de beoordelingstekst niet overeen met de score of heeft de sentimentanalysator het sentiment niet goed herkend. Je kunt ervan uitgaan dat sommige sentimentscores helemaal verkeerd zijn, en vaak is daar een verklaring voor. De beoordeling kan bijvoorbeeld uitermate sarcastisch zijn: "Natuurlijk vond ik het HEERLIJK om in een kamer zonder verwarming te slapen". De sentimentanalysator ziet dit dan als een positief sentiment, hoewel een mens die de tekst leest begrijpt dat het sarcasme is. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Een zuinig regelgebaseerd model voor sentimentanalyse van sociale media-tekst. Achtste Internationale Conferentie over Weblogs en Sociale Media (ICWSM-14). Ann Arbor, MI, juni 2014.
+NLTK biedt verschillende sentimentanalysatoren om mee te leren. Je kunt ze vervangen en nagaan of de sentimentanalyse min of meer nauwkeurig is. Hier wordt de VADER-sentimentanalyse gebruikt.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, juni 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Later in je programma, wanneer je klaar bent om sentiment te berekenen, kun je het toepassen op elke review als volgt:
+Later in je programma, wanneer je klaar bent om het sentiment te berekenen, kun je dit als volgt op elke recensie toepassen:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Dit duurt ongeveer 120 seconden op mijn computer, maar het zal variëren per computer. Als je de resultaten wilt afdrukken en wilt zien of het sentiment overeenkomt met de review:
+Dit duurt ongeveer 120 seconden op mijn computer, maar de duur verschilt per computer. Als je de resultaten wilt afdrukken en wilt zien of het sentiment overeenkomt met de recensie:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Het allerlaatste wat je met het bestand moet doen voordat je het in de uitdaging gebruikt, is het opslaan! Je zou ook moeten overwegen om al je nieuwe kolommen opnieuw te ordenen zodat ze gemakkelijk te gebruiken zijn (voor een mens, het is een cosmetische verandering).
+Het allerlaatste wat je met het bestand moet doen voordat je het in de uitdaging gebruikt, is het opslaan! Je kunt ook overwegen al je nieuwe kolommen anders te ordenen, zodat ze gemakkelijker te gebruiken zijn (voor een mens is dit een cosmetische aanpassing).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Je moet de volledige code uitvoeren voor [het analysenotebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (nadat je [je filternotebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) hebt uitgevoerd om het bestand Hotel_Reviews_Filtered.csv te genereren).
+Je moet de volledige code uitvoeren voor [het analyse-notitieboek](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (nadat je [je filternotitieboek hebt uitgevoerd](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) om het Hotel_Reviews_Filtered.csv-bestand te genereren).
 
-Samenvattend, de stappen zijn:
+Samengevat zijn de stappen:
 
-1. Het originele datasetbestand **Hotel_Reviews.csv** wordt onderzocht in de vorige les met [het verkenningsnotebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv wordt gefilterd door [het filternotebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb), wat resulteert in **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv wordt verwerkt door [het sentimentanalysenotebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb), wat resulteert in **Hotel_Reviews_NLP.csv**
-4. Gebruik Hotel_Reviews_NLP.csv in de NLP-uitdaging hieronder
+1. Het oorspronkelijke datasetbestand **Hotel_Reviews.csv** wordt in de vorige les verkend met [het verkenningsnotitieboek](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv wordt gefilterd met [het filternotitieboek](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) wat resulteert in **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv wordt verwerkt met [het sentimentanalyse-notitieboek](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) wat resulteert in **Hotel_Reviews_NLP.csv**
+4. Gebruik Hotel_Reviews_NLP.csv in de onderstaande NLP Challenge
 
 ### Conclusie
 
-Toen je begon, had je een dataset met kolommen en gegevens, maar niet alles kon worden geverifieerd of gebruikt. Je hebt de gegevens verkend, gefilterd wat je niet nodig hebt, tags omgezet in iets bruikbaars, je eigen gemiddelden berekend, enkele sentimentkolommen toegevoegd en hopelijk interessante dingen geleerd over het verwerken van natuurlijke tekst.
+Toen je begon, had je een dataset met kolommen en gegevens, maar niet alles daarvan kon worden geverifieerd of gebruikt. Je hebt de gegevens verkend, weggefilterd wat je niet nodig had, tags omgezet in iets bruikbaars, je eigen gemiddelden berekend en enkele sentimentkolommen toegevoegd. Hopelijk heb je ook interessante dingen geleerd over het verwerken van natuurlijke tekst.
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Uitdaging
 
-Nu je je dataset hebt geanalyseerd op sentiment, kijk of je strategieën kunt gebruiken die je in deze cursus hebt geleerd (clustering, misschien?) om patronen rond sentiment te bepalen.
+Nu je dataset is geanalyseerd op sentiment, kun je proberen strategieën te gebruiken die je in dit curriculum hebt geleerd (misschien clustering?) om patronen in het sentiment vast te stellen. 
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
 Volg [deze Learn-module](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) om meer te leren en verschillende tools te gebruiken om sentiment in tekst te verkennen.
-
-## Opdracht
+## Opdracht 
 
 [Probeer een andere dataset](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

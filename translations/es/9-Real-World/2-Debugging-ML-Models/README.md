@@ -1,175 +1,178 @@
-# Posdata: Depuración de modelos de aprendizaje automático utilizando componentes del panel de IA Responsable
+# Posdata: Depuración de modelos en el aprendizaje automático mediante componentes del panel de IA responsable
+ 
 
-## [Cuestionario previo a la clase](https://ff-quizzes.netlify.app/en/ml/)
-
+## [Cuestionario previo a la lección](https://ff-quizzes.netlify.app/en/ml/)
+ 
 ## Introducción
 
-El aprendizaje automático impacta nuestra vida cotidiana. La IA está encontrando su lugar en algunos de los sistemas más importantes que nos afectan como individuos y como sociedad, desde la atención médica, las finanzas, la educación y el empleo. Por ejemplo, los sistemas y modelos están involucrados en tareas de toma de decisiones diarias, como diagnósticos médicos o detección de fraudes. En consecuencia, los avances en IA junto con su adopción acelerada están siendo recibidos con expectativas sociales en evolución y una creciente regulación en respuesta. Constantemente vemos áreas donde los sistemas de IA no cumplen con las expectativas; exponen nuevos desafíos; y los gobiernos están comenzando a regular las soluciones de IA. Por lo tanto, es importante que estos modelos sean analizados para proporcionar resultados justos, confiables, inclusivos, transparentes y responsables para todos.
+El aprendizaje automático influye en nuestra vida cotidiana. La IA está llegando a algunos de los sistemas más importantes que nos afectan tanto a nivel individual como social, desde la atención sanitaria, las finanzas, la educación y el empleo. Por ejemplo, los sistemas y modelos intervienen en tareas cotidianas de toma de decisiones, como los diagnósticos médicos o la detección de fraudes. En consecuencia, los avances en IA y su rápida adopción se enfrentan a expectativas sociales cambiantes y a una regulación cada vez mayor. Vemos constantemente ámbitos en los que los sistemas de IA no cumplen las expectativas; plantean nuevos desafíos; y los gobiernos empiezan a regular las soluciones de IA. Por eso, es importante analizar estos modelos para ofrecer resultados justos, fiables, inclusivos, transparentes y responsables para todos.
 
-En este plan de estudios, exploraremos herramientas prácticas que pueden utilizarse para evaluar si un modelo tiene problemas relacionados con la IA Responsable. Las técnicas tradicionales de depuración de aprendizaje automático tienden a basarse en cálculos cuantitativos como la precisión agregada o la pérdida promedio de error. Imagina lo que puede suceder cuando los datos que estás utilizando para construir estos modelos carecen de ciertos grupos demográficos, como raza, género, visión política, religión, o representan desproporcionadamente dichos grupos demográficos. ¿Qué sucede cuando la salida del modelo se interpreta como favorable para algún grupo demográfico? Esto puede introducir una representación excesiva o insuficiente de estos grupos sensibles, lo que resulta en problemas de equidad, inclusión o confiabilidad del modelo. Otro factor es que los modelos de aprendizaje automático son considerados cajas negras, lo que dificulta entender y explicar qué impulsa las predicciones de un modelo. Todos estos son desafíos que enfrentan los científicos de datos y desarrolladores de IA cuando no tienen herramientas adecuadas para depurar y evaluar la equidad o confiabilidad de un modelo.
+En este plan de estudios, veremos herramientas prácticas que pueden utilizarse para evaluar si un modelo presenta problemas de IA responsable. Las técnicas tradicionales de depuración del aprendizaje automático suelen basarse en cálculos cuantitativos, como la precisión agregada o el error promedio. Imagina lo que puede ocurrir si los datos que utilizas para crear estos modelos carecen de ciertos grupos demográficos, como los definidos por raza, género, opinión política o religión, o los representan de manera desproporcionada. ¿Y qué pasa cuando se interpreta que el resultado del modelo favorece a algún grupo demográfico? Esto puede dar lugar a una representación excesiva o insuficiente de estos grupos de características sensibles, lo que provoca problemas de equidad, inclusión o fiabilidad en el modelo. Otro factor es que los modelos de aprendizaje automático se consideran cajas negras, lo que dificulta comprender y explicar qué determina sus predicciones. Todos estos son desafíos a los que se enfrentan los científicos de datos y los desarrolladores de IA cuando no disponen de herramientas adecuadas para depurar y evaluar la equidad o la fiabilidad de un modelo.
 
-En esta lección, aprenderás a depurar tus modelos utilizando:
+En esta lección, aprenderás a depurar tus modelos mediante:
 
-- **Análisis de errores**: identificar dónde en la distribución de tus datos el modelo tiene altas tasas de error.
-- **Visión general del modelo**: realizar análisis comparativos entre diferentes cohortes de datos para descubrir disparidades en las métricas de rendimiento de tu modelo.
-- **Análisis de datos**: investigar dónde podría haber una representación excesiva o insuficiente de tus datos que pueda sesgar tu modelo para favorecer un grupo demográfico sobre otro.
-- **Importancia de las características**: comprender qué características están impulsando las predicciones de tu modelo a nivel global o local.
+-	**Análisis de errores**: identificar en qué partes de la distribución de los datos el modelo presenta tasas de error elevadas.
+-	**Información general del modelo**: realizar análisis comparativos entre distintos grupos de datos para descubrir disparidades en las métricas de rendimiento del modelo.
+-	**Análisis de datos**: investigar si hay una representación excesiva o insuficiente de los datos que pueda sesgar el modelo para favorecer a un grupo demográfico frente a otro.
+-	**Importancia de las características**: comprender qué características determinan las predicciones del modelo a nivel global o local.
 
-## Prerrequisito
+## Requisitos previos
 
-Como prerrequisito, revisa [Herramientas de IA Responsable para desarrolladores](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Como requisito previo, consulta la reseña [Herramientas de IA responsable para desarrolladores](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif sobre herramientas de IA Responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF sobre las herramientas de IA responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Análisis de errores
 
-Las métricas tradicionales de rendimiento de modelos utilizadas para medir la precisión son principalmente cálculos basados en predicciones correctas frente a incorrectas. Por ejemplo, determinar que un modelo es preciso el 89% del tiempo con una pérdida de error de 0.001 puede considerarse un buen rendimiento. Los errores a menudo no se distribuyen uniformemente en tu conjunto de datos subyacente. Puedes obtener una puntuación de precisión del modelo del 89%, pero descubrir que hay diferentes regiones de tus datos en las que el modelo falla el 42% del tiempo. La consecuencia de estos patrones de falla con ciertos grupos de datos puede llevar a problemas de equidad o confiabilidad. Es esencial comprender las áreas donde el modelo está funcionando bien o no. Las regiones de datos donde hay un alto número de inexactitudes en tu modelo pueden resultar ser un grupo demográfico importante.
+Las métricas tradicionales de rendimiento de modelos que se utilizan para medir la precisión se basan principalmente en cálculos de predicciones correctas frente a incorrectas. Por ejemplo, considerar que un modelo tiene una precisión del 89 % y un error de 0,001 puede indicar un buen rendimiento. Los errores no suelen distribuirse uniformemente en el conjunto de datos subyacente. Puede que el modelo obtenga una puntuación de precisión del 89 %, pero que descubras distintas regiones de los datos en las que falla el 42 % de las veces. Las consecuencias de estos patrones de fallo en determinados grupos de datos pueden causar problemas de equidad o fiabilidad. Es fundamental comprender en qué áreas el modelo funciona bien y en cuáles no. Las regiones de datos en las que hay un gran número de inexactitudes en el modelo pueden corresponder a un grupo demográfico importante.  
 
-![Analizar y depurar errores del modelo](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analizar y depurar los errores del modelo](../../../../translated_images/es/ea-error-distribution.117452e1177c1dd8.webp)
 
-El componente de Análisis de Errores en el panel de IA Responsable ilustra cómo se distribuyen las fallas del modelo entre varios cohortes con una visualización en forma de árbol. Esto es útil para identificar características o áreas donde hay una alta tasa de error en tu conjunto de datos. Al observar de dónde provienen la mayoría de las inexactitudes del modelo, puedes comenzar a investigar la causa raíz. También puedes crear cohortes de datos para realizar análisis. Estos cohortes de datos ayudan en el proceso de depuración para determinar por qué el rendimiento del modelo es bueno en un cohorte pero erróneo en otro.
+El componente Análisis de errores del panel de RAI muestra, mediante una visualización en forma de árbol, cómo se distribuyen los fallos del modelo entre distintos grupos. Esto resulta útil para identificar características o áreas en las que el conjunto de datos presenta una tasa de error elevada. Al ver de dónde provienen la mayoría de las inexactitudes del modelo, puedes empezar a investigar la causa raíz. También puedes crear grupos de datos para analizarlos. Estos grupos ayudan en el proceso de depuración a determinar por qué el rendimiento del modelo es bueno en un grupo, pero deficiente en otro.   
 
-![Análisis de errores](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Análisis de errores](../../../../translated_images/es/ea-error-cohort.6886209ea5d438c4.webp)
 
-Los indicadores visuales en el mapa del árbol ayudan a localizar las áreas problemáticas más rápidamente. Por ejemplo, cuanto más oscuro sea el tono de rojo en un nodo del árbol, mayor será la tasa de error.
+Los indicadores visuales del mapa de árbol permiten localizar más rápidamente las áreas problemáticas. Por ejemplo, cuanto más oscuro sea el tono rojo de un nodo del árbol, mayor será la tasa de error.  
 
-El mapa de calor es otra funcionalidad de visualización que los usuarios pueden utilizar para investigar la tasa de error utilizando una o dos características para encontrar un contribuyente a los errores del modelo en todo el conjunto de datos o cohortes.
+El mapa de calor es otra función de visualización que se puede utilizar para investigar la tasa de error mediante una o dos características y encontrar factores que contribuyan a los errores del modelo en todo el conjunto de datos o en determinados grupos.
 
-![Mapa de calor de análisis de errores](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Mapa de calor del análisis de errores](../../../../translated_images/es/ea-heatmap.8d27185e28cee383.webp)
 
-Utiliza el análisis de errores cuando necesites:
+Usa el análisis de errores cuando necesites:
 
-* Obtener una comprensión profunda de cómo se distribuyen las fallas del modelo en un conjunto de datos y en varias dimensiones de entrada y características.
-* Desglosar las métricas de rendimiento agregadas para descubrir automáticamente cohortes erróneos que informen tus pasos de mitigación específicos.
+* Comprender a fondo cómo se distribuyen los fallos del modelo en un conjunto de datos y en varias dimensiones de entrada y características.
+* Desglosar las métricas de rendimiento agregadas para descubrir automáticamente grupos con errores y orientar las medidas de mitigación específicas.
 
-## Visión general del modelo
+## Información general del modelo
 
-Evaluar el rendimiento de un modelo de aprendizaje automático requiere obtener una comprensión holística de su comportamiento. Esto puede lograrse revisando más de una métrica, como tasa de error, precisión, recall, precisión o MAE (Error Absoluto Medio) para encontrar disparidades entre las métricas de rendimiento. Una métrica de rendimiento puede parecer excelente, pero las inexactitudes pueden exponerse en otra métrica. Además, comparar las métricas para encontrar disparidades en todo el conjunto de datos o cohortes ayuda a arrojar luz sobre dónde el modelo está funcionando bien o no. Esto es especialmente importante para observar el rendimiento del modelo entre características sensibles frente a insensibles (por ejemplo, raza, género o edad del paciente) para descubrir posibles problemas de equidad que pueda tener el modelo. Por ejemplo, descubrir que el modelo es más erróneo en un cohorte que tiene características sensibles puede revelar posibles problemas de equidad en el modelo.
+Evaluar el rendimiento de un modelo de aprendizaje automático requiere obtener una comprensión integral de su comportamiento. Para ello, se puede revisar más de una métrica, como la tasa de error, la precisión, la recuperación, la precisión positiva o el MAE (error absoluto medio) para encontrar disparidades entre las métricas de rendimiento. Una métrica puede parecer excelente, pero otra puede revelar inexactitudes. Además, comparar las métricas para detectar disparidades en todo el conjunto de datos o entre grupos ayuda a comprender dónde funciona bien el modelo y dónde no. Esto es especialmente importante para observar el rendimiento del modelo entre características sensibles y no sensibles (por ejemplo, raza, género o edad del paciente) y descubrir posibles inequidades en el modelo. Por ejemplo, descubrir que el modelo comete más errores en un grupo que presenta características sensibles puede revelar posibles inequidades.
 
-El componente de Visión General del Modelo del panel de IA Responsable ayuda no solo a analizar las métricas de rendimiento de la representación de datos en un cohorte, sino que también brinda a los usuarios la capacidad de comparar el comportamiento del modelo entre diferentes cohortes.
+El componente Información general del modelo del panel de RAI no solo ayuda a analizar las métricas de rendimiento de la representación de datos de un grupo, sino que también permite comparar el comportamiento del modelo entre distintos grupos.
 
-![Cohortes de conjuntos de datos - visión general del modelo en el panel de IA Responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Grupos de datos: información general del modelo en el panel de RAI](../../../../translated_images/es/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-La funcionalidad de análisis basada en características del componente permite a los usuarios reducir subgrupos de datos dentro de una característica particular para identificar anomalías a nivel granular. Por ejemplo, el panel tiene inteligencia integrada para generar automáticamente cohortes para una característica seleccionada por el usuario (por ejemplo, *"time_in_hospital < 3"* o *"time_in_hospital >= 7"*). Esto permite al usuario aislar una característica particular de un grupo de datos más grande para ver si es un factor clave en los resultados erróneos del modelo.
+La función de análisis basado en características del componente permite a los usuarios acotar subgrupos de datos dentro de una característica concreta para identificar anomalías con un nivel de detalle minucioso. Por ejemplo, el panel tiene inteligencia integrada para generar automáticamente grupos según la característica que seleccione el usuario (p. ej., *"time_in_hospital < 3"* o *"time_in_hospital >= 7"*). Esto permite aislar una característica específica de un grupo de datos más amplio para determinar si influye de manera importante en los resultados erróneos del modelo.
 
-![Cohortes de características - visión general del modelo en el panel de IA Responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Grupos de características: información general del modelo en el panel de RAI](../../../../translated_images/es/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-El componente de Visión General del Modelo admite dos clases de métricas de disparidad:
+El componente Información general del modelo admite dos clases de métricas de disparidad:
 
-**Disparidad en el rendimiento del modelo**: Este conjunto de métricas calcula la disparidad (diferencia) en los valores de la métrica de rendimiento seleccionada entre subgrupos de datos. Aquí hay algunos ejemplos:
+**Disparidad en el rendimiento del modelo**: Estos conjuntos de métricas calculan la disparidad (diferencia) entre los valores de la métrica de rendimiento seleccionada en distintos subgrupos de datos. Estos son algunos ejemplos:
 
 * Disparidad en la tasa de precisión
 * Disparidad en la tasa de error
-* Disparidad en la precisión
-* Disparidad en el recall
+* Disparidad en la precisión positiva
+* Disparidad en la recuperación
 * Disparidad en el error absoluto medio (MAE)
 
-**Disparidad en la tasa de selección**: Esta métrica contiene la diferencia en la tasa de selección (predicción favorable) entre subgrupos. Un ejemplo de esto es la disparidad en las tasas de aprobación de préstamos. La tasa de selección significa la fracción de puntos de datos en cada clase clasificados como 1 (en clasificación binaria) o la distribución de valores de predicción (en regresión).
+**Disparidad en la tasa de selección**: Esta métrica incluye la diferencia en la tasa de selección (predicción favorable) entre subgrupos. Un ejemplo es la disparidad en las tasas de aprobación de préstamos. La tasa de selección es la fracción de puntos de datos de cada clase clasificados como 1 (en la clasificación binaria) o la distribución de los valores de predicción (en la regresión).
 
 ## Análisis de datos
 
-> "Si torturas los datos lo suficiente, confesarán cualquier cosa" - Ronald Coase
+> «Si torturas los datos lo suficiente, confesarán cualquier cosa» - Ronald Coase
 
-Esta afirmación suena extrema, pero es cierto que los datos pueden manipularse para respaldar cualquier conclusión. Tal manipulación a veces puede ocurrir de manera no intencional. Como humanos, todos tenemos sesgos, y a menudo es difícil saber conscientemente cuándo estás introduciendo sesgos en los datos. Garantizar la equidad en la IA y el aprendizaje automático sigue siendo un desafío complejo.
+Esta afirmación parece extrema, pero es cierto que los datos se pueden manipular para respaldar cualquier conclusión. A veces, esta manipulación puede ocurrir involuntariamente. Como seres humanos, todos tenemos sesgos y, a menudo, es difícil reconocer conscientemente cuándo los estamos introduciendo en los datos. Garantizar la equidad en la IA y el aprendizaje automático sigue siendo un desafío complejo. 
 
-Los datos son un gran punto ciego para las métricas tradicionales de rendimiento de modelos. Puedes tener puntuaciones de precisión altas, pero esto no siempre refleja el sesgo subyacente en los datos que podría estar en tu conjunto de datos. Por ejemplo, si un conjunto de datos de empleados tiene un 27% de mujeres en puestos ejecutivos en una empresa y un 73% de hombres en el mismo nivel, un modelo de IA para publicidad de empleo entrenado con estos datos puede dirigirse principalmente a una audiencia masculina para puestos de alto nivel. Tener este desequilibrio en los datos sesgó la predicción del modelo para favorecer un género. Esto revela un problema de equidad donde hay un sesgo de género en el modelo de IA.
+Los datos son un gran punto ciego de las métricas tradicionales de rendimiento de los modelos. Puede que obtengas puntuaciones de precisión elevadas, pero esto no siempre refleja el sesgo subyacente que podría haber en el conjunto de datos. Por ejemplo, si un conjunto de datos de empleados indica que el 27 % de los puestos directivos de una empresa los ocupan mujeres y el 73 % hombres, un modelo de IA para anuncios de empleo entrenado con estos datos podría dirigirse principalmente a hombres para puestos de alto nivel. Este desequilibrio en los datos sesgó las predicciones del modelo para favorecer a un género. Esto revela un problema de equidad: existe un sesgo de género en el modelo de IA.  
 
-El componente de Análisis de Datos en el panel de IA Responsable ayuda a identificar áreas donde hay una representación excesiva o insuficiente en el conjunto de datos. Ayuda a los usuarios a diagnosticar la causa raíz de errores y problemas de equidad introducidos por desequilibrios en los datos o la falta de representación de un grupo de datos particular. Esto brinda a los usuarios la capacidad de visualizar conjuntos de datos basados en resultados predichos y reales, grupos de errores y características específicas. A veces, descubrir un grupo de datos subrepresentado también puede revelar que el modelo no está aprendiendo bien, de ahí las altas inexactitudes. Tener un modelo con sesgo en los datos no solo es un problema de equidad, sino que muestra que el modelo no es inclusivo ni confiable.
+El componente Análisis de datos del panel de RAI ayuda a identificar áreas en las que hay una representación excesiva o insuficiente en el conjunto de datos. Ayuda a los usuarios a diagnosticar la causa raíz de los errores y los problemas de equidad introducidos por desequilibrios en los datos o por la falta de representación de un grupo específico. Esto permite visualizar los conjuntos de datos en función de los resultados previstos y reales, los grupos de errores y características concretas. A veces, descubrir que un grupo de datos está infrarrepresentado también puede revelar que el modelo no está aprendiendo bien, lo que explica la elevada cantidad de inexactitudes. Un modelo con sesgo en los datos no solo plantea un problema de equidad, sino que también demuestra que no es inclusivo ni fiable.
 
-![Componente de análisis de datos en el panel de IA Responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Componente Análisis de datos del panel de RAI](../../../../translated_images/es/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Utiliza el análisis de datos cuando necesites:
 
-* Explorar las estadísticas de tu conjunto de datos seleccionando diferentes filtros para dividir tus datos en diferentes dimensiones (también conocidas como cohortes).
-* Comprender la distribución de tu conjunto de datos entre diferentes cohortes y grupos de características.
-* Determinar si tus hallazgos relacionados con equidad, análisis de errores y causalidad (derivados de otros componentes del panel) son resultado de la distribución de tu conjunto de datos.
-* Decidir en qué áreas recolectar más datos para mitigar errores que provienen de problemas de representación, ruido en las etiquetas, ruido en las características, sesgo en las etiquetas y factores similares.
+Usa el análisis de datos cuando necesites:
+
+* Explorar las estadísticas del conjunto de datos seleccionando distintos filtros para dividir los datos en varias dimensiones (también conocidos como grupos).
+* Comprender la distribución del conjunto de datos entre distintos grupos y grupos de características.
+* Determinar si tus conclusiones relacionadas con la equidad, el análisis de errores y la causalidad (obtenidas a partir de otros componentes del panel) son consecuencia de la distribución de tu conjunto de datos.
+* Decidir en qué áreas recopilar más datos para mitigar los errores derivados de problemas de representación, ruido en las etiquetas, ruido en las características, sesgo en las etiquetas y factores similares.
 
 ## Interpretabilidad del modelo
 
-Los modelos de aprendizaje automático tienden a ser cajas negras. Comprender qué características clave de los datos impulsan la predicción de un modelo puede ser un desafío. Es importante proporcionar transparencia sobre por qué un modelo hace una determinada predicción. Por ejemplo, si un sistema de IA predice que un paciente diabético está en riesgo de ser readmitido en un hospital en menos de 30 días, debería poder proporcionar datos de apoyo que llevaron a su predicción. Tener indicadores de datos de apoyo aporta transparencia para ayudar a los médicos o hospitales a tomar decisiones bien informadas. Además, poder explicar por qué un modelo hizo una predicción para un paciente individual permite responsabilidad con las regulaciones de salud. Cuando utilizas modelos de aprendizaje automático de maneras que afectan la vida de las personas, es crucial comprender y explicar qué influye en el comportamiento de un modelo. La explicabilidad e interpretabilidad del modelo ayuda a responder preguntas en escenarios como:
+Los modelos de aprendizaje automático suelen ser cajas negras. Comprender qué características clave de los datos determinan las predicciones de un modelo puede ser difícil. Es importante explicar de forma transparente por qué un modelo hace una predicción concreta. Por ejemplo, si un sistema de IA predice que un paciente diabético corre el riesgo de volver a ingresar en el hospital en menos de 30 días, debería poder proporcionar los datos que respaldan esa predicción. Contar con indicadores de respaldo aporta transparencia y ayuda a los profesionales clínicos o a los hospitales a tomar decisiones bien fundamentadas. Además, poder explicar por qué un modelo hizo una predicción para un paciente concreto facilita la rendición de cuentas en relación con las normativas sanitarias. Cuando se utilizan modelos de aprendizaje automático de maneras que afectan la vida de las personas, es fundamental comprender y explicar qué influye en el comportamiento del modelo. La explicabilidad y la interpretabilidad de los modelos ayudan a responder preguntas en situaciones como las siguientes:
 
-* Depuración del modelo: ¿Por qué mi modelo cometió este error? ¿Cómo puedo mejorar mi modelo?
-* Colaboración humano-IA: ¿Cómo puedo entender y confiar en las decisiones del modelo?
-* Cumplimiento normativo: ¿Cumple mi modelo con los requisitos legales?
+* Depuración de modelos: ¿Por qué cometió este error mi modelo? ¿Cómo puedo mejorarlo?
+* Colaboración entre personas e IA: ¿Cómo puedo comprender y confiar en las decisiones del modelo?
+* Cumplimiento normativo: ¿Cumple mi modelo los requisitos legales?
 
-El componente de Importancia de las Características del panel de IA Responsable te ayuda a depurar y obtener una comprensión integral de cómo un modelo hace predicciones. También es una herramienta útil para profesionales de aprendizaje automático y tomadores de decisiones para explicar y mostrar evidencia de las características que influyen en el comportamiento de un modelo para el cumplimiento normativo. Los usuarios pueden explorar explicaciones globales y locales para validar qué características impulsan la predicción de un modelo. Las explicaciones globales enumeran las principales características que afectaron la predicción general de un modelo. Las explicaciones locales muestran qué características llevaron a la predicción de un modelo para un caso individual. La capacidad de evaluar explicaciones locales también es útil para depurar o auditar un caso específico para comprender mejor y explicar por qué un modelo hizo una predicción precisa o inexacta.
+El componente Importancia de las características del panel de RAI te ayuda a depurar y comprender en profundidad cómo hace predicciones un modelo. También es una herramienta útil para profesionales del aprendizaje automático y responsables de la toma de decisiones que necesitan explicar y mostrar pruebas de las características que influyen en el comportamiento de un modelo para cumplir las normativas. A continuación, los usuarios pueden explorar explicaciones globales y locales para validar qué características determinan las predicciones del modelo. Las explicaciones globales enumeran las principales características que afectaron las predicciones generales del modelo. Las explicaciones locales muestran qué características determinaron la predicción del modelo para un caso individual. La posibilidad de evaluar explicaciones locales también ayuda a depurar o auditar un caso concreto para comprender e interpretar mejor por qué el modelo hizo una predicción correcta o incorrecta. 
 
-![Componente de importancia de características en el panel de IA Responsable](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Componente Importancia de las características del panel de RAI](../../../../translated_images/es/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Explicaciones globales: Por ejemplo, ¿qué características afectan el comportamiento general de un modelo de readmisión hospitalaria para pacientes diabéticos?
-* Explicaciones locales: Por ejemplo, ¿por qué se predijo que un paciente diabético mayor de 60 años con hospitalizaciones previas sería readmitido o no readmitido dentro de los 30 días en un hospital?
+* Explicaciones globales: por ejemplo, ¿qué características afectan al comportamiento general de un modelo que predice los reingresos hospitalarios por diabetes?
+* Explicaciones locales: por ejemplo, ¿por qué se predijo que un paciente diabético mayor de 60 años con hospitalizaciones previas volvería o no volvería al hospital en un plazo de 30 días?
 
-En el proceso de depuración al examinar el rendimiento de un modelo entre diferentes cohortes, la Importancia de las Características muestra qué nivel de impacto tiene una característica en los cohortes. Ayuda a revelar anomalías al comparar el nivel de influencia que tiene la característica en impulsar las predicciones erróneas de un modelo. El componente de Importancia de las Características puede mostrar qué valores en una característica influyeron positiva o negativamente en el resultado del modelo. Por ejemplo, si un modelo hizo una predicción inexacta, el componente te da la capacidad de profundizar y señalar qué características o valores de características impulsaron la predicción. Este nivel de detalle no solo ayuda en la depuración, sino que proporciona transparencia y responsabilidad en situaciones de auditoría. Finalmente, el componente puede ayudarte a identificar problemas de equidad. Para ilustrar, si una característica sensible como etnia o género tiene una alta influencia en impulsar la predicción de un modelo, esto podría ser un indicio de sesgo racial o de género en el modelo.
+Durante la depuración, al examinar el rendimiento de un modelo en distintos grupos, Importancia de las características muestra el grado de impacto que tiene una característica en cada grupo. Ayuda a revelar anomalías al comparar el grado de influencia de la característica en las predicciones erróneas del modelo. El componente Importancia de las características puede mostrar qué valores de una característica influyeron positiva o negativamente en el resultado del modelo. Por ejemplo, si el modelo hizo una predicción inexacta, el componente permite profundizar en el análisis y determinar qué características o valores de características dieron lugar a esa predicción. Este nivel de detalle no solo ayuda a depurar, sino que también aporta transparencia y responsabilidad en las auditorías. Por último, el componente puede ayudarte a identificar problemas de equidad. Por ejemplo, si una característica sensible, como el origen étnico o el género, influye mucho en la predicción del modelo, esto podría ser indicio de sesgo racial o de género.
 
-![Importancia de características](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Importancia de las características](../../../../translated_images/es/9-features-influence.3ead3d3f68a84029.webp)
 
-Utiliza la interpretabilidad cuando necesites:
+Usa la interpretabilidad cuando necesites:
 
-* Determinar qué tan confiables son las predicciones de tu sistema de IA al comprender qué características son más importantes para las predicciones.
-* Abordar la depuración de tu modelo al comprenderlo primero e identificar si el modelo está utilizando características saludables o simplemente correlaciones falsas.
-* Descubrir posibles fuentes de inequidad al comprender si el modelo está basando sus predicciones en características sensibles o en características altamente correlacionadas con ellas.
-* Generar confianza en las decisiones de tu modelo al generar explicaciones locales para ilustrar sus resultados.
-* Completar una auditoría regulatoria de un sistema de IA para validar modelos y monitorear el impacto de las decisiones del modelo en las personas.
+* Determinar cuán fiables son las predicciones de tu sistema de IA comprendiendo qué características son más importantes para realizarlas.
+* Abordar la depuración de tu modelo empezando por comprenderlo e identificar si utiliza características relevantes o simplemente correlaciones falsas.
+* Descubrir posibles fuentes de inequidad determinando si el modelo basa sus predicciones en características sensibles o en características muy correlacionadas con ellas.
+* Generar confianza de los usuarios en las decisiones de tu modelo mediante explicaciones locales que ilustren sus resultados.
+* Completar una auditoría normativa de un sistema de IA para validar los modelos y supervisar el impacto de sus decisiones en las personas.
 
 ## Conclusión
 
-Todos los componentes del panel de IA Responsable son herramientas prácticas para ayudarte a construir modelos de aprendizaje automático que sean menos perjudiciales y más confiables para la sociedad. Mejoran la prevención de amenazas a los derechos humanos; la discriminación o exclusión de ciertos grupos de oportunidades de vida; y el riesgo de daño físico o psicológico. También ayudan a generar confianza en las decisiones de tu modelo al generar explicaciones locales para ilustrar sus resultados. Algunos de los posibles daños pueden clasificarse como:
+Todos los componentes del panel de RAI son herramientas prácticas que ayudan a crear modelos de aprendizaje automático menos perjudiciales y más fiables para la sociedad. Contribuyen a prevenir las amenazas a los derechos humanos, la discriminación o exclusión de determinados grupos respecto a oportunidades vitales y el riesgo de daño físico o psicológico. También ayudan a generar confianza en las decisiones del modelo mediante explicaciones locales que ilustran sus resultados. Algunos de los daños potenciales se pueden clasificar como:
 
-- **Asignación**, si un género o etnia, por ejemplo, es favorecido sobre otro.
-- **Calidad del servicio**. Si entrenas los datos para un escenario específico pero la realidad es mucho más compleja, esto lleva a un servicio de bajo rendimiento.
-- **Estereotipos**. Asociar un grupo dado con atributos preasignados.
-- **Denigración**. Criticar injustamente y etiquetar algo o alguien.
-- **Sobre- o sub-representación**. La idea es que un cierto grupo no se vea en una determinada profesión, y cualquier servicio o función que siga promoviendo eso está contribuyendo al daño.
+- **Asignación**, si, por ejemplo, se favorece un género o grupo étnico frente a otro.
+- **Calidad del servicio**. Si entrenas los datos para un escenario concreto, pero la realidad es mucho más compleja, el servicio tendrá un rendimiento deficiente.
+- **Estereotipos**. Asociar un grupo determinado con atributos preasignados.
+- **Denigración**. Criticar y etiquetar injustamente algo o a alguien.
+- **Representación excesiva o insuficiente**. La idea es que cierto grupo no está representado en determinada profesión, y cualquier servicio o función que siga promoviendo esto contribuye al daño.
 
-### Azure RAI dashboard
+### Panel de control RAI de Azure
+ 
+[Panel de control RAI de Azure](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) se basa en herramientas de código abierto desarrolladas por destacadas instituciones académicas y organizaciones, entre ellas Microsoft, y son fundamentales para que los científicos de datos y los desarrolladores de IA comprendan mejor el comportamiento de los modelos, descubran problemas indeseables en los modelos de IA y los mitiguen.
 
-[Azure RAI dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) está construido sobre herramientas de código abierto desarrolladas por instituciones académicas y organizaciones líderes, incluyendo Microsoft. Estas herramientas son fundamentales para que los científicos de datos y desarrolladores de IA comprendan mejor el comportamiento de los modelos, descubran y mitiguen problemas indeseables en los modelos de IA.
+- Aprende a usar los distintos componentes consultando la [documentación del panel de control RAI.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Aprende cómo usar los diferentes componentes consultando la [documentación del RAI dashboard.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Consulta algunos [notebooks de ejemplo del RAI dashboard](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) para depurar escenarios de IA más responsables en Azure Machine Learning.
-
+- Consulta algunos [cuadernos de ejemplo del panel de control RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) para depurar más situaciones de IA responsable en Azure Machine Learning. 
+  
 ---
-## 🚀 Desafío
+## 🚀 Desafío 
+ 
+Para evitar que se introduzcan sesgos estadísticos o de datos desde el principio, debemos: 
 
-Para evitar que se introduzcan sesgos estadísticos o de datos desde el principio, deberíamos:
+- contar con personas de diversos orígenes y perspectivas que trabajen en los sistemas 
+- invertir en conjuntos de datos que reflejen la diversidad de nuestra sociedad 
+- desarrollar mejores métodos para detectar y corregir los sesgos cuando se produzcan 
 
-- contar con una diversidad de antecedentes y perspectivas entre las personas que trabajan en los sistemas
-- invertir en conjuntos de datos que reflejen la diversidad de nuestra sociedad
-- desarrollar mejores métodos para detectar y corregir sesgos cuando ocurren
+Piensa en situaciones de la vida real en las que la injusticia sea evidente en la creación y el uso de modelos. ¿Qué más deberíamos tener en cuenta? 
 
-Piensa en escenarios de la vida real donde la injusticia sea evidente en la construcción y uso de modelos. ¿Qué más deberíamos considerar?
+## [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/en/ml/)
+## Repaso y estudio autónomo 
+ 
+En esta lección, has aprendido algunas herramientas prácticas para incorporar la IA responsable al aprendizaje automático.  
 
-## [Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/en/ml/)
-## Revisión y Autoestudio
+Mira este taller para profundizar en los temas: 
 
-En esta lección, has aprendido algunas herramientas prácticas para incorporar IA responsable en el aprendizaje automático.
+- Panel de control de IA responsable: una solución integral para poner en práctica la IA responsable, de Besmira Nushi y Mehrnoosh Sameki
 
-Mira este taller para profundizar en los temas:
+[![Panel de control de IA responsable: una solución integral para poner en práctica la IA responsable](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Responsible AI Dashboard: Una solución integral para operacionalizar la IA responsable en la práctica por Besmira Nushi y Mehrnoosh Sameki
+> 🎥 Haz clic en la imagen de arriba para ver un video: Panel de control de IA responsable: una solución integral para poner en práctica la IA responsable, de Besmira Nushi y Mehrnoosh Sameki
+ 
+Consulta los siguientes materiales para obtener más información sobre la IA responsable y cómo crear modelos más fiables: 
 
-[![Responsible AI Dashboard: Una solución integral para operacionalizar la IA responsable en la práctica](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: Una solución integral para operacionalizar la IA responsable en la práctica")
-
-
-> 🎥 Haz clic en la imagen de arriba para ver el video: Responsible AI Dashboard: Una solución integral para operacionalizar la IA responsable en la práctica por Besmira Nushi y Mehrnoosh Sameki
-
-Consulta los siguientes materiales para aprender más sobre IA responsable y cómo construir modelos más confiables:
-
-- Herramientas del RAI dashboard de Microsoft para depurar modelos de aprendizaje automático: [Recursos de herramientas de IA responsable](https://aka.ms/rai-dashboard)
+- Herramientas del panel de control RAI de Microsoft para depurar modelos de aprendizaje automático: [Recursos sobre las herramientas de IA responsable](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
 - Explora el kit de herramientas de IA responsable: [Github](https://github.com/microsoft/responsible-ai-toolbox)
 
-- Centro de recursos de IA responsable de Microsoft: [Recursos de IA Responsable – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+- Centro de recursos de IA responsable de Microsoft: [Recursos sobre IA responsable – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Grupo de investigación FATE de Microsoft: [FATE: Equidad, Responsabilidad, Transparencia y Ética en IA - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Grupo de investigación FATE de Microsoft: [FATE: Equidad, responsabilidad, transparencia y ética en la IA - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Tarea
 
-[Explora el RAI dashboard](assignment.md)
+[Explora el panel de control RAI](assignment.md)
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

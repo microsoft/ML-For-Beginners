@@ -1,44 +1,44 @@
 # מסווגי מטבחים 2
 
-בשיעור הסיווג השני הזה, תחקור דרכים נוספות לסווג נתונים נומריים. תלמד גם על ההשלכות של בחירת מסווג אחד על פני אחר.
+בשיעור הסיווג השני הזה תכירו דרכים נוספות לסיווג נתונים מספריים. כמו כן, תלמדו על ההשלכות של בחירה במסווג אחד על פני אחר.
 
-## [חידון לפני ההרצאה](https://ff-quizzes.netlify.app/en/ml/)
+## [בוחן לפני השיעור](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
-### דרישות מקדימות
+### דרישות מוקדמות
 
-אנחנו מניחים שסיימת את השיעורים הקודמים ויש לך מערך נתונים נקי בתיקיית `data` בשם _cleaned_cuisines.csv_ בשורש תיקיית 4 השיעורים הזו.
+אנו מניחים שהשלמתם את השיעורים הקודמים ושיש לכם מערך נתונים נקי בתיקייה `data` שלכם בשם _נקי_cuisines.csv_ בשורש התיקייה הזו, הכוללת 4 שיעורים.
 
 ### הכנה
 
-טענו את קובץ ה-_notebook.ipynb_ שלך עם מערך הנתונים הנקי וחילקנו אותו למסגרות נתונים X ו-y, מוכנות לתהליך בניית המודל.
+טענו את הקובץ _notebook.ipynb_ שלכם עם מערך הנתונים הנקי, וחילקנו אותו למסגרות נתונים X ו-y, המוכנות לתהליך בניית המודל.
 
 ## מפת סיווג
 
-קודם לכן, למדת על האפשרויות השונות שיש לך כאשר אתה מסווג נתונים באמצעות גיליון העזר של מיקרוסופט. Scikit-learn מציעה גיליון עזר דומה, אך מפורט יותר, שיכול לעזור לצמצם עוד יותר את האמדנים שלך (מונח נוסף למסווגים):
+בשיעור הקודם למדתם על האפשרויות השונות לסיווג נתונים באמצעות דף העזר של Microsoft. ל-Scikit-learn יש דף עזר דומה, אך מפורט יותר, שיכול לעזור לצמצם עוד יותר את אפשרויות האומדנים שלכם (מונח נוסף למסווגים):
 
-![ML Map from Scikit-learn](../../../../translated_images/he/map.e963a6a51349425a.webp)
-> טיפ: [בקר במפה זו אונליין](https://scikit-learn.org/stable/tutorial/machine_learning_map/) ולחץ לאורך המסלול כדי לקרוא תיעוד.
+![מפת ML של Scikit-learn](../../../../translated_images/he/map.e963a6a51349425a.webp)
+> טיפ: [בקרו במפה הזו באופן מקוון](https://scikit-learn.org/stable/tutorial/machine_learning_map/) ולחצו לאורך המסלול כדי לקרוא את התיעוד.
 
 ### התוכנית
 
-מפה זו מאוד מועילה ברגע שיש לך הבנה ברורה של הנתונים שלך, כי תוכל 'ללכת' לאורך הנתיבים שלה אל ההחלטה:
+המפה הזו מועילה מאוד כשיש לכם הבנה ברורה של הנתונים, שכן תוכלו 'ללכת' לאורך המסלולים שלה כדי להגיע להחלטה:
 
 - יש לנו >50 דגימות
-- אנו רוצים לחזות קטגוריה
+- אנחנו רוצים לחזות קטגוריה
 - יש לנו נתונים מתויגים
 - יש לנו פחות מ-100K דגימות
-- ✨ ניתן לבחור ב-Linear SVC
-- אם זה לא עובד, כיוון שיש לנו נתונים מספריים
-    - נוכל לנסות ✨ KNeighbors Classifier
-      - אם זה לא עזר, נסה ✨ SVC ו-✨ Ensemble Classifiers
+- ✨ נוכל לבחור ב-Linear SVC
+- אם זה לא יעבוד, מכיוון שיש לנו נתונים מספריים
+    - נוכל לנסות מסווג ✨ KNeighbors 
+      - אם זה לא יעבוד, נסו את ✨ SVC ואת ✨ מסווגי Ensemble
 
-זה מסלול מאוד מועיל למעקב.
+זהו מסלול מועיל מאוד שאפשר לעקוב אחריו.
 
-## תרגיל - פצל את הנתונים
+## תרגיל — פיצול הנתונים
 
-בהמשך למסלול זה, כדאי להתחיל בייבוא ספריות לשימוש.
+בהתאם למסלול הזה, כדאי להתחיל בייבוא של כמה ספריות לשימוש.
 
-1. ייבא את הספריות הנדרשות:
+1. ייבאו את הספריות הנדרשות:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -50,31 +50,38 @@
     import numpy as np
     ```
 
-1. חלק את נתוני האימון והבדיקה שלך:
+1. פצלו את נתוני האימון והבדיקה שלכם:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+השאירו את קבוצת הבדיקה ללא דגימה מחדש, כך שתכלול רק מתכונים מקוריים עם התפלגות המחלקות הטבעית שלהם. יש להריץ את SMOTE לאחר הפיצול, על נתוני האימון בלבד, כדי למנוע דליפת מידע להערכה. התוצאות שלהלן הן דוגמאות; הציונים עשויים להשתנות בהתאם לגרסאות הספריות ולמידת האקראיות של המסווג.
 
 ## מסווג Linear SVC
 
-Support-Vector clustering (SVC) הוא בן למשפחת Support-Vector machines של טכניקות למידת מכונה (למידע נוסף על אלה בהמשך). בשיטה הזו, ניתן לבחור 'kernel' להחליט איך לארגן את התוויות. הפרמטר 'C' מתייחס ל'רגולריזציה' שמווסת את ההשפעה של הפרמטרים. ה-kernel יכול להיות אחד מ[כמה](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); כאן הגדרנו אותו כ'linear' כדי לוודא שנעשה שימוש ב-Linear SVC. פרמטר ההסתברות (probability) ברירת המחדל הוא 'false'; כאן הגדרנו אותו ל-'true' כדי לאסוף הערכות הסתברות. קבענו את מצב האקראיות ל-'0' כדי לערבב את הנתונים ולקבל הסתברויות.
+אשכול Support-Vector (SVC) הוא חלק ממשפחת טכניקות למידת המכונה Support-Vector Machines (קראו עוד על הטכניקות האלה בהמשך). בשיטה הזו אפשר לבחור 'kernel' כדי לקבוע כיצד לקבץ את התוויות. הפרמטר 'C' מתייחס ל'רגולריזציה', המווסתת את השפעת הפרמטרים. ה-kernel יכול להיות אחד מתוך [כמה סוגים](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); כאן הגדרנו אותו כ-'linear' כדי לוודא שאנחנו משתמשים ב-Linear SVC. ברירת המחדל של Probability היא 'false'; כאן הגדרנו אותה כ-'true' כדי לקבל אומדני הסתברות. הגדרנו את מצב האקראיות ל-'0' כדי לערבב את הנתונים ולקבל הסתברויות.
 
-### תרגיל - השתמש ב-Linear SVC
+### תרגיל — שימוש ב-Linear SVC
 
-התחל ביצירת מערך מסווגים. תוסיף למערך זה בהדרגה ככל שנבדוק.
+התחילו ביצירת מערך של מסווגים. תוסיפו למערך בהדרגה בזמן הבדיקות. 
 
-1. התחל עם Linear SVC:
+1. התחילו ב-Linear SVC:
 
     ```python
     C = 10
-    # צור מסווגים שונים.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. אימן את המודל באמצעות Linear SVC והדפס דוח:
+2. אמנו את המודל באמצעות Linear SVC והציגו דוח:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,159 +91,159 @@ Support-Vector clustering (SVC) הוא בן למשפחת Support-Vector machines
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
-    התוצאה די טובה:
+    התוצאה טובה למדי:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## מסווג K-Neighbors
 
-K-Neighbors הוא חלק ממשפחת "הקהלים" של שיטות למידת המכונה, שיכולות לשמש ללמידה מפוקחת ולא מפוקחת. בשיטה זו, נוצר מספר מוגדר מראש של נקודות ואוספים סביבן נתונים כך שניתן לחזות תוויות כלליות עבור הנתונים.
+K-Neighbors שייך למשפחת שיטות למידת המכונה "neighbors", שאפשר להשתמש בהן ללמידה מפוקחת ולא מפוקחת. בשיטה הזו נוצרת מראש כמות מוגדרת של נקודות, והנתונים נאספים סביבן כך שאפשר יהיה לחזות תוויות מכלילות עבור הנתונים.
 
-### תרגיל - השתמש במסווג K-Neighbors
+### תרגיל — שימוש במסווג K-Neighbors
 
-המסווג הקודם היה טוב ועבד היטב עם הנתונים, אבל אולי ניתן להשיג דיוק טוב יותר. נסה מסווג K-Neighbors.
+המסווג הקודם היה טוב ועבד היטב עם הנתונים, אבל אולי נוכל להשיג דיוק טוב יותר. נסו מסווג K-Neighbors.
 
-1. הוסף שורה למערך המסווגים שלך (הוסף פסיק אחרי פריט ה-Linear SVC):
+1. הוסיפו שורה למערך המסווגים שלכם (הוסיפו פסיק אחרי הפריט Linear SVC):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    התוצאה מעט גרועה יותר:
+    התוצאה מעט פחות טובה:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ למד על [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ למדו על [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## מסווג Support Vector
 
-מסווגי Support-Vector הם חלק ממשפחת שיטות למידת מכונה בשם [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) המשמשות למשימות סיווג ורגרסיה. SVMs "ממפים דוגמאות אימון לנקודות במרחב" כדי למקסם את המרחק בין שתי קטגוריות. נתונים הבאים ממופים למרחב זה כך שניתן לחזות את הקטגוריה שלהם.
+מסווגי Support-Vector הם חלק ממשפחת השיטות [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) של למידת מכונה, המשמשות למשימות סיווג ורגרסיה. שיטות SVM "ממפות דוגמאות אימון לנקודות במרחב" כדי למקסם את המרחק בין שתי קטגוריות. לאחר מכן, נתונים נוספים ממופים למרחב הזה כדי שאפשר יהיה לחזות את הקטגוריה שלהם.
 
-### תרגיל - השתמש במסווג Support Vector
+### תרגיל — שימוש במסווג Support Vector
 
-בוא ננסה להשיג דיוק מעט טוב יותר עם מסווג Support Vector.
+ננסה להשיג דיוק מעט טוב יותר באמצעות מסווג Support Vector.
 
-1. הוסף פסיק אחרי פריט K-Neighbors, ואז הוסף את השורה הזאת:
+1. הוסיפו פסיק אחרי הפריט K-Neighbors, ולאחר מכן הוסיפו את השורה הזו:
 
     ```python
     'SVC': SVC(),
     ```
 
-    התוצאה די טובה!
+    התוצאה טובה למדי!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ למד על [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ למדו על [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
 
-## מסווגים Ensemble
+## מסווגי Ensemble
 
-בוא נלך לאורך המסלול עד הסוף, למרות שהבדיקה הקודמת הייתה די טובה. ננסה כמה 'Ensemble Classifiers', במיוחד Random Forest ו-AdaBoost:
+נמשיך לאורך המסלול עד סופו, אף על פי שהבדיקה הקודמת הייתה טובה למדי. ננסה כמה מסווגי Ensemble, ובייחוד Random Forest ו-AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-התוצאה מאוד טובה, במיוחד עבור Random Forest:
+התוצאות מאפשרות לנו להשוות בין Random Forest ל-AdaBoost באמצעות אותם מתכונים מקוריים מקבוצת הבדיקה:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ למד על [Ensemble Classifiers](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ למדו על [מסווגי Ensemble](https://scikit-learn.org/stable/modules/ensemble.html)
 
-שיטה זו בלמידת מכונה "משלבת את הערכות הבסיס של מספר אומדנים" כדי לשפר את איכות המודל. בדוגמה שלנו השתמשנו ב-Random Trees ו-AdaBoost.
+שיטת למידת המכונה הזו "משלבת את התחזיות של כמה אומדני בסיס" כדי לשפר את איכות המודל. בדוגמה שלנו השתמשנו ב-Random Trees וב-AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), שיטה ממוצעת, בונה 'יער' של 'עצים החלטיים' עם אלמנטים אקראיים כדי למנוע התאמת יתר. הפרמטר n_estimators מוגדר כמספר העצים.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), שיטת מיצוע, בונה 'יער' של 'עצי החלטה' עם מרכיב של אקראיות כדי למנוע התאמת יתר. הפרמטר n_estimators מוגדר למספר העצים.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) מתאים מסווג למערך נתונים ואז מתאים עותקים של המסווג לאותו מערך נתונים. הוא מתמקד במשקלות של פריטים שסווגו שגוי ומעדכן את ההתאמה למסווג הבא כדי לתקן זאת.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) מתאים מסווג למערך נתונים, ואז מתאים עותקים של אותו מסווג לאותו מערך נתונים. הוא מתמקד במשקלים של פריטים שסווגו באופן שגוי ומתאים את ההתאמה עבור המסווג הבא כדי לתקן זאת.
 
 ---
 
 ## 🚀אתגר
 
-לכל אחת מהטכניקות הללו יש מספר רב של פרמטרים שניתן לכוונן. מחקר את ברירות המחדל של הפרמטרים של כל אחת וחשוב מה פירוש כוונון הפרמטרים הללו עבור איכות המודל.
+לכל אחת מהטכניקות האלה יש מספר רב של פרמטרים שאפשר לכוונן. חקרו את פרמטרי ברירת המחדל של כל אחת מהן וחשבו מה המשמעות של שינוי הפרמטרים האלה עבור איכות המודל.
 
-## [חידון לאחר ההרצאה](https://ff-quizzes.netlify.app/en/ml/)
+## [בוחן לאחר השיעור](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## סקירה ולמידה עצמית
+## חזרה ולימוד עצמי
 
-יש הרבה מונחים בשיעורים אלו, אז הקדש רגע לסקור [רשימה זו](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) של מונחים שימושיים!
+יש בשיעורים האלה הרבה מונחים מקצועיים, אז הקדישו רגע לעיון חוזר ב [רשימה הזו](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) של מונחים שימושיים!
 
-## מטלה
+## מטלה 
 
-[משחק עם הפרמטרים](assignment.md)
+[משחק בפרמטרים](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**כתב ויתור**:  
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית [Co-op Translator](https://github.com/Azure/co-op-translator). אף שאנו שואפים לדייק, יש לקחת בחשבון כי תרגומים אוטומטיים עלולים להכיל טעויות או אי-דיוקים. המסמך המקורי בשפת המקור שלו צריך להיחשב כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי אדם. איננו אחראים לכל אי הבנה או פרשנות שגויה הנובעים משימוש בתרגום זה.
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

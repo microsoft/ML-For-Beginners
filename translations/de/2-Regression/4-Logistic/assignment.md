@@ -1,16 +1,17 @@
-# Wiederholung einiger Regressionen
+# Regression erneut versuchen
 
 ## Anweisungen
 
-In der Lektion hast du einen Teil der Kürbisdaten verwendet. Gehe nun zurück zu den ursprünglichen Daten und versuche, alle Daten, bereinigt und standardisiert, zu verwenden, um ein Logistisches Regressionsmodell zu erstellen.
-
+In der Lektion haben Sie eine Teilmenge der Kürbisdaten verwendet. Kehren Sie nun zu den Originaldaten zurück und versuchen Sie, alle bereinigten und standardisierten Daten für die Erstellung eines logistischen Regressionsmodells zu verwenden.
 ## Bewertungskriterien
 
-| Kriterien | Vorbildlich                                                             | Angemessen                                                   | Verbesserungswürdig                                         |
-| --------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
-|           | Ein Notebook wird präsentiert mit einem gut erklärten und gut funktionierenden Modell | Ein Notebook wird präsentiert mit einem Modell, das minimal funktioniert | Ein Notebook wird präsentiert mit einem schlecht funktionierenden Modell oder gar keinem |
+| Kriterien | Hervorragend                                                               | Ausreichend                                                     | Verbesserungsbedarf                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | Ein Notebook mit einem gut erklärten und leistungsstarken Modell wird präsentiert | Ein Notebook mit einem Modell, das eine minimale Leistung erbringt, wird präsentiert | Ein Notebook mit einem leistungsschwachen Modell oder ohne Modell wird präsentiert |
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,17 @@
-# पकवान वर्गीकरणकर्ता 1
+# खानाका वर्गीकरणकर्ता १
 
-यस पाठमा, तपाईंले अघिल्लो पाठबाट बचत गर्नुभएको सामग्रीहरू भरिएको सन्तुलित, सफा डाटासेट प्रयोग गर्नुहुनेछ जुन सबै पकवानहरूका बारेमा छ।
+यस पाठमा, तपाईंले अघिल्लो पाठबाट सुरक्षित गर्नुभएको स्वच्छ र असन्तुलित खानाका प्रकारसम्बन्धी डेटासेट प्रयोग गर्नुहुनेछ।
 
-तपाईं यस डाटासेटलाई विभिन्न वर्गीकरणकर्ताहरूका साथ प्रयोग गरेर _दिएको सामग्री समूहको आधारमा राष्ट्रिय पकवान पूर्वानुमान गर्न_ प्रयोग गर्नुहुनेछ। यस क्रममा, तपाईंले वर्गीकरण कार्यहरूको लागि एल्गोरिदमहरूलाई कसरी उपयोग गर्न सकिन्छ भन्ने केहि तरिकाहरूको बारेमा थप जान्नु हुनेछ।
+तपाईंले यो डेटासेटलाई विभिन्न प्रकारका वर्गीकरणकर्ताहरूसँग प्रयोग गरेर _सामग्रीहरूको समूहका आधारमा दिइएको राष्ट्रिय खानाको प्रकार अनुमान गर्न_. यस क्रममा, वर्गीकरणसम्बन्धी कामका लागि एल्गोरिदमहरू प्रयोग गर्ने केही तरिकाबारे थप जान्नुहुनेछ।
 
-## [पूर्व-व्याख्यान प्रश्नोत्तरी](https://ff-quizzes.netlify.app/en/ml/)
+## [पाठअघिको प्रश्नोत्तरी](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # तयारी
 
-मानौं तपाईंले [पाठ 1](../1-Introduction/README.md) पूरा गर्नुभयो भने, पक्का गर्नुहोस् कि _cleaned_cuisines.csv_ फाइल मूल `/data` फोल्डरमा यी चार पाठका लागि अवस्थित छ।
+तपाईंले पूरा गर्नुभएको छ भनी मानेर [पाठ १](../1-Introduction/README.md), एउटा _सफा गरिएको_cuisines.csv_ फाइल मूल `/data` यी चार पाठका फोल्डरमा छ भन्ने सुनिश्चित गर्नुहोस्।
 
-## अभ्यास - राष्ट्रिय पकवान अनुमान गर्न
+## अभ्यास - राष्ट्रिय खानाको प्रकार अनुमान गर्नुहोस्
 
-1. यस पाठको _notebook.ipynb_ फोल्डर भित्र, त्यो फाइल र Pandas लाइब्रेरी आयात गर्नुहोस्:
+1. यस पाठको _notebook.ipynb_ फोल्डरमा काम गर्दै, उक्त फाइललाई Pandas लाइब्रेरीसँगै आयात गर्नुहोस्:
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@
     cuisines_df.head()
     ```
 
-    डाटा यस प्रकार देखिन्छ:
+    डेटा यस्तो देखिन्छ:
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -30,24 +30,25 @@
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. अब, धेरै लाइब्रेरीहरू आयात गर्नुहोस्:
+1. अब अरू केही लाइब्रेरीहरू आयात गर्नुहोस्:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. X र y कोष्ठकलाई दुई डाटाफ्रेमहरूमा विभाजन गर्नुहोस् प्रशिक्षणका लागि। `cuisine` लेबलहरू भएको डाटाफ्रेम हुन सक्छ:
+1. प्रशिक्षणका लागि X र y निर्देशाङ्कलाई दुईवटा dataframe मा विभाजन गर्नुहोस्। `cuisine` लेबलहरूको dataframe हुन सक्छ:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    यसले यसरी देखिन्छ:
+    यो यस्तो देखिनेछ:
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. `Unnamed: 0` स्तम्भ र `cuisine` स्तम्भलाई `drop()` कल गरेर हटाउनुहोस्। बाँकी डाटालाई प्रशिक्षण योग्य विशेषताहरूको रूपमा सेभ गर्नुहोस्:
+1. त्यो `Unnamed: 0` स्तम्भ र `cuisine` स्तम्भ हटाएर, नाम दिनुहोस् `drop()`। बाँकी डेटालाई प्रशिक्षणयोग्य विशेषताका रूपमा सुरक्षित गर्नुहोस्:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    तपाईँका विशेषताहरू यस प्रकार छन्:
+    तपाईंका विशेषताहरू यस्तो देखिन्छन्:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,101 +76,108 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-अब तपाईं आफ्नो मोडल तालिम दिन तयार हुनुहुन्छ!
+अब तपाईं आफ्नो मोडेललाई प्रशिक्षण दिन तयार हुनुहुन्छ!
 
-## तपाईँको वर्गीकरणकर्ता चयन
+## आफ्नो वर्गीकरणकर्ता छनोट गर्दै
 
-अब जब तपाईंको डाटा सफा र तालिमका लागि तयार छ, तपाईंले कुन एल्गोरिदम कामका लागि प्रयोग गर्ने निर्णय गर्नुपर्छ।
+अब तपाईंको डेटा सफा र प्रशिक्षणका लागि तयार भएकाले, यस कामका लागि कुन एल्गोरिदम प्रयोग गर्ने भनेर निर्णय गर्नुपर्छ। 
 
-Scikit-learn ले वर्गीकरणलाई Supervised Learning अन्तर्गत राख्दछ, र त्यस वर्गमा तपाईंलाई वर्गीकरण गर्ने धेरै तरिकाहरू पाइनुहुनेछ। [विविधता](https://scikit-learn.org/stable/supervised_learning.html) पहिलो दृष्टिमा अलि भ्रमपूर्ण हुन सक्छ। निम्न तरिकाहरू सबैमा वर्गीकरण प्रविधिहरू समावेश छन्:
+Scikit-learn ले वर्गीकरणलाई सुपरभाइज्ड लर्निङअन्तर्गत राख्छ, र त्यस श्रेणीमा वर्गीकरण गर्ने धेरै तरिकाहरू भेट्नुहुनेछ। [विकल्पहरूको विविधता](https://scikit-learn.org/stable/supervised_learning.html) सुरुमा निकै अलमललाग्दो हुन सक्छ। निम्न विधिहरूमा वर्गीकरणका प्रविधिहरू समावेश छन्:
 
-- रैखिक मोडेलहरू (Linear Models)
-- समर्थन भेक्टर मेशिनहरू (Support Vector Machines)
-- स्टोकेस्टिक ग्रेडियन्ट डिजेन्ट (Stochastic Gradient Descent)
-- नजिकैका छिमेकीहरू (Nearest Neighbors)
-- गौसियन प्रोसेसहरू (Gaussian Processes)
-- निर्णय वृक्षहरू (Decision Trees)
-- समूह विधिहरू (voting Classifier)
-- बहुवर्गीय र बहु-आउटपुट एल्गोरिदमहरू (multiclass and multilabel classification, multiclass-multioutput classification)
+- रेखीय मोडेलहरू
+- सपोर्ट भेक्टर मेसिनहरू
+- स्टोकास्टिक ग्रेडियन्ट डिसेन्ट
+- निकटतम छिमेकीहरू
+- गाउसियन प्रक्रियाहरू
+- निर्णय वृक्षहरू
+- एन्सेम्बल विधिहरू (मतदान वर्गीकरणकर्ता)
+- बहु-वर्गीय र बहु-आउटपुट एल्गोरिदमहरू (बहु-वर्गीय र बहु-लेबल वर्गीकरण, बहु-वर्गीय-बहु-आउटपुट वर्गीकरण)
 
-> तपाईं [न्यूरल नेटवर्कहरू](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification) पनि डाटालाई वर्गीकरण गर्न प्रयोग गर्न सक्नुहुन्छ, तर त्यो यस पाठको दायरामा पर्दैन।
+> तपाईंले [डेटा वर्गीकरण गर्न न्युरल नेटवर्कहरू](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)पनि प्रयोग गर्न सक्नुहुन्छ, तर यो पाठको दायराभन्दा बाहिरको विषय हो।
 
-### कुन वर्गीकरणकर्ता छनौट गर्ने?
+### कुन वर्गीकरणकर्ता रोज्ने?
 
-त्यसैले, कुन वर्गीकरणकर्ता चयन गर्ने? प्रायः, थुप्रै विकल्पहरूको प्रयोग गरेर राम्रो नतिजा खोज्न एउटा तरिका हो परीक्षण गर्न। Scikit-learn ले [पारस्परिक तुलना](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) प्रदान गर्दछ जुन सिर्जना गरिएको डाटासेटमा KNeighbors, SVC दुई तरिकाले, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB र QuadraticDiscrinationAnalysis लाई तुलना गरी नतिजा दृश्यहरु देखाउँछ:
+त्यसो भए, तपाईंले कुन वर्गीकरणकर्ता छनोट गर्नुपर्छ? प्रायः धेरैवटा चलाएर राम्रो नतिजा खोज्नु परीक्षण गर्ने एउटा उपाय हो। Scikit-learn ले बनाइएको डेटासेटमा KNeighbors, SVC का दुई तरिका, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB र QuadraticDiscrinationAnalysis तुलना गरी नतिजालाई दृश्य रूपमा देखाउने [सँगसँगैको तुलना](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) प्रस्तुत गर्छ: 
 
-![classification को तुलना](../../../../translated_images/ne/comparison.edfab56193a85e7f.webp)
-> Scikit-learn को डकुमेन्टेसनमा बनेका प्लटहरू
+![वर्गीकरणकर्ताहरूको तुलना](../../../../translated_images/ne/comparison.edfab56193a85e7f.webp)
+> Scikit-learn को दस्तावेजबाट तयार गरिएका प्लटहरू
 
-> AutoML ले यो समस्या कुशलतापूर्वक समाधान गर्दछ जसले यी तुलना बादलमा चलाएर तपाईंको डाटाका लागि सबैभन्दा उपयुक्त एल्गोरिदम छनौट गर्न अनुमति दिन्छ। यसलाई [यहाँ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott) प्रयास गर्नुहोस्।
+> AutoML ले क्लाउडमा यी तुलनाहरू चलाएर, तपाईंलाई आफ्नो डेटाका लागि उत्तम एल्गोरिदम छनोट गर्न दिँदै यो समस्या सजिलै समाधान गर्छ। यसलाई [यहाँ](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### राम्रो तरिका
+### अझ राम्रो उपाय
 
-तरिकाहरूको अनुमान गर्नुभन्दा राम्रो तरिका, यो डाउनलोड गर्न मिल्ने [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) मा भएका सुझावहरू पालना गर्नु हो। यहाँ हामी पाउँछौं कि हाम्रो बहुवर्गीय समस्याको लागि हामीसँग केहि विकल्पहरू छन्:
+यद्यपि, जथाभावी अनुमान गर्नुभन्दा यो डाउनलोड गर्न सकिने [ML चिटसिट](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)मा भएका विचारहरू अपनाउनु राम्रो हुन्छ। यसबाट हामीले हाम्रो बहु-वर्गीय समस्याका लागि केही विकल्पहरू रहेको थाहा पाउँछौँ:
 
-![बहुवर्ग समस्याहरूको लागि cheatsheet](../../../../translated_images/ne/cheatsheet.07a475ea444d2223.webp)
-> Microsoft को Algorithm Cheat Sheet को एक भाग, बहुवर्ग वर्गीकरण विकल्पहरू विवरण गर्दै
+![बहु-वर्गीय समस्याहरूका लागि चिटसिट](../../../../translated_images/ne/cheatsheet.07a475ea444d2223.webp)
+> बहु-वर्गीय वर्गीकरणका विकल्पहरू देखाइएको Microsoft को Algorithm Cheat Sheet को एउटा खण्ड
 
-✅ यो cheat sheet डाउनलोड गरेर प्रिन्ट गर्नुहोस् र आफ्नो पर्खालमा झुण्ड्याउनुहोस्!
+✅ यो चिटसिट डाउनलोड गरेर छाप्नुहोस् र भित्तामा टाँग्नुहोस्!
 
-### तार्किक सोच
+### तर्क-विचार
 
-हेरौं कि हामीले विभिन्न दृष्टिकोणहरूलाई हाम्रा सिमितताहरूलाई मध्यनजर गर्दै कसरी सोच्न सक्छौं:
+हामीसँग भएका सीमितताहरूलाई ध्यानमा राखेर विभिन्न उपायहरूबारे तर्क गर्न सकिन्छ कि हेरौँ:
 
-- **न्यूरल नेटवर्कहरू धेरै भारी हुन्छन्।** हाम्रो सफा तर न्यूनतम डाटासेट र स्थानीय नोटबुक मार्फत तालिम चलाउने तथ्यलाई ध्यानमा राख्दा, न्यूरल नेटवर्कहरू यस कार्यका लागि धेरै भारी हुन्छन्।
-- **दुई-वर्गीय वर्गीकरणकर्ता छैन।** हामी दुई-वर्गीय वर्गीकरणकर्ता प्रयोग गर्दैनौं, यसले one-vs-all विकल्पलाई बाहिर गर्छ।
-- **निर्णय वृक्ष वा Logistic Regression काम हुन सक्छ।** निर्णय वृक्ष काम गर्न सक्छ, वा बहुवर्गीय डाटाको लागि Logistic Regression।
-- **बहुवर्ग बूस्टेड निर्णय वृक्ष फरक समस्या समाधान गर्छ।** बहुवर्ग बूस्टेड निर्णय वृक्ष गैर-प्यारामेट्रिक कार्यहरूमा उपयुक्त हुन्छ, जस्तै र्‍याङ्किङ निर्माण गर्न डिजाईन गरिएको कार्यहरूमा, त्यसैले हाम्रो लागि उपयोगी हुँदैन।
+- **न्युरल नेटवर्कहरू अत्यधिक भारी हुन्छन्**. हाम्रो डेटासेट सफा भए पनि सानो छ, र हामी नोटबुकहरूमार्फत स्थानीय रूपमा प्रशिक्षण चलाइरहेका छौँ; त्यसैले यो कामका लागि न्युरल नेटवर्कहरू निकै भारी हुन्छन्।
+- **दुई-वर्गीय वर्गीकरणकर्तालाई बहु-वर्गीय रणनीति चाहिन्छ**. हामी one-vs-rest प्रयोग गरेर प्रत्येक खानाको प्रकारका लागि बाँकी सबै प्रकारविरुद्ध बाइनरी वर्गीकरणकर्ता प्रशिक्षण दिन सक्छौँ।
+- **निर्णय वृक्ष वा लॉजिस्टिक रिग्रेसनले काम गर्न सक्छ**. बहु-वर्गीय डेटाका लागि निर्णय वृक्ष वा लॉजिस्टिक रिग्रेसनले काम गर्न सक्छ। 
+- **बहु-वर्गीय बुस्टेड निर्णय वृक्षले फरक समस्या समाधान गर्छ**. बहु-वर्गीय बुस्टेड निर्णय वृक्ष ननप्यारामेट्रिक कामका लागि बढी उपयुक्त हुन्छ; उदाहरणका लागि, क्रमाङ्कन बनाउन तयार गरिएका कामहरू। त्यसैले यो हाम्रो लागि उपयोगी छैन।
 
-### Scikit-learn को प्रयोग
+### Scikit-learn प्रयोग गर्दै 
 
-हामी हाम्रो डाटा विश्लेषण गर्न Scikit-learn प्रयोग गर्नेछौं। यद्यपि, Scikit-learn मा Logistic Regression प्रयोग गर्ने धेरै तरिकाहरू छन्। [पास गर्नुपर्ने प्यारामिटरहरू](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression) हेर्नुस्।
+हामी आफ्नो डेटाको विश्लेषण गर्न Scikit-learn प्रयोग गर्नेछौँ। तर Scikit-learn मा लॉजिस्टिक रिग्रेसन प्रयोग गर्ने धेरै तरिकाहरू छन्। हेर्नुहोस्, पास गर्नुपर्ने [प्यारामिटरहरू](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-मूल रूपमा दुई महत्वपूर्ण प्यारामिटरहरू छन् - `multi_class` र `solver` - जुन हामीले Logistic Regression प्रदर्शन गर्न Scikit-learn लाई सोध्दा निर्दिष्ट गर्नुपर्छ। `multi_class` मानले एउटा व्यवहार लागू गर्छ। solver को मान कुन एल्गोरिदम प्रयोग गर्ने हो भनेर जनाउँछ। सबै solver हरू सबै प्रकारका `multi_class` मानहरूसँग जोडी हुँदैनन्।
+हामीले बहु-वर्गीय रणनीति र एउटा `solver` छनोट गर्नुपर्छ, जब हामी Scikit-learn लाई लॉजिस्टिक रिग्रेसन गर्न भन्छौँ। solver ले मोडेल फिट गर्न प्रयोग गरिने एल्गोरिदम निर्धारण गर्छ। `multi_class` प्यारामिटर Scikit-learn 1.5 मा हटाइने निर्णय भएको थियो र पछि हटाइयो, त्यसैले हामी `OneVsRestClassifier` लाई स्पष्ट रूपमा छनोट गरेर one-vs-rest रणनीति प्रयोग गर्छौँ।
 
-डकुमेन्टेसन अनुसार, बहुवर्ग अवस्थामा, तालिम एल्गोरिदम:
+दस्तावेजअनुसार, बहु-वर्गीय अवस्थामा प्रशिक्षण एल्गोरिदमले:
 
-- **one-vs-rest (OvR) योजना प्रयोग गर्छ**, जब `multi_class` विकल्प `ovr` मा सेट गरिएको छ
-- **cross-entropy हानि प्रयोग गर्छ**, जब `multi_class` विकल्प `multinomial` मा सेट गरिएको छ। (हाल `multinomial` विकल्पले ‘lbfgs’, ‘sag’, ‘saga’ र ‘newton-cg’ solver हरूलाई मात्र समर्थन गर्दछ।)"
+- **one-vs-rest (OvR) योजना प्रयोग गर्छ** जब `LogisticRegression` लाई यसमा बेरिन्छ [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)। यसले प्रत्येक वर्गका लागि एउटा बाइनरी वर्गीकरणकर्ता प्रशिक्षण दिन्छ र हामीलाई `liblinear` solver प्रयोग गर्न दिन्छ, जसले बाइनरी वर्गीकरण मात्र समर्थन गर्छ।
+- **बहु-वर्गीय क्रस-एन्ट्रोपी हानि प्रयोग गर्छ** जब `LogisticRegression` लाई बहु-वर्गीय वर्गीकरण समर्थन गर्ने solver सँग सिधै प्रयोग गरिन्छ, जस्तै `lbfgs`, `sag`, `saga`वा `newton-cg`.
 
-> 🎓 यहाँ 'योजना' हुन सक्छ 'ovr' (one-vs-rest) वा 'multinomial'। Logistic regression वास्तवमा द्विक वर्गीकरणलाई समर्थन गर्न बनाइएकोले यी योजनाहरूले बहुवर्ग वर्गीकरण कार्यहरूलाई राम्रोसँग सम्हाल्न अनुमति दिन्छ। [स्रोत](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 यहाँको 'योजना' 'ovr' (one-vs-rest) वा 'multinomial' हुन सक्छ। लॉजिस्टिक रिग्रेसन वास्तवमा बाइनरी वर्गीकरणलाई समर्थन गर्न बनाइएको हुनाले, यी योजनाहरूले यसलाई बहु-वर्गीय वर्गीकरणका कामहरू राम्रोसँग सम्हाल्न मद्दत गर्छन्। [स्रोत](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' लाई "अप्टिमाइजेशन समस्यामा प्रयोग गरिने एल्गोरिदम" भनिएको छ। [स्रोत](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)
+> 🎓 'solver' लाई "अप्टिमाइजेसन समस्यामा प्रयोग गरिने एल्गोरिदम" भनेर परिभाषित गरिएको छ। [स्रोत](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn ले यस तालिकाले विभिन्न डाटा संरचनाहरूले प्रस्तुत गरेको विभिन्न चुनौतीहरूलाई कसरी solver हरूले सम्हाल्छन् भन्ने बुझाउँछ:
+विभिन्न प्रकारका डेटा संरचनाबाट आउने चुनौतीहरूलाई solver ले कसरी सम्हाल्छ भन्ने कुरा बुझाउन Scikit-learn ले यो तालिका प्रस्तुत गर्छ:
 
-![solvers](../../../../translated_images/ne/solvers.5fc648618529e627.webp)
+![solver हरू](../../../../translated_images/ne/solvers.5fc648618529e627.webp)
 
-## अभ्यास - डाटा विभाजन गर्ने
+## अभ्यास - डेटा विभाजन गर्नुहोस्
 
-हामी पहिलो प्रशिक्षण प्रयासको लागि Logistic Regression मा केन्द्रित हुन सक्छौं किनभने तपाईंले यो अघिल्लो पाठमा सिक्नुभएको छ।
-तपाईंको डाटालाई प्रशिक्षण र परीक्षण समूहमा `train_test_split()` कल गरेर विभाजन गर्नुहोस्:
+तपाईंले अघिल्लो पाठमा भर्खरै लॉजिस्टिक रिग्रेसनबारे सिकेकाले, पहिलो प्रशिक्षण परीक्षणका लागि हामी त्यसमा ध्यान दिन सक्छौँ।
+कल गरेर आफ्नो डेटालाई प्रशिक्षण र परीक्षण समूहमा विभाजन गर्नुहोस् `train_test_split()`, र वर्गहरूको अनुपात जस्ताको तस्तै राख्नुहोस् `stratify`। त्यसपछि SMOTE प्रशिक्षण डेटामा मात्र लागू गर्नुहोस्:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## अभ्यास - Logistic Regression लागू गर्ने
+परीक्षण सेटलाई कहिल्यै पुनःनमूना नगर्नुहोस्: यसमा प्राकृतिक वर्ग-वितरण भएका मूल रेसिपीहरू मात्र हुनुपर्छ। विभाजन गर्नुअघि SMOTE लागू गर्दा प्रशिक्षण र परीक्षण सेटबीच जानकारी चुहिन्छ र मूल्याङ्कनका स्कोर बढ्न सक्छन्।
 
-तपाईंले बहुवर्ग अवस्था प्रयोग गर्दै हुनुहुन्छ, त्यसैले तपाईंले कुन _योजना_ प्रयोग गर्ने र कुन _solver_ सेट गर्ने छनौट गर्नुपर्छ। LogisticRegression लाई बहुवर्ग सेटिङ र **liblinear** solver सहित तालिम दिन प्रयोग गर्नुहोस्।
+## अभ्यास - लॉजिस्टिक रिग्रेसन लागू गर्नुहोस्
 
-1. `multi_class`लाई `ovr` र solver लाई `liblinear` मा सेट गर्दै logistic regression बनाउनुहोस्:
+तपाईंले बहु-वर्गीय अवस्था प्रयोग गरिरहनुभएको हुनाले, कुन _योजना_ प्रयोग गर्ने र कुन _solver_ सेट गर्ने भन्ने छनोट गर्नुपर्छ। LogisticRegression लाई OneVsRestClassifier भित्र राख्नुहोस् र **liblinear** solver प्रयोग गरेर प्रशिक्षण दिनुहोस्।
+
+1. solver लाई निम्नमा सेट गरेर one-vs-rest लॉजिस्टिक रिग्रेसन बनाउनुहोस् `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ प्रायः डिफल्टका रूपमा सेट गरिने `lbfgs` जस्ता अर्को solver प्रयास गर्नुहोस्।
+    ✅ यस्तो फरक solver प्रयास गर्नुहोस्, जस्तै `lbfgs`, जुन प्रायः पूर्वनिर्धारित रूपमा सेट हुन्छ
 
-    > ध्यान दिनुहोस्, जब आवश्यक पर्छ तपाईँले डाटालाई फ्ल्याटन गर्न Pandas को [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) फंक्सन प्रयोग गर्न सक्नुहुन्छ।
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    शुद्धता ८०% भन्दा माथि राम्रो छ!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. तपाईं एक डाटाको एउटा पंक्ति (#50) परीक्षण गरेर यो मोडल क्रियाशील देख्न सक्नुहुन्छ:
+1. डेटाको एउटा पङ्क्ति परीक्षण गरेर तपाईं यो मोडेललाई काम गरिरहेको देख्न सक्नुहुन्छ (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
@@ -179,12 +187,16 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     नतिजा छापिन्छ:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ अर्को पंक्ति संख्या प्रयास गर्नुहोस् र नतिजा जाँच गर्नुहोस्।
-1. अझ गहिराईमा हेर्दा, तपाईंले यस भविष्यवाणीको सटीकता जाँच गर्न सक्नुहुन्छ:
+   ✅ फरक पङ्क्ति नम्बर प्रयोग गरेर हेर्नुहोस् र नतिजा जाँच्नुहोस्
+
+1. अझ गहिराइमा गएर, तपाईं यो भविष्यवाणीको शुद्धता जाँच्न सक्नुहुन्छ:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    परिणाम मुद्रित हुन्छ - भारतीय भोजन यसको उत्तम अनुमान हो, राम्रो सम्भावनासहित:
+    नतिजा छापिन्छ — कोरियाली परिकार यसको सबैभन्दा राम्रो अनुमान हो, र यसको सम्भाव्यता राम्रो छ:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ के तपाईं व्याख्या गर्न सक्नुहुन्छ किन मोडेललाई यो भारतीय भोजन भएकोमा धेरै पक्का छ?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. तपाईंले प्रतिबिम्ब पाठहरूमा गरेको जस्तै वर्गीकरण प्रतिवेदन मुद्रण गरेर थप विवरण प्राप्त गर्नुहोस्:
+1. प्रतिगमनका पाठहरूमा गरेजस्तै, वर्गीकरण प्रतिवेदन छापेर थप विवरण प्राप्त गर्नुहोस्:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | परिशुद्धता | रिकल | F1-स्कोर | समर्थन |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | चिनियाँ      | 0.72      | 0.71   | 0.72     | 133     |
+    | भारतीय       | 0.92      | 0.95   | 0.94     | 179     |
+    | जापानी     | 0.62      | 0.68   | 0.65     | 96      |
+    | कोरियाली       | 0.85      | 0.77   | 0.81     | 240     |
+    | थाई         | 0.70      | 0.77   | 0.73     | 87      |
+    | शुद्धता     |           |        | 0.79     | 735     |
+    | म्याक्रो औसत    | 0.76      | 0.78   | 0.77     | 735     |
+    | भारित औसत | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀Challenge
+## 🚀 चुनौती
 
-यस पाठमा, तपाईंले क्रमबद्ध सामग्रीहरूको श्रृंखलाको आधारमा राष्ट्रिय भोजन पूर्वानुमान गर्न सक्ने मेसिन लर्निङ मोडेल निर्माण गर्न आफ्नो सफा गरेको डाटा प्रयोग गर्नुभयो। स्कikit-learn ले डेटा वर्गीकृत गर्न प्रदान गर्ने धेरै विकल्पहरूलाई पढ्न केही समय निकाल्नुहोस्। 'solvers' को अवधारणा मा अझ गहिराईमा जानुहोस् ताकि तपाईंलाई पछाडि भइरहेको बुझ्न सकियोस्।
+यस पाठमा, तपाईंले सामग्रीहरूको शृङ्खलाका आधारमा राष्ट्रिय परिकारको अनुमान गर्न सक्ने मेसिन लर्निङ मोडेल बनाउन सफा गरिएको आफ्नो डेटा प्रयोग गर्नुभयो। डेटा वर्गीकरण गर्न Scikit-learn ले उपलब्ध गराएका धेरै विकल्पहरू पढ्न केही समय निकाल्नुहोस्। पर्दापछाडि के हुन्छ भन्ने बुझ्न ‘solver’ को अवधारणालाई अझ गहिराइमा अध्ययन गर्नुहोस्।
 
-## [पोस्ट-लेक्चर क्विज](https://ff-quizzes.netlify.app/en/ml/)
+## [व्याख्यानपछिको क्विज](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## समीक्षा र आत्म-अध्ययन
+## पुनरावलोकन र स्व-अध्ययन
 
-[यस पाठमा](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf) logistic regression को गणितमा अझ गहिरो रूपमा पुग्नुहोस्।
-## असाइनमेन्ट
+लजिस्टिक रिग्रेसनको पछाडिको गणितबारे अझै केही जान्नुहोस् [यस पाठमा](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## असाइनमेन्ट 
 
-[solvers अध्ययन गर्नुहोस्](assignment.md)
+[solvers को अध्ययन गर्नुहोस्](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **अस्वीकरण**:
-यो दस्तावेज AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी शुद्धताको लागि प्रयासरत छौं, कृपया ध्यान दिनुहोस् कि स्वचालित अनुवादमा त्रुटिहरु वा अशुद्धता हुन सक्छ। मूल दस्तावेज यसको स्वदेशी भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीको लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यो अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलतफहमी वा गलत व्याख्याका लागि हामी जिम्मेवार छैनौं।
+यो दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) प्रयोग गरेर अनुवाद गरिएको हो। हामी सही हुन प्रयास गर्छौं, तर कृपया जानकार हुनुस् कि स्वचालित अनुवादमा त्रुटिहरू वा अशुद्धताहरू हुन सक्छन्। मूल दस्तावेज़ यसको मूल भाषामा आधिकारिक स्रोत मानिनुपर्छ। महत्वपूर्ण जानकारीका लागि व्यावसायिक मानव अनुवाद सिफारिस गरिन्छ। यस अनुवादको प्रयोगबाट उत्पन्न कुनै पनि गलत बुझाइ वा त्रुटिको लागि हामी जिम्मेवार छैनौं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

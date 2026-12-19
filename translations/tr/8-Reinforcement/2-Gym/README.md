@@ -1,95 +1,100 @@
-# CartPole Pateni
+# CartPole ile Buz Pateni
 
-Önceki derste çözdüğümüz problem oyuncak bir problem gibi görünebilir, gerçek yaşam senaryoları için gerçekten uygulanabilir değilmiş gibi. Bu durum böyle değil, çünkü birçok gerçek dünya problemi de bu senaryoyu paylaşır - Satranç veya Go oynama dahil. Benzerler çünkü elimizde verilen kurallara sahip bir tahta ve **kesikli bir durum** bulunur.
+Önceki derste çözdüğümüz problem, gerçek yaşam senaryolarında pek uygulanabilir olmayan bir oyuncak problem gibi görünebilir. Ancak durum böyle değil; çünkü satranç veya Go oynamak da dahil olmak üzere birçok gerçek dünya problemi benzer özellikler taşır. Benzer olmalarının nedeni, belirli kuralları olan bir tahtaya ve bir **ayrık duruma**.
 
-## [Ders öncesi quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi sınav](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Giriş
 
-Bu derste Q-Öğrenmenin aynı ilkelerini **sürekli durum** problemlerine uygulayacağız, yani durumu bir veya daha fazla gerçek sayıyla verilen bir problemdir. Aşağıdaki problemle ilgileneceğiz:
+Bu derste, Q-Learning'in aynı ilkelerini **sürekli durum**, içeren bir probleme uygulayacağız; yani durum, bir veya daha fazla gerçek sayı ile ifade edilir. Şu problemi ele alacağız:
 
-> **Problem**: Eğer Peter kurttan kaçmak istiyorsa, daha hızlı hareket edebilmesi gerekir. Peter'ın nasıl kaymayı, özellikle dengeyi nasıl koruyabileceğini Q-Öğrenme kullanarak göreceğiz.
+> **Problem**: Peter kurttan kaçmak istiyorsa daha hızlı hareket edebilmesi gerekir. Q-Learning kullanarak Peter'ın nasıl paten kaymayı ve özellikle dengesini korumayı öğrenebileceğini göreceğiz.
 
 ![Büyük kaçış!](../../../../translated_images/tr/escape.18862db9930337e3.webp)
 
-> Peter ve arkadaşları kurtlardan kaçmak için yaratıcı oluyor! Görsel: [Jen Looper](https://twitter.com/jenlooper)
+> Peter ve arkadaşları kurttan kaçmak için yaratıcı çözümler buluyor! Görselin sahibi [Jen Looper](https://twitter.com/jenlooper)
 
-Deneyimde, dengelemeyle ilgili basitleştirilmiş bir versiyon olan **CartPole** probleminden faydalanacağız. Cartpole dünyasında, yatay hareket edebilen bir kaydırıcı var ve hedef bu kaydırıcının üzerinde dikey bir direği dengelemektir.
+Denge kurmanın basitleştirilmiş bir biçimini kullanacağız; bu problem **CartPole** olarak bilinir. Cartpole dünyasında, sağa veya sola hareket edebilen yatay bir kızak bulunur ve amaç, kızağın üzerindeki dikey bir çubuğu dengede tutmaktır.
 
-<img alt="bir cartpole" src="../../../../translated_images/tr/cartpole.b5609cc0494a14f7.webp" width="200"/>
+<img alt="a cartpole" src="../../../../translated_images/tr/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-## Önkoşullar
+## Ön koşullar
 
-Bu derste, farklı **ortamları** simüle etmek için **OpenAI Gym** adlı bir kütüphane kullanacağız. Bu dersin kodunu yerel olarak (örneğin Visual Studio Code'dan) çalıştırabilirsiniz; bu durumda simülasyon yeni bir pencerede açılır. Çevrimiçi kod çalıştırırken, burada açıklandığı gibi [birkaç ayar yapmanız](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7) gerekebilir.
+Bu derste, **Gymnasium'ı** (eski OpenAI Gym'in bakımı sürdürülen devamı olan) farklı **ortamları**. Bu dersin kodunu yerel olarak çalıştırabilirsiniz (ör. Visual Studio Code veya Jupyter Notebook'ta); bu durumda `render_mode="human"` bir ortam oluşturmak simülasyonu yeni bir pencerede açar. Ekran olmayan, başsız veya bulut ortamında çalıştırırken eğitim sırasında `render_mode` öğesini atlayın ya da `render_mode="rgb_array"` kareleri görüntü olarak yakalamak için kullanın.
 
-## OpenAI Gym
+## Gymnasium
 
-Önceki derste, oyunun kuralları ve durum, kendimizin tanımladığı `Board` sınıfı tarafından sağlanıyordu. Burada ise denge direğinin fiziksel simülasyonunu sağlayan özel bir **simülasyon ortamı** kullanacağız. Takviye öğrenme algoritmalarını eğitmek için en popüler simülasyon ortamlarından biri [Gym](https://gym.openai.com/) olarak adlandırılır ve [OpenAI](https://openai.com/) tarafından sürdürülür. Bu gym'i kullanarak cartpole simülasyonundan Atari oyunlarına kadar çeşitli **ortamlar** oluşturabiliriz.
+Önceki derste oyunun kuralları ve durum, kendi tanımladığımız `Board` sınıfı tarafından belirleniyordu. Burada, dengeleme çubuğunun ardındaki fiziği simüle edecek özel bir **simülasyon ortamı**, kullanacağız. Pekiştirmeli öğrenme algoritmalarını eğitmek için en popüler simülasyon kütüphanelerinden biri [Gymnasium'dır](https://gymnasium.farama.org/)ve bakımı [Farama Foundation](https://farama.org/)tarafından sürdürülmektedir. Gymnasium'ı kullanarak CartPole gibi klasik kontrol problemlerinden Atari oyunlarına kadar farklı **ortamlar**, oluşturabiliriz.
 
-> **Not**: OpenAI Gym tarafından sunulan diğer ortamları [buradan](https://gym.openai.com/envs/#classic_control) görebilirsiniz.
+> **Not**: Diğer klasik kontrol ortamlarını [Gymnasium belgelerinde](https://gymnasium.farama.org/environments/classic_control/).
 
-Öncelikle, gym'i yükleyelim ve gerekli kütüphaneleri içe aktaralım (kod bloğu 1):
+Önce Gymnasium'ı yükleyelim (CartPole görüntülemesi için gereken `classic-control` ek paket de dahil olmak üzere) gerekli kütüphaneleri içe aktaralım (kod bloğu 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Alıştırma - Cartpole ortamını başlatmak
+## Alıştırma - bir cartpole ortamı başlatma
 
-Cartpole dengeleme problemiyle çalışmak için ilgili ortamı başlatmamız gerekir. Her ortam aşağıdakilerle ilişkilidir:
+Cartpole dengeleme problemiyle çalışmak için ilgili ortamı başlatmamız gerekir. Her ortam şu bileşenlerle ilişkilidir:
 
-- Çevreden aldığımız bilgilerin yapısını tanımlayan **Gözlem uzayı**. Cartpole probleminde, direğin konumu, hızı ve bazı diğer değerleri alırız.
+- **Gözlem uzayı** ortamdan aldığımız bilgilerin yapısını tanımlar. Cartpole probleminde çubuğun konumunu, hızını ve başka bazı değerleri alırız.
 
-- Olası eylemleri tanımlayan **Eylem uzayı**. Bizim durumumuzda eylem uzayı kesiklidir ve iki eylemden oluşur - **sol** ve **sağ**. (kod bloğu 2)
+- **Eylem uzayı** mümkün olan eylemleri tanımlar. Bizim durumumuzda eylem uzayı ayrık olup iki eylemden oluşur: **sol** ve **sağ**. (kod bloğu 2)
 
-1. Başlatmak için aşağıdaki kodu yazın:
+1. Ortamı yerel bir görüntüleme penceresiyle başlatmak için şunu iletin: `render_mode="human"` öğesine `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-Ortamın nasıl çalıştığını görmek için 100 adımlık kısa bir simülasyon yapalım. Her adımda yapılacak eylemlerden biri sağlanır - bu simülasyonda `action_space` içinden rastgele bir eylem seçiyoruz.
+Ortamın nasıl çalıştığını görmek için 100 adımlık kısa bir simülasyon çalıştıralım. Her adımda gerçekleştirilecek eylemlerden birini belirtiriz; bu simülasyonda rastgele bir eylem seçiyoruz: `action_space`. 
 
-1. Aşağıdaki kodu çalıştırın ve neye yol açtığını görün.
+1. Aşağıdaki kodu çalıştırıp sonucunu görün. Ortam `render_mode="human"`ile oluşturulduğundan Gymnasium her adımı otomatik olarak görüntüler; `env.render()` işlevini elle çağırmanız gerekmez. Bir bölüm sona erdiğinde ortamı sıfırlayın (`terminated or truncated`).
 
-    ✅ Bu kodu yerel Python kurulumunda çalıştırmanız tercih edilir! (kod bloğu 3)
+    ✅ Bu kodu yerel Python kurulumunda çalıştırmanızın tercih edildiğini unutmayın! (kod bloğu 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Benzer bir görüntü görmelisiniz:
+    Şuna benzer bir görüntü görmelisiniz:
 
-    ![dengelenmeyen cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Simülasyon esnasında, nasıl hareket edeceğimize karar vermek için gözlemler almalıyız. Aslında step fonksiyonu mevcut gözlemleri, ödül fonksiyonunu ve simülasyonun devam ettirilip ettirilmemesi gerektiğini gösteren done bayrağını döndürür: (kod bloğu 4)
+1. Simülasyon sırasında nasıl davranacağımıza karar verebilmek için gözlemler almamız gerekir. Gymnasium'da, `reset()` şunu döndürür `(observation, info)`ve `step()` beş değer döndürür: mevcut gözlemler, bir ödül, bir `terminated` bayrak (çubuğun düşüp düşmediğini veya arabanın sınırların dışına çıkıp çıkmadığını belirtir), bir `truncated` bayrak (bölümün azami adım sınırına ulaşıp ulaşmadığını belirtir)ve bir `info` sözlük. Bir bölüm, şu durumlardan biri gerçekleştiğinde sona erer: `terminated` veya `truncated` doğru olduğunda `True`: (kod bloğu 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    Defter çıktısında aşağıdaki gibi bir şey göreceksiniz:
+    Not defteri çıktısında buna benzer bir şey göreceksiniz:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -103,10 +108,10 @@ Ortamın nasıl çalıştığını görmek için 100 adımlık kısa bir simüla
     ```
 
     Simülasyonun her adımında döndürülen gözlem vektörü şu değerleri içerir:
-    - Arabacığın pozisyonu
-    - Arabacığın hız vektörü
-    - Direğin açısı
-    - Direğin dönme hızı
+    - Arabanın konumu
+    - Arabanın hızı
+    - Çubuğun açısı
+    - Çubuğun dönme hızı
 
 1. Bu sayıların minimum ve maksimum değerlerini alın: (kod bloğu 5)
 
@@ -115,231 +120,254 @@ Ortamın nasıl çalıştığını görmek için 100 adımlık kısa bir simüla
     print(env.observation_space.high)
     ```
 
-    Ayrıca her simülasyon adımında ödülün daima 1 olduğunu görebilirsiniz. Bunun sebebi hedefimizin mümkün olduğunca uzun yaşamak, yani direği makul bir dik pozisyonda olabildiğince uzun tutmak olmasıdır.
+    Ayrıca her simülasyon adımındaki ödül değerinin daima 1 olduğunu fark edebilirsiniz. Bunun nedeni, amacımızın mümkün olduğunca uzun süre hayatta kalmak, yani çubuğu mümkün olan en uzun süre makul ölçüde dik bir konumda tutmak olmasıdır.
 
-    ✅ Aslında, CartPole simülasyonu, 100 ardışık denemde ortalama 195 ödüle ulaşılırsa çözüldü olarak kabul edilir.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
-## Durumun kesik hale getirilmesi
+## Durumun ayrıklaştırılması
 
-Q-Öğrenmede, her durumda ne yapılacağını tanımlayan Q-Tablosu oluşturmalıyız. Bunu yapabilmek için, durumun **kesikli** olması gerekir, yani sonlu sayıda kesikli değeri içermelidir. Bu nedenle gözlemlerimizi finİt bir dizi duruma eşleyerek bir şekilde **kesikli hale getirmemiz** gerekir.
+Q-Learning'de her durumda ne yapılacağını tanımlayan bir Q-Tablosu oluşturmamız gerekir. Bunu yapabilmek için durumun **ayrık**, olması gerekir; daha açık söylemek gerekirse, sonlu sayıda ayrık değer içermelidir. Bu nedenle gözlemlerimizi bir şekilde **ayrıklaştırıp** sonlu sayıda duruma eşlememiz gerekir.
 
-Bunun birkaç yolu vardır:
+Bunu yapmanın birkaç yolu vardır:
 
-- **Bölgelere ayırmak**. Belirli bir değerin aralığını biliyorsak, bu aralığı birkaç **bölgeye** ayırabilir ve ardından değeri ait olduğu bölge numarası ile değiştirebiliriz. Bu numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) metodu ile yapılabilir. Bu durumda durum boyutunu tam olarak biliriz çünkü seçtiğimiz dijitalizasyon bölgelerinin sayısına bağlıdır.
+- **Aralıklara bölme**. Belirli bir değerin aralığını biliyorsak, bu aralığı birkaç **aralığa**, bölebilir ve ardından değeri bulunduğu aralığın numarasıyla değiştirebiliriz. Bu işlem numpy'daki [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) yöntemiyle yapılabilir. Bu durumda, sayısallaştırma için seçtiğimiz aralık sayısına bağlı olacağından durumun boyutunu kesin olarak biliriz.
   
-✅ Değerleri sonlu bir aralığa (örneğin -20 ile 20 arası) getirmek için lineer enterpolasyon kullanabiliriz, ardından sayıları yuvarlayarak tam sayılara dönüştürebiliriz. Bu, özellikle giriş değerlerinin tam aralıklarını bilmiyorsak durum boyutunu tam kontrol etmede biraz daha az esneklik sağlar. Örneğin, bizim durumumuzda 4 değerden 2'sinin üst/alt sınırları yoktur, bu da sonsuz sayıda durum olmasına yol açabilir.
+✅ Değerleri sonlu bir aralığa getirmek için doğrusal enterpolasyon kullanabiliriz (örneğin -20 ile 20 arasına); ardından sayıları yuvarlayarak tamsayılara dönüştürebiliriz. Bu, özellikle girdi değerlerinin kesin aralıklarını bilmiyorsak durumun boyutu üzerinde biraz daha az denetim sağlar. Örneğin bizim durumumuzda 4 değerin 2'sinin üst/ve alt sınırları yoktur; bu da sonsuz sayıda durumla sonuçlanabilir.
 
-Örneğimizde, ikinci yaklaşımı kullanacağız. Daha sonra fark edebileceğiniz gibi, tanımsız üst/alt sınırlarına rağmen, bu değerler nadiren belirli sonlu aralıkların dışına çıkar, bu nedenle aşırı değerli durumlar çok nadir olacaktır.
+Örneğimizde ikinci yaklaşımı kullanacağız. Daha sonra göreceğiniz gibi, üst/ve alt sınırlar tanımlanmamış olsa da bu değerler nadiren belirli sonlu aralıkların dışına çıkar; dolayısıyla uç değerlere sahip bu durumlar çok seyrek görülür.
 
-1. Modelimizden aldığı gözlemi alıp 4 tam sayıdan oluşan bir tuple döndürecek fonksiyon: (kod bloğu 6)
+1. Modelimizden gelen gözlemi alıp 4 tamsayı değerinden oluşan bir demet üreten işlev şöyle: (kod bloğu 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Bölgelere ayırma yöntemini kullanarak başka bir kesik hale getirme yöntemi de keşfedelim: (kod bloğu 7)
+1. Aralıkları kullanan başka bir ayrıklaştırma yöntemini de inceleyelim: (kod bloğu 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # her parametre için değer aralıkları
-    nbins = [20,20,10,10] # her parametre için kutu sayısı
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Kısa bir simülasyon yapalım ve bu kesikli ortam değerlerine bakalım. Her iki fonksiyonu da deneyip arada fark olup olmadığını gözlemleyebilirsiniz.
+1. Şimdi kısa bir simülasyon çalıştırıp ayrık ortam değerlerini gözlemleyelim. İsterseniz hem `discretize` hem de `discretize_bins` kullanıp aralarında fark olup olmadığını görebilirsiniz.
 
-    ✅ discretize_bins, 0 tabanlı bölge numarasını döndürür. Bu nedenle giriş değişkeni 0 civarında olanlar için aralığın ortasından bir sayı (10) verir. discretize'de ise çıktı değerlerinin aralığı ile ilgilenmedik, negatif olabilir, bu yüzden durum değerleri kaydırılmaz ve 0, 0'a karşılık gelir. (kod bloğu 8)
+    ✅ discretize_bins 0'dan başlayan aralık numarasını döndürür. Bu nedenle, girdi değişkeninin 0 civarındaki değerleri için aralığın ortasındaki numarayı döndürür (10). discretize işlevinde çıktı değerlerinin aralığını önemsemedik ve negatif olmalarına izin verdik; bu nedenle durum değerleri kaydırılmaz ve 0, 0'a karşılık gelir. (kod bloğu 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Ortamın nasıl çalıştığını görmek isterseniz env.render ile başlayan satırı açabilirsiniz. Aksi halde arka planda çalıştırabilirsiniz, bu daha hızlıdır. Q-Öğrenme sürecimiz boyunca bu "görünmez" çalıştırmayı kullanacağız.
+    ✅ `render_mode`öğesini atladığımız için bu simülasyon, pencere açmadan arka planda başsız olarak çalışır ve çok daha hızlıdır. Çalışmasını izlemek istiyorsanız `render_mode="human"` öğesini `gym.make` şuna iletin. Q-Learning eğitim döngümüz sırasında bu başsız modu kullanacağız.
 
-## Q-Tablo yapısı
+## Q-Tablosunun yapısı
 
-Önceki dersimizde durum, 0 ile 8 arasında basit bir sayı çiftiydi, bu yüzden Q-Tablosunu 8x8x2 şekline sahip numpy tensörü olarak temsil etmek uygundu. Bölgelere ayırma kullanırsak durum vektörünün boyutu da bilinir, aynı yaklaşımı kullanabiliriz ve durumu 20x20x10x10x2 şekline sahip bir dizi olarak gösterebiliriz (burada 2, eylem uzayının boyutu ve diğer boyutlar gözlem uzayındaki parametreler için seçilen bölge sayısına karşılık gelir).
+Önceki dersimizde durum, 0 ile 8 arasındaki basit bir sayı çiftinden oluşuyordu; bu nedenle Q-Tablosunu 8x8x2 şekilli bir numpy tensörüyle temsil etmek uygundu. Aralıklarla ayrıklaştırma kullanırsak durum vektörümüzün boyutu da bilinir; bu nedenle aynı yaklaşımı kullanıp durumu 20x20x10x10x2 şekilli bir diziyle temsil edebiliriz (burada 2, eylem uzayının boyutudur; ilk boyutlar ise gözlem uzayındaki parametrelerin her biri için kullanmayı seçtiğimiz aralık sayısına karşılık gelir).
 
-Ancak bazen gözlem uzayının kesin boyutları bilinmez. `discretize` fonksiyonunda durumumuz belirli limitler içinde kalmayabilir, çünkü bazı orijinal değerler sınırlı değildir. Bu nedenle, Q-Tablosunu sözlük olarak temsil ederek biraz farklı bir yaklaşım kullanacağız.
+Ancak bazen gözlem uzayının kesin boyutları bilinmez. Örneğin `discretize` işlevi için durumumuzun belirli sınırlar içinde kalacağından asla emin olamayız; çünkü özgün değerlerden bazıları sınırlı değildir. Bu nedenle biraz farklı bir yaklaşım kullanıp Q-Tablosunu bir sözlükle temsil edeceğiz. 
 
-1. * (durum, eylem) * çiftini sözlük anahtarı olarak kullanın, değer ise Q-Tablo girişi olacaktır. (kod bloğu 9)
+1. Şu ikiliyi *(durum, eylem)* sözlük anahtarı olarak kullanın; değer ise Q-Tablosu girdisinin değerine karşılık gelir. (kod bloğu 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Burada ayrıca verilen durum için tüm olası eylemleri karşılayan Q-Tablo değerlerinin listesini döndüren `qvalues()` fonksiyonunu tanımlıyoruz. Eğer Q-Tabloda giriş yoksa varsayılan olarak 0 döndüreceğiz.
+    Burada ayrıca bir işlev `qvalues()`tanımlıyoruz. Bu işlev, belirli bir durum için tüm olası eylemlere karşılık gelen Q-Tablosu değerlerinin listesini döndürür. Girdi Q-Tablosunda yoksa varsayılan değer olarak 0 döndürürüz.
 
-## Q-Öğrenme başlıyor
+## Q-Learning'e başlayalım
 
-Şimdi Peter'a dengeyi öğretmeye hazırız!
+Artık Peter'a denge kurmayı öğretebiliriz!
 
-1. Öncelikle bazı hiperparametreleri ayarlayalım: (kod bloğu 10)
+1. Öncelikle bazı hiperparametreleri belirleyelim: (kod bloğu 10)
 
     ```python
-    # hiperparametreler
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-    Burada `alpha`, her adımda Q-Tablodaki mevcut değerlerin ne ölçüde ayarlanacağını belirleyen **öğrenme oranıdır**. Önceki derste 1 ile başlıyorduk ve eğitim sırasında `alpha` değerini düşürüyorduk. Bu örnekte basitlik için sabit tutacağız, ancak daha sonra `alpha` değerleriyle denemeler yapabilirsiniz.
+    Burada, `alpha` şu **öğrenme oranıdır** ve her adımda Q-Tablosunun mevcut değerlerini ne ölçüde ayarlamamız gerektiğini belirler. Önceki derste 1 ile başlayıp ardından eğitim sırasında `alpha` değerini düşürmüştük. Bu örnekte basitlik adına sabit tutacağız; daha sonra `alpha` değerlerini ayarlamayı deneyebilirsiniz.
 
-    `gamma`, gelecekteki ödülü mevcut ödüle tercih etme derecesini gösteren **indirim faktörüdür**.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon`, keşif/sömürü faktörüdür ve keşfi sömürüye tercih edip etmeyeceğimizi belirler. Algoritmamızda, `epsilon` yüzdesi kadar durumda Q-Tablosuna göre sonraki eylemi seçeceğiz, kalan durumda ise rastgele eylem gerçekleştireceğiz. Böylece daha önce keşfetmediğimiz arama alanlarını keşfetme şansımız olur.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Dengeleme açısından, rastgele eylem seçmek (keşif), yanlış yöne rastgele bir hamle yapmak gibi olur ve direk bu "hatalardan" nasıl dengeyi yeniden sağlayacağını öğrenir.
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Algoritmayı geliştirin
+### Algoritmayı iyileştirme
 
-Önceki dersten algoritmamıza iki iyileştirme yapabiliriz:
+Önceki dersteki algoritmamızda iki iyileştirme daha yapabiliriz:
 
-- Belirli bir sayıda simülasyondaki **ortalama kümülatif ödülü hesaplayın**. Her 5000 iterasyonda ilerlemeyi yazdıracağız ve o süre boyunca kümülatif ödüllerimizi ortalayacağız. Yani 195 puandan fazla alırsak problemi çözülmüş sayabiliriz, hatta gerekenin üzerinde kaliteyle.
+- **Ortalama kümülatif ödülü hesaplama**, birden fazla simülasyon üzerinden. İlerlemeyi her 5000 bölümde bir yazdırıp kümülatif ödülün ortalamasını her 5000 bölümlük pencere için alacağız. Gymnasium'da `CartPole-v1`bölümler 500 adıma kadar sürebilir ve kayıtlı ödül eşik değeri **475**.
   
-- **Maksimum ortalama kümülatif sonucu**, `Qmax` hesaplayacağız ve bu sonuca karşılık gelen Q-Tablosunu saklayacağız. Eğitimi çalıştırdığınızda bazen ortalama kümülatif sonucun azaldığını gözlemlersiniz ve eğitim sırasında gözlemlenen en iyi modele karşılık gelen Q-Tablosu değerlerini korumak isteriz.
+- **Maksimum ortalama kümülatif sonucu hesaplama**, `Qmax`ve bu sonuca karşılık gelen Q-Tablosunun bir kopyasını saklayacağız (`Qbest`). Eğitimi çalıştırdığınızda ortalama kümülatif sonucun bazen düşmeye başladığını fark edeceksiniz; eğitim sırasında gözlemlediğimiz en iyi modele karşılık gelen Q-Tablosu değerlerini korumak istiyoruz.
 
-1. Grafik çizmek için her simülasyondaki kümülatif ödülleri `rewards` vektöründe toplayın. (kod bloğu 11)
+1. Her simülasyondaki tüm kümülatif ödülleri şu öğede toplayın: `rewards` daha sonra çizim yapmak için vektör. (kod bloğu 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
-        # == simülasyonu yap ==
-        while not done:
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
+        # == do the simulation ==
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # sömürü - Q-Tablo olasılıklarına göre eylemi seç
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # keşif - rastgele eylemi seç
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Sonuçları periyodik olarak yazdır ve ortalama ödülü hesapla ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+
+        # == Periodically print results and calculate average reward ==
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Bu sonuçlardan fark edebileceğiniz:
+Bu sonuçlardan fark edebileceğiniz noktalar:
 
-- **Hedefimize yakınız**. 100'den fazla ardışık simülasyonda 195 kümülatif ödül alma hedefine çok yakınız veya belki de tam olarak başardık! Daha düşük sayılar alsak bile henüz bilmiyoruz, çünkü ortalamayı 5000 koşu üzerinden alıyoruz ve resmi kriterde sadece 100 koşu isteniyor.
+- **Eğitim ortalamalarını eşik değeriyle karşılaştırma**. Eğitim sırasında hâlâ rastgele keşif yapıyoruz; zamanın (`1 - epsilon` bölümünde) ve ortalamayı 5000 bölüm üzerinden aldığımız için eğitim ortalamaları, öğrenilen politikayı açgözlü biçimde değerlendirirken elde edilen ortalamalardan düşük olabilir. Politikanın `CartPole-v1`ödül eşiğine ulaşıp ulaşmadığını kontrol etmek için **475** (en fazla 500 adım üzerinden), keşif yapmadan `Qbest` birbirinden bağımsız 100 bölüm boyunca değerlendirin.
   
-- **Ödül düşmeye başlıyor**. Bazen ödül azalmaya başlıyor, bu da Q-Tablosundaki daha önce öğrenilmiş değerleri durumu kötüleştirenlerle "bozabileceğimiz" anlamına geliyor.
+- **Ödül düşmeye başlıyor**. Ödül bazen düşmeye başlar; bu, Q-Tablosunda daha önce öğrenilmiş değerleri durumu kötüleştiren değerlerle “bozabileceğimiz” anlamına gelir.
 
-Bu gözlem, eğitim ilerlemesini grafikle gösterdiğimizde daha net görünür.
+Bu gözlem, eğitim ilerlemesini grafiğe döktüğümüzde daha net görünür.
 
-## Eğitim İlerlemesini Grafikle Görüntüleme
+## Eğitim İlerlemesini Grafiğe Dökmek
 
-Eğitim sırasında, her iterasyondaki kümülatif ödül değerlerini `rewards` vektörüne kaydettik. Burada iterasyon numarasına karşı grafiği:
+Eğitim sırasında her yinelemedeki kümülatif ödül değerini bir `rewards` vektöründe topladık. Yineleme numarasına göre çizildiğinde şöyle görünür:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
 ![ham ilerleme](../../../../translated_images/tr/train_progress_raw.2adfdf2daea09c59.webp)
 
-Bu grafikle bir şey söylemek mümkün değil, çünkü stohastik eğitim sürecinin doğası gereği eğitim süresi çok değişkendir. Bu grafiğin daha anlamlı olması için deneylerin üzerinde **koşan ortalama** hesaplayabiliriz, örneğin 100 deney üzerinden. Bu, `np.convolve` ile kolayca yapılabilir: (kod bloğu 12)
+Bu grafikten hiçbir şey anlamak mümkün değil; çünkü stokastik eğitim sürecinin doğası gereği eğitim oturumlarının uzunluğu büyük ölçüde değişir. Bu grafiği daha anlamlı hale getirmek için **hareketli ortalamayı** örneğin 100 deneylik bir seri üzerinden hesaplayabiliriz. Bu, `np.convolve`: (12. kod bloğu)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
 ![eğitim ilerlemesi](../../../../translated_images/tr/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Hiperparametreleri değiştirmek
+## Hiperparametreleri değiştirme
 
-Öğrenmeyi daha kararlı hale getirmek için hiperparametrelerimizden bazılarını eğitim sırasında değiştirmek mantıklıdır. Özellikle:
+Öğrenmeyi daha kararlı hale getirmek için eğitim sırasında bazı hiperparametrelerimizi ayarlamak mantıklıdır. Özellikle:
 
-- **Öğrenme oranı** `alpha` için başlangıçta 1'e yakın değerler ile başlayabilir ve sonra bu parametreyi azaltabiliriz. Zamanla Q-Tablosunda iyi olasılık değerleri elde edeceğiz, dolayısıyla onları sadece biraz ayarlamalı, tamamen yenileriyle değiştirmemeliyiz.
+- **Öğrenme oranı için**, `alpha`1'e yakın değerlerle başlayabilir, ardından parametreyi sürekli azaltabiliriz. Zamanla Q-Tablosunda iyi olasılık değerleri elde edeceğiz; bu nedenle değerleri biraz ayarlamalı, yeni değerlerle tamamen üzerine yazmamalıyız.
 
-- **Epsilon'u artırmak**. `epsilon`'u yavaşça artırmak isteyebiliriz, böylece keşif daha az, sömürü daha fazla olur. Muhtemelen düşük `epsilon` ile başlayıp neredeyse 1'e kadar çıkarız.
+- **Epsilon'ı artırın**. değerini artırmak isteyebiliriz `epsilon` keşfi azaltıp daha fazla yararlanmak için yavaşça. Daha düşük bir `epsilon`değerle başlayıp neredeyse 1'e kadar çıkmak muhtemelen mantıklıdır.
 
-> **Görev 1**: Hiperparametre değerleriyle oynayın ve daha yüksek kümülatif ödül elde edip edemediğinizi görün. 195'in üzerinde alıyor musunuz?
+> **Görev 1**: Hiperparametre değerleriyle oynayın ve toplam ödülü artırıp artıramayacağınızı görün. En fazla ne kadar yaklaşabilirsiniz `CartPole-v1` 475 ödül eşiğine (en fazla 500)?
 
+> **Görev 2**: Eğittiğiniz politikayı değerlendirin (`Qbest`) 100 bağımsız bölüm boyunca (keşif kapalıyken) ve ortalama ödülün şu değere ulaşıp ulaşmadığını kontrol edin: `CartPole-v1` 475 eşiği!
 
-> **Görev 2**: Problemi resmi olarak çözmek için, 100 ardışık denemede ortalama 195 ödül almanız gerekiyor. Bunu eğitim sırasında ölçün ve problemin resmi olarak çözüldüğünden emin olun!
+## Sonucu uygulamalı olarak görme
 
-## Sonucu eylem halinde görmek
-
-Eğitilmiş modelin nasıl davrandığını gerçekten görmek ilginç olurdu. Simülasyonu çalıştıralım ve eğitim sırasında kullandığımız aynı eylem seçme stratejisini izleyelim, Q-Tablosundaki olasılık dağılımına göre örneklem yapalım: (kod bloğu 13)
+Eğitilmiş modelin nasıl davrandığını görmek ilginç olurdu. Simülasyonu çalıştıralım ve eğitim sırasında kullanılan eylem seçme stratejisinin aynısını izleyelim; Q-Tablosundaki olasılık dağılımına göre örnekleme yapalım: (13. kod bloğu)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Şunun gibi bir şey görmelisiniz:
+Şuna benzer bir şey görmelisiniz:
 
-![bir dengeleyen cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![dengede duran bir cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
-## 🚀Meydan Okuma
+## 🚀Meydan okuma
 
-> **Görev 3**: Burada en son kopya Q-Tablosunu kullanıyorduk, bu en iyi olanı olmayabilir. En iyi performans gösteren Q-Tablosunu `Qbest` değişkenine kaydettiğimizi unutmayın! Aynı örneği en iyi performans gösteren Q-Tablosu ile deneyin, `Qbest`i `Q` üzerine kopyalayarak farkı görüp görmediğinizi kontrol edin.
+> **Görev 3**: Burada, en iyi sonuç veren olmayabilecek olan Q-Tablosunun son kopyasını kullanıyorduk. En iyi performans gösteren Q-Tablosunu şu değişkene kaydettiğimizi unutmayın: `Qbest` değişkenine! En iyi performans gösteren Q-Tablosuyla aynı örneği deneyin; kopyalayarak `Qbest` şuraya `Q` aktarın ve farkı fark edip etmediğinize bakın.
 
-> **Görev 4**: Burada her adımda en iyi eylemi seçmiyorduk, ancak karşılık gelen olasılık dağılımıyla örneklem yapıyorduk. Her zaman en yüksek Q-Tablo değerine sahip olan en iyi eylemi seçmek daha mantıklı olur mu? Bu, `np.argmax` fonksiyonunu kullanarak en yüksek Q-Tablo değerine karşılık gelen eylem numarasını bulmakla yapılabilir. Bu stratejiyi uygulayın ve dengelemenin iyileşip iyileşmediğine bakın.
+> **Görev 4**: Burada her adımda en iyi eylemi seçmiyor, bunun yerine karşılık gelen olasılık dağılımından örnekleme yapıyorduk. En yüksek Q-Tablosu değerine sahip en iyi eylemi her zaman seçmek daha mı mantıklı olurdu? Bu, `np.argmax` en yüksek Q-Tablosu değerine karşılık gelen eylem numarasını bulmak için kullanılan işlev. Bu stratejiyi uygulayın ve dengeyi iyileştirip iyileştirmediğini görün.
 
-## [Ders sonrası quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Ödev
-[Bir Dağ Arabası Eğitin](assignment.md)
+[Mountain Car'ı eğitin](assignment.md)
 
 ## Sonuç
 
-Artık, oyunun istenen durumunu tanımlayan bir ödül fonksiyonu sağlayarak ve arama alanını akıllıca keşfetmelerine fırsat vererek, ajanları iyi sonuçlar elde edecek şekilde nasıl eğiteceğimizi öğrendik. Q-Öğrenme algoritmasını hem ayrık hem de sürekli ortamlarda, ancak ayrık eylemlerle başarıyla uyguladık.
+Artık, oyunun istenen durumunu tanımlayan bir ödül işlevi sağlayarak ve arama uzayını akıllıca keşfetme fırsatı vererek iyi sonuçlar elde etmeleri için ajanları nasıl eğiteceğimizi öğrendik. Q-Learning algoritmasını ayrık ve sürekli ortamlar için, ancak ayrık eylemlerle başarıyla uyguladık.
 
-Eylem durumunun da sürekli olduğu ve gözlem alanının Atari oyun ekranından gelen görüntü gibi çok daha karmaşık olduğu durumları incelemek de önemlidir. Bu tür problemlerde genellikle iyi sonuçlar elde etmek için sinir ağları gibi daha güçlü makine öğrenme tekniklerini kullanmamız gerekir. Bu daha ileri konular, yaklaşmakta olan daha ileri seviye Yapay Zeka dersimizin konusudur.
+Eylem durumunun da sürekli olduğu ve Atari oyunu ekranındaki görüntü gibi gözlem uzayının çok daha karmaşık olduğu durumları da incelemek önemlidir. Bu tür problemlerde iyi sonuçlar elde etmek için genellikle sinir ağları gibi daha güçlü makine öğrenimi tekniklerinden yararlanmamız gerekir. Bu daha ileri konular, yakında sunacağımız daha kapsamlı yapay zekâ kursunun konusudur.
 
 ---
 

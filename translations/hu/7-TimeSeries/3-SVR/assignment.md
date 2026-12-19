@@ -1,20 +1,21 @@
-# Egy új SVR modell
+# Új SVR-modell
 
-## Útmutató [^1]
+## Utasítások [^1]
 
-Most, hogy elkészítettél egy SVR modellt, hozz létre egy újat friss adatokkal (próbáld ki [ezeket az adatokat a Duke-tól](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Jegyzeteld a munkádat egy notebookban, vizualizáld az adatokat és a modelledet, valamint teszteld annak pontosságát megfelelő grafikonok és MAPE segítségével. Próbáld ki a különböző hiperparaméterek módosítását, valamint különböző értékek használatát az időlépésekhez.
-
+Most, hogy felépítettél egy SVR-modellt, építs egy újat friss adatokkal (próbáld ki az egyik [Duke-ból származó adatkészletet](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Annotáld a munkádat egy jegyzetfüzetben, vizualizáld az adatokat és a modelledet, és teszteld a pontosságát megfelelő diagramokkal és MAPE-vel. Próbáld meg módosítani a különböző hiperparamétereket, és különböző értékeket használni az időlépésekhez.
 ## Értékelési szempontok [^1]
 
-| Kritérium | Kiemelkedő                                                  | Megfelelő                                                | Fejlesztésre szoruló               |
-| --------- | ----------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------- |
-|           | Egy notebook kerül bemutatásra, amelyben egy SVR modell van felépítve, tesztelve és vizualizációkkal, valamint pontossággal magyarázva. | A bemutatott notebook nincs jegyzetelve, vagy hibákat tartalmaz. | Egy hiányos notebook kerül bemutatásra |
+| Szempontok | Kiváló                                                    | Megfelelő                                                  | Fejlesztendő                   |
+| -------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------- |
+|          | A bemutatott jegyzetfüzetben egy SVR-modell felépítése, tesztelése és vizualizációkkal történő magyarázata szerepel, a pontosság megadásával. | A bemutatott jegyzetfüzet nincs annotálva, vagy hibákat tartalmaz. | Egy hiányos jegyzetfüzetet mutatnak be |
 
 
 
-[^1]:A szöveg ebben a szekcióban az [ARIMA feladatból](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md) származik.
+[^1]:A szakasz szövege az [ARIMA-ból származó feladaton alapult](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

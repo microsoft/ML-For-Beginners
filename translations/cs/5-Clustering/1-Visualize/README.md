@@ -1,116 +1,115 @@
 # Úvod do shlukování
 
-Shlukování je typ [učení bez učitele](https://wikipedia.org/wiki/Unsupervised_learning), které předpokládá, že dataset je neoznačený nebo že jeho vstupy nejsou párovány s předdefinovanými výstupy. Používá různé algoritmy k rozdělení neoznačených dat a vytvoření skupin podle vzorů, které v datech rozpozná.
+Shlukování je typem [učení bez učitele](https://wikipedia.org/wiki/Unsupervised_learning) které předpokládá, že datová sada není označená nebo že její vstupy nejsou spárovány s předem definovanými výstupy. K třídění neoznačených dat používá různé algoritmy a seskupuje je podle vzorců, které v datech rozpozná. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You od PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klikněte na obrázek výše pro video. Zatímco se učíte strojové učení pomocí shlukování, užijte si nigerijské dance hall skladby – toto je velmi vysoce hodnocená píseň z roku 2014 od PSquare.
+> 🎥 Kliknutím na obrázek výše spustíte video. Při studiu strojového učení se shlukováním si užijte několik nigerijských dancehallových skladeb – jde o vysoce hodnocenou píseň skupiny PSquare z roku 2014.
 
-## [Přednáškový kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Úvod
 
-[Shlukování](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) je velmi užitečné pro průzkum dat. Podívejme se, zda může pomoci odhalit trendy a vzory v tom, jak nigerijské publikum konzumuje hudbu.
+[Shlukování](https://doi.org/10.1007/978-0-387-30164-8_124) je velmi užitečné při zkoumání dat. Podívejme se, zda nám může pomoci odhalit trendy a vzorce ve způsobu, jakým nigerijské publikum poslouchá hudbu.
 
-✅ Věnujte minutu přemýšlení o využití shlukování. V reálném životě shlukování nastává, kdykoli máte hromadu prádla a potřebujete roztřídit oblečení členů rodiny 🧦👕👖🩲. Ve světě datové vědy se shlukování používá při analýze preferencí uživatele nebo při určování charakteristik jakéhokoli neoznačeného datasetu. Shlukování tak trochu pomáhá dát smysl chaosu, jako zásuvka na ponožky.
+✅ Chvilku se zamyslete nad tím, k čemu lze shlukování použít. V běžném životě ke shlukování dochází pokaždé, když máte hromadu prádla a potřebujete roztřídit oblečení členů rodiny 🧦👕👖🩲. V datové vědě se shlukování používá při analýze uživatelských preferencí nebo při určování charakteristik neoznačené datové sady. Shlukování svým způsobem pomáhá vnést řád do chaosu, podobně jako do zásuvky s ponožkami.
 
-[![Introdukce do ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Úvod do strojového učení](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klikněte na obrázek výše pro video: John Guttag z MIT představuje shlukování
+> 🎥 Kliknutím na obrázek výše spustíte video: John Guttag z MIT představuje shlukování
 
-V profesionálním prostředí lze shlukování využít k určení věkových skupin, které kupují jaké zboží například na segmentaci trhu. Dalším využitím může být detekce anomálií, třeba odhalení podvodu v datasetu transakcí kreditní kartou. Nebo byste mohli použít shlukování k rozpoznání nádorů ve skupině lékařských snímků.
+V profesionálním prostředí lze shlukování použít například k určení segmentů trhu nebo k určení toho, které věkové skupiny kupují jaké produkty. Dalším využitím je detekce anomálií, například odhalování podvodů v datové sadě transakcí kreditními kartami. Shlukování můžete použít také k určení nádorů v souboru lékařských snímků. 
 
-✅ Zamyslete se chvíli, kdy jste se mohli setkat se shlukováním "v terénu", v bankovnictví, e-commerce nebo v podnikání.
+✅ Chvilku se zamyslete nad tím, kde jste se mohli se shlukováním setkat „v praxi“, například v bankovnictví, elektronickém obchodování nebo podnikání.
 
-> 🎓 Zajímavé je, že analýza shluků pochází z antropologie a psychologie ze 30. let 20. století. Dokážete si představit, jak byla tehdy využívána?
+> 🎓 Zajímavé je, že analýza shluků vznikla ve 30. letech 20. století v oborech antropologie a psychologie. Dokážete si představit, k čemu se mohla používat?
 
-Alternativně ji můžete použít ke skupinovému seskupení výsledků vyhledávání – například podle nákupních odkazů, obrázků či recenzí. Shlukování je užitečné, pokud máte velký dataset, který chcete zjednodušit a na kterém chcete provést podrobnější analýzu, takže tuto techniku lze použít k pochopení dat dříve, než se vytvoří jiné modely.
+Shlukování můžete využít také ke seskupování výsledků vyhledávání, například nákupních odkazů, obrázků nebo recenzí. Je užitečné, když máte rozsáhlou datovou sadu, kterou chcete zmenšit a následně podrobit podrobnější analýze. Tuto techniku lze tedy použít k poznávání dat před vytvořením dalších modelů.
 
-✅ Jakmile máte data uspořádaná ve shlucích, přiřadíte jim ID shluku a tato technika může být užitečná při uchovávání soukromí datasetu; místo konkrétního bodu dat můžete odkazovat na jeho ID shluku, nikoli na více odhalující identifikovatelná data. Napadá vás nějaký jiný důvod, proč byste raději odkazovali na ID shluku než na jiné prvky shluku k jeho identifikaci?
+✅ Jakmile jsou vaše data uspořádána do shluků, přiřadíte jim ID shluku. Tato technika se může hodit při ochraně soukromí datové sady: na datový bod můžete odkazovat pomocí jeho ID shluku namísto odhalujících identifikačních údajů. Napadají vás další důvody, proč při identifikaci odkazovat na ID shluku místo na jiné prvky shluku?
 
-Prohlubte své znalosti o technikách shlukování v tomto [Learn modulu](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott).
-
+Prohlubte své znalosti technik shlukování v tomto [výukovém modulu](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
 ## Začínáme se shlukováním
 
-[Scikit-learn nabízí širokou škálu](https://scikit-learn.org/stable/modules/clustering.html) metod pro provádění shlukování. Typ, který zvolíte, závisí na vašem použití. Podle dokumentace má každá metoda různé výhody. Zde je zjednodušená tabulka metod podporovaných Scikit-learnem a jejich vhodné použití:
+[Knihovna Scikit-learn nabízí širokou škálu](https://scikit-learn.org/stable/modules/clustering.html) metod shlukování. Výběr závisí na vašem konkrétním použití. Podle dokumentace má každá metoda různé výhody. Zde je zjednodušená tabulka metod podporovaných knihovnou Scikit-learn a jejich vhodných způsobů použití:
 
-| Název metody                | Použití                                                              |
-| :--------------------------- | :------------------------------------------------------------------- |
-| K-Means                      | obecné použití, induktivní                                          |
-| Affinity propagation         | mnoho, nerovnoměrné shluky, induktivní                             |
-| Mean-shift                   | mnoho, nerovnoměrné shluky, induktivní                             |
-| Spektrální shlukování        | málo, rovnoměrné shluky, transduktivní                             |
-| Wardovo hierarchické shlukování | mnoho, omezené shluky, transduktivní                              |
-| Agglomerativní shlukování    | mnoho, omezené, ne-Eukleidovské vzdálenosti, transduktivní         |
-| DBSCAN                       | neplochá geometrie, nerovnoměrné shluky, transduktivní             |
-| OPTICS                       | neplochá geometrie, nerovnoměrné shluky s proměnnou hustotou, transduktivní |
-| Gaussian mixtures            | plochá geometrie, induktivní                                       |
-| BIRCH                        | velký dataset s odlehlými hodnotami, induktivní                   |
+| Název metody                  | Použití                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | obecné použití, induktivní                                             |
+| Propagace afinity         | mnoho nestejnoměrných shluků, induktivní                                       |
+| Mean-shift                   | mnoho nestejnoměrných shluků, induktivní                                       |
+| Spektrální shlukování          | několik stejnoměrných shluků, transduktivní                                       |
+| Wardovo hierarchické shlukování | mnoho omezených shluků, transduktivní                               |
+| Aglomerativní shlukování     | mnoho omezených shluků, neeukleidovské vzdálenosti, transduktivní               |
+| DBSCAN                       | nestejnoměrné shluky v neploché geometrii, transduktivní                       |
+| OPTICS                       | nestejnoměrné shluky s proměnlivou hustotou v neploché geometrii, transduktivní |
+| Gaussovské směsi            | plochá geometrie, induktivní                                               |
+| BIRCH                        | rozsáhlá datová sada s odlehlými hodnotami, induktivní                                 |
 
-> 🎓 Jak vytváříme shluky, hodně souvisí s tím, jak shromažďujeme datové body do skupin. Pojďme rozebrat slovní zásobu:
+> 🎓 Způsob vytváření shluků úzce souvisí s tím, jak seskupujeme datové body. Vysvětleme si několik pojmů:
 >
-> 🎓 ['Transduktivní' vs. 'induktivní'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transduktivní“ vs. „induktivní“](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transduktivní inferenci získáváme z pozorovaných tréninkových případů, které odpovídají konkrétním testovacím případům. Induktivní inference vychází z tréninkových případů, které vedou k obecným pravidlům, jež jsou pak aplikována na testovací případy.
+> Transduktivní inference vychází z pozorovaných trénovacích případů, které se mapují na konkrétní testovací případy. Induktivní inference vychází z trénovacích případů, z nichž jsou odvozena obecná pravidla, která se teprve potom použijí na testovací případy. 
 > 
-> Příklad: Představte si, že máte dataset, který je pouze částečně označený. Některá data jsou 'desky', některá 'CD' a některá jsou prázdná. Vaším úkolem je přiřadit štítky prázdným položkám. Pokud zvolíte induktivní přístup, vytrénujete model na hledání 'desek' a 'CD' a tyto štítky aplikujete na neoznačená data. Tento přístup bude mít potíže klasifikovat věci, které jsou ve skutečnosti 'kazety'. Transduktivní přístup naopak efektivněji pracuje s neznámými daty, protože se snaží seskupit podobné položky a poté přiřadit označení skupině. V tomto případě by shluky mohly reflektovat „kulaté hudební věci“ a „čtvercové hudební věci“.
+> Příklad: Představte si, že máte jen částečně označenou datovou sadu. Některé položky jsou „gramofonové desky“, jiné „CD“ a některé nejsou označené. Vaším úkolem je doplnit označení u neoznačených položek. Pokud zvolíte induktivní přístup, natrénujete model, který rozpoznává „gramofonové desky“ a „CD“, a tato označení použijete na neoznačená data. Tento přístup bude mít potíže se zařazením položek, které jsou ve skutečnosti „kazety“. Transduktivní přístup si naproti tomu s těmito neznámými daty poradí lépe, protože seskupí podobné položky a potom přiřadí označení celému shluku. V tomto případě by shluky mohly představovat „kulaté hudební předměty“ a „hranaté hudební předměty“. 
 > 
-> 🎓 ['Neplochá' vs. 'plochá' geometrie](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [„Neplochá“ vs. „plochá“ geometrie](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Původ v matematické terminologii, neplochá vs. plochá geometrie se týká měření vzdáleností mezi body pomocí buď 'plochých' ([Eukleidovských](https://wikipedia.org/wiki/Euclidean_geometry)) nebo 'neplochých' (ne-Eukleidovských) geometrických metod.
+> Termíny „neplochá“ a „plochá“ geometrie vycházejí z matematické terminologie a označují měření vzdáleností mezi body buď pomocí ([eukleidovských](https://wikipedia.org/wiki/Euclidean_geometry)) nebo „neplochých“ (neeukleidovských) geometrických metod. 
 >
-> 'Plochá' zde znamená Eukleidovskou geometrii (její část je vyučována jako 'rovinná' geometrie), zatímco neplochá označuje ne-Eukleidovskou geometrii. Co má geometrie společného se strojovým učením? Jako obory založené na matematice je potřeba mít společný způsob měření vzdáleností mezi body ve shlucích, což lze provést plochým nebo neplochým způsobem v závislosti na povaze dat. [Eukleidovské vzdálenosti](https://wikipedia.org/wiki/Euclidean_distance) se měří jako délka úseku mezi dvěma body. [Ne-Eukleidovské vzdálenosti](https://wikipedia.org/wiki/Non-Euclidean_geometry) se měří podél křivky. Pokud vaše data vizualizovaná nevypadají, že by byla na rovině, budete možná potřebovat speciální algoritmus, který s tím pracuje.
+>„Plochá“ zde označuje eukleidovskou geometrii (jejíž část se vyučuje jako geometrie „v rovině“), zatímco neplochá označuje neeukleidovskou geometrii. Jak souvisí geometrie se strojovým učením? Oba obory vycházejí z matematiky, a proto musí existovat společný způsob měření vzdáleností mezi body ve shlucích. V závislosti na povaze dat lze vzdálenosti měřit „plochým“ nebo „neplochým“ způsobem. [Eukleidovské vzdálenosti](https://wikipedia.org/wiki/Euclidean_distance) se měří jako délka úsečky mezi dvěma body. [Neeukleidovské vzdálenosti](https://wikipedia.org/wiki/Non-Euclidean_geometry) se měří podél křivky. Pokud se zdá, že vaše vizualizovaná data neleží v rovině, možná budete potřebovat specializovaný algoritmus, který si s nimi poradí.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/cs/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infografika o ploché a neploché geometrii](../../../../translated_images/cs/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografiku vytvořil/a [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Vzdálenosti'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Vzdálenosti“](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Shluky jsou definovány jejich maticí vzdáleností, tj. vzdálenostmi mezi body. Tato vzdálenost může být měřena různými způsoby. Eukleidovské shluky jsou definovány průměrem hodnot bodů a obsahují 'centroid' neboli středový bod. Vzdálenosti se pak měří k tomuto centroidu. Ne-Eukleidovské vzdálenosti označují 'klustroidy', body nejbližší ostatním bodům. Klustroidy mohou být definovány různými způsoby.
+> Shluky jsou definovány svou maticí vzdáleností, například vzdálenostmi mezi body. Ty lze měřit několika způsoby. Eukleidovské shluky jsou definovány průměrem hodnot bodů a obsahují „centroid“ neboli středový bod. Vzdálenosti se tedy měří od tohoto centroidu. Neeukleidovské shluky se vztahují k „klustroidům“, tedy bodům nejbližším ostatním bodům. Klustroidy lze definovat různými způsoby.
 > 
-> 🎓 ['Omezené'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Omezené“](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Omezené shlukování](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) zavádí do této metody učení bez učitele „polodohledové“ učení. Vztahy mezi body jsou označeny jako 'nelze spojit' nebo 'musí být spojeny', takže jsou do datasetu vynucena určitá pravidla.
+> [Omezené shlukování](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) zavádí do této metody učení bez učitele „částečně řízené“ učení. Vztahy mezi body se označují jako „nespojovat“ nebo „spojit“, takže se pro datovou sadu vynucují určitá pravidla.
 >
-> Příklad: Pokud je algoritmus spuštěn na neoznačených či poloznačených datech bez omezení, může produkovat shluky nízké kvality. Ve výše uvedeném příkladu by shluky mohly skupovat 'kulaté hudební věci' a 'čtvercové hudební věci' a 'trojúhelníkové věci' a 'sušenky'. Pokud jsou ale dána omezení či pravidla („položka musí být z plastu“, „položka musí umět vydávat hudbu“), pomáhá to algoritmu dělat lepší volby.
+>Příklad: Pokud algoritmus necháme volně pracovat se souborem neoznačených nebo částečně označených dat, může vytvořit nekvalitní shluky. Ve výše uvedeném příkladu by shluky mohly zahrnovat „kulaté hudební předměty“, „hranaté hudební předměty“, „trojúhelníkové předměty“ a „sušenky“. Pokud algoritmu zadáme určitá omezení neboli pravidla, kterými se má řídit („předmět musí být vyroben z plastu“, „předmět musí být schopen vydávat hudbu“) může to algoritmus „omezit“ a pomoci mu zvolit vhodnější řešení.
 > 
-> 🎓 'Hustota'
+> 🎓 „Hustota“
 > 
-> Data, která jsou 'hluková', jsou považována za 'hustá'. Vzdálenosti mezi body v každém shluku mohou být po zkoumání více či méně husté, tedy „přeplněné“, a proto je třeba data analyzovat vhodnou metodou shlukování. [Tento článek](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) demonstruje rozdíl mezi použitím K-Means shlukování versus HDBSCAN algoritmy k prozkoumání hlučného datasetu s nerovnoměrnou hustotou shluků.
+> Data obsahující „šum“ se považují za „hustá“. Při zkoumání se může ukázat, že vzdálenosti mezi body v jednotlivých shlucích jsou různě husté neboli „natěsnané“. Taková data je proto potřeba analyzovat vhodnou metodou shlukování. [Tento článek](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) ukazuje rozdíl mezi použitím algoritmů shlukování K-Means a HDBSCAN při zkoumání zašuměné datové sady s nestejnoměrnou hustotou shluků.
 
 ## Algoritmy shlukování
 
-Existuje přes 100 algoritmů shlukování a jejich použití závisí na povaze dostupných dat. Pojďme probrat některé z hlavních:
+Existuje více než 100 algoritmů shlukování a jejich použití závisí na povaze daných dat. Pojďme si představit některé z hlavních:
 
-- **Hierarchické shlukování**. Pokud je objekt klasifikován podle blízkosti k sousednímu objektu spíše než k vzdálenějšímu, shluky jsou tvořeny podle vzdáleností svých členů k ostatním objektům. Agglomerativní shlukování ve Scikit-learn je hierarchické.
+- **Hierarchické shlukování**. Pokud se objekt zařadí podle blízkosti k jinému objektu, nikoli podle blízkosti k objektu vzdálenějšímu, vznikají shluky na základě vzdáleností jejich členů od ostatních objektů a k nim. Aglomerativní shlukování v knihovně Scikit-learn je hierarchické.
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/cs/hierarchical.bf59403aa43c8c47.webp)
-   > Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografika o hierarchickém shlukování](../../../../translated_images/cs/hierarchical.bf59403aa43c8c47.webp)
+   > Infografiku vytvořil/a [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Centroidové shlukování**. Tento populární algoritmus vyžaduje volbu 'k', tedy počtu shluků, které se mají vytvořit, poté algoritmus určí středový bod shluku a shromažďuje data kolem tohoto bodu. [K-means shlukování](https://wikipedia.org/wiki/K-means_clustering) je oblíbenou variantou centroidového shlukování. Střed se určuje podle nejbližšího průměru, což vysvětluje název. Čtvercová vzdálenost od shluku je minimalizována.
+- **Shlukování podle centroidů**. Tento oblíbený algoritmus vyžaduje zvolit hodnotu „k“, tedy počet shluků, které se mají vytvořit. Poté určí středový bod shluku a seskupí kolem něj data. [Shlukování K-means](https://wikipedia.org/wiki/K-means_clustering) je oblíbenou variantou shlukování podle centroidů. Střed se určuje pomocí nejbližšího průměru, odtud název. Součet čtverců vzdáleností od shluku se minimalizuje.
 
-   ![Centroid clustering Infographic](../../../../translated_images/cs/centroid.097fde836cf6c918.webp)
-   > Infografika od [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografika o shlukování podle centroidů](../../../../translated_images/cs/centroid.097fde836cf6c918.webp)
+   > Infografiku vytvořil/a [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Shlukování založené na rozdělení**. Zakládá se na statistickém modelování, kdy se určuje pravděpodobnost, že datový bod patří do určitého shluku, a tomuto shluku se přiřadí. Metody Gaussovské směsi patří do tohoto typu.
+- **Shlukování podle rozdělení**. Shlukování podle rozdělení vychází ze statistického modelování a zaměřuje se na určení pravděpodobnosti, že datový bod patří do určitého shluku, a podle toho jej zařazuje. Mezi tuto kategorii patří metody Gaussovských směsí.
 
-- **Shlukování založené na hustotě**. Datové body jsou přiřazovány ke shlukům podle hustoty, tj. podle jejich vzájemného seskupení. Body vzdálené od skupiny jsou považovány za odlehlé hodnoty nebo šum. Do tohoto typu patří DBSCAN, Mean-shift a OPTICS.
+- **Shlukování podle hustoty**. Datové body se přiřazují ke shlukům podle své hustoty neboli podle toho, nakolik se seskupují kolem sebe. Body vzdálené od skupiny se považují za odlehlé hodnoty nebo šum. K tomuto typu shlukování patří DBSCAN, Mean-shift a OPTICS.
 
-- **Mřížkové shlukování**. Pro vícerozměrné datasety se vytvoří mřížka a data se rozdělí mezi buňky mřížky, čímž vznikají shluky.
+- **Shlukování založené na mřížce**. Pro vícerozměrné datové sady se vytvoří mřížka a data se rozdělí mezi její buňky, čímž vzniknou shluky.
 
-## Cvičení – seskupte svá data
+## Cvičení – shlukujte svá data
 
-Shlukování jako technika je velmi usnadněno vhodnou vizualizací, tak pojďme začít vizualizováním našich hudebních dat. Toto cvičení nám pomůže rozhodnout, kterou metodu shlukování by bylo pro charakter dat nejefektivnější použít.
+Shlukování jako technice výrazně pomáhá správná vizualizace, takže začněme vizualizací našich hudebních dat. Toto cvičení nám pomůže rozhodnout, které metody shlukování se nejlépe hodí pro povahu těchto dat.
 
 1. Otevřete soubor [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) v této složce.
 
-1. Importujte balíček `Seaborn` pro kvalitní vizualizaci dat.
+1. Importujte `Seaborn` balíček pro kvalitní vizualizaci dat.
 
     ```python
     !pip install seaborn
     ```
 
-1. Připojte údaje o písních z [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Načtěte dataframe s údaji o písních. Připravte se prozkoumat data importem knihoven a vypsáním dat:
+1. Přidejte data o skladbách ze souboru [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Načtěte do datového rámce údaje o skladbách. Připravte se na prozkoumání těchto dat importováním knihoven a vypsáním dat:
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@ Shlukování jako technika je velmi usnadněno vhodnou vizualizací, tak pojďme
     df.head()
     ```
 
-    Zkontrolujte prvních několik řádků dat:
+    Zobrazte několik prvních řádků dat:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,7 +129,7 @@ Shlukování jako technika je velmi usnadněno vhodnou vizualizací, tak pojďme
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Získejte nějaké informace o dataframe, zavoláním `info()`:
+1. Získejte informace o datovém rámci voláním `info()`:
 
     ```python
     df.info()
@@ -164,7 +163,7 @@ Shlukování jako technika je velmi usnadněno vhodnou vizualizací, tak pojďme
     memory usage: 66.4+ KB
     ```
 
-1. Dvojitě zkontrolujte hodnoty null, zavoláním `isnull()` a ověřte, že součet je 0:
+1. Znovu zkontrolujte, zda nejsou přítomné nulové hodnoty, voláním `isnull()` a ověřením, že součet je 0:
 
     ```python
     df.isnull().sum()
@@ -198,22 +197,22 @@ Shlukování jako technika je velmi usnadněno vhodnou vizualizací, tak pojďme
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | délka      | popularita | danceability | akustičnost | energie   | instrumentalness | živost | hlasitos  | speechiness | tempo      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | počet | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | průměr  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | směrodatná odchylka   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | minimum   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | maximum   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Pokud pracujeme s shlukováním, neřízenou metodou, která nevyžaduje označená data, proč ukazujeme tato data s popisky? Ve fázi průzkumu dat jsou užitečná, ale nejsou nezbytná pro fungování shlukovacích algoritmů. Můžete také jednoduše odstranit záhlaví sloupců a odkazovat se na data podle čísla sloupce.
+> 🤔 Pokud pracujeme s clusteringem, tedy metodou bez učitele, která nevyžaduje označená data, proč tato data zobrazujeme s popisky? Při průzkumu dat se hodí, nejsou však nutné k tomu, aby clusteringové algoritmy fungovaly. Stejně dobře můžete odstranit záhlaví sloupců a odkazovat na data podle čísla sloupce. 
 
-Podívejte se na obecné hodnoty dat. Všimněte si, že popularita může být '0', což ukazuje písně, které nemají hodnocení. Tyto brzy odstraníme.
+Podívejte se na obecné hodnoty dat. Všimněte si, že popularita může být „0“, což označuje skladby, které nemají žádné hodnocení. Za chvíli je odstraníme.
 
-1. Použijte barplot k zjištění nejoblíbenějších žánrů:
+1. Pomocí sloupcového grafu zjistěte, které žánry jsou nejoblíbenější:
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@ Podívejte se na obecné hodnoty dat. Všimněte si, že popularita může být 
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/cs/popular.9c48d84b3386705f.webp)
+    ![nejoblíbenější](../../../../translated_images/cs/popular.9c48d84b3386705f.webp)
 
-✅ Pokud chcete vidět více nejlepších hodnot, změňte horní `[:5]` na větší hodnotu, nebo jej odstraňte pro zobrazení všech.
+✅ Pokud chcete zobrazit více nejvyšších hodnot, změňte hodnotu parametru top `[:5]` na vyšší hodnotu, nebo ho odeberte a zobrazte všechny hodnoty.
 
-Poznámka, když je nejvyšší žánr označen jako 'Missing', znamená to, že Spotify ho neklasifikoval, takže se ho zbavme.
+Všimněte si, že když je nejvyšší žánr označen jako „Missing“, znamená to, že ho Spotify nezařadilo. Zbavme se ho tedy.
 
-1. Zbavte se chybějících dat jejich filtrováním
+1. Zbavte se chybějících dat tím, že je odfiltrujete
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@ Poznámka, když je nejvyšší žánr označen jako 'Missing', znamená to, že
     plt.title('Top genres',color = 'blue')
     ```
 
-    Nyní znovu zkontrolujte žánry:
+    Nyní žánry zkontrolujte znovu:
 
     ![most popular](../../../../translated_images/cs/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Zdaleka dominují tomuto datasetu tři hlavní žánry. Zaměřme se na `afro dancehall`, `afropop` a `nigerian pop`, navíc odfiltrujeme dataset, abychom odstranili cokoli s hodnotou popularity 0 (to znamená, že nebyl v datasetu zařazen do hodnocení popularity a může být pro naše účely považován za šum):
+1. V této datové sadě jednoznačně převládají tři nejčastější žánry. Zaměřme se na `afro dancehall`, `afropop`, a `nigerian pop`, a navíc odfiltrujme datovou sadu tak, aby neobsahovala žádné záznamy s hodnotou popularity 0 (což znamená, že jim v datové sadě nebyla přiřazena hodnota popularity a pro naše účely je lze považovat za šum):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@ Poznámka, když je nejvyšší žánr označen jako 'Missing', znamená to, že
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Proveďte rychlý test, zda data nějak zvlášť silně korelují:
+1. Proveďte rychlý test a zjistěte, zda data spolu nějak výrazně korelují:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +267,21 @@ Poznámka, když je nejvyšší žánr označen jako 'Missing', znamená to, že
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/cs/correlation.a9356bb798f5eea5.webp)
+    ![korelace](../../../../translated_images/cs/correlation.a9356bb798f5eea5.webp)
 
-    Jediná silná korelace je mezi `energy` a `loudness`, což není příliš překvapivé, protože hlasitá hudba je obvykle docela energická. Jinak jsou korelace relativně slabé. Bude zajímavé sledovat, co z těchto dat vytvoří shlukovací algoritmus.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Upozorňujeme, že korelace neznamená kauzalitu! Máme důkaz korelace, ale ne důkaz příčinné souvislosti. [Zábavná webová stránka](https://tylervigen.com/spurious-correlations) obsahuje vizualizace, které tento bod zdůrazňují.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Existuje v tomto datasetu nějaká konvergence mezi vnímanou popularitou písně a tanečností? FacetGrid ukazuje, že se vytvářejí soustředné kruhy, a to bez ohledu na žánr. Může to být, že nigerijské chutě se sblíží na určité úrovni tanečnosti pro tento žánr?
+Dochází v této datové sadě ke sbližování vnímání popularity a tanečnosti skladeb? FacetGrid ukazuje soustředné kružnice, které se zarovnávají bez ohledu na žánr. Je možné, že se u tohoto žánru nigerijský hudební vkus sbližuje na určité úrovni tanečnosti?  
 
-✅ Vyzkoušejte různé datové body (energy, loudness, speechiness) a více nebo jiné hudební žánry. Co můžete objevit? Podívejte se do tabulky `df.describe()`, abyste viděli obecné rozložení datových bodů.
+✅ Vyzkoušejte různé datové body (energy, loudness, speechiness) a další nebo jiné hudební žánry. Co můžete zjistit? Podívejte se do `df.describe()` tabulky, kde uvidíte obecné rozložení datových bodů.
 
-### Cvičení - rozložení dat
+### Cvičení – rozložení dat
 
-Jsou tyto tři žánry významně odlišné ve vnímání své tanečnosti, na základě jejich popularity?
+Liší se tyto tři žánry výrazně v tom, jak je vnímána jejich tanečnost v závislosti na popularitě?
 
-1. Prozkoumejte rozložení dat našich tří hlavních žánrů podle popularity a tanečnosti podél os x a y.
+1. Prozkoumejte rozložení popularity a tanečnosti u našich tří nejčastějších žánrů podél zadaných os x a y.
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@ Jsou tyto tři žánry významně odlišné ve vnímání své tanečnosti, na z
     )
     ```
 
-    Můžete objevit soustředné kruhy kolem obecného bodu konvergence, ukazující rozložení bodů.
+    Můžete si všimnout soustředných kružnic kolem obecného bodu sbližování, které znázorňují rozložení bodů.
 
-    > 🎓 Upozorňujeme, že tento příklad používá graf KDE (Kernel Density Estimate), který reprezentuje data pomocí spojité křivky pravděpodobnostní hustoty. To nám umožňuje interpretovat data při práci s více rozděleními.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Obecně se tři žánry volně shodují, pokud jde o jejich popularitu a tanečnost. Určení shluků v těchto volně se překrývajících datech bude výzvou:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/cs/distribution.9be11df42356ca95.webp)
 
-1. Vytvořte scatter plot:
+1. Vytvořte bodový graf:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@ Jsou tyto tři žánry významně odlišné ve vnímání své tanečnosti, na z
        .add_legend()
     ```
 
-    Scatterplot stejných os ukazuje podobný vzor konvergence
+    Bodový graf se stejnými osami ukazuje podobné sbližování
 
     ![Facetgrid](../../../../translated_images/cs/facetgrid.9b2e65ce707eba1f.webp)
 
-Obecně lze pro shlukování použít scatterploty k zobrazení shluků dat, proto je zvládnutí tohoto typu vizualizace velmi užitečné. V příští lekci použijeme tento filtrovaný dataset a aplikujeme k-means shlukování, abychom objevili skupiny v těchto datech, které se zdají zajímavě překrývat.
+Obecně platí, že bodové grafy můžete při clusteringu použít k zobrazení shluků dat, takže zvládnutí tohoto typu vizualizace je velmi užitečné. V příští lekci použijeme tato odfiltrovaná data a pomocí algoritmu k-means clusteringu v nich najdeme skupiny, které se zajímavým způsobem překrývají.
 
 ---
 
 ## 🚀Výzva
 
-Na přípravu na další lekci vytvořte graf o různých shlukovacích algoritmech, které můžete objevit a použít v produkčním prostředí. Jaké problémy se shlukování snaží řešit?
+V rámci přípravy na příští lekci vytvořte přehled různých clusteringových algoritmů, které byste mohli objevit a použít v produkčním prostředí. Jaké problémy se clustering snaží řešit?
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Revize a samostudium
+## Opakování a samostudium
 
-Než použijete shlukovací algoritmy, jak jsme se naučili, je dobré pochopit povahu vašeho datasetu. Více na toto téma si přečtěte [zde](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html).
+Jak jsme se dozvěděli, před použitím clusteringových algoritmů je dobré porozumět povaze datové sady. Další informace o tomto tématu najdete [zde](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Tento užitečný článek](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) vás provede různými způsoby chování shlukovacích algoritmů při různých tvarech dat.
+[Tento užitečný článek](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) vám ukáže, jak se různé clusteringové algoritmy chovají při různých tvarech dat.
 
-## Zadání
+## Úkol
 
-[Prozkoumejte další vizualizace pro shlukování](assignment.md)
+[Prozkoumejte další vizualizace pro clustering](assignment.md)
 
 ---
 

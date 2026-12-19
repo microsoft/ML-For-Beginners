@@ -1,29 +1,29 @@
 # 機械学習入門
 
-このカリキュラムのセクションでは、機械学習の基本概念、つまりそれが何か、その歴史、そして研究者が実世界のシナリオに適用するために使用する技術について紹介します。さあ、このワクワクするMLの世界を一緒に探検しましょう！
+このカリキュラムでは、機械学習とは何か、その歴史、そして研究者が現実のシナリオに応用するために使う手法など、機械学習の基本概念を学びます。一緒に、エキサイティングな機械学習の世界を探っていきましょう!
 
-![globe](../../../translated_images/ja/globe.59f26379ceb40428.webp)
-> 写真提供：<a href="https://unsplash.com/@bill_oxford?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Bill Oxford</a>、<a href="https://unsplash.com/s/photos/globe?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
-
+![地球儀](../../../translated_images/ja/globe.59f26379ceb40428.webp)
+> 写真： <a href="https://unsplash.com/@bill_oxford?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Bill Oxford</a> 掲載先： <a href="https://unsplash.com/s/photos/globe?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+  
 ### レッスン
 
-1. [機械学習の入門](1-intro-to-ML/README.md)
+1. [機械学習入門](1-intro-to-ML/README.md)
 1. [機械学習とAIの歴史](2-history-of-ML/README.md)
-1. [公平性と機械学習](3-fairness/README.md)
-1. [機械学習の技法](4-techniques-of-ML/README.md)
+1. [機械学習における公平性](3-fairness/README.md)
+1. [機械学習の手法](4-techniques-of-ML/README.md)
 ### クレジット
 
-「Introduction to Machine Learning」は、[Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan)、[Ornella Altunyan](https://twitter.com/ornelladotcom)、[Jen Looper](https://twitter.com/jenlooper) を含むチームが♥️を込めて執筆しました。
+「機械学習入門」は、以下のメンバーを含むチームが♥️を込めて執筆しました： [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan), [Ornella Altunyan](https://twitter.com/ornelladotcom) および [Jen Looper](https://twitter.com/jenlooper)
 
-「The History of Machine Learning」は、[Jen Looper](https://twitter.com/jenlooper) と [Amy Boyd](https://twitter.com/AmyKateNicho) が♥️を込めて執筆しました。
+「機械学習の歴史」は、♥️を込めて次の人が執筆しました： [Jen Looper](https://twitter.com/jenlooper) および [Amy Boyd](https://twitter.com/AmyKateNicho)
 
-「Fairness and Machine Learning」は、[Tomomi Imura](https://twitter.com/girliemac) が♥️を込めて執筆しました。
+「機械学習における公平性」は、♥️を込めて次の人が執筆しました： [Tomomi Imura](https://twitter.com/girliemac) 
 
-「Techniques of Machine Learning」は、[Jen Looper](https://twitter.com/jenlooper) と [Chris Noring](https://twitter.com/softchris) が♥️を込めて執筆しました。
+「機械学習の手法」は、♥️を込めて次の人が執筆しました： [Jen Looper](https://twitter.com/jenlooper) および [Chris Noring](https://twitter.com/softchris)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責事項**:  
-本書類はAI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確さが含まれる可能性があることをご理解ください。原文の母国語版が正式な情報源とみなされます。重要な情報については、専門の人間翻訳を推奨します。当翻訳の使用による誤解や解釈違いについて、当方は一切の責任を負いかねます。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

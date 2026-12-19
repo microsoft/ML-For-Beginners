@@ -1,18 +1,20 @@
-# Polowanie na skarby z ML
+# Poszukiwanie skarbów związanych z ML
 
 ## Instrukcje
 
-W tej lekcji dowiedziałeś się o wielu rzeczywistych przypadkach użycia, które zostały rozwiązane za pomocą klasycznego ML. Chociaż wykorzystanie uczenia głębokiego, nowych technik i narzędzi w AI oraz zastosowanie sieci neuronowych przyspieszyło tworzenie narzędzi wspomagających te sektory, klasyczny ML, korzystający z technik przedstawionych w tym kursie, nadal ma ogromną wartość.
+W tej lekcji poznano wiele rzeczywistych zastosowań, w których problemy rozwiązywano za pomocą klasycznego uczenia maszynowego. Wykorzystanie uczenia głębokiego, nowych technik i narzędzi w dziedzinie AI oraz sieci neuronowych przyspieszyło tworzenie narzędzi wspierających te sektory, jednak klasyczne uczenie maszynowe, wykorzystujące techniki omawiane w tym programie nauczania, wciąż ma dużą wartość.
 
-W tym zadaniu wyobraź sobie, że bierzesz udział w hackathonie. Wykorzystaj wiedzę zdobytą w kursie, aby zaproponować rozwiązanie z użyciem klasycznego ML, które rozwiąże problem w jednym z sektorów omówionych w tej lekcji. Stwórz prezentację, w której omówisz, jak zamierzasz wdrożyć swój pomysł. Dodatkowe punkty za zebranie przykładowych danych i zbudowanie modelu ML wspierającego Twój koncept!
+W tym zadaniu wyobraź sobie, że bierzesz udział w hackathonie. Wykorzystaj wiedzę zdobytą w ramach programu nauczania, aby zaproponować rozwiązanie problemu w jednym z sektorów omawianych w tej lekcji, stosujące klasyczne uczenie maszynowe. Przygotuj prezentację, w której omówisz, jak wdrożysz swój pomysł. Dodatkowe punkty możesz zdobyć, jeśli zbierzesz przykładowe dane i zbudujesz model ML wspierający twoją koncepcję!
 
-## Kryteria oceny
+## Kryteria oceniania
 
-| Kryteria | Wzorowe                                                           | Wystarczające                                   | Wymaga poprawy         |
-| -------- | ----------------------------------------------------------------- | ----------------------------------------------- | ---------------------- |
-|          | Przedstawiono prezentację w PowerPoint - dodatkowe punkty za model | Przedstawiono podstawową, mało innowacyjną prezentację | Praca jest niekompletna |
+| Kryteria | Wzorowo                                                           | Zadowalająco                                          | Wymaga poprawy      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | Przedstawiono prezentację PowerPoint — dodatkowe punkty za zbudowanie modelu | Przedstawiono podstawową, mało innowacyjną prezentację | Praca jest niekompletna |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

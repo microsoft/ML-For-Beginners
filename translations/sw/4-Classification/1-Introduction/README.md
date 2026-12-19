@@ -1,67 +1,67 @@
-# Utangulizi wa Uainishaji
+# Utangulizi wa uainishaji
 
-Katika masomo haya manne, utachunguza kipengele muhimu cha ujifunzaji wa mashine wa kawaida - _uainishaji_. Tutapitia matumizi ya algoriti mbalimbali za uainishaji kwa kutumia seti ya data kuhusu vyakula vya kupendeza vya Asia na India. Tunatumai una njaa!
+Katika masomo haya manne, utachunguza mojawapo ya maeneo muhimu ya ujifunzaji wa mashine wa jadi - _uainishaji_. Tutapitia matumizi ya algoriti mbalimbali za uainishaji kwa kutumia seti ya data kuhusu vyakula vyote vya kupendeza vya Asia na India. Tunatumaini una njaa!
 
-![just a pinch!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![kiasi kidogo tu!](../../../../translated_images/sw/pinch.1b035ec9ba7e0d40.webp)
 
 > Sherehekea vyakula vya pan-Asia katika masomo haya! Picha na [Jen Looper](https://twitter.com/jenlooper)
 
-Uainishaji ni aina ya [ujifunzaji unaosimamiwa](https://wikipedia.org/wiki/Supervised_learning) ambao una mfanano mkubwa na mbinu za regression. Ikiwa ujifunzaji wa mashine unahusu kutabiri thamani au majina ya vitu kwa kutumia seti za data, basi uainishaji kwa ujumla huangukia katika makundi mawili: _uainishaji wa binary_ na _uainishaji wa darasa nyingi_.
+Uainishaji ni aina ya [ujifunzaji unaosimamiwa](https://wikipedia.org/wiki/Supervised_learning) unaofanana kwa mambo mengi na mbinu za urejeshi. Ikiwa ujifunzaji wa mashine unahusu kutabiri thamani au majina ya vitu kwa kutumia seti za data, basi uainishaji kwa jumla hugawanyika katika makundi mawili: _uainishaji wa kibinari_ na _uainishaji wa madarasa mengi_.
 
-[![Introduction to classification](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
+[![Utangulizi wa uainishaji](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Bofya picha hapo juu kwa video: John Guttag wa MIT anatambulisha uainishaji
+> 🎥 Bofya picha iliyo hapo juu kutazama video: John Guttag wa MIT anatanguliza uainishaji
 
 Kumbuka:
 
-- **Linear regression** ilikusaidia kutabiri uhusiano kati ya vigezo na kufanya utabiri sahihi kuhusu mahali ambapo data mpya ingeangukia kwa uhusiano na mstari huo. Kwa mfano, ungeweza kutabiri _bei ya malenge itakuwa kiasi gani mwezi wa Septemba dhidi ya Desemba_.
-- **Logistic regression** ilikusaidia kugundua "makundi ya binary": kwa kiwango hiki cha bei, _je, malenge hili ni la rangi ya machungwa au si la machungwa_?
+- **Urejeshi wa mstari** ulikusaidia kutabiri uhusiano kati ya vigeu na kutoa utabiri sahihi kuhusu mahali ambapo kipengee kipya cha data kingeangukia kulingana na mstari huo. Kwa hivyo, kwa mfano, ungeweza kutabiri _bei ya malenge ingekuwa kiasi gani mwezi Septemba ikilinganishwa na Desemba_, kwa mfano.
+- **Urejeshi wa lojistiki** ulikusaidia kugundua "makundi ya kibinari": kwa bei hii, _je, malenge haya ni ya rangi ya chungwa au si ya rangi ya chungwa_?
 
-Uainishaji hutumia algoriti mbalimbali kuamua njia nyingine za kuainisha lebo au darasa la data. Hebu tufanye kazi na data hii ya vyakula ili kuona kama, kwa kuangalia kikundi cha viungo, tunaweza kuamua asili ya vyakula hivyo.
+Uainishaji hutumia algoriti mbalimbali kubaini njia nyingine za kuweka lebo au darasa kwenye kipengee cha data. Tufanye kazi na data hii ya vyakula ili kuona kama, kwa kuchunguza kundi la viambato, tunaweza kubaini vyakula hivyo vinatoka wapi.
 
-## [Maswali ya awali ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Somo hili linapatikana kwa R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Somo hili linapatikana katika R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Utangulizi
 
-Uainishaji ni mojawapo ya shughuli za msingi za mtafiti wa ujifunzaji wa mashine na mwanasayansi wa data. Kuanzia uainishaji wa msingi wa thamani ya binary ("je, barua pepe hii ni spam au si spam?"), hadi uainishaji wa picha na kugawanya kwa kutumia maono ya kompyuta, daima ni muhimu kuweza kupanga data katika madarasa na kuuliza maswali kuhusu data hiyo.
+Uainishaji ni mojawapo ya shughuli za msingi za watafiti wa ujifunzaji wa mashine na wanasayansi wa data. Kuanzia uainishaji rahisi wa thamani ya kibinari ("je, barua pepe hii ni taka au si taka?"), hadi uainishaji na ugawaji wa picha changamano kwa kutumia maono ya kompyuta, daima ni muhimu kuweza kupanga data katika madarasa na kuiuliza maswali.
 
-Kwa kusema mchakato kwa njia ya kisayansi zaidi, mbinu yako ya uainishaji huunda mfano wa utabiri unaokuwezesha kuonyesha uhusiano kati ya vigezo vya ingizo na vigezo vya matokeo.
+Tukieleza mchakato huu kwa njia ya kisayansi zaidi, mbinu yako ya uainishaji huunda modeli ya utabiri inayokuwezesha kuoanisha uhusiano kati ya vigeu vya ingizo na vigeu vya matokeo.
 
-![binary vs. multiclass classification](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![uainishaji wa kibinari dhidi ya uainishaji wa madarasa mengi](../../../../translated_images/sw/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Masuala ya binary dhidi ya darasa nyingi kwa algoriti za uainishaji kushughulikia. Infographic na [Jen Looper](https://twitter.com/jenlooper)
+> Matatizo ya kibinari dhidi ya yale ya madarasa mengi ambayo algoriti za uainishaji hushughulikia. Infografia na [Jen Looper](https://twitter.com/jenlooper)
 
-Kabla ya kuanza mchakato wa kusafisha data yetu, kuiona, na kujiandaa kwa kazi zetu za ML, hebu tujifunze kidogo kuhusu njia mbalimbali ambazo ujifunzaji wa mashine unaweza kutumika kuainisha data.
+Kabla ya kuanza kusafisha data yetu, kuionyesha kwa vielelezo na kuitayarisha kwa kazi zetu za ML, hebu tujifunze kuhusu baadhi ya njia mbalimbali ambazo ujifunzaji wa mashine unaweza kutumiwa kuainisha data.
 
-Ikitokana na [takwimu](https://wikipedia.org/wiki/Statistical_classification), uainishaji kwa kutumia ujifunzaji wa mashine wa kawaida hutumia vipengele, kama `smoker`, `weight`, na `age` kuamua _uwezekano wa kupata ugonjwa X_. Kama mbinu ya ujifunzaji unaosimamiwa inayofanana na mazoezi ya regression uliyofanya awali, data yako ina lebo na algoriti za ML hutumia lebo hizo kuainisha na kutabiri madarasa (au 'vipengele') vya seti ya data na kuzipangia kundi au matokeo.
+Imetokana na [takwimu](https://wikipedia.org/wiki/Statistical_classification), uainishaji kwa kutumia ujifunzaji wa mashine wa jadi hutumia vipengele, kama vile `smoker`, `weight`, na `age` kubaini _uwezekano wa kupata ugonjwa X_. Kama mbinu ya ujifunzaji unaosimamiwa inayofanana na mazoezi ya urejeshi uliyofanya awali, data yako imewekewa lebo na algoriti za ML hutumia lebo hizo kuainisha na kutabiri madarasa (au 'vipengele') vya seti ya data na kuvipangia kundi au matokeo.
 
-✅ Chukua muda kufikiria seti ya data kuhusu vyakula. Je, mfano wa darasa nyingi ungeweza kujibu nini? Je, mfano wa binary ungeweza kujibu nini? Je, ungependa kuamua kama chakula fulani kina uwezekano wa kutumia fenugreek? Je, ungependa kuona kama, ukipokea zawadi ya mfuko wa mboga uliojaa star anise, artichokes, cauliflower, na horseradish, ungeweza kuunda sahani ya kawaida ya Kihindi?
+✅ Chukua muda kufikiria kuhusu seti ya data ya vyakula. Modeli ya madarasa mengi ingeweza kujibu swali gani? Modeli ya kibinari ingeweza kujibu swali gani? Vipi kama ungetaka kubaini kama kuna uwezekano kwamba chakula fulani kinatumia fenugreek? Vipi kama ungetaka kuona kama, ukipewa mfuko wa mboga wenye star anise, artichoke, cauliflower na horseradish, ungeweza kutengeneza chakula cha kawaida cha Kihindi?
 
-[![Crazy mystery baskets](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
+[![Vikapu vya ajabu vyenye mafumbo](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Bofya picha hapo juu kwa video. Premisi nzima ya kipindi 'Chopped' ni 'mystery basket' ambapo wapishi wanapaswa kutengeneza sahani kutoka kwa chaguo la viungo vya nasibu. Hakika mfano wa ML ungeweza kusaidia!
+> 🎥 Bofya picha iliyo hapo juu kutazama video. Wazo kuu la kipindi cha 'Chopped' ni 'kikapu cha fumbo', ambamo wapishi hulazimika kutengeneza chakula kutokana na uteuzi wa nasibu wa viambato. Bila shaka modeli ya ML ingewasaidia!
 
-## Habari 'classifier'
+## Habari, 'kiainishaji'
 
-Swali tunalotaka kuuliza kuhusu seti ya data ya vyakula ni swali la **darasa nyingi**, kwani tuna vyakula vya kitaifa kadhaa vya kufanya kazi navyo. Ukipewa kundi la viungo, ni darasa gani kati ya haya mengi data itafaa?
+Swali tunalotaka kuuliza kuhusu seti hii ya data ya vyakula kwa hakika ni **swali la madarasa mengi**, kwa kuwa tuna vyakula kadhaa vya kitaifa vinavyowezekana kufanyia kazi. Tukipewa kundi la viambato, data italingana na lipi kati ya madarasa haya mengi?
 
-Scikit-learn inatoa algoriti kadhaa tofauti za kutumia kuainisha data, kulingana na aina ya tatizo unalotaka kutatua. Katika masomo mawili yajayo, utajifunza kuhusu algoriti kadhaa kati ya hizi.
+Scikit-learn hutoa algoriti mbalimbali za kuainisha data, kutegemea aina ya tatizo unalotaka kutatua. Katika masomo mawili yajayo, utajifunza kuhusu baadhi ya algoriti hizi.
 
-## Zoezi - safisha na uratibu data yako
+## Zoezi - safisha na sawazisha data yako
 
-Kazi ya kwanza, kabla ya kuanza mradi huu, ni kusafisha na **kuratibu** data yako ili kupata matokeo bora. Anza na faili tupu _notebook.ipynb_ katika mzizi wa folda hii.
+Kazi ya kwanza, kabla ya kuanza mradi huu, ni kusafisha data yako na kuchunguza jinsi ya **kusawazisha** data hiyo. Anza na faili tupu ya _notebook.ipynb_ iliyo kwenye mzizi wa folda hii.
 
-Jambo la kwanza kusakinisha ni [imblearn](https://imbalanced-learn.org/stable/). Hii ni kifurushi cha Scikit-learn ambacho kitakuruhusu kuratibu data vizuri zaidi (utajifunza zaidi kuhusu kazi hii kwa muda mfupi).
+Kitu cha kwanza cha kusakinisha ni [imblearn](https://imbalanced-learn.org/stable/). Hiki ni kifurushi cha Scikit-learn kitakachokuwezesha kusawazisha data vizuri zaidi (utajifunza zaidi kuhusu kazi hii baada ya muda mfupi).
 
-1. Ili kusakinisha `imblearn`, endesha `pip install`, kama ifuatavyo:
+1. Ili kusakinisha `imblearn`, endesha `pip install`, kama hivi:
 
     ```python
     pip install imblearn
     ```
 
-1. Ingiza vifurushi unavyohitaji kuingiza data yako na kuiona, pia ingiza `SMOTE` kutoka `imblearn`.
+1. Ingiza vifurushi unavyohitaji kuleta data yako na kuionyesha kwa vielelezo; pia ingiza `SMOTE` kutoka `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Jambo la kwanza kusakinisha ni [imblearn](https://imbalanced-learn.org/stable/).
     from imblearn.over_sampling import SMOTE
     ```
 
-    Sasa umejiandaa kusoma na kuingiza data inayofuata.
+    Sasa umejiandaa kusoma na kuleta data katika hatua inayofuata.
 
-1. Kazi inayofuata itakuwa kuingiza data:
+1. Kazi inayofuata ni kuleta data:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Kutumia `read_csv()` kutasoma maudhui ya faili ya csv _cusines.csv_ na kuiweka katika kigezo `df`.
+   Kwa kutumia `read_csv()` utasoma yaliyomo kwenye faili ya csv _cusines.csv_ na kuyaweka kwenye kigeu `df`.
 
 1. Angalia umbo la data:
 
@@ -87,7 +87,7 @@ Jambo la kwanza kusakinisha ni [imblearn](https://imbalanced-learn.org/stable/).
     df.head()
     ```
 
-   Safu tano za kwanza zinaonekana kama hivi:
+   Safu tano za kwanza zinaonekana hivi:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -105,7 +105,7 @@ Jambo la kwanza kusakinisha ni [imblearn](https://imbalanced-learn.org/stable/).
     df.info()
     ```
 
-    Matokeo yako yanafanana na:
+    Matokeo yako yanafanana na haya:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -117,19 +117,19 @@ Jambo la kwanza kusakinisha ni [imblearn](https://imbalanced-learn.org/stable/).
 
 ## Zoezi - kujifunza kuhusu vyakula
 
-Sasa kazi inaanza kuwa ya kuvutia zaidi. Hebu tujifunze kuhusu usambazaji wa data, kwa kila aina ya chakula.
+Sasa kazi inaanza kuvutia zaidi. Hebu tugundue mgawanyo wa data kwa kila aina ya chakula 
 
-1. Chora data kama baa kwa kuita `barh()`:
+1. Chora data kama pau kwa kuita `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![cuisine data distribution](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![mgawanyo wa data ya vyakula](../../../../translated_images/sw/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Kuna idadi ndogo ya vyakula, lakini usambazaji wa data hauko sawa. Unaweza kurekebisha hilo! Kabla ya kufanya hivyo, chunguza kidogo zaidi.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Tafuta ni kiasi gani cha data kinapatikana kwa kila aina ya chakula na uichapishe:
+1. Jua kiasi cha data kinachopatikana kwa kila aina ya chakula na ukichapishe:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Sasa kazi inaanza kuwa ya kuvutia zaidi. Hebu tujifunze kuhusu usambazaji wa dat
     print(f'korean df: {korean_df.shape}')
     ```
 
-    matokeo yanaonekana kama hivi:
+    matokeo yanaonekana hivi:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Sasa kazi inaanza kuwa ya kuvutia zaidi. Hebu tujifunze kuhusu usambazaji wa dat
     korean df: (799, 385)
     ```
 
-## Kugundua viungo
+## Kugundua viambato
 
-Sasa unaweza kuchimba zaidi katika data na kujifunza ni viungo gani vya kawaida kwa kila aina ya chakula. Unapaswa kusafisha data inayojirudia ambayo inasababisha mkanganyiko kati ya vyakula, kwa hivyo hebu tujifunze kuhusu tatizo hili.
+Sasa unaweza kuchunguza data kwa undani zaidi na kujifunza viambato vya kawaida katika kila aina ya chakula. Unapaswa kuondoa data inayojirudia na kusababisha mkanganyiko kati ya aina za vyakula, kwa hivyo hebu tujifunze kuhusu tatizo hili.
 
-1. Unda kazi `create_ingredient()` katika Python ili kuunda fremu ya data ya viungo. Kazi hii itaanza kwa kuondoa safu isiyo ya msaada na kuchagua viungo kulingana na idadi yao:
+1. Unda chaguo za kukokotoa `create_ingredient()` katika Python ili kuunda fremu ya data ya viambato. Chaguo hili la kukokotoa litaanza kwa kuondoa safu wima isiyofaa na kupanga viambato kulingana na idadi yake:
 
     ```python
     def create_ingredient_df(df):
@@ -170,16 +170,16 @@ Sasa unaweza kuchimba zaidi katika data na kujifunza ni viungo gani vya kawaida 
         return ingredient_df
     ```
 
-   Sasa unaweza kutumia kazi hiyo kupata wazo la viungo kumi maarufu zaidi kwa kila aina ya chakula.
+   Sasa unaweza kutumia chaguo hilo la kukokotoa ili kupata wazo la viambato kumi maarufu zaidi kwa kila aina ya chakula.
 
-1. Ita `create_ingredient()` na uchore kwa kuita `barh()`:
+1. Ita `create_ingredient()` na uchore grafu kwa kuita `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![Kithai](../../../../translated_images/sw/thai.0269dbab2e78bd38.webp)
 
 1. Fanya vivyo hivyo kwa data ya Kijapani:
 
@@ -188,38 +188,38 @@ Sasa unaweza kuchimba zaidi katika data na kujifunza ni viungo gani vya kawaida 
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanese](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![Kijapani](../../../../translated_images/sw/japanese.30260486f2a05c46.webp)
 
-1. Sasa kwa viungo vya Kichina:
+1. Sasa tuangalie viambato vya Kichina:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![chinese](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![Kichina](../../../../translated_images/sw/chinese.e62cafa5309f111a.webp)
 
-1. Chora viungo vya Kihindi:
+1. Chora grafu ya viambato vya Kihindi:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![indian](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![Kihindi](../../../../translated_images/sw/indian.2c4292002af1a1f9.webp)
 
-1. Hatimaye, chora viungo vya Kikorea:
+1. Hatimaye, chora grafu ya viambato vya Kikorea:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korean](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![Kikorea](../../../../translated_images/sw/korean.4a4f0274f3d9805a.webp)
 
-1. Sasa, ondoa viungo vya kawaida vinavyosababisha mkanganyiko kati ya vyakula tofauti, kwa kuita `drop()`:
+1. Sasa, ondoa viambato vya kawaida zaidi vinavyosababisha mkanganyiko kati ya aina mbalimbali za vyakula kwa kuita `drop()`: 
 
-   Kila mtu anapenda mchele, vitunguu saumu na tangawizi!
+   Kila mtu hupenda wali, kitunguu saumu na tangawizi!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -227,27 +227,29 @@ Sasa unaweza kuchimba zaidi katika data na kujifunza ni viungo gani vya kawaida 
     feature_df.head()
     ```
 
-## Ratibu seti ya data
+## Sawazisha seti ya data
 
-Sasa kwa kuwa umesafisha data, tumia [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Mbinu ya Kuongeza Sampuli za Wachache kwa Njia ya Kijumlisha" - kuiratibu.
+Sasa kwa kuwa umesafisha data, tumia [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Mbinu ya Kuongeza Sampuli za Darasa Lililowakilishwa Kidogo kwa Kutengeneza Sintetiki" - ili kuisawazisha.
 
-1. Ita `fit_resample()`, mkakati huu huzalisha sampuli mpya kwa njia ya uingiliaji.
+Huu ni mfano wa maonyesho pekee: tutahifadhi data iliyosafishwa ya awali, wala si sampuli hizi sintetiki. Katika masomo yajayo, gawanya data kwanza kisha utumie SMOTE kwenye seti ya mafunzo pekee. Kuchukua sampuli upya kabla ya kugawanya data husababisha taarifa kutoka kwenye sampuli za mafunzo kuvuja hadi kwenye sampuli za majaribio, na kunaweza kuongeza alama za tathmini. Seti ya majaribio inapaswa kuwa na sampuli za awali pekee, zikiwa na mgawanyo wao wa kawaida wa madarasa. Kwa uthibitishaji mtambuka, tumia `imblearn` ili SMOTE iendeshwe ndani ya kila sehemu ya mafunzo pekee.
+
+1. Ita `fit_resample()`, mkakati huu huzalisha sampuli mpya kwa kutumia uingiliaji wa kati.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Kwa kuratibu data yako, utapata matokeo bora wakati wa kuainisha. Fikiria kuhusu uainishaji wa binary. Ikiwa data yako nyingi ni ya darasa moja, mfano wa ML utatabiri darasa hilo mara nyingi zaidi, kwa sababu kuna data zaidi kwa ajili yake. Kuratibu data huchukua data iliyopotoshwa na husaidia kuondoa upotoshaji huu.
+    Kwa kusawazisha data yako, utapata matokeo bora zaidi unapoiainisha. Fikiria kuhusu uainishaji wa kibinari. Ikiwa sehemu kubwa ya data yako ni ya darasa moja, modeli ya ML itatabiri darasa hilo mara nyingi zaidi, kwa sababu tu kuna data nyingi zaidi ya darasa hilo. Kusawazisha data hurekebisha data iliyopindukia upande mmoja na kusaidia kuondoa ukosefu huo wa uwiano. 
 
-1. Sasa unaweza kuangalia idadi ya lebo kwa kila kiungo:
+1. Sasa unaweza kuangalia idadi ya lebo kwa kila kiambato:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Matokeo yako yanaonekana kama hivi:
+    Matokeo yako yanaonekana hivi:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Sasa kwa kuwa umesafisha data, tumia [SMOTE](https://imbalanced-learn.org/dev/re
     Name: cuisine, dtype: int64
     ```
 
-    Data ni safi, imeratibiwa, na ni tamu sana!
+    Data ni safi kabisa, imesawazishwa na inapendeza sana! 
 
-1. Hatua ya mwisho ni kuhifadhi data yako iliyoratibiwa, ikiwa ni pamoja na lebo na vipengele, katika fremu mpya ya data ambayo inaweza kusafirishwa kwenye faili:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Unaweza kuchukua muonekano mmoja zaidi wa data kwa kutumia `transformed_df.head()` na `transformed_df.info()`. Hifadhi nakala ya data hii kwa matumizi katika masomo ya baadaye:
+1. Hatua ya mwisho ni kuunganisha lebo za awali na vipengele vilivyosafishwa, huku ukihifadhi data isiyosawazishwa kwa ajili ya masomo yajayo:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    CSV hii mpya sasa inaweza kupatikana katika folda ya data ya mzizi.
+1. Unaweza kuiangalia data kwa mara nyingine ukitumia `cleaned_df.head()` na `cleaned_df.info()`. Hifadhi nakala ya data hii kwa ajili ya matumizi katika masomo yajayo:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Faili hii mpya ya CSV sasa inaweza kupatikana katika folda kuu ya data.
 
 ---
 
 ## 🚀Changamoto
 
-Mtaala huu una seti kadhaa za data za kuvutia. Chunguza folda za `data` na uone kama kuna yoyote inayojumuisha seti za data zinazofaa kwa uainishaji wa binary au darasa nyingi? Maswali gani ungeuliza kuhusu seti ya data hiyo?
+Mtaala huu una seti kadhaa za data zinazovutia. Chunguza `data` folda na uone kama kuna zilizo na seti za data zinazofaa kwa uainishaji wa kibinari au wa madarasa mengi. Ungeuliza maswali gani kuhusu seti hii ya data?
 
-## [Maswali ya baada ya somo](https://ff-quizzes.netlify.app/en/ml/)
+## [Jaribio la baada ya somo](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Mapitio na Kujisomea
+## Marudio na kujisomea
 
-Chunguza API ya SMOTE. Inafaa kutumika kwa kesi gani? Inatatua matatizo gani?
+Chunguza API ya SMOTE. Inafaa zaidi kutumika katika hali zipi? Inatatua matatizo gani?
 
-## Kazi 
+## Kazi ya nyumbani 
 
 [Chunguza mbinu za uainishaji](assignment.md)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

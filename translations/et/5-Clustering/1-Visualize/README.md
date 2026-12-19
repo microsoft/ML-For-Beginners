@@ -1,116 +1,115 @@
 # Sissejuhatus klasterdamisse
 
-Klasterdamine on üheks [juhendamata õppimise](https://wikipedia.org/wiki/Unsupervised_learning) tüübiks, mis eeldab, et andmestik on märgistamata või et selle sisendid ei ole seatud eelnevalt kindlaksmääratud väljunditega. See kasutab erinevaid algoritme, et sorteerida märgistamata andmeid ja moodustada rühmi vastavalt mustritele, mida see andmetes tuvastab.
+Klasterdamine on [juhendamata õppe](https://wikipedia.org/wiki/Unsupervised_learning) tüüp, mille puhul eeldatakse, et andmestik on märgendamata või selle sisendid pole seotud etteantud väljunditega. See kasutab märgendamata andmete sortimiseks mitmesuguseid algoritme ning rühmitab andmed nendes leiduvate mustrite põhjal. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![PSquare’i „No One Like You“](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klõpsa ülaloleval pildil video vaatamiseks. Kui õpid masinõpet klasterdamisega, naudi mõningaid Nigeeria Dance Hall lugusid – see on kõrge hinne saanud lugu aastast 2014 PSquare poolt.
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil. Kui õpite masinõppe klasterdamist, nautige mõnda Nigeeria dancehall’i lugu – see on PSquare’i 2014. aasta kõrgelt hinnatud laul.
 
-## [Eel loengu test](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne test](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Sissejuhatus
 
-[Klasterdamine](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) on väga kasulik andmete uurimiseks. Vaatame, kas see aitab avastada trende ja mustreid selles, kuidas Nigeeria publik muusikat tarbib.
+[Klasterdamine](https://doi.org/10.1007/978-0-387-30164-8_124) on andmete uurimisel väga kasulik. Vaatame, kas see aitab avastada suundumusi ja mustreid selles, kuidas Nigeeria kuulajad muusikat tarbivad.
 
-✅ Võta minut mõtlemiseks, milleks klasterdamist kasutada saab. Igapäevaelus juhtub klasterdamine alati, kui sul on pesukorv ja vajad oma pereliikmete riideid sorteerida 🧦👕👖🩲. Andmeteaduses toimub klasterdamine siis, kui püütakse analüüsida kasutaja eelistusi või määratleda mis tahes märgistamata andmestiku omadusi. Klasterdamine aitab omamoodi kaosest mõtestada, nagu sokisahtel.
+✅ Mõelge hetkeks klasterdamise kasutusvõimalustele. Igapäevaelus toimub klasterdamine näiteks siis, kui teil on hunnik pesu ja peate pereliikmete riided sorteerima 🧦👕👖🩲. Andmeteaduses kasutatakse klasterdamist näiteks kasutaja eelistuste analüüsimiseks või märgendamata andmestiku omaduste kindlakstegemiseks. Klasterdamine aitab omal moel kaosest aru saada, nagu sokisahtelgi.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Sissejuhatus masinõppesse](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klõpsa ülaloleval pildil video vaatamiseks: MITi John Guttag tutvustab klasterdamist
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil: MIT-i John Guttag tutvustab klasterdamist
 
-Ametlikus keskkonnas võib klasterdamist kasutada näiteks turusegmentide määratlemiseks, näiteks et kindlaks teha, millised vanuserühmad ostavad milliseid tooteid. Teine kasutusala on anomaaliate tuvastamine, näiteks pettuste avastamine krediitkaarditehingute andmestikus. Võid ka kasutada klasterdamist vähkkasvajate määratlemiseks meditsiiniliste skaneeringute hulgas.
+Töökeskkonnas saab klasterdamise abil näiteks turgu segmentida ja kindlaks teha, milliseid tooteid eri vanuserühmad ostavad. Teine kasutusvõimalus on anomaaliate tuvastamine, näiteks krediitkaarditehingute andmestikust pettuste leidmiseks. Samuti võib klasterdamist kasutada kasvajate tuvastamiseks meditsiiniliste ülesvõtete kogumis. 
 
-✅ Mõtle hetk, kus võid olla kohanud klasterdamist 'looduses', panganduse, e-kaubanduse või ärikeskkonnas.
+✅ Mõelge hetkeks, kus olete võinud klasterdamisega „päriselus“ kokku puutuda, näiteks panganduses, e-kaubanduses või ettevõtluses.
 
-> 🎓 Huvitaval kombel pärineb klasteranalüüs antropoloogia ja psühholoogia valdkonnast 1930. aastatel. Kas oskad ette kujutada, kuidas seda võidi kasutada?
+> 🎓 Huvitaval kombel sai klasteranalüüs alguse antropoloogia ja psühholoogia valdkonnas 1930. aastatel. Kas oskate ette kujutada, kuidas seda võidi kasutada?
 
-Või võid kasutada seda otsingutulemuste grupeerimiseks – näiteks ostulinkide, piltide või arvustuste kaupa. Klasterdamine on kasulik, kui sul on suur andmestik, mida soovid kokku tõmmata ja mille peal soovid teha üksikasjalikumat analüüsi, nii et seda tehnikat saab kasutada andmete tundmaõppimiseks enne teiste mudelite ehitamist.
+Teise võimalusena võite klasterdamist kasutada otsingutulemuste rühmitamiseks, näiteks ostulinkide, piltide või arvustuste järgi. Klasterdamine on kasulik suure andmestiku puhul, mida soovite vähendada ja mille põhjal soovite teha üksikasjalikumat analüüsi. Seega saab seda tehnikat kasutada andmete tundmaõppimiseks enne teiste mudelite loomist.
 
-✅ Kui sinu andmed on organiseeritud klastritesse, määrad neile klastritele ID ja see tehnika võib olla kasulik ka andmekaitse säilitamiseks; selle asemel, et viidata andmepunktile selle kirjeldavate tundlike andmetega, võid viidata sellele ainult klastrite ID järgi. Kas suudad mõelda veel põhjuseid, miks võiksid viidata klastrite ID-le, mitte teistele klastrite elementidele, et seda identifitseerida?
+✅ Kui olete andmed klastritesse jaotanud, määrate neile klastri ID. See tehnika võib olla kasulik andmestiku privaatsuse säilitamisel: andmepunktile saab viidata selle klastri ID, mitte paljastavama tuvastamist võimaldava teabe abil. Kas oskate nimetada veel põhjuseid, miks viidata klastri ID-le, mitte klastri muudele elementidele, et seda tuvastada?
 
-Süvendage klasterdamise tehnikate mõistmist selles [õppemoodulis](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+Süvendage oma teadmisi klasterdamistehnikatest selles [õppemoodulis](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Klasterdamise alustamine
 
-## Klasterdamisega alustamine
+[Scikit-learn pakub laia valikut](https://scikit-learn.org/stable/modules/clustering.html) klasterdamismeetodeid. Valitav meetod sõltub teie kasutusjuhtumist. Dokumentatsiooni järgi on igal meetodil mitmesuguseid eeliseid. Siin on lihtsustatud tabel Scikit-learni toetatud meetoditest ja nende sobivatest kasutusjuhtudest:
 
-[Scikit-learn pakub laia valikut](https://scikit-learn.org/stable/modules/clustering.html) meetodeid klasterdamiseks. Millist tüüpi valida, sõltub sinu kasutusjuhtumist. Dokumentatsiooni järgi on igal meetodil erinevad eelised. Siin on lihtsustatud tabel Scikit-learn poolt toetatud meetoditest ja nende sobivatest kasutusjuhtudest:
+| Meetodi nimi                  | Kasutusjuht                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-keskmiste meetod                      | üldotstarbeline, induktiivne                                             |
+| Sarnasuste levitamine         | palju ebaühtlase suurusega klastreid, induktiivne                                       |
+| Keskmise nihke meetod                   | palju ebaühtlase suurusega klastreid, induktiivne                                       |
+| Spektraalklasterdamine          | vähe ühesuuruseid klastreid, transduktiivne                                       |
+| Wardi hierarhiline klasterdamine | palju piirangutega klastreid, transduktiivne                               |
+| Aglomeratiivne klasterdamine     | palju piirangutega klastreid, mitte-Eukleidilised kaugused, transduktiivne               |
+| DBSCAN                       | mittetasane geomeetria, ebaühtlase suurusega klastrid, transduktiivne                       |
+| OPTICS                       | mittetasane geomeetria, muutuva tihedusega ebaühtlase suurusega klastrid, transduktiivne |
+| Gaussi segumudelid            | tasane geomeetria, induktiivne                                               |
+| BIRCH                        | suur andmestik erinditega, induktiivne                                 |
 
-| Meetodi nimi                | Kasutusjuhtum                                                        |
-| :--------------------------| :------------------------------------------------------------------- |
-| K-Means                    | üldine otstarve, induktiivne                                        |
-| Affinity propagation       | palju, ebaühtlased klastrid, induktiivne                            |
-| Mean-shift                 | palju, ebaühtlased klastrid, induktiivne                            |
-| Spectral clustering        | vähe, ühtlased klastrid, transduktsiooniline                      |
-| Ward hierarhiline klasterdamine | palju, piiratud klastrid, transduktsiooniline                  |
-| Agglomeratiivne klasterdamine | palju, piiratud, mitte-Eukleidilise kaugusega, transduktsiooniline |
-| DBSCAN                     | mitte-lame geomeetria, ebaühtlased klastrid, transduktsiooniline   |
-| OPTICS                     | mitte-lame geomeetria, ebaühtlased muutuvama tihedusega klastrid, transduktsiooniline |
-| Gaussiliste segu meetodid  | lame geomeetria, induktiivne                                       |
-| BIRCH                      | suur andmestik kõrvalekalletega, induktiivne                      |
-
-> 🎓 See, kuidas me klastreid loome, sõltub palju sellest, kuidas me andmepunkte rühmadesse koondame. Vaatame mõningaid termineid:
+> 🎓 Klasterdamise loomisel on palju tähtsust sellel, kuidas andmepunktid rühmadesse koondame. Selgitame mõned terminid:
 >
-> 🎓 ['Transduktsiooniline' vs 'induktiivne'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transduktiivne“ ja „induktiivne“](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 
+> Transduktiivne järeldamine tuletatakse vaadeldud treeningnäidetest, mis seotakse konkreetsete testnäidetega. Induktiivne järeldamine tuletatakse treeningnäidetest, mille põhjal leitakse üldised reeglid, mida alles seejärel testnäidetele rakendatakse. 
+> 
+> Näiteks kujutlege, et teil on osaliselt märgendatud andmestik. Osa kirjeid on „vinüülplaadid“, osa „CD-d“ ja osa on tühjad. Teie ülesanne on tühjad kirjed märgendada. Kui valite induktiivse lähenemise, treenite mudeli leidma „vinüülplaate“ ja „CD-sid“ ning rakendate neid märgendeid märgendamata andmetele. Selle lähenemisega on keeruline klassifitseerida asju, mis on tegelikult „kassetid“. Transduktiivne lähenemine saab seevastu nende tundmatute andmetega tõhusamalt hakkama, kuna rühmitab sarnased üksused ja määrab seejärel rühmale märgendi. Sel juhul võivad klastrid tähistada „ümmargusi muusikaasju“ ja „kandilisi muusikaasju“. 
+> 
+> 🎓 [„Mittetasane“ ja „tasane“ geomeetria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 
+> Matemaatilisest terminoloogiast pärinevad mõisted „mittetasane“ ja „tasane“ geomeetria viitavad punktidevaheliste kauguste mõõtmisele kas „tasaste“ ([Eukleidiliste](https://wikipedia.org/wiki/Euclidean_geometry)) või „mittetasaste“ (mitte-Eukleidiliste) geomeetriliste meetoditega. 
 >
-> Transduktsiooniline järeldus tuleneb vaatlustest treeningjuhtumite kohta, mis omavad kindlaid vasteid testjuhtumitega. Induktiivne järeldus tuletatakse treeningjuhtumitest, mis loovad üldisi reegleid, mida alles seejärel rakendatakse testjuhtumitele.
+>„Tasane“ tähendab siin Eukleidilist geomeetriat (mille osi õpetatakse „tasandigeomeetria“ nime all), ja mittetasane viitab mitte-Eukleidilisele geomeetriale. Mida on geomeetrial masinõppega pistmist? Mõlemad valdkonnad põhinevad matemaatikal, seega peab olema ühine viis klastrites punktidevaheliste kauguste mõõtmiseks. Andmete olemusest olenevalt saab seda teha „tasasel“ või „mittetasasel“ viisil. [Eukleidilisi kaugusi](https://wikipedia.org/wiki/Euclidean_distance) mõõdetakse kahe punkti vahelise sirglõigu pikkusena. [Mitte-Eukleidilisi kaugusi](https://wikipedia.org/wiki/Non-Euclidean_geometry) mõõdetakse mööda kõverat. Kui teie visualiseeritud andmed ei paista paiknevat tasandil, võib nende käsitlemiseks vaja minna spetsiaalset algoritmi.
 >
-> Näide: Kujuta ette, et sul on andmestik, mis on ainult osaliselt märgistatud. Mõned andmed on 'plaadid', mõned 'CD-d' ja mõned lüngad on tühjad. Su ülesanne on anda nimetused nendele tühjadele. Kui valid induktiivse lähenemise, treenid mudelit, mis otsib 'plaate' ja 'CDsid' ning rakendad neid nimetusi märgistamata andmetele. See lähenemine teeb raskusi, kui tuleb klassifitseerida asju, mis on tegelikult 'kassetid'. Transduktsiooniline lähenemine käsitleb seda tundmatut andmestikku tõhusamalt, sest see proovib esmalt sarnased üksused rühmitada ja alles seejärel määrab rühmale nimetuse. Selles näites võivad klastrid kajastada 'ümmargusi muusikavahendeid' ja 'ruudukujulisi muusikavahendeid'.
+![Tasase ja mittetasase geomeetria infograafik](../../../../translated_images/et/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infograafiku autor [Dasani Madipalli](https://twitter.com/dasani_decoded)
+> 
+> 🎓 [„Kaugused“](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 
+> Klastrid määratletakse nende kaugusmaatriksi ehk punktidevaheliste kauguste põhjal. Seda kaugust saab mõõta mitmel viisil. Eukleidilised klastrid määratletakse punktiväärtuste keskmise järgi ning neil on „tsentroid“ ehk keskpunkt. Seega mõõdetakse kaugusi tsentroidini. Mitte-Eukleidiliste kauguste puhul kasutatakse „klustroide“ ehk teistele punktidele kõige lähemal asuvaid punkte. Klustroide saab omakorda määratleda mitmel viisil.
+> 
+> 🎓 [„Piirangutega“](https://wikipedia.org/wiki/Constrained_clustering)
+> 
+> [Piirangutega klasterdamine](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) toob sellesse juhendamata meetodisse „pooljuhendatud“ õppe. Punktidevahelised seosed märgitakse kui „ei tohi siduda“ või „tuleb siduda“, nii et andmestikule kehtestatakse mõned reeglid.
 >
-> 🎓 ['Mitte-lame' vs 'lame' geomeetria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
->
-> Võetud matemaatikaterminoloogiast, mitte-lame vs lame geomeetria tähistab punktidevaheliste kauguste mõõtmist kas 'lame' ([Eukleidiline](https://wikipedia.org/wiki/Euclidean_geometry)) või 'mitte-lame' (mitte-Eukleidiline) geomeetriliste meetodite abil.
->
-> 'Lame' selles kontekstis viitab Eukleidilisele geomeetriale (mida õpetatakse ka kui 'tasapinna' geomeetriat) ning mitte-lame viitab mitte-Eukleidilisele geomeetriale. Mis pistmist on geomeetrial masinõppega? Kuna mõlemad valdkonnad on juurdunud matemaatikas, peab olema ühine viis punktidevaheliste kauguste mõõtmiseks klastrites, ja see saab olla kas 'lame' või 'mitte-lame', sõltuvalt andmete olemusest. [Eukleidilised kaugused](https://wikipedia.org/wiki/Euclidean_distance) mõõdetakse kahe punkti vahele jääva joone pikkusena. [Mitte-eukleidilised kaugused](https://wikipedia.org/wiki/Non-Euclidean_geometry) mõõdetakse kõvera pikkusena. Kui sinu andmed, kui neid visualiseerida, ei paikne tasapinnal, võib sul olla vaja kasutada spetsiaalset algoritmi selle käsitlemiseks.
->
-![Lame vs mitte-lame geomeetria infograafik](../../../../translated_images/et/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infograafika autor [Dasani Madipalli](https://twitter.com/dasani_decoded)
->
-> 🎓 ['Kaugused'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
->
-> Klastrid määratakse nende kaugusmaatriksi põhjal, st kauguste järgi punktide vahel. Seda kaugust võib mõõta mitmel moel. Eukleidilised klastrid määratakse punktide väärtuste keskmise järgi ja sisaldavad 'tükipunkti' ehk keskpunkti. Kaugused mõõdetakse just selle keskpunkti kauguste järgi. Mitte-eukleidilised kaugused viitavad 'klastroididele', mis on punktid, mis asuvad teiste punktide suhtes kõige lähemal. Klastroidid ise võivad olla määratletud erinevalt.
->
-> 🎓 ['Piiratud'](https://wikipedia.org/wiki/Constrained_clustering)
->
-> [Piiratud klasterdamine](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) viib seejuures 'pooljuhendatud' õppimise sellesse juhendamata meetodisse. Punktide vahelised seosed märgistatakse kui 'ei saa ühendada' või 'peab ühendama', nii et andmetele kehtestatakse mõned reeglid.
->
-> Näide: Kui algoritm lastakse 'vabalt' töötada märgistamata või poolmärgistatud andmete hulgal, võivad klastrid olla kehva kvaliteediga. Ülaltoodud näites võib klastrid moodustada 'ümmargustest muusikariistadest' ja 'ruudukujulistest muusikariistadest' ning 'kolmnurkadest' ja 'küpsistest'. Kui anda mõningaid piiranguid või reegleid ("ese peab olema plastikust", "ese peab suutma muusikat toota"), aitab see algoritmi paremaid valikuid teha.
->
-> 🎓 'Tihedus'
->
-> 'Mürastatud' andmeid peetakse 'tihedaks'. Punktidevahelised kaugused selles klastrites võivad olla kontrollimisel tihedamad või hõredamad ehk 'rahvarohkemad' või vähem, ja see tähendab, et andmeid tuleb analüüsida sobiva klasterdamismeetodiga. [See artikkel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) näitab erinevust K-Meansi ja HDBSCAN algoritmide vahel mürarikka andmestiku uurimisel, millel on ebaühtlane klasterite tihedus.
+>Näiteks kui algoritm jäetakse märgendamata või osaliselt märgendatud andmete kogumi puhul omapäi, võivad selle loodud klastrid olla kehva kvaliteediga. Eespool toodud näites võiksid klastrid rühmitada „ümmargused muusikaasjad“, „kandilised muusikaasjad“, „kolmnurksed asjad“ ja „küpsised“. Kui aga antakse ette mõned piirangud või reeglid, mida järgida („ese peab olema plastist“, „ese peab suutma muusikat esitada“) saab algoritmi valikuvabadust piirata ja aidata tal paremaid valikuid teha.
+> 
+> 🎓 „Tihedus“
+> 
+> „Mürarikkaid“ andmeid peetakse „tihedaks“. Iga klastri punktidevahelised kaugused võivad osutuda lähemal uurimisel rohkem või vähem tihedaks ehk „kokkusurutuks“. Seetõttu tuleb neid andmeid analüüsida sobiva klasterdamismeetodiga. [See artikkel](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) näitab, mis vahe on K-Meansi klasterdamise ja HDBSCAN-algoritmide kasutamisel ebaühtlase klastritihedusega mürarikka andmestiku uurimiseks.
 
-## Klasterdamise algoritmid
+## Klasterdamisalgoritmid
 
-Klasterdamise algoritme on üle 100 ja nende kasutamine sõltub olemasolevate andmete iseloomust. Arutleme mõningaid põhilisi:
+Klasterdamisalgoritme on üle 100 ning nende kasutamine sõltub käsitletavate andmete olemusest. Vaatame mõnda peamist algoritmi:
 
-- **Hierarhiline klasterdamine**. Kui objekt klassifitseeritakse selle järgi, kui lähedal see asub mõnele lähedalasuvatele objektile, mitte kaugel olevale, moodustuvad klastrid nende liikmete vahelist kaugust arvestades. Scikit-learn'i agglomeratiivne klasterdamine on hierarhiline.
+- **Hierarhiline klasterdamine**. Kui objekt liigitatakse läheduse põhjal lähemal asuva objektiga, mitte kaugemal asuva objektiga, moodustatakse klastrid selle järgi, kui kaugel nende liikmed teistest objektidest on. Scikit-learni aglomeratiivne klasterdamine on hierarhiline.
 
    ![Hierarhilise klasterdamise infograafik](../../../../translated_images/et/hierarchical.bf59403aa43c8c47.webp)
-   > Infograafika autor [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   > Infograafiku autor [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Tükipunkti klasterdamine**. See populaarne algoritm nõuab 'k' ehk klastrite arvu valikut, millele järgneb algoritmi määrata klastrite keskpunkt ning koondada andmed selle punkti ümber. [K-means klasterdamine](https://wikipedia.org/wiki/K-means_clustering) on tuntud tükipunkti klasterdamise näide. Keskpunkt määratakse lähima keskmise järgi, seega nimetus. Klastrist kauguse ruutsumma minimeeritakse.
+- **Tsentroidklasterdamine**. See populaarne algoritm nõuab väärtuse „k“ ehk moodustatavate klastrite arvu valimist. Seejärel määrab algoritm klastri keskpunkti ja koondab selle ümber andmed. [K-keskmiste klasterdamine](https://wikipedia.org/wiki/K-means_clustering) on populaarne tsentroidklasterdamise meetod. Keskpunkt määratakse lähima keskmise järgi, millest tuleb ka meetodi nimi. Klastri ruutkaugus minimeeritakse.
 
-   ![Tükipunkti klasterdamise infograafik](../../../../translated_images/et/centroid.097fde836cf6c918.webp)
-   > Infograafika autor [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Tsentroidklasterdamise infograafik](../../../../translated_images/et/centroid.097fde836cf6c918.webp)
+   > Infograafiku autor [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Jaotusepõhine klasterdamine**. Statistilisel modelleerimisel põhinev jaotusepõhine klasterdamine määrab tõenäosuse, mil määral andmepunkt kuulub mingisse klastrisse ning määrab selle vastavalt. Selle tüübi hulka kuuluvad gaussliku segu meetodid.
+- **Jaotuspõhine klasterdamine**. Statistilisel modelleerimisel põhineva jaotuspõhise klasterdamise korral määratakse tõenäosus, et andmepunkt kuulub konkreetsesse klastrisse, ja paigutatakse see vastavalt sellesse klastrisse. Gaussi segumudelid kuuluvad sellesse tüüpi.
 
-- **Tihedus-põhine klasterdamine**. Andmepunktid määratakse klastritesse nende tiheduse alusel ehk grupi ümber koondumise põhjal. Punktid, mis asuvad grupist kaugel, loetakse kõrvalekalleteks või müraks. DBSCAN, Mean-shift ja OPTICS kuuluvad sellesse klasterdamise tüüpi.
+- **Tiheduspõhine klasterdamine**. Andmepunktid määratakse klastritesse nende tiheduse ehk üksteise ümber koondumise põhjal. Rühmast kaugel olevaid andmepunkte peetakse erinditeks või müraks. DBSCAN, keskmise nihke meetod ja OPTICS kuuluvad seda tüüpi klasterdamise alla.
 
-- **Võrgustiku-põhine klasterdamine**. Mitmemõõtmeliste andmestike jaoks luuakse võrgustik ja andmed jagatakse võrgustiku rakkudeks, moodustades nii klastrid.
+- **Ruudustikupõhine klasterdamine**. Mitmemõõtmeliste andmestike jaoks luuakse ruudustik ja andmed jaotatakse selle lahtritesse, moodustades nii klastrid.
 
-## Harjutus – klasterda oma andmed
+## Harjutus – klasterdage oma andmed
 
-Klasterdamise tehnikat toetab suurelt hea visualiseerimine, nii et alustame muusikandmete visualiseerimisest. See harjutus aitab meil otsustada, millist klasterdusmeetodit selle andmestiku puhul kõige tõhusamalt kasutada.
+Klasterdamist kui tehnikat aitab oluliselt kaasa andmete sobiv visualiseerimine, seega alustame oma muusikaandmete visualiseerimisest. See harjutus aitab meil otsustada, millised klasterdamismeetodid sobivad nende andmete olemusega kõige paremini.
 
-1. Ava selles kaustas olev [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) fail.
+1. Avage [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) fail sellest kaustast.
 
-1. Impordi `Seaborn` pakett hea andmete visualiseerimise jaoks.
+1. Importige `Seaborn` pakett andmete tõhusaks visualiseerimiseks.
 
     ```python
     !pip install seaborn
     ```
 
-1. Lisa laulude andmed failist [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Laadi andmestikku laulude kohta. Valmista end andmete uurimiseks, impordides vajalikud teegid ja kuvades andmed:
+1. Lisage laulude andmed failist [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Laadige andmeraamistikku osa laulude andmetest. Valmistuge nende andmete uurimiseks, importides teegid ja kuvades andmed:
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@ Klasterdamise tehnikat toetab suurelt hea visualiseerimine, nii et alustame muus
     df.head()
     ```
 
-    Kontrolli andmete esimesi ridu:
+    Vaadake andmete esimesi ridu:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@ Klasterdamise tehnikat toetab suurelt hea visualiseerimine, nii et alustame muus
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Saa mõned andmed andmeraamist, kutsudes esile `info()`:
+1. Hangi andmeraami kohta teavet, kutsudes välja `info()`:
 
     ```python
     df.info()
     ```
 
-   Väljund näeb välja järgmiselt:
+   Väljund näeb välja nii:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,13 +163,13 @@ Klasterdamise tehnikat toetab suurelt hea visualiseerimine, nii et alustame muus
     memory usage: 66.4+ KB
     ```
 
-1. Kinnitage nullväärtuste puudumine, kutsudes esile `isnull()` ja kontrollides, et summa on 0:
+1. Kontrolli nullväärtusi veel kord, kutsudes välja `isnull()` ja veendudes, et summa on 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Tundub hea:
+    Näeb hea välja:
 
     ```output
     name                0
@@ -192,28 +191,28 @@ Klasterdamise tehnikat toetab suurelt hea visualiseerimine, nii et alustame muus
     dtype: int64
     ```
 
-1. Kirjeldage andmeid:
+1. Kirjelda andmeid:
 
     ```python
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | pikkus      | populaarsus | tantsitavus | akustilisus | energia   | instrumentaalsus | elavus | helitugevus  | kõnelisus | tempo      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | arv | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | keskmine  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | standardhälve   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
     | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Kui me töötame klasterdamisega, juhendamata meetodiga, mis ei vaja märgistatud andmeid, miks me siis näitame andmeid koos siltidega? Andmete uurimise faasis on need abiks, kuid klasterdamise algoritmide jaoks pole need vajalikud. Võite ka lihtsalt veergude päised eemaldada ja viidata andmetele veeru numbri järgi.
+> 🤔 Kui töötame klasterdamisega, mis on juhendamata meetod ega vaja märgendatud andmeid, miks näitame neid andmeid siltidega? Andmete uurimise etapis on neist abi, kuid klasterdamisalgoritmide toimimiseks pole need vajalikud. Võid sama hästi veerupäised eemaldada ja viidata andmetele veerunumbrite järgi. 
 
-Vaadake andmete üldisi väärtusi. Märkige, et populaarsus võib olla '0', mis näitab lugusid, millel puudub edetabelikoht. Eemaldame need peagi.
+Vaata andmete üldväärtusi. Pane tähele, et populaarsus võib olla „0”, mis tähistab edetabelisse mittekuuluvaid laule. Eemaldame need peagi.
 
-1. Kasutage tulbadiagrammi, et leida kõige populaarsemad žanrid:
+1. Kasuta tulpdiagrammi, et leida kõige populaarsemad žanrid:
 
     ```python
     import seaborn as sns
@@ -227,11 +226,11 @@ Vaadake andmete üldisi väärtusi. Märkige, et populaarsus võib olla '0', mis
 
     ![kõige populaarsemad](../../../../translated_images/et/popular.9c48d84b3386705f.webp)
 
-✅ Kui soovite näha rohkem tipptulemusi, muutke top `[:5]` suuremaks või eemaldage see, et näha kõiki.
+✅ Kui soovid näha rohkem populaarsemaid väärtusi, muuda parameetri top `[:5]` suuremaks väärtuseks või eemalda see, et näha kõiki.
 
-Pange tähele, kui tippžanr on kirjeldatud kui 'Missing', tähendab see, et Spotify ei klassifitseerinud seda, seega vabaneme sellest.
+Pane tähele, et kui kõige populaarsema žanrina kuvatakse „Missing”, tähendab see, et Spotify pole seda klassifitseerinud. Eemaldame selle.
 
-1. Eemaldage puuduvad andmed, filtreerides need välja
+1. Eemalda puuduvad andmed, filtreerides need välja
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@ Pange tähele, kui tippžanr on kirjeldatud kui 'Missing', tähendab see, et Spo
     plt.title('Top genres',color = 'blue')
     ```
 
-    Kontrollige nüüd uuesti žanre:
+    Kontrolli nüüd žanre uuesti:
 
-    ![kõige populaarsemad](../../../../translated_images/et/all-genres.1d56ef06cefbfcd6.webp)
+    ![most popular](../../../../translated_images/et/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Kauaoodatud kolm populaarseimat žanrit domineerivad seda andmestikku. Keskendume `afro dancehallile`, `afropopile` ja `nigerian popile`, lisaks filtreerime andmestiku, et eemaldada kõik, mille populaarsus on 0 (mis tähendab, et see polnud andmestikus populaarsusega klassifitseeritud ja võib meie jaoks olla müra):
+1. Kolm kõige populaarsemat žanri domineerivad seda andmestikku ülekaalukalt. Keskendume `afro dancehall`, `afropop`, ja `nigerian pop`, ning filtreerime lisaks andmestikust välja kõik read, mille populaarsusväärtus on 0 (mis tähendab, et andmestikus pole sellele populaarsust omistatud ja meie eesmärkidel võib seda pidada müraks):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@ Pange tähele, kui tippžanr on kirjeldatud kui 'Missing', tähendab see, et Spo
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Tehke kiire test, et näha, kas andmetel on mõni eriti tugev korrelatsioon:
+1. Tee kiire test, et näha, kas andmete vahel on mõni eriti tugev korrelatsioon:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -268,19 +269,19 @@ Pange tähele, kui tippžanr on kirjeldatud kui 'Missing', tähendab see, et Spo
 
     ![korrelatsioonid](../../../../translated_images/et/correlation.a9356bb798f5eea5.webp)
 
-    Ainus tugev seos on `energiat` ja `valjuse` vahel, mis ei ole liiga üllatav, arvestades, et vali muusika on tavaliselt üsna energiline. Muul juhul on korrelatsioonid suhteliselt nõrgad. Huvitav on näha, mida klasterdamise algoritm selle andmestikuga teeb.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Pange tähele, et korrelatsioon ei tähenda põhjuslikkust! Meil on tõestus korrelatsiooni kohta, kuid puudub põhjuslikkuse tõestus. Üks [naljakas veebisait](https://tylervigen.com/spurious-correlations) sisaldab selle punkti rõhutamiseks visuaale.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Kas selles andmestikus on mingit kokkulangevust laulu tajutud populaarsuse ja tantsitavuse vahel? FacetGrid näitab, et on kontsentrilised ringid, mis joonduvad, sõltumata žanrist. Kas on võimalik, et Nigeeria maitsed koonduvad mingil tantsitavuse tasemel selle žanri puhul?
+Kas selles andmestikus koonduvad laulud hinnatud populaarsuse ja tantsitavuse poolest? FacetGrid näitab kontsentrilisi ringe, mis joonduvad žanrist olenemata. Kas võib olla, et Nigeeria kuulajate eelistused koonduvad selle žanri puhul kindla tantsitavuse taseme ümber?  
 
-✅ Proovige erinevaid andmepunkte (energia, valjusus, kõnetähed) ja rohkem või erinevaid muusikalisi žanre. Mida võite avastada? Vaadake üle `df.describe()` tabel, et näha andmepunktide üldist levikut.
+✅ Proovi erinevaid andmepunkte (energia, helitugevus, kõnelisus) ja ka muid või erinevaid muusikažanre. Mida avastad? Vaata `df.describe()` tabelit, et näha andmepunktide üldist jaotust.
 
-### Harjutus - andmete jaotus
+### Harjutus – andmete jaotus
 
-Kas need kolm žanrit erinevad tantsitavuse tajus oluliselt, lähtudes nende populaarsusest?
+Kas need kolm žanri erinevad populaarsuse põhjal hinnatud tantsitavuse poolest märkimisväärselt?
 
-1. Uurige kolme tipptasemel žanri andmete jaotust populaarsuse ja tantsitavuse osas, kasutades x- ja y-telge.
+1. Uuri meie kolme kõige populaarsema žanri populaarsuse ja tantsitavuse andmejaotust etteantud x- ja y-telje põhjal.
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@ Kas need kolm žanrit erinevad tantsitavuse tajus oluliselt, lähtudes nende pop
     )
     ```
 
-    Võite avastada kontsentrilisi ringe üldise kokkulangevuse punkti ümber, mis näitab punktide jaotust.
+    Üldise koondumispunkti ümber võib näha kontsentrilisi ringe, mis kujutavad punktide jaotust.
 
-    > 🎓 Pange tähele, et see näide kasutab KDE-d (tuumatihenduse hinnangut), mis kujutab andmeid pideva tõenäosustiheduse kõverana. See võimaldab meil tõlgendada andmeid, töötades mitme jaotusega.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Üldiselt on kolm žanrit populaarsuse ja tantsitavuse osas laialdaselt joondatud. Klasterite kindlakstegemine selles laialt joondatud andmetes on väljakutse:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
-    ![jaotus](../../../../translated_images/et/distribution.9be11df42356ca95.webp)
+    ![distribution](../../../../translated_images/et/distribution.9be11df42356ca95.webp)
 
-1. Looge hajuvusdiagramm:
+1. Loo hajuvusdiagramm:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@ Kas need kolm žanrit erinevad tantsitavuse tajus oluliselt, lähtudes nende pop
        .add_legend()
     ```
 
-    Sama telgede hajuvusdiagramm näitab sarnast kokkulangevuse mustrit
+    Samade telgedega hajuvusdiagramm näitab sarnast koondumismustrit
 
     ![Facetgrid](../../../../translated_images/et/facetgrid.9b2e65ce707eba1f.webp)
 
-Üldiselt võite klasterdamiseks kasutada hajuvusdiagramme, et näidata andmete klastreid, seega on selle visualiseerimise tüübi meisterdamine väga kasulik. Järgmises peatükis kasutame filtreeritud andmeid ja k-means klasterdamist, et avastada rühmi selles andmestikus, mis näivad huvitavalt kattuvat.
+Üldiselt saab klasterdamisel kasutada hajuvusdiagramme andmeklastrite kuvamiseks, seega on seda tüüpi visualiseerimise valdamine väga kasulik. Järgmises õppetunnis kasutame seda filtreeritud andmestikku k-keskmiste klasterdamiseks, et leida andmetest rühmi, mis näivad huvitaval viisil kattuvat.
 
 ---
 
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-Järgmise peatüki ettevalmistamiseks koostage graafik erinevate klasterdamise algoritmide kohta, mida võite avastada ja kasutada tootmiskeskkonnas. Milliseid probleeme püüab klasterdamine lahendada?
+Valmistudes järgmiseks õppetunniks, koosta ülevaade erinevatest klasterdamisalgoritmidest, mida võiksid tootmiskeskkonnas kohata ja kasutada. Milliseid probleeme klasterdamisega lahendada püütakse?
 
-## [Järelvaatamise viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Kordamine ja iseseisev õpe
 
-Enne klasterdamise algoritmide rakendamist, nagu oleme õppinud, on hea mõista oma andmestiku olemust. Loe teema kohta rohkem [siit](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Nagu oleme õppinud, on enne klasterdamisalgoritmide rakendamist hea mõista oma andmestiku olemust. Loe selle teema kohta lähemalt [siit](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[See kasulik artikkel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) juhatab teid erinevate klasterdamise algoritmide käitumise juurde, sõltuvalt andmete kujundusest.
+[See kasulik artikkel](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) tutvustab erinevaid viise, kuidas klasterdamisalgoritmid eri kujuga andmete korral käituvad.
 
-## Kodutöö
+## Ülesanne
 
-[Uurige muid klasterdamise visualiseeringuid](assignment.md)
+[Uuri teisi klasterdamise visualiseerimisviise](assignment.md)
 
 ---
 

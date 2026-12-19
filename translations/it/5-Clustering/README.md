@@ -1,18 +1,18 @@
 # Modelli di clustering per il machine learning
 
-Il clustering è un compito di machine learning in cui si cerca di trovare oggetti che si assomigliano e di raggrupparli in gruppi chiamati cluster. Ciò che differenzia il clustering da altri approcci nel machine learning è che le cose avvengono automaticamente, infatti, è corretto dire che è l'opposto dell'apprendimento supervisionato.
+Il clustering è un'attività di machine learning che consiste nel cercare oggetti simili tra loro e raggrupparli in gruppi chiamati cluster. Ciò che distingue il clustering dagli altri approcci di machine learning è che tutto avviene automaticamente; si può infatti dire che sia l'opposto dell'apprendimento supervisionato.
 
-## Argomento regionale: modelli di clustering per il gusto musicale di un pubblico nigeriano 🎧
+## Argomento regionale: modelli di clustering per i gusti musicali del pubblico nigeriano 🎧
 
-Il pubblico diversificato della Nigeria ha gusti musicali diversi. Utilizzando dati raccolti da Spotify (ispirati da [questo articolo](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), esaminiamo un po' di musica popolare in Nigeria. Questo dataset include dati su vari brani come il punteggio di 'danceability', 'acousticness', la sonorità (loudness), 'speechiness', la popolarità e l'energia. Sarà interessante scoprire modelli in questi dati!
+Il pubblico della Nigeria è eterogeneo e ha gusti musicali altrettanto diversi. Utilizzando dati estratti da Spotify (ispirato da [questo articolo](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), diamo un'occhiata ad alcuni brani popolari in Nigeria. Questo set di dati include informazioni sui punteggi di 'danceability', 'acousticness', loudness, 'speechiness', popolarità ed energia di vari brani. Sarà interessante scoprire gli schemi presenti in questi dati!
 
 ![Un giradischi](../../../translated_images/it/turntable.f2b86b13c53302dc.webp)
 
 > Foto di <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> su <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-In questa serie di lezioni, scoprirai nuovi modi per analizzare i dati usando tecniche di clustering. Il clustering è particolarmente utile quando il tuo dataset non ha etichette. Se invece ha etichette, allora le tecniche di classificazione, come quelle apprese nelle lezioni precedenti, potrebbero essere più utili. Ma nei casi in cui si cerca di raggruppare dati non etichettati, il clustering è un ottimo modo per scoprire schemi.
+In questa serie di lezioni scoprirai nuovi modi di analizzare i dati utilizzando tecniche di clustering. Il clustering è particolarmente utile quando il set di dati non contiene etichette. Se invece le etichette sono presenti, potrebbero essere più utili le tecniche di classificazione, come quelle che hai imparato nelle lezioni precedenti. Ma quando si desidera raggruppare dati senza etichette, il clustering è un ottimo modo per scoprire schemi.
 
-> Esistono strumenti low-code utili che possono aiutarti a imparare a lavorare con i modelli di clustering. Prova [Azure ML per questo compito](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Esistono strumenti low-code utili che possono aiutarti a imparare a lavorare con i modelli di clustering. Prova [Azure ML per questa attività](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Lezioni
 
@@ -21,11 +21,11 @@ In questa serie di lezioni, scoprirai nuovi modi per analizzare i dati usando te
 
 ## Crediti
 
-Queste lezioni sono state scritte con 🎶 da [Jen Looper](https://www.twitter.com/jenlooper) con revisioni utili di [Rishit Dagli](https://rishit_dagli/) e [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Queste lezioni sono state scritte con 🎶 da [Jen Looper](https://www.twitter.com/jenlooper) con le utili revisioni di [Rishit Dagli](https://twitter.com/rishit_dagli) e [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Il dataset [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) è stato ottenuto da Kaggle da dati estratti da Spotify.
+Il [set di dati Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) è stato reperito su Kaggle ed è stato estratto da Spotify.
 
-Esempi utili di K-Means che hanno aiutato a creare questa lezione includono questa [esplorazione iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), questo [notebook introduttivo](https://www.kaggle.com/prashant111/k-means-clustering-with-python), e questo [esempio ipotetico per una ONG](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Tra gli utili esempi di K-Means che hanno contribuito alla creazione di questa lezione ci sono questa [esplorazione dell'iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), questo [notebook introduttivo](https://www.kaggle.com/prashant111/k-means-clustering-with-python)e un esempio ipotetico di ONG realizzato dall'utente Kaggle ankandash, che non è più disponibile.
 
 ---
 

@@ -1,26 +1,26 @@
 # Introduzione alla previsione delle serie temporali
 
-Cos'è la previsione delle serie temporali? Si tratta di prevedere eventi futuri analizzando le tendenze del passato.
+Che cos’è la previsione delle serie temporali? Consiste nel prevedere eventi futuri analizzando le tendenze del passato.
 
-## Argomento regionale: consumo elettrico mondiale ✨
+## Argomento regionale: consumo di elettricità nel mondo ✨
 
-In queste due lezioni, verrà introdotta la previsione delle serie temporali, un'area del machine learning poco conosciuta ma estremamente preziosa per applicazioni industriali e commerciali, oltre che in altri campi. Sebbene le reti neurali possano essere utilizzate per migliorare l'utilità di questi modelli, le studieremo nel contesto del machine learning classico poiché i modelli aiutano a prevedere le prestazioni future basandosi sul passato.
+In queste due lezioni ti presenteremo la previsione delle serie temporali, un ambito del machine learning meno conosciuto, ma comunque estremamente prezioso per le applicazioni industriali e aziendali, oltre che in altri campi. Le reti neurali possono essere utilizzate per migliorare l’efficacia di questi modelli; noi li studieremo nel contesto del machine learning classico, in cui i modelli aiutano a prevedere le prestazioni future sulla base del passato.
 
-Il nostro focus regionale è il consumo elettrico nel mondo, un dataset interessante per imparare a prevedere il consumo futuro di energia basandosi sui modelli del carico passato. Potrai vedere come questo tipo di previsione possa essere estremamente utile in un ambiente aziendale.
+Il nostro argomento regionale è il consumo di elettricità nel mondo: un interessante insieme di dati per imparare a prevedere il consumo futuro di energia sulla base degli andamenti dei carichi passati. Vedrai quanto questo tipo di previsione possa essere utile in ambito aziendale.
 
-![electric grid](../../../translated_images/it/electric-grid.0c21d5214db09ffa.webp)
+![rete elettrica](../../../translated_images/it/electric-grid.0c21d5214db09ffa.webp)
 
-Foto di [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) di torri elettriche su una strada in Rajasthan su [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Foto di [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) di torri elettriche lungo una strada in Rajasthan, su [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lezioni
 
 1. [Introduzione alla previsione delle serie temporali](1-Introduction/README.md)
-2. [Costruire modelli ARIMA per serie temporali](2-ARIMA/README.md)
-3. [Costruire un Support Vector Regressor per la previsione delle serie temporali](3-SVR/README.md)
+2. [Creazione di modelli ARIMA per serie temporali](2-ARIMA/README.md)
+3. [Creazione di un regressore a vettori di supporto per la previsione delle serie temporali](3-SVR/README.md)
 
 ## Crediti
 
-"Introduzione alla previsione delle serie temporali" è stato scritto con ⚡️ da [Francesca Lazzeri](https://twitter.com/frlazzeri) e [Jen Looper](https://twitter.com/jenlooper). I notebook sono apparsi per la prima volta online nel [repo Azure "Deep Learning For Time Series"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) originariamente scritto da Francesca Lazzeri. La lezione su SVR è stata scritta da [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+«Introduzione alla previsione delle serie temporali» è stata scritta con ⚡️ da [Francesca Lazzeri](https://twitter.com/frlazzeri) e [Jen Looper](https://twitter.com/jenlooper). I notebook sono apparsi per la prima volta online nel [repository Azure «Deep Learning For Time Series»](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) scritto originariamente da Francesca Lazzeri. La lezione sull’SVR è stata scritta da [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

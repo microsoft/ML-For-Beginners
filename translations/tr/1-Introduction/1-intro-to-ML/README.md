@@ -1,153 +1,153 @@
-# Makine öğrenimine giriş
+# Makine öğrenmesine giriş
 
-## [Ders öncesi quiz](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![Başlangıç seviyesindekiler için ML - Makine Öğrenimine Giriş](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "Başlangıç seviyesindekiler için ML - Makine Öğrenimine Giriş")
-
-> 🎥 Bu dersten geçen kısa video için yukarıdaki görsele tıklayın.
-
-Başlangıç seviyesindekiler için klasik makine öğrenimi kursuna hoş geldiniz! Bu konuya tamamen yeniyseniz ya da alanınızı tazelemek isteyen deneyimli bir ML uygulayıcısıysanız, bize katıldığınız için mutluyuz! Makine öğrenimi çalışmanız için dostane bir başlangıç noktası oluşturmak istiyoruz ve [geribildirimlerinizi](https://github.com/microsoft/ML-For-Beginners/discussions) değerlendirmeye, cevaplamaya ve dahil etmeye memnun oluruz.
-
-[![Makine Öğrenimine Giriş](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Makine Öğrenimine Giriş")
-
-> 🎥 Aşağıdaki görsele tıklayarak bir video izleyin: MIT'den John Guttag makine öğrenimini tanıtıyor
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
-## Makine öğrenimine başlamak
 
-Bu müfredata başlamadan önce, bilgisayarınızın yerel olarak not defterlerini çalıştırmaya hazır olması gerekir.
+[![Yeni başlayanlar için makine öğrenmesi - Yeni başlayanlar için makine öğrenmesine giriş](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-- **Makinenizi bu videolarla yapılandırın**. Sisteminizde [Python nasıl kurulur](https://youtu.be/CXZYvNRIAKM) öğrenmek ve geliştirme için bir [metin editörü nasıl kurulur](https://youtu.be/EU8eayHWoZg) öğrenmek için aşağıdaki bağlantıları kullanın.
-- **Python öğrenin**. Bu derste kullandığımız, veri bilimciler için yararlı bir programlama dili olan [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott) hakkında temel bir anlayışa sahip olmak da önerilir.
-- **Node.js ve JavaScript öğrenin**. Bu derste web uygulamaları oluştururken birkaç kez JavaScript de kullanıyoruz, bu nedenle [node](https://nodejs.org) ve [npm](https://www.npmjs.com/) yüklü olmalı ve hem Python hem de JavaScript geliştirme için [Visual Studio Code](https://code.visualstudio.com/) hazır olmalıdır.
-- **Bir GitHub hesabı oluşturun**. Bizi burada [GitHub](https://github.com) üzerinde bulduğunuz için zaten bir hesabınız olabilir, ancak yoksa bir hesap oluşturun ve bu müfredatı kendi kullanımınız için fork edin. (Bize yıldız vermekten çekinmeyin 😊)
-- **Scikit-learn'u keşfedin**. Bu derslerde referans verdiğimiz bir makine öğrenimi kütüphaneleri seti olan [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) ile tanışın.
+> 🎥 Bu dersi kısaca anlatan videoyu izlemek için yukarıdaki görsele tıklayın.
 
----
-## Makine öğrenimi nedir?
+Yeni başlayanlar için klasik makine öğrenmesi kursuna hoş geldiniz! Bu konuya tamamen yeni olsanız da belirli bir konuda bilgilerini tazelemek isteyen deneyimli bir makine öğrenmesi uygulayıcısı olsanız da aramıza katılmanızdan mutluluk duyarız! Makine öğrenmesi çalışmalarınız için samimi bir başlangıç noktası oluşturmak istiyoruz; sizin geri bildiriminizi değerlendirmekten, yanıtlamaktan ve [geri bildiriminizi](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-'Makine öğrenimi' terimi, bugün en popüler ve en sık kullanılan terimlerden biridir. Teknolojiyle bir şekilde aşinalığınız varsa, hangi alanda çalışıyor olursanız olun, bu terimi en az bir kez duymuş olma olasılığınız oldukça yüksektir. Bununla birlikte, makine öğreniminin mekanikleri çoğu kişi için gizemlidir. Makine öğrenimine yeni başlayanlar için konu bazen bunaltıcı gelebilir. Bu nedenle, makine öğreniminin ne olduğunu tam anlamak ve onu pratik örneklerle adım adım öğrenmek önemlidir.
+[![Makine öğrenmesine giriş](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+
+> 🎥 Bir video izlemek için yukarıdaki görsele tıklayın: MIT'den John Guttag makine öğrenmesini tanıtıyor
 
 ---
-## Hype eğrisi
+## Makine öğrenmesine başlarken
 
-![ml hype curve](../../../../translated_images/tr/hype.07183d711a17aafe.webp)
+Bu müfredata başlamadan önce bilgisayarınızı ayarlamanız ve not defterlerini yerel olarak çalıştırmaya hazır hâle getirmeniz gerekir.
 
-> Google Trends, 'makine öğrenimi' teriminin yakın zamandaki 'hype eğrisini' gösteriyor
+- **Bu videolarla bilgisayarınızı yapılandırın**. Öğrenmek için aşağıdaki bağlantıları kullanın [Python'ı nasıl yükleyeceğinizi](https://youtu.be/CXZYvNRIAKM) sisteminize [bir metin düzenleyiciyi nasıl kuracağınızı](https://youtu.be/EU8eayHWoZg) geliştirme için.
+- **Python öğrenin**. Ayrıca temel düzeyde bilgi sahibi olmanız da önerilir: [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), bu kursta kullandığımız ve veri bilimciler için yararlı bir programlama dili.
+- **Node.js ve JavaScript öğrenin**. Web uygulamaları geliştirirken bu kursta birkaç kez JavaScript de kullanıyoruz, bu nedenle [node](https://nodejs.org) ve [npm](https://www.npmjs.com/) ile birlikte [Visual Studio Code'un](https://code.visualstudio.com/) hem Python hem de JavaScript geliştirme için kullanılabilir olması gerekir.
+- **Bir GitHub hesabı oluşturun**. Bizi burada bulduğunuza göre [GitHub'da](https://github.com)zaten bir hesabınız olabilir; yoksa bir hesap oluşturun ve ardından bu müfredatı kendi kullanımınız için çatallayın. (Bize yıldız vermekten de çekinmeyin 😊)
+- **Scikit-learn'i keşfedin**. Bu derslerde başvurduğumuz bir makine öğrenmesi kütüphaneleri kümesi olan [Scikit-learn'i](https://scikit-learn.org/stable/user_guide.html)tanıyın.
 
 ---
-## Gizemli bir evren
+## Makine öğrenmesi nedir?
 
-Büyüleyici gizemlerle dolu bir evrende yaşıyoruz. Stephen Hawking, Albert Einstein gibi büyük bilim insanları, etrafımızdaki dünyanın gizemlerini ortaya çıkaran anlamlı bilgiler aramak için hayatlarını adamışlardır. Bu öğrenme hali doğrudandır: bir çocuk yeni şeyler öğrenir ve yetişkinliğe doğru büyürken dünyasının yapısını yıl yıl keşfeder.
+'Makine öğrenmesi' terimi günümüzde en popüler ve sık kullanılan terimlerden biridir. Teknolojiye az çok aşinaysanız, hangi alanda çalıştığınızdan bağımsız olarak bu terimi en az bir kez duymuş olma ihtimaliniz yüksektir. Ancak makine öğrenmesinin nasıl işlediği çoğu insan için bir muammadır. Makine öğrenmesine yeni başlayanlar için konu bazen bunaltıcı gelebilir. Bu nedenle makine öğrenmesinin gerçekte ne olduğunu anlamak ve pratik örneklerle adım adım öğrenmek önemlidir.
+
+---
+## Abartı eğrisi
+
+![makine öğrenmesi abartı eğrisi](../../../../translated_images/tr/hype.07183d711a17aafe.webp)
+
+> Google Trends, 'makine öğrenmesi' teriminin yakın zamandaki 'abartı eğrisini' gösteriyor
+
+---
+## Gizemlerle dolu bir evren
+
+Büyüleyici gizemlerle dolu bir evrende yaşıyoruz. Stephen Hawking, Albert Einstein ve daha pek çok büyük bilim insanı, çevremizdeki dünyanın gizemlerini açığa çıkaran anlamlı bilgiler aramak için hayatlarını adadı. Öğrenme, insan olmanın bir parçasıdır: İnsan yavrusu yeni şeyler öğrenir ve yetişkinliğe doğru büyürken dünyasının yapısını her yıl biraz daha keşfeder.
 
 ---
 ## Çocuğun beyni
 
-Bir çocuğun beyni ve duyuları çevresindeki gerçekleri algılar ve yaşamın gizli kalıplarını öğrenir; bunlar, çocuğun öğrendiği kalıpları tanımlamak için mantıklı kurallar oluşturmasına yardımcı olur. İnsan beyninin öğrenme süreci, insanları bu dünyanın en sofistike canlıları yapar. Gizli kalıpları keşfederek ve sonra bu kalıplar üzerinde yenilik yaparak sürekli öğrenmek, kendimizi yaşam boyu daha iyi yapmamızı sağlar. Bu öğrenme kapasitesi ve gelişen yetenek, [beyin plastisitesi](https://www.simplypsychology.org/brain-plasticity.html) adı verilen bir kavramla ilişkilidir. Dıştan bakıldığında, insan beyninin öğrenme süreci ve makine öğrenimi kavramları arasında bazı motive edici benzerlikler çizilebilir.
+Çocuğun beyni ve duyuları çevresindeki gerçekleri algılar ve zamanla yaşamın gizli örüntülerini öğrenir; bu örüntüler, çocuğun öğrendiği kalıpları belirlemek için mantıklı kurallar oluşturmasına yardımcı olur. İnsan beyninin öğrenme süreci, insanı bu dünyadaki en gelişmiş canlı hâline getirir. Gizli örüntüleri keşfederek sürekli öğrenmek ve ardından bu örüntüler üzerinde yenilikler yapmak, yaşamımız boyunca kendimizi giderek geliştirmemizi sağlar. Bu öğrenme kapasitesi ve gelişme yeteneği, şu kavramla ilişkilidir: [beyin plastisitesi](https://www.simplypsychology.org/brain-plasticity.html). Yüzeysel olarak bakıldığında, insan beyninin öğrenme süreciyle makine öğrenmesi kavramları arasında motive edici bazı benzerlikler kurabiliriz.
 
 ---
 ## İnsan beyni
 
-[İnsan beyni](https://www.livescience.com/29365-human-brain.html), gerçek dünyadan şeyleri algılar, algılanan bilgiyi işler, rasyonel kararlar verir ve duruma göre belirli eylemler gerçekleştirir. Buna biz zeki davranmak diyoruz. Zeki davranış sürecinin bir benzerini bir makineye programladığımızda, buna yapay zeka (AI) denir.
+İnsan [beyni](https://www.livescience.com/29365-human-brain.html) gerçek dünyadaki şeyleri algılar, algıladığı bilgileri işler, mantıklı kararlar verir ve koşullara göre belirli eylemlerde bulunur. Buna akıllı davranmak diyoruz. Akıllı davranış sürecinin bir kopyasını bir makineye programladığımızda buna yapay zekâ denir (YZ).
 
 ---
 ## Bazı terimler
 
-Terimler karıştırılsa da, makine öğrenimi (ML) yapay zekanın önemli bir alt kümesidir. **ML, algılanan verilerden anlamlı bilgiler keşfetmek ve rasyonel karar verme sürecini desteklemek için gizli kalıpları bulmak üzere özel algoritmalar kullanmakla ilgilenir**.
+Terimler birbiriyle karıştırılabilse de makine öğrenmesi (MÖ) yapay zekânın önemli bir alt kümesidir. **Makine öğrenmesi, algılanan verilerden anlamlı bilgiler çıkarmak ve gizli örüntüleri bulmak için özel algoritmalar kullanarak mantıklı karar verme sürecini desteklemeye odaklanır**.
 
 ---
-## AI, ML, Derin Öğrenme
+## YZ, makine öğrenmesi, derin öğrenme
 
-![AI, ML, derin öğrenme, veri bilimi](../../../../translated_images/tr/ai-ml-ds.537ea441b124ebf6.webp)
+![YZ, makine öğrenmesi, derin öğrenme, veri bilimi](../../../../translated_images/tr/ai-ml-ds.537ea441b124ebf6.webp)
 
-> AI, ML, derin öğrenme ve veri bilimi arasındaki ilişkileri gösteren bir diagram. [Jen Looper](https://twitter.com/jenlooper) tarafından oluşturulmuş, [bu grafik](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining) temel alınmıştır.
+> YZ, makine öğrenmesi, derin öğrenme ve veri bilimi arasındaki ilişkileri gösteren bir diyagram. İnfografik: [Jen Looper](https://twitter.com/jenlooper) şu görselden esinlenilmiştir: [bu görsel](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
 ## Ele alınacak kavramlar
 
-Bu müfredatta, bir başlangıç seviyesinin bilmesi gereken sadece makine öğreniminin temel kavramlarını ele alacağız. Birçok öğrencinin temel becerileri öğrenmek için kullandığı mükemmel bir kütüphane olan Scikit-learn kullanarak esas olarak 'klasik makine öğrenimi'ni işliyoruz. Yapay zekanın ya da derin öğrenmenin daha geniş kavramlarını anlamak için makine öğreniminde sağlam temel bilgi şarttır, bunu burada size sunmak istiyoruz.
+Bu müfredatta, yeni başlayanların bilmesi gereken yalnızca temel makine öğrenmesi kavramlarını ele alacağız. Temel bilgileri öğrenmek için pek çok öğrencinin kullandığı mükemmel bir kütüphane olan Scikit-learn'den yararlanarak, öncelikle 'klasik makine öğrenmesi' dediğimiz konuları işleyeceğiz. Yapay zekâ veya derin öğrenme gibi daha geniş kapsamlı kavramları anlamak için makine öğrenmesinin temellerine sağlam biçimde hâkim olmak şarttır; bu nedenle bu bilgileri burada sunmak istiyoruz.
 
 ---
-## Bu derste öğrenecekleriniz:
+## Bu kursta şunları öğreneceksiniz:
 
-- makine öğreniminin temel kavramları
-- ML tarihçesi
-- ML ve adalet
-- regresyon ML teknikleri
-- sınıflandırma ML teknikleri
-- kümeleme ML teknikleri
-- doğal dil işleme ML teknikleri
-- zaman serisi tahmin ML teknikleri
+- makine öğrenmesinin temel kavramları
+- makine öğrenmesinin tarihi
+- makine öğrenmesi ve adalet
+- makine öğrenmesinde regresyon teknikleri
+- makine öğrenmesinde sınıflandırma teknikleri
+- makine öğrenmesinde kümeleme teknikleri
+- makine öğrenmesinde doğal dil işleme teknikleri
+- makine öğrenmesinde zaman serisi tahmin teknikleri
 - pekiştirmeli öğrenme
-- ML'nin gerçek dünya uygulamaları
+- makine öğrenmesinin gerçek dünyadaki uygulamaları
 
 ---
-## Ele alınmayacaklar
+## Ele almayacaklarımız
 
 - derin öğrenme
 - sinir ağları
-- AI
+- YZ
 
-Daha iyi bir öğrenme deneyimi sağlamak için sinir ağlarının karmaşıklığından, 'derin öğrenme' - sinir ağları kullanılarak çok katmanlı model oluşturma - ve AI'dan kaçınacağız; bunları başka bir müfredatta ele alacağız. Ayrıca bu daha büyük alanın veri bilimi yönüne odaklanan ilerleyen bir data science müfredatı sunmayı planlıyoruz.
+Daha iyi bir öğrenme deneyimi sunmak için, sinir ağlarıyla çok katmanlı modeller oluşturma yöntemi olan 'derin öğrenmenin' ve başka bir müfredatta ele alacağımız YZ'nin karmaşıklıklarından kaçınacağız. Ayrıca bu geniş alanın o yönüne odaklanacak bir veri bilimi müfredatını da yakında sunacağız.
 
 ---
-## Neden makine öğrenimi çalışmalısınız?
+## Makine öğrenmesini neden öğrenmelisiniz?
 
-Sistem perspektifinden makine öğrenimi, zekice karar vermeye yardımcı olmak için verilerden gizli kalıpları öğrenebilen otomatik sistemlerin oluşturulması olarak tanımlanır.
+Sistemler açısından makine öğrenmesi, akıllı kararlar vermeye yardımcı olmak için verilerdeki gizli örüntüleri öğrenebilen otomatik sistemlerin oluşturulması olarak tanımlanır.
 
-Bu motivasyon, insan beyninin dış dünyadan algıladığı verilere dayanarak bazı şeyleri nasıl öğrendiğiyle gevşekçe ilham alınmıştır.
+Bu yaklaşım, insan beyninin dış dünyadan algıladığı verilere dayanarak bazı şeyleri öğrenme biçiminden kabaca esinlenmiştir.
 
-✅ Bir işletmenin neden katı kurallarla çalışan bir motor yaratmak yerine makine öğrenimi stratejileri kullanmak isteyebileceğini bir dakika düşünün.
+✅ Bir işletmenin neden sabit kodlanmış, kurallara dayalı bir motor oluşturmak yerine makine öğrenmesi stratejilerini kullanmayı denemek isteyebileceğini düşünün.
 
 ---
 ## Veri kalitesi neden önemlidir?
 
-Yüksek kaliteli veri model performansını artırır. Kötü veya gürültülü veriler, gelişmiş makine öğrenimi algoritmaları kullanılsa bile yanlış tahminlere yol açabilir.
+Yüksek kaliteli veriler model performansını artırır. Gelişmiş makine öğrenmesi algoritmaları kullanılsa bile, düşük kaliteli veya gürültülü veriler hatalı tahminlere yol açabilir.
 
 ---
-## Makine öğrenimi uygulamaları
+## Makine öğrenmesinin uygulamaları
 
-Makine öğrenimi uygulamaları artık hemen her yerde ve akıllı telefonlarımız, bağlı cihazlarımız ve diğer sistemlerimiz tarafından üretilen veri kadar yaygın. En gelişmiş makine öğrenimi algoritmalarının muazzam potansiyelini göz önünde bulundurarak, araştırmacılar çok boyutlu ve çok disiplinli gerçek yaşam problemlerini büyük olumlu sonuçlarla çözme yeteneklerini keşfetmektedir.
+Makine öğrenmesinin uygulamaları artık neredeyse her yerde ve akıllı telefonlarımız, bağlantılı cihazlarımız ve diğer sistemlerimiz tarafından üretilerek toplumlarımızda dolaşan veriler kadar yaygın. Son teknoloji makine öğrenmesi algoritmalarının muazzam potansiyelini göz önünde bulunduran araştırmacılar, çok boyutlu ve disiplinler arası gerçek yaşam sorunlarını çözme kapasitelerini olumlu sonuçlar elde edecek şekilde araştırıyor.
 
 ---
-## Uygulamalı ML örnekleri
+## Uygulamalı makine öğrenmesi örnekleri
 
-**Makine öğrenimini birçok şekilde kullanabilirsiniz**:
+**Makine öğrenmesini pek çok şekilde kullanabilirsiniz**:
 
-- Bir hastanın tıbbi geçmişi veya raporlarından hastalığın olasılığını tahmin etmek.
-- Hava durumu verilerini kullanarak hava olaylarını tahmin etmek.
-- Bir metnin duygu durumunu anlamak.
-- Yanlış haberleri tespit ederek propaganda yayılmasını durdurmak.
+- Bir hastanın tıbbi geçmişinden veya raporlarından hastalığa yakalanma olasılığını tahmin etmek için.
+- Hava olaylarını tahmin etmek için hava durumu verilerinden yararlanmak.
+- Bir metnin duygu tonunu anlamak için.
+- Propagandanın yayılmasını durdurmak için sahte haberleri tespit etmek.
 
-Finans, ekonomi, yer bilimleri, uzay keşfi, biyomedikal mühendislik, bilişsel bilimler ve hatta beşeri bilimler alanları, kendi alanlarındaki zorlu, veri işleme yoğun sorunları çözmek için makine öğrenimini uyarlamıştır.
+Finans, ekonomi, yer bilimi, uzay araştırmaları, biyomedikal mühendisliği, bilişsel bilim ve hatta beşerî bilimler gibi alanlar, kendi alanlarındaki zahmetli ve yoğun veri işleme gerektiren sorunları çözmek için makine öğrenmesini benimsedi.
 
 ---
 ## Sonuç
 
-Makine öğrenimi, gerçek dünya veya üretilmiş verilerden anlamlı içgörüler bularak kalıp keşfi sürecini otomatikleştirir. İş, sağlık ve finans gibi alanlarda kendini çok değerli kanıtlamıştır.
+Makine öğrenmesi, gerçek dünyadan alınan veya üretilen verilerden anlamlı içgörüler bularak örüntü keşfi sürecini otomatikleştirir. Diğerlerinin yanı sıra iş dünyası, sağlık ve finans uygulamalarında da son derece değerli olduğunu kanıtlamıştır.
 
-Yakın gelecekte, yaygın kullanımı nedeniyle makine öğreniminin temellerini anlamak herhangi bir alandan insanlar için zorunlu hale gelecektir.
-
----
-# 🚀 Meydan okuma
-
-AI, ML, derin öğrenme ve veri bilimi arasındaki farkları kağıda veya [Excalidraw](https://excalidraw.com/) gibi çevrimiçi bir uygulama kullanarak tasvir edin. Bu tekniklerin her birinin hangi sorunları çözmekte iyi olduğuna dair bazı fikirler ekleyin.
-
-# [Ders sonrası quiz](https://ff-quizzes.netlify.app/en/ml/)
+Yaygın biçimde benimsenmesi nedeniyle yakın gelecekte, makine öğrenmesinin temellerini anlamak her alandan insan için bir gereklilik hâline gelecek.
 
 ---
-# İnceleme & Kendi Kendine Çalışma
+# 🚀 Görev
 
-Bulutta ML algoritmaları ile nasıl çalışabileceğinizi öğrenmek için bu [Öğrenme Yolu](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott)'nu takip edin.
+Yapay zekâ, makine öğrenmesi, derin öğrenme ve veri bilimi arasındaki farkları anladığınızı kâğıda ya da [Excalidraw](https://excalidraw.com/)gibi çevrimiçi bir uygulamaya çizin. Bu tekniklerin her biriyle çözülmeye uygun sorunlara dair birkaç fikir ekleyin.
 
-ML'nin temelleri hakkında bir [Öğrenme Yolu](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott)'na katılın.
+# [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/2)
+
+---
+# Gözden geçirme ve bireysel çalışma
+
+Bulutta makine öğrenmesi algoritmalarıyla nasıl çalışabileceğiniz hakkında daha fazla bilgi edinmek için şu [Öğrenme Yolunu](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+
+şu [Öğrenme Yolunu](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) izleyerek makine öğrenmesinin temelleri hakkında bilgi edinin.
 
 ---
 # Ödev
 
-[Başlayın ve çalıştırın](assignment.md)
+[Başlayın](assignment.md)
 
 ---
 

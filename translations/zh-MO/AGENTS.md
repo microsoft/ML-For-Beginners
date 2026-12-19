@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## 專案概述
+適用於 <strong>初學者機器學習</strong>. 如需閱讀面向一般讀者的介紹，請參閱 [README.md](README.md)。面向使用者的規則載於 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) 及 [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-這是 **Machine Learning for Beginners**，一個全面的12週、26課程的學習計劃，涵蓋使用 Python（主要使用 Scikit-learn）和 R 的經典機器學習概念。本倉庫設計為自學資源，包含實作專案、測驗和作業。每節課通過來自世界各地不同文化和地區的真實數據探索機器學習概念。
+## 請勿修改翻譯內容
 
-主要內容：
-- **教育內容**：26節課程，涵蓋機器學習入門、回歸、分類、聚類、自然語言處理（NLP）、時間序列和強化學習
-- **測驗應用**：基於 Vue.js 的測驗應用，提供課前和課後評估
-- **多語言支持**：通過 GitHub Actions 自動翻譯至40多種語言
-- **雙語支持**：課程提供 Python（Jupyter notebooks）和 R（R Markdown 文件）版本
-- **專案式學習**：每個主題都包含實作專案和作業
+`translations/`, `translated_images/` 以及任何名為 `translations` 或 `translated_images` 的巢狀資料夾；它們由 Co-op Translator 自動產生。
 
-## 倉庫結構
+- 切勿編輯、檢查程式風格、執行、驗證、檢查連結、重新命名、移動或刪除這些路徑中的檔案。
+- 切勿手動翻譯內容。只編輯英文原始碼；翻譯流程會自動處理。
+- 請勿將這些路徑加入你新增的任何指令碼、搜尋、工作流程路徑篩選器或報告。
+- 如果拉取請求手動修改了翻譯檔案，請要求提交者撤回這些修改。
+- 此規則亦適用於應用程式使用的巢狀資料夾，包括 `quiz-app/src/assets/translations/`。請勿檢視或執行會讀取這些資料夾內檔案的指令；請將其視為無法存取，並在因此無法完成所要求的檢查時予以說明。
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## 專案概覽
 
-每個課程文件夾通常包含：
-- `README.md` - 主要課程內容
-- `notebook.ipynb` - Python Jupyter notebook
-- `solution/` - 解答代碼（Python 和 R 版本）
-- `assignment.md` - 練習題
-- `images/` - 視覺資源
+為初學者而設的免費經典機器學習課程，為期 12 週，共 26 節課。每節課都會使用來自世界各地文化的真實資料，因此請保留「環遊世界」的主題、課程順序和親切語調。
 
-## 設置指令
+| 資料夾 | 主題 |
+| --- | --- |
+| `1-Introduction/` | 機器學習基礎、歷史、公平性、技術 |
+| `2-Regression/` | 使用 Python 和 R 進行迴歸 |
+| `3-Web-App/` | 提供 pickle 模型服務的 Flask 應用程式 |
+| `4-Classification/` | 分類器，以及位於 `4-Applied/` |
+| `5-Clustering/` | 中的 ONNX 應用程式 |
+| `6-NLP/` | 分群 |
+| `7-TimeSeries/` | 自然語言處理 |
+| `8-Reinforcement/` | 使用 ARIMA 和 SVR 進行預測 |
+| `9-Real-World/` | Q-learning 和 Gymnasium |
+| `quiz-app/` | 應用程式和負責任的 AI (Vue 3 和 Vite 測驗應用程式) |
+| `index.html` | 52 個測驗 (Docsify 網站) |
 
-### Python 課程
+無需建置步驟 `README.md`, `notebook.ipynb`, `solution/` (課程資料夾通常包含 `solution/R/*.rmd`), `assignment.md` Python 筆記本和 `images/`以及
 
-大多數課程使用 Jupyter notebooks。安裝所需的依賴項：
+## 。請將 scikit-learn 保留為核心程式庫。深度學習內容應放在 AI-for-Beginners，而非此處。
+
+設定指令 (僅檢出英文原始碼):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### R 課程
-
-R 課程位於 `solution/R/` 文件夾中，格式為 `.rmd` 或 `.ipynb` 文件：
+淺層檢出；複製後執行一次 (Python 環境):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### 測驗應用
+Python 3.11 或更新版本 (R 環境 `.rmd` 在 RStudio 或 VS Code 中開啟):
 
-測驗應用是一個 Vue.js 應用，位於 `quiz-app/` 目錄中：
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+檔案 (測驗應用程式)Node.js 22.12 或更新版本/。根據翻譯排除規則，請勿啟動應用程式或執行測驗 `quiz-app/src/assets/translations/` 建置：它們會載入巢狀的
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### 文件站點
-
-本地運行文件站點：
+資料夾。CI 會安裝依賴套件，並只檢查非翻譯原始碼的程式風格。
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## 開發工作流程
-
-### 使用課程筆記本
-
-1. 進入課程目錄（例如 `2-Regression/1-Tools/`）
-2. 打開 Jupyter notebook：
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. 完成課程內容和練習
-4. 如有需要，可查看 `solution/` 文件夾中的解答
-
-### Python 開發
-
-- 課程使用標準的 Python 數據科學庫
-- 使用 Jupyter notebooks 進行互動式學習
-- 每節課的 `solution/` 文件夾中提供解答代碼
-
-### R 開發
-
-- R 課程以 `.rmd` 格式（R Markdown）提供
-- 解答位於 `solution/R/` 子目錄中
-- 使用 RStudio 或帶有 R kernel 的 Jupyter 運行 R notebooks
-
-### 測驗應用開發
+Docsify 網站： (匯出 PDF). `export-pdf.mjs` Node.js 22 或更新版本，以及 Google Chrome 或 Microsoft Edge `docs/_sidebar.md` 會將 `pdf/readme.pdf`中列出的課程轉換成 `PDF_BROWSER_PATH` 。它絕不會讀取、連結或要求翻譯資料夾，而瀏覽器只會載入本機英文圖片。課程 HTML 會經過剖析，並清除指令碼及其他主動內容；頁面則會在停用 JavaScript 的情況下呈現。設定 `pdf/readme.pdf` 以使用其他以 Chromium 為基礎的瀏覽器。
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## 測試說明
-
-### 測驗應用測試
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**注意**：這主要是一個教育課程倉庫，課程內容沒有自動化測試。驗證方式包括：
-- 完成課程練習
-- 成功運行 notebook 的所有單元格
-- 將輸出與解答中的預期結果進行比對
-
-## 代碼風格指南
-
-### Python 代碼
-- 遵循 PEP 8 風格指南
-- 使用清晰、描述性的變量名稱
-- 為複雜操作添加註解
-- Jupyter notebooks 應包含解釋概念的 markdown 單元格
-
-### JavaScript/Vue.js（測驗應用）
-- 遵循 Vue.js 風格指南
-- ESLint 配置位於 `quiz-app/package.json`
-- 運行 `npm run lint` 檢查並自動修復問題
-
-### 文件
-- Markdown 文件應清晰且結構良好
-- 在圍欄代碼塊中包含代碼示例
-- 使用相對鏈接進行內部引用
-- 遵循現有的格式約定
-
-## 構建與部署
-
-### 測驗應用部署
-
-測驗應用可部署至 Azure Static Web Apps：
-
-1. **先決條件**：
-   - Azure 帳戶
-   - GitHub 倉庫（已經 fork）
-
-2. **部署至 Azure**：
-   - 創建 Azure Static Web App 資源
-   - 連接至 GitHub 倉庫
-   - 設置應用位置：`/quiz-app`
-   - 設置輸出位置：`dist`
-   - Azure 自動創建 GitHub Actions 工作流程
-
-3. **GitHub Actions 工作流程**：
-   - 工作流程文件創建於 `.github/workflows/azure-static-web-apps-*.yml`
-   - 推送至主分支時自動構建和部署
-
-### 文件 PDF
-
-從文件生成 PDF：
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## 翻譯工作流程
+是已發佈的版本，因此請勿提交包含無關變更的重新產生 PDF。 `.devcontainer/` Codespaces 和開發容器：在 Codespace 中開啟儲存庫。
 
-**重要**：翻譯通過 GitHub Actions 使用 Co-op Translator 自動完成。
+## 會提供 Python 和 Node。啟動後執行上面的 Python 指令。
 
-- 當更改推送至 `main` 分支時，翻譯會自動生成
-- **請勿手動翻譯內容** - 系統會處理
-- 工作流程定義於 `.github/workflows/co-op-translator.yml`
-- 使用 Azure AI/OpenAI 服務進行翻譯
-- 支持40多種語言
-
-## 貢獻指南
-
-### 對內容貢獻者
-
-1. **Fork 倉庫**並創建功能分支
-2. **修改課程內容**以添加或更新課程
-3. **不要修改翻譯文件** - 它們是自動生成的
-4. **測試代碼** - 確保所有 notebook 單元格成功運行
-5. **驗證鏈接和圖片**是否正常工作
-6. **提交 pull request**並提供清晰的描述
-
-### Pull Request 指南
-
-- **標題格式**：`[Section] 簡要描述更改`
-  - 示例：`[Regression] 修正第5課中的拼寫錯誤`
-  - 示例：`[Quiz-App] 更新依賴項`
-- **提交前**：
-  - 確保所有 notebook 單元格無錯誤執行
-  - 如果修改了 quiz-app，運行 `npm run lint`
-  - 驗證 markdown 格式
-  - 測試任何新的代碼示例
-- **PR 必須包含**：
-  - 更改描述
-  - 更改原因
-  - 如果有 UI 更改，提供截圖
-- **行為準則**：遵循 [Microsoft 開源行為準則](CODE_OF_CONDUCT.md)
-- **CLA**：您需要簽署貢獻者許可協議
-
-## 課程結構
-
-每節課程遵循一致的模式：
-
-1. **課前測驗** - 測試基礎知識
-2. **課程內容** - 書面指導和解釋
-3. **代碼演示** - notebook 中的實作示例
-4. **知識檢查** - 驗證學習理解
-5. **挑戰** - 獨立應用概念
-6. **作業** - 延伸練習
-7. **課後測驗** - 評估學習成果
-
-## 常用指令參考
+建置及測試指令
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## 附加資源
+- **請在完成前執行與你的變更相符的項目。CI 會使用相同的指令。:** R 課程 `r-packages.txt` 從 `pak`安裝套件，並使用 `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **呈現其中一個:** `lychee` 連結 `.github/workflows/validate-content.yml` 會檢查英文 Markdown。 `.lycheeignore` 中的工作流程列出了確切的引數和排除項目。修正或替換失效的連結。只有在確認頁面仍然有效但會阻擋自動檢查器後，才將確切網址加入
+- **。為每個例外加上錨點，確保同一主機上的其他頁面仍會接受檢查。:** `.github/scripts/run_notebooks.py` 筆記本略過項目 `LONG_RUNNING` 列出因為是入門範例，或需要外部資料集或套件，而無法在無人看管下執行的範例。任何已執行筆記本中的失敗都會令驗證失敗；解決前置條件後，請移除略過項目。其
 
-- **Microsoft Learn 集合**：[ML for Beginners 模組](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **測驗應用**：[線上測驗](https://ff-quizzes.netlify.app/en/ml/)
-- **討論板**：[GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **視頻教程**：[YouTube 播放列表](https://aka.ms/ml-beginners-videos)
+## 表格列出 Gymnasium 解答；此解答約需訓練 5 至 7 分鐘，因此每個儲存格的逾時時間較長。
 
-## 核心技術
+- 程式碼風格及內容慣例
+- Python 程式碼須符合 PEP 8，使用清晰的名稱，並為較難理解的步驟加上簡短註解。 `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` 使用現行 API：使用 `append`而非 `inplace=True`, `gymnasium` ；使用指派，而非 `gym`；並且不要使用已移除的 NumPy 別名，例如 `np.float` 或 `np.int`.
+- 。 `random_state` 筆記本：清除或重新執行輸出，確保不含追蹤記錄或棄用警告。設定
+- 以確保任何隨機結果都可重現。切勿儲存秘密、權杖或個人路徑。
+- 寫作：適合初學者，親切且鼓勵人心。每個術語首次出現時都要加以定義，並由簡入繁地編寫程式碼。
+- 維持課程結構：README、筆記本、解答、作業和測驗。保持課程編號、測驗 ID、資料集名稱和連結穩定。如必須重新命名，請更新所有英文參照。 (無障礙設計：提供有意義的替代文字、描述清晰的連結文字)（絕不可只寫「這裡」），
+- 並按順序使用標題層級。
 
-- **Python**：機器學習課程的主要語言（Scikit-learn、Pandas、NumPy、Matplotlib）
-- **R**：使用 tidyverse、tidymodels、caret 的替代實現
-- **Jupyter**：Python 課程的互動式筆記本
-- **R Markdown**：R 課程的文檔格式
-- **Vue.js 3**：測驗應用框架
-- **Flask**：機器學習模型部署的 Web 應用框架
-- **Docsify**：文件站點生成器
-- **GitHub Actions**：CI/CD 和自動翻譯
+## README 中的程式碼片段必須與其所描述的筆記本或解答程式碼完全一致。
 
-## 安全考量
+- 依賴套件及安全性 `requirements.txt` (Python 套件位於), `requirements-dev.txt` (學員)維護人員 `requirements-onnx.txt` (；以及)可選的 ONNX Runtime 冒煙測試依賴套件 `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- 。Flask 課程亦有 `package.json` (Node 套件位於 `marked`, `parse5`根目錄，用於匯出 PDF： `playwright-core`，它會剖析課程 HTML，以便移除主動內容；以及) ，它會控制已安裝的瀏覽器，而且不會下載任何內容 `quiz-app/package.json`和 `package-lock.json`，兩者各自都設有
+- 。鎖定檔必須使用公開的套件登錄檔網址。
+- 執行時請在 PyPI、npm 和專案的發行說明中查找現行版本。不要依賴記憶中的版本；變更最低版本或固定版本時，請記錄資料來源。 `npm audit` 每次只升級一個主題，執行上面的相應指令，並確保
+- 沒有高危及嚴重問題。
+- 切勿提交秘密、API 金鑰、權杖或私人網址。 `permissions: contents: read` 工作流程使用
+- ，除非工作需要更多，並將動作固定至完整的提交 SHA，且在註解中標明版本。 (`.github/dependabot.yml`)Dependabot 每週會為 pip、npm、devcontainers、Docker 和 GitHub Actions 開啟分組更新
+- 。只有在檢查通過且變更屬於次要或修補程式更新時，才合併 Dependabot 拉取請求。主要版本更新請交由維護人員處理。
 
-- **代碼中不包含秘密信息**：切勿提交 API 密鑰或憑證
-- **依賴項**：保持 npm 和 pip 包更新
-- **用戶輸入**：Flask Web 應用示例包含基本輸入驗證
-- **敏感數據**：示例數據集是公開且無敏感信息的
+## Pickle 不適用於不受信任的檔案。只載入你自己訓練的模型，並將網頁應用程式保留為本機學習示範。
 
-## 疑難排解
-
-### Jupyter Notebooks
-
-- **Kernel 問題**：如果單元格掛起，重啟 Kernel：Kernel → Restart
-- **導入錯誤**：確保使用 pip 安裝了所有所需的包
-- **路徑問題**：從 notebook 所在的目錄運行
-
-### 測驗應用
-
-- **npm install 失敗**：清除 npm 緩存：`npm cache clean --force`
-- **端口衝突**：更改端口：`npm run serve -- --port 8081`
-- **構建錯誤**：刪除 `node_modules` 並重新安裝：`rm -rf node_modules && npm install`
-
-### R 課程
-
-- **找不到包**：使用以下指令安裝：`install.packages("package-name")`
-- **RMarkdown 渲染**：確保已安裝 rmarkdown 包
-- **Kernel 問題**：可能需要為 Jupyter 安裝 IRkernel
-
-## 專案特定注意事項
-
-- 這主要是一個 **學習課程**，而非生產代碼
-- 重點在於通過實作練習 **理解機器學習概念**
-- 代碼示例以 **清晰性優先於優化** 為原則
-- 大多數課程是 **自包含** 的，可獨立完成
-- **提供解答**，但學習者應先嘗試完成練習
-- 倉庫使用 **Docsify** 生成 Web 文件，無需構建步驟
-- **Sketchnotes** 提供概念的視覺摘要
-- **多語言支持** 使內容全球可訪問
+- 拉取請求指引 `main` 從 `fix/regression-lesson-3-typo`建立分支，並使用簡短名稱，例如 `main` 。切勿對
+- 強制推送，也不要繞過分支保護。 `[Section] Brief description`標題格式： `[Regression] Fix typo in lesson 5`.
+- ，例如
+- 每個拉取請求應保持精簡，並只涉及一個主題。 `Fixes #123`在描述中說明變更內容及原因。使用
+- 連結相關問題。請註明你所依據的貢獻者的貢獻。
+- 提交前：執行上面的相關指令，檢查連結和圖片是否正常，並確認沒有修改任何翻譯路徑。 [簽署 Microsoft Contributor License Agreement，並遵守](CODE_OF_CONDUCT.md).
+- 行為準則 `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` 對 `CONTRIBUTING.md` 的變更必須由人類維護人員審查。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

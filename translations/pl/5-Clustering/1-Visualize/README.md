@@ -1,106 +1,105 @@
 # Wprowadzenie do klasteryzacji
 
-Klasteryzacja to rodzaj [Uczenia bez nadzoru](https://wikipedia.org/wiki/Unsupervised_learning), który zakłada, że zbiór danych jest nieoznaczony lub że jego dane wejściowe nie są dopasowane do zdefiniowanych wcześniej wyników. Wykorzystuje różne algorytmy do sortowania danych nieoznaczonych i tworzenia grup zgodnie z wzorcami, które dostrzega w danych.
+Klasteryzacja to rodzaj [uczenia nienadzorowanego](https://wikipedia.org/wiki/Unsupervised_learning) które zakłada, że zbiór danych jest nieoznaczony lub że jego dane wejściowe nie są powiązane ze zdefiniowanymi wcześniej wynikami. Wykorzystuje różne algorytmy do przeszukiwania nieoznaczonych danych i grupowania ich na podstawie wzorców dostrzeżonych w danych. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You zespołu PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Kliknij powyższy obraz, aby obejrzeć film. Podczas nauki uczenia maszynowego z klasteryzacją, ciesz się kilkoma utworami Nigerian Dance Hall - to wysoko oceniana piosenka z 2014 roku autorstwa PSquare.
+> 🎥 Kliknij obraz powyżej, aby obejrzeć film. Podczas nauki uczenia maszynowego z wykorzystaniem klasteryzacji posłuchaj nigeryjskich utworów dancehall — to wysoko oceniana piosenka zespołu PSquare z 2014 roku.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Test przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Wprowadzenie
 
-[Klasteryzacja](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) jest bardzo przydatna do eksploracji danych. Zobaczmy, czy może pomóc odkryć trendy i wzorce w sposobie, w jaki nigeryjska publiczność konsumuje muzykę.
+[Klasteryzacja](https://doi.org/10.1007/978-0-387-30164-8_124) jest bardzo przydatna podczas eksploracji danych. Zobaczmy, czy pomoże odkryć trendy i wzorce w sposobie, w jaki nigeryjscy odbiorcy słuchają muzyki.
 
-✅ Poświęć chwilę, aby przemyśleć zastosowania klasteryzacji. W rzeczywistym życiu klasteryzacja zachodzi za każdym razem, gdy masz pranie i musisz posegregować ubrania członków rodziny 🧦👕👖🩲. W nauce o danych klasteryzacja zachodzi, gdy próbuje się analizować preferencje użytkownika lub określić cechy dowolnego nieoznaczonego zbioru danych. Klasteryzacja, w pewnym sensie, pomaga zrozumieć chaos, podobnie jak szuflada na skarpetki.
+✅ Poświęć chwilę na zastanowienie się nad zastosowaniami klasteryzacji. W prawdziwym życiu klasteryzacja zachodzi za każdym razem, gdy masz stertę prania i musisz posegregować ubrania członków rodziny 🧦👕👖🩲. W nauce o danych klasteryzację stosuje się podczas analizy preferencji użytkownika lub określania cech dowolnego nieoznaczonego zbioru danych. Klasteryzacja pomaga w pewnym sensie uporządkować chaos, niczym szufladę ze skarpetkami.
 
-[![Wprowadzenie do ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Wprowadzenie do uczenia maszynowego](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Kliknij powyższy obraz, aby obejrzeć film: John Guttag z MIT wprowadza w temat klasteryzacji
+> 🎥 Kliknij obraz powyżej, aby obejrzeć film: John Guttag z MIT przedstawia klasteryzację
 
-W środowisku profesjonalnym klasteryzacja może być używana do określania rzeczy takich jak segmentacja rynku, określanie, które grupy wiekowe kupują jakie przedmioty, na przykład. Innym zastosowaniem może być wykrywanie anomalii, np. w celu wykrycia oszustw na podstawie zestawu danych transakcji kartą kredytową. Możesz też użyć klasteryzacji do wykrywania guzów w partii skanów medycznych.
+W środowisku zawodowym klasteryzację można wykorzystać na przykład do segmentacji rynku i określenia, jakie produkty kupują poszczególne grupy wiekowe. Innym zastosowaniem jest wykrywanie anomalii, na przykład oszustw w zbiorze danych zawierającym transakcje kartą kredytową. Można też użyć klasteryzacji do wykrywania guzów w serii skanów medycznych. 
 
-✅ Przemyśl przez chwilę, jak mogłeś spotkać się z klasteryzacją „w praktyce”, w bankowości, handlu elektronicznym lub biznesie.
+✅ Zastanów się przez chwilę, gdzie możesz spotkać klasteryzację „w praktyce” — w bankowości, handlu elektronicznym lub biznesie.
 
-> 🎓 Co ciekawe, analiza skupień wywodzi się z dziedzin antropologii i psychologii z lat 30. XX wieku. Czy potrafisz sobie wyobrazić, jak mogła być używana?
+> 🎓 Co ciekawe, analiza skupień wywodzi się z antropologii i psychologii, gdzie pojawiła się w latach 30. XX wieku. Jak myślisz, do czego mogła być wykorzystywana?
 
-Alternatywnie, można ją wykorzystać do grupowania wyników wyszukiwania – na przykład według linków do sklepów, obrazów lub recenzji. Klasteryzacja jest przydatna, gdy masz duży zbiór danych, który chcesz zredukować i na którym chcesz przeprowadzić bardziej szczegółową analizę, więc technika ta może być używana do poznania danych przed budową innych modeli.
+Można jej też użyć do grupowania wyników wyszukiwania, na przykład według linków do sklepów, obrazów lub recenzji. Klasteryzacja jest przydatna w przypadku dużego zbioru danych, który chcesz zredukować i poddać bardziej szczegółowej analizie. Technikę tę można więc wykorzystać do poznania danych, zanim zostaną utworzone inne modele.
 
-✅ Gdy twoje dane są zorganizowane w klastry, przypisujesz im identyfikator klastra, a ta technika może być użyteczna przy zachowaniu prywatności zbioru danych; możesz zamiast tego odwoływać się do punktu danych za pomocą identyfikatora klastra, a nie bardziej ujawniających danych identyfikujących. Czy potrafisz wymyślić inne powody, dla których odwoływałbyś się do identyfikatora klastra zamiast innych elementów klastra, aby go zidentyfikować?
+✅ Gdy uporządkujesz dane w klastry, przypisujesz im identyfikator klastra. Ta technika może być przydatna do ochrony prywatności zbioru danych: zamiast bardziej ujawniających danych identyfikacyjnych możesz odwoływać się do punktu danych za pomocą identyfikatora klastra. Czy przychodzą Ci do głowy inne powody, dla których można odwoływać się do identyfikatora klastra zamiast do innych elementów klastra?
 
-Pogłębiaj swoją wiedzę o technikach klasteryzacji w tym [module Learn](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+Pogłęb swoją wiedzę o technikach klasteryzacji w tym [module szkoleniowym](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## Pierwsze kroki z klasteryzacją
 
-## Rozpoczęcie pracy z klasteryzacją
+[Scikit-learn oferuje szeroki wybór](https://scikit-learn.org/stable/modules/clustering.html) metod klasteryzacji. Wybór odpowiedniej zależy od Twojego zastosowania. Zgodnie z dokumentacją każda metoda ma różne zalety. Oto uproszczona tabela metod obsługiwanych przez Scikit-learn i ich odpowiednich zastosowań:
 
-[Scikit-learn oferuje szeroki wachlarz](https://scikit-learn.org/stable/modules/clustering.html) metod do przeprowadzania klasteryzacji. Typ, który wybierzesz, zależy od przypadku użycia. Zgodnie z dokumentacją, każda metoda ma różne zalety. Oto uproszczona tabela metod obsługiwanych przez Scikit-learn i ich odpowiednie przypadki użycia:
-
-| Nazwa metody                | Przypadek użycia                                                      |
+| Nazwa metody                  | Zastosowanie                                                               |
 | :--------------------------- | :--------------------------------------------------------------------- |
-| K-Means                      | ogólnego przeznaczenia, indukcyjna                                   |
-| Affinity propagation         | wiele, nierównych klastrów, indukcyjna                               |
-| Mean-shift                   | wiele, nierównych klastrów, indukcyjna                               |
-| Spektralna klasteryzacja    | mało, równych klastrów, transdukcyjna                               |
-| Ward hierarchiczna          | wiele, ograniczonych klastrów, transdukcyjna                         |
-| Agglomeracyjna              | wiele, ograniczonych, odległości nieeuklidesowych, transdukcyjna     |
-| DBSCAN                      | geometria niepłaska, nierówne klastry, transdukcyjna                 |
-| OPTICS                      | geometria niepłaska, nierówne klastry o zmiennej gęstości, transdukcyjna |
-| Mieszanki Gaussowskie       | geometria płaska, indukcyjna                                         |
-| BIRCH                       | duży zbiór danych z wartościami odstającymi, indukcyjna             |
+| K-Means                      | ogólnego zastosowania, indukcyjna                                             |
+| Propagacja przynależności         | liczne, nierówne klastry, indukcyjna                                       |
+| Przesunięcie średniej                   | liczne, nierówne klastry, indukcyjna                                       |
+| Klasteryzacja spektralna          | nieliczne, równomierne klastry, transdukcyjna                                       |
+| Hierarchiczna klasteryzacja Warda | liczne, ograniczone klastry, transdukcyjna                               |
+| Klasteryzacja aglomeracyjna     | liczne, ograniczone klastry, odległości nieeuklidesowe, transdukcyjna               |
+| DBSCAN                       | geometria niepłaska, nierówne klastry, transdukcyjna                       |
+| OPTICS                       | geometria niepłaska, nierówne klastry o zmiennej gęstości, transdukcyjna |
+| Mieszaniny rozkładów Gaussa            | geometria płaska, indukcyjna                                               |
+| BIRCH                        | duży zbiór danych z wartościami odstającymi, indukcyjna                                 |
 
-> 🎓 To, jak tworzymy klastry, w dużej mierze zależy od tego, jak grupujemy punkty danych w zbiory. Rozwińmy trochę słownictwo:
+> 🎓 Sposób tworzenia klastrów ma wiele wspólnego z tym, jak łączymy punkty danych w grupy. Wyjaśnijmy kilka pojęć:
 >
-> 🎓 ['Transdukcyjne' a 'indukcyjne'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [„Transdukcyjne” a „indukcyjne”](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Wnioskowanie transdukcyjne pochodzi z obserwowanych przypadków treningowych, które są mapowane na konkretne przypadki testowe. Wnioskowanie indukcyjne pochodzi z przypadków treningowych, które odzwierciedlają ogólne reguły, które następnie stosuje się do przypadków testowych.
+> Wnioskowanie transdukcyjne wynika z zaobserwowanych przypadków treningowych, które odwzorowują konkretne przypadki testowe. Wnioskowanie indukcyjne wynika z przypadków treningowych, na podstawie których tworzy się ogólne reguły stosowane dopiero później do przypadków testowych. 
 > 
-> Przykład: Wyobraź sobie, że masz zbiór danych częściowo opisany etykietami. Niektóre rzeczy to "winyle" (records), inne "płyty CD" (cds), a niektóre są puste. Twoim zadaniem jest przypisać etykiety do pustych miejsc. Jeśli wybierzesz podejście indukcyjne, wytrenujesz model do rozpoznawania "winyli" i "płyt CD" i zastosujesz te etykiety do danych nieoznaczonych. To podejście będzie miało trudności z klasyfikacją rzeczy, które faktycznie są "kasetami". Podejście transdukcyjne natomiast skuteczniej radzi sobie z tymi nieznanymi danymi, ponieważ grupuje podobne przedmioty razem, a następnie przypisuje etykietę grupie. W tym przypadku klastry mogą odzwierciedlać "okrągłe rzeczy muzyczne" i "kwadratowe rzeczy muzyczne".
+> Przykład: Wyobraź sobie, że masz częściowo oznaczony zbiór danych. Niektóre elementy to „płyty winylowe”, inne to „płyty CD”, a część nie ma etykiety. Twoim zadaniem jest przypisanie etykiet elementom bez etykiety. Jeśli wybierzesz podejście indukcyjne, wytrenujesz model rozpoznający „płyty winylowe” i „płyty CD”, a następnie zastosujesz te etykiety do nieoznaczonych danych. Takie podejście będzie miało trudności z klasyfikacją elementów, które są w rzeczywistości „kasetami”. Podejście transdukcyjne skuteczniej radzi sobie z takimi nieznanymi danymi: grupuje podobne elementy, a następnie przypisuje etykietę grupie. W tym przypadku klastry mogą odzwierciedlać „okrągłe przedmioty związane z muzyką” i „kwadratowe przedmioty związane z muzyką”. 
 > 
-> 🎓 ['Geometria niepłaska' a 'płaska'](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [Geometria „niepłaska” a „płaska”](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Pochodząc z terminologii matematycznej, geometria niepłaska i płaska odnosi się do mierzenia odległości między punktami za pomocą metod geometrycznych 'płaskich' ([Euklidesowych](https://wikipedia.org/wiki/Euclidean_geometry)) lub 'niepłaskich' (nieeuklidesowych).
+> Pojęcia wywodzące się z terminologii matematycznej — geometria niepłaska i płaska — odnoszą się do sposobu mierzenia odległości między punktami za pomocą geometrii „płaskiej” ([euklidesowej](https://wikipedia.org/wiki/Euclidean_geometry)) lub „niepłaskiej” (nieeuklidesowej) metody geometryczne. 
 >
-> 'Płaska' w tym kontekście odnosi się do geometrii euklidesowej (jej części nauczane jako geometria płaszczyzny), a niepłaska do geometrii nieeuklidesowej. Co geometria ma wspólnego z uczeniem maszynowym? Jako dwie dziedziny mocno osadzone w matematyce, muszą mieć wspólny sposób mierzenia odległości między punktami w klastrach, co może być wykonane na sposób 'płaski' lub 'niepłaski', w zależności od charakteru danych. [Odległości euklidesowe](https://wikipedia.org/wiki/Euclidean_distance) mierzy się jako długość odcinka między dwoma punktami. [Odległości nieeuklidesowe](https://wikipedia.org/wiki/Non-Euclidean_geometry) mierzy się wzdłuż krzywej. Jeśli twoje dane, zwizualizowane, wydają się nie istnieć na płaszczyźnie, możesz potrzebować specjalistycznego algorytmu do ich obsługi.
+>„Płaska” geometria w tym kontekście oznacza geometrię euklidesową (której niektóre elementy są nauczane jako geometria „płaszczyzny”), a geometria niepłaska oznacza geometrię nieeuklidesową. Co geometria ma wspólnego z uczeniem maszynowym? Obie dziedziny mają matematyczne podstawy, więc musi istnieć wspólny sposób mierzenia odległości między punktami w klastrach. Można to robić na sposób „płaski” lub „niepłaski”, zależnie od charakteru danych. [Odległości euklidesowe](https://wikipedia.org/wiki/Euclidean_distance) mierzy się jako długość odcinka łączącego dwa punkty. [Odległości nieeuklidesowe](https://wikipedia.org/wiki/Non-Euclidean_geometry) mierzy się wzdłuż krzywej. Jeśli zwizualizowane dane nie wydają się leżeć na płaszczyźnie, może być potrzebny specjalistyczny algorytm, który sobie z nimi poradzi.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/pl/flat-nonflat.d1c8c6e2a96110c1.webp)
+![Infografika przedstawiająca geometrię płaską i niepłaską](../../../../translated_images/pl/flat-nonflat.d1c8c6e2a96110c1.webp)
 > Infografika autorstwa [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['Odległości'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [„Odległości”](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Klastry definiuje się za pomocą macierzy odległości, np. odległości między punktami. Odległość ta może być mierzona na różne sposoby. Klastry euklidesowe definiuje się na podstawie średniej wartości punktów i zawierają 'środek' lub centroid. Odległości mierzy się zatem odległością do tego centroidu. Odległości nieeuklidesowe odnoszą się do 'klustroidów', punktów najbliższych innym punktom. Klustroidy mogą być definiowane na różne sposoby.
+> Klastry definiuje ich macierz odległości, czyli odległości między punktami. Można je mierzyć na kilka sposobów. Klastry euklidesowe definiuje się na podstawie średniej wartości punktów i zawierają one „centroid”, czyli punkt centralny. Odległości mierzy się więc względem tego centroidu. W przypadku odległości nieeuklidesowych używa się pojęcia „klustroidów” — punktów położonych najbliżej pozostałych punktów. Klustroidy można z kolei definiować na różne sposoby.
 > 
-> 🎓 ['Ograniczone'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [„Ograniczenia”](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Ograniczona klasteryzacja](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) wprowadza 'uczenie półnadzorowane' do metody bez nadzoru. Relacje między punktami są oznaczane jako 'nie mogą być połączone' lub 'muszą być połączone', dzięki czemu zestawowi danych narzucane są pewne reguły.
+> [Klasteryzacja z ograniczeniami](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) wprowadza uczenie „częściowo nadzorowane” do tej metody nienadzorowanej. Relacje między punktami oznacza się jako „nie łącz” lub „połącz”, narzucając tym samym zbiorowi danych pewne reguły.
 >
-> Przykład: Jeśli algorytm zostanie puszczony luzem na partii danych nieoznaczonych lub półoznaczonych, klastry, które stworzy, mogą być niskiej jakości. W powyższym przykładzie klastry mogłyby grupować "okrągłe rzeczy muzyczne", "kwadratowe rzeczy muzyczne", "trójkątne rzeczy" i "ciastka". Jeśli nadamy pewne ograniczenia lub reguły do przestrzegania ("przedmiot musi być wykonany z plastiku", "przedmiot musi być zdolny do produkcji muzyki"), może to pomóc "ograniczyć" algorytm do lepszych wyborów.
+>Przykład: Jeśli algorytm dostanie do analizy nieoznaczone lub częściowo oznaczone dane bez żadnych ograniczeń, utworzone przez niego klastry mogą być słabej jakości. W powyższym przykładzie klastry mogą grupować „okrągłe przedmioty związane z muzyką”, „kwadratowe przedmioty związane z muzyką”, „przedmioty trójkątne” i „ciastka”. Jeśli podamy pewne ograniczenia lub reguły („przedmiot musi być wykonany z plastiku”, „przedmiot musi być w stanie odtwarzać muzykę”) mogą one pomóc „ograniczyć” algorytm, tak aby podejmował lepsze decyzje.
 > 
-> 🎓 'Gęstość'
+> 🎓 „Gęstość”
 > 
-> Dane uważane za 'szum' są traktowane jako 'gęste'. Odległości między punktami w ich klastrach mogą okazać się, po analizie, bardziej lub mniej gęste, czyli 'zatłoczone', i dlatego takie dane muszą być analizowane odpowiednią metodą klasteryzacji. [Ten artykuł](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) pokazuje różnicę między stosowaniem klasteryzacji K-Means a algorytmów HDBSCAN do eksploracji zaszumionych danych o nierównej gęstości klastrów.
+> Dane „zaszumione” uważa się za „gęste”. Po zbadaniu może się okazać, że odległości między punktami w poszczególnych klastrach są mniej lub bardziej gęste, czyli „stłoczone”. Dlatego takie dane trzeba analizować za pomocą odpowiedniej metody klasteryzacji. [Ten artykuł](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) pokazuje różnicę między użyciem algorytmu klasteryzacji K-Means a HDBSCAN do eksploracji zaszumionego zbioru danych o nierównej gęstości klastrów.
 
 ## Algorytmy klasteryzacji
 
-Istnieje ponad 100 algorytmów klasteryzacji, a ich zastosowanie zależy od charakteru danych, które mamy do dyspozycji. Omówmy niektóre z najważniejszych:
+Istnieje ponad 100 algorytmów klasteryzacji, a ich zastosowanie zależy od charakteru analizowanych danych. Omówmy kilka najważniejszych:
 
-- **Hierarchiczna klasteryzacja.** Jeśli obiekt jest klasyfikowany na podstawie bliskości do obiektu w pobliżu, a nie do dalszego, klastry tworzone są na podstawie odległości między ich członkami a innymi obiektami. Agglomeratywna klasteryzacja w Scikit-learn jest hierarchiczna.
+- **Klasteryzacja hierarchiczna**. Jeśli obiekt klasyfikuje się na podstawie bliskości do pobliskiego obiektu, a nie do bardziej odległego, klastry powstają na podstawie odległości między ich elementami a pozostałymi obiektami. Aglomeracyjna klasteryzacja w Scikit-learn jest metodą hierarchiczną.
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/pl/hierarchical.bf59403aa43c8c47.webp)
+   ![Infografika przedstawiająca klasteryzację hierarchiczną](../../../../translated_images/pl/hierarchical.bf59403aa43c8c47.webp)
    > Infografika autorstwa [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Klasteryzacja centroidów.** Ten popularny algorytm wymaga wyboru 'k', czyli liczby klastrów do utworzenia, po czym algorytm ustala punkt centralny klastra i grupuje dane wokół tego punktu. [Klasteryzacja K-means](https://wikipedia.org/wiki/K-means_clustering) jest popularną wersją klasteryzacji centroidów. Centrum jest ustalane przez najbliższą średnią, stąd nazwa. Mierzy się minimalizację kwadratu odległości od klastra.
+- **Klasteryzacja centroidowa**. Ten popularny algorytm wymaga wybrania wartości „k”, czyli liczby klastrów, które mają powstać. Następnie algorytm wyznacza punkt centralny klastra i gromadzi wokół niego dane. [Klasteryzacja K-means](https://wikipedia.org/wiki/K-means_clustering) to popularna odmiana klasteryzacji centroidowej. Środek wyznacza się na podstawie najbliższej średniej — stąd nazwa. Minimalizowana jest kwadratowa odległość od klastra.
 
-   ![Centroid clustering Infographic](../../../../translated_images/pl/centroid.097fde836cf6c918.webp)
+   ![Infografika przedstawiająca klasteryzację centroidową](../../../../translated_images/pl/centroid.097fde836cf6c918.webp)
    > Infografika autorstwa [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Klasteryzacja oparta na rozkładzie.** Bazująca na modelowaniu statystycznym, klasteryzacja oparta na rozkładzie polega na określeniu prawdopodobieństwa przynależności punktu danych do klastra i odpowiednim jego przypisaniu. Metody mieszanki Gaussowskiej należą do tego typu.
+- **Klasteryzacja oparta na rozkładzie**. Klasteryzacja oparta na rozkładzie, bazująca na modelowaniu statystycznym, polega na określeniu prawdopodobieństwa, że punkt danych należy do danego klastra, i przypisaniu go do niego. Metody mieszanin Gaussa należą do tego typu klasteryzacji.
 
-- **Klasteryzacja oparta na gęstości.** Punkty danych są przypisywane do klastrów na podstawie ich gęstości, czyli tego, jak gęsto są ze sobą skupione. Punkty danych znacznie oddalone od grupy uznawane są za wartości odstające lub szum. Do tego typu klasteryzacji należą DBSCAN, Mean-shift i OPTICS.
+- **Klasteryzacja oparta na gęstości**. Punkty danych przypisuje się do klastrów na podstawie ich gęstości, czyli tego, jak skupiają się wokół siebie. Punkty danych oddalone od grupy uznaje się za wartości odstające lub szum. DBSCAN, Mean-shift i OPTICS należą do tego typu klasteryzacji.
 
-- **Klasteryzacja oparta na siatce.** W przypadku wielowymiarowych zbiorów danych tworzona jest siatka, a dane dzielone są między komórki tej siatki, tworząc klastry.
+- **Klasteryzacja oparta na siatce**. W przypadku wielowymiarowych zbiorów danych tworzy się siatkę, a dane dzieli między jej komórki, tworząc w ten sposób klastry.
 
-## Ćwiczenie - stwórz klastry swoich danych
+## Ćwiczenie — klasteryzacja danych
 
-Technika klasteryzacji jest bardzo wspierana przez odpowiednią wizualizację, więc zacznijmy od wizualizacji naszych danych o muzyce. To ćwiczenie pomoże nam zdecydować, której z metod klasteryzacji powinniśmy najefektywniej użyć do charakteru tych danych.
+Klasteryzację jako technikę znacznie ułatwia odpowiednia wizualizacja, dlatego zacznijmy od zwizualizowania naszych danych muzycznych. Ćwiczenie pomoże nam zdecydować, które metody klasteryzacji najlepiej sprawdzą się w przypadku tych danych.
 
 1. Otwórz plik [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) w tym folderze.
 
@@ -110,7 +109,7 @@ Technika klasteryzacji jest bardzo wspierana przez odpowiednią wizualizację, w
     !pip install seaborn
     ```
 
-1. Dołącz dane piosenek z [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Załaduj ramkę danych z informacjami o piosenkach. Przygotuj się do eksploracji tych danych, importując biblioteki i wyświetl je:
+1. Dołącz dane o utworach z pliku [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Załaduj ramkę danych zawierającą informacje o utworach. Przygotuj się do eksploracji tych danych, importując biblioteki i wyświetlając dane:
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@ Technika klasteryzacji jest bardzo wspierana przez odpowiednią wizualizację, w
     df.head()
     ```
 
-    Sprawdź pierwsze kilka linii danych:
+    Sprawdź kilka pierwszych wierszy danych:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@ Technika klasteryzacji jest bardzo wspierana przez odpowiednią wizualizację, w
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Uzyskaj informacje o dataframe, wywołując `info()`:
+1. Uzyskaj informacje o ramce danych, wywołując `info()`:
 
     ```python
     df.info()
     ```
 
-   Wyjście wygląda następująco:
+   Wynik wygląda następująco:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,7 +163,7 @@ Technika klasteryzacji jest bardzo wspierana przez odpowiednią wizualizację, w
     memory usage: 66.4+ KB
     ```
 
-1. Podwójnie sprawdź wartości null, wywołując `isnull()` i weryfikując sumę równą 0:
+1. Sprawdź ponownie, czy nie ma wartości null, wywołując `isnull()` i upewniając się, że suma wynosi 0:
 
     ```python
     df.isnull().sum()
@@ -209,11 +208,11 @@ Technika klasteryzacji jest bardzo wspierana przez odpowiednią wizualizację, w
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Jeśli pracujemy z klasteryzacją, metodą nie nadzorowaną, która nie wymaga danych oznaczonych, dlaczego pokazujemy te dane z etykietami? W fazie eksploracji danych są one przydatne, ale nie są konieczne do działania algorytmów klasteryzacji. Można równie dobrze usunąć nagłówki kolumn i odwoływać się do danych według numeru kolumny.
+> 🤔 Jeśli pracujemy z grupowaniem, metodą nienadzorowaną, która nie wymaga oznakowanych danych, dlaczego pokazujemy te dane z etykietami? Przydają się one na etapie eksploracji danych, ale algorytmy grupowania nie potrzebują ich do działania. Można równie dobrze usunąć nagłówki kolumn i odwoływać się do danych według numerów kolumn. 
 
-Spójrz na ogólne wartości danych. Zauważ, że popularność może być '0', co oznacza utwory nie posiadające rankingów. Zaraz je usuniemy.
+Przyjrzyj się ogólnym wartościom danych. Zwróć uwagę, że popularność może wynosić „0”, co oznacza utwory bez rankingu. Za chwilę je usuniemy.
 
-1. Użyj wykresu słupkowego, aby dowiedzieć się, które gatunki są najbardziej popularne:
+1. Użyj wykresu słupkowego, aby znaleźć najpopularniejsze gatunki:
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@ Spójrz na ogólne wartości danych. Zauważ, że popularność może być '0', 
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/pl/popular.9c48d84b3386705f.webp)
+    ![najpopularniejsze](../../../../translated_images/pl/popular.9c48d84b3386705f.webp)
 
-✅ Jeśli chcesz zobaczyć więcej wartości na górze, zmień `[:5]` na większą wartość lub usuń ją, aby zobaczyć wszystkie.
+✅ Jeśli chcesz zobaczyć więcej najwyższych wartości, zmień parametr `[:5]` na większą wartość albo usuń go, aby zobaczyć wszystkie.
 
-Zwróć uwagę, że gdy najwyższy gatunek opisany jest jako 'Missing', oznacza to, że Spotify go nie sklasyfikowało, więc się go pozbądźmy.
+Pamiętaj, że gdy jako najpopularniejszy gatunek widnieje „Missing”, oznacza to, że Spotify go nie sklasyfikowało. Usuńmy więc takie dane.
 
-1. Pozbądź się brakujących danych, filtrując je
+1. Usuń brakujące dane, odfiltrowując je
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -246,11 +245,13 @@ Zwróć uwagę, że gdy najwyższy gatunek opisany jest jako 'Missing', oznacza 
 
     ![most popular](../../../../translated_images/pl/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Zdecydowanie trzy główne gatunki dominują w tym zbiorze danych. Skoncentrujmy się na `afro dancehall`, `afropop` i `nigerian pop`, dodatkowo filtrując zbiór, aby usunąć wszystko z wartością popularności 0 (co oznacza, że ta pozycja nie była sklasyfikowana pod względem popularności i można ją uznać za szum dla naszych celów):
+1. Trzy najpopularniejsze gatunki zdecydowanie dominują w tym zbiorze danych. Skupmy się na `afro dancehall`, `afropop`, oraz `nigerian pop`, a dodatkowo odfiltrujmy zbiór danych, usuwając pozycje o wartości popularności równej 0 (co oznacza, że nie przypisano im wartości popularności w zbiorze danych i na potrzeby naszej analizy można je uznać za szum):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@ Zwróć uwagę, że gdy najwyższy gatunek opisany jest jako 'Missing', oznacza 
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Szybki test, czy dane korelują ze sobą w szczególnie silny sposób:
+1. Wykonaj szybki test, aby sprawdzić, czy dane wykazują szczególnie silne korelacje:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +267,21 @@ Zwróć uwagę, że gdy najwyższy gatunek opisany jest jako 'Missing', oznacza 
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/pl/correlation.a9356bb798f5eea5.webp)
+    ![korelacje](../../../../translated_images/pl/correlation.a9356bb798f5eea5.webp)
 
-    Jedyną silną korelacją jest ta między `energy` i `loudness`, co nie jest zaskakujące, bo głośna muzyka zwykle jest całkiem energetyczna. Poza tym korelacje są dość słabe. Ciekawe będzie zobaczyć, co algorytm klasteryzacji wyciągnie z tych danych.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Pamiętaj, że korelacja nie oznacza przyczynowości! Mamy dowód korelacji, ale nie dowód na związek przyczynowy. [Zabawna strona](https://tylervigen.com/spurious-correlations) zawiera wizualizacje, które to podkreślają.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Czy istnieje jakieś zbieżność w tym zbiorze danych wokół postrzeganej popularności piosenki i jej „danceability”? FacetGrid pokazuje koncentryczne koła, które się układają niezależnie od gatunku. Czy możliwe, że gusta nigeryjskie zbiegają się na określonym poziomie „danceability” dla tego gatunku?
+Czy w tym zbiorze danych widać zbieżność między postrzeganą popularnością utworu a jego tanecznością? Wykres FacetGrid pokazuje koncentryczne okręgi, które układają się w ten sam sposób niezależnie od gatunku. Czy to możliwe, że preferencje słuchaczy z Nigerii zbiegają się przy określonym poziomie taneczności w tym gatunku?  
 
-✅ Wypróbuj różne punkty danych (energy, loudness, speechiness) i więcej lub inne gatunki muzyczne. Co możesz odkryć? Spójrz na tabelę `df.describe()`, aby zobaczyć ogólny rozrzut punktów danych.
+✅ Wypróbuj różne punkty danych (energy, loudness, speechiness) oraz więcej lub inne gatunki muzyczne. Co uda Ci się odkryć? Spójrz na `df.describe()` tabelę, aby zobaczyć ogólny rozkład punktów danych.
 
-### Ćwiczenie - rozkład danych
+### Ćwiczenie — rozkład danych
 
-Czy te trzy gatunki różnią się znacząco pod względem postrzeganej „danceability” na podstawie ich popularności?
+Czy te trzy gatunki znacząco różnią się pod względem postrzeganej taneczności w zależności od popularności?
 
-1. Zbadaj rozkład danych naszych trzech najpopularniejszych gatunków pod względem popularności i „danceability” na zadanych osiach x i y.
+1. Przeanalizuj rozkład popularności i taneczności dla trzech najpopularniejszych gatunków, przedstawiając te wartości na osiach x i y.
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@ Czy te trzy gatunki różnią się znacząco pod względem postrzeganej „dance
     )
     ```
 
-    Możesz odkryć koncentryczne koła wokół ogólnego punktu zbieżności, pokazujące rozkład punktów.
+    Możesz dostrzec koncentryczne okręgi wokół ogólnego punktu zbieżności, pokazujące rozkład punktów.
 
-    > 🎓 Zwróć uwagę, że ten przykład używa wykresu KDE (Kernel Density Estimate), który przedstawia dane za pomocą ciągłej krzywej gęstości prawdopodobieństwa. Pozwala to interpretować dane przy pracy z wieloma rozkładami.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Ogólnie trzy gatunki są luźno zgodne pod względem popularności i „danceability”. Wyznaczenie klastrów w tych luźno dopasowanych danych będzie wyzwaniem:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/pl/distribution.9be11df42356ca95.webp)
 
-1. Utwórz wykres rozrzutu:
+1. Utwórz wykres punktowy:
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@ Czy te trzy gatunki różnią się znacząco pod względem postrzeganej „dance
        .add_legend()
     ```
 
-    Wykres rozrzutu tych samych osi pokazuje podobny wzór zbieżności
+    Wykres punktowy z tymi samymi osiami pokazuje podobny wzorzec zbieżności
 
     ![Facetgrid](../../../../translated_images/pl/facetgrid.9b2e65ce707eba1f.webp)
 
-Ogólnie, do klasteryzacji można użyć wykresów rozrzutu do pokazania skupisk danych, więc opanowanie tej wizualizacji jest bardzo przydatne. W następnej lekcji weźmiemy ten przefiltrowany zestaw danych i użyjemy grupowania k-średnich, aby odkryć grupy w tych danych, które wydają się nakładać w interesujący sposób.
+Ogólnie rzecz biorąc, do przedstawiania skupień danych można używać wykresów punktowych, dlatego warto opanować ten typ wizualizacji. W następnej lekcji wykorzystamy ten odfiltrowany zbiór danych i zastosujemy grupowanie k-średnich, aby znaleźć grupy danych, które zdają się w interesujący sposób nakładać na siebie.
 
 ---
 
 ## 🚀Wyzwanie
 
-W przygotowaniu do następnej lekcji przygotuj wykres różnych algorytmów klasteryzacji, które możesz odkryć i użyć w środowisku produkcyjnym. Jakie rodzaje problemów stara się rozwiązać klasteryzacja?
+Przygotowując się do następnej lekcji, opracuj wykres przedstawiający różne algorytmy grupowania, które możesz znaleźć i wykorzystać w środowisku produkcyjnym. Jakie problemy ma rozwiązywać grupowanie?
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Przed zastosowaniem algorytmów klasteryzacji, jak się nauczyliśmy, dobrze jest zrozumieć charakter swojego zestawu danych. Przeczytaj więcej na ten temat [tutaj](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Jak już wiemy, przed zastosowaniem algorytmów grupowania warto poznać charakterystykę zbioru danych. Więcej na ten temat przeczytasz [tutaj](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Ten pomocny artykuł](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) przeprowadza cię przez różne zachowania algorytmów klasteryzacji w zależności od kształtów danych.
+[Ten pomocny artykuł](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) wyjaśnia, jak zachowują się różne algorytmy grupowania w zależności od kształtu danych.
 
 ## Zadanie
 
-[Zbadaj inne wizualizacje dla klasteryzacji](assignment.md)
+[Poznaj inne metody wizualizacji grupowania](assignment.md)
 
 ---
 

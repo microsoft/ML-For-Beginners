@@ -2,15 +2,17 @@
 
 ## Instructies
 
-Op basis van je oefeningen in deze les weet je nu hoe je een webapplicatie kunt bouwen in JavaScript met behulp van Onnx Runtime en een geconverteerd Onnx-model. Experimenteer met het bouwen van een nieuw aanbevelingssysteem met gegevens uit deze lessen of elders verkregen (geef alsjeblieft de bronvermelding). Je zou bijvoorbeeld een huisdier-aanbevelingssysteem kunnen maken op basis van verschillende persoonlijkheidskenmerken, of een muziekgenre-aanbevelingssysteem gebaseerd op iemands stemming. Wees creatief!
+Op basis van de oefeningen in deze les weet je nu hoe je met Onnx Runtime en een geconverteerd Onnx-model een webapp op basis van JavaScript kunt bouwen. Experimenteer met het bouwen van een nieuw aanbevelingssysteem met gegevens uit deze lessen of uit een andere bron (vermeld de bron, graag). Je zou een aanbevelingssysteem voor huisdieren kunnen maken op basis van verschillende persoonlijkheidskenmerken, of een muziekaanbevelingssysteem op basis van iemands stemming. Wees creatief!
 
-## Rubric
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend                                                             | Voldoende                             | Verbetering nodig                 |
+| Criteria | Uitstekend                                                              | Voldoende                              | Voor verbetering vatbaar                 |
 | -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|          | Een webapplicatie en notebook worden gepresenteerd, beide goed gedocumenteerd en werkend | Eén van de twee ontbreekt of heeft gebreken | Beide ontbreken of hebben gebreken |
+|          | Er worden een webapp en notebook gepresenteerd; beide zijn goed gedocumenteerd en werken | Een van de twee ontbreekt of vertoont gebreken | Beide ontbreken of vertonen gebreken |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we ons best doen voor nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,32 +1,32 @@
-# Time Series Forecasting wit Support Vector Regressor
+# Forecasting Time Series wit Support Vector Regressor
 
-For di last lesson, you don learn how to use ARIMA model take make time series predictions. Now, you go dey look Support Vector Regressor model wey be regressor model wey dem dey use predict continuous data.
+For di lesson wey pass, you learn how to use ARIMA model make prediction for time series. Now you go look Support Vector Regressor model, wey be regression model wey dem dey use predict continuous data.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/) 
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Introduction
 
-For dis lesson, you go sabi one special way to build models wit [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) for regression, or **SVR: Support Vector Regressor**. 
+For dis lesson, you go learn one particular way to build models wit [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) for regression, or **SVR: Support Vector Regressor**. 
 
 ### SVR for time series [^1]
 
-Before you go fit understand why SVR dey important for time series prediction, make we first look some important concepts wey you need sabi:
+Before you understand why SVR matter for time series prediction, na some important concepts you need sabi:
 
-- **Regression:** Na supervised learning technique wey dem dey use predict continuous values from di inputs wey dem give. Di idea na to fit curve (or line) for di feature space wey go get di maximum number of data points. [Click here](https://en.wikipedia.org/wiki/Regression_analysis) to learn more.
-- **Support Vector Machine (SVM):** Na one type of supervised machine learning model wey dem dey use for classification, regression and outliers detection. Di model na hyperplane for di feature space, wey for classification dey act as boundary, and for regression dey act as di best-fit line. For SVM, Kernel function dey usually dey used to transform di dataset to space wey get higher number of dimensions, so dem go dey easy to separate. [Click here](https://en.wikipedia.org/wiki/Support-vector_machine) to learn more about SVMs.
-- **Support Vector Regressor (SVR):** Na one type of SVM wey dey find di best fit line (wey for SVM na hyperplane) wey go get di maximum number of data points.
+- **Regression:** One supervised learning method to predict continuous values from one set of inputs. Di idea na to fit one curve (or line) for di feature space wey get di highest number of data points. [Click here](https://en.wikipedia.org/wiki/Regression_analysis) to get more information.
+- **Support Vector Machine (SVM):** One kind supervised machine learning model wey dem dey use for classification, regression and to detect outliers. Di model na hyperplane for di feature space; for classification e dey act as boundary, and for regression e dey act as di best-fit line. For SVM, dem normally dey use Kernel function to transform di dataset enter space wey get more dimensions, so dem fit separate am easily. [Click here](https://en.wikipedia.org/wiki/Support-vector_machine) to get more information about SVMs.
+- **Support Vector Regressor (SVR):** One kind SVM wey dey find di best-fit line (wey be hyperplane for SVM) wey get di highest number of data points.
 
 ### Why SVR? [^1]
 
-For di last lesson, you don learn about ARIMA, wey be one statistical linear method wey dey successful for forecasting time series data. But, for many cases, time series data dey get *non-linearity*, wey linear models no fit map. For dis kind cases, di ability of SVM to handle non-linearity for regression tasks dey make SVR dey successful for time series forecasting.
+For di last lesson, you learn about ARIMA, wey be very successful statistical linear method to forecast time series data. But for plenty cases, time series data get *non-linearity*, wey linear models no fit represent. For cases like dis, SVM fit consider non-linearity for di data during regression tasks, and na wetin make SVR successful for time series forecasting.
 
 ## Exercise - build SVR model
 
-Di first few steps for data preparation na di same as di one for di last lesson on [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Di first few steps to prepare di data na di same as di ones for di previous lesson about [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
 Open di [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) folder for dis lesson and find di [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) file.[^2]
 
-1. Run di notebook and import di necessary libraries:  [^2]
+1. Run di notebook and import di libraries wey you need:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Open di [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
    from common.utils import load_data, mape
    ```
 
-2. Load di data from di `/data/energy.csv` file into Pandas dataframe and check am:  [^2]
+2. Load di data from di `/data/energy.csv` file enter Pandas dataframe and check am:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Plot all di available energy data from January 2012 to December 2014: [^2]
+3. Plot all di energy data wey dey available from January 2012 reach December 2014: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -68,16 +68,16 @@ Open di [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-T
 
 ### Create training and testing datasets
 
-Now wey your data don load, you fit separate am into train and test sets. Then you go reshape di data to create time-step based dataset wey SVR go need. You go train your model on di train set. After di model don finish training, you go check di accuracy for di training set, testing set and di full dataset to see di overall performance. You need make sure say di test set dey cover later period for time from di training set to make sure say di model no dey get information from future time periods [^2] (dis situation na *Overfitting*).
+Split di hourly readings according to time before you create di input windows. Train wit di earlier readings and test wit di later ones. If you shuffle di readings before di split, di model fit learn from dates wey still dey for future at di time wey person suppose don make forecast. [^2]
 
-1. Allocate two-month period from September 1 to October 31, 2014 to di training set. Di test set go include di two-month period of November 1 to December 31, 2014: [^2]
+1. Use November 1 reach December 29, 2014 for training. Keep di last 48 hours, December 30 and 31, for testing: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Visualize di differences: [^2]
+2. Show di differences: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -94,9 +94,9 @@ Now wey your data don load, you fit separate am into train and test sets. Then y
 
 ### Prepare di data for training
 
-Now, you need prepare di data for training by performing filtering and scaling of your data. Filter your dataset to only include di time periods and columns wey you need, and scale am to make sure say di data dey project for di interval 0,1.
+Now, you need prepare di data for training by filtering and scaling am. Filter your dataset make e include only di time periods and columns wey you need, and scale am make sure di data dey inside di range 0,1.
 
-1. Filter di original dataset to include only di time periods wey we mention before per set and only include di needed column 'load' plus di date: [^2]
+1. Filter di original dataset make e include only di time periods wey we mention for each set, and only di column wey you need, 'load', plus di date: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -111,7 +111,7 @@ Now, you need prepare di data for training by performing filtering and scaling o
    Test data shape:  (48, 1)
    ```
    
-2. Scale di training data to dey range (0, 1): [^2]
+2. Scale di training data make e dey inside di range (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
@@ -126,7 +126,7 @@ Now, you need prepare di data for training by performing filtering and scaling o
 
 ### Create data wit time-steps [^1]
 
-For di SVR, you go transform di input data to dey form `[batch, timesteps]`. So, you go reshape di existing `train_data` and `test_data` so dat new dimension go dey wey go refer to di timesteps. 
+For SVR, you go transform di input data make e get dis form `[batch, timesteps]`. So, reshape di `train_data` and `test_data` wey already dey, make new dimension show di time-steps. 
 
 ```python
 # Converting to numpy arrays
@@ -134,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-For dis example, we dey use `timesteps = 5`. So, di inputs to di model na di data for di first 4 timesteps, and di output go be di data for di 5th timestep.
+For dis example, we go use `timesteps = 5`. So, di model inputs na di data for di first 4 time-steps, and di output go be di data for di 5th time-step.
 
 ```python
 timesteps=5
 ```
 
-Convert training data to 2D tensor using nested list comprehension:
+Converting training data to 2D tensor wit nested list comprehension:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -151,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Convert testing data to 2D tensor:
+Converting testing data to 2D tensor:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -162,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
- Select inputs and outputs from training and testing data:
+ Selecting inputs and outputs from training and testing data:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -181,17 +181,17 @@ print(x_test.shape, y_test.shape)
 
 Now, na time to implement SVR. To read more about dis implementation, you fit check [dis documentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). For our implementation, we go follow dis steps:
 
-  1. Define di model by calling `SVR()` and passing di model hyperparameters: kernel, gamma, c and epsilon
+  1. Define di model by calling `SVR()` and pass di model hyperparameters: kernel, gamma, c and epsilon
   2. Prepare di model for di training data by calling di `fit()` function
   3. Make predictions by calling di `predict()` function
 
-Now we go create SVR model. Here we dey use di [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), and set di hyperparameters gamma, C and epsilon as 0.5, 10 and 0.05 respectively.
+Now we go create SVR model. Here we go use di [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), and set di hyperparameters gamma, C and epsilon to 0.5, 10 and 0.05, in dat order.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Fit di model on training data [^1]
+#### Fit di model wit training data [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -215,11 +215,11 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-You don build your SVR! Now we need evaluate am.
+`y_train_pred` get fitted values: predictions for di same windows wey di model learn from. `y_test_pred` get 44 separate one-hour-ahead forecasts. Each one dey use di four previous **observed** loads, so dis no be one 44-hour forecast.
 
 ### Evaluate your model [^1]
 
-To evaluate, first we go scale back di data to our original scale. Then, to check di performance, we go plot di original and predicted time series plot, and also print di MAPE result.
+To evaluate am, first we go scale di data back to di original scale. Then, to check di performance, we go plot di original and predicted time series, and also print di MAPE result.
 
 Scale di predicted and original output:
 
@@ -239,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Check model performance on training and testing data [^1]
+#### Check how di model perform on training and testing data [^1]
 
-We go extract di timestamps from di dataset to show for di x-axis of our plot. Note say we dey use di first ```timesteps-1``` values as input for di first output, so di timestamps for di output go start after dat.
+We go extract di timestamps from di dataset to show for di x-axis of our plot. Note say we dey use di first ```timesteps-1``` values as our input for di first output, so di output timestamps go start after dat.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -301,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 You get very good result for di testing dataset!
+E go perform just as well if we simply predict di latest load? For each test window, use di fourth load to predict di fifth one. Compare di MAPE for dis baseline wit SVR MAPE for di same 44 test hours, using di original load units.
 
-### Check model performance on full dataset [^1]
+### Check how di model perform on full dataset [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -357,37 +357,37 @@ MAPE:  2.0572089029888656 %
 
 
 
-🏆 Di plots dey nice, e show say di model get good accuracy. Well done!
+Di full-series plot fit help you spot periods wey di model no catch changes for load. E MAPE include training data, so use di separate test score to judge how well di model forecast later hours.
 
 ---
 
 ## 🚀Challenge
 
-- Try tweak di hyperparameters (gamma, C, epsilon) when you dey create di model and evaluate am on di data to see which set of hyperparameters go give di best results for di testing data. To learn more about dis hyperparameters, you fit check di document [here](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Try use different kernel functions for di model and analyze how dem perform for di dataset. Helpful document dey [here](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Try use different values for `timesteps` for di model to look back to make prediction.
+- To try different settings, reserve di last part of di training period for validation. Fit di model wit di earlier part and use di validation hours to choose gamma, C and epsilon. Keep di test period for di final check after you choose your settings. [Learn more about dese hyperparameters](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Try different kernel functions for di model and analyze how dem perform on di dataset. You fit find one useful document [here](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Try different values for `timesteps` make di model look back before e make prediction.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
 ## Review & Self Study
 
-Dis lesson na to introduce di application of SVR for Time Series Forecasting. To read more about SVR, you fit check [dis blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Dis [documentation on scikit-learn](https://scikit-learn.org/stable/modules/svm.html) dey explain more about SVMs in general, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression) and also other implementation details like di different [kernel functions](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) wey fit dey used, and their parameters.
+Dis lesson introduce how to use SVR for Time Series Forecasting. To read more about SVR, you fit check [dis blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Dis [documentation about scikit-learn](https://scikit-learn.org/stable/modules/svm.html) give more complete explanation about SVMs in general, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression) and other details about implementation, like di different [kernel functions](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) wey person fit use, and dia parameters.
 
 ## Assignment
 
-[A new SVR model](assignment.md)
+[One new SVR model](assignment.md)
 
 
 
 ## Credits
 
 
-[^1]: Di text, code and output for dis section na contribution from [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Di text, code and output for dis section na taken from [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+[^1]: AnirbanMukherjeeXD contribute di text, code and output for dis section [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Dem take di text, code and output for dis section from [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for di native language na di main source wey you go trust. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

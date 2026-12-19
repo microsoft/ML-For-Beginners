@@ -1,57 +1,57 @@
-# Építs egy konyhai ajánló webalkalmazást
+# Építs konyhai ajánló webalkalmazást
 
-Ebben a leckében egy osztályozási modellt fogsz építeni, felhasználva az előző leckékben tanult technikákat, valamint a sorozat során használt ízletes konyhai adatbázist. Ezen kívül egy kis webalkalmazást is készítesz, amely egy mentett modellt használ, az Onnx webes futtatókörnyezetét kihasználva.
+Ebben a leckében egy osztályozási modellt építesz az előző leckékben tanult technikák némelyikének és a sorozatban végig használt ízletes konyhai adatkészletnek a felhasználásával. Emellett készítesz egy kis webalkalmazást is, amely egy mentett modellt használ az Onnx webes futtatókörnyezetének segítségével.
 
-A gépi tanulás egyik legpraktikusabb alkalmazása az ajánlórendszerek építése, és ma te is megteheted az első lépést ebbe az irányba!
+A gépi tanulás egyik leghasznosabb gyakorlati alkalmazása az ajánlórendszerek építése, és ma megteheted az első lépést ebbe az irányba!
 
-[![Webalkalmazás bemutatása](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Alkalmazott ML")
+[![Bemutatjuk ezt a webalkalmazást](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Kattints a fenti képre a videóért: Jen Looper egy webalkalmazást épít osztályozott konyhai adatokkal
+> 🎥 Kattints a fenti képre a videó megtekintéséhez: Jen Looper osztályozott konyhai adatok felhasználásával épít webalkalmazást
 
-## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
 Ebben a leckében megtanulod:
 
-- Hogyan építs modellt és mentsd el Onnx formátumban
-- Hogyan használd a Netron-t a modell vizsgálatához
-- Hogyan használd a modelledet egy webalkalmazásban következtetéshez
+- Hogyan építs modellt, és mentsd el Onnx-modellként
+- Hogyan vizsgáld meg a modellt a Netronnal
+- Hogyan használd a modelledet következtetésre egy webalkalmazásban
 
 ## Építsd meg a modelledet
 
-Az alkalmazott gépi tanulási rendszerek építése fontos része annak, hogy ezeket a technológiákat üzleti rendszereidben hasznosítsd. A modelleket webalkalmazásokban is használhatod (így offline környezetben is, ha szükséges), az Onnx segítségével.
+Az alkalmazott gépi tanulási rendszerek építése fontos része annak, hogy ezeket a technológiákat üzleti rendszereidben hasznosítsd. Használhatsz modelleket a webalkalmazásaidban (és így szükség esetén offline környezetben is használhatod őket) az Onnx használatával.
 
-Egy [korábbi leckében](../../3-Web-App/1-Web-App/README.md) egy regressziós modellt építettél UFO észlelésekről, "pickle"-be mentetted, és egy Flask alkalmazásban használtad. Bár ez az architektúra nagyon hasznos, egy teljes Python alapú alkalmazás, és az igényeid között szerepelhet egy JavaScript alkalmazás használata.
+Egy [korábbi leckében](../../3-Web-App/1-Web-App/README.md)regressziós modellt építettél az UFO-észlelésekről, „pickle”-fájlba mentetted, majd egy Flask-alkalmazásban használtad. Bár ezt az architektúrát hasznos ismerni, ez egy teljes veremű Python-alkalmazás, és előfordulhat, hogy JavaScript-alkalmazást kell használnod. 
 
-Ebben a leckében egy alapvető JavaScript-alapú rendszert építhetsz következtetéshez. Először azonban egy modellt kell betanítanod, és átalakítanod Onnx formátumra.
+Ebben a leckében egy egyszerű, JavaScript-alapú következtetési rendszert építhetsz. Először azonban be kell tanítanod egy modellt, majd át kell alakítanod, hogy az Onnx-szel használható legyen.
 
-## Gyakorlat - osztályozási modell betanítása
+## Gyakorlat – osztályozási modell betanítása
 
-Először is, taníts be egy osztályozási modellt a korábban használt tisztított konyhai adatbázis segítségével.
+Először taníts be egy osztályozási modellt az általunk használt, megtisztított konyhai adatkészlettel. 
 
-1. Kezdd azzal, hogy importálod a szükséges könyvtárakat:
+1. Kezdd a hasznos könyvtárak importálásával:
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    Szükséged lesz a '[skl2onnx](https://onnx.ai/sklearn-onnx/)' könyvtárra, hogy a Scikit-learn modelledet Onnx formátumra konvertáld.
+    A „[skl2onnx](https://onnx.ai/sklearn-onnx/)” segít a Scikit-learn-modelled Onnx-formátumba alakításában.
 
-1. Ezután dolgozz az adataiddal ugyanúgy, ahogy az előző leckékben, olvasd be a CSV fájlt a `read_csv()` segítségével:
+1. Ezután az előző leckékhez hasonlóan dolgozz az adataiddal: olvass be egy CSV-fájlt a következő használatával: `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Távolítsd el az első két felesleges oszlopot, és mentsd el a fennmaradó adatokat 'X' néven:
+1. Távolítsd el az első két fölösleges oszlopot, majd mentsd a többi adatot „X” néven:
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Mentsd el a címkéket 'y' néven:
+1. Mentsd a címkéket „y” néven:
 
     ```python
     y = data[['cuisine']]
@@ -59,11 +59,11 @@ Először is, taníts be egy osztályozási modellt a korábban használt tiszt�
     
     ```
 
-### Kezdd el a betanítási folyamatot
+### Kezdd meg a betanítási folyamatot
 
-Az 'SVC' könyvtárat fogjuk használni, amely jó pontosságot biztosít.
+Az „SVC” könyvtárat fogjuk használni, amely jó pontosságot biztosít.
 
-1. Importáld a megfelelő könyvtárakat a Scikit-learn-ből:
+1. Importáld a megfelelő könyvtárakat a Scikit-learnből:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@ Az 'SVC' könyvtárat fogjuk használni, amely jó pontosságot biztosít.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Válaszd szét a betanítási és tesztkészleteket:
+1. Válaszd külön a tanító- és teszthalmazt úgy, hogy az osztályok aránya megmaradjon, majd csak a tanítóhalmazt egyensúlyozd ki:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Építs egy SVC osztályozási modellt, ahogy az előző leckében:
+    Ha az SMOTE-ot a felosztás előtt alkalmazod, információszivárgás történhet, és a kiértékelési pontszámok mesterségesen magasabbak lehetnek. Hagyd változatlanul a teszthalmazt: csak eredeti recepteket tartalmazzon, azok természetes osztályeloszlásával.
+
+1. Építs egy SVC osztályozási modellt az előző leckében tanultak szerint:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Most teszteld a modelledet a `predict()` hívásával:
+1. Most teszteld a modelledet a következő meghívásával: `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Nyomtass ki egy osztályozási jelentést, hogy ellenőrizd a modell minőségét:
+1. Írasd ki az osztályozási jelentést a modell minőségének ellenőrzéséhez:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Ahogy korábban láttuk, a pontosság jó:
+    Íme egy példa az eredeti tesztrecepteken kapott jelentésre (az eredmények a könyvtárverzióktól függően eltérhetnek):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Konvertáld a modelledet Onnx formátumra
+### Alakítsd át a modelledet Onnx-formátumúvá
 
-Győződj meg róla, hogy a konverziót a megfelelő Tensor számmal végzed. Ez az adatbázis 380 összetevőt tartalmaz, így ezt a számot meg kell adnod a `FloatTensorType`-ban:
+Ügyelj rá, hogy a konverziót a megfelelő tenzorszámmal végezd. Ez az adatkészlet 380 összetevőt sorol fel, ezért ezt a számot kell megadnod a `FloatTensorType`:
 
-1. Konvertáld 380-as tensor számmal.
+1. Alakítsd át 380-as tenzorszámmal.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Győződj meg róla, hogy a konverziót a megfelelő Tensor számmal végzed. Ez
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Hozd létre az onx fájlt, és mentsd el **model.onnx** néven:
+1. Hozd létre az onx fájlt, és mentsd el **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Győződj meg róla, hogy a konverziót a megfelelő Tensor számmal végzed. Ez
         f.write(onx.SerializeToString())
     ```
 
-    > Fontos, hogy [opciókat](https://onnx.ai/sklearn-onnx/parameterized.html) adhatsz meg a konverziós szkriptben. Ebben az esetben a 'nocl' értéket True-ra, a 'zipmap' értéket False-ra állítottuk. Mivel ez egy osztályozási modell, lehetőséged van eltávolítani a ZipMap-et, amely egy listát készít szótárakból (nem szükséges). A `nocl` arra utal, hogy az osztályinformációk szerepelnek-e a modellben. Csökkentsd a modell méretét a `nocl` True-ra állításával.
+    > Ne feledd, hogy a konverziós szkriptben megadhatsz [beállításokat](https://onnx.ai/sklearn-onnx/parameterized.html) . Ebben az esetben a „nocl” értékét True-ra, a „zipmap” értékét pedig False-ra állítottuk. Mivel ez osztályozási modell, eltávolíthatod a ZipMap-et, amely szótárak listáját állítja elő (nem szükséges). `nocl` azt jelenti, hogy az osztályinformáció is bekerül a modellbe. A modell méretének csökkentéséhez állítsd `nocl` értékét „True”-ra. 
 
-A teljes notebook futtatása most létrehozza az Onnx modellt, és elmenti ebbe a mappába.
+A teljes jegyzetfüzet futtatásával létrejön egy Onnx-modell, és az ebbe a mappába kerül.
 
 ## Tekintsd meg a modelledet
 
-Az Onnx modellek nem láthatók jól a Visual Studio Code-ban, de van egy nagyon jó ingyenes szoftver, amelyet sok kutató használ a modellek vizualizálására, hogy megbizonyosodjon arról, hogy megfelelően épültek. Töltsd le a [Netron](https://github.com/lutzroeder/Netron) programot, és nyisd meg a model.onnx fájlt. Láthatod az egyszerű modelledet vizualizálva, a 380 bemenettel és az osztályozóval:
+Az Onnx-modellek nem túl jól láthatók a Visual Studio Code-ban, de létezik egy nagyon jó, ingyenes szoftver, amelyet sok kutató használ a modellek megjelenítésére és helyes felépítésük ellenőrzésére. Töltsd le a [Netron](https://github.com/lutzroeder/Netron) programot, majd nyisd meg vele a model.onnx fájlt. Megtekintheted az egyszerű modelled vizualizációját, a 380 bemenettel és a felsorolt osztályozóval:
 
-![Netron vizualizáció](../../../../4-Classification/4-Applied/images/netron.png)
+![Netron-vizualizáció](../../../../translated_images/hu/netron.a05f39410211915e.webp)
 
-A Netron egy hasznos eszköz a modellek megtekintéséhez.
+A Netron hasznos eszköz a modellek megtekintésére.
 
-Most készen állsz arra, hogy ezt az ügyes modellt egy webalkalmazásban használd. Építsünk egy alkalmazást, amely hasznos lehet, amikor a hűtőszekrényedbe nézel, és megpróbálod kitalálni, hogy a maradék összetevők kombinációjával milyen konyhát készíthetsz, ahogy azt a modelled meghatározza.
+Most már készen állsz arra, hogy ezt a remek modellt egy webalkalmazásban használd. Építsünk egy olyan alkalmazást, amely jól jöhet, amikor belenézel a hűtődbe, és megpróbálod kitalálni, hogy a maradék hozzávalóid milyen kombinációjából készíthetsz egy adott konyhára jellemző ételt a modelled ajánlása alapján.
 
-## Építs egy ajánló webalkalmazást
+## Építs ajánló webalkalmazást
 
-A modelledet közvetlenül egy webalkalmazásban használhatod. Ez az architektúra lehetővé teszi, hogy helyben és akár offline is futtasd. Kezdd azzal, hogy létrehozol egy `index.html` fájlt abban a mappában, ahol a `model.onnx` fájl található.
+A modelledet közvetlenül egy webalkalmazásban is használhatod. Ezzel az architektúrával helyben, sőt szükség esetén offline is futtathatod. Kezdd egy `index.html` fájl létrehozásával ugyanabban a mappában, ahol a `model.onnx` fájlt tároltad.
 
-1. Ebben a fájlban _index.html_, add hozzá a következő jelölést:
+1. Ebben a fájlban _index.html_, add hozzá a következő jelölőkódot:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ A modelledet közvetlenül egy webalkalmazásban használhatod. Ez az architekt�
     </html>
     ```
 
-1. Most, a `body` címkék között adj hozzá egy kis jelölést, amely néhány összetevőt tükröző jelölőnégyzeteket mutat:
+1. Ezután a `body` címkék között adj hozzá néhány jelölőkódot, amely egyes hozzávalókhoz tartozó jelölőnégyzetek listáját jeleníti meg:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ A modelledet közvetlenül egy webalkalmazásban használhatod. Ez az architekt�
             </div> 
     ```
 
-    Figyeld meg, hogy minden jelölőnégyzethez érték van rendelve. Ez tükrözi az összetevő helyét az adatbázis szerint. Az alma például ebben az ábécé szerinti listában az ötödik oszlopot foglalja el, így az értéke '4', mivel 0-tól kezdünk számolni. Az összetevők indexét a [összetevők táblázatában](../../../../4-Classification/data/ingredient_indexes.csv) találhatod meg.
+    Figyeld meg, hogy minden jelölőnégyzethez érték tartozik. Ez azt az indexet jelöli, amelyen az adott hozzávaló az adatkészletben szerepel. Az ábécésorrendű listában például az Apple az ötödik oszlopban található, ezért az értéke „4”, mivel a számlálást 0-tól kezdjük. Az adott hozzávaló indexét az [összetevőket tartalmazó táblázatban](../../../../4-Classification/data/ingredient_indexes.csv) keresheted meg.
 
-    Folytatva a munkát az index.html fájlban, adj hozzá egy szkript blokkot, ahol a modell hívása történik a végső záró `</div>` után.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Először importáld az [Onnx Runtime](https://www.onnxruntime.ai/) könyvtárat:
+1. Először importáld az [Onnx Runtime-ot](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Az Onnx Runtime lehetővé teszi, hogy az Onnx modelleket különböző hardverplatformokon futtasd, optimalizálásokkal és egy API-val.
+    > Az Onnx Runtime lehetővé teszi az Onnx-modellek futtatását különféle hardverplatformokon, optimalizálásokkal és egy használható API-val.
 
-1. Miután a Runtime helyén van, hívd meg:
+1. Ha már rendelkezésre áll a Runtime, meghívhatod:
 
     ```html
     <script>
@@ -276,35 +282,34 @@ A modelledet közvetlenül egy webalkalmazásban használhatod. Ez az architekt�
     </script>
     ```
 
-Ebben a kódban több dolog történik:
+Ebben a kódban több dolog is történik:
 
-1. Létrehoztál egy 380 lehetséges értéket (1 vagy 0) tartalmazó tömböt, amelyet beállítasz és elküldesz a modellnek következtetéshez, attól függően, hogy egy összetevő jelölőnégyzet be van-e jelölve.
-2. Létrehoztál egy jelölőnégyzetek tömbjét és egy módot annak meghatározására, hogy be vannak-e jelölve egy `init` függvényben, amelyet az alkalmazás indításakor hívsz meg. Amikor egy jelölőnégyzet be van jelölve, az `ingredients` tömb módosul, hogy tükrözze a kiválasztott összetevőt.
-3. Létrehoztál egy `testCheckboxes` függvényt, amely ellenőrzi, hogy van-e bejelölt jelölőnégyzet.
-4. A `startInference` függvényt használod, amikor a gombot megnyomják, és ha van bejelölt jelölőnégyzet, elindítod a következtetést.
-5. A következtetési rutin tartalmazza:
-   1. A modell aszinkron betöltésének beállítását
-   2. Egy Tensor struktúra létrehozását, amelyet elküldesz a modellnek
-   3. 'Feeds' létrehozását, amely tükrözi a `float_input` bemenetet, amelyet a modelled betanításakor hoztál létre (a Netron segítségével ellenőrizheted ezt a nevet)
-   4. Ezeknek a 'feeds'-eknek a modellhez való elküldését és a válasz megvárását
+1. Létrehoztál egy 380 lehetséges értéket tartalmazó tömböt (1 vagy 0) értékkel, amelyet a hozzávalóhoz tartozó jelölőnégyzet bejelölésétől függően be kell állítani, majd következtetéshez el kell küldeni a modellnek.
+2. Létrehoztál egy jelölőnégyzetekből álló tömböt, valamint egy módszert annak megállapítására, hogy be vannak-e jelölve; ezt a `init` függvényt az alkalmazás indításakor hívjuk meg. Ha bejelölnek egy jelölőnégyzetet, a `ingredients` tömb módosul, hogy tükrözze a kiválasztott hozzávalót.
+3. Létrehoztál egy `testCheckboxes` függvényt, amely ellenőrzi, hogy be van-e jelölve valamelyik jelölőnégyzet.
+4. A `startInference` függvényt használod a gomb megnyomásakor, és ha valamelyik jelölőnégyzet be van jelölve, elindítod a következtetést.
+5. A következtetési folyamat lépései:
+   1. A modell aszinkron betöltésének beállítása
+   2. A modellnek elküldendő tenzorstruktúra létrehozása
+   3. A modell betanításakor létrehozott `float_input` bemenetnek megfelelő „feeds” létrehozása (ennek a névnek az ellenőrzéséhez használhatod a Netron programot)
+   4. Ezeknek a „feeds” értékeknek az elküldése a modellnek, majd a válasz megvárása
 
 ## Teszteld az alkalmazásodat
 
-Nyiss egy terminálablakot a Visual Studio Code-ban abban a mappában, ahol az index.html fájl található. Győződj meg róla, hogy a [http-server](https://www.npmjs.com/package/http-server) globálisan telepítve van, és írd be a `http-server` parancsot. Egy localhost megnyílik, és megtekintheted a webalkalmazásodat. Ellenőrizd, hogy milyen konyhát ajánl a különböző összetevők alapján:
+Nyiss terminált a Visual Studio Code-ban abban a mappában, ahol az index.html fájl található. Győződj meg róla, hogy globálisan telepítetted a [http-server](https://www.npmjs.com/package/http-server) csomagot, majd írd be a parancssorba a `http-server` parancsot. Meg kell nyílnia a localhostnak, ahol megtekintheted a webalkalmazásodat. Nézd meg, milyen konyhát ajánl a rendszer a különféle hozzávalók alapján:
 
-![összetevő webalkalmazás](../../../../4-Classification/4-Applied/images/web-app.png)
+![hozzávalókat használó webalkalmazás](../../../../translated_images/hu/web-app.4c76450cabe20036.webp)
 
-Gratulálok, létrehoztál egy 'ajánló' webalkalmazást néhány mezővel. Szánj időt arra, hogy továbbfejleszd ezt a rendszert!
-
+Gratulálunk, létrehoztál egy egyszerű, néhány mezőt tartalmazó „ajánló” webalkalmazást. Szánj időt a rendszer továbbfejlesztésére!
 ## 🚀Kihívás
 
-A webalkalmazásod nagyon minimális, így folytasd a fejlesztését az összetevők és azok indexei alapján a [összetevők indexei](../../../../4-Classification/data/ingredient_indexes.csv) adatból. Milyen ízkombinációk működnek egy adott nemzeti étel elkészítéséhez?
+A webalkalmazásod még nagyon egyszerű, ezért bővítsd ki a [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) adatokból származó hozzávalókkal és azok indexeivel. Milyen ízkombinációkkal lehet elkészíteni egy adott nemzeti ételt?
 
-## [Utólagos kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Bár ez a lecke csak érintette az ételösszetevők ajánlórendszerének létrehozásának hasznosságát, ez a gépi tanulási alkalmazások területe nagyon gazdag példákban. Olvass többet arról, hogyan épülnek ezek a rendszerek:
+Ebben a leckében csak röviden érintettük az élelmiszer-összetevőkhöz használható ajánlórendszerek létrehozásának lehetőségét; a gépi tanulás alkalmazásainak ez a területe azonban számos példát kínál. Olvass tovább arról, hogyan épülnek fel ezek a rendszerek:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
@@ -312,9 +317,11 @@ Bár ez a lecke csak érintette az ételösszetevők ajánlórendszerének létr
 
 ## Feladat 
 
-[Építs egy új ajánlót](assignment.md)
+[Építs egy új ajánlórendszert](assignment.md)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

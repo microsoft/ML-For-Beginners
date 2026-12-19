@@ -1,18 +1,18 @@
 # 문제 해결 가이드
 
-이 가이드는 Machine Learning for Beginners 커리큘럼을 사용할 때 발생하는 일반적인 문제를 해결하는 데 도움을 줍니다. 여기서 해결책을 찾지 못한 경우, [Discord Discussions](https://aka.ms/foundry/discord) 또는 [문제 등록](https://github.com/microsoft/ML-For-Beginners/issues)을 확인하세요.
+이 가이드는 초보자를 위한 머신러닝 교육과정을 진행할 때 흔히 발생하는 문제를 해결하는 데 도움을 줍니다. 여기서 해결 방법을 찾을 수 없다면 [Discord 토론](https://aka.ms/foundry/discord) 또는 [문제 등록](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## 목차
 
-- [설치 문제](../..)
-- [Jupyter Notebook 문제](../..)
-- [Python 패키지 문제](../..)
-- [R 환경 문제](../..)
-- [퀴즈 애플리케이션 문제](../..)
-- [데이터 및 파일 경로 문제](../..)
-- [일반적인 오류 메시지](../..)
-- [성능 문제](../..)
-- [환경 및 설정](../..)
+- [설치 문제](#installation-issues)
+- [Jupyter 노트북 문제](#jupyter-notebook-issues)
+- [Python 패키지 문제](#python-package-issues)
+- [R 환경 문제](#r-environment-issues)
+- [퀴즈 애플리케이션 문제](#quiz-application-issues)
+- [데이터 및 파일 경로 문제](#data-and-file-path-issues)
+- [일반적인 오류 메시지](#common-error-messages)
+- [성능 문제](#performance-issues)
+- [환경 및 구성](#environment-and-configuration)
 
 ---
 
@@ -20,16 +20,16 @@
 
 ### Python 설치
 
-**문제**: `python: command not found`
+<strong>문제</strong>: `python: command not found`
 
-**해결책**:
-1. [python.org](https://www.python.org/downloads/)에서 Python 3.8 이상을 설치하세요.
+**해결 방법**:
+1. 다음에서 Python 3.11 이상을 설치하세요: [python.org](https://www.python.org/downloads/)
 2. 설치 확인: `python --version` 또는 `python3 --version`
-3. macOS/Linux에서는 `python` 대신 `python3`을 사용해야 할 수 있습니다.
+3. macOS와/Linux에서는 `python3` 대신 사용해야 할 수도 있습니다 `python`
 
-**문제**: 여러 Python 버전이 충돌을 일으킴
+<strong>문제</strong>: 여러 Python 버전으로 인한 충돌
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Use virtual environments to isolate projects
 python -m venv ml-env
@@ -43,23 +43,23 @@ source ml-env/bin/activate
 
 ### Jupyter 설치
 
-**문제**: `jupyter: command not found`
+<strong>문제</strong>: `jupyter: command not found`
 
-**해결책**:
+**해결 방법**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**문제**: Jupyter가 브라우저에서 실행되지 않음
+<strong>문제</strong>: Jupyter가 브라우저에서 실행되지 않음
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Try specifying the browser
 jupyter notebook --browser=chrome
@@ -70,21 +70,22 @@ jupyter notebook --browser=chrome
 
 ### R 설치
 
-**문제**: R 패키지가 설치되지 않음
+<strong>문제</strong>: R 패키지가 설치되지 않음
 
-**해결책**:
+**해결 방법**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**문제**: IRkernel이 Jupyter에서 사용 불가
+<strong>문제</strong>: Jupyter에서 IRkernel을 사용할 수 없음
 
-**해결책**:
+**해결 방법**:
 ```r
 # In R console
 install.packages('IRkernel')
@@ -93,79 +94,79 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Jupyter Notebook 문제
+## Jupyter 노트북 문제
 
 ### 커널 문제
 
-**문제**: 커널이 계속 죽거나 재시작됨
+<strong>문제</strong>: 커널이 계속 종료되거나 다시 시작됨
 
-**해결책**:
-1. 커널 재시작: `Kernel → Restart`
-2. 출력 지우고 재시작: `Kernel → Restart & Clear Output`
-3. 메모리 문제 확인 ([성능 문제](../..) 참조)
-4. 개별 셀을 실행하여 문제 코드 식별
+**해결 방법**:
+1. 커널 다시 시작: `Kernel → Restart`
+2. 출력을 지우고 다시 시작: `Kernel → Restart & Clear Output`
+3. 메모리 문제 확인 (참조 [성능 문제](#performance-issues))
+4. 문제가 있는 코드를 찾으려면 셀을 하나씩 실행해 보세요
 
-**문제**: 잘못된 Python 커널 선택됨
+<strong>문제</strong>: 잘못된 Python 커널이 선택됨
 
-**해결책**:
+**해결 방법**:
 1. 현재 커널 확인: `Kernel → Change Kernel`
-2. 올바른 Python 버전 선택
-3. 커널이 없으면 생성:
+2. 올바른 Python 버전을 선택하세요
+3. 커널이 없으면 다음과 같이 만드세요:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**문제**: 커널이 시작되지 않음
+<strong>문제</strong>: 커널이 시작되지 않음
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook 셀 문제
+### 노트북 셀 문제
 
-**문제**: 셀이 실행되지만 출력이 표시되지 않음
+<strong>문제</strong>: 셀이 실행 중이지만 출력이 표시되지 않음
 
-**해결책**:
-1. 셀이 실행 중인지 확인 (`[*]` 표시 확인)
-2. 커널 재시작 후 모든 셀 실행: `Kernel → Restart & Run All`
-3. 브라우저 콘솔에서 JavaScript 오류 확인 (F12)
+**해결 방법**:
+1. 셀이 아직 실행 중인지 확인하세요 (표시기를 `[*]` 찾아보세요)
+2. 커널을 다시 시작하고 모든 셀 실행: `Kernel → Restart & Run All`
+3. 브라우저 콘솔에서 JavaScript 오류를 확인하세요 (F12)
 
-**문제**: 셀 실행 불가 - "Run" 클릭 시 반응 없음
+<strong>문제</strong>: 셀을 실행할 수 없음 - "실행"을 눌러도 응답이 없음
 
-**해결책**:
-1. Jupyter 서버가 터미널에서 실행 중인지 확인
+**해결 방법**:
+1. 터미널에서 Jupyter 서버가 여전히 실행 중인지 확인하세요
 2. 브라우저 페이지 새로고침
-3. Notebook 닫고 다시 열기
-4. Jupyter 서버 재시작
+3. 노트북을 닫았다가 다시 여세요
+4. Jupyter 서버 다시 시작
 
 ---
 
 ## Python 패키지 문제
 
-### Import 오류
+### 가져오기 오류
 
-**문제**: `ModuleNotFoundError: No module named 'sklearn'`
+<strong>문제</strong>: `ModuleNotFoundError: No module named 'sklearn'`
 
-**해결책**:
+**해결 방법**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
-**문제**: `ImportError: cannot import name 'X' from 'sklearn'`
+<strong>문제</strong>: `ImportError: cannot import name 'X' from 'sklearn'`
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,39 +174,41 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### 버전 충돌
 
-**문제**: 패키지 버전 호환성 오류
+<strong>문제</strong>: 패키지 버전 호환성 오류
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Create a new virtual environment
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**문제**: `pip install`이 권한 오류로 실패
+<strong>문제</strong>: `pip install` 권한 오류와 함께 실패함
 
-**해결책**:
+**해결 방법**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### 데이터 로딩 문제
+### 데이터 로드 문제
 
-**문제**: CSV 파일 로딩 시 `FileNotFoundError`
+<strong>문제</strong>: `FileNotFoundError` CSV 파일을 불러올 때
 
-**해결책**:
+**해결 방법**:
 ```python
 import os
 # Check current working directory
@@ -224,9 +227,9 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### 패키지 설치
 
-**문제**: 패키지 설치가 컴파일 오류로 실패
+<strong>문제</strong>: 패키지 설치 중 컴파일 오류가 발생함
 
-**해결책**:
+**해결 방법**:
 ```r
 # Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
@@ -240,33 +243,29 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**문제**: `tidyverse` 설치 불가
+<strong>문제</strong>: `tidyverse` 설치되지 않음
 
-**해결책**:
+**해결 방법**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdown 문제
 
-**문제**: RMarkdown이 렌더링되지 않음
+<strong>문제</strong>: RMarkdown이 렌더링되지 않음
 
-**해결책**:
+**해결 방법**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -277,9 +276,9 @@ tinytex::install_tinytex()
 
 ### 빌드 및 설치
 
-**문제**: `npm install` 실패
+<strong>문제</strong>: `npm install` 실패함
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -294,9 +293,9 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**문제**: 포트 8080이 이미 사용 중
+<strong>문제</strong>: 포트 8080이 이미 사용 중임
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Use different port
 npm run serve -- --port 8081
@@ -312,9 +311,9 @@ taskkill /PID <PID> /F
 
 ### 빌드 오류
 
-**문제**: `npm run build` 실패
+<strong>문제</strong>: `npm run build` 실패함
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Check Node.js version (should be 14+)
 node --version
@@ -326,9 +325,9 @@ npm install
 npm run build
 ```
 
-**문제**: 린팅 오류로 빌드 불가
+<strong>문제</strong>: 린트 오류로 인해 빌드가 차단됨
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Fix auto-fixable issues
 npm run lint -- --fix
@@ -343,16 +342,16 @@ npm run lint -- --fix
 
 ### 경로 문제
 
-**문제**: Notebook 실행 시 데이터 파일을 찾을 수 없음
+<strong>문제</strong>: 노트북 실행 시 데이터 파일을 찾을 수 없음
 
-**해결책**:
-1. **항상 Notebook을 포함된 디렉토리에서 실행하세요**
+**해결 방법**:
+1. **항상 해당 노트북이 있는 디렉터리에서 노트북을 실행하세요**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **코드에서 상대 경로 확인**
+2. **코드의 상대 경로를 확인하세요**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,21 +359,21 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **필요 시 절대 경로 사용**
+3. **필요한 경우 절대 경로를 사용하세요**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### 데이터 파일 누락
+### 누락된 데이터 파일
 
-**문제**: 데이터셋 파일이 누락됨
+<strong>문제</strong>: 데이터 세트 파일이 누락됨
 
-**해결책**:
-1. 데이터가 저장소에 포함되어야 하는지 확인 - 대부분의 데이터셋은 포함되어 있음
-2. 일부 레슨은 데이터 다운로드가 필요할 수 있음 - 레슨 README 확인
-3. 최신 변경 사항을 가져왔는지 확인:
+**해결 방법**:
+1. 데이터가 저장소에 포함되어야 하는지 확인하세요. 대부분의 데이터 세트는 포함되어 있습니다
+2. 일부 강의에서는 데이터를 다운로드해야 할 수 있으니 강의 README를 확인하세요
+3. 최신 변경 사항을 가져왔는지 확인하세요:
    ```bash
    git pull origin main
    ```
@@ -385,9 +384,9 @@ npm run lint -- --fix
 
 ### 메모리 오류
 
-**오류**: `MemoryError` 또는 데이터 처리 중 커널 종료
+<strong>오류</strong>: `MemoryError` 또는 데이터를 처리하는 도중 커널이 종료됨
 
-**해결책**:
+**해결 방법**:
 ```python
 # Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
@@ -404,9 +403,9 @@ gc.collect()
 
 ### 수렴 경고
 
-**경고**: `ConvergenceWarning: Maximum number of iterations reached`
+<strong>경고</strong>: `ConvergenceWarning: Maximum number of iterations reached`
 
-**해결책**:
+**해결 방법**:
 ```python
 from sklearn.linear_model import LogisticRegression
 
@@ -421,9 +420,9 @@ X_scaled = scaler.fit_transform(X)
 
 ### 플로팅 문제
 
-**문제**: Jupyter에서 플롯이 표시되지 않음
+<strong>문제</strong>: Jupyter에서 플롯이 표시되지 않음
 
-**해결책**:
+**해결 방법**:
 ```python
 # Enable inline plotting
 %matplotlib inline
@@ -436,22 +435,22 @@ plt.plot(data)
 plt.show()
 ```
 
-**문제**: Seaborn 플롯이 다르게 보이거나 오류 발생
+<strong>문제</strong>: Seaborn 플롯이 다르게 보이거나 오류가 발생함
 
-**해결책**:
+**해결 방법**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### 유니코드/인코딩 오류
 
-**문제**: 파일 읽기 시 `UnicodeDecodeError`
+<strong>문제</strong>: `UnicodeDecodeError` 파일을 읽을 때
 
-**해결책**:
+**해결 방법**:
 ```python
 # Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
@@ -467,29 +466,29 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## 성능 문제
 
-### Notebook 실행 속도 저하
+### 노트북 실행 속도 저하
 
-**문제**: Notebook 실행이 매우 느림
+<strong>문제</strong>: 노트북 실행이 매우 느림
 
-**해결책**:
-1. **메모리 확보를 위해 커널 재시작**: `Kernel → Restart`
-2. **사용하지 않는 Notebook 닫기**로 리소스 확보
-3. **테스트용으로 작은 데이터 샘플 사용**:
+**해결 방법**:
+1. **메모리를 확보하려면 커널을 다시 시작하세요**: `Kernel → Restart`
+2. **사용하지 않는 노트북을 닫으세요** 리소스를 확보하려면
+3. **테스트에는 더 작은 데이터 샘플을 사용하세요**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **코드 프로파일링**으로 병목 현상 찾기:
+4. **코드 프로파일링** 병목 지점을 찾으려면:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### 높은 메모리 사용량
+### 메모리 사용량이 높음
 
-**문제**: 시스템 메모리 부족
+<strong>문제</strong>: 시스템 메모리가 부족함
 
-**해결책**:
+**해결 방법**:
 ```python
 # Check memory usage
 df.info(memory_usage='deep')
@@ -507,13 +506,13 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## 환경 및 설정
+## 환경 및 구성
 
 ### 가상 환경 문제
 
-**문제**: 가상 환경이 활성화되지 않음
+<strong>문제</strong>: 가상 환경이 활성화되지 않음
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Windows
 python -m venv venv
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**문제**: 패키지가 설치되었지만 Notebook에서 찾을 수 없음
+<strong>문제</strong>: 패키지가 설치되었지만 노트북에서 찾을 수 없음
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,9 +540,9 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Git 문제
 
-**문제**: 최신 변경 사항을 가져올 수 없음 - 병합 충돌
+<strong>문제</strong>: 최신 변경 사항을 가져올 수 없음 - 병합 충돌
 
-**해결책**:
+**해결 방법**:
 ```bash
 # Stash your changes
 git stash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### VS Code 통합
 
-**문제**: Jupyter Notebook이 VS Code에서 열리지 않음
+<strong>문제</strong>: VS Code에서 Jupyter 노트북이 열리지 않음
 
-**해결책**:
-1. VS Code에서 Python 확장 설치
-2. VS Code에서 Jupyter 확장 설치
+**해결 방법**:
+1. VS Code에 Python 확장 설치
+2. VS Code에 Jupyter 확장 설치
 3. 올바른 Python 인터프리터 선택: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS Code 재시작
+4. VS Code 다시 시작
 
 ---
 
 ## 추가 자료
 
-- **Discord Discussions**: [#ml-for-beginners 채널에서 질문하고 해결책 공유](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners 모듈](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **비디오 튜토리얼**: [YouTube 재생 목록](https://aka.ms/ml-beginners-videos)
-- **문제 추적기**: [버그 신고](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord 토론**: [다음에서 질문하고 해결 방법을 공유하세요: #ml-for-beginners 채널](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [초보자를 위한 머신러닝 모듈](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **동영상 튜토리얼**: [YouTube 재생목록](https://aka.ms/ml-beginners-videos)
+- **이슈 트래커**: [버그 신고](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
 ## 여전히 문제가 있나요?
 
-위의 해결책을 시도했지만 여전히 문제가 발생한다면:
+위의 해결 방법을 시도했는데도 문제가 계속된다면:
 
-1. **기존 문제 검색**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Discord에서 논의 확인**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **새로운 문제 등록**: 다음을 포함하세요:
+1. **기존 이슈 검색**: [GitHub 이슈](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Discord에서 토론 확인**: [Discord 토론](https://aka.ms/foundry/discord)
+3. **새 이슈 등록**: 다음 정보를 포함하세요:
    - 운영 체제 및 버전
    - Python/R 버전
-   - 오류 메시지 (전체 추적)
+   - 오류 메시지 (전체 트레이스백)
    - 문제를 재현하는 단계
-   - 이미 시도한 해결책
+   - 이미 시도한 방법
 
-우리는 도와드릴 준비가 되어 있습니다! 🚀
+도움을 드리겠습니다! 🚀
 
 ---
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서의 원어 버전이 권위 있는 출처로 간주되어야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

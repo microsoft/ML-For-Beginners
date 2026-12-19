@@ -1,58 +1,58 @@
-# Rakenna verkkosovellus ML-mallin käyttöön
+# Rakenna verkkosovellus ML-mallin käyttämiseen
 
-Tässä oppitunnissa koulutat ML-mallin datajoukolla, joka on kirjaimellisesti "maailman ulkopuolelta": _UFO-havainnot viimeisen vuosisadan ajalta_, jotka on kerätty NUFORC:n tietokannasta.
+Tässä oppitunnissa koulutat ML-mallin aineistolla, joka on peräisin aivan toisesta maailmasta: _viime vuosisadan UFO-havainnot_, NUFORCin tietokannasta.
 
 Opit:
 
-- Kuinka 'pickle' koulutettu malli
-- Kuinka käyttää mallia Flask-sovelluksessa
+- miten koulutettu malli ”pickle”-sarjoitetaan
+- miten mallia käytetään Flask-sovelluksessa
 
-Jatkamme muistikirjojen käyttöä datan puhdistamiseen ja mallin kouluttamiseen, mutta voit viedä prosessin askeleen pidemmälle tutkimalla mallin käyttöä "luonnossa", eli verkkosovelluksessa.
+Jatkamme muistikirjojen käyttöä tietojen siivoamiseen ja mallin kouluttamiseen, mutta voit viedä prosessia askeleen pidemmälle kokeilemalla mallin käyttöä ”luonnossa” eli verkkosovelluksessa.
 
-Tätä varten sinun täytyy rakentaa verkkosovellus Flaskin avulla.
+Tätä varten sinun on rakennettava verkkosovellus Flaskilla.
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkovisa](https://ff-quizzes.netlify.app/en/ml/quiz/17)
 
 ## Sovelluksen rakentaminen
 
-On olemassa useita tapoja rakentaa verkkosovelluksia, jotka hyödyntävät koneoppimismalleja. Verkkosovelluksen arkkitehtuuri voi vaikuttaa siihen, miten mallisi koulutetaan. Kuvittele, että työskentelet yrityksessä, jossa data-analytiikkatiimi on kouluttanut mallin, jota he haluavat sinun käyttävän sovelluksessa.
+Koneoppimismalleja käyttäviä verkkosovelluksia voi rakentaa monella tavalla. Verkkosovelluksen arkkitehtuuri voi vaikuttaa siihen, miten malli koulutetaan. Kuvittele työskenteleväsi yrityksessä, jossa datatieteen ryhmä on kouluttanut mallin, jota halutaan käyttää sovelluksessa.
 
-### Huomioitavat asiat
+### Huomioitavia asioita
 
-On monia kysymyksiä, joita sinun täytyy esittää:
+Sinun on kysyttävä monia kysymyksiä:
 
-- **Onko kyseessä verkkosovellus vai mobiilisovellus?** Jos rakennat mobiilisovellusta tai tarvitset mallin IoT-kontekstissa, voit käyttää [TensorFlow Lite](https://www.tensorflow.org/lite/) ja hyödyntää mallia Android- tai iOS-sovelluksessa.
+- **Onko kyseessä verkko- vai mobiilisovellus?** Jos rakennat mobiilisovellusta tai sinun on käytettävä mallia IoT-ympäristössä, voit käyttää [TensorFlow Litea](https://www.tensorflow.org/lite/) ja käyttää mallia Android- tai iOS-sovelluksessa.
 - **Missä malli sijaitsee?** Pilvessä vai paikallisesti?
 - **Offline-tuki.** Pitääkö sovelluksen toimia offline-tilassa?
-- **Mitä teknologiaa käytettiin mallin kouluttamiseen?** Valittu teknologia voi vaikuttaa tarvittaviin työkaluihin.
-    - **TensorFlowin käyttö.** Jos koulutat mallin TensorFlowilla, kyseinen ekosysteemi tarjoaa mahdollisuuden muuntaa TensorFlow-malli verkkosovelluksessa käytettäväksi [TensorFlow.js](https://www.tensorflow.org/js/) avulla.
-    - **PyTorchin käyttö.** Jos rakennat mallin kirjastolla, kuten [PyTorch](https://pytorch.org/), voit viedä sen [ONNX](https://onnx.ai/) (Open Neural Network Exchange) -muodossa JavaScript-verkkosovelluksiin, jotka voivat käyttää [Onnx Runtime](https://www.onnxruntime.ai/). Tätä vaihtoehtoa tutkitaan tulevassa oppitunnissa Scikit-learnilla koulutetulle mallille.
-    - **Lobe.ai:n tai Azure Custom Visionin käyttö.** Jos käytät ML SaaS (Software as a Service) -järjestelmää, kuten [Lobe.ai](https://lobe.ai/) tai [Azure Custom Vision](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott), tämäntyyppinen ohjelmisto tarjoaa tapoja viedä malli monille alustoille, mukaan lukien räätälöidyn API:n rakentaminen, jota verkkosovelluksesi voi kysyä pilvessä.
+- **Mitä teknologiaa mallin kouluttamiseen käytettiin?** Valittu teknologia voi vaikuttaa tarvittaviin työkaluihin.
+    - **TensorFlow’n käyttö.** Jos esimerkiksi koulutat mallin TensorFlow’ta käyttäen, ekosysteemissä on mahdollisuus muuntaa TensorFlow-malli verkkosovelluksessa käytettävään muotoon seuraavan avulla: [TensorFlow.js](https://www.tensorflow.org/js/).
+    - **PyTorchin käyttö.** Jos rakennat mallin esimerkiksi kirjastolla [PyTorch](https://pytorch.org/), voit viedä sen [ONNX](https://onnx.ai/) (Open Neural Network Exchange) -muodossa käytettäväksi JavaScript-verkkosovelluksissa, jotka voivat käyttää [Onnx Runtimea](https://www.onnxruntime.ai/). Tätä vaihtoehtoa käsitellään myöhemmässä oppitunnissa Scikit-learnilla koulutetun mallin yhteydessä.
+    - **Lobe.ai:n tai Azure Custom Visionin käyttö.** Jos käytät ML SaaS - (Software as a Service) -järjestelmää, kuten [Lobe.ai:ta](https://lobe.ai/) tai [Azure Custom Visionia](https://azure.microsoft.com/services/cognitive-services/custom-vision-service/?WT.mc_id=academic-77952-leestott) mallin kouluttamiseen, tällaisilla ohjelmistoilla voi viedä malleja monille alustoille. Niillä voi esimerkiksi rakentaa mukautetun API:n, jota verkkosovellus voi kutsua pilvessä.
 
-Sinulla on myös mahdollisuus rakentaa kokonainen Flask-verkkosovellus, joka pystyy kouluttamaan mallin itse verkkoselaimessa. Tämä voidaan tehdä myös TensorFlow.js:n avulla JavaScript-kontekstissa.
+Voit myös rakentaa kokonaisen Flask-verkkosovelluksen, joka kouluttaa mallin suoraan verkkoselaimessa. Tämä onnistuu myös JavaScript-ympäristössä TensorFlow.js:n avulla.
 
-Meidän tarkoituksiimme, koska olemme työskennelleet Python-pohjaisten muistikirjojen kanssa, tutkitaan vaiheita, joita tarvitaan koulutetun mallin viemiseksi muistikirjasta Pythonilla rakennetun verkkosovelluksen luettavaksi muodoksi.
+Tässä tehtävässä olemme työskennelleet Python-pohjaisten muistikirjojen kanssa, joten tutustutaan vaiheisiin, joiden avulla koulutettu malli viedään muistikirjasta muotoon, jota Pythonilla rakennettu verkkosovellus voi lukea.
 
 ## Työkalut
 
-Tätä tehtävää varten tarvitset kaksi työkalua: Flaskin ja Picklen, jotka molemmat toimivat Pythonilla.
+Tätä tehtävää varten tarvitset kaksi Pythonissa toimivaa työkalua: Flaskin ja Picklen.
 
-✅ Mikä on [Flask](https://palletsprojects.com/p/flask/)? Flaskin luojat määrittelevät sen "mikro-kehykseksi", joka tarjoaa verkkokehysten perusominaisuudet Pythonilla ja mallinnusmoottorin verkkosivujen rakentamiseen. Tutustu [tähän oppimismoduuliin](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) harjoitellaksesi Flaskin käyttöä.
+✅ Mikä on [Flask](https://palletsprojects.com/p/flask/)? Sen luojat määrittelevät sen ”mikrokehykseksi”. Flask tarjoaa verkkokehysten perusominaisuudet Pythonin ja mallinnusmoottorin avulla verkkosivujen rakentamiseen. Tutustu [tähän Learn-moduuliin](https://docs.microsoft.com/learn/modules/python-flask-build-ai-web-app?WT.mc_id=academic-77952-leestott) ja harjoittele Flaskilla rakentamista.
 
-✅ Mikä on [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 on Python-moduuli, joka sarjoittaa ja desarjoittaa Python-objektirakenteita. Kun "picklaat" mallin, sarjoitat tai litistät sen rakenteen verkkokäyttöä varten. Ole varovainen: pickle ei ole luontaisesti turvallinen, joten ole varovainen, jos sinua pyydetään "un-picklaamaan" tiedosto. Picklattu tiedosto päättyy `.pkl`.
+✅ Mikä on [Pickle](https://docs.python.org/3/library/pickle.html)? Pickle 🥒 on Python-moduuli, joka sarjoittaa ja purkaa Python-oliota. Kun ”pickle-sarjoitat” mallin, sarjoitat eli litistät sen rakenteen verkkokäyttöä varten. Ole varovainen: pickle ei ole lähtökohtaisesti turvallinen, joten älä pura tiedostoa pickle-muodosta, jos et luota siihen. Pickle-sarjoitetun tiedoston pääte on `.pkl`.
 
-## Harjoitus - puhdista datasi
+## Harjoitus – siivoa tietosi
 
-Tässä oppitunnissa käytät dataa 80 000 UFO-havainnosta, jotka on kerätty [NUFORC](https://nuforc.org) (The National UFO Reporting Center) -organisaation toimesta. Tämä data sisältää mielenkiintoisia kuvauksia UFO-havainnoista, esimerkiksi:
+Tässä oppitunnissa käytät 80 000 UFO-havaintoa sisältävää aineistoa, jonka on koonnut [NUFORC](https://nuforc.org) (The National UFO Reporting Center). Aineistossa on joitakin kiinnostavia UFO-havaintojen kuvauksia, esimerkiksi:
 
-- **Pitkä esimerkkikuvaus.** "Mies astuu valonsäteestä, joka loistaa ruohokentälle yöllä, ja juoksee kohti Texas Instrumentsin parkkipaikkaa."
-- **Lyhyt esimerkkikuvaus.** "valot ajoivat meitä takaa."
+- **Pitkä esimerkkikuvaus.** ”Mies astuu esiin valonsäteestä, joka valaisee yöllä nurmikkoa, ja juoksee kohti Texas Instrumentsin pysäköintialuetta.”
+- **Lyhyt esimerkkikuvaus.** ”valot ajoivat meitä takaa.”
 
-[ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) -taulukko sisältää sarakkeita, jotka kertovat `kaupungin`, `osavaltion` ja `maan`, jossa havainto tapahtui, objektin `muodon` sekä sen `leveysasteen` ja `pituusasteen`.
+Tiedosto [ufos.csv](../../../../3-Web-App/1-Web-App/data/ufos.csv) sisältää sarakkeita, jotka koskevat havaintoa `city`, `state` ja `country` havaintopaikkaa, kohteen `shape` ja sen `latitude` sekä `longitude`.
 
-Tyhjään [muistikirjaan](../../../../3-Web-App/1-Web-App/notebook.ipynb), joka sisältyy tähän oppituntiin:
+Tyhjässä [muistikirjassa](notebook.ipynb) joka sisältyy tähän oppituntiin:
 
-1. tuo `pandas`, `matplotlib` ja `numpy` kuten teit aiemmissa oppitunneissa ja tuo UFO-taulukko. Voit tarkastella näyte datajoukkoa:
+1. import `pandas`, `matplotlib`, ja `numpy` kuten teit aiemmissa oppitunneissa, tuo ufos-laskentataulukko. Voit tarkastella esimerkkiaineistoa:
 
     ```python
     import pandas as pd
@@ -62,7 +62,7 @@ Tyhjään [muistikirjaan](../../../../3-Web-App/1-Web-App/notebook.ipynb), joka 
     ufos.head()
     ```
 
-1. Muunna UFO-data pieneksi datafreimiksi uusilla otsikoilla. Tarkista `Country`-kentän uniikit arvot.
+1. Muunna ufos-tiedot pieneksi DataFrame-taulukoksi, jolla on uudet otsikot. Tarkista kentän `Country` arvot.
 
     ```python
     ufos = pd.DataFrame({'Seconds': ufos['duration (seconds)'], 'Country': ufos['country'],'Latitude': ufos['latitude'],'Longitude': ufos['longitude']})
@@ -70,19 +70,19 @@ Tyhjään [muistikirjaan](../../../../3-Web-App/1-Web-App/notebook.ipynb), joka 
     ufos.Country.unique()
     ```
 
-1. Nyt voit vähentää käsiteltävän datan määrää pudottamalla pois kaikki tyhjät arvot ja tuomalla vain havainnot, jotka kestivät 1-60 sekuntia:
+1. Nyt voit vähentää käsiteltävän datan määrää poistamalla puuttuvat arvot ja tuomalla mukaan vain 1–60 sekuntia kestäneet havainnot:
 
     ```python
-    ufos.dropna(inplace=True)
+    ufos = ufos.dropna()
     
     ufos = ufos[(ufos['Seconds'] >= 1) & (ufos['Seconds'] <= 60)]
     
     ufos.info()
     ```
 
-1. Tuo Scikit-learnin `LabelEncoder`-kirjasto muuntaaksesi maiden tekstiarvot numeroiksi:
+1. Tuo Scikit-learnin `LabelEncoder` kirjasto, jolla muutat maiden tekstiarvot numeroiksi:
 
-    ✅ LabelEncoder koodaa datan aakkosjärjestyksessä
+    ✅ LabelEncoder koodaa tiedot aakkosjärjestyksessä
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -92,7 +92,7 @@ Tyhjään [muistikirjaan](../../../../3-Web-App/1-Web-App/notebook.ipynb), joka 
     ufos.head()
     ```
 
-    Datasi pitäisi näyttää tältä:
+    Tietojesi pitäisi näyttää tältä:
 
     ```output
     	Seconds	Country	Latitude	Longitude
@@ -103,11 +103,11 @@ Tyhjään [muistikirjaan](../../../../3-Web-App/1-Web-App/notebook.ipynb), joka 
     24	3.0		3		51.783333	-0.783333
     ```
 
-## Harjoitus - rakenna mallisi
+## Harjoitus – rakenna mallisi
 
-Nyt voit valmistautua kouluttamaan mallin jakamalla datan koulutus- ja testiryhmään.
+Nyt voit valmistautua mallin kouluttamiseen jakamalla tiedot koulutus- ja testiryhmiin.
 
-1. Valitse kolme ominaisuutta, joilla haluat kouluttaa mallisi X-vektoriksi, ja y-vektori on `Country`. Haluat pystyä syöttämään `Seconds`, `Latitude` ja `Longitude` ja saada maa-ID:n palautettavaksi.
+1. Valitse kolme koulutuksessa käytettävää ominaisuutta X-vektoriksi. y-vektoriksi tulee `Country`. Haluat voida syöttää `Seconds`, `Latitude` ja `Longitude` sekä saada vastaukseksi maan tunnisteen.
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -125,7 +125,7 @@ Nyt voit valmistautua kouluttamaan mallin jakamalla datan koulutus- ja testiryhm
     ```python
     from sklearn.metrics import accuracy_score, classification_report
     from sklearn.linear_model import LogisticRegression
-    model = LogisticRegression()
+    model = LogisticRegression(max_iter=1000)
     model.fit(X_train, y_train)
     predictions = model.predict(X_test)
     
@@ -134,32 +134,38 @@ Nyt voit valmistautua kouluttamaan mallin jakamalla datan koulutus- ja testiryhm
     print('Accuracy: ', accuracy_score(y_test, predictions))
     ```
 
-Tarkkuus ei ole huono **(noin 95%)**, mikä ei ole yllättävää, koska `Country` ja `Latitude/Longitude` korreloivat.
+Tarkkuus ei ole huono **(noin 95 %)**, mikä ei ole yllättävää, sillä `Country` ja `Latitude/Longitude` korreloivat.
 
-Luomasi malli ei ole kovin vallankumouksellinen, koska `Country` voidaan päätellä sen `Latitude` ja `Longitude` perusteella, mutta tämä on hyvä harjoitus yrittää kouluttaa raakadataa, jonka puhdistit, viet ja sitten käytät tätä mallia verkkosovelluksessa.
+Luomasi malli ei ole kovin mullistava, sillä pystyt päättelemään `Country` arvon sen `Latitude` ja `Longitude`perusteella. Tämä on kuitenkin hyvä harjoitus: koulutat mallin itse siivoamistasi ja viemistäsi raakadatasta ja käytät sitä sitten verkkosovelluksessa.
 
-## Harjoitus - 'picklaa' mallisi
+## Harjoitus – pickle-sarjoita mallisi
 
-Nyt on aika _picklata_ mallisi! Voit tehdä sen muutamalla koodirivillä. Kun malli on _picklattu_, lataa picklattu malli ja testaa sitä näyte datajoukolla, joka sisältää arvot sekunneille, leveysasteelle ja pituusasteelle.
+Nyt on aika _pickle-sarjoittaa_ mallisi! Voit tehdä sen muutamalla koodirivillä. Kun se on _pickle-sarjoitettu_, lataa pickle-sarjoitettu mallisi ja testaa sitä esimerkkitaulukolla, joka sisältää sekunteja, leveysasteen ja pituusasteen,
 
 ```python
 import pickle
 model_filename = 'ufo-model.pkl'
-pickle.dump(model, open(model_filename,'wb'))
+with open(model_filename, 'wb') as model_file:
+    pickle.dump(model, model_file)
 
-model = pickle.load(open('ufo-model.pkl','rb'))
+with open(model_filename, 'rb') as model_file:
+    model = pickle.load(model_file)
 print(model.predict([[50,44,-12]]))
 ```
 
-Malli palauttaa **'3'**, joka on Iso-Britannian maa-ID. Uskomatonta! 👽
+Malli palauttaa arvon **'3'**, joka on Yhdistyneen kuningaskunnan maakoodi. Aika hurjaa! 👽
 
-## Harjoitus - rakenna Flask-sovellus
+Lataa vain itse luomiasi tai luotettavasta lähteestä saamiasi pickle-tiedostoja: pickle-tiedoston lataaminen voi suorittaa Python-koodia. Kouluta ja tallenna malli samassa Python-ympäristössä, jossa käytät Flaskia, jotta kirjastoversiot täsmäävät.
 
-Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankaltaisia tuloksia, mutta visuaalisesti miellyttävämmällä tavalla.
+> **Pidä tämä paikallisena oppimisdemonstraationa.** Sovellus asettaa arvoksi `debug=False`, mutta Flaskin sisäänrakennettu kehityspalvelin on tarkoitettu paikalliseen harjoitteluun, ei tuotantokäyttöön. Älä altista sitä julkisena palveluna; noudata käyttöönotossa [Flaskin tuotantokäyttöä koskevia ohjeita](https://flask.palletsprojects.com/en/stable/deploying/).
 
-1. Aloita luomalla kansio nimeltä **web-app** _notebook.ipynb_-tiedoston viereen, jossa _ufo-model.pkl_-tiedosto sijaitsee.
+## Harjoitus – rakenna Flask-sovellus
 
-1. Luo kyseiseen kansioon kolme muuta kansiota: **static**, jonka sisällä on kansio **css**, ja **templates**. Sinulla pitäisi nyt olla seuraavat tiedostot ja hakemistot:
+Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankaltaisia tuloksia mutta visuaalisesti miellyttävämmässä muodossa.
+
+1. Luo ensin kansio nimeltä **web-app** tiedoston viereen. Tiedosto on _notebook.ipynb_ ja siinä sijaitsee _ufo-model.pkl_ .
+
+1. Luo tähän kansioon vielä kolme kansiota: **static**, jonka sisään tulee kansio **css** sekä kansio **templates**. Nyt tiedostojen ja kansioiden pitäisi olla seuraavanlaiset:
 
     ```output
     web-app/
@@ -170,9 +176,13 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
     ufo-model.pkl
     ```
 
-    ✅ Katso ratkaisukansiota nähdäksesi valmiin sovelluksen näkymän
+    ✅ Katso valmiin sovelluksen näkymä ratkaisu-kansiosta
 
-1. Ensimmäinen tiedosto, joka luodaan _web-app_-kansioon, on **requirements.txt**-tiedosto. Kuten _package.json_ JavaScript-sovelluksessa, tämä tiedosto listaa sovelluksen tarvitsemat riippuvuudet. Lisää **requirements.txt**-tiedostoon rivit:
+    To run the finished solution, start in this lesson's `3-Web-App/1-Web-App` directory. Install the app dependencies with `python -m pip install -r solution/web-app/requirements.txt`, then open `solution/notebook.ipynb` in Jupyter. Run **all cells** with `solution` as the notebook's working directory. This reads `data/ufos.csv` from the lesson directory and writes a freshly trained `solution/ufo-model.pkl`. Do not rely on an older saved model from a different environment.
+
+    After running the notebook, return to the lesson directory and run `python solution/web-app/app.py`. Visit `http://127.0.0.1:5000`. The app looks for the model beside the notebook, relative to `app.py`, so it also works when launched from another directory. If the file is missing, the startup message tells you how to generate it; the app does not train a model automatically.
+
+1. Ensimmäinen luotava tiedosto _web-app_ kansioon on **requirements.txt** -tiedosto. Kuten _package.json_ JavaScript-sovelluksessa, tässä tiedostossa luetellaan sovelluksen tarvitsemat riippuvuudet. Lisää tiedostoon **requirements.txt** seuraavat rivit:
 
     ```text
     scikit-learn
@@ -181,25 +191,25 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
     flask
     ```
 
-1. Nyt suorita tämä tiedosto siirtymällä _web-app_-kansioon:
+1. Suorita nyt tämä tiedosto siirtymällä kansioon _web-app_:
 
     ```bash
     cd web-app
     ```
 
-1. Kirjoita terminaaliin `pip install`, jotta asennat _requirements.txt_-tiedostossa listatut kirjastot:
+1. Kirjoita päätteeseen `pip install`, jotta asennat tiedostossa _requirements.txt_:
 
     ```bash
     pip install -r requirements.txt
     ```
 
-1. Nyt olet valmis luomaan kolme muuta tiedostoa sovelluksen viimeistelyä varten:
+1. luetellut kirjastot.
 
-    1. Luo **app.py** juureen.
-    2. Luo **index.html** _templates_-hakemistoon.
-    3. Luo **styles.css** _static/css_-hakemistoon.
+    1. Luo **app.py** juurikansioon.
+    2. Luo **index.html** kansioon _templates_ .
+    3. Luo **styles.css** kansioon _static/css_ .
 
-1. Täydennä _styles.css_-tiedosto muutamalla tyylillä:
+1. Lisää muutamia tyylejä tiedostoon _styles.css_ :
 
     ```css
     body {
@@ -233,7 +243,7 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
     }
     ```
 
-1. Seuraavaksi täydennä _index.html_-tiedosto:
+1. Rakenna seuraavaksi tiedosto _index.html_ :
 
     ```html
     <!DOCTYPE html>
@@ -252,9 +262,9 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
             <p>According to the number of seconds, latitude and longitude, which country is likely to have reported seeing a UFO?</p>
     
             <form action="{{ url_for('predict')}}" method="post">
-              <input type="number" name="seconds" placeholder="Seconds" required="required" min="0" max="60" />
-              <input type="text" name="latitude" placeholder="Latitude" required="required" />
-              <input type="text" name="longitude" placeholder="Longitude" required="required" />
+              <input type="number" name="seconds" placeholder="Seconds" required="required" min="1" max="60" step="any" />
+              <input type="number" name="latitude" placeholder="Latitude" required="required" min="-90" max="90" step="any" />
+              <input type="number" name="longitude" placeholder="Longitude" required="required" min="-180" max="180" step="any" />
               <button type="submit" class="btn">Predict country where the UFO is seen</button>
             </form>
     
@@ -268,20 +278,30 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
     </html>
     ```
 
-    Tarkastele tämän tiedoston mallinnusta. Huomaa 'viiksisyntaksi' muuttujien ympärillä, jotka sovellus tarjoaa, kuten ennusteteksti: `{{}}`. Siellä on myös lomake, joka lähettää ennusteen `/predict`-reitille.
+    Tutustu tämän tiedoston mallinnukseen. Huomaa ”viiksisyntaksi” muuttujien ympärillä. Sovellus antaa tällaisia muuttujia, esimerkiksi ennustetekstin: `{{}}`. Tiedostossa on myös lomake, joka lähettää ennusteen `/predict` reitille.
 
-    Lopuksi olet valmis rakentamaan Python-tiedoston, joka ohjaa mallin käyttöä ja ennusteiden näyttämistä:
+    Finally, you're ready to build the python file that drives the consumption of the model and the display of predictions:
 
-1. Lisää `app.py`-tiedostoon:
+1. Lisää tiedostoon `app.py` :
 
     ```python
-    import numpy as np
-    from flask import Flask, request, render_template
+    import math
     import pickle
+    from pathlib import Path
     
+    import pandas as pd
+    from flask import Flask, request, render_template
+
     app = Flask(__name__)
     
-    model = pickle.load(open("./ufo-model.pkl", "rb"))
+    model_path = Path(__file__).resolve().parent.parent / "ufo-model.pkl"
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            f"Model not found at {model_path}. Run notebook.ipynb in the directory "
+            "above web-app to train and save your own model before starting the app."
+        )
+    with model_path.open("rb") as model_file:
+        model = pickle.load(model_file)
     
     
     @app.route("/")
@@ -291,9 +311,29 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
     
     @app.route("/predict", methods=["POST"])
     def predict():
-    
-        int_features = [int(x) for x in request.form.values()]
-        final_features = [np.array(int_features)]
+        fields = {"seconds": (1, 60), "latitude": (-90, 90), "longitude": (-180, 180)}
+        error = (
+            "Invalid input: provide exactly one numeric value for seconds (1 to 60), "
+            "latitude (-90 to 90), and longitude (-180 to 180)."
+        )
+        if set(request.form) != set(fields) or any(
+            len(request.form.getlist(field)) != 1 for field in fields
+        ):
+            return render_template("index.html", prediction_text=error), 400
+
+        features = []
+        for field, (minimum, maximum) in fields.items():
+            try:
+                value = float(request.form[field])
+            except ValueError:
+                return render_template("index.html", prediction_text=error), 400
+            if not math.isfinite(value) or not minimum <= value <= maximum:
+                return render_template("index.html", prediction_text=error), 400
+            features.append(value)
+
+        final_features = pd.DataFrame(
+            [features], columns=["Seconds", "Latitude", "Longitude"]
+        )
         prediction = model.predict(final_features)
     
         output = prediction[0]
@@ -306,45 +346,50 @@ Nyt voit rakentaa Flask-sovelluksen, joka kutsuu malliasi ja palauttaa samankalt
     
     
     if __name__ == "__main__":
-        app.run(debug=True)
+        app.run(debug=False)
     ```
 
-    > 💡 Vinkki: kun lisäät [`debug=True`](https://www.askpython.com/python-modules/flask/flask-debug-mode) Flask-verkkosovellusta suorittaessasi, kaikki sovellukseen tekemäsi muutokset näkyvät välittömästi ilman, että palvelinta tarvitsee käynnistää uudelleen. Ole varovainen! Älä ota tätä tilaa käyttöön tuotantosovelluksessa.
+    > 💡 Vinkki: pidä virheenkorjaustila poissa käytöstä tässä esimerkissä. Flaskin sisäänrakennettu palvelin on paikallista opiskelua, ei tuotantokäyttöä varten.
 
-Jos suoritat `python app.py` tai `python3 app.py` - verkkopalvelimesi käynnistyy paikallisesti, ja voit täyttää lyhyen lomakkeen saadaksesi vastauksen polttavaan kysymykseesi siitä, missä UFO-havaintoja on tehty!
+Jos suoritat komennon `python app.py` tai `python3 app.py` – verkkopalvelimesi käynnistyy paikallisesti, ja voit täyttää lyhyen lomakkeen saadaksesi vastauksen mieltäsi askarruttavaan kysymykseen siitä, missä UFOja on havaittu!
 
-Ennen kuin teet sen, tarkastele `app.py`-tiedoston osia:
+Ennen sitä tutustu tiedoston osiin `app.py`:
 
-1. Ensin riippuvuudet ladataan ja sovellus käynnistyy.
-1. Sitten malli tuodaan.
-1. Sitten index.html renderöidään kotireitillä.
+1. Ensin ladataan riippuvuudet ja käynnistetään sovellus.
+1. Sitten tuodaan malli.
+1. Sen jälkeen index.html renderöidään etusivun reitillä.
 
-`/predict`-reitillä tapahtuu useita asioita, kun lomake lähetetään:
+Reitillä `/predict` tapahtuu lomaketta lähetettäessä useita asioita:
 
-1. Lomakkeen muuttujat kerätään ja muunnetaan numpy-taulukoksi. Ne lähetetään mallille, ja ennuste palautetaan.
-2. Maa, jonka haluamme näyttää, renderöidään uudelleen luettavana tekstinä ennustetusta maa-ID:stä, ja tämä arvo lähetetään takaisin index.html-tiedostoon, jotta se voidaan renderöidä mallissa.
+1. Sovellus tarkistaa, että lomakkeessa on täsmälleen yksi arvo kutakin nimettyä kenttää kohti. Sekuntien on oltava välillä 1–60 koulutusdatan mukaisesti; leveysasteen on oltava välillä −90–90 astetta ja pituusasteen välillä −180–180 astetta. Desimaaliarvot hyväksytään. Puuttuvat, ylimääräiset, toistetut, ei-numeeriset, äärelliset tai sallitun alueen ulkopuoliset arvot palauttavat lomakkeen selityksen ja HTTP-tilakoodin kanssa `400` (bad request).
+1. Kelvolliset arvot sijoitetaan yhden rivin DataFrame-taulukkoon, jossa on samat sarakenimet ja -järjestys kuin koulutusdatassa: `Seconds`, `Latitude`, `Longitude`. Lähetetyn lomakkeen kenttien järjestys ei muuta ominaisuuksien merkitystä.
+2. Näytettävien maiden nimet muunnetaan ennustetusta maakoodista takaisin luettavaan muotoon, ja arvo välitetään index.html-tiedostolle mallissa renderöitäväksi.
 
-Mallin käyttö tällä tavalla, Flaskin ja picklatun mallin avulla, on suhteellisen suoraviivaista. Vaikeinta on ymmärtää, millaisessa muodossa datan täytyy olla, jotta se voidaan lähettää mallille ennusteen saamiseksi. Tämä riippuu täysin siitä, miten malli on koulutettu. Tässä mallissa tarvitaan kolme datakohtaa syötettäväksi ennusteen saamiseksi.
+Mallin käyttäminen tällä tavalla Flaskin ja pickle-sarjoitetun mallin avulla on melko suoraviivaista. Vaikeinta on ymmärtää, minkämuotoista dataa mallille on lähetettävä ennusteen saamiseksi. Se riippuu kokonaan siitä, miten malli koulutettiin. Tälle mallille on syötettävä kolme datapistettä ennusteen saamiseksi.
 
-Ammatillisessa ympäristössä näet, kuinka hyvä viestintä on välttämätöntä niiden ihmisten välillä, jotka kouluttavat mallin, ja niiden, jotka käyttävät sitä verkkosovelluksessa tai mobiilisovelluksessa. Meidän tapauksessamme kyseessä on vain yksi henkilö, sinä!
+Tarkista valmis esimerkki suorittamalla `python -m unittest discover -s solution/web-app -p test_app.py -v` tästä oppitunnin kansiosta. Testit suorittavat ratkaisu-muistikirjan Python-solut väliaikaisessa kopiossa, luovat oman mallinsa ja tarkistavat kelvolliset ennusteet, kenttien järjestyksen, virheelliset syötteet, mallin sijainnin ja virheenkorjausasetuksen. Ne eivät korvaa malliasi tai muistikirjaasi.
+
+Ammatillisessa ympäristössä huomaat, miten tärkeää hyvä viestintä on mallin kouluttajien ja sitä verkko- tai mobiilisovelluksessa käyttävien ihmisten välillä. Meidän tapauksessamme kyseessä on vain yksi henkilö: sinä!
 
 ---
 
 ## 🚀 Haaste
 
-Sen sijaan, että työskentelisit muistikirjassa ja toisit mallin Flask-sovellukseen, voisit kouluttaa mallin suoraan Flask-sovelluksessa! Kokeile muuntaa muistikirjan Python-koodi, ehkä datan puhdistamisen jälkeen, kouluttaaksesi mallin sovelluksen sisällä reitillä nimeltä `train`. Mitkä ovat tämän menetelmän hyvät ja huonot puolet?
+Sen sijaan, että työskentelisit muistikirjassa ja toisitsit mallin Flask-sovellukseen, voisit kouluttaa mallin suoraan Flask-sovelluksessa! Kokeile muuntaa muistikirjassa oleva Python-koodisi, ehkä sen jälkeen kun datasi on puhdistettu, niin että malli koulutetaan sovelluksessa reitillä nimeltä `train`. Mitkä ovat tämän menetelmän hyvät ja huonot puolet?
 
-## [Jälkikysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/18)
 
 ## Kertaus ja itseopiskelu
 
-On monia tapoja rakentaa verkkosovellus, joka hyödyntää ML-malleja. Tee lista tavoista, joilla voisit käyttää JavaScriptiä tai Pythonia rakentaaksesi verkkosovelluksen koneoppimisen hyödyntämiseen. Mieti arkkitehtuuria: pitäisikö mallin pysyä sovelluksessa vai sijaita pilvessä? Jos jälkimmäinen, miten pääsisit siihen käsiksi? Piirrä arkkitehtuurimalli sovelletulle ML-verkkoratkaisulle.
+Verkkosovelluksen rakentamiseen ML-mallien käyttämistä varten on monia tapoja. Listaa tapoja, joilla voisit käyttää JavaScriptiä tai Pythonia verkkosovelluksen rakentamiseen koneoppimisen hyödyntämiseksi. Pohdi arkkitehtuuria: pitäisikö mallin pysyä sovelluksessa vai sijaita pilvessä? Jos jälkimmäinen, miten käyttäisit sitä? Piirrä arkkitehtuurimalli soveltavalle ML-verkkoratkaisulle.
 
 ## Tehtävä
 
-[Kokeile erilaista mallia](assignment.md)
+[Kokeile toista mallia](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

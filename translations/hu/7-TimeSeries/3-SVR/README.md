@@ -1,32 +1,32 @@
-# Idősoros előrejelzés Support Vector Regressor segítségével
+# Idősorelemzés Support Vector Regressorral
 
-Az előző leckében megtanultad, hogyan használhatod az ARIMA modellt idősoros előrejelzések készítésére. Most a Support Vector Regressor modellel fogsz megismerkedni, amely egy regressziós modell folyamatos adatok előrejelzésére.
+Az előző leckében megtanultad, hogyan használhatod az ARIMA-modellt idősoros előrejelzések készítésére. Most a Support Vector Regressor modellt vizsgáljuk meg, amely egy folytonos értékek előrejelzésére használt regressziós modell.
 
-## [Előzetes kvíz](https://ff-quizzes.netlify.app/en/ml/) 
+## [Lecke előtti kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Bevezetés
 
-Ebben a leckében felfedezheted, hogyan építhetsz modelleket [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) segítségével regresszióhoz, vagyis **SVR: Support Vector Regressor**.
+Ebben a leckében megismered a modellek építésének egy sajátos módját, amely a [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) regresszióhoz használható, vagyis a **SVR: Support Vector Regressor**. 
 
-### SVR az idősoros előrejelzés kontextusában [^1]
+### Az SVR az idősorelemzésben [^1]
 
-Mielőtt megértenéd az SVR fontosságát az idősoros előrejelzésben, íme néhány fontos fogalom, amelyet ismerned kell:
+Mielőtt megértenéd az SVR jelentőségét az idősoros előrejelzésben, íme néhány fontos fogalom, amelyet ismerned kell:
 
-- **Regresszió:** Felügyelt tanulási technika, amely folyamatos értékeket jósol meg egy adott bemeneti halmazból. Az ötlet az, hogy egy görbét (vagy egyenes vonalat) illesszünk a jellemzők terébe, amely a legtöbb adatpontot tartalmazza. [Kattints ide](https://en.wikipedia.org/wiki/Regression_analysis) további információért.
-- **Support Vector Machine (SVM):** Egy felügyelt gépi tanulási modell, amelyet osztályozásra, regresszióra és kiugró értékek detektálására használnak. A modell egy hipersík a jellemzők terében, amely osztályozás esetén határként, regresszió esetén pedig legjobban illeszkedő vonalként működik. Az SVM-ben általában Kernel függvényt használnak az adathalmaz magasabb dimenziójú térbe történő átalakítására, hogy könnyebben elválaszthatóak legyenek. [Kattints ide](https://en.wikipedia.org/wiki/Support-vector_machine) további információért az SVM-ekről.
-- **Support Vector Regressor (SVR):** Az SVM egy típusa, amely megtalálja a legjobban illeszkedő vonalat (ami az SVM esetében egy hipersík), amely a legtöbb adatpontot tartalmazza.
+- **Regresszió:** Felügyelt tanulási technika folytonos értékek előrejelzésére adott bemenetek alapján. Az alapötlet egy olyan görbe illesztése, (vagy egyenesé,) amely a jellemzőtérben a lehető legtöbb adatpontot fedi le. [Kattints ide](https://en.wikipedia.org/wiki/Regression_analysis) további információért.
+- **Support Vector Machine (SVM):** Felügyelt gépi tanulási modellek egyik típusa, amelyet osztályozásra, regresszióra és kiugró értékek észlelésére használnak. A modell a jellemzőtérben egy hipersíkot alkot, amely osztályozás esetén határvonalként, regresszió esetén pedig a legjobban illeszkedő egyenesként működik. Az SVM-ben általában kernelfüggvénnyel alakítják át az adathalmazt egy nagyobb dimenziószámú térbe, ahol az adatok könnyebben szétválaszthatók. [Kattints ide](https://en.wikipedia.org/wiki/Support-vector_machine) az SVM-ekről szóló további információért.
+- **Support Vector Regressor (SVR):** Az SVM egyik típusa, amely a legjobban illeszkedő egyenest keresi, (ami az SVM esetében egy hipersík,) amely a lehető legtöbb adatpontot fedi le.
 
-### Miért SVR? [^1]
+### Miért az SVR? [^1]
 
-Az előző leckében megismerkedtél az ARIMA modellel, amely egy nagyon sikeres statisztikai lineáris módszer idősoros adatok előrejelzésére. Azonban sok esetben az idősoros adatok *nemlinearitást* mutatnak, amelyet a lineáris modellek nem tudnak leképezni. Ilyen esetekben az SVM képessége, hogy figyelembe vegye az adatok nemlinearitását a regressziós feladatok során, sikeressé teszi az SVR-t az idősoros előrejelzésben.
+Az előző leckében megismerkedtél az ARIMA-val, amely egy nagyon hatékony statisztikai lineáris módszer az idősoradatok előrejelzésére. Az idősoradatok azonban sok esetben *nemlineárisak,*, és a lineáris modellek nem képesek leképezni őket. Ilyen esetekben az SVM azon képessége, hogy a regressziós feladatok során figyelembe veszi az adatok nemlinearitását, sikeressé teszi az SVR-t az idősorok előrejelzésében.
 
-## Gyakorlat - SVR modell építése
+## Gyakorlat – SVR-modell építése
 
-Az első néhány adat-előkészítési lépés megegyezik az előző [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA) leckében tanultakkal.
+Az adatok előkészítésének első néhány lépése megegyezik az előző lecke lépéseivel, amelyben az [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Nyisd meg a [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) mappát ebben a leckében, és keresd meg a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) fájlt. [^2]
+Nyisd meg a [_/munkamappát_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) ebben a leckében, és keresd meg a [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) fájlt.[^2]
 
-1. Futtasd a notebookot, és importáld a szükséges könyvtárakat: [^2]
+1. Futtasd a notebookot, és importáld a szükséges könyvtárakat:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Nyisd meg a [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
    from common.utils import load_data, mape
    ```
 
-2. Töltsd be az adatokat a `/data/energy.csv` fájlból egy Pandas dataframe-be, és nézd meg: [^2]
+2. Töltsd be az adatokat a `/data/energy.csv` fájlból egy Pandas-adatkeretbe, majd tekintsd meg őket:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Ábrázold az összes elérhető energiaadatot 2012 januárjától 2014 decemberéig: [^2]
+3. Ábrázold a 2012. januártól 2014. decemberig rendelkezésre álló összes energiaadatot: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ Nyisd meg a [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
    plt.show()
    ```
 
-   ![teljes adatok](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![teljes adathalmaz](../../../../translated_images/hu/full-data.a82ec9957e580e97.webp)
 
-   Most építsük meg az SVR modellünket.
+   Most építsük fel az SVR-modellünket.
 
-### Képzési és tesztelési adathalmazok létrehozása
+### Tanító- és tesztadatkészletek létrehozása
 
-Most, hogy az adatok betöltve vannak, szétválaszthatod őket képzési és tesztelési halmazokra. Ezután átalakítod az adatokat időlépés-alapú adathalmazzá, amelyre szükség lesz az SVR-hez. A modell képzését a képzési halmazon végzed. Miután a modell befejezte a képzést, kiértékeled a pontosságát a képzési halmazon, a tesztelési halmazon, majd az egész adathalmazon, hogy láthasd az általános teljesítményt. Biztosítanod kell, hogy a tesztelési halmaz egy későbbi időszakot fedjen le, mint a képzési halmaz, hogy elkerüld, hogy a modell információt szerezzen a jövőbeli időszakokból [^2] (ezt a helyzetet *túltanulásnak* nevezzük).
+A bemeneti ablakok létrehozása előtt időrendben válaszd szét az óránkénti értékeket. A korábbi értékeken tanítsd a modellt, a későbbieken pedig teszteld. Ha a szétválasztás előtt összekevered az értékeket, a modell olyan dátumokból is tanulhat, amelyek az előrejelzés készítésekor még a jövőben voltak. [^2]
 
-1. Jelölj ki egy két hónapos időszakot 2014. szeptember 1-től október 31-ig a képzési halmaz számára. A tesztelési halmaz a 2014. november 1-től december 31-ig tartó két hónapos időszakot fogja tartalmazni: [^2]
+1. A tanításhoz használd a 2014. november 1. és december 29. közötti adatokat. Az utolsó 48 órát, december 30-át és 31-ét tartsd meg tesztelésre: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Vizualizáld a különbségeket: [^2]
+2. Jelenítsd meg az eltéréseket: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Most, hogy az adatok betöltve vannak, szétválaszthatod őket képzési és te
    plt.show()
    ```
 
-   ![képzési és tesztelési adatok](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![tanító- és tesztadatok](../../../../translated_images/hu/train-test.ead0cecbfc341921.webp)
 
-### Adatok előkészítése a képzéshez
 
-Most elő kell készítened az adatokat a képzéshez, szűréssel és skálázással. Szűrd az adathalmazt, hogy csak a szükséges időszakokat és oszlopokat tartalmazza, majd skálázd az adatokat, hogy az értékek a 0 és 1 közötti intervallumba essenek.
 
-1. Szűrd az eredeti adathalmazt, hogy csak az említett időszakokat és a szükséges 'load' oszlopot, valamint a dátumot tartalmazza: [^2]
+### Adatok előkészítése a tanításhoz
+
+Most elő kell készítened az adatokat a tanításhoz szűréssel és skálázással. Szűrd úgy az adathalmazt, hogy csak a szükséges időszakokat és oszlopokat tartalmazza, majd skálázd az adatokat, hogy a 0 és 1 közötti tartományba essenek.
+
+1. Szűrd az eredeti adathalmazt úgy, hogy halmazonként csak a fent említett időszakok és csak a szükséges „load” oszlop, valamint a dátum szerepeljen benne: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,14 +111,14 @@ Most elő kell készítened az adatokat a képzéshez, szűréssel és skáláz�
    Test data shape:  (48, 1)
    ```
    
-2. Skálázd a képzési adatokat a (0, 1) tartományba: [^2]
+2. Skálázd a tanítóadatokat a következő tartományba: (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Most skálázd a tesztelési adatokat: [^2]
+4. Most skálázd a tesztadatokat: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
@@ -124,7 +126,7 @@ Most elő kell készítened az adatokat a képzéshez, szűréssel és skáláz�
 
 ### Adatok létrehozása időlépésekkel [^1]
 
-Az SVR-hez az input adatokat `[batch, timesteps]` formára kell átalakítani. Ezért átalakítod a meglévő `train_data` és `test_data` adatokat úgy, hogy legyen egy új dimenzió, amely az időlépéseket jelöli.
+Az SVR esetében a bemeneti adatokat a következő alakúvá kell átalakítani: `[batch, timesteps]`Ezért alakítsd át a meglévő `train_data` és `test_data` adatokat úgy, hogy egy új dimenzió jelölje az időlépéseket. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Ebben a példában `timesteps = 5` értéket veszünk. Tehát a modell bemenete az első 4 időlépés adatai lesznek, a kimenet pedig az 5. időlépés adatai.
+Ebben a példában a következőt választjuk: `timesteps = 5`Így a modell bemenete az első 4 időlépés adataiból áll, a kimenet pedig az 5. időlépés adata lesz.
 
 ```python
 timesteps=5
 ```
 
-A képzési adatok 2D tensorra való átalakítása beágyazott listakomprehenzióval:
+A tanítóadatok átalakítása kétdimenziós tenzorrá beágyazott listagenerálással:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-A tesztelési adatok 2D tensorra való átalakítása:
+A tesztadatok átalakítása kétdimenziós tenzorrá:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-A képzési és tesztelési adatok bemeneteinek és kimeneteinek kiválasztása:
+ Bemenetek és kimenetek kiválasztása a tanító- és tesztadatokból:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -175,21 +177,21 @@ print(x_test.shape, y_test.shape)
 (44, 4) (44, 1)
 ```
 
-### SVR megvalósítása [^1]
+### Az SVR megvalósítása [^1]
 
-Most itt az ideje, hogy megvalósítsd az SVR-t. További információért erről a megvalósításról, olvasd el [ezt a dokumentációt](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). A mi megvalósításunkban a következő lépéseket követjük:
+Most jöhet az SVR megvalósítása. A megvalósításról bővebben itt olvashatsz: [ez a dokumentáció](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). A megvalósítás során a következő lépéseket követjük:
 
-  1. Definiáld a modellt az `SVR()` meghívásával, és add meg a modell hiperparamétereit: kernel, gamma, c és epsilon
-  2. Készítsd elő a modellt a képzési adatokhoz az `fit()` függvény meghívásával
-  3. Végezz előrejelzéseket az `predict()` függvény meghívásával
+  1. Definiáld a modellt a következő meghívásával: `SVR()` és add meg a modell hiperparamétereit: kernel, gamma, c és epsilon
+  2. Készítsd elő a modellt a tanítóadatokkal való betanításra a következő meghívásával: `fit()` függvényt
+  3. Készíts előrejelzéseket a következő meghívásával: `predict()` függvényt
 
-Most létrehozzuk az SVR modellt. Itt az [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel) használatát választjuk, és a hiperparamétereket gamma, C és epsilon értékekre állítjuk: 0.5, 10 és 0.05.
+Most létrehozunk egy SVR-modellt. Itt az alábbiakat használjuk: [RBF-kernelt](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), a gamma, C és epsilon hiperparaméterek értékét pedig rendre 0,5-re, 10-re és 0,05-re állítjuk.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Modell illesztése a képzési adatokra [^1]
+#### A modell illesztése a tanítóadatokra [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Modell előrejelzések készítése [^1]
+#### Előrejelzések készítése a modellel [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Elkészítetted az SVR-t! Most ki kell értékelni.
+`y_train_pred` illesztett értékeket tartalmaz: előrejelzéseket ugyanazokra az ablakokra, amelyekből a modell tanult. `y_test_pred` 44 különálló, egy órával előre mutató előrejelzést tartalmaz. Mindegyik a négy megelőző **megfigyelt** terhelési értéket használja, tehát ez nem egyetlen, 44 órára szóló előrejelzés.
 
-### Modell kiértékelése [^1]
+### A modell kiértékelése [^1]
 
-A kiértékeléshez először visszaskálázzuk az adatokat az eredeti skálára. Ezután az eredmény ellenőrzéséhez ábrázoljuk az eredeti és előrejelzett idősoros adatokat, valamint kiírjuk a MAPE eredményt.
+A kiértékeléshez először visszaskálázzuk az adatokat az eredeti tartományukra. Ezután a teljesítmény ellenőrzéséhez ábrázoljuk az eredeti és az előrejelzett idősorokat, valamint kiírjuk a MAPE értékét.
 
-Az előrejelzett és eredeti kimenet skálázása:
+Skálázd vissza az előrejelzett és az eredeti kimenetet:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Modell teljesítményének ellenőrzése a képzési és tesztelési adatokon [^1]
+#### A modell teljesítményének ellenőrzése a tanító- és tesztadatokon [^1]
 
-Kinyerjük az időbélyegeket az adathalmazból, hogy az x-tengelyen megjelenítsük őket. Ne feledd, hogy az első ```timesteps-1``` értékeket használjuk bemenetként az első kimenethez, így a kimenet időbélyegei ezután kezdődnek.
+Az adathalmazból kinyerjük az időbélyegeket, hogy az ábra x tengelyén jeleníthessük meg őket. Vedd figyelembe, hogy az első kimenet bemeneteként az első ```timesteps-1``` értéket használjuk, ezért a kimenet időbélyegei ezután kezdődnek.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-A képzési adatok előrejelzéseinek ábrázolása:
+Ábrázold a tanítóadatokra készített előrejelzéseket:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![képzési adatok előrejelzése](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![előrejelzés a tanítóadatokon](../../../../translated_images/hu/train-data-predict.3c4ef4e78553104f.webp)
 
-MAPE kiírása a képzési adatokra:
+Írd ki a tanítóadatok MAPE-értékét
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-A tesztelési adatok előrejelzéseinek ábrázolása:
+Ábrázold a tesztadatokra készített előrejelzéseket
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![tesztelési adatok előrejelzése](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![előrejelzés a tesztadatokon](../../../../translated_images/hu/test-data-predict.8afc47ee7e52874f.webp)
 
-MAPE kiírása a tesztelési adatokra:
+Írd ki a tesztadatok MAPE-értékét
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Nagyon jó eredményt értél el a tesztelési adathalmazon!
+Vajon ugyanilyen jól teljesítene, ha egyszerűen a legutóbbi terhelési értéket jósolnánk meg? Minden tesztablak esetében használd a negyedik terhelési értéket az ötödik előrejelzésére. Hasonlítsd össze ennek az alapmodellnek a MAPE-értékét az SVR MAPE-értékével ugyanazon a 44 tesztórán, az eredeti terhelési egységekkel számolva.
 
-### Modell teljesítményének ellenőrzése a teljes adathalmazon [^1]
+### A modell teljesítményének ellenőrzése a teljes adathalmazon [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![teljes adatok előrejelzése](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![előrejelzés a teljes adathalmazon](../../../../translated_images/hu/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Nagyon szép ábrák, amelyek egy jó pontosságú modellt mutatnak. Szép munka!
+
+
+A teljes idősor ábrája segít észrevenni azokat az időszakokat, amikor a modell nem követi a terhelés változásait. A MAPE a tanítóadatokat is tartalmazza, ezért a későbbi órák előrejelzésének megítéléséhez használd külön a tesztpontszámot.
 
 ---
 
 ## 🚀Kihívás
 
-- Próbáld meg módosítani a hiperparamétereket (gamma, C, epsilon) a modell létrehozásakor, és értékeld ki az adatokat, hogy lásd, melyik hiperparaméter-készlet adja a legjobb eredményeket a tesztelési adatokon. További információért ezekről a hiperparaméterekről olvasd el [ezt a dokumentumot](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Próbálj ki különböző kernel függvényeket a modellhez, és elemezd a teljesítményüket az adathalmazon. Egy hasznos dokumentumot itt találhatsz: [kernel függvények](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Próbálj ki különböző értékeket a `timesteps` paraméterhez, hogy a modell visszatekintve készítsen előrejelzést.
+- Különböző beállítások kipróbálásához tartsd vissza a tanítási időszak utolsó részét validálásra. A korábbi adatokon tanítsd be a modellt, a validációs órák alapján pedig válaszd ki a gamma, C és epsilon értékét. A beállítások kiválasztása után a végső ellenőrzéshez tartsd meg a tesztidőszakot. [Tudj meg többet ezekről a hiperparaméterekről](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Próbálj ki különböző kernelfüggvényeket a modellhez, és elemezd a teljesítményüket az adathalmazon. Egy hasznos dokumentumot [itt](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Próbálj ki különböző értékeket a következőhöz: `timesteps` a modell visszatekintési hosszának beállításához az előrejelzés során.
 
-## [Utólagos kvíz](https://ff-quizzes.netlify.app/en/ml/)
+## [Lecke utáni kvíz](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
 ## Áttekintés és önálló tanulás
 
-Ez a lecke az SVR alkalmazását mutatta be idősoros előrejelzéshez. További információért az SVR-ről olvasd el [ezt a blogot](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Ez a [scikit-learn dokumentáció](https://scikit-learn.org/stable/modules/svm.html) átfogóbb magyarázatot nyújt az SVM-ekről általában, az [SVR-ekről](https://scikit-learn.org/stable/modules/svm.html#regression), valamint más megvalósítási részletekről, például a különböző [kernel függvényekről](https://scikit-learn.org/stable/modules/svm.html#kernel-functions), amelyek használhatók, és azok paramétereiről.
+Ez a lecke az SVR idősoros előrejelzésben való alkalmazását mutatta be. Az SVR-ről bővebben itt olvashatsz: [ez a blogbejegyzés](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Ez a [scikit-learn dokumentációja](https://scikit-learn.org/stable/modules/svm.html) átfogóbb magyarázatot ad az SVM-ekről általában, [az SVR-ekről](https://scikit-learn.org/stable/modules/svm.html#regression) és további megvalósítási részletekről is, például a különböző [kernelfüggvényekről](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) és azok paramétereiről.
 
 ## Feladat
 
-[Egy új SVR modell](assignment.md)
+[Egy új SVR-modell](assignment.md)
 
-## Köszönet
 
-[^1]: A szöveget, kódot és kimenetet ebben a szakaszban [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD) készítette
-[^2]: A szöveget, kódot és kimenetet ebben a szakaszban az [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA) leckéből vettük
+
+## Köszönetnyilvánítás
+
+
+[^1]: Az ebben a részben szereplő szöveget, kódot és kimenetet közreműködőként készítette: [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Az ebben a részben szereplő szöveg, kód és kimenet forrása: [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

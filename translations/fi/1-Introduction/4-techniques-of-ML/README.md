@@ -1,125 +1,125 @@
-# Koneoppimisen menetelmät
+# Koneoppimisen tekniikat
 
-Koneoppimismallien rakentaminen, käyttäminen ja ylläpito sekä niiden käyttämän datan hallinta ovat hyvin erilaisia prosesseja moniin muihin kehitystyön työnkulkuihin verrattuna. Tässä oppitunnissa avaamme tätä prosessia ja esittelemme tärkeimmät tekniikat, jotka sinun tarvitsee tietää. Sinä:
+Koneoppimismallien ja niiden käyttämän datan rakentamisen, käytön ja ylläpidon prosessi eroaa huomattavasti monista muista kehitystyönkuluista. Tässä oppitunnissa selvitämme prosessin ja esittelemme tärkeimmät tunnettavat tekniikat. Opit:
 
-- Ymmärrät koneoppimisen prosessien perusteet yleisellä tasolla.
-- Tutustut peruskäsitteisiin, kuten 'mallit', 'ennusteet' ja 'koulutusdata'.
+- Ymmärtämään yleisellä tasolla koneoppimisen taustalla olevat prosessit.
+- Tutustumaan peruskäsitteisiin, kuten ”malleihin”, ”ennusteisiin” ja ”opetusdataan”.
 
-## [Ennakkotehtäväquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![Koneoppiminen aloittelijoille – koneoppimisen tekniikat](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi lyhyen videon, joka käy tämän oppitunnin läpi.
+> 🎥 Katso lyhyt, tämän oppitunnin aiheet läpikäyvä video napsauttamalla yllä olevaa kuvaa.
 
 ## Johdanto
 
-Yleisellä tasolla koneoppimisprosessin rakentaminen koostuu useista vaiheista:
+Yleisellä tasolla koneoppimisen (ML) mallien luomisen prosessi koostuu useista vaiheista:
 
-1. **Päättää kysymys**. Useimmat ML-prosessit alkavat kysymyksellä, johon ei voida vastata yksinkertaisella ehtolausepohjaisella ohjelmalla tai sääntöpohjaisella moottorilla. Nämä kysymykset liittyvät usein ennusteisiin, jotka perustuvat tietoaineistoon.
-2. **Kerää ja valmistele data**. Vastataksesi kysymykseen tarvitset dataa. Datan laatu ja joskus myös määrä määrää, kuinka hyvin pystyt vastaamaan alkuperäiseen kysymykseesi. Datan visualisointi on tärkeä osa tätä vaihetta. Tähän vaiheeseen kuuluu myös datan jakaminen koulutus- ja testiryhmiin mallin rakentamista varten.
-3. **Valitse koulutusmenetelmä**. Kysymyksesi ja datasi luonteen mukaan sinun täytyy valita, miten koulutat mallin parhaiten heijastamaan dataasi ja tekemään tarkkoja ennusteita. Tämä osa ML-prosessia vaatii erityisosaamista ja usein runsaasti kokeiluja.
-4. **Kouluta malli**. Käyttämällä koulutusdataa sovellat erilaisia algoritmeja mallin opettamiseen, jotta malli oppii tunnistamaan datan kaavat. Malli voi hyödyntää sisäisiä painoja, joita säädetään, jotta tietyt datan osat saavat suuremman painoarvon, mikä auttaa rakentamaan parempaa mallia.
-5. **Arvioi malli**. Käytät koskaan aiemmin näkemätöntä dataa (testidataa) arvioidaksesi mallisi suorituskykyä.
-6. **Parametrien viritys**. Mallin suorituskyvyn perusteella voit toistaa prosessin erilaisilla parametreilla eli muuttujilla, jotka ohjaavat käytettyjen algoritmien toimintaa mallin kouluttamisessa.
-7. **Ennusta**. Käytä uusia syötteitä testataksesi mallisi tarkkuutta.
+1. **Päätä, mihin kysymykseen haluat vastauksen**. Useimmat ML-prosessit alkavat kysymyksellä, johon ei voi vastata yksinkertaisella ehtoja sisältävällä ohjelmalla tai sääntöpohjaisella järjestelmällä. Nämä kysymykset liittyvät usein ennusteisiin, jotka perustuvat datajoukkoon.
+2. **Kerää ja valmistele data**. Tarvitset dataa, jotta voit vastata kysymykseesi. Datan laatu ja joskus myös määrä määrittävät, miten hyvin pystyt vastaamaan alkuperäiseen kysymykseesi. Datan visualisointi on tärkeä osa tätä vaihetta. Vaiheeseen kuuluu myös datan jakaminen opetus- ja testausjoukkoon mallin rakentamista varten.
+3. **Valitse opetusmenetelmä**. Kysymyksesi ja datasi luonteen perusteella sinun on valittava, miten haluat opettaa mallin, jotta se kuvaa dataasi mahdollisimman hyvin ja tekee sen perusteella tarkkoja ennusteita. Tämä ML-prosessin vaihe edellyttää erityisosaamista ja usein huomattavan paljon kokeilua.
+4. **Opeta malli**. Opetusdatan avulla opetat mallin tunnistamaan datan kuvioita erilaisilla algoritmeilla. Malli voi hyödyntää sisäisiä painokertoimia, joita voidaan säätää niin, että jotkin datan osat painottuvat enemmän kuin toiset ja mallista tulee parempi.
+5. **Arvioi malli**. Käytä dataa, jota malli ei ole aiemmin nähnyt ((testausdataasi)) keräämästäsi aineistosta nähdäksesi, miten malli suoriutuu.
+6. **Parametrien säätö**. Mallin suorituskyvyn perusteella voit toistaa prosessin eri parametreilla eli muuttujilla, jotka ohjaavat mallin opettamiseen käytettyjen algoritmien toimintaa.
+7. **Tee ennuste**. Testaa mallisi tarkkuutta uusilla syötteillä.
 
-## Mitä kysymystä esittää
+## Minkä kysymyksen esität
 
-Tietokoneet osaavat erityisen hyvin löytää piilotettuja kaavoja datasta. Tämä on erittäin hyödyllistä tutkijoille, joilla on tiettyyn aihealueeseen liittyviä kysymyksiä, joihin ei voida helposti vastata ehdollisesti toimivan sääntöpohjaisen moottorin avulla. Esimerkiksi vakuutustyössä data-analyytikko voisi rakentaa käsin laadittuja sääntöjä tupakoitsijoiden ja ei-tupakoitsijoiden kuolleisuudesta.
+Tietokoneet ovat erityisen hyviä löytämään datasta piileviä kuvioita. Tämä on erittäin hyödyllistä tutkijoille, joilla on tiettyä aihealuetta koskevia kysymyksiä, joihin ei voi helposti vastata ehtopohjaista sääntöjärjestelmää rakentamalla. Esimerkiksi vakuutusmatemaattisessa tehtävässä datatieteilijä saattaisi laatia käsin sääntöjä, jotka kuvaavat tupakoivien ja tupakoimattomien kuolleisuutta.
 
-Kun monia muuttujia tuodaan mukaan, koneoppimismalli voi osoittautua tehokkaammaksi ennustamaan tulevia kuolleisuuslukuja aiemman terveystiedon perusteella. Iloisempi esimerkki voisi olla säätiedotusten tekeminen huhtikuulle tietyssä paikassa käyttäen dataa, joka sisältää leveys- ja pituusasteet, ilmastonmuutoksen vaikutukset, meren läheisyyden, suihkuvirtausten kuviot ja muuta.
+Kun yhtälöön lisätään kuitenkin monia muita muuttujia, ML-malli voi ennustaa tulevia kuolleisuuslukuja tehokkaammin aiempien terveystietojen perusteella. Myönteisempi esimerkki voisi olla huhtikuun sään ennustaminen tietyssä paikassa datan perusteella. Dataan voisi sisältyä leveys- ja pituusaste, ilmastonmuutos, etäisyys merestä, suihkuvirtauksen kuviot ja paljon muuta.
 
-✅ Tämä [esitys](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) säämallien käytöstä tarjoaa historiallisen näkökulman koneoppimisen hyödyntämiseen sääanalyysissä.  
+✅ Tämä [diaesitys](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) säämalleista tarjoaa historiallisen näkökulman ML:n käyttöön sääanalyysissä.  
 
-## Ennen mallin rakentamista tehtävät tehtävät
+## Ennakkovalmistelut
 
-Ennen mallin rakentamista on suoritettava useita tehtäviä. Kysymyksen testaamiseksi ja hypoteesin muodostamiseksi mallin ennusteiden perusteella sinun täytyy tunnistaa ja määrittää useita elementtejä.
+Ennen mallin rakentamisen aloittamista sinun on suoritettava useita tehtäviä. Jotta voit testata kysymystäsi ja muodostaa hypoteesin mallin ennusteiden perusteella, sinun on tunnistettava ja määritettävä useita asioita.
 
 ### Data
 
-Vastataksesi kysymykseesi millään varmuudella tarvitset riittävästi oikeanlaista dataa. Tässä vaiheessa sinun tulee tehdä kaksi asiaa:
+Jotta voit vastata kysymykseesi varmasti, tarvitset riittävästi oikeantyyppistä dataa. Tässä vaiheessa sinun on tehtävä kaksi asiaa:
 
-- **Kerää dataa**. Muista edellisessä oppitunnissa käsitelty oikeudenmukaisuus datan analyysissa, ja kerää data huolellisesti. Ole tietoinen datan lähteistä, mahdollisista vääristymistä ja dokumentoi sen alkuperä.
-- **Valmistele data**. Datan valmistelussa on useita vaiheita. Saatat joutua yhdistämään dataa ja normalisoimaan sitä, jos se tulee eri lähteistä. Voit parantaa datan laatua ja määrää muun muassa muuntamalla merkkijonot numeroiksi (kuten teemme [Klusteroinnissa](../../5-Clustering/1-Visualize/README.md)). Voit myös generoida uutta dataa alkuperäisen pohjalta (kuten teemme [Luokittelussa](../../4-Classification/1-Introduction/README.md)). Voit siivota ja muokata dataa (kuten teemme ennen [Verkkosovellus](../../3-Web-App/README.md) -oppituntia). Lopuksi voit myös joutua satunnaistamaan ja sekoittamaan dataa koulutusmenetelmistä riippuen.
+- **Kerää dataa**. Muista aiemmalla oppitunnilla käsitelty oikeudenmukaisuus data-analyysissä ja kerää data huolellisesti. Selvitä, mistä data on peräisin ja liittyykö siihen luontaisia vinoumia, ja dokumentoi sen alkuperä.
+- **Valmistele data**. Datan valmisteluun kuuluu useita vaiheita. Sinun on ehkä koottava data ja normalisoitava se, jos se on peräisin eri lähteistä. Voit parantaa datan laatua ja määrää eri menetelmillä, kuten muuntamalla merkkijonot luvuiksi (kuten teemme [klusteroinnissa](../../5-Clustering/1-Visualize/README.md)). Voit myös luoda uutta dataa alkuperäisen datan perusteella (kuten teemme [luokittelussa](../../4-Classification/1-Introduction/README.md)). Voit siistiä ja muokata dataa (kuten teemme ennen [verkkosovellus](../../3-Web-App/README.md) -oppituntia). Lopuksi dataa voi olla tarpeen satunnaistaa ja sekoittaa opetusmenetelmästäsi riippuen.
 
-✅ Kun olet kerännyt ja käsitellyt datasi, tarkista, mahdollistaako sen muoto vastaamaan tarkoitettua kysymystä. Käytettävän datan sopimattomuus voi aiheuttaa heikkoa suorituskykyä, kuten huomaamme [Klusterointivaiheessa](../../5-Clustering/1-Visualize/README.md)!
+✅ Kun olet kerännyt ja käsitellyt datasi, tarkista, mahdollistaako sen rakenne aiotun kysymyksesi käsittelyn. Saattaa olla, ettei data sovellu hyvin tehtävääsi, kuten huomaamme [klusterointi](../../5-Clustering/1-Visualize/README.md) oppitunneilla!
 
-### Ominaisuudet ja tavoite
+### Ominaisuudet ja kohdemuuttuja
 
-[Ominaisuus](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) on mitattavissa oleva datan ominaisuus. Usein se esiintyy sarakeotsikkona, kuten 'päivämäärä', 'koko' tai 'väri'. Ominaisuusmuuttuja, yleensä koodissa merkitty `X`:llä, edustaa sisääntulomuuttujaa, jota käytetään mallin kouluttamiseen.
+Yksi [ominaisuus](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) on datasi mitattavissa oleva ominaisuus. Monissa datajoukoissa se esitetään sarakeotsikkona, kuten ”päivämäärä”, ”koko” tai ”väri”. Ominaisuusmuuttujaa, jota yleensä merkitään `X` koodissa, käytetään syötemuuttujana mallin opettamiseen.
 
-Tavoite on se asia, jota yrität ennustaa. Tavoite, yleensä koodissa `y`:llä, on vastaus kysymykseen, jonka esität datallesi: joulukuussa, minkä **värisiä** kurpitsoja on halvimpia? San Franciscossa, mitkä kaupunginosat tarjoavat parhaat kiinteistöjen **hinnat**? Tavoitetta kutsutaan joskus myös nimilabeliksi (label attribute).
+Kohdemuuttuja on asia, jota yrität ennustaa. Kohdemuuttujaa, jota yleensä merkitään `y` koodissa, käytetään kuvaamaan vastausta datallesi esittämääsi kysymykseen: joulukuussa, minkä **väriset** kurpitsat ovat halvimpia? San Franciscossa, missä kaupunginosissa on parhaat kiinteistöjen **hinnat**? Kohdemuuttujaa kutsutaan joskus myös luokkatunnisteeksi.
 
 ### Ominaisuusmuuttujan valinta
 
-🎓 **Ominaisuuksien valinta ja ominaisuuksien erottelu** Miten tiedät, minkä muuttujan valitset mallia rakentaessasi? Todennäköisesti käyt läpi ominaisuuksien valinta- tai erotteluprosessin valitaksesi sopivimmat muuttujat parhaan mallin rakentamiseksi. Ne eivät kuitenkaan ole sama asia: "Ominaisuuksien erottelu luo uusia ominaisuuksia alkuperäisten ominaisuuksien funktioista, kun taas ominaisuuksien valinta palauttaa osajoukon ominaisuuksista." ([lähde](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Ominaisuuksien valinta ja ominaisuuksien erottelu** Mistä tiedät, mikä muuttuja kannattaa valita mallia rakentaessa? Valitset todennäköisesti sopivat muuttujat suorituskyvyltään parhaaseen malliin joko valitsemalla ominaisuuksia tai erottelemalla niitä. Nämä eivät kuitenkaan ole sama asia: ”Ominaisuuksien erottelu luo uusia ominaisuuksia alkuperäisten ominaisuuksien funktioista, kun taas ominaisuuksien valinta palauttaa ominaisuuksien osajoukon.” ([lähde](https://wikipedia.org/wiki/Feature_selection))
 
-### Visualisoi datasi
+### Visualisoi data
 
-Tärkeä osa data-analyytikon työkalupakkia on kyky visualisoida dataa erilaisten erinomaisen hyvien kirjastojen, kuten Seabornin tai MatPlotLibin, avulla. Datan visuaalinen esitys voi antaa mahdollisuuden paljastaa piileviä riippuvuuksia, joita voit hyödyntää. Visualisointi voi myös auttaa sinua havaitsemaan harhaa tai epätasapainoista dataa (kuten huomaamme [Luokittelussa](../../4-Classification/2-Classifiers-1/README.md)).
+Datatieteilijän työkalupakin tärkeä ominaisuus on kyky visualisoida dataa useilla erinomaisilla kirjastoilla, kuten Seabornilla tai MatPlotLibillä. Datan visuaalinen esittäminen voi auttaa löytämään piileviä korrelaatioita, joita voit hyödyntää. Visualisoinnit voivat myös auttaa havaitsemaan vinoumia tai epätasapainoista dataa (kuten huomaamme [luokittelussa](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Jaa datasi osiin
+### Jaa datajoukkosi
 
-Ennen mallin kouluttamista sinun on jaettava datasi kahteen tai useampaan epätasaiseen osaan, jotka kuitenkin edustavat dataa hyvin.
+Ennen opettamista datajoukko on jaettava kahteen tai useampaan erikokoiseen osaan, jotka kuitenkin kuvaavat dataa hyvin.
 
-- **Koulutus**. Tämä osa data-aineistosta sovitetaan malliin sen kouluttamiseksi. Tämä joukko muodostaa suurimman osan alkuperäisestä datasta.
-- **Testaus**. Testidatasetti on itsenäinen dataryhmä, usein kerätty alkuperäisestä datasta, jota käytetään mallin suorituskyvyn varmistamiseen.
-- **Validointi**. Validointijoukko on pienempi riippumaton esimerkkiryhmä, jota käytetään mallin hyperparametrien eli arkkitehtuurin hienosäätöön parantamaan mallin suorituskykyä. Datasi koosta ja kysymystesi luonteesta riippuen tätä kolmatta joukkoa ei välttämättä tarvita (kuten mainitsemme [Aikasarjojen ennusteissa](../../7-TimeSeries/1-Introduction/README.md)).
+- **Opetusdata**. Tätä datajoukon osaa käytetään mallin sovittamiseen ja opettamiseen. Se muodostaa suurimman osan alkuperäisestä datajoukosta.
+- **Testausdata**. Testausdatajoukko on riippumaton datajoukko, joka on usein kerätty alkuperäisestä datasta ja jota käytetään rakennetun mallin suorituskyvyn varmistamiseen.
+- **Validointidata**. Validointijoukko on pienempi, riippumaton esimerkkijoukko, jonka avulla säädetään mallin hyperparametreja tai rakennetta mallin parantamiseksi. Datan koosta ja esittämästäsi kysymyksestä riippuen sinun ei välttämättä tarvitse rakentaa tätä kolmatta joukkoa (kuten huomautamme [aikasarjojen ennustamista käsittelevällä oppitunnilla](../../7-TimeSeries/1-Introduction/README.md)).
 
 ## Mallin rakentaminen
 
-Käyttäen koulutusdataa tavoitteesi on rakentaa malli tai tilastollinen esitys datastasi eri algoritmeja hyödyntäen mallin **kouluttamiseksi**. Mallin kouluttaminen altistaa sen datalle ja antaa sille mahdollisuuden tehdä oletuksia havaitsemistaan kuviosta, joita se validoi ja joko hyväksyy tai hylkää.
+Opetusdatan avulla tavoitteenasi on rakentaa malli eli datasi tilastollinen esitys käyttämällä erilaisia algoritmeja, jotta voit **opettaa** sen. Mallin opettaminen tarkoittaa, että se altistetaan datalle, jolloin se voi tehdä oletuksia havaitsemistaan kuvioista sekä validoida, hyväksyä tai hylätä niitä.
 
-### Valitse koulutusmenetelmä
+### Valitse opetusmenetelmä
 
-Kysymyksesi ja datasi luonteen mukaan valitset koulutusmenetelmän. Käymällä läpi [Scikit-learnin dokumentaatiota](https://scikit-learn.org/stable/user_guide.html) — jota käytämme tässä kurssissa — voit tutkia monia tapoja kouluttaa mallia. Kokemuksestasi riippuen sinun täytyy ehkä kokeilla useita eri menetelmiä parhaan mallin rakentamiseksi. Todennäköisesti käyt läpi prosessin, jossa data-analyytikot arvioivat mallin suorituskykyä syöttämällä sinne näkemätöntä dataa, tarkistamalla tarkkuuden, harhan ja muut suorituskykyä heikentävät tekijät sekä valitsevat tehtävään sopivimman koulutusmenetelmän.
+Kysymyksesi ja datasi luonteen perusteella valitset mallin opetusmenetelmän. Kun selaat läpi [Scikit-learnin dokumentaatiota](https://scikit-learn.org/stable/user_guide.html) – jota käytämme tällä kurssilla – voit tutustua moniin tapoihin opettaa malli. Kokemuksestasi riippuen joudut ehkä kokeilemaan useita eri menetelmiä parhaan mallin rakentamiseksi. Todennäköisesti etenet vaiheittain: datatieteilijät arvioivat mallin suorituskykyä syöttämällä sille dataa, jota se ei ole aiemmin nähnyt, tarkistamalla tarkkuuden, vinoumat ja muut laatua heikentävät ongelmat sekä valitsemalla tehtävään sopivimman opetusmenetelmän.
 
-### Kouluta malli
+### Opeta malli
 
-Koulutusdata allasi olet valmis 'sovittamaan' eli fittaamaan sen malliin. Useissa koneoppimiskirjastoissa näet koodin 'model.fit' — tässä vaiheessa syötät ominaisuusmuuttujan arvovektorina (yleensä 'X') ja tavoitemuuttujan (yleensä 'y').
+Kun opetusdata on valmiina, voit sovittaa sen mallin luomiseksi. Huomaat, että monissa ML-kirjastoissa on koodi ”model.fit” – tässä vaiheessa syötät ominaisuusmuuttujasi arvojoukkona (yleensä ”X”) ja kohdemuuttujan (yleensä ”y”).
 
 ### Arvioi malli
 
-Kun koulutus on valmis (suuren mallin koulutus voi vaatia monta iterointia eli 'aikakautta'), voit arvioida mallin laatua käyttämällä testidataa sen suorituskyvyn mittaamiseen. Tämä data on alkuperäisen joukon osa, jota malli ei ole aiemmin analysoinut. Voit tulostaa taulukon mallin laadun mittareista.
+Kun opetusprosessi on valmis (suuren mallin opettaminen voi vaatia useita iteraatioita eli ”epookkeja”), voit arvioida mallin laatua testaamalla sen suorituskykyä testausdatalla. Tämä data on alkuperäisen datan osajoukko, jota malli ei ole aiemmin analysoinut. Voit tulostaa taulukon mallin laatua kuvaavista mittareista.
 
-🎓 **Mallin sovitus**
+🎓 **Mallin sovittaminen**
 
-Koneoppimisen yhteydessä mallin sovitus tarkoittaa mallin toiminnan tarkkuutta analysoida dataa, jota se ei ole aiemmin nähnyt.
+Koneoppimisessa mallin sovittaminen tarkoittaa mallin taustalla olevan funktion tarkkuutta, kun se yrittää analysoida dataa, joka ei ole sille tuttua.
 
-🎓 **Ali- ja ylisovitus** ovat yleisiä ongelmia, jotka heikentävät mallin laatua, kun malli sovitetaan joko liian löyhästi tai liian tarkasti. Tämä saa mallin tekemään ennusteita, jotka muistuttavat liikaa tai liian vähän koulutusdataa. Ylisovittanut malli ennustaa koulutusdataa liian tarkasti, koska se on oppinut datan yksityiskohdat ja kohinan liiankin hyvin. Alisovittanut malli ei ole tarkka, sillä se ei pysty analysoimaan oikein koulutusdataa eikä myöskään aiemmin näkemätöntä dataa.
+🎓 **Alisovittaminen** ja **ylisovittaminen** ovat yleisiä mallin laatua heikentäviä ongelmia. Niissä malli sovittuu dataan joko liian huonosti tai liian hyvin. Tällöin mallin ennusteet vastaavat opetusdataa joko liian tarkasti tai liian löyhästi. Ylisovittanut malli ennustaa opetusdataa liian hyvin, koska se on oppinut datan yksityiskohdat ja kohinan liian tarkasti. Alisovittanut malli ei ole tarkka, sillä se ei pysty analysoimaan tarkasti sen enempää opetusdataansa kuin dataa, jota se ei ole vielä ”nähnyt”.
 
-![overfitting model](../../../../translated_images/fi/overfitting.1c132d92bfd93cb6.webp)
-> Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+![ylisovittava malli](../../../../translated_images/fi/overfitting.1c132d92bfd93cb6.webp)
+> Infografiikan laatija: [Jen Looper](https://twitter.com/jenlooper)
 
-## Parametrien viritys
+## Parametrien säätö
 
-Kun alkuperäinen koulutusprosessi on valmis, tarkkaile mallin laatua ja harkitse sen parantamista säätämällä 'hyperparametreja'. Lue lisää prosessista [dokumentaatiosta](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Kun ensimmäinen opetusvaihe on valmis, tarkkaile mallin laatua ja harkitse sen parantamista säätämällä sen hyperparametreja. Lue lisää prosessista [dokumentaatiosta](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
-## Ennustus
+## Ennustaminen
 
-Tässä vaiheessa voit käyttää täysin uutta dataa testataksesi mallisi tarkkuutta. Käytännön koneoppimisen ympäristössä, jossa rakennat verkkosovelluksia mallin käyttämiseksi tuotannossa, tähän voi kuulua käyttäjän syötteen (esimerkiksi napin painallus) vastaanottaminen, sen muuttamiseen muuttujaksi ja mallin käyttämiseen päättelyyn eli arviointiin.
+Tässä vaiheessa voit testata mallisi tarkkuutta täysin uudella datalla. Tuotantokäyttöön tulevia verkkosovelluksia rakennettaessa eli ”sovelletussa” ML-ympäristössä prosessiin voi kuulua käyttäjän syötteen kerääminen (esimerkiksi painikkeen napsautus) muuttujan asettamiseksi ja lähettämiseksi mallille päättelyä tai arviointia varten.
 
-Näissä oppitunneissa opit käyttämään näitä vaiheita datan valmisteluun, mallin rakentamiseen, testaamiseen, arviointiin ja ennustamiseen — kaikki data-analyytikon keskeiset toimet, ja vielä enemmän, kun etenet kohti 'full stack' koneoppimisinsinöörin roolia.
+Näillä oppitunneilla opit käyttämään näitä vaiheita datan valmisteluun, mallin rakentamiseen, testaamiseen ja arviointiin sekä ennusteiden tekemiseen – opit datatieteilijän kaikki työvaiheet ja paljon muuta matkallasi kohti ”full stack” -ML-insinöörin ammattia.
 
 ---
 
-## 🚀Haaste
+## 🚀 Haaste
 
-Piirrä vuokaavio, jossa esität koneoppimisen toimijan vaiheet. Missä vaiheessa prosessia olet nyt? Missä ennakoit vaikeuksia? Mikä tuntuu sinusta helpolta?
+Piirrä vuokaavio, joka kuvaa ML-asiantuntijan työvaiheita. Missä vaiheessa prosessia olet mielestäsi nyt? Missä ennakoit kohtaavasi vaikeuksia? Mikä vaikuttaa sinusta helpolta?
 
-## [Loppukoe](https://ff-quizzes.netlify.app/en/ml/)
+## [Jälkikysely](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Kertaus & Itsenäinen opiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Etsi verkosta haastatteluja data-analyytikoista, jotka kertovat päivittäisestä työstään. Tässä on [yksi](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Etsi verkosta datatieteilijöiden haastatteluja, joissa he kertovat päivittäisestä työstään. Tässä on [yksi](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
 ## Tehtävä
 
-[Haastattele data-analyytikkoa](assignment.md)
+[Haastattele datatieteilijää](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta huomioithan, että automatisoidut käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulisi pitää ensisijaisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ota vastuuta tämän käännöksen käytöstä aiheutuvista väärinkäsityksistä tai tulkinnoista.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,20 +1,24 @@
 # Tugi
-## Kuidas esitada probleeme ja saada abi  
+## Kuidas probleemidest teada anda ja abi saada  
 
-Enne probleemi esitamist vaadake meie [Tõrkeotsingu juhendit](TROUBLESHOOTING.md), kus on lahendused levinud probleemidele, mis võivad tekkida paigaldamise, seadistamise ja õppetundide käivitamise ajal.
+Enne probleemi esitamist tutvuge meie [tõrkeotsingu juhendiga](TROUBLESHOOTING.md) et leida lahendusi levinud paigaldus-, seadistus- ja õppetundide käivitamise probleemidele.
 
-See projekt kasutab GitHub Issues'i vigade ja funktsioonitaotluste jälgimiseks. Palun otsige olemasolevate probleemide hulgast enne uue probleemi esitamist, et vältida duplikaate. Uute probleemide korral esitage oma viga või funktsioonitaotlus uue probleemina.
+See projekt kasutab vigade ja funktsioonitaotluste jälgimiseks GitHub Issuesit. Palun otsige olemasolevaid 
+probleeme enne uute esitamist, et vältida duplikaate. Uue probleemi korral esitage oma veateade või 
+funktsioonitaotlus uue probleemina.
 
-Abi ja küsimuste korral selle projekti kasutamise kohta saate:
-- Vaadata [Tõrkeotsingu juhendit](TROUBLESHOOTING.md)
-- Külastada meie [Discordi arutelusid #ml-for-beginners kanalil](https://aka.ms/foundry/discord)
-- Esitada probleemi
+Abi ja küsimuste korral selle projekti kasutamise kohta saate ka:
+- Vaadake [tõrkeotsingu juhendit](TROUBLESHOOTING.md)
+- Külastage meie [Discordi arutelusid #ml-for-beginners kanalit](https://aka.ms/foundry/discord)
+- Esitage probleem
 
-## Microsofti tugipoliitika  
+## Microsofti tugiteenuste põhimõtted  
 
-Selle repositooriumi tugi on piiratud ülaltoodud ressurssidega.
+Selle hoidla tugi piirdub eespool loetletud ressurssidega.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

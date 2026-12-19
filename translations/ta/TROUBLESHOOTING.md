@@ -1,33 +1,33 @@
-# பிழைத்திருத்த வழிகாட்டி
+# சிக்கல்களைத் தீர்க்கும் வழிகாட்டி
 
-இந்த வழிகாட்டி, Machine Learning for Beginners பாடத்திட்டத்துடன் வேலை செய்யும்போது ஏற்படும் பொதுவான பிரச்சினைகளை தீர்க்க உங்களுக்கு உதவுகிறது. இங்கே தீர்வு கிடைக்காவிட்டால், எங்கள் [Discord Discussions](https://aka.ms/foundry/discord) அல்லது [ஒரு பிரச்சினையைத் திறக்கவும்](https://github.com/microsoft/ML-For-Beginners/issues) சென்று பார்க்கவும்.
+Machine Learning for Beginners பாடத்திட்டத்தைப் பயன்படுத்தும்போது ஏற்படும் பொதுவான சிக்கல்களைத் தீர்க்க இந்த வழிகாட்டி உதவும். இங்கே தீர்வு கிடைக்கவில்லை என்றால், எங்கள் [Discord கலந்துரையாடல்கள்](https://aka.ms/foundry/discord) அல்லது [ஒரு சிக்கலைப் பதிவு செய்யுங்கள்](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## உள்ளடக்க அட்டவணை
 
-- [நிறுவல் பிரச்சினைகள்](../..)
-- [Jupyter Notebook பிரச்சினைகள்](../..)
-- [Python Package பிரச்சினைகள்](../..)
-- [R சூழல் பிரச்சினைகள்](../..)
-- [வினாடி வினா பயன்பாட்டு பிரச்சினைகள்](../..)
-- [தரவு மற்றும் கோப்பு பாதை பிரச்சினைகள்](../..)
-- [பொதுவான பிழை செய்திகள்](../..)
-- [செயல்திறன் பிரச்சினைகள்](../..)
-- [சூழல் மற்றும் கட்டமைப்பு](../..)
+- [நிறுவல் சிக்கல்கள்](#installation-issues)
+- [Jupyter Notebook சிக்கல்கள்](#jupyter-notebook-issues)
+- [Python தொகுப்புச் சிக்கல்கள்](#python-package-issues)
+- [R சூழல் சிக்கல்கள்](#r-environment-issues)
+- [வினாடி வினா பயன்பாட்டுச் சிக்கல்கள்](#quiz-application-issues)
+- [தரவு மற்றும் கோப்புப் பாதைச் சிக்கல்கள்](#data-and-file-path-issues)
+- [பொதுவான பிழைச் செய்திகள்](#common-error-messages)
+- [செயல்திறன் சிக்கல்கள்](#performance-issues)
+- [சூழல் மற்றும் உள்ளமைவு](#environment-and-configuration)
 
 ---
 
-## நிறுவல் பிரச்சினைகள்
+## நிறுவல் சிக்கல்கள்
 
 ### Python நிறுவல்
 
-**பிரச்சினை**: `python: command not found`
+**சிக்கல்**: `python: command not found`
 
 **தீர்வு**:
-1. [python.org](https://www.python.org/downloads/) இல் இருந்து Python 3.8 அல்லது அதற்கு மேல் நிறுவவும்
-2. நிறுவலை சரிபார்க்கவும்: `python --version` அல்லது `python3 --version`
-3. macOS/Linux இல், `python` பதிலாக `python3` பயன்படுத்த வேண்டியிருக்கும்
+1. இதிலிருந்து Python 3.11 அல்லது அதற்குப் பிந்தைய பதிப்பை நிறுவவும்: [python.org](https://www.python.org/downloads/)
+2. நிறுவலைச் சரிபார்க்கவும்: `python --version` அல்லது `python3 --version`
+3. macOS-இல்/Linux-இல், நீங்கள் `python3` இதற்குப் பதிலாக `python`
 
-**பிரச்சினை**: பல Python பதிப்புகள் மோதல்களை ஏற்படுத்துகிறது
+**சிக்கல்**: பல Python பதிப்புகளால் முரண்பாடுகள் ஏற்படுகின்றன
 
 **தீர்வு**:
 ```bash
@@ -43,21 +43,21 @@ source ml-env/bin/activate
 
 ### Jupyter நிறுவல்
 
-**பிரச்சினை**: `jupyter: command not found`
+**சிக்கல்**: `jupyter: command not found`
 
 **தீர்வு**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**பிரச்சினை**: Jupyter உலாவியில் துவங்கவில்லை
+**சிக்கல்**: உலாவியில் Jupyter தொடங்கவில்லை
 
 **தீர்வு**:
 ```bash
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### R நிறுவல்
 
-**பிரச்சினை**: R தொகுப்புகள் நிறுவப்படவில்லை
+**சிக்கல்**: R தொகுப்புகளை நிறுவ முடியவில்லை
 
 **தீர்வு**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**பிரச்சினை**: IRkernel Jupyter இல் கிடைக்கவில்லை
+**சிக்கல்**: Jupyter-இல் IRkernel கிடைக்கவில்லை
 
 **தீர்வு**:
 ```r
@@ -93,87 +94,87 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Jupyter Notebook பிரச்சினைகள்
+## Jupyter Notebook சிக்கல்கள்
 
-### Kernel பிரச்சினைகள்
+### கர்னல் சிக்கல்கள்
 
-**பிரச்சினை**: Kernel தொடர்ந்து முடிவடைகிறது அல்லது மீண்டும் துவங்குகிறது
-
-**தீர்வு**:
-1. Kernel ஐ மீண்டும் துவங்கவும்: `Kernel → Restart`
-2. வெளியீட்டை அழித்து மீண்டும் துவங்கவும்: `Kernel → Restart & Clear Output`
-3. நினைவக பிரச்சினைகளை சரிபார்க்கவும் ([செயல்திறன் பிரச்சினைகள்](../..) பார்க்கவும்)
-4. பிரச்சனையுள்ள கோடுகளை கண்டறிய ஒவ்வொரு செல்களையும் தனித்தனியாக இயக்கவும்
-
-**பிரச்சினை**: தவறான Python kernel தேர்ந்தெடுக்கப்பட்டுள்ளது
+**சிக்கல்**: கர்னல் தொடர்ந்து செயலிழக்கிறது அல்லது மறுதொடக்கம் ஆகிறது
 
 **தீர்வு**:
-1. தற்போதைய kernel ஐ சரிபார்க்கவும்: `Kernel → Change Kernel`
+1. கர்னலை மறுதொடக்கம் செய்யவும்: `Kernel → Restart`
+2. வெளியீட்டை அழித்து மறுதொடக்கம் செய்யவும்: `Kernel → Restart & Clear Output`
+3. நினைவகச் சிக்கல்கள் உள்ளதா எனச் சரிபார்க்கவும் (பார்க்கவும் [செயல்திறன் சிக்கல்கள்](#performance-issues))
+4. சிக்கலான குறியீட்டைக் கண்டறிய, செல்களைத் தனித்தனியாக இயக்கிப் பார்க்கவும்
+
+**சிக்கல்**: தவறான Python கர்னல் தேர்ந்தெடுக்கப்பட்டுள்ளது
+
+**தீர்வு**:
+1. தற்போதைய கர்னலைச் சரிபார்க்கவும்: `Kernel → Change Kernel`
 2. சரியான Python பதிப்பைத் தேர்ந்தெடுக்கவும்
-3. Kernel காணப்படவில்லை என்றால், அதை உருவாக்கவும்:
+3. கர்னல் பட்டியலில் இல்லையெனில், அதை உருவாக்கவும்:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**பிரச்சினை**: Kernel துவங்கவில்லை
+**சிக்கல்**: கர்னல் தொடங்கவில்லை
 
 **தீர்வு**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook செல்கள் பிரச்சினைகள்
+### Notebook செல் சிக்கல்கள்
 
-**பிரச்சினை**: செல்கள் இயக்கப்படுகின்றன ஆனால் வெளியீடு காட்டவில்லை
-
-**தீர்வு**:
-1. செல்கள் இன்னும் இயங்குகிறதா என்று சரிபார்க்கவும் (`[*]` குறியீட்டை பாருங்கள்)
-2. Kernel ஐ மீண்டும் துவங்கி அனைத்து செல்களையும் இயக்கவும்: `Kernel → Restart & Run All`
-3. உலாவி கன்சோலில் JavaScript பிழைகளை சரிபார்க்கவும் (F12)
-
-**பிரச்சினை**: செல்களை இயக்க முடியவில்லை - "Run" கிளிக் செய்தால் பதில் இல்லை
+**சிக்கல்**: செல்கள் இயங்குகின்றன, ஆனால் வெளியீடு காட்டப்படவில்லை
 
 **தீர்வு**:
-1. Jupyter சர்வர் இன்னும் டெர்மினலில் இயங்குகிறதா என்று சரிபார்க்கவும்
-2. உலாவி பக்கத்தை புதுப்பிக்கவும்
-3. Notebook ஐ மூடி மீண்டும் திறக்கவும்
-4. Jupyter சர்வரை மீண்டும் துவங்கவும்
+1. செல் இன்னும் இயங்குகிறதா எனச் சரிபார்க்கவும் (தேடிப் பார்க்கவும் `[*]` குறியீடு)
+2. கர்னலை மறுதொடக்கம் செய்து எல்லா செல்களையும் இயக்கவும்: `Kernel → Restart & Run All`
+3. JavaScript பிழைகள் உள்ளனவா என உலாவி கன்சோலில் சரிபார்க்கவும் (F12)
+
+**சிக்கல்**: செல்களை இயக்க முடியவில்லை — "Run" என்பதைக் கிளிக் செய்தால் பதில் இல்லை
+
+**தீர்வு**:
+1. முனையத்தில் Jupyter சேவையகம் இன்னும் இயங்குகிறதா எனச் சரிபார்க்கவும்
+2. உலாவிப் பக்கத்தைப் புதுப்பிக்கவும்
+3. Notebook-ஐ மூடிவிட்டு மீண்டும் திறக்கவும்
+4. Jupyter சேவையகத்தை மறுதொடக்கம் செய்யவும்
 
 ---
 
-## Python Package பிரச்சினைகள்
+## Python தொகுப்புச் சிக்கல்கள்
 
-### இறக்குமதி பிழைகள்
+### இறக்குமதிப் பிழைகள்
 
-**பிரச்சினை**: `ModuleNotFoundError: No module named 'sklearn'`
+**சிக்கல்**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **தீர்வு**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
-**பிரச்சினை**: `ImportError: cannot import name 'X' from 'sklearn'`
+**சிக்கல்**: `ImportError: cannot import name 'X' from 'sklearn'`
 
 **தீர்வு**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### பதிப்பு மோதல்கள்
+### பதிப்பு முரண்பாடுகள்
 
-**பிரச்சினை**: தொகுப்பு பதிப்பு பொருந்தாத பிழைகள்
+**சிக்கல்**: தொகுப்புப் பதிப்பு பொருந்தாமைப் பிழைகள்
 
 **தீர்வு**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**பிரச்சினை**: `pip install` அனுமதி பிழைகளுடன் தோல்வியடைந்தது
+**சிக்கல்**: `pip install` அனுமதிப் பிழைகளுடன் தோல்வியடைகிறது
 
 **தீர்வு**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### தரவுகளை ஏற்றும் பிரச்சினைகள்
+### தரவு ஏற்றுவதில் சிக்கல்கள்
 
-**பிரச்சினை**: CSV கோப்புகளை ஏற்றும்போது `FileNotFoundError`
+**சிக்கல்**: `FileNotFoundError` CSV கோப்புகளை ஏற்றும்போது
 
 **தீர்வு**:
 ```python
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## R சூழல் பிரச்சினைகள்
+## R சூழல் சிக்கல்கள்
 
 ### தொகுப்பு நிறுவல்
 
-**பிரச்சினை**: தொகுப்பு நிறுவல் தொகுப்பு பிழைகளுடன் தோல்வியடைந்தது
+**சிக்கல்**: தொகுப்பை நிறுவும்போது தொகுப்பாக்கப் பிழைகள் ஏற்படுகின்றன
 
 **தீர்வு**:
 ```r
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**பிரச்சினை**: `tidyverse` நிறுவப்படவில்லை
+**சிக்கல்**: `tidyverse` நிறுவ முடியவில்லை
 
 **தீர்வு**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### RMarkdown பிரச்சினைகள்
+### RMarkdown சிக்கல்கள்
 
-**பிரச்சினை**: RMarkdown உருவாக்கப்படவில்லை
+**சிக்கல்**: RMarkdown-ஐ வழங்க முடியவில்லை
 
 **தீர்வு**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## வினாடி வினா பயன்பாட்டு பிரச்சினைகள்
+## வினாடி வினா பயன்பாட்டுச் சிக்கல்கள்
 
-### கட்டமைப்பு மற்றும் நிறுவல்
+### உருவாக்கமும் நிறுவலும்
 
-**பிரச்சினை**: `npm install` தோல்வியடைந்தது
+**சிக்கல்**: `npm install` தோல்வியடைகிறது
 
 **தீர்வு**:
 ```bash
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**பிரச்சினை**: Port 8080 ஏற்கனவே பயன்படுத்தப்படுகிறது
+**சிக்கல்**: Port 8080 ஏற்கனவே பயன்பாட்டில் உள்ளது
 
 **தீர்வு**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### கட்டமைப்பு பிழைகள்
+### உருவாக்கப் பிழைகள்
 
-**பிரச்சினை**: `npm run build` தோல்வியடைந்தது
+**சிக்கல்**: `npm run build` தோல்வியடைகிறது
 
 **தீர்வு**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**பிரச்சினை**: கட்டமைப்பைத் தடுக்கும் Linting பிழைகள்
+**சிக்கல்**: Linting பிழைகள் உருவாக்கத்தைத் தடுக்கின்றன
 
 **தீர்வு**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## தரவு மற்றும் கோப்பு பாதை பிரச்சினைகள்
+## தரவு மற்றும் கோப்புப் பாதைச் சிக்கல்கள்
 
-### பாதை பிரச்சினைகள்
+### பாதைச் சிக்கல்கள்
 
-**பிரச்சினை**: Notebook களை இயக்கும்போது தரவுக் கோப்புகள் கிடைக்கவில்லை
+**சிக்கல்**: Notebook-களை இயக்கும்போது தரவுக் கோப்புகள் கிடைக்கவில்லை
 
 **தீர்வு**:
-1. **Notebook களை அவற்றின் உள்ளடக்க கோப்பகத்திலிருந்து எப்போதும் இயக்கவும்**
+1. **Notebook-களை எப்போதும் அவை உள்ள கோப்பகத்திலிருந்து இயக்கவும்**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **கோடில் உறவுப்பாதைகளை சரிபார்க்கவும்**
+2. **குறியீட்டிலுள்ள தொடர்புடைய பாதைகளைச் சரிபார்க்கவும்**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,32 +359,32 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **தேவைப்பட்டால் முழு பாதைகளைப் பயன்படுத்தவும்**
+3. **தேவைப்பட்டால் முழுமையான பாதைகளைப் பயன்படுத்தவும்**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### தரவுக் கோப்புகள் காணவில்லை
+### தரவுக் கோப்புகள் இல்லை
 
-**பிரச்சினை**: தரவுத்தொகுப்பு கோப்புகள் காணவில்லை
+**சிக்கல்**: தரவுத்தொகுப்புக் கோப்புகள் இல்லை
 
 **தீர்வு**:
-1. தரவு களஞ்சியத்தில் இருக்க வேண்டுமா என்று சரிபார்க்கவும் - பெரும்பாலான தரவுத்தொகுப்புகள் சேர்க்கப்பட்டுள்ளன
-2. சில பாடங்கள் தரவுகளை பதிவிறக்கம் செய்ய வேண்டும் - பாடம் README ஐ சரிபார்க்கவும்
-3. சமீபத்திய மாற்றங்களை நீங்கள் இழுத்துள்ளீர்களா என்பதை உறுதிப்படுத்தவும்:
+1. தரவு களஞ்சியத்தில் இருக்க வேண்டுமா எனச் சரிபார்க்கவும் — பெரும்பாலான தரவுத்தொகுப்புகள் அதில் சேர்க்கப்பட்டுள்ளன
+2. சில பாடங்களுக்கு தரவைப் பதிவிறக்க வேண்டியிருக்கலாம் — பாடத்தின் README-ஐப் பார்க்கவும்
+3. சமீபத்திய மாற்றங்களைப் பெற்றுள்ளீர்கள் என்பதை உறுதிசெய்யவும்:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## பொதுவான பிழை செய்திகள்
+## பொதுவான பிழைச் செய்திகள்
 
-### நினைவக பிழைகள்
+### நினைவகப் பிழைகள்
 
-**பிழை**: `MemoryError` அல்லது kernel தரவுகளை செயலாக்கும்போது முடிவடைகிறது
+**பிழை**: `MemoryError` அல்லது தரவைச் செயலாக்கும்போது கர்னல் செயலிழக்கிறது
 
 **தீர்வு**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### ஒருங்கிணைப்பு எச்சரிக்கைகள்
+### ஒருங்கிணைவு எச்சரிக்கைகள்
 
 **எச்சரிக்கை**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### வரைதல் பிரச்சினைகள்
+### வரைபடச் சிக்கல்கள்
 
-**பிரச்சினை**: Jupyter இல் வரைபடங்கள் காட்டப்படவில்லை
+**சிக்கல்**: Jupyter-இல் வரைபடங்கள் காட்டப்படவில்லை
 
 **தீர்வு**:
 ```python
@@ -436,20 +435,20 @@ plt.plot(data)
 plt.show()
 ```
 
-**பிரச்சினை**: Seaborn வரைபடங்கள் வேறுபடுகின்றன அல்லது பிழைகளை ஏற்படுத்துகின்றன
+**சிக்கல்**: Seaborn வரைபடங்கள் வேறுபட்டுத் தெரிகின்றன அல்லது பிழைகளைத் தருகின்றன
 
 **தீர்வு**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode/Encoding பிழைகள்
+### யூனிகோட்/குறியாக்கப் பிழைகள்
 
-**பிரச்சினை**: `UnicodeDecodeError` கோப்புகளைப் படிக்கும்போது
+**சிக்கல்**: `UnicodeDecodeError` கோப்புகளைப் படிக்கும்போது
 
 **தீர்வு**:
 ```python
@@ -465,29 +464,29 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## செயல்திறன் பிரச்சினைகள்
+## செயல்திறன் சிக்கல்கள்
 
-### மெதுவாக Notebook செயல்படுதல்
+### Notebook மெதுவாக இயங்குதல்
 
-**பிரச்சினை**: Notebook கள் மிகவும் மெதுவாக இயங்குகின்றன
+**சிக்கல்**: Notebook-கள் இயங்க மிகவும் மெதுவாக உள்ளன
 
 **தீர்வு**:
-1. **நினைவகத்தை விடுவிக்க Kernel ஐ மீண்டும் துவங்கவும்**: `Kernel → Restart`
-2. **பயன்படுத்தப்படாத Notebook களை மூடவும்** நினைவகத்தை விடுவிக்க
-3. **சோதனைக்காக சிறிய தரவுத் மாதிரிகளைப் பயன்படுத்தவும்**:
+1. **நினைவகத்தை விடுவிக்க கர்னலை மறுதொடக்கம் செய்யவும்**: `Kernel → Restart`
+2. **பயன்படுத்தாத Notebook-களை மூடவும்** வளங்களை விடுவிக்க
+3. **சோதனைக்குச் சிறிய தரவு மாதிரிகளைப் பயன்படுத்தவும்**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **உங்கள் கோடுகளை சோதிக்கவும்**: 
+4. **உங்கள் குறியீட்டின் செயல்திறனைப் பகுப்பாய்வு செய்யவும்** தடைகளை கண்டறிய:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### அதிக நினைவக பயன்பாடு
+### அதிக நினைவகப் பயன்பாடு
 
-**பிரச்சினை**: கணினி நினைவகம் குறைவாக உள்ளது
+**சிக்கல்**: கணினியின் நினைவகம் தீர்ந்து வருகிறது
 
 **தீர்வு**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## சூழல் மற்றும் கட்டமைப்பு
+## சூழல் மற்றும் உள்ளமைவு
 
-### மெய்நிகர் சூழல் பிரச்சினைகள்
+### மெய்நிகர் சூழல் சிக்கல்கள்
 
-**பிரச்சினை**: மெய்நிகர் சூழல் செயல்படவில்லை
+**சிக்கல்**: மெய்நிகர் சூழல் செயல்படுத்தப்படவில்லை
 
 **தீர்வு**:
 ```bash
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**பிரச்சினை**: தொகுப்புகள் நிறுவப்பட்டுள்ளன ஆனால் Notebook இல் காணப்படவில்லை
+**சிக்கல்**: தொகுப்புகள் நிறுவப்பட்டுள்ளன, ஆனால் Notebook-இல் கிடைக்கவில்லை
 
 **தீர்வு**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Git பிரச்சினைகள்
+### Git சிக்கல்கள்
 
-**பிரச்சினை**: சமீபத்திய மாற்றங்களை இழுக்க முடியவில்லை - இணைப்பு மோதல்கள்
+**சிக்கல்**: சமீபத்திய மாற்றங்களைப் பெற முடியவில்லை — ஒன்றிணைப்பில் முரண்பாடுகள்
 
 **தீர்வு**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### VS Code ஒருங்கிணைப்பு
 
-**பிரச்சினை**: Jupyter notebook களை VS Code இல் திறக்க முடியவில்லை
+**சிக்கல்**: VS Code-இல் Jupyter Notebook-களைத் திறக்க முடியவில்லை
 
 **தீர்வு**:
-1. VS Code இல் Python நீட்டிப்பை நிறுவவும்
-2. VS Code இல் Jupyter நீட்டிப்பை நிறுவவும்
-3. சரியான Python மொழிபெயர்ப்பாளரைத் தேர்ந்தெடுக்கவும்: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. VS Code ஐ மீண்டும் துவங்கவும்
+1. VS Code-இல் Python நீட்சியை நிறுவவும்
+2. VS Code-இல் Jupyter நீட்சியை நிறுவவும்
+3. சரியான Python மொழிபெயர்ப்பியைத் தேர்ந்தெடுக்கவும்: `Ctrl+Shift+P` → "Python: Select Interpreter"
+4. VS Code-ஐ மறுதொடக்கம் செய்யவும்
 
 ---
 
-## கூடுதல் வளங்கள்
+## கூடுதல் ஆதாரங்கள்
 
-- **Discord Discussions**: [#ml-for-beginners சேனலில் கேள்விகளை கேட்டு தீர்வுகளைப் பகிரவும்](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [ML for Beginners தொகுப்புகள்](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **வீடியோ பயிற்சிகள்**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
-- **பிழை கண்காணிப்பு**: [பிழைகளை அறிக்கையிடவும்](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord கலந்துரையாடல்கள்**: [கேள்விகளைக் கேட்டு தீர்வுகளைப் பகிரவும்: #ml-for-beginners சேனலில்](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [ML for Beginners தொகுதிகள்](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **காணொளிப் பயிற்சிகள்**: [YouTube பட்டியல்](https://aka.ms/ml-beginners-videos)
+- **சிக்கல் கண்காணிப்பி**: [பிழைகளைப் புகாரளிக்கவும்](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## இன்னும் பிரச்சினைகள் உள்ளதா?
+## இன்னும் சிக்கல்கள் உள்ளனவா?
 
-மேலே உள்ள தீர்வுகளை முயற்சித்த பிறகும் இன்னும் பிரச்சினைகளை சந்தித்தால்:
+மேலே உள்ள தீர்வுகளை முயற்சித்தும் இன்னும் சிக்கல்கள் இருந்தால்:
 
-1. **இருக்கும் பிரச்சினைகளை தேடவும்**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Discord விவாதங்களில் சரிபார்க்கவும்**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **புதிய பிரச்சினையைத் திறக்கவும்**: இதில் சேர்க்கவும்:
-   - உங்கள் இயக்க முறைமுறை மற்றும் பதிப்பு
+1. **ஏற்கனவே உள்ள சிக்கல்களைத் தேடவும்**: [GitHub சிக்கல்கள்](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Discord-இல் உள்ள கலந்துரையாடல்களைப் பார்க்கவும்**: [Discord கலந்துரையாடல்கள்](https://aka.ms/foundry/discord)
+3. **புதிய சிக்கலைப் பதிவு செய்யவும்**: பின்வருவனவற்றைச் சேர்க்கவும்:
+   - உங்கள் இயங்குதளமும் அதன் பதிப்பும்
    - Python/R பதிப்பு
-   - பிழை செய்தி (முழு traceback உடன்)
-   - பிரச்சினையை உருவாக்கிய படி
-   - நீங்கள் ஏற்கனவே முயற்சித்தது
+   - பிழைச் செய்தி (முழுமையான பிழைத் தடம்)
+   - சிக்கலை மீண்டும் உருவாக்குவதற்கான படிகள்
+   - நீங்கள் ஏற்கனவே முயற்சித்தவை
 
-நாங்கள் உதவ தயாராக இருக்கிறோம்! 🚀
+உதவ நாங்கள் இருக்கிறோம்! 🚀
 
 ---
 
-**குறிப்பு**:  
-இந்த ஆவணம் [Co-op Translator](https://github.com/Azure/co-op-translator) என்ற AI மொழிபெயர்ப்பு சேவையை பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. எங்கள் தரத்தை உறுதிப்படுத்த முயற்சிக்கிறோம், ஆனால் தானியங்கி மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கக்கூடும் என்பதை கவனத்தில் கொள்ளவும். அதன் தாய்மொழியில் உள்ள மூல ஆவணம் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கங்களுக்கு நாங்கள் பொறுப்பல்ல.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

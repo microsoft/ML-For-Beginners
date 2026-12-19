@@ -142,7 +142,6 @@ Section 1 -- Definitions.
 
 Section 2 -- Scope.
 
-
   a. License grant.
 
        1. Subject to the terms and conditions of this Public License,
@@ -306,7 +305,6 @@ apply to Your use of the Licensed Material:
      Rights (but not its individual contents) is Adapted Material,
 
      including for purposes of Section 3(b); and
-
   c. You must comply with the conditions in Section 3(a) if You Share
      all or a substantial portion of the contents of the database.
 

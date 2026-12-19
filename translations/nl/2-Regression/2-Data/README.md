@@ -1,62 +1,62 @@
-# Bouw een regressiemodel met Scikit-learn: data voorbereiden en visualiseren
+# Een regressiemodel bouwen met Scikit-learn: gegevens voorbereiden en visualiseren
 
-![Data visualisatie infographic](../../../../translated_images/nl/data-visualization.54e56dded7c1a804.webp)
+![Infographic over gegevensvisualisatie](../../../../translated_images/nl/data-visualization.54e56dded7c1a804.webp)
 
 Infographic door [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [Pre-college quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Deze les is ook beschikbaar in R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Deze les is beschikbaar in R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Inleiding
 
-Nu je de tools hebt geïnstalleerd die je nodig hebt om te beginnen met machine learning modelbouw in Scikit-learn, ben je klaar om vragen te stellen aan je data. Terwijl je met data werkt en ML-oplossingen toepast, is het heel belangrijk om te weten hoe je de juiste vraag stelt om het potentieel van je dataset goed te benutten.
+Nu je de benodigde tools hebt om aan de slag te gaan met het bouwen van machinelearningmodellen met Scikit-learn, kun je vragen gaan stellen over je gegevens. Wanneer je met gegevens werkt en ML-oplossingen toepast, is het heel belangrijk dat je weet hoe je de juiste vraag stelt om het potentieel van je dataset optimaal te benutten.
 
 In deze les leer je:
 
-- Hoe je je data voorbereidt voor modelbouw.
-- Hoe je Matplotlib gebruikt voor datavisualisatie.
-- Hoe je Seaborn gebruikt voor expressievere datavisualisatie.
+- Hoe je je gegevens voorbereidt voor het bouwen van modellen.
+- Hoe je Matplotlib gebruikt voor gegevensvisualisatie.
+- Hoe je Seaborn gebruikt voor expressievere gegevensvisualisatie.
 
-## Stel de juiste vraag aan je data
+## De juiste vraag stellen over je gegevens
 
-De vraag die je beantwoord wilt krijgen bepaalt welk type ML-algoritmen je zult gebruiken. En de kwaliteit van het antwoord dat je terugkrijgt hangt sterk af van de aard van je data.
+De vraag waarop je een antwoord zoekt, bepaalt welk type ML-algoritmen je gebruikt. De kwaliteit van het antwoord dat je krijgt, hangt sterk af van de aard van je gegevens.
 
-Bekijk eens de [data](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) die bij deze les hoort. Je kunt dit .csv-bestand openen in VS Code. Een snelle blik laat meteen zien dat er lege velden en een mix van tekst en numerieke gegevens zijn. Er is ook een vreemde kolom genaamd 'Package' waar de data een mix is van 'sacks', 'bins' en andere waarden. De data is eigenlijk een beetje rommelig.
+Bekijk de [gegevens](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) die voor deze les zijn verstrekt. Je kunt dit .csv-bestand openen in VS Code. Een snelle blik laat meteen zien dat er lege velden zijn en dat er zowel tekenreeksen als numerieke gegevens voorkomen. Er is ook een vreemde kolom met de naam 'Package', waarin een mix van waarden zoals 'sacks', 'bins' en andere voorkomt. De gegevens zijn eigenlijk nogal een rommeltje.
 
-[![ML voor beginners - Hoe een dataset te analyseren en schoon te maken](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML voor beginners - Hoe een dataset te analyseren en schoon te maken")
+[![ML voor beginners - Een dataset analyseren en opschonen](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video over het voorbereiden van de data voor deze les.
+> 🎥 Klik op de afbeelding hierboven voor een korte video waarin de voorbereiding van de gegevens voor deze les wordt behandeld.
 
-Het is niet heel gebruikelijk dat je een dataset krijgt die direct klaar is voor gebruik om een ML-model van te maken. In deze les leer je hoe je een ruwe dataset kunt voorbereiden met standaard Python-bibliotheken. Je leert ook verschillende technieken om de data te visualiseren.
+Het komt namelijk niet vaak voor dat je een dataset krijgt die helemaal klaar is om direct een ML-model mee te maken. In deze les leer je hoe je een onbewerkte dataset voorbereidt met behulp van standaardbibliotheken van Python. Je leert ook verschillende technieken om de gegevens te visualiseren.
 
 ## Casestudy: 'de pompoenmarkt'
 
-In deze map vind je een .csv-bestand in de hoofdmap `data` genaamd [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) met 1757 regels data over de markt voor pompoenen, gegroepeerd per stad. Dit is ruwe data afkomstig van de [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) verspreid door het Amerikaanse Ministerie van Landbouw.
+In deze map vind je in de hoofdmap een .csv-bestand `data` met de naam [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) met 1757 regels gegevens over de pompoenmarkt, ingedeeld per stad. Dit zijn onbewerkte gegevens uit de [Standard Reports van de Specialty Crops Terminal Markets](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) die zijn gepubliceerd door het Amerikaanse ministerie van Landbouw.
 
-### Data voorbereiden
+### Gegevens voorbereiden
 
-Deze data is publiek domein. Het kan per stad in veel losse bestanden van de USDA-website worden gedownload. Om niet te veel losse bestanden te hebben, hebben we alle staddata samengevoegd in één spreadsheet, daarmee hebben we de data dus al een beetje _voorbereid_. Laten we nu de data eens nader bekijken.
+Deze gegevens zijn publiek domein. Je kunt ze van de USDA-website downloaden in afzonderlijke bestanden per stad. Om te voorkomen dat we met te veel losse bestanden werken, hebben we de gegevens van alle steden samengevoegd in één spreadsheet. We hebben de gegevens dus al enigszins _voorbereid_ . Laten we de gegevens nu eens nader bekijken.
 
-### De pompoendata - eerste conclusies
+### De pompoengegevens - eerste conclusies
 
-Wat valt je op aan deze data? Je hebt al gezien dat er een mix is van teksten, cijfers, lege plekken en vreemde waarden die je moet begrijpen.
+Wat valt je op aan deze gegevens? Je zag al dat er een mix is van tekenreeksen, getallen, lege velden en vreemde waarden die je moet zien te begrijpen.
 
-Welke vraag kun je aan deze data stellen met een regressietechniek? Wat dacht je van "Voorspel de prijs van een pompoen die te koop is in een bepaalde maand"? Als je nog eens naar de data kijkt, moet je enkele aanpassingen doen om de datastructuur geschikt te maken voor deze taak.
-## Oefening - analyseer de pompoendata
+Welke vraag kun je met deze gegevens beantwoorden met behulp van een regressietechniek? Wat dacht je van "Voorspel de prijs van een pompoen die in een bepaalde maand wordt verkocht"? Als je de gegevens nog eens bekijkt, zie je dat je een aantal wijzigingen moet aanbrengen om de gegevensstructuur te maken die voor deze taak nodig is.
+## Oefening - de pompoengegevens analyseren
 
-Laten we [Pandas](https://pandas.pydata.org/) gebruiken, (de naam staat voor `Python Data Analysis`), een handig hulpmiddel voor het vormgeven van data, om deze pompoendata te analyseren en voor te bereiden.
+Laten we [Pandas](https://pandas.pydata.org/), (de naam staat voor `Python Data Analysis`) gebruiken, een heel handig hulpmiddel om gegevens vorm te geven en deze pompoengegevens te analyseren en voor te bereiden.
 
 ### Controleer eerst op ontbrekende datums
 
-Je moet eerst stappen zetten om te controleren op ontbrekende datums:
+Je moet eerst stappen ondernemen om te controleren op ontbrekende datums:
 
-1. Zet de datums om naar een maandformaat (dit zijn Amerikaanse datums, de notatie is `MM/DD/YYYY`).
-2. Haal de maand uit de datum en zet dit in een nieuwe kolom.
+1. Zet de datums om naar een maandnotatie (dit zijn Amerikaanse datums, dus de notatie is `MM/DD/YYYY`).
+2. Haal de maand op en zet deze in een nieuwe kolom.
 
-Open het bestand _notebook.ipynb_ in Visual Studio Code en importeer de spreadsheet in een nieuwe Pandas dataframe.
+Open het bestand _notebook.ipynb_ in Visual Studio Code en importeer de spreadsheet in een nieuwe Pandas-dataframe.
 
-1. Gebruik de `head()` functie om de eerste vijf rijen te bekijken.
+1. Gebruik de `head()` functie om de eerste vijf rijen weer te geven.
 
     ```python
     import pandas as pd
@@ -64,30 +64,30 @@ Open het bestand _notebook.ipynb_ in Visual Studio Code en importeer de spreadsh
     pumpkins.head()
     ```
 
-    ✅ Welke functie zou je gebruiken om de laatste vijf rijen te bekijken?
+    ✅ Welke functie zou je gebruiken om de laatste vijf rijen weer te geven?
 
-1. Controleer of er ontbrekende data is in de huidige dataframe:
+1. Controleer of er ontbrekende gegevens zijn in de huidige dataframe:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Er is data ontbreekt, maar misschien is dat niet erg voor de taak die je wilt doen.
+    Er ontbreken gegevens, maar misschien maakt dat voor deze taak niet uit.
 
-1. Om het werken met je dataframe makkelijker te maken, selecteer alleen de kolommen die je nodig hebt, met de `loc` functie die uit de originele dataframe een groep rijen (als eerste parameter) en kolommen (als tweede parameter) haalt. In het voorbeeld hieronder betekent `:` "alle rijen".
+1. Om eenvoudiger met je dataframe te kunnen werken, selecteer je alleen de kolommen die je nodig hebt met de `loc` functie, die een groep rijen uit de oorspronkelijke dataframe haalt (die als eerste parameter wordt doorgegeven) en kolommen (die als tweede parameter worden doorgegeven). De expressie `:` betekent in het onderstaande voorbeeld "alle rijen".
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### Bepaal vervolgens de gemiddelde prijs van een pompoen
+### Bepaal vervolgens de gemiddelde prijs van pompoenen
 
-Denk na over hoe je de gemiddelde prijs van een pompoen in een bepaalde maand kunt bepalen. Welke kolommen heb je daarvoor nodig? Tip: je hebt er 3 nodig.
+Bedenk hoe je de gemiddelde prijs van een pompoen in een bepaalde maand kunt bepalen. Welke kolommen zou je hiervoor kiezen? Hint: je hebt drie kolommen nodig.
 
-Oplossing: neem het gemiddelde van de kolommen `Low Price` en `High Price` om een nieuwe kolom Price te vullen, en zet de kolom Date om zodat alleen de maand staat. Gelukkig, zoals hierboven gecheckt, ontbreken er geen datums of prijzen.
+Oplossing: neem het gemiddelde van de kolommen `Low Price` en `High Price` om de nieuwe kolom Price te vullen en zet de kolom Date om zodat alleen de maand wordt weergegeven. Gelukkig ontbreken er volgens de bovenstaande controle geen datums of prijzen.
 
-1. Voeg deze code toe om het gemiddelde te berekenen:
+1. Voeg de volgende code toe om het gemiddelde te berekenen:
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@ Oplossing: neem het gemiddelde van de kolommen `Low Price` en `High Price` om ee
 
     ```
 
-   ✅ Voel je vrij om data te printen met `print(month)` om het te controleren.
+   ✅ Je kunt gerust gegevens afdrukken om ze te controleren met `print(month)`.
 
-2. Kopieer je geconverteerde data naar een nieuwe Pandas dataframe:
+2. Kopieer nu je omgezette gegevens naar een nieuwe Pandas-dataframe:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Als je deze dataframe print, zie je een schone, nette dataset waarop je je regressiemodel kunt bouwen.
+    Als je je dataframe afdrukt, zie je een schone, overzichtelijke dataset waarop je je nieuwe regressiemodel kunt bouwen.
 
-### Maar wacht! Hier is iets vreemds
+### Maar wacht! Er klopt iets niet
 
-Als je kijkt naar de `Package` kolom, zie je dat pompoenen in allerlei soorten verpakkingen verkocht worden. Sommige worden verkocht in '1 1/9 bushel' maten, sommige in '1/2 bushel' maten, sommige per pompoen, sommige per pond, en sommige in grote dozen met verschillende breedtes.
+Als je naar de kolom `Package` kijkt, zie je dat pompoenen in allerlei verschillende hoeveelheden worden verkocht. Sommige worden verkocht per maat van '1 1/9 bushel', andere per maat van '1/2 bushel', per pompoen, per pond of in grote dozen met uiteenlopende afmetingen.
 
-> Pompoenen lijken erg moeilijk consistent te wegen.
+> Pompoenen lijken heel moeilijk op een consistente manier te wegen
 
-Als je dieper in de originele data duikt, is het interessant dat alles met `Unit of Sale` 'EACH' of 'PER BIN' ook het `Package` type per inch, per bin, of 'each' heeft. Pompoenen zijn kennelijk erg lastig om consistent te wegen, dus we gaan ze filteren door alleen pompoenen te selecteren met de string 'bushel' in de `Package` kolom.
+Als je de oorspronkelijke gegevens nader bekijkt, is het interessant dat alles met `Unit of Sale` de waarde 'EACH' of 'PER BIN' ook het `Package` type per inch, per bak of 'each' heeft. Pompoenen lijken heel moeilijk op een consistente manier te wegen. Daarom filteren we ze door alleen pompoenen te selecteren met de tekenreeks 'bushel' in hun kolom `Package` .
 
-1. Voeg bovenaan het bestand onder de CSV-import een filter toe:
+1. Voeg bovenaan het bestand, onder de eerste .csv-import, een filter toe:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Als je nu de data print, zie je dat je nu ongeveer 415 regels met pompoenen per bushel krijgt.
+    Als je de gegevens nu afdrukt, zie je dat je alleen de ongeveer 415 rijen krijgt met gegevens over pompoenen die per bushel worden verkocht.
 
-### Maar wacht! Er is nog iets te doen
+### Maar wacht! Er is nog één ding dat je moet doen
 
-Heb je gemerkt dat het aantal bushel per regel verschilt? Je moet de prijzen normaliseren zodat je de prijs per bushel laat zien; doe daarom wat rekenwerk om dit te standaardiseren.
+Is het je opgevallen dat de hoeveelheid per bushel per rij verschilt? Je moet de prijzen normaliseren zodat ze de prijs per bushel weergeven. Doe dus wat berekeningen om ze op een standaardmanier weer te geven.
 
-1. Voeg deze regels toe na de code die de new_pumpkins dataframe maakt:
+1. Voeg deze regels toe na het codeblok waarin de new_pumpkins dataframe wordt gemaakt:
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Heb je gemerkt dat het aantal bushel per regel verschilt? Je moet de prijzen nor
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Volgens [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) hangt het gewicht van een bushel af van het soort product, want het is een volumemaat. "Een bushel tomaten weegt bijvoorbeeld 56 pond... Bladeren en groente nemen meer ruimte in, maar wegen minder, dus een bushel spinazie weegt slechts 20 pond." Het is allemaal vrij ingewikkeld! We doen geen poging een bushel naar pond conversie te maken, maar prijzen puur per bushel. Deze studie over bushels pompoenen toont wel aan hoe belangrijk het is om de aard van je data goed te begrijpen!
+✅ Volgens [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308)hangt het gewicht van een bushel af van het soort product, omdat het een volumemaat is. "Een bushel tomaten hoort bijvoorbeeld 56 pond te wegen... Bladeren en bladgroenten nemen meer ruimte in beslag en wegen minder, dus een bushel spinazie weegt maar 20 pond." Het is allemaal behoorlijk ingewikkeld! Laten we de omrekening van bushel naar pond achterwege laten en in plaats daarvan de prijs per bushel berekenen. Dit onderzoek naar bushels pompoenen laat echter zien hoe belangrijk het is om de aard van je gegevens te begrijpen!
 
-Nu kun je de prijs per eenheid analyseren gebaseerd op hun bushel-maat. Als je de data nogmaals print, zie je dat het gestandaardiseerd is.
+Nu kun je de prijs per eenheid analyseren op basis van de bushelmaat. Als je de gegevens nog een keer afdrukt, zie je dat ze zijn gestandaardiseerd.
 
-✅ Heb je gemerkt dat pompoenen per half bushel erg duur zijn? Kun je bedenken waarom? Tip: kleine pompoenen zijn veel prijziger dan grote, waarschijnlijk omdat er meer kleine pompoenen in een bushel passen, gezien de ongebruikte ruimte die één grote holle pompoen inneemt.
+✅ Is het je opgevallen dat pompoenen die per halve bushel worden verkocht erg duur zijn? Kun je bedenken waarom? Hint: kleine pompoenen zijn veel duurder dan grote, waarschijnlijk omdat er veel meer in een bushel passen, gezien de loze ruimte in één grote, holle pompoen voor taart.
 
 ## Visualisatiestrategieën
 
-Een deel van het werk van een data scientist is het aantonen van de kwaliteit en aard van de data waarmee ze werken. Daartoe maken ze vaak interessante visualisaties, ofwel grafieken, diagrammen en charts die verschillende aspecten van de data laten zien. Zo kunnen ze visueel relaties en gaten tonen die anders moeilijk te ontdekken zijn.
+Een deel van de rol van een datawetenschapper is om de kwaliteit en aard aan te tonen van de gegevens waarmee die werkt. Hiervoor maakt die vaak interessante visualisaties, zoals grafieken en diagrammen, die verschillende aspecten van de gegevens laten zien. Zo kunnen verbanden en hiaten visueel worden weergegeven die anders moeilijk te ontdekken zijn.
 
-[![ML voor beginners - Hoe data visualiseren met Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML voor beginners - Hoe data visualiseren met Matplotlib")
+[![ML voor beginners - Gegevens visualiseren met Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video over het visualiseren van data voor deze les.
+> 🎥 Klik op de afbeelding hierboven voor een korte video waarin wordt uitgelegd hoe je de gegevens voor deze les visualiseert.
 
-Visualisaties kunnen ook helpen bepalen welke machine learning techniek het best bij de data past. Een scatterplot die een lijn volgt, bijvoorbeeld, geeft aan dat de data goed geschikt is voor een lineaire regressie.
+Visualisaties kunnen ook helpen bij het bepalen van de machinelearningtechniek die het meest geschikt is voor de gegevens. Een spreidingsdiagram waarvan de punten ongeveer een lijn volgen, geeft bijvoorbeeld aan dat de gegevens geschikt zijn voor een lineaire regressie.
 
-Een datavisualisatiebibliotheek die goed werkt in Jupyter notebooks is [Matplotlib](https://matplotlib.org/) (die je ook al in de vorige les zag).
+Een bibliotheek voor gegevensvisualisatie die goed werkt in Jupyter-notebooks is [Matplotlib](https://matplotlib.org/) (die je ook in de vorige les hebt gezien).
 
-> Verwerf meer ervaring met datavisualisatie via [deze tutorials](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
+> Doe meer ervaring op met gegevensvisualisatie in [deze tutorials](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Oefening - experimenteer met Matplotlib
+## Oefening - experimenteren met Matplotlib
 
-Probeer eenvoudige grafieken te maken om de nieuwe dataframe die je zojuist hebt gemaakt weer te geven. Wat zou een basis lijngrafiek laten zien?
+Probeer enkele eenvoudige grafieken te maken om de nieuwe dataframe weer te geven die je zojuist hebt gemaakt. Wat zou een eenvoudige lijngrafiek laten zien?
 
-1. Importeer Matplotlib bovenaan het bestand, onder de Pandas import:
+1. Importeer Matplotlib bovenaan het bestand, onder de Pandas-import:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Voer het hele notebook opnieuw uit om te verversen.
-1. Voeg onderaan het notebook een cel toe om de data als boxplot te maken:
+1. Voer het volledige notebook opnieuw uit om het te vernieuwen.
+1. Voeg onderaan het notebook een cel toe om de gegevens als een boxplot weer te geven:
 
     ```python
     price = new_pumpkins.Price
@@ -174,67 +174,66 @@ Probeer eenvoudige grafieken te maken om de nieuwe dataframe die je zojuist hebt
     plt.show()
     ```
 
-    ![Een scatterplot die de relatie prijs tot maand toont](../../../../translated_images/nl/scatterplot.b6868f44cbd2051c.webp)
+    ![Een spreidingsdiagram dat de relatie tussen prijs en maand laat zien](../../../../translated_images/nl/scatterplot.b6868f44cbd2051c.webp)
 
-    Is dit een nuttige grafiek? Verrast je iets eraan?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Het is niet bijzonder nuttig, want het toont alleen je data verspreid in de maanden.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
-### Maak het nuttig
+### Maak de grafiek bruikbaar
 
-Om inzichtelijke grafieken te krijgen, moet je meestal de gegevens groeperen. Laten we proberen een grafiek te maken waarbij de y-as de maanden laat zien, en de data de verdeling ervan toont.
+Om grafieken te maken die bruikbare gegevens laten zien, moet je de gegevens meestal op een of andere manier groeperen. Laten we proberen een grafiek te maken waarin de y-as de maanden weergeeft en de verdeling van de gegevens zichtbaar is.
 
-1. Voeg een cel toe om een gegroepeerde staafgrafiek te maken:
+1. Voeg een cel toe om een gegroepeerd staafdiagram te maken:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Een staafgrafiek die de relatie prijs tot maand toont](../../../../translated_images/nl/barchart.a833ea9194346d76.webp)
+    ![Een staafdiagram dat de relatie tussen prijs en maand laat zien](../../../../translated_images/nl/barchart.a833ea9194346d76.webp)
 
-    Dit is een nuttigere datavisualisatie! Het lijkt erop dat de hoogste prijs voor pompoenen optreedt in september en oktober. Komt dit overeen met je verwachting? Waarom wel of niet?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Oefening - experimenteer met Seaborn
+## Oefening - experimenteren met Seaborn
 
-Matplotlib is krachtig, maar het kan veel code vragen om een gepolijste grafiek te maken. [Seaborn](https://seaborn.pydata.org/) is een bibliotheek gebouwd _bovenop_ Matplotlib, ontworpen voor statistische datavisualisatie. Het werkt direct met Pandas dataframes, hanteert aantrekkelijke standaardstijlen en maakt het mogelijk informatieve grafieken met veel minder code te maken. Omdat Seaborn Matplotlib-objecten teruggeeft, kun je nog steeds alles wat je van Matplotlib weet gebruiken om het resultaat aan te passen.
+Matplotlib is krachtig, maar er kan veel code nodig zijn om een verzorgde grafiek te maken. [Seaborn](https://seaborn.pydata.org/) is een bibliotheek die is gebouwd _boven op_ Matplotlib en is ontworpen voor statistische gegevensvisualisatie. De bibliotheek werkt rechtstreeks met Pandas-dataframes, past aantrekkelijke standaardstijlen toe en laat je met veel minder code informatieve grafieken maken. Omdat Seaborn Matplotlib-objecten retourneert, kun je nog steeds alles wat je al over Matplotlib weet gebruiken om het resultaat verder aan te passen.
 
-> Als je Seaborn nog niet geïnstalleerd hebt, installeer het dan met `pip install seaborn`.
+> Als Seaborn nog niet is geïnstalleerd, installeer het dan met `pip install seaborn`.
 
-1. Importeer Seaborn bovenaan het notebook, onder de andere imports. Het wordt conventioneel geïmporteerd als `sns`:
+1. Importeer Seaborn bovenaan het notebook, onder de andere imports. Volgens de conventie wordt het geïmporteerd als `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Scatterplots om relaties te tonen
+### Spreidingsdiagrammen om verbanden te tonen
 
-Een groot deel van het verkennen van data vóór het bouwen van een model is het zoeken naar _relaties_ tussen variabelen. Een [scatterplot](https://nl.wikipedia.org/wiki/Scatterplot_(grafiek)) is daarvoor een van de beste hulpmiddelen: als de punten op een lijn lijken te vallen, zijn de twee variabelen mogelijk gecorreleerd, wat een goed teken is dat een lineair regressiemodel kan werken.
+Een belangrijk onderdeel van het verkennen van gegevens voordat je een model bouwt, is zoeken naar _verbanden_ tussen variabelen. Een [spreidingsdiagram](https://en.wikipedia.org/wiki/Scatter_plot) is hiervoor een van de beste hulpmiddelen: als de punten een lijn lijken te volgen, kunnen de twee variabelen gecorreleerd zijn. Dat is een goed teken dat een lineair regressiemodel zou kunnen werken.
 
-1. Maak de prijs-tot-maand scatterplot opnieuw, dit keer met Seaborns [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relationele plot), die direct met je dataframekolommen werkt:
+1. Maak het spreidingsdiagram van prijs tegenover maand van eerder opnieuw, maar gebruik dit keer Seaborns [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relatieplot), die rechtstreeks met de kolommen van je dataframe werkt:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Een Seaborn scatterplot die prijs tot maand relatie toont](../../../../translated_images/nl/relplot.a03837d8f0329cec.webp)
+    ![Een Seaborn-spreidingsdiagram dat de relatie tussen prijs en maand laat zien](../../../../translated_images/nl/relplot.a03837d8f0329cec.webp)
 
-    Let op hoe je de _kolomnamen_ en de dataframe doorgeeft, en Seaborn regelt automatisch de aslabels.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Je kunt overschakelen naar een lijngrafiek door `kind="line"` door te geven. Seaborn tekent zelfs een schaduwband die het betrouwbaarheidsinterval rond de lijn toont:
+2. Je kunt overschakelen naar een lijngrafiek door `kind="line"`door te geven. Seaborn tekent zelfs een gearceerde band die het betrouwbaarheidsinterval rond de lijn weergeeft:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Een Seaborn lijngrafiek die prijs tot maand relatie toont](../../../../translated_images/nl/lineplot.f9034ba47b1e30ee.webp)
+    ![Een Seaborn-lijngrafiek die de relatie tussen prijs en maand laat zien](../../../../translated_images/nl/lineplot.f9034ba47b1e30ee.webp)
 
-    Deze data is vrij ruisend, dus een lijngrafiek is hier niet de duidelijkste keuze — maar het laat zien hoe makkelijk je in Seaborn van grafiektype kunt wisselen.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
-### Staafgrafieken om verdelingen te tonen
+### Staafdiagrammen om verdelingen weer te geven
 
-
-Eerder groepeerde je de gegevens handmatig om een staafdiagram te maken met Matplotlib. Seaborns [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (categorische plot) kan de groepering en aggregatie voor je doen. Standaard toont `kind="bar"` het gemiddelde van elke categorie samen met een zwarte lijn die het betrouwbaarheidsinterval aangeeft.
+Eerder heb je de gegevens handmatig gegroepeerd om met Matplotlib een staafdiagram te maken. De catplot van Seaborn [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (categorische grafiek) kan het groeperen en aggregeren voor je doen. Standaard `kind="bar"` toont deze het gemiddelde van elke categorie, samen met een zwarte lijn die het betrouwbaarheidsinterval aangeeft.
 
 1. Maak een staafdiagram van de gemiddelde prijs per maand:
 
@@ -242,49 +241,49 @@ Eerder groepeerde je de gegevens handmatig om een staafdiagram te maken met Matp
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Een Seaborn staafdiagram dat de prijsverdeling per maand toont](../../../../translated_images/nl/catplot.e73fc35fdf96242b.webp)
+    ![Een staafdiagram van Seaborn dat de prijsverdeling per maand weergeeft](../../../../translated_images/nl/catplot.e73fc35fdf96242b.webp)
 
-    Dit bevestigt wat je al zag met Matplotlib — prijzen pieken rond september en oktober — maar Seaborn visualiseert ook hoeveel de prijs _varieert_ binnen elke maand.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Heatmaps om correlaties te tonen
+### Heatmaps om correlaties weer te geven
 
-Scatterplots vergelijken telkens twee variabelen. Wanneer je meerdere numerieke kolommen hebt, laat een [heatmap](https://en.wikipedia.org/wiki/Heat_map) je de sterkte van de relatie tussen _elk_ paar kolommen tegelijk zien. Dit is een gebruikelijke manier om te zien welke kenmerken het meest gecorreleerd zijn voordat je kiest wat je in een model stopt (en hetzelfde soort grafiek wordt later gebruikt om verwarringsmatrices in classificatie weer te geven).
+Spreidingsdiagrammen vergelijken telkens twee variabelen. Als je meerdere numerieke kolommen hebt, kun je met een [heatmap](https://en.wikipedia.org/wiki/Heat_map) de sterkte van de relatie tussen _elk_ paar kolommen tegelijk bekijken. Dit is een gebruikelijke manier om te zien welke kenmerken het sterkst correleren voordat je kiest welke je aan een model wilt aanbieden (en later wordt hetzelfde type diagram gebruikt om verwarringsmatrices bij classificatie weer te geven).
 
-1. Bouw een correlatiematrix met Pandas en teken deze daarna met Seaborns [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). De optie `annot=True` toont de correlatiewaarden in elke cel:
+1. Bouw met Pandas een correlatiematrix en teken deze vervolgens met Seaborns [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). De `annot=True` optie toont de correlatiewaarden in elke cel:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Een Seaborn heatmap die correlaties tussen de numerieke kolommen toont](../../../../translated_images/nl/heatmap.bd98dce43b404c57.webp)
+    ![Een heatmap van Seaborn met correlaties tussen de numerieke kolommen](../../../../translated_images/nl/heatmap.bd98dce43b404c57.webp)
 
-    Waarden dichtbij `1` (of `-1`) betekenen dat de kolommen sterk _lineair_ gecorreleerd zijn. Merk op hoe `Low Price` en `High Price` bijna perfect gecorreleerd zijn. `Month` daarentegen toont slechts een zwakke lineaire correlatie met de prijs — ook al onthulde het staafdiagram hierboven een duidelijke seizoenspiek in september en oktober. Dat is een belangrijke les: de correlatiecoëfficiënt meet alleen _rechte-lijn_ relaties, dus kan seizoensgebonden of anderszins niet-lineaire patronen missen. ✅ Waarom is het nuttig om zowel een heatmap *als* grafieken zoals het staafdiagram te bekijken voordat je beslist welke kolommen je gebruikt?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib of Seaborn?
 
-Beide bibliotheken zijn de moeite waard om te kennen:
+Het is de moeite waard om beide bibliotheken te kennen:
 
-- **Matplotlib** geeft je fijne controle over elk element van een grafiek en is de basis waar bijna elke andere Python-plotbibliotheek op bouwt.
-- **Seaborn** biedt hoger-niveau functies en aantrekkelijke standaardinstellingen voor statistische grafieken, werkt rechtstreeks met dataframes, en is vaak sneller voor verkennende data-analyse.
+- **Matplotlib** biedt je nauwkeurige controle over elk onderdeel van een diagram en vormt de basis waarop vrijwel elke andere Python-visualisatiebibliotheek is gebouwd.
+- **Seaborn** biedt functies op een hoger niveau en aantrekkelijke standaardinstellingen voor statistische diagrammen, werkt rechtstreeks met dataframes en is vaak sneller voor verkennende data-analyse.
 
-Een gangbare werkwijze is om Seaborn te gebruiken om snel je data te verkennen en daarna naar Matplotlib te schakelen als je de details moet aanpassen.
+Een gebruikelijke werkwijze is om Seaborn te gebruiken om je gegevens snel te verkennen en vervolgens over te stappen op Matplotlib wanneer je de details wilt aanpassen.
 
 ---
 
 ## 🚀Uitdaging
 
-Verken de verschillende soorten visualisaties die Matplotlib en Seaborn bieden. Welke types zijn het meest geschikt voor regressieproblemen?
+Verken de verschillende soorten visualisaties die Matplotlib en Seaborn bieden. Welke soorten zijn het meest geschikt voor regressieproblemen?
 
-## [Quiz na de lezing](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na het college](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Bekijk de vele manieren om data te visualiseren. Maak een lijst van de beschikbare bibliotheken en noteer welke het beste zijn voor bepaalde soorten taken, bijvoorbeeld 2D-visualisaties versus 3D-visualisaties. Wat ontdek je?
+Bekijk de vele manieren om gegevens te visualiseren. Maak een lijst van de verschillende beschikbare bibliotheken en noteer welke het geschiktst zijn voor bepaalde soorten taken, bijvoorbeeld 2D- versus 3D-visualisaties. Wat ontdek je?
 
 ## Opdracht
 
-[Verkenning van visualisatie](assignment.md)
+[Visualisatie verkennen](assignment.md)
 
 ---
 

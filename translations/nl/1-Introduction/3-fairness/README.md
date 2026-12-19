@@ -1,154 +1,154 @@
-# Machine Learning-oplossingen bouwen met verantwoorde AI
+# Oplossingen voor machine learning bouwen met verantwoorde AI
  
-![Samenvatting van verantwoorde AI in Machine Learning in een sketchnote](../../../../translated_images/nl/ml-fairness.ef296ebec6afc98a.webp)
+![Samenvatting van verantwoorde AI in machine learning in een sketchnote](../../../../translated_images/nl/ml-fairness.ef296ebec6afc98a.webp)
 > Sketchnote door [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pre-college quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
-## Introductie
+## Inleiding
 
-In dit curriculum ga je ontdekken hoe machine learning onze dagelijkse levens kan beïnvloeden en al beïnvloedt. Zelfs nu zijn systemen en modellen betrokken bij dagelijkse beslissingen, zoals diagnoses in de gezondheidszorg, lening goedkeuringen of het opsporen van fraude. Daarom is het belangrijk dat deze modellen goed functioneren om uitkomsten te leveren die betrouwbaar zijn. Net als elke softwaretoepassing zullen AI-systemen soms niet aan verwachtingen voldoen of een ongewenste uitkomst hebben. Daarom is het essentieel om het gedrag van een AI-model te kunnen begrijpen en uitleggen.
+In dit curriculum ontdek je hoe machine learning ons dagelijks leven beïnvloedt en kan beïnvloeden. Zelfs nu zijn systemen en modellen betrokken bij dagelijkse besluitvorming, zoals diagnoses in de gezondheidszorg, goedkeuring van leningen of fraudedetectie. Daarom is het belangrijk dat deze modellen goed werken en betrouwbare resultaten opleveren. Net als elke softwaretoepassing kunnen AI-systemen niet aan de verwachtingen voldoen of een ongewenst resultaat opleveren. Daarom is het essentieel dat we het gedrag van een AI-model kunnen begrijpen en uitleggen. 
 
-Stel je voor wat er kan gebeuren als de data die je gebruikt om deze modellen te bouwen bepaalde demografische groepen mist, zoals ras, geslacht, politieke opvatting, religie, of die groepen onevenredig vertegenwoordigt. Wat als de output van het model wordt geïnterpreteerd als bevooroordeeld ten gunste van een bepaalde demografie? Wat is de consequentie voor de toepassing? Daarnaast, wat gebeurt er wanneer het model een nadelige uitkomst heeft en schadelijk is voor mensen? Wie is verantwoordelijk voor het gedrag van AI-systemen? Dit zijn enkele vragen die we in dit curriculum zullen onderzoeken.
+Stel je voor wat er kan gebeuren als de gegevens waarmee je deze modellen bouwt bepaalde demografische groepen, zoals groepen op basis van ras, gender, politieke opvattingen of religie, niet bevatten of juist onevenredig sterk vertegenwoordigen. En wat als de uitvoer van het model zo wordt geïnterpreteerd dat die bepaalde demografische groepen bevoordeelt? Wat zijn de gevolgen voor de toepassing? En wat gebeurt er als het model een ongunstig resultaat oplevert dat mensen schaadt? Wie is verantwoordelijk voor het gedrag van AI-systemen? Dit zijn enkele vragen die we in dit curriculum onderzoeken. 
 
-In deze les zul je:
+In deze les ga je: 
 
-- Je bewust maken van het belang van eerlijkheid in machine learning en aan eerlijkheid gerelateerde schade.
-- Vertrouwd raken met de praktijk van het verkennen van uitschieters en ongewone scenario's om betrouwbaarheid en veiligheid te waarborgen.
-- Inzicht krijgen in de noodzaak om iedereen te versterken door inclusieve systemen te ontwerpen.
-- Verkennen hoe belangrijk het is om privacy en veiligheid van data en mensen te beschermen.
-- Het belang inzien van een transparante aanpak om het gedrag van AI-modellen uit te leggen.
-- Rekening houden met hoe verantwoordelijkheid essentieel is voor het opbouwen van vertrouwen in AI-systemen.
+- je bewust worden van het belang van eerlijkheid in machine learning en van schade die met oneerlijkheid verband houdt.
+- kennismaken met het onderzoeken van uitschieters en ongebruikelijke scenario's om betrouwbaarheid en veiligheid te waarborgen
+- inzicht krijgen in de noodzaak om iedereen mogelijkheden te bieden door inclusieve systemen te ontwerpen
+- onderzoeken hoe belangrijk het is om de privacy en beveiliging van gegevens en mensen te beschermen
+- zien hoe belangrijk een aanpak met een glazen doos is om het gedrag van AI-modellen uit te leggen
+- beseffen hoe essentieel verantwoordelijkheid is voor het opbouwen van vertrouwen in AI-systemen
 
-## Vereisten
+## Vereiste voorkennis
 
-Als vereiste volg je het leertraject "Principes van verantwoorde AI" en bekijk je de onderstaande video over dit onderwerp:
+Volg als voorbereiding het leerpad "Responsible AI Principles" en bekijk de onderstaande video over dit onderwerp:
 
-Leer meer over Verantwoorde AI door dit [Leertraject](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott) te volgen
+Lees meer over verantwoorde AI door dit [leerpad te volgen](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoft's Benadering van Verantwoorde AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Benadering van Verantwoorde AI")
+[![De aanpak van Microsoft voor verantwoorde AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klik op de afbeelding hierboven voor een video: Microsoft's Benadering van Verantwoorde AI
+> 🎥 Klik op de afbeelding hierboven voor een video: De aanpak van Microsoft voor verantwoorde AI
 
 ## Eerlijkheid
 
-AI-systemen moeten iedereen eerlijk behandelen en voorkomen dat vergelijkbare groepen mensen op verschillende manieren worden getroffen. Bijvoorbeeld, wanneer AI-systemen advies geven over medische behandeling, leningaanvragen of werkgelegenheid, zouden ze aan iedereen met vergelijkbare symptomen, financiële omstandigheden of professionele kwalificaties dezelfde aanbevelingen moeten doen. Wij mensen dragen allemaal aangeboren vooroordelen mee die onze beslissingen en acties beïnvloeden. Deze vooroordelen kunnen zichtbaar zijn in de data die we gebruiken om AI-systemen te trainen. Soms gebeurt zo’n manipulatie onbedoeld. Het is vaak moeilijk bewust te weten wanneer je vooringenomenheid in data introduceert.
+AI-systemen moeten iedereen eerlijk behandelen en voorkomen dat vergelijkbare groepen mensen op verschillende manieren worden beïnvloed. Wanneer AI-systemen bijvoorbeeld advies geven over medische behandelingen, leningaanvragen of werkgelegenheid, moeten ze dezelfde aanbevelingen doen aan iedereen met vergelijkbare symptomen, financiële omstandigheden of beroepskwalificaties. Ieder van ons draagt aangeleerde vooroordelen met zich mee die onze beslissingen en handelingen beïnvloeden. Deze vooroordelen kunnen zichtbaar zijn in de gegevens die we gebruiken om AI-systemen te trainen. Dit soort manipulatie kan soms onbedoeld plaatsvinden. Vaak is het moeilijk om bewust te herkennen wanneer je vooroordelen in gegevens introduceert. 
 
-**“Oneerlijkheid”** omvat negatieve gevolgen, of “schade”, voor een groep mensen, zoals die gedefinieerd worden op basis van ras, geslacht, leeftijd of handicapstatus. De belangrijkste aan eerlijkheid gerelateerde schade kan worden ingedeeld als:
+**“Oneerlijkheid”** heeft negatieve gevolgen, oftewel "schade", voor een groep mensen, bijvoorbeeld mensen die worden ingedeeld op basis van ras, gender, leeftijd of een beperking. De belangrijkste vormen van schade die verband houden met eerlijkheid kunnen als volgt worden ingedeeld: 
 
-- **Toewijzing**, als bijvoorbeeld een geslacht of etniciteit wordt bevoordeeld boven een ander.
-- **Kwaliteit van de dienstverlening**. Als je de data traint voor één specifiek scenario, terwijl de werkelijkheid veel complexer is, leidt dat tot een slecht presterende dienst. Bijvoorbeeld, een handzeepdispenser die mensen met een donkere huid blijkbaar niet kon detecteren. [Referentie](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Vernedering**. Onterecht bekritiseren en labelen van iets of iemand. Bijvoorbeeld, een beeldlabeltechnologie die berucht was omdat hij afbeeldingen van donkergekleurde mensen verkeerd labelde als gorilla's.
-- **Over- of ondervertegenwoordiging**. Het idee dat een bepaalde groep niet zichtbaar is in een bepaald beroep, en dat elke dienst of functie die dat blijft promoten bijdraagt aan schade.
-- **Stereotypering**. Het associëren van een bepaalde groep met vooraf toegewezen kenmerken. Bijvoorbeeld, een taalvertalingssysteem tussen Engels en Turks kan onnauwkeurigheden hebben door woorden met stereotiepe associaties met geslacht.
+- **Toewijzing**, als bijvoorbeeld het ene gender of de ene etniciteit wordt bevoordeeld boven het andere.
+- **Kwaliteit van dienstverlening**. Als je de gegevens traint voor één specifieke situatie terwijl de werkelijkheid veel complexer is, leidt dat tot een slecht presterende dienst. Een handzeepdispenser leek bijvoorbeeld mensen met een donkere huid niet te kunnen detecteren. [Referentie](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Kleineereren**. Iets of iemand onterecht bekritiseren en bestempelen. Zo bestempelde technologie voor het labelen van afbeeldingen berucht genoeg afbeeldingen van mensen met een donkere huid ten onrechte als afbeeldingen van gorilla's.
+- **Over- of ondervertegenwoordiging**. Het gaat erom dat een bepaalde groep niet in een bepaald beroep voorkomt; elke dienst of functie die dat blijft bevorderen, draagt bij aan schade.
+- **Stereotypering**. Een bepaalde groep associëren met vooraf vastgestelde kenmerken. Een vertaalsysteem tussen Engels en Turks kan bijvoorbeeld onnauwkeurig zijn door woorden die stereotypische associaties met gender hebben.
 
-![vertaling naar Turks](../../../../translated_images/nl/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
-> vertaling naar Turks
+![vertaling naar het Turks](../../../../translated_images/nl/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
+> vertaling naar het Turks
 
-![terugvertaling naar Engels](../../../../translated_images/nl/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
-> terugvertaling naar Engels
+![vertaling terug naar het Engels](../../../../translated_images/nl/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
+> vertaling terug naar het Engels
 
-Bij het ontwerpen en testen van AI-systemen moeten we ervoor zorgen dat AI eerlijk is en niet geprogrammeerd om bevooroordeelde of discriminerende beslissingen te nemen, wat mensen ook verboden is. Het waarborgen van eerlijkheid in AI en machine learning blijft een complexe sociotechnische uitdaging.
+Bij het ontwerpen en testen van AI-systemen moeten we ervoor zorgen dat AI eerlijk is en niet is geprogrammeerd om bevooroordeelde of discriminerende beslissingen te nemen, iets wat mensen ook niet mogen doen. Eerlijkheid in AI en machine learning waarborgen blijft een complexe sociotechnische uitdaging. 
 
 ### Betrouwbaarheid en veiligheid
 
-Om vertrouwen op te bouwen, moeten AI-systemen betrouwbaar, veilig en consistent zijn onder normale en onverwachte omstandigheden. Het is belangrijk om te weten hoe AI-systemen zich gedragen in diverse situaties, vooral als het om uitschieters gaat. Bij het bouwen van AI-oplossingen moet er veel aandacht zijn voor het omgaan met de verschillende omstandigheden die de AI-oplossingen zullen tegenkomen. Bijvoorbeeld, een zelfrijdende auto moet de veiligheid van mensen als hoogste prioriteit stellen. Daarom moet de AI die de auto aandrijft alle mogelijke scenario’s overwegen zoals nacht, onweersbuien of sneeuwstormen, kinderen die de straat oversteken, huisdieren, wegwerkzaamheden, enzovoort. Hoe goed een AI-systeem betrouwbaar en veilig een breed scala aan omstandigheden kan hanteren, weerspiegelt het niveau van anticipatie dat de datawetenschapper of AI-ontwikkelaar in het ontwerp of testen van het systeem heeft meegenomen.
+Om vertrouwen op te bouwen, moeten AI-systemen betrouwbaar, veilig en consistent zijn onder normale én onverwachte omstandigheden. Het is belangrijk te weten hoe AI-systemen zich in uiteenlopende situaties gedragen, vooral bij uitschieters. Bij het bouwen van AI-oplossingen moet er veel aandacht zijn voor het omgaan met een breed scala aan omstandigheden waarmee die oplossingen te maken kunnen krijgen. Zo moet een zelfrijdende auto de veiligheid van mensen vooropstellen. De AI die de auto aanstuurt, moet daarom rekening houden met alle mogelijke scenario's die de auto kan tegenkomen, zoals nachtelijke omstandigheden, onweersbuien of sneeuwstormen, kinderen die de straat oprennen, huisdieren, wegwerkzaamheden enzovoort. Hoe goed een AI-systeem betrouwbaar en veilig met een breed scala aan omstandigheden kan omgaan, weerspiegelt in hoeverre de datawetenschapper of AI-ontwikkelaar daar tijdens het ontwerpen of testen van het systeem rekening mee heeft gehouden.  
 
 > [🎥 Klik hier voor een video: Betrouwbaarheid en veiligheid in AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Inclusiviteit
 
-AI-systemen moeten worden ontworpen om iedereen te betrekken en te versterken. Bij het ontwerpen en implementeren van AI-systemen identificeren datawetenschappers en AI-ontwikkelaars potentiële barrières in het systeem die er onbedoeld toe kunnen leiden dat mensen worden uitgesloten. Bijvoorbeeld, er zijn 1 miljard mensen met een handicap wereldwijd. Met de vooruitgang van AI kunnen zij makkelijker toegang krijgen tot een breed scala aan informatie en kansen in hun dagelijks leven. Door barrières aan te pakken ontstaan kansen om te innoveren en AI-producten te ontwikkelen met betere ervaringen die iedereen ten goede komen.
+AI-systemen moeten zo worden ontworpen dat iedereen eraan kan deelnemen en er baat bij kan hebben. Bij het ontwerpen en implementeren van AI-systemen brengen datawetenschappers en AI-ontwikkelaars mogelijke barrières in het systeem in kaart en pakken ze die aan, zodat mensen niet onbedoeld worden buitengesloten. Wereldwijd leven er bijvoorbeeld 1 miljard mensen met een beperking. Dankzij de vooruitgang in AI kunnen zij in hun dagelijks leven gemakkelijker toegang krijgen tot een breed scala aan informatie en mogelijkheden. Door barrières aan te pakken, ontstaan kansen om AI-producten te innoveren en te ontwikkelen die betere ervaringen bieden en iedereen ten goede komen. 
 
 > [🎥 Klik hier voor een video: Inclusiviteit in AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Beveiliging en privacy
+### Beveiliging en privacy 
 
-AI-systemen moeten veilig zijn en de privacy van mensen respecteren. Mensen hebben minder vertrouwen in systemen die hun privacy, informatie of leven in gevaar brengen. Bij het trainen van machine learning-modellen vertrouwen we op data om de beste resultaten te produceren. Daarbij moeten de oorsprong van de data en de integriteit in overweging worden genomen. Bijvoorbeeld, was de data door gebruikers ingediend of publiekelijk beschikbaar? Vervolgens is het cruciaal om AI-systemen te ontwikkelen die vertrouwelijke informatie kunnen beschermen en bestand zijn tegen aanvallen. Naarmate AI steeds vaker wordt gebruikt, wordt het beschermen van privacy en het beveiligen van belangrijke persoonlijke en zakelijke informatie steeds kritischer en complexer. Privacy- en databeveiligingskwesties vereisen bijzondere aandacht in AI, omdat toegang tot data essentieel is voor AI-systemen om nauwkeurige en geïnformeerde voorspellingen en beslissingen over mensen te maken.
+AI-systemen moeten veilig zijn en de privacy van mensen respecteren. Mensen hebben minder vertrouwen in systemen die hun privacy, gegevens of leven in gevaar brengen. Bij het trainen van machinelearningmodellen vertrouwen we op gegevens om de beste resultaten te behalen. Daarbij moeten we rekening houden met de herkomst en integriteit van die gegevens. Zijn de gegevens bijvoorbeeld door gebruikers aangeleverd of openbaar beschikbaar? Vervolgens is het bij het werken met de gegevens cruciaal om AI-systemen te ontwikkelen die vertrouwelijke informatie beschermen en bestand zijn tegen aanvallen. Nu AI steeds vaker wordt toegepast, wordt het beschermen van privacy en het beveiligen van belangrijke persoonlijke en zakelijke informatie steeds belangrijker en complexer. Privacy- en gegevensbeveiliging verdienen bij AI extra aandacht, omdat toegang tot gegevens essentieel is om AI-systemen nauwkeurige en goed onderbouwde voorspellingen en beslissingen over mensen te laten doen. 
 
 > [🎥 Klik hier voor een video: Beveiliging in AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Als sector hebben we aanzienlijke vooruitgang geboekt op het gebied van privacy & beveiliging, mede dankzij regelgeving zoals de GDPR (Algemene Verordening Gegevensbescherming).
-- Toch moeten we bij AI-systemen de spanning erkennen tussen de behoefte aan meer persoonlijke gegevens om systemen persoonlijker en effectiever te maken – en privacy.
-- Net zoals bij de opkomst van verbonden computers met internet, zien we ook een sterke toename van beveiligingsproblemen gerelateerd aan AI.
-- Tegelijkertijd wordt AI ook ingezet om beveiliging te verbeteren. Bijvoorbeeld, de meeste moderne antivirusprogramma’s worden tegenwoordig aangestuurd door AI-heuristieken.
-- We moeten ervoor zorgen dat onze Data Science-processen harmonieus samengaan met de nieuwste privacy- en beveiligingspraktijken.
+- Als sector hebben we aanzienlijke vooruitgang geboekt op het gebied van privacy en beveiliging, grotendeels dankzij regelgeving zoals de AVG (Algemene verordening gegevensbescherming). 
+- Toch moeten we bij AI-systemen de spanning erkennen tussen enerzijds de behoefte aan meer persoonlijke gegevens om systemen persoonlijker en effectiever te maken en anderzijds privacy. 
+- Net als bij de opkomst van computers die met internet verbonden zijn, zien we ook een sterke toename van beveiligingsproblemen rond AI. 
+- Tegelijkertijd zien we dat AI wordt ingezet om de beveiliging te verbeteren. Zo worden de meeste moderne antivirusscanners tegenwoordig aangestuurd door AI-heuristieken. 
+- We moeten ervoor zorgen dat onze data science-processen naadloos aansluiten op de nieuwste privacy- en beveiligingspraktijken. 
 
 
 ### Transparantie
-AI-systemen moeten begrijpelijk zijn. Een cruciaal onderdeel van transparantie is het uitleggen van het gedrag van AI-systemen en hun componenten. Om het begrip van AI-systemen te verbeteren, moeten belanghebbenden begrijpen hoe en waarom ze functioneren, zodat zij mogelijke prestatieproblemen, veiligheids- en privacyzorgen, vooroordelen, uitsluitingspraktijken of onbedoelde uitkomsten kunnen identificeren. We vinden ook dat degenen die AI-systemen gebruiken eerlijk en open moeten zijn over wanneer, waarom, en hoe zij ervoor kiezen deze in te zetten. Evenals over de beperkingen van de systemen die zij gebruiken. Bijvoorbeeld, als een bank een AI-systeem gebruikt ter ondersteuning van haar consumentenkredietbeslissingen, is het belangrijk de uitkomsten te onderzoeken en te begrijpen welke data de aanbevelingen van het systeem beïnvloeden. Overheden beginnen AI te reguleren in diverse sectoren, dus datawetenschappers en organisaties moeten kunnen uitleggen of een AI-systeem aan de regelgeving voldoet, vooral wanneer er een ongewenste uitkomst is.
+AI-systemen moeten begrijpelijk zijn. Een cruciaal onderdeel van transparantie is het uitleggen van het gedrag van AI-systemen en hun onderdelen. Om AI-systemen beter te begrijpen, moeten belanghebbenden begrijpen hoe en waarom ze werken, zodat ze mogelijke problemen met de prestaties, zorgen over veiligheid en privacy, vooroordelen, uitsluitingspraktijken of onbedoelde resultaten kunnen herkennen. We vinden ook dat gebruikers van AI-systemen eerlijk en open moeten zijn over wanneer, waarom en hoe ze ervoor kiezen deze in te zetten, en over de beperkingen van de systemen die ze gebruiken. Als een bank bijvoorbeeld een AI-systeem gebruikt ter ondersteuning van beslissingen over consumentenkrediet, is het belangrijk de resultaten te onderzoeken en te begrijpen welke gegevens de aanbevelingen van het systeem beïnvloeden. Overheden beginnen AI in verschillende sectoren te reguleren. Daarom moeten datawetenschappers en organisaties uitleggen of een AI-systeem aan de wettelijke vereisten voldoet, vooral wanneer er een ongewenst resultaat is. 
 
 > [🎥 Klik hier voor een video: Transparantie in AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Omdat AI-systemen zo complex zijn, is het moeilijk te begrijpen hoe ze werken en de resultaten te interpreteren.
-- Dit gebrek aan begrip beïnvloedt hoe deze systemen worden beheerd, operationeel gemaakt en gedocumenteerd.
-- Dit gebrek aan begrip beïnvloedt belangrijker nog de beslissingen die worden genomen op basis van de resultaten die deze systemen produceren.
+- Omdat AI-systemen zo complex zijn, is het moeilijk te begrijpen hoe ze werken en de resultaten te interpreteren. 
+- Dit gebrek aan inzicht beïnvloedt de manier waarop deze systemen worden beheerd, operationeel worden ingezet en gedocumenteerd. 
+- Belangrijker nog: dit gebrek aan inzicht beïnvloedt de beslissingen die worden genomen op basis van de resultaten van deze systemen. 
 
-### Verantwoordingsplicht
+### Verantwoordingsplicht 
  
-De mensen die AI-systemen ontwerpen en inzetten moeten verantwoordelijk zijn voor hoe hun systemen functioneren. De noodzaak van verantwoordelijkheid is bijzonder cruciaal bij gevoelige technologieën zoals gezichtsherkenning. Onlangs is de vraag naar gezichtsherkenningstechnologie toegenomen, vooral van wetshandhavingsinstanties die de potentie van de technologie zien bij toepassingen zoals het vinden van vermiste kinderen. Echter, deze technologieën zouden ook door een overheid kunnen worden gebruikt om de fundamentele vrijheden van burgers in gevaar te brengen, bijvoorbeeld door continue bewaking van specifieke individuen mogelijk te maken. Daarom moeten datawetenschappers en organisaties verantwoordelijk zijn voor hoe hun AI-systeem individuen of de samenleving beïnvloedt.
+De mensen die AI-systemen ontwerpen en implementeren, moeten verantwoording afleggen over de werking van hun systemen. Die verantwoordingsplicht is vooral cruciaal bij gevoelige technologieën zoals gezichtsherkenning. De vraag naar gezichtsherkenningstechnologie is de laatste tijd toegenomen, vooral bij rechtshandhavingsinstanties die mogelijkheden zien voor toepassingen zoals het opsporen van vermiste kinderen. Deze technologieën kunnen echter door een overheid worden misbruikt om de fundamentele vrijheden van burgers in gevaar te brengen, bijvoorbeeld door voortdurende bewaking van specifieke personen mogelijk te maken. Datawetenschappers en organisaties moeten daarom verantwoordelijkheid nemen voor de invloed van hun AI-systemen op individuen en de samenleving.
 
-[![Toonaangevende AI-onderzoeker waarschuwt voor massale surveillance door gezichtsherkenning](../../../../translated_images/nl/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Benadering van Verantwoorde AI")
+[![Vooraanstaand AI-onderzoeker waarschuwt voor massasurveillance met gezichtsherkenning](../../../../translated_images/nl/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klik op de afbeelding hierboven voor een video: Waarschuwingen over massale surveillance via gezichtsherkenning
+> 🎥 Klik op de afbeelding hierboven voor een video: Waarschuwingen voor massasurveillance met gezichtsherkenning 
 
-Uiteindelijk is een van de belangrijkste vragen voor onze generatie, als de eerste generatie die AI naar de maatschappij brengt, hoe ervoor te zorgen dat computers verantwoordelijk blijven aan mensen en hoe te verzekeren dat de mensen die computers ontwerpen verantwoordelijk blijven aan iedereen.
+Een van de belangrijkste vragen voor onze generatie, de eerste die AI in de samenleving introduceert, is uiteindelijk hoe we ervoor zorgen dat computers verantwoording blijven afleggen aan mensen en dat de mensen die computers ontwerpen verantwoording blijven afleggen aan alle anderen.
 
-## Effectbeoordeling
+## Impactbeoordeling 
 
-Voordat je een machine learning-model traint, is het belangrijk een effectbeoordeling uit te voeren om het doel van het AI-systeem te begrijpen; wat het beoogde gebruik is; waar het zal worden ingezet; en wie met het systeem zal interacteren. Dit is nuttig voor beoordelaar(s) of testers om te weten welke factoren ze moeten overwegen bij het identificeren van potentiële risico’s en verwachtte gevolgen.
+Voordat je een machinelearningmodel traint, is het belangrijk een impactbeoordeling uit te voeren om het doel van het AI-systeem te begrijpen: waarvoor het bedoeld is, waar het wordt ingezet en wie ermee te maken krijgt. Dit helpt beoordelaar(s) of testers die het systeem evalueren om te bepalen met welke factoren ze rekening moeten houden bij het vaststellen van mogelijke risico's en verwachte gevolgen.
 
-De volgende aandachtsgebieden gelden bij het uitvoeren van een effectbeoordeling:
+Bij een impactbeoordeling ligt de aandacht op de volgende gebieden:
 
-* **Nadelig effect op individuen**. Bewust zijn van beperkingen of vereisten, ongeoorloofd gebruik of bekende beperkingen die de prestaties van het systeem belemmeren, is cruciaal om te voorkomen dat het systeem op een schadelijke manier wordt gebruikt.
-* **Datavereisten**. Inzicht krijgen in hoe en waar het systeem data gebruikt stelt beoordelaars in staat eventuele data-eisen te onderzoeken (bijv. GDPR- of HIPAA-gegevensregels). Evalueer ook of de bron of hoeveelheid data voldoende is voor training.
-* **Samenvatting van effecten**. Verzamel een lijst van potentiële schadelijke gevolgen die mochten ontstaan door het gebruik van het systeem. Tijdens de ML-levenscyclus moet je controleren of de geïdentificeerde problemen worden verminderd of aangepakt.
-* **Toepasselijke doelen** voor elk van de zes kernprincipes. Beoordeel of de doelen van elk principe zijn behaald en of er hiaten zijn.
-
-
-## Debuggen met verantwoorde AI
-
-Net als bij het debuggen van een softwaretoepassing is het debuggen van een AI-systeem een noodzakelijke procedure om problemen in het systeem te identificeren en op te lossen. Er zijn veel factoren die ervoor kunnen zorgen dat een model niet presteert zoals verwacht of verantwoord. De meeste traditionele modelprestatie-metrieken zijn kwantitatieve samenvattingen van de prestatie van een model, maar die zijn niet voldoende om te analyseren hoe een model de principes van verantwoorde AI schendt. Bovendien is een machine learning-model een black box, wat het moeilijk maakt te begrijpen wat de uitkomst drijft of uitleg te geven wanneer het een fout maakt. Later in deze cursus leren we hoe het Responsible AI-dashboard helpt bij het debuggen van AI-systemen. Het dashboard biedt een holistisch hulpmiddel voor datawetenschappers en AI-ontwikkelaars om:
-
-* **Foutanalyse**. Om de verdeling van fouten van het model te identificeren die de eerlijkheid of betrouwbaarheid van het systeem kunnen beïnvloeden.
-* **Modeloverzicht**. Om te ontdekken waar er verschillen zijn in de prestaties van het model over datacohorten.
-* **Data-analyse**. Om de datadistributie te begrijpen en eventuele vooringenomenheid in de data te identificeren die kan leiden tot problemen met eerlijkheid, inclusiviteit en betrouwbaarheid.
-* **Modelverklaarbaarheid**. Om te begrijpen wat de voorspellingen van het model beïnvloedt of bepaalt. Dit helpt bij het uitleggen van het gedrag van het model, wat belangrijk is voor transparantie en verantwoordelijkheid.
+* **Nadelige gevolgen voor individuen**.  Het is essentieel om op de hoogte te zijn van beperkingen en vereisten, niet-ondersteunde toepassingen en bekende beperkingen die de prestaties van het systeem belemmeren, zodat het systeem niet wordt gebruikt op een manier die individuen kan schaden.
+* **Gegevensvereisten**.  Door te begrijpen hoe en waar het systeem gegevens gebruikt, kunnen beoordelaars nagaan met welke gegevensvereisten je rekening moet houden (bijvoorbeeld gegevensregelgeving zoals GDPR of HIPAA). Daarnaast moet je nagaan of de bron of hoeveelheid gegevens toereikend is voor de training.
+* **Samenvatting van de impact**.  Maak een lijst van mogelijke schade die kan ontstaan door het gebruik van het systeem. Beoordeel tijdens de volledige levenscyclus van machine learning of de vastgestelde problemen worden beperkt of aangepakt.
+* **Toepasselijke doelen** voor elk van de zes kernprincipes. Beoordeel of de doelen van elk principe zijn bereikt en of er hiaten zijn.
 
 
-## 🚀 Uitdaging
+## Fouten opsporen met verantwoorde AI  
+
+Net als bij het opsporen van fouten in een softwaretoepassing is het opsporen van fouten in een AI-systeem een noodzakelijk proces om problemen in het systeem te identificeren en op te lossen. Veel factoren kunnen ertoe leiden dat een model niet presteert zoals verwacht of niet verantwoord werkt. De meeste traditionele meetwaarden voor modelprestaties zijn kwantitatieve samenvattingen van de prestaties van een model en volstaan niet om te analyseren hoe een model de principes van verantwoorde AI schendt. Bovendien is een machinelearningmodel een zwarte doos, waardoor het moeilijk is te begrijpen waardoor de uitkomsten worden bepaald of uit te leggen waarom het model een fout maakt. Later in deze cursus leren we hoe we het dashboard voor verantwoorde AI kunnen gebruiken om AI-systemen te debuggen. Het dashboard biedt datawetenschappers en AI-ontwikkelaars een veelzijdige tool om het volgende uit te voeren:
+
+* **Foutanalyse**.  De foutverdeling van het model vaststellen die van invloed kan zijn op de eerlijkheid of betrouwbaarheid van het systeem.
+* **Modeloverzicht**. Ontdekken waar de prestaties van het model uiteenlopen tussen verschillende datacohorten.
+* **Gegevensanalyse**.  De gegevensverdeling begrijpen en mogelijke vooroordelen in de gegevens vaststellen die kunnen leiden tot problemen met eerlijkheid, inclusiviteit en betrouwbaarheid.
+* **Modelinterpretatie**. Begrijpen wat de voorspellingen van het model beïnvloedt. Dit helpt om het gedrag van het model uit te leggen, wat belangrijk is voor transparantie en verantwoordingsplicht.
+
+
+## 🚀 Uitdaging 
  
-Om schade te voorkomen voordat deze ontstaat, zouden we:
+Om te voorkomen dat er überhaupt schade ontstaat, moeten we: 
 
-- diversiteit in achtergronden en perspectieven moeten hebben onder de mensen die aan systemen werken
-- moeten investeren in datasets die de diversiteit van onze samenleving weerspiegelen
-- betere methoden moeten ontwikkelen gedurende de gehele machine learning levenscyclus om onverantwoorde AI te detecteren en corrigeren als die optreedt
+- ervoor zorgen dat de mensen die aan systemen werken uiteenlopende achtergronden en perspectieven hebben 
+- investeren in gegevenssets die de diversiteit van onze samenleving weerspiegelen 
+- betere methoden ontwikkelen om tijdens de volledige levenscyclus van machine learning onverantwoorde AI op te sporen en te corrigeren wanneer die zich voordoet 
 
-Denk aan realistische scenario’s waarin onbetrouwbaarheid van een model duidelijk is bij het bouwen en gebruiken van modellen. Wat zouden we nog meer moeten overwegen?
+Denk na over praktijksituaties waarin het gebrek aan betrouwbaarheid van een model duidelijk blijkt tijdens het bouwen en gebruiken ervan. Waar moeten we nog meer rekening mee houden? 
 
-## [Post-college quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Overzicht & Zelfstudie
+## Herhaling en zelfstudie 
  
-In deze les heb je de basisbegrippen van eerlijkheid en oneerlijkheid in machine learning geleerd.
+In deze les heb je enkele basisbegrippen over eerlijkheid en oneerlijkheid in machine learning geleerd.  
  
-Bekijk deze workshop om dieper op de onderwerpen in te gaan:
+Bekijk deze workshop om dieper op de onderwerpen in te gaan: 
 
-- In het nastreven van verantwoorde AI: Principes in de praktijk brengen door Besmira Nushi, Mehrnoosh Sameki en Amit Sharma
+- Op weg naar verantwoorde AI: principes in de praktijk brengen, door Besmira Nushi, Mehrnoosh Sameki en Amit Sharma
 
-[![Responsible AI Toolbox: Een open-source kader voor het bouwen van verantwoordelijke AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Een open-source kader voor het bouwen van verantwoordelijke AI")
+[![Responsible AI Toolbox: Een opensourceframework voor het bouwen van verantwoorde AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klik op de afbeelding hierboven voor een video: RAI Toolbox: Een open-source kader voor het bouwen van verantwoordelijke AI door Besmira Nushi, Mehrnoosh Sameki en Amit Sharma
+> 🎥 Klik op de afbeelding hierboven voor een video: RAI Toolbox: Een opensourceframework voor het bouwen van verantwoorde AI door Besmira Nushi, Mehrnoosh Sameki en Amit Sharma
 
 Lees ook: 
 
-- Microsoft's RAI-hulpmiddelencentrum: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsofts resourcecentrum voor verantwoorde AI: [Bronnen voor verantwoorde AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoft's FATE-onderzoeksgroep: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Microsofts FATE-onderzoeksgroep: [FATE: Eerlijkheid, verantwoordingsplicht, transparantie en ethiek in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 RAI Toolbox: 
 
-- [Responsible AI Toolbox GitHub-repository](https://github.com/microsoft/responsible-ai-toolbox)
+- [GitHub-opslagplaats van Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
 
 Lees over de tools van Azure Machine Learning om eerlijkheid te waarborgen:
 

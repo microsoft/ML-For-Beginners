@@ -19,7 +19,7 @@ In this lesson, we will be experimenting with some code in Python. You should be
 
 You can open [the lesson notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) and walk through this lesson to build.
 
-> **Note:** If you are opening this code from the cloud, you also need to fetch the [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) file, which is used in the notebook code. Add it to the same directory as the notebook.
+> **Note:** If you are opening this code from the cloud, you also need to fetch the [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) file, which is used in the notebook code. Add it to the same directory as the notebook. Make sure `numpy`, `matplotlib`, and `opencv-python` are installed (`pip install numpy matplotlib opencv-python`), as `rlboard.py` uses OpenCV (`cv2`) to render the board.
 
 ## Introduction
 
@@ -163,7 +163,7 @@ An algorithm that we will discuss here is called **Q-Learning**. In this algorit
 It is called a Q-Table because it is often convenient to represent it as a table, or multi-dimensional array. Since our board has dimensions `width` x `height`, we can represent the Q-Table using a numpy array with shape `width` x `height` x `len(actions)`: (code block 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
 Notice that we initialize all the values of the Q-Table with an equal value, in our case - 0.25. This corresponds to the "random walk" policy, because all moves in each state are equally good. We can pass the Q-Table to the `plot` function in order to visualize the table on the board: `m.plot(Q)`.
@@ -186,7 +186,7 @@ Suppose we are now at the state *s*, and we want to move to the next state *s'*.
 
 This gives the **Bellman formula** for calculating the value of the Q-Table at state *s*, given action *a*:
 
-<img src="../../../../translated_images/en/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/en/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
 Here γ is the so-called **discount factor** that determines to which extent you should prefer the current reward over the future reward and vice versa.
 
@@ -230,35 +230,35 @@ We are now ready to implement the learning algorithm. Before we do that, we also
 
 Run them learning algorithm through 5000 experiments, also called **epochs**: (code block 8)
 ```python
-    for epoch in range(5000):
-    
-        # Pick initial point
-        m.random_start()
-        
-        # Start travelling
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # we allow player to move outside the board, which terminates episode
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
 After executing this algorithm, the Q-Table should be updated with values that define the attractiveness of different actions at each step. We can try to visualize the Q-Table by plotting a vector at each cell that will point in the desired direction of movement. For simplicity, we draw a small circle instead of an arrow head.
 
-<img src="../../../../translated_images/en/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/en/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Checking the policy
 
@@ -273,7 +273,6 @@ def qpolicy_strict(m):
 
 walk(m,qpolicy_strict)
 ```
-
 
 > If you try the code above several times, you may notice that sometimes it "hangs", and you need to press the STOP button in the notebook to interrupt it. This happens because there could be situations when two states "point" to each other in terms of optimal Q-Value, in which case the agents ends up moving between those states indefinitely.
 
@@ -303,7 +302,7 @@ After running this code, you should get a much smaller average path length than 
 
 As we have mentioned, the learning process is a balance between exploration and exploration of gained knowledge about the structure of problem space. We have seen that the results of learning (the ability to help an agent to find a short path to the goal) has improved, but it is also interesting to observe how the average path length behaves during the learning process:
 
-<img src="../../../../translated_images/en/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/en/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
 The learnings can be summarized as:
 

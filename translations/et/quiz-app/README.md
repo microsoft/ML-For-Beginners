@@ -1,14 +1,17 @@
 # Viktoriinid
 
-Need viktoriinid on masinõppe õppekava eel- ja järelloengute viktoriinid aadressil https://aka.ms/ml-beginners
+Need viktoriinid on ML-i õppekava loengueelne ja -järgne viktoriin aadressil https://aka.ms/ml-beginners
 
 ## Projekti seadistamine
 
 ```
-npm install
+npm ci
 ```
 
-### Kompileerib ja uuesti laadib arendamiseks
+Kasutage Node.js-i versiooni 22.12 või uuemat. Rakendus kasutab Vue 3, Vue Router 4 ja Vue I18n 11,
+ning Vite'i. Tootmisväljund jääb kausta `dist`.
+
+### Kompileerib ja laadib arenduseks kuumalt uuesti
 
 ```
 npm run serve
@@ -20,64 +23,76 @@ npm run serve
 npm run build
 ```
 
-### Kontrollib ja parandab faile
+### Kontrollib faile linteriga
 
 ```
 npm run lint
 ```
 
-### Kohanda konfiguratsiooni
+Kasutage käsku `npm run lint -- --fix` automaatsete paranduste rakendamiseks.
 
-Vaata [Konfiguratsiooni viidet](https://cli.vuejs.org/config/).
+### Kontrollib viktoriini andmeid ja lokaatide varuvarianti
 
-Tunnustus: Tänud selle viktoriinirakenduse algversiooni eest: https://github.com/arpan45/simple-quiz-vue
+```
+npm test
+```
 
-## Azure'isse juurutamine
+GitHub Actionsi töövoog kasutab Node 26.
 
-Siin on samm-sammuline juhend alustamiseks:
+### Konfiguratsiooni kohandamine
 
-1. Forki GitHubi repositoorium
-Veendu, et sinu staatilise veebirakenduse kood on sinu GitHubi repositooriumis. Forki see repositoorium.
+Vaadake [Vite'i konfiguratsiooni viide](https://vite.dev/config/). Alamkataloogi juurutamiseks
+kompileerige käsuga `npm run build -- --base=/your-path/` ja seadistage
+oma host serveerima `index.html` kliendipoolsete marsruutide jaoks, näiteks `/quiz/1`.
 
-2. Loo Azure'i staatiline veebirakendus
-- Loo [Azure'i konto](http://azure.microsoft.com)
-- Mine [Azure'i portaali](https://portal.azure.com) 
-- Klõpsa “Loo ressurss” ja otsi “Staatiline veebirakendus”.
-- Klõpsa “Loo”.
+Tänuavaldused: aitäh selle viktoriinirakenduse algse versiooni autoritele: https://github.com/arpan45/simple-quiz-vue
 
-3. Konfigureeri staatiline veebirakendus
-- Põhiandmed: Tellimus: Vali oma Azure'i tellimus.
-- Ressursigrupp: Loo uus ressursigrupp või kasuta olemasolevat.
-- Nimi: Anna oma staatilisele veebirakendusele nimi.
-- Piirkond: Vali piirkond, mis on sinu kasutajatele kõige lähemal.
+## Azure'i juurutamine
 
-- #### Juurutamise üksikasjad:
-- Allikas: Vali “GitHub”.
-- GitHubi konto: Autoriseeri Azure, et pääseda ligi sinu GitHubi kontole.
-- Organisatsioon: Vali oma GitHubi organisatsioon.
-- Repositoorium: Vali repositoorium, mis sisaldab sinu staatilist veebirakendust.
-- Haru: Vali haru, millest soovid juurutada.
+Siin on samm-sammuline juhend, mis aitab teil alustada:
 
-- #### Ehituse üksikasjad:
-- Ehituse eelseadistused: Vali raamistik, millele sinu rakendus on ehitatud (nt React, Angular, Vue jne).
-- Rakenduse asukoht: Määra kaust, mis sisaldab sinu rakenduse koodi (nt / kui see on juurkaustas).
-- API asukoht: Kui sul on API, määra selle asukoht (valikuline).
-- Väljundi asukoht: Määra kaust, kuhu ehituse väljund genereeritakse (nt build või dist).
+1. Harutage GitHubi hoidla
+Veenduge, et teie staatilise veebirakenduse kood asub GitHubi hoidlas. Harutage see hoidla.
 
-4. Vaata üle ja loo
-Vaata oma seaded üle ja klõpsa “Loo”. Azure seadistab vajalikud ressursid ja loob GitHub Actions töövoo sinu repositooriumis.
+2. Looge Azure'i staatiline veebirakendus
+- Looge [Azure'i konto](https://azure.microsoft.com/)
+- Avage [Azure'i portaal](https://portal.azure.com) 
+- Klõpsake „Loo ressurss” ja otsige „Static Web App”.
+- Klõpsake „Loo”.
 
-5. GitHub Actions töövoog
-Azure loob automaatselt GitHub Actions töövoo faili sinu repositooriumis (.github/workflows/azure-static-web-apps-<name>.yml). See töövoog haldab ehituse ja juurutamise protsessi.
+3. Seadistage staatiline veebirakendus
+- Põhiteave: tellimus: valige oma Azure'i tellimus.
+- Ressursirühm: looge uus ressursirühm või kasutage olemasolevat.
+- Nimi: sisestage staatilise veebirakenduse nimi.
+- Piirkond: valige kasutajatele lähim piirkond.
 
-6. Jälgi juurutamist
-Mine oma GitHubi repositooriumi “Actions” vahekaardile.
-Seal peaks olema käimas töövoog. See töövoog ehitab ja juurutab sinu staatilise veebirakenduse Azure'isse.
-Kui töövoog on lõpetatud, on sinu rakendus saadaval antud Azure'i URL-i kaudu.
+- #### Juurutuse üksikasjad:
+- Allikas: valige „GitHub”.
+- GitHubi konto: andke Azure'ile luba oma GitHubi kontole juurde pääseda.
+- Organisatsioon: valige oma GitHubi organisatsioon.
+- Hoidla: valige staatilist veebirakendust sisaldav hoidla.
+- Harukontor: valige harukontor, millest soovite juurutada.
 
-### Näidis töövoo fail
+- #### Järgu üksikasjad:
+- Järgu eelseadistused: valige raamistik, millega teie rakendus on loodud (nt React, Angular, Vue jne.).
+- Rakenduse asukoht: määrake kaust, mis sisaldab teie rakenduse koodi (nt / kui see asub juurkaustas).
+- API asukoht: kui teil on API, määrake selle asukoht (valikuline).
+- Väljundi asukoht: määrake kaust, kuhu järgu väljund luuakse (nt build või dist).
 
-Siin on näide, milline GitHub Actions töövoo fail võib välja näha:
+4. Vaadake üle ja looge
+Vaadake seaded üle ja klõpsake „Loo”. Azure seadistab vajalikud ressursid ja loob teie hoidlasse GitHub Actionsi töövoo.
+
+5. GitHub Actionsi töövoog
+Azure loob teie hoidlasse automaatselt GitHub Actionsi töövoofaili (.github/workflows/azure-static-web-apps-<name>.yml). See töövoog haldab järgu loomist ja juurutamist.
+
+6. Jälgige juurutamist
+Avage oma GitHubi hoidlas vahekaart „Actions”.
+Peaksite nägema töötavat töövoogu. See töövoog koostab ja juurutab teie staatilise veebirakenduse Azure'i.
+Kui töövoog on lõpule jõudnud, on teie rakendus antud Azure'i URL-il kättesaadav.
+
+### Töövoofaili näide
+
+Siin on näide sellest, milline võiks GitHub Actionsi töövoofail välja näha:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -107,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Täiendavad ressursid
-- [Azure'i staatiliste veebirakenduste dokumentatsioon](https://learn.microsoft.com/azure/static-web-apps/getting-started)
-- [GitHub Actions dokumentatsioon](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
+### Lisaressursid
+- [Azure Static Web Appsi dokumentatsioon](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actionsi dokumentatsioon](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,18 @@
-# Prozkoumejte toolbox Responsible AI
+# Prozkoumejte sadu nástrojů pro odpovědnou umělou inteligenci
 
 ## Pokyny
 
-V této lekci jste se dozvěděli o toolboxu Responsible AI, "otevřeném, komunitou řízeném projektu, jehož cílem je pomoci datovým vědcům analyzovat a zlepšovat AI systémy." Pro tento úkol prozkoumejte jeden z RAI Toolbox [notebooků](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) a své zjištění prezentujte v závěrečné práci nebo prezentaci.
+V této lekci jste se dozvěděli o sadě nástrojů Responsible AI Toolbox, „open-source projektu řízeném komunitou, který pomáhá datovým vědcům analyzovat a zlepšovat systémy umělé inteligence“. V tomto zadání prozkoumejte jeden z [notebooků](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) projektu RAI Toolbox a svá zjištění zpracujte do písemné práce nebo prezentace.
 
-## Hodnotící kritéria
+## Hodnoticí kritéria
 
-| Kritéria | Výborně | Dostatečně | Potřebuje zlepšení |
+| Kritéria | Vynikající | Dostačující | Vyžaduje zlepšení |
 | -------- | --------- | -------- | ----------------- |
-|          |  Je předložena práce nebo powerpointová prezentace, která diskutuje systémy Fairlearn, spuštěný notebook a závěry vyvozené ze spuštění        |   Je předložena práce bez závěrů       |  Není předložena žádná práce                 |
+|          |  Je předložena písemná práce nebo prezentace v PowerPointu, která pojednává o systémech Fairlearn, spuštěném notebooku a závěrech vyvozených z jeho spuštění        |   Je předložena písemná práce bez závěrů       |  Není předložena žádná písemná práce                 |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:
-Tento dokument byl přeložen pomocí služeb automatického překladu AI [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje využít profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění či chybné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

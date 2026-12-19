@@ -1,31 +1,31 @@
 # Modely shlukování pro strojové učení
 
-Shlukování je úloha strojového učení, kde se snažíme nalézt objekty, které si podobají, a seskupit je do skupin zvaných shluky. Co shlukování odlišuje od jiných přístupů ve strojovém učení, je to, že vše probíhá automaticky, vlastně je spravedlivé říci, že je to opak učení s učitelem.
+Shlukování je úloha strojového učení, při níž se hledají objekty, které se sobě podobají, a seskupují se do skupin zvaných shluky. Shlukování se od ostatních přístupů ve strojovém učení liší tím, že vše probíhá automaticky. Dá se dokonce říct, že je opakem učení s učitelem.
 
-## Regionální téma: modely shlukování pro hudební vkus nigerijského publika 🎧
+## Téma regionu: modely shlukování pro hudební vkus nigerijského publika 🎧
 
-Nigerijské různorodé publikum má různé hudební preference. Pomocí dat získaných ze Spotify (inspirováno [tímto článkem](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)) si prohlédneme některé oblíbené hudební skladby v Nigérii. Tento datový soubor obsahuje údaje o různých písních, jako je skóre 'danceability', 'acousticness', hlasitost, 'speechiness', popularita a energie. Bude zajímavé objevit vzory v těchto datech!
+Nigerijské publikum má rozmanitý hudební vkus. Pomocí dat získaných ze Spotify (inspirováni [tímto článkem](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), podívejme se na některé oblíbené skladby v Nigérii. Tato datová sada obsahuje údaje o různých skladbách, například skóre „danceability“, „acousticness“, hlasitost, „speechiness“, popularitu a energii. Bude zajímavé odhalit v těchto datech vzorce!
 
 ![Gramofon](../../../translated_images/cs/turntable.f2b86b13c53302dc.webp)
 
 > Fotografie od <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> na <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-V této sérii lekcí objevíte nové způsoby analýzy dat pomocí technik shlukování. Shlukování je obzvlášť užitečné, když váš datový soubor postrádá štítky. Pokud je má, pak mohou být vhodnější klasifikační techniky, které jste se naučili v předchozích lekcích. Ale v případech, kdy chcete seskupit neoznačená data, je shlukování skvělým způsobem, jak objevit vzory.
+V této sérii lekcí objevíte nové způsoby analýzy dat pomocí technik shlukování. Shlukování je obzvlášť užitečné, když vaše datová sada neobsahuje štítky. Pokud je obsahuje, mohou být vhodnější techniky klasifikace, například ty, které jste se naučili v předchozích lekcích. Když ale chcete seskupit neoznačená data, je shlukování skvělým způsobem, jak odhalit vzorce.
 
-> Existují užitečné nástroje s nízkým kódem, které vám mohou pomoci naučit se pracovat s modely shlukování. Vyzkoušejte [Azure ML pro tento úkol](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Existují užitečné nástroje s minimem kódu, které vám mohou pomoct naučit se pracovat s modely shlukování. Vyzkoušejte [Azure ML pro tento úkol](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Lekce
 
 1. [Úvod do shlukování](1-Visualize/README.md)
-2. [Shlukování K-Means](2-K-Means/README.md)
+2. [Shlukování metodou K-Means](2-K-Means/README.md)
 
-## Autoři
+## Poděkování
 
-Tyto lekce napsala s láskou 🎶 [Jen Looper](https://www.twitter.com/jenlooper) s užitečnými recenzemi od [Rishit Dagli](https://rishit_dagli/) a [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Tyto lekce s 🎶 připravila [Jen Looper](https://www.twitter.com/jenlooper) a užitečné recenze poskytli [Rishit Dagli](https://twitter.com/rishit_dagli) a [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Datový soubor [Nigerijské písně](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) byl získán z Kaggle jako data získaná ze Spotify.
+Datová sada [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) pochází z Kaggle a obsahuje data získaná scrapingem ze Spotify.
 
-Užité příklady K-Means, které pomohly vytvořit tuto lekci, zahrnují tuto [analýzu iris](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), tento [úvodní notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python) a tento [hypotetický příklad neziskové organizace](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Mezi užitečné příklady K-Means, které pomohly při tvorbě této lekce, patří [zkoumání dat o kosatcích](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), dále [úvodní notebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python)a hypotetický příklad nevládní organizace od uživatele Kaggle ankandash, který už není dostupný.
 
 ---
 

@@ -1,136 +1,136 @@
-# Bouw een regressiemodel met Scikit-learn: regressie op vier manieren
+# Een regressiemodel bouwen met Scikit-learn: vier manieren van regressie
 
-## Aantekening voor beginners
+## Opmerking voor beginners
 
-Lineaire regressie wordt gebruikt wanneer we een **numerieke waarde** willen voorspellen (bijvoorbeeld huisprijs, temperatuur of verkoop).
-Het werkt door een rechte lijn te vinden die de relatie tussen invoerkenmerken en de uitvoer het beste weergeeft.
+Lineaire regressie wordt gebruikt wanneer we een **numerieke waarde** (willen voorspellen, bijvoorbeeld de huizenprijs, temperatuur of verkoopcijfers).
+De methode zoekt een rechte lijn die de relatie tussen de invoerkenmerken en de uitvoer zo goed mogelijk weergeeft.
 
 In deze les richten we ons op het begrijpen van het concept voordat we meer geavanceerde regressietechnieken verkennen.
-![Lineaire vs polynomiale regressie infographic](../../../../translated_images/nl/linear-polynomial.5523c7cb6576ccab.webp)
+![Infographic over lineaire versus polynomiale regressie](../../../../translated_images/nl/linear-polynomial.5523c7cb6576ccab.webp)
 > Infographic door [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Voorcollege quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-> ### [Deze les is ook beschikbaar in R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
-### Introductie
+> ### [Deze les is beschikbaar in R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+### Inleiding 
 
-Tot nu toe heb je onderzocht wat regressie is met voorbeeldgegevens verzameld uit de pompoenprijzenset die we door deze les heen zullen gebruiken. Je hebt het ook gevisualiseerd met Matplotlib.
+Tot nu toe heb je met voorbeeldgegevens uit de dataset met pompoenprijzen onderzocht wat regressie is. We gebruiken deze dataset gedurende de hele les. Je hebt de gegevens ook gevisualiseerd met Matplotlib.
 
-Nu ben je klaar om dieper in regressie voor ML te duiken. Terwijl visualisatie je helpt om gegevens te begrijpen, komt de echte kracht van Machine Learning van het _trainen van modellen_. Modellen worden getraind op historische gegevens om automatisch afhankelijkheden te leren, en ze maken het mogelijk voorspellingen te doen voor nieuwe gegevens die het model nog niet eerder heeft gezien.
+Nu ben je klaar om dieper in regressie voor ML te duiken. Met visualisatie kun je gegevens beter begrijpen, maar de echte kracht van machine learning komt voort uit het _trainen van modellen_. Modellen worden getraind met historische gegevens om automatisch verbanden in de gegevens vast te leggen. Zo kun je uitkomsten voorspellen voor nieuwe gegevens die het model nog niet eerder heeft gezien.
 
-In deze les leer je meer over twee types regressie: _basis lineaire regressie_ en _polynomiale regressie_, samen met enige wiskunde die deze technieken ten grondslag ligt. Deze modellen stellen ons in staat pompoenprijzen te voorspellen afhankelijk van verschillende invoergegevens.
+In deze les leer je meer over twee soorten regressie: _eenvoudige lineaire regressie_ en _polynomiale regressie_, en over een deel van de wiskunde achter deze technieken. Met deze modellen kunnen we pompoenprijzen voorspellen op basis van verschillende invoergegevens. 
 
-[![ML voor beginners - Begrip van lineaire regressie](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML voor beginners - Begrip van lineaire regressie")
+[![ML voor beginners - Lineaire regressie begrijpen](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Klik op de bovenstaande afbeelding voor een korte video-overzicht van lineaire regressie.
+> 🎥 Klik op de afbeelding hierboven voor een korte video over lineaire regressie.
 
-> Door deze curriculum heen gaan we uit van minimale wiskundige kennis en willen we het toegankelijk maken voor studenten uit andere vakgebieden, dus let op notities, 🧮 uitleg, diagrammen en andere leermiddelen ter ondersteuning van begrip.
+> In dit lesprogramma gaan we uit van minimale wiskundige voorkennis en proberen we de stof toegankelijk te maken voor studenten uit andere vakgebieden. Let daarom op de opmerkingen, 🧮 uitlegkaders, diagrammen en andere hulpmiddelen die het begrip bevorderen.
 
-### Vereisten
+### Vereiste voorkennis
 
-Je zou nu vertrouwd moeten zijn met de structuur van de pompoengegevens die we analyseren. Je kunt ze vooraf geladen en schoon aangetroffen vinden in het _notebook.ipynb_ bestand bij deze les. In het bestand wordt de pompoenprijs per boerentas weergegeven in een nieuw dataframe. Zorg dat je deze notebooks kunt uitvoeren binnen kernels in Visual Studio Code.
+Je bent inmiddels bekend met de structuur van de pompoengegevens die we onderzoeken. De gegevens zijn vooraf geladen en opgeschoond in het _notebook.ipynb_ bestand van deze les. In het bestand worden de pompoenprijzen per bushel weergegeven in een nieuw dataframe. Zorg ervoor dat je deze notebooks kunt uitvoeren in kernels in Visual Studio Code.
 
 ### Voorbereiding
 
-Ter herinnering, je laadt deze gegevens om er vragen over te stellen.
+Ter herinnering: je laadt deze gegevens in om er vragen over te stellen. 
 
-- Wanneer is de beste tijd om pompoenen te kopen?
-- Welke prijs kan ik verwachten voor een kistje miniatuurpompoenen?
-- Moet ik ze kopen in half-boerentas manden of per doos van 1 1/9 boerentas?
-Laten we verder graven in deze data.
+- Wanneer kun je pompoenen het beste kopen? 
+- Welke prijs kan ik verwachten voor een kist met miniatuurpompoenen?
+- Moet ik ze kopen in manden van een halve bushel of in een doos van 1 1/9 bushel?
+Laten we deze gegevens verder onderzoeken.
 
-In de vorige les heb je een Pandas dataframe gemaakt en gevuld met een deel van de originele dataset, waarbij de prijzen werden gestandaardiseerd per boerentas. Door dat te doen, kon je echter slechts ongeveer 400 data punten verzamelen en alleen voor de herfstmaanden.
+In de vorige les heb je een Pandas-dataframe gemaakt en gevuld met een deel van de oorspronkelijke dataset, waarbij je de prijzen hebt omgerekend naar prijzen per bushel. Daardoor kon je echter maar ongeveer 400 datapunten verzamelen, en alleen voor de herfstmaanden. 
 
-Bekijk de gegevens die we vooraf geladen hebben in het bijbehorende notebook van deze les. De gegevens zijn al ingeladen en er is een eerste scatterplot gemaakt om maandgegevens te tonen. Misschien kunnen we meer details over de aard van de data vinden door het beter schoon te maken.
+Bekijk de gegevens die vooraf zijn geladen in het bijbehorende notebook van deze les. De gegevens zijn vooraf geladen en er is een eerste spreidingsdiagram gemaakt met de gegevens per maand. Misschien kunnen we de aard van de gegevens beter begrijpen door ze verder op te schonen.
 
 ## Een lineaire regressielijn
 
-Zoals je in Les 1 hebt geleerd, is het doel van een lineaire regressie-oefening om een lijn te tekenen om:
+Zoals je in les 1 hebt geleerd, is het doel van een lineaire regressieoefening om een lijn te tekenen die:
 
-- **Variable relaties weergeven**. Toon de relatie tussen variabelen
-- **Voorspellingen doen**. Maak nauwkeurige voorspellingen over waar een nieuw datapunt zich zou bevinden ten opzichte van die lijn.
+- **Relaties tussen variabelen weergeeft**. De relatie tussen variabelen weergeeft
+- **Voorspellingen doet**. Nauwkeurig voorspelt waar een nieuw datapunt ten opzichte van die lijn terechtkomt. 
+ 
+Bij **kleinste-kwadratenregressie** wordt doorgaans dit soort lijn getrokken. De term "kleinste kwadraten" verwijst naar het proces waarbij de totale fout in ons model wordt geminimaliseerd. Voor elk datapunt meten we de verticale afstand (een residu genoemd) tussen het werkelijke punt en onze regressielijn.  
 
-Het is typisch voor de **Least-Squares Regression** om dit soort lijn te tekenen. De term “Least-Squares” verwijst naar het proces van het minimaliseren van de totale fout in ons model. Voor elk datapunt meten we de verticale afstand (genoemd residu) tussen het werkelijke punt en onze regressielijn.
+We kwadrateren deze afstanden om twee belangrijke redenen:  
 
-Deze afstanden kwadrateren we om twee hoofdredenen:
+1. **Grootte in plaats van richting:** We willen een fout van -5 hetzelfde behandelen als een fout van +5. Door te kwadrateren worden alle waarden positief.  
 
-1. **Grootte boven Richting:** We willen een fout van -5 hetzelfde behandelen als een fout van +5. Door kwadrateren worden alle waarden positief.
+2. **Uitschieters zwaarder laten meewegen:** Door te kwadrateren tellen grotere fouten zwaarder mee, waardoor de lijn dichter bij verafgelegen punten blijft.  
 
-2. **Straffen van Uitschieters:** Kwadrateren geeft meer gewicht aan grotere fouten, waardoor de lijn dichter bij verafgelegen punten blijft.
+Vervolgens tellen we al deze gekwadrateerde waarden bij elkaar op. We willen de specifieke lijn vinden waarvoor deze uiteindelijke som zo klein mogelijk is (de kleinst mogelijke waarde)—vandaar de naam "kleinste kwadraten".  
 
-Dan tellen we al deze gekwadrateerde waarden bij elkaar op. Ons doel is om die specifieke lijn te vinden waarbij deze uiteindelijke som het kleinst is (de kleinst mogelijke waarde)—vandaar de naam "Least-Squares".
-
-> **🧮 Toon mij de wiskunde**
->
-> Deze lijn, de _best passende lijn_ genoemd, kan worden uitgedrukt door [een vergelijking](https://en.wikipedia.org/wiki/Simple_linear_regression):
->
+> **🧮 Laat de wiskunde zien** 
+> 
+> Deze lijn, de _best passende lijn_ kan worden uitgedrukt met [een vergelijking:](https://en.wikipedia.org/wiki/Simple_linear_regression): 
+> 
 > ```
 > Y = a + bX
 > ```
 >
-> `X` is de 'verklarende variabele'. `Y` is de 'afhankelijke variabele'. De helling van de lijn is `b` en `a` is het snijpunt met de Y-as, wat verwijst naar de waarde van `Y` wanneer `X = 0`.
+> `X` is de 'verklarende variabele'. `Y` is de 'afhankelijke variabele'. De helling van de lijn is `b` en `a` is het snijpunt met de y-as, dat verwijst naar de waarde van `Y` wanneer `X = 0`. 
 >
->![bereken de helling](../../../../translated_images/nl/slope.f3c9d5910ddbfcf9.webp)
+>![de helling berekenen](../../../../translated_images/nl/slope.f3c9d5910ddbfcf9.webp)
 >
 > Bereken eerst de helling `b`. Infographic door [Jen Looper](https://twitter.com/jenlooper)
 >
-> Met andere woorden, en verwijzend naar onze pompoengegevens en de oorspronkelijke vraag: "voorspel de prijs van een pompoen per boerentas per maand", zou `X` verwijzen naar de prijs en `Y` naar de maand van verkoop.
+> Met andere woorden, met betrekking tot de oorspronkelijke vraag over onze pompoengegevens — "voorspel de prijs van een pompoen per bushel per maand" — `X` verwijst naar de prijs en `Y` verwijst naar de verkoopmaand. 
 >
->![maak de vergelijking af](../../../../translated_images/nl/calculation.a209813050a1ddb1.webp)
+>![de vergelijking uitwerken](../../../../translated_images/nl/calculation.a209813050a1ddb1.webp)
 >
 > Bereken de waarde van Y. Als je ongeveer $4 betaalt, moet het april zijn! Infographic door [Jen Looper](https://twitter.com/jenlooper)
 >
-> De wiskunde die de lijn berekent moet de helling van de lijn aantonen, die ook afhankelijk is van het intercept, oftewel waar `Y` gelegen is als `X = 0`.
+> De wiskundige berekening van de lijn moet de helling van de lijn bepalen, die ook afhankelijk is van het snijpunt, oftewel de positie van `Y` wanneer `X = 0`.
 >
-> Je kunt de berekeningsmethode voor deze waarden bekijken op de [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) website. Bezoek ook [deze Least-squares calculator](https://www.mathsisfun.com/data/least-squares-calculator.html) om te zien hoe de waarde van getallen de lijn beïnvloedt.
+> Je kunt de berekeningsmethode voor deze waarden bekijken op de website [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) . Bezoek ook [deze kleinste-kwadraten-calculator](https://www.mathsisfun.com/data/least-squares-calculator.html) om te zien hoe de waarden van de getallen de lijn beïnvloeden.
 
 ## Correlatie
 
-Een andere term die begrepen moet worden is de **Correlatiecoëfficiënt** tussen de gegeven X en Y variabelen. Met een scatterplot kun je deze coëfficiënt snel visualiseren. Een plot met datapoints netjes op een lijn heeft een hoge correlatie, terwijl een plot met punten verspreid over het veld tussen X en Y een lage correlatie heeft.
+Een andere term die je moet begrijpen is de **correlatiecoëfficiënt** tussen de gegeven X- en Y-variabelen. Met een spreidingsdiagram kun je deze coëfficiënt snel visualiseren. Een diagram waarin de datapunten netjes op een lijn liggen, heeft een hoge correlatie. Liggen de datapunten verspreid over het hele diagram tussen X en Y, dan is de correlatie laag.
 
-Een goed lineair regressiemodel is er een met een hoge (dichterbij 1 dan 0) Correlatiecoëfficiënt, gebruikmakend van de Least-Squares Regression-methode met een regressielijn.
+Een goed lineair regressiemodel heeft een hoge (dichter bij 1 dan bij 0) correlatiecoëfficiënt volgens de kleinste-kwadratenregressiemethode met een regressielijn.
 
-✅ Voer de bij deze les behorende notebook uit en bekijk de scatterplot van Maand tot Prijs. Lijkt de data die Maand koppelt aan Prijs voor pompoenverkopen een hoge of lage correlatie te hebben, volgens jouw visuele interpretatie van de scatterplot? Verandert dit als je een fijnmaziger maat gebruikt in plaats van `Month`, bijvoorbeeld *dag van het jaar* (dus het aantal dagen sinds het begin van het jaar)?
+✅ Voer het notebook bij deze les uit en bekijk het spreidingsdiagram van maand tegenover prijs. Lijkt er volgens jouw visuele beoordeling een hoge of lage correlatie te zijn tussen de maand en de prijs van pompoenen? Verandert dat als je een fijnmaziger maat gebruikt in plaats van `Month`, bijvoorbeeld *de dag van het jaar* (oftewel het aantal dagen sinds het begin van het jaar)?
 
-In de hieronder volgende code gaan we ervan uit dat we de data hebben opgeschoond en een dataframe `new_pumpkins` hebben verkregen, vergelijkbaar met het volgende:
+In de onderstaande code gaan we ervan uit dat we de gegevens hebben opgeschoond en een dataframe hebben met de naam `new_pumpkins`, vergelijkbaar met het volgende:
 
-ID | Maand | DagVanHetJaar | Variëteit | Stad | Verpakking | Laagste Prijs | Hoogste Prijs | Prijs
----|-------|--------------|-----------|------|------------|---------------|---------------|-------
-70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 boerentas kartonnen doos | 15.0 | 15.0 | 13.636364
-71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 boerentas kartonnen doos | 18.0 | 18.0 | 16.363636
-72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 boerentas kartonnen doos | 18.0 | 18.0 | 16.363636
-73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 boerentas kartonnen doos | 17.0 | 17.0 | 15.454545
-74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 boerentas kartonnen doos | 15.0 | 15.0 | 13.636364
+ID | Maand | DagVanHetJaar | Soort | Stad | Verpakking | Lage prijs | Hoge prijs | Prijs
+---|-------|-----------|---------|------|---------|-----------|------------|-------
+70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/dozen van 9 bushel | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/dozen van 9 bushel | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/dozen van 9 bushel | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/dozen van 9 bushel | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/dozen van 9 bushel | 15.0 | 15.0 | 13.636364
 
-> De code om de data op te schonen is te vinden in [`notebook.ipynb`](notebook.ipynb). We hebben dezelfde schoonmaakstappen uitgevoerd als in de vorige les en hebben de kolom `DayOfYear` berekend met de volgende uitdrukking:
+> De code om de gegevens op te schonen is beschikbaar in [`notebook.ipynb`](notebook.ipynb). We hebben dezelfde opschoonstappen uitgevoerd als in de vorige les en de kolom `DayOfYear` berekend met de volgende expressie: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
 
-Nu je een begrip hebt van de wiskunde achter lineaire regressie, laten we een regressiemodel maken om te zien of we kunnen voorspellen welke verpakking pompoenen de beste pompoenprijzen zal hebben. Iemand die pompoenen koopt voor een pompoenpatch op vakantie zou deze informatie willen om zijn aankopen van pompoenverpakkingen voor de patch te optimaliseren.
+Nu je de wiskunde achter lineaire regressie begrijpt, gaan we een regressiemodel maken om te zien of we kunnen voorspellen welke verpakking pompoenen de beste prijs oplevert. Iemand die pompoenen koopt voor een feestelijke pompoenpluktuin wil deze informatie misschien gebruiken om de aankopen van pompoenverpakkingen voor de tuin te optimaliseren.
 
 ## Op zoek naar correlatie
 
-[![ML voor beginners - Op zoek naar correlatie: de sleutel tot lineaire regressie](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML voor beginners - Op zoek naar correlatie: de sleutel tot lineaire regressie")
+[![ML voor beginners - Op zoek naar correlatie: de sleutel tot lineaire regressie](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht van correlatie.
+> 🎥 Klik op de afbeelding hierboven voor een korte video over correlatie.
 
-Uit de vorige les heb je waarschijnlijk gezien dat de gemiddelde prijs voor verschillende maanden er zo uitziet:
+In de vorige les heb je waarschijnlijk gezien dat de gemiddelde prijs per maand er ongeveer zo uitziet:
 
-<img alt="Gemiddelde prijs per maand" src="../../../../translated_images/nl/barchart.a833ea9194346d76.webp" width="50%"/>
+<img alt="Average price by month" src="../../../../translated_images/nl/barchart.a833ea9194346d76.webp" width="50%"/>
 
-Dit suggereert dat er enige correlatie moet zijn, en we kunnen proberen een lineair regressiemodel te trainen om de relatie tussen `Month` en `Price` te voorspellen, of tussen `DayOfYear` en `Price`. Hier is de scatterplot die de laatste relatie toont:
+Dit wijst op enige correlatie. We kunnen proberen een lineair regressiemodel te trainen om de relatie te voorspellen tussen `Month` en `Price`, of tussen `DayOfYear` en `Price`. Hier zie je het spreidingsdiagram van die laatste relatie:
 
-<img alt="Scatterplot van Prijs vs. Dag van het Jaar" src="../../../../translated_images/nl/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/nl/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-Laten we kijken of er correlatie is met de functie `corr`:
+Laten we met de functie `corr` kijken of er een correlatie is:
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
 
-Het lijkt erop dat de correlatie vrij klein is, -0.15 voor `Month` en -0.17 voor `DayOfYear`, maar er kan een andere belangrijke relatie zijn. Het lijkt erop dat er verschillende clusters van prijzen zijn die overeenkomen met verschillende pompoenvariëteiten. Om deze hypothese te bevestigen, laten we elke pompoencategorie in een andere kleur plotten. Door een `ax`-parameter mee te geven aan de `scatter` functie kunnen we alle punten op dezelfde grafiek weergeven:
+De correlatie lijkt klein te zijn: -0,15 volgens `Month` en -0,17 volgens `DayOfYear`, maar er kan nog een andere belangrijke relatie zijn. Het lijkt erop dat er verschillende prijsclusters zijn die overeenkomen met verschillende pompoensoorten. Om deze hypothese te bevestigen, tekenen we elke pompoencategorie in een andere kleur. Door een parameter `ax` mee te geven aan de `scatter` plotfunctie kunnen we alle punten in dezelfde grafiek weergeven:
 
 ```python
 ax=None
@@ -140,42 +140,42 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
 
-<img alt="Scatterplot van Prijs vs. Dag van het Jaar" src="../../../../translated_images/nl/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/nl/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-Ons onderzoek suggereert dat variëteit een grotere invloed heeft op de algehele prijs dan de daadwerkelijke verkoopdatum. We kunnen dit zien met een staafdiagram:
+Uit ons onderzoek blijkt dat de soort meer invloed heeft op de totale prijs dan de werkelijke verkoopdatum. Dat kunnen we zien in een staafdiagram:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
 
-<img alt="Staafdiagram van prijs vs variëteit" src="../../../../translated_images/nl/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/nl/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-Laten we ons voor dit moment alleen richten op één pompoenvariëteit, het 'pie type', en zien wat het effect van de datum op de prijs is:
+Laten we ons voorlopig alleen richten op één pompoensoort, de 'pie type', en kijken welk effect de datum heeft op de prijs:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Scatterplot van Prijs vs. Dag van het Jaar" src="../../../../translated_images/nl/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/nl/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-Als we nu de correlatie tussen `Price` en `DayOfYear` berekenen met de functie `corr`, krijgen we iets als `-0.27` - wat betekent dat het zinvol is een voorspellend model te trainen.
+Als we nu de correlatie berekenen tussen `Price` en `DayOfYear` met de functie `corr` , krijgen we ongeveer `-0.27` — wat betekent dat het zinvol is om een voorspellend model te trainen.
 
-> Voordat we een lineair regressiemodel trainen, is het belangrijk ervoor te zorgen dat onze data schoon is. Lineaire regressie werkt niet goed met ontbrekende waarden, dus het is zinvol om alle lege cellen te verwijderen:
+> Voordat we een lineair regressiemodel trainen, is het belangrijk om te controleren of onze gegevens schoon zijn. Lineaire regressie werkt niet goed met ontbrekende waarden, dus is het verstandig om alle lege cellen te verwijderen:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
-Een andere aanpak zou zijn om die lege waarden te vullen met gemiddelde waarden uit de overeenkomstige kolom.
+Een andere aanpak is om de lege waarden te vullen met gemiddelde waarden uit de bijbehorende kolom.
 
 ## Eenvoudige lineaire regressie
 
-[![ML voor beginners - Lineaire en polynomiale regressie met Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML voor beginners - Lineaire en polynomiale regressie met Scikit-learn")
+[![ML voor beginners - Lineaire en polynomiale regressie met Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht van lineaire en polynomiale regressie.
+> 🎥 Klik op de afbeelding hierboven voor een korte video over lineaire en polynomiale regressie.
 
-Om ons lineaire regressiemodel te trainen, gebruiken we de **Scikit-learn** bibliotheek.
+Voor het trainen van ons lineaire regressiemodel gebruiken we de bibliotheek **Scikit-learn** .
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -183,31 +183,31 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
 
-We beginnen met het scheiden van invoerwaarden (features) en de verwachte uitvoer (label) in aparte numpy-arrays:
+We beginnen met het scheiden van de invoerwaarden (kenmerken) en de verwachte uitvoer (label) in afzonderlijke numpy-arrays:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
 
-> Merk op dat we `reshape` moesten toepassen op de invoergegevens zodat het Linear Regression-pakket het correct kan begrijpen. Lineaire regressie verwacht een 2D-array als invoer, waarin elke rij overeenkomt met een vector van invoerkenmerken. In ons geval, omdat we maar één invoer hebben, hebben we een array nodig met de vorm N×1, waarbij N de grootte van de dataset is.
+> Houd er rekening mee dat we `reshape` op de invoergegevens moesten toepassen, zodat het pakket voor lineaire regressie deze correct kan verwerken. Lineaire regressie verwacht een 2D-array als invoer, waarbij elke rij van de array overeenkomt met een vector van invoerkenmerken. In ons geval hebben we maar één invoer, dus hebben we een array met vorm N&times;1 nodig, waarbij N de grootte van de dataset is.
 
-Daarna moeten we de data splitsen in train- en testdatasets, zodat we ons model kunnen valideren na het trainen:
+Vervolgens moeten we de gegevens verdelen in een trainings- en testdataset, zodat we ons model na het trainen kunnen valideren:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
 
-Ten slotte kost het trainen van het eigenlijke lineaire regressiemodel slechts twee regels code. We definiëren het `LinearRegression` object en passen het toe op onze data met de `fit`-methode:
+Tot slot kost het trainen van het lineaire regressiemodel zelf maar twee regels code. We definiëren het object `LinearRegression` en passen het met de methode `fit` toe op onze gegevens:
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-Het `LinearRegression`-object bevat na het `fit`-ten alle coëfficiënten van de regressie, die kunnen worden benaderd via de `.coef_`-eigenschap. In ons geval is er maar één coëfficiënt, die ongeveer `-0.017` zou moeten zijn. Dit betekent dat de prijzen met de tijd lijken te dalen, maar niet teveel, ongeveer 2 cent per dag. We kunnen ook het snijpunt van de regressie met de Y-as benaderen met `lin_reg.intercept_` - dit zal in ons geval rond de `21` liggen, wat de prijs aan het begin van het jaar aangeeft.
+Het `LinearRegression` object na `fit`ten bevat alle regressiecoëfficiënten, die toegankelijk zijn via de `.coef_` eigenschap. In ons geval is er maar één coëfficiënt, die ongeveer `-0.017`zou moeten zijn. Dat betekent dat de prijzen in de loop van de tijd een beetje lijken te dalen, maar niet veel: ongeveer 2 cent per dag. We kunnen ook het snijpunt van de regressielijn met de Y-as ophalen met `lin_reg.intercept_` — dat zal ongeveer `21` zijn in ons geval, wat de prijs aan het begin van het jaar aangeeft.
 
-Om te zien hoe nauwkeurig ons model is, kunnen we prijzen voorspellen op een testdataset, en dan meten hoe dicht onze voorspellingen bij de verwachte waarden liggen. Dit kan worden gedaan met behulp van root mean square error (RMSE) metriek, wat de wortel is van het gemiddelde van alle gekwadrateerde verschillen tussen verwachte en voorspelde waarden.
+Om te zien hoe nauwkeurig ons model is, kunnen we prijzen voorspellen met een testdataset en vervolgens meten hoe dicht onze voorspellingen bij de verwachte waarden liggen. Dit kan met de root mean square error (RMSE) -metriek, de wortel van het gemiddelde van alle gekwadrateerde verschillen tussen de verwachte en voorspelde waarden.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -216,15 +216,15 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-Onze fout lijkt ongeveer 2 punten te zijn, wat ~17% is. Niet al te best. Een andere indicator van modelkwaliteit is de **coëfficiënt van determinatie**, die op de volgende manier kan worden verkregen:
+Onze fout lijkt ongeveer 2 punten te zijn, oftewel ~17%. Niet zo goed. Een andere indicator voor de kwaliteit van het model is de **determinatiecoëfficiënt**, die we als volgt kunnen berekenen:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-Als de waarde 0 is, betekent dit dat het model geen rekening houdt met de invoergegevens en functioneert als de *slechtste lineaire voorspeller*, wat simpelweg een gemiddelde waarde van het resultaat is. Een waarde van 1 betekent dat we perfect alle verwachte uitkomsten kunnen voorspellen. In ons geval is de coëfficiënt ongeveer 0.06, wat vrij laag is.
+Als de waarde 0 is, betekent dit dat het model geen rekening houdt met de invoergegevens en zich gedraagt als de *slechtste lineaire voorspeller*, wat simpelweg een gemiddelde van het resultaat is. Een waarde van 1 betekent dat we alle verwachte uitkomsten perfect kunnen voorspellen. In ons geval is de coëfficiënt ongeveer 0,06, wat vrij laag is.
 
-We kunnen ook de testgegevens samen met de regressielijn plotten om beter te zien hoe regressie in ons geval werkt:
+We kunnen de testgegevens ook samen met de regressielijn uitzetten om beter te zien hoe regressie in ons geval werkt:
 
 ```python
 plt.scatter(X_test,y_test)
@@ -233,19 +233,19 @@ plt.plot(X_test,pred)
 
 <img alt="Linear regression" src="../../../../translated_images/nl/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
 
-## Polynomiale Regressie
+## Polynomiale regressie
 
-Een ander type Lineaire Regressie is Polynomiale Regressie. Hoewel er soms een lineair verband is tussen variabelen - hoe groter de pompoen in volume, hoe hoger de prijs - kunnen deze verbanden soms niet worden uitgezet als een vlak of rechte lijn.
+Een ander type lineaire regressie is polynomiale regressie. Soms bestaat er een lineair verband tussen variabelen — hoe groter de pompoen qua volume, hoe hoger de prijs — maar soms kunnen zulke verbanden niet worden weergegeven als een vlak of een rechte lijn. 
 
-✅ Hier zijn [nog wat meer voorbeelden](https://online.stat.psu.edu/stat501/lesson/9/9.8) van data die gebruik zouden kunnen maken van Polynomiale Regressie
+✅ Hier zijn [nog enkele voorbeelden](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) van gegevens waarvoor polynomiale regressie geschikt zou kunnen zijn
 
-Kijk nog eens goed naar het verband tussen Datum en Prijs. Lijkt deze scatterplot echt zo dat het noodzakelijk is deze met een rechte lijn te analyseren? Kunnen prijzen niet fluctueren? In dat geval kun je polynomiale regressie proberen.
+Bekijk het verband tussen Datum en Prijs nog eens. Lijkt het alsof deze spreidingsgrafiek per se met een rechte lijn moet worden geanalyseerd? Kunnen prijzen niet schommelen? In dat geval kun je polynomiale regressie proberen.
 
-✅ Polynomen zijn wiskundige uitdrukkingen die uit één of meer variabelen en coëfficiënten kunnen bestaan
+✅ Polynomen zijn wiskundige uitdrukkingen die uit een of meer variabelen en coëfficiënten kunnen bestaan
 
-Polynomiale regressie maakt een gebogen lijn om beter niet-lineaire data te modelleren. In ons geval, als we een gekwadrateerde `DayOfYear`-variabele opnemen in de invoergegevens, zouden we onze data moeten kunnen benaderen met een parabolische kromme, die een minimum heeft op een bepaald punt in het jaar.
+Polynomiale regressie maakt een gebogen lijn om niet-lineaire gegevens beter te benaderen. In ons geval kunnen we onze gegevens met een parabool benaderen als we een gekwadrateerde `DayOfYear` variabele aan de invoergegevens toevoegen. Die parabool heeft dan een minimum op een bepaald punt in het jaar.
 
-Scikit-learn bevat een handige [pipeline API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) om verschillende stappen van dataverwerking te combineren. Een **pipeline** is een keten van **estimatoren**. In ons geval maken we een pipeline die eerst polynoomkenmerken toevoegt aan ons model, en daarna de regressie traint:
+Scikit-learn bevat een handige [pipeline-API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) om verschillende stappen in de gegevensverwerking te combineren. Een **pipeline** is een keten van **schatters**. In ons geval maken we een pipeline die eerst polynomiale kenmerken aan ons model toevoegt en vervolgens de regressie traint:
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -256,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-Het gebruik van `PolynomialFeatures(2)` betekent dat we alle tweedegraads polynomen van de invoergegevens meenemen. In ons geval betekent dit alleen `DayOfYear`<sup>2</sup>, maar met twee invoervariabelen X en Y zal dit X<sup>2</sup>, XY en Y<sup>2</sup> toevoegen. We kunnen ook hogere graad polynomen gebruiken indien gewenst.
+Met `PolynomialFeatures(2)` geven we aan dat we alle polynomen van de tweede graad uit de invoergegevens willen opnemen. In ons geval betekent dat alleen `DayOfYear`<sup>2</sup>, maar met twee invoervariabelen X en Y worden X<sup>2</sup>, XY en Y<sup>2</sup>toegevoegd. Desgewenst kunnen we ook polynomen van een hogere graad gebruiken.
 
-Pipelines kunnen op dezelfde manier worden gebruikt als het originele `LinearRegression`-object, d.w.z. we kunnen de pipeline `fit`-ten en daarna `predict` gebruiken om voorspellingen te krijgen:
+Pipelines kunnen op dezelfde manier worden gebruikt als het oorspronkelijke `LinearRegression` object; we kunnen de pipeline bijvoorbeeld `fit` en vervolgens `predict` gebruiken om de voorspellingen te verkrijgen:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -270,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Om de vloeiende benaderingskromme te plotten, gebruiken we `np.linspace` om een uniforme reeks invoerwaarden aan te maken, in plaats van direct te plotten op de ongeordende testdata (wat een zigzaglijn zou opleveren):
+Om de vloeiende benaderingscurve te tekenen, gebruiken we `np.linspace` om een gelijkmatig verdeeld bereik van invoerwaarden te maken, in plaats van rechtstreeks de ongeordende testgegevens uit te zetten (wat een zigzaglijn zou opleveren):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -280,34 +280,34 @@ plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
 
-Hier is de grafiek die de testdata en de benaderingskromme toont:
+Hier zie je de grafiek met de testgegevens en de benaderingscurve:
 
 <img alt="Polynomial regression" src="../../../../translated_images/nl/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-Met Polynomiale Regressie kunnen we iets lagere RMSE en hogere determinatie bereiken, maar niet significant. We moeten ook andere kenmerken in overweging nemen!
+Met polynomiale regressie krijgen we een iets lagere RMSE en een hogere determinatiecoëfficiënt, maar het verschil is niet significant. We moeten rekening houden met andere kenmerken!
 
-> Je kunt zien dat de minimale pompoenprijzen ergens rond Halloween voorkomen. Hoe kun je dat verklaren?
+> Je ziet dat de laagste pompoenprijzen ergens rond Halloween worden waargenomen. Hoe verklaar je dat? 
 
-🎃 Gefeliciteerd, je hebt zojuist een model gemaakt dat kan helpen de prijs van taartpompoenen te voorspellen. Waarschijnlijk kun je dezelfde procedure herhalen voor alle pompoentypes, maar dat zou tijdrovend zijn. Laten we nu leren hoe we pompoenvariëteit kunnen meenemen in ons model!
+🎃 Gefeliciteerd, je hebt zojuist een model gemaakt waarmee je de prijs van pompoenen voor taart kunt voorspellen. Je kunt dezelfde procedure waarschijnlijk herhalen voor alle pompoensoorten, maar dat zou omslachtig zijn. Laten we nu leren hoe we de pompoensoort in ons model kunnen meenemen!
 
-## Categorische Kenmerken
+## Categorische kenmerken
 
-In de ideale wereld willen we prijzen voor verschillende pompoenvariëteiten kunnen voorspellen met hetzelfde model. De kolom `Variety` is echter anders dan kolommen zoals `Month`, omdat deze niet-numerieke waarden bevat. Zulke kolommen worden **categorisch** genoemd.
+In een ideale wereld willen we met hetzelfde model prijzen voor verschillende pompoensoorten kunnen voorspellen. De `Variety` kolom verschilt echter enigszins van kolommen zoals `Month`, omdat deze niet-numerieke waarden bevat. Zulke kolommen worden **categorisch**.
 
-[![ML voor beginners - Categorical Feature Predictions with Linear Regression](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML voor beginners - Categorical Feature Predictions with Linear Regression")
+[![ML voor beginners - Voorspellingen van categorische kenmerken met lineaire regressie](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht over het gebruik van categorische kenmerken.
+> 🎥 Klik op de afbeelding hierboven voor een korte video-uitleg over het gebruik van categorische kenmerken.
 
-Hier zie je hoe de gemiddelde prijs afhangt van de variëteit:
+Hier zie je hoe de gemiddelde prijs afhangt van de pompoensoort:
 
 <img alt="Average price by variety" src="../../../../translated_images/nl/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-Om variëteit mee te nemen moeten we deze eerst omzetten naar numerieke vorm, oftewel **encoder**. Er zijn verschillende manieren om dat te doen:
+Om rekening te houden met de pompoensoort, moeten we die eerst omzetten naar een numerieke vorm, oftewel **coderen** . Dat kan op verschillende manieren:
 
-* Eenvoudige **numerieke codering** bouwt een tabel van verschillende variëteiten en vervangt daarna de variëteitsnaam door een index in die tabel. Dit is niet ideaal voor lineaire regressie, omdat lineaire regressie de numerieke waarde van de index gebruikt en deze vermenigvuldigt met een coëfficiënt om op te tellen bij het resultaat. In ons geval is het verband tussen indexnummer en prijs duidelijk niet-lineair, ook al zorgen we ervoor dat indices op een specifieke manier worden geordend.
-* **One-hot encoding** vervangt de `Variety`-kolom door 4 verschillende kolommen, één voor elke variëteit. Elke kolom bevat `1` als de betreffende rij die variëteit heeft, en anders `0`. Dit betekent dat er vier coëfficiënten in de lineaire regressie zijn, één voor elke pompoenvariëteit, verantwoordelijk voor de "startprijs" (of beter gezegd "extra prijs") voor die specifieke variëteit.
+* Eenvoudige **numerieke codering** maakt een tabel met de verschillende soorten en vervangt vervolgens de naam van de soort door een index in die tabel. Dit is geen goed idee voor lineaire regressie, omdat lineaire regressie de daadwerkelijke numerieke waarde van de index gebruikt en die, vermenigvuldigd met een bepaalde coëfficiënt, bij het resultaat optelt. In ons geval is het verband tussen het indexnummer en de prijs duidelijk niet-lineair, zelfs als we ervoor zorgen dat de indices in een bepaalde volgorde staan.
+* **One-hotcodering** vervangt de `Variety` kolom door 4 verschillende kolommen, één voor elke pompoensoort. Elke kolom bevat `1` als de betreffende rij bij een bepaalde soort hoort, en `0` in alle andere gevallen. Dit betekent dat er vier coëfficiënten in de lineaire regressie komen, één voor elke pompoensoort, die elk de "startprijs" bepalen (of eigenlijk de "extra prijs") voor die specifieke soort.
 
-De onderstaande code laat zien hoe je een variëteit one-hot kunt encoderen:
+De onderstaande code laat zien hoe we een pompoensoort one-hot kunnen coderen:
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
@@ -324,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-Om lineaire regressie te trainen met one-hot encoded variëteit als input, hoeven we alleen `X` en `y` correct te initialiseren:
+Om lineaire regressie te trainen met de one-hotgecodeerde pompoensoort als invoer, hoeven we alleen `X` te initialiseren en `y` de gegevens correct aan te leveren:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-De rest van de code is hetzelfde als wat we hierboven gebruikten om Lineaire Regressie te trainen. Als je dit probeert, zul je zien dat de mean squared error ongeveer hetzelfde is, maar we krijgen een veel hogere coëfficiënt van determinatie (~77%). Om nog nauwkeurigere voorspellingen te krijgen kunnen we meer categorische kenmerken meenemen, evenals numerieke kenmerken zoals `Month` of `DayOfYear`. Om één grote features-array te krijgen, kunnen we `join` gebruiken:
+De rest van de code is hetzelfde als hierboven voor het trainen van lineaire regressie. Als je de code uitvoert, zie je dat de gemiddelde kwadratische fout ongeveer hetzelfde is, maar dat we een veel hogere determinatiecoëfficiënt krijgen (~77%). Voor nog nauwkeurigere voorspellingen kunnen we rekening houden met meer categorische kenmerken en met numerieke kenmerken, zoals `Month` of `DayOfYear`. Om één grote array met kenmerken te maken, kunnen we `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -341,31 +341,31 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-Hier nemen we ook `City` en het type `Package` mee, wat ons RMSE 2.84 (10.5%) en determinatie 0.94 geeft!
+Hier houden we ook rekening met `City` en `Package` type, wat een RMSE van 2,84 oplevert (10.5%)en een determinatiecoëfficiënt van 0,94!
 
-## Alles samenvoegen
+## Alles samenbrengen
 
-Om het beste model te maken kunnen we gecombineerde (one-hot encoded categorisch + numeriek) data van het bovenstaande voorbeeld samen met Polynomiale Regressie gebruiken. Hier is de complete code voor je gemak:
+Voor het beste model kunnen we de gecombineerde (one-hotgecodeerde categorische en numerieke) gegevens uit het bovenstaande voorbeeld samen met polynomiale regressie gebruiken. Hieronder staat voor het gemak de volledige code:
 
 ```python
-# stel trainingsgegevens in
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# maak train-test splitsing
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# stel de pijplijn in en train deze
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# voorspel resultaten voor testgegevens
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# bereken RMSE en bepaling
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
@@ -373,36 +373,36 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Dit zou ons de beste determinatiecoëfficiënt van bijna 97% moeten geven, en RMSE=2.23 (~8% voorspellingsfout).
+Dit zou ons de hoogste determinatiecoëfficiënt moeten opleveren, bijna 97%, en een RMSE van 2,23 (~voorspellingsfout van 8%).
 
-| Model | RMSE | Determinatie |
-|-------|-----|--------------|
-| `DayOfYear` Linear | 2.77 (17.2%) | 0.07 |
-| `DayOfYear` Polynomial | 2.73 (17.0%) | 0.08 |
-| `Variety` Linear | 5.24 (19.7%) | 0.77 |
-| Alle kenmerken Linear | 2.84 (10.5%) | 0.94 |
-| Alle kenmerken Polynomial | 2.23 (8.25%) | 0.97 |
+| Model | RMSE | Determinatiecoëfficiënt |
+|-------|-----|---------------|
+| `DayOfYear` Lineair | 2.77 (17.2%) | 0.07 |
+| `DayOfYear` Polynomiaal | 2.73 (17.0%) | 0.08 |
+| `Variety` Lineair | 5.24 (19.7%) | 0.77 |
+| Lineair, alle kenmerken | 2.84 (10.5%) | 0.94 |
+| Polynomiaal, alle kenmerken | 2.23 (8.25%) | 0.97 |
 
-🏆 Goed gedaan! Je hebt vier Regressiemodellen in één les gemaakt en de modelkwaliteit verbeterd tot 97%. In het laatste gedeelte over Regressie leer je over Logistische Regressie om categorieën te bepalen.
+🏆 Goed gedaan! Je hebt in één les vier regressiemodellen gemaakt en de modelkwaliteit verbeterd tot 97%. In het laatste deel over regressie leer je over logistische regressie om categorieën te bepalen. 
 
 ---
 ## 🚀Uitdaging
 
-Test verschillende variabelen in dit notebook om te zien hoe correlatie correspondeert met modelnauwkeurigheid.
+Test verschillende variabelen in dit notebook om te zien hoe correlatie samenhangt met de nauwkeurigheid van het model.
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## Herziening & Zelfstudie
+## Herhaling en zelfstudie
 
-In deze les leerden we over Lineaire Regressie. Er zijn andere belangrijke soorten Regressie. Lees over Stepwise, Ridge, Lasso en Elasticnet technieken. Een goede cursus om meer te leren is de [Stanford Statistical Learning course](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
+In deze les hebben we lineaire regressie behandeld. Er zijn ook andere belangrijke soorten regressie. Lees meer over de technieken Stepwise, Ridge, Lasso en Elasticnet. Een goede cursus om hierover meer te leren is de [cursus Statistical Learning van Stanford](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
-## Opdracht
+## Opdracht 
 
-[Maak een Model](assignment.md)
+[Bouw een model](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet als de gezaghebbende bron worden beschouwd. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor enige misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

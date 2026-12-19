@@ -2,15 +2,17 @@
 
 ## Instrucciones
 
-Ahora que has aprendido a usar NLTK para asignar sentimiento a un texto, prueba con un conjunto de datos diferente. Probablemente necesitarás realizar algo de procesamiento de datos, así que crea un cuaderno y documenta tu proceso de pensamiento. ¿Qué descubres?
+Ahora que has aprendido a usar NLTK para asignar sentimientos a un texto, prueba con un conjunto de datos diferente. Probablemente tendrás que procesar algunos datos, así que crea un cuaderno y documenta tu proceso de razonamiento. ¿Qué descubres?
 
 ## Criterios de evaluación
 
-| Criterios | Sobresaliente                                                                                                   | Adecuado                                  | Necesita Mejorar       |
-| --------- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------- |
-|           | Se presenta un cuaderno completo y un conjunto de datos con celdas bien documentadas que explican cómo se asigna el sentimiento | Al cuaderno le faltan buenas explicaciones | El cuaderno tiene fallos |
+| Criterios | Excelente                                                                                                         | Adecuado                                  | Necesita mejorar      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | Se presenta un cuaderno completo y un conjunto de datos, con celdas bien documentadas que explican cómo se asigna el sentimiento | Al cuaderno le faltan buenas explicaciones | El cuaderno tiene errores |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

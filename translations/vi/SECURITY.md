@@ -1,42 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.5 BLOCK -->
+
 ## Bảo mật
 
-Microsoft coi trọng vấn đề bảo mật của các sản phẩm và dịch vụ phần mềm của mình, bao gồm tất cả các kho mã nguồn được quản lý thông qua các tổ chức GitHub của chúng tôi, bao gồm [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), và [các tổ chức GitHub của chúng tôi](https://opensource.microsoft.com/).
+Microsoft rất coi trọng tính bảo mật của các sản phẩm và dịch vụ phần mềm của chúng tôi, bao gồm tất cả kho lưu trữ mã nguồn được quản lý thông qua các tổ chức GitHub của chúng tôi, bao gồm [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet), [Xamarin](https://github.com/xamarin), và [các tổ chức GitHub của chúng tôi](https://opensource.microsoft.com/).
 
-Nếu bạn tin rằng mình đã phát hiện ra một lỗ hổng bảo mật trong bất kỳ kho lưu trữ nào thuộc sở hữu của Microsoft đáp ứng [định nghĩa về lỗ hổng bảo mật của Microsoft](https://docs.microsoft.com/previous-versions/tn-archive/cc751383(v=technet.10)?WT.mc_id=academic-77952-leestott), vui lòng báo cáo cho chúng tôi theo hướng dẫn dưới đây.
+Nếu bạn cho rằng mình đã phát hiện lỗ hổng bảo mật trong bất kỳ kho lưu trữ nào thuộc sở hữu của Microsoft và lỗ hổng đó đáp ứng [định nghĩa của Microsoft về lỗ hổng bảo mật](https://docs.microsoft.com/previous-versions/tn-archive/cc751383(v=technet.10)?WT.mc_id=academic-77952-leestott), vui lòng báo cáo cho chúng tôi theo hướng dẫn bên dưới.
 
-## Báo cáo Vấn đề Bảo mật
+## Báo cáo vấn đề bảo mật
 
-**Vui lòng không báo cáo lỗ hổng bảo mật thông qua các vấn đề công khai trên GitHub.**
+**Vui lòng không báo cáo lỗ hổng bảo mật thông qua các vấn đề GitHub công khai.**
 
-Thay vào đó, hãy báo cáo chúng đến Trung tâm Phản hồi Bảo mật Microsoft (MSRC) tại [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
+Thay vào đó, vui lòng báo cáo cho Trung tâm Phản hồi Bảo mật Microsoft (MSRC) tại [https://msrc.microsoft.com/create-report](https://msrc.microsoft.com/create-report).
 
-Nếu bạn muốn gửi báo cáo mà không cần đăng nhập, hãy gửi email đến [secure@microsoft.com](mailto:secure@microsoft.com). Nếu có thể, hãy mã hóa tin nhắn của bạn bằng khóa PGP của chúng tôi; vui lòng tải xuống từ [trang Khóa PGP của Trung tâm Phản hồi Bảo mật Microsoft](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
+Nếu bạn muốn gửi báo cáo mà không cần đăng nhập, hãy gửi email đến [secure@microsoft.com](mailto:secure@microsoft.com). Nếu có thể, hãy mã hóa thư bằng khóa PGP của chúng tôi; vui lòng tải khóa xuống từ [trang khóa PGP của Trung tâm Phản hồi Bảo mật Microsoft](https://www.microsoft.com/en-us/msrc/pgp-key-msrc).
 
-Bạn sẽ nhận được phản hồi trong vòng 24 giờ. Nếu vì lý do nào đó bạn không nhận được, vui lòng gửi email theo dõi để đảm bảo chúng tôi đã nhận được tin nhắn ban đầu của bạn. Thông tin bổ sung có thể được tìm thấy tại [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Bạn sẽ nhận được phản hồi trong vòng 24 giờ. Nếu vì lý do nào đó bạn không nhận được phản hồi, vui lòng gửi email hỏi lại để đảm bảo chúng tôi đã nhận được thư ban đầu của bạn. Bạn có thể tìm thêm thông tin tại [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Vui lòng bao gồm các thông tin được yêu cầu dưới đây (càng nhiều càng tốt) để giúp chúng tôi hiểu rõ hơn về bản chất và phạm vi của vấn đề có thể xảy ra:
+Vui lòng cung cấp các thông tin được yêu cầu bên dưới (trong phạm vi khả năng của bạn) để giúp chúng tôi hiểu rõ hơn về bản chất và phạm vi của vấn đề có thể xảy ra:
 
   * Loại vấn đề (ví dụ: tràn bộ đệm, SQL injection, cross-site scripting, v.v.)
-  * Đường dẫn đầy đủ của tệp nguồn liên quan đến sự xuất hiện của vấn đề
-  * Vị trí của mã nguồn bị ảnh hưởng (tag/branch/commit hoặc URL trực tiếp)
-  * Bất kỳ cấu hình đặc biệt nào cần thiết để tái tạo vấn đề
-  * Hướng dẫn từng bước để tái tạo vấn đề
-  * Mã minh chứng hoặc mã khai thác (nếu có thể)
+  * Đường dẫn đầy đủ đến tệp mã nguồn(hoặc nhiều tệp) liên quan đến việc phát sinh vấn đề
+  * Vị trí của mã nguồn bị ảnh hưởng (thẻ/nhánh/lần commit hoặc URL trực tiếp)
+  * Mọi cấu hình đặc biệt cần thiết để tái hiện vấn đề
+  * Hướng dẫn từng bước để tái hiện vấn đề
+  * Mã chứng minh khái niệm hoặc mã khai thác (nếu có thể)
   * Tác động của vấn đề, bao gồm cách kẻ tấn công có thể khai thác vấn đề
 
-Thông tin này sẽ giúp chúng tôi xử lý báo cáo của bạn nhanh hơn.
+Thông tin này sẽ giúp chúng tôi phân loại báo cáo của bạn nhanh hơn.
 
-Nếu bạn báo cáo để nhận thưởng lỗi, các báo cáo đầy đủ hơn có thể đóng góp vào mức thưởng cao hơn. Vui lòng truy cập trang [Chương trình Thưởng Lỗi của Microsoft](https://microsoft.com/msrc/bounty) để biết thêm chi tiết về các chương trình đang hoạt động của chúng tôi.
+Nếu bạn báo cáo để nhận tiền thưởng phát hiện lỗi, báo cáo đầy đủ hơn có thể giúp bạn nhận được khoản tiền thưởng cao hơn. Vui lòng truy cập [Chương trình tiền thưởng phát hiện lỗi của Microsoft](https://microsoft.com/msrc/bounty) để biết thêm chi tiết về các chương trình hiện đang hoạt động của chúng tôi.
 
-## Ngôn ngữ Ưu tiên
+## Ngôn ngữ ưu tiên
 
-Chúng tôi ưu tiên tất cả các giao tiếp bằng tiếng Anh.
+Chúng tôi ưu tiên trao đổi bằng tiếng Anh.
 
 ## Chính sách
 
-Microsoft tuân theo nguyên tắc [Tiết lộ Lỗ hổng Phối hợp](https://www.microsoft.com/en-us/msrc/cvd).
+Microsoft tuân theo nguyên tắc [Công bố lỗ hổng bảo mật có phối hợp](https://www.microsoft.com/en-us/msrc/cvd).
+
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

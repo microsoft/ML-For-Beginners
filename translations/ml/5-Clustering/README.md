@@ -1,31 +1,31 @@
-# മെഷീൻ ലേണിംഗിനായുള്ള ക്ലസ്റ്ററിങ് മോഡലുകൾ
+# മെഷീൻ ലേണിംഗിനായുള്ള ക്ലസ്റ്ററിംഗ് മോഡലുകൾ
 
-പരസ്പരം സാമ്യമുള്ള വസ്തുക്കളെ കണ്ടെത്തി ക്ലസ്റ്ററുകൾ എന്നറിയപ്പെടുന്ന കൂട്ടങ്ങളായി തരംതിരിക്കുന്ന ഒരു മെഷീൻ ലേണിങ് ദൗത്യമാണ് ക്ലസ്റ്ററിങ്. മെഷീൻ ലേണിങ്ങിലെ മറ്റു സമീപനങ്ങളിൽ നിന്ന് ക്ലസ്റ്ററിങ്ങിനെ വ്യത്യസ്തമാക്കുന്നത് ഈ പ്രക്രിയ സ്വയമേവ നടക്കുന്നു എന്നതാണ്. വാസ്തവത്തിൽ, ഇത് സൂപ്പർവൈസ്ഡ് ലേണിങ്ങിന്റെ വിപരീതമാണെന്ന് പറയാം. 
+ഒന്നിനൊന്ന് സാമ്യമുള്ള വസ്തുക്കളെ കണ്ടെത്തി ക്ലസ്റ്ററുകൾ എന്ന് വിളിക്കുന്ന ഗ്രൂപ്പുകളായി അവയെ കൂട്ടിച്ചേർക്കാൻ ശ്രമിക്കുന്ന മെഷീൻ ലേണിംഗ് പ്രവർത്തനമാണ് ക്ലസ്റ്ററിംഗ്. മെഷീൻ ലേണിംഗിലെ മറ്റ് സമീപനങ്ങളിൽ നിന്ന് ക്ലസ്റ്ററിംഗിനെ വ്യത്യസ്തമാക്കുന്നത് കാര്യങ്ങൾ സ്വയമേവ നടക്കുന്നു എന്നതാണ്; വാസ്തവത്തിൽ, ഇത് സൂപ്പർവൈസ്ഡ് ലേണിംഗിന്റെ വിപരീതമാണെന്ന് പറയുന്നതാണ് ശരി.
 
-## പ്രാദേശിക വിഷയം: നൈജീരിയൻ ശ്രോതാക്കളുടെ സംഗീതാഭിരുചിക്കായുള്ള ക്ലസ്റ്ററിങ് മോഡലുകൾ 🎧
+## പ്രാദേശിക വിഷയം: നൈജീരിയൻ പ്രേക്ഷകരുടെ സംഗീതാഭിരുചിക്കായുള്ള ക്ലസ്റ്ററിംഗ് മോഡലുകൾ 🎧
 
-നൈജീരിയയിലെ വൈവിധ്യമാർന്ന ശ്രോതാക്കൾക്ക് വൈവിധ്യമാർന്ന സംഗീതാഭിരുചികളുണ്ട്. Spotify-യിൽ നിന്ന് ശേഖരിച്ച ഡാറ്റ ഉപയോഗിച്ച് (പ്രചോദനം: [ഈ ലേഖനം](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421), നൈജീരിയയിൽ ജനപ്രിയമായ ചില സംഗീതം നമുക്ക് പരിശോധിക്കാം. വിവിധ ഗാനങ്ങളുടെ 'നൃത്തയോഗ്യത' സ്‌കോർ, 'അക്കൗസ്റ്റിക്നെസ്', ശബ്ദതീവ്രത, 'സ്പീച്ചിനസ്', ജനപ്രീതി, ഊർജം എന്നിവയെക്കുറിച്ചുള്ള വിവരങ്ങൾ ഈ ഡാറ്റാസെറ്റിലുണ്ട്. ഈ ഡാറ്റയിലെ പാറ്റേണുകൾ കണ്ടെത്തുന്നത് രസകരമായിരിക്കും!
+നൈജീരിയയിലെ വൈവിധ്യമാർന്ന പ്രേക്ഷകർക്ക് വൈവിധ്യമാർന്ന സംഗീതാഭിരുചികളുണ്ട്. Spotify-യിൽ നിന്ന് ശേഖരിച്ച ഡാറ്റ ഉപയോഗിച്ച് (പ്രചോദനം ഉൾക്കൊണ്ട് [ഈ ലേഖനം](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), നൈജീരിയയിൽ ജനപ്രിയമായ ചില സംഗീതങ്ങൾ നമുക്ക് പരിശോധിക്കാം. ഈ ഡാറ്റാസെറ്റിൽ വിവിധ ഗാനങ്ങളുടെ 'danceability' സ്കോർ, 'acousticness', ശബ്ദത്തിന്റെ ഉച്ചത, 'speechiness', ജനപ്രീതി, ഊർജം എന്നിവയെക്കുറിച്ചുള്ള ഡാറ്റ ഉൾപ്പെടുന്നു. ഈ ഡാറ്റയിലെ മാതൃകകൾ കണ്ടെത്തുന്നത് രസകരമായിരിക്കും!
 
-![ഒരു ടേൺടേബിൾ](../../../translated_images/ml/turntable.f2b86b13c53302dc.webp)
+![ഒരു റെക്കോർഡ് പ്ലെയർ](../../../translated_images/ml/turntable.f2b86b13c53302dc.webp)
 
-> ഫോട്ടോ എടുത്തത് <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> പ്രസിദ്ധീകരിച്ചത് <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> ഫോട്ടോ: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> എന്നതിൽ <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-ഈ പാഠപരമ്പരയിൽ, ക്ലസ്റ്ററിങ് സാങ്കേതികവിദ്യകൾ ഉപയോഗിച്ച് ഡാറ്റ വിശകലനം ചെയ്യാനുള്ള പുതിയ വഴികൾ നിങ്ങൾ കണ്ടെത്തും. നിങ്ങളുടെ ഡാറ്റാസെറ്റിൽ ലേബലുകൾ ഇല്ലാത്തപ്പോൾ ക്ലസ്റ്ററിങ് പ്രത്യേകിച്ചും ഉപയോഗപ്രദമാണ്. ലേബലുകൾ ഉണ്ടെങ്കിൽ, മുൻ പാഠങ്ങളിൽ പഠിച്ചവ പോലുള്ള ക്ലാസിഫിക്കേഷൻ സാങ്കേതികവിദ്യകളായിരിക്കാം കൂടുതൽ പ്രയോജനകരം. എന്നാൽ ലേബലുകളില്ലാത്ത ഡാറ്റയെ കൂട്ടങ്ങളാക്കേണ്ട സന്ദർഭങ്ങളിൽ, പാറ്റേണുകൾ കണ്ടെത്താനുള്ള മികച്ച മാർഗമാണ് ക്ലസ്റ്ററിങ്.
+ഈ പാഠപരമ്പരയിൽ, ക്ലസ്റ്ററിംഗ് സാങ്കേതികവിദ്യകൾ ഉപയോഗിച്ച് ഡാറ്റ വിശകലനം ചെയ്യുന്നതിനുള്ള പുതിയ മാർഗങ്ങൾ നിങ്ങൾ കണ്ടെത്തും. നിങ്ങളുടെ ഡാറ്റാസെറ്റിൽ ലേബലുകൾ ഇല്ലാത്തപ്പോൾ ക്ലസ്റ്ററിംഗ് പ്രത്യേകിച്ചും പ്രയോജനകരമാണ്. ലേബലുകൾ ഉണ്ടെങ്കിൽ, മുൻ പാഠങ്ങളിൽ നിങ്ങൾ പഠിച്ച വർഗ്ഗീകരണ സാങ്കേതികവിദ്യകൾ കൂടുതൽ പ്രയോജനകരമായേക്കാം. എന്നാൽ ലേബലുകളില്ലാത്ത ഡാറ്റയെ ഗ്രൂപ്പുകളായി തിരിക്കാനാണ് നിങ്ങൾ ശ്രമിക്കുന്നതെങ്കിൽ, മാതൃകകൾ കണ്ടെത്താനുള്ള മികച്ച മാർഗമാണ് ക്ലസ്റ്ററിംഗ്.
 
-> ക്ലസ്റ്ററിങ് മോഡലുകൾ ഉപയോഗിച്ച് പ്രവർത്തിക്കാൻ പഠിക്കാൻ സഹായിക്കുന്ന ഉപയോഗപ്രദമായ ലോ-കോഡ് ടൂളുകൾ ഉണ്ട്. പരീക്ഷിച്ചുനോക്കൂ: [ഈ ദൗത്യത്തിനായി Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> ക്ലസ്റ്ററിംഗ് മോഡലുകൾ ഉപയോഗിച്ച് പ്രവർത്തിക്കുന്നതിനെക്കുറിച്ച് പഠിക്കാൻ സഹായിക്കുന്ന പ്രയോജനകരമായ ലോ-കോഡ് ഉപകരണങ്ങളുണ്ട്. ഈ പ്രവർത്തനത്തിന് [Azure ML പരീക്ഷിച്ചുനോക്കൂ](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## പാഠങ്ങൾ
 
-1. [ക്ലസ്റ്ററിങ്ങിന് ഒരു ആമുഖം](1-Visualize/README.md)
-2. [K-Means ക്ലസ്റ്ററിങ്](2-K-Means/README.md)
+1. [ക്ലസ്റ്ററിംഗിന്റെ ആമുഖം](1-Visualize/README.md)
+2. [K-Means ക്ലസ്റ്ററിംഗ്](2-K-Means/README.md)
 
-## കടപ്പാട്
+## കടപ്പാടുകൾ
 
-ഈ പാഠങ്ങൾ 🎶-ന്റെ അകമ്പടിയോടെ എഴുതിയത് [Jen Looper](https://www.twitter.com/jenlooper) ഉപയോഗപ്രദമായ അവലോകനങ്ങൾ നൽകിയത് [Rishit Dagli](https://rishit_dagli/) കൂടാതെ [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+ഈ പാഠങ്ങൾ 🎶 സഹിതം തയ്യാറാക്കിയത് [Jen Looper](https://www.twitter.com/jenlooper) സഹായകരമായ അവലോകനങ്ങൾ നൽകിയത് [Rishit Dagli](https://twitter.com/rishit_dagli) കൂടാതെ [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-ഈ [Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) ഡാറ്റാസെറ്റ് Spotify-യിൽ നിന്ന് ശേഖരിച്ച രൂപത്തിൽ Kaggle-ൽ നിന്ന് ലഭിച്ചതാണ്.
+ഈ [നൈജീരിയൻ ഗാനങ്ങളുടെ](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) ഡാറ്റാസെറ്റ് Kaggle-ൽ നിന്നാണ് ലഭിച്ചത്; Spotify-യിൽ നിന്ന് ശേഖരിച്ചതാണ്.
 
-ഈ പാഠം തയ്യാറാക്കാൻ സഹായിച്ച ഉപയോഗപ്രദമായ K-Means ഉദാഹരണങ്ങളിൽ ഉൾപ്പെടുന്നവയാണ് ഈ [iris പര്യവേക്ഷണം](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), ഈ [ആമുഖ നോട്ട്ബുക്ക്](https://www.kaggle.com/prashant111/k-means-clustering-with-python), കൂടാതെ ഈ [സാങ്കൽപ്പിക എൻജിഒ ഉദാഹരണം](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+ഈ പാഠം തയ്യാറാക്കാൻ സഹായകമായ പ്രയോജനകരമായ K-Means ഉദാഹരണങ്ങളിൽ ഒന്നാണ് ഈ [iris പര്യവേക്ഷണം](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), മറ്റൊന്ന് ഈ [ആമുഖ നോട്ട്ബുക്ക്](https://www.kaggle.com/prashant111/k-means-clustering-with-python), കൂടാതെ Kaggle ഉപയോക്താവായ ankandash-ന്റെ ഒരു സാങ്കൽപ്പിക NGO ഉദാഹരണവും; അത് ഇപ്പോൾ ലഭ്യമല്ല.
 
 ---
 

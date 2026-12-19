@@ -1,44 +1,44 @@
-# K-Means Clustering
+# K-Means-Clustering
 
-## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-In dieser Lektion lernst du, wie man mit Scikit-learn und dem nigerianischen Musikdatensatz, den du zuvor importiert hast, Cluster erstellt. Wir behandeln die Grundlagen von K-Means für das Clustering. Denke daran, dass es, wie du in der vorherigen Lektion gelernt hast, viele Möglichkeiten gibt, mit Clustern zu arbeiten, und die Methode, die du wählst, hängt von deinen Daten ab. Wir werden K-Means ausprobieren, da es die gängigste Clustering-Technik ist. Los geht's!
+In dieser Lektion lernst du, wie du mit Scikit-learn und dem zuvor importierten nigerianischen Musikdatensatz Cluster erstellst. Wir behandeln die Grundlagen des K-Means-Clustering. Denk daran: Wie du in der vorherigen Lektion gelernt hast, gibt es viele Möglichkeiten, mit Clustern zu arbeiten, und die passende Methode hängt von deinen Daten ab. Wir probieren K-Means aus, da es die gängigste Clustering-Technik ist. Los geht's!
 
 Begriffe, die du kennenlernen wirst:
 
-- Silhouette-Score
-- Elbow-Methode
-- Trägheit (Inertia)
+- Silhouettenbewertung
+- Ellbogenmethode
+- Trägheit
 - Varianz
 
 ## Einführung
 
-[K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) ist eine Methode aus dem Bereich der Signalverarbeitung. Sie wird verwendet, um Datengruppen in 'k' Cluster zu unterteilen, basierend auf einer Reihe von Beobachtungen. Jede Beobachtung dient dazu, einen bestimmten Datenpunkt dem nächstgelegenen 'Mittelwert' oder dem Mittelpunkt eines Clusters zuzuordnen.
+[K-Means-Clustering](https://wikipedia.org/wiki/K-means_clustering) ist eine Methode, die aus dem Bereich der Signalverarbeitung stammt. Sie wird dazu verwendet, Datengruppen mithilfe einer Reihe von Beobachtungen in „k“ Cluster aufzuteilen. Jede Beobachtung trägt dazu bei, einen bestimmten Datenpunkt dem nächstgelegenen „Mittelwert“ oder Mittelpunkt eines Clusters zuzuordnen.
 
-Die Cluster können als [Voronoi-Diagramme](https://wikipedia.org/wiki/Voronoi_diagram) visualisiert werden, die einen Punkt (oder 'Seed') und dessen zugehörige Region umfassen.
+Die Cluster lassen sich als [Voronoi-Diagramme](https://wikipedia.org/wiki/Voronoi_diagram)visualisieren. Sie umfassen einen Punkt (oder „Ausgangspunkt“) und den zugehörigen Bereich. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi-Diagramm](../../../../translated_images/de/voronoi.1dc1613fb0439b95.webp)
 
 > Infografik von [Jen Looper](https://twitter.com/jenlooper)
 
-Der K-Means-Clustering-Prozess [läuft in einem dreistufigen Verfahren ab](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Der K-Means-Clustering-Prozess [läuft in drei Schritten ab](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Der Algorithmus wählt eine Anzahl von k-Mittelpunkten aus, indem er Stichproben aus dem Datensatz zieht. Danach wiederholt er:
+1. Der Algorithmus wählt durch Stichprobenziehung aus dem Datensatz k Mittelpunkte aus. Danach durchläuft er folgende Schritte:
     1. Er ordnet jede Stichprobe dem nächstgelegenen Schwerpunkt zu.
     2. Er erstellt neue Schwerpunkte, indem er den Mittelwert aller Stichproben berechnet, die den vorherigen Schwerpunkten zugeordnet wurden.
-    3. Dann berechnet er die Differenz zwischen den neuen und alten Schwerpunkten und wiederholt den Vorgang, bis die Schwerpunkte stabilisiert sind.
+    3. Anschließend berechnet er die Differenz zwischen den neuen und den alten Schwerpunkten und wiederholt den Vorgang, bis sich die Schwerpunkte stabilisiert haben.
 
-Ein Nachteil der Verwendung von K-Means ist, dass du 'k', also die Anzahl der Schwerpunkte, festlegen musst. Glücklicherweise hilft die 'Elbow-Methode', einen guten Ausgangswert für 'k' zu schätzen. Du wirst sie gleich ausprobieren.
+Ein Nachteil von K-Means ist, dass du „k“, also die Anzahl der Schwerpunkte, festlegen musst. Glücklicherweise hilft die „Ellbogenmethode“ dabei, einen guten Ausgangswert für „k“ abzuschätzen. Du probierst sie gleich aus.
 
 ## Voraussetzung
 
-Du wirst in der Datei [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) arbeiten, die den Datenimport und die vorläufige Bereinigung enthält, die du in der letzten Lektion durchgeführt hast.
+In dieser Lektion arbeitest du mit der Datei [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) , die den Datenimport und die vorläufige Bereinigung enthält, die du in der letzten Lektion vorgenommen hast.
 
-## Übung - Vorbereitung
+## Übung – Vorbereitung
 
-Beginne damit, die Song-Daten noch einmal anzusehen.
+Sieh dir zunächst die Songdaten noch einmal an.
 
-1. Erstelle ein Boxplot, indem du `boxplot()` für jede Spalte aufrufst:
+1. Erstelle einen Boxplot mit `boxplot()` für jede Spalte:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Beginne damit, die Song-Daten noch einmal anzusehen.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Diese Daten sind etwas verrauscht: Wenn du jede Spalte als Boxplot betrachtest, kannst du Ausreißer erkennen.
+    Diese Daten sind etwas verrauscht: Wenn du dir jede Spalte als Boxplot ansiehst, erkennst du Ausreißer.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/de/boxplots.8228c29dabd0f292.webp)
 
-Du könntest den Datensatz durchgehen und diese Ausreißer entfernen, aber das würde die Daten ziemlich minimieren.
+Du könntest den Datensatz durchgehen und diese Ausreißer entfernen, aber dadurch würden nur sehr wenige Daten übrig bleiben.
 
-1. Wähle vorerst aus, welche Spalten du für deine Clustering-Übung verwenden möchtest. Wähle solche mit ähnlichen Bereichen und kodiere die Spalte `artist_top_genre` als numerische Daten:
+1. Wähle zunächst aus, welche Spalten du für deine Clustering-Übung verwenden möchtest. Nimm Spalten mit ähnlichen Wertebereichen und kodiere die `artist_top_genre` Spalte als numerische Daten:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Du könntest den Datensatz durchgehen und diese Ausreißer entfernen, aber das w
     y = le.transform(y)
     ```
 
-1. Jetzt musst du festlegen, wie viele Cluster du anstreben möchtest. Du weißt, dass es 3 Song-Genres gibt, die wir aus dem Datensatz herausgearbeitet haben, also probiere es mit 3:
+1. Jetzt musst du festlegen, wie viele Cluster du anstreben möchtest. Du weißt, dass wir im Datensatz drei Songgenres herausgearbeitet haben. Versuchen wir es also mit 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Du könntest den Datensatz durchgehen und diese Ausreißer entfernen, aber das w
     y_cluster_kmeans
     ```
 
-Du siehst ein Array, das die vorhergesagten Cluster (0, 1 oder 2) für jede Zeile des Dataframes ausgibt.
+Du siehst ein ausgegebenes Array mit den vorhergesagten Clustern (0, 1 oder 2) für jede Zeile des DataFrames.
 
-1. Verwende dieses Array, um einen 'Silhouette-Score' zu berechnen:
+1. Verwende dieses Array, um einen „Silhouettenwert“ zu berechnen:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Du siehst ein Array, das die vorhergesagten Cluster (0, 1 oder 2) für jede Zeil
     score
     ```
 
-## Silhouette-Score
+## Silhouettenwert
 
-Suche nach einem Silhouette-Score, der näher bei 1 liegt. Dieser Score variiert zwischen -1 und 1, und wenn der Score 1 ist, ist das Cluster dicht und gut von anderen Clustern getrennt. Ein Wert nahe 0 repräsentiert sich überlappende Cluster mit Stichproben, die sehr nahe an der Entscheidungsgrenze der benachbarten Cluster liegen. [(Quelle)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Achte auf einen Silhouettenwert nahe bei 1. Dieser Wert liegt zwischen -1 und 1. Bei einem Wert von 1 ist der Cluster dicht und klar von anderen Clustern getrennt. Ein Wert nahe 0 steht für überlappende Cluster, deren Stichproben sehr nahe an der Entscheidungsgrenze benachbarter Cluster liegen. [(Quelle)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Unser Score ist **0,53**, also genau in der Mitte. Das zeigt, dass unsere Daten nicht besonders gut für diese Art von Clustering geeignet sind, aber lass uns weitermachen.
+Unser Wert liegt bei **.53**, also genau in der Mitte. Das deutet darauf hin, dass sich unsere Daten für diese Art des Clusterings nicht besonders gut eignen. Machen wir trotzdem weiter.
 
-### Übung - Ein Modell erstellen
+### Übung – Ein Modell erstellen
 
-1. Importiere `KMeans` und starte den Clustering-Prozess.
+1. Importiere `KMeans` und beginne mit dem Clustering.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Unser Score ist **0,53**, also genau in der Mitte. Das zeigt, dass unsere Daten 
     
     ```
 
-    Es gibt einige Teile, die einer Erklärung bedürfen.
+    Hier gibt es einige Teile, die einer Erklärung bedürfen.
 
-    > 🎓 range: Dies sind die Iterationen des Clustering-Prozesses.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Bestimmt die Zufallszahlengenerierung für die Initialisierung der Schwerpunkte." [Quelle](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "within-cluster sums of squares" misst den quadrierten durchschnittlichen Abstand aller Punkte innerhalb eines Clusters zum Cluster-Schwerpunkt. [Quelle](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Trägheit (Inertia): K-Means-Algorithmen versuchen, Schwerpunkte so zu wählen, dass die 'Trägheit' minimiert wird, "ein Maß dafür, wie intern kohärent Cluster sind." [Quelle](https://scikit-learn.org/stable/modules/clustering.html). Der Wert wird bei jeder Iteration zur WCSS-Variablen hinzugefügt.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) kannst du die 'k-means++'-Optimierung verwenden, die "die Schwerpunkte so initialisiert, dass sie (im Allgemeinen) weit voneinander entfernt sind, was wahrscheinlich bessere Ergebnisse als eine zufällige Initialisierung liefert."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Elbow-Methode
+### Ellbogenmethode
 
-Zuvor hast du angenommen, dass du 3 Cluster wählen solltest, da du 3 Song-Genres anvisiert hast. Aber ist das wirklich der Fall?
+Zuvor hast du angenommen, dass du drei Cluster auswählen solltest, weil du drei Songgenres ins Visier genommen hast. Aber stimmt das?
 
-1. Verwende die 'Elbow-Methode', um sicherzugehen.
+1. Verwende zur Überprüfung die „Ellbogenmethode“.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Zuvor hast du angenommen, dass du 3 Cluster wählen solltest, da du 3 Song-Genre
     plt.show()
     ```
 
-    Verwende die `wcss`-Variable, die du im vorherigen Schritt erstellt hast, um ein Diagramm zu erstellen, das zeigt, wo der 'Knick' im Ellbogen liegt, der die optimale Anzahl von Clustern anzeigt. Vielleicht sind es tatsächlich **3**!
+    Verwende die `wcss` Variable, die du im vorherigen Schritt erstellt hast, um ein Diagramm zu erstellen, das zeigt, wo der „Knick“ im Ellbogen liegt, der die optimale Anzahl an Clustern angibt. Vielleicht **sind es** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/de/elbow.72676169eed744ff.webp)
 
-## Übung - Die Cluster anzeigen
+## Übung – Cluster anzeigen
 
-1. Wiederhole den Prozess, diesmal mit drei Clustern, und zeige die Cluster als Streudiagramm an:
+1. Wiederhole den Vorgang. Lege diesmal drei Cluster fest und zeige sie als Streudiagramm an:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,40 +207,40 @@ Zuvor hast du angenommen, dass du 3 Cluster wählen solltest, da du 3 Song-Genre
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Die Genauigkeit dieses Modells ist nicht sehr gut, und die Form der Cluster gibt dir einen Hinweis, warum.
+    Die Genauigkeit dieses Modells ist nicht besonders gut, und die Form der Cluster gibt dir einen Hinweis auf den Grund. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/de/clusters.b635354640d8e4fd.webp)
 
-    Diese Daten sind zu unausgewogen, zu wenig korreliert, und es gibt zu viel Varianz zwischen den Spaltenwerten, um gut zu clustern. Tatsächlich werden die Cluster, die sich bilden, wahrscheinlich stark von den drei Genre-Kategorien beeinflusst, die wir oben definiert haben. Das war ein Lernprozess!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    In der Dokumentation von Scikit-learn kannst du sehen, dass ein Modell wie dieses, bei dem die Cluster nicht sehr gut abgegrenzt sind, ein 'Varianz'-Problem hat:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografik von Scikit-learn
+    ![problem models](../../../../translated_images/de/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Varianz
 
-Varianz wird definiert als "der Durchschnitt der quadrierten Abweichungen vom Mittelwert" [(Quelle)](https://www.mathsisfun.com/data/standard-deviation.html). Im Kontext dieses Clustering-Problems bezieht sich dies darauf, dass die Zahlen unseres Datensatzes dazu neigen, sich etwas zu stark vom Mittelwert zu entfernen.
+Varianz wird definiert als „der Durchschnitt der quadrierten Abweichungen vom Mittelwert“ [(Quelle)](https://www.mathsisfun.com/data/standard-deviation.html). Im Kontext dieses Clustering-Problems bedeutet das, dass die Zahlen in unserem Datensatz tendenziell zu stark vom Mittelwert abweichen. 
 
-✅ Dies ist ein guter Moment, um über alle Möglichkeiten nachzudenken, wie du dieses Problem beheben könntest. Die Daten etwas mehr anpassen? Andere Spalten verwenden? Einen anderen Algorithmus ausprobieren? Tipp: Versuche, [deine Daten zu skalieren](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/), um sie zu normalisieren, und teste andere Spalten.
+✅ Jetzt ist ein guter Zeitpunkt, um über alle Möglichkeiten nachzudenken, wie du dieses Problem beheben könntest. Die Daten noch etwas anpassen? Andere Spalten verwenden? Einen anderen Algorithmus verwenden? Tipp: Versuche, [deine Daten zu skalieren](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) , um sie zu normalisieren und andere Spalten zu testen.
 
-> Probiere diesen '[Varianzrechner](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' aus, um das Konzept besser zu verstehen.
+> Probiere diesen „[Varianzrechner](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)“ aus, um das Konzept besser zu verstehen.
 
 ---
 
 ## 🚀Herausforderung
 
-Verbringe etwas Zeit mit diesem Notebook und passe die Parameter an. Kannst du die Genauigkeit des Modells verbessern, indem du die Daten weiter bereinigst (z. B. Ausreißer entfernst)? Du kannst Gewichte verwenden, um bestimmten Datenproben mehr Gewicht zu geben. Was kannst du sonst noch tun, um bessere Cluster zu erstellen?
+Nimm dir etwas Zeit, um mit den Parametern in diesem Notebook zu experimentieren. Kannst du die Genauigkeit des Modells verbessern, indem du die Daten weiter bereinigst (zum Beispiel durch das Entfernen von Ausreißern)? Du kannst Gewichte verwenden, um bestimmten Datenstichproben mehr Gewicht zu geben. Was kannst du sonst noch tun, um bessere Cluster zu erstellen?
 
-Tipp: Versuche, deine Daten zu skalieren. Im Notebook gibt es auskommentierten Code, der eine Standard-Skalierung hinzufügt, um die Daten-Spalten in Bezug auf den Bereich einander ähnlicher zu machen. Du wirst feststellen, dass der Silhouette-Score zwar sinkt, aber der 'Knick' im Ellbogen-Diagramm glatter wird. Das liegt daran, dass unskalierte Daten es Daten mit weniger Varianz erlauben, mehr Gewicht zu tragen. Lies mehr über dieses Problem [hier](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Tipp: Versuche, deine Daten zu skalieren. Im Notebook gibt es auskommentierten Code, der eine Standardisierung hinzufügt, damit die Wertebereiche der Datenspalten einander ähnlicher werden. Du wirst feststellen, dass der Silhouettenwert zwar sinkt, der „Knick“ im Ellbogendiagramm jedoch flacher wird. Das liegt daran, dass nicht skalierte Daten dazu führen, dass Daten mit geringerer Varianz stärker ins Gewicht fallen. Lies mehr über dieses Problem [hier](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Schau dir einen K-Means-Simulator [wie diesen hier](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/) an. Mit diesem Tool kannst du Beispieldatenpunkte visualisieren und deren Schwerpunkte bestimmen. Du kannst die Zufälligkeit der Daten, die Anzahl der Cluster und die Anzahl der Schwerpunkte bearbeiten. Hilft dir das, eine Vorstellung davon zu bekommen, wie die Daten gruppiert werden können?
+Sieh dir einen K-Means-Simulator an, [zum Beispiel diesen](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Mit diesem Tool kannst du Beispieldatenpunkte visualisieren und ihre Schwerpunkte ermitteln. Du kannst die Zufälligkeit der Daten, die Anzahl der Cluster und die Anzahl der Schwerpunkte ändern. Hilft dir das dabei, besser zu verstehen, wie sich die Daten gruppieren lassen?
 
-Sieh dir auch [dieses Handout zu K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) von Stanford an.
+Sieh dir außerdem [dieses Handout zu K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) von Stanford an.
 
 ## Aufgabe
 
@@ -248,5 +248,7 @@ Sieh dir auch [dieses Handout zu K-Means](https://stanford.edu/~cpiech/cs221/han
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

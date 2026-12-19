@@ -1,336 +1,148 @@
 # AGENTS.md
 
+Hướng dẫn dành cho các tác nhân lập trình làm việc trong **Machine Learning for Beginners**. Để xem phần giới thiệu dành cho con người, hãy đọc [README.md](README.md). Quy tắc dành cho mọi người nằm trong [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) và [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## Không chỉnh sửa bản dịch
+
+`translations/`, `translated_images/` và mọi thư mục con có tên `translations` hoặc `translated_images` được Co-op Translator tự động tạo.
+
+- Không bao giờ chỉnh sửa, chạy lint, thực thi, xác thực, kiểm tra liên kết, đổi tên, di chuyển hoặc xóa tệp trong các đường dẫn này.
+- Không tự dịch nội dung. Chỉ chỉnh sửa nguồn tiếng Anh; quy trình dịch sẽ tự xử lý.
+- Không đưa các đường dẫn này vào bất kỳ tập lệnh, tìm kiếm, bộ lọc đường dẫn quy trình làm việc hay báo cáo nào bạn thêm.
+- Nếu pull request chỉnh sửa thủ công các tệp đã dịch, hãy yêu cầu tác giả loại bỏ những chỉnh sửa đó.
+- Quy tắc này cũng áp dụng cho các thư mục con được ứng dụng sử dụng, bao gồm `quiz-app/src/assets/translations/`. Không kiểm tra hoặc chạy lệnh đọc các tệp trong những thư mục này; hãy xem chúng là không thể truy cập và báo lại nếu điều đó ngăn cản việc kiểm tra được yêu cầu.
+
 ## Tổng quan dự án
 
-Đây là **Học máy dành cho người mới bắt đầu**, một chương trình học toàn diện kéo dài 12 tuần với 26 bài học, bao gồm các khái niệm học máy cổ điển sử dụng Python (chủ yếu với Scikit-learn) và R. Kho lưu trữ được thiết kế như một tài nguyên học tập tự học với các dự án thực hành, bài kiểm tra và bài tập. Mỗi bài học khám phá các khái niệm học máy thông qua dữ liệu thực tế từ nhiều nền văn hóa và khu vực trên toàn thế giới.
+Khóa học máy học kinh điển miễn phí kéo dài 12 tuần, gồm 26 bài học, dành cho người mới bắt đầu. Mỗi bài học sử dụng dữ liệu thực từ các nền văn hóa trên khắp thế giới, vì vậy hãy giữ chủ đề “du ngoạn vòng quanh thế giới”, thứ tự bài học và giọng văn thân thiện.
 
-Các thành phần chính:
-- **Nội dung giáo dục**: 26 bài học bao gồm giới thiệu về học máy, hồi quy, phân loại, phân cụm, NLP, chuỗi thời gian và học tăng cường
-- **Ứng dụng kiểm tra**: Ứng dụng kiểm tra dựa trên Vue.js với đánh giá trước và sau bài học
-- **Hỗ trợ đa ngôn ngữ**: Dịch tự động sang hơn 40 ngôn ngữ thông qua GitHub Actions
-- **Hỗ trợ hai ngôn ngữ**: Bài học có sẵn bằng cả Python (Jupyter notebooks) và R (tệp R Markdown)
-- **Học tập dựa trên dự án**: Mỗi chủ đề bao gồm các dự án thực hành và bài tập
+| Thư mục | Chủ đề |
+| --- | --- |
+| `1-Introduction/` | Kiến thức cơ bản về ML, lịch sử, tính công bằng, kỹ thuật |
+| `2-Regression/` | Hồi quy với Python và R |
+| `3-Web-App/` | Ứng dụng Flask phục vụ mô hình đã tuần tự hóa bằng pickle |
+| `4-Classification/` | Bộ phân loại, cùng với ứng dụng ONNX trong `4-Applied/` |
+| `5-Clustering/` | Phân cụm |
+| `6-NLP/` | Xử lý ngôn ngữ tự nhiên |
+| `7-TimeSeries/` | Dự báo bằng ARIMA và SVR |
+| `8-Reinforcement/` | Học Q và Gymnasium |
+| `9-Real-World/` | Ứng dụng và AI có trách nhiệm |
+| `quiz-app/` | Ứng dụng trắc nghiệm Vue 3 và Vite (52 bài trắc nghiệm) |
+| `index.html` | Trang Docsify (không cần bước build) |
 
-## Cấu trúc kho lưu trữ
-
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
-
-Mỗi thư mục bài học thường chứa:
-- `README.md` - Nội dung chính của bài học
-- `notebook.ipynb` - Jupyter notebook Python
-- `solution/` - Mã giải pháp (phiên bản Python và R)
-- `assignment.md` - Bài tập thực hành
-- `images/` - Tài nguyên hình ảnh
+Một thư mục bài học thường chứa `README.md`, `notebook.ipynb`, `solution/` (sổ tay Python và `solution/R/*.rmd`), `assignment.md` và `images/`. Hãy giữ scikit-learn làm thư viện cốt lõi. Học sâu thuộc về AI-for-Beginners, không phải dự án này.
 
 ## Lệnh thiết lập
 
-### Đối với bài học Python
-
-Hầu hết các bài học sử dụng Jupyter notebooks. Cài đặt các phụ thuộc cần thiết:
+Chỉ checkout mã nguồn tiếng Anh (sparse checkout, chạy một lần sau khi clone):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Đối với bài học R
-
-Các bài học R nằm trong thư mục `solution/R/` dưới dạng tệp `.rmd` hoặc `.ipynb`:
+Môi trường Python (Python 3.11 trở lên):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Đối với ứng dụng kiểm tra
+Môi trường R (mở các `.rmd` tệp trong RStudio hoặc VS Code):
 
-Ứng dụng kiểm tra là một ứng dụng Vue.js nằm trong thư mục `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Ứng dụng trắc nghiệm (Node.js 22.12 trở lên). Theo quy định loại trừ bản dịch, không khởi chạy ứng dụng hoặc chạy kiểm thử trắc nghiệm/build: chúng tải thư mục lồng nhau `quiz-app/src/assets/translations/` . CI cài đặt các phần phụ thuộc và chỉ chạy lint trên các tệp nguồn không phải bản dịch.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Đối với trang tài liệu
-
-Để chạy tài liệu cục bộ:
+Trang Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Quy trình phát triển
-
-### Làm việc với các notebook bài học
-
-1. Điều hướng đến thư mục bài học (ví dụ: `2-Regression/1-Tools/`)
-2. Mở Jupyter notebook:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Làm việc qua nội dung bài học và bài tập
-4. Kiểm tra giải pháp trong thư mục `solution/` nếu cần
-
-### Phát triển Python
-
-- Các bài học sử dụng thư viện khoa học dữ liệu tiêu chuẩn của Python
-- Jupyter notebooks để học tương tác
-- Mã giải pháp có sẵn trong thư mục `solution/` của mỗi bài học
-
-### Phát triển R
-
-- Các bài học R ở định dạng `.rmd` (R Markdown)
-- Giải pháp nằm trong các thư mục con `solution/R/`
-- Sử dụng RStudio hoặc Jupyter với kernel R để chạy các notebook R
-
-### Phát triển ứng dụng kiểm tra
+Xuất PDF (Node.js 22 trở lên, cùng với Google Chrome hoặc Microsoft Edge). `export-pdf.mjs` chuyển các bài học được liệt kê trong `docs/_sidebar.md` thành `pdf/readme.pdf`. Quy trình này không bao giờ đọc, liên kết đến hoặc yêu cầu thư mục bản dịch; trình duyệt chỉ có thể tải hình ảnh tiếng Anh cục bộ. HTML của bài học được phân tích và loại bỏ tập lệnh cùng nội dung chủ động khác, sau đó trang được hiển thị khi JavaScript bị tắt. Đặt `PDF_BROWSER_PATH` để sử dụng một trình duyệt dựa trên Chromium khác. `pdf/readme.pdf` là bản được xuất bản, vì vậy đừng commit PDF được tạo lại cùng với các thay đổi không liên quan.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Hướng dẫn kiểm tra
-
-### Kiểm tra ứng dụng kiểm tra
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Lưu ý**: Đây chủ yếu là kho lưu trữ chương trình học giáo dục. Không có kiểm tra tự động cho nội dung bài học. Việc xác thực được thực hiện thông qua:
-- Hoàn thành bài tập bài học
-- Chạy các ô notebook thành công
-- Kiểm tra đầu ra so với kết quả mong đợi trong các giải pháp
-
-## Hướng dẫn phong cách mã
-
-### Mã Python
-- Tuân theo hướng dẫn phong cách PEP 8
-- Sử dụng tên biến rõ ràng, mô tả
-- Bao gồm các bình luận cho các thao tác phức tạp
-- Jupyter notebooks nên có các ô markdown giải thích khái niệm
-
-### JavaScript/Vue.js (Ứng dụng kiểm tra)
-- Tuân theo hướng dẫn phong cách Vue.js
-- Cấu hình ESLint trong `quiz-app/package.json`
-- Chạy `npm run lint` để kiểm tra và tự động sửa lỗi
-
-### Tài liệu
-- Các tệp markdown nên rõ ràng và có cấu trúc tốt
-- Bao gồm các ví dụ mã trong các khối mã được bao quanh
-- Sử dụng liên kết tương đối cho các tham chiếu nội bộ
-- Tuân theo các quy ước định dạng hiện có
-
-## Xây dựng và triển khai
-
-### Triển khai ứng dụng kiểm tra
-
-Ứng dụng kiểm tra có thể được triển khai lên Azure Static Web Apps:
-
-1. **Yêu cầu trước**:
-   - Tài khoản Azure
-   - Kho lưu trữ GitHub (đã được fork)
-
-2. **Triển khai lên Azure**:
-   - Tạo tài nguyên Azure Static Web App
-   - Kết nối với kho lưu trữ GitHub
-   - Đặt vị trí ứng dụng: `/quiz-app`
-   - Đặt vị trí đầu ra: `dist`
-   - Azure tự động tạo workflow GitHub Actions
-
-3. **Workflow GitHub Actions**:
-   - Tệp workflow được tạo tại `.github/workflows/azure-static-web-apps-*.yml`
-   - Tự động xây dựng và triển khai khi đẩy lên nhánh chính
-
-### Tài liệu PDF
-
-Tạo PDF từ tài liệu:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Quy trình dịch thuật
+Codespaces và dev containers: mở kho lưu trữ trong Codespace. `.devcontainer/` cung cấp Python và Node. Chạy các lệnh Python ở trên sau khi môi trường khởi động.
 
-**Quan trọng**: Dịch thuật được tự động hóa thông qua GitHub Actions sử dụng Co-op Translator.
+## Lệnh build và kiểm thử
 
-- Dịch thuật được tự động tạo khi có thay đổi được đẩy lên nhánh `main`
-- **KHÔNG tự dịch nội dung** - hệ thống sẽ xử lý việc này
-- Workflow được định nghĩa trong `.github/workflows/co-op-translator.yml`
-- Sử dụng dịch vụ Azure AI/OpenAI để dịch
-- Hỗ trợ hơn 40 ngôn ngữ
-
-## Hướng dẫn đóng góp
-
-### Đối với người đóng góp nội dung
-
-1. **Fork kho lưu trữ** và tạo nhánh tính năng
-2. **Thực hiện thay đổi nội dung bài học** nếu thêm/cập nhật bài học
-3. **Không sửa đổi các tệp đã dịch** - chúng được tự động tạo
-4. **Kiểm tra mã của bạn** - đảm bảo tất cả các ô notebook chạy thành công
-5. **Xác minh liên kết và hình ảnh** hoạt động chính xác
-6. **Gửi yêu cầu kéo** với mô tả rõ ràng
-
-### Hướng dẫn yêu cầu kéo
-
-- **Định dạng tiêu đề**: `[Phần] Mô tả ngắn gọn về thay đổi`
-  - Ví dụ: `[Regression] Sửa lỗi chính tả trong bài học 5`
-  - Ví dụ: `[Quiz-App] Cập nhật các phụ thuộc`
-- **Trước khi gửi**:
-  - Đảm bảo tất cả các ô notebook chạy mà không có lỗi
-  - Chạy `npm run lint` nếu sửa đổi ứng dụng kiểm tra
-  - Xác minh định dạng markdown
-  - Kiểm tra bất kỳ ví dụ mã mới nào
-- **PR phải bao gồm**:
-  - Mô tả về thay đổi
-  - Lý do cho thay đổi
-  - Ảnh chụp màn hình nếu có thay đổi giao diện người dùng
-- **Quy tắc ứng xử**: Tuân theo [Quy tắc ứng xử mã nguồn mở của Microsoft](CODE_OF_CONDUCT.md)
-- **CLA**: Bạn sẽ cần ký Thỏa thuận cấp phép cho người đóng góp
-
-## Cấu trúc bài học
-
-Mỗi bài học tuân theo một mẫu nhất quán:
-
-1. **Kiểm tra trước bài giảng** - Kiểm tra kiến thức cơ bản
-2. **Nội dung bài học** - Hướng dẫn và giải thích bằng văn bản
-3. **Minh họa mã** - Ví dụ thực hành trong các notebook
-4. **Kiểm tra kiến thức** - Xác minh sự hiểu biết trong suốt bài học
-5. **Thử thách** - Áp dụng khái niệm một cách độc lập
-6. **Bài tập** - Thực hành mở rộng
-7. **Kiểm tra sau bài giảng** - Đánh giá kết quả học tập
-
-## Tham khảo lệnh thông dụng
+Trước khi hoàn tất, hãy chạy các lệnh phù hợp với thay đổi của bạn. CI sử dụng cùng những lệnh đó.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Tài nguyên bổ sung
+- **Bài học R:** cài đặt các gói từ `r-packages.txt` bằng `pak`, sau đó render một bài bằng `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Liên kết:** `lychee` kiểm tra Markdown tiếng Anh. Quy trình làm việc trong `.github/workflows/validate-content.yml` cho biết chính xác các đối số và mục loại trừ. Sửa hoặc thay thế các liên kết hỏng. Chỉ thêm URL chính xác vào `.lycheeignore` sau khi xác nhận trang vẫn hoạt động nhưng chặn các trình kiểm tra tự động. Gắn neo cho từng ngoại lệ để các trang khác trên cùng máy chủ vẫn được kiểm tra.
+- **Bỏ qua sổ tay:** `.github/scripts/run_notebooks.py` liệt kê các mẫu không thể chạy mà không cần giám sát vì chúng là phần khởi đầu hoặc cần bộ dữ liệu hay gói bên ngoài. Lỗi trong bất kỳ khối sổ tay nào được thực thi đều khiến quá trình xác thực thất bại; hãy xóa mục bỏ qua khi điều kiện tiên quyết đã được đáp ứng. Bảng `LONG_RUNNING` cung cấp lời giải Gymnasium, cần khoảng 5 đến 7 phút để huấn luyện, với thời gian chờ mỗi ô dài hơn.
 
-- **Bộ sưu tập Microsoft Learn**: [Các module Học máy cho người mới bắt đầu](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Ứng dụng kiểm tra**: [Kiểm tra trực tuyến](https://ff-quizzes.netlify.app/en/ml/)
-- **Diễn đàn thảo luận**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Video hướng dẫn**: [Danh sách phát YouTube](https://aka.ms/ml-beginners-videos)
+## Quy ước về kiểu mã và nội dung
 
-## Công nghệ chính
+- Viết Python theo PEP 8, đặt tên rõ ràng và thêm chú thích ngắn cho các bước khó hiểu.
+- Sử dụng API hiện hành: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` thay cho `append`, phép gán thay cho `inplace=True`, `gymnasium` thay cho `gym`, và không dùng các bí danh NumPy đã bị loại bỏ như `np.float` hoặc `np.int`.
+- Sổ tay: xóa hoặc chạy lại các đầu ra để không có đầu ra nào chứa traceback hoặc cảnh báo ngừng hỗ trợ. Đặt `random_state` cho mọi yếu tố ngẫu nhiên để kết quả có thể lặp lại. Không bao giờ lưu bí mật, mã thông báo hoặc đường dẫn cá nhân.
+- Cách viết: thân thiện, chào đón và khích lệ người mới bắt đầu. Giải thích mỗi thuật ngữ khi xuất hiện lần đầu, đồng thời phát triển mã từ đơn giản đến phức tạp.
+- Giữ cấu trúc bài học: README, sổ tay, lời giải, bài tập và bài trắc nghiệm. Giữ ổn định số bài học, ID bài trắc nghiệm, tên bộ dữ liệu và liên kết. Nếu cần đổi tên, hãy cập nhật mọi chỗ tham chiếu bằng tiếng Anh.
+- Khả năng truy cập: dùng văn bản thay thế có ý nghĩa, văn bản liên kết mang tính mô tả (không bao giờ dùng “ở đây”), và giữ các cấp tiêu đề theo đúng thứ tự.
+- Giữ các đoạn mã trong README giống hệt mã trong sổ tay hoặc lời giải mà chúng mô tả.
 
-- **Python**: Ngôn ngữ chính cho các bài học học máy (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Triển khai thay thế sử dụng tidyverse, tidymodels, caret
-- **Jupyter**: Notebook tương tác cho các bài học Python
-- **R Markdown**: Tài liệu cho các bài học R
-- **Vue.js 3**: Framework ứng dụng kiểm tra
-- **Flask**: Framework ứng dụng web để triển khai mô hình học máy
-- **Docsify**: Trình tạo trang tài liệu
-- **GitHub Actions**: CI/CD và dịch thuật tự động
+## Phần phụ thuộc và bảo mật
 
-## Cân nhắc về bảo mật
+- Các gói Python nằm trong `requirements.txt` (người học), `requirements-dev.txt` (người bảo trì), và `requirements-onnx.txt` (phần phụ thuộc tùy chọn để kiểm tra sơ bộ ONNX Runtime). Bài học Flask cũng có `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Các gói Node nằm trong `package.json` (thư mục gốc, dành cho việc xuất PDF: `marked`, `parse5`, dùng để phân tích HTML bài học nhằm loại bỏ nội dung chủ động, và `playwright-core`, dùng để điều khiển trình duyệt đã cài đặt mà không tải xuống trình duyệt nào) và `quiz-app/package.json`, mỗi gói có một `package-lock.json`. Tệp khóa phải sử dụng URL của kho đăng ký công khai.
+- Tra cứu phiên bản hiện hành trên PyPI, npm và ghi chú phát hành của dự án tại thời điểm thực hiện. Đừng dựa vào phiên bản nhớ được; hãy ghi lại nguồn khi thay đổi mức phiên bản tối thiểu hoặc phiên bản ghim.
+- Mỗi lần chỉ nâng cấp một nhóm, chạy các lệnh tương ứng ở trên và đảm bảo `npm audit` không có phát hiện mức độ cao hoặc nghiêm trọng.
+- Không bao giờ commit bí mật, khóa API, mã thông báo hoặc URL riêng tư.
+- Các quy trình làm việc sử dụng `permissions: contents: read` trừ khi một công việc cần nhiều hơn; hãy ghim các action bằng SHA commit đầy đủ và ghi phiên bản trong chú thích.
+- Dependabot tạo các bản cập nhật hằng tuần theo nhóm cho pip, npm, devcontainers, Docker và GitHub Actions (`.github/dependabot.yml`). Chỉ gộp pull request của Dependabot khi các bước kiểm tra đều đạt và thay đổi là bản cập nhật nhỏ hoặc bản vá. Đánh dấu các bản cập nhật lớn để người bảo trì xem xét.
+- Pickle không an toàn với các tệp không đáng tin cậy. Chỉ tải những mô hình do chính bạn huấn luyện, và chỉ dùng ứng dụng web làm bản demo học tập cục bộ.
 
-- **Không có thông tin bí mật trong mã**: Không bao giờ cam kết API keys hoặc thông tin đăng nhập
-- **Phụ thuộc**: Cập nhật các gói npm và pip thường xuyên
-- **Đầu vào người dùng**: Ví dụ ứng dụng web Flask bao gồm xác thực đầu vào cơ bản
-- **Dữ liệu nhạy cảm**: Các tập dữ liệu ví dụ là công khai và không nhạy cảm
+## Hướng dẫn pull request
 
-## Xử lý sự cố
-
-### Jupyter Notebooks
-
-- **Vấn đề kernel**: Khởi động lại kernel nếu các ô bị treo: Kernel → Restart
-- **Lỗi nhập khẩu**: Đảm bảo tất cả các gói cần thiết đã được cài đặt bằng pip
-- **Vấn đề đường dẫn**: Chạy các notebook từ thư mục chứa chúng
-
-### Ứng dụng kiểm tra
-
-- **npm install thất bại**: Xóa bộ nhớ cache npm: `npm cache clean --force`
-- **Xung đột cổng**: Thay đổi cổng với: `npm run serve -- --port 8081`
-- **Lỗi xây dựng**: Xóa `node_modules` và cài đặt lại: `rm -rf node_modules && npm install`
-
-### Bài học R
-
-- **Không tìm thấy gói**: Cài đặt với: `install.packages("package-name")`
-- **Kết xuất RMarkdown**: Đảm bảo gói rmarkdown đã được cài đặt
-- **Vấn đề kernel**: Có thể cần cài đặt IRkernel cho Jupyter
-
-## Ghi chú cụ thể về dự án
-
-- Đây chủ yếu là một **chương trình học tập**, không phải mã sản xuất
-- Tập trung vào **hiểu các khái niệm học máy** thông qua thực hành
-- Các ví dụ mã ưu tiên **sự rõ ràng hơn tối ưu hóa**
-- Hầu hết các bài học **tự chứa** và có thể hoàn thành độc lập
-- **Giải pháp được cung cấp** nhưng người học nên thử bài tập trước
-- Kho lưu trữ sử dụng **Docsify** để tài liệu web mà không cần bước xây dựng
-- **Sketchnotes** cung cấp tóm tắt trực quan về các khái niệm
-- **Hỗ trợ đa ngôn ngữ** giúp nội dung tiếp cận toàn cầu
+- Tạo nhánh từ `main` với tên ngắn, chẳng hạn `fix/regression-lesson-3-typo`. Không bao giờ force-push lên `main` hoặc bỏ qua các biện pháp bảo vệ nhánh.
+- Định dạng tiêu đề: `[Section] Brief description`, ví dụ `[Regression] Fix typo in lesson 5`.
+- Giữ mỗi pull request nhỏ và chỉ tập trung vào một chủ đề.
+- Trong phần mô tả, nêu những gì đã thay đổi và lý do. Liên kết issue bằng `Fixes #123`. Ghi nhận những người đóng góp có công trình bạn kế thừa.
+- Trước khi mở pull request: chạy các lệnh liên quan ở trên, kiểm tra liên kết và hình ảnh hoạt động, đồng thời xác nhận không có đường dẫn bản dịch nào bị thay đổi.
+- Ký Thỏa thuận Cấp phép Người đóng góp của Microsoft và tuân thủ [Quy tắc Ứng xử](CODE_OF_CONDUCT.md).
+- Các thay đổi đối với `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` và `CONTRIBUTING.md` cần được người bảo trì xem xét.
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn tham khảo chính thức. Đối với các thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

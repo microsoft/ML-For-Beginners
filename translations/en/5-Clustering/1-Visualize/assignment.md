@@ -2,15 +2,17 @@
 
 ## Instructions
 
-In this lesson, you've explored some visualization techniques to help you prepare your data for clustering. Scatterplots, in particular, are effective for identifying groups of objects. Investigate alternative methods and libraries for creating scatterplots, and document your findings in a notebook. You can use the data provided in this lesson, data from other lessons, or data you source independently (make sure to credit the source in your notebook). Create scatterplots with the data and explain your observations.
+In this lesson, you have worked with some visualization techniques to get a grasp on plotting your data in preparation for clustering it. Scatterplots, in particular, are useful for finding groups of objects. Research different ways and different libraries to create scatterplots and document your work in a notebook. You can use the data from this lesson, other lessons, or data you source yourself (please credit its source, however, in your notebook). Plot some data using scatterplots and explain what you discover.
 
 ## Rubric
 
-| Criteria | Outstanding                                                    | Satisfactory                                                                           | Needs Improvement                   |
-| -------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------- |
-|          | A notebook is provided with five well-documented scatterplots | A notebook is provided with fewer than five scatterplots and is less thoroughly documented | An incomplete notebook is provided |
+| Criteria | Exemplary                                                      | Adequate                                                                                 | Needs Improvement                   |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
+|          | A notebook is presented with five well-documented scatterplots | A notebook is presented with fewer than five scatterplots and it is less well documented | An incomplete notebook is presented |
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

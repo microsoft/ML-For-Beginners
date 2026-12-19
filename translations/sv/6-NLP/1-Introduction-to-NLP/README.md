@@ -1,103 +1,103 @@
 # Introduktion till naturlig språkbehandling
 
-Den här lektionen täcker en kort historik och viktiga koncept inom *naturlig språkbehandling*, ett delområde inom *datorlingvistik*.
+Den här lektionen går igenom en kort historik och viktiga begrepp inom *naturlig språkbehandling*, ett delområde av *datorlingvistik*.
 
-## [Quiz före föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Introduktion
 
-NLP, som det ofta kallas, är ett av de mest kända områdena där maskininlärning har tillämpats och används i produktionsprogramvara.
+NLP, som området ofta kallas, är ett av de mest välkända områdena där maskininlärning har tillämpats och använts i produktionsprogramvara.
 
-✅ Kan du komma på programvara som du använder dagligen som troligen har någon NLP inbyggd? Vad sägs om dina ordbehandlingsprogram eller mobilappar som du använder regelbundet?
+✅ Kan du komma på programvara som du använder varje dag och som troligen innehåller någon form av NLP? Hur är det med ordbehandlingsprogram eller mobilappar som du använder regelbundet?
 
 Du kommer att lära dig om:
 
-- **Idén om språk**. Hur språk utvecklades och vilka de stora studieområdena har varit.
-- **Definition och koncept**. Du kommer också att lära dig definitioner och koncept om hur datorer bearbetar text, inklusive parsning, grammatik och identifiering av substantiv och verb. Det finns några kodningsuppgifter i den här lektionen, och flera viktiga koncept introduceras som du kommer att lära dig att koda senare i de kommande lektionerna.
+- **Språktanken**. Hur språk utvecklades och vilka de viktigaste forskningsområdena har varit.
+- **Definitioner och begrepp**. Du kommer också att lära dig definitioner och begrepp som handlar om hur datorer bearbetar text, bland annat parsning, grammatik och identifiering av substantiv och verb. Den här lektionen innehåller några kodningsuppgifter och introducerar flera viktiga begrepp som du kommer att lära dig att koda i senare lektioner.
 
 ## Datorlingvistik
 
-Datorlingvistik är ett forsknings- och utvecklingsområde som har pågått i många decennier och studerar hur datorer kan arbeta med, och till och med förstå, översätta och kommunicera med språk. Naturlig språkbehandling (NLP) är ett relaterat område som fokuserar på hur datorer kan bearbeta "naturliga", eller mänskliga, språk.
+Datorlingvistik är ett forsknings- och utvecklingsområde som har funnits i många decennier och som undersöker hur datorer kan arbeta med, och till och med förstå, översätta och kommunicera med språk. Naturlig språkbehandling (NLP) är ett närliggande område med fokus på hur datorer kan bearbeta ”naturliga”, det vill säga mänskliga, språk.
 
-### Exempel - telefonens diktering
+### Exempel – diktering på telefonen
 
-Om du någonsin har dikterat till din telefon istället för att skriva eller ställt en fråga till en virtuell assistent, har ditt tal konverterats till textform och sedan bearbetats eller *parsats* från det språk du talade. De upptäckta nyckelorden bearbetades sedan till ett format som telefonen eller assistenten kunde förstå och agera på.
+Om du någon gång har dikterat till telefonen i stället för att skriva, eller ställt en fråga till en virtuell assistent, omvandlades ditt tal till text och bearbetades sedan eller *parsades* utifrån språket du talade. De identifierade nyckelorden bearbetades sedan till ett format som telefonen eller assistenten kunde förstå och agera utifrån.
 
-![förståelse](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Riktig språklig förståelse är svårt! Bild av [Jen Looper](https://twitter.com/jenlooper)
+![förståelse](../../../../translated_images/sv/comprehension.619708fc5959b0f6.webp)
+> Verklig språklig förståelse är svårt! Bild av [Jen Looper](https://twitter.com/jenlooper)
 
-### Hur är denna teknik möjlig?
+### Hur möjliggörs den här tekniken?
 
-Detta är möjligt eftersom någon har skrivit ett datorprogram för att göra detta. För några decennier sedan förutspådde vissa science fiction-författare att människor mestadels skulle prata med sina datorer och att datorerna alltid skulle förstå exakt vad de menade. Tyvärr visade det sig vara ett svårare problem än många föreställde sig, och även om det är ett mycket bättre förstått problem idag, finns det betydande utmaningar med att uppnå "perfekt" naturlig språkbehandling när det gäller att förstå innebörden av en mening. Detta är särskilt svårt när det gäller att förstå humor eller att upptäcka känslor som sarkasm i en mening.
+Det här är möjligt eftersom någon har skrivit ett datorprogram som gör det. För några decennier sedan förutsåg vissa science fiction-författare att människor i stor utsträckning skulle prata med sina datorer och att datorerna alltid skulle förstå exakt vad de menade. Tyvärr visade det sig vara ett svårare problem än många hade föreställt sig. Även om problemet förstås mycket bättre i dag finns det betydande utmaningar med att uppnå ”perfekt” naturlig språkbehandling när det gäller att förstå vad en mening betyder. Det är särskilt svårt att förstå humor eller upptäcka känslor som sarkasm i en mening.
 
-Vid det här laget kanske du minns skollektioner där läraren gick igenom grammatikens delar i en mening. I vissa länder lärs grammatik och lingvistik ut som ett dedikerat ämne, men i många ingår dessa ämnen som en del av att lära sig ett språk: antingen ditt första språk i grundskolan (att lära sig läsa och skriva) och kanske ett andra språk i högstadiet eller gymnasiet. Oroa dig inte om du inte är expert på att skilja substantiv från verb eller adverb från adjektiv!
+Nu kanske du kommer ihåg skollektioner där läraren gick igenom satsdelar och ordklasser. I vissa länder får elever undervisning i grammatik och lingvistik som ett eget ämne, men på många håll ingår de här ämnena i språkinlärningen: antingen modersmålet i grundskolan, där man lär sig (läsa och skriva) och kanske ett andraspråk i högstadiet eller gymnasiet. Oroa dig inte om du inte är expert på att skilja substantiv från verb eller adverb från adjektiv!
 
-Om du har svårt med skillnaden mellan *simple present* och *present progressive*, är du inte ensam. Detta är en utmaning för många människor, även modersmålstalare av ett språk. Den goda nyheten är att datorer är riktigt bra på att tillämpa formella regler, och du kommer att lära dig att skriva kod som kan *parsa* en mening lika bra som en människa. Den större utmaningen som du kommer att undersöka senare är att förstå *innebörden* och *känslan* av en mening.
+Om du tycker att det är svårt att skilja mellan *presens* och *pågående presens*, är du inte ensam. Det här är svårt för många, även för personer som har språket som modersmål. Det positiva är att datorer är mycket bra på att tillämpa formella regler, och du kommer att lära dig att skriva kod som kan *parsa* en mening lika bra som en människa. Den större utmaning som du kommer att utforska senare är att förstå meningens *betydelse*, och *känsloläge*, .
 
 ## Förkunskaper
 
-För den här lektionen är den huvudsakliga förkunskapen att kunna läsa och förstå språket i den här lektionen. Det finns inga matematiska problem eller ekvationer att lösa. Även om den ursprungliga författaren skrev den här lektionen på engelska, är den också översatt till andra språk, så du kan läsa en översättning. Det finns exempel där ett antal olika språk används (för att jämföra de olika grammatiska reglerna för olika språk). Dessa är *inte* översatta, men den förklarande texten är det, så innebörden bör vara tydlig.
+Den viktigaste förkunskapen för den här lektionen är att kunna läsa och förstå språket som lektionen är skriven på. Det finns inga matematiska problem eller ekvationer att lösa. Den ursprungliga författaren skrev lektionen på engelska, men den har också översatts till andra språk, så det kan hända att du läser en översättning. Här finns exempel där flera olika språk används (för att jämföra grammatikreglerna i olika språk). De här exemplen är *inte* översatta, men förklarande text är översatt, så betydelsen bör vara tydlig.
 
-För kodningsuppgifterna kommer du att använda Python och exemplen använder Python 3.8.
+I kodningsuppgifterna använder du Python, och exemplen är skrivna för Python 3.8.
 
-I det här avsnittet kommer du att behöva och använda:
+I det här avsnittet behöver du följande, som du också kommer att använda:
 
-- **Python 3 förståelse**. Förståelse för programmeringsspråket Python 3, den här lektionen använder input, loopar, filinläsning, arrayer.
-- **Visual Studio Code + tillägg**. Vi kommer att använda Visual Studio Code och dess Python-tillägg. Du kan också använda en Python IDE som du föredrar.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) är ett förenklat textbearbetningsbibliotek för Python. Följ instruktionerna på TextBlob-webbplatsen för att installera det på ditt system (installera även corpora, som visas nedan):
+- **Kunskaper i Python 3**.  Programmeringskunskaper i Python 3. I den här lektionen används inmatning, loopar, filläsning och arrayer.
+- **Visual Studio Code + tillägg**. Vi kommer att använda Visual Studio Code och dess Python-tillägg. Du kan också använda valfri Python-IDE.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) är ett förenklat textbehandlingsbibliotek för Python. Följ anvisningarna på TextBlobs webbplats för att installera det på ditt system (och installera även korpusarna, enligt anvisningarna nedan):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Tips: Du kan köra Python direkt i VS Code-miljöer. Kolla [dokumentationen](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) för mer information.
+> 💡 Tips: Du kan köra Python direkt i VS Code-miljöer. Läs [dokumentationen](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) för mer information.
 
 ## Att prata med maskiner
 
-Historien om att försöka få datorer att förstå mänskligt språk går tillbaka flera decennier, och en av de tidigaste forskarna som funderade på naturlig språkbehandling var *Alan Turing*.
+Försöken att få datorer att förstå mänskligt språk har pågått i årtionden, och en av de första forskarna som intresserade sig för naturlig språkbehandling var *Alan Turing*.
 
-### 'Turingtestet'
+### ”Turingtestet”
 
-När Turing forskade om *artificiell intelligens* på 1950-talet funderade han på om ett konversationstest kunde ges till en människa och en dator (via skriftlig korrespondens) där människan i konversationen inte var säker på om de samtalade med en annan människa eller en dator.
+När Turing forskade om *artificiell intelligens* på 1950-talet funderade han på om man kunde låta en människa och en dator genomföra ett samtalstest (via skriftväxling) där människan i samtalet inte visste om hen kommunicerade med en annan människa eller en dator.
 
-Om människan efter en viss längd av konversation inte kunde avgöra om svaren kom från en dator eller inte, kunde datorn då sägas *tänka*?
+Om människan efter en viss tids samtal inte kunde avgöra om svaren kom från en dator eller inte, kunde man då säga att datorn *tänkte*?
 
-### Inspirationen - 'imitationsspelet'
+### Inspirationen – ”imitationsspelet”
 
-Idén till detta kom från ett sällskapsspel som kallades *Imitationsspelet* där en förhörsledare är ensam i ett rum och har i uppgift att avgöra vilka av två personer (i ett annat rum) som är man respektive kvinna. Förhörsledaren kan skicka lappar och måste försöka komma på frågor där de skriftliga svaren avslöjar könet på den mystiska personen. Naturligtvis försöker spelarna i det andra rummet lura förhörsledaren genom att svara på frågor på ett sätt som vilseleder eller förvirrar förhörsledaren, samtidigt som de ger intryck av att svara ärligt.
+Idén kom från en sällskapslek som kallades *Imitationsspelet* där en förhörsledare sitter ensam i ett rum och ska avgöra vilket av två personer (i ett annat rum) som är man respektive kvinna. Förhörsledaren kan skicka meddelanden och måste försöka komma på frågor där de skriftliga svaren avslöjar den okända personens kön. Spelarna i det andra rummet försöker förstås lura förhörsledaren genom att svara på ett sätt som vilseleder eller förvirrar hen, samtidigt som de ger intryck av att svara ärligt.
 
-### Utvecklingen av Eliza
+### Att utveckla Eliza
 
-På 1960-talet utvecklade en MIT-forskare vid namn *Joseph Weizenbaum* [*Eliza*](https://wikipedia.org/wiki/ELIZA), en dator "terapeut" som skulle ställa frågor till människan och ge intryck av att förstå deras svar. Men även om Eliza kunde parsa en mening och identifiera vissa grammatiska konstruktioner och nyckelord för att ge ett rimligt svar, kunde den inte sägas *förstå* meningen. Om Eliza presenterades med en mening som följde formatet "**Jag är** <u>ledsen</u>" kunde den omarrangera och ersätta ord i meningen för att bilda svaret "Hur länge har **du varit** <u>ledsen</u>". 
+På 1960-talet utvecklade en MIT-forskare vid namn *Joseph Weizenbaum* programmet [*Eliza*](https://wikipedia.org/wiki/ELIZA), en ”terapeut” i form av ett datorprogram som ställde frågor till människan och gav intryck av att förstå svaren. Eliza kunde dock parsa en mening och identifiera vissa grammatiska strukturer och nyckelord för att kunna ge ett rimligt svar, men man kunde inte säga att programmet *förstod* meningen. Om Eliza fick en mening som följde mönstret "**Jag är** <u>ledsen</u>” kunde programmet kanske ändra om och byta ut ord i meningen för att skapa svaret ”Hur länge har **du varit** <u>ledsen</u>". 
 
-Detta gav intrycket att Eliza förstod uttalandet och ställde en följdfråga, medan den i verkligheten ändrade tempus och lade till några ord. Om Eliza inte kunde identifiera ett nyckelord som den hade ett svar för, skulle den istället ge ett slumpmässigt svar som kunde vara tillämpligt på många olika uttalanden. Eliza kunde lätt luras, till exempel om en användare skrev "**Du är** en <u>cykel</u>" kunde den svara med "Hur länge har **jag varit** en <u>cykel</u>?", istället för ett mer genomtänkt svar.
+Det gav intryck av att Eliza förstod påståendet och ställde en följdfråga, men i själva verket ändrade programmet tempus och lade till några ord. Om Eliza inte kunde identifiera något nyckelord som den hade ett svar på, gav den i stället ett slumpmässigt svar som kunde passa till många olika påståenden. Eliza var lätt att lura. Om en användare till exempel skrev "**Du är** en <u>cykel</u>” kanske programmet svarade ”Hur länge har **jag varit** en <u>cykel</u>?”, i stället för att ge ett mer genomtänkt svar.
 
-[![Prata med Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Prata med Eliza")
+[![Samtal med Eliza](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Klicka på bilden ovan för en video om det ursprungliga ELIZA-programmet
+> 🎥 Klicka på bilden ovan för att se en video om det ursprungliga ELIZA-programmet
 
-> Obs: Du kan läsa den ursprungliga beskrivningen av [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) publicerad 1966 om du har ett ACM-konto. Alternativt kan du läsa om Eliza på [wikipedia](https://wikipedia.org/wiki/ELIZA)
+> Obs! Du kan läsa den ursprungliga beskrivningen av [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) som publicerades 1966 om du har ett ACM-konto. Du kan också läsa om Eliza på [Wikipedia](https://wikipedia.org/wiki/ELIZA)
 
-## Övning - koda en enkel konversationsbot
+## Övning – koda en enkel samtalsbot
 
-En konversationsbot, som Eliza, är ett program som tar emot användarinmatning och verkar förstå och svara intelligent. Till skillnad från Eliza kommer vår bot inte att ha flera regler som ger den intrycket av att ha en intelligent konversation. Istället kommer vår bot att ha en enda förmåga, att hålla konversationen igång med slumpmässiga svar som kan fungera i nästan vilken trivial konversation som helst.
+En samtalsbot, som Eliza, är ett program som ber användaren om inmatning och verkar förstå och svara intelligent. Till skillnad från Eliza kommer vår bot inte att ha flera regler som får den att framstå som om den för ett intelligent samtal. I stället kommer vår bot bara att ha en förmåga: att hålla samtalet igång med slumpmässiga svar som kan fungera i nästan vilket enkelt samtal som helst.
 
 ### Planen
 
-Dina steg när du bygger en konversationsbot:
+Så här gör du när du bygger en samtalsbot:
 
-1. Skriv ut instruktioner som informerar användaren om hur man interagerar med boten
+1. Skriv ut instruktioner som förklarar hur användaren ska interagera med boten
 2. Starta en loop
-   1. Ta emot användarinmatning
-   2. Om användaren har bett om att avsluta, avsluta
-   3. Bearbeta användarinmatning och bestäm svar (i detta fall är svaret ett slumpmässigt val från en lista med möjliga generiska svar)
-   4. Skriv ut svar
-3. Gå tillbaka till steg 2
+   1. Ta emot användarens inmatning
+   2. Avsluta om användaren har bett om att få avsluta
+   3. Bearbeta användarens inmatning och bestäm ett svar (i det här fallet väljs svaret slumpmässigt från en lista med möjliga generiska svar)
+   4. Skriv ut svaret
+3. gå tillbaka till steg 2
 
-### Bygga boten
+### Bygg boten
 
-Låt oss skapa boten nu. Vi börjar med att definiera några fraser.
+Nu ska vi skapa boten. Vi börjar med att definiera några fraser.
 
 1. Skapa den här boten själv i Python med följande slumpmässiga svar:
 
@@ -110,7 +110,7 @@ Låt oss skapa boten nu. Vi börjar med att definiera några fraser.
                         "Did you catch the game last night?"]
     ```
 
-    Här är ett exempel på utdata för att vägleda dig (användarinmatning är på rader som börjar med `>`):
+    Här är ett exempel på utdata som kan hjälpa dig (användarens inmatning finns på raderna som börjar med `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,32 +133,32 @@ Låt oss skapa boten nu. Vi börjar med att definiera några fraser.
     It was nice talking to you, goodbye!
     ```
 
-    En möjlig lösning på uppgiften finns [här](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    En möjlig lösning på uppgiften är [här](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Stanna upp och fundera
+    ✅ Stop and consider
 
-    1. Tror du att de slumpmässiga svaren skulle "lura" någon att tro att boten faktiskt förstod dem?
-    2. Vilka funktioner skulle boten behöva för att vara mer effektiv?
-    3. Om en bot verkligen kunde "förstå" innebörden av en mening, skulle den behöva "komma ihåg" innebörden av tidigare meningar i en konversation också?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Utmaning
 
-Välj ett av elementen ovan under "stanna upp och fundera" och försök antingen implementera det i kod eller skriv en lösning på papper med pseudokod.
+Välj en av punkterna ”stanna upp och fundera” ovan och försök antingen att implementera den i kod eller att skriva en lösning på papper med pseudokod.
 
-I nästa lektion kommer du att lära dig om ett antal andra metoder för att parsa naturligt språk och maskininlärning.
+I nästa lektion får du lära dig om flera andra sätt att parsa naturligt språk och om maskininlärning.
 
-## [Quiz efter föreläsningen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Ta en titt på referenserna nedan som ytterligare läsmöjligheter.
+Ta en titt på referenserna nedan för vidare läsning.
 
 ### Referenser
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, ”Computational Linguistics”, *The Stanford Encyclopedia of Philosophy* (Våren 2020 års utgåva), Edward N. Zalta (red.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University, ”About WordNet.” [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
 ## Uppgift 
 
@@ -166,5 +166,7 @@ Ta en titt på referenserna nedan som ytterligare läsmöjligheter.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

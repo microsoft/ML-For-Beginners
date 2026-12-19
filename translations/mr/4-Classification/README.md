@@ -1,32 +1,34 @@
-# वर्गीकरणासह सुरुवात करा
+# वर्गीकरणाची सुरुवात
 
 ## प्रादेशिक विषय: स्वादिष्ट आशियाई आणि भारतीय खाद्यपदार्थ 🍜
 
-आशिया आणि भारतात अन्न परंपरा अत्यंत विविध आणि अतिशय स्वादिष्ट आहेत! त्यांच्या घटकांचा अभ्यास करण्यासाठी प्रादेशिक खाद्यपदार्थांबद्दलच्या डेटावर एक नजर टाकूया.
+आशिया आणि भारतातील खाद्यपरंपरा अत्यंत वैविध्यपूर्ण असून, खाद्यपदार्थ अतिशय स्वादिष्ट आहेत! त्यांतील घटक समजून घेण्याचा प्रयत्न करण्यासाठी प्रादेशिक खाद्यपदार्थांबद्दलच्या माहितीवर एक नजर टाकूया.
 
-![थाई खाद्य विक्रेता](../../../translated_images/mr/thai-food.c47a7a7f9f05c218.webp)
-> फोटो <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">लिशेंग चांग</a> यांनी <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अनस्प्लॅश</a> वर दिला आहे
+![थाई खाद्यपदार्थ विक्रेता](../../../translated_images/mr/thai-food.c47a7a7f9f05c218.webp)
+> छायाचित्राचे श्रेय <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> स्रोत: <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## तुम्ही काय शिकाल
 
-या विभागात, तुम्ही रिग्रेशनच्या आधीच्या अभ्यासावर आधारित शिकाल आणि डेटा अधिक चांगल्या प्रकारे समजून घेण्यासाठी वापरता येणाऱ्या इतर वर्गीकरण साधनांबद्दल जाणून घ्याल.
+या विभागात, तुम्ही प्रतिगमनाच्या (Regression) आधीच्या अभ्यासावर पुढे काम कराल आणि माहिती अधिक चांगल्या प्रकारे समजून घेण्यासाठी वापरता येणाऱ्या इतर वर्गीकरण पद्धतींबद्दल शिकाल.
 
-> वर्गीकरण मॉडेल्ससह काम करण्याबद्दल शिकण्यासाठी उपयुक्त लो-कोड टूल्स उपलब्ध आहेत. [Azure ML या कार्यासाठी वापरून पहा](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> वर्गीकरण मॉडेल्ससोबत काम करायला शिकण्यास मदत करणारी उपयुक्त लो-कोड साधने उपलब्ध आहेत. या कामासाठी [Azure ML वापरून पाहा](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## धडे
 
 1. [वर्गीकरणाची ओळख](1-Introduction/README.md)
-2. [अधिक वर्गीकरण साधने](2-Classifiers-1/README.md)
-3. [इतर वर्गीकरण साधने](3-Classifiers-2/README.md)
-4. [अर्जात्मक ML: वेब अॅप तयार करा](4-Applied/README.md)
+2. [अधिक वर्गीकरण पद्धती](2-Classifiers-1/README.md)
+3. [आणखी काही वर्गीकरण पद्धती](3-Classifiers-2/README.md)
+4. [उपयोजित ML: वेब अॅप तयार करा](4-Applied/README.md)
 
 ## श्रेय
 
-"वर्गीकरणासह सुरुवात करा" हे [कॅसी ब्रेविउ](https://www.twitter.com/cassiebreviu) आणि [जेन लूपर](https://www.twitter.com/jenlooper) यांनी ♥️ सह लिहिले आहे.
+“वर्गीकरणाची सुरुवात” हे ♥️ सह लिहिले आहे: [Cassie Breviu](https://www.twitter.com/cassiebreviu) आणि [Jen Looper](https://www.twitter.com/jenlooper)
 
-स्वादिष्ट खाद्यपदार्थांचा डेटासेट [कॅगल](https://www.kaggle.com/hoandan/asian-and-indian-cuisines) वरून घेतला आहे.
+स्वादिष्ट खाद्यपदार्थांचा डेटासेट येथून घेतला आहे: [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात ठेवा की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून निर्माण होणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

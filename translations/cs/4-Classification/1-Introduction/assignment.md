@@ -1,16 +1,18 @@
 # Prozkoumejte metody klasifikace
 
-## Instrukce
+## Pokyny
 
-V [dokumentaci Scikit-learn](https://scikit-learn.org/stable/supervised_learning.html) najdete rozsáhlý seznam způsobů klasifikace dat. Udělejte malý průzkum v těchto dokumentech: vaším cílem je najít metody klasifikace a přiřadit dataset z tohoto kurzu, otázku, kterou se můžete zeptat, a techniku klasifikace. Vytvořte tabulku nebo tabulkový soubor ve formátu .doc a vysvětlete, jak by dataset fungoval s algoritmem klasifikace.
+V [dokumentaci Scikit-learn](https://scikit-learn.org/stable/supervised_learning.html) najdete dlouhý seznam způsobů klasifikace dat. Proveďte v této dokumentaci malé pátrání: vaším cílem je hledat metody klasifikace a přiřadit k nim datovou sadu z tohoto kurikula, otázku, kterou si o ní můžete položit, a klasifikační techniku. Vytvořte tabulku v tabulkovém procesoru nebo v souboru .doc a vysvětlete, jak by datová sada fungovala s klasifikačním algoritmem.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající                                                                                                                           | Přiměřené                                                                                                                           | Vyžaduje zlepšení                                                                                                                                             |
+| Kritéria | Vynikající                                                                                                                           | Dostačující                                                                                                                            | Vyžaduje zlepšení                                                                                                                                             |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|          | je předložen dokument obsahující přehled 5 algoritmů spolu s technikou klasifikace. Přehled je dobře vysvětlený a podrobný.          | je předložen dokument obsahující přehled 3 algoritmů spolu s technikou klasifikace. Přehled je dobře vysvětlený a podrobný.          | je předložen dokument obsahující přehled méně než tří algoritmů spolu s technikou klasifikace a přehled není dobře vysvětlený ani podrobný.                   |
+|          | Je předložen dokument, který popisuje 5 algoritmů spolu s klasifikační technikou. Přehled je dobře vysvětlený a podrobný. | Je předložen dokument, který popisuje 3 algoritmy spolu s klasifikační technikou. Přehled je dobře vysvětlený a podrobný. | Je předložen dokument, který popisuje méně než tři algoritmy spolu s klasifikační technikou, a přehled není dobře vysvětlený ani podrobný. |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

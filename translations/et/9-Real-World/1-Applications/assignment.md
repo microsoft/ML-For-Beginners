@@ -1,18 +1,20 @@
-# ML Aardejaht
+# ML-i aardejaht
 
 ## Juhised
 
-Selles tunnis õppisite paljudest päriselulistest kasutusjuhtudest, mis lahendati klassikalise masinõppe abil. Kuigi süvaõppe, uute tehnikate ja tööriistade kasutamine tehisintellektis ning närvivõrkude rakendamine on aidanud kiirendada tööriistade loomist nendes valdkondades, on klassikaline masinõpe, kasutades selle õppekava tehnikaid, endiselt väga väärtuslik.
+Selles õppetunnis tutvusid paljude päriseluliste juhtumitega, mille lahendamiseks kasutati klassikalist masinõpet. Kuigi süvaõppe, tehisintellekti uute tehnikate ja tööriistade ning närvivõrkude kasutamine on aidanud kiirendada nende valdkondade jaoks mõeldud tööriistade väljatöötamist, on selle õppekava tehnikatel põhineval klassikalisel masinõppel endiselt suur väärtus.
 
-Selles ülesandes kujutage ette, et osalete häkatonil. Kasutage õppekavas õpitut, et pakkuda välja lahendus klassikalise masinõppe abil mõne probleemi lahendamiseks ühes selles tunnis käsitletud sektoris. Looge esitlus, kus arutate, kuidas oma ideed ellu viia. Lisapunkte saate, kui suudate koguda näidisandmeid ja luua masinõppemudeli oma kontseptsiooni toetamiseks!
+Kujutle selles ülesandes, et osaled häkatonil. Kasuta õppekavas õpitut ja paku välja klassikalisel masinõppel põhinev lahendus, et lahendada mõnes selles õppetunnis käsitletud valdkonnas esinev probleem. Koosta esitlus, milles kirjeldad, kuidas oma idee ellu viid. Lisapunkte saad, kui kogud näidisandmeid ja lood oma idee toetuseks masinõppemudeli!
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik                                                           | Piisav                                           | Vajab parandamist      |
-| ---------- | ------------------------------------------------------------------- | ----------------------------------------------- | ---------------------- |
-|            | Esitatakse PowerPoint esitlus - lisapunktid mudeli loomise eest     | Esitatakse mitteinnovatiivne, lihtne esitlus    | Töö on puudulik       |
+| Kriteeriumid | Suurepärane                                                           | Piisav                                          | Vajab parandamist      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | Esitatud on PowerPointi esitlus – mudeli loomise eest saab lisapunkte | Esitatud on uuendusliku lähenemiseta lihtne esitlus | Töö on lõpetamata |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tuleneda selle tõlke kasutamisest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

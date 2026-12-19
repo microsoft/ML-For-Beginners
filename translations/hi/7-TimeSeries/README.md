@@ -1,26 +1,26 @@
-# टाइम सीरीज पूर्वानुमान परिचय
+# समय-श्रृंखला पूर्वानुमान का परिचय
 
-टाइम सीरीज पूर्वानुमान क्या है? यह अतीत के रुझानों का विश्लेषण करके भविष्य की घटनाओं की भविष्यवाणी करने के बारे में है।
+समय-श्रृंखला पूर्वानुमान क्या है? यह अतीत के रुझानों का विश्लेषण करके भविष्य की घटनाओं का अनुमान लगाने के बारे में है।
 
-## क्षेत्रीय विषय: विश्वव्यापी बिजली उपयोग ✨
+## क्षेत्रीय विषय: दुनिया भर में बिजली का उपयोग ✨
 
-इन दो पाठों में, आपको टाइम सीरीज पूर्वानुमान से परिचित कराया जाएगा, जो मशीन लर्निंग का एक कुछ कम ज्ञात क्षेत्र है लेकिन फिर भी उद्योग और व्यावसायिक अनुप्रयोगों सहित अन्य क्षेत्रों के लिए अत्यंत मूल्यवान है। जबकि न्यूरल नेटवर्क इन मॉडलों की उपयोगिता बढ़ाने के लिए प्रयोग किए जा सकते हैं, हम इन्हें पारंपरिक मशीन लर्निंग के संदर्भ में अध्ययन करेंगे क्योंकि मॉडल अतीत के आधार पर भविष्य के प्रदर्शन की भविष्यवाणी करने में मदद करते हैं।
+इन दो पाठों में, आपको समय-श्रृंखला पूर्वानुमान से परिचित कराया जाएगा। यह मशीन लर्निंग का अपेक्षाकृत कम जाना-पहचाना क्षेत्र है, लेकिन उद्योग और व्यावसायिक अनुप्रयोगों सहित कई अन्य क्षेत्रों के लिए अत्यंत उपयोगी है। हालाँकि इन मॉडलों की उपयोगिता बढ़ाने के लिए न्यूरल नेटवर्क का इस्तेमाल किया जा सकता है, हम इनका अध्ययन पारंपरिक मशीन लर्निंग के संदर्भ में करेंगे—ये मॉडल अतीत के आधार पर भविष्य के प्रदर्शन का अनुमान लगाने में मदद करते हैं।
 
-हमारा क्षेत्रीय फोकस विश्व में विद्युत उपयोग है, एक रोचक डेटासेट जो पिछले लोड के पैटर्न के आधार पर भविष्य की पावर उपयोग की भविष्यवाणी सीखने के लिए है। आप देख सकते हैं कि इस प्रकार का पूर्वानुमान व्यावसायिक वातावरण में कितना उपयोगी हो सकता है।
+हमारा क्षेत्रीय फोकस दुनिया में बिजली का उपयोग है। यह एक दिलचस्प डेटासेट है, जिससे अतीत के लोड के पैटर्न के आधार पर भविष्य में बिजली के उपयोग का पूर्वानुमान लगाना सीखा जा सकता है। आप देख सकते हैं कि व्यावसायिक परिवेश में इस तरह का पूर्वानुमान कितना मददगार हो सकता है।
 
-![electric grid](../../../translated_images/hi/electric-grid.0c21d5214db09ffa.webp)
+![विद्युत ग्रिड](../../../translated_images/hi/electric-grid.0c21d5214db09ffa.webp)
 
-फोटो [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) द्वारा राजस्थान की एक सड़क पर विद्युत टावरों की, [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) पर
+फ़ोटो: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) राजस्थान की एक सड़क पर बिजली के टावरों की तस्वीर, [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## पाठ
 
-1. [टाइम सीरीज पूर्वानुमान परिचय](1-Introduction/README.md)
-2. [ARIMA टाइम सीरीज मॉडल बनाना](2-ARIMA/README.md)
-3. [टाइम सीरीज पूर्वानुमान के लिए सपोर्ट वेक्टर रिग्रेसर बनाना](3-SVR/README.md)
+1. [समय-श्रृंखला पूर्वानुमान का परिचय](1-Introduction/README.md)
+2. [ARIMA समय-श्रृंखला मॉडल बनाना](2-ARIMA/README.md)
+3. [समय-श्रृंखला पूर्वानुमान के लिए सपोर्ट वेक्टर रिग्रेसर बनाना](3-SVR/README.md)
 
-## श्रेय
+## आभार
 
-"टाइम सीरीज पूर्वानुमान परिचय" को ⚡️ के साथ [Francesca Lazzeri](https://twitter.com/frlazzeri) और [Jen Looper](https://twitter.com/jenlooper) ने लिखा था। नोटबुक सबसे पहले ऑनलाइन [Azure "Deep Learning For Time Series" रिपो](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) में प्रदर्शित हुई थी, जिसका मूल लेखक Francesca Lazzeri है। SVR पाठ [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) द्वारा लिखा गया था।
+"समय-श्रृंखला पूर्वानुमान का परिचय" ⚡️ के साथ लिखा गया था [Francesca Lazzeri](https://twitter.com/frlazzeri) और [Jen Looper](https://twitter.com/jenlooper). नोटबुक सबसे पहले ऑनलाइन यहाँ प्रकाशित हुई थीं: [Azure "Deep Learning For Time Series" रिपॉज़िटरी](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) जिसे मूल रूप से Francesca Lazzeri ने लिखा था। SVR पाठ लिखा था [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

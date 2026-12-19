@@ -1,14 +1,16 @@
-# Prostudujte řešitele
+# Prozkoumejte řešiče
 ## Pokyny
 
-V této lekci jste se seznámili s různými řešiteli, kteří kombinují algoritmy s procesem strojového učení za účelem vytvoření přesného modelu. Projděte si řešitele uvedené v lekci a vyberte dva. Vlastními slovy porovnejte a porovnejte tyto dva řešitele. Jaký typ problému řeší? Jak pracují s různými datovými strukturami? Proč byste si vybrali jednoho před druhým? 
-## Hodnotící kritéria
+V této lekci jste se seznámili s různými řešiči, které kombinují algoritmy s procesem strojového učení a vytvářejí tak přesný model. Projděte si řešiče uvedené v lekci a vyberte dva. Vlastními slovy porovnejte tyto dva řešiče a popište, v čem se liší. Jaké typy problémů řeší? Jak pracují s různými datovými strukturami? Proč byste dali přednost jednomu před druhým? 
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající                                                                                     | Přiměřené                                       | Vyžaduje zlepšení            |
+| Kritéria | Vynikající                                                                                      | Dostačující                                         | Vyžaduje zlepšení            |
 | -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
-|          | Je předložen soubor .doc se dvěma odstavci, každý o jednom řešiteli, s promyšleným porovnáním. | Je předložen soubor .doc pouze s jedním odstavcem | Úkol není dokončen          |
+|          | Je předložen soubor .doc se dvěma odstavci, po jednom o každém řešiči, které je promyšleně porovnávají. | Je předložen soubor .doc pouze s jedním odstavcem. | Zadání není dokončeno |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

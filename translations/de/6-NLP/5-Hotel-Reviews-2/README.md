@@ -1,22 +1,22 @@
-# Sentiment-Analyse mit Hotelbewertungen
+# Sentimentanalyse von Hotelbewertungen
 
-Nachdem Sie den Datensatz im Detail untersucht haben, ist es an der Zeit, die Spalten zu filtern und dann NLP-Techniken auf den Datensatz anzuwenden, um neue Einblicke in die Hotels zu gewinnen.
+Nachdem du den Datensatz nun ausführlich untersucht hast, ist es an der Zeit, die Spalten zu filtern und anschließend NLP-Techniken auf den Datensatz anzuwenden, um neue Erkenntnisse über die Hotels zu gewinnen.
 
-## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz zur Vorbereitung](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
-### Filter- und Sentiment-Analyse-Operationen
+### Filter- und Sentimentanalyse-Vorgänge
 
-Wie Sie wahrscheinlich bemerkt haben, weist der Datensatz einige Probleme auf. Einige Spalten enthalten nutzlose Informationen, andere scheinen fehlerhaft zu sein. Selbst wenn sie korrekt sind, ist unklar, wie sie berechnet wurden, und die Ergebnisse können nicht unabhängig durch eigene Berechnungen überprüft werden.
+Wie dir wahrscheinlich aufgefallen ist, weist der Datensatz einige Probleme auf. Einige Spalten enthalten nutzlose Informationen, andere scheinen fehlerhaft zu sein. Selbst wenn sie korrekt sind, ist unklar, wie sie berechnet wurden, und die Ergebnisse lassen sich nicht unabhängig durch eigene Berechnungen überprüfen.
 
-## Übung: Etwas mehr Datenverarbeitung
+## Übung: etwas mehr Datenverarbeitung
 
-Bereinigen Sie die Daten noch ein wenig mehr. Fügen Sie Spalten hinzu, die später nützlich sein werden, ändern Sie die Werte in anderen Spalten und entfernen Sie bestimmte Spalten vollständig.
+Bereinige die Daten noch ein wenig mehr. Füge Spalten hinzu, die später nützlich sein werden, ändere die Werte in anderen Spalten und entferne bestimmte Spalten vollständig.
 
-1. Erste Spaltenverarbeitung
+1. Erste Verarbeitung der Spalten
 
-   1. Entfernen Sie `lat` und `lng`.
+   1. Entferne `lat` und `lng`
 
-   2. Ersetzen Sie die Werte in `Hotel_Address` durch die folgenden Werte (wenn die Adresse den Namen der Stadt und des Landes enthält, ändern Sie sie so, dass nur die Stadt und das Land angegeben sind).
+   2. Ersetze `Hotel_Address` Werte durch die folgenden Werte (wenn die Adresse denselben Städtenamen und Ländernamen enthält, ändere sie in nur die Stadt und das Land).
 
       Dies sind die einzigen Städte und Länder im Datensatz:
 
@@ -53,7 +53,7 @@ Bereinigen Sie die Daten noch ein wenig mehr. Fügen Sie Spalten hinzu, die spä
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Nun können Sie Daten auf Länderebene abfragen:
+      Nun kannst du Daten auf Länderebene abfragen:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -62,63 +62,63 @@ Bereinigen Sie die Daten noch ein wenig mehr. Fügen Sie Spalten hinzu, die spä
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
       | Amsterdam, Niederlande |    105     |
-      | Barcelona, Spanien     |    211     |
-      | London, Vereinigtes Königreich | 400 |
-      | Mailand, Italien       |    162     |
-      | Paris, Frankreich      |    458     |
-      | Wien, Österreich       |    158     |
+      | Barcelona, Spanien       |    211     |
+      | London, Vereinigtes Königreich |    400     |
+      | Mailand, Italien           |    162     |
+      | Paris, Frankreich          |    458     |
+      | Wien, Österreich        |    158     |
 
-2. Verarbeitung der Hotel-Meta-Review-Spalten
+2. Spalten mit Hotel-Metabewertungen verarbeiten
 
-   1. Entfernen Sie `Additional_Number_of_Scoring`.
+  1. Entferne `Additional_Number_of_Scoring`
 
-   2. Ersetzen Sie `Total_Number_of_Reviews` durch die tatsächliche Anzahl der Bewertungen für das jeweilige Hotel, die im Datensatz enthalten sind.
+  1. Ersetze `Total_Number_of_Reviews` durch die Gesamtzahl der Bewertungen für dieses Hotel, die tatsächlich im Datensatz enthalten sind 
 
-   3. Ersetzen Sie `Average_Score` durch einen selbst berechneten Durchschnittswert.
+  1. Ersetze `Average_Score` durch unseren selbst berechneten Wert
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Verarbeitung der Bewertungs-Spalten
+3. Bewertungsspalten verarbeiten
 
-   1. Entfernen Sie `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` und `days_since_review`.
+   1. Entferne `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` und `days_since_review`
 
-   2. Behalten Sie `Reviewer_Score`, `Negative_Review` und `Positive_Review` bei.
+   2. Behalte `Reviewer_Score`, `Negative_Review`, und `Positive_Review` unverändert,
+     
+   3. Behalte `Tags` vorerst
 
-   3. Behalten Sie `Tags` vorerst bei.
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-      - Wir werden im nächsten Abschnitt einige zusätzliche Filteroperationen auf die Tags anwenden und sie dann entfernen.
+4. Spalten zu den Bewertenden verarbeiten
 
-4. Verarbeitung der Rezensenten-Spalten
-
-   1. Entfernen Sie `Total_Number_of_Reviews_Reviewer_Has_Given`.
-
-   2. Behalten Sie `Reviewer_Nationality`.
+  1. Entferne `Total_Number_of_Reviews_Reviewer_Has_Given`
+  
+  2. Behalte `Reviewer_Nationality`
 
 ### Tag-Spalten
 
-Die `Tag`-Spalte ist problematisch, da sie eine Liste (im Textformat) enthält, die in der Spalte gespeichert ist. Leider sind die Reihenfolge und die Anzahl der Unterabschnitte in dieser Spalte nicht immer gleich. Es ist für einen Menschen schwierig, die richtigen Phrasen zu identifizieren, die von Interesse sind, da es 515.000 Zeilen und 1427 Hotels gibt und jede Bewertung leicht unterschiedliche Optionen bietet, die ein Rezensent auswählen könnte. Hier kommt NLP ins Spiel. Sie können den Text scannen, die häufigsten Phrasen finden und diese zählen.
+Die `Tag` Spalte ist problematisch, da sie eine Liste (in Textform) enthält. Leider sind die Reihenfolge und Anzahl der Unterabschnitte in dieser Spalte nicht immer gleich. Für einen Menschen ist es schwierig, die relevanten Ausdrücke zu identifizieren, da es 515.000 Zeilen und 1427 Hotels gibt und jedes Hotel etwas andere Optionen bietet, aus denen Bewertende wählen können. Hier zeigt sich die Stärke von NLP. Du kannst den Text durchsuchen, die häufigsten Ausdrücke finden und sie zählen.
 
-Leider interessieren uns keine einzelnen Wörter, sondern mehrwortige Phrasen (z. B. *Geschäftsreise*). Das Ausführen eines Algorithmus zur Häufigkeitsverteilung von Mehrwortphrasen auf so vielen Daten (6.762.646 Wörter) könnte außergewöhnlich viel Zeit in Anspruch nehmen. Ohne die Daten anzusehen, scheint dies jedoch notwendig zu sein. Hier ist explorative Datenanalyse nützlich, denn nachdem Sie eine Stichprobe der Tags wie `[' Geschäftsreise  ', ' Alleinreisender ', ' Einzelzimmer ', ' Aufenthalt 5 Nächte ', ' Übermittelt von einem mobilen Gerät ']` gesehen haben, können Sie beginnen zu fragen, ob es möglich ist, die Verarbeitung erheblich zu reduzieren. Glücklicherweise ist das möglich – aber zuerst müssen Sie einige Schritte befolgen, um die interessanten Tags zu ermitteln.
+Leider interessieren uns keine einzelnen Wörter, sondern mehrteilige Ausdrücke (z. B. *Business trip*). Einen Algorithmus zur Häufigkeitsverteilung für mehrteilige Ausdrücke auf so viele Daten anzuwenden, (6762646 Wörter) könnte außerordentlich lange dauern. Ohne die Daten anzusehen, würde man meinen, dass dieser Aufwand nötig ist. Hier ist die explorative Datenanalyse hilfreich: Da du bereits eine Stichprobe der Tags gesehen hast, etwa `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , kannst du dich fragen, ob sich der erforderliche Verarbeitungsaufwand erheblich reduzieren lässt. Zum Glück ist das möglich – aber zuerst musst du einige Schritte ausführen, um die relevanten Tags zu ermitteln.
 
-### Filtern der Tags
+### Tags filtern
 
-Denken Sie daran, dass das Ziel des Datensatzes darin besteht, Sentiment und Spalten hinzuzufügen, die Ihnen helfen, das beste Hotel auszuwählen (für sich selbst oder vielleicht für einen Kunden, der Sie beauftragt, einen Hotel-Empfehlungsbot zu erstellen). Sie müssen sich fragen, ob die Tags im endgültigen Datensatz nützlich sind oder nicht. Hier ist eine Interpretation (wenn Sie den Datensatz aus anderen Gründen benötigen, könnten andere Tags in der Auswahl bleiben oder entfernt werden):
+Denk daran, dass das Ziel des Datensatzes darin besteht, Sentiment- und weitere Spalten hinzuzufügen, die dir bei der Wahl des besten Hotels helfen (– für dich selbst oder vielleicht für einen Kunden, der dich mit der Erstellung eines Hotel-Empfehlungs-Bots beauftragt hat). Du musst dich fragen, ob die Tags im endgültigen Datensatz nützlich sind. Eine mögliche Auslegung ist folgende (wenn du den Datensatz für andere Zwecke benötigst, könnten andere Tags/aus der Auswahl):
 
-1. Die Art der Reise ist relevant und sollte bleiben.
-2. Die Art der Gästegruppe ist wichtig und sollte bleiben.
-3. Die Art des Zimmers, der Suite oder des Studios, in dem der Gast übernachtet hat, ist irrelevant (alle Hotels haben im Grunde die gleichen Zimmer).
-4. Das Gerät, mit dem die Bewertung übermittelt wurde, ist irrelevant.
-5. Die Anzahl der Nächte, die der Rezensent geblieben ist, *könnte* relevant sein, wenn Sie längere Aufenthalte mit einer höheren Zufriedenheit des Hotels in Verbindung bringen, aber das ist eher unwahrscheinlich und wahrscheinlich irrelevant.
+1. Die Art der Reise ist relevant und sollte beibehalten werden
+2. Die Art der Gästegruppe ist wichtig und sollte beibehalten werden
+3. Die Art des Zimmers, der Suite oder des Studios, in dem der Gast übernachtet hat, ist irrelevant (alle Hotels haben im Grunde dieselben Zimmer)
+4. Das Gerät, über das die Bewertung abgegeben wurde, ist irrelevant
+5. Die Anzahl der Nächte, die die bewertende Person übernachtet hat, *könnte* relevant sein, wenn du längere Aufenthalte damit gleichsetzt, dass den Gästen das Hotel besser gefallen hat. Das ist jedoch eine gewagte Annahme und wahrscheinlich irrelevant
 
-Zusammenfassend: **Behalten Sie 2 Arten von Tags und entfernen Sie die anderen.**
+Zusammenfassend lässt sich sagen: **Behalte zwei Arten von Tags und entferne die übrigen**.
 
-Zuerst möchten Sie die Tags nicht zählen, bis sie in einem besseren Format vorliegen. Das bedeutet, dass Sie die eckigen Klammern und Anführungszeichen entfernen müssen. Es gibt mehrere Möglichkeiten, dies zu tun, aber Sie möchten die schnellste Methode, da die Verarbeitung viel Zeit in Anspruch nehmen könnte. Glücklicherweise bietet pandas eine einfache Möglichkeit, jeden dieser Schritte auszuführen.
+Zunächst solltest du die Tags nicht zählen, bevor sie ein geeigneteres Format haben. Das bedeutet, die eckigen Klammern und Anführungszeichen zu entfernen. Dafür gibt es verschiedene Möglichkeiten, aber du solltest die schnellste wählen, da die Verarbeitung großer Datenmengen lange dauern kann. Zum Glück bietet pandas eine einfache Möglichkeit, jeden dieser Schritte auszuführen.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Jedes Tag wird zu etwas wie: `Geschäftsreise, Alleinreisender, Einzelzimmer, Aufenthalt 5 Nächte, Übermittelt von einem mobilen Gerät`.
+Jeder Tag wird zu etwas wie: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Als Nächstes stoßen wir auf ein Problem. Einige Bewertungen oder Zeilen haben 5 Spalten, andere 3, wieder andere 6. Dies ist ein Ergebnis der Art und Weise, wie der Datensatz erstellt wurde, und schwer zu beheben. Sie möchten eine Häufigkeitszählung jeder Phrase erhalten, aber sie sind in jeder Bewertung in unterschiedlicher Reihenfolge, sodass die Zählung möglicherweise ungenau ist und ein Hotel möglicherweise keinen Tag zugewiesen bekommt, den es verdient hätte.
+Als Nächstes stoßen wir auf ein Problem. Einige Bewertungen oder Zeilen haben 5 Spalten, andere 3 und wieder andere 6. Das liegt daran, wie der Datensatz erstellt wurde, und lässt sich nur schwer beheben. Du möchtest die Häufigkeit jedes Ausdrucks zählen, aber die Tags stehen in jeder Bewertung in einer anderen Reihenfolge. Dadurch kann die Zählung ungenau sein, und einem Hotel wird möglicherweise ein Tag nicht zugeordnet, den es verdient hätte.
 
-Stattdessen nutzen Sie die unterschiedliche Reihenfolge zu Ihrem Vorteil, da jedes Tag mehrwörtig ist, aber auch durch ein Komma getrennt! Der einfachste Weg, dies zu tun, besteht darin, 6 temporäre Spalten zu erstellen, wobei jedes Tag in die Spalte eingefügt wird, die seiner Reihenfolge im Tag entspricht. Sie können dann die 6 Spalten zu einer großen Spalte zusammenführen und die Methode `value_counts()` auf die resultierende Spalte anwenden. Wenn Sie das ausgeben, sehen Sie, dass es 2428 einzigartige Tags gab. Hier ist eine kleine Stichprobe:
+Stattdessen nutzt du die unterschiedliche Reihenfolge zu deinem Vorteil, denn jeder Tag besteht aus mehreren Wörtern und ist außerdem durch ein Komma getrennt! Am einfachsten erstellst du 6 temporäre Spalten und fügst jeden Tag in die Spalte ein, die seiner Position im Tag entspricht. Anschließend kannst du die 6 Spalten zu einer großen Spalte zusammenführen und die `value_counts()` Methode auf die resultierende Spalte anwenden. Wenn du sie ausgibst, siehst du, dass es 2428 eindeutige Tags gab. Hier eine kleine Stichprobe:
 
 | Tag                            | Anzahl  |
-| ------------------------------ | ------- |
-| Freizeitreise                  | 417778  |
-| Übermittelt von einem mobilen Gerät | 307640 |
-| Paar                           | 252294  |
-| Aufenthalt 1 Nacht             | 193645  |
-| Aufenthalt 2 Nächte            | 133937  |
-| Alleinreisender                | 108545  |
-| Aufenthalt 3 Nächte            | 95821   |
-| Geschäftsreise                 | 82939   |
-| Gruppe                         | 65392   |
-| Familie mit kleinen Kindern    | 61015   |
-| Aufenthalt 4 Nächte            | 47817   |
-| Doppelzimmer                   | 35207   |
-| Standard Doppelzimmer          | 32248   |
-| Superior Doppelzimmer          | 31393   |
-| Familie mit älteren Kindern    | 26349   |
-| Deluxe Doppelzimmer            | 24823   |
-| Doppel- oder Zweibettzimmer    | 22393   |
-| Aufenthalt 5 Nächte            | 20845   |
-| Standard Doppel- oder Zweibettzimmer | 17483 |
-| Klassisches Doppelzimmer       | 16989   |
-| Superior Doppel- oder Zweibettzimmer | 13570 |
-| 2 Zimmer                       | 12393   |
+| ------------------------------ | ------ |
+| Leisure trip                   | 417778 |
+| Submitted from a mobile device | 307640 |
+| Couple                         | 252294 |
+| Stayed 1 night                 | 193645 |
+| Stayed 2 nights                | 133937 |
+| Solo traveler                  | 108545 |
+| Stayed 3 nights                | 95821  |
+| Business trip                  | 82939  |
+| Group                          | 65392  |
+| Family with young children     | 61015  |
+| Stayed 4 nights                | 47817  |
+| Double Room                    | 35207  |
+| Standard Double Room           | 32248  |
+| Superior Double Room           | 31393  |
+| Family with older children     | 26349  |
+| Deluxe Double Room             | 24823  |
+| Double or Twin Room            | 22393  |
+| Stayed 5 nights                | 20845  |
+| Standard Double or Twin Room   | 17483  |
+| Classic Double Room            | 16989  |
+| Superior Double or Twin Room   | 13570  |
+| 2 rooms                        | 12393  |
 
-Einige der häufigen Tags wie `Übermittelt von einem mobilen Gerät` sind für uns nutzlos, daher könnte es sinnvoll sein, sie vor der Zählung der Phrasenhäufigkeit zu entfernen. Da dies jedoch eine so schnelle Operation ist, können Sie sie auch belassen und ignorieren.
+Einige der häufig vorkommenden Tags wie `Submitted from a mobile device` sind für uns nutzlos. Daher könnte es sinnvoll sein, sie vor dem Zählen der Ausdrücke zu entfernen. Da dieser Vorgang jedoch sehr schnell geht, kannst du sie auch beibehalten und ignorieren.
 
-### Entfernen der Aufenthaltsdauer-Tags
+### Tags zur Aufenthaltsdauer entfernen
 
-Das Entfernen dieser Tags ist Schritt 1, es reduziert die Gesamtzahl der zu berücksichtigenden Tags leicht. Beachten Sie, dass Sie sie nicht aus dem Datensatz entfernen, sondern nur entscheiden, sie bei der Zählung/Beibehaltung im Bewertungsdatensatz nicht zu berücksichtigen.
+Das Entfernen dieser Tags ist Schritt 1 und verringert die Gesamtzahl der zu berücksichtigenden Tags geringfügig. Beachte, dass du sie nicht aus dem Datensatz entfernst, sondern nur nicht als zu zählende Werte berücksichtigst/und sie im Bewertungsdatensatz beibehältst.
 
-| Aufenthaltsdauer | Anzahl  |
-| ---------------- | ------- |
-| Aufenthalt 1 Nacht | 193645 |
-| Aufenthalt 2 Nächte | 133937 |
-| Aufenthalt 3 Nächte | 95821  |
-| Aufenthalt 4 Nächte | 47817  |
-| Aufenthalt 5 Nächte | 20845  |
-| Aufenthalt 6 Nächte | 9776   |
-| Aufenthalt 7 Nächte | 7399   |
-| Aufenthalt 8 Nächte | 2502   |
-| Aufenthalt 9 Nächte | 1293   |
-| ...              | ...     |
+| Aufenthaltsdauer   | Anzahl  |
+| ---------------- | ------ |
+| Stayed 1 night   | 193645 |
+| Stayed  2 nights | 133937 |
+| Stayed 3 nights  | 95821  |
+| Stayed  4 nights | 47817  |
+| Stayed 5 nights  | 20845  |
+| Stayed  6 nights | 9776   |
+| Stayed 7 nights  | 7399   |
+| Stayed  8 nights | 2502   |
+| Stayed 9 nights  | 1293   |
+| ...              | ...    |
 
-Es gibt eine große Vielfalt an Zimmern, Suiten, Studios, Apartments und so weiter. Sie bedeuten alle ungefähr dasselbe und sind für Sie nicht relevant, daher entfernen Sie sie aus der Betrachtung.
+Es gibt eine große Vielfalt an Zimmern, Suiten, Studios, Apartments und mehr. Sie bedeuten alle ungefähr dasselbe und sind für dich nicht relevant. Daher solltest du sie bei der Auswertung nicht berücksichtigen.
 
-| Zimmertyp                     | Anzahl |
-| ----------------------------- | ------ |
-| Doppelzimmer                  | 35207  |
-| Standard Doppelzimmer         | 32248  |
-| Superior Doppelzimmer         | 31393  |
-| Deluxe Doppelzimmer           | 24823  |
-| Doppel- oder Zweibettzimmer   | 22393  |
-| Standard Doppel- oder Zweibettzimmer | 17483 |
-| Klassisches Doppelzimmer      | 16989  |
-| Superior Doppel- oder Zweibettzimmer | 13570 |
+| Zimmertyp                  | Anzahl |
+| ----------------------------- | ----- |
+| Double Room                   | 35207 |
+| Standard  Double Room         | 32248 |
+| Superior Double Room          | 31393 |
+| Deluxe  Double Room           | 24823 |
+| Double or Twin Room           | 22393 |
+| Standard  Double or Twin Room | 17483 |
+| Classic Double Room           | 16989 |
+| Superior  Double or Twin Room | 13570 |
 
-Schließlich, und das ist erfreulich (weil es kaum Verarbeitung erforderte), bleiben Ihnen die folgenden *nützlichen* Tags:
+Schließlich – und das ist erfreulich – (da dafür kaum Verarbeitung nötig war)bleiben dir die folgenden *nützlichen* Tags:
 
 | Tag                                           | Anzahl  |
-| --------------------------------------------- | ------- |
-| Freizeitreise                                 | 417778  |
-| Paar                                          | 252294  |
-| Alleinreisender                               | 108545  |
-| Geschäftsreise                                | 82939   |
-| Gruppe (kombiniert mit Reisende mit Freunden) | 67535   |
-| Familie mit kleinen Kindern                  | 61015   |
-| Familie mit älteren Kindern                  | 26349   |
-| Mit einem Haustier                           | 1405    |
+| --------------------------------------------- | ------ |
+| Leisure trip                                  | 417778 |
+| Couple                                        | 252294 |
+| Solo  traveler                                | 108545 |
+| Business trip                                 | 82939  |
+| Group (in Kombination mit Travellers with friends) | 67535  |
+| Family with young children                    | 61015  |
+| Family  with older children                   | 26349  |
+| With a  pet                                   | 1405   |
 
-Man könnte argumentieren, dass `Reisende mit Freunden` mehr oder weniger dasselbe ist wie `Gruppe`, und es wäre sinnvoll, die beiden wie oben zu kombinieren. Der Code zur Identifizierung der richtigen Tags befindet sich im [Tags-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Man könnte argumentieren, dass `Travellers with friends` dasselbe ist wie `Group` mehr oder weniger, und es wäre durchaus sinnvoll, die beiden wie oben gezeigt zusammenzufassen. Der Code zum Ermitteln der richtigen Tags befindet sich im [Tags-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Der letzte Schritt besteht darin, neue Spalten für jedes dieser Tags zu erstellen. Dann fügen Sie für jede Bewertungszeile eine 1 hinzu, wenn die `Tag`-Spalte mit einer der neuen Spalten übereinstimmt, andernfalls eine 0. Das Endergebnis ist eine Zählung, wie viele Rezensenten dieses Hotel (in der Gesamtheit) beispielsweise für Geschäftsreisen oder Freizeit ausgewählt haben oder um ein Haustier mitzubringen. Dies sind nützliche Informationen, wenn Sie ein Hotel empfehlen möchten.
+Im letzten Schritt erstellst du für jedes dieser Tags eine neue Spalte. Wenn dann in jeder Bewertungszeile der `Tag` Spaltenwert einem der neuen Spaltennamen entspricht, fügst du eine 1 ein, andernfalls eine 0. Das Ergebnis zeigt, wie viele Bewertende dieses Hotel insgesamt gewählt haben (zusammengenommen) zum Beispiel für Geschäfts- oder Urlaubsreisen oder dafür, ein Haustier mitzubringen. Das sind nützliche Informationen, wenn du ein Hotel empfiehlst.
 
 ```python
 # Process the Tags into new columns
@@ -223,25 +223,25 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Speichern Sie Ihre Datei
+### Datei speichern
 
-Speichern Sie schließlich den Datensatz, wie er jetzt ist, unter einem neuen Namen.
+Speichere den Datensatz zum Schluss unter einem neuen Namen.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
 df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 ```
 
-## Sentiment-Analyse-Operationen
+## Sentimentanalyse-Vorgänge
 
-In diesem letzten Abschnitt wenden Sie Sentiment-Analyse auf die Bewertungs-Spalten an und speichern die Ergebnisse in einem Datensatz.
+In diesem letzten Abschnitt wendest du eine Sentimentanalyse auf die Bewertungsspalten an und speicherst die Ergebnisse in einem Datensatz.
 
-## Übung: Laden und Speichern der gefilterten Daten
+## Übung: gefilterte Daten laden und speichern
 
-Beachten Sie, dass Sie jetzt den gefilterten Datensatz laden, der im vorherigen Abschnitt gespeichert wurde, **nicht** den ursprünglichen Datensatz.
+Beachte, dass du jetzt den gefilterten Datensatz lädst, der im vorherigen Abschnitt gespeichert wurde, **nicht** den ursprünglichen Datensatz.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Entfernen von Stoppwörtern
+### Stoppwörter entfernen
 
-Wenn Sie die Sentiment-Analyse auf die Spalten für negative und positive Bewertungen anwenden würden, könnte dies viel Zeit in Anspruch nehmen. Auf einem leistungsstarken Test-Laptop mit schnellem Prozessor dauerte es 12–14 Minuten, je nachdem, welche Sentiment-Bibliothek verwendet wurde. Das ist eine (relativ) lange Zeit, daher lohnt es sich zu untersuchen, ob dies beschleunigt werden kann.
+Wenn du eine Sentimentanalyse für die negativen und positiven Bewertungsspalten durchführst, kann das lange dauern. Ein Test auf einem leistungsstarken Test-Laptop mit einer schnellen CPU dauerte je nach verwendeter Sentimentbibliothek 12 bis 14 Minuten. Das ist eine (vergleichsweise) lange Zeit. Es lohnt sich also zu untersuchen, ob sich der Vorgang beschleunigen lässt. 
 
-Das Entfernen von Stoppwörtern, also häufigen englischen Wörtern, die das Sentiment eines Satzes nicht verändern, ist der erste Schritt. Durch das Entfernen dieser Wörter sollte die Sentiment-Analyse schneller laufen, ohne an Genauigkeit zu verlieren (da die Stoppwörter das Sentiment nicht beeinflussen, aber die Analyse verlangsamen).
+Das Entfernen von Stoppwörtern, also häufigen englischen Wörtern, die die Aussage eines Satzes nicht verändern, ist der erste Schritt. Wenn du sie entfernst, sollte die Sentimentanalyse schneller laufen, ohne an Genauigkeit einzubüßen (da die Stoppwörter das Sentiment nicht beeinflussen, die Analyse aber verlangsamen). 
 
-Die längste negative Bewertung hatte 395 Wörter, aber nach dem Entfernen der Stoppwörter sind es nur noch 195 Wörter.
+Die längste negative Bewertung umfasste 395 Wörter; nach dem Entfernen der Stoppwörter sind es 195 Wörter.
 
-Das Entfernen der Stoppwörter ist ebenfalls eine schnelle Operation. Das Entfernen der Stoppwörter aus 2 Bewertungs-Spalten über 515.000 Zeilen dauerte auf dem Testgerät 3,3 Sekunden. Es könnte bei Ihnen etwas mehr oder weniger Zeit in Anspruch nehmen, abhängig von der Geschwindigkeit Ihrer CPU, dem RAM, ob Sie eine SSD haben oder nicht, und einigen anderen Faktoren. Die relativ kurze Dauer dieser Operation bedeutet, dass es sich lohnt, sie durchzuführen, wenn sie die Zeit für die Sentiment-Analyse verbessert.
+Das Entfernen der Stoppwörter geht ebenfalls schnell: Auf dem Testgerät dauerte es 3,3 Sekunden, sie aus 2 Bewertungsspalten mit über 515.000 Zeilen zu entfernen. Je nach CPU-Geschwindigkeit, RAM, SSD und anderen Faktoren kann es bei dir etwas länger oder kürzer dauern. Da der Vorgang relativ kurz ist, lohnt er sich, wenn er die Sentimentanalyse beschleunigt.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Durchführung der Sentiment-Analyse
+### Sentimentanalyse durchführen
 
-Nun sollten Sie die Sentiment-Analyse sowohl für die Spalten mit negativen als auch mit positiven Bewertungen berechnen und das Ergebnis in 2 neuen Spalten speichern. Der Test der Sentiment-Analyse wird darin bestehen, sie mit der Bewertung des Rezensenten für dieselbe Bewertung zu vergleichen. Wenn beispielsweise die Sentiment-Analyse ergibt, dass die negative Bewertung ein Sentiment von 1 (extrem positives Sentiment) und die positive Bewertung ebenfalls ein Sentiment von 1 hat, der Rezensent dem Hotel jedoch die niedrigste mögliche Bewertung gegeben hat, dann stimmt entweder der Bewertungstext nicht mit der Bewertung überein oder der Sentiment-Analysator konnte das Sentiment nicht korrekt erkennen. Sie sollten erwarten, dass einige Sentiment-Werte völlig falsch sind, und oft wird das erklärbar sein, z. B. könnte die Bewertung extrem sarkastisch sein: "Natürlich LIEBTE ich es, in einem Zimmer ohne Heizung zu schlafen", und der Sentiment-Analysator denkt, das sei ein positives Sentiment, obwohl ein Mensch beim Lesen erkennen würde, dass es sich um Sarkasmus handelt.
-NLTK bietet verschiedene Sentiment-Analysetools, mit denen man arbeiten kann, und Sie können diese austauschen, um zu sehen, ob die Sentimentanalyse genauer oder weniger genau ist. Hier wird die VADER-Sentimentanalyse verwendet.
+Nun solltest du die Sentimentanalyse für die Spalten mit positiven und negativen Bewertungen berechnen und das Ergebnis in 2 neuen Spalten speichern. Dabei vergleichst du das Sentiment mit der Bewertung der bewertenden Person für dieselbe Rezension. Wenn die Sentimentanalyse zum Beispiel für die negative Bewertung ein Sentiment von 1 ergibt, also (ein äußerst positives Sentiment,) und die Sentimentanalyse für eine positive Bewertung ebenfalls ein Sentiment von 1 ergibt, die bewertende Person dem Hotel aber die niedrigstmögliche Punktzahl gegeben hat, dann stimmt entweder der Bewertungstext nicht mit der Punktzahl überein oder der Sentimentanalysator hat das Sentiment nicht richtig erkannt. Du solltest damit rechnen, dass einige Sentimentwerte völlig falsch sind; oft lässt sich das erklären. Die Bewertung könnte zum Beispiel äußerst sarkastisch sein: „Natürlich habe ich es GELIEBT, in einem Zimmer ohne Heizung zu schlafen“, während der Sentimentanalysator dies als positives Sentiment einstuft, obwohl jeder Mensch beim Lesen die Ironie erkennen würde. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Ein sparsames regelbasiertes Modell zur Sentimentanalyse von Social-Media-Texten. Achte Internationale Konferenz über Weblogs und Social Media (ICWSM-14). Ann Arbor, MI, Juni 2014.
+NLTK bietet verschiedene Sentimentanalysatoren zum Ausprobieren an. Du kannst sie austauschen und sehen, ob das Sentiment dadurch mehr oder weniger genau ist. Hier wird die VADER-Sentimentanalyse verwendet.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, Juni 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Später im Programm, wenn Sie bereit sind, die Sentimentanalyse durchzuführen, können Sie sie auf jede Bewertung wie folgt anwenden:
+Später in deinem Programm, wenn du bereit bist, das Sentiment zu berechnen, kannst du es wie folgt auf jede Bewertung anwenden:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Dies dauert auf meinem Computer etwa 120 Sekunden, kann jedoch je nach Computer variieren. Wenn Sie die Ergebnisse ausdrucken und überprüfen möchten, ob das Sentiment mit der Bewertung übereinstimmt:
+Das dauert auf meinem Computer ungefähr 120 Sekunden, variiert aber von Computer zu Computer. Wenn du die Ergebnisse ausgeben und prüfen möchtest, ob das Sentiment zur Bewertung passt:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Das Allerletzte, was Sie mit der Datei tun sollten, bevor Sie sie in der Challenge verwenden, ist, sie zu speichern! Sie sollten auch in Betracht ziehen, alle neuen Spalten neu anzuordnen, damit sie einfacher zu bearbeiten sind (für einen Menschen ist dies eine kosmetische Änderung).
+Als Allerletztes musst du die Datei speichern, bevor du sie für die Challenge verwendest! Du solltest auch erwägen, alle deine neuen Spalten neu anzuordnen, damit sie leichter zu bearbeiten sind (für einen Menschen; das ist eine kosmetische Änderung).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Sie sollten den gesamten Code für [das Analyse-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) ausführen (nachdem Sie [Ihr Filter-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ausgeführt haben, um die Datei Hotel_Reviews_Filtered.csv zu generieren).
+Du solltest den gesamten Code für [das Analyse-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (ausführen, nachdem du [dein Filter-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ausgeführt hast, um die Hotel_Reviews_Filtered.csv-Datei zu erstellen).
 
-Zusammengefasst sind die Schritte:
+Zur Wiederholung: Die Schritte sind:
 
-1. Die ursprüngliche Datensatzdatei **Hotel_Reviews.csv** wird in der vorherigen Lektion mit [dem Explorer-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb) untersucht.
-2. Hotel_Reviews.csv wird mit [dem Filter-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) gefiltert, was zu **Hotel_Reviews_Filtered.csv** führt.
-3. Hotel_Reviews_Filtered.csv wird mit [dem Sentiment-Analyse-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) verarbeitet, was zu **Hotel_Reviews_NLP.csv** führt.
-4. Verwenden Sie Hotel_Reviews_NLP.csv in der untenstehenden NLP-Challenge.
+1. Originaldatensatzdatei **Hotel_Reviews.csv** wird in der vorherigen Lektion mit [dem Explorer-Notebook erkundet](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv wird gefiltert mit [dem Filter-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) was zu **Hotel_Reviews_Filtered.csv führt**
+3. Hotel_Reviews_Filtered.csv wird verarbeitet von [dem Sentimentanalyse-Notebook](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) was zu **Hotel_Reviews_NLP.csv führt**
+4. Verwende Hotel_Reviews_NLP.csv in der untenstehenden NLP-Challenge
 
 ### Fazit
 
-Zu Beginn hatten Sie einen Datensatz mit Spalten und Daten, aber nicht alle davon konnten überprüft oder verwendet werden. Sie haben die Daten untersucht, herausgefiltert, was Sie nicht benötigen, Tags in etwas Nützliches umgewandelt, eigene Durchschnittswerte berechnet, einige Sentiment-Spalten hinzugefügt und hoffentlich interessante Dinge über die Verarbeitung natürlicher Texte gelernt.
+Zu Beginn hattest du einen Datensatz mit Spalten und Daten, aber nicht alles davon ließ sich überprüfen oder verwenden. Du hast die Daten erkundet, Unnötiges herausgefiltert, Tags in etwas Nützliches umgewandelt, eigene Durchschnittswerte berechnet, einige Sentiment-Spalten hinzugefügt und hoffentlich interessante Erkenntnisse über die Verarbeitung natürlicher Texte gewonnen.
 
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Challenge
 
-Jetzt, da Sie Ihren Datensatz auf Sentiment analysiert haben, versuchen Sie, Strategien anzuwenden, die Sie in diesem Lehrplan gelernt haben (zum Beispiel Clustering?), um Muster rund um das Sentiment zu erkennen.
+Nachdem du nun das Sentiment deines Datensatzes analysiert hast, prüfe, ob du Strategien anwenden kannst, die du in diesem Lehrplan kennengelernt hast (vielleicht Clustering?) um Muster im Zusammenhang mit dem Sentiment zu erkennen. 
 
-## Überprüfung & Selbststudium
+## Wiederholung & Selbststudium
 
-Nehmen Sie [dieses Lernmodul](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott), um mehr zu erfahren und verschiedene Tools zu verwenden, um Sentiment in Texten zu erkunden.
+Bearbeite [dieses Learn-Modul](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) um mehr zu erfahren und verschiedene Tools zur Untersuchung des Sentiments in Texten zu verwenden.
+## Aufgabe 
 
-## Aufgabe
-
-[Probieren Sie einen anderen Datensatz aus](assignment.md)
+[Probiere einen anderen Datensatz aus](assignment.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

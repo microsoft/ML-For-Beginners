@@ -1,62 +1,62 @@
-# Byg en regressionsmodel med Scikit-learn: forbered og visualiser data
+# Byg en regressionsmodel med Scikit-learn: klargør og visualisér data
 
-![Data visualiseringsinfografik](../../../../translated_images/da/data-visualization.54e56dded7c1a804.webp)
+![Infografik om datavisualisering](../../../../translated_images/da/data-visualization.54e56dded7c1a804.webp)
 
 Infografik af [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-## [For-forelæsning quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/11)
 
-> ### [Denne lektion findes også i R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
+> ### [Denne lektion er tilgængelig i R!](../../../../2-Regression/2-Data/solution/R/lesson_2.html)
 
 ## Introduktion
 
-Nu hvor du er sat op med de værktøjer, du har brug for til at begynde at angribe maskinlæringsmodelbygning med Scikit-learn, er du klar til at begynde at stille spørgsmål til dine data. Når du arbejder med data og anvender ML-løsninger, er det meget vigtigt at forstå, hvordan man stiller det rigtige spørgsmål for ordentligt at låse op for potentialerne i dit datasæt.
+Nu hvor du har de værktøjer, du skal bruge for at komme i gang med at bygge maskinlæringsmodeller med Scikit-learn, er du klar til at stille spørgsmål til dine data. Når du arbejder med data og anvender ML-løsninger, er det meget vigtigt at forstå, hvordan du stiller det rigtige spørgsmål, så du får det fulde potentiale ud af dit datasæt.
 
-I denne lektion vil du lære:
+I denne lektion lærer du:
 
-- Hvordan du forbereder dine data til modelbygning.
+- Hvordan du klargør dine data til modelbygning.
 - Hvordan du bruger Matplotlib til datavisualisering.
 - Hvordan du bruger Seaborn til mere udtryksfuld datavisualisering.
 
-## At stille det rette spørgsmål til dine data
+## Stil de rigtige spørgsmål til dine data
 
-Det spørgsmål, du har brug for svar på, vil afgøre, hvilken type ML-algoritmer du vil anvende. Og kvaliteten af det svar, du får tilbage, vil i høj grad afhænge af karakteren af dine data.
+Det spørgsmål, du ønsker svar på, afgør, hvilke typer ML-algoritmer du skal bruge. Og kvaliteten af det svar, du får, afhænger i høj grad af dine datas egenskaber.
 
-Tag et kig på de [data](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), der er leveret til denne lektion. Du kan åbne denne .csv-fil i VS Code. En hurtig gennemgang viser straks, at der er tomme felter og en blanding af tekststrenge og numeriske data. Der er også en mærkelig kolonne kaldet 'Package', hvor dataene er en blanding af 'sække', 'beholdere' og andre værdier. Dataene er faktisk en smule rodede.
+Tag et kig på [dataene](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) der er stillet til rådighed til denne lektion. Du kan åbne denne .csv-fil i VS Code. Et hurtigt kig viser straks, at der er tomme felter og en blanding af tekst- og taldata. Der er også en mærkelig kolonne kaldet 'Package', hvor dataene er en blanding af 'sacks', 'bins' og andre værdier. Dataene er faktisk lidt af et rod.
 
-[![ML for begyndere - Hvordan man analyserer og rengør et datasæt](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for begyndere - Hvordan man analyserer og rengør et datasæt")
+[![ML for begyndere – Sådan analyserer og renser du et datasæt](https://img.youtube.com/vi/5qGjczWTrDQ/0.jpg)](https://youtu.be/5qGjczWTrDQ "ML for beginners - How to Analyze and Clean a Dataset")
 
-> 🎥 Klik på billedet ovenfor for en kort video, der gennemgår forberedelsen af dataene til denne lektion.
+> 🎥 Klik på billedet ovenfor for at se en kort video, hvor dataene til denne lektion klargøres.
 
-Det er faktisk ikke særlig almindeligt at få et datasæt, der er helt klar til brug direkte til at oprette en ML-model. I denne lektion vil du lære at forberede et råt datasæt ved hjælp af standard Python-biblioteker. Du vil også lære forskellige teknikker til at visualisere dataene.
+Det er faktisk ikke særlig almindeligt at få udleveret et datasæt, der er helt klar til brug direkte til at oprette en ML-model. I denne lektion lærer du, hvordan du klargør et råt datasæt ved hjælp af standardbiblioteker i Python. Du lærer også forskellige teknikker til at visualisere dataene.
 
-## Case study: 'græskarmarkedet'
+## Casestudie: 'græskarmarkedet'
 
-I denne mappe finder du en .csv-fil i rodmappen `data` kaldet [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv), som indeholder 1757 linjer data om markedet for græskar, sorteret i grupper efter by. Dette er rådata udtrukket fra [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) distribueret af United States Department of Agriculture.
+I denne mappe finder du en .csv-fil i rod `data` mappen, der hedder [US-pumpkins.csv](https://github.com/microsoft/ML-For-Beginners/blob/main/2-Regression/data/US-pumpkins.csv) som indeholder 1757 linjer data om markedet for græskar, opdelt efter by. Det er rå data hentet fra [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) udgivet af det amerikanske landbrugsministerium.
 
-### Forberedelse af data
+### Klargøring af data
 
-Disse data er offentligt tilgængelige. De kan downloades i mange separate filer, pr. by, fra USDA’s websted. For at undgå for mange separate filer har vi samlet alle bydata i et regneark, så vi har allerede _forberedt_ dataene lidt. Lad os nu tage et nærmere kig på dataene.
+Disse data er offentligt tilgængelige. De kan downloades fra USDA's websted i mange separate filer, én for hver by. For at undgå for mange separate filer har vi samlet dataene for alle byer i ét regneark, så vi har allerede _klargjort_ dataene en smule. Lad os nu se nærmere på dataene.
 
-### Græskardataene - tidlige konklusioner
+### Græskardataene – indledende konklusioner
 
-Hvad bemærker du om disse data? Du så allerede, at der er en blanding af tekst, tal, tomme felter og mærkelige værdier, som du skal forstå.
+Hvad lægger du mærke til ved disse data? Du har allerede set, at der er en blanding af tekst, tal, tomme felter og mærkelige værdier, som du skal finde mening i.
 
-Hvilket spørgsmål kan du stille til disse data ved brug af en regressionsmetode? Hvad med "Forudsig prisen på et græskar til salg i en given måned"? Ser man igen på dataene, er der nogle ændringer, du skal foretage for at skabe den datastruktur, der er nødvendig for opgaven.
-## Øvelse - analyser græskardata
+Hvilket spørgsmål kan du stille til disse data ved hjælp af en regressionsteknik? Hvad med "Forudsig prisen på et græskar, der sælges i en bestemt måned"? Når man ser på dataene igen, er der nogle ændringer, du skal foretage for at oprette den datastruktur, opgaven kræver.
+## Øvelse – analysér græskardataene
 
-Lad os bruge [Pandas](https://pandas.pydata.org/) (navnet står for `Python Data Analysis`) – et værktøj meget nyttigt til at forme data – til at analysere og forberede disse græskardata.
+Lad os bruge [Pandas](https://pandas.pydata.org/), (navnet står for `Python Data Analysis`) et værktøj, der er meget nyttigt til at strukturere data, så vi kan analysere og klargøre disse græskardata.
 
-### Først, tjek for manglende datoer
+### Først skal du tjekke for manglende datoer
 
-Du skal først tage skridt til at tjekke for manglende datoer:
+Først skal du tage nogle skridt for at tjekke, om der mangler datoer:
 
-1. Konverter datoerne til månedsformat (det er amerikanske datoer, så formatet er `MM/DD/YYYY`).
-2. Ekstraher måneden til en ny kolonne.
+1. Konvertér datoerne til et månedsformat (datoerne er amerikanske, så formatet er `MM/DD/YYYY`).
+2. Udtræk måneden til en ny kolonne.
 
-Åbn filen _notebook.ipynb_ i Visual Studio Code, og importer regnearket til en ny Pandas dataframe.
+Åbn filen _notebook.ipynb_ i Visual Studio Code, og importér regnearket til en ny Pandas-dataramme.
 
-1. Brug `head()`-funktionen til at se de første fem rækker.
+1. Brug `head()` funktionen til at se de første fem rækker.
 
     ```python
     import pandas as pd
@@ -66,28 +66,28 @@ Du skal først tage skridt til at tjekke for manglende datoer:
 
     ✅ Hvilken funktion ville du bruge til at se de sidste fem rækker?
 
-1. Tjek om der mangler data i den nuværende dataframe:
+1. Undersøg, om der mangler data i den aktuelle dataramme:
 
     ```python
     pumpkins.isnull().sum()
     ```
 
-    Der mangler data, men måske gør det ikke noget for den aktuelle opgave.
+    Der mangler data, men det har måske ingen betydning for den aktuelle opgave.
 
-1. For at gøre din dataframe nemmere at arbejde med, vælg kun de kolonner, du har brug for, ved hjælp af `loc`-funktionen, som udtrækker fra den oprindelige dataframe en gruppe af rækker (angivet som første parameter) og kolonner (angivet som anden parameter). Udtrykket `:` i eksemplet nedenfor betyder "alle rækker".
+1. For at gøre datarammen nemmere at arbejde med skal du kun vælge de kolonner, du har brug for, ved hjælp af `loc` funktionen, der udtrækker en gruppe rækker fra den oprindelige dataramme (angivet som første parameter) og kolonner (angivet som anden parameter). Udtrykket `:` i eksemplet nedenfor betyder "alle rækker".
 
     ```python
     columns_to_select = ['Package', 'Low Price', 'High Price', 'Date']
     pumpkins = pumpkins.loc[:, columns_to_select]
     ```
 
-### For det andet, bestem gennemsnitsprisen på græskar
+### For det andet skal du beregne græskarrets gennemsnitspris
 
-Tænk over, hvordan du bestemmer gennemsnitsprisen på et græskar i en given måned. Hvilke kolonner ville du vælge til denne opgave? Tip: du får brug for 3 kolonner.
+Overvej, hvordan du kan beregne gennemsnitsprisen på et græskar i en bestemt måned. Hvilke kolonner ville du vælge til denne opgave? Tip: Du skal bruge 3 kolonner.
 
-Løsning: tag gennemsnittet af kolonnerne `Low Price` og `High Price` for at udfylde den nye kolonne Pris, og konverter kolonnen Dato til kun at vise måneden. Heldigvis ifølge kontrollen ovenfor, mangler der ikke data for datoer eller priser.
+Løsning: beregn gennemsnittet af kolonnerne `Low Price` og `High Price` for at udfylde den nye Price-kolonne, og konvertér Date-kolonnen, så den kun viser måneden. Heldigvis er der ifølge kontrollen ovenfor ingen manglende data for datoer eller priser.
 
-1. For at beregne gennemsnittet skal du tilføje følgende kode:
+1. Tilføj følgende kode for at beregne gennemsnittet:
 
     ```python
     price = (pumpkins['Low Price'] + pumpkins['High Price']) / 2
@@ -96,37 +96,37 @@ Løsning: tag gennemsnittet af kolonnerne `Low Price` og `High Price` for at udf
 
     ```
 
-   ✅ Føl dig fri til at printe hvilke data du vil tjekke ved at bruge `print(month)`.
+   ✅ Du er velkommen til at udskrive de data, du vil tjekke, ved hjælp af `print(month)`.
 
-2. Kopier derefter dine konverterede data ind i en frisk Pandas dataframe:
+2. Kopiér nu dine konverterede data til en ny Pandas-dataramme:
 
     ```python
     new_pumpkins = pd.DataFrame({'Month': month, 'Package': pumpkins['Package'], 'Low Price': pumpkins['Low Price'],'High Price': pumpkins['High Price'], 'Price': price})
     ```
 
-    Udskriver du din dataframe, vil du se et rent, ordentligt datasæt, som du kan bygge din nye regressionsmodel på.
+    Hvis du udskriver din dataramme, får du et rent og overskueligt datasæt, som du kan bygge din nye regressionsmodel på.
 
 ### Men vent! Der er noget mærkeligt her
 
-Hvis du ser på kolonnen `Package`, sælges græskar i mange forskellige konfigurationer. Nogle sælges i mål som '1 1/9 bushel', og nogle i '1/2 bushel', nogle pr. græskar, nogle pr. pund, og nogle i store kasser med varierende bredder.
+Hvis du kigger på `Package` kolonnen, sælges græskar i mange forskellige mål. Nogle sælges i mål på '1 1/9 skæpper', og nogle i mål på '1/2 skæpper', nogle pr. græskar, nogle pr. pund og nogle i store kasser med varierende bredde.
 
-> Græskar er tilsyneladende meget svære at veje konsekvent
+> Det ser ud til, at det er meget svært at veje græskar ensartet
 
-Når man dykker ned i de oprindelige data, er det interessant, at alt med `Unit of Sale` lig med 'EACH' eller 'PER BIN' også har `Package`-typen per tomme, per beholder eller 'each'. Græskar synes at være vanskelige at veje konsekvent, så lad os filtrere dem ved kun at vælge græskar med strengen 'bushel' i deres `Package`-kolonne.
+Når man dykker ned i de oprindelige data, er det interessant, at alt med `Unit of Sale` lig med 'EACH' eller 'PER BIN' også har typen pr. tomme, pr. beholder eller 'each'. Græskar ser ud til at være meget svære at veje ensartet, så lad os filtrere dem ved kun at vælge græskar, hvor strengen 'bushel' indgår i deres `Package` kolonne. `Package` kolonne.
 
-1. Tilføj et filter øverst i filen, under den indledende .csv-import:
+1. Tilføj et filter øverst i filen under den indledende .csv-import:
 
     ```python
     pumpkins = pumpkins[pumpkins['Package'].str.contains('bushel', case=True, regex=True)]
     ```
 
-    Hvis du printer dataene nu, kan du se, at du kun får de ca. 415 rækker, der indeholder græskar betalt per bushel.
+    Hvis du nu udskriver dataene, kan du se, at du kun får de cirka 415 rækker med data om græskar målt i skæpper.
 
-### Men vent! Der er en sidste ting at gøre
+### Men vent! Der er én ting mere, du skal gøre
 
-Lagde du mærke til, at bushel-mængden varierer pr. række? Du skal normalisere priserne, så du viser prisen per bushel, så lav noget matematik for at standardisere det.
+Lagde du mærke til, at mængden i skæpper varierer fra række til række? Du skal normalisere priserne, så de vises pr. skæppe. Udfør derfor nogle beregninger for at standardisere dem.
 
-1. Tilføj disse linjer efter blokken, der opretter new_pumpkins-dataframen:
+1. Tilføj disse linjer efter blokken, der opretter new_pumpkins dataframen:
 
     ```python
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1 1/9'), 'Price'] = price/(1 + 1/9)
@@ -134,38 +134,38 @@ Lagde du mærke til, at bushel-mængden varierer pr. række? Du skal normalisere
     new_pumpkins.loc[new_pumpkins['Package'].str.contains('1/2'), 'Price'] = price/(1/2)
     ```
 
-✅ Ifølge [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308) afhænger vægten af en bushel af typen af afgrøder, da det er et mål for rumfang. "En bushel tomater f.eks. vejer omkring 56 pund... Blade og grønne planter fylder mere plads med mindre vægt, så en bushel spinat vejer kun 20 pund." Det hele er meget kompliceret! Lad os ikke bøvle med at omregne bushel til pund, men prissæt i stedet efter bushel. Alt dette studie af bushels græskar viser dog, hvor vigtigt det er at forstå karakteren af dine data!
+✅ Ifølge [The Spruce Eats](https://www.thespruceeats.com/how-much-is-a-bushel-1389308), afhænger en skæppes vægt af typen af afgrøde, fordi det er et rummål. "En skæppe tomater skal for eksempel veje 56 pund ... Blade og grønt fylder mere i forhold til deres vægt, så en skæppe spinat vejer kun 20 pund." Det er ret kompliceret! Lad os undlade at omregne fra skæpper til pund og i stedet angive prisen pr. skæppe. Hele denne undersøgelse af skæpper med græskar viser dog, hvor vigtigt det er at forstå dine datas egenskaber!
 
-Nu kan du analysere prisen pr. enhed baseret på deres bushel-mål. Hvis du printer dataene en gang mere, kan du se, hvordan det er standardiseret.
+Nu kan du analysere prisen pr. enhed ud fra målingen i skæpper. Hvis du udskriver dataene endnu en gang, kan du se, at de er blevet standardiseret.
 
-✅ Lagde du mærke til, at græskar solgt pr. halv bushel er meget dyre? Kan du regne ud hvorfor? Tip: små græskar er meget dyrere end store, sandsynligvis fordi der er så mange flere af dem pr. bushel, givet den ubrugte plads optaget af et stort hulgræskar til tærter.
+✅ Lagde du mærke til, at græskar solgt i halve skæpper er meget dyre? Kan du regne ud hvorfor? Tip: Små græskar er meget dyrere end store, sandsynligvis fordi der er langt flere af dem pr. skæppe, når man tager højde for den uudnyttede plads i ét stort, hult tærtegræskar.
 
 ## Visualiseringsstrategier
 
-En del af dataforskerens rolle er at demonstrere kvaliteten og karakteren af de data, de arbejder med. For at gøre dette skaber de ofte interessante visualiseringer, eller plots, grafer og diagrammer, der viser forskellige aspekter af dataene. På denne måde kan de visuelt vise sammenhænge og huller, som ellers er svære at opdage.
+En del af en dataforskers rolle er at vise kvaliteten og karakteren af de data, vedkommende arbejder med. For at gøre dette laver de ofte interessante visualiseringer, plots, grafer og diagrammer, der viser forskellige aspekter af dataene. På den måde kan de visuelt vise sammenhænge og mangler, som ellers er svære at afdække.
 
-[![ML for begyndere - Hvordan man visualiserer data med Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for begyndere - Hvordan man visualiserer data med Matplotlib")
+[![ML for begyndere – Sådan visualiserer du data med Matplotlib](https://img.youtube.com/vi/SbUkxH6IJo0/0.jpg)](https://youtu.be/SbUkxH6IJo0 "ML for beginners - How to Visualize Data with Matplotlib")
 
-> 🎥 Klik på billedet ovenfor for en kort video, der gennemgår visualisering af dataene til denne lektion.
+> 🎥 Klik på billedet ovenfor for at se en kort video, hvor dataene til denne lektion visualiseres.
 
-Visualiseringer kan også hjælpe med at afgøre, hvilken maskinlæringsteknik der er mest egnet til dataene. En scatterplot, der ser ud til at følge en linje, indikerer f.eks., at dataene er en god kandidat til en lineær regressionsøvelse.
+Visualiseringer kan også hjælpe med at finde den maskinlæringsteknik, der passer bedst til dataene. Et punktdiagram, der ser ud til at følge en linje, viser for eksempel, at dataene egner sig godt til lineær regression.
 
-Et datavisualiseringsbibliotek, der fungerer godt i Jupyter-notebooks, er [Matplotlib](https://matplotlib.org/) (som du også så i den tidligere lektion).
+Et datavisualiseringsbibliotek, der fungerer godt i Jupyter-notesbøger, er [Matplotlib](https://matplotlib.org/) (som du også så i den foregående lektion).
 
 > Få mere erfaring med datavisualisering i [disse vejledninger](https://docs.microsoft.com/learn/modules/explore-analyze-data-with-python?WT.mc_id=academic-77952-leestott).
 
-## Øvelse - eksperimenter med Matplotlib
+## Øvelse – eksperimentér med Matplotlib
 
-Prøv at lave nogle grundlæggende plots for at vise den nye dataframe, du netop har oprettet. Hvad ville en grundlæggende linjeplot vise?
+Prøv at oprette nogle enkle plots for at vise den nye dataramme, du lige har oprettet. Hvad ville et enkelt linjeplot vise?
 
-1. Importer Matplotlib øverst i filen, under Pandas-importen:
+1. Importér Matplotlib øverst i filen under Pandas-importen:
 
     ```python
     import matplotlib.pyplot as plt
     ```
 
-1. Kør hele notebook'en igen for at opdatere.
-1. Nederst i notebook'en, tilføj en celle til at plotte data som en kasse:
+1. Kør hele notesbogen igen for at opdatere den.
+1. Tilføj en celle nederst i notesbogen for at plotte dataene som et boxplot:
 
     ```python
     price = new_pumpkins.Price
@@ -174,67 +174,66 @@ Prøv at lave nogle grundlæggende plots for at vise den nye dataframe, du netop
     plt.show()
     ```
 
-    ![Et scatterplot der viser forholdet pris til måned](../../../../translated_images/da/scatterplot.b6868f44cbd2051c.webp)
+    ![Et punktdiagram, der viser sammenhængen mellem pris og måned](../../../../translated_images/da/scatterplot.b6868f44cbd2051c.webp)
 
-    Er dette et nyttigt plot? Overrasker noget ved det dig?
+    Is this a useful plot? Does anything about it surprise you?
 
-    Det er ikke særligt nyttigt, da det blot viser dine data som en spredning af punkter i en given måned.
+    It's not particularly useful as all it does is display in your data as a spread of points in a given month.
 
 ### Gør det nyttigt
 
-For at få diagrammer til at vise nyttige data, skal man normalt gruppere dataene på en eller anden måde. Lad os prøve at oprette et plot, hvor y-aksen viser månederne, og dataene demonstrerer fordelingen af data.
+For at få diagrammer til at vise nyttige data skal du som regel gruppere dataene på en eller anden måde. Lad os prøve at oprette et plot, hvor y-aksen viser månederne, og dataene viser fordelingen.
 
-1. Tilføj en celle til at oprette et grupperet søjlediagram:
+1. Tilføj en celle for at oprette et grupperet søjlediagram:
 
     ```python
     new_pumpkins.groupby(['Month'])['Price'].mean().plot(kind='bar')
     plt.ylabel("Pumpkin Price")
     ```
 
-    ![Et søjlediagram der viser forholdet pris til måned](../../../../translated_images/da/barchart.a833ea9194346d76.webp)
+    ![Et søjlediagram, der viser sammenhængen mellem pris og måned](../../../../translated_images/da/barchart.a833ea9194346d76.webp)
 
-    Dette er en mere nyttig datavisualisering! Det ser ud til at indikere, at den højeste pris for græskar forekommer i september og oktober. Opfylder det dine forventninger? Hvorfor eller hvorfor ikke?
+    This is a more useful data visualization! It seems to indicate that the highest price for pumpkins occurs in September and October. Does that meet your expectation? Why or why not?
 
-## Øvelse - eksperimenter med Seaborn
+## Øvelse – eksperimentér med Seaborn
 
-Matplotlib er kraftfuldt, men det kan tage meget kode at producere et poleret diagram. [Seaborn](https://seaborn.pydata.org/) er et bibliotek bygget _oven på_ Matplotlib, der er designet til statistisk datavisualisering. Det arbejder direkte med Pandas dataframes, anvender attraktive standardstile og lader dig skabe informative plots med langt mindre kode. Fordi Seaborn returnerer Matplotlib-objekter, kan du stadig bruge alt, hvad du allerede ved om Matplotlib til at finjustere resultatet.
+Matplotlib er effektivt, men det kan kræve meget kode at lave et gennemarbejdet diagram. [Seaborn](https://seaborn.pydata.org/) er et bibliotek, der er bygget _oven på_ Matplotlib og er udviklet til statistisk datavisualisering. Det fungerer direkte med Pandas-datarammer, anvender flotte standardtypografier og gør det muligt at oprette informative plots med langt mindre kode. Da Seaborn returnerer Matplotlib-objekter, kan du stadig bruge alt det, du allerede ved om Matplotlib, til at finjustere resultatet.
 
-> Hvis du ikke allerede har Seaborn installeret, så installer det med `pip install seaborn`.
+> Hvis Seaborn ikke allerede er installeret, skal du installere det med `pip install seaborn`.
 
-1. Importer Seaborn øverst i notebook'en, under de andre imports. Det importeres sædvanligvis som `sns`:
+1. Importér Seaborn øverst i notesbogen under de øvrige importer. Det importeres normalt under navnet `sns`:
 
     ```python
     import seaborn as sns
     ```
 
-### Scatterplots til at vise relationer
+### Punktdiagrammer til at vise sammenhænge
 
-En stor del af at udforske data før opbygning af en model er at lede efter _relationer_ mellem variabler. Et [scatter plot](https://en.wikipedia.org/wiki/Scatter_plot) er et af de bedste værktøjer til dette: hvis punkterne ser ud til at følge en linje, kan de to variabler være korrelerede, hvilket er et godt tegn på, at en lineær regressionsmodel kan fungere.
+En stor del af udforskningen af data før modelbygningen består i at lede efter _sammenhænge_ mellem variabler. Et [punktdiagram](https://en.wikipedia.org/wiki/Scatter_plot) er et af de bedste værktøjer til dette: Hvis punkterne ser ud til at følge en linje, kan de to variabler være korrelerede, hvilket er et godt tegn på, at en lineær regressionsmodel kan fungere.
 
-1. Genskab scatterplottet fra før med pris til måned, denne gang ved brug af Seaborns [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relations-plot), som arbejder direkte med dine dataframe-kolonner:
+1. Genskab punktdiagrammet over pris i forhold til måned fra før, denne gang ved hjælp af Seaborns [`relplot()`](https://seaborn.pydata.org/generated/seaborn.relplot.html) (relationsplot), der fungerer direkte med kolonnerne i din dataramme:
 
     ```python
     sns.relplot(x="Price", y="Month", data=new_pumpkins)
     ```
 
-    ![Et Seaborn scatterplot der viser pris til måned forhold](../../../../translated_images/da/relplot.a03837d8f0329cec.webp)
+    ![Et Seaborn-punktdiagram, der viser sammenhængen mellem pris og måned](../../../../translated_images/da/relplot.a03837d8f0329cec.webp)
 
-    Læg mærke til, hvordan du angiver _kolonnenavne_ og dataframe, og Seaborn tager sig af akseetiketterne for dig.
+    Notice how you pass the _column names_ and the dataframe, and Seaborn takes care of the axis labels for you.
 
-2. Du kan skifte til et linjediagram ved at sende `kind="line"`. Seaborn tegner endda et skyggebånd, som viser konfidensintervallet omkring linjen:
+2. Du kan skifte til et linjeplot ved at angive `kind="line"`. Seaborn tegner endda et skyggebånd, der viser konfidensintervallet omkring linjen:
 
     ```python
     sns.relplot(x="Price", y="Month", kind="line", data=new_pumpkins)
     ```
 
-    ![Et Seaborn linjediagram der viser pris til måned forhold](../../../../translated_images/da/lineplot.f9034ba47b1e30ee.webp)
+    ![Et Seaborn-linjeplot, der viser sammenhængen mellem pris og måned](../../../../translated_images/da/lineplot.f9034ba47b1e30ee.webp)
 
-    Disse data er ret støjende, så et linjediagram er ikke det klareste valg her – men det viser, hvor let du kan ændre diagramtype i Seaborn.
+    This particular data is quite noisy, so a line plot isn't the clearest choice here — but it shows how easily you can change chart types in Seaborn.
 
 ### Søjlediagrammer til at vise fordelinger
 
-
-Tidligere grupperede du dataene manuelt for at skabe et søjlediagram med Matplotlib. Seaborns [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategoriplot) kan lave gruppering og aggregering for dig. Som standard viser `kind="bar"` gennemsnittet for hver kategori sammen med en sort linje, der angiver konfidensintervallet.
+Tidligere grupperede du dataene manuelt for at oprette et søjlediagram med Matplotlib. Seaborns [`catplot()`](https://seaborn.pydata.org/generated/seaborn.catplot.html) (kategoriske diagram) kan udføre grupperingen og aggregeringen for dig. Som standard `kind="bar"` viser gennemsnittet for hver kategori sammen med en sort linje, der angiver konfidensintervallet.
 
 1. Opret et søjlediagram over gennemsnitsprisen pr. måned:
 
@@ -242,45 +241,45 @@ Tidligere grupperede du dataene manuelt for at skabe et søjlediagram med Matplo
     sns.catplot(x="Month", y="Price", data=new_pumpkins, kind="bar")
     ```
 
-    ![Et Seaborn søjlediagram, der viser prisfordelingen pr. måned](../../../../translated_images/da/catplot.e73fc35fdf96242b.webp)
+    ![Et Seaborn-søjlediagram, der viser prisfordelingen pr. måned](../../../../translated_images/da/catplot.e73fc35fdf96242b.webp)
 
-    Dette bekræfter det, du så med Matplotlib — priserne topper omkring september og oktober — men Seaborn visualiserer også, hvor meget prisen _varierer_ inden for hver måned.
+    This confirms what you saw with Matplotlib — prices peak around September and October — but Seaborn also visualizes how much the price _varies_ within each month.
 
-### Heatmaps for at vise korrelationer
+### Heatmaps til at vise korrelationer
 
-Scatterplots sammenligner to variable ad gangen. Når du har flere numeriske kolonner, lader et [heatmap](https://en.wikipedia.org/wiki/Heat_map) dig se styrken af forholdet mellem _alle_ par af kolonner på én gang. Dette er en almindelig måde at spotte, hvilke egenskaber der er mest korrelerede, før man vælger, hvad der skal fodres ind i en model (og samme slags diagram bruges senere til at vise forvirringsmatricer i klassifikation).
+Punktdiagrammer sammenligner to variabler ad gangen. Når du har flere numeriske kolonner, giver et [heatmap](https://en.wikipedia.org/wiki/Heat_map) dig mulighed for at se styrken af relationen mellem _hvert_ par af kolonner på én gang. Dette er en almindelig måde at finde ud af, hvilke features der er mest korrelerede, før du vælger, hvad du skal give til en model (og samme type diagram bruges senere til at vise forvekslingsmatricer i klassifikation).
 
-1. Byg en korrelationsmatrix med Pandas, og tegn den derefter med Seaborns [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Muligheden `annot=True` skriver korrelationsværdierne på hver celle:
+1. Opret en korrelationsmatrix med Pandas, og tegn den derefter med Seaborns [`heatmap()`](https://seaborn.pydata.org/generated/seaborn.heatmap.html). Indstillingen `annot=True` viser korrelationsværdierne i hver celle:
 
     ```python
     correlations = new_pumpkins[['Month', 'Low Price', 'High Price', 'Price']].corr()
     sns.heatmap(correlations, annot=True, cmap="coolwarm")
     ```
 
-    ![Et Seaborn heatmap, der viser korrelationer mellem de numeriske kolonner](../../../../translated_images/da/heatmap.bd98dce43b404c57.webp)
+    ![Et Seaborn-heatmap, der viser korrelationer mellem de numeriske kolonner](../../../../translated_images/da/heatmap.bd98dce43b404c57.webp)
 
-    Værdier tæt på `1` (eller `-1`) betyder, at kolonnerne er stærkt _lineært_ korrelerede. Bemærk, hvordan `Low Price` og `High Price` næsten er perfekt korrelerede. `Month` viser derimod kun en svag lineær korrelation med prisen — selvom søjlediagrammet ovenfor afslørede en tydelig sæsonbestemt top i september og oktober. Det er en vigtig lektion: korrelationskoefficienten måler kun _lige linje_-sammenhænge, så den kan overse sæsonbestemte eller på anden måde ikke-lineære mønstre. ✅ Hvorfor er det nyttigt at se både et heatmap *og* diagrammer som søjlediagrammet, før du beslutter, hvilke kolonner du skal bruge?
+    Values close to `1` (or `-1`) mean the columns are strongly _linearly_ correlated. Notice how `Low Price` and `High Price` are almost perfectly correlated. `Month`, on the other hand, shows only a weak linear correlation with price — even though the bar chart above revealed a clear seasonal peak in September and October. That's an important lesson: the correlation coefficient only measures _straight-line_ relationships, so it can miss seasonal or otherwise non-linear patterns. ✅ Why is it useful to look at both a heatmap *and* charts like the bar chart before deciding which columns to use?
 
 ### Matplotlib eller Seaborn?
 
 Begge biblioteker er værd at kende:
 
-- **Matplotlib** giver dig detaljeret kontrol over hvert element i et diagram og er fundamentet, som næsten alle andre Python-plotbiblioteker bygger på.
-- **Seaborn** giver høj-niveau funktioner og attraktive standardindstillinger for statistiske diagrammer, arbejder direkte med dataframes og er ofte hurtigere til eksplorativ dataanalyse.
+- **Matplotlib** giver dig detaljeret kontrol over hvert element i et diagram og er grundlaget, som næsten alle andre Python-tegnebiblioteker bygger på.
+- **Seaborn** tilbyder funktioner på højere niveau og attraktive standardindstillinger til statistiske diagrammer, fungerer direkte med dataframes og er ofte hurtigere til eksplorativ dataanalyse.
 
-En almindelig arbejdsgang er at bruge Seaborn til hurtigt at udforske dine data og derefter gå ned til Matplotlib, når du vil tilpasse detaljerne.
+En almindelig arbejdsgang er at bruge Seaborn til hurtigt at udforske dine data og derefter gå ned på Matplotlib-niveau, når du skal tilpasse detaljerne.
 
 ---
 
 ## 🚀Udfordring
 
-Udforsk de forskellige typer visualisering, som Matplotlib og Seaborn tilbyder. Hvilke typer er mest egnede til regressionsproblemer?
+Undersøg de forskellige typer visualisering, som Matplotlib og Seaborn tilbyder. Hvilke typer er mest velegnede til regressionsproblemer?
 
-## [Quiz efter forelæsning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/12)
 
-## Gennemgang & Selvlæring
+## Gennemgang og selvstudium
 
-Se på de mange måder at visualisere data på. Lav en liste over de forskellige biblioteker, der findes, og noter, hvilke der er bedst til givne typer opgaver, for eksempel 2D-visualiseringer vs. 3D-visualiseringer. Hvad opdager du?
+Se på de mange måder at visualisere data på. Lav en liste over de forskellige tilgængelige biblioteker, og notér, hvilke der egner sig bedst til bestemte typer opgaver, f.eks. 2D-visualiseringer kontra 3D-visualiseringer. Hvad finder du ud af?
 
 ## Opgave
 

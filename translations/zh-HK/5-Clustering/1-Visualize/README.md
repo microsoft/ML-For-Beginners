@@ -1,116 +1,115 @@
-# 叢集分析簡介
+# 分群簡介
 
-叢集分析是一種[無監督學習](https://wikipedia.org/wiki/Unsupervised_learning)方法，假設資料集未標註標籤或其輸入與預定義輸出不匹配。它使用多種演算法來排序未標註的資料，根據資料中的模式提供分群。
+分群是一種 [無監督式學習](https://wikipedia.org/wiki/Unsupervised_learning) ，其假設資料集沒有標籤，或輸入資料未與預先定義的輸出配對。分群會使用各種演算法整理未標記的資料，並根據資料中辨識出的模式進行分組。 
 
 [![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 點擊上方圖片觀看影片。在學習使用叢集分析的機器學習時，享受一些奈及利亞舞廳音樂－這是 PSquare 於 2014 年的高評價歌曲。
+> 🎥 按一下上方圖片觀看影片。學習以分群進行機器學習時，不妨欣賞一些尼日利亞舞廳音樂——這是 PSquare 於 2014 年推出、廣受好評的歌曲。
 
-## [課前小測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### 簡介
 
-[叢集分析](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124)對資料探索非常有用。讓我們看看它是否能幫助發現奈及利亞觀眾消費音樂的趨勢和模式。
+[分群](https://doi.org/10.1007/978-0-387-30164-8_124) 對探索資料非常有用。看看它能否幫助我們發現尼日利亞聽眾消費音樂的趨勢和模式。
 
-✅ 花一分鐘想想叢集分析的用途。在現實生活中，當你需要分揀家人衣物時就會用到叢集分析 🧦👕👖🩲。在資料科學中，叢集分析用於分析用戶偏好，或辨別任何未標記資料集的特性。叢集分析在某種程度上幫助理解混亂，例如整理襪子抽屜。
+✅ 花一點時間想想分群的用途。現實生活中，每當你有一堆洗好的衣物，需要把家人的衣服分類時，分群就派上用場 🧦👕👖🩲。在資料科學中，分析使用者的喜好或判斷未標記資料集的特徵時，也會用到分群。分群在某程度上有助理清混亂的事物，就像整理襪子抽屜一樣。
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![機器學習簡介](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 點擊上方圖片觀看影片：MIT 的 John Guttag 介紹叢集分析
+> 🎥 按一下上方圖片觀看影片：MIT 的 John Guttag 介紹分群
 
-在專業環境中，叢集分析可用來確定市場區隔，例如決定哪些年齡層購買哪些商品。另一個用途是異常檢測，例如從信用卡交易資料中偵測詐騙。或者你可能會用叢集分析判斷醫學掃描中是否有腫瘤。
+在專業場合，分群可用於市場細分，例如判斷哪些年齡組別會購買哪些商品。另一個用途是異常偵測，例如從信用卡交易資料集中偵測詐騙。你也可以利用分群，在一批醫學掃描影像中找出腫瘤。 
 
-✅ 花一分鐘思考你可能在哪些銀行、電子商務或商業場景中遇過叢集分析。
+✅ 花一點時間想想你可能曾在現實生活中的銀行、電子商貿或商業情境中遇到分群。
 
-> 🎓 有趣的是，叢集分析起源於 1930 年代的人類學和心理學領域。你能想像它當時如何被使用嗎？
+> 🎓 有趣的是，分群分析於 1930 年代起源於人類學和心理學領域。你能想像當時可能如何運用它嗎？
 
-另外，你也可以用來對搜尋結果分組－例如購物連結、圖片或評論。叢集分析在你有龐大資料但想降低維度並進行更細緻分析時很有用，因此它可用於建構其他模型前的資料探索。
+另外，你也可以用它來將搜尋結果分組，例如按購物連結、圖片或評論分類。當你有大型資料集，想縮減資料集並進行更細緻的分析時，分群就很有用。因此，在建立其他模型之前，可以先用這種技術了解資料。
 
-✅ 一旦你的資料被組成叢集，便會指派叢集 ID，這種技術也有助於保護資料隱私；你可以用叢集 ID 來代替更揭露身分的資料點。你能想到其他用叢集 ID 而非叢集中其他元素來識別的原因嗎？
+✅ 將資料整理成群組後，你可以為資料指定一個群組 ID。這種技術在保護資料集私隱時很有用；你可以改為透過群組 ID 引用資料點，而不是使用更容易揭示身分的資料。你還想得到其他理由，說明為何要用群組 ID，而非群組中的其他元素來識別資料嗎？
 
-在這個[學習模組](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)深化你對叢集技術的理解。
+透過這個模組深入了解分群技術 [學習模組](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+## 開始使用分群
 
-## 叢集分析入門
+[Scikit-learn 提供種類繁多](https://scikit-learn.org/stable/modules/clustering.html) 的分群方法。你選擇哪一種，取決於你的使用情境。根據文件說明，每種方法都有不同優點。以下是 Scikit-learn 支援的方法及其合適使用情境的簡化表格：
 
-[Scikit-learn 提供多種](https://scikit-learn.org/stable/modules/clustering.html)叢集方法，所選擇的方法取決於你的使用案例。根據文件，每種方法都有不同優勢。以下為 Scikit-learn 支援的方法及其適用情境的簡化表格：
-
-| 方法名稱                     | 適用情況                                                               |
+| 方法名稱                  | 使用情境                                                               |
 | :--------------------------- | :--------------------------------------------------------------------- |
-| K-Means                      | 通用，歸納式                                                           |
-| 親和力傳播 (Affinity propagation) | 許多、不均勻的叢集，歸納式                                            |
-| 平均漂移 (Mean-shift)        | 許多、不均勻的叢集，歸納式                                            |
-| 光譜叢集 (Spectral clustering) | 少量、均勻的叢集，傳導式                                              |
-| Ward 階層叢集 (Ward hierarchical clustering) | 許多、有約束的叢集，傳導式                                             |
-| 凝聚式叢集 (Agglomerative clustering) | 許多、有約束、非歐氏距離，傳導式                                        |
-| DBSCAN                       | 非平坦幾何、不均勻的叢集，傳導式                                      |
-| OPTICS                       | 非平坦幾何、不均勻且密度變化的叢集，傳導式                            |
-| 高斯混合 (Gaussian mixtures) | 平坦幾何，歸納式                                                       |
-| BIRCH                        | 含異常值的大資料集，歸納式                                            |
+| K-Means                      | 一般用途、歸納式                                             |
+| 親和傳播         | 多個大小不一的群組、歸納式                                       |
+| 均值漂移                   | 多個大小不一的群組、歸納式                                       |
+| 譜分群          | 少量大小相近的群組、直推式                                       |
+| Ward 階層式分群 | 多個受限制的群組、直推式                               |
+| 凝聚式分群     | 多個受限制的群組、非歐幾里得距離、直推式               |
+| DBSCAN                       | 非平坦幾何、大小不一的群組、直推式                       |
+| OPTICS                       | 非平坦幾何、密度不一的群組、直推式 |
+| 高斯混合            | 平坦幾何、歸納式                                               |
+| BIRCH                        | 含離群值的大型資料集、歸納式                                 |
 
-> 🎓 叢集如何產生很大程度上取決於你如何將資料點劃分成群組。我們解析一些詞彙：
+> 🎓 群組的建立方式，與我們如何將資料點整理成組息息相關。以下解釋一些詞彙：
 >
-> 🎓 [「傳導式」與「歸納式」](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [「直推式」與「歸納式」](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> 傳導推理是根據特定測試案例映射的觀察訓練案例衍生而來。歸納推理則是從訓練案例總結出一般規則，再應用於測試案例。
+> 直推式推論源自已觀察到的訓練案例，並對應至特定測試案例。歸納式推論則源自訓練案例，歸納出一般規則，再將這些規則套用至測試案例。 
 > 
-> 例如：假設資料集中只有部分標籤，有的是「唱片」，有的是「CD」，有些未標籤。你的工作是為未標籤部分指定標籤。若選擇歸納式方法，你會訓練一個模型以找出「唱片」與「CD」，並將標籤套用於未標籤資料，然而這方法難以分類實際為「卡帶」的資料。傳導式則能有效處理此未知資料，會先將相似的資料分群，然後給群組標籤，譬如「圓形音樂物品」與「方形音樂物品」。
+> 舉例來說：假設你有一個只標記了部分資料的資料集。有些項目是「黑膠唱片」，有些是「CD」，有些則是空白。你的工作是為空白項目加上標籤。如果採用歸納式方法，你會訓練模型識別「黑膠唱片」和「CD」，再將這些標籤套用至未標記的資料。這種方法難以將實際上是「卡式帶」的項目分類。另一方面，直推式方法能更有效地處理這些未知資料，因為它會將相似項目分組，再為整組套用標籤。在這個例子中，群組可能代表「圓形的音樂物品」和「方形的音樂物品」。 
 > 
 > 🎓 [「非平坦」與「平坦」幾何](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> 取自數學術語，非平坦與平坦幾何指的是用「平坦」（[歐氏幾何](https://wikipedia.org/wiki/Euclidean_geometry)）或「非平坦」（非歐氏）幾何方法來測距離。
+> 「非平坦」與「平坦」幾何源自數學術語，指以「平坦」的 ([歐幾里得](https://wikipedia.org/wiki/Euclidean_geometry)) 或「非平坦」的 (非歐幾里得) 幾何方法量度點與點之間的距離。 
 >
-> 「平坦」指歐氏幾何（部分為平面幾何），非平坦指非歐氏幾何。幾何跟機器學習有何關？由於兩者根源於數學，必須有共同方法量度叢集中的點距離，且依資料特性會用「平坦」或「非平坦」量度。[歐氏距離](https://wikipedia.org/wiki/Euclidean_distance)是兩點間線段長度，[非歐氏距離](https://wikipedia.org/wiki/Non-Euclidean_geometry)則沿曲線測量。若你資料視覺化後似乎不在一平面上，可能要用特殊演算法處理。
+>在這個語境中，「平坦」指歐幾里得幾何 (其中部分內容會以「平面」幾何教授)；而非平坦則指非歐幾里得幾何。幾何與機器學習有甚麼關係？兩者同樣以數學為基礎，因此必須有共同的方法量度群組中各點之間的距離；視乎資料性質，可以用「平坦」或「非平坦」的方式量度。 [歐幾里得距離](https://wikipedia.org/wiki/Euclidean_distance) 是兩點之間線段的長度。 [非歐幾里得距離](https://wikipedia.org/wiki/Non-Euclidean_geometry) 則沿曲線量度。如果將資料視覺化後，發現它似乎不在平面上，你可能需要使用專門的演算法處理。
 >
-![平坦 vs 非平坦幾何資訊圖](../../../../translated_images/zh-HK/flat-nonflat.d1c8c6e2a96110c1.webp)
-> 圖表由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 製作
+![平坦與非平坦幾何資訊圖表](../../../../translated_images/zh-HK/flat-nonflat.d1c8c6e2a96110c1.webp)
+> 資訊圖表由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 > 
 > 🎓 [「距離」](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> 叢集由距離矩陣定義，例如點與點之間的距離。這距離可用數種方式量度。歐氏叢集由點值平均定義，包含「中心點」或質心，距離即為點與質心間距離。非歐氏距離指「聚類中心點」（clustroids），即最接近其他點的點，且聚類中心點可由不同方式定義。
+> 群組由其距離矩陣定義，例如各點之間的距離。量度距離的方法有幾種。歐幾里得群組以各點值的平均值定義，並有一個「質心」或中心點。因此，距離是以各點至該質心的距離量度。非歐幾里得距離則會參照「群組中心點」，即最接近其他點的點。群組中心點也可以用不同方式定義。
 > 
-> 🎓 [「有約束」](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [「受限制」](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [有約束叢集](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf)將半監督學習引入此無監督方法。點間關係標記為「不得連結」或「必須連結」，為資料集建立規則。
+> [受限制分群](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) 將「半監督式」學習引入這種無監督式方法。各點之間的關係會標示為「不可連結」或「必須連結」，從而對資料集強制套用一些規則。
 >
-> 例如：若演算法無約束於未標註或半標註資料，自主產生的叢集可能品質不佳。上述例子中，叢集可能分為「圓形音樂物品」、「方形音樂物品」、「三角形物品」和「餅乾」。如果給予約束，例如「項目必須用塑膠製成」、「項目必須能產生音樂」等，能促使演算法做出更佳決定。
+>舉例來說：如果讓演算法自由處理一批未標記或半標記的資料，它產生的群組可能質素欠佳。在上面的例子中，群組可能會分成「圓形的音樂物品」、「方形的音樂物品」、「三角形物品」和「曲奇」。如果提供一些限制或規則， (「物品必須由塑膠製成」、「物品必須能夠播放音樂」) 就能幫助「限制」演算法，令它作出更好的選擇。
 > 
 > 🎓「密度」
 > 
-> 「雜訊」資料視為密集。叢集中點與點間距離可能略有差異，稱為密度或擁擠度，因此需要用適合的叢集方法分析。[本文](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html)示範用 K-Means 與 HDBSCAN 演算法分析不均勻密度的噪聲資料。
+> 「嘈雜」的資料會被視為「密集」。仔細檢視後，各群組中點與點之間的距離可能會顯得較密或較疏，亦即「擠迫」程度不同，因此需要採用合適的分群方法分析這些資料。 [這篇文章](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) 展示了使用 K-Means 分群與 HDBSCAN 演算法探索群組密度不均的嘈雜資料集時，兩者的差異。
 
-## 叢集演算法
+## 分群演算法
 
-有超過 100 種叢集演算法，其用法取決於資料特性。讓我們討論幾種主要的：
+分群演算法超過 100 種，使用哪一種取決於手頭資料的性質。以下討論一些主要方法：
 
-- <strong>階層叢集</strong>。若一物件依與鄰近物件的距離被分類，而非與較遠物件距離，叢集即以成員間的相對距離形成。Scikit-learn 的凝聚式叢集屬階層型。
+- <strong>階層式分群</strong>. 如果物件是按與附近物件的距離，而非較遠物件的距離來分類，群組便會根據各成員與其他物件之間的距離形成。Scikit-learn 的凝聚式分群屬於階層式分群。
 
-   ![階層叢集資訊圖](../../../../translated_images/zh-HK/hierarchical.bf59403aa43c8c47.webp)
-   > 圖表由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 製作
+   ![階層式分群資訊圖表](../../../../translated_images/zh-HK/hierarchical.bf59403aa43c8c47.webp)
+   > 資訊圖表由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 
-- <strong>質心叢集</strong>。此熱門演算法必須指定「k」值，表示要形成的叢集數，接著演算法決定叢集中心點並將資料聚集於此。 [K-means 叢集](https://wikipedia.org/wiki/K-means_clustering) 是一種質心叢集。中心由最近的平均值決定，因此名為質心。其目標是將離質心的平方距離最小化。
+- <strong>質心分群</strong>. 這種常用演算法需要先選擇「k」，即要形成的群組數目；之後，演算法會找出群組的中心點，並將該點周圍的資料歸入群組。 [K-means 分群](https://wikipedia.org/wiki/K-means_clustering) 是常用的質心分群方法。中心點由最近的平均值決定，因此得名。群組的平方距離會盡量縮小。
 
-   ![質心叢集資訊圖](../../../../translated_images/zh-HK/centroid.097fde836cf6c918.webp)
-   > 圖表由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 製作
+   ![質心分群資訊圖表](../../../../translated_images/zh-HK/centroid.097fde836cf6c918.webp)
+   > 資訊圖表由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
 
-- <strong>分布式叢集</strong>。基於統計模型，該方法確定資料點屬於某叢集的概率，然後相應分配。高斯混合方法為此類型。
+- <strong>基於分佈的分群</strong>. 基於統計模型的分佈式分群，着重判斷資料點屬於某個群組的機率，並據此將資料點歸入群組。高斯混合方法屬於這類分群。
 
-- <strong>密度式叢集</strong>。資料點依密度或彼此環繞的分布編入叢集。距群組離得遠的資料點被視為異常或噪聲。DBSCAN、Mean-shift 與 OPTICS 歸類於此。
+- <strong>基於密度的分群</strong>. 資料點會根據其密度，或彼此聚集的情況分配至群組。遠離群組的資料點會被視為離群值或雜訊。DBSCAN、均值漂移和 OPTICS 都屬於這類分群。
 
-- <strong>格網叢集</strong>。針對多維資料集，建立格網，將資料分配至格網格格中，以此形成叢集。
+- <strong>基於網格的分群</strong>. 對於多維資料集，會建立一個網格，並將資料分配到網格的各個儲存格中，從而形成群組。
 
-## 練習 - 對你的資料進行叢集分析
+## 練習——為資料分群
 
-叢集技術仰賴良好的視覺化，讓我們先從視覺化音樂資料開始。此練習幫助我們決定哪種叢集方法最適合此資料性質。
+適當的視覺化能大大提升分群技術的效果，因此讓我們開始將音樂資料視覺化。這項練習會幫助我們判斷，哪種分群方法最適合這些資料的性質。
 
-1. 開啟此資料夾內的 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) 檔案。
+1. 開啟 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) 這個資料夾中的檔案。
 
-1. 匯入 `Seaborn` 套件以良好視覺化資料。
+1. 匯入 `Seaborn` 這個套件以便進行良好的資料視覺化。
 
     ```python
     !pip install seaborn
     ```
 
-1. 將 [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv) 的歌曲資料附加並載入資料框。準備匯入函式庫並輸出資料以便探索：
+1. 附加歌曲資料 [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv)。載入包含一些歌曲資料的資料框。匯入程式庫並輸出資料，準備探索這些資料：
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@
     df.head()
     ```
 
-    查看資料前幾行：
+    查看資料的首幾行：
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,13 +129,13 @@
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. 獲取 dataframe 的一些資訊，調用 `info()`：
+1. 取得有關資料框的資訊，呼叫 `info()`:
 
     ```python
     df.info()
     ```
 
-   輸出類似如下：
+   輸出如下：
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -164,13 +163,13 @@
     memory usage: 66.4+ KB
     ```
 
-1. 再次檢查是否有空值，調用 `isnull()` 並驗證總和為 0：
+1. 呼叫 `isnull()` 並確認總和為 0：
 
     ```python
     df.isnull().sum()
     ```
 
-    看起來沒有問題：
+    看來不錯：
 
     ```output
     name                0
@@ -192,7 +191,7 @@
     dtype: int64
     ```
 
-1. 描述數據：
+1. 描述資料：
 
     ```python
     df.describe()
@@ -209,11 +208,11 @@
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 如果我們使用的是無監督學習的分群演算法，不需要標記資料，那為什麼會展示有標籤的數據？在資料探索階段，這些標籤很有用，但對於分群演算法本身來說不必要。您也可以直接移除列標題，並用列號來參考資料。
+> 🤔 如果我們使用的是分群這種不需要標籤資料的無監督方法，為甚麼還要以標籤顯示這些資料？在資料探索階段，標籤很有用，但分群演算法並不需要它們才能運作。你也可以移除欄標題，改用欄編號來參照資料。 
 
-觀察數據的整體值。注意人氣（popularity）可能為「0」，表示歌曲沒有排名。我們稍後會移除這些。
+查看資料的大致數值。請注意，知名度可以是「0」，表示歌曲沒有排名。我們稍後會移除這些資料。
 
-1. 用長條圖找出最受歡迎的曲風：
+1. 使用長條圖找出最受歡迎的音樂類型：
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/zh-HK/popular.9c48d84b3386705f.webp)
+    ![最受歡迎](../../../../translated_images/zh-HK/popular.9c48d84b3386705f.webp)
 
-✅ 若想看到更多頂尖值，將頂部的 `[:5]` 改成更大的數值，或移除以查看全部。
+✅ 如果你想查看更多排名靠前的值，請將 top `[:5]` 改為較大的值，或移除它以查看全部。
 
-注意，當頂尖曲風顯示「Missing」表示 Spotify 沒有分類，所以我們將其移除。
+請注意，當最熱門的音樂類型標示為「Missing」時，代表 Spotify 沒有為它分類，所以我們要把它移除。
 
-1. 移除缺失資料：
+1. 篩選並移除缺失資料
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-    現在重新檢查曲風：
+    現在再次查看音樂類型：
 
     ![most popular](../../../../translated_images/zh-HK/all-genres.1d56ef06cefbfcd6.webp)
 
-1. 明顯地，前三個曲風主導此資料集。我們只聚焦於 `afro dancehall`、`afropop` 和 `nigerian pop`，並且額外篩選去除人氣為0的資料（代表沒有人氣排名，可視為雜訊）：
+1. 最熱門的三種音樂類型遠遠佔據了這個資料集的大部分。讓我們集中分析 `afro dancehall`, `afropop`和 `nigerian pop`，另外篩選資料集，移除知名度為 0 的項目 (這表示它在資料集中沒有知名度分類，就我們的用途而言可視為雜訊):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-1. 快速測試資料是否存在明顯的相關性：
+1. 快速測試一下資料之間是否有任何特別強的相關性：
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +267,21 @@
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/zh-HK/correlation.a9356bb798f5eea5.webp)
+    ![相關性](../../../../translated_images/zh-HK/correlation.a9356bb798f5eea5.webp)
 
-    唯一強相關是 `energy` 與 `loudness`，這並不奇怪，因為大聲音樂通常較有活力。除此之外，相關性都相當弱。看看分群演算法會如何解讀這些資料會很有趣。
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 注意，相關不代表因果關係！我們有相關證據，但沒有因果證明。一個[有趣的網站](https://tylervigen.com/spurious-correlations)有些圖像突顯了這點。
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-這組資料中，歌曲的人氣和舞曲感是否存在聚合趨勢？使用 FacetGrid 顯示有同心圓重合，不論曲風。難道尼日利亞人在這類流派的舞曲感有共通偏好？
+在這個資料集中，歌曲的感知知名度和舞蹈性之間是否有任何趨同現象？FacetGrid 顯示，不論音樂類型為何，都有一些排列整齊的同心圓。對於這種音樂類型，尼日利亞人的喜好會否在某個舞蹈性水平上趨於一致？  
 
-✅ 試試不同的資料點（能量、響度、語音成分）或多種不同音樂風格。你會發現什麼？看看 `df.describe()` 表了解資料點的分布。
+✅ 試試不同的資料點 (energy、loudness、speechiness) 以及更多或不同的音樂類型。你能發現甚麼？查看 `df.describe()` 表格，了解資料點的整體分佈。
 
-### 練習 - 資料分布
+### 練習 - 資料分佈
 
-這三個曲風在人氣與舞曲感的感知上是否顯著不同？
+根據知名度來看，這三種音樂類型在舞蹈性的感知上是否有顯著差異？
 
-1. 檢視前三大曲風在人氣和舞曲感兩軸的資料分布。
+1. 沿着指定的 x 軸和 y 軸，檢視最熱門三種音樂類型在知名度和舞蹈性方面的資料分佈。
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@
     )
     ```
 
-    你會發現在一個共同收斂點附近存在同心圓分布。
+    你會發現圍繞大致匯聚點排列的同心圓，顯示各資料點的分佈。
 
-    > 🎓 這個示例使用 KDE（核密度估計）圖，運用連續概率密度曲線來代表資料，方便我們解讀多分布資料。
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    大致上，三種曲風在人氣及舞曲感上大致對齊。要在這種鬆散對齊的資料中找出群集會是個挑戰：
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/zh-HK/distribution.9be11df42356ca95.webp)
 
-1. 繪製散點圖：
+1. 建立散佈圖：
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@
        .add_legend()
     ```
 
-    同軸的散點圖展現類似收斂模式
+    以相同座標軸繪製的散佈圖顯示出類似的趨同模式
 
     ![Facetgrid](../../../../translated_images/zh-HK/facetgrid.9b2e65ce707eba1f.webp)
 
-一般而言，在分群時可用散點圖顯示資料群集，熟練此視覺化十分重要。下節課會用這套篩選資料，用 k-means 分群找出有趣的重疊群體。
+一般而言，分群時可以使用散佈圖顯示資料群集，因此熟習這種視覺化方式非常有用。在下一課，我們會使用這些篩選後的資料進行 k-means 分群，找出資料中以有趣方式重疊的群組。
 
 ---
 
 ## 🚀挑戰
 
-為下節課做準備，製作一張關於各種分群演算法的圖表，說明在生產環境中可能會用到的演算法。這些分群嘗試解決那些問題？
+為下一課作準備，請製作一張圖表，列出你可能會在生產環境中發現和使用的各種分群演算法。分群試圖解決甚麼類型的問題？
 
-## [課後小測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## 複習與自學
+## 複習及自學
 
-在應用分群演算法前，如同我們學到的，了解你的資料集性質十分重要。可閱讀更多此主題 [這裡](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+正如我們所學，在套用分群演算法之前，先了解資料集的性質是個好主意。有關這個主題的更多內容，請參閱 [此處](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[這篇有用的文章](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/)介紹不同分群演算法的行為，依不同資料形狀而異。
+[這篇實用文章](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) 會帶你了解不同分群演算法在面對不同資料形狀時的各種行為方式。
 
 ## 作業
 
-[研究其他分群視覺化方式](assignment.md)
+[研究其他用於分群的視覺化方式](assignment.md)
 
 ---
 

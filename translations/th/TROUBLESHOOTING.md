@@ -1,18 +1,18 @@
 # คู่มือการแก้ไขปัญหา
 
-คู่มือนี้ช่วยคุณแก้ไขปัญหาทั่วไปเมื่อทำงานกับหลักสูตร Machine Learning for Beginners หากคุณไม่พบคำตอบที่นี่ โปรดตรวจสอบ [การสนทนาใน Discord](https://aka.ms/foundry/discord) หรือ [เปิดประเด็นใหม่](https://github.com/microsoft/ML-For-Beginners/issues)
+คู่มือนี้ช่วยแก้ปัญหาทั่วไปที่พบเมื่อใช้งานหลักสูตร Machine Learning for Beginners หากไม่พบวิธีแก้ไขที่นี่ โปรดดูที่ [การพูดคุยใน Discord](https://aka.ms/foundry/discord) หรือ [เปิด issue](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## สารบัญ
 
-- [ปัญหาการติดตั้ง](../..)
-- [ปัญหา Jupyter Notebook](../..)
-- [ปัญหาแพ็กเกจ Python](../..)
-- [ปัญหาสภาพแวดล้อม R](../..)
-- [ปัญหาแอปพลิเคชันแบบทดสอบ](../..)
-- [ปัญหาเกี่ยวกับข้อมูลและเส้นทางไฟล์](../..)
-- [ข้อความแสดงข้อผิดพลาดทั่วไป](../..)
-- [ปัญหาด้านประสิทธิภาพ](../..)
-- [สภาพแวดล้อมและการตั้งค่า](../..)
+- [ปัญหาการติดตั้ง](#installation-issues)
+- [ปัญหา Jupyter Notebook](#jupyter-notebook-issues)
+- [ปัญหาแพ็กเกจ Python](#python-package-issues)
+- [ปัญหาสภาพแวดล้อม R](#r-environment-issues)
+- [ปัญหาแอปพลิเคชันแบบทดสอบ](#quiz-application-issues)
+- [ปัญหาข้อมูลและเส้นทางไฟล์](#data-and-file-path-issues)
+- [ข้อความแสดงข้อผิดพลาดที่พบบ่อย](#common-error-messages)
+- [ปัญหาด้านประสิทธิภาพ](#performance-issues)
+- [สภาพแวดล้อมและการกำหนดค่า](#environment-and-configuration)
 
 ---
 
@@ -23,11 +23,11 @@
 **ปัญหา**: `python: command not found`
 
 **วิธีแก้ไข**:
-1. ติดตั้ง Python 3.8 หรือสูงกว่าจาก [python.org](https://www.python.org/downloads/)
+1. ติดตั้ง Python 3.11 หรือใหม่กว่าจาก [python.org](https://www.python.org/downloads/)
 2. ตรวจสอบการติดตั้ง: `python --version` หรือ `python3 --version`
 3. บน macOS/Linux คุณอาจต้องใช้ `python3` แทน `python`
 
-**ปัญหา**: มีหลายเวอร์ชันของ Python ทำให้เกิดความขัดแย้ง
+**ปัญหา**: Python หลายเวอร์ชันทำให้เกิดความขัดแย้ง
 
 **วิธีแก้ไข**:
 ```bash
@@ -47,11 +47,11 @@ source ml-env/bin/activate
 
 **วิธีแก้ไข**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### การติดตั้ง R
 
-**ปัญหา**: R packages ไม่สามารถติดตั้งได้
+**ปัญหา**: ติดตั้งแพ็กเกจ R ไม่ได้
 
 **วิธีแก้ไข**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**ปัญหา**: IRkernel ไม่สามารถใช้งานใน Jupyter
+**ปัญหา**: ไม่มี IRkernel ใน Jupyter
 
 **วิธีแก้ไข**:
 ```r
@@ -95,69 +96,69 @@ IRkernel::installspec(user = TRUE)
 
 ## ปัญหา Jupyter Notebook
 
-### ปัญหา Kernel
+### ปัญหาเคอร์เนล
 
-**ปัญหา**: Kernel หยุดทำงานหรือรีสตาร์ทเอง
-
-**วิธีแก้ไข**:
-1. รีสตาร์ท Kernel: `Kernel → Restart`
-2. ล้างผลลัพธ์และรีสตาร์ท: `Kernel → Restart & Clear Output`
-3. ตรวจสอบปัญหาด้านหน่วยความจำ (ดู [ปัญหาด้านประสิทธิภาพ](../..))
-4. ลองรันเซลทีละเซลเพื่อหาบรรทัดโค้ดที่มีปัญหา
-
-**ปัญหา**: เลือก Kernel Python ผิด
+**ปัญหา**: เคอร์เนลหยุดทำงานหรือเริ่มใหม่อยู่เรื่อย ๆ
 
 **วิธีแก้ไข**:
-1. ตรวจสอบ Kernel ปัจจุบัน: `Kernel → Change Kernel`
+1. เริ่มเคอร์เนลใหม่: `Kernel → Restart`
+2. ล้างผลลัพธ์และเริ่มใหม่: `Kernel → Restart & Clear Output`
+3. ตรวจสอบปัญหาหน่วยความจำ (ดูที่ [ปัญหาด้านประสิทธิภาพ](#performance-issues))
+4. ลองเรียกใช้เซลล์ทีละเซลล์เพื่อระบุโค้ดที่มีปัญหา
+
+**ปัญหา**: เลือกเคอร์เนล Python ผิด
+
+**วิธีแก้ไข**:
+1. ตรวจสอบเคอร์เนลปัจจุบัน: `Kernel → Change Kernel`
 2. เลือกเวอร์ชัน Python ที่ถูกต้อง
-3. หาก Kernel หายไป ให้สร้างใหม่:
+3. หากไม่มีเคอร์เนล ให้สร้างขึ้น:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**ปัญหา**: Kernel ไม่เริ่มต้น
+**ปัญหา**: เคอร์เนลเริ่มทำงานไม่ได้
 
 **วิธีแก้ไข**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### ปัญหาเซลใน Notebook
+### ปัญหาเซลล์ใน Notebook
 
-**ปัญหา**: เซลกำลังรันแต่ไม่มีผลลัพธ์แสดง
-
-**วิธีแก้ไข**:
-1. ตรวจสอบว่าเซลยังรันอยู่หรือไม่ (ดูตัวบ่งชี้ `[*]`)
-2. รีสตาร์ท Kernel และรันเซลทั้งหมด: `Kernel → Restart & Run All`
-3. ตรวจสอบคอนโซลเบราว์เซอร์ว่ามีข้อผิดพลาด JavaScript หรือไม่ (กด F12)
-
-**ปัญหา**: ไม่สามารถรันเซลได้ - ไม่มีการตอบสนองเมื่อคลิก "Run"
+**ปัญหา**: เซลล์ทำงานแต่ไม่แสดงผลลัพธ์
 
 **วิธีแก้ไข**:
-1. ตรวจสอบว่าเซิร์ฟเวอร์ Jupyter ยังทำงานอยู่ในเทอร์มินัล
+1. ตรวจสอบว่าเซลล์ยังทำงานอยู่หรือไม่ (มองหา `[*]` ตัวบ่งชี้)
+2. เริ่มเคอร์เนลใหม่และเรียกใช้ทุกเซลล์: `Kernel → Restart & Run All`
+3. ตรวจสอบข้อผิดพลาด JavaScript ในคอนโซลของเบราว์เซอร์ (F12)
+
+**ปัญหา**: เรียกใช้เซลล์ไม่ได้ — ไม่มีการตอบสนองเมื่อคลิก "Run"
+
+**วิธีแก้ไข**:
+1. ตรวจสอบว่าเซิร์ฟเวอร์ Jupyter ยังทำงานอยู่ในเทอร์มินัลหรือไม่
 2. รีเฟรชหน้าเบราว์เซอร์
-3. ปิดและเปิด Notebook ใหม่
-4. รีสตาร์ทเซิร์ฟเวอร์ Jupyter
+3. ปิดแล้วเปิด Notebook อีกครั้ง
+4. เริ่มเซิร์ฟเวอร์ Jupyter ใหม่
 
 ---
 
 ## ปัญหาแพ็กเกจ Python
 
-### ข้อผิดพลาดการนำเข้า
+### ข้อผิดพลาดในการนำเข้า
 
 **ปัญหา**: `ModuleNotFoundError: No module named 'sklearn'`
 
 **วิธีแก้ไข**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **ปัญหา**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **วิธีแก้ไข**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### ความขัดแย้งของเวอร์ชัน
 
-**ปัญหา**: ข้อผิดพลาดความเข้ากันไม่ได้ของเวอร์ชันแพ็กเกจ
+**ปัญหา**: ข้อผิดพลาดเกี่ยวกับเวอร์ชันแพ็กเกจที่เข้ากันไม่ได้
 
 **วิธีแก้ไข**:
 ```bash
@@ -181,24 +182,26 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**ปัญหา**: `pip install` ล้มเหลวเนื่องจากข้อผิดพลาดการอนุญาต
+**ปัญหา**: `pip install` ทำงานล้มเหลวเนื่องจากข้อผิดพลาดด้านสิทธิ์
 
 **วิธีแก้ไข**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
 ### ปัญหาการโหลดข้อมูล
@@ -224,7 +227,7 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### การติดตั้งแพ็กเกจ
 
-**ปัญหา**: การติดตั้งแพ็กเกจล้มเหลวเนื่องจากข้อผิดพลาดการคอมไพล์
+**ปัญหา**: การติดตั้งแพ็กเกจล้มเหลวเนื่องจากข้อผิดพลาดในการคอมไพล์
 
 **วิธีแก้ไข**:
 ```r
@@ -240,33 +243,29 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**ปัญหา**: `tidyverse` ไม่สามารถติดตั้งได้
+**ปัญหา**: `tidyverse` ติดตั้งไม่ได้
 
 **วิธีแก้ไข**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### ปัญหา RMarkdown
 
-**ปัญหา**: RMarkdown ไม่สามารถเรนเดอร์ได้
+**ปัญหา**: RMarkdown แสดงผลไม่ได้
 
 **วิธีแก้ไข**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -277,7 +276,7 @@ tinytex::install_tinytex()
 
 ### การสร้างและการติดตั้ง
 
-**ปัญหา**: `npm install` ล้มเหลว
+**ปัญหา**: `npm install` ทำงานล้มเหลว
 
 **วิธีแก้ไข**:
 ```bash
@@ -294,7 +293,7 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**ปัญหา**: พอร์ต 8080 ถูกใช้งานแล้ว
+**ปัญหา**: พอร์ต 8080 ถูกใช้งานอยู่แล้ว
 
 **วิธีแก้ไข**:
 ```bash
@@ -310,9 +309,9 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### ข้อผิดพลาดการสร้าง
+### ข้อผิดพลาดในการสร้าง
 
-**ปัญหา**: `npm run build` ล้มเหลว
+**ปัญหา**: `npm run build` ทำงานล้มเหลว
 
 **วิธีแก้ไข**:
 ```bash
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**ปัญหา**: ข้อผิดพลาดการตรวจสอบโค้ด (Linting) ทำให้ไม่สามารถสร้างได้
+**ปัญหา**: ข้อผิดพลาดจาก Linting ทำให้สร้างไม่สำเร็จ
 
 **วิธีแก้ไข**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## ปัญหาเกี่ยวกับข้อมูลและเส้นทางไฟล์
+## ปัญหาข้อมูลและเส้นทางไฟล์
 
 ### ปัญหาเส้นทาง
 
-**ปัญหา**: ไม่พบไฟล์ข้อมูลเมื่อรัน Notebook
+**ปัญหา**: ไม่พบไฟล์ข้อมูลเมื่อเรียกใช้ Notebook
 
 **วิธีแก้ไข**:
-1. **รัน Notebook จากไดเรกทอรีที่ไฟล์อยู่เสมอ**
+1. **เรียกใช้ Notebook จากไดเรกทอรีที่มีไฟล์นั้นอยู่เสมอ**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **ตรวจสอบเส้นทางสัมพัทธ์ในโค้ด**
+2. **ตรวจสอบเส้นทางแบบสัมพัทธ์ในโค้ด**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -369,23 +368,23 @@ npm run lint -- --fix
 
 ### ไฟล์ข้อมูลหายไป
 
-**ปัญหา**: ไฟล์ชุดข้อมูลหายไป
+**ปัญหา**: ไม่มีไฟล์ชุดข้อมูล
 
 **วิธีแก้ไข**:
-1. ตรวจสอบว่าไฟล์ข้อมูลควรอยู่ใน repository หรือไม่ - ชุดข้อมูลส่วนใหญ่จะรวมอยู่แล้ว
-2. บทเรียนบางส่วนอาจต้องดาวน์โหลดข้อมูล - ตรวจสอบ README ของบทเรียน
-3. ตรวจสอบว่าคุณดึงการเปลี่ยนแปลงล่าสุดแล้ว:
+1. ตรวจสอบว่าควรมีข้อมูลอยู่ใน repository หรือไม่ — โดยส่วนใหญ่จะมีชุดข้อมูลรวมอยู่แล้ว
+2. บางบทเรียนอาจต้องดาวน์โหลดข้อมูล — ตรวจสอบ README ของบทเรียน
+3. ตรวจสอบว่าดึงการเปลี่ยนแปลงล่าสุดแล้ว:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## ข้อความแสดงข้อผิดพลาดทั่วไป
+## ข้อความแสดงข้อผิดพลาดที่พบบ่อย
 
-### ข้อผิดพลาดด้านหน่วยความจำ
+### ข้อผิดพลาดเกี่ยวกับหน่วยความจำ
 
-**ข้อผิดพลาด**: `MemoryError` หรือ Kernel หยุดทำงานเมื่อประมวลผลข้อมูล
+**ข้อผิดพลาด**: `MemoryError` หรือเคอร์เนลหยุดทำงานขณะประมวลผลข้อมูล
 
 **วิธีแก้ไข**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### คำเตือนการลู่เข้า
+### คำเตือนเกี่ยวกับการลู่เข้า
 
 **คำเตือน**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -419,7 +418,7 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### ปัญหาการสร้างกราฟ
+### ปัญหาการวาดกราฟ
 
 **ปัญหา**: กราฟไม่แสดงใน Jupyter
 
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**ปัญหา**: กราฟ Seaborn ดูแตกต่างหรือเกิดข้อผิดพลาด
+**ปัญหา**: กราฟ Seaborn แสดงผลต่างออกไปหรือเกิดข้อผิดพลาด
 
 **วิธีแก้ไข**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### ข้อผิดพลาด Unicode/การเข้ารหัส
+### Unicode/ข้อผิดพลาดเกี่ยวกับการเข้ารหัส
 
 **ปัญหา**: `UnicodeDecodeError` เมื่ออ่านไฟล์
 
@@ -467,19 +466,19 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## ปัญหาด้านประสิทธิภาพ
 
-### การรัน Notebook ช้า
+### การทำงานของ Notebook ช้า
 
-**ปัญหา**: Notebook ใช้เวลารันนานมาก
+**ปัญหา**: Notebook ทำงานช้ามาก
 
 **วิธีแก้ไข**:
-1. **รีสตาร์ท Kernel เพื่อเพิ่มหน่วยความจำ**: `Kernel → Restart`
-2. **ปิด Notebook ที่ไม่ได้ใช้งาน** เพื่อเพิ่มทรัพยากร
-3. **ใช้ตัวอย่างข้อมูลที่เล็กลงสำหรับการทดสอบ**:
+1. **เริ่มเคอร์เนลใหม่เพื่อคืนหน่วยความจำ**: `Kernel → Restart`
+2. **ปิด Notebook ที่ไม่ได้ใช้งาน** เพื่อคืนทรัพยากร
+3. **ใช้ชุดข้อมูลตัวอย่างขนาดเล็กลงในการทดสอบ**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **วิเคราะห์โค้ดของคุณ** เพื่อหาจุดที่ใช้ทรัพยากรมาก:
+4. **วิเคราะห์ประสิทธิภาพโค้ด** เพื่อค้นหาจุดคอขวด:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -487,7 +486,7 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ### การใช้หน่วยความจำสูง
 
-**ปัญหา**: ระบบใช้หน่วยความจำจนหมด
+**ปัญหา**: ระบบกำลังใช้หน่วยความจำจนหมด
 
 **วิธีแก้ไข**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## สภาพแวดล้อมและการตั้งค่า
+## สภาพแวดล้อมและการกำหนดค่า
 
 ### ปัญหาสภาพแวดล้อมเสมือน
 
-**ปัญหา**: สภาพแวดล้อมเสมือนไม่สามารถเปิดใช้งานได้
+**ปัญหา**: เปิดใช้งานสภาพแวดล้อมเสมือนไม่ได้
 
 **วิธีแก้ไข**:
 ```bash
@@ -533,7 +532,7 @@ which python  # Should point to venv python
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### ปัญหา Git
 
-**ปัญหา**: ไม่สามารถดึงการเปลี่ยนแปลงล่าสุดได้ - มีความขัดแย้งในการรวม
+**ปัญหา**: ดึงการเปลี่ยนแปลงล่าสุดไม่ได้ — เกิดข้อขัดแย้งในการผสาน
 
 **วิธีแก้ไข**:
 ```bash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### การรวมกับ VS Code
+### การทำงานร่วมกับ VS Code
 
-**ปัญหา**: Jupyter Notebook ไม่สามารถเปิดใน VS Code
+**ปัญหา**: เปิด Jupyter Notebook ใน VS Code ไม่ได้
 
 **วิธีแก้ไข**:
 1. ติดตั้งส่วนขยาย Python ใน VS Code
 2. ติดตั้งส่วนขยาย Jupyter ใน VS Code
-3. เลือก Interpreter Python ที่ถูกต้อง: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. รีสตาร์ท VS Code
+3. เลือกตัวแปลภาษา Python ที่ถูกต้อง: `Ctrl+Shift+P` → "Python: Select Interpreter"
+4. เริ่ม VS Code ใหม่
 
 ---
 
 ## แหล่งข้อมูลเพิ่มเติม
 
-- **การสนทนาใน Discord**: [ถามคำถามและแบ่งปันคำตอบในช่อง #ml-for-beginners](https://aka.ms/foundry/discord)
+- **การพูดคุยใน Discord**: [ถามคำถามและแบ่งปันวิธีแก้ไขในช่อง #ml-for-beginners](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [โมดูล ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 - **วิดีโอสอน**: [เพลย์ลิสต์ YouTube](https://aka.ms/ml-beginners-videos)
-- **ตัวติดตามปัญหา**: [รายงานข้อบกพร่อง](https://github.com/microsoft/ML-For-Beginners/issues)
+- **ตัวติดตาม issue**: [รายงานข้อบกพร่อง](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## ยังมีปัญหาอยู่?
+## ยังพบปัญหาอยู่ใช่ไหม
 
-หากคุณลองวิธีแก้ไขข้างต้นแล้วแต่ยังพบปัญหา:
+หากลองทำตามวิธีแก้ไขข้างต้นแล้วแต่ยังพบปัญหาอยู่:
 
-1. **ค้นหาปัญหาที่มีอยู่แล้ว**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **ตรวจสอบการสนทนาใน Discord**: [การสนทนาใน Discord](https://aka.ms/foundry/discord)
-3. **เปิดประเด็นใหม่**: รวมข้อมูลต่อไปนี้:
+1. **ค้นหา issue ที่มีอยู่**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **ดูการพูดคุยใน Discord**: [การพูดคุยใน Discord](https://aka.ms/foundry/discord)
+3. **เปิด issue ใหม่**: ระบุข้อมูลต่อไปนี้:
    - ระบบปฏิบัติการและเวอร์ชันของคุณ
-   - เวอร์ชัน Python/R
-   - ข้อความแสดงข้อผิดพลาด (traceback แบบเต็ม)
-   - ขั้นตอนที่ทำให้เกิดปัญหา
-   - สิ่งที่คุณลองทำแล้ว
+   - เวอร์ชัน Python/เวอร์ชัน R
+   - ข้อความแสดงข้อผิดพลาด (การติดตามสแตกแบบเต็ม)
+   - ขั้นตอนในการทำให้เกิดปัญหาซ้ำ
+   - สิ่งที่คุณได้ลองทำไปแล้ว
 
-เราพร้อมช่วยเหลือ! 🚀
+เราพร้อมให้ความช่วยเหลือ! 🚀
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

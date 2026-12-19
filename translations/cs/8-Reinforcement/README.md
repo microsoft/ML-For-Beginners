@@ -1,58 +1,60 @@
-# Úvod do posilovaného učení
+# Úvod do učení posilováním
 
-Posilované učení, RL, je považováno za jeden ze základních paradigmat strojového učení, vedle učení s učitelem a učení bez učitele. RL se zaměřuje na rozhodování: poskytování správných rozhodnutí nebo alespoň učení se z nich.
+Učení posilováním (RL) je vedle učení s učitelem a učení bez učitele považováno za jedno ze základních paradigmat strojového učení. RL je především o rozhodování: o přijímání správných rozhodnutí, nebo alespoň o učení se z nich.
 
-Představte si, že máte simulované prostředí, například akciový trh. Co se stane, pokud zavedete určitou regulaci? Má to pozitivní nebo negativní dopad? Pokud se stane něco negativního, musíte vzít tento _negativní posilovací podnět_, poučit se z něj a změnit směr. Pokud je výsledek pozitivní, musíte na tomto _pozitivním posilovacím podnětu_ stavět.
+Představte si simulované prostředí, například akciový trh. Co se stane, když zavedete určité nařízení? Má pozitivní, nebo negativní účinek? Pokud se stane něco negativního, musíte toto _negativní posílení_, využít k poučení a změnit směr. Pokud je výsledek pozitivní, musíte na něm stavět — jde o _pozitivní posílení_.
 
-![peter a vlk](../../../8-Reinforcement/images/peter.png)
+![Petr a vlk](../../../translated_images/cs/peter.779730f9ba3a8a8d.webp)
 
-> Petr a jeho přátelé musí utéct hladovému vlkovi! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
+> Petr a jeho přátelé musí uniknout hladovému vlkovi! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
 
 ## Regionální téma: Petr a vlk (Rusko)
 
-[Petr a vlk](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) je hudební pohádka napsaná ruským skladatelem [Sergejem Prokofjevem](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Je to příběh o mladém pionýrovi Petrovi, který odvážně vyjde z domu na lesní mýtinu, aby pronásledoval vlka. V této části budeme trénovat algoritmy strojového učení, které Petrovi pomohou:
+[Petr a vlk](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) je hudební pohádka, kterou napsal ruský skladatel [Sergej Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Vypráví o mladém pionýrovi Petrovi, který odvážně vychází z domu na lesní mýtinu, aby pronásledoval vlka. V této části natrénujeme algoritmy strojového učení, které Petrovi pomohou:
 
-- **Prozkoumat** okolní oblast a vytvořit optimální navigační mapu
-- **Naučit se** jezdit na skateboardu a udržovat rovnováhu, aby se mohl pohybovat rychleji.
+- **Prozkoumat** okolí a vytvořit optimální navigační mapu
+- **Naučit se** používat skateboard a udržovat na něm rovnováhu, aby se mohl pohybovat rychleji.
 
 [![Petr a vlk](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
 
-> 🎥 Klikněte na obrázek výše a poslechněte si Petra a vlka od Prokofjeva
+> 🎥 Kliknutím na obrázek výše si poslechnete Petra a vlka od Prokofjeva
 
-## Posilované učení
+## Učení posilováním
 
-V předchozích částech jste viděli dva příklady problémů strojového učení:
+V předchozích částech jste se seznámili se dvěma příklady úloh strojového učení:
 
-- **S učitelem**, kde máme datové sady, které naznačují vzorová řešení problému, který chceme vyřešit. [Klasifikace](../4-Classification/README.md) a [regrese](../2-Regression/README.md) jsou úkoly učení s učitelem.
-- **Bez učitele**, kde nemáme označená tréninková data. Hlavním příkladem učení bez učitele je [shlukování](../5-Clustering/README.md).
+- **S učitelem**, kdy máme datové sady s příklady řešení úlohy, kterou chceme vyřešit. [Klasifikace](../4-Classification/README.md) a [regrese](../2-Regression/README.md) jsou úlohy učení s učitelem.
+- **Bez učitele**, kdy nemáme označená trénovací data. Hlavním příkladem učení bez učitele je [shlukování](../5-Clustering/README.md).
 
-V této části vás seznámíme s novým typem problému učení, který nevyžaduje označená tréninková data. Existuje několik typů takových problémů:
+V této části vám představíme nový typ úlohy učení, který nevyžaduje označená trénovací data. Existuje několik typů takových úloh:
 
-- **[Poloučení s učitelem](https://wikipedia.org/wiki/Semi-supervised_learning)**, kde máme velké množství neoznačených dat, která mohou být použita k předtrénování modelu.
-- **[Posilované učení](https://wikipedia.org/wiki/Reinforcement_learning)**, při kterém se agent učí, jak se chovat, prováděním experimentů v nějakém simulovaném prostředí.
+- **[Částečně supervidované učení](https://wikipedia.org/wiki/Semi-supervised_learning)**, kdy máme mnoho neoznačených dat, která lze použít k předtrénování modelu.
+- **[Učení posilováním](https://wikipedia.org/wiki/Reinforcement_learning)**, při kterém se agent učí, jak se chovat, tím, že provádí pokusy v simulovaném prostředí.
 
-### Příklad - počítačová hra
+### Příklad – počítačová hra
 
-Představte si, že chcete naučit počítač hrát hru, například šachy nebo [Super Mario](https://wikipedia.org/wiki/Super_Mario). Aby počítač mohl hrát hru, potřebujeme, aby předpověděl, jaký tah udělat v každém herním stavu. I když se to může zdát jako problém klasifikace, není tomu tak - protože nemáme datovou sadu se stavy a odpovídajícími akcemi. I když můžeme mít nějaká data, jako jsou existující šachové partie nebo záznamy hráčů hrajících Super Mario, je pravděpodobné, že tato data nebudou dostatečně pokrývat velké množství možných stavů.
+Předpokládejme, že chcete naučit počítač hrát hru, například šachy nebo [Super Mario](https://wikipedia.org/wiki/Super_Mario). Aby počítač mohl hrát hru, potřebujeme, aby v každém herním stavu předpověděl, jaký tah má provést. Může se zdát, že jde o problém klasifikace, ale není tomu tak — nemáme totiž datovou sadu obsahující stavy a odpovídající akce. Nějaká data sice můžeme mít, například záznamy šachových partií nebo nahrávky hráčů hrajících Super Mario, ale je pravděpodobné, že tato data nebudou dostatečně pokrývat dostatečně velký počet možných stavů.
 
-Místo hledání existujících herních dat je **posilované učení** (RL) založeno na myšlence *nechat počítač hrát* mnohokrát a pozorovat výsledek. Abychom mohli aplikovat posilované učení, potřebujeme dvě věci:
+Místo hledání existujících herních dat **učení posilováním** (RL) vychází z myšlenky *nechat počítač hrát* mnohokrát a pozorovat výsledek. Abychom tedy mohli použít učení posilováním, potřebujeme dvě věci:
 
-- **Prostředí** a **simulátor**, které nám umožní hru hrát mnohokrát. Tento simulátor by definoval všechna pravidla hry, stejně jako možné stavy a akce.
+- **Prostředí** a **simulátor** které nám umožní hrát hru mnohokrát. Tento simulátor by definoval všechna herní pravidla i možné stavy a akce.
 
-- **Funkci odměny**, která nám řekne, jak dobře jsme si vedli během každého tahu nebo hry.
+- **Funkci odměny**, která by nám říkala, jak dobře se nám dařilo při každém tahu nebo v celé hře.
 
-Hlavní rozdíl mezi ostatními typy strojového učení a RL je ten, že v RL obvykle nevíme, zda vyhrajeme nebo prohrajeme, dokud nedokončíme hru. Nemůžeme tedy říci, zda je určitý tah sám o sobě dobrý nebo ne - odměnu dostáváme až na konci hry. Naším cílem je navrhnout algoritmy, které nám umožní trénovat model za nejistých podmínek. Naučíme se o jednom RL algoritmu nazvaném **Q-learning**.
+Hlavní rozdíl mezi ostatními typy strojového učení a RL spočívá v tom, že u RL obvykle nevíme, zda jsme vyhráli, nebo prohráli, dokud hru nedokončíme. Nemůžeme tedy říct, zda je určitý tah sám o sobě dobrý, či nikoli — odměnu získáme až na konci hry. Naším cílem je navrhnout algoritmy, které nám umožní trénovat model za nejistých podmínek. Seznámíme se s jedním algoritmem RL, který se nazývá **Q-learning**.
 
 ## Lekce
 
-1. [Úvod do posilovaného učení a Q-Learningu](1-QLearning/README.md)
-2. [Použití simulovaného prostředí Gym](2-Gym/README.md)
+1. [Úvod do učení posilováním a Q-Learning](1-QLearning/README.md)
+2. [Použití simulačního prostředí Gymnasium](2-Gym/README.md)
 
 ## Poděkování
 
-"Úvod do posilovaného učení" byl napsán s ♥️ od [Dmitry Soshnikov](http://soshnikov.com)
+„Úvod do učení posilováním“ napsal s ♥️ [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

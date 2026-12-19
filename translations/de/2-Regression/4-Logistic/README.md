@@ -1,101 +1,101 @@
 # Logistische Regression zur Vorhersage von Kategorien
 
-![Infografik: Logistische vs. Lineare Regression](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografik zu logistischer und linearer Regression](../../../../translated_images/de/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Diese Lektion ist auch in R verfügbar!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Diese Lektion ist in R verfügbar!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Einführung
 
-In dieser letzten Lektion zur Regression, einer der grundlegenden _klassischen_ ML-Techniken, werfen wir einen Blick auf die logistische Regression. Diese Technik wird verwendet, um Muster zu erkennen und binäre Kategorien vorherzusagen. Ist diese Süßigkeit Schokolade oder nicht? Ist diese Krankheit ansteckend oder nicht? Wird dieser Kunde dieses Produkt wählen oder nicht?
+In dieser abschließenden Lektion zur Regression, einer der grundlegenden _klassischen_ ML-Techniken werfen wir einen Blick auf die logistische Regression. Mit dieser Technik lassen sich Muster erkennen, um binäre Kategorien vorherzusagen. Ist diese Süßigkeit Schokolade oder nicht? Ist diese Krankheit ansteckend oder nicht? Wird sich dieser Kunde für dieses Produkt entscheiden oder nicht? 
 
-In dieser Lektion lernen Sie:
+In dieser Lektion lernst du:
 
-- Eine neue Bibliothek für Datenvisualisierung
+- Eine neue Bibliothek zur Datenvisualisierung
 - Techniken für die logistische Regression
 
-✅ Vertiefen Sie Ihr Verständnis für diese Art der Regression in diesem [Learn-Modul](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Vertiefe dein Verständnis für die Arbeit mit dieser Art von Regression in diesem [Lernmodul](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Voraussetzungen
 
-Nachdem wir mit den Kürbisdaten gearbeitet haben, sind wir nun vertraut genug, um zu erkennen, dass es eine binäre Kategorie gibt, mit der wir arbeiten können: `Color`.
+Nachdem wir mit den Kürbisdaten gearbeitet haben, kennen wir sie gut genug, um zu erkennen, dass es eine binäre Kategorie gibt, mit der wir arbeiten können: `Color`.
 
-Lassen Sie uns ein Modell der logistischen Regression erstellen, um vorherzusagen, _welche Farbe ein gegebener Kürbis wahrscheinlich hat_ (orange 🎃 oder weiß 👻), basierend auf einigen Variablen.
+Erstellen wir ein logistisches Regressionsmodell, um anhand einiger Variablen vorherzusagen, _welche Farbe ein bestimmter Kürbis wahrscheinlich hat_ (orange 🎃 oder weiß 👻).
 
-> Warum sprechen wir in einer Lektion über Regression über binäre Klassifikation? Nur aus sprachlicher Bequemlichkeit, da die logistische Regression [eigentlich eine Klassifikationsmethode](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression) ist, wenn auch eine lineare. Lernen Sie in der nächsten Lektion weitere Methoden zur Klassifikation von Daten kennen.
+> Warum sprechen wir in einer Lektion über Regression über binäre Klassifikation? Nur der sprachlichen Bequemlichkeit halber, denn die logistische Regression ist [eigentlich ein Klassifikationsverfahren](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), wenn auch ein lineares. In der nächsten Lektionsgruppe lernst du weitere Möglichkeiten zur Klassifizierung von Daten kennen.
 
-## Die Frage definieren
+## Die Fragestellung festlegen
 
-Für unsere Zwecke formulieren wir dies als Binärfrage: 'Weiß' oder 'Nicht Weiß'. Es gibt auch eine 'gestreifte' Kategorie in unserem Datensatz, aber es gibt nur wenige Instanzen davon, sodass wir sie nicht verwenden. Sie verschwindet ohnehin, sobald wir Nullwerte aus dem Datensatz entfernen.
+Für unsere Zwecke formulieren wir dies binär: „Weiß“ oder „Nicht weiß“. In unserem Datensatz gibt es auch die Kategorie „gestreift“, aber sie kommt nur selten vor, daher verwenden wir sie nicht. Sobald wir fehlende Werte aus dem Datensatz entfernen, verschwindet sie ohnehin.
 
-> 🎃 Fun Fact: Weiße Kürbisse werden manchmal als 'Geisterkürbisse' bezeichnet. Sie sind nicht sehr leicht zu schnitzen, daher sind sie nicht so beliebt wie die orangefarbenen, aber sie sehen cool aus! Wir könnten unsere Frage also auch so formulieren: 'Geist' oder 'Nicht Geist'. 👻
+> 🎃 Eine lustige Tatsache: Weiße Kürbisse werden manchmal „Geisterkürbisse“ genannt. Sie lassen sich nicht besonders gut schnitzen und sind deshalb nicht so beliebt wie die orangefarbenen, sehen aber cool aus! Wir könnten unsere Frage also auch so umformulieren: „Geist“ oder „kein Geist“. 👻
 
-## Über logistische Regression
+## Über die logistische Regression
 
-Die logistische Regression unterscheidet sich in einigen wichtigen Punkten von der linearen Regression, die Sie zuvor kennengelernt haben.
+Die logistische Regression unterscheidet sich in einigen wichtigen Punkten von der linearen Regression, die du zuvor kennengelernt hast.
 
-[![ML für Anfänger - Verständnis der logistischen Regression für maschinelles Lernen](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML für Anfänger - Verständnis der logistischen Regression für maschinelles Lernen")
+[![ML für Anfänger – Logistische Regression für die Klassifizierung mit maschinellem Lernen verstehen](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Klicken Sie auf das Bild oben für eine kurze Videoübersicht zur logistischen Regression.
+> 🎥 Klicke auf das Bild oben, um eine kurze Videoübersicht zur logistischen Regression anzusehen.
 
 ### Binäre Klassifikation
 
-Die logistische Regression bietet nicht dieselben Funktionen wie die lineare Regression. Erstere liefert eine Vorhersage über eine binäre Kategorie ("weiß oder nicht weiß"), während letztere kontinuierliche Werte vorhersagen kann, z. B. wie stark der Preis eines Kürbisses basierend auf seinem Ursprung und der Erntezeit steigen wird.
+Die logistische Regression bietet nicht dieselben Funktionen wie die lineare Regression. Erstere liefert eine Vorhersage zu einer binären Kategorie („weiß oder nicht weiß“) während Letztere kontinuierliche Werte vorhersagen kann, zum Beispiel anhand des Ursprungs eines Kürbisses und des Erntezeitpunkts, _wie stark sein Preis steigen wird_.
 
-![Kürbis-Klassifikationsmodell](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
+![Kürbis-Klassifizierungsmodell](../../../../translated_images/de/pumpkin-classifier.562771f104ad5436.webp)
 > Infografik von [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Andere Klassifikationen
+### Weitere Klassifikationen
 
-Es gibt andere Arten der logistischen Regression, darunter multinomial und ordinal:
+Es gibt weitere Arten der logistischen Regression, darunter die multinomiale und die ordinale Regression:
 
-- **Multinomial**, bei der es mehr als eine Kategorie gibt - "Orange, Weiß und Gestreift".
-- **Ordinal**, bei der es geordnete Kategorien gibt, nützlich, wenn wir unsere Ergebnisse logisch ordnen möchten, wie z. B. unsere Kürbisse, die nach einer endlichen Anzahl von Größen (mini, sm, med, lg, xl, xxl) geordnet sind.
+- **Multinomial**, Dabei gibt es mehr als eine Kategorie – „Orange, Weiß und Gestreift“.
+- **Ordinal**, Dabei werden Kategorien geordnet. Das ist nützlich, wenn wir unsere Ergebnisse logisch ordnen möchten, etwa unsere Kürbisse nach einer begrenzten Anzahl von Größen (mini,sm,med,lg,xl,xxl).
 
-![Multinomiale vs. ordinale Regression](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomiale und ordinale Regression](../../../../translated_images/de/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Variablen MÜSSEN NICHT korrelieren
+### Variablen müssen NICHT korrelieren
 
-Erinnern Sie sich, wie die lineare Regression mit stärker korrelierten Variablen besser funktionierte? Bei der logistischen Regression ist das Gegenteil der Fall – die Variablen müssen nicht übereinstimmen. Das funktioniert gut für diese Daten, die nur schwache Korrelationen aufweisen.
+Erinnerst du dich daran, dass die lineare Regression mit stärker korrelierten Variablen besser funktionierte? Bei der logistischen Regression ist es umgekehrt – die Variablen müssen nicht zusammenhängen. Das passt zu diesen Daten, die eher schwache Korrelationen aufweisen.
 
-### Sie benötigen viele saubere Daten
+### Du benötigst viele saubere Daten
 
-Die logistische Regression liefert genauere Ergebnisse, wenn Sie mehr Daten verwenden; unser kleiner Datensatz ist für diese Aufgabe nicht optimal, also behalten Sie das im Hinterkopf.
+Die logistische Regression liefert genauere Ergebnisse, wenn du mehr Daten verwendest. Unser kleiner Datensatz ist für diese Aufgabe nicht optimal – behalte das im Hinterkopf.
 
-[![ML für Anfänger - Datenanalyse und Vorbereitung für logistische Regression](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML für Anfänger - Datenanalyse und Vorbereitung für logistische Regression")
+[![ML für Anfänger – Datenanalyse und -aufbereitung für die logistische Regression](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Klicken Sie auf das Bild oben für eine kurze Videoübersicht zur Datenvorbereitung für die lineare Regression.
+> 🎥 Klicke auf das Bild oben, um eine kurze Videoübersicht zur Aufbereitung von Daten für die lineare Regression anzusehen
 
-✅ Überlegen Sie, welche Arten von Daten sich gut für die logistische Regression eignen würden.
+✅ Überlege, welche Datentypen sich gut für die logistische Regression eignen würden
 
-## Übung - Daten bereinigen
+## Übung – Daten bereinigen
 
-Bereinigen Sie zunächst die Daten ein wenig, indem Sie Nullwerte entfernen und nur einige der Spalten auswählen:
+Bereinige zunächst die Daten ein wenig, indem du fehlende Werte entfernst und nur einige der Spalten auswählst:
 
-1. Fügen Sie den folgenden Code hinzu:
+1. Füge den folgenden Code hinzu:
 
     ```python
   
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Sie können sich jederzeit Ihren neuen DataFrame ansehen:
+    Du kannst jederzeit einen Blick auf deinen neuen DataFrame werfen:
 
     ```python
     pumpkins.info
     ```
 
-### Visualisierung - Kategorisches Diagramm
+### Visualisierung – kategoriales Diagramm
 
-Bis jetzt haben Sie das [Starter-Notebook](../../../../2-Regression/4-Logistic/notebook.ipynb) mit Kürbisdaten geladen und bereinigt, sodass ein Datensatz mit einigen Variablen, einschließlich `Color`, erhalten bleibt. Lassen Sie uns den DataFrame im Notebook mit einer anderen Bibliothek visualisieren: [Seaborn](https://seaborn.pydata.org/index.html), das auf Matplotlib basiert, das wir zuvor verwendet haben.
+Inzwischen hast du das [Start-Notebook](./notebook.ipynb) wieder mit Kürbisdaten geladen und bereinigt, sodass ein Datensatz mit einigen Variablen erhalten bleibt, darunter `Color`. Visualisieren wir den DataFrame im Notebook mit einer anderen Bibliothek: [Seaborn](https://seaborn.pydata.org/index.html), das auf Matplotlib aufbaut, das wir zuvor verwendet haben. 
 
-Seaborn bietet einige interessante Möglichkeiten, Ihre Daten zu visualisieren. Zum Beispiel können Sie die Verteilungen der Daten für jede `Variety` und `Color` in einem kategorischen Diagramm vergleichen.
+Seaborn bietet einige praktische Möglichkeiten, deine Daten zu visualisieren. Du kannst zum Beispiel die Verteilungen der Daten für jede einzelne `Variety` und `Color` in einem kategorialen Diagramm vergleichen.
 
-1. Erstellen Sie ein solches Diagramm mit der Funktion `catplot`, indem Sie unsere Kürbisdaten `pumpkins` verwenden und eine Farbzuordnung für jede Kürbiskategorie (orange oder weiß) angeben:
+1. Erstelle ein solches Diagramm mit der `catplot` Funktion und unseren Kürbisdaten `pumpkins`, und gib für jede Kürbiskategorie eine Farbzuordnung an (orange oder weiß):
 
     ```python
     import seaborn as sns
@@ -111,19 +111,18 @@ Seaborn bietet einige interessante Möglichkeiten, Ihre Daten zu visualisieren. 
     )
     ```
 
-    ![Ein Raster visualisierter Daten](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Ein Raster visualisierter Daten](../../../../translated_images/de/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Durch die Beobachtung der Daten können Sie sehen, wie die Farbdaten mit der Sorte zusammenhängen.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Welche interessanten Untersuchungen können Sie sich anhand dieses kategorischen Diagramms vorstellen?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Datenvorverarbeitung: Feature- und Label-Encoding
+### Datenvorverarbeitung: Feature- und Label-Kodierung
+Unser Kürbisdataset enthält in allen Spalten Zeichenfolgen. Der Umgang mit kategorialen Daten ist für Menschen intuitiv, für Maschinen jedoch nicht. Algorithmen des maschinellen Lernens funktionieren gut mit Zahlen. Deshalb ist die Kodierung ein sehr wichtiger Schritt in der Datenvorverarbeitung: Sie ermöglicht es uns, kategoriale Daten in numerische Daten umzuwandeln, ohne Informationen zu verlieren. Eine gute Kodierung trägt dazu bei, ein gutes Modell zu erstellen.
 
-Unser Kürbisdatensatz enthält Zeichenkettenwerte für alle Spalten. Mit kategorialen Daten zu arbeiten, ist für Menschen intuitiv, aber nicht für Maschinen. Maschinelle Lernalgorithmen arbeiten gut mit Zahlen. Deshalb ist Encoding ein sehr wichtiger Schritt in der Datenvorverarbeitungsphase, da es uns ermöglicht, kategoriale Daten in numerische Daten umzuwandeln, ohne Informationen zu verlieren. Gutes Encoding führt zu einem guten Modell.
+Für die Feature-Kodierung gibt es zwei Haupttypen von Encodern:
 
-Für das Feature-Encoding gibt es zwei Haupttypen von Encodern:
-
-1. Ordinal-Encoder: Er eignet sich gut für ordinale Variablen, also kategoriale Variablen, deren Daten einer logischen Reihenfolge folgen, wie die Spalte `Item Size` in unserem Datensatz. Er erstellt eine Zuordnung, sodass jede Kategorie durch eine Zahl dargestellt wird, die der Reihenfolge der Kategorie in der Spalte entspricht.
+1. Ordinaler Encoder: Er eignet sich für ordinale Variablen, also kategoriale Variablen, deren Daten einer logischen Reihenfolge folgen, wie die `Item Size` Spalte in unserem Datensatz. Er erstellt eine Zuordnung, bei der jede Kategorie durch eine Zahl dargestellt wird, die ihrer Position in der Spalte entspricht.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -133,7 +132,7 @@ Für das Feature-Encoding gibt es zwei Haupttypen von Encodern:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Kategorischer Encoder: Er eignet sich gut für nominale Variablen, also kategoriale Variablen, deren Daten keiner logischen Reihenfolge folgen, wie alle Merkmale außer `Item Size` in unserem Datensatz. Es handelt sich um ein One-Hot-Encoding, was bedeutet, dass jede Kategorie durch eine binäre Spalte dargestellt wird: Die codierte Variable ist gleich 1, wenn der Kürbis zu dieser Sorte gehört, und 0, andernfalls.
+2. Kategorialer Encoder: Er eignet sich für nominale Variablen, also kategoriale Variablen, deren Daten keiner logischen Reihenfolge folgen, wie alle Features außer `Item Size` in unserem Datensatz. Dabei wird One-Hot-Encoding verwendet, das heißt, jede Kategorie wird durch eine binäre Spalte dargestellt: Die kodierte Variable hat den Wert 1, wenn der Kürbis zu dieser Variety gehört, andernfalls den Wert 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -141,8 +140,7 @@ Für das Feature-Encoding gibt es zwei Haupttypen von Encodern:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Dann wird `ColumnTransformer` verwendet, um mehrere Encoder in einem einzigen Schritt zu kombinieren und auf die entsprechenden Spalten anzuwenden.
+Anschließend `ColumnTransformer` werden mehrere Encoder in einem einzigen Schritt zusammengeführt und auf die entsprechenden Spalten angewendet.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -155,8 +153,7 @@ Dann wird `ColumnTransformer` verwendet, um mehrere Encoder in einem einzigen Sc
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Zum Codieren des Labels verwenden wir die `LabelEncoder`-Klasse von Scikit-learn, eine Dienstprogrammsklasse, die dabei hilft, Labels zu normalisieren, sodass sie nur Werte zwischen 0 und n_classes-1 (hier 0 und 1) enthalten.
+Für die Kodierung des Labels verwenden wir dagegen die scikit-learn- `LabelEncoder` Klasse, eine Hilfsklasse, die Labels so normalisiert, dass sie nur Werte zwischen 0 und n_classes-1 (hier also 0 und 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -164,18 +161,17 @@ Zum Codieren des Labels verwenden wir die `LabelEncoder`-Klasse von Scikit-learn
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-Sobald wir die Merkmale und das Label codiert haben, können wir sie in einem neuen DataFrame `encoded_pumpkins` zusammenführen.
+enthalten. Sobald wir die Features und das Label kodiert haben, können wir sie in einem neuen DataFrame zusammenführen `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-
-✅ Welche Vorteile hat die Verwendung eines Ordinal-Encoders für die Spalte `Item Size`?
+✅ Welche Vorteile bietet ein ordinaler Encoder für die `Item Size` Spalte?
 
 ### Beziehungen zwischen Variablen analysieren
 
-Nachdem wir unsere Daten vorverarbeitet haben, können wir die Beziehungen zwischen den Merkmalen und dem Label analysieren, um eine Vorstellung davon zu bekommen, wie gut das Modell das Label anhand der Merkmale vorhersagen kann. Die beste Möglichkeit, diese Art von Analyse durchzuführen, ist das Plotten der Daten. Wir verwenden erneut die Seaborn-Funktion `catplot`, um die Beziehungen zwischen `Item Size`, `Variety` und `Color` in einem kategorischen Diagramm zu visualisieren. Um die Daten besser darzustellen, verwenden wir die codierte Spalte `Item Size` und die nicht codierte Spalte `Variety`.
+Nachdem wir unsere Daten vorverarbeitet haben, können wir die Beziehungen zwischen den Features und dem Label analysieren, um einen Eindruck davon zu gewinnen, wie gut das Modell das Label anhand der Features vorhersagen kann.
+Diese Art der Analyse lässt sich am besten durch die Darstellung der Daten durchführen. Wir verwenden erneut die Seaborn- `catplot` Funktion, um die Beziehungen zwischen `Item Size`,  `Variety` und `Color` in einem kategorialen Diagramm zu visualisieren. Für eine bessere Darstellung der Daten verwenden wir die kodierte `Item Size` Spalte und die nicht kodierte `Variety` Spalte.
 
 ```python
     palette = {
@@ -194,16 +190,15 @@ Nachdem wir unsere Daten vorverarbeitet haben, können wir die Beziehungen zwisc
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
+![Ein Catplot mit visualisierten Daten](../../../../translated_images/de/pumpkins_catplot_2.87a354447880b388.webp)
 
-![Ein kategorisches Diagramm visualisierter Daten](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+### Ein Swarmplot
 
-### Verwenden Sie einen Swarm-Plot
+Da Color eine binäre Kategorie ist (Weiß oder nicht weiß), braucht es einen [speziellen Ansatz](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) zur Visualisierung. Es gibt weitere Möglichkeiten, die Beziehung dieser Kategorie zu anderen Variablen darzustellen. 
 
-Da `Color` eine binäre Kategorie (Weiß oder Nicht Weiß) ist, benötigt sie 'einen [spezialisierten Ansatz](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) zur Visualisierung'. Es gibt andere Möglichkeiten, die Beziehung dieser Kategorie zu anderen Variablen zu visualisieren.
+Mit Seaborn-Diagrammen kannst du Variablen nebeneinander visualisieren.
 
-Sie können Variablen nebeneinander mit Seaborn-Diagrammen visualisieren.
-
-1. Probieren Sie einen 'Swarm'-Plot aus, um die Verteilung der Werte darzustellen:
+1. Probiere einen Swarmplot aus, um die Werteverteilung darzustellen:
 
     ```python
     palette = {
@@ -213,27 +208,28 @@ Sie können Variablen nebeneinander mit Seaborn-Diagrammen visualisieren.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Ein Schwarm visualisierter Daten](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Ein Schwarm visualisierter Daten](../../../../translated_images/de/swarm_2.efeacfca536c2b57.webp)
 
-**Achtung**: Der obige Code könnte eine Warnung generieren, da Seaborn Schwierigkeiten hat, eine solche Menge an Datenpunkten in einem Swarm-Plot darzustellen. Eine mögliche Lösung ist, die Größe der Marker mit dem Parameter 'size' zu verringern. Beachten Sie jedoch, dass dies die Lesbarkeit des Diagramms beeinträchtigen kann.
+**Achtung**: Der obige Code kann eine Warnung ausgeben, da Seaborn eine so große Anzahl von Datenpunkten nicht in einem Swarmplot darstellen kann. Eine mögliche Lösung ist, die Markergröße mithilfe des Parameters „size“ zu verringern. Beachte jedoch, dass sich dies auf die Lesbarkeit des Diagramms auswirkt.
 
-> **🧮 Zeigen Sie mir die Mathematik**
+
+> **🧮 Zeig mir die Mathematik**
 >
-> Die logistische Regression basiert auf dem Konzept der 'Maximum-Likelihood' unter Verwendung von [Sigmoid-Funktionen](https://wikipedia.org/wiki/Sigmoid_function). Eine 'Sigmoid-Funktion' sieht auf einem Diagramm wie eine 'S'-Form aus. Sie nimmt einen Wert und ordnet ihn einem Bereich zwischen 0 und 1 zu. Ihre Kurve wird auch als 'logistische Kurve' bezeichnet. Ihre Formel sieht so aus:
+> Die logistische Regression beruht auf dem Konzept der „Maximum-Likelihood-Schätzung“ unter Verwendung von [Sigmoidfunktionen](https://wikipedia.org/wiki/Sigmoid_function). Eine „Sigmoidfunktion“ sieht in einem Diagramm wie ein „S“ aus. Sie nimmt einen Wert und bildet ihn auf einen Wert zwischen 0 und 1 ab. Ihre Kurve wird auch „logistische Kurve“ genannt. Ihre Formel sieht so aus:
 >
-> ![logistische Funktion](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistische Funktion](../../../../translated_images/de/sigmoid.8b7ba9d095c789cf.webp)
 >
-> Dabei liegt der Mittelpunkt der Sigmoid-Funktion bei x = 0, L ist der maximale Wert der Kurve, und k ist die Steilheit der Kurve. Wenn das Ergebnis der Funktion größer als 0,5 ist, wird das Label der Klasse '1' der binären Wahl zugeordnet. Andernfalls wird es als '0' klassifiziert.
+> Der Mittelpunkt der Sigmoidfunktion liegt bei x = 0, L ist der maximale Wert der Kurve und k gibt ihre Steilheit an. Ist das Ergebnis der Funktion größer als 0,5, erhält das betreffende Label die Klasse „1“ der binären Auswahl. Andernfalls wird es als „0“ klassifiziert.
 
-## Erstellen Sie Ihr Modell
+## Erstelle dein Modell
 
-Ein Modell zu erstellen, um diese binäre Klassifikation zu finden, ist in Scikit-learn überraschend einfach.
+Ein Modell für diese binäre Klassifikation zu erstellen, ist in Scikit-learn überraschend einfach.
 
-[![ML für Anfänger - Logistische Regression zur Klassifikation von Daten](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML für Anfänger - Logistische Regression zur Klassifikation von Daten")
+[![ML für Anfänger – Logistische Regression zur Klassifizierung von Daten](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Klicken Sie auf das Bild oben für eine kurze Videoübersicht zum Erstellen eines linearen Regressionsmodells.
+> 🎥 Klicke auf das Bild oben, um eine kurze Videoübersicht zur Erstellung eines linearen Regressionsmodells anzusehen
 
-1. Wählen Sie die Variablen aus, die Sie in Ihrem Klassifikationsmodell verwenden möchten, und teilen Sie die Trainings- und Testdatensätze mit `train_test_split()` auf:
+1. Wähle die Variablen aus, die du in deinem Klassifikationsmodell verwenden möchtest, und teile die Trainings- und Testdaten auf, indem du Folgendes aufrufst `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -245,7 +241,7 @@ Ein Modell zu erstellen, um diese binäre Klassifikation zu finden, ist in Sciki
     
     ```
 
-2. Jetzt können Sie Ihr Modell trainieren, indem Sie `fit()` mit Ihren Trainingsdaten aufrufen, und das Ergebnis ausgeben:
+2. Nun kannst du dein Modell trainieren, indem du `fit()` mit deinen Trainingsdaten aufrufst und das Ergebnis ausgibst:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -260,7 +256,7 @@ Ein Modell zu erstellen, um diese binäre Klassifikation zu finden, ist in Sciki
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Werfen Sie einen Blick auf die Bewertung Ihres Modells. Es ist nicht schlecht, wenn man bedenkt, dass Sie nur etwa 1000 Datenzeilen haben:
+    Wirf einen Blick auf die Ergebnisübersicht deines Modells. Dafür ist sie gar nicht schlecht, wenn man bedenkt, dass du nur etwa 1000 Datenzeilen hast:
 
     ```output
                        precision    recall  f1-score   support
@@ -281,74 +277,75 @@ Ein Modell zu erstellen, um diese binäre Klassifikation zu finden, ist in Sciki
         F1-score:  0.7457627118644068
     ```
 
-## Bessere Verständlichkeit durch eine Konfusionsmatrix
+## Besseres Verständnis mithilfe einer Konfusionsmatrix
 
-Während Sie einen Bewertungsbericht [Begriffe](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) durch die oben genannten Elemente ausgeben können, könnten Sie Ihr Modell leichter verstehen, indem Sie eine [Konfusionsmatrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) verwenden, um zu analysieren, wie das Modell abschneidet.
+Du kannst dir zwar eine Ergebnisübersicht [Begriffe](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ausgeben lassen, indem du die obigen Elemente ausgibst, aber vielleicht lässt sich dein Modell mit einer [Konfusionsmatrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) leichter verstehen, denn sie hilft uns dabei, die Leistung des Modells einzuschätzen.
 
-> 🎓 Eine '[Konfusionsmatrix](https://wikipedia.org/wiki/Confusion_matrix)' (oder 'Fehlermatrix') ist eine Tabelle, die die tatsächlichen vs. vorhergesagten positiven und negativen Werte Ihres Modells darstellt und so die Genauigkeit der Vorhersagen misst.
+> 🎓 Eine „[Konfusionsmatrix](https://wikipedia.org/wiki/Confusion_matrix)' (oder „Fehlermatrix“) ist eine Tabelle, die die echten und falschen positiven und negativen Vorhersagen deines Modells darstellt und so die Genauigkeit der Vorhersagen beurteilen lässt.
 
-1. Um eine Konfusionsmatrix zu verwenden, rufen Sie `confusion_matrix()` auf:
+1. Um eine Konfusionsmatrix zu verwenden, rufe `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Werfen Sie einen Blick auf die Konfusionsmatrix Ihres Modells:
+    Wirf einen Blick auf die Konfusionsmatrix deines Modells:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-In Scikit-learn sind die Zeilen (Achse 0) die tatsächlichen Labels und die Spalten (Achse 1) die vorhergesagten Labels.
+In Scikit-learn entsprechen die Zeilen der Konfusionsmatrix (Achse 0) den tatsächlichen Labels und die Spalten der (Achse 1) den vorhergesagten Labels.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Was passiert hier? Angenommen, unser Modell soll Kürbisse zwischen zwei binären Kategorien klassifizieren: Kategorie 'weiß' und Kategorie 'nicht-weiß'.
+Was passiert hier? Nehmen wir an, unser Modell soll Kürbisse einer von zwei binären Kategorien zuordnen: „weiß“ und „nicht weiß“.
 
-- Wenn Ihr Modell einen Kürbis als nicht weiß vorhersagt und er tatsächlich zur Kategorie 'nicht-weiß' gehört, nennen wir das ein True Negative (TN), dargestellt durch die Zahl oben links.
-- Wenn Ihr Modell einen Kürbis als weiß vorhersagt und er tatsächlich zur Kategorie 'nicht-weiß' gehört, nennen wir das ein False Negative (FN), dargestellt durch die Zahl unten links.
-- Wenn Ihr Modell einen Kürbis als nicht weiß vorhersagt und er tatsächlich zur Kategorie 'weiß' gehört, nennen wir das ein False Positive (FP), dargestellt durch die Zahl oben rechts.
-- Wenn Ihr Modell einen Kürbis als weiß vorhersagt und er tatsächlich zur Kategorie 'weiß' gehört, nennen wir das ein True Positive (TP), dargestellt durch die Zahl unten rechts.
+- Wenn dein Modell einen Kürbis als nicht weiß vorhersagt und er tatsächlich zur Kategorie „nicht weiß“ gehört, nennen wir das ein richtig-negatives Ergebnis. Es wird durch die Zahl oben links dargestellt.
+- Wenn dein Modell einen Kürbis als weiß vorhersagt und er tatsächlich zur Kategorie „nicht weiß“ gehört, nennen wir das ein falsch-negatives Ergebnis. Es wird durch die Zahl unten links dargestellt. 
+- Wenn dein Modell einen Kürbis als nicht weiß vorhersagt und er tatsächlich zur Kategorie „weiß“ gehört, nennen wir das ein falsch-positives Ergebnis. Es wird durch die Zahl oben rechts dargestellt. 
+- Wenn dein Modell einen Kürbis als weiß vorhersagt und er tatsächlich zur Kategorie „weiß“ gehört, nennen wir das ein richtig-positives Ergebnis. Es wird durch die Zahl unten rechts dargestellt.
 
-Wie Sie sich denken können, ist es wünschenswert, eine größere Anzahl von True Positives und True Negatives sowie eine geringere Anzahl von False Positives und False Negatives zu haben, was darauf hinweist, dass das Modell besser abschneidet.
-Wie hängt die Konfusionsmatrix mit Präzision und Recall zusammen? Denken Sie daran, dass der oben gedruckte Klassifikationsbericht eine Präzision von 0,85 und einen Recall von 0,67 zeigte.
+Wie du dir vielleicht schon gedacht hast, sind möglichst viele richtig-positive und richtig-negative sowie möglichst wenige falsch-positive und falsch-negative Ergebnisse wünschenswert. Das bedeutet, dass das Modell besser abschneidet.
 
-Präzision = tp / (tp + fp) = 22 / (22 + 4) = 0,8461538461538461
+Wie hängt die Konfusionsmatrix mit Präzision und Trefferquote zusammen? Denk daran: Der oben ausgegebene Klassifizierungsbericht zeigte die Präzision (0.85) und die Trefferquote (0.67).
 
-Recall = tp / (tp + fn) = 22 / (22 + 11) = 0,6666666666666666
+Präzision = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-✅ F: Wie hat das Modell laut der Konfusionsmatrix abgeschnitten? A: Gar nicht schlecht; es gibt eine gute Anzahl an True Negatives, aber auch ein paar False Negatives.
+Trefferquote = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-Lassen Sie uns die Begriffe, die wir zuvor gesehen haben, mit Hilfe der Zuordnung von TP/TN und FP/FN in der Konfusionsmatrix noch einmal betrachten:
+✅ F: Wie hat sich das Modell laut der Konfusionsmatrix geschlagen? A: Nicht schlecht; es gibt viele richtig negative Vorhersagen, aber auch einige falsch negative. 
 
-🎓 Präzision: TP/(TP + FP) Der Anteil relevanter Instanzen unter den abgerufenen Instanzen (z. B. welche Labels korrekt zugeordnet wurden)
+Sehen wir uns mithilfe der Zuordnung der Konfusionsmatrix noch einmal die Begriffe TP/TN und FP/FN an:
 
-🎓 Recall: TP/(TP + FN) Der Anteil relevanter Instanzen, die abgerufen wurden, unabhängig davon, ob sie korrekt zugeordnet wurden oder nicht
+🎓 Präzision: TP/(TP + FP) Der Anteil relevanter Instanzen unter den abgerufenen Instanzen (z. B. welche Labels korrekt klassifiziert wurden)
 
-🎓 f1-Score: (2 * Präzision * Recall)/(Präzision + Recall) Ein gewichteter Durchschnitt von Präzision und Recall, wobei 1 das Beste und 0 das Schlechteste ist
+🎓 Trefferquote: TP/(TP + FN) Der Anteil relevanter Instanzen, die abgerufen wurden, unabhängig davon, ob sie korrekt klassifiziert wurden
+
+🎓 F1-Wert: (2 * Präzision * Trefferquote)/(Präzision + Trefferquote) Ein gewichteter Mittelwert aus Präzision und Trefferquote; der beste Wert ist 1, der schlechteste 0
 
 🎓 Support: Die Anzahl der Vorkommen jedes abgerufenen Labels
 
-🎓 Genauigkeit: (TP + TN)/(TP + TN + FP + FN) Der Prozentsatz der Labels, die für eine Stichprobe korrekt vorhergesagt wurden.
+🎓 Genauigkeit: (TP + TN)/(TP + TN + FP + FN) Der prozentuale Anteil der Labels, die für eine Stichprobe korrekt vorhergesagt wurden.
 
-🎓 Makro-Durchschnitt: Die Berechnung des ungewichteten Durchschnitts der Metriken für jedes Label, ohne das Ungleichgewicht der Labels zu berücksichtigen.
+🎓 Makro-Durchschnitt: Der ungewichtete Mittelwert der Kennzahlen für jedes Label, ohne das Ungleichgewicht der Labels zu berücksichtigen.
 
-🎓 Gewichteter Durchschnitt: Die Berechnung des Durchschnitts der Metriken für jedes Label, wobei das Ungleichgewicht der Labels durch Gewichtung nach ihrem Support (der Anzahl der tatsächlichen Instanzen für jedes Label) berücksichtigt wird.
+🎓 Gewichteter Durchschnitt: Der Mittelwert der Kennzahlen für jedes Label, wobei das Ungleichgewicht der Labels berücksichtigt wird, indem die Werte nach ihrem Support gewichtet werden (die Anzahl der tatsächlichen Instanzen für jedes Label).
 
-✅ Können Sie sich vorstellen, welche Metrik Sie beobachten sollten, wenn Sie die Anzahl der False Negatives reduzieren möchten?
+✅ Welche Kennzahl solltest du deiner Meinung nach beobachten, wenn dein Modell weniger falsch negative Vorhersagen machen soll?
 
-## Visualisierung der ROC-Kurve dieses Modells
+## Die ROC-Kurve dieses Modells visualisieren
 
-[![ML für Anfänger - Analyse der Leistung von logistischer Regression mit ROC-Kurven](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML für Anfänger - Analyse der Leistung von logistischer Regression mit ROC-Kurven")
+[![ML für Anfänger – Analyse der Leistung einer logistischen Regression mit ROC-Kurven](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Klicken Sie auf das obige Bild für eine kurze Videoübersicht zu ROC-Kurven
+> 🎥 Klicke auf das Bild oben, um eine kurze Videoübersicht zu ROC-Kurven anzusehen
 
-Lassen Sie uns eine weitere Visualisierung durchführen, um die sogenannte 'ROC'-Kurve zu sehen:
+Erstellen wir noch eine Visualisierung, um die sogenannte „ROC“-Kurve zu betrachten:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -368,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Verwenden Sie Matplotlib, um die [Receiver Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) oder ROC des Modells zu zeichnen. ROC-Kurven werden oft verwendet, um die Ausgabe eines Klassifikators in Bezug auf seine True Positives und False Positives zu betrachten. "ROC-Kurven zeigen typischerweise die True Positive Rate auf der Y-Achse und die False Positive Rate auf der X-Achse." Daher sind die Steilheit der Kurve und der Abstand zwischen der Mittellinie und der Kurve wichtig: Sie möchten eine Kurve, die schnell nach oben und über die Linie verläuft. In unserem Fall gibt es zunächst False Positives, und dann verläuft die Linie korrekt nach oben und darüber:
+Zeichne mit Matplotlib die [Receiver-Operating-Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) des Modells, kurz ROC. ROC-Kurven werden häufig verwendet, um die Ausgabe eines Klassifikators anhand seiner richtig und falsch positiven Vorhersagen zu betrachten. „ROC-Kurven zeigen typischerweise die Trefferquote auf der Y-Achse und die Falsch-Positiv-Rate auf der X-Achse.“ Daher sind die Steilheit der Kurve und der Abstand zwischen der Mittellinie und der Kurve wichtig: Die Kurve sollte schnell ansteigen und über die Linie hinausgehen. In unserem Fall gibt es zunächst falsch positive Vorhersagen, dann steigt die Linie ordnungsgemäß an und verläuft über der Linie:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/de/ROC_2.777f20cdfc4988ca.webp)
 
-Verwenden Sie abschließend die [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) von Scikit-learn, um die tatsächliche 'Fläche unter der Kurve' (AUC) zu berechnen:
+Verwende abschließend die [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) von Scikit-learn, um die tatsächliche „Fläche unter der Kurve“ zu berechnen (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Das Ergebnis ist `0.9749908725812341`. Da die AUC von 0 bis 1 reicht, möchten Sie einen hohen Wert erzielen, da ein Modell, das zu 100 % korrekte Vorhersagen trifft, eine AUC von 1 hat; in diesem Fall ist das Modell _ziemlich gut_.
+Das Ergebnis ist `0.9749908725812341`. Da die AUC zwischen 0 und 1 liegt, sollte der Wert möglichst hoch sein: Ein Modell, das zu 100 % korrekte Vorhersagen trifft, hat eine AUC von 1; in diesem Fall ist das Modell _ziemlich gut_. 
 
-In zukünftigen Lektionen zu Klassifikationen werden Sie lernen, wie Sie iterativ die Werte Ihres Modells verbessern können. Aber für den Moment: Herzlichen Glückwunsch! Sie haben diese Lektionen zur Regression abgeschlossen!
+In zukünftigen Lektionen zu Klassifikationen lernst du, wie du die Werte deines Modells schrittweise verbessern kannst. Aber fürs Erste: herzlichen Glückwunsch! Du hast diese Lektionen zur Regression abgeschlossen!
 
 ---
 ## 🚀Herausforderung
 
-Es gibt noch viel mehr über logistische Regression zu entdecken! Aber der beste Weg zu lernen ist, zu experimentieren. Finden Sie einen Datensatz, der sich für diese Art der Analyse eignet, und erstellen Sie ein Modell damit. Was lernen Sie dabei? Tipp: Probieren Sie [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) für interessante Datensätze aus.
+Bei der logistischen Regression gibt es noch viel mehr zu entdecken! Am besten lernt man jedoch durch Experimentieren. Finde einen Datensatz, der sich für diese Art der Analyse eignet, und erstelle damit ein Modell. Was lernst du dabei? Tipp: Probiere [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) für interessante Datensätze aus.
 
-## [Quiz nach der Vorlesung](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Lesen Sie die ersten Seiten [dieses Papiers von Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) über einige praktische Anwendungen der logistischen Regression. Denken Sie über Aufgaben nach, die besser für die eine oder andere Art von Regression geeignet sind, die wir bisher studiert haben. Was würde am besten funktionieren?
+Lies die ersten Seiten von [dieser Arbeit von Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) über einige praktische Anwendungen der logistischen Regression. Überlege, welche Aufgaben sich besser für den einen oder den anderen Typ der bisher behandelten Regressionsaufgaben eignen. Was wäre am besten geeignet?
 
-## Aufgabe
+## Aufgabe 
 
-[Wiederholen Sie diese Regression](assignment.md)
+[Diese Regression erneut bearbeiten](assignment.md)
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die durch die Nutzung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

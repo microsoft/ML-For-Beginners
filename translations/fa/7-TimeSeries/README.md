@@ -4,23 +4,23 @@
 
 ## موضوع منطقه‌ای: مصرف برق در سراسر جهان ✨
 
-در این دو درس، با پیش‌بینی سری‌های زمانی آشنا خواهید شد، حوزه‌ای نسبتاً کمتر شناخته شده از یادگیری ماشین که با این حال برای صنعت و کاربردهای تجاری و سایر زمینه‌ها بسیار ارزشمند است. در حالی که می‌توان از شبکه‌های عصبی برای ارتقاء کاربرد مدل‌ها استفاده کرد، ما آنها را در چارچوب یادگیری ماشین کلاسیک مطالعه خواهیم کرد چون مدل‌ها به پیش‌بینی عملکرد آینده بر اساس گذشته کمک می‌کنند.
+در این دو درس، با پیش‌بینی سری‌های زمانی آشنا می‌شوید؛ حوزه‌ای از یادگیری ماشین که تا حدی کمتر شناخته‌شده است، اما بااین‌حال برای کاربردهای صنعتی و تجاری و حوزه‌های دیگر بسیار ارزشمند است. هرچند می‌توان از شبکه‌های عصبی برای افزایش کارایی این مدل‌ها استفاده کرد، ما آن‌ها را در بستر یادگیری ماشین کلاسیک بررسی خواهیم کرد؛ مدل‌هایی که به پیش‌بینی عملکرد آینده بر اساس گذشته کمک می‌کنند.
 
-تمرکز منطقه‌ای ما مصرف برق در جهان است، مجموعه داده‌ای جالب برای یادگیری پیش‌بینی مصرف برق آینده بر اساس الگوهای بار گذشته. شما خواهید دید چگونه چنین پیش‌بینی‌هایی می‌تواند در محیط کسب‌وکار بسیار مفید باشد.
+تمرکز منطقه‌ای ما بر مصرف برق در جهان است؛ مجموعه‌داده‌ای جالب برای یادگیری پیش‌بینی مصرف برق در آینده بر اساس الگوهای بار گذشته. می‌توانید ببینید که این نوع پیش‌بینی تا چه اندازه می‌تواند در محیط‌های کسب‌وکار مفید باشد.
 
-![electric grid](../../../translated_images/fa/electric-grid.0c21d5214db09ffa.webp)
+![شبکه برق](../../../translated_images/fa/electric-grid.0c21d5214db09ffa.webp)
 
-عکس از [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) از برج‌های برق در جاده‌ای در راجستان در [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+عکس از [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) از دکل‌های برق کنار جاده‌ای در راجستان، در [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## درس‌ها
 
 1. [مقدمه‌ای بر پیش‌بینی سری‌های زمانی](1-Introduction/README.md)
 2. [ساخت مدل‌های سری زمانی ARIMA](2-ARIMA/README.md)
-3. [ساخت رگرسور بردار پشتیبان برای پیش‌بینی سری‌های زمانی](3-SVR/README.md)
+3. [ساخت رگرسیون‌گر بردار پشتیبان برای پیش‌بینی سری‌های زمانی](3-SVR/README.md)
 
-## اعتبارها
+## قدردانی
 
-"مقدمه‌ای بر پیش‌بینی سری‌های زمانی" با ⚡️ توسط [Francesca Lazzeri](https://twitter.com/frlazzeri) و [Jen Looper](https://twitter.com/jenlooper) نوشته شده است. دفاتر یادداشت برای اولین بار به صورت آنلاین در [مخزن Azure "یادگیری عمیق برای سری‌های زمانی"](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) که در اصل توسط Francesca Lazzeri نوشته شده بود منتشر شدند. درس SVR توسط [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) نوشته شده است.
+«مقدمه‌ای بر پیش‌بینی سری‌های زمانی» با ⚡️ توسط [Francesca Lazzeri](https://twitter.com/frlazzeri) و [Jen Looper](https://twitter.com/jenlooper). دفترچه‌ها نخستین بار به‌صورت آنلاین در [مخزن Azure با عنوان «Deep Learning For Time Series»](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) منتشر شدند؛ این مخزن در ابتدا به‌دست Francesca Lazzeri نوشته شده بود. درس SVR را [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

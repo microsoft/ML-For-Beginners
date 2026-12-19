@@ -1,44 +1,44 @@
-# K-Means clustering
+# Shlukování pomocí K-Means
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-V této lekci se naučíte, jak vytvářet klastery pomocí Scikit-learn a nigerijského hudebního datasetu, který jste importovali dříve. Probereme základy K-Means pro klastrování. Mějte na paměti, že jak jste se naučili v předchozí lekci, existuje mnoho způsobů, jak pracovat s klastery, a metoda, kterou použijete, závisí na vašich datech. Vyzkoušíme K-Means, protože je to nejběžnější technika klastrování. Pojďme začít!
+V této lekci se naučíte vytvářet shluky pomocí knihovny Scikit-learn a datové sady nigerijské hudby, kterou jste importovali dříve. Probereme základy shlukování pomocí algoritmu K-Means. Mějte na paměti, že jak jste se dozvěděli v předchozí lekci, se shluky lze pracovat mnoha způsoby a použitá metoda závisí na vašich datech. Vyzkoušíme K-Means, protože jde o nejběžnější techniku shlukování. Pusťme se do toho!
 
-Pojmy, o kterých se dozvíte:
+Pojmy, které se naučíte:
 
-- Silhouette skóre
+- Siluetové skóre
 - Metoda lokte
-- Inerciální hodnota
-- Variance
+- Inercie
+- Rozptyl
 
 ## Úvod
 
-[K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) je metoda odvozená z oblasti zpracování signálů. Používá se k rozdělení a seskupení dat do 'k' klastrů pomocí série pozorování. Každé pozorování pracuje na seskupení daného datového bodu k nejbližšímu 'průměru', tedy středovému bodu klastru.
+[Shlukování pomocí K-Means](https://wikipedia.org/wiki/K-means_clustering) je metoda odvozená z oblasti zpracování signálů. Používá se k rozdělení a seskupení dat do „k“ shluků na základě řady pozorování. Každé pozorování pomáhá přiřadit daný datový bod k nejbližšímu „průměru“, tedy ke středovému bodu shluku.
 
-Klastery lze vizualizovat jako [Voronoi diagramy](https://wikipedia.org/wiki/Voronoi_diagram), které zahrnují bod (nebo 'semínko') a jeho odpovídající oblast.
+Shluky lze znázornit jako [Voroného diagramy](https://wikipedia.org/wiki/Voronoi_diagram), které obsahují bod (neboli „počáteční bod“) a oblast, která mu odpovídá. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![voroného diagram](../../../../translated_images/cs/voronoi.1dc1613fb0439b95.webp)
 
-> Infografika od [Jen Looper](https://twitter.com/jenlooper)
+> infografika od [Jen Looper](https://twitter.com/jenlooper)
 
-Proces K-Means klastrování [probíhá ve třech krocích](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Proces shlukování pomocí K-Means [probíhá ve třech krocích](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritmus vybere k-počet středových bodů vzorkováním z datasetu. Poté opakuje:
+1. Algoritmus vybere ze sady dat náhodným vzorkováním k středových bodů. Poté opakuje následující kroky:
     1. Přiřadí každý vzorek k nejbližšímu centroidu.
-    2. Vytvoří nové centroidy vypočítáním průměrné hodnoty všech vzorků přiřazených k předchozím centroidům.
-    3. Poté vypočítá rozdíl mezi novými a starými centroidy a opakuje, dokud se centroidy nestabilizují.
+    2. Vytvoří nové centroidy výpočtem průměrné hodnoty všech vzorků přiřazených k předchozím centroidům.
+    3. Poté vypočítá rozdíl mezi novými a původními centroidy a postup opakuje, dokud se poloha centroidů neustálí.
 
-Jednou z nevýhod použití K-Means je nutnost stanovit 'k', tedy počet centroidů. Naštěstí metoda 'lokte' pomáhá odhadnout dobrý výchozí počet 'k'. Za chvíli si ji vyzkoušíte.
+Jednou z nevýhod použití K-Means je, že musíte určit hodnotu „k“, tedy počet centroidů. Naštěstí vám „metoda lokte“ pomůže odhadnout vhodnou počáteční hodnotu „k“. Za chvíli si ji vyzkoušíte.
 
 ## Předpoklady
 
-Budete pracovat v souboru [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb), který obsahuje import dat a předběžné čištění, které jste provedli v minulé lekci.
+V této lekci budete pracovat se souborem [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) který obsahuje import dat a jejich předběžné čištění z předchozí lekce.
 
-## Cvičení - příprava
+## Cvičení – příprava
 
-Začněte tím, že se znovu podíváte na data o písních.
+Nejprve se znovu podívejte na data o skladbách.
 
-1. Vytvořte boxplot, zavolejte `boxplot()` pro každý sloupec:
+1. Vytvořte krabicový graf voláním `boxplot()` pro každý sloupec:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Začněte tím, že se znovu podíváte na data o písních.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Tato data jsou trochu hlučná: při pozorování každého sloupce jako boxplotu můžete vidět odlehlé hodnoty.
+    Tato data jsou trochu zašuměná: když si jednotlivé sloupce zobrazíte jako krabicové grafy, uvidíte odlehlé hodnoty.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/cs/boxplots.8228c29dabd0f292.webp)
 
-Můžete projít dataset a odstranit tyto odlehlé hodnoty, ale to by data značně zredukovalo.
+Mohli byste projít datovou sadu a tyto odlehlé hodnoty odstranit, ale tím by se data značně zredukovala.
 
-1. Prozatím vyberte, které sloupce použijete pro své cvičení klastrování. Vyberte ty s podobnými rozsahy a zakódujte sloupec `artist_top_genre` jako číselná data:
+1. Prozatím vyberte, které sloupce použijete při cvičení se shlukováním. Zvolte sloupce s podobnými rozsahy a zakódujte `artist_top_genre` sloupec jako číselná data:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Můžete projít dataset a odstranit tyto odlehlé hodnoty, ale to by data znač
     y = le.transform(y)
     ```
 
-1. Nyní musíte vybrat, kolik klastrů budete cílit. Víte, že existují 3 hudební žánry, které jsme vyčlenili z datasetu, takže zkusme 3:
+1. Teď musíte určit, na kolik shluků se zaměříte. Víte, že jsme v datové sadě vyčlenili 3 hudební žánry, takže vyzkoušejme 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Můžete projít dataset a odstranit tyto odlehlé hodnoty, ale to by data znač
     y_cluster_kmeans
     ```
 
-Vidíte vytištěné pole s předpovězenými klastery (0, 1 nebo 2) pro každý řádek datového rámce.
+Zobrazí se pole s předpovězenými shluky (0, 1 nebo 2) pro každý řádek datového rámce.
 
-1. Použijte toto pole k výpočtu 'silhouette skóre':
+1. Pomocí tohoto pole vypočítejte „siluetové skóre“:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Vidíte vytištěné pole s předpovězenými klastery (0, 1 nebo 2) pro každý
     score
     ```
 
-## Silhouette skóre
+## Siluetové skóre
 
-Hledejte silhouette skóre blíže k 1. Toto skóre se pohybuje od -1 do 1, a pokud je skóre 1, klastr je hustý a dobře oddělený od ostatních klastrů. Hodnota blízko 0 představuje překrývající se klastery s vzorky velmi blízko rozhodovací hranice sousedních klastrů. [(Zdroj)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Hledejte siluetové skóre blížící se hodnotě 1. Skóre se pohybuje od -1 do 1. Pokud je rovno 1, shluk je hustý a dobře oddělený od ostatních shluků. Hodnota blízká 0 představuje překrývající se shluky, jejichž vzorky leží velmi blízko rozhodovací hranice sousedních shluků. [(Zdroj)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Naše skóre je **.53**, tedy přímo uprostřed. To naznačuje, že naše data nejsou pro tento typ klastrování příliš vhodná, ale pokračujme.
+Naše skóre je **.53**, tedy přesně uprostřed. To naznačuje, že naše data se pro tento typ shlukování příliš nehodí, ale pokračujme.
 
-### Cvičení - vytvoření modelu
+### Cvičení – vytvoření modelu
 
-1. Importujte `KMeans` a začněte proces klastrování.
+1. Importujte `KMeans` a spusťte proces shlukování.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Naše skóre je **.53**, tedy přímo uprostřed. To naznačuje, že naše data 
     
     ```
 
-    Několik částí zde si zaslouží vysvětlení.
+    Několik částí si zaslouží vysvětlení.
 
-    > 🎓 range: Toto jsou iterace procesu klastrování.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Určuje generování náhodných čísel pro inicializaci centroidů." [Zdroj](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "součet čtverců uvnitř klastrů" měří průměrnou čtvercovou vzdálenost všech bodů v rámci klastru od centroidu klastru. [Zdroj](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inerciální hodnota: Algoritmy K-Means se snaží vybrat centroidy tak, aby minimalizovaly 'inerciální hodnotu', "měřítko toho, jak jsou klastery interně koherentní." [Zdroj](https://scikit-learn.org/stable/modules/clustering.html). Hodnota je připojena k proměnné wcss při každé iteraci.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: V [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) můžete použít optimalizaci 'k-means++', která "inicializuje centroidy tak, aby byly (obecně) vzdálené od sebe, což vede pravděpodobně k lepším výsledkům než náhodná inicializace."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
 ### Metoda lokte
 
-Dříve jste předpokládali, že protože jste cílovali 3 hudební žánry, měli byste zvolit 3 klastery. Ale je tomu tak?
+Předpokládali jste, že byste měli zvolit 3 shluky, protože jste se zaměřili na 3 hudební žánry. Je tomu ale skutečně tak?
 
-1. Použijte metodu 'lokte', abyste si byli jistí.
+1. Ověřte to pomocí „metody lokte“.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Dříve jste předpokládali, že protože jste cílovali 3 hudební žánry, m�
     plt.show()
     ```
 
-    Použijte proměnnou `wcss`, kterou jste vytvořili v předchozím kroku, k vytvoření grafu ukazujícího, kde je 'ohyb' v lokti, což naznačuje optimální počet klastrů. Možná to **opravdu jsou** 3!
+    Pomocí `wcss` proměnné, kterou jste vytvořili v předchozím kroku, vytvořte graf zobrazující, kde se nachází „zlom“ křivky lokte, který ukazuje optimální počet shluků. Možná jich **je** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/cs/elbow.72676169eed744ff.webp)
 
-## Cvičení - zobrazení klastrů
+## Cvičení – zobrazení shluků
 
-1. Zkuste proces znovu, tentokrát nastavte tři klastery a zobrazte klastery jako scatterplot:
+1. Zopakujte postup, tentokrát nastavte tři shluky a zobrazte je jako bodový graf:
 
     ```python
     from sklearn.cluster import KMeans
@@ -195,7 +195,7 @@ Dříve jste předpokládali, že protože jste cílovali 3 hudební žánry, m�
     plt.show()
     ```
 
-1. Zkontrolujte přesnost modelu:
+1. Ověřte přesnost modelu:
 
     ```python
     labels = kmeans.labels_
@@ -207,46 +207,48 @@ Dříve jste předpokládali, že protože jste cílovali 3 hudební žánry, m�
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Přesnost tohoto modelu není příliš dobrá a tvar klastrů vám naznačuje proč.
+    Přesnost tohoto modelu není příliš dobrá a tvar shluků napovídá proč. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/cs/clusters.b635354640d8e4fd.webp)
 
-    Tato data jsou příliš nevyvážená, málo korelovaná a mezi hodnotami sloupců je příliš velká variance na to, aby se dobře klastrovala. Ve skutečnosti jsou klastery, které se tvoří, pravděpodobně silně ovlivněny nebo zkresleny třemi kategoriemi žánrů, které jsme definovali výše. To byl proces učení!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    V dokumentaci Scikit-learn můžete vidět, že model jako tento, s klastery, které nejsou příliš dobře vymezené, má problém s 'variancí':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografika ze Scikit-learn
+    ![problem models](../../../../translated_images/cs/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
-## Variance
+## Rozptyl
 
-Variance je definována jako "průměr čtvercových rozdílů od průměru" [(Zdroj)](https://www.mathsisfun.com/data/standard-deviation.html). V kontextu tohoto problému klastrování se jedná o data, kde čísla našeho datasetu mají tendenci se příliš odchylovat od průměru.
+Rozptyl je definován jako „průměr druhých mocnin rozdílů od průměru“ [(Zdroj)](https://www.mathsisfun.com/data/standard-deviation.html). V kontextu tohoto problému shlukování označuje skutečnost, že se hodnoty v naší datové sadě mají tendenci příliš vzdalovat od průměru. 
 
-✅ Toto je skvělý moment k zamyšlení nad všemi způsoby, jak byste mohli tento problém napravit. Upravit data trochu více? Použít jiné sloupce? Použít jiný algoritmus? Tip: Zkuste [škálovat svá data](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) pro jejich normalizaci a otestujte jiné sloupce.
+✅ Teď je skvělá chvíle zamyslet se nad všemi způsoby, jak byste mohli tento problém vyřešit. Ještě trochu upravit data? Použít jiné sloupce? Zvolit jiný algoritmus? Nápověda: zkuste [škálovat data](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) , abyste je normalizovali, a otestujte jiné sloupce.
 
-> Vyzkoušejte tento '[kalkulátor variance](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)', abyste lépe pochopili tento koncept.
+> Vyzkoušejte tuto „[kalkulačku rozptylu](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)“, abyste lépe pochopili tento pojem.
 
 ---
 
 ## 🚀Výzva
 
-Stravte nějaký čas s tímto notebookem a upravujte parametry. Dokážete zlepšit přesnost modelu tím, že data více vyčistíte (například odstraníte odlehlé hodnoty)? Můžete použít váhy, abyste dali větší váhu určitým vzorkům dat. Co dalšího můžete udělat pro vytvoření lepších klastrů?
+Věnujte nějaký čas zkoumání tohoto notebooku a úpravám parametrů. Dokážete zlepšit přesnost modelu důkladnějším vyčištěním dat (například odstraněním odlehlých hodnot)? Můžete pomocí vah přikládat některým vzorkům dat větší důležitost. Co dalšího můžete udělat, abyste vytvořili lepší shluky?
 
-Tip: Zkuste škálovat svá data. V notebooku je komentovaný kód, který přidává standardní škálování, aby se sloupce dat více podobaly z hlediska rozsahu. Zjistíte, že zatímco silhouette skóre klesá, 'ohyb' v grafu lokte se vyhlazuje. To je proto, že ponechání dat neškálovaných umožňuje datům s menší variancí mít větší váhu. Přečtěte si o tomto problému více [zde](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Nápověda: zkuste data škálovat. V notebooku najdete zakomentovaný kód, který přidává standardní škálování, aby se rozsahy hodnot v jednotlivých sloupcích více podobaly. Zjistíte, že siluetové skóre sice klesne, ale „zlom“ v grafu lokte se vyhladí. Je to proto, že neoškálovaná data dávají větší váhu údajům s menším rozptylem. Přečtěte si o tomto problému více [zde](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Podívejte se na simulátor K-Means [jako je tento](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Můžete použít tento nástroj k vizualizaci vzorových datových bodů a určení jejich centroidů. Můžete upravit náhodnost dat, počet klastrů a počet centroidů. Pomáhá vám to získat představu o tom, jak lze data seskupit?
+Podívejte se na simulátor K-Means [například tento](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Pomocí tohoto nástroje můžete vizualizovat vzorové datové body a určit jejich centroidy. Můžete upravovat náhodnost dat, počet shluků i počet centroidů. Pomůže vám to pochopit, jak lze data seskupovat?
 
-Také se podívejte na [tento materiál o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) ze Stanfordu.
+Podívejte se také na [tento materiál o K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) ze Stanfordovy univerzity.
 
-## Zadání
+## Úkol
 
-[Vyzkoušejte různé metody klastrování](assignment.md)
+[Vyzkoušejte různé metody shlukování](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

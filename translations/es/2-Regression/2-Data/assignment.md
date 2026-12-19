@@ -1,14 +1,15 @@
-# Explorando Visualizaciones
+# Exploración de visualizaciones
 
-Existen varias bibliotecas disponibles para la visualización de datos. Crea algunas visualizaciones utilizando los datos de Pumpkin en esta lección con matplotlib y seaborn en un cuaderno de ejemplo. ¿Qué bibliotecas son más fáciles de usar?
-
+Hay varias bibliotecas disponibles para la visualización de datos. Crea algunas visualizaciones con los datos de calabazas de esta lección usando matplotlib y seaborn en un cuaderno de ejemplo. ¿Con cuáles bibliotecas es más fácil trabajar?
 ## Rúbrica
 
-| Criterio | Ejemplar | Adecuado | Necesita Mejora |
-| -------- | --------- | -------- | ---------------- |
-|          | Se presenta un cuaderno con dos exploraciones/visualizaciones         | Se presenta un cuaderno con una exploración/visualización       | No se presenta un cuaderno                 |
+| Criterios | Sobresaliente | Adecuado | Necesita mejorar |
+| -------- | --------- | -------- | ----------------- |
+|          | Se entrega un cuaderno con dos exploraciones/visualizaciones         |   Se entrega un cuaderno con una exploración/visualización       |  No se entrega ningún cuaderno                 |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

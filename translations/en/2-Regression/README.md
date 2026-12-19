@@ -1,9 +1,9 @@
 # Regression models for machine learning
 ## Regional topic: Regression models for pumpkin prices in North America 🎃
 
-In North America, pumpkins are often carved into spooky faces for Halloween. Let's explore more about these intriguing vegetables!
+In North America, pumpkins are often carved into scary faces for Halloween. Let's discover more about these fascinating vegetables!
 
-![jack-o-lanterns](../../../2-Regression/images/jack-o-lanterns.jpg)
+![jack-o-lanterns](../../../translated_images/en/jack-o-lanterns.181c661a9212457d.webp)
 > Photo by <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> on <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## What you will learn
@@ -11,17 +11,17 @@ In North America, pumpkins are often carved into spooky faces for Halloween. Let
 [![Introduction to Regression](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "Regression Introduction video - Click to Watch!")
 > 🎥 Click the image above for a quick introduction video to this lesson
 
-The lessons in this section focus on types of regression within the context of machine learning. Regression models are useful for identifying the _relationship_ between variables. These models can predict values like length, temperature, or age, helping to uncover patterns and relationships as they analyze data points.
+The lessons in this section cover types of regression in the context of machine learning. Regression models can help determine the _relationship_ between variables. This type of model can predict values such as length, temperature, or age, thus uncovering relationships between variables as it analyzes data points.
 
-In this series of lessons, you'll learn the differences between linear and logistic regression, and understand when to use one over the other.
+In this series of lessons, you'll discover the differences between linear and logistic regression, and when you should prefer one over the other.
 
 [![ML for beginners - Introduction to Regression models for Machine Learning](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "ML for beginners - Introduction to Regression models for Machine Learning")
 
 > 🎥 Click the image above for a short video introducing regression models.
 
-In this set of lessons, you'll prepare to start machine learning tasks, including setting up Visual Studio Code to manage notebooks, a common environment for data scientists. You'll explore Scikit-learn, a machine learning library, and build your first models, focusing on regression models in this chapter.
+In this group of lessons, you will get set up to begin machine learning tasks, including configuring Visual Studio Code to manage notebooks, the common environment for data scientists. You will discover Scikit-learn, a library for machine learning, and you will build your first models, focusing on Regression models in this chapter.
 
-> There are helpful low-code tools available to assist you in learning about regression models. Check out [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> There are useful low-code tools that can help you learn about working with regression models. Try [Azure ML for this task](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ### Lessons
 
@@ -33,13 +33,15 @@ In this set of lessons, you'll prepare to start machine learning tasks, includin
 ---
 ### Credits
 
-"ML with regression" was created with ♥️ by [Jen Looper](https://twitter.com/jenlooper)
+"ML with regression" was written with ♥️ by [Jen Looper](https://twitter.com/jenlooper)
 
 ♥️ Quiz contributors include: [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) and [Ornella Altunyan](https://twitter.com/ornelladotcom)
 
-The pumpkin dataset is recommended by [this project on Kaggle](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) and its data is sourced from the [Specialty Crops Terminal Markets Standard Reports](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice) provided by the United States Department of Agriculture. We have added some points related to color based on variety to normalize the distribution. This data is in the public domain.
+The pumpkin dataset is suggested by [this project on Kaggle](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) and its data is sourced from the [Specialty Crops Terminal Markets Standard Reports](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) distributed by the United States Department of Agriculture. We have added some points around color based on variety to normalize the distribution. This data is in the public domain.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

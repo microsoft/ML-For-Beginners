@@ -1,32 +1,32 @@
-# Aikasarjojen ennustaminen Support Vector Regressor -mallilla
+# Aikasarjojen ennustaminen tukivektoriregressiolla
 
-Edellisessä osiossa opit käyttämään ARIMA-mallia aikasarjojen ennustamiseen. Nyt tutustut Support Vector Regressor -malliin, joka on regressiomalli jatkuvien arvojen ennustamiseen.
+Edellisessä oppitunnissa opit käyttämään ARIMA-mallia aikasarjojen ennustamiseen. Nyt tarkastelet tukivektoriregressiomallia, jolla ennustetaan jatkuvia arvoja.
 
-## [Ennakkovisa](https://ff-quizzes.netlify.app/en/ml/) 
+## [Oppituntia edeltävä tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Johdanto
 
-Tässä osiossa opit rakentamaan malleja käyttäen [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) -menetelmää regressiotehtäviin, eli **SVR: Support Vector Regressor**.
+Tällä oppitunnilla tutustut tiettyyn tapaan rakentaa malleja käyttäen [**SVM**: **T**ukivektori **K**one **O**ppimista](https://en.wikipedia.org/wiki/Support-vector_machine) regressioon eli **SVR: tukivektoriregressio**. 
 
 ### SVR aikasarjojen yhteydessä [^1]
 
-Ennen kuin ymmärrät SVR:n merkityksen aikasarjojen ennustamisessa, on tärkeää tuntea seuraavat käsitteet:
+Ennen kuin perehdymme SVR:n merkitykseen aikasarjojen ennustamisessa, tässä on muutamia tärkeitä käsitteitä, jotka sinun on hyvä tuntea:
 
-- **Regressio:** Ohjattu oppimismenetelmä, jolla ennustetaan jatkuvia arvoja annetusta syötedatasta. Tavoitteena on sovittaa käyrä (tai viiva) piirreavaruuteen siten, että se sisältää mahdollisimman monta datapistettä. [Lisätietoa](https://en.wikipedia.org/wiki/Regression_analysis).
-- **Support Vector Machine (SVM):** Ohjattu koneoppimismalli, jota käytetään luokitteluun, regressioon ja poikkeamien tunnistamiseen. Malli muodostaa hypertason piirreavaruuteen, joka toimii luokittelussa rajana ja regressiossa parhaana sovitusviivana. SVM:ssä käytetään yleensä ydinfunktiota (Kernel), joka muuntaa datan korkeampaan ulottuvuuteen, jotta se olisi helpommin eroteltavissa. [Lisätietoa](https://en.wikipedia.org/wiki/Support-vector_machine).
-- **Support Vector Regressor (SVR):** SVM:n tyyppi, joka etsii parhaan sovitusviivan (SVM:n tapauksessa hypertason), joka sisältää mahdollisimman monta datapistettä.
+- **Regressio:** Ohjatun oppimisen menetelmä, jolla ennustetaan jatkuvia arvoja annettujen syötteiden perusteella. Tavoitteena on sovittaa käyrä (tai suora) piirreavaruuteen siten, että se sisältää mahdollisimman monta datapistettä. [Napsauta tästä](https://en.wikipedia.org/wiki/Regression_analysis) saadaksesi lisätietoja.
+- **Tukivektorikone (SVM):** Ohjatun koneoppimisen malli, jota käytetään luokitteluun, regressioon ja poikkeamien tunnistamiseen. Malli on piirreavaruudessa oleva hypertaso, joka toimii luokittelussa rajana ja regressiossa parhaiten sopivana suorana. SVM:ssä ytimen funktiolla muunnetaan tietojoukko yleensä useampiulotteiseen avaruuteen, jotta pisteet voidaan erottaa toisistaan helpommin. [Napsauta tästä](https://en.wikipedia.org/wiki/Support-vector_machine) saadaksesi lisätietoja SVM:istä.
+- **Tukivektoriregressio (SVR):** SVM:n tyyppi, jolla etsitään parhaiten sopiva suora (joka on SVM:ssä hypertaso) ja sisältää mahdollisimman monta datapistettä.
 
 ### Miksi SVR? [^1]
 
-Edellisessä osiossa opit ARIMA-mallista, joka on erittäin menestyksekäs tilastollinen lineaarinen menetelmä aikasarjojen ennustamiseen. Kuitenkin monissa tapauksissa aikasarjadatassa on *epälineaarisuutta*, jota lineaariset mallit eivät pysty mallintamaan. Tällaisissa tilanteissa SVM:n kyky huomioida epälineaarisuus tekee SVR:stä menestyksekkään aikasarjojen ennustamisessa.
+Edellisessä oppitunnissa opit ARIMA-mallista, joka on erittäin toimiva tilastollinen lineaarinen menetelmä aikasarjatietojen ennustamiseen. Monissa tapauksissa aikasarjatiedoissa on kuitenkin *epälineaarisuutta*, jota ei voida mallintaa lineaarisilla malleilla. Tällaisissa tapauksissa SVM:n kyky ottaa huomioon datan epälineaarisuus regressiotehtävissä tekee SVR:stä toimivan menetelmän aikasarjojen ennustamiseen.
 
-## Harjoitus - rakenna SVR-malli
+## Harjoitus – rakenna SVR-malli
 
-Ensimmäiset vaiheet datan valmistelussa ovat samat kuin edellisessä [ARIMA-osiossa](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Datan valmistelun ensimmäiset vaiheet ovat samat kuin edellisessä oppitunnissa, jossa käsiteltiin [ARIMA-mallia](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Avaa tämän osion [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) -kansio ja etsi [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) -tiedosto.[^2]
+Avaa tämän oppitunnin [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) -kansio ja etsi [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) -tiedosto.[^2]
 
-1. Suorita notebook ja tuo tarvittavat kirjastot: [^2]
+1. Suorita muistikirja ja tuo tarvittavat kirjastot:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Avaa tämän osion [_/working_](https://github.com/microsoft/ML-For-Beginners/tr
    from common.utils import load_data, mape
    ```
 
-2. Lataa data `/data/energy.csv` -tiedostosta Pandas-dataframeen ja tarkastele sitä: [^2]
+2. Lataa data `/data/energy.csv` tiedostosta Pandas DataFrameen ja tarkastele sitä:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Piirrä kaikki saatavilla oleva energiadata tammikuusta 2012 joulukuuhun 2014: [^2]
+3. Piirrä kaikki saatavilla olevat energiankulutustiedot tammikuusta 2012 joulukuuhun 2014: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ Avaa tämän osion [_/working_](https://github.com/microsoft/ML-For-Beginners/tr
    plt.show()
    ```
 
-   ![koko data](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![koko data](../../../../translated_images/fi/full-data.a82ec9957e580e97.webp)
 
-   Nyt rakennetaan SVR-malli.
+   Rakennetaan nyt SVR-malli.
 
-### Luo harjoitus- ja testidatasetit
+### Luo koulutus- ja testijoukot
 
-Kun data on ladattu, jaa se harjoitus- ja testidatasetteihin. Muotoile data aikaväleihin perustuvaksi datasetiksi, jota tarvitaan SVR:ää varten. Koulutat mallin harjoitusdatalla. Kun malli on koulutettu, arvioit sen tarkkuutta harjoitusdatalla, testidatalla ja koko datasetillä nähdäksesi kokonaisvaltaisen suorituskyvyn. Varmista, että testidata kattaa ajanjakson, joka on harjoitusdatan jälkeinen, jotta malli ei saa tietoa tulevista ajanjaksoista [^2] (tilanne, jota kutsutaan *ylisovittamiseksi*).
+Jaa tuntikohtaiset lukemat ajan mukaan ennen syöteikkunoiden luomista. Kouluta mallia aiemmilla lukemilla ja testaa sitä myöhemmillä. Lukemien sekoittaminen ennen jakoa voisi johtaa siihen, että malli oppii päivämääristä, jotka olivat ennustehetkellä vielä tulevaisuudessa. [^2]
 
-1. Allokoi kahden kuukauden ajanjakso 1. syyskuuta - 31. lokakuuta 2014 harjoitusdataksi. Testidata sisältää kahden kuukauden ajanjakson 1. marraskuuta - 31. joulukuuta 2014: [^2]
+1. Käytä koulutukseen ajanjaksoa 1. marraskuuta–29. joulukuuta 2014. Jätä viimeiset 48 tuntia, 30. ja 31. joulukuuta, testaukseen: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Visualisoi erot: [^2]
+2. Havainnollista erot: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Kun data on ladattu, jaa se harjoitus- ja testidatasetteihin. Muotoile data aika
    plt.show()
    ```
 
-   ![harjoitus- ja testidata](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![koulutus- ja testidata](../../../../translated_images/fi/train-test.ead0cecbfc341921.webp)
+
+
 
 ### Valmistele data koulutusta varten
 
-Nyt sinun täytyy valmistella data koulutusta varten suodattamalla ja skaalaamalla se. Suodata datasetti sisältämään vain tarvittavat ajanjaksot ja sarakkeet, ja skaalaa data välille 0,1.
+Seuraavaksi valmistele data koulutusta varten suodattamalla ja skaalaamalla se. Suodata tietojoukko sisältämään vain tarvitsemasi ajanjaksot ja sarakkeet sekä skaalaa data niin, että sen arvot ovat välillä 0–1.
 
-1. Suodata alkuperäinen datasetti sisältämään vain edellä mainitut ajanjaksot ja tarvittava sarake 'load' sekä päivämäärä: [^2]
+1. Suodata alkuperäisestä tietojoukosta mukaan vain edellä mainitut ajanjaksot kullekin joukolle sekä tarvittava 'load'-sarake ja päivämäärä: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,7 +111,7 @@ Nyt sinun täytyy valmistella data koulutusta varten suodattamalla ja skaalaamal
    Test data shape:  (48, 1)
    ```
    
-2. Skaalaa harjoitusdata välille (0, 1): [^2]
+2. Skaalaa koulutusdata välille (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
@@ -122,9 +124,9 @@ Nyt sinun täytyy valmistella data koulutusta varten suodattamalla ja skaalaamal
    test['load'] = scaler.transform(test)
    ```
 
-### Luo data aikaväleillä [^1]
+### Luo data aikaväleineen [^1]
 
-SVR:ää varten muunnat syötteen muotoon `[batch, timesteps]`. Muotoile olemassa oleva `train_data` ja `test_data` siten, että niihin lisätään uusi ulottuvuus, joka viittaa aikaväleihin.
+SVR:ää varten muunna syötedata muotoon `[batch, timesteps]`. Muotoile olemassa olevat `train_data` ja `test_data` niin, että mukana on uusi ulottuvuus, joka ilmaisee aikavälit. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Tässä esimerkissä otetaan `timesteps = 5`. Mallin syötteet ovat ensimmäisten neljän aikavälin data, ja ulostulo on viidennen aikavälin data.
+Tässä esimerkissä käytämme arvoa `timesteps = 5`. Mallin syötteitä ovat siis neljän ensimmäisen aikavälin data, ja tulosteena on viidennen aikavälin data.
 
 ```python
 timesteps=5
 ```
 
-Muunna harjoitusdata 2D-tensoriksi käyttäen sisäkkäistä listan ymmärrystä:
+Muunna koulutusdata 2D-tensoriksi sisäkkäisellä listakoostamisella:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Valitse syötteet ja ulostulot harjoitus- ja testidatasta:
+ Valitse syötteet ja tulosteet koulutus- ja testidatasta:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### Toteuta SVR [^1]
 
-Nyt on aika toteuttaa SVR. Lisätietoa toteutuksesta löydät [tästä dokumentaatiosta](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Toteutuksessa noudatetaan seuraavia vaiheita:
+Nyt on aika toteuttaa SVR. Lisätietoja toteutuksesta saat tutustumalla [tähän dokumentaatioon](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Toteutamme mallin seuraavasti:
 
-1. Määrittele malli kutsumalla `SVR()` ja syöttämällä mallin hyperparametrit: kernel, gamma, c ja epsilon
-2. Valmistele malli harjoitusdataa varten kutsumalla `fit()`-funktiota
-3. Tee ennusteita kutsumalla `predict()`-funktiota
+  1. Määritä malli kutsumalla `SVR()` ja välittämällä sille mallin hyperparametrit: kernel, gamma, c ja epsilon
+  2. Valmistele malli koulutusdataa varten kutsumalla `fit()` -funktiota
+  3. Tee ennusteet kutsumalla `predict()` -funktiota
 
-Nyt luodaan SVR-malli. Tässä käytetään [RBF-ydintä](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), ja asetetaan hyperparametrit gamma, C ja epsilon arvoihin 0.5, 10 ja 0.05.
+Luodaan nyt SVR-malli. Käytämme tässä [RBF-ydintä](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel)ja asetamme hyperparametreiksi gamman, C:n ja epsilonin arvot 0,5, 10 ja 0,05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Sovita malli harjoitusdataan [^1]
+#### Sovita malli koulutusdataan [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Tee malliennusteita [^1]
+#### Tee mallin ennusteet [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Olet rakentanut SVR-mallin! Nyt arvioidaan sen suorituskykyä.
+`y_train_pred` sisältää sovitetut arvot eli ennusteet samoille aikaikkunoille, joista malli oppi. `y_test_pred` sisältää 44 erillistä tunnin päähän tehtyä ennustetta. Kussakin käytetään neljää edeltävää **havaittua** kuormitusarvoa, joten kyseessä ei ole yksi 44 tunnin ennuste.
 
 ### Arvioi mallisi [^1]
 
-Arviointia varten skaalaamme datan takaisin alkuperäiseen mittakaavaan. Suorituskyvyn tarkistamiseksi piirrämme alkuperäisen ja ennustetun aikasarjan sekä tulostamme MAPE-tuloksen.
+Arviointia varten palautamme ensin datan alkuperäiseen mittakaavaan. Sen jälkeen tarkastelemme mallin suorituskykyä piirtämällä alkuperäisen ja ennustetun aikasarjan sekä tulostamalla MAPE-arvon.
 
-Skaalaa ennustettu ja alkuperäinen ulostulo:
+Palauta ennustettu ja alkuperäinen tuloste alkuperäiseen mittakaavaan:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Tarkista mallin suorituskyky harjoitus- ja testidatalla [^1]
+#### Tarkista mallin suorituskyky koulutus- ja testidatalla [^1]
 
-Poimimme aikaleimat datasetistä, jotta ne voidaan näyttää x-akselilla. Huomaa, että käytämme ensimmäisiä ```timesteps-1``` arvoja ensimmäisen ulostulon syötteenä, joten ulostulon aikaleimat alkavat vasta sen jälkeen.
+Poimimme tietojoukosta aikaleimat kuvaajan x-akselia varten. Huomaa, että käytämme ensimmäisiä ```timesteps-1``` arvoja ensimmäisen tulosteen syötteinä, joten tulosteen aikaleimat alkavat niiden jälkeen.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Piirrä ennusteet harjoitusdatasta:
+Piirrä koulutusdatan ennusteet:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![harjoitusdatan ennuste](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![koulutusdatan ennuste](../../../../translated_images/fi/train-data-predict.3c4ef4e78553104f.webp)
 
-Tulosta MAPE harjoitusdatasta
+Tulosta koulutusdatan MAPE-arvo
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Piirrä ennusteet testidatasta
+Piirrä testidatan ennusteet
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![testidatan ennuste](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![testidatan ennuste](../../../../translated_images/fi/test-data-predict.8afc47ee7e52874f.webp)
 
-Tulosta MAPE testidatasta
+Tulosta testidatan MAPE-arvo
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Sait erittäin hyvän tuloksen testidatalla!
+Olisiko pelkkä viimeisimmän kuormitusarvon ennustaminen yhtä hyvä tapa? Käytä kussakin testi-ikkunassa neljättä kuormitusarvoa viidennen ennustamiseen. Vertaa tämän vertailutason MAPE-arvoa SVR:n MAPE-arvoon samoilla 44 testitunnilla ja alkuperäisissä kuormitusyksiköissä.
 
-### Tarkista mallin suorituskyky koko datasetillä [^1]
+### Tarkista mallin suorituskyky koko tietojoukolla [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![koko datan ennuste](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![koko datan ennuste](../../../../translated_images/fi/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Erittäin hienot kaaviot, jotka osoittavat mallin hyvän tarkkuuden. Hyvin tehty!
+
+
+Koko aikasarjan kuvaajasta näet, missä mallilta jää kuormituksen muutoksia havaitsematta. Sen MAPE-arvo sisältää koulutusdatan, joten arvioi myöhempien tuntien ennustamista erillisen testituloksen avulla.
 
 ---
 
 ## 🚀Haaste
 
-- Kokeile säätää hyperparametreja (gamma, C, epsilon) mallia luodessasi ja arvioi niiden vaikutusta testidatan tuloksiin. Lisätietoa hyperparametreista löydät [täältä](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Kokeile käyttää erilaisia ydinfunktioita mallissa ja analysoi niiden suorituskykyä datasetillä. Hyödyllinen dokumentti löytyy [täältä](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Kokeile käyttää erilaisia `timesteps`-arvoja, jotta malli voi katsoa taaksepäin ennustetta tehdessään.
+- Kokeile eri asetuksia varaamalla koulutusjakson loppuosa validointia varten. Sovita malli jakson aiempaan osaan ja valitse gamman, C:n ja epsilonin arvot validointituntien avulla. Käytä testijaksoa lopulliseen tarkistukseen vasta valittuasi asetukset. [Lue lisää näistä hyperparametreista](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Kokeile mallissa eri kernel-funktioita ja analysoi niiden suorituskykyä tietojoukossa. Hyödyllinen dokumentti löytyy [täältä](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Kokeile käyttää mallissa eri arvoja parametrille `timesteps` joka määrittää, kuinka pitkältä ajalta malli tarkastelee aiempaa dataa ennustaessaan.
 
-## [Jälkivisa](https://ff-quizzes.netlify.app/en/ml/)
+## [Oppitunnin jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tässä osiossa esiteltiin SVR:n käyttö aikasarjojen ennustamiseen. Lisätietoa SVR:stä löydät [tästä blogista](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Tämä [scikit-learn-dokumentaatio](https://scikit-learn.org/stable/modules/svm.html) tarjoaa kattavamman selityksen SVM:stä yleisesti, [SVR:stä](https://scikit-learn.org/stable/modules/svm.html#regression) ja muista toteutuksen yksityiskohdista, kuten eri [ydinfunktioista](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) ja niiden parametreista.
+Tällä oppitunnilla esiteltiin SVR:n käyttöä aikasarjojen ennustamisessa. Lisätietoja SVR:stä löydät tutustumalla [tähän blogikirjoitukseen](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Tämä [scikit-learn-dokumentaatio](https://scikit-learn.org/stable/modules/svm.html) sisältää kattavamman yleiskatsauksen SVM:istä, [SVR:stä](https://scikit-learn.org/stable/modules/svm.html#regression) sekä muista toteutuksen yksityiskohdista, kuten erilaisista [kernelfunktioista](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) ja niiden parametreista.
 
 ## Tehtävä
 
 [Uusi SVR-malli](assignment.md)
 
-## Kiitokset
 
-[^1]: Tämän osion teksti, koodi ja tulokset on kirjoittanut [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Tämän osion teksti, koodi ja tulokset on otettu [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA) -osiosta
+
+## Tekijät
+
+
+[^1]: Tämän osion teksti, koodi ja tulosteet ovat peräisin käyttäjältä [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Tämän osion teksti, koodi ja tulosteet on poimittu lähteestä [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

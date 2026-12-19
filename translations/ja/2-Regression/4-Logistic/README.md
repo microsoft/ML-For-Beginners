@@ -1,101 +1,101 @@
-# カテゴリを予測するためのロジスティック回帰
+# カテゴリを予測するロジスティック回帰
 
 ![ロジスティック回帰と線形回帰のインフォグラフィック](../../../../translated_images/ja/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [講義前クイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義前のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [このレッスンはRでも利用可能です！](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [このレッスンはRで利用できます!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## はじめに
 
-この回帰分析の最終レッスンでは、基本的な_古典的_機械学習技術の一つであるロジスティック回帰を見ていきます。この手法は、2値のカテゴリを予測するパターンを見つけるために使います。このキャンディはチョコレートか？この病気は伝染性か？この顧客はこの製品を選ぶか？というような予測です。
+回帰について学ぶこの最後のレッスンでは、基本的な _古典的な_ 機械学習の手法の一つであるロジスティック回帰を見ていきます。この手法は、パターンを見つけて二値カテゴリを予測するために使います。このキャンディーはチョコレートか、そうでないか。この病気は感染性があるか、そうでないか。この顧客はこの商品を選ぶか、そうでないか、といったことを予測できます。 
 
-このレッスンで学ぶこと:
+このレッスンでは、次のことを学びます。
 
-- 新しいデータ可視化ライブラリー
-- ロジスティック回帰の技法
+- データ可視化のための新しいライブラリ
+- ロジスティック回帰の手法
 
-✅ このタイプの回帰を使う理解を深めるには、この [Learn モジュール](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott) をご覧ください
+この種の回帰の使い方について理解を深めるには、こちらの [学習モジュール](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## 前提条件
 
-かぼちゃのデータで作業したことで、`Color`という2値カテゴリがあることは十分に理解しています。
+かぼちゃのデータを扱ったことで、扱える二値カテゴリが1つあることが分かるほど、データに慣れてきました。 `Color`.
 
-それを予測するロジスティック回帰モデルを構築しましょう。与えられた変数から、_かぼちゃがどの色である可能性が高いか_（オレンジ 🎃か白 👻か）を予測します。
+いくつかの変数をもとに、 _特定のかぼちゃが何色になりそうか_ (オレンジ 🎃 か白 👻 か).
 
-> なぜ回帰のグループのレッスンで2値分類の話をするのか？それは言語的な便宜のためだけです。ロジスティック回帰は[実際には分類手法](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)であり、線形ベースの分類法だからです。次のレッスングループで他のデータ分類の方法を学びます。
+> 回帰を扱うレッスンのまとまりで、なぜ二値分類について話すのでしょうか。これは言葉の便宜上のことで、ロジスティック回帰は [実際には分類手法](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)だからです。ただし、線形ベースの手法ではあります。次のレッスンのまとまりでは、データを分類するほかの方法を学びます。
 
-## 質問を定義する
+## 問いを定める
 
-ここでは、2値として「白」か「白でない」かで表します。データセットには「縞模様」というカテゴリーもありますが、事例数が少ないため使用しません。欠損値を取り除くと消えてしまいます。
+ここでは、「白」または「白ではない」の二値として表現します。データセットには「縞模様」というカテゴリもありますが、該当するデータが少ないため使いません。いずれにせよ、データセットから欠損値を取り除くと、このカテゴリはなくなります。
 
-> 🎃 面白いことに、白かぼちゃは「ゴースト」かぼちゃと呼ぶことがあります。彫るのが難しいのでオレンジより人気はありませんが見た目はかっこいいです！質問を「ゴーストか否か」に変えることもできます。👻
+> 🎃 ちなみに、白いかぼちゃは「ゴースト」かぼちゃと呼ばれることもあります。彫刻するのはあまり簡単ではないため、オレンジ色のものほど人気はありませんが、見た目はすてきです! つまり、問いを「ゴースト」か「ゴーストではない」と言い換えることもできます。👻
 
 ## ロジスティック回帰について
 
-ロジスティック回帰は、前に学んだ線形回帰といくつか重要な点で異なります。
+ロジスティック回帰は、これまでに学んだ線形回帰とは、いくつかの重要な点で異なります。
 
-[![初心者向けML - 機械学習の分類のためのロジスティック回帰の理解](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "初心者向けML - 機械学習の分類のためのロジスティック回帰の理解")
+[![初心者向け機械学習 - 機械学習の分類におけるロジスティック回帰を理解する](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 上の画像をクリックするとロジスティック回帰の短いビデオ概要がご覧になれます。
+> 🎥 ロジスティック回帰の概要を紹介する短い動画を見るには、上の画像をクリックしてください。
 
-### 2値分類
+### 二値分類
 
-ロジスティック回帰は線形回帰と同じ特徴を提供しません。前者は2値カテゴリ（「白か白でないか」）の予測を行うのに対し、後者は連続値、例えばかぼちゃの産地や収穫時期から「価格がどれだけ上がるか」を予測できます。
+ロジスティック回帰には、線形回帰と同じ機能はありません。前者は二値カテゴリについて予測します。 (「白か白ではないか」) 一方、後者は連続値を予測できます。たとえば、かぼちゃの産地と収穫時期から、 _価格がどの程度上がるか_.
 
 ![かぼちゃ分類モデル](../../../../translated_images/ja/pumpkin-classifier.562771f104ad5436.webp)
-> インフォグラフィック [Dasani Madipalli](https://twitter.com/dasani_decoded) 提供
+> インフォグラフィック作成者： [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### 他の分類
+### その他の分類
 
-ロジスティック回帰には、多項および順序分類もあります：
+ロジスティック回帰には、多項ロジスティック回帰や順序ロジスティック回帰など、ほかの種類もあります。
 
-- <strong>多項分類</strong>は複数のカテゴリを対象にします - 「オレンジ、白、縞模様」。
-- <strong>順序分類</strong>は順序付けられたカテゴリに対応し、かぼちゃのサイズのように（mini, sm, med, lg, xl, xxl）順序がある場合に役立ちます。
+- <strong>多項</strong>, 「オレンジ、白、縞模様」のように、カテゴリが複数ある場合に使います。
+- <strong>順序</strong>, 順序のあるカテゴリを扱います。たとえば、有限個のサイズに分けられたかぼちゃを順番に並べたい場合などに便利です。 (mini、sm、med、lg、xl、xxl).
 
-![多項分類と順序分類の比較](../../../../translated_images/ja/multinomial-vs-ordinal.36701b4850e37d86.webp)
+![多項回帰と順序回帰](../../../../translated_images/ja/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### 変数は必ずしも相関している必要はない
+### 変数間に相関は必須ではない
 
-線形回帰はより相関の強い変数があるほど効果的でしたが、ロジスティック回帰は逆で、変数が一致している必要はありません。このデータは相関がやや弱いので適しています。
+線形回帰では、変数間の相関が強いほど適合しやすかったことを覚えていますか。ロジスティック回帰は逆で、変数が互いに関連している必要はありません。相関がやや弱いこのデータには好都合です。
 
-### 多くのクリーンなデータが必要
+### 大量のクリーンなデータが必要
 
-ロジスティック回帰は多くのデータを使うほど精度が上がります。私たちの小さなデータセットは最適ではないことを念頭に置いてください。
+ロジスティック回帰は、データを多く使うほど正確な結果が得られます。このタスクには小規模なデータセットは最適ではないので、その点に留意してください。
 
-[![初心者向けML - ロジスティック回帰のためのデータ分析と準備](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "初心者向けML - ロジスティック回帰のためのデータ分析と準備")
+[![初心者向け機械学習 - ロジスティック回帰のためのデータ分析と準備](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 上の画像をクリックすると線形回帰のためのデータ準備の短いビデオ概要が見られます
+> 🎥 線形回帰のためのデータ準備を簡単に紹介する動画を見るには、上の画像をクリックしてください
 
-✅ ロジスティック回帰に適したデータの種類を考えてみましょう
+✅ ロジスティック回帰に適したデータの種類について考えてみましょう
 
 ## 演習 - データを整える
 
-まず、欠損値を削除し、一部の列だけ選択してデータを少し清掃しましょう：
+まず、欠損値を削除し、一部の列だけを選択してデータを少し整理します。
 
-1. 以下のコードを追加：
+1. 次のコードを追加してください。
 
     ```python
   
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    新しいデータフレームをのぞいてみましょう：
+    新しいデータフレームをいつでも確認できます。
 
     ```python
     pumpkins.info
     ```
 
-### 可視化 - カテゴリカルプロット
+### 可視化 - カテゴリプロット
 
-ここまでに、[スターターノートブック](./notebook.ipynb)を使って再びかぼちゃのデータを読み込み、`Color`を含む数個の変数を保持するデータセットに整形しました。異なるライブラリでデータフレームを可視化しましょう。[Seaborn](https://seaborn.pydata.org/index.html)はMatplotlibを基盤としており、以前使いました。
+ここまでで、かぼちゃのデータを使った [スターターノートブック](./notebook.ipynb) をもう一度読み込み、いくつかの変数を含むデータセットを保持できるように整理しました。その中には `Color`も含まれています。別のライブラリを使って、ノートブック内のデータフレームを可視化しましょう。 [Seaborn](https://seaborn.pydata.org/index.html)は、先ほど使ったMatplotlibを基盤にしています。 
 
-Seabornにはデータ可視化の便利な手法がいくつかあります。例えば、`Variety`と`Color`ごとの分布をカテゴリカルプロットで比較できます。
+Seabornには、データを可視化する便利な方法がいくつかあります。たとえば、カテゴリプロットで、各 `Variety` と `Color` についてデータの分布を比較できます。
 
-1. `catplot`関数で、このプロットを作ります。かぼちゃデータ`pumpkins`を使い、かぼちゃの各カテゴリ（オレンジか白か）の色指定もします：
+1. 次の関数を使って、このようなプロットを作成します。 `catplot` かぼちゃのデータを使い、 `pumpkins`各かぼちゃカテゴリに色を割り当てて指定します (オレンジ色または白):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seabornにはデータ可視化の便利な手法がいくつかあります。�
     )
     ```
 
-    ![可視化されたデータのグリッド](../../../../translated_images/ja/pumpkins_catplot_1.c55c409b71fea2ec.webp)
+    ![可視化したデータのグリッド](../../../../translated_images/ja/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    データを観察すると、ColorデータがVarietyとどう関係あるか見られます。
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ このカテゴリカルプロットを見て、どんな興味深い探索ができそうですか？
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### データ前処理：特徴量とラベルのエンコーディング
-かぼちゃのデータセットは全て文字列です。カテゴリデータは人間には直感的ですが、機械にはそうではありません。機械学習アルゴリズムは数字が得意です。だからエンコードはとても重要で、情報を失わずにカテゴリデータを数値データに変換します。良いエンコードは良いモデルを作ります。
+### データの前処理：特徴量とラベルのエンコーディング
+かぼちゃのデータセットでは、すべての列に文字列値が含まれています。カテゴリデータは人間にとって直感的ですが、機械にとってはそうではありません。機械学習アルゴリズムは数値を扱うのが得意です。そのため、カテゴリデータを情報を失わずに数値データへ変換できるエンコーディングは、データ前処理の非常に重要な工程です。適切なエンコーディングは、優れたモデルの構築につながります。
 
-特徴量エンコードには主に2種類あります：
+特徴量のエンコーディングには、主に2種類のエンコーダーがあります。
 
-1. 順序エンコーダ：順序付き変数（例えばこのデータセットの`Item Size`列）に適し、各カテゴリを列内の順序に従い番号で表します。
+1. 順序エンコーダー：順序変数に適しています。順序変数とは、データが論理的な順序に従うカテゴリ変数のことで、データセットの `Item Size` 列がその例です。カテゴリごとに数値を割り当てます。この数値は列内でのカテゴリの順序を表します。
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Seabornにはデータ可視化の便利な手法がいくつかあります。�
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. カテゴリエンコーダ：名義変数（`Item Size`以外の特徴量）に適し、ワンホットエンコードで各カテゴリを二進の列で表します。対象のかぼちゃがそのVarietyなら1、それ以外は0です。
+2. カテゴリカルエンコーダー：名義変数に適しています。名義変数とは、データが論理的な順序に従わないカテゴリ変数のことで、データセットの `Item Size` 以外のすべての特徴量がその例です。これはワンホットエンコーディングで、カテゴリごとに二値の列を作ります。つまり、かぼちゃがそのVarietyに属する場合、エンコードされた変数は1となり、それ以外の場合は0となります。
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Seabornにはデータ可視化の便利な手法がいくつかあります。�
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-次に`ColumnTransformer`を使って複数のエンコーダを1ステップにまとめて適用します。
+次に、 `ColumnTransformer` を使って複数のエンコーダーを1つのステップにまとめ、適切な列に適用します。
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Seabornにはデータ可視化の便利な手法がいくつかあります。�
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-ラベルのエンコードにはscikit-learnの`LabelEncoder`クラスを使います。これはラベルを0からn_classes-1（ここでは0と1）の値に正規化するユーティリティクラスです。
+一方、ラベルのエンコードには、scikit-learnの `LabelEncoder` クラスを使います。これはラベルの値が0から n_classes-1 (まで（ここでは0と1）).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ Seabornにはデータ可視化の便利な手法がいくつかあります。�
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-特徴量とラベルをエンコードしたら、新しいデータフレーム`encoded_pumpkins`に結合できます。
+に収まるように正規化するユーティリティクラスです。特徴量とラベルをエンコードしたら、それらを新しいデータフレームにまとめられます。 `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ `Item Size`列に順序エンコーダを使う利点は何ですか？
+✅ 次の列に順序エンコーダーを使う利点は何でしょうか。 `Item Size` 列
 
 ### 変数間の関係を分析する
 
-データを前処理したので、特徴量とラベルの関係を分析しましょう。モデルが特徴量からラベルをどれだけ正確に予測できるか把握できます。
-分析の最良の方法はデータをプロットすることです。再びSeabornの`catplot`関数で、`Item Size`、`Variety`、`Color`の関係をカテゴリカルプロットで可視化します。ここではエンコードした`Item Size`列とエンコードしていない`Variety`列を使います。
+データの前処理が済んだので、特徴量からラベルをどの程度うまく予測できそうかを把握するため、特徴量とラベルの関係を分析できます。
+この種の分析を行う最善の方法は、データをプロットすることです。ここでもSeabornの `catplot` 関数を使って、次の変数間の関係を可視化します。 `Item Size`,  `Variety` と `Color` カテゴリプロットで表示します。データをより適切にプロットするため、エンコード済みの `Item Size` 列と、エンコード前の `Variety` 列を使います。
 
 ```python
     palette = {
@@ -190,15 +190,15 @@ Seabornにはデータ可視化の便利な手法がいくつかあります。�
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![可視化されたcatplot](../../../../translated_images/ja/pumpkins_catplot_2.87a354447880b388.webp)
+![データを可視化したcatplot](../../../../translated_images/ja/pumpkins_catplot_2.87a354447880b388.webp)
 
 ### スウォームプロットを使う
 
-Colorは2値カテゴリ（白か否か）なので、「[専門的な手法](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar)」を使って可視化する必要があります。このカテゴリと他の変数の関係を表現する他の方法もあります。
+Colorは二値カテゴリであるため (白または白ではない)、可視化には「 [専用の方法](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) 」が必要です。このカテゴリとほかの変数との関係を可視化する方法は、ほかにもあります。 
 
-Seabornプロットを使い変数を並べて可視化できます。
+Seabornのプロットを使うと、変数を並べて可視化できます。
 
-1. 「スウォーム」プロットを試して、値の分布を示しましょう：
+1. 値の分布を示すには、「スウォーム」プロットを試してください。
 
     ```python
     palette = {
@@ -208,28 +208,28 @@ Seabornプロットを使い変数を並べて可視化できます。
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![可視化されたデータのスウォーム](../../../../translated_images/ja/swarm_2.efeacfca536c2b57.webp)
+    ![データを可視化したスウォーム](../../../../translated_images/ja/swarm_2.efeacfca536c2b57.webp)
 
-<strong>注意</strong>：上のコードはデータ数が多いため警告を出す場合があります。'size'パラメーターでマーカーのサイズを小さくすると解決しますが、読みやすさが下がることに注意してください。
+<strong>注意</strong>: 上のコードでは、seabornがこれほど多くのデータポイントをスウォームプロットに表示しきれず、警告が発生することがあります。対処法として、「size」パラメーターを使い、マーカーのサイズを小さくできます。ただし、プロットの読みやすさに影響するので注意してください。
 
 
-> **🧮 数学的な解説**
+> **🧮 数式を見てみよう**
 >
-> ロジスティック回帰は[シグモイド関数](https://wikipedia.org/wiki/Sigmoid_function)を使った「最尤推定」の概念に基づいています。プロット上の「シグモイド関数」はS字型をしており、値を0から1の間に写像します。この曲線は「ロジスティック曲線」とも呼ばれます。数式は以下のようになります：
+> ロジスティック回帰は、「最尤法」の概念に基づいており、 [シグモイド関数](https://wikipedia.org/wiki/Sigmoid_function)を使います。プロット上の「シグモイド関数」は「S」字型に見えます。値を受け取り、0から1の範囲の値に変換します。その曲線は「ロジスティック曲線」とも呼ばれます。式は次のとおりです。
 >
 > ![ロジスティック関数](../../../../translated_images/ja/sigmoid.8b7ba9d095c789cf.webp)
 >
-> シグモイドの中点はxの0点にあり、Lは曲線の最大値、kは傾きの急さを示します。関数の出力が0.5より大きければ、そのラベルはバイナリ選択の「1」クラスに分類されます。そうでなければ「0」となります。
+> シグモイド関数の中点はxが0の位置にあり、Lは曲線の最大値、kは曲線の傾きを表します。関数の出力が0.5を超える場合、対象のラベルには二択の「1」が割り当てられます。そうでなければ「0」に分類されます。
 
 ## モデルを構築する
 
-2値分類を見つけるモデル構築はScikit-learnでは驚くほど簡単です。
+二値分類を行うモデルの構築は、Scikit-learnでは驚くほど簡単です。
 
-[![初心者向けML - データの分類のためのロジスティック回帰](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "初心者向けML - データの分類のためのロジスティック回帰")
+[![初心者向け機械学習 - データ分類のためのロジスティック回帰](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 上の画像をクリックすると線形回帰モデル構築の短いビデオ概要が見られます
+> 🎥 線形回帰モデルの構築を簡単に紹介する動画を見るには、上の画像をクリックしてください
 
-1. 分類モデルに使いたい変数を選択し、`train_test_split()`で訓練・テストデータに分割します：
+1. 分類モデルで使う変数を選択し、次を呼び出して訓練セットとテストセットに分割します。 `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -241,7 +241,7 @@ Seabornプロットを使い変数を並べて可視化できます。
     
     ```
 
-2. 訓練データに対して`fit()`を呼び出しモデルを訓練し、その結果を表示します：
+2. 次を呼び出してモデルを訓練し、 `fit()` 訓練データを使って結果を出力します。
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -256,7 +256,7 @@ Seabornプロットを使い変数を並べて可視化できます。
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    モデルのスコアボードを確認しましょう。約1000行のデータしかない割には悪くありません：
+    モデルの評価結果を確認してみましょう。データが約1000行しかないことを考えれば、悪くありません。
 
     ```output
                        precision    recall  f1-score   support
@@ -277,76 +277,75 @@ Seabornプロットを使い変数を並べて可視化できます。
         F1-score:  0.7457627118644068
     ```
 
-## 混同行列でより深く理解する
+## 混同行列による理解の向上
 
-スコアボード報告は[こちらの用語](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report)を印字して得られますが、[混同行列](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix)を使うとモデルの性能をより理解しやすくなります。
+上記の項目を出力して [レポートの内容](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) を確認することもできますが、 [混同行列](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) を使うと、モデルの性能をより簡単に理解できます。
 
-> 🎓 '[混同行列](https://wikipedia.org/wiki/Confusion_matrix)'（あるいは「エラー行列」）とは、モデルの真陽性、偽陽性、真陰性、偽陰性を表す表で、予測精度を測るものです。
+> 🎓 「[混同行列](https://wikipedia.org/wiki/Confusion_matrix)' (または「エラー行列」) は、真陽性・偽陽性・真陰性・偽陰性を表す表で、予測の正確さを評価できます。
 
-1. 混同行列を使うには、`confusion_matrix()`を呼び出します：
+1. 混同行列を使うには、次を呼び出します。 `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    モデルの混同行列を見てみましょう：
+    モデルの混同行列を確認してみましょう。
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-Scikit-learnの混同行列では行（軸0）が実際のラベル、列（軸1）が予測ラベルです。
+Scikit-learnでは、混同行列の行、つまり (軸0) は実際のラベルを表し、列、つまり (軸1) は予測されたラベルを表します。
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-これはどういう意味でしょう？モデルに、かぼちゃの2つのカテゴリ「白」と「白でない」を分類するように依頼されたとします。
+ここで何が起きているのでしょうか。モデルがかぼちゃを「白」と「白ではない」の2つの二値カテゴリに分類するとします。
 
-- モデルがかぼちゃを白でないと予測し、実際も「白でない」なら真陰性で、左上の数字で示されます。
-- モデルがかぼちゃを白と予測し、実際は「白でない」なら偽陽性で、左下の数字で示されます。
-- モデルがかぼちゃを白でないと予測し、実際は「白」なら偽陰性で、右上の数字で示されます。
-- モデルがかぼちゃを白と予測し、実際も「白」なら真陽性で、右下の数字で示されます。
+- モデルがかぼちゃを「白ではない」と予測し、実際にも「白ではない」カテゴリに属する場合、これを真陰性と呼びます。左上の数値がこれにあたります。
+- モデルがかぼちゃを「白」と予測したのに、実際には「白ではない」カテゴリに属する場合、これを偽陰性と呼びます。左下の数値がこれにあたります。 
+- モデルがかぼちゃを「白ではない」と予測したのに、実際には「白」カテゴリに属する場合、これを偽陽性と呼びます。右上の数値がこれにあたります。 
+- モデルがかぼちゃを「白」と予測し、実際にも「白」カテゴリに属する場合、これを真陽性と呼びます。右下の数値がこれにあたります。
 
+お分かりのように、真陽性と真陰性は多く、偽陽性と偽陰性は少ないほうが望ましく、これはモデルの性能がより高いことを示します。
 
-ご想像の通り、真陽性と真陰性の数が多く、偽陽性と偽陰性の数が少ない方が望ましく、これはモデルの性能が良いことを意味します。
+混同行列は適合率や再現率とどう関係するでしょうか。上で出力した分類レポートでは、適合率が (0.85) 、再現率が (0.67).
 
-混同行列は精度（Precision）と再現率（Recall）にどのように関連していますか？上で表示された分類レポートは、精度（0.85）と再現率（0.67）を示していましたね。
-
-精度 = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
+適合率 = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
 再現率 = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ 質問: 混同行列によるとモデルはどうでしたか？ 答え: 悪くはありません。真陰性は十分にありますが、いくつか偽陰性もあります。
+✅ Q: 混同行列によると、モデルの性能はどうでしたか？ A: 悪くありません。真陰性はかなり多い一方、偽陰性もいくつかあります。 
 
-混同行列のTP/TNとFP/FNの対応を使って、以前見た用語を再確認しましょう：
+混同行列のTPの対応関係を使って、先ほど見た用語をもう一度確認しましょう。/TNとFP/FN：
 
-🎓 精度（Precision）: TP/(TP + FP) 検索されたインスタンスのうち関連のあるものの割合（例：どのラベルが正しくラベル付けされたか）
+🎓 適合率：TP/(TP + FP) 検索されたインスタンスのうち、関連性のあるものの割合 (例：正しくラベル付けされたラベルの割合)
 
-🎓 再現率（Recall）: TP/(TP + FN) 検索された関連インスタンスの割合（正しくラベル付けされているかどうかに関わらず）
+🎓 再現率：TP/(TP + FN) 正しくラベル付けされているかどうかにかかわらず、検索された関連インスタンスの割合
 
-🎓 f1スコア: (2 * precision * recall)/(precision + recall) 精度と再現率の加重平均であり、最高は1、最低は0
+🎓 F1スコア： (2 * 適合率 * 再現率)/(適合率 + 再現率) 適合率と再現率の加重平均で、最良は1、最悪は0です
 
-🎓 サポート（Support）: 各ラベルの出現数
+🎓 サポート：検索された各ラベルの出現回数
 
-🎓 精度（Accuracy）: (TP + TN)/(TP + TN + FP + FN) サンプルに対して正確に予測されたラベルの割合。
+🎓 正解率： (TP + TN)/(TP + TN + FP + FN) サンプルに対して正確に予測されたラベルの割合。
 
-🎓 マクロ平均（Macro Avg）: ラベルごとの重みなし平均メトリクスの計算。ラベルの不均衡は考慮しない。
+🎓 マクロ平均：ラベルの不均衡を考慮せず、各ラベルの指標の単純平均を計算したものです。
 
-🎓 重み付き平均（Weighted Avg）: ラベルごとにそのサポート（各ラベルの真のインスタンス数）で重み付けして、不均衡を考慮した平均メトリクスの計算。
+🎓 加重平均：各ラベルの指標の平均を計算したもので、サポート数で重み付けすることでラベルの不均衡を考慮します (各ラベルの真のインスタンス数).
 
-✅ 偽陰性の数を減らしたい場合、どの指標に注目すべきだと思いますか？
+✅ 偽陰性の数を減らしたい場合、どの指標を確認すべきか考えてみましょう。
 
 ## このモデルのROC曲線を可視化する
 
-[![ML for beginners - Analyzing Logistic Regression Performance with ROC Curves](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
+[![初心者向け機械学習 - ROC曲線によるロジスティック回帰の性能分析](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 上の画像をクリックするとROC曲線の短い動画概要を見ることができます
+> 🎥 ROC曲線の概要を紹介する短い動画を見るには、上の画像をクリックしてください
 
-では、いわゆる「ROC」曲線をもう一つ可視化してみましょう：
+いわゆる「ROC」曲線を確認するために、もう1つ可視化を行いましょう。
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -366,34 +365,34 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Matplotlibを使用して、モデルの[受信者操作特性](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc)またはROCをプロットします。ROC曲線は通常、真陽性率と偽陽性率から分類器の出力を視覚的に把握するために使われます。 「ROC曲線は通常Y軸に真陽性率、X軸に偽陽性率を示します。」したがって、曲線の急勾配と中間線と曲線との間の空間が重要であり、急速に上昇して中間線を超える曲線を望みます。今回の場合、最初に偽陽性があり、その後きちんと上昇してラインを超えています：
+Matplotlibを使って、モデルの [受信者動作特性](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) （ROC）をプロットします。ROC曲線は、分類器の出力を真陽性と偽陽性の観点から把握するためによく使われます。「ROC曲線では通常、Y軸に真陽性率、X軸に偽陽性率をとります。」したがって、曲線の傾きと、中点の線と曲線の間の領域が重要です。曲線がすばやく線を越えて上昇することが望まれます。この例では、最初に偽陽性があり、その後、線は適切に上昇して越えています。
 
 ![ROC](../../../../translated_images/ja/ROC_2.777f20cdfc4988ca.webp)
 
-最後に、Scikit-learnの[`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score)を使って実際の「曲線下面積」（AUC）を計算します：
+最後に、Scikit-learnの [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) を使って、実際の「曲線下面積」を計算します (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-結果は `0.9749908725812341` です。AUCは0から1の範囲で、大きなスコアが望ましく、予測が100％正確なモデルはAUCが1になります。この場合、モデルは_かなり良い_と言えます。
+結果は `0.9749908725812341`です。AUCの範囲は0から1なので、スコアは高いほど望ましいです。予測が100%正確なモデルのAUCは1になります。この例では、モデルは _かなり優秀です_. 
 
-今後の分類に関するレッスンで、モデルのスコアを改善するために反復する方法を学びますが、今回はおめでとうございます！これらの回帰のレッスンを修了しました！
+分類に関する今後のレッスンでは、モデルのスコアを改善するための反復方法を学びます。それでは、おめでとうございます! これで回帰のレッスンは完了です!
 
 ---
 ## 🚀チャレンジ
 
-ロジスティック回帰についてはまだまだ解明することがたくさんあります！しかし学ぶ最良の方法は実験することです。このタイプの解析に適したデータセットを見つけてモデルを構築してみましょう。何を学びますか？ヒント: 興味深いデータセットは[ Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets)で探せます。
+ロジスティック回帰については、まだ掘り下げることがたくさんあります! ただし、最良の学習方法は実際に試してみることです。この種の分析に適したデータセットを見つけ、それを使ってモデルを構築してみましょう。何がわかりましたか？ヒント： [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) で興味深いデータセットを探してみましょう。
 
-## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/)
+## [講義後のクイズ](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## 復習と自習
+## 復習と自主学習
 
-[Stanfordのこの論文](https://web.stanford.edu/~jurafsky/slp3/5.pdf)の最初の数ページを読んで、ロジスティック回帰の実用的な利用例を考えてみてください。これまでに学習したタイプの回帰タスクのどちらかにより適したタスクは何でしょうか？どれが最適に働くでしょうか？
+最初の数ページを読んでください： [スタンフォード大学のこの論文](https://web.stanford.edu/~jurafsky/slp3/5.pdf) ロジスティック回帰の実用例について説明しています。これまでに学んだ一方の回帰タスクが、もう一方より適しているのはどのようなタスクでしょうか。どちらが最適でしょうか？
 
-## 課題
+## 課題 
 
-[この回帰を再挑戦する](assignment.md)
+[この回帰のレッスンをもう一度受講する](assignment.md)
 
 ---
 

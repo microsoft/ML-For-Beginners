@@ -1,116 +1,115 @@
-# 聚类介绍
+# 聚类简介
 
-聚类是一种[无监督学习](https://wikipedia.org/wiki/Unsupervised_learning)，假设数据集是无标签的，或者其输入未与预定义输出匹配。它使用各种算法对无标签数据进行排序，并根据数据中察觉到的模式提供分组。
+聚类是一种 [无监督学习](https://wikipedia.org/wiki/Unsupervised_learning) 方法，它假定数据集未标记，或其输入与预定义的输出不匹配。它使用各种算法筛查未标记的数据，并根据从数据中识别出的模式进行分组。 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![PSquare 演唱的《No One Like You》](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 点击上方图片观看视频。在学习机器学习中的聚类时，欣赏一些尼日利亚舞厅音乐 —— 这是PSquare 2014年广受好评的一首歌曲。
+> 🎥 点击上方图片观看视频。学习机器学习中的聚类时，不妨欣赏几首尼日利亚舞厅音乐——这是 PSquare 于 2014 年推出的一首广受好评的歌曲。
 
-## [课前测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课前测验](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
-### 介绍
+### 简介
 
-[聚类](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124)对于数据探索非常有用。让我们看看它是否能帮助发现尼日利亚观众消费音乐的趋势和模式。
+[聚类](https://doi.org/10.1007/978-0-387-30164-8_124) 对于数据探索非常有用。让我们看看它能否帮助我们发现尼日利亚听众消费音乐的趋势和模式。
 
-✅ 花一分钟思考聚类的用途。在现实生活中，当你有一堆洗好的衣服需要分拣家人衣物时，就发生了聚类 🧦👕👖🩲。在数据科学中，当试图分析用户偏好，或确定任何无标签数据集的特征时，就会用到聚类。从某种意义上说，聚类帮助理清混乱，就像整理袜子抽屉一样。
+✅ 花一分钟想想聚类有哪些用途。在现实生活中，每当你面对一堆待洗衣物，需要分拣家人的衣服时 🧦👕👖🩲，就用到了聚类。在数据科学中，分析用户偏好或确定任何未标记数据集的特征时，也会用到聚类。聚类在某种程度上有助于理清混乱，就像整理袜子抽屉一样。
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![机器学习简介](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 点击上方图片观看视频：MIT的John Guttag介绍聚类
+> 🎥 点击上方图片观看视频：MIT 的 John Guttag 将介绍聚类
 
-在专业环境中，聚类可以用于确定市场细分，例如确定不同年龄段购买的商品。另一个应用是异常检测，比如从信用卡交易数据集中检测欺诈。或者你可以用聚类来确定一批医学扫描中的肿瘤。
+在专业场景中，聚类可用于确定市场细分，例如判断哪些年龄群体会购买哪些商品。另一种用途是异常检测，比如从信用卡交易数据集中检测欺诈行为。你也可以用聚类在一批医学扫描图像中识别肿瘤。 
 
-✅ 花一分钟思考你在银行、电商或商业环境中如何遇到过聚类技术。
+✅ 花一分钟想想，你可能在银行、电商或商业场景中如何在实际应用中遇到过聚类。
 
-> 🎓 有趣的是，聚类分析最早源于20世纪30年代的人类学和心理学领域。你能想象它当时是如何被使用的吗？
+> 🎓 有趣的是，聚类分析起源于 20 世纪 30 年代的人类学和心理学领域。你能想象它当时可能如何使用吗？
 
-或者，你可以用聚类来对搜索结果进行分组，比如购物链接、图片或评论。当你拥有一个大型数据集并希望减少维度、进行更细致的分析时，聚类非常有用。这种技术可以用来在构建其他模型之前了解数据。
+或者，你也可以用它对搜索结果进行分组，例如按购物链接、图片或评论分组。当你拥有一个大型数据集，并希望缩减它、再进行更细致的分析时，聚类就很有用。因此，可以在构建其他模型之前，先用这种技术了解数据。
 
-✅ 一旦你的数据被组织成簇（clusters），你就会分配簇ID，这项技术在保护数据隐私时很有用；你可以用簇ID而不是更具揭示性的可识别数据来引用数据点。你能想到其他使用簇ID而非簇中其他元素来标识的原因吗？
+✅ 将数据整理成簇后，你可以为其分配一个簇 ID。这种技术在保护数据集隐私时很有用：你可以用数据点所属的簇 ID 来指代它，而不是使用更容易泄露身份的信息。你能想到还有哪些理由让你用簇 ID，而不是簇中的其他元素来标识它吗？
 
-通过这个[学习模块](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)加深对聚类技术的理解。
-
+通过此 [学习模块深入了解聚类技术](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
 ## 聚类入门
 
-[Scikit-learn提供](https://scikit-learn.org/stable/modules/clustering.html)多种执行聚类的方法。选择哪种取决于你的使用场景。根据文档，每种方法各有优点。这里是Scikit-learn支持的方法及其合适用例的简化表格：
+[Scikit-learn 提供了大量](https://scikit-learn.org/stable/modules/clustering.html) 用于执行聚类的方法。具体选择哪种方法取决于你的使用场景。根据文档，每种方法都有不同的优点。下面是 Scikit-learn 支持的方法及其适用场景的简化表格：
 
-| 方法名称                      | 适用场景                                                               |
+| 方法名称                  | 使用场景                                                               |
 | :--------------------------- | :--------------------------------------------------------------------- |
-| K-Means                      | 通用，归纳式                                                         |
-| 亲和传播（Affinity propagation） | 多个、不均匀簇，归纳式                                                 |
-| Mean-shift                   | 多个、不均匀簇，归纳式                                                 |
-| 谱聚类（Spectral clustering）    | 少数、均匀簇，传导式                                                   |
-| Ward层次聚类                  | 多个、受约束簇，传导式                                                 |
-| 凝聚式聚类（Agglomerative clustering） | 多个、受约束、非欧几里得距离，传导式                                   |
-| DBSCAN                       | 非平坦几何、不均匀簇，传导式                                           |
-| OPTICS                       | 非平坦几何、不均匀且密度可变簇，传导式                                 |
-| 高斯混合（Gaussian mixtures）      | 平坦几何，归纳式                                                       |
-| BIRCH                        | 大型数据集带异常值，归纳式                                             |
+| K-Means                      | 通用、归纳式                                             |
+| 亲和传播         | 多个大小不均的簇、归纳式                                       |
+| 均值漂移                   | 多个大小不均的簇、归纳式                                       |
+| 谱聚类          | 少量大小均匀的簇、转导式                                       |
+| Ward 层次聚类 | 多个受约束的簇、转导式                               |
+| 凝聚聚类     | 多个受约束的簇、非欧几里得距离、转导式               |
+| DBSCAN                       | 非平坦几何、大小不均的簇、转导式                       |
+| OPTICS                       | 非平坦几何、密度不均的簇、转导式 |
+| 高斯混合            | 平坦几何、归纳式                                               |
+| BIRCH                        | 含离群值的大型数据集、归纳式                                 |
 
-> 🎓 聚类的创建方式与如何将数据点归集到组密切相关。让我们解析一些术语：
+> 🎓 聚类的创建方式与我们如何将数据点收集成组密切相关。下面来解释一些术语：
 >
-> 🎓 ['传导式' vs. '归纳式'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 [“转导式”与“归纳式”](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> 传导推断源于观察训练案例直接映射到特定测试案例。归纳推断源于训练案例对应的通用规则，再应用于测试案例。
+> 转导推理是根据观测到的训练样本得出的，这些样本映射到特定的测试样本。归纳推理则是根据训练样本推导出一般规则，然后再将这些规则应用于测试样本。 
 > 
-> 举例：假设你的数据集只有部分标签，有的标记为“唱片”，有的标为“CD”，有的为空白。你的任务是给空白项赋标签。若用归纳方法，训练模型识别“唱片”和“CD”，并把这些标签应用于无标签数据。此方法难以识别“磁带”等新类别。传导方法则通过聚类将相似项分组，再将标签应用于组，比如“圆形音乐物品”和“方形音乐物品”。
+> 举个例子：假设你有一个只经过部分标记的数据集。其中有些是“黑胶唱片”，有些是“CD”，还有些没有标记。你的任务是为未标记的数据补上标签。如果选择归纳式方法，你会训练一个模型来识别“黑胶唱片”和“CD”，然后将这些标签应用于未标记的数据。这种方法难以对实际上是“盒式磁带”的物品进行分类。另一方面，转导式方法在处理这类未知数据时更有效，因为它会将相似的物品归为一组，然后给整组数据贴上标签。在这个例子中，聚类可能会将物品分成“圆形的音乐物品”和“方形的音乐物品”。 
 > 
-> 🎓 ['非平坦' vs. '平坦'几何](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 [“非平坦”与“平坦”几何](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> 源自数学术语，非平坦和平坦几何指用“平坦”（[欧氏](https://wikipedia.org/wiki/Euclidean_geometry)）或“非平坦”（非欧氏）几何方法测量点间距离。
+> 根据数学术语，“非平坦”与“平坦”几何指的是使用“平坦” ([欧几里得](https://wikipedia.org/wiki/Euclidean_geometry)) 或“非平坦” (非欧几里得) 几何方法来测量点之间的距离。 
 >
-> 此处“平坦”指欧几里得几何（部分内容称为“平面”几何），非平坦则指非欧氏几何。几何如何与机器学习相关？作为数学基础的两个领域，必须有统一方式测量簇中点距，根据数据特性选择“平坦”或“非平坦”测量方式。[欧氏距离](https://wikipedia.org/wiki/Euclidean_distance)是点间线段长度，[非欧氏距离](https://wikipedia.org/wiki/Non-Euclidean_geometry)是沿曲线测量距离。若数据可视化为非平面空间，需用专门算法处理。
+>此处的“平坦”指欧几里得几何 (其中一部分会作为“平面”几何来教授)；“非平坦”则指非欧几里得几何。几何学与机器学习有什么关系？这两个领域都以数学为基础，因此必然有一种共同的方法来测量簇中点与点之间的距离；根据数据的性质，可以用“平坦”或“非平坦”的方式来测量。 [欧几里得距离](https://wikipedia.org/wiki/Euclidean_distance) 是两点之间线段的长度。 [非欧几里得距离](https://wikipedia.org/wiki/Non-Euclidean_geometry) 沿曲线测量。如果将数据可视化后发现它似乎不在平面上，你可能需要使用专门的算法来处理它。
 >
 ![平坦与非平坦几何信息图](../../../../translated_images/zh-CN/flat-nonflat.d1c8c6e2a96110c1.webp)
-> 信息图由[Dasani Madipalli](https://twitter.com/dasani_decoded)提供
+> 信息图作者： [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
-> 🎓 ['距离'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
+> 🎓 [“距离”](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> 簇由其距离矩阵定义，如点间距离。距离可通过多种方式测量。欧氏簇基于点值平均，含有“质心”或中心点，距离即为点到质心的距离。非欧氏距离指“簇核”（clustroid），是距离其他点最近的点。簇核定义多样。
+> 簇由其距离矩阵定义，例如点与点之间的距离。距离可以通过几种方式测量。欧几里得簇由点值的平均值定义，并包含一个“质心”或中心点。因此，距离是根据各点到该质心的距离来测量的。非欧几里得距离对应“簇中心点”，即与其他点距离最近的点。簇中心点也可以用不同方式定义。
 > 
-> 🎓 ['受约束'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 [“受约束”](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [受约束聚类](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf)将“半监督”学习引入无监督方法，点间关系标记为“不能链接”或“必须链接”，从而对数据集施加规则。
+> [受约束聚类](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) 将“半监督”学习引入这种无监督方法。点与点之间的关系会被标记为“不能连接”或“必须连接”，从而对数据集施加一些规则。
 >
-> 举例：若算法自由处理无标签或半标签数据，生成的簇质量可能较差。例如上例中簇可能分为“圆形音乐物品”、“方形音乐物品”、“三角形物品”和“饼干”。如果添加约束如“物品必须由塑料制成”，“物品必须能够发出音乐”，可帮助算法做出更优选择。
+>举个例子：如果让算法自由处理一批未标记或部分标记的数据，它生成的簇可能质量不佳。在上面的例子中，簇可能会把“圆形的音乐物品”“方形的音乐物品”“三角形物品”和“饼干”分在一起。如果设置一些约束或规则， (“物品必须由塑料制成”“物品必须能够发出音乐”) 就可以帮助“约束”算法，使其做出更好的选择。
 > 
-> 🎓 密度
+> 🎓“密度”
 > 
-> 噪声数据被视为“密集”的。其内部点间距离审查可显示簇的稠密度或“拥挤”程度，因此需用适当聚类方法分析。[这篇文章](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html)演示了用K-Means与HDBSCAN算法探索具有不均簇密度的噪声数据的差异。
+> “嘈杂”的数据被认为是“密集”的。检查各个簇中的点间距离后，可能会发现密度各不相同，也就是有的簇更“拥挤”。因此，需要使用适当的聚类方法来分析这类数据。 [本文](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) 展示了使用 K-Means 聚类与 HDBSCAN 算法探索密度不均的嘈杂数据集时，两者之间的区别。
 
 ## 聚类算法
 
-聚类算法有100多种，选用取决于数据特性。以下是一些主要算法：
+聚类算法有 100 多种，具体使用哪一种取决于手头数据的性质。下面介绍几种主要算法：
 
-- <strong>层次聚类</strong>。若对象通过与近邻对象的接近性分类，而非远处对象，簇则基于其成员间距离形成。Scikit-learn的凝聚式聚类即为层次聚类。
+- <strong>层次聚类</strong>. 如果根据某个对象与附近对象的接近程度，而不是与较远对象的接近程度来对其分类，就会根据簇中各成员与其他对象之间的距离形成簇。Scikit-learn 的凝聚聚类属于层次聚类。
 
    ![层次聚类信息图](../../../../translated_images/zh-CN/hierarchical.bf59403aa43c8c47.webp)
-   > 信息图由[Dasani Madipalli](https://twitter.com/dasani_decoded)提供
+   > 信息图作者： [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- <strong>质心聚类</strong>。此流行算法需指定“k”（簇数），算法随后确定每簇中心点，收集周边数据。[K-means聚类](https://wikipedia.org/wiki/K-means_clustering)是质心聚类的常见形式。中心点通过最邻近均值确定，故名。簇的平方距离被最小化。
+- <strong>质心聚类</strong>. 这种广受欢迎的算法要求先选择“k”，也就是要形成的簇的数量；之后，算法会确定簇的中心点，并将周围的数据归入该簇。 [K-means 聚类](https://wikipedia.org/wiki/K-means_clustering) 是质心聚类的一种流行算法。中心由最近的均值确定，因此得名。该算法会使簇内的平方距离最小化。
 
    ![质心聚类信息图](../../../../translated_images/zh-CN/centroid.097fde836cf6c918.webp)
-   > 信息图由[Dasani Madipalli](https://twitter.com/dasani_decoded)提供
+   > 信息图作者： [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- <strong>基于分布的聚类</strong>。基于统计建模，通过确定数据点属于某簇的概率并进行分配。高斯混合方法属于此类。
+- <strong>基于分布的聚类</strong>. 基于统计建模，基于分布的聚类会计算某个数据点属于某个簇的概率，并据此分配该数据点。高斯混合方法属于这一类。
 
-- <strong>基于密度的聚类</strong>。通过密度或点间集结区分簇。远离簇的点被视为异常或噪声。DBSCAN、Mean-shift和OPTICS属于此类聚类。
+- <strong>基于密度的聚类</strong>. 根据数据点的密度，或它们彼此聚集的程度，将其分配到各个簇中。远离群体的数据点会被视为离群值或噪声。DBSCAN、Mean-shift 和 OPTICS 都属于这种聚类方法。
 
-- <strong>基于网格的聚类</strong>。对多维数据集构建网格，将数据划分到网格单元中，从而形成簇。
+- <strong>基于网格的聚类</strong>. 对于多维数据集，会先创建一个网格，再将数据划分到网格的各个单元中，从而形成簇。
 
-## 练习 - 对你的数据进行聚类
+## 练习——对数据进行聚类
 
-聚类技术大受益于合适的可视化，让我们先可视化音乐数据开始。本练习帮助我们决定哪种聚类方法最适合此数据特质。
+通过恰当的可视化可以大大提升聚类技术的效果，所以让我们开始可视化音乐数据吧。通过本练习，我们将判断哪些聚类方法最适合这类数据。
 
-1. 打开本文件夹中的[_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb)文件。
+1. 打开此 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) 文件。
 
-1. 导入`Seaborn`包以实现良好的数据可视化。
+1. 导入 `Seaborn` 用于良好数据可视化的软件包。
 
     ```python
     !pip install seaborn
     ```
 
-1. 追加来自[_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv)的歌曲数据。加载包含歌曲信息的数据框。准备好导入库并导出数据进行探索：
+1. 追加来自 [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv)的歌曲数据。加载包含一些歌曲信息的数据框。导入相关库并输出数据，为探索数据做好准备：
 
     ```python
     import matplotlib.pyplot as plt
@@ -120,7 +119,7 @@
     df.head()
     ```
 
-    查看前几行数据：
+    查看数据的前几行：
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -130,7 +129,7 @@
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. 获取关于数据框的一些信息，调用 `info()`：
+1. 通过调用以下内容获取有关数据框的信息 `info()`:
 
     ```python
     df.info()
@@ -164,13 +163,13 @@
     memory usage: 66.4+ KB
     ```
 
-1. 通过调用 `isnull()` 并验证和为0，进行空值的双重检查：
+1. 通过调用以下内容再次检查空值 `isnull()` 并确认总和为 0：
 
     ```python
     df.isnull().sum()
     ```
 
-    一切正常：
+    看起来不错：
 
     ```output
     name                0
@@ -198,22 +197,22 @@
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | 长度      | 人气 | 舞蹈性 | 原声度 | 能量   | 器乐度 | 现场感 | 响度  | 语音性 | 速度      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
-    | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
+    | 计数 | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | 均值  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | 标准差   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | 最小值   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | 最大值   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 如果我们正在使用聚类，作为一种不需要标签数据的无监督方法，为什么我们要用带标签的数据来展示呢？在数据探索阶段，标签很有用，但对于聚类算法的运行并非必需。你完全可以移除列标题，仅用列号来引用数据。
+> 🤔 如果我们使用的是聚类这种不需要标记数据的无监督方法，为什么还要用标签展示这些数据？在数据探索阶段，标签很有用，但聚类算法并不需要标签才能运行。你也可以删除列标题，改用列号来指代数据。 
 
-观察数据的一般值。注意，popularity 可能是‘0’，这说明歌曲没有排名。我们稍后会去除这些数据。
+查看数据的大致取值。请注意，人气可能为“0”，这表示歌曲没有排名。我们很快就会删除这些数据。
 
-1. 使用条形图查找最受欢迎的流派：
+1. 使用条形图找出最受欢迎的流派：
 
     ```python
     import seaborn as sns
@@ -225,13 +224,13 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/zh-CN/popular.9c48d84b3386705f.webp)
+    ![最受欢迎](../../../../translated_images/zh-CN/popular.9c48d84b3386705f.webp)
 
-✅ 如果你想查看更多的顶级值，可以将顶部的 `[:5]` 改为更大的值，或者移除它来查看全部。
+✅ 如果想查看更多排名靠前的值，可以将 top `[:5]` 设为更大的值，或者删除它以查看全部数据。
 
-注意，当顶级流派被描述为‘Missing’时，表示 Spotify 没有对其进行分类，我们应该去除这些数据。
+请注意，如果排名第一的流派显示为“Missing”，那就表示 Spotify 没有对其进行分类，因此我们把它删除。
 
-1. 通过过滤去除缺失数据
+1. 通过筛选来删除缺失数据
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -242,15 +241,17 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-    现在重新检查流派：
+    现在再次检查流派：
 
     ![most popular](../../../../translated_images/zh-CN/all-genres.1d56ef06cefbfcd6.webp)
 
-1. 到目前为止，前三大流派主导着这个数据集。我们重点关注 `afro dancehall`，`afropop` 和 `nigerian pop`，另外过滤掉流行度为0的记录（表示该数据未被分类为有流行度，可以视为噪声）：
+1. 前三大流派在这个数据集中占据了绝大部分。让我们重点关注 `afro dancehall`, `afropop`，以及 `nigerian pop`，另外筛选数据集，删除人气值为 0 的所有项目 (这表示它在数据集中没有被归类为具有人气，因此就我们的目的而言，可以视为噪声):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -258,7 +259,7 @@
     plt.title('Top genres',color = 'blue')
     ```
 
-1. 快速测试数据是否存在特别强的相关性：
+1. 快速检查一下数据之间是否存在特别强的相关性：
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -266,21 +267,21 @@
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/zh-CN/correlation.a9356bb798f5eea5.webp)
+    ![相关性](../../../../translated_images/zh-CN/correlation.a9356bb798f5eea5.webp)
 
-    唯一显著的强相关是 `energy` 和 `loudness`，这并不令人惊讶，因为响亮的音乐通常很有能量。其他相关性相对较弱。观察聚类算法如何挖掘这些数据将会很有趣。
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 请注意，相关性不代表因果关系！我们有相关性的证明，但没有因果关系的证明。这个[有趣的网站](https://tylervigen.com/spurious-correlations)中有一些图示强调了这一观点。
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-该数据集中是否存在在歌曲感知流行度和舞蹈性的某种趋同？一个 FacetGrid 显示，无论流派如何，都有同心圆的排列。难道尼日利亚人的口味对于这个流派的某个舞蹈性水平存在趋同？
+这个数据集中，歌曲的感知人气和舞蹈性是否存在某种趋同现象？FacetGrid 显示，无论流派如何，数据点都排列成同心圆。对于这种流派，尼日利亚人的品味是否会在某个舞蹈性水平上趋于一致？  
 
-✅ 尝试不同的数据点（energy，loudness，speechiness）和更多或不同的音乐流派。你能发现什么？看一下 `df.describe()` 表了解数据点的整体分布。
+✅ 尝试不同的数据点 (能量、响度、语音性) 以及更多或不同的音乐流派。你能发现什么？查看 `df.describe()` 表格，了解数据点的大致分布。
 
 ### 练习 - 数据分布
 
-这三个流派在舞蹈性的感知上是否因流行度不同而显著不同？
+根据人气来看，人们对这三种流派的舞蹈性的感知是否存在显著差异？
 
-1. 检查我们前三大流派的流行度和舞蹈性的分布，分别用给定的x轴和y轴表示。
+1. 沿给定的 x 轴和 y 轴，检查排名前三的流派在人气和舞蹈性方面的数据分布。
 
     ```python
     sns.set_theme(style="ticks")
@@ -292,15 +293,15 @@
     )
     ```
 
-    你可以发现围绕一个整体汇聚点存在同心圆，显示出点的分布。
+    你可以发现数据点围绕一个大致的趋同点形成同心圆，从而展示其分布情况。
 
-    > 🎓 此示例使用 KDE（核密度估计）图表，使用连续概率密度曲线表示数据。这使我们能够解释多个分布的数据。
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    总体来说，三个流派在流行度和舞蹈性方面的大致趋势是相似的。要确定这些松散对齐的数据的聚类将是一项挑战：
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/zh-CN/distribution.9be11df42356ca95.webp)
 
-1. 绘制散点图：
+1. 创建散点图：
 
     ```python
     sns.FacetGrid(df, hue="artist_top_genre", height=5) \
@@ -308,29 +309,29 @@
        .add_legend()
     ```
 
-    使用相同坐标轴的散点图显示了相似的趋同模式
+    使用相同坐标轴绘制散点图，也能看出类似的趋同模式
 
     ![Facetgrid](../../../../translated_images/zh-CN/facetgrid.9b2e65ce707eba1f.webp)
 
-总的来说，对于聚类，你可以使用散点图来展示数据群集，掌握这种可视化方法非常有用。下一节课，我们将使用过滤后的数据并用 k-means 聚类方法发现数据中有趣重叠的群组。
+一般来说，在聚类任务中，你可以用散点图展示数据簇，因此掌握这种可视化方式非常有用。在下一课中，我们将使用这些经过筛选的数据进行 k-means 聚类，从中发现一些以有趣方式相互重叠的群组。
 
 ---
 
 ## 🚀挑战
 
-为下一节课做准备，制作一个关于各种聚类算法的图表，这些算法你可能会在生产环境中发现并使用。聚类试图解决什么样的问题？
+为下一课做准备，请制作一张图表，介绍你可能会在生产环境中发现并使用的各种聚类算法。聚类试图解决哪些类型的问题？
 
-## [课后测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课后测验](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## 复习与自学
+## 复习与自主学习
 
-在应用聚类算法之前，正如我们所学，了解数据集的性质是个好主意。可在[这里](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)阅读更多相关内容。
+正如我们所学，在应用聚类算法之前，最好先了解数据集的性质。关于这个主题的更多内容，请阅读 [此处](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[这篇有用的文章](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/)带你了解在不同数据形状下各种聚类算法的不同表现方式。
+[这篇实用文章](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) 将介绍在不同数据形状下，各种聚类算法的不同表现方式。
 
 ## 作业
 
-[研究其他聚类可视化方法](assignment.md)
+[研究其他用于聚类的可视化方法](assignment.md)
 
 ---
 

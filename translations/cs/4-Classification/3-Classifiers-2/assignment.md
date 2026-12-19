@@ -1,16 +1,18 @@
-# Hra s parametry
+# Práce s parametry
 
 ## Pokyny
 
-Existuje mnoho parametrů, které jsou při práci s těmito klasifikátory nastaveny jako výchozí. Intellisense v VS Code vám může pomoci se v nich zorientovat. Přijměte jednu z technik klasifikace strojového učení z této lekce a znovu natrénujte modely, přičemž upravíte různé hodnoty parametrů. Vytvořte notebook, který vysvětlí, proč některé změny zlepšují kvalitu modelu, zatímco jiné ji zhoršují. Buďte ve své odpovědi podrobní.
+Při práci s těmito klasifikátory je ve výchozím nastavení nastaveno mnoho parametrů. Funkce IntelliSense ve VS Code vám může pomoci je prozkoumat. V této lekci použijte některou z technik strojové klasifikace a znovu natrénujte modely úpravou různých hodnot parametrů. Vytvořte notebook, ve kterém vysvětlíte, proč některé změny zlepšují kvalitu modelu, zatímco jiné ji zhoršují. Odpověď podrobně rozveďte.
 
-## Hodnotící kritéria
+## Hodnoticí kritéria
 
-| Kritérium | Vynikající                                                                                                           | Přiměřené                                             | Vyžaduje zlepšení             |
-| --------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------- |
-|           | Notebook je představen s plně vytvořeným klasifikátorem, jeho parametry jsou upraveny a změny jsou vysvětleny v textových polích | Notebook je částečně představen nebo špatně vysvětlen | Notebook obsahuje chyby nebo nedostatky |
+| Kritéria | Vynikající                                                                                                              | Dostatečné                                              | Vyžaduje zlepšení             |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
+|          | Je předložen notebook s kompletně vytvořeným klasifikátorem, upravenými parametry a vysvětlením změn v textových polích | Notebook je předložen jen částečně nebo je vysvětlení nedostatečné | Notebook obsahuje chyby nebo nedostatky |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

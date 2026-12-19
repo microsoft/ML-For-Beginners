@@ -1,57 +1,57 @@
-# 建立一個美食推薦網頁應用程式
+# 建立美食推薦網頁應用程式
 
-在這節課中，你將使用之前課程中學到的一些技術，並利用這個系列中使用的美味美食數據集，來建立一個分類模型。此外，你還將建立一個小型網頁應用程式，使用已保存的模型，並利用 Onnx 的網頁運行時環境。
+本課堂中，你將運用之前課堂學到的一些技術，以及本系列一直使用的美食資料集，建立一個分類模型。此外，你還會建立一個小型網頁應用程式，使用已儲存的模型，並利用 Onnx 的網頁執行階段。
 
-機器學習最實用的應用之一就是建立推薦系統，而今天你可以邁出這個方向的第一步！
+機器學習最實用的用途之一是建立推薦系統，而你今天便可以踏出這個方向的第一步!
 
-[![展示這個網頁應用程式](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "應用機器學習")
+[![展示這個網頁應用程式](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 點擊上方圖片觀看影片：Jen Looper 使用分類的美食數據建立了一個網頁應用程式
+> 🎥 點擊上方圖片觀看影片：Jen Looper 使用分類後的美食資料建立網頁應用程式
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-在這節課中，你將學到：
+本課堂中，你將學到：
 
-- 如何建立模型並將其保存為 Onnx 模型
+- 如何建立模型並將其儲存為 Onnx 模型
 - 如何使用 Netron 檢查模型
-- 如何在網頁應用程式中使用你的模型進行推理
+- 如何在網頁應用程式中使用模型進行推論
 
 ## 建立你的模型
 
-建立應用型機器學習系統是將這些技術應用於業務系統的重要部分。你可以通過使用 Onnx，將模型嵌入到你的網頁應用程式中（因此在需要時也可以在離線環境中使用）。
+建立應用機器學習系統，是善用這些技術於業務系統的重要一環。你可以在網頁應用程式中使用模型 (因此在需要時於離線環境中使用) 透過 Onnx。
 
-在[之前的課程](../../3-Web-App/1-Web-App/README.md)中，你建立了一個關於 UFO 目擊事件的回歸模型，將其“pickle”保存，並在 Flask 應用程式中使用。雖然這種架構非常實用，但它是一個全棧的 Python 應用程式，而你的需求可能包括使用 JavaScript 應用程式。
+在 [上一課](../../3-Web-App/1-Web-App/README.md)中，你建立了一個關於 UFO 目擊事件的迴歸模型，將其「序列化」（pickle），並在 Flask 應用程式中使用。雖然這種架構很值得了解，但它是一個全端 Python 應用程式，而你的需求可能包括使用 JavaScript 應用程式。 
 
-在這節課中，你可以建立一個基於 JavaScript 的基本推理系統。不過，首先你需要訓練一個模型並將其轉換為 Onnx 格式。
+在本課堂中，你可以建立一個以 JavaScript 為基礎的基本推論系統。不過，首先你需要訓練模型，並將其轉換以供 Onnx 使用。
 
 ## 練習 - 訓練分類模型
 
-首先，使用我們之前清理過的美食數據集來訓練一個分類模型。
+首先，使用我們採用過的清理後美食資料集訓練分類模型。 
 
-1. 開始時導入一些有用的庫：
+1. 首先匯入有用的程式庫：
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    你需要使用 '[skl2onnx](https://onnx.ai/sklearn-onnx/)' 來幫助將 Scikit-learn 模型轉換為 Onnx 格式。
+    你需要「[skl2onnx](https://onnx.ai/sklearn-onnx/)」以協助將 Scikit-learn 模型轉換為 Onnx 格式。
 
-1. 然後，像之前課程中一樣，使用 `read_csv()` 讀取 CSV 文件來處理數據：
+1. 然後，像之前課堂中一樣處理資料，使用 `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. 刪除前兩列不必要的數據，並將剩餘數據保存為 'X'：
+1. 移除最前面的兩個不必要欄位，並將其餘資料儲存為「X」：
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. 將標籤保存為 'y'：
+1. 將標籤儲存為「y」：
 
     ```python
     y = data[['cuisine']]
@@ -59,11 +59,11 @@
     
     ```
 
-### 開始訓練流程
+### 開始訓練程序
 
-我們將使用具有良好準確性的 'SVC' 庫。
+我們會使用準確度良好的「SVC」程式庫。
 
-1. 從 Scikit-learn 導入相關庫：
+1. 從 Scikit-learn 匯入適當的程式庫：
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. 分離訓練集和測試集：
+1. 分開訓練集和測試集，保留類別比例，然後只平衡訓練集：
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. 像之前課程中一樣，建立一個 SVC 分類模型：
+    在分割前套用 SMOTE 可能會造成資料洩漏，並令評估分數虛高。請保持測試集不變：其中應只包含原始食譜，並保留其自然類別分佈。
+
+1. 像上一課一樣建立 SVC 分類模型：
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. 現在，測試你的模型，調用 `predict()`：
+1. 現在測試你的模型，呼叫 `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. 輸出分類報告以檢查模型質量：
+1. 輸出分類報告以檢查模型品質：
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    如我們之前所見，準確性是很好的：
+    以下是原始測試食譜的一份報告範例 (結果可能會因程式庫版本而異):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### 將模型轉換為 Onnx 格式
+### 將模型轉換為 Onnx
 
-確保使用正確的張量數進行轉換。這個數據集列出了 380 種食材，因此你需要在 `FloatTensorType` 中標註這個數字：
+確保使用正確的 Tensor 數量進行轉換。此資料集列出了 380 種食材，因此你需要在 `FloatTensorType`:
 
-1. 使用 380 的張量數進行轉換。
+1. 使用 380 個 Tensor 進行轉換。
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. 創建 onx 並保存為文件 **model.onnx**：
+1. 建立 onx 並將其儲存為檔案 **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@
         f.write(onx.SerializeToString())
     ```
 
-    > 注意，你可以在轉換腳本中傳入[選項](https://onnx.ai/sklearn-onnx/parameterized.html)。在這個例子中，我們將 'nocl' 設為 True，'zipmap' 設為 False。由於這是一個分類模型，你可以選擇移除 ZipMap，它會生成一個字典列表（非必要）。`nocl` 表示是否在模型中包含類別信息。通過將 `nocl` 設為 'True'，可以減小模型的大小。
+    > 請注意，你可以在 [options](https://onnx.ai/sklearn-onnx/parameterized.html) 轉換指令碼中使用。在此例中，我們將 'nocl' 設為 True，並將 'zipmap' 設為 False。由於這是分類模型，你可以選擇移除 ZipMap；它會產生字典清單 (並非必要). `nocl` 是指模型中包含類別資訊。將其設為 `nocl` 'True'，以縮小模型大小。 
 
-運行整個筆記本後，將生成一個 Onnx 模型並保存到這個文件夾中。
+現在執行整個筆記本，便會建立 Onnx 模型並將其儲存至此資料夾。
 
-## 查看你的模型
+## 檢視你的模型
 
-Onnx 模型在 Visual Studio Code 中不太容易查看，但有一個非常好的免費軟體，許多研究人員用來可視化模型，以確保其正確構建。下載 [Netron](https://github.com/lutzroeder/Netron) 並打開你的 model.onnx 文件。你可以看到你的簡單模型被可視化，顯示其 380 個輸入和分類器：
+Onnx 模型在 Visual Studio Code 中不太容易檢視，但有一款非常優秀的免費軟件，許多研究人員都會用它將模型視覺化，以確保模型建構正確。下載 [Netron](https://github.com/lutzroeder/Netron) 並開啟你的 model.onnx 檔案。你可以看到簡單模型的視覺化呈現，列出了 380 個輸入及分類器：
 
-![Netron 可視化](../../../../4-Classification/4-Applied/images/netron.png)
+![Netron 視覺化](../../../../translated_images/zh-MO/netron.a05f39410211915e.webp)
 
-Netron 是一個查看模型的有用工具。
+Netron 是檢視模型的實用工具。
 
-現在你已經準備好在網頁應用程式中使用這個簡單的模型了。讓我們建立一個應用程式，當你查看冰箱並試圖找出哪些剩餘食材可以用來烹飪某種美食時，這個應用程式會派上用場。
+現在你已準備好在網頁應用程式中使用這個精巧的模型。讓我們建立一個應用程式，當你打開雪櫃，想知道可以用剩餘食材的哪些組合烹調某種美食時，它便能派上用場；模型會判斷適合的美食。
 
 ## 建立推薦網頁應用程式
 
-你可以直接在網頁應用程式中使用你的模型。這種架構還允許你在本地甚至離線運行它。首先，在存儲 `model.onnx` 文件的同一文件夾中創建一個 `index.html` 文件。
+你可以直接在網頁應用程式中使用模型。此架構亦讓你可以在本機執行，甚至在需要時離線使用。首先，在儲存 `index.html` 的同一個資料夾中建立 `model.onnx` 檔案。
 
-1. 在這個文件 _index.html_ 中，添加以下標記：
+1. 在此檔案中 _index.html_, 加入以下標記：
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Netron 是一個查看模型的有用工具。
     </html>
     ```
 
-1. 現在，在 `body` 標籤內添加一些標記，顯示一些反映食材的複選框列表：
+1. 現在，在 `body` 標籤內加入一些標記，以顯示一系列反映不同食材的核取方塊：
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Netron 是一個查看模型的有用工具。
             </div> 
     ```
 
-    注意，每個複選框都有一個值。這反映了數據集中食材所在的索引。例如，蘋果在這個按字母順序排列的列表中位於第五列，因此其值為 '4'（因為我們從 0 開始計數）。你可以查閱 [ingredients spreadsheet](../../../../4-Classification/data/ingredient_indexes.csv) 來找到某個食材的索引。
+    請注意，每個核取方塊都指定了一個值。這反映了該食材在資料集中的索引位置。例如，在這個按字母排列的清單中，Apple 位於第五欄，因此其值為「4」，因為我們從 0 開始計數。你可以查閱 [食材試算表](../../../../4-Classification/data/ingredient_indexes.csv) 以找出特定食材的索引。
 
-    繼續在 index.html 文件中工作，在最後一個閉合的 `</div>` 後添加一個腳本塊，調用模型。
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. 首先，導入 [Onnx Runtime](https://www.onnxruntime.ai/)：
+1. 首先，匯入 [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime 用於在廣泛的硬體平台上運行你的 Onnx 模型，包括優化和使用的 API。
+    > Onnx Runtime 用於讓你能夠在各種硬件平台上執行 Onnx 模型，並提供最佳化功能及可供使用的 API。
 
-1. 一旦運行時環境就緒，你可以調用它：
+1. 安裝好 Runtime 後，你便可以呼叫它：
 
     ```html
     <script>
@@ -276,45 +282,46 @@ Netron 是一個查看模型的有用工具。
     </script>
     ```
 
-在這段代碼中，發生了以下幾件事：
+這段程式碼中有幾項操作：
 
-1. 你創建了一個包含 380 個可能值（1 或 0）的數組，根據是否選中某個食材複選框來設置並發送到模型進行推理。
-2. 你創建了一個複選框數組，以及一個在應用程式啟動時調用的 `init` 函數，用於確定複選框是否被選中。當複選框被選中時，`ingredients` 數組會被修改以反映所選食材。
-3. 你創建了一個 `testCheckboxes` 函數，用於檢查是否有任何複選框被選中。
-4. 當按下按鈕時，你使用 `startInference` 函數，如果有任何複選框被選中，就開始推理。
-5. 推理過程包括：
-   1. 設置模型的異步加載
-   2. 創建一個張量結構，發送到模型
-   3. 創建反映你在訓練模型時創建的 `float_input` 輸入的 'feeds'（你可以使用 Netron 驗證該名稱）
-   4. 將這些 'feeds' 發送到模型並等待響應
+1. 你建立了一個包含 380 個可能值的陣列 (1 或 0) 視乎食材核取方塊是否已勾選而設定，並傳送至模型進行推論。
+2. 你建立了一組核取方塊，以及一種判斷它們是否已勾選的方法，並在一個 `init` 應用程式啟動時呼叫的函式中執行。勾選某個核取方塊時， `ingredients` 陣列會隨之更新，以反映所選食材。
+3. 你建立了一個 `testCheckboxes` 函式，用來檢查是否有任何核取方塊已勾選。
+4. 你會使用 `startInference` 函式，並在按下按鈕時，如果有任何核取方塊已勾選，便開始推論。
+5. 推論程序包括：
+   1. 設定以非同步方式載入模型
+   2. 建立要傳送至模型的 Tensor 結構
+   3. 建立「feeds」，以反映 `float_input` 你訓練模型時建立的輸入 (你可以使用 Netron 確認該名稱)
+   4. 將這些「feeds」傳送至模型並等待回應
 
 ## 測試你的應用程式
 
-在 Visual Studio Code 中打開一個終端會話，進入存放 index.html 文件的文件夾。確保你已全局安裝 [http-server](https://www.npmjs.com/package/http-server)，然後在提示符下輸入 `http-server`。一個本地主機應該會打開，你可以查看你的網頁應用程式。檢查基於不同食材推薦的美食：
+在 index.html 檔案所在的資料夾中，於 Visual Studio Code 開啟終端機工作階段。確保已 [http-server](https://www.npmjs.com/package/http-server) 全域安裝，並在提示字元輸入 `http-server` 。本機主機應會開啟，你便可以檢視網頁應用程式。根據不同食材，查看系統推薦哪種美食：
 
-![食材網頁應用程式](../../../../4-Classification/4-Applied/images/web-app.png)
+![食材網頁應用程式](../../../../translated_images/zh-MO/web-app.4c76450cabe20036.webp)
 
-恭喜你，你已經建立了一個帶有幾個字段的“推薦”網頁應用程式。花點時間擴展這個系統吧！
-
+恭喜你，你已建立一個只有幾個欄位的「推薦」網頁應用程式。花點時間擴展此系統!
 ## 🚀挑戰
 
-你的網頁應用程式非常簡單，因此繼續使用 [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) 數據中的食材及其索引來擴展它。哪些味道組合可以用來創造某個國家的菜餚？
+你的網頁應用程式非常簡單，因此請使用 [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) 資料中的食材及其索引繼續擴展應用程式。哪些風味組合適合烹調某種國家的菜式？
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## 回顧與自學
+## 回顧及自學
 
-雖然這節課只是簡單介紹了如何為食材創建推薦系統，但這個機器學習應用領域有非常豐富的例子。閱讀更多關於這些系統如何構建的內容：
+本課堂只是簡單介紹了為食材建立推薦系統的用途，但這是機器學習應用中案例非常豐富的領域。閱讀更多有關這些系統如何建構的內容：
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## 作業
+## 作業 
 
-[建立一個新的推薦系統](assignment.md)
+[建立新的推薦系統](assignment.md)
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對於因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

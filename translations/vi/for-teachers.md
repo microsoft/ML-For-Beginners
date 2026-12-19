@@ -1,26 +1,28 @@
-## Dành cho Giảng viên
+## Dành cho nhà giáo dục
 
-Bạn có muốn sử dụng chương trình học này trong lớp học của mình không? Xin cứ thoải mái!
+Bạn có muốn sử dụng chương trình học này trong lớp của mình không? Cứ tự nhiên!
 
-Thực ra bạn có thể sử dụng nó ngay trong GitHub bằng cách sử dụng GitHub Classroom.
+Thực ra, bạn có thể sử dụng chương trình ngay trong GitHub bằng cách dùng GitHub Classroom.
 
-Để làm điều đó, hãy sao chép kho lưu trữ này. Bạn sẽ cần tạo một kho lưu trữ cho mỗi bài học, vì vậy bạn sẽ cần tách từng thư mục thành một kho lưu trữ riêng biệt. Bằng cách đó, [GitHub Classroom](https://classroom.github.com/classrooms) có thể nhận từng bài học một cách riêng biệt.
+Để làm vậy, hãy tạo một fork của repo này. Bạn sẽ cần tạo một repo cho mỗi bài học, nên cần trích xuất từng thư mục thành một repo riêng. Như vậy, [GitHub Classroom](https://classroom.github.com/classrooms) có thể nhận diện từng bài học riêng biệt. 
 
-Những [hướng dẫn đầy đủ này](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sẽ giúp bạn hiểu cách thiết lập lớp học.
+Những [hướng dẫn đầy đủ này](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sẽ giúp bạn hình dung cách thiết lập lớp học.
 
-## Sử dụng kho lưu trữ như hiện tại
+## Sử dụng repo như hiện có
 
-Nếu bạn muốn sử dụng kho lưu trữ này như hiện tại, không dùng GitHub Classroom, điều đó cũng có thể làm được. Bạn sẽ cần thông báo cho học sinh biết bài học nào để cùng làm.
+Bạn cũng có thể sử dụng repo này như hiện tại mà không cần dùng GitHub Classroom. Bạn cần trao đổi với học viên về bài học mà cả lớp sẽ cùng thực hiện.
 
-Trong định dạng trực tuyến (Zoom, Teams, hay các nền tảng khác), bạn có thể tạo các phòng nhóm nhỏ cho phần kiểm tra, và hướng dẫn học sinh để giúp các em sẵn sàng học. Sau đó mời học sinh làm bài kiểm tra và gửi câu trả lời của họ dưới dạng 'vấn đề' vào một thời điểm nhất định. Bạn cũng có thể làm tương tự với các bài tập, nếu bạn muốn học sinh làm việc nhóm công khai.
+Đối với các notebook Python, hãy yêu cầu học viên dùng Python 3.11 trở lên và cài đặt các gói của khóa học từ thư mục gốc của repo bằng lệnh `python -m pip install -r requirements.txt`. Đối với các bài học R, hãy cài đặt các gói được liệt kê trong `r-packages.txt` bằng lệnh `pak`; [hướng dẫn Bắt đầu](README.md#getting-started) có các lệnh cho cả hai môi trường. Một số bài học cũng cần bộ dữ liệu hoặc gói bổ sung được liệt kê trong README của bài học đó.
 
-Nếu bạn ưa thích một định dạng riêng tư hơn, hãy yêu cầu học sinh fork chương trình học từng bài một vào kho lưu trữ riêng của các em trên GitHub dưới dạng kho lưu trữ riêng tư, và cấp quyền truy cập cho bạn. Sau đó các em có thể hoàn thành bài kiểm tra và bài tập riêng tư rồi gửi cho bạn thông qua các vấn đề trên kho lưu trữ lớp học của bạn.
+Với hình thức học trực tuyến ((Zoom, Teams hoặc nền tảng khác)) bạn có thể tạo các phòng thảo luận cho phần trắc nghiệm và hướng dẫn học viên để giúp họ sẵn sàng học tập. Sau đó, mời học viên làm bài trắc nghiệm và gửi câu trả lời dưới dạng 'issue' vào một thời điểm nhất định. Bạn cũng có thể làm tương tự với bài tập nếu muốn học viên cùng cộng tác công khai.
 
-Có nhiều cách để vận hành hiệu quả trong lớp học trực tuyến. Xin hãy cho chúng tôi biết cách nào phù hợp nhất với bạn!
+Nếu muốn có hình thức riêng tư hơn, hãy yêu cầu học viên tạo fork chương trình học này theo từng bài học vào các repo GitHub riêng tư của họ và cấp quyền truy cập cho bạn. Sau đó, họ có thể làm bài trắc nghiệm và bài tập một cách riêng tư rồi gửi cho bạn qua các issue trên repo lớp học của bạn.
 
-## Xin hãy cho chúng tôi biết ý kiến của bạn!
+Có nhiều cách để triển khai việc này trong lớp học trực tuyến. Hãy cho chúng tôi biết cách nào phù hợp nhất với bạn!
 
-Chúng tôi muốn chương trình học này phù hợp với bạn và học sinh của bạn. Xin hãy cho chúng tôi [phản hồi](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Hãy chia sẻ ý kiến của bạn!
+
+Chúng tôi muốn chương trình học này phù hợp với bạn và học viên của bạn. Hãy gửi cho chúng tôi [ý kiến phản hồi](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

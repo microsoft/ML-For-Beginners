@@ -1,95 +1,100 @@
-# CartPole Uisutamine
+# CartPole’i uisutamine
 
-Probleem, mida me eelmises tunnis lahendasime, võib tunduda mänguline ja mitte eriti elulähedane. Tegelikult see nii ei ole, sest paljud päriselulised probleemid jagavad sama stsenaariumi – näiteks malet või Go-d mängides. Need on sarnased, kuna meil on samuti mängulaud kindlate reeglitega ja **diskreetne olek**.
+Eelmises õppetunnis lahendatud probleem võib tunduda mängulise ülesandena, mis pole päriselus eriti rakendatav. See pole nii, sest paljud päriselu probleemid järgivad sama põhimõtet, sealhulgas male või Go mängimine. Need on sarnased, sest meil on ka mängulaud kindlate reeglitega ja **diskreetne olek**.
 
-## [Eeltesti küsimustik](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Sissejuhatus
 
-Selles tunnis rakendame Q-õppe põhimõtteid probleemile, millel on **jätkuv olek**, st olek, mida kirjeldavad üks või mitu reaalarvu. Me tegeleme järgmise probleemiga:
+Selles õppetunnis rakendame samu Q-õppe põhimõtteid probleemile, millel on **pidev olek**, st olek, mida kirjeldab üks või mitu reaalarvu. Tegeleme järgmise probleemiga:
 
-> **Probleem**: Kui Peeter tahab hundi eest põgeneda, peab ta liikuma kiiremini. Me näeme, kuidas Peeter saab õppida uisutama, täpsemalt tasakaalu hoidma, kasutades Q-õpet.
+> **Probleem**: Kui Peter tahab hundi eest põgeneda, peab ta suutma kiiremini liikuda. Näeme, kuidas Peter saab õppida uisutama ja eelkõige tasakaalu hoidma, kasutades Q-õpet.
 
 ![Suur põgenemine!](../../../../translated_images/et/escape.18862db9930337e3.webp)
 
-> Peeter ja tema sõbrad muutuvad loovaks, et hundi eest põgeneda! Pilt: [Jen Looper](https://twitter.com/jenlooper)
+> Peter ja tema sõbrad mõtlevad välja nutika viisi hundi eest põgenemiseks! Pildi autor [Jen Looper](https://twitter.com/jenlooper)
 
-Kasutame tasakaalu lihtsustatud versiooni, mida tuntakse kui **CartPole** probleem. CartPole maailmas on meil horisontaalne liugur, mis saab liikuda vasakule või paremale, ja eesmärk on hoida vertikaalset posti liuguri peal tasakaalus.
+Kasutame tasakaalustamise lihtsustatud versiooni, mida tuntakse kui **CartPole** probleemi. CartPole’i keskkonnas on horisontaalne alus, mis saab liikuda vasakule või paremale, ja eesmärk on hoida selle peal tasakaalus vertikaalset varrast.
 
-<img alt="CartPole" src="../../../../translated_images/et/cartpole.b5609cc0494a14f7.webp" width="200"/>
+<img alt="a cartpole" src="../../../../translated_images/et/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-## Eeltingimused
+## Eeldused
 
-Selles tunnis kasutame raamatukogu nimega **OpenAI Gym**, et simuleerida erinevaid **keskkondi**. Saate selle tunni koodi käivitada lokaalselt (nt Visual Studio Code'is), sel juhul avaneb simulatsioon uues aknas. Kui käivitate koodi veebis, peate võib-olla koodi veidi kohandama, nagu kirjeldatud [siin](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+Selles õppetunnis kasutame **Gymnasiumi** (pärandina kasutatud OpenAI Gymi hooldatud järglast) erinevate **keskkondade**. Selle õppetunni koodi saab käivitada lokaalselt ((nt Visual Studio Code’is või Jupyter Notebookis))mille korral käivitab keskkonna loomine käsuga `render_mode="human"` simulatsiooni uues aknas. Kui käivitate koodi kuvata või pilvekeskkonnas, jätke treeningu ajal ära `render_mode` või kasutage `render_mode="rgb_array"` kaadrite piltidena salvestamiseks.
 
-## OpenAI Gym
+## Gymnasium
 
-Eelmises tunnis määras mängu reeglid ja oleku meie enda defineeritud `Board` klass. Siin kasutame spetsiaalset **simulatsioonikeskkonda**, mis simuleerib tasakaalu posti füüsikat. Üks populaarsemaid simulatsioonikeskkondi, mida kasutatakse tugevdusõppe algoritmide treenimiseks, on [Gym](https://gym.openai.com/), mida haldab [OpenAI](https://openai.com/). Selle Gymi abil saame luua erinevaid **keskkondi**, alates CartPole simulatsioonist kuni Atari mängudeni.
+Eelmises õppetunnis määrasid mängureeglid ja oleku meie enda loodud `Board` klass. Siin kasutame spetsiaalset **simulatsioonikeskkonda**, mis simuleerib tasakaalustava varda füüsikat. Üks populaarsemaid simulatsiooniteeke tugevdusõppe algoritmide treenimiseks on [Gymnasium](https://gymnasium.farama.org/), mida haldab [Farama Foundation](https://farama.org/)keskkondi **keskkondi**, alates klassikalistest juhtimisülesannetest, nagu CartPole, kuni Atari mängudeni.
 
-> **Märkus**: Teisi OpenAI Gymi keskkondi saate vaadata [siit](https://gym.openai.com/envs/#classic_control).
+> **Märkus**: Teiste klassikaliste juhtimiskeskkondadega saad tutvuda [Gymnasiumi dokumentatsioonis](https://gymnasium.farama.org/environments/classic_control/).
 
-Kõigepealt installime Gymi ja impordime vajalikud teegid (koodiplokk 1):
+Alustame Gymnasiumi installimisega (sealhulgas `classic-control` CartPole’i renderdamiseks vajaliku lisapaketiga) ning impordime vajalikud teegid (koodiplokk 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Harjutus - CartPole keskkonna initsialiseerimine
+## Harjutus – CartPole’i keskkonna lähtestamine
 
-CartPole tasakaalu probleemi lahendamiseks peame initsialiseerima vastava keskkonna. Iga keskkond on seotud:
+CartPole’i tasakaalustamise probleemiga tegelemiseks peame lähtestama vastava keskkonna. Igal keskkonnal on:
 
-- **Vaatlusruumiga**, mis määratleb struktuuri, mille kaudu saame keskkonnast teavet. CartPole probleemi puhul saame posti asukoha, kiiruse ja mõned muud väärtused.
+- **Vaatlusruum** mis määrab keskkonnast saadava teabe struktuuri. CartPole’i probleemi puhul saame teada varda asukoha, kiiruse ja veel mõned väärtused.
 
-- **Tegevusruumiga**, mis määratleb võimalikud tegevused. Meie puhul on tegevusruum diskreetne ja koosneb kahest tegevusest – **vasakule** ja **paremale**. (koodiplokk 2)
+- **Tegevusruum** mis määrab võimalikud tegevused. Meie puhul on tegevusruum diskreetne ja koosneb kahest tegevusest: **vasakule** ja **paremale**. (koodiplokk 2)
 
-1. Initsialiseerimiseks sisestage järgmine kood:
+1. Keskkonna lähtestamiseks kohalikus kuvaaknas edastage `render_mode="human"` käsule `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-Et näha, kuidas keskkond töötab, käivitame lühikese simulatsiooni 100 sammu jooksul. Igal sammul anname ühe tegevuse, mida tuleb teha – selles simulatsioonis valime juhuslikult tegevuse `action_space` hulgast.
+Keskkonna toimimise nägemiseks käivitame lühikese, 100 sammust koosneva simulatsiooni. Igal sammul anname ette ühe tegevuse – selles simulatsioonis valime tegevuse juhuslikult järgmisest `action_space`. 
 
-1. Käivitage allolev kood ja vaadake, mis juhtub.
+1. Käivitage allolev kood ja vaadake, milline on tulemus. Kuna keskkond loodi valikuga `render_mode="human"`, renderdab Gymnasium automaatselt iga sammu – eraldi väljakutset pole vaja teha `env.render()` käsitsi. Lähtestage keskkond alati, kui episood lõpeb (`terminated or truncated`).
 
-    ✅ Pidage meeles, et eelistatav on käivitada see kood lokaalses Python'i installatsioonis! (koodiplokk 3)
+    ✅ Seda koodi on soovitatav käivitada kohalikus Pythoni installatsioonis! (koodiplokk 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Peaksite nägema midagi sarnast sellele pildile:
+    Väljundis peaks olema midagi sellist nagu järgmisel pildil:
 
-    ![tasakaalustamata CartPole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Simulatsiooni ajal peame saama vaatlusi, et otsustada, kuidas tegutseda. Tegelikult tagastab `step` funktsioon praegused vaatlused, tasu funktsiooni ja `done` lipu, mis näitab, kas simulatsiooni jätkamine on mõistlik või mitte: (koodiplokk 4)
+1. Simulatsiooni ajal peame tegevuse valimiseks saama vaatlusi. Gymnasiumis `reset()` tagastab `(observation, info)`ja `step()` tagastab viis väärtust: praegused vaatlused, preemia, `terminated` lipp (varras kukkus või käru väljus piiridest), `truncated` lipp (episood jõudis maksimaalse sammude arvuni)ning `info` sõnastiku. Episood lõpeb siis, kui kumbki järgmistest tingimustest `terminated` või `truncated` on täidetud `True`: (koodiplokk 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    Näete midagi sellist oma märkmiku väljundis:
+    Märkmiku väljundis näete midagi sellist:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -102,97 +107,99 @@ Et näha, kuidas keskkond töötab, käivitame lühikese simulatsiooni 100 sammu
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Simulatsiooni iga sammu jooksul tagastatud vaatlusvektor sisaldab järgmisi väärtusi:
+    Igal simulatsioonisammul tagastatav vaatlusvektor sisaldab järgmisi väärtusi:
     - Käru asukoht
     - Käru kiirus
-    - Posti nurk
-    - Posti pöörlemiskiirus
+    - Varda nurk
+    - Varda pöörlemiskiirus
 
-1. Leidke nende numbrite minimaalne ja maksimaalne väärtus: (koodiplokk 5)
+1. Leiame nende arvude miinimum- ja maksimumväärtused: (koodiplokk 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Samuti võite märgata, et tasu väärtus igal simulatsiooni sammul on alati 1. See on sellepärast, et meie eesmärk on ellu jääda nii kaua kui võimalik, st hoida post mõistlikult vertikaalses asendis võimalikult pika aja jooksul.
+    Samuti võite märgata, et preemia väärtus on igal simulatsioonisammul alati 1. Seda seetõttu, et meie eesmärk on võimalikult kaua ellu jääda ehk hoida varrast võimalikult kaua enam-vähem püstises asendis.
 
-    ✅ Tegelikult loetakse CartPole simulatsioon lahendatuks, kui suudame saavutada keskmise tasu 195 üle 100 järjestikuse katse.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
-## Oleku diskretiseerimine
+## Olekute diskretiseerimine
 
-Q-õppes peame looma Q-tabeli, mis määratleb, mida teha igas olekus. Selleks peab olek olema **diskreetne**, täpsemalt, see peaks sisaldama piiratud arvu diskreetseid väärtusi. Seega peame kuidagi **diskretiseerima** oma vaatlused, kaardistades need piiratud olekute hulgale.
+Q-õppes peame koostama Q-tabeli, mis määrab, mida igas olekus teha. Selleks peab olek olema **diskreetne**, täpsemalt, see peab sisaldama lõplikku arvu diskreetseid väärtusi. Seega peame oma vaatlused kuidagi **diskretiseerima** ja teisendama need lõplikuks olekute hulgaks.
 
 Selleks on mitu võimalust:
 
-- **Jagamine vahemikeks**. Kui teame teatud väärtuse intervalli, saame selle intervalli jagada mitmeks **vahemikuks** ja seejärel asendada väärtuse vahemiku numbriga, kuhu see kuulub. Seda saab teha numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) meetodiga. Sel juhul teame täpselt oleku suurust, kuna see sõltub valitud vahemike arvust.
+- **Jaotamine vahemikeks**. Kui teame mingi väärtuse vahemikku, saame selle jaotada mitmeks **vahemikuks**, ja asendada väärtuse selle vahemiku numbriga, kuhu see kuulub. Seda saab teha numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) meetodi abil. Sel juhul teame oleku suurust täpselt, sest see sõltub digiteerimiseks valitud vahemike arvust.
+  
+✅ Väärtused saab lineaarse interpolatsiooni abil teisendada lõplikku vahemikku, (näiteks vahemikku -20 kuni 20)ja seejärel ümardamisega täisarvudeks teisendada. Nii on oleku suurust veidi keerulisem kontrollida, eriti juhul, kui sisendväärtuste täpsed vahemikud pole teada. Näiteks meie puhul pole kahel väärtusel neljast ülemist/ega alumist piiri, mistõttu võib olekuid olla lõpmatu arv.
 
-✅ Võime kasutada lineaarset interpolatsiooni, et tuua väärtused teatud piiratud intervalli (näiteks -20 kuni 20), ja seejärel teisendada numbrid täisarvudeks, neid ümardades. See annab meile oleku suuruse üle vähem kontrolli, eriti kui me ei tea sisendväärtuste täpseid vahemikke. Näiteks meie puhul ei ole 2-st 4-st väärtusest ülemisi/alumisi piire, mis võib viia lõpmatu arvu olekuteni.
+Meie näites kasutame teist lähenemist. Nagu hiljem näete, võtavad need väärtused hoolimata määratlemata ülemistest/ja alumistest piiridest harva väärtusi väljaspool teatud lõplikke vahemikke. Seega esineb äärmuslike väärtustega olekuid väga harva.
 
-Meie näites kasutame teist lähenemist. Nagu hiljem märkate, hoolimata määramata ülemistest/alumistest piiridest, võtavad need väärtused harva teatud piiratud intervallidest väljapoole jäävaid väärtusi, seega on äärmuslike väärtustega olekud väga haruldased.
-
-1. Siin on funktsioon, mis võtab meie mudelist vaatluse ja toodab 4 täisarvu tuple'i: (koodiplokk 6)
+1. Siin on funktsioon, mis võtab meie mudeli vaatluse ja tagastab neljast täisarvust koosneva enniku: (koodiplokk 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Uurime ka teist diskretiseerimismeetodit, kasutades vahemikke: (koodiplokk 7)
+1. Uurime ka teist diskretiseerimismeetodit, mis kasutab vahemikke: (koodiplokk 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervals of values for each parameter
-    nbins = [20,20,10,10] # number of bins for each parameter
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Käivitame nüüd lühikese simulatsiooni ja vaatleme neid diskreetseid keskkonna väärtusi. Proovige julgelt nii `discretize` kui ka `discretize_bins` ja vaadake, kas on erinevusi.
+1. Käivitame nüüd lühikese simulatsiooni ja vaatame neid keskkonna diskreetseid väärtusi. Proovige soovi korral mõlemat varianti: `discretize` ja `discretize_bins` ning vaadake, kas neil on erinevusi.
 
-    ✅ `discretize_bins` tagastab vahemiku numbri, mis on 0-põhine. Seega sisendmuutuja väärtuste puhul, mis on umbes 0, tagastab see intervalli keskelt numbri (10). `discretize` puhul ei hoolinud me väljundväärtuste vahemikust, lubades neil olla negatiivsed, seega oleku väärtused ei ole nihutatud ja 0 vastab 0-le. (koodiplokk 8)
+    ✅ discretize_bins tagastab vahemiku numbri, mille loendus algab nullist. Seega tagastab sisendmuutuja nullilähedaste väärtuste korral vahemiku keskosa numbri (10). Funktsioonis discretize ei piiranud me väljundväärtuste vahemikku, lubades neil olla negatiivsed. Seetõttu ei nihutata olekuväärtusi ja 0 vastab nullile. (koodiplokk 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Kommenteerige lahti rida, mis algab `env.render`, kui soovite näha, kuidas keskkond täitub. Vastasel juhul saate selle taustal täita, mis on kiirem. Kasutame seda "nähtamatut" täitmist Q-õppe protsessi ajal.
+    ✅ Kuna jätame välja `render_mode`, töötab simulatsioon taustal akent avamata, mis on palju kiirem. Edastage `render_mode="human"` käsule `gym.make` kui soovite jälgida selle käivitamist. Kasutame seda aknata režiimi Q-õppe treeningutsüklis.
 
 ## Q-tabeli struktuur
 
-Eelmises tunnis oli olek lihtne paar numbreid vahemikus 0 kuni 8, mistõttu oli mugav esitada Q-tabelit numpy tensorina kujuga 8x8x2. Kui kasutame vahemike diskretiseerimist, on meie olekuvektori suurus samuti teada, seega saame kasutada sama lähenemist ja esitada oleku massiivina kujuga 20x20x10x10x2 (siin 2 on tegevusruumi dimensioon ja esimesed dimensioonid vastavad vahemike arvule, mida oleme valinud iga vaatlusruumi parameetri jaoks).
+Eelmises õppetunnis oli olek lihtne arvupaar vahemikus 0–8, mistõttu oli mugav esitada Q-tabelit kujuga 8x8x2 numpy tensori abil. Kui kasutame vahemikeks jaotamist, on teada ka olekuvektori suurus. Seega saame kasutada sama lähenemist ja esitada oleku massiivina kujuga 20x20x10x10x2 (kus 2 on tegevusruumi mõõde ja esimesed mõõtmed vastavad vaatluste ruumis iga parameetri jaoks valitud vahemike arvule).
 
-Kuid mõnikord ei ole vaatlusruumi täpsed dimensioonid teada. `discretize` funktsiooni puhul ei pruugi me kunagi olla kindlad, et meie olek jääb teatud piiridesse, sest mõned algsed väärtused ei ole piiratud. Seetõttu kasutame veidi teistsugust lähenemist ja esitame Q-tabeli sõnastikuna.
+Mõnikord pole aga vaatluste ruumi täpsed mõõtmed teada. Funktsiooni `discretize` korral ei saa me kunagi kindlad olla, et olek jääb teatud piiridesse, sest osa algväärtusi pole piiratud. Seetõttu kasutame veidi teistsugust lähenemist ja esitame Q-tabeli sõnastikuna. 
 
-1. Kasutage paari *(olek, tegevus)* sõnastiku võtmena ja väärtus vastaks Q-tabeli kirje väärtusele. (koodiplokk 9)
+1. Kasutage paari *(olek, tegevus)* sõnastiku võtmena ning väärtuseks määrake vastav Q-tabeli kirje väärtus. (koodiplokk 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Siin määratleme ka funktsiooni `qvalues()`, mis tagastab loendi Q-tabeli väärtustest antud oleku jaoks, mis vastab kõigile võimalikele tegevustele. Kui kirje ei ole Q-tabelis olemas, tagastame vaikimisi 0.
+    Siin määratleme ka funktsiooni `qvalues()`, mis tagastab antud oleku kõigile võimalikele tegevustele vastavate Q-tabeli väärtuste loendi. Kui kirjet Q-tabelis pole, tagastame vaikeväärtusena 0.
 
-## Alustame Q-õpet
+## Alustame Q-õppega
 
-Nüüd oleme valmis õpetama Peetrit tasakaalu hoidma!
+Nüüd oleme valmis õpetama Peterit tasakaalu hoidma!
 
 1. Kõigepealt määrame mõned hüperparameetrid: (koodiplokk 10)
 
@@ -203,143 +210,168 @@ Nüüd oleme valmis õpetama Peetrit tasakaalu hoidma!
     epsilon = 0.90
     ```
 
-    Siin on `alpha` **õppemäär**, mis määrab, mil määral peaksime Q-tabeli praeguseid väärtusi igal sammul kohandama. Eelmises tunnis alustasime väärtusega 1 ja vähendasime seejärel `alpha` väärtusi treeningu ajal. Selles näites hoiame selle lihtsuse huvides konstantsena ja saate hiljem katsetada `alpha` väärtuste kohandamist.
+    Siin `alpha` on **õppimiskiirus** mis määrab, kui palju peaksime igal sammul Q-tabeli praeguseid väärtusi kohandama. Eelmises õppetunnis alustasime väärtusega 1 ja vähendasime seejärel `alpha` seda treeningu käigus. Selles näites hoiame selle lihtsuse huvides konstantsena; hiljem võite katsetada `alpha` väärtuste muutmisega.
 
-    `gamma` on **diskontomäär**, mis näitab, mil määral peaksime eelistama tulevast tasu praeguse tasu ees.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` on **uurimise/kasutamise tegur**, mis määrab, kas peaksime eelistama uurimist või kasutamist. Meie algoritmis valime `epsilon` protsendil juhtudest järgmise tegevuse vastavalt Q-tabeli väärtustele ja ülejäänud juhtudel teeme juhusliku tegevuse. See võimaldab meil uurida otsinguruumi piirkondi, mida me pole kunagi varem näinud.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Tasakaalu osas – juhusliku tegevuse valimine (uurimine) toimiks juhusliku löögina vales suunas ja post peaks õppima, kuidas nendest "vigadest" tasakaalu taastada.
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Paranda algoritmi
+### Algoritmi täiustamine
 
-Saame oma algoritmi eelmise tunni põhjal kahel viisil täiustada:
+Saame eelmise õppetunni algoritmi kahel viisil täiustada:
 
-- **Arvuta keskmine kumulatiivne tasu** mitme simulatsiooni jooksul. Trükime progressi iga 5000 iteratsiooni järel ja keskmistame kumulatiivse tasu selle aja jooksul. See tähendab, et kui saame rohkem kui 195 punkti, võime probleemi lahendatuks pidada, isegi kõrgema kvaliteediga kui nõutud.
+- **Arvutage kumulatiivse preemia keskmine**, mitme simulatsiooni põhjal. Kuvame edusamme iga 5000 episoodi järel ning arvutame kumulatiivse preemia keskmise iga 5000 episoodi kaupa. Gymnasiumi `CartPole-v1`keskkonnas võib episood kesta kuni 500 sammu ning registreeritud preemia lävi on **475**.
+  
+- **Arvutage kumulatiivse tulemuse maksimaalne keskmine**, `Qmax`ja salvestame sellele tulemusele vastava Q-tabeli koopia (`Qbest`). Treeningu käigus märkate, et mõnikord hakkab kumulatiivse tulemuse keskmine langema. Soovime säilitada Q-tabeli väärtused, mis vastavad treeningu ajal leitud parimale mudelile.
 
-- **Arvuta maksimaalne keskmine kumulatiivne tulemus**, `Qmax`, ja salvestame Q-tabeli, mis vastab sellele tulemusele. Kui treeningu ajal märkate, et keskmine kumulatiivne tulemus hakkab langema, tahame säilitada Q-tabeli väärtused, mis vastavad treeningu parimale mudelile.
-
-1. Koguge kõik kumulatiivsed tasud igal simulatsioonil `rewards` vektorisse edasiseks joonistamiseks. (koodiplokk 11)
+1. Koguge iga simulatsiooni kõik kumulatiivsed preemiad `rewards` vektorisse, et neid hiljem graafikule kanda. (koodiplokk 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
         # == do the simulation ==
-        while not done:
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # exploitation - chose the action according to Q-Table probabilities
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # exploration - randomly chose the action
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
+
         # == Periodically print results and calculate average reward ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Mida võite nendest tulemustest märgata:
+Tulemustest võite märgata järgmist:
 
-- **Eesmärgile lähedal**. Oleme väga lähedal eesmärgi saavutamisele, saades 195 kumulatiivset tasu üle 100+ järjestikuse simulatsiooni või oleme selle tegelikult saavutanud! Isegi kui saame väiksemaid numbreid, ei tea me seda, sest keskmistame 5000 jooksu jooksul ja ametlikus kriteeriumis on nõutud ainult 100 jooksu.
+- **Treeningu keskmiste võrdlemine lävega**. Treeningu ajal uurime endiselt juhuslikult (`1 - epsilon` osa ajast) ja arvutame keskmise 5000 episoodi põhjal, mistõttu võivad treeningu keskmised olla väiksemad kui õpitud poliitika ahnel hindamisel. Kontrollimaks, kas poliitika saavutab `CartPole-v1`Gymnasiumi preemialäve **475** (500 maksimaalsest sammust), hinnake poliitikat `Qbest` 100 sõltumatu episoodi jooksul ilma uurimiseta.
+  
+- **Preemia hakkab langema**. Mõnikord hakkab preemia langema, mis tähendab, et võime Q-tabelis juba õpitud väärtused halvemate vastu välja vahetada.
 
-- **Tasu hakkab langema**. Mõnikord hakkab tasu langema, mis tähendab, et võime "hävitada" juba õpitud väärtused Q-tabelis väärtustega, mis olukorda halvendavad.
+See nähtus tuleb selgemalt esile, kui joonistame treeningu edenemise graafikule.
 
-See tähelepanek on selgem, kui joonistame treeningu progressi.
+## Treeningu edenemise graafikule kandmine
 
-## Treeningu progressi joonistamine
-
-Treeningu ajal kogusime kumulatiivse tasu väärtuse igal iteratsioonil `rewards` vektorisse. Siin on, kuidas see välja näeb, kui joonistame selle iteratsiooni numbri vastu:
+Treeningu jooksul salvestasime igal iteratsioonil kumulatiivse preemia väärtuse `rewards` vektorisse. Järgmiselt graafikult näete, kuidas see iteratsiooninumbri suhtes välja näeb:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![toores progress](../../../../translated_images/et/train_progress_raw.2adfdf2daea09c59.webp)
+![algne edenemine](../../../../translated_images/et/train_progress_raw.2adfdf2daea09c59.webp)
 
-Sellest graafikust ei ole võimalik midagi järeldada, sest stohhastilise treeningprotsessi olemuse tõttu varieerub treeningseansside pikkus suuresti. Selle graafiku mõistlikumaks muutmiseks saame arvutada **jooksva keskmise** mitme katse jooksul, näiteks 100. Seda saab mugavalt teha `np.convolve` abil: (koodiplokk 12)
+Selle graafiku põhjal ei saa midagi järeldada, sest stohhastilise treeninguprotsessi tõttu varieerub treeninguseansside pikkus suuresti. Graafikust parema ülevaate saamiseks saame arvutada **jooksvat keskmist** katsete seeria põhjal, näiteks 100 katse põhjal. Seda saab mugavalt teha, kasutades `np.convolve`: (koodiplokki 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
-![treeningu progress](../../../../translated_images/et/train_progress_runav.c71694a8fa9ab359.webp)
+![treeningu edenemine](../../../../translated_images/et/train_progress_runav.c71694a8fa9ab359.webp)
 
 ## Hüperparameetrite muutmine
 
-Et õppimine oleks stabiilsem, on mõistlik treeningu ajal mõningaid hüperparameetreid kohandada. Eelkõige:
+Õppimise stabiilsemaks muutmiseks on mõistlik mõnda hüperparameetrit treeningu ajal kohandada. Eelkõige:
 
-- **Õppemäära**, `alpha`, puhul võime alustada väärtustega, mis on lähedased 1-le, ja seejärel seda parameetrit järk-järgult vähendada. Aja jooksul saame Q-tabelis häid tõenäosusväärtusi ja seega peaksime neid veidi kohandama, mitte täielikult uute väärtustega üle kirjutama.
+- **Õppimiskiiruse puhul**, `alpha`, võime alustada väärtustega, mis on 1 lähedal, ja seejärel parameetrit pidevalt vähendada. Aja jooksul saame Q-tabelisse head tõenäosusväärtused ning seetõttu peaksime neid veidi kohandama, mitte neid uute väärtustega täielikult asendama.
 
-- **Suurenda epsilonit**. Võime soovida `epsilon` väärtust aeglaselt suurendada, et uurida vähem ja kasutada rohkem. Tõenäoliselt on mõistlik alustada madalama `epsilon` väärtusega ja liikuda peaaegu 1-ni.
+- **Suurenda epsiloni**. Võime soovida suurendada `epsilon` aeglaselt, et vähem uurida ja rohkem ära kasutada. Tõenäoliselt on mõistlik alustada epsiloni väiksema väärtusega `epsilon`ja tõsta see peaaegu 1-ni.
 
-> **Ülesanne 1**: Mängige hüperparameetrite väärtustega ja vaadake, kas suudate saavutada kõrgema kumulatiivse tasu. Kas jõuate üle 195?
-> **Ülesanne 2**: Probleemi ametlikuks lahendamiseks peate saavutama 195 keskmise tasu 100 järjestikuse jooksu jooksul. Mõõtke seda treeningu ajal ja veenduge, et olete probleemi ametlikult lahendanud!
+> **Ülesanne 1**: Katseta hüperparameetrite väärtustega ja vaata, kas suudad saavutada suurema kumulatiivse tasu. Kui lähedale jõuad `CartPole-v1` tasulävendile 475 (maksimaalselt 500)?
 
-## Tulemust tegevuses näha
+> **Ülesanne 2**: Hinda treenitud poliitikat (`Qbest`) 100 sõltumatu episoodi jooksul (nii, et uurimine on välja lülitatud) ja kontrolli, kas keskmine tasu jõuab `CartPole-v1` lävendini 475!
 
-Oleks huvitav näha, kuidas treenitud mudel tegelikult käitub. Käivitame simulatsiooni ja järgime sama tegevuse valimise strateegiat nagu treeningu ajal, valides tegevusi vastavalt Q-tabeli tõenäosusjaotusele: (koodiplokk 13)
+## Tulemuse nägemine tegevuses
+
+Oleks huvitav näha, kuidas treenitud mudel tegelikult käitub. Käivitame simulatsiooni ja järgime sama tegevuste valimise strateegiat nagu treeningu ajal, valides tegevuse Q-tabelis oleva tõenäosusjaotuse alusel: (koodiplokk 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Peaksite nägema midagi sellist:
+Näed midagi sellist:
 
-![tasakaalu hoidev cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![tasakaalus CartPole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Väljakutse
 
-> **Ülesanne 3**: Siin kasutasime Q-tabeli lõplikku koopiat, mis ei pruugi olla parim. Pidage meeles, et oleme salvestanud parima tulemusega Q-tabeli `Qbest` muutujasse! Proovige sama näidet parima tulemusega Q-tabeliga, kopeerides `Qbest` üle `Q`-sse ja vaadake, kas märkate erinevust.
+> **Ülesanne 3**: Siin kasutasime Q-tabeli viimast koopiat, mis ei pruugi olla parim. Tuleta meelde, et salvestasime parima tulemusega Q-tabeli muutujasse `Qbest` muutuja! Proovi sama näidet parima tulemusega Q-tabeliga, kopeerides selle `Qbest` sellesse `Q` ja vaata, kas märkad erinevust.
 
-> **Ülesanne 4**: Siin me ei valinud igal sammul parimat tegevust, vaid pigem valisime tegevusi vastavalt tõenäosusjaotusele. Kas oleks mõistlikum alati valida parim tegevus, millel on Q-tabelis kõrgeim väärtus? Seda saab teha, kasutades `np.argmax` funktsiooni, et leida tegevuse number, mis vastab kõrgeimale Q-tabeli väärtusele. Rakendage see strateegia ja vaadake, kas see parandab tasakaalu hoidmist.
+> **Ülesanne 4**: Siin ei valinud me igal sammul parimat tegevust, vaid valisime tegevuse vastava tõenäosusjaotuse alusel. Kas oleks mõttekam valida alati parim tegevus, mille Q-tabeli väärtus on suurim? Selleks saab kasutada `np.argmax` funktsiooni, et leida suurimale Q-tabeli väärtusele vastava tegevuse number. Rakenda seda strateegiat ja vaata, kas see parandab tasakaalu hoidmist.
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne test](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Ülesanne
 [Treeni Mountain Car](assignment.md)
 
 ## Kokkuvõte
 
-Oleme nüüd õppinud, kuidas treenida agente saavutama häid tulemusi, pakkudes neile ainult tasufunktsiooni, mis määratleb mängu soovitud oleku, ja andes neile võimaluse intelligentselt otsinguruumi uurida. Oleme edukalt rakendanud Q-õppe algoritmi nii diskreetsete kui ka pidevate keskkondade puhul, kuid diskreetsete tegevustega.
+Oleme nüüd õppinud treenima agente häid tulemusi saavutama, andes neile mängu soovitud olekut määratleva tasufunktsiooni ja võimaluse otsinguruumi arukalt uurida. Oleme Q-õppe algoritmi edukalt rakendanud diskreetsetes ja pidevates keskkondades, kuid diskreetsete tegevustega.
 
-Oluline on uurida ka olukordi, kus tegevusruum on samuti pidev ja kui vaatlusruum on palju keerulisem, näiteks pilt Atari mängu ekraanilt. Selliste probleemide lahendamiseks on sageli vaja kasutada võimsamaid masinõppe tehnikaid, nagu näiteks tehisnärvivõrgud, et saavutada häid tulemusi. Need keerukamad teemad on meie tulevase edasijõudnute AI kursuse fookuses.
+Oluline on uurida ka olukordi, kus tegevusruum on pidev ja vaatlusruum palju keerukam, näiteks Atari mängu ekraanipilt. Selliste probleemide lahendamiseks peame sageli heade tulemuste saavutamiseks kasutama võimsamaid masinõppe tehnikaid, näiteks närvivõrke. Neid keerukamaid teemasid käsitletakse meie peatselt ilmuval edasijõudnutele mõeldud tehisintellekti kursusel.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

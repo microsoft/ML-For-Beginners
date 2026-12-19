@@ -1,16 +1,17 @@
-# Kokeile eri klusterointimenetelmiä
+# Kokeile erilaisia klusterointimenetelmiä
 
 ## Ohjeet
 
-Tässä oppitunnissa opit K-Means-klusteroinnista. Joskus K-Means ei ole sopiva menetelmä datallesi. Luo muistikirja käyttäen joko näiden oppituntien dataa tai muuta dataa (mainitse lähde) ja esitä eri klusterointimenetelmä, joka EI käytä K-Meansia. Mitä opit?
+Tällä oppitunnilla opit K-Means-klusteroinnista. Joskus K-Means ei sovellu dataasi. Luo muistikirja, jossa käytät dataa joko näiltä oppitunneilta tai jostain muualta (muista mainita lähteesi) ja esittele jokin muu klusterointimenetelmä, jossa EI käytetä K-Means-menetelmää. Mitä opit? 
+## Arviointiperusteet
 
-## Arviointikriteerit
-
-| Kriteeri | Erinomainen                                                    | Riittävä                                                             | Parannettavaa                |
-| -------- | -------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
-|          | Muistikirja sisältää hyvin dokumentoidun klusterointimallin    | Muistikirja on esitetty ilman hyvää dokumentaatiota ja/tai keskeneräinen | Keskeneräinen työ on palautettu |
+| Kriteerit | Erinomainen                                                       | Tyydyttävä                                                             | Kaipaa parannusta            |
+| -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+|          | Muistikirjassa esitellään hyvin dokumentoitu klusterointimalli | Muistikirja esitetään ilman hyvää dokumentaatiota ja/tai se on puutteellinen | Puutteellinen työ palautetaan |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

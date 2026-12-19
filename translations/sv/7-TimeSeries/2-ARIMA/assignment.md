@@ -2,15 +2,16 @@
 
 ## Instruktioner
 
-Nu när du har byggt en ARIMA-modell, bygg en ny med färska data (prova en av [dessa dataset från Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Kommentera ditt arbete i en notebook, visualisera data och din modell, och testa dess noggrannhet med hjälp av MAPE.
+Nu när du har byggt en ARIMA-modell bygger du en ny med färska data (prova en av [dessa datamängder från Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html). Dokumentera ditt arbete i en notebook, visualisera data och modellen och testa dess träffsäkerhet med MAPE.
+## Bedömningsmatris
 
-## Bedömningskriterier
-
-| Kriterier | Exemplariskt                                                                                                      | Tillräckligt                                             | Behöver förbättras                  |
-| --------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
-|           | En notebook presenteras med en ny ARIMA-modell som är byggd, testad och förklarad med visualiseringar och angiven noggrannhet. | Den presenterade notebooken är inte kommenterad eller innehåller fel | En ofullständig notebook presenteras |
+| Kriterier | Utmärkt                                                                                                           | Tillräckligt                                                 | Behöver förbättras                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
+|          | En notebook presenteras med en ny ARIMA-modell som har byggts, testats och förklarats med visualiseringar, och där träffsäkerheten anges. | Den presenterade notebooken saknar kommentarer eller innehåller buggar | En ofullständig notebook presenteras |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på sitt ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

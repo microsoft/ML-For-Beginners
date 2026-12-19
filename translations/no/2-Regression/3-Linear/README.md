@@ -1,136 +1,136 @@
-# Lag en regresjonsmodell med Scikit-learn: regresjon på fire måter
+# Bygg en regresjonsmodell med Scikit-learn: regresjon på fire måter
 
-## Nybegynnermerknad
+## Merknad for nybegynnere
 
-Lineær regresjon brukes når vi ønsker å forutsi en **numerisk verdi** (for eksempel huspris, temperatur eller salg).
-Den fungerer ved å finne en rett linje som best representerer forholdet mellom inngangsfunksjoner og utdata.
+Lineær regresjon brukes når vi vil forutsi en **numerisk verdi** (for eksempel boligpris, temperatur eller salg).
+Den fungerer ved å finne en rett linje som best representerer forholdet mellom inndatafunksjonene og resultatet.
 
 I denne leksjonen fokuserer vi på å forstå konseptet før vi utforsker mer avanserte regresjonsteknikker.
-![Linear vs polynomial regression infographic](../../../../translated_images/no/linear-polynomial.5523c7cb6576ccab.webp)
+![Infografikk om lineær regresjon kontra polynomregresjon](../../../../translated_images/no/linear-polynomial.5523c7cb6576ccab.webp)
 > Infografikk av [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [For-forelesningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-> ### [Denne leksjonen er tilgjengelig på R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
-### Introduksjon
+> ### [Denne leksjonen er tilgjengelig i R!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+### Innledning 
 
-Så langt har du utforsket hva regresjon er med eksemplardata hentet fra gresskarprisdataene som vi skal bruke gjennom denne leksjonen. Du har også visualisert det ved hjelp av Matplotlib.
+Så langt har du utforsket hva regresjon er, ved hjelp av eksempeldata fra datasettet med priser på gresskar som vi skal bruke gjennom hele leksjonen. Du har også visualisert det ved hjelp av Matplotlib.
 
-Nå er du klar til å fordype deg mer i regresjon for maskinlæring. Mens visualisering gjør at du kan forstå data, kommer den virkelige kraften i maskinlæring fra _trening av modeller_. Modeller trenes på historiske data for automatisk å fange avhengigheter i dataene, og de lar deg forutsi utfall for nye data, som modellen ikke har sett tidligere.
+Nå er du klar til å gå dypere inn i regresjon for ML. Visualisering lar deg forstå data, men den virkelige kraften i maskinlæring kommer fra _trening av modeller_. Modeller trenes på historiske data for automatisk å fange opp avhengigheter i dataene. De gjør det mulig å forutsi resultater for nye data som modellen ikke har sett før.
 
-I denne leksjonen vil du lære mer om to typer regresjon: _grunnleggende lineær regresjon_ og _polynomregresjon_, sammen med noe av matematikken som ligger bak disse teknikkene. Disse modellene vil tillate oss å forutsi gresskarpriser avhengig av ulike inngangsdata.
+I denne leksjonen lærer du mer om to typer regresjon: _grunnleggende lineær regresjon_ og _polynomregresjon_, samt noe av matematikken som ligger til grunn for disse teknikkene. Disse modellene lar oss forutsi gresskarpriser basert på ulike inndata. 
 
-[![ML for beginners - Understanding Linear Regression](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
+[![ML for nybegynnere – Forstå lineær regresjon](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Klikk på bildet over for en kort videooversikt over lineær regresjon.
+> 🎥 Klikk på bildet ovenfor for en kort videooversikt over lineær regresjon.
 
-> Gjennom hele dette pensumet antar vi minimal kunnskap om matematikk, og søker å gjøre det tilgjengelig for studenter fra andre fagfelt, så følg med på notater, 🧮 framhevinger, diagrammer og andre læringsverktøy for å hjelpe forståelsen.
+> Gjennom hele dette læreplanopplegget forutsetter vi minimalt med forkunnskaper i matematikk, og forsøker å gjøre stoffet tilgjengelig for studenter fra andre fagområder. Se derfor etter merknader, 🧮-forklaringer, diagrammer og andre læringsverktøy som kan hjelpe deg med å forstå stoffet.
 
-### Forutsetning
+### Forutsetninger
 
-Du bør nå være kjent med strukturen til gresskardataene vi undersøker. Du finner dem forhåndslastet og forhåndsrenset i denne leksjonens _notebook.ipynb_-fil. I filen vises gresskarprisen per bushel i en ny data frame. Sørg for at du kan kjøre disse notebookene i kjerner i Visual Studio Code.
+Nå bør du være kjent med strukturen til gresskardataene vi undersøker. De er forhåndslastet og forhåndsrenset i leksjonens _notebook.ipynb_ fil. I filen vises prisen på gresskar per skjeppe i en ny dataramme. Sørg for at du kan kjøre disse notatbøkene i kjerner i Visual Studio Code.
 
 ### Forberedelse
 
-Som en påminnelse laster du inn disse dataene for å kunne stille spørsmål til dem.
+Som en påminnelse: Du laster inn disse dataene for å stille spørsmål om dem. 
 
-- Når er det beste tidspunktet å kjøpe gresskar?
-- Hvilken pris kan jeg forvente for en kasse med minigresskar?
-- Bør jeg kjøpe dem i halvbushenskurver eller i 1 1/9-bushel-kasser?
-La oss grave videre i disse dataene.
+- Når er det best å kjøpe gresskar? 
+- Hvilken pris kan jeg forvente for en eske med miniatyrgresskar?
+- Bør jeg kjøpe dem i kurver på en halv skjeppe eller i en eske på 1 1/9 skjepper?
+La oss undersøke disse dataene nærmere.
 
-I forrige leksjon laget du en Pandas data frame og fylte den med deler av det originale datasettet, og standardiserte prisene etter bushel. Ved å gjøre det, samlet du imidlertid bare inn omtrent 400 datapunkter og bare for høstmånedene.
+I forrige leksjon opprettet du en Pandas-dataramme og fylte den med en del av det opprinnelige datasettet, der prisene ble standardisert per skjeppe. Men ved å gjøre dette kunne du bare samle rundt 400 datapunkter, og bare for høstmånedene. 
 
-Ta en titt på dataene vi har forhåndslastet i denne leksjonens tilhørende notebook. Dataene er forhåndslastet og en innledende spredningsgraf er tegnet for å vise månedsdata. Kanskje vi kan få mer detaljert innsikt i dataenes natur ved å rense det mer.
+Ta en titt på dataene som er forhåndslastet i notatboken som følger med denne leksjonen. Dataene er forhåndslastet, og et innledende spredningsdiagram viser data for månedene. Kanskje vi kan få litt mer innsikt i dataenes egenskaper ved å rense dem ytterligere.
 
 ## En lineær regresjonslinje
 
-Som du lærte i leksjon 1, er målet med en lineær regresjonsøvelse å kunne tegne en linje som:
+Som du lærte i leksjon 1, er målet med en lineær regresjonsoppgave å kunne tegne en linje for å:
 
-- **Viser variabelrelasjoner**. Viser forholdet mellom variabler
-- **Gjøre spådommer**. Lage nøyaktige spådommer om hvor et nytt datapunkt vil falle i forhold til den linjen.
+- **Vise sammenhenger mellom variabler**. Vise forholdet mellom variabler
+- **Gjøre prediksjoner**. Gjøre nøyaktige prediksjoner om hvor et nytt datapunkt vil ligge i forhold til denne linjen. 
+ 
+Det er vanlig at **minste kvadraters regresjon** tegner denne typen linje. Uttrykket «minste kvadrater» viser til prosessen med å minimere den samlede feilen i modellen vår. For hvert datapunkt måler vi den vertikale avstanden (som kalles et residual) mellom det faktiske punktet og regresjonslinjen vår.  
 
-Det er typisk for **minste kvadraters regresjon** å tegne denne typen linje. Begrepet "Minste kvadraters" refererer til prosessen med å minimere den totale feilen i modellen vår. For hvert datapunkt måler vi den vertikale distansen (kalt en residual) mellom det faktiske punktet og vår regresjonslinje.
+Vi kvadrerer disse avstandene av to hovedgrunner:  
 
-Vi kvadrerer disse distansene av to hovedårsaker:
+1. **Størrelse fremfor retning:** Vi vil behandle en feil på -5 på samme måte som en feil på +5. Kvadrering gjør alle verdiene positive.  
 
-1. **Størrelse over retning:** Vi ønsker å behandle en feil på -5 likt som en feil på +5. Kvadrering gjør alle verdier positive.
+2. **Straff for avvikere:** Kvadrering gir større feil større vekt, slik at linjen tvinges nærmere punkter som ligger langt unna.  
 
-2. **Straffe uteliggere:** Kvadrering gir større vekt til større feil, og tvinger linjen til å holde seg nærmere punkter som er langt unna.
+Deretter legger vi sammen alle disse kvadrerte verdiene. Målet vårt er å finne den bestemte linjen der denne summen blir minst mulig (den lavest mulige verdien)– derav navnet «minste kvadrater».  
 
-Vi legger så sammen alle disse kvadrerte verdiene. Målet vårt er å finne den spesifikke linjen hvor denne endelige summen er minst mulig (den minste mulige verdien) — derav navnet "Minste kvadraters".
-
-> **🧮 Vis meg matematikken**
+> **🧮 Vis meg matematikken** 
 > 
-> Denne linjen, kalt _beste tilpasningslinje_, kan uttrykkes med [en ligning](https://en.wikipedia.org/wiki/Simple_linear_regression):
+> Denne linjen, som kalles _den best tilpassede linjen_ kan uttrykkes ved [en ligning](https://en.wikipedia.org/wiki/Simple_linear_regression): 
 > 
 > ```
 > Y = a + bX
 > ```
 >
-> `X` er 'forklaringsvariabelen'. `Y` er 'avhengig variabel'. Stigningstallet til linjen er `b` og `a` er y-aksens skjæringspunkt, som viser verdien av `Y` når `X = 0`.
+> `X` er «forklaringsvariabelen». `Y` er «den avhengige variabelen». Linjens stigningstall er `b` og `a` er y-skjæringspunktet, som viser verdien av `Y` når `X = 0`. 
 >
 >![beregn stigningstallet](../../../../translated_images/no/slope.f3c9d5910ddbfcf9.webp)
 >
-> Først beregner man stigningstallet `b`. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+> Beregn først stigningstallet `b`. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
 >
-> Med andre ord, og med henvisning til det opprinnelige spørsmålet om gresskardataene: "forutsi prisen på et gresskar per bushel per måned", vil `X` referere til prisen og `Y` vil referere til salgsmåneden.
+> Med andre ord, med utgangspunkt i det opprinnelige spørsmålet om gresskardataene våre: «forutsi prisen på et gresskar per skjeppe etter måned», `X` viser til prisen, og `Y` viser til salgsmåneden. 
 >
 >![fullfør ligningen](../../../../translated_images/no/calculation.a209813050a1ddb1.webp)
 >
-> Beregn verdien av Y. Hvis du betaler rundt $4, må det være april! Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+> Beregn verdien av Y. Hvis du betaler omtrent $4, må det være april! Infografikk av [Jen Looper](https://twitter.com/jenlooper)
 >
-> Matematikk som beregner linjen, må vise stigningstallet, som også er avhengig av skjæringspunktet, eller hvor `Y` er når `X = 0`.
+> Matematikken som beregner linjen, må vise linjens stigningstall, som også avhenger av skjæringspunktet, eller hvor `Y` befinner seg når `X = 0`.
 >
-> Du kan observere metoden for beregning av disse verdiene på nettsiden [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html). Besøk også [denne minste kvadraters-kalkulatoren](https://www.mathsisfun.com/data/least-squares-calculator.html) for å se hvordan tallverdier påvirker linjen.
+> Du kan se beregningsmetoden for disse verdiene på nettstedet [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) . Besøk også [denne minste kvadraters-kalkulatoren](https://www.mathsisfun.com/data/least-squares-calculator.html) for å se hvordan tallverdiene påvirker linjen.
 
 ## Korrelasjon
 
-Et annet begrep å forstå er **korrelasjonskoeffisienten** mellom gitte X- og Y-variabler. Ved hjelp av et spredningsdiagram kan du raskt visualisere denne koeffisienten. Et plott hvor datapunktene er spredt langs en ryddig linje har høy korrelasjon, men et plott hvor datapunktene er spredt overalt mellom X og Y har lav korrelasjon.
+Et annet begrep du bør forstå, er **korrelasjonskoeffisienten** mellom de angitte X- og Y-variablene. Med et spredningsdiagram kan du raskt visualisere denne koeffisienten. Et plott der datapunktene ligger spredt langs en tydelig linje, har høy korrelasjon, mens et plott der datapunktene ligger spredt overalt mellom X og Y, har lav korrelasjon.
 
 En god lineær regresjonsmodell vil ha en høy (nærmere 1 enn 0) korrelasjonskoeffisient ved bruk av minste kvadraters regresjonsmetode med en regresjonslinje.
 
-✅ Kjør notebooken som følger denne leksjonen og se på spredningsdiagrammet for måned mot pris. Virker dataene som assosierer måned og pris for gresskarsalg som om de har høy eller lav korrelasjon, ifølge din visuelle tolkning av spredningsdiagrammet? Endres dette hvis du bruker en mer granulær måling i stedet for `Month`, f.eks. *dag i året* (dvs. antall dager siden begynnelsen av året)?
+✅ Kjør notatboken som følger med denne leksjonen, og se på spredningsdiagrammet for måned og pris. Ser sammenhengen mellom måned og pris for gresskarsalg ut til å ha høy eller lav korrelasjon, basert på din visuelle tolkning av spredningsdiagrammet? Endrer dette seg hvis du bruker et mer detaljert mål i stedet for `Month`, for eksempel *dag i året* (det vil si antall dager siden årets begynnelse)?
 
-I koden nedenfor vil vi anta at vi har ryddet dataene, og fått en data frame kalt `new_pumpkins`, lik følgende:
+I koden nedenfor antar vi at vi har renset dataene og fått en dataramme kalt `new_pumpkins`, som ligner på følgende:
 
-ID | Måned | dagIÅret | Variant | By | Pakke | Lav pris | Høy pris | Pris
+ID | Måned | DagIÅret | Sort | By | Pakke | Laveste pris | Høyeste pris | Pris
 ---|-------|-----------|---------|------|---------|-----------|------------|-------
-70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel-kartong | 15.0 | 15.0 | 13.636364
-71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel-kartong | 18.0 | 18.0 | 16.363636
-72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel-kartong | 18.0 | 18.0 | 16.363636
-73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel-kartong | 17.0 | 17.0 | 15.454545
-74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel-kartong | 15.0 | 15.0 | 13.636364
+70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
 
-> Koden for å rense dataene er tilgjengelig i [`notebook.ipynb`](notebook.ipynb). Vi har utført de samme rengjøringsstegene som i forrige leksjon, og har beregnet kolonnen `DayOfYear` med følgende uttrykk:
+> Koden for å rense dataene er tilgjengelig i [`notebook.ipynb`](notebook.ipynb). Vi har utført de samme rensetrinnene som i forrige leksjon, og beregnet `DayOfYear` kolonnen ved hjelp av følgende uttrykk: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
 
-Nå som du har forståelse av matematikken bak lineær regresjon, la oss lage en regresjonsmodell for å se om vi kan forutsi hvilken pakke med gresskar som vil ha de beste prisene. Noen som kjøper gresskar til en gresskarutstilling til høytiden, kan ønske denne informasjonen for å kunne optimalisere kjøp av gresskarpakker til utstillingen.
+Nå som du forstår matematikken bak lineær regresjon, kan vi lage en regresjonsmodell for å se om vi kan forutsi hvilken gresskarpakke som vil ha den beste prisen. Noen som kjøper gresskar til en gresskaråker for høytiden, kan ha nytte av denne informasjonen for å optimalisere innkjøpene av gresskarpakker til åkeren.
 
 ## På jakt etter korrelasjon
 
-[![ML for beginners - Looking for Correlation: The Key to Linear Regression](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
+[![ML for nybegynnere – På jakt etter korrelasjon: Nøkkelen til lineær regresjon](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Klikk på bildet over for en kort videooversikt over korrelasjon.
+> 🎥 Klikk på bildet ovenfor for en kort videooversikt over korrelasjon.
 
-Fra forrige leksjon har du sannsynligvis sett at gjennomsnittsprisen for forskjellige måneder ser slik ut:
+Fra forrige leksjon har du sannsynligvis sett at gjennomsnittsprisen for ulike måneder ser slik ut:
 
 <img alt="Average price by month" src="../../../../translated_images/no/barchart.a833ea9194346d76.webp" width="50%"/>
 
-Dette antyder at det bør være noe korrelasjon, og vi kan prøve å trene en lineær regresjonsmodell for å forutsi forholdet mellom `Month` og `Price`, eller mellom `DayOfYear` og `Price`. Her er et spredningsdiagram som viser det siste forholdet:
+Dette tyder på at det kan være en korrelasjon, og vi kan prøve å trene en lineær regresjonsmodell for å forutsi forholdet mellom `Month` og `Price`, eller mellom `DayOfYear` og `Price`. Her er spredningsdiagrammet som viser det sistnevnte forholdet:
 
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/no/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/no/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-La oss se om det er korrelasjon med funksjonen `corr`:
+La oss se om det er en korrelasjon ved hjelp av funksjonen `corr` :
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
 
-Det ser ut til at korrelasjonen er ganske liten, -0,15 for `Month` og -0,17 for `DayOfYear`, men det kan være et annet viktig forhold. Det ser ut som det finnes forskjellige klynger av priser som tilsvarer ulike gresskarvarianter. For å bekrefte denne hypotesen, la oss plotte hver gresskarkategori med ulik farge. Ved å sende en `ax`-parameter til `scatter`-plottefunksjonen kan vi plotte alle punkter på samme graf:
+Korrelasjonen ser ut til å være ganske liten, -0.15 målt med `Month` og -0.17 målt med `DayOfYear`, men det kan finnes en annen viktig sammenheng. Det ser ut til å være ulike prisklynger som tilsvarer ulike gresskarsorter. For å bekrefte denne hypotesen kan vi plotte hver gresskarkategori med en egen farge. Ved å sende en `ax` parameter til `scatter` plottefunksjonen kan vi plotte alle punktene i samme diagram:
 
 ```python
 ax=None
@@ -140,42 +140,42 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
 
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/no/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/no/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-Undersøkelsen vår antyder at variant har mer effekt på totalprisen enn den faktiske salgstidspunktet. Vi kan se dette med et stolpediagram:
+Undersøkelsen vår tyder på at sorten påvirker den samlede prisen mer enn den faktiske salgsdatoen. Dette kan vi se i et stolpediagram:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
 
-<img alt="Bar graph of price vs variety" src="../../../../translated_images/no/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/no/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-La oss fokusere et øyeblikk kun på én gresskarvariant, 'pie type', og se hvilken effekt datoen har på pris:
+La oss foreløpig bare fokusere på én gresskarsort, «pie type», og se hvilken effekt datoen har på prisen:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/no/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/no/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-Hvis vi nå beregner korrelasjonen mellom `Price` og `DayOfYear` med funksjonen `corr`, vil vi få noe rundt `-0,27` — som betyr at det gir mening å trene en prediksjonsmodell.
+Hvis vi nå beregner korrelasjonen mellom `Price` og `DayOfYear` ved hjelp av funksjonen `corr` , får vi noe slikt som `-0.27` – noe som betyr at det gir mening å trene en prediksjonsmodell.
 
-> Før vi trener en lineær regresjonsmodell, er det viktig å sikre at dataene våre er rene. Lineær regresjon fungerer ikke godt med manglende verdier, derfor gir det mening å kvitte seg med alle tomme celler:
+> Før vi trener en lineær regresjonsmodell, er det viktig å sørge for at dataene våre er rene. Lineær regresjon fungerer dårlig med manglende verdier, så det er fornuftig å fjerne alle tomme celler:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
 
-En annen tilnærming er å fylle disse tomme verdiene med gjennomsnittsverdier fra tilsvarende kolonne.
+En annen tilnærming er å fylle de tomme verdiene med gjennomsnittsverdier fra den tilsvarende kolonnen.
 
 ## Enkel lineær regresjon
 
-[![ML for beginners - Linear and Polynomial Regression using Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
+[![ML for nybegynnere – Lineær regresjon og polynomregresjon med Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Klikk på bildet over for en kort videooversikt over lineær- og polynomregresjon.
+> 🎥 Klikk på bildet ovenfor for en kort videooversikt over lineær regresjon og polynomregresjon.
 
-For å trene vår lineære regresjonsmodell vil vi bruke **Scikit-learn**-biblioteket.
+For å trene den lineære regresjonsmodellen vår bruker vi **Scikit-learn** biblioteket.
 
 ```python
 from sklearn.linear_model import LinearRegression
@@ -183,31 +183,31 @@ from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
 
-Vi starter med å skille inngangsverdier (egenskaper) og forventet utdata (etikett) i separate numpy-arrays:
+Vi begynner med å skille inndataene (funksjoner) og det forventede resultatet (etikett) i separate numpy-matriser:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
 
-> Merk at vi måtte bruke `reshape` på inngangsdataene for at lineær regresjonspakken skulle forstå det riktig. Lineær regresjon forventer et 2D-array som input, hvor hver rad i arrayet tilsvarer en vektor med inndata-egenskaper. I vårt tilfelle, siden vi bare har én input, trenger vi et array med form N&times;1, hvor N er datasettets størrelse.
+> Merk at vi måtte utføre `reshape` på inndataene for at pakken for lineær regresjon skulle forstå dem riktig. Lineær regresjon forventer en 2D-matrise som inndata, der hver rad i matrisen tilsvarer en vektor med inndatafunksjoner. I vårt tilfelle trenger vi, siden vi bare har én inndata, en matrise med formen N&times;1, der N er størrelsen på datasettet.
 
-Deretter må vi dele opp dataene i trenings- og testsett, slik at vi kan validere modellen etter trening:
+Deretter må vi dele dataene inn i trenings- og testdatasett, slik at vi kan validere modellen etter treningen:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
 
-Til slutt tar det bare to linjer å trene den faktiske lineære regresjonsmodellen. Vi definerer `LinearRegression`-objektet, og passer det på dataene våre med metoden `fit`:
+Til slutt tar det bare to kodelinjer å trene selve den lineære regresjonsmodellen. Vi definerer objektet `LinearRegression` og tilpasser det til dataene våre ved hjelp av metoden `fit` :
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-Objektet `LinearRegression` etter å ha blitt tilpasset inneholder alle koeffisientene til regresjonen, som kan nås gjennom `.coef_`-egenskapen. I vårt tilfelle er det bare én koeffisient, som bør være rundt `-0.017`. Det betyr at prisene ser ut til å synke litt med tiden, men ikke for mye, rundt 2 cent per dag. Vi kan også få tilgang til skjæringspunktet til regresjonen med Y-aksen ved å bruke `lin_reg.intercept_` - det vil være rundt `21` i vårt tilfelle, noe som indikerer prisen i begynnelsen av året.
+Objektet `LinearRegression` etter `fit`-tilpasningen inneholder alle koeffisientene i regresjonen, som kan hentes ved hjelp av `.coef_` egenskapen. I vårt tilfelle er det bare én koeffisient, som bør være omtrent `-0.017`. Det betyr at prisene ser ut til å falle litt over tid, men ikke mye – omtrent 2 cent per dag. Vi kan også hente skjæringspunktet mellom regresjonen og Y-aksen ved hjelp av `lin_reg.intercept_` – det vil være omtrent `21` i vårt tilfelle, noe som angir prisen ved begynnelsen av året.
 
-For å se hvor nøyaktig modellen vår er, kan vi forutsi priser på et testdatasett, og deretter måle hvor nær våre prediksjoner er til forventede verdier. Dette kan gjøres ved hjelp av roten av gjennomsnittet av kvadrerte feil (RMSE), som er roten av gjennomsnittet av alle kvadrerte forskjeller mellom forventet og forutsagt verdi.
+For å se hvor nøyaktig modellen vår er, kan vi forutsi priser for et testdatasett og deretter måle hvor nær forutsigelsene våre er de forventede verdiene. Dette kan gjøres ved hjelp av rotmiddelkvadratfeil (RMSE) -målet, som er kvadratroten av gjennomsnittet av alle de kvadrerte forskjellene mellom forventede og forutsagte verdier.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -216,16 +216,15 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-Feilen vår ser ut til å være rundt 2 poeng, noe som er ~17 %. Ikke så bra. En annen indikator på modellkvalitet er **determinajon koeffisienten**, som kan oppnås slik:
+Feilen ser ut til å være omtrent 2 poeng, altså ~17 %. Ikke så bra. En annen indikator på modellkvalitet er **determinasjonskoeffisienten**, som kan beregnes slik:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
+Hvis verdien er 0, betyr det at modellen ikke tar hensyn til inndataene og fungerer som den *dårligste lineære prediktoren*, som ganske enkelt er en gjennomsnittsverdi av resultatet. Verdien 1 betyr at vi kan forutsi alle forventede utdata helt nøyaktig. I vårt tilfelle er koeffisienten omtrent 0,06, som er ganske lavt.
 
-Hvis verdien er 0, betyr det at modellen ikke tar hensyn til inndataene, og fungerer som den *verst mulige lineære prediktoren*, som enkelt er gjennomsnittsverdien av resultatet. En verdi på 1 betyr at vi kan perfekt forutsi alle forventede utganger. I vårt tilfelle er koeffisienten rundt 0,06, noe som er ganske lavt.
-
-Vi kan også plotte testdata sammen med regresjonslinjen for å bedre se hvordan regresjonen fungerer i vårt tilfelle:
+Vi kan også tegne testdataene sammen med regresjonslinjen for å se tydeligere hvordan regresjon fungerer i vårt tilfelle:
 
 ```python
 plt.scatter(X_test,y_test)
@@ -234,19 +233,19 @@ plt.plot(X_test,pred)
 
 <img alt="Linear regression" src="../../../../translated_images/no/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
 
-## Polynomisk regresjon
+## Polynomregresjon
 
-En annen type lineær regresjon er polynomisk regresjon. Selv om det noen ganger eksisterer et lineært forhold mellom variabler - jo større gresskaret er i volum, jo høyere pris - kan det noen ganger hende at disse forholdene ikke kan plottes som et plan eller en rett linje.
+En annen type lineær regresjon er polynomregresjon. Noen ganger er det et lineært forhold mellom variabler – jo større gresskaret er i volum, desto høyere er prisen – men noen ganger kan ikke disse forholdene fremstilles som et plan eller en rett linje. 
 
-✅ Her er [noen flere eksempler](https://online.stat.psu.edu/stat501/lesson/9/9.8) på data som kan bruke polynomisk regresjon
+✅ Her er [flere eksempler](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) på data som kan egne seg for polynomregresjon
 
-Ta en titt på forholdet mellom Dato og Pris igjen. Virker det som om denne spredningsdiagrammet nødvendigvis bør analyseres med en rett linje? Kan ikke priser variere? I dette tilfellet kan du prøve polynomisk regresjon.
+Ta en ny titt på forholdet mellom dato og pris. Ser det ut til at dette spredningsdiagrammet nødvendigvis bør analyseres med en rett linje? Kan ikke prisene svinge? I så fall kan du prøve polynomregresjon.
 
-✅ Polynom er matematiske uttrykk som kan bestå av ett eller flere variabler og koeffisienter
+✅ Polynomuttrykk er matematiske uttrykk som kan bestå av én eller flere variabler og koeffisienter
 
-Polynomisk regresjon lager en kurvet linje for bedre å tilpasse ikke-lineære data. I vårt tilfelle, hvis vi inkluderer en kvadratisk `DayOfYear`-variabel i inndataene, bør vi kunne tilpasse dataene våre med en parabolsk kurve, som vil ha et minimum på et visst punkt i løpet av året.
+Polynomregresjon lager en buet linje som passer bedre til ikke-lineære data. I vårt tilfelle vil vi, hvis vi inkluderer en kvadrert `DayOfYear` variabel i inndataene, kunne tilpasse dataene våre til en parabel, som har et minimum på et bestemt tidspunkt i løpet av året.
 
-Scikit-learn inkluderer en hjelpsom [pipeline-API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) for å kombinere forskjellige trinn i databehandlingen. En **pipeline** er en kjede av **estimators**. I vårt tilfelle vil vi lage en pipeline som først legger til polynomiske trekk ved modellen vår, og så trener regresjonen:
+Scikit-learn har et nyttig [pipeline-API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) for å kombinere ulike trinn i databehandlingen. En **pipeline** er en kjede av **estimatorer**. I vårt tilfelle lager vi en pipeline som først legger til polynomfunksjoner i modellen vår, og deretter trener regresjonen:
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -257,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-Bruk av `PolynomialFeatures(2)` betyr at vi vil inkludere alle polynomer av andre grad fra inndataene. I vårt tilfelle vil det bare bety `DayOfYear`<sup>2</sup>, men gitt to inndatavariabler X og Y, vil dette legge til X<sup>2</sup>, XY og Y<sup>2</sup>. Vi kan også bruke polynomer av høyere grad hvis vi ønsker det.
+Ved å bruke `PolynomialFeatures(2)` betyr det at vi inkluderer alle andregradspolynomer fra inndataene. I vårt tilfelle betyr det bare `DayOfYear`<sup>2</sup>, men med to inndatavariabler X og Y vil dette legge til X<sup>2</sup>, XY og Y<sup>2</sup>. Vi kan også bruke polynomer av høyere grad hvis vi ønsker det.
 
-Pipelines kan brukes på samme måte som det opprinnelige `LinearRegression`-objektet, dvs. vi kan `fit`e pipeline, og deretter bruke `predict` for å få prediksjonsresultater:
+Pipelines kan brukes på samme måte som det opprinnelige `LinearRegression` objektet, det vil si at vi kan `fit` pipelinen og deretter bruke `predict` for å hente forutsigelsesresultatene:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -271,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-For å plotte den glatte tilnærmingskurven, bruker vi `np.linspace` for å lage et jevnt intervall av inputverdier, i stedet for å plotte direkte på de uordnede testdataene (som ville produsere en sikksakk-linje):
+For å tegne den glatte tilnærmingskurven bruker vi `np.linspace` til å lage et jevnt område med inndataverdier, i stedet for å tegne direkte på de usorterte testdataene (som ville gitt en sikksakklinje):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -285,30 +284,30 @@ Her er grafen som viser testdataene og tilnærmingskurven:
 
 <img alt="Polynomial regression" src="../../../../translated_images/no/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-Ved å bruke polynomisk regresjon kan vi få litt lavere RMSE og høyere determinajon, men ikke betydelig. Vi må ta hensyn til andre trekk!
+Ved å bruke polynomregresjon kan vi få litt lavere RMSE og høyere determinasjonskoeffisient, men forbedringen er ikke betydelig. Vi må ta hensyn til flere egenskaper!
 
-> Du kan se at de laveste prisene på gresskar observeres en gang rundt Halloween. Hvordan kan du forklare dette?
+> Du kan se at de laveste gresskarprisene observeres en gang rundt Halloween. Hvordan kan du forklare det? 
 
-🎃 Gratulerer, du har nettopp laget en modell som kan hjelpe med å forutsi prisene på pai-gresskar. Du kan sannsynligvis gjenta den samme prosedyren for alle gresskartyper, men det ville være kjedelig. La oss nå lære hvordan vi tar hensyn til gresskarsort i modellen vår!
+🎃 Gratulerer! Du har nettopp laget en modell som kan bidra til å forutsi prisen på gresskar til pai. Du kan sannsynligvis gjenta den samme framgangsmåten for alle gresskarsortene, men det ville vært tungvint. La oss nå lære hvordan vi kan ta hensyn til gresskarsorten i modellen vår!
 
-## Kategoriske trekk
+## Kategoriske egenskaper
 
-I en ideell verden ønsker vi å kunne forutsi priser for forskjellige gresskarsorter ved hjelp av den samme modellen. Men kolonnen `Variety` er noe annerledes enn kolonner som `Month`, fordi den inneholder ikke-numeriske verdier. Slike kolonner kalles **kategoriske**.
+I en ideell verden ønsker vi å kunne forutsi priser for ulike gresskarsorter med samme modell. Kolonnen `Variety` er imidlertid litt annerledes enn kolonner som `Month`, fordi den inneholder ikke-numeriske verdier. Slike kolonner kalles **kategoriske**.
 
-[![ML for beginners - Categorical Feature Predictions with Linear Regression](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
+[![ML for nybegynnere – forutsigelser med kategoriske egenskaper og lineær regresjon](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Klikk på bildet ovenfor for en kort videooversikt om bruk av kategoriske trekk.
+> 🎥 Klikk på bildet ovenfor for en kort videooversikt over bruk av kategoriske egenskaper.
 
-Her kan du se hvordan gjennomsnittsprisen avhenger av sort:
+Her kan du se hvordan gjennomsnittsprisen avhenger av sorten:
 
 <img alt="Average price by variety" src="../../../../translated_images/no/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-For å ta hensyn til sort, må vi først konvertere den til numerisk form, eller **enkode** den. Det finnes flere måter å gjøre dette på:
+For å ta hensyn til sorten må vi først konvertere den til numerisk form, eller **kode** den. Det finnes flere måter å gjøre dette på:
 
-* Enkel **numerisk koding** lager en tabell over de forskjellige sortene, og erstatter sortnavnet med et indeksnummer i tabellen. Dette er ikke den beste ideen for lineær regresjon, fordi lineær regresjon tar den faktiske numeriske verdien til indeksen, og legger det til resultatet, multiplisert med en koeffisient. I vårt tilfelle er forholdet mellom indeksnummer og pris tydelig ikke-lineært, selv om vi sørger for at indeksene er ordnet på en bestemt måte.
-* **One-hot koding** erstatter `Variety`-kolonnen med 4 forskjellige kolonner, en for hver sort. Hver kolonne vil inneholde `1` hvis raden tilsvarer en gitt sort, og `0` ellers. Dette betyr at det vil være fire koeffisienter i lineær regresjon, en for hver gresskarsort, som er ansvarlig for "startpris" (eller heller "tilleggpris") for den aktuelle sorten.
+* Enkel **numerisk koding** lager en tabell over de ulike sortene og erstatter deretter sortens navn med en indeks i tabellen. Dette er ikke den beste ideen for lineær regresjon, fordi lineær regresjon bruker den faktiske numeriske indeksverdien og legger den til resultatet, multiplisert med en koeffisient. I vårt tilfelle er forholdet mellom indeksnummeret og prisen tydelig ikke-lineært, selv om vi sørger for at indeksene er ordnet på en bestemt måte.
+* **One-hot-koding** erstatter kolonnen `Variety` med fire ulike kolonner, én for hver sort. Hver kolonne inneholder `1` hvis den tilsvarende raden tilhører en bestemt sort, og `0` ellers. Det betyr at det blir fire koeffisienter i den lineære regresjonen, én for hver gresskarsort, som angir «startprisen» (eller rettere sagt «tilleggsprisen») for den aktuelle sorten.
 
-Koden nedenfor viser hvordan vi kan one-hot kode en sort:
+Koden nedenfor viser hvordan vi kan bruke one-hot-koding på en sort:
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
@@ -325,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-For å trene lineær regresjon ved bruk av one-hot kodet sort som input må vi bare initialisere `X` og `y` dataene riktig:
+For å trene lineær regresjon med en one-hot-kodet sort som inndata trenger vi bare å initialisere `X` og `y` dataene riktig:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-Resten av koden er den samme som vi brukte ovenfor for å trene lineær regresjon. Hvis du prøver det, vil du se at middelkvadrert feil er omtrent det samme, men vi får mye høyere determinajonskoeffisient (~77%). For å få enda mer nøyaktige prediksjoner, kan vi ta flere kategoriske trekk i betraktning, samt numeriske trekk, som `Month` eller `DayOfYear`. For å få en stor array med alle trekk, kan vi bruke `join`:
+Resten av koden er den samme som vi brukte ovenfor til å trene lineær regresjon. Hvis du prøver den, vil du se at gjennomsnittlig kvadratfeil er omtrent den samme, men at vi får en mye høyere determinasjonskoeffisient (~77%). For å få enda mer nøyaktige forutsigelser kan vi ta hensyn til flere kategoriske egenskaper, samt numeriske egenskaper som `Month` eller `DayOfYear`. For å få én stor egenskapsmatrise kan vi bruke `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -342,31 +341,31 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-Her tar vi også hensyn til `City` og `Package` type, noe som gir oss RMSE 2,84 (10,5 %) og determinajon 0,94!
+Her tar vi også hensyn til `City` og `Package` type, noe som gir oss RMSE på 2,84 (10.5%)og en determinasjonskoeffisient på 0,94!
 
 ## Alt samlet
 
-For å lage den beste modellen kan vi bruke kombinert (one-hot kodede kategoriske + numeriske) data fra eksempelet over sammen med polynomisk regresjon. Her er hele koden for din bekvemmelighet:
+For å lage den beste modellen kan vi bruke en kombinasjon av (one-hot-kodede kategoriske data og numeriske data) fra eksemplet ovenfor sammen med polynomregresjon. Her er hele koden, så du slipper å lete:
 
 ```python
-# sett opp treningsdata
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# lag trenings- og testdel
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# sett opp og tren pipelinen
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# forutsi resultater for testdata
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# beregn RMSE og forklaringsgrad
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
@@ -374,36 +373,36 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Dette bør gi oss den beste determinajonskoeffisienten på nesten 97 %, og RMSE=2,23 (~8 % prediksjonsfeil).
+Dette bør gi oss den beste determinasjonskoeffisienten, på nesten 97 %, og RMSE = 2,23 (~8 % prediksjonsfeil).
 
-| Modell | RMSE | Determinasjon |
+| Modell | RMSE | Determinasjonskoeffisient |
 |-------|-----|---------------|
-| `DayOfYear` Lineær | 2,77 (17,2 %) | 0,07 |
-| `DayOfYear` Polynom | 2,73 (17,0 %) | 0,08 |
-| `Variety` Lineær | 5,24 (19,7 %) | 0,77 |
-| Alle trekk Lineær | 2,84 (10,5 %) | 0,94 |
-| Alle trekk Polynom | 2,23 (8,25 %) | 0,97 |
+| `DayOfYear` Lineær | 2.77 (17.2%) | 0.07 |
+| `DayOfYear` Polynom | 2.73 (17.0%) | 0.08 |
+| `Variety` Lineær | 5.24 (19.7%) | 0.77 |
+| Lineær, alle egenskaper | 2.84 (10.5%) | 0.94 |
+| Polynom, alle egenskaper | 2.23 (8.25%) | 0.97 |
 
-🏆 Bra jobbet! Du har laget fire regresjonsmodeller i én leksjon, og forbedret modellkvaliteten til 97 %. I det siste avsnittet om regresjon vil du lære om logistisk regresjon for å bestemme kategorier.
+🏆 Godt jobbet! Du har laget fire regresjonsmodeller i én leksjon og forbedret modellkvaliteten til 97 %. I den siste delen om regresjon skal du lære om logistisk regresjon for å bestemme kategorier. 
 
 ---
 ## 🚀Utfordring
 
-Test flere forskjellige variabler i denne notatboken for å se hvordan korrelasjon tilsvarer modellens nøyaktighet.
+Test flere ulike variabler i denne notatboken for å se hvordan korrelasjon henger sammen med modellens nøyaktighet.
 
-## [Quiz etter forelesning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## Gjennomgang og egenstudium
+## Repetisjon og selvstudium
 
-I denne leksjonen lærte vi om lineær regresjon. Det finnes andre viktige regresjonstyper. Les om Stepwise, Ridge, Lasso og Elasticnet teknikker. Et godt kurs å studere for å lære mer er [Stanford Statistical Learning course](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
+I denne leksjonen lærte vi om lineær regresjon. Det finnes andre viktige typer regresjon. Les om teknikkene Stepwise, Ridge, Lasso og Elasticnet. Et godt kurs for å lære mer er [Stanford-kurset i statistisk læring](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
-## Oppgave
+## Oppgave 
 
 [Bygg en modell](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på dets opprinnelige språk skal anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,29 +1,31 @@
-# Kuanza na usindikaji wa lugha asilia
+# Kuanza na uchakataji wa lugha asilia
 
-Usindikaji wa lugha asilia (NLP) ni uwezo wa programu ya kompyuta kuelewa lugha ya binadamu kama inavyoongelewa na kuandikwa -- inayojulikana kama lugha asilia. Ni sehemu ya akili bandia (AI). NLP imekuwepo kwa zaidi ya miaka 50 na ina mizizi katika uwanja wa isimu. Uwanja mzima unalenga kusaidia mashine kuelewa na kushughulikia lugha ya binadamu. Hii inaweza kutumika kutekeleza majukumu kama ukaguzi wa tahajia au tafsiri ya mashine. Ina matumizi mbalimbali ya ulimwengu halisi katika nyanja kadhaa, ikiwa ni pamoja na utafiti wa matibabu, injini za utafutaji na ujasusi wa biashara.
+Uchakataji wa lugha asilia (NLP) ni uwezo wa programu ya kompyuta kuelewa lugha ya binadamu jinsi inavyozungumzwa na kuandikwa—lugha inayojulikana kama lugha asilia. Ni sehemu ya akili bandia (AI). NLP imekuwepo kwa zaidi ya miaka 50 na ina mizizi katika taaluma ya isimu. Uga huu mzima unalenga kusaidia mashine kuelewa na kuchakata lugha ya binadamu. Hili linaweza kutumiwa kutekeleza kazi kama vile kukagua tahajia au kutafsiri kwa mashine. Lina matumizi mbalimbali ya vitendo katika nyanja nyingi, zikiwemo utafiti wa tiba, injini za utafutaji na akili ya biashara.
 
-## Mada ya kikanda: Lugha za Ulaya na fasihi na hoteli za kimapenzi za Ulaya ❤️
+## Mada ya eneo: Lugha na fasihi za Ulaya na hoteli za kimahaba za Ulaya ❤️
 
-Katika sehemu hii ya mtaala, utatambulishwa kwa moja ya matumizi yanayoenea sana ya ujifunzaji wa mashine: usindikaji wa lugha asilia (NLP). Ikitokana na isimu ya kompyuta, kategoria hii ya akili bandia ni daraja kati ya binadamu na mashine kupitia mawasiliano ya sauti au maandishi.
+Katika sehemu hii ya mtaala, utajulishwa mojawapo ya matumizi yaliyoenea zaidi ya ujifunzaji wa mashine: uchakataji wa lugha asilia (NLP). Ikiwa imetokana na isimu ya kompyuta, aina hii ya akili bandia ni daraja kati ya binadamu na mashine kupitia mawasiliano ya sauti au maandishi.
 
-Katika masomo haya tutajifunza misingi ya NLP kwa kujenga roboti ndogo za mazungumzo ili kujifunza jinsi ujifunzaji wa mashine unavyosaidia kufanya mazungumzo haya kuwa 'ya akili' zaidi. Utasafiri kurudi nyuma kwa wakati, ukizungumza na Elizabeth Bennett na Bw. Darcy kutoka kwa riwaya ya Jane Austen, **Pride and Prejudice**, iliyochapishwa mwaka 1813. Kisha, utaongeza maarifa yako kwa kujifunza kuhusu uchambuzi wa hisia kupitia maoni ya hoteli za Ulaya.
+Katika masomo haya tutajifunza misingi ya NLP kwa kuunda roboti ndogo za mazungumzo, ili kujifunza jinsi ujifunzaji wa mashine unavyosaidia kufanya mazungumzo haya yawe 'nadhifu' zaidi. Utasafiri kurudi nyuma katika wakati na kuzungumza na Elizabeth Bennett na Bw. Darcy kutoka katika riwaya maarufu ya Jane Austen, **Kiburi na Upendeleo**, iliyochapishwa mwaka 1813. Kisha, utaongeza maarifa yako kwa kujifunza kuhusu uchanganuzi wa hisia kupitia tathmini za hoteli barani Ulaya.
 
-![Kitabu cha Pride and Prejudice na chai](../../../6-NLP/images/p&p.jpg)
+![Kitabu Kiburi na Upendeleo na chai](../../../translated_images/sw/p&p.279f1c49ecd88941.webp)
 > Picha na <a href="https://unsplash.com/@elaineh?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Elaine Howlin</a> kwenye <a href="https://unsplash.com/s/photos/pride-and-prejudice?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Masomo
 
-1. [Utangulizi wa usindikaji wa lugha asilia](1-Introduction-to-NLP/README.md)
-2. [Majukumu na mbinu za kawaida za NLP](2-Tasks/README.md)
-3. [Tafsiri na uchambuzi wa hisia kwa kutumia ujifunzaji wa mashine](3-Translation-Sentiment/README.md)
+1. [Utangulizi wa uchakataji wa lugha asilia](1-Introduction-to-NLP/README.md)
+2. [Kazi na mbinu za kawaida za NLP](2-Tasks/README.md)
+3. [Tafsiri na uchanganuzi wa hisia kwa kutumia ujifunzaji wa mashine](3-Translation-Sentiment/README.md)
 4. [Kuandaa data yako](4-Hotel-Reviews-1/README.md)
-5. [NLTK kwa Uchambuzi wa Hisia](5-Hotel-Reviews-2/README.md)
+5. [NLTK kwa uchanganuzi wa hisia](5-Hotel-Reviews-2/README.md)
 
-## Credits 
+## Shukrani 
 
-Masomo haya ya usindikaji wa lugha asilia yaliandikwa kwa ☕ na [Stephen Howell](https://twitter.com/Howell_MSFT)
+Masomo haya ya uchakataji wa lugha asilia yaliandikwa kwa ☕ na [Stephen Howell](https://twitter.com/Howell_MSFT)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

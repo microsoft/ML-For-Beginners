@@ -5,7 +5,7 @@ Le processus de création, d’utilisation et de maintenance des modèles d’ap
 - Comprendre dans les grandes lignes les processus qui sous-tendent l’apprentissage automatique.
 - Explorer les concepts de base tels que les « modèles », les « prédictions » et les « données d’entraînement ».
 
-## [Quiz préliminaire](https://ff-quizzes.netlify.app/en/ml/quiz/7)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
 [![L’apprentissage automatique pour les débutants - Techniques d’apprentissage automatique](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
@@ -107,7 +107,7 @@ Dans ces leçons, vous découvrirez comment utiliser ces étapes pour préparer,
 
 Dessinez un organigramme illustrant les étapes suivies par un praticien du ML. Où en êtes-vous actuellement dans le processus ? Où pensez-vous rencontrer des difficultés ? Qu’est-ce qui vous semble facile ?
 
-## [Quiz de fin de leçon](https://ff-quizzes.netlify.app/en/ml/quiz/8)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
 ## Révision et étude autonome
 

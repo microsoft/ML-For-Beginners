@@ -1,46 +1,46 @@
-# ARIMA를 활용한 시계열 예측
+# ARIMA를 이용한 시계열 예측
 
-이전 강의에서는 시계열 예측에 대해 간단히 배우고 특정 기간 동안 전력 부하의 변동을 보여주는 데이터를 로드했습니다.
+지난 강의에서는 시계열 예측에 대해 조금 알아보고, 일정 기간 동안 전력 부하의 변동을 보여 주는 데이터 세트를 불러왔습니다.
 
-[![ARIMA 소개](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "ARIMA 소개")
+[![ARIMA 소개](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 위 이미지를 클릭하면 ARIMA 모델에 대한 간단한 소개 영상을 볼 수 있습니다. 예제는 R로 작성되었지만 개념은 보편적입니다.
+> 🎥 위 이미지를 클릭해 동영상을 시청하세요: ARIMA 모델에 대한 간략한 소개입니다. 예제는 R로 작성되었지만, 개념은 어디서나 적용할 수 있습니다.
 
-## [강의 전 퀴즈](https://ff-quizzes.netlify.app/en/ml/)
+## [강의 전 퀴즈](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## 소개
 
-이번 강의에서는 [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)를 사용하여 모델을 구축하는 특정 방법을 배웁니다. ARIMA 모델은 특히 [비정상성(non-stationarity)](https://wikipedia.org/wiki/Stationary_process)을 보여주는 데이터를 분석하는 데 적합합니다.
+이번 강의에서는 다음을 활용해 모델을 구축하는 구체적인 방법을 알아봅니다: [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA 모델은 특히 다음과 같은 데이터에 적합합니다. [비정상성](https://wikipedia.org/wiki/Stationary_process).
 
-## 일반적인 개념
+## 일반 개념
 
-ARIMA를 사용하려면 알아야 할 몇 가지 개념이 있습니다:
+ARIMA를 사용하려면 몇 가지 개념을 알아야 합니다:
 
-- 🎓 **정상성(Stationarity)**. 통계적 관점에서 정상성은 시간 이동 시 데이터의 분포가 변하지 않는 것을 의미합니다. 반면, 비정상 데이터는 분석을 위해 변환해야 하는 트렌드로 인해 변동을 보입니다. 예를 들어 계절성은 데이터에 변동을 유발할 수 있으며 '계절 차분(seasonal-differencing)' 과정을 통해 제거할 수 있습니다.
+- 🎓 <strong>정상성</strong>. 통계학에서 정상성이란 시간에 따라 이동하더라도 분포가 변하지 않는 데이터의 특성을 말합니다. 따라서 비정상 데이터는 분석할 수 있도록 변환해야 하는 추세로 인한 변동을 보입니다. 예를 들어 계절성은 데이터에 변동을 일으킬 수 있으며, '계절 차분' 과정을 통해 제거할 수 있습니다.
 
-- 🎓 **[차분(Differencing)](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. 차분은 비정상 데이터를 정상 데이터로 변환하여 일정하지 않은 트렌드를 제거하는 과정을 의미합니다. "차분은 시계열의 수준 변화, 즉 트렌드와 계절성을 제거하여 시계열의 평균을 안정화합니다." [Shixiong et al의 논문](https://arxiv.org/abs/1904.07632)
+- 🎓 **[차분](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. 통계학에서 차분은 비정상 데이터의 일정하지 않은 추세를 제거해 정상 데이터로 변환하는 과정을 말합니다. “차분은 시계열의 수준 변화를 제거해 추세와 계절성을 없애고, 그 결과 시계열의 평균을 안정화합니다.” [Shixiong 외의 논문](https://arxiv.org/abs/1904.07632)
 
 ## 시계열에서의 ARIMA
 
-ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 예측하는 데 어떻게 도움이 되는지 알아봅시다.
+ARIMA의 각 요소를 살펴보고 시계열 모델링과 예측에 어떻게 도움이 되는지 알아보겠습니다.
 
-- **AR - 자기회귀(AutoRegressive)**. 자기회귀 모델은 이름에서 알 수 있듯이 데이터의 이전 값을 분석하고 이에 대한 가정을 세우기 위해 '과거'를 살펴봅니다. 이러한 이전 값은 '시차(lags)'라고 불립니다. 예를 들어, 월별 연필 판매 데이터를 보여주는 경우 각 월의 판매 총계는 데이터셋에서 '진화 변수(evolving variable)'로 간주됩니다. 이 모델은 "관심 있는 진화 변수가 자신의 시차(즉, 이전) 값에 대해 회귀된다는" 방식으로 구축됩니다. [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR - 자기회귀(AutoRegressive)**. 이름에서 알 수 있듯이 자기회귀 모델은 데이터의 과거 값을 분석하고 그 값에 대한 가정을 세우기 위해 시간상 '뒤로' 거슬러 올라갑니다. 이러한 과거 값을 '시차'라고 합니다. 예를 들어 연필의 월별 판매량을 보여 주는 데이터가 있다고 해 보겠습니다. 매월 총판매량은 데이터 세트에서 '변화하는 변수'로 간주됩니다. 이 모델은 “관심 있는 변화 변수를 자체 시차 값에 대해 회귀시켜 구성합니다 (즉, 이전) 값입니다.” [위키백과](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - 적분(Integrated)**. 'ARMA' 모델과 달리 ARIMA의 'I'는 *[적분](https://wikipedia.org/wiki/Order_of_integration)* 측면을 나타냅니다. 비정상성을 제거하기 위해 차분 단계를 적용하여 데이터를 '적분'합니다.
+- **I - 적분(Integrated)**. 비슷한 'ARMA' 모델과 달리, ARIMA의 'I'는 *[적분된](https://wikipedia.org/wiki/Order_of_integration)* 부분을 나타냅니다. 차분 단계를 적용해 비정상성을 제거하면 데이터가 '적분'된 상태가 됩니다.
 
-- **MA - 이동 평균(Moving Average)**. [이동 평균](https://wikipedia.org/wiki/Moving-average_model) 측면은 현재 및 과거 시차 값을 관찰하여 결정되는 출력 변수를 나타냅니다.
+- **MA - 이동 평균(Moving Average)**. 이 모델의 [이동 평균](https://wikipedia.org/wiki/Moving-average_model) 부분은 현재 값과 과거 시차 값을 관찰해 결정되는 출력 변수를 가리킵니다.
 
-결론: ARIMA는 시계열 데이터의 특별한 형태에 최대한 근접하게 모델을 맞추는 데 사용됩니다.
+요컨대 ARIMA는 특수한 형태의 시계열 데이터에 가능한 한 잘 맞는 모델을 만드는 데 사용됩니다.
 
-## 실습 - ARIMA 모델 구축
+## 실습 - ARIMA 모델 만들기
 
-이 강의의 [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) 폴더를 열고 [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) 파일을 찾으세요.
+이 강의의 [_/작업_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) 폴더를 열고 다음 파일을 찾으세요: [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) 파일입니다.
 
-1. `statsmodels` Python 라이브러리를 로드하세요. ARIMA 모델에 필요합니다.
+1. 노트북을 실행해 다음을 불러오세요: `statsmodels` Python 라이브러리입니다. ARIMA 모델에 필요합니다.
 
-1. 필요한 라이브러리를 로드하세요.
+1. 필요한 라이브러리 불러오기
 
-1. 이제 데이터를 시각화하는 데 유용한 몇 가지 추가 라이브러리를 로드하세요:
+1. 이제 데이터 시각화에 유용한 라이브러리를 몇 가지 더 불러오세요:
 
     ```python
     import os
@@ -63,14 +63,14 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. `/data/energy.csv` 파일에서 데이터를 Pandas 데이터프레임으로 로드하고 확인하세요:
+1. 다음 파일에서 데이터를 불러오세요: `/data/energy.csv` 파일의 데이터를 Pandas 데이터프레임으로 불러온 다음 살펴보세요:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. 2012년 1월부터 2014년 12월까지의 모든 에너지 데이터를 시각화하세요. 이전 강의에서 본 데이터이므로 놀랄 필요는 없습니다:
+1. 2012년 1월부터 2014년 12월까지 이용 가능한 에너지 데이터를 모두 표시하세요. 지난 강의에서 이 데이터를 살펴봤으므로 예상과 다르지 않을 것입니다:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,20 +79,18 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     plt.show()
     ```
 
-    이제 모델을 구축해봅시다!
+    이제 모델을 만들어 보겠습니다!
 
-### 학습 및 테스트 데이터셋 생성
+### 훈련 및 테스트 데이터 세트 만들기
 
-이제 데이터를 로드했으므로 이를 학습 및 테스트 세트로 분리할 수 있습니다. 학습 세트에서 모델을 학습시킨 후, 테스트 세트를 사용하여 모델의 정확도를 평가합니다. 학습 세트가 테스트 세트보다 이전 기간을 포함하도록 설정하여 모델이 미래 기간의 정보를 얻지 않도록 해야 합니다.
+시간별 측정값을 섞지 말고 시간 순서대로 나눕니다. 먼저 과거 측정값으로 훈련한 다음, 각 예측을 수행할 당시에는 아직 사용할 수 없었던 이후 측정값을 대상으로 예측을 확인합니다.
 
-1. 2014년 9월 1일부터 10월 31일까지의 두 달 기간을 학습 세트로 할당하세요. 테스트 세트는 2014년 11월 1일부터 12월 31일까지의 두 달 기간을 포함합니다:
+1. 2014년 11월 1일부터 12월 29일까지를 훈련에 사용하세요. 마지막 48시간인 12월 30일과 31일은 테스트용으로 남겨 둡니다:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
-
-    이 데이터는 에너지의 일일 소비를 반영하므로 강한 계절 패턴이 있지만 소비는 최근 며칠의 소비와 가장 유사합니다.
 
 1. 차이를 시각화하세요:
 
@@ -105,17 +103,13 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     plt.show()
     ```
 
-    ![학습 및 테스트 데이터](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![훈련 및 테스트 데이터](../../../../translated_images/ko/train-test.8928d14e5b91fc94.webp)
 
-    따라서 데이터를 학습시키는 데 비교적 작은 시간 창을 사용하는 것이 충분할 것입니다.
+### 훈련 데이터 준비하기
 
-    > 참고: ARIMA 모델을 적합시키는 데 사용하는 함수는 적합 과정에서 샘플 내 검증을 사용하므로 검증 데이터를 생략합니다.
+이제 데이터를 필터링하고 스케일링해 훈련에 사용할 수 있도록 준비해야 합니다. 필요한 기간과 열만 포함하도록 데이터 세트를 필터링하고, 데이터가 0과 1 사이의 구간에 놓이도록 스케일링하세요.
 
-### 학습을 위한 데이터 준비
-
-이제 데이터를 필터링하고 스케일링하여 학습을 준비해야 합니다. 필요한 기간과 열만 포함하도록 원본 데이터를 필터링하고 데이터를 0과 1 사이의 범위로 투영하도록 스케일링합니다.
-
-1. 원본 데이터셋을 위에서 언급한 기간별 세트와 필요한 'load' 열 및 날짜만 포함하도록 필터링하세요:
+1. 원본 데이터 세트를 필터링해 앞서 언급한 각 세트의 기간만 포함하고, 필요한 'load' 열과 날짜만 남기세요:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +126,7 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     Test data shape:  (48, 1)
     ```
 
-1. 데이터를 (0, 1) 범위로 스케일링하세요.
+1. 데이터를 다음 범위로 스케일링하세요: (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -148,40 +142,40 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     plt.show()
     ```
 
-    ![원본](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![원본](../../../../translated_images/ko/original.b2b15efe0ce92b87.webp)
 
-    > 원본 데이터
+    > The original data
 
-    ![스케일링](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/ko/scaled.e35258ca5cd3d43f.webp)
 
-    > 스케일링된 데이터
+    > The scaled data
 
-1. 이제 스케일링된 데이터를 보정했으므로 테스트 데이터를 스케일링할 수 있습니다:
+1. 스케일링된 데이터를 조정했으니 이제 테스트 데이터도 스케일링할 수 있습니다:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### ARIMA 구현
+### ARIMA 구현하기
 
-이제 ARIMA를 구현할 시간입니다! 이전에 설치한 `statsmodels` 라이브러리를 사용합니다.
+이제 ARIMA를 구현해 보겠습니다! 이제 `statsmodels` 앞서 설치한 라이브러리를 사용합니다.
 
-다음 단계를 따라야 합니다:
+이제 몇 단계를 따라야 합니다
 
-   1. `SARIMAX()`를 호출하고 모델 매개변수(p, d, q 및 P, D, Q)를 전달하여 모델을 정의합니다.
-   2. `fit()` 함수를 호출하여 학습 데이터를 준비합니다.
-   3. `forecast()` 함수를 호출하고 예측할 단계 수(`horizon`)를 지정하여 예측을 수행합니다.
+   1. 다음을 호출해 모델을 정의하세요: `SARIMAX()` 모델 매개변수인 p, d, q와 P, D, Q 값을 전달합니다.
+   2. fit을 호출해 훈련 데이터에 사용할 모델을 준비합니다() 함수입니다.
+   3. 다음 함수를 호출해 예측을 수행하고 `forecast()` 단계 수를 지정합니다 (예측할 `horizon`) 값입니다.
 
-> 🎓 이러한 매개변수는 무엇을 위한 것인가요? ARIMA 모델에는 시계열의 주요 측면(계절성, 트렌드, 노이즈)을 모델링하는 데 도움이 되는 3가지 매개변수가 있습니다:
+> 🎓 이 모든 매개변수는 무엇을 위한 것일까요? ARIMA 모델에는 시계열의 주요 특성인 계절성, 추세, 잡음을 모델링하는 데 도움이 되는 매개변수가 3개 있습니다. 다음과 같습니다:
 
-`p`: 모델의 자기회귀 측면과 관련된 매개변수로, *과거* 값을 포함합니다.
-`d`: 모델의 적분 부분과 관련된 매개변수로, 시계열에 적용할 *차분*의 양에 영향을 미칩니다. (🎓 차분 기억하시죠? 👆)
+`p`: 모델의 자기회귀 부분과 관련된 매개변수이며, 여기에 포함되는 것은 <em>과거</em> 값입니다.
+`d`: 모델의 적분 부분과 관련된 매개변수이며, 적용할 <em>차분</em> (🎓 차분을 기억하시나요 👆?) 의 양에 영향을 줍니다.
 `q`: 모델의 이동 평균 부분과 관련된 매개변수입니다.
 
-> 참고: 데이터에 계절적 측면이 있는 경우(이 데이터는 계절적 측면을 가짐), 계절 ARIMA 모델(SARIMA)을 사용합니다. 이 경우 `p`, `d`, `q`와 동일한 연관성을 설명하지만 모델의 계절적 구성 요소에 해당하는 `P`, `D`, `Q` 매개변수를 사용해야 합니다.
+> 참고: 이 데이터처럼 계절성이 있는 데이터에는 계절 ARIMA 모델을 사용합니다 (SARIMA). 이 경우 다음과 같은 매개변수 집합을 추가로 사용해야 합니다: `P`, `D`, 그리고 `Q` 이 매개변수들은 다음과 같은 관계를 설명합니다: `p`, `d`, 그리고 `q`. 단, 모델의 계절 구성 요소에 해당합니다.
 
-1. 선호하는 horizon 값을 설정하세요. 3시간을 시도해봅시다:
+1. 먼저 원하는 예측 범위 값을 설정하세요. 3시간으로 해 보겠습니다:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    ARIMA 모델의 매개변수 값을 선택하는 것은 주관적이고 시간이 많이 걸릴 수 있으므로 [`pyramid` 라이브러리](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html)의 `auto_arima()` 함수를 사용하는 것을 고려할 수 있습니다.
+    ARIMA 모델의 매개변수에 가장 적합한 값을 선택하는 일은 다소 주관적이고 시간이 많이 걸려 어려울 수 있습니다. 다음을 사용하는 방법을 고려해 볼 수 있습니다: `auto_arima()` 함수( [`pyramid` 라이브러리의](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. 지금은 몇 가지 수동 선택을 시도하여 좋은 모델을 찾아보세요.
+1. 일단은 직접 몇 가지 값을 선택해 좋은 모델을 찾아보세요.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ ARIMA의 구성 요소를 분해하여 시계열 데이터를 모델링하고 �
     print(results.summary())
     ```
 
-    결과 표가 출력됩니다.
+    결과 테이블이 출력됩니다.
 
-첫 번째 모델을 구축했습니다! 이제 이를 평가하는 방법을 찾아야 합니다.
+첫 번째 모델을 만들었습니다! 이제 모델을 평가할 방법을 찾아야 합니다.
 
-### 모델 평가
+### 모델 평가하기
 
-모델을 평가하려면 이른바 `walk forward` 검증을 수행할 수 있습니다. 실제로 시계열 모델은 새로운 데이터가 제공될 때마다 재학습됩니다. 이를 통해 모델은 각 시간 단계에서 최상의 예측을 수행할 수 있습니다.
+위 요약은 훈련 데이터에 대한 적합 결과를 보여 줍니다. 모델이 이후 시간대의 값을 얼마나 잘 예측하는지 확인하려면 다음을 사용하세요: **순차 예측 평가**. 아래 반복문은 최근 시간별 측정값 720개에 모델을 적합하고, 해당 부하를 확인하기 전에 다음 3시간을 예측합니다.
 
-이 기술을 사용하여 시계열의 시작점에서 학습 데이터 세트로 모델을 학습시킵니다. 그런 다음 다음 시간 단계에 대한 예측을 수행합니다. 예측은 알려진 값과 비교하여 평가됩니다. 그런 다음 학습 세트는 알려진 값을 포함하도록 확장되고 이 과정이 반복됩니다.
+각 예측 후 새로 관측된 부하 중 첫 번째 값만 추가하고 가장 오래된 측정값을 제거합니다. 다음 예측은 3시간이 아니라 한 시간 뒤부터 시작합니다. 이렇게 하면 훈련 구간의 크기는 동일하게 유지되지만, 매 단계마다 모델을 다시 적합하는 데 시간이 걸립니다.
 
-> 참고: 학습 세트 창을 고정하여 더 효율적으로 학습할 수 있도록 매번 학습 세트에 새로운 관측값을 추가할 때 세트의 시작점에서 관측값을 제거하세요.
-
-이 과정은 모델이 실제로 어떻게 작동할지에 대한 더 강력한 추정을 제공합니다. 그러나 많은 모델을 생성해야 하는 계산 비용이 발생합니다. 데이터가 작거나 모델이 간단한 경우에는 허용되지만, 규모가 커지면 문제가 될 수 있습니다.
-
-Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 프로젝트에서도 권장됩니다.
-
-1. 각 HORIZON 단계에 대한 테스트 데이터 포인트를 생성하세요.
+1. 먼저 HORIZON의 각 단계에 해당하는 테스트 데이터 포인트를 만듭니다.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | 부하 | 부하+1 | 부하+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    데이터는 horizon 포인트에 따라 수평으로 이동됩니다.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. 테스트 데이터에 대해 이 슬라이딩 윈도우 접근법을 사용하여 예측을 수행하세요:
+1. 테스트 데이터 길이만큼 반복하는 슬라이딩 윈도우 방식으로 테스트 데이터를 예측하세요:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    학습 과정을 확인할 수 있습니다:
+    훈련이 진행되는 모습을 확인할 수 있습니다:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. 실제 load와 예측값을 비교하세요:
+1. 예측값을 실제 부하와 비교하세요:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -296,7 +284,7 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
     ```
 
     출력
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | 타임스탬프 | 시간   | 예측값 | 실제값   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,18 +292,20 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    시간별 데이터의 예측값과 실제 load를 비교하세요. 얼마나 정확한가요?
 
-### 모델 정확도 확인
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-모든 예측에 대해 평균 절대 백분율 오차(MAPE)를 테스트하여 모델의 정확도를 확인하세요.
-> **🧮 수학을 보여주세요**
+### 모델 정확도 확인하기
+
+모든 예측값에 대한 평균 절대 백분율 오차를 계산해 모델의 정확도를 확인하세요 (MAPE) 입니다.
+
+> **🧮 수식 보기**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/ko/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/)는 위의 공식으로 정의된 비율로 예측 정확도를 나타냅니다. 실제 값과 예측 값의 차이는 실제 값으로 나누어집니다.  
-> "이 계산에서 절대값은 모든 예측된 시점에 대해 합산되고, 적합된 점의 수 n으로 나누어집니다." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. 코드로 방정식 표현하기:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) 는 위 수식에서 정의한 비율로 예측 정확도를 나타내는 데 사용됩니다. 실제<sub>t</sub> 값과 예측된<sub>t</sub> 값의 차이를 실제<sub>t</sub>값으로 나눕니다. “이 계산에서 절댓값을 취한 값을 예측 시점마다 합산한 다음, 적합된 포인트 수 n으로 나눕니다.” [위키백과](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. 수식을 코드로 표현하세요:
 
     ```python
     if(HORIZON > 1):
@@ -323,15 +313,15 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. 한 단계의 MAPE 계산하기:
+1. 한 단계의 MAPE를 계산하세요:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    한 단계 예측 MAPE:  0.5570581332313952 %
+    한 단계 예측 MAPE: 0.5570581332313952 %
 
-1. 다단계 예측 MAPE 출력하기:
+1. 다단계 예측 MAPE를 출력하세요:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -341,12 +331,12 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    낮은 숫자가 좋습니다: MAPE가 10이라면 예측이 10% 정도 벗어났다는 것을 의미합니다.
+    MAPE가 낮을수록 좋습니다. 기준값으로 각 예측에서 세 시간 모두에 대해 마지막으로 관측한 부하를 예측해 보세요. 동일한 테스트 시간대의 모델 오차와 예측 범위별로 비교하세요.
 
-1. 하지만 항상 그렇듯이, 이런 정확도 측정은 시각적으로 보는 것이 더 쉽습니다. 그래프를 그려봅시다:
+1. 하지만 언제나 그렇듯, 이런 정확도 측정값은 시각화하면 더 쉽게 이해할 수 있으므로 그래프로 그려 보겠습니다:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -357,8 +347,8 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -371,21 +361,21 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
     plt.show()
     ```
 
-    ![시간 시계열 모델](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![시계열 모델](../../../../translated_images/ko/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 아주 멋진 그래프입니다. 정확도가 좋은 모델을 보여주네요. 잘하셨습니다!
+예측값은 어느 구간에서 부하를 잘 따라가며, 어느 구간에서 최고점을 놓치나요?
 
 ---
 
 ## 🚀도전 과제
 
-시간 시계열 모델의 정확도를 테스트하는 다양한 방법을 탐구해보세요. 이번 강의에서는 MAPE에 대해 다뤘지만, 다른 방법도 있을까요? 이를 조사하고 주석을 달아보세요. 도움이 될 만한 문서는 [여기](https://otexts.com/fpp2/accuracy.html)에서 찾을 수 있습니다.
+시계열 모델의 정확도를 테스트하는 방법을 자세히 알아보세요. 이 강의에서는 MAPE를 다루었지만, 다른 방법도 사용할 수 있을까요? 조사해 주석을 달아 보세요. 도움이 되는 문서를 다음에서 확인할 수 있습니다: [여기](https://otexts.com/fpp2/accuracy.html)
 
-## [강의 후 퀴즈](https://ff-quizzes.netlify.app/en/ml/)
+## [강의 후 퀴즈](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## 복습 및 자기 학습
+## 복습 및 자기 주도 학습
 
-이번 강의에서는 ARIMA를 사용한 시간 시계열 예측의 기본만 다룹니다. 시간을 내어 [이 저장소](https://microsoft.github.io/forecasting/)와 다양한 모델 유형을 탐구하며 시간 시계열 모델을 구축하는 다른 방법을 배워보세요.
+이 강의에서는 ARIMA를 사용한 시계열 예측의 기본적인 내용만 다룹니다. 지식을 더 깊이 쌓으려면 시간을 내어 [이 저장소](https://microsoft.github.io/forecasting/) 와 다양한 모델 유형을 살펴보며 시계열 모델을 구축하는 다른 방법을 알아보세요.
 
 ## 과제
 
@@ -393,5 +383,7 @@ Walk-forward 검증은 시계열 모델 평가의 금표준이며, 여러분의 
 
 ---
 
-**면책 조항**:  
-이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 위해 최선을 다하고 있으나, 자동 번역에는 오류나 부정확성이 포함될 수 있습니다. 원본 문서를 해당 언어로 작성된 상태에서 권위 있는 자료로 간주해야 합니다. 중요한 정보의 경우, 전문적인 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.  
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**면책 조항**:
+이 문서는 AI 번역 서비스 [Co-op Translator](https://github.com/Azure/co-op-translator)를 사용하여 번역되었습니다. 정확성을 기하기 위해 노력하고 있으나, 자동 번역은 오류나 부정확한 부분이 있을 수 있음을 유의하시기 바랍니다. 원본 문서의 원어본이 권위 있는 자료로 간주되어야 합니다. 중요한 정보의 경우, 전문가의 인간 번역을 권장합니다. 이 번역 사용으로 인해 발생하는 오해나 잘못된 해석에 대해 당사는 책임을 지지 않습니다.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

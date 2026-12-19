@@ -1,26 +1,28 @@
-# Jenga programu ya wavuti kutumia modeli yako ya ML
+# Unda programu ya wavuti kutumia modeli yako ya ML
 
-Katika sehemu hii ya mtaala, utatambulishwa kwenye mada ya ML inayotumika: jinsi ya kuhifadhi modeli yako ya Scikit-learn kama faili ambayo inaweza kutumika kufanya utabiri ndani ya programu ya wavuti. Mara modeli inapohifadhiwa, utajifunza jinsi ya kuitumia katika programu ya wavuti iliyojengwa kwa Flask. Kwanza, utaunda modeli ukitumia data inayohusu matukio ya kuona UFO! Kisha, utajenga programu ya wavuti itakayokuruhusu kuingiza idadi ya sekunde pamoja na thamani ya latitudo na longitudo ili kutabiri ni nchi gani iliripoti kuona UFO.
+Katika sehemu hii ya mtaala, utajifunza kuhusu mada ya ML inayotumika kwa vitendo: jinsi ya kuhifadhi modeli yako ya Scikit-learn kama faili inayoweza kutumiwa kutoa utabiri ndani ya programu ya wavuti. Baada ya kuhifadhi modeli, utajifunza jinsi ya kuitumia katika programu ya wavuti iliyoundwa kwa Flask. Kwanza utaunda modeli ukitumia data inayohusu kuonekana kwa UFO! Kisha, utaunda programu ya wavuti itakayokuwezesha kuingiza idadi ya sekunde pamoja na thamani za latitudo na longitudo ili kutabiri ni nchi gani iliyoripoti kuonekana kwa UFO.
 
-![UFO Parking](../../../3-Web-App/images/ufo.jpg)
+![Maegesho ya UFO](../../../translated_images/sw/ufo.9e787f5161da9d4d.webp)
 
 Picha na <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> kwenye <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## Masomo
 
-1. [Jenga Programu ya Wavuti](1-Web-App/README.md)
+1. [Unda Programu ya Wavuti](1-Web-App/README.md)
 
 ## Shukrani
 
-"Jenga Programu ya Wavuti" iliandikwa kwa ♥️ na [Jen Looper](https://twitter.com/jenlooper).
+"Unda Programu ya Wavuti" iliandikwa kwa ♥️ na [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ Maswali ya majaribio yaliandikwa na Rohan Raj.
+♥️ Maswali ya jaribio yaliandikwa na Rohan Raj.
 
-Seti ya data imetolewa kutoka [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+Seti ya data ina taarifa za kuonekana kwa UFO zilizoripotiwa kwa Kituo cha Kitaifa cha Kuripoti UFO (NUFORC). Ilichapishwa awali kwenye [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (nakala iliyohifadhiwa), na hazina hii inajumuisha faili hiyo kama [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-Muundo wa programu ya wavuti ulipendekezwa kwa sehemu na [makala hii](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) na [repo hii](https://github.com/abhinavsagar/machine-learning-deployment) na Abhinav Sagar.
+Muundo wa usanifu wa programu ya wavuti ulipendekezwa kwa sehemu na kazi ya [Abhinav Sagar](https://github.com/abhinavsagar).
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

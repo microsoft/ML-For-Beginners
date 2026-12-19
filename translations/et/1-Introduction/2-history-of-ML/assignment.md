@@ -2,15 +2,17 @@
 
 ## Juhised
 
-Kasutades [seda repositooriumi](https://github.com/Digital-Humanities-Toolkit/timeline-builder), loo ajajoon, mis kajastab mõnda aspekti algoritmide, matemaatika, statistika, tehisintellekti või masinõppe ajaloost või nende kombinatsioonist. Võid keskenduda ühele inimesele, ühele ideele või pikale mõttearengule. Kindlasti lisa multimeediaelemente.
+Kasutades [seda repositooriumi](https://github.com/Digital-Humanities-Toolkit/timeline-builder), koosta ajajoon mõne algoritmide, matemaatika, statistika, tehisintellekti või masinõppe ajaloo aspekti või nende kombinatsiooni kohta. Võid keskenduda ühele inimesele, ühele ideele või mõtete arengule pika aja jooksul. Lisa kindlasti multimeediaelemente.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidislik                                         | Piisav                                 | Vajab parandamist                                                |
-| ---------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
-|            | GitHubi lehel esitletud ajajoon on valmis         | Kood on puudulik ja pole avaldatud      | Ajajoon on puudulik, halvasti uuritud ja pole avaldatud          |
+| Kriteeriumid | Suurepärane                                         | Piisav                                | Vajab parandamist                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | Avaldatud ajajoon on esitatud GitHubi lehena | Kood on puudulik ja seda pole avaldatud | Ajajoon on puudulik, selle kohta pole piisavalt uuritud ja seda pole avaldatud |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

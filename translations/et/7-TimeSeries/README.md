@@ -1,26 +1,26 @@
-# Sissejuhatus ajaread prognoosimisse
+# Sissejuhatus aegridade prognoosimisse
 
-Mis on ajaread prognoosimine? See on tulevaste sündmuste ennustamine mineviku trendide analüüsi abil.
+Mis on aegridade prognoosimine? See tähendab tulevikusündmuste ennustamist mineviku trendide analüüsimise abil.
 
-## Regionaalne teema: kogu maailmas elektritarbimine ✨
+## Piirkondlik teema: elektritarbimine kogu maailmas ✨
 
-Nendes kahes õppetükis tutvustatakse teile ajaread prognoosimist, masinõppe veidi vähem tuntud valdkonda, mis on siiski äärmiselt väärtuslik tööstuse ja äri rakendustes ning paljudes teistes valdkondades. Kuigi närvivõrgud võivad aidata nende mudelite kasulikkust suurendada, uurime neid klassikalise masinõppe kontekstis, kuna mudelid aitavad prognoosida tulemust mineviku põhjal.
+Nendes kahes õppetunnis tutvud aegridade prognoosimisega, mis on masinõppe vähem tuntud, kuid tööstuse, äri ja teiste valdkondade jaoks väga väärtuslik haru. Kuigi närvivõrgud võivad nende mudelite kasulikkust suurendada, uurime neid klassikalise masinõppe kontekstis: mudelid aitavad mineviku põhjal tulevast tulemuslikkust ennustada.
 
-Meie regionaalne fookus on elektritarbimisel maailmas, huvitaval andmekogumil, mis võimaldab õppida elektritarbimise tuleviku prognoosimist mineviku koormuse mustrite põhjal. Näete, kuidas selline prognoosimine võib olla äärmiselt kasulik ärikeskkonnas.
+Piirkondlikus fookuses on elektritarbimine maailmas – huvitav andmestik, mille abil õppida prognoosima tulevast energiatarbimist varasemate koormusmustrite põhjal. Näed, kui kasulik võib selline prognoosimine olla ärikeskkonnas.
 
-![electric grid](../../../translated_images/et/electric-grid.0c21d5214db09ffa.webp)
+![elektrivõrk](../../../translated_images/et/electric-grid.0c21d5214db09ffa.webp)
 
-Foto [Peddi Sai hrithiku](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) tehtud elektri tornidest teel Rajasthanis saidilt [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Foto autorilt [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) elektritornidest Rajasthanis asuva tee ääres, veebisaidil [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
-## Õppetükid
+## Õppetunnid
 
-1. [Sissejuhatus ajaread prognoosimisse](1-Introduction/README.md)
-2. [ARIMA ajareamudelite loomine](2-ARIMA/README.md)
-3. [Toetavate vektorite regressori loomine ajaread prognoosimiseks](3-SVR/README.md)
+1. [Sissejuhatus aegridade prognoosimisse](1-Introduction/README.md)
+2. [ARIMA aegridade mudelite loomine](2-ARIMA/README.md)
+3. [Toevektorregressori loomine aegridade prognoosimiseks](3-SVR/README.md)
 
 ## Autorid
 
-"Sissejuhatus ajaread prognoosimisse" koostasid ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) ja [Jen Looper](https://twitter.com/jenlooper). Märkmikud avaldati esimest korda veebis [Azure "Deep Learning For Time Series" andmekogus](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), mille algse autori on Francesca Lazzeri. SVR õppetüki kirjutas [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+„Sissejuhatuse aegridade prognoosimisse” kirjutas ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) ja [Jen Looper](https://twitter.com/jenlooper). Märkmikud ilmusid esimest korda veebis hoidlas [Azure’i hoidla „Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) , mille kirjutas algselt Francesca Lazzeri. SVR-i õppetunni kirjutas [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

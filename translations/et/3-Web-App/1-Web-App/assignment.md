@@ -1,16 +1,18 @@
-# Proovi teist mudelit
+# Proovi teistsugust mudelit
 
 ## Juhised
 
-Nüüd, kui oled loonud ühe veebirakenduse, kasutades treenitud regressioonimudelit, kasuta ühte varasemast regressioonitunnist õpitud mudelit, et see veebirakendus uuesti luua. Sa võid säilitada stiili või kujundada selle teistmoodi, et kajastada kõrvitsate andmeid. Ole ettevaatlik, et muuta sisendeid vastavalt oma mudeli treenimismeetodile.
+Nüüd, kui oled loonud treenitud regressioonimudeliga veebirakenduse, kasuta selle veebirakenduse uuesti tegemiseks üht varasemas regressioonitunnis käsitletud mudelit. Võid jätta kujunduse samaks või muuta seda, et see kajastaks kõrvitsaandmeid. Muuda kindlasti sisendeid, et need vastaksid sinu mudeli treenimismeetodile.
 
-## Hindamiskriteeriumid
+## Hindamisjuhend
 
-| Kriteerium                | Näidislik                                                 | Piisav                                                   | Vajab parandamist                     |
-| -------------------------- | --------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------- |
-| | Veebirakendus töötab ootuspäraselt ja on pilvele juurutatud | Veebirakendusel on puudusi või see annab ootamatuid tulemusi | Veebirakendus ei tööta korralikult    |
+| Kriteeriumid                   | Suurepärane                                                 | Piisav                                                  | Vajab parandamist                      |
+| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
+| | Veebirakendus töötab ootuspäraselt ja on pilve juurutatud | Veebirakendusel on puudusi või see annab ootamatuid tulemusi | Veebirakendus ei tööta korralikult |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

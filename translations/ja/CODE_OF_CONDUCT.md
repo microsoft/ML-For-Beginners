@@ -1,14 +1,16 @@
-# Microsoft オープンソース行動規範
+# Microsoftオープンソース行動規範
 
-このプロジェクトは [Microsoft オープンソース行動規範](https://opensource.microsoft.com/codeofconduct/) を採用しています。
+このプロジェクトでは、次の規範を採用しています [Microsoftオープンソース行動規範](https://opensource.microsoft.com/codeofconduct/).
 
-リソース:
+リソース：
 
-- [Microsoft オープンソース行動規範](https://opensource.microsoft.com/codeofconduct/)
-- [Microsoft 行動規範 FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-- 質問や懸念がある場合は [opencode@microsoft.com](mailto:opencode@microsoft.com) にお問い合わせください
+- [Microsoftオープンソース行動規範](https://opensource.microsoft.com/codeofconduct/)
+- [Microsoft行動規範に関するFAQ](https://opensource.microsoft.com/codeofconduct/faq/)
+- 連絡先： [opencode@microsoft.com](mailto:opencode@microsoft.com) ご質問や懸念がある場合
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は一切の責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,16 @@
-# Uuri lahendajaid
+# Tutvu lahendajatega
 ## Juhised
 
-Selles õppetükis õppisite erinevate lahendajate kohta, mis ühendavad algoritmid masinõppe protsessiga, et luua täpne mudel. Vaadake õppetükis loetletud lahendajad läbi ja valige kaks. Oma sõnadega võrrelge ja vastandage neid kahte lahendajat. Millist tüüpi probleeme nad lahendavad? Kuidas nad töötavad erinevate andmestruktuuridega? Miks eelistaksite ühte teisele? 
+Selles õppetükis õppisid tundma erinevaid lahendajaid, mis ühendavad algoritmid masinõppeprotsessiga, et luua täpne mudel. Vaata läbi õppetükis loetletud lahendajad ja vali neist kaks. Võrdle neid kahte lahendajat oma sõnadega ning too välja nende erinevused. Milliseid probleeme need lahendavad? Kuidas need töötavad erinevate andmestruktuuridega? Miks eelistaksid üht teisele? 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Silmapaistev                                                                                 | Piisav                                          | Vajab parandamist            |
-| ---------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------- |
-|            | Esitatud on .doc-fail, mis sisaldab kahte lõiku, iga lahendaja kohta üks, ja põhjalikku võrdlust. | Esitatud on .doc-fail, mis sisaldab ainult ühte lõiku | Ülesanne on puudulik        |
+| Kriteeriumid | Suurepärane                                                                                      | Piisav                                         | Vajab parandamist            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | Esitatud on .doc-fail, milles on kaks lõiku, kummaski käsitletakse üht lahendajat ja võrreldakse neid läbimõeldult. | Esitatud on .doc-fail, milles on ainult üks lõik. | Ülesanne on lõpetamata. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

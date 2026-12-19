@@ -1,35 +1,35 @@
-# Hướng Dẫn Khắc Phục Sự Cố
+# Hướng dẫn khắc phục sự cố
 
-Hướng dẫn này giúp bạn giải quyết các vấn đề thường gặp khi làm việc với chương trình học Machine Learning for Beginners. Nếu bạn không tìm thấy giải pháp ở đây, hãy kiểm tra [Thảo luận trên Discord](https://aka.ms/foundry/discord) hoặc [mở một vấn đề mới](https://github.com/microsoft/ML-For-Beginners/issues).
+Hướng dẫn này giúp bạn giải quyết các vấn đề thường gặp khi học chương trình Machine Learning for Beginners. Nếu không tìm thấy giải pháp tại đây, vui lòng xem [Thảo luận trên Discord](https://aka.ms/foundry/discord) hoặc [tạo issue](https://github.com/microsoft/ML-For-Beginners/issues).
 
-## Mục Lục
+## Mục lục
 
-- [Vấn Đề Cài Đặt](../..)
-- [Vấn Đề Jupyter Notebook](../..)
-- [Vấn Đề Gói Python](../..)
-- [Vấn Đề Môi Trường R](../..)
-- [Vấn Đề Ứng Dụng Quiz](../..)
-- [Vấn Đề Dữ Liệu và Đường Dẫn Tệp](../..)
-- [Thông Báo Lỗi Thường Gặp](../..)
-- [Vấn Đề Hiệu Suất](../..)
-- [Môi Trường và Cấu Hình](../..)
+- [Sự cố cài đặt](#installation-issues)
+- [Sự cố Jupyter Notebook](#jupyter-notebook-issues)
+- [Sự cố gói Python](#python-package-issues)
+- [Sự cố môi trường R](#r-environment-issues)
+- [Sự cố ứng dụng bài kiểm tra](#quiz-application-issues)
+- [Sự cố dữ liệu và đường dẫn tệp](#data-and-file-path-issues)
+- [Thông báo lỗi thường gặp](#common-error-messages)
+- [Sự cố hiệu năng](#performance-issues)
+- [Môi trường và cấu hình](#environment-and-configuration)
 
 ---
 
-## Vấn Đề Cài Đặt
+## Sự cố cài đặt
 
-### Cài Đặt Python
+### Cài đặt Python
 
-**Vấn Đề**: `python: command not found`
+**Sự cố**: `python: command not found`
 
-**Giải Pháp**:
-1. Cài đặt Python 3.8 hoặc cao hơn từ [python.org](https://www.python.org/downloads/)
-2. Kiểm tra cài đặt: `python --version` hoặc `python3 --version`
-3. Trên macOS/Linux, bạn có thể cần sử dụng `python3` thay vì `python`
+**Giải pháp**:
+1. Cài đặt Python 3.11 trở lên từ [python.org](https://www.python.org/downloads/)
+2. Xác minh cài đặt: `python --version` hoặc `python3 --version`
+3. Trên macOS/Linux, bạn có thể cần dùng `python3` thay cho `python`
 
-**Vấn Đề**: Nhiều phiên bản Python gây xung đột
+**Sự cố**: Xung đột do có nhiều phiên bản Python
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Use virtual environments to isolate projects
 python -m venv ml-env
@@ -41,25 +41,25 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Cài Đặt Jupyter
+### Cài đặt Jupyter
 
-**Vấn Đề**: `jupyter: command not found`
+**Sự cố**: `jupyter: command not found`
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Vấn Đề**: Jupyter không mở được trong trình duyệt
+**Sự cố**: Jupyter không mở được trong trình duyệt
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Try specifying the browser
 jupyter notebook --browser=chrome
@@ -68,23 +68,24 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### Cài Đặt R
+### Cài đặt R
 
-**Vấn Đề**: Không cài đặt được các gói R
+**Sự cố**: Không cài đặt được các gói R
 
-**Giải Pháp**:
+**Giải pháp**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**Vấn Đề**: IRkernel không khả dụng trong Jupyter
+**Sự cố**: IRkernel không khả dụng trong Jupyter
 
-**Giải Pháp**:
+**Giải pháp**:
 ```r
 # In R console
 install.packages('IRkernel')
@@ -93,119 +94,121 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## Vấn Đề Jupyter Notebook
+## Sự cố Jupyter Notebook
 
-### Vấn Đề Kernel
+### Sự cố kernel
 
-**Vấn Đề**: Kernel liên tục bị dừng hoặc khởi động lại
+**Sự cố**: Kernel liên tục bị dừng hoặc khởi động lại
 
-**Giải Pháp**:
+**Giải pháp**:
 1. Khởi động lại kernel: `Kernel → Restart`
 2. Xóa đầu ra và khởi động lại: `Kernel → Restart & Clear Output`
-3. Kiểm tra vấn đề bộ nhớ (xem [Vấn Đề Hiệu Suất](../..))
-4. Thử chạy từng ô để xác định đoạn mã gây lỗi
+3. Kiểm tra sự cố bộ nhớ (xem [Sự cố hiệu năng](#performance-issues))
+4. Thử chạy từng ô một để xác định đoạn mã gây sự cố
 
-**Vấn Đề**: Chọn sai kernel Python
+**Sự cố**: Đã chọn nhầm kernel Python
 
-**Giải Pháp**:
+**Giải pháp**:
 1. Kiểm tra kernel hiện tại: `Kernel → Change Kernel`
-2. Chọn phiên bản Python đúng
-3. Nếu kernel bị thiếu, tạo kernel mới:
+2. Chọn đúng phiên bản Python
+3. Nếu thiếu kernel, hãy tạo kernel:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Vấn Đề**: Kernel không khởi động được
+**Sự cố**: Kernel không khởi động được
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Vấn Đề Ô Notebook
+### Sự cố với ô trong notebook
 
-**Vấn Đề**: Ô đang chạy nhưng không hiển thị đầu ra
+**Sự cố**: Các ô đang chạy nhưng không hiển thị đầu ra
 
-**Giải Pháp**:
-1. Kiểm tra xem ô có đang chạy không (tìm chỉ báo `[*]`)
+**Giải pháp**:
+1. Kiểm tra xem ô có còn đang chạy không (tìm `[*]` chỉ báo)
 2. Khởi động lại kernel và chạy tất cả các ô: `Kernel → Restart & Run All`
-3. Kiểm tra bảng điều khiển trình duyệt để tìm lỗi JavaScript (F12)
+3. Kiểm tra bảng điều khiển của trình duyệt để tìm lỗi JavaScript (F12)
 
-**Vấn Đề**: Không thể chạy ô - không có phản hồi khi nhấp "Run"
+**Sự cố**: Không chạy được ô — nhấp vào "Run" nhưng không có phản hồi
 
-**Giải Pháp**:
-1. Kiểm tra xem máy chủ Jupyter có đang chạy trong terminal không
-2. Làm mới trang trình duyệt
-3. Đóng và mở lại notebook
+**Giải pháp**:
+1. Kiểm tra xem máy chủ Jupyter có còn chạy trong terminal không
+2. Tải lại trang trình duyệt
+3. Đóng rồi mở lại notebook
 4. Khởi động lại máy chủ Jupyter
 
 ---
 
-## Vấn Đề Gói Python
+## Sự cố gói Python
 
-### Lỗi Import
+### Lỗi import
 
-**Vấn Đề**: `ModuleNotFoundError: No module named 'sklearn'`
+**Sự cố**: `ModuleNotFoundError: No module named 'sklearn'`
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
-**Vấn Đề**: `ImportError: cannot import name 'X' from 'sklearn'`
+**Sự cố**: `ImportError: cannot import name 'X' from 'sklearn'`
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
 ```
 
-### Xung Đột Phiên Bản
+### Xung đột phiên bản
 
-**Vấn Đề**: Lỗi không tương thích phiên bản gói
+**Sự cố**: Lỗi không tương thích phiên bản gói
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Create a new virtual environment
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Vấn Đề**: `pip install` không thành công do lỗi quyền
+**Sự cố**: `pip install` bị lỗi quyền truy cập
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Vấn Đề Tải Dữ Liệu
+### Sự cố tải dữ liệu
 
-**Vấn Đề**: `FileNotFoundError` khi tải tệp CSV
+**Sự cố**: `FileNotFoundError` khi tải tệp CSV
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 import os
 # Check current working directory
@@ -220,13 +223,13 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## Vấn Đề Môi Trường R
+## Sự cố môi trường R
 
-### Cài Đặt Gói
+### Cài đặt gói
 
-**Vấn Đề**: Cài đặt gói thất bại với lỗi biên dịch
+**Sự cố**: Cài đặt gói thất bại do lỗi biên dịch
 
-**Giải Pháp**:
+**Giải pháp**:
 ```r
 # Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
@@ -240,46 +243,42 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Vấn Đề**: Không cài đặt được `tidyverse`
+**Sự cố**: `tidyverse` không cài đặt được
 
-**Giải Pháp**:
+**Giải pháp**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### Vấn Đề RMarkdown
+### Sự cố RMarkdown
 
-**Vấn Đề**: RMarkdown không hiển thị
+**Sự cố**: RMarkdown không kết xuất được
 
-**Giải Pháp**:
+**Giải pháp**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Vấn Đề Ứng Dụng Quiz
+## Sự cố ứng dụng bài kiểm tra
 
-### Xây Dựng và Cài Đặt
+### Biên dịch và cài đặt
 
-**Vấn Đề**: `npm install` không thành công
+**Sự cố**: `npm install` bị lỗi
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -294,9 +293,9 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**Vấn Đề**: Cổng 8080 đã được sử dụng
+**Sự cố**: Cổng 8080 đã được sử dụng
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Use different port
 npm run serve -- --port 8081
@@ -310,11 +309,11 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### Lỗi Xây Dựng
+### Lỗi biên dịch
 
-**Vấn Đề**: `npm run build` không thành công
+**Sự cố**: `npm run build` bị lỗi
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Check Node.js version (should be 14+)
 node --version
@@ -326,9 +325,9 @@ npm install
 npm run build
 ```
 
-**Vấn Đề**: Lỗi linting ngăn cản việc xây dựng
+**Sự cố**: Lỗi lint khiến quá trình biên dịch thất bại
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Fix auto-fixable issues
 npm run lint -- --fix
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## Vấn Đề Dữ Liệu và Đường Dẫn Tệp
+## Sự cố dữ liệu và đường dẫn tệp
 
-### Vấn Đề Đường Dẫn
+### Sự cố đường dẫn
 
-**Vấn Đề**: Không tìm thấy tệp dữ liệu khi chạy notebook
+**Sự cố**: Không tìm thấy tệp dữ liệu khi chạy notebook
 
-**Giải Pháp**:
-1. **Luôn chạy notebook từ thư mục chứa nó**
+**Giải pháp**:
+1. **Luôn chạy notebook từ thư mục chứa notebook đó**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Kiểm tra đường dẫn tương đối trong mã**
+2. **Kiểm tra các đường dẫn tương đối trong mã**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,34 +359,34 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Sử dụng đường dẫn tuyệt đối nếu cần**
+3. **Dùng đường dẫn tuyệt đối nếu cần**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### Thiếu Tệp Dữ Liệu
+### Thiếu tệp dữ liệu
 
-**Vấn Đề**: Các tệp dữ liệu bị thiếu
+**Sự cố**: Thiếu các tệp bộ dữ liệu
 
-**Giải Pháp**:
-1. Kiểm tra xem dữ liệu có nên nằm trong kho lưu trữ không - hầu hết các bộ dữ liệu đều được bao gồm
-2. Một số bài học có thể yêu cầu tải dữ liệu - kiểm tra README của bài học
-3. Đảm bảo bạn đã kéo các thay đổi mới nhất:
+**Giải pháp**:
+1. Kiểm tra xem dữ liệu có trong kho lưu trữ hay không — hầu hết bộ dữ liệu đều có sẵn
+2. Một số bài học có thể yêu cầu tải dữ liệu xuống — xem README của bài học
+3. Đảm bảo bạn đã lấy các thay đổi mới nhất:
    ```bash
    git pull origin main
    ```
 
 ---
 
-## Thông Báo Lỗi Thường Gặp
+## Thông báo lỗi thường gặp
 
-### Lỗi Bộ Nhớ
+### Lỗi bộ nhớ
 
 **Lỗi**: `MemoryError` hoặc kernel bị dừng khi xử lý dữ liệu
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 # Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
@@ -402,11 +401,11 @@ import gc
 gc.collect()
 ```
 
-### Cảnh Báo Hội Tụ
+### Cảnh báo hội tụ
 
-**Cảnh Báo**: `ConvergenceWarning: Maximum number of iterations reached`
+**Cảnh báo**: `ConvergenceWarning: Maximum number of iterations reached`
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 from sklearn.linear_model import LogisticRegression
 
@@ -419,11 +418,11 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### Vấn Đề Vẽ Biểu Đồ
+### Sự cố vẽ biểu đồ
 
-**Vấn Đề**: Biểu đồ không hiển thị trong Jupyter
+**Sự cố**: Biểu đồ không hiển thị trong Jupyter
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 # Enable inline plotting
 %matplotlib inline
@@ -436,22 +435,22 @@ plt.plot(data)
 plt.show()
 ```
 
-**Vấn Đề**: Biểu đồ Seaborn hiển thị khác hoặc gây lỗi
+**Sự cố**: Biểu đồ Seaborn trông khác hoặc gây ra lỗi
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Lỗi Unicode/Mã Hóa
+### Unicode/Lỗi mã hóa
 
-**Vấn Đề**: `UnicodeDecodeError` khi đọc tệp
+**Sự cố**: `UnicodeDecodeError` khi đọc tệp
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 # Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
@@ -465,31 +464,31 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## Vấn Đề Hiệu Suất
+## Sự cố hiệu năng
 
-### Notebook Chạy Chậm
+### Notebook chạy chậm
 
-**Vấn Đề**: Notebook chạy rất chậm
+**Sự cố**: Notebook chạy rất chậm
 
-**Giải Pháp**:
+**Giải pháp**:
 1. **Khởi động lại kernel để giải phóng bộ nhớ**: `Kernel → Restart`
-2. **Đóng các notebook không sử dụng** để giải phóng tài nguyên
-3. **Sử dụng mẫu dữ liệu nhỏ hơn để thử nghiệm**:
+2. **Đóng các notebook không dùng đến** để giải phóng tài nguyên
+3. **Dùng các mẫu dữ liệu nhỏ hơn để kiểm thử**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Phân tích mã của bạn** để tìm điểm nghẽn:
+4. **Phân tích hiệu năng mã** để tìm điểm nghẽn:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### Sử Dụng Bộ Nhớ Cao
+### Mức sử dụng bộ nhớ cao
 
-**Vấn Đề**: Hệ thống hết bộ nhớ
+**Sự cố**: Hệ thống sắp hết bộ nhớ
 
-**Giải Pháp**:
+**Giải pháp**:
 ```python
 # Check memory usage
 df.info(memory_usage='deep')
@@ -507,13 +506,13 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## Môi Trường và Cấu Hình
+## Môi trường và cấu hình
 
-### Vấn Đề Môi Trường Ảo
+### Sự cố môi trường ảo
 
-**Vấn Đề**: Môi trường ảo không kích hoạt được
+**Sự cố**: Không kích hoạt được môi trường ảo
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Windows
 python -m venv venv
@@ -527,23 +526,23 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Vấn Đề**: Các gói đã cài đặt nhưng không tìm thấy trong notebook
+**Sự cố**: Đã cài đặt gói nhưng không tìm thấy trong notebook
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### Vấn Đề Git
+### Sự cố Git
 
-**Vấn Đề**: Không thể kéo các thay đổi mới nhất - xung đột hợp nhất
+**Sự cố**: Không thể lấy các thay đổi mới nhất — xảy ra xung đột khi hợp nhất
 
-**Giải Pháp**:
+**Giải pháp**:
 ```bash
 # Stash your changes
 git stash
@@ -559,43 +558,45 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### Tích Hợp VS Code
+### Tích hợp với VS Code
 
-**Vấn Đề**: Jupyter notebook không mở được trong VS Code
+**Sự cố**: Không mở được notebook trong VS Code
 
-**Giải Pháp**:
-1. Cài đặt tiện ích Python trong VS Code
-2. Cài đặt tiện ích Jupyter trong VS Code
-3. Chọn trình thông dịch Python đúng: `Ctrl+Shift+P` → "Python: Select Interpreter"
+**Giải pháp**:
+1. Cài đặt phần mở rộng Python trong VS Code
+2. Cài đặt phần mở rộng Jupyter trong VS Code
+3. Chọn trình thông dịch Python phù hợp: `Ctrl+Shift+P` → "Python: Select Interpreter"
 4. Khởi động lại VS Code
 
 ---
 
-## Tài Nguyên Bổ Sung
+## Tài nguyên bổ sung
 
 - **Thảo luận trên Discord**: [Đặt câu hỏi và chia sẻ giải pháp trong kênh #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [Các module ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Video Hướng Dẫn**: [Danh sách phát trên YouTube](https://aka.ms/ml-beginners-videos)
-- **Theo dõi vấn đề**: [Báo cáo lỗi](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Microsoft Learn**: [các mô-đun ML for Beginners](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Video hướng dẫn**: [Danh sách phát trên YouTube](https://aka.ms/ml-beginners-videos)
+- **Trình theo dõi issue**: [Báo cáo lỗi](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## Vẫn Gặp Vấn Đề?
+## Vẫn gặp sự cố?
 
-Nếu bạn đã thử các giải pháp trên mà vẫn gặp vấn đề:
+Nếu bạn đã thử các giải pháp ở trên mà vẫn gặp vấn đề:
 
-1. **Tìm kiếm các vấn đề hiện có**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Kiểm tra thảo luận trên Discord**: [Thảo luận trên Discord](https://aka.ms/foundry/discord)
-3. **Mở một vấn đề mới**: Bao gồm:
+1. **Tìm kiếm các issue hiện có**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **Xem các cuộc thảo luận trên Discord**: [Thảo luận trên Discord](https://aka.ms/foundry/discord)
+3. **Mở issue mới**: Bao gồm các thông tin sau:
    - Hệ điều hành và phiên bản của bạn
-   - Phiên bản Python/R
-   - Thông báo lỗi (toàn bộ traceback)
-   - Các bước để tái hiện vấn đề
-   - Những gì bạn đã thử
+   - Phiên bản Python/Phiên bản R
+   - Thông báo lỗi (toàn bộ dấu vết ngăn xếp)
+   - Các bước để tái hiện sự cố
+   - Những cách bạn đã thử
 
-Chúng tôi luôn sẵn sàng giúp đỡ! 🚀
+Chúng tôi luôn sẵn sàng trợ giúp! 🚀
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

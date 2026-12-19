@@ -2,17 +2,17 @@
 
 ## Instructions
 
-For di past few lessons, you don program one basic bot wey you fit dey chat wit. Dis bot dey give random answer until you talk 'bye'. You fit make di answer no too random, and make di bot dey reply if you talk specific tins like 'why' or 'how'? Try reason how machine learning fit make dis kain work no too manual as you dey add more tins to di bot. You fit use NLTK or TextBlob libraries to make di work easy.
+For the last few lessons, you don program one basic bot wey you fit chat with. This bot dey give random answers until you talk say 'bye'. You fit make the answers no too random, and make am reply when you talk specific things, like 'why' or 'how'? Think small about how machine learning fit make this kind work less manual as you dey add more things to your bot. You fit use NLTK or TextBlob libraries to make your work easier.
 
 ## Rubric
 
-| Criteria | Exemplary                                     | Adequate                                         | Needs Improvement       |
+| Criteria | Excellent                                     | Good enough                                         | Needs improvement       |
 | -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
-|          | New bot.py file dey show and e get document   | New bot file dey show but e get bugs            | File no dey show        |
+|          | Dem don submit one new bot.py file and explain am | Dem don submit one new bot file, but e get bugs | Dem no submit any file |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translet service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translet. Even as we dey try make am correct, abeg sabi say AI translet fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important mata, e good make you use professional human translet. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translet.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

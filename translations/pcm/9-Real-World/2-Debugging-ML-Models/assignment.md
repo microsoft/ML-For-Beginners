@@ -1,18 +1,18 @@
-# Check Responsible AI (RAI) dashboard
+# Explore Responsible AI (RAI) dashboard
 
-## Wetin you go do
+## How to do am
 
-For dis lesson, you don learn about RAI dashboard, wey be set of tools wey dem build on "open-source" tools to help data scientists do error analysis, check data well, assess fairness, understand how model dey work, do counterfact/what-if analysis, and causal analysis for AI systems. For dis assignment, make you check some of RAI dashboard sample [notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) and write wetin you find for paper or presentation.
+For dis lesson, you learn about the RAI dashboard, one set of components wey dem build with "open-source" tools to help data scientists do error analysis, explore data, assess fairness, understand how models work, counterfact/what-if assessment and causal analysis on AI systems." For dis assignment, explore some sample [notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) and report wetin you find for one paper or presentation.
 
-## Marking Guide
+## Marking guide
 
-| Criteria | Ogbonga | E manage | E no reach |
+| Criteria | Excellent | E okay | E need improvement |
 | -------- | --------- | -------- | ----------------- |
-|          |  Paper or PowerPoint presentation dey wey talk about RAI dashboard tools, the notebook wey dem run, and wetin dem find from am        |   Paper dey but e no get wetin dem find       |  No paper dey                 |
+|          |  Dem present one paper or PowerPoint presentation wey discuss the RAI dashboard components, the notebook wey dem run, and the conclusions wey dem draw from running am        |   Dem present one paper without conclusions       |  Dem no present any paper                 |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even though we dey try make am accurate, abeg make you sabi say machine translation fit get mistake or no dey correct well. Di original dokyument for di native language na di main source wey you go trust. For important information, e good make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Chunguza dashibodi ya AI Inayowajibika (RAI)
+# Chunguza AI inayowajibika (RAI) dashibodi
 
 ## Maelekezo
 
-Katika somo hili ulijifunza kuhusu dashibodi ya RAI, seti ya vipengele vilivyojengwa kwa zana za "chanzo huria" ili kusaidia wanasayansi wa data kufanya uchambuzi wa makosa, uchunguzi wa data, tathmini ya usawa, ufafanuzi wa modeli, tathmini ya hali ya "counterfact/what-if" na uchambuzi wa kisababishi kwenye mifumo ya AI. Kwa kazi hii, chunguza baadhi ya [notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) za mfano za dashibodi ya RAI na toa ripoti ya matokeo yako katika karatasi au uwasilishaji.
+Katika somo hili ulijifunza kuhusu dashibodi ya RAI, mkusanyiko wa vipengele vilivyoundwa kwa kutumia zana za "chanzo huria" ili kuwasaidia wanasayansi wa data kufanya uchanganuzi wa makosa, uchunguzi wa data, tathmini ya usawa, ufasiri wa modeli, na uchanganuzi wa hali mbadala/tathmini za dhahania za what-if na uchanganuzi wa kisababishi kwenye mifumo ya AI.” Kwa kazi hii, chunguza baadhi ya sampuli za dashibodi ya RAI [notebook](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) na uwasilishe matokeo yako katika ripoti au wasilisho.
 
-## Rubric
+## Vigezo vya Upimaji
 
-| Vigezo | Bora Zaidi | Inayotosheleza | Inahitaji Kuboresha |
-| ------- | --------- | ------------- | ------------------- |
-|          | Karatasi au uwasilishaji wa PowerPoint unawasilishwa ukijadili vipengele vya dashibodi ya RAI, notebook iliyotumika, na hitimisho lililotolewa kutokana na kuitumia        | Karatasi inawasilishwa bila hitimisho       | Hakuna karatasi inayowasilishwa                 |
+| Vigezo | Bora kabisa | Inatosha | Inahitaji kuboreshwa |
+| -------- | --------- | -------- | ----------------- |
+|          |  Ripoti au wasilisho la PowerPoint limewasilishwa likijadili vipengele vya dashibodi ya RAI, notebook iliyotumika, na hitimisho lililotokana na kuitumia        |   Ripoti imewasilishwa bila hitimisho       |  Hakuna ripoti iliyowasilishwa                 |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

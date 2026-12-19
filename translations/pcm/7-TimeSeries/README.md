@@ -1,26 +1,26 @@
-# Introduction to time series forecasting
+# Introduction to how to forecast time series
 
-Wetin be time series forecasting? Na to sabi wetin go happen for future by to study how tins take happen for past.
+Wetin be time series forecasting? Na to predict wetin go happen for future by studying trends from di past.
 
-## Regional topic: worldwide electricity usage ✨
+## Regional topic: how people dey use electricity for di whole world ✨
 
-For dis two lessons, dem go introduce you to time series forecasting, one kain small area for machine learning wey many no sabi, but e get plenty value for industry and business and oda fields dem. Even though neural networks fit help make these models beta, we go study dem for classical machine learning way as models dey help predict how tins go be for future based on wetin happen for past.
+For dis two lessons, you go learn about time series forecasting, one area of machine learning wey no too popular but still get plenty value for industry and business applications, among other fields. Even though neural networks fit make these models more useful, we go study dem as part of classical machine learning, where models dey use di past to help predict how things go perform for future.
 
-Our regional focus na how people dey use electricity for di world, dis na better dataset to learn how to forecast how power go dey for future based on how people take use am for past. You fit see how dis kain forecasting fit really help for business environment.
+Our regional focus na electricity use around di world. Na interesting dataset to learn how to forecast future power use based on patterns from past load. You fit see how dis kind forecasting fit really help for business.
 
-![electric grid](../../../translated_images/pcm/electric-grid.0c21d5214db09ffa.webp)
+![electricity grid](../../../translated_images/pcm/electric-grid.0c21d5214db09ffa.webp)
 
-Photo by [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) of electrical towers on a road in Rajasthan on [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Photo by [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) of electricity towers for one road for Rajasthan on [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lessons
 
-1. [Introduction to time series forecasting](1-Introduction/README.md)
-2. [Building ARIMA time series models](2-ARIMA/README.md)
-3. [Building Support Vector Regressor for time series forecasting](3-SVR/README.md)
+1. [Introduction to how to forecast time series](1-Introduction/README.md)
+2. [How to build ARIMA time series models](2-ARIMA/README.md)
+3. [How to build Support Vector Regressor for time series forecasting](3-SVR/README.md)
 
 ## Credits
 
-"Introduction to time series forecasting" na ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) and [Jen Looper](https://twitter.com/jenlooper) write am. Di notebooks first show for online for [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) wey Francesca Lazzeri na di original writer. Di SVR lesson na [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) write am.
+"Introduction to how to forecast time series" na dem write am with ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) and [Jen Looper](https://twitter.com/jenlooper). Dem first put di notebooks online for [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) wey Francesca Lazzeri write from beginning. Di person wey write di SVR lesson na [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

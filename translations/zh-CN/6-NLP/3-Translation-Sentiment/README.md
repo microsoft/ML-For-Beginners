@@ -1,109 +1,124 @@
 # 使用机器学习进行翻译和情感分析
 
-在之前的课程中，你学习了如何使用 `TextBlob` 构建一个基础的机器人。`TextBlob` 是一个库，它在幕后嵌入了机器学习技术，用于执行基本的自然语言处理任务，例如名词短语提取。计算语言学中的另一个重要挑战是准确地将一个语言的句子翻译成另一种语言。
+在之前的课程中，你学习了如何使用 `TextBlob`构建一个基础机器人。这个库在幕后嵌入了机器学习，可执行名词短语提取等基础自然语言处理任务。计算语言学中的另一个重要挑战是准确地 _翻译_ 将句子从一种口语或书面语言转换为另一种语言。
 
-## [课前测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课前测验](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-翻译是一个非常困难的问题，因为世界上有成千上万种语言，每种语言都有非常不同的语法规则。一种方法是将一种语言（例如英语）的正式语法规则转换为一种与语言无关的结构，然后通过转换回另一种语言来完成翻译。这种方法的步骤如下：
+翻译是一个非常棘手的问题，难上加难的是，世界上有数千种语言，而且每种语言的语法规则都可能大不相同。一种方法是将某种语言（例如英语）的形式语法规则转换为一种不依赖特定语言的结构，然后再通过转换回另一种语言来进行翻译。这种方法包含以下步骤：
 
-1. **识别**。识别或标记输入语言中的单词，例如名词、动词等。
-2. **创建翻译**。以目标语言的格式直接翻译每个单词。
+1. <strong>识别</strong>. 识别或标记输入语言中的单词，例如名词、动词等。
+2. <strong>创建翻译</strong>. 按照目标语言的格式逐词生成直接翻译。
 
-### 示例句子：英语到爱尔兰语
+### 示例句子：从英语翻译成爱尔兰语
 
-在“英语”中，句子 _I feel happy_ 是三个单词，顺序为：
+在“英语”中，句子 _我感到开心_ 由三个词组成，顺序是：
 
-- **主语** (I)
-- **动词** (feel)
-- **形容词** (happy)
+- <strong>主语</strong> (我)
+- <strong>动词</strong> (感到)
+- <strong>形容词</strong> (开心)
 
-然而，在“爱尔兰语”中，同样的句子有非常不同的语法结构——像“happy”或“sad”这样的情感被表达为“在你身上”。
+然而，在“爱尔兰语”中，同一个句子的语法结构截然不同——像 "<em>开心</em>" 或 "<em>难过</em>" 这样的情绪会表达为 *在……之上* 你。
 
-英语短语 `I feel happy` 在爱尔兰语中是 `Tá athas orm`。一个*字面*翻译是 `Happy is upon me`。
+英语短语 `I feel happy` 用爱尔兰语表达为 `Tá athas orm`。 <em>直译</em> 则会是 `Happy is upon me`.
 
-一个讲爱尔兰语的人翻译成英语时会说 `I feel happy`，而不是 `Happy is upon me`，因为他们理解句子的含义，即使单词和句子结构不同。
+爱尔兰语使用者翻译成英语时会说 `I feel happy`，而不是 `Happy is upon me`，因为他们理解句子的意思，即使其中的单词和句子结构有所不同。
 
-在爱尔兰语中，这句话的正式顺序是：
+爱尔兰语句子的正式语序是：
 
-- **动词** (Tá 或 is)
-- **形容词** (athas 或 happy)
-- **主语** (orm 或 upon me)
+- <strong>动词</strong> (Tá，即“是”)
+- <strong>形容词</strong> (athas，即“开心”)
+- <strong>主语</strong> (orm，即“在我身上”)
 
 ## 翻译
 
-一个简单的翻译程序可能只翻译单词，而忽略句子结构。
+一种简单的翻译程序可能只翻译单词，而忽略句子结构。
 
-✅ 如果你作为成年人学习了第二（或第三甚至更多）语言，你可能一开始会在脑海中用母语思考，将一个概念逐字翻译成第二语言，然后说出你的翻译。这类似于简单翻译计算机程序的工作方式。要达到流利程度，重要的是要超越这个阶段！
+✅ 如果你成年后学过第二 (种、第三种或更多种) 语言，你可能一开始会先用母语思考，在脑海中逐词将概念翻译成第二语言，然后再说出译文。这类似于简单的计算机翻译程序所做的事情。要想达到流利的程度，重要的是要超越这一阶段!
 
-简单翻译会导致糟糕（有时甚至是搞笑）的误译：`I feel happy` 字面翻译成爱尔兰语是 `Mise bhraitheann athas`。这意味着（字面上）`me feel happy`，但这不是一个有效的爱尔兰语句子。尽管英语和爱尔兰语是两个邻近岛屿上使用的语言，但它们是非常不同的语言，语法结构也不同。
+简单直译会导致糟糕的 (有时还会令人捧腹的) 误译： `I feel happy` 逐字翻译为 `Mise bhraitheann athas` 爱尔兰语中的说法。这意味着 (按字面意思) `me feel happy` 而且不是一个有效的爱尔兰语句子。虽然英语和爱尔兰语是在两个相邻的岛屿上使用的语言，但它们截然不同，语法结构也各不相同。
 
-> 你可以观看一些关于爱尔兰语言传统的视频，例如 [这个](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> 你可以观看一些介绍爱尔兰语言传统的视频，例如 [这个视频](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### 机器学习方法
 
-到目前为止，你已经了解了自然语言处理的正式规则方法。另一种方法是忽略单词的含义，而是*使用机器学习来检测模式*。如果你有大量的文本（*语料库*）或原始语言和目标语言的文本（*语料*），这种方法在翻译中可能会奏效。
+到目前为止，你已经了解了自然语言处理的形式规则方法。另一种方法是忽略单词的含义， _而是使用机器学习来检测模式_. 如果你有大量文本，这种方法可以用于翻译 (语料 <em>库</em>) 或文本 (<em>语料</em>) ，且文本同时包含源语言和目标语言。
 
-例如，考虑《傲慢与偏见》的情况，这是一本由简·奥斯汀于1813年写的著名英语小说。如果你查阅这本书的英语版本和人类翻译的*法语*版本，你可以检测到一种语言中的短语在另一种语言中被*习惯性地*翻译。这就是你接下来要做的。
+例如，考虑一下 *《傲慢与偏见》*, 这部由简·奥斯汀于 1813 年创作的著名英语小说。如果你查阅这本书的英文版，以及它的法语人工译本，就可以 <em>法语</em>, 发现其中一种语言里的短语是如何被 _按照习惯表达_ 翻译成另一种语言的。你马上就会进行这项练习。
 
-例如，当英语短语 `I have no money` 被字面翻译成法语时，它可能变成 `Je n'ai pas de monnaie`。“Monnaie” 是一个棘手的法语“假同源词”，因为“money”和“monnaie”并不是同义词。一个人类可能会做出更好的翻译，即 `Je n'ai pas d'argent`，因为它更好地传达了你没有钱的意思（而不是“零钱”，这是“monnaie”的意思）。
+例如，当英语短语 `I have no money` 被逐字翻译成法语时，可能会变成 `Je n'ai pas de monnaie`。“Monnaie”是一个容易混淆的法语“假同源词”，因为“money”和“monnaie”并非同义词。人类更好的译法可能是 `Je n'ai pas d'argent`，因为这样更能表达你身无分文的意思 (而不是“零钱”，这是“monnaie”的含义).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/zh-CN/monnaie.606c5fa8369d5c3b.webp)
 
-> 图片由 [Jen Looper](https://twitter.com/jenlooper) 提供
+> 图片作者： [Jen Looper](https://twitter.com/jenlooper)
 
-如果一个机器学习模型有足够的人工翻译来构建模型，它可以通过识别之前由精通两种语言的专家翻译的文本中的常见模式来提高翻译的准确性。
+如果机器学习模型拥有足够多的人工译文作为训练数据，就能通过识别两种语言的专家使用者先前翻译过的文本中的常见模式，提高翻译准确度。
 
-### 练习 - 翻译
+### 可选练习——机器翻译
 
-你可以使用 `TextBlob` 来翻译句子。试试《傲慢与偏见》的著名第一句：
+`TextBlob.translate()` 已在 TextBlob 0.18.0 中移除。下面的本地情感分析练习使用 `TextBlob` ，不需要翻译服务。如果你想探索机器翻译，也可以选择使用 `GoogleTranslator` 来自 `deep-translator` 库的功能。
+
+实时翻译是可选的。如果你能连接互联网并使用 Google 翻译，请在当前 Python 环境中安装这些库：
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+试试《傲慢与偏见》著名的第一句： **《傲慢与偏见》**. 运行此示例会将句子发送到 Google 的外部翻译服务，因此只能使用这段已发表的简·奥斯汀作品文本，切勿发送个人、私人或敏感文本：
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` 的翻译效果相当不错：“C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!”。
+Google 翻译可能会给出这样的译文：“这是一条举世公认的真理：凡是拥有一大笔财产的单身男子，必定需要一位妻子!”。这只是一个示例，并非你当前运行得到的输出；随着服务更新，具体输出可能会发生变化。
 
-可以说，`TextBlob` 的翻译实际上比1932年由 V. Leconte 和 Ch. Pressoir 翻译的法语版本更精确：
+将其与 V. Leconte 和 Ch. Pressoir 于 1932 年翻译的法语版本进行比较：
 
-“C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles。”
+“人人都承认这样一个普遍真理：一位拥有丰厚财产的单身汉必定想要结婚；而当这样的人迁入新的住所时，尽管人们对他的想法知之甚少，邻居们却早已认定他理应成为她们某个女儿的合法归属。”
 
-在这种情况下，由机器学习支持的翻译比人类翻译更好，因为后者为了“清晰”而不必要地在原作者的文字中添加了额外的内容。
+1932 年的版本加入了原句中没有的细节。请利用这些示例思考翻译选择会如何影响含义和语境；机器翻译和人工翻译并非总有一方更好。
 
-> 这是怎么回事？为什么 `TextBlob` 的翻译如此出色？实际上，它在幕后使用了 Google Translate，这是一种复杂的人工智能，能够解析数百万个短语以预测最适合当前任务的字符串。这完全是自动化的，你需要互联网连接才能使用 `blob.translate`。
+> 这是怎么回事？在幕后， `GoogleTranslator` 使用 Google 翻译——这是一种复杂的人工智能，能够解析数百万个短语，从而预测最适合当前任务的字符串。此示例需要互联网连接，但不需要 API 密钥。它会将文本发送到外部服务，因此不要使用敏感或私人文本。服务可用性和速率限制可能会影响练习。
 
-✅ 尝试更多句子。机器学习翻译和人工翻译哪个更好？在哪些情况下？
+如果你无法访问 Google 翻译，或者服务不可用或受到速率限制，请跳过实时示例，使用上面的两个示例即可。你不需要懂法语，也不需要安装库：英文句子的意思是，一个富有的单身男子理应想要一位妻子。1932 年的译文接着描述了邻居们如何把他视为自己女儿的潜在丈夫。这些背景有助于你讨论含义，但篇幅长短本身并不能说明准确度或语气。然后思考：
+
+- 两个示例中分别表达了英文句子的哪些意思？1932 年的译文增加了什么内容？
+- 这些补充背景如何影响含义和准确度？
+- 你能观察到篇幅和措辞有什么特点？哪些关于确切含义或语气的判断需要懂法语才能做出？
+- 增加细节就一定能让译文更好吗？为什么？
+
+✅ 如果可以使用实时翻译，试试翻译更多句子。将结果与给出的示例进行比较，并讨论不同的翻译选择在什么情况下可能有用。
 
 ## 情感分析
 
-机器学习在情感分析领域也表现得非常出色。一种非机器学习的方法是识别“积极”和“消极”的单词和短语。然后，给定一段新的文本，计算积极、消极和中性单词的总值，以确定整体情感。
+机器学习非常适用的另一个领域是情感分析。非机器学习的情感分析方法是识别“正面”和“负面”的单词和短语。然后，给定一段新文本，计算其中正面、负面和中性词语的总值，以判断整体情感倾向。 
 
-这种方法很容易被欺骗，就像你在 Marvin 任务中看到的那样——句子 `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` 是一个讽刺性的消极情感句子，但简单的算法会检测到“great”、“wonderful”、“glad”是积极的，“waste”、“lost”和“dark”是消极的。整体情感被这些矛盾的单词所影响。
+正如你在 Marvin 任务中看到的，这种方法很容易被误导——句子 `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` 是一个带有讽刺意味的负面情感句子，但简单的算法会将“很棒”“精彩”“高兴”识别为正面词语，将“浪费”“迷失”和“黑暗”识别为负面词语。这些相互矛盾的词语会左右整体情感倾向。
 
-✅ 停下来想一想，作为人类说话者，我们如何表达讽刺。语调的变化起到了很大的作用。试着用不同的方式说“Well, that film was awesome”，看看你的声音如何传达意义。
+✅ 停下来想一想，作为人类，我们是如何表达讽刺的。语调变化起着很大的作用。试着用不同的方式说“嗯，那部电影真棒”，体会你的声音是如何传达含义的。
 
 ### 机器学习方法
 
-机器学习方法是手动收集消极和积极的文本——例如推文、电影评论，或者任何带有评分*和*书面意见的内容。然后可以将 NLP 技术应用于意见和评分，从而发现模式（例如，积极的电影评论中“奥斯卡级”这个短语出现的频率比消极电影评论中高，或者积极的餐厅评论中“美食”出现的频率比“恶心”高）。
+机器学习方法是手动收集正面和负面的文本，例如推文、影评，或任何由人类给出评分的文本， <em>以及</em> 书面评价。然后可以对评价和评分应用自然语言处理技术，从中发现模式 (例如，正面影评中出现“奥斯卡级别”的频率往往高于负面影评；正面的餐厅评论中，“美食”的出现频率也远高于“令人作呕”。).
 
-> ⚖️ **示例**：如果你在一个政治家的办公室工作，并且有一项新的法律正在讨论，选民可能会写邮件支持或反对这项新法律。假设你的任务是阅读这些邮件并将它们分为两类：*支持*和*反对*。如果邮件很多，你可能会因为试图阅读所有邮件而感到不堪重负。如果有一个机器人可以阅读所有邮件，理解它们并告诉你每封邮件属于哪个类别，那不是很好吗？
+> ⚖️ <strong>示例</strong>: 假设你在一位政治家的办公室工作，某项新法律正在接受辩论，选民可能会发送支持或反对这项新法律的电子邮件。假设你的任务是阅读这些电子邮件，并把它们分成两堆，分别是 <em>支持</em> 和 <em>反对</em>. 如果邮件很多，你可能会被阅读所有邮件的任务压得喘不过气来。如果有一个机器人能替你读完所有邮件、理解它们，并告诉你每封邮件应该归在哪一堆，那不是很好吗？ 
 > 
-> 一种实现方法是使用机器学习。你可以用一部分*反对*邮件和一部分*支持*邮件来训练模型。模型会倾向于将某些短语和单词与反对方或支持方关联起来，*但它不会理解任何内容*，只会知道某些单词和模式更可能出现在反对或支持邮件中。你可以用一些未用于训练模型的邮件进行测试，看看它是否得出了与你相同的结论。然后，一旦你对模型的准确性感到满意，你就可以处理未来的邮件，而无需逐一阅读。
+> 一种实现方法是使用机器学习。你可以用一部分 <em>反对</em> 邮件和一部分 <em>支持</em> 邮件来训练模型。模型会倾向于将某些短语和词语与反对或支持联系起来， <em>但它并不理解任何内容</em>, 它只知道某些词语和模式更可能出现在 <em>反对</em> 或 <em>支持</em> 的邮件中。你可以用一些未用于训练模型的邮件来测试它，看看它得出的结论是否与你一致。然后，当你对模型的准确度满意后，就可以处理后续邮件，而不必逐封阅读。
 
-✅ 这个过程是否类似于你在之前课程中使用的过程？
+✅ 这个过程听起来像你在之前课程中用过的方法吗？
 
-## 练习 - 情感句子
+## 练习——情感句子
 
-情感通过*极性*从 -1 到 1 来衡量，-1 表示最消极的情感，1 表示最积极的情感。情感还通过 0 到 1 的分数来衡量客观性（0）和主观性（1）。
+情感倾向通过 <em>极性</em> 来衡量，范围从 -1 到 1，其中 -1 表示情感最负面，1 表示情感最正面。情感还会用 0 到 1 的分数来衡量客观性 (0) 和主观性。 (1).
 
-再看一眼简·奥斯汀的《傲慢与偏见》。文本可以在 [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) 找到。以下示例展示了一个简短的程序，它分析了书中第一句和最后一句的情感，并显示其情感极性和主观性/客观性分数。
+再看看简·奥斯汀的 *《傲慢与偏见》*. 可以在这里获取文本： [古登堡计划](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm)。下面的示例展示了一个简短程序，它会分析书中第一句和最后一句的情感，并显示其情感极性和主观性/及客观性得分。
 
-你应该使用 `TextBlob` 库（如上所述）来确定 `sentiment`（你不需要自己编写情感计算器）来完成以下任务。
+此练习使用 TextBlob 在本地运行，该库包含在 [课程依赖项](../../../../requirements.txt)中。如果你只做这个练习，请在当前环境中使用 `python -m pip install textblob` 安装它。你不需要下载书籍，也不需要 `deep-translator` 对这两个句子进行评分。
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-你会看到以下输出：
+阅读 `polarity` 和 `subjectivity` 每个句子旁边打印出的数值。TextBlob 将哪个句子评为情感更正面？将它的判断与你对“好运”和“最诚挚的感激”这些词语的理解进行比较。 <em>好运</em> 和 <em>最诚挚的感激</em>.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## 挑战——检查情感极性
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
+你的任务是使用情感极性判断 *《傲慢与偏见》* 中绝对正面的句子是否多于绝对负面的句子。对于这项任务，你可以假设极性得分为 1 或 -1 时，分别表示绝对正面或绝对负面。
 
-## 挑战 - 检查情感极性
+**步骤:**
 
-你的任务是使用情感极性来确定《傲慢与偏见》中绝对积极的句子是否多于绝对消极的句子。对于此任务，你可以假设极性分数为 1 或 -1 的句子是绝对积极或消极的。
+1. 选择 **纯文本 UTF-8** 格式，位于 [古登堡计划的书籍页面](https://www.gutenberg.org/ebooks/1342)上。将其保存在 `pride.txt` 你要运行的笔记本旁边。删除开头和结尾的元数据，只保留书籍正文。对于这个整本书的练习，TextBlob 还需要 NLTK 的英语句子分词器：在当前环境中运行 `python -m nltk.downloader punkt_tab` 一次。
+2. 在 Python 中打开文件，并将其内容提取为字符串
+3. 使用书籍字符串创建一个 TextBlob 对象
+4. 循环分析书中的每个句子
+   1. 如果极性为 1 或 -1，就将该句子存入正面或负面消息的数组或列表中
+5. 最后，打印出所有正面句子和负面句子 (，分别列出) 以及各自的数量。
 
-**步骤：**
-
-1. 从 Project Gutenberg 下载一份《傲慢与偏见》的 [副本](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) 作为 .txt 文件。删除文件开头和结尾的元数据，仅保留原始文本。
-2. 在 Python 中打开文件并将内容提取为字符串。
-3. 使用书的字符串创建一个 TextBlob。
-4. 在循环中分析书中的每个句子：
-   1. 如果极性为 1 或 -1，将句子存储在一个数组或列表中，分别存储积极或消极的消息。
-5. 最后，分别打印出所有积极句子和消极句子，以及它们的数量。
-
-这里是一个 [示例解决方案](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb)。
+以下是一个示例 [解决方案](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ 知识检查
 
-1. 情感是基于句子中使用的单词，但代码是否*理解*这些单词？
-2. 你认为情感极性准确吗？换句话说，你是否*同意*这些分数？
-   1. 特别是，你是否同意或不同意以下句子的绝对**积极**极性：
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. 情感倾向是根据句子中使用的词语来确定的，但代码真的 <em>理解</em> 这些词语吗？
+2. 你认为情感极性准确吗？换句话说，你 <em>认同</em> 这些评分吗？
+   1. 尤其是，你是否认同以下句子的绝对 <strong>正面</strong> 极性判断？
+      * “姑娘们，你们有一位多么出色的父亲呀!。”她在门关上后说道。
+      * “我想，你对达西先生的考察已经结束了吧，”宾利小姐说道，“请问结果如何？”“我完全确信，达西先生毫无缺点。”
+      * 这类事情发生得多么奇妙!
+      * 我极其讨厌那一类事情。
+      * 夏洛特无疑是一位出色的管理者。
+      * “这实在是令人愉快”!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. 以下三个句子被评分为绝对积极情感，但仔细阅读后，它们并不是积极句子。为什么情感分析认为它们是积极句子？
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. 你是否同意或不同意以下句子的绝对**消极**极性：
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. 接下来的 3 个句子被评为绝对正面情绪，但仔细阅读后会发现，它们并不是正面句子。为什么情感分析会认为它们是正面句子？
+      * 等他在内瑟菲尔德的逗留结束时，我就会很高兴!” “我真希望能说些什么安慰你，”伊丽莎白回答，“但这完全超出了我的能力。
+      * 要是我能看到你也这么幸福就好了!
+      * 亲爱的莉齐，我们的苦恼实在太深了。
+   3. 你是否同意或不同意以下句子的绝对 <strong>负面</strong> 极性？
+      - 人人都讨厌他的傲慢。
+      - “我想知道他在陌生人面前是什么样子。”“那你就听好了——不过要做好心理准备，接下来会非常可怕。”
+      - 这段沉默让伊丽莎白感到可怕。
+      - 这会很可怕!
 
-✅ 任何简·奥斯汀的爱好者都会理解，她经常在书中批评英国摄政时期社会中更荒谬的方面。《傲慢与偏见》的主角伊丽莎白·班内特是一个敏锐的社会观察者（就像作者一样），她的语言通常充满了深意。甚至故事中的爱情对象达西先生也注意到伊丽莎白的俏皮和戏谑的语言使用：“我有幸认识你足够久，知道你偶尔会发表一些实际上并非你真实观点的意见，并从中获得极大的乐趣。”
+✅ 任何简·奥斯汀的爱好者都会明白，她常用作品来批判英国摄政时期社会中更荒谬的一面。主角伊丽莎白·班纳特，在 *《傲慢与偏见》*, 是一位敏锐的社会观察者 (和作者一样) 而且她的语言往往含义丰富。甚至达西先生 (故事中的恋爱对象) 也注意到了伊丽莎白俏皮而戏谑的语言运用：“我认识你已经够久了，很清楚你偶尔声称持有某些其实并非你真实想法的观点，会让你感到十分愉快。”
 
 ---
 
 ## 🚀挑战
 
-你能通过从用户输入中提取其他特征来让 Marvin 更加出色吗？
+你能从用户输入中提取其他特征，让 Marvin 变得更出色吗？
 
-## [课后测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课后测验](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
 ## 复习与自学
-从文本中提取情感有很多方法。想想可能会利用这种技术的商业应用。再想想它可能出错的情况。阅读更多关于分析情感的复杂企业级系统，例如 [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott)。测试上面的一些《傲慢与偏见》的句子，看看它是否能检测出细微差别。
 
-## 作业
+从文本中估算情感倾向有很多方法。想想哪些商业应用可能会用到这项技术，以及它们可能会出什么差错。重新看看 *《傲慢与偏见》* 上面的例子：基于词语的评分会遗漏哪些语境或细微含义？
 
-[诗意许可](assignment.md)
+## 作业 
+
+[诗歌创作自由](assignment.md)
 
 ---
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。应以原始语言的文档作为权威来源。对于关键信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

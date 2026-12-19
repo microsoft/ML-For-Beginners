@@ -1,336 +1,148 @@
 # AGENTS.md
 
+येथे काम करणाऱ्या कोडिंग एजंट्ससाठी सूचना **Machine Learning for Beginners**. मानवी वाचकांसाठी परिचयाकरिता वाचा [README.md](README.md)लोकांसाठीचे नियम येथे आहेत [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) आणि [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## भाषांतरित फाइल्सना हात लावू नका
+
+`translations/`, `translated_images/` आणि त्यातील कोणत्याही उपफोल्डरचे नाव `translations` किंवा `translated_images` असल्यास, त्या Co-op Translator द्वारे आपोआप तयार केल्या जातात.
+
+- या पथांमधील फाइल्स कधीही संपादित, लिंट, चालवू, वैधता तपासू, लिंक तपासू, नाव बदलू, हलवू किंवा हटवू नका.
+- मजकुराचे स्वतःहून भाषांतर कधीही करू नका. फक्त इंग्रजी स्रोत संपादित करा; भाषांतर पाइपलाइन ते उचलते.
+- तुम्ही जोडत असलेल्या प्रत्येक स्क्रिप्ट, शोध, वर्कफ्लो पथ फिल्टर आणि अहवालातून हे पथ वगळा.
+- भाषांतरित फाइल्समध्ये हाताने बदल करणाऱ्या पुल रिक्वेस्टमध्ये ते बदल काढून टाकण्यास सांगा.
+- हा नियम अनुप्रयोगांकडून वापरल्या जाणाऱ्या उपफोल्डर्सनाही लागू होतो, त्यात `quiz-app/src/assets/translations/`. या फोल्डर्समधील फाइल्स वाचणाऱ्या कमांड्स तपासू किंवा चालवू नका; त्या उपलब्ध नाहीत असे समजा आणि त्यामुळे विनंती केलेली तपासणी करता येत नसल्यास ते कळवा.
+
 ## प्रकल्पाचा आढावा
 
-**Machine Learning for Beginners** हा 12 आठवड्यांचा, 26 धड्यांचा अभ्यासक्रम आहे जो Python (मुख्यतः Scikit-learn) आणि R वापरून पारंपरिक मशीन लर्निंग संकल्पना समजावून सांगतो. हे रिपॉझिटरी स्व-गतीने शिकण्यासाठी संसाधन म्हणून डिझाइन केले आहे ज्यामध्ये प्रकल्प, क्विझ आणि असाइनमेंट्स समाविष्ट आहेत. प्रत्येक धडा विविध संस्कृती आणि प्रदेशांमधील वास्तविक डेटा वापरून ML संकल्पना स्पष्ट करतो.
+नवशिक्यांसाठीचा विनामूल्य १२ आठवड्यांचा, २६ धड्यांचा क्लासिक मशीन लर्निंग अभ्यासक्रम. प्रत्येक धड्यात जगभरातील संस्कृतींमधील वास्तविक डेटा वापरला आहे; त्यामुळे “जगभर प्रवास” ही संकल्पना, धड्यांचा क्रम आणि मैत्रीपूर्ण सूर कायम ठेवा.
 
-महत्त्वाचे घटक:
-- **शैक्षणिक सामग्री**: ML ची ओळख, रिग्रेशन, क्लासिफिकेशन, क्लस्टरिंग, NLP, टाइम सिरीज आणि रिइन्फोर्समेंट लर्निंग यावर आधारित 26 धडे
-- **क्विझ अॅप्लिकेशन**: Vue.js आधारित क्विझ अॅप, प्री- आणि पोस्ट-लेसन मूल्यांकनांसह
-- **बहुभाषिक समर्थन**: GitHub Actions द्वारे 40+ भाषांमध्ये स्वयंचलित भाषांतर
-- **दुहेरी भाषा समर्थन**: Python (Jupyter नोटबुक्स) आणि R (R Markdown फाइल्स) मध्ये धडे उपलब्ध
-- **प्रकल्प आधारित शिक्षण**: प्रत्येक विषयात व्यावहारिक प्रकल्प आणि असाइनमेंट्स समाविष्ट आहेत
+| फोल्डर | विषय |
+| --- | --- |
+| `1-Introduction/` | ML ची मूलतत्त्वे, इतिहास, निष्पक्षता, तंत्रे |
+| `2-Regression/` | Python आणि R वापरून रिग्रेशन |
+| `3-Web-App/` | पिकल केलेले मॉडेल उपलब्ध करून देणारे Flask अॅप |
+| `4-Classification/` | क्लासिफायर, तसेच येथील ONNX अॅप `4-Applied/` |
+| `5-Clustering/` | क्लस्टरिंग |
+| `6-NLP/` | नैसर्गिक भाषा प्रक्रिया |
+| `7-TimeSeries/` | ARIMA आणि SVR वापरून अंदाज |
+| `8-Reinforcement/` | Q-learning आणि Gymnasium |
+| `9-Real-World/` | अनुप्रयोग आणि जबाबदार AI |
+| `quiz-app/` | Vue 3 आणि Vite क्विझ अॅप (५२ क्विझ) |
+| `index.html` | Docsify साइट (बिल्डची पायरी नाही) |
 
-## रिपॉझिटरी संरचना
-
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
-
-प्रत्येक धड्याच्या फोल्डरमध्ये सामान्यतः खालील गोष्टी असतात:
-- `README.md` - मुख्य धड्याची सामग्री
-- `notebook.ipynb` - Python Jupyter नोटबुक
-- `solution/` - सोल्यूशन कोड (Python आणि R आवृत्त्या)
-- `assignment.md` - सरावासाठी व्यायाम
-- `images/` - दृश्य संसाधने
+सामान्यतः धड्याच्या फोल्डरमध्ये असते `README.md`, `notebook.ipynb`, `solution/` (Python नोटबुक आणि `solution/R/*.rmd`), `assignment.md` आणि `images/`. scikit-learn हीच मुख्य लायब्ररी ठेवा. डीप लर्निंग हे AI-for-Beginners मध्ये येते, येथे नाही.
 
 ## सेटअप कमांड्स
 
-### Python धड्यांसाठी
-
-बहुतेक धडे Jupyter नोटबुक्स वापरतात. आवश्यक dependencies इंस्टॉल करा:
+फक्त इंग्रजी स्रोत चेकआउट करा (sparse checkout, क्लोन केल्यानंतर एकदाच चालवा):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### R धड्यांसाठी
-
-R धडे `solution/R/` फोल्डर्समध्ये `.rmd` किंवा `.ipynb` फाइल्स म्हणून आहेत:
+Python वातावरण (Python 3.11 किंवा त्यानंतरची आवृत्ती):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### क्विझ अॅप्लिकेशनसाठी
+R वातावरण (उघडा `.rmd` RStudio किंवा VS Code मधील फाइल्स):
 
-क्विझ अॅप `quiz-app/` डिरेक्टरीमध्ये Vue.js अॅप्लिकेशन आहे:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+क्विझ अॅप (Node.js 22.12 किंवा त्यानंतरची आवृत्ती). भाषांतर वगळण्याच्या नियमांमुळे अॅप सुरू करू नका किंवा क्विझ चाचण्या चालवू नका/बिल्ड: त्या नेस्टेड `quiz-app/src/assets/translations/` फोल्डरमधील फाइल्स लोड करतात. CI अवलंबित्वे स्थापित करते आणि फक्त भाषांतर नसलेल्या स्रोत फाइल्सची लिंट तपासणी करते.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### डॉक्युमेंटेशन साइटसाठी
-
-डॉक्युमेंटेशन स्थानिक पातळीवर चालवण्यासाठी:
+Docsify साइट:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## विकास कार्यप्रवाह
-
-### धड्याच्या नोटबुक्ससह काम करणे
-
-1. धड्याच्या डिरेक्टरीमध्ये जा (उदा., `2-Regression/1-Tools/`)
-2. Jupyter नोटबुक उघडा:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. धड्याची सामग्री आणि व्यायाम पूर्ण करा
-4. आवश्यक असल्यास `solution/` फोल्डरमधील सोल्यूशन्स तपासा
-
-### Python विकास
-
-- धडे मानक Python डेटा सायन्स लायब्ररी वापरतात
-- परस्पर शिकण्यासाठी Jupyter नोटबुक्स
-- प्रत्येक धड्याच्या `solution/` फोल्डरमध्ये सोल्यूशन कोड उपलब्ध
-
-### R विकास
-
-- R धडे `.rmd` स्वरूपात (R Markdown) आहेत
-- सोल्यूशन्स `solution/R/` उपडिरेक्टरीमध्ये आहेत
-- RStudio किंवा Jupyter सह R कर्नल वापरून R नोटबुक्स चालवा
-
-### क्विझ अॅप्लिकेशन विकास
+PDF निर्यात (Node.js 22 किंवा त्यानंतरची आवृत्ती, तसेच Google Chrome किंवा Microsoft Edge). `export-pdf.mjs` येथे सूचीबद्ध धड्यांचे रूपांतर करते `docs/_sidebar.md` मध्ये `pdf/readme.pdf`. ती भाषांतर फोल्डर्स कधीही वाचत, लिंक करत किंवा विनंती करत नाही; ब्राउझरमध्ये फक्त स्थानिक इंग्रजी प्रतिमा लोड होऊ शकतात. धड्यांचे HTML पार्स केले जाते आणि स्क्रिप्ट्स व इतर सक्रिय मजकूर काढून टाकला जातो; पृष्ठ JavaScript अक्षम करून रेंडर होते. सेट करा `PDF_BROWSER_PATH` दुसरा Chromium-आधारित ब्राउझर वापरण्यासाठी. `pdf/readme.pdf` ही प्रकाशित प्रत आहे, त्यामुळे असंबंधित बदलांसह पुन्हा तयार केलेली PDF कमिट करू नका.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## चाचणी सूचना
-
-### क्विझ अॅप्लिकेशन चाचणी
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**टीप**: हे मुख्यतः शैक्षणिक अभ्यासक्रम रिपॉझिटरी आहे. धड्याच्या सामग्रीसाठी स्वयंचलित चाचण्या नाहीत. सत्यापन खालीलप्रमाणे केले जाते:
-- धड्याचे व्यायाम पूर्ण करणे
-- नोटबुक सेल्स यशस्वीरित्या चालवणे
-- सोल्यूशन्समधील अपेक्षित परिणामांशी आउटपुट तपासणे
-
-## कोड शैली मार्गदर्शक तत्त्वे
-
-### Python कोड
-- PEP 8 शैली मार्गदर्शकांचे पालन करा
-- स्पष्ट, वर्णनात्मक व्हेरिएबल नावे वापरा
-- जटिल ऑपरेशन्ससाठी टिप्पण्या समाविष्ट करा
-- Jupyter नोटबुक्समध्ये संकल्पना स्पष्ट करणारे Markdown सेल्स असावेत
-
-### JavaScript/Vue.js (क्विझ अॅप)
-- Vue.js शैली मार्गदर्शकांचे पालन करते
-- `quiz-app/package.json` मध्ये ESLint कॉन्फिगरेशन
-- समस्या तपासण्यासाठी आणि स्वयंचलितपणे दुरुस्त करण्यासाठी `npm run lint` चालवा
-
-### डॉक्युमेंटेशन
-- Markdown फाइल्स स्पष्ट आणि चांगल्या प्रकारे संरचित असाव्यात
-- fenced code blocks मध्ये कोड उदाहरणे समाविष्ट करा
-- अंतर्गत संदर्भांसाठी सापेक्ष दुवे वापरा
-- विद्यमान स्वरूपन परंपरांचे पालन करा
-
-## बिल्ड आणि डिप्लॉयमेंट
-
-### क्विझ अॅप्लिकेशन डिप्लॉयमेंट
-
-क्विझ अॅप Azure Static Web Apps वर डिप्लॉय केला जाऊ शकतो:
-
-1. **पूर्वतयारी**:
-   - Azure खाते
-   - GitHub रिपॉझिटरी (आधीच fork केलेले)
-
-2. **Azure वर डिप्लॉय करा**:
-   - Azure Static Web App संसाधन तयार करा
-   - GitHub रिपॉझिटरीशी कनेक्ट करा
-   - अॅप स्थान सेट करा: `/quiz-app`
-   - आउटपुट स्थान सेट करा: `dist`
-   - Azure स्वयंचलितपणे GitHub Actions कार्यप्रवाह तयार करते
-
-3. **GitHub Actions कार्यप्रवाह**:
-   - `.github/workflows/azure-static-web-apps-*.yml` येथे कार्यप्रवाह फाइल तयार केली जाते
-   - मुख्य शाखेवर पुश केल्यावर स्वयंचलितपणे बिल्ड आणि डिप्लॉय करते
-
-### डॉक्युमेंटेशन PDF
-
-डॉक्युमेंटेशनमधून PDF तयार करा:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## भाषांतर कार्यप्रवाह
+Codespaces आणि dev containers: Codespace मध्ये रिपॉझिटरी उघडा. `.devcontainer/` यामध्ये Python आणि Node उपलब्ध आहेत. ते सुरू झाल्यावर वरील Python कमांड्स चालवा.
 
-**महत्त्वाचे**: GitHub Actions वापरून Co-op Translator द्वारे भाषांतर स्वयंचलित आहे.
+## बिल्ड आणि चाचणी कमांड्स
 
-- मुख्य शाखेत बदल पुश केल्यावर भाषांतर स्वयंचलितपणे तयार होते
-- **सामग्री मॅन्युअली भाषांतर करू नका** - प्रणाली हे हाताळते
-- `.github/workflows/co-op-translator.yml` मध्ये कार्यप्रवाह परिभाषित
-- भाषांतरासाठी Azure AI/OpenAI सेवा वापरते
-- 40+ भाषांचे समर्थन
-
-## योगदान मार्गदर्शक तत्त्वे
-
-### सामग्री योगदानकर्त्यांसाठी
-
-1. **रिपॉझिटरी fork करा** आणि फीचर शाखा तयार करा
-2. **धड्याच्या सामग्रीत बदल करा** जर धडे जोडत/अपडेट करत असाल
-3. **भाषांतरित फाइल्स बदलू नका** - त्या स्वयंचलितपणे तयार होतात
-4. **तुमचा कोड चाचणी करा** - सर्व नोटबुक सेल्स यशस्वीरित्या चालवले जातील याची खात्री करा
-5. **दुवे आणि प्रतिमा** योग्य प्रकारे कार्य करत असल्याची खात्री करा
-6. **स्पष्ट वर्णनासह pull request सबमिट करा**
-
-### Pull Request मार्गदर्शक तत्त्वे
-
-- **शीर्षक स्वरूप**: `[Section] बदलांचे संक्षिप्त वर्णन`
-  - उदाहरण: `[Regression] धडा 5 मधील टायपो दुरुस्त करा`
-  - उदाहरण: `[Quiz-App] dependencies अपडेट करा`
-- **सबमिट करण्यापूर्वी**:
-  - सर्व नोटबुक सेल्स त्रुटीशिवाय चालवले जातील याची खात्री करा
-  - quiz-app मध्ये बदल करत असल्यास `npm run lint` चालवा
-  - Markdown स्वरूपन सत्यापित करा
-  - नवीन कोड उदाहरणे चाचणी करा
-- **PR मध्ये समाविष्ट असले पाहिजे**:
-  - बदलांचे वर्णन
-  - बदलांचे कारण
-  - UI बदल असल्यास स्क्रीनशॉट्स
-- **आचारसंहिता**: [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md) चे पालन करा
-- **CLA**: तुम्हाला Contributor License Agreement वर स्वाक्षरी करावी लागेल
-
-## धड्याची संरचना
-
-प्रत्येक धडा सुसंगत पद्धतीचे अनुसरण करतो:
-
-1. **प्री-लेक्चर क्विझ** - प्राथमिक ज्ञान तपासा
-2. **धड्याची सामग्री** - लेखी सूचना आणि स्पष्टीकरण
-3. **कोड डेमोन्स्ट्रेशन** - नोटबुक्समधील व्यावहारिक उदाहरणे
-4. **ज्ञान तपासणी** - समज सत्यापित करा
-5. **चॅलेंज** - स्वतंत्रपणे संकल्पना लागू करा
-6. **असाइनमेंट** - विस्तारित सराव
-7. **पोस्ट-लेक्चर क्विझ** - शिकण्याचे परिणाम मोजा
-
-## सामान्य कमांड्स संदर्भ
+पूर्ण करण्यापूर्वी तुमच्या बदलाला लागू असलेल्या कमांड्स चालवा. CI मध्येही त्याच कमांड्स वापरल्या जातात.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## अतिरिक्त संसाधने
+- **R धडे:** येथून पॅकेजेस स्थापित करा `r-packages.txt` यासह `pak`, नंतर एक रेंडर करा `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **लिंक्स:** `lychee` इंग्रजी Markdown तपासते. येथील वर्कफ्लोमध्ये `.github/workflows/validate-content.yml` नेमके आर्ग्युमेंट्स आणि वगळलेले घटक दाखवले आहेत. निष्क्रिय लिंक्स दुरुस्त करा किंवा बदला. स्वयंचलित तपासकांना अडथळा येत असला तरी पृष्ठ सुरू आहे याची खात्री केल्यानंतरच `.lycheeignore` मध्ये नेमकी URL जोडा. अपवादाला अँकर जोडा, जेणेकरून त्याच होस्टवरील इतर पृष्ठांची तपासणी सुरू राहील.
+- **नोटबुक वगळणे:** `.github/scripts/run_notebooks.py` अशी नमुना नोटबुक्स सूचीबद्ध करते जी सुरुवातीच्या नमुन्यांसाठी किंवा बाह्य डेटासेट्स अथवा पॅकेजेस आवश्यक असल्यामुळे विनामानवी देखरेखीखाली चालवता येत नाहीत. चालवलेल्या कोणत्याही नोटबुकमधील अपयशामुळे वैधता तपासणी अयशस्वी होते; पूर्वअट पूर्ण झाल्यावर ती वगळलेली नोंद काढा. त्यातील `LONG_RUNNING` तक्त्यात Gymnasium उपाय दिला आहे; त्याला प्रशिक्षणासाठी सुमारे ५ ते ७ मिनिटे लागतात, म्हणून प्रत्येक सेलसाठी अधिक वेळ द्या.
 
-- **Microsoft Learn संग्रह**: [ML for Beginners modules](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **क्विझ अॅप**: [ऑनलाइन क्विझेस](https://ff-quizzes.netlify.app/en/ml/)
-- **चर्चा बोर्ड**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **व्हिडिओ वॉकथ्रू**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
+## कोड शैली आणि आशयविषयक परंपरा
 
-## प्रमुख तंत्रज्ञान
+- Python कोड PEP 8 नुसार लिहा; स्पष्ट नावे वापरा आणि गुंतागुंतीच्या टप्प्यांसाठी छोट्या टिप्पण्या द्या.
+- अद्ययावत API वापरा: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` ऐवजी `append`, आणि `inplace=True`, `gymnasium` ऐवजी असाइनमेंट वापरा `gym`, तसेच यांसारखी काढून टाकलेली NumPy उपनावे वापरू नका `np.float` किंवा `np.int`.
+- नोटबुक्स: आउटपुटमध्ये ट्रेसबॅक किंवा अवमूल्यनाच्या सूचना राहणार नाहीत यासाठी ते साफ करा किंवा पुन्हा कार्यान्वित करा. सेट करा `random_state` यादृच्छिक असलेल्या प्रत्येक गोष्टीसाठी, जेणेकरून परिणाम पुन्हा मिळवता येतील. गुपिते, टोकन्स किंवा वैयक्तिक पथ कधीही साठवू नका.
+- लेखन: नवशिक्यांसाठी सोपे, स्वागतशील आणि प्रोत्साहन देणारे असावे. प्रत्येक संज्ञा पहिल्यांदा आल्यावर तिची व्याख्या द्या आणि कोड सोप्यापासून गुंतागुंतीकडे न्या.
+- धड्याची रचना कायम ठेवा: README, नोटबुक, उपाय, असाइनमेंट आणि क्विझ. धड्यांचे क्रमांक, क्विझ ID, डेटासेटची नावे आणि लिंक्स स्थिर ठेवा. एखाद्या गोष्टीचे नाव बदलणे आवश्यक असल्यास, इंग्रजीतील प्रत्येक संदर्भ अद्ययावत करा.
+- प्रवेशयोग्यता: अर्थपूर्ण alt मजकूर, वर्णनात्मक लिंक मजकूर (कधीही “येथे” नाही), आणि शीर्षकांची पातळी क्रमाने ठेवा.
+- README मधील कोडचे तुकडे ते ज्या नोटबुक किंवा उपायाचे वर्णन करतात त्यातील कोडशी तंतोतंत जुळले पाहिजेत.
 
-- **Python**: ML धड्यांसाठी प्राथमिक भाषा (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: tidyverse, tidymodels, caret वापरून पर्यायी अंमलबजावणी
-- **Jupyter**: Python धड्यांसाठी परस्पर नोटबुक्स
-- **R Markdown**: R धड्यांसाठी दस्तऐवज
-- **Vue.js 3**: क्विझ अॅप्लिकेशन फ्रेमवर्क
-- **Flask**: ML मॉडेल डिप्लॉयमेंटसाठी वेब अॅप्लिकेशन फ्रेमवर्क
-- **Docsify**: डॉक्युमेंटेशन साइट जनरेटर
-- **GitHub Actions**: CI/CD आणि स्वयंचलित भाषांतर
+## अवलंबित्वे आणि सुरक्षा
 
-## सुरक्षा विचार
+- Python पॅकेजेस येथे आहेत `requirements.txt` (शिकणारे), `requirements-dev.txt` (देखभालकर्ते), आणि `requirements-onnx.txt` (पर्यायी ONNX Runtime स्मोक-टेस्ट अवलंबित्व). Flask धड्यात हे देखील आहे `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Node पॅकेजेस येथे आहेत `package.json` (मूळ फोल्डरमध्ये, PDF निर्यातीसाठी: `marked`, `parse5`, जे धड्याचे HTML पार्स करते, जेणेकरून सक्रिय मजकूर काढता येईल, आणि `playwright-core`, जे स्थापित ब्राउझर नियंत्रित करते आणि काहीही डाउनलोड करत नाही) आणि `quiz-app/package.json`, या प्रत्येकासाठी `package-lock.json`आहे. लॉकफाइल्समध्ये सार्वजनिक रजिस्ट्री URLs वापरणे आवश्यक आहे.
+- चालू आवृत्त्या रनटाइमवर PyPI, npm आणि प्रकल्पाच्या रिलीझ नोट्समध्ये तपासा. आठवणीतल्या आवृत्त्यांवर अवलंबून राहू नका; किमान आवृत्ती किंवा निश्चित आवृत्ती बदलताना स्रोत नोंदवा.
+- एका वेळी एकच थीम अद्ययावत करा, वरील लागू कमांड्स चालवा आणि `npm audit` मध्ये उच्च आणि गंभीर निष्कर्ष नसल्याची खात्री करा.
+- गुपिते, API की, टोकन्स किंवा खाजगी URLs कधीही कमिट करू नका.
+- वर्कफ्लोजमध्ये `permissions: contents: read` वापरा, जोपर्यंत एखाद्या जॉबला अधिक संसाधने आवश्यक नसतात; आणि आवृत्तीची नोंद टिप्पणीत करून अॅक्शन्सना पूर्ण कमिट SHA ने निश्चित करा.
+- Dependabot pip, npm, devcontainers, Docker आणि GitHub Actions साठी दर आठवड्याला गटबद्ध अद्यतने उघडते (`.github/dependabot.yml`). तपासण्या उत्तीर्ण झाल्या असतील आणि बदल किरकोळ किंवा पॅच अद्यतन असेल तेव्हाच Dependabot पुल रिक्वेस्ट मर्ज करा. मोठ्या अद्यतनांची नोंद देखभालकर्त्यासाठी करा.
+- अविश्वसनीय फाइल्ससाठी Pickle सुरक्षित नाही. तुम्ही स्वतः प्रशिक्षित केलेली मॉडेल्सच लोड करा आणि वेब अॅप्स स्थानिक शिक्षण डेमो म्हणूनच ठेवा.
 
-- **कोडमध्ये गुपिते नाहीत**: API कीज किंवा क्रेडेन्शियल्स कधीही commit करू नका
-- **Dependencies**: npm आणि pip पॅकेजेस अद्ययावत ठेवा
-- **वापरकर्ता इनपुट**: Flask वेब अॅप उदाहरणांमध्ये मूलभूत इनपुट व्हॅलिडेशन समाविष्ट आहे
-- **संवेदनशील डेटा**: उदाहरण डेटासेट्स सार्वजनिक आणि असंवेदनशील आहेत
+## पुल रिक्वेस्ट सूचना
 
-## समस्या निराकरण
-
-### Jupyter नोटबुक्स
-
-- **कर्नल समस्या**: सेल्स अडकले असल्यास कर्नल रीस्टार्ट करा: Kernel → Restart
-- **इम्पोर्ट त्रुटी**: pip सह सर्व आवश्यक पॅकेजेस इंस्टॉल असल्याची खात्री करा
-- **पथ समस्या**: नोटबुक्स त्यांच्या समाविष्ट डिरेक्टरीमधून चालवा
-
-### क्विझ अॅप्लिकेशन
-
-- **npm install अयशस्वी**: npm कॅश साफ करा: `npm cache clean --force`
-- **पोर्ट संघर्ष**: पोर्ट बदला: `npm run serve -- --port 8081`
-- **बिल्ड त्रुटी**: `node_modules` हटवा आणि पुन्हा इंस्टॉल करा: `rm -rf node_modules && npm install`
-
-### R धडे
-
-- **पॅकेज सापडले नाही**: `install.packages("package-name")` सह इंस्टॉल करा
-- **RMarkdown रेंडरिंग**: rmarkdown पॅकेज इंस्टॉल असल्याची खात्री करा
-- **कर्नल समस्या**: Jupyter साठी IRkernel इंस्टॉल करणे आवश्यक असू शकते
-
-## प्रकल्प-विशिष्ट टीपा
-
-- हे मुख्यतः **शिकण्याचा अभ्यासक्रम** आहे, उत्पादन कोड नाही
-- **हाताळण्याच्या सरावाद्वारे ML संकल्पना समजणे** यावर लक्ष केंद्रित
-- कोड उदाहरणे **स्पष्टतेला प्राधान्य देतात, ऑप्टिमायझेशनला नाही**
-- बहुतेक धडे **स्वतंत्र आहेत** आणि स्वतंत्रपणे पूर्ण केले जाऊ शकतात
-- **सोल्यूशन्स उपलब्ध** आहेत परंतु शिकणाऱ्यांनी प्रथम व्यायाम करण्याचा प्रयत्न करावा
-- रिपॉझिटरी **Docsify** वापरते वेब डॉक्युमेंटेशनसाठी बिल्ड स्टेपशिवाय
-- **Sketchnotes** संकल्पनांचे दृश्य सारांश प्रदान करतात
-- **बहुभाषिक समर्थन** सामग्री जागतिक स्तरावर प्रवेशयोग्य बनवते
+- येथून ब्रँच तयार करा `main` उदाहरणार्थ, लहान नावासह `fix/regression-lesson-3-typo`. वर कधीही force-push करू नका `main` किंवा ब्रँच संरक्षण टाळू नका.
+- शीर्षकाचे स्वरूप: `[Section] Brief description`, उदाहरणार्थ `[Regression] Fix typo in lesson 5`.
+- प्रत्येक पुल रिक्वेस्ट लहान आणि एका थीमशी संबंधित ठेवा.
+- वर्णनात काय आणि का बदलले ते सांगा. समस्यांना याचा वापर करून लिंक करा `Fixes #123`. ज्या योगदानकर्त्यांच्या कामावर तुम्ही आधार घेतला त्यांना श्रेय द्या.
+- उघडण्यापूर्वी: वरील लागू कमांड्स चालवा, लिंक्स आणि प्रतिमा काम करतात याची तपासणी करा आणि कोणताही भाषांतर पथ बदललेला नाही याची खात्री करा.
+- Microsoft Contributor License Agreement वर स्वाक्षरी करा आणि याचे पालन करा [आचारसंहिता](CODE_OF_CONDUCT.md).
+- यातील बदलांसाठी `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` आणि `CONTRIBUTING.md` मानवी देखभालकर्त्याचा आढावा आवश्यक आहे.
 
 ---
 
-**अस्वीकरण**:  
-हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) वापरून भाषांतरित करण्यात आला आहे. आम्ही अचूकतेसाठी प्रयत्नशील असलो तरी कृपया लक्षात ठेवा की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेचा अभाव असू शकतो. मूळ भाषेतील दस्तऐवज हा अधिकृत स्रोत मानला जावा. महत्त्वाच्या माहितीसाठी व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराचा वापर करून उद्भवलेल्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थासाठी आम्ही जबाबदार राहणार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+हा दस्तऐवज AI भाषांतर सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) चा वापर करून अनुवादित केला आहे. जरी आम्ही अचूकतेसाठी प्रयत्न करतो, तरी कृपया लक्षात घ्या की स्वयंचलित भाषांतरांमध्ये त्रुटी किंवा अचूकतेची कमतरता असू शकते. मूळ दस्तऐवज त्याच्या मूळ भाषेत अधिकृत स्रोत मानला पाहिजे. महत्त्वाची माहिती असल्यास, व्यावसायिक मानवी भाषांतराची शिफारस केली जाते. या भाषांतराच्या वापरामुळे उद्भवणाऱ्या कोणत्याही गैरसमज किंवा चुकीच्या अर्थलावणीसाठी आम्ही जबाबदार नाही.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,77 +1,77 @@
 # Logistische regressie om categorieën te voorspellen
 
-![Logistische vs. lineaire regressie infographic](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infographic over logistische versus lineaire regressie](../../../../translated_images/nl/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
 > ### [Deze les is beschikbaar in R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
-## Introductie
+## Inleiding
 
-In deze laatste les over regressie, een van de basis _klassieke_ ML-technieken, gaan we Logistische Regressie bekijken. Je gebruikt deze techniek om patronen te ontdekken en binaire categorieën te voorspellen. Is dit snoep chocolade of niet? Is deze ziekte besmettelijk of niet? Zal deze klant dit product kiezen of niet?
+In deze laatste les over regressie bekijken we een van de elementaire _klassieke_ ML-technieken: logistische regressie. Je gebruikt deze techniek om patronen te ontdekken en binaire categorieën te voorspellen. Is dit snoepje chocolade of niet? Is deze ziekte besmettelijk of niet? Kiest deze klant voor dit product of niet? 
 
 In deze les leer je:
 
 - Een nieuwe bibliotheek voor datavisualisatie
 - Technieken voor logistische regressie
 
-✅ Verdiep je begrip van het werken met dit type regressie in deze [Learn module](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Verdiep je inzicht in het werken met dit type regressie in deze [leermodule](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Vereisten
+## Vereiste voorkennis
 
-Na gewerkt te hebben met de pompoendata, zijn we nu voldoende bekend met de dataset om te beseffen dat er één binaire categorie is waarmee we kunnen werken: `Color`.
+Nu we met de pompoengegevens hebben gewerkt, kennen we ze goed genoeg om te beseffen dat er één binaire categorie is waarmee we aan de slag kunnen: `Color`.
 
-Laten we een logistisch regressiemodel bouwen om te voorspellen, gegeven enkele variabelen, _welke kleur een bepaalde pompoen waarschijnlijk zal hebben_ (oranje 🎃 of wit 👻).
+Laten we een logistisch regressiemodel bouwen om op basis van enkele variabelen te voorspellen _welke kleur een bepaalde pompoen waarschijnlijk heeft_ (oranje 🎃 of wit 👻).
 
-> Waarom bespreken we binaire classificatie in een lesgroep over regressie? Alleen om taalkundige redenen, aangezien logistische regressie [eigenlijk een classificatiemethode](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression) is, zij het een lineaire. Leer meer over andere manieren om data te classificeren in de volgende lesgroep.
+> Waarom hebben we het in een lesgroep over regressie over binaire classificatie? Alleen vanwege het taalgebruik: logistische regressie is [eigenlijk een classificatiemethode](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), zij het een lineair gebaseerde methode. In de volgende lesgroep leer je over andere manieren om gegevens te classificeren.
 
-## Definieer de vraag
+## De vraag formuleren
 
-Voor onze doeleinden zullen we dit uitdrukken als een binair: 'Wit' of 'Niet Wit'. Er is ook een 'gestreepte' categorie in onze dataset, maar er zijn weinig gevallen van, dus we zullen deze niet gebruiken. Het verdwijnt sowieso zodra we null-waarden uit de dataset verwijderen.
+Voor onze doeleinden formuleren we dit als een binaire categorie: 'Wit' of 'Niet wit'. Onze dataset bevat ook een categorie 'gestreept', maar daar zijn maar weinig exemplaren van, dus die gebruiken we niet. Die categorie verdwijnt sowieso zodra we de null-waarden uit de dataset verwijderen.
 
-> 🎃 Leuk weetje: we noemen witte pompoenen soms 'spookpompoenen'. Ze zijn niet erg gemakkelijk te snijden, dus ze zijn niet zo populair als de oranje, maar ze zien er wel cool uit! We zouden onze vraag dus ook kunnen herformuleren als: 'Spook' of 'Niet Spook'. 👻
+> 🎃 Leuk weetje: witte pompoenen worden soms 'spookpompoenen' genoemd. Ze zijn niet zo makkelijk uit te hollen, dus ze zijn minder populair dan de oranje pompoenen, maar ze zien er wel cool uit! We zouden onze vraag dus ook anders kunnen formuleren: 'Spook' of 'Geen spook'. 👻
 
 ## Over logistische regressie
 
-Logistische regressie verschilt op een aantal belangrijke manieren van lineaire regressie, die je eerder hebt geleerd.
+Logistische regressie verschilt op een paar belangrijke punten van lineaire regressie, waarover je eerder hebt geleerd.
 
-[![ML voor beginners - Begrijp logistische regressie voor machine learning classificatie](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML voor beginners - Begrijp logistische regressie voor machine learning classificatie")
+[![ML voor beginners - Inzicht in logistische regressie voor machinelearningclassificatie](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht van logistische regressie.
+> 🎥 Klik op de afbeelding hierboven voor een korte video over logistische regressie.
 
 ### Binaire classificatie
 
-Logistische regressie biedt niet dezelfde functies als lineaire regressie. De eerste biedt een voorspelling over een binaire categorie ("wit of niet wit"), terwijl de laatste in staat is om continue waarden te voorspellen, bijvoorbeeld gegeven de oorsprong van een pompoen en de oogsttijd, _hoeveel de prijs zal stijgen_.
+Logistische regressie biedt niet dezelfde mogelijkheden als lineaire regressie. De eerste voorspelt een binaire categorie ("wit of niet wit") terwijl de tweede doorlopende waarden kan voorspellen, bijvoorbeeld hoeveel de prijs van een pompoen stijgt op basis van de herkomst en het oogstmoment _hoeveel de prijs ervan zal stijgen_.
 
-![Pompoen classificatiemodel](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infographic door [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Model voor pompoenclassificatie](../../../../translated_images/nl/pumpkin-classifier.562771f104ad5436.webp)
+> Infographic van [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
 ### Andere classificaties
 
-Er zijn andere soorten logistische regressie, waaronder multinomiaal en ordinaal:
+Er zijn andere soorten logistische regressie, waaronder multinomiale en ordinale regressie:
 
-- **Multinomiaal**, waarbij er meer dan één categorie is - "Oranje, Wit en Gestreept".
-- **Ordinaal**, waarbij geordende categorieën betrokken zijn, nuttig als we onze uitkomsten logisch willen ordenen, zoals onze pompoenen die zijn geordend op een eindig aantal maten (mini, sm, med, lg, xl, xxl).
+- **Multinomiaal**, waarbij er meer dan één categorie is: "Oranje, wit en gestreept".
+- **Ordinaal**, waarbij de categorieën geordend zijn. Dit is nuttig als we onze uitkomsten logisch willen rangschikken, zoals onze pompoenen die zijn ingedeeld in een eindig aantal formaten (mini, sm, med, lg, xl, xxl).
 
-![Multinomiale vs ordinale regressie](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomiale versus ordinale regressie](../../../../translated_images/nl/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
 ### Variabelen hoeven NIET te correleren
 
-Weet je nog hoe lineaire regressie beter werkte met meer gecorreleerde variabelen? Logistische regressie is het tegenovergestelde - de variabelen hoeven niet te correleren. Dat werkt voor deze data, die enigszins zwakke correlaties heeft.
+Weet je nog dat lineaire regressie beter werkte met sterker gecorreleerde variabelen? Bij logistische regressie is het omgekeerd: de variabelen hoeven niet op elkaar afgestemd te zijn. Dat komt goed uit voor deze gegevens, die enigszins zwakke correlaties vertonen.
 
-### Je hebt veel schone data nodig
+### Je hebt veel schone gegevens nodig
 
-Logistische regressie geeft nauwkeurigere resultaten als je meer data gebruikt; onze kleine dataset is niet optimaal voor deze taak, dus houd dat in gedachten.
+Logistische regressie levert nauwkeurigere resultaten op als je meer gegevens gebruikt. Onze kleine dataset is niet ideaal voor deze taak, dus houd daar rekening mee.
 
-[![ML voor beginners - Data-analyse en voorbereiding voor logistische regressie](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML voor beginners - Data-analyse en voorbereiding voor logistische regressie")
+[![ML voor beginners - Gegevensanalyse en -voorbereiding voor logistische regressie](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht van het voorbereiden van data voor lineaire regressie.
+> 🎥 Klik op de afbeelding hierboven voor een korte video over het voorbereiden van gegevens voor lineaire regressie
 
-✅ Denk na over de soorten data die zich goed lenen voor logistische regressie.
+✅ Denk na over de soorten gegevens die goed geschikt zouden zijn voor logistische regressie
 
-## Oefening - maak de data schoon
+## Oefening - gegevens opschonen
 
-Maak eerst de data een beetje schoon door null-waarden te verwijderen en alleen enkele kolommen te selecteren:
+Maak de gegevens eerst een beetje schoon door null-waarden te verwijderen en slechts enkele kolommen te selecteren:
 
 1. Voeg de volgende code toe:
 
@@ -80,10 +80,10 @@ Maak eerst de data een beetje schoon door null-waarden te verwijderen en alleen 
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Je kunt altijd een kijkje nemen in je nieuwe dataframe:
+    Je kunt altijd even naar je nieuwe dataframe kijken:
 
     ```python
     pumpkins.info
@@ -91,11 +91,11 @@ Maak eerst de data een beetje schoon door null-waarden te verwijderen en alleen 
 
 ### Visualisatie - categorische plot
 
-Je hebt inmiddels het [starter notebook](../../../../2-Regression/4-Logistic/notebook.ipynb) geladen met pompoendata en deze schoongemaakt om een dataset te behouden met enkele variabelen, waaronder `Color`. Laten we de dataframe visualiseren in het notebook met een andere bibliotheek: [Seaborn](https://seaborn.pydata.org/index.html), die is gebouwd op Matplotlib, die we eerder hebben gebruikt.
+Je hebt inmiddels de [starternotebook](./notebook.ipynb) met pompoengegevens opnieuw geladen en opgeschoond, zodat een dataset met enkele variabelen behouden blijft, waaronder `Color`. Laten we het dataframe in de notebook visualiseren met een andere bibliotheek: [Seaborn](https://seaborn.pydata.org/index.html), gebouwd op Matplotlib, dat we eerder hebben gebruikt. 
 
-Seaborn biedt enkele handige manieren om je data te visualiseren. Je kunt bijvoorbeeld de verdelingen van de data vergelijken voor elke `Variety` en `Color` in een categorische plot.
+Seaborn biedt handige manieren om je gegevens te visualiseren. Je kunt bijvoorbeeld de verdelingen van de gegevens vergelijken voor elke `Variety` en `Color` in een categorische plot.
 
-1. Maak zo'n plot door de functie `catplot` te gebruiken, met onze pompoendata `pumpkins`, en een kleurmapping te specificeren voor elke pompoencategorie (oranje of wit):
+1. Maak zo'n plot met de `catplot` functie en onze pompoengegevens `pumpkins`, en geef voor elke pompoencategorie een kleurtoewijzing op (oranje of wit):
 
     ```python
     import seaborn as sns
@@ -111,19 +111,18 @@ Seaborn biedt enkele handige manieren om je data te visualiseren. Je kunt bijvoo
     )
     ```
 
-    ![Een raster van gevisualiseerde data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Een raster met gevisualiseerde gegevens](../../../../translated_images/nl/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Door de data te observeren, kun je zien hoe de Color-data zich verhoudt tot Variety.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Gegeven deze categorische plot, welke interessante verkenningen kun je bedenken?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Data pre-processing: feature- en labelcodering
+### Gegevens vooraf verwerken: kenmerken en labels coderen
+Onze pompoendataset bevat tekenreekswaarden in alle kolommen. Werken met categorische gegevens is intuïtief voor mensen, maar niet voor machines. Machinelearningalgoritmen werken goed met getallen. Daarom is coderen een zeer belangrijke stap in de fase van gegevensvoorbewerking: zo kunnen we categorische gegevens omzetten in numerieke gegevens zonder informatie te verliezen. Met goede codering bouw je een goed model.
 
-Onze pompoendataset bevat stringwaarden voor al zijn kolommen. Werken met categorische data is intuïtief voor mensen, maar niet voor machines. Machine learning-algoritmen werken goed met cijfers. Daarom is codering een zeer belangrijke stap in de data pre-processing fase, omdat het ons in staat stelt categorische data om te zetten in numerieke data, zonder informatie te verliezen. Goede codering leidt tot het bouwen van een goed model.
+Er zijn twee hoofdtypen encoders voor het coderen van kenmerken:
 
-Voor feature-codering zijn er twee hoofdtypen encoders:
-
-1. Ordinale encoder: geschikt voor ordinale variabelen, die categorische variabelen zijn waarbij hun data een logische volgorde volgt, zoals de `Item Size`-kolom in onze dataset. Het creëert een mapping zodat elke categorie wordt weergegeven door een nummer, dat de volgorde van de categorie in de kolom is.
+1. Ordinale encoder: deze is geschikt voor ordinale variabelen, oftewel categorische variabelen waarvan de gegevens een logische volgorde hebben, zoals de kolom `Item Size` in onze dataset. Er wordt een toewijzing gemaakt waarbij elke categorie wordt weergegeven door een getal dat overeenkomt met de positie van de categorie in de kolom.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -133,7 +132,7 @@ Voor feature-codering zijn er twee hoofdtypen encoders:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Categorische encoder: geschikt voor nominale variabelen, die categorische variabelen zijn waarbij hun data geen logische volgorde volgt, zoals alle features behalve `Item Size` in onze dataset. Het is een one-hot encoding, wat betekent dat elke categorie wordt weergegeven door een binaire kolom: de gecodeerde variabele is gelijk aan 1 als de pompoen tot die Variety behoort en anders 0.
+2. Categorische encoder: deze is geschikt voor nominale variabelen, oftewel categorische variabelen waarvan de gegevens geen logische volgorde hebben, zoals alle kenmerken behalve `Item Size` in onze dataset. Dit is een one-hotcodering, wat betekent dat elke categorie wordt weergegeven door een binaire kolom: de gecodeerde variabele is gelijk aan 1 als de pompoen tot die Variety behoort, en anders aan 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -141,8 +140,7 @@ Voor feature-codering zijn er twee hoofdtypen encoders:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Daarna wordt `ColumnTransformer` gebruikt om meerdere encoders te combineren in één stap en deze toe te passen op de juiste kolommen.
+Vervolgens wordt `ColumnTransformer` gebruikt om meerdere encoders in één stap te combineren en ze op de juiste kolommen toe te passen.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -155,8 +153,7 @@ Daarna wordt `ColumnTransformer` gebruikt om meerdere encoders te combineren in 
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Voor het coderen van het label gebruiken we de scikit-learn `LabelEncoder`-klasse, een hulpprogrammaklasse om labels te normaliseren zodat ze alleen waarden bevatten tussen 0 en n_classes-1 (hier, 0 en 1).
+Voor het coderen van het label gebruiken we daarentegen de scikit-learn-klasse `LabelEncoder` ; dit is een hulpprogrammaklasse die labels normaliseert, zodat ze alleen waarden tussen 0 en n_classes-1 (hier: 0 en 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -164,18 +161,17 @@ Voor het coderen van het label gebruiken we de scikit-learn `LabelEncoder`-klass
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-Zodra we de features en het label hebben gecodeerd, kunnen we ze samenvoegen in een nieuwe dataframe `encoded_pumpkins`.
+bevatten. Zodra we de kenmerken en het label hebben gecodeerd, kunnen we ze samenvoegen in een nieuw dataframe `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
+✅ Wat zijn de voordelen van een ordinale encoder voor de kolom `Item Size` ?
 
-✅ Wat zijn de voordelen van het gebruik van een ordinale encoder voor de `Item Size`-kolom?
+### Relaties tussen variabelen analyseren
 
-### Analyseer relaties tussen variabelen
-
-Nu we onze data hebben voorbewerkt, kunnen we de relaties tussen de features en het label analyseren om een idee te krijgen van hoe goed het model het label kan voorspellen op basis van de features. De beste manier om dit soort analyses uit te voeren is door de data te plotten. We gebruiken opnieuw de Seaborn `catplot`-functie om de relaties tussen `Item Size`, `Variety` en `Color` in een categorische plot te visualiseren. Om de data beter te plotten, gebruiken we de gecodeerde `Item Size`-kolom en de ongecodeerde `Variety`-kolom.
+Nu we onze gegevens vooraf hebben verwerkt, kunnen we de relaties tussen de kenmerken en het label analyseren om een idee te krijgen van hoe goed het model het label kan voorspellen op basis van de kenmerken.
+De beste manier om dit soort analyses uit te voeren, is door de gegevens te plotten. We gebruiken opnieuw de Seaborn-functie `catplot` om de relaties tussen `Item Size`,  `Variety` en `Color` in een categorische plot te visualiseren. Om de gegevens beter weer te geven, gebruiken we de gecodeerde kolom `Item Size` en de niet-gecodeerde kolom `Variety` .
 
 ```python
     palette = {
@@ -194,16 +190,15 @@ Nu we onze data hebben voorbewerkt, kunnen we de relaties tussen de features en 
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
+![Een catplot van gevisualiseerde gegevens](../../../../translated_images/nl/pumpkins_catplot_2.87a354447880b388.webp)
 
-![Een catplot van gevisualiseerde data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+### Gebruik een swarmplot
 
-### Gebruik een swarm plot
+Omdat Color een binaire categorie is (Wit of niet), is er een ' [gespecialiseerde aanpak](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) voor visualisatie' nodig. Er zijn andere manieren om de relatie tussen deze categorie en andere variabelen te visualiseren. 
 
-Aangezien Color een binaire categorie is (Wit of Niet), heeft het 'een [gespecialiseerde aanpak](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) nodig voor visualisatie'. Er zijn andere manieren om de relatie van deze categorie met andere variabelen te visualiseren.
+Met Seaborn-plots kun je variabelen naast elkaar visualiseren.
 
-Je kunt variabelen naast elkaar visualiseren met Seaborn-plots.
-
-1. Probeer een 'swarm'-plot om de verdeling van waarden te tonen:
+1. Probeer een 'swarmplot' om de verdeling van waarden weer te geven:
 
     ```python
     palette = {
@@ -213,27 +208,28 @@ Je kunt variabelen naast elkaar visualiseren met Seaborn-plots.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Een zwerm van gevisualiseerde data](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Een zwerm gevisualiseerde gegevens](../../../../translated_images/nl/swarm_2.efeacfca536c2b57.webp)
 
-**Let op**: de bovenstaande code kan een waarschuwing genereren, omdat Seaborn moeite heeft om zo'n hoeveelheid datapunten in een swarm plot weer te geven. Een mogelijke oplossing is het verkleinen van de marker door de 'size'-parameter te gebruiken. Houd er echter rekening mee dat dit de leesbaarheid van de plot beïnvloedt.
+**Let op**: de bovenstaande code kan een waarschuwing geven, omdat seaborn zo veel datapunten niet in een swarmplot kan weergeven. Een mogelijke oplossing is om de markergrootte te verkleinen met de parameter 'size'. Houd er wel rekening mee dat dit de leesbaarheid van de plot beïnvloedt.
 
-> **🧮 Laat me de wiskunde zien**
+
+> **🧮 Laat de wiskunde zien**
 >
-> Logistische regressie is gebaseerd op het concept van 'maximum likelihood' met behulp van [sigmoidfuncties](https://wikipedia.org/wiki/Sigmoid_function). Een 'Sigmoidfunctie' op een plot ziet eruit als een 'S'-vorm. Het neemt een waarde en zet deze om naar ergens tussen 0 en 1. De curve wordt ook wel een 'logistische curve' genoemd. De formule ziet er zo uit:
+> Logistische regressie berust op het concept van 'maximale aannemelijkheid' met behulp van [sigmoïdefuncties](https://wikipedia.org/wiki/Sigmoid_function). Een 'sigmoïdefunctie' ziet er in een plot uit als een 'S'. De functie neemt een waarde en zet deze om in een waarde tussen 0 en 1. De curve wordt ook wel een 'logistische curve' genoemd. De formule ziet er als volgt uit:
 >
-> ![logistische functie](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistische functie](../../../../translated_images/nl/sigmoid.8b7ba9d095c789cf.webp)
 >
-> waarbij het middenpunt van de sigmoid zich bevindt op het 0-punt van x, L de maximale waarde van de curve is, en k de steilheid van de curve is. Als de uitkomst van de functie meer dan 0,5 is, krijgt het betreffende label de klasse '1' van de binaire keuze. Zo niet, dan wordt het geclassificeerd als '0'.
+> waarbij het middelpunt van de sigmoïde zich op x = 0 bevindt, L de maximale waarde van de curve is en k de steilheid van de curve aangeeft. Als de uitkomst van de functie groter is dan 0,5, krijgt het betreffende label klasse '1' van de binaire keuze. Zo niet, dan wordt het geclassificeerd als '0'.
 
 ## Bouw je model
 
-Het bouwen van een model om deze binaire classificatie te vinden is verrassend eenvoudig in Scikit-learn.
+In Scikit-learn is het verrassend eenvoudig om een model te bouwen voor deze binaire classificatie.
 
-[![ML voor beginners - Logistische regressie voor classificatie van data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML voor beginners - Logistische regressie voor classificatie van data")
+[![ML voor beginners - Logistische regressie voor gegevensclassificatie](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht van het bouwen van een lineair regressiemodel.
+> 🎥 Klik op de afbeelding hierboven voor een korte video over het bouwen van een lineair regressiemodel
 
-1. Selecteer de variabelen die je wilt gebruiken in je classificatiemodel en splits de trainings- en testsets door `train_test_split()` aan te roepen:
+1. Selecteer de variabelen die je in je classificatiemodel wilt gebruiken en splits de trainings- en testsets met `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -245,7 +241,7 @@ Het bouwen van een model om deze binaire classificatie te vinden is verrassend e
     
     ```
 
-2. Nu kun je je model trainen door `fit()` aan te roepen met je trainingsdata en het resultaat af te drukken:
+2. Je kunt nu je model trainen door `fit()` aan te roepen met je trainingsgegevens en het resultaat af te drukken:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -260,7 +256,7 @@ Het bouwen van een model om deze binaire classificatie te vinden is verrassend e
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Bekijk het scorebord van je model. Het is niet slecht, gezien je slechts ongeveer 1000 rijen data hebt:
+    Bekijk het overzicht van je model. Niet slecht, als je bedenkt dat je maar ongeveer 1000 rijen gegevens hebt:
 
     ```output
                        precision    recall  f1-score   support
@@ -281,72 +277,73 @@ Het bouwen van een model om deze binaire classificatie te vinden is verrassend e
         F1-score:  0.7457627118644068
     ```
 
-## Betere begrip via een confusion matrix
+## Beter inzicht met een verwarringsmatrix
 
-Hoewel je een scorebordrapport kunt krijgen [termen](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) door de bovenstaande items af te drukken, kun je je model mogelijk beter begrijpen door een [confusion matrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) te gebruiken om ons te helpen begrijpen hoe het model presteert.
+Je kunt een overzichtsrapport met [termen](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) uit de bovenstaande items afdrukken, maar wellicht begrijp je je model makkelijker met behulp van een [verwarringsmatrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) om te zien hoe goed het model presteert.
 
-> 🎓 Een '[confusion matrix](https://wikipedia.org/wiki/Confusion_matrix)' (of 'error matrix') is een tabel die de echte versus valse positieven en negatieven van je model uitdrukt, en daarmee de nauwkeurigheid van voorspellingen meet.
+> 🎓 Een '[verwarringsmatrix](https://wikipedia.org/wiki/Confusion_matrix)' (of 'foutenmatrix') is een tabel die de juiste en onjuiste positieve en negatieve voorspellingen van je model weergeeft en zo de nauwkeurigheid van de voorspellingen meet.
 
-1. Om een confusion matrix te gebruiken, roep `confusion_matrix()` aan:
+1. Roep het volgende aan om een verwarringsmatrix te gebruiken `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Bekijk de confusion matrix van je model:
+    Bekijk de verwarringsmatrix van je model:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-In Scikit-learn zijn de rijen (as 0) de werkelijke labels en de kolommen (as 1) de voorspelde labels.
+In Scikit-learn bevatten de rijen van verwarringsmatrices (as 0) de werkelijke labels en de kolommen (as 1) de voorspelde labels.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Wat gebeurt er hier? Stel dat ons model wordt gevraagd om pompoenen te classificeren tussen twee binaire categorieën, categorie 'wit' en categorie 'niet-wit'.
+Wat gebeurt hier? Stel dat ons model pompoenen moet classificeren in twee binaire categorieën: 'wit' en 'niet wit'.
 
-- Als je model een pompoen voorspelt als niet wit en deze behoort in werkelijkheid tot categorie 'niet-wit', noemen we dit een true negative, weergegeven door het getal linksboven.
-- Als je model een pompoen voorspelt als wit en deze behoort in werkelijkheid tot categorie 'niet-wit', noemen we dit een false negative, weergegeven door het getal linksonder.
-- Als je model een pompoen voorspelt als niet wit en deze behoort in werkelijkheid tot categorie 'wit', noemen we dit een false positive, weergegeven door het getal rechtsboven.
-- Als je model een pompoen voorspelt als wit en deze behoort in werkelijkheid tot categorie 'wit', noemen we dit een true positive, weergegeven door het getal rechtsonder.
+- Als je model een pompoen als niet wit voorspelt en deze in werkelijkheid tot de categorie 'niet wit' behoort, noemen we dat een echt-negatieve voorspelling. Die wordt weergegeven door het getal linksboven.
+- Als je model een pompoen als wit voorspelt en deze in werkelijkheid tot de categorie 'niet wit' behoort, noemen we dat een fout-negatieve voorspelling. Die wordt weergegeven door het getal linksonder. 
+- Als je model een pompoen als niet wit voorspelt en deze in werkelijkheid tot de categorie 'wit' behoort, noemen we dat een fout-positieve voorspelling. Die wordt weergegeven door het getal rechtsboven. 
+- Als je model een pompoen als wit voorspelt en deze in werkelijkheid tot de categorie 'wit' behoort, noemen we dat een echt-positieve voorspelling. Die wordt weergegeven door het getal rechtsonder.
 
-Zoals je misschien hebt geraden, is het beter om een groter aantal true positives en true negatives te hebben en een lager aantal false positives en false negatives, wat impliceert dat het model beter presteert.
-Hoe hangt de confusion matrix samen met precisie en recall? Onthoud dat het classificatierapport hierboven precisie (0.85) en recall (0.67) liet zien.
+Zoals je misschien al vermoedde, is het beter om meer echt-positieve en echt-negatieve voorspellingen te hebben en minder fout-positieve en fout-negatieve voorspellingen. Dat betekent dat het model beter presteert.
+
+Hoe hangt de verwarringsmatrix samen met precisie en recall? Weet je nog dat het hierboven afgedrukte classificatierapport precisie (0.85) en recall (0.67).
 
 Precisie = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
 Recall = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ V: Volgens de confusion matrix, hoe heeft het model gepresteerd? A: Niet slecht; er zijn een goed aantal true negatives, maar ook enkele false negatives.
+✅ V: Hoe deed het model het volgens de verwarringsmatrix? A: Niet slecht; er zijn behoorlijk wat echte negatieven, maar ook een paar fout-negatieven. 
 
-Laten we de termen die we eerder zagen opnieuw bekijken met behulp van de mapping van TP/TN en FP/FN in de confusion matrix:
+Laten we de termen die we eerder zagen nog eens bekijken aan de hand van de weergave in de verwarringsmatrix van TP/TN en FP/FN:
 
-🎓 Precisie: TP/(TP + FP) Het aandeel relevante gevallen onder de opgehaalde gevallen (bijvoorbeeld welke labels correct gelabeld zijn).
+🎓 Precisie: TP/(TP + FP) Het aandeel relevante instanties onder de opgehaalde instanties (bijvoorbeeld welke labels correct waren gelabeld)
 
-🎓 Recall: TP/(TP + FN) Het aandeel relevante gevallen dat is opgehaald, ongeacht of ze correct gelabeld zijn.
+🎓 Recall: TP/(TP + FN) Het aandeel relevante instanties dat is opgehaald, ongeacht of het correct was gelabeld
 
-🎓 f1-score: (2 * precisie * recall)/(precisie + recall) Een gewogen gemiddelde van precisie en recall, waarbij 1 het beste is en 0 het slechtste.
+🎓 F1-score: (2 * precisie * recall)/(precisie + recall) Een gewogen gemiddelde van precisie en recall; de beste score is 1 en de slechtste 0
 
-🎓 Support: Het aantal keren dat elk label is opgehaald.
+🎓 Ondersteuning: het aantal opgehaalde voorkomens van elk label
 
-🎓 Nauwkeurigheid: (TP + TN)/(TP + TN + FP + FN) Het percentage labels dat correct is voorspeld voor een steekproef.
+🎓 Nauwkeurigheid: (TP + TN)/(TP + TN + FP + FN) Het percentage labels dat voor een steekproef correct is voorspeld.
 
-🎓 Macro Gemiddelde: De berekening van de niet-gewogen gemiddelde metrics voor elk label, zonder rekening te houden met label-ongelijkheid.
+🎓 Macro-gemiddelde: de berekening van het ongewogen gemiddelde van de meetwaarden voor elk label, zonder rekening te houden met de onbalans tussen labels.
 
-🎓 Gewogen Gemiddelde: De berekening van de gemiddelde metrics voor elk label, waarbij rekening wordt gehouden met label-ongelijkheid door ze te wegen op basis van hun support (het aantal echte gevallen voor elk label).
+🎓 Gewogen gemiddelde: de berekening van het gemiddelde van de meetwaarden voor elk label, waarbij rekening wordt gehouden met de onbalans tussen labels door ze te wegen op basis van hun ondersteuning (het aantal echte instanties voor elk label).
 
-✅ Kun je bedenken welke metric je in de gaten moet houden als je wilt dat je model het aantal false negatives vermindert?
+✅ Kun je bedenken op welke meetwaarde je moet letten als je wilt dat je model het aantal fout-negatieven verlaagt?
 
 ## Visualiseer de ROC-curve van dit model
 
-[![ML voor beginners - Analyseren van Logistic Regression Performance met ROC Curves](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML voor beginners - Analyseren van Logistic Regression Performance met ROC Curves")
+[![ML voor beginners - De prestaties van logistische regressie analyseren met ROC-curven](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Klik op de afbeelding hierboven voor een korte video-overzicht van ROC-curves
+> 🎥 Klik op de afbeelding hierboven voor een korte video-uitleg van ROC-curven
 
 Laten we nog een visualisatie maken om de zogenaamde 'ROC'-curve te bekijken:
 
@@ -368,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Gebruik Matplotlib om de [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) of ROC van het model te plotten. ROC-curves worden vaak gebruikt om een beeld te krijgen van de output van een classifier in termen van true vs. false positives. "ROC-curves hebben meestal de true positive rate op de Y-as en de false positive rate op de X-as." Dus de steilheid van de curve en de ruimte tussen de middenlijn en de curve zijn belangrijk: je wilt een curve die snel omhoog gaat en over de lijn heen buigt. In ons geval zijn er false positives in het begin, en daarna buigt de lijn correct omhoog en over:
+Teken met Matplotlib de [Receiver Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) van het model, oftewel de ROC-curve. ROC-curven worden vaak gebruikt om de uitvoer van een classifier te bekijken in termen van echte versus foutieve positieven. "ROC-curven tonen doorgaans het percentage echte positieven op de Y-as en het percentage foutieve positieven op de X-as." Daarom zijn de steilheid van de curve en de ruimte tussen de middellijn en de curve van belang: je wilt een curve die snel omhooggaat en boven de lijn uitkomt. In ons geval zijn er aanvankelijk foutieve positieven, waarna de lijn netjes omhooggaat en boven de lijn uitkomt:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/nl/ROC_2.777f20cdfc4988ca.webp)
 
-Gebruik ten slotte de [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) van Scikit-learn om de daadwerkelijke 'Area Under the Curve' (AUC) te berekenen:
+Gebruik ten slotte de [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) van Scikit-learn om de daadwerkelijke 'Area Under the Curve' te berekenen (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Het resultaat is `0.9749908725812341`. Aangezien de AUC varieert van 0 tot 1, wil je een hoge score, omdat een model dat 100% correct is in zijn voorspellingen een AUC van 1 zal hebben; in dit geval is het model _best goed_.
+Het resultaat is `0.9749908725812341`. Aangezien de AUC varieert van 0 tot 1, wil je een hoge score, want een model dat 100% correct voorspelt, heeft een AUC van 1; in dit geval is het model _behoorlijk goed_. 
 
-In toekomstige lessen over classificaties leer je hoe je iteratief de scores van je model kunt verbeteren. Maar voor nu, gefeliciteerd! Je hebt deze lessen over regressie voltooid!
+In toekomstige lessen over classificatie leer je hoe je iteratief de scores van je model kunt verbeteren. Maar voor nu: gefeliciteerd! Je hebt deze lessen over regressie afgerond!
 
 ---
 ## 🚀Uitdaging
 
-Er is nog veel meer te ontdekken over logistic regression! Maar de beste manier om te leren is door te experimenteren. Zoek een dataset die geschikt is voor dit type analyse en bouw er een model mee. Wat leer je? Tip: probeer [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) voor interessante datasets.
+Er valt nog veel meer te ontdekken over logistische regressie! Maar experimenteren is de beste manier om te leren. Zoek een dataset die geschikt is voor dit type analyse en bouw er een model mee. Wat leer je ervan? Tip: probeer [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) voor interessante datasets.
 
-## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na de les](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Lees de eerste paar pagina's van [dit paper van Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) over enkele praktische toepassingen van logistic regression. Denk na over taken die beter geschikt zijn voor het ene of het andere type regressietaken die we tot nu toe hebben bestudeerd. Wat zou het beste werken?
+Lees de eerste paar pagina's van [dit artikel van Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) over enkele praktische toepassingen van logistische regressie. Denk na over welke taken beter geschikt zijn voor het ene of het andere type regressietaak dat we tot nu toe hebben bestudeerd. Wat zou het beste werken?
 
-## Opdracht
+## Opdracht 
 
-[Probeer deze regressie opnieuw](assignment.md)
+[Deze regressie opnieuw proberen](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

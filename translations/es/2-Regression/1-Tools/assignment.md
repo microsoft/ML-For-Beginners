@@ -2,17 +2,19 @@
 
 ## Instrucciones
 
-Echa un vistazo al [conjunto de datos Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) en Scikit-learn. Este conjunto de datos tiene múltiples [objetivos](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): 'Consiste en tres variables de ejercicio (datos) y tres variables fisiológicas (objetivo) recopiladas de veinte hombres de mediana edad en un club de fitness'.
+Echa un vistazo al [conjunto de datos Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) de Scikit-learn. Este conjunto de datos tiene varios [objetivos](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): «Consta de tres datos de ejercicio (datos) y tres fisiológicas (objetivo) variables recopiladas de veinte hombres de mediana edad en un gimnasio».
 
-Con tus propias palabras, describe cómo crear un modelo de regresión que grafique la relación entre la circunferencia de la cintura y la cantidad de abdominales realizados. Haz lo mismo para los otros puntos de datos en este conjunto de datos.
+Con tus propias palabras, describe cómo crear un modelo de regresión que represente gráficamente la relación entre la cintura y la cantidad de abdominales que se pueden hacer. Haz lo mismo con los demás puntos de datos de este conjunto.
 
-## Rúbrica
+## Criterios de evaluación
 
-| Criterios                      | Ejemplar                            | Adecuado                      | Necesita Mejorar           |
-| ------------------------------ | ------------------------------------ | ----------------------------- | -------------------------- |
-| Enviar un párrafo descriptivo  | Se envía un párrafo bien redactado  | Se envían unas pocas oraciones | No se proporciona descripción |
+| Criterios                       | Sobresaliente                           | Adecuado                      | Necesita mejorar          |
+| ------------------------------ | ----------------------------------- | ----------------------------- | -------------------------- |
+| Entrega un párrafo descriptivo | Se entrega un párrafo bien redactado | Se entregan algunas oraciones | No se incluye ninguna descripción |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,28 @@
-# 機械学習モデルを活用したウェブアプリの構築
+# MLモデルを使うWebアプリを作る
 
-このカリキュラムのセクションでは、応用的な機械学習のトピックについて学びます。具体的には、Scikit-learnモデルをファイルとして保存し、それをウェブアプリケーション内で予測に使用する方法です。モデルを保存した後、Flaskで構築されたウェブアプリでそのモデルを使用する方法を学びます。まず、UFO目撃情報に関するデータを使用してモデルを作成します。その後、緯度と経度の値と秒数を入力することで、どの国がUFOを目撃したかを予測するウェブアプリを構築します。
+このカリキュラムでは、応用機械学習のトピックとして、Scikit-learnのモデルをファイルとして保存し、Webアプリケーション内で予測に使う方法を学びます。モデルを保存した後は、Flaskで構築したWebアプリでモデルを使う方法を学びます。まず、UFOの目撃情報に関するデータを使ってモデルを作成します! 次に、秒数、緯度、経度を入力すると、どの国からUFOの目撃報告があったかを予測するWebアプリを構築します。
 
-![UFO Parking](../../../translated_images/ja/ufo.9e787f5161da9d4d.webp)
+![UFOの駐車場](../../../translated_images/ja/ufo.9e787f5161da9d4d.webp)
 
-写真提供：<a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> on <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+写真提供： <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> （掲載先： <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## レッスン
 
-1. [ウェブアプリを構築する](1-Web-App/README.md)
+1. [Webアプリを作る](1-Web-App/README.md)
 
 ## クレジット
 
-「ウェブアプリを構築する」は[Jen Looper](https://twitter.com/jenlooper)によって♥️を込めて書かれました。
+「Webアプリを作る」は、♥️を込めて執筆されました。執筆者： [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ クイズはRohan Rajによって作成されました。
+♥️ クイズはRohan Rajが作成しました。
 
-データセットは[Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings)から提供されています。
+データセットには、全米UFO報告センターに報告されたUFO目撃情報が含まれています (NUFORC)）。これはもともと [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (のアーカイブ版で)、このリポジトリには次のファイルとして含まれています： [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-ウェブアプリのアーキテクチャは、部分的に[この記事](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4)と[このリポジトリ](https://github.com/abhinavsagar/machine-learning-deployment)（Abhinav Sagar作）を参考にしています。
+Webアプリのアーキテクチャは、次の方の取り組みを一部参考にしています： [Abhinav Sagarの取り組み](https://github.com/abhinavsagar).
 
 ---
 
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当社は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

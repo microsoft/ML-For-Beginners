@@ -1,6 +1,4 @@
-Tutti gli sketchnote del curriculum possono essere scaricati qui.
-
-🖨 Per la stampa in alta risoluzione, le versioni TIFF sono disponibili in [questo repository](https://github.com/girliemac/a-picture-is-worth-a-1000-words/tree/main/ml/tiff).
+Gli sketchnote del curriculum sono disponibili in [il repository di sketchnote sull'apprendimento automatico dell'artista](https://github.com/girliemac/a-picture-is-worth-a-1000-words/tree/main/ml).
 
 🎨 Creato da: [Tomomi Imura](https://github.com/girliemac) (Twitter: [@girlie_mac](https://twitter.com/girlie_mac))
 
@@ -8,5 +6,7 @@ Tutti gli sketchnote del curriculum possono essere scaricati qui.
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

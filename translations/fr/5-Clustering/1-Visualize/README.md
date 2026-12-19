@@ -6,11 +6,11 @@ Le clustering est un type d’[Apprentissage Non Supervisé](https://wikipedia.o
 
 > 🎥 Cliquez sur l’image ci-dessus pour une vidéo. Pendant que vous étudiez l’apprentissage automatique avec le clustering, profitez de quelques morceaux de Dance Hall nigérian - c’est une chanson très appréciée de 2014 par PSquare.
 
-## [Quiz préalable au cours](https://ff-quizzes.netlify.app/en/ml/quiz/27)
+## [Quiz avant le cours](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Introduction
 
-[Le clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) est très utile pour l’exploration des données. Voyons s’il peut aider à découvrir les tendances et motifs dans la façon dont les audiences nigérianes consomment la musique.
+[Regroupement](https://doi.org/10.1007/978-0-387-30164-8_124) est très utile pour explorer les données. Voyons s’il peut aider à découvrir les tendances et les habitudes de consommation musicale du public nigérian.
 
 ✅ Prenez une minute pour réfléchir aux usages du clustering. Dans la vie réelle, le clustering a lieu chaque fois que vous avez un tas de linge et devez trier les vêtements des membres de votre famille 🧦👕👖🩲. En science des données, le clustering intervient lors de l’analyse des préférences d’un utilisateur, ou pour déterminer les caractéristiques de tout jeu de données non étiqueté. Le clustering, en quelque sorte, aide à donner un sens au chaos, comme un tiroir à chaussettes.
 
@@ -241,15 +241,17 @@ Notez que lorsque le genre principal est décrit comme 'Missing', cela signifie 
     plt.title('Top genres',color = 'blue')
     ```
 
-    Vérifiez de nouveau les genres :
+    Vérifiez à nouveau les genres :
 
-    ![les plus populaires](../../../../translated_images/fr/all-genres.1d56ef06cefbfcd6.webp)
+    ![most popular](../../../../translated_images/fr/all-genres.1d56ef06cefbfcd6.webp)
 
-1. De loin, les trois genres principaux dominent ce jeu de données. Concentrons-nous sur `afro dancehall`, `afropop`, et `nigerian pop`, en filtrant en outre le jeu de données pour supprimer tout ce qui a une popularité de 0 (ce qui signifie qu'il n'a pas été classé avec une popularité dans le jeu de données et peut être considéré comme du bruit pour nos besoins) :
+1. De loin, les trois genres principaux dominent cet ensemble de données. Concentrons-nous sur `afro dancehall`, `afropop`, et `nigerian pop`, filtrons également l’ensemble de données pour supprimer tout élément ayant une valeur de popularité égale à 0 (ce qui signifie qu’il n’a pas été associé à une valeur de popularité dans l’ensemble de données et peut être considéré comme du bruit pour nos besoins):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Notez que lorsque le genre principal est décrit comme 'Missing', cela signifie 
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Faites un test rapide pour voir si les données sont fortement corrélées d'une manière particulière :
+1. Effectuez un test rapide pour voir si les données présentent une corrélation particulièrement forte :
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -267,9 +269,9 @@ Notez que lorsque le genre principal est décrit comme 'Missing', cela signifie 
 
     ![corrélations](../../../../translated_images/fr/correlation.a9356bb798f5eea5.webp)
 
-    La seule forte corrélation est entre `energy` et `loudness`, ce qui n'est pas trop surprenant, étant donné que la musique forte est généralement assez énergique. Sinon, les corrélations sont relativement faibles. Il sera intéressant de voir ce qu'un algorithme de clustering peut tirer de ces données.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Notez que corrélation ne signifie pas causalité ! Nous avons la preuve d'une corrélation mais pas de causalité. Un [site web amusant](https://tylervigen.com/spurious-correlations) présente des visuels qui soulignent ce point.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
 Y a-t-il une convergence dans ce jeu de données autour de la popularité perçue d'une chanson et de sa danseabilité ? Un FacetGrid montre qu'il y a des cercles concentriques qui s’alignent, quel que soit le genre. Se pourrait-il que les goûts nigérians convergent à un certain niveau de danseabilité pour ce genre ?
 

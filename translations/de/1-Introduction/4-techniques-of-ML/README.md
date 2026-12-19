@@ -1,125 +1,125 @@
 # Techniken des maschinellen Lernens
 
-Der Prozess des Erstellens, Verwendens und Wartens von Modellen des maschinellen Lernens und deren genutzten Daten ist ein ganz anderer Prozess als viele andere Entwicklungsworkflows. In dieser Lektion werden wir den Prozess entmystifizieren und die wichtigsten Techniken skizzieren, die Sie kennen müssen. Sie werden:
+Der Prozess der Entwicklung, Nutzung und Wartung von Machine-Learning-Modellen und der von ihnen verwendeten Daten unterscheidet sich deutlich von vielen anderen Entwicklungsabläufen. In dieser Lektion machen wir den Prozess verständlich und skizzieren die wichtigsten Techniken, die du kennen musst. Du wirst:
 
-- Die Prozesse, die dem maschinellen Lernen zugrunde liegen, auf hohem Niveau verstehen.
-- Grundkonzepte wie „Modelle“, „Vorhersagen“ und „Trainingsdaten“ erkunden.
+- Die grundlegenden Prozesse des maschinellen Lernens auf hoher Ebene verstehen.
+- Grundlegende Konzepte wie „Modelle“, „Vorhersagen“ und „Trainingsdaten“ kennenlernen.
 
-## [Vorlesungsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz vor der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/7)
 
-[![ML for beginners - Techniques of Machine Learning](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
+[![ML für Anfänger – Techniken des maschinellen Lernens](https://img.youtube.com/vi/4NGM0U2ZSHU/0.jpg)](https://youtu.be/4NGM0U2ZSHU "ML for beginners - Techniques of Machine Learning")
 
-> 🎥 Klicken Sie auf das Bild oben für ein kurzes Video, das durch diese Lektion führt.
+> 🎥 Klicke auf das Bild oben, um ein kurzes Video zu dieser Lektion anzusehen.
 
 ## Einführung
 
-Auf hohem Niveau besteht das Handwerk der Erstellung von Prozessen des maschinellen Lernens (ML) aus mehreren Schritten:
+Auf hoher Ebene umfasst die Praxis der Entwicklung von Machine-Learning- (ML-) Prozessen mehrere Schritte:
 
-1. **Die Frage festlegen.** Die meisten ML-Prozesse beginnen mit einer Frage, die nicht durch ein einfaches bedingtes Programm oder regelbasiertes System beantwortet werden kann. Diese Fragen drehen sich oft um Vorhersagen basierend auf einer Datensammlung.
-2. **Daten sammeln und vorbereiten.** Um Ihre Frage beantworten zu können, benötigen Sie Daten. Die Qualität und manchmal auch die Menge Ihrer Daten bestimmt, wie gut Sie Ihre ursprüngliche Frage beantworten können. Die Visualisierung der Daten ist ein wichtiger Aspekt dieser Phase. Diese Phase umfasst auch die Aufteilung der Daten in Trainings- und Testgruppen zum Aufbau eines Modells.
-3. **Eine Trainingsmethode wählen.** Abhängig von Ihrer Frage und der Natur Ihrer Daten müssen Sie entscheiden, wie Sie ein Modell trainieren möchten, um Ihre Daten am besten widerzuspiegeln und genaue Vorhersagen zu treffen. Dies ist der Teil Ihres ML-Prozesses, der spezifische Expertise und oft eine beträchtliche Menge an Experimenten erfordert.
-4. **Das Modell trainieren.** Mithilfe Ihrer Trainingsdaten verwenden Sie verschiedene Algorithmen, um ein Modell zu trainieren, das Muster in den Daten erkennt. Das Modell kann interne Gewichte verwenden, die angepasst werden können, um bestimmten Teilen der Daten Vorrang zu geben und so ein besseres Modell zu erstellen.
-5. **Das Modell bewerten.** Sie verwenden zuvor nie gesehene Daten (Ihre Testdaten) aus Ihrem gesammelten Datensatz, um die Leistung des Modells zu überprüfen.
-6. **Parameteranpassung.** Basierend auf der Leistung Ihres Modells können Sie den Prozess wiederholen und verschiedene Parameter oder Variablen verwenden, die das Verhalten der zum Training verwendeten Algorithmen steuern.
-7. **Vorhersagen treffen.** Verwenden Sie neue Eingaben, um die Genauigkeit Ihres Modells zu testen.
+1. **Die Fragestellung festlegen**. Die meisten ML-Prozesse beginnen mit einer Frage, die sich nicht durch ein einfaches Programm mit Bedingungen oder eine regelbasierte Engine beantworten lässt. Häufig geht es dabei um Vorhersagen auf Grundlage einer Datensammlung.
+2. **Daten erfassen und aufbereiten**. Um deine Frage beantworten zu können, brauchst du Daten. Die Qualität und manchmal auch die Menge deiner Daten bestimmen, wie gut du deine ursprüngliche Frage beantworten kannst. Die Visualisierung der Daten ist ein wichtiger Teil dieser Phase. Dazu gehört auch, die Daten in eine Trainings- und eine Testgruppe aufzuteilen, um ein Modell zu erstellen.
+3. **Eine Trainingsmethode auswählen**. Je nach Fragestellung und Art deiner Daten musst du entscheiden, wie du ein Modell trainieren möchtest, damit es deine Daten möglichst gut abbildet und darauf basierend präzise Vorhersagen trifft. Dieser Teil deines ML-Prozesses erfordert besondere Fachkenntnisse und oft umfangreiches Experimentieren.
+4. **Das Modell trainieren**. Mithilfe deiner Trainingsdaten verwendest du verschiedene Algorithmen, um ein Modell darauf zu trainieren, Muster in den Daten zu erkennen. Das Modell kann interne Gewichtungen nutzen, die angepasst werden können, um bestimmte Teile der Daten stärker als andere zu berücksichtigen und so ein besseres Modell zu erstellen.
+5. **Das Modell evaluieren**. Du verwendest bisher ungesehene Daten (deine Testdaten) aus deiner Datensammlung, um zu prüfen, wie gut das Modell funktioniert.
+6. **Parameter abstimmen**. Je nachdem, wie gut dein Modell funktioniert, kannst du den Prozess mit anderen Parametern oder Variablen wiederholen, die das Verhalten der zum Trainieren des Modells verwendeten Algorithmen steuern.
+7. **Vorhersagen treffen**. Verwende neue Eingaben, um die Genauigkeit deines Modells zu testen.
 
-## Welche Frage sollte man stellen
+## Welche Frage soll gestellt werden?
 
-Computer sind besonders gut darin, verborgene Muster in Daten zu entdecken. Diese Nützlichkeit ist sehr hilfreich für Forscher, die Fragen zu einem bestimmten Gebiet haben, die nicht leicht durch ein regelbasiertes System beantwortet werden können. Bei einer versicherungsmathematischen Aufgabe könnte ein Datenwissenschaftler zum Beispiel handgefertigte Regeln zur Mortalität von Rauchern versus Nichtrauchern erstellen.
+Computer sind besonders gut darin, verborgene Muster in Daten aufzudecken. Diese Fähigkeit ist für Forschende sehr nützlich, die Fragen zu einem bestimmten Fachgebiet haben, die sich nicht ohne Weiteres durch eine regelbasierte Engine beantworten lassen. Bei einer versicherungsmathematischen Aufgabe könnte ein Data Scientist beispielsweise selbst erstellte Regeln zur Sterblichkeit von Rauchenden und Nichtrauchenden entwickeln.
 
-Wenn jedoch viele andere Variablen mit einbezogen werden, könnte sich ein ML-Modell als effizienter erweisen, um zukünftige Sterblichkeitsraten basierend auf der bisherigen Gesundheitsgeschichte vorherzusagen. Ein fröhlicheres Beispiel könnte das Erstellen von Wettervorhersagen für den Monat April an einem bestimmten Ort sein, basierend auf Daten, die Breite, Länge, Klimawandel, Nähe zum Ozean, Muster des Jetstreams und mehr enthalten.
+Wenn jedoch viele weitere Variablen in die Berechnung einbezogen werden, kann ein ML-Modell vergangene Gesundheitsdaten möglicherweise effizienter nutzen, um zukünftige Sterberaten vorherzusagen. Ein erfreulicheres Beispiel wären Wettervorhersagen für den April an einem bestimmten Ort auf Grundlage von Daten zu Breitengrad, Längengrad, Klimawandel, Nähe zum Meer, Mustern des Jetstreams und vielem mehr.
 
-✅ Diese [Präsentation](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) über Wettermodelle bietet eine historische Perspektive zur Verwendung von ML in der Wetteranalyse.
+✅ Diese [Folienpräsentation](https://www2.cisl.ucar.edu/sites/default/files/2021-10/0900%20June%2024%20Haupt_0.pdf) zu Wettermodellen bietet einen historischen Überblick über den Einsatz von ML in der Wetteranalyse.  
 
-## Aufgaben vor dem Aufbau
+## Vorbereitende Aufgaben
 
-Bevor Sie mit dem Aufbau Ihres Modells beginnen, müssen Sie mehrere Aufgaben erledigen. Um Ihre Frage zu testen und eine Hypothese auf Basis der Vorhersagen eines Modells zu bilden, müssen Sie mehrere Elemente identifizieren und konfigurieren.
+Bevor du mit der Erstellung deines Modells beginnst, musst du mehrere Aufgaben erledigen. Um deine Fragestellung zu testen und anhand der Vorhersagen eines Modells eine Hypothese aufzustellen, musst du mehrere Elemente bestimmen und konfigurieren.
 
 ### Daten
 
-Um Ihre Frage mit einer gewissen Sicherheit beantworten zu können, benötigen Sie eine gute Menge an Daten vom richtigen Typ. An diesem Punkt müssen Sie zwei Dinge tun:
+Um deine Frage zuverlässig beantworten zu können, brauchst du eine ausreichende Menge geeigneter Daten. An diesem Punkt sind zwei Dinge zu erledigen:
 
-- **Daten sammeln.** Unter Berücksichtigung der vorherigen Lektion zur Fairness in der Datenanalyse sammeln Sie Ihre Daten sorgfältig. Seien Sie sich der Herkunft dieser Daten bewusst, etwaiger inhärenter Verzerrungen und dokumentieren Sie deren Ursprung.
-- **Daten vorbereiten.** Im Datenvorbereitungsprozess sind mehrere Schritte erforderlich. Möglicherweise müssen Sie Daten aus verschiedenen Quellen sammeln und normalisieren. Sie können die Qualität und Menge der Daten durch verschiedene Methoden verbessern, z. B. durch Umwandlung von Zeichenketten in Zahlen (wie wir es in [Clustering](../../5-Clustering/1-Visualize/README.md) tun). Sie können auch neue Daten basierend auf den Originaldaten erzeugen (wie wir es in [Classification](../../4-Classification/1-Introduction/README.md) tun). Sie können die Daten säubern und bearbeiten (wie wir es vor der [Web-App](../../3-Web-App/README.md) Lektion tun). Schließlich müssen Sie sie je nach Trainingsmethode möglicherweise auch zufällig mischen und durchmischen.
+- **Daten erfassen**. Beachte die vorherige Lektion zur Fairness bei der Datenanalyse und erfasse deine Daten sorgfältig. Achte auf die Quellen der Daten, mögliche inhärente Verzerrungen und dokumentiere ihre Herkunft.
+- **Daten aufbereiten**. Die Datenaufbereitung umfasst mehrere Schritte. Möglicherweise musst du Daten zusammenführen und normalisieren, wenn sie aus unterschiedlichen Quellen stammen. Du kannst Qualität und Umfang der Daten durch verschiedene Methoden verbessern, zum Beispiel indem du Zeichenfolgen in Zahlen umwandelst (wie wir es in [Clustering](../../5-Clustering/1-Visualize/README.md))tun. Vielleicht erzeugst du auch neue Daten auf Grundlage der ursprünglichen Daten, (wie wir es in [Klassifizierung](../../4-Classification/1-Introduction/README.md))tun. Du kannst die Daten bereinigen und bearbeiten, (wie wir es vor der [Web-App](../../3-Web-App/README.md) Lektion)tun. Je nach deinen Trainingstechniken musst du sie möglicherweise auch randomisieren und mischen.
 
-✅ Nachdem Sie Ihre Daten gesammelt und verarbeitet haben, nehmen Sie sich einen Moment Zeit, um zu sehen, ob deren Form es Ihnen erlaubt, Ihre beabsichtigte Frage zu bearbeiten. Es kann sein, dass die Daten für Ihre Aufgabe nicht gut geeignet sind, wie wir in unseren [Clustering](../../5-Clustering/1-Visualize/README.md) Lektionen entdecken!
+✅ Nachdem du deine Daten erfasst und verarbeitet hast, prüfe kurz, ob ihre Struktur es dir ermöglicht, deine beabsichtigte Frage zu beantworten. Vielleicht eignen sich die Daten nicht gut für deine Aufgabe, wie wir in unseren [Clustering-](../../5-Clustering/1-Visualize/README.md) Lektionen feststellen!
 
-### Merkmale und Ziel
+### Features und Zielvariable
 
-Ein [Merkmal](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) ist eine messbare Eigenschaft Ihrer Daten. In vielen Datensätzen wird es als Spaltenüberschrift wie „Datum“, „Größe“ oder „Farbe“ dargestellt. Ihre Merkmalsvariable, meist als `X` im Code dargestellt, repräsentiert die Eingangsvariable, die zum Trainieren eines Modells verwendet wird.
+Ein [Merkmal](https://www.datasciencecentral.com/profiles/blogs/an-introduction-to-variable-and-feature-selection) ist eine messbare Eigenschaft deiner Daten. In vielen Datensätzen wird es durch eine Spaltenüberschrift wie „Datum“, „Größe“ oder „Farbe“ dargestellt. Deine Feature-Variable, die üblicherweise als `X` im Code dargestellt wird, ist die Eingabevariable, die zum Trainieren eines Modells verwendet wird.
 
-Ein Ziel ist das, was Sie vorhersagen möchten. Das Ziel, meist als `y` im Code dargestellt, repräsentiert die Antwort auf die Frage, die Sie Ihren Daten stellen möchten: Im Dezember, welche **Farbe** werden Kürbisse am günstigsten haben? In San Francisco, welche Viertel werden den besten Immobilien-**Preis** haben? Manchmal wird das Ziel auch als Label-Attribut bezeichnet.
+Ein Ziel ist etwas, das du vorherzusagen versuchst. Die Zielvariable, die üblicherweise als `y` im Code dargestellt wird, ist die Antwort auf die Frage, die du anhand deiner Daten stellen möchtest: Welche **Farbe** von Kürbissen wird im Dezember am günstigsten sein? Welche Stadtviertel in San Francisco haben die besten Immobilien- **preise**? Manchmal wird die Zielvariable auch als Label-Attribut bezeichnet.
 
-### Auswahl Ihrer Merkmalsvariablen
+### Die Feature-Variable auswählen
 
-🎓 **Merkmalsauswahl und Merkmalsextraktion** Wie wissen Sie, welche Variable Sie beim Aufbau eines Modells wählen sollen? Wahrscheinlich durchlaufen Sie einen Prozess der Merkmalsauswahl oder Merkmalsextraktion, um die richtigen Variablen für das leistungsfähigste Modell auszuwählen. Sie sind jedoch nicht dasselbe: „Merkmalsextraktion erstellt neue Merkmale aus Funktionen der ursprünglichen Merkmale, während Merkmalsauswahl eine Teilmenge der Merkmale zurückgibt.“ ([Quelle](https://wikipedia.org/wiki/Feature_selection))
+🎓 **Feature-Auswahl und Feature-Extraktion** Woher weißt du, welche Variable du beim Erstellen eines Modells auswählen solltest? Wahrscheinlich wirst du Features auswählen oder extrahieren, um die richtigen Variablen für das leistungsfähigste Modell zu finden. Das ist jedoch nicht dasselbe: „Bei der Feature-Extraktion werden aus Funktionen der ursprünglichen Features neue Features erstellt, während die Feature-Auswahl eine Teilmenge der Features zurückgibt.“ ([Quelle](https://wikipedia.org/wiki/Feature_selection))
 
-### Visualisieren Sie Ihre Daten
+### Daten visualisieren
 
-Ein wichtiger Bestandteil des Werkzeugsatzes eines Datenwissenschaftlers ist die Fähigkeit, Daten mit mehreren exzellenten Bibliotheken wie Seaborn oder MatPlotLib zu visualisieren. Die visuelle Darstellung Ihrer Daten kann Ihnen helfen, verborgene Korrelationen zu entdecken, die Sie nutzen können. Ihre Visualisierungen können Ihnen auch helfen, Verzerrungen oder unausgewogene Daten zu erkennen (wie wir in [Classification](../../4-Classification/2-Classifiers-1/README.md) entdecken).
+Ein wichtiger Bestandteil des Werkzeugkastens eines Data Scientists ist die Möglichkeit, Daten mithilfe hervorragender Bibliotheken wie Seaborn oder MatPlotLib zu visualisieren. Eine visuelle Darstellung deiner Daten kann verborgene Korrelationen aufdecken, die du nutzen kannst. Deine Visualisierungen können dir auch dabei helfen, Verzerrungen oder unausgewogene Daten aufzudecken (wie wir in [Klassifizierung](../../4-Classification/2-Classifiers-1/README.md)).
 
-### Teilen Sie Ihren Datensatz auf
+### deiner Daten entdecken
 
-Vor dem Training müssen Sie Ihren Datensatz in zwei oder mehr unterschiedlich große Teile aufteilen, die dennoch die Daten gut repräsentieren.
+Vor dem Training musst du deinen Datensatz in zwei oder mehr unterschiedlich große Teile aufteilen, die die Daten dennoch gut repräsentieren.
 
-- **Training.** Dieser Teil des Datensatzes wird verwendet, um Ihr Modell zu trainieren. Dieser Satz macht den Großteil des ursprünglichen Datensatzes aus.
-- **Testen.** Ein Testdatensatz ist eine unabhängige Datenmenge, oft aus den Originaldaten gewonnen, die Sie verwenden, um die Leistung des gebauten Modells zu bestätigen.
-- **Validierung.** Ein Validierungssatz ist eine kleinere unabhängige Gruppe von Beispielen, die Sie zur Feinabstimmung der Hyperparameter oder Architektur des Modells nutzen, um das Modell zu verbessern. Je nach Größe Ihrer Daten und der gestellten Frage benötigen Sie diesen dritten Satz möglicherweise nicht (wie wir in [Time Series Forecasting](../../7-TimeSeries/1-Introduction/README.md) anmerken).
+- **Training**. Dieser Teil des Datensatzes wird an dein Modell angepasst, um es zu trainieren. Er macht den Großteil des ursprünglichen Datensatzes aus.
+- **Testen**. Ein Testdatensatz ist eine unabhängige Datengruppe, die oft aus den ursprünglichen Daten zusammengestellt wird und mit der du die Leistung des erstellten Modells überprüfst.
+- **Validierung**. Ein Validierungsdatensatz ist eine kleinere, unabhängige Gruppe von Beispielen, mit der du die Hyperparameter oder die Architektur des Modells abstimmst, um es zu verbessern. Je nach Umfang deiner Daten und deiner Fragestellung musst du diesen dritten Datensatz möglicherweise nicht erstellen (wie wir in [Zeitreihenprognosen](../../7-TimeSeries/1-Introduction/README.md)).
 
-## Aufbau eines Modells
+## Ein Modell erstellen
 
-Mit Ihren Trainingsdaten ist es Ihr Ziel, ein Modell oder eine statistische Darstellung Ihrer Daten durch verschiedene Algorithmen zu **trainieren**. Das Trainieren eines Modells setzt es den Daten aus und ermöglicht ihm, Annahmen über wahrgenommene Muster zu treffen, diese zu validieren und anzunehmen oder abzulehnen.
+Mithilfe deiner Trainingsdaten besteht dein Ziel darin, ein Modell – also eine statistische Repräsentation deiner Daten – mit verschiedenen Algorithmen zu erstellen und es zu **trainieren** . Beim Training wird das Modell mit Daten konfrontiert. Dadurch kann es Annahmen über erkannte Muster treffen, diese überprüfen und annehmen oder verwerfen.
 
-### Wählen Sie eine Trainingsmethode
+### Eine Trainingsmethode auswählen
 
-Je nach Ihrer Frage und der Natur Ihrer Daten wählen Sie eine Methode, um das Modell zu trainieren. Wenn Sie durch die [Dokumentation von Scikit-learn](https://scikit-learn.org/stable/user_guide.html) - die wir in diesem Kurs verwenden - gehen, finden Sie viele Möglichkeiten, ein Modell zu trainieren. Je nach Ihrer Erfahrung müssen Sie möglicherweise mehrere verschiedene Methoden ausprobieren, um das beste Modell zu erstellen. Häufig durchlaufen Datenwissenschaftler einen Prozess, bei dem sie die Leistung eines Modells durch die Überprüfung von zuvor unbekannten Daten, die auf Genauigkeit, Verzerrung und andere Qualitätsprobleme geprüft werden, evaluieren und die passendste Trainingsmethode für die jeweilige Aufgabe auswählen.
+Je nach Fragestellung und Art deiner Daten wählst du eine Trainingsmethode aus. Wenn du die [Dokumentation von Scikit-learn](https://scikit-learn.org/stable/user_guide.html) durchgehst – die wir in diesem Kurs verwenden –, kannst du viele Möglichkeiten kennenlernen, ein Modell zu trainieren. Je nach deiner Erfahrung musst du möglicherweise mehrere Methoden ausprobieren, um das beste Modell zu erstellen. Wahrscheinlich durchläufst du einen Prozess, in dem Data Scientists die Leistung eines Modells bewerten, indem sie ihm ungesehene Daten zuführen, die Genauigkeit, Verzerrungen und andere qualitätsmindernde Probleme prüfen und die für die jeweilige Aufgabe am besten geeignete Trainingsmethode auswählen.
 
-### Trainieren Sie ein Modell
+### Ein Modell trainieren
 
-Mit Ihren Trainingsdaten sind Sie bereit, es zu „fitten“, um ein Modell zu erstellen. Sie werden feststellen, dass Sie in vielen ML-Bibliotheken den Code `model.fit` sehen – zu diesem Zeitpunkt übergeben Sie Ihre Merkmalsvariable als Array von Werten (normalerweise 'X') und eine Zielvariable (normalerweise 'y').
+Mit deinen Trainingsdaten bist du nun bereit, es anzupassen, um ein Modell zu erstellen. In vielen ML-Bibliotheken wirst du auf den Code „model.fit“ stoßen. Dabei übergibst du deine Feature-Variable als Array von Werten (üblicherweise „X“) und eine Zielvariable (üblicherweise „y“).
 
-### Bewerten Sie das Modell
+### Das Modell evaluieren
 
-Sobald der Trainingsprozess abgeschlossen ist (es können viele Iterationen oder „Epochen“ nötig sein, um ein großes Modell zu trainieren), können Sie die Qualität des Modells anhand von Testdaten einschätzen. Diese Daten sind ein Teil des ursprünglichen Datensatzes, den das Modell noch nicht analysiert hat. Sie können eine Tabelle mit Metriken zur Qualität Ihres Modells ausgeben.
+Sobald der Trainingsprozess abgeschlossen ist (das Training eines großen Modells kann viele Iterationen oder „Epochen“ erfordern)kannst du die Qualität des Modells bewerten, indem du seine Leistung anhand von Testdaten überprüfst. Diese Daten sind eine Teilmenge der ursprünglichen Daten, die das Modell zuvor noch nicht analysiert hat. Du kannst eine Tabelle mit Kennzahlen zur Qualität deines Modells ausgeben.
 
 🎓 **Modellanpassung**
 
-Im Kontext des maschinellen Lernens bezieht sich Modellanpassung auf die Genauigkeit der zugrundeliegenden Funktion des Modells, während es versucht, Daten zu analysieren, mit denen es nicht vertraut ist.
+Im Kontext des maschinellen Lernens bezeichnet die Modellanpassung die Genauigkeit der zugrunde liegenden Funktion des Modells, wenn es versucht, ihm unbekannte Daten zu analysieren.
 
-🎓 **Underfitting** und **Overfitting** sind häufige Probleme, die die Qualität des Modells beeinträchtigen, wenn das Modell entweder nicht gut genug oder zu gut anpasst. Dies führt dazu, dass das Modell entweder zu genau oder zu lose mit seinen Trainingsdaten übereinstimmt. Ein überangepasstes Modell sagt die Trainingsdaten zu gut vorher, da es die Details und das Rauschen der Daten zu genau gelernt hat. Ein unterangepasstes Modell ist ungenau, da es weder seine Trainingsdaten noch neue Daten, die es noch nicht „gesehen“ hat, genau analysieren kann.
+🎓 **Unteranpassung** und **Überanpassung** sind häufige Probleme, die die Qualität eines Modells beeinträchtigen. Dabei passt sich das Modell entweder nicht gut genug oder zu stark an die Daten an. Dadurch weichen seine Vorhersagen entweder zu wenig oder zu stark von den Trainingsdaten ab. Ein überangepasstes Modell sagt die Trainingsdaten zu genau voraus, weil es deren Details und Rauschen zu stark gelernt hat. Ein unterangepasstes Modell ist ungenau, da es weder seine Trainingsdaten noch bisher ungesehene Daten präzise analysieren kann.
 
-![overfitting model](../../../../translated_images/de/overfitting.1c132d92bfd93cb6.webp)
+![überangepasstes Modell](../../../../translated_images/de/overfitting.1c132d92bfd93cb6.webp)
 > Infografik von [Jen Looper](https://twitter.com/jenlooper)
 
-## Parameteranpassung
+## Parameter abstimmen
 
-Sobald Ihr erstes Training abgeschlossen ist, beobachten Sie die Qualität des Modells und überlegen, es zu verbessern, indem Sie dessen „Hyperparameter“ anpassen. Lesen Sie mehr über den Prozess [in der Dokumentation](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
+Wenn das erste Training abgeschlossen ist, beobachte die Qualität des Modells und überlege, ob du sie durch Anpassung der „Hyperparameter“ verbessern kannst. Mehr über diesen Prozess erfährst du [in der Dokumentation](https://docs.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters?WT.mc_id=academic-77952-leestott).
 
 ## Vorhersage
 
-Dies ist der Moment, in dem Sie völlig neue Daten verwenden können, um die Genauigkeit Ihres Modells zu testen. In einem „angewandten“ ML-Setting, bei dem Sie Web-Anwendungen erstellen, um das Modell in der Produktion zu nutzen, könnte dieser Prozess die Erfassung von Benutzereingaben (beispielsweise ein Button-Klick) umfassen, um eine Variable zu setzen und an das Modell zur Inferenz oder Bewertung zu senden.
+Jetzt kannst du ganz neue Daten verwenden, um die Genauigkeit deines Modells zu testen. Bei der „angewandten“ ML-Entwicklung, bei der du Webanwendungen erstellst, die das Modell in der Produktion nutzen, kann dieser Prozess die Erfassung von Benutzereingaben umfassen (zum Beispiel einen Knopfdruck) um eine Variable festzulegen und sie zur Inferenz oder Auswertung an das Modell zu übergeben.
 
-In diesen Lektionen entdecken Sie, wie Sie diese Schritte nutzen, um Daten vorzubereiten, Modelle zu erstellen, zu testen, zu bewerten und Vorhersagen zu treffen – all die Gesten eines Datenwissenschaftlers und mehr, während Sie auf dem Weg sind, ein „Full Stack“ ML Engineer zu werden.
+In diesen Lektionen lernst du, wie du diese Schritte zum Vorbereiten, Erstellen, Testen, Evaluieren und Vorhersagen durchführst – all die Tätigkeiten eines Data Scientists und noch mehr –, während du deinen Weg zum „Full-Stack“-ML-Ingenieur fortsetzt.
 
 ---
 
 ## 🚀Herausforderung
 
-Zeichnen Sie ein Flussdiagramm, das die Schritte eines ML-Praktikers widerspiegelt. Wo sehen Sie sich gerade im Prozess? Wo prognostizieren Sie Schwierigkeiten? Was erscheint Ihnen leicht?
+Zeichne ein Flussdiagramm, das die Schritte einer ML-Fachkraft darstellt. Wo stehst du gerade in diesem Prozess? Wo erwartest du Schwierigkeiten? Was erscheint dir einfach?
 
-## [Nachvorlesungs-Quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz nach der Lektion](https://ff-quizzes.netlify.app/en/ml/quiz/8)
 
-## Rückblick & Selbststudium
+## Wiederholung und Selbststudium
 
-Suchen Sie online nach Interviews mit Datenwissenschaftlern, die ihren Arbeitsalltag beschreiben. Hier ist [eines](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
+Suche online nach Interviews mit Data Scientists, in denen sie über ihren Arbeitsalltag sprechen. Hier ist [eins](https://www.youtube.com/watch?v=Z3IjgbbCEfs).
 
 ## Aufgabe
 
-[Interviewen Sie einen Datenwissenschaftler](assignment.md)
+[Interviewe einen Data Scientist](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Haftungsausschluss**:  
-Dieses Dokument wurde mithilfe des KI-Übersetzungsdienstes [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir auf Genauigkeit achten, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache gilt als maßgebliche Quelle. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

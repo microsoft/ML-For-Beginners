@@ -1,175 +1,174 @@
-# Utószó: Modellhibakeresés gépi tanulásban a Felelős MI irányítópult elemeinek használatával
+# Utóirat: Modellek hibakeresése gépi tanulásban a Responsible AI irányítópult összetevőivel
  
 
 ## [Előadás előtti kvíz](https://ff-quizzes.netlify.app/en/ml/)
  
 ## Bevezetés
 
-A gépi tanulás hatással van mindennapi életünkre. A mesterséges intelligencia utat tör magának a legfontosabb rendszerekben, amelyek minket, egyéneket, valamint társadalmunkat érintenek, az egészségügytől, a pénzügyeken és az oktatáson át a foglalkoztatásig. Például rendszerek és modellek vesznek részt a napi döntéshozatali feladatokban, mint az egészségügyi diagnózisok vagy a csalás felismerése. Következésképpen az MI fejlődésével és az ütemezett elterjedéssel párhuzamosan folyamatosan változó társadalmi elvárásokkal és növekvő szabályozásokkal találkozunk válaszként. Állandóan tapasztaljuk, hogy az MI-rendszerek nem felelnek meg az elvárásoknak; új kihívásokat tárnak fel; és a kormányok elkezdik szabályozni az MI-megoldásokat. Ezért fontos, hogy ezeket a modelleket elemezzük annak érdekében, hogy mindenki számára igazságos, megbízható, befogadó, átlátható és elszámoltatható eredményeket szolgáltassanak.
+A gépi tanulás hatással van mindennapi életünkre. A mesterséges intelligencia egyre több olyan fontos rendszerben jelenik meg, amely egyénekként és társadalomként egyaránt érint minket, az egészségügytől és a pénzügyektől kezdve az oktatáson át a foglalkoztatásig. Például a rendszerek és modellek részt vesznek a mindennapi döntéshozatalban, például az egészségügyi diagnózisok felállításában vagy a csalások felderítésében. Ennek következtében a mesterséges intelligencia fejlődése és gyorsuló elterjedése a társadalmi elvárások változásával és az ezekre válaszul megjelenő, egyre szigorúbb szabályozással jár együtt. Folyamatosan látjuk, hogy a mesterségesintelligencia-rendszerek nem felelnek meg az elvárásoknak; új kihívásokat tárnak fel; a kormányok pedig elkezdik szabályozni a mesterségesintelligencia-megoldásokat. Ezért fontos elemezni ezeket a modelleket, hogy mindenki számára méltányos, megbízható, befogadó, átlátható és elszámoltatható eredményeket biztosítsanak.
 
-Ebben a tananyagban gyakorlati eszközöket vizsgálunk, amelyekkel felmérhető, ha egy modell felelős MI-problémákkal küzd. A hagyományos gépi tanulási hibakeresési technikák jellemzően kvantitatív számításokon alapulnak, például összesített pontosság vagy átlagos hibaveszteség. Képzeljük el, mi történik, ha az adat, amelyből a modelleket építjük, hiányos bizonyos demográfiai jellemzők tekintetében, például faj, nem, politikai nézet, vallás, vagy aránytalanul képviseli ezeket a csoportokat. Mi van akkor, ha a modell kimenetét úgy értelmezik, hogy egyes demográfiai csoportokat előnyben részesítsen? Ez felül- vagy alulreprezentáltságot okozhat ezekben az érzékeny jellemzőcsoportokban, ami igazságossági, befogadási vagy megbízhatósági problémákat eredményezhet a modellnél. Egy másik tényező, hogy a gépi tanulási modelleket fekete dobozoknak tekintjük, ami megnehezíti megérteni és magyarázni, mi befolyásolja egy modell előrejelzését. Ezek mind olyan kihívások, amelyekkel az adattudósok és MI-fejlesztők szembesülnek, amikor nem rendelkeznek megfelelő eszközökkel a modell igazságosságának vagy megbízhatóságának hibakeresésére és értékelésére.
+Ebben a tananyagban olyan gyakorlati eszközöket tekintünk át, amelyekkel felmérhető, hogy egy modell esetében fennállnak-e felelős AI-val kapcsolatos problémák. A hagyományos gépitanulás-hibakeresési technikák általában mennyiségi számításokra épülnek, például az összesített pontosságra vagy az átlagos hibaveszteségre. Gondoljunk bele, mi történhet, ha a modellek létrehozásához használt adatokból hiányoznak bizonyos demográfiai csoportok – például faji, nemi, politikai nézeti vagy vallási csoportok –, vagy ha ezek a csoportok aránytalanul nagy számban szerepelnek bennük. Mi történik akkor, ha a modell kimenetét úgy értelmezik, hogy az valamelyik demográfiai csoportnak kedvezzen? Ez az érzékeny jellemzőcsoportok túl- vagy alulreprezentáltságához vezethet, ami méltányossági, befogadási vagy megbízhatósági problémákat okozhat. További tényező, hogy a gépi tanulási modelleket fekete doboznak tekintik, ezért nehéz megérteni és megmagyarázni, mi áll a modell előrejelzése mögött. Mindezek olyan kihívások, amelyekkel az adattudósok és a mesterségesintelligencia-fejlesztők szembesülnek, ha nem állnak rendelkezésükre megfelelő eszközök a modell méltányosságának vagy megbízhatóságának hibakereséséhez és értékeléséhez.
 
-Ebben a leckében a modellek hibakeresését tanulhatod meg az alábbi eszközök segítségével:
+Ebben a leckében megtanulhatja, hogyan végezhet hibakeresést a modelleken az alábbiak segítségével:
 
--	**Hibaanalízis**: azonosítani, hogy az adateloszlás mely részein magas a modell hibaaránya.
--	**Modelláttekintés**: összehasonlító elemzés végzése különböző adatkohorszok között, hogy felfedezhessük a teljesítménymutatók eltéréseit.
--	**Adat elemzés**: vizsgálni, hol lehet túl- vagy alulreprezentált az adat, ami a modell torzulásához vezethet egyes demográfiai csoportok javára vagy hátrányára.
--	**Jellemző fontosság**: megérteni, hogy mely jellemzők befolyásolják globális vagy lokális szinten a modell előrejelzéseit.
+-	**Hibaelemzés**: azonosíthatja, hogy az adateloszlás mely részein magas a modell hibaaránya.
+-	**Modelláttekintés**: összehasonlító elemzést végezhet különböző adatkohorszok között, hogy feltárja a modell teljesítménymutatóiban mutatkozó eltéréseket.
+-	**Adatelemzés**: megvizsgálhatja, hol lehetnek az adatok túl- vagy alulreprezentáltak, ami miatt a modell az egyik demográfiai csoportnak kedvezhet a másikkal szemben.
+-	**Jellemzők fontossága**: megértheti, mely jellemzők befolyásolják a modell előrejelzéseit globális vagy lokális szinten.
 
 ## Előfeltétel
 
-Előfeltételként kérjük, tekintsd át a [Fejlődőknek szánt felelős MI eszközök](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard) anyagot
+Előfeltételként kérjük, tekintse át a következőt: [Responsible AI-eszközök fejlesztőknek](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif a felelős MI eszközökről](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF a Responsible AI-eszközökről](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
-## Hibaanalízis
+## Hibaelemzés
 
-A hagyományos modell teljesítménymutatók, amelyek pontosságot mérnek, általában arra alapoznak, hogy az előrejelzés helyes vagy helytelen volt-e. Például egy modellről megállapítani, hogy 89%-ban pontos, 0,001 hibaveszteség mellett, jó teljesítménynek számíthat. A hibák sokszor nem egyenletesen oszlanak el az alapadat-készletben. Lehet, hogy egy 89%-os pontosságot mérsz, de észreveszed, hogy az adataid különböző régióiban a modell 42%-ban hibázik. Ezek a hibamintázatok bizonyos csoportoknál igazságossági vagy megbízhatósági problémákhoz vezethetnek. Lényeges megérteni, mely területeken teljesít jól vagy rosszul a modell. Az adatterületek, ahol sok pontatlanság jelenik meg, fontos demográfiai csoportot jelenthetnek.
+A pontosság mérésére használt hagyományos modell-teljesítménymutatók többnyire a helyes és helytelen előrejelzések összehasonlításán alapuló számítások. Például jó teljesítménynek tekinthető, ha egy modell pontossága 89%, a hibavesztesége pedig 0,001. A hibák gyakran nem egyenletesen oszlanak el az alapul szolgáló adatkészletben. Előfordulhat, hogy a modell pontossága 89%, mégis kiderül, hogy az adatok bizonyos területein a modell az esetek 42%-ában hibázik. Az ilyen hibamintázatok következményei bizonyos adatcsoportok esetében méltányossági vagy megbízhatósági problémákhoz vezethetnek. Fontos megérteni, hogy a modell mely területeken teljesít jól, és melyeken nem. Azok az adatterületek, ahol a modell sok hibát vét, fontos demográfiai csoportokat is képviselhetnek.  
 
-![A modell hibáinak elemzése és hibakeresése](../../../../translated_images/hu/ea-error-distribution.117452e1177c1dd8.webp)
+![Modellhibák elemzése és hibakeresése](../../../../translated_images/hu/ea-error-distribution.117452e1177c1dd8.webp)
 
-A Hibaanalízis komponens az RAI irányítópulton azt mutatja meg, hogyan oszlik el a modell hibája különböző kohorszok között egy fa vizualizáción keresztül. Ez segít azonosítani azokat a jellemzőket vagy területeket, ahol magas hibaarány van az adatbázisban. Ha látod, honnan származik a legtöbb pontatlanság, elkezdheted vizsgálni a gyökérokot. Létrehozhatsz adatkohorszokat is elemzés céljából. Ezek a kohorszok segítik a hibakeresést, hogy megértsd, miért teljesít jól egy kohorszban a modell, de hibázik egy másikban.
+A RAI irányítópult Hibaelemzés összetevője faábrán szemlélteti, hogyan oszlanak el a modell hibái a különböző kohorszok között. Ez segít azonosítani azokat a jellemzőket vagy területeket az adatkészletben, ahol magas a hibaarány. Ha látja, honnan ered a legtöbb modellhiba, elkezdheti vizsgálni annak kiváltó okát. Elemzéshez adatkohorszokat is létrehozhat. Ezek az adatkohorszok segítik a hibakeresést annak feltárásában, hogy a modell miért teljesít jól az egyik kohorszban, miközben egy másikban hibázik.   
 
-![Hibaanalízis](../../../../translated_images/hu/ea-error-cohort.6886209ea5d438c4.webp)
+![Hibaelemzés](../../../../translated_images/hu/ea-error-cohort.6886209ea5d438c4.webp)
 
-A fa diagram vizuális jelzései gyorsabban segítenek megtalálni a problémás területeket. Például minél sötétebb piros színű egy fa csomópont, annál magasabb a hibaarány.
+A fatérképen látható vizuális jelzések segítenek gyorsabban megtalálni a problémás területeket. Például minél sötétebb vörös egy faág csomópontja, annál magasabb a hibaarány.  
 
-A hőtérképes megjelenítés egy másik vizualizációs funkció, amellyel egy vagy két jellemző alapján vizsgálhatók a hibaarányok, és az adatkészlet vagy kohorszok mentén is kereshetők a hiba hozzájárulói.
+A hőtérkép egy másik vizualizációs lehetőség, amellyel a felhasználók egy vagy két jellemző segítségével vizsgálhatják a hibaarányt, és megtalálhatják, mi járul hozzá a modell hibáihoz a teljes adatkészletben vagy az egyes kohorszokban.
 
-![Hibaanalízis hőtérkép](../../../../translated_images/hu/ea-heatmap.8d27185e28cee383.webp)
+![Hibaelemzési hőtérkép](../../../../translated_images/hu/ea-heatmap.8d27185e28cee383.webp)
 
-Használd a hibaanalízist, amikor szükséged van:
+A hibaelemzést akkor használja, ha a következőkre van szüksége:
 
-* Mélyreható megértésre arról, hogyan oszlanak meg a modellhibák az adatokon és jellemző dimenziókon keresztül.
-* Az összesített teljesítménymutatók lebontására, hogy automatikusan felfedezd a hibás kohorszokat, és ennek alapján célzott javítási lépéseket tegyél.
+* Alaposan megérteni, hogyan oszlanak el a modellhibák az adatkészletben, valamint több bemeneti és jellemződimenzió mentén.
+* Az összesített teljesítménymutatók lebontásával automatikusan feltárni a hibás kohorszokat, és ezek alapján célzott mérséklő intézkedéseket meghatározni.
 
 ## Modelláttekintés
 
-Egy gépi tanulási modell értékeléséhez átfogó megértést kell szereznünk a viselkedéséről. Ezt különböző mutatók, például hibaarány, pontosság, visszahívás, precizitás vagy MAE (átlagos abszolút hiba) összevetésével lehet elérni, hogy eltéréseket fedezzünk fel a teljesítményben. Egy mutató kiemelkedő lehet, de más mutatóban pontatlanságok jelennek meg. Továbbá az egész adatkészleten vagy kohorszokon végzett összehasonlítás fényt derít arra, hol teljesít jól vagy nem a modell. Ez különösen fontos érzékeny és nem érzékeny jellemzők (például beteg bőrszíne, neme vagy kora) között, hogy felfedjük az esetleges igazságtalanságokat, amelyek a modellben lehetnek. Például ha egy érzékeny jellemzőkkel rendelkező kohorszban magasabb a hibaarány, az potenciális igazságtalanságot jelezhet.
+A gépi tanulási modell teljesítményének értékeléséhez átfogó képet kell kapni a működéséről. Ehhez több mutatót is át kell tekinteni, például a hibaarányt, a pontosságot, a visszahívást, a precizitást vagy az MAE-t (átlagos abszolút hiba) a teljesítménymutatók közötti eltérések feltárásához. Előfordulhat, hogy az egyik teljesítménymutató kiválónak tűnik, egy másik azonban felfedi a pontatlanságokat. Emellett a teljes adatkészlet vagy a kohorszok mutatóinak összehasonlítása segít megérteni, hol teljesít jól a modell, és hol nem. Ez különösen fontos a modell érzékeny és nem érzékeny jellemzők szerinti teljesítményének vizsgálatakor (például a betegek faji hovatartozása, neme vagy életkora) hogy feltárjuk a modell esetleges méltánytalanságát. Például ha kiderül, hogy a modell érzékeny jellemzőkkel rendelkező kohorszban több hibát vét, az a modell esetleges méltánytalanságára utalhat.
 
-Az RAI irányítópult Modelláttekintő komponense nemcsak az adott kohorsz adatainak teljesítménymutatóit elemzi, hanem lehetőséget ad a modell viselkedésének összehasonlítására különböző kohorszok között.
+A RAI irányítópult Modelláttekintés összetevője nemcsak a kohorszok adatainak teljesítménymutatóit segít elemezni, hanem lehetőséget ad arra is, hogy a felhasználók összehasonlítsák a modell működését a különböző kohorszokban.
 
-![Adatkohorszok - modelláttekintés az RAI irányítópulton](../../../../translated_images/hu/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
+![Adatkohorszok – modelláttekintés a RAI irányítópulton](../../../../translated_images/hu/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-A komponens jellemző-alapú elemző funkciója lehetővé teszi a felhasználók számára, hogy egy adott jellemzőn belül adat-alcsoportokra szűkítsenek, hogy finom szinten azonosítsák az anomáliákat. Például az irányítópult intelligenciája automatikusan létrehozza a kohorszokat a felhasználó által kiválasztott jellemző alapján (pl. *"time_in_hospital < 3"* vagy *"time_in_hospital >= 7"*). Ez lehetővé teszi az egyes jellemzők elkülönítését egy nagyobb adatcsoportból annak megállapítására, hogy kulcsfontosságú tényező-e a modell hibás eredményeiben.
+Az összetevő jellemzőalapú elemzési funkciója lehetővé teszi a felhasználóknak, hogy egy adott jellemzőn belül adatalcsoportokra szűkítsék a vizsgálatot, és részletes szinten azonosítsák az anomáliákat. Például az irányítópult beépített intelligenciája automatikusan kohorszokat hoz létre a felhasználó által kiválasztott jellemző alapján (például: *"time_in_hospital < 3"* vagy *"time_in_hospital >= 7"*). Ez lehetővé teszi, hogy a felhasználó egy nagyobb adathalmazból elkülönítsen egy adott jellemzőt, és megvizsgálja, hogy az jelentős hatással van-e a modell hibás eredményeire.
 
-![Jellemző kohorszok - modelláttekintés az RAI irányítópulton](../../../../translated_images/hu/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
+![Jellemzőkohorszok – modelláttekintés a RAI irányítópulton](../../../../translated_images/hu/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-A Modelláttekintés komponens két típusú különbségmérőt támogat:
+A Modelláttekintés összetevő a különbségi mutatók két csoportját támogatja:
 
-**Teljesítménybeli különbség**: Ezek a mutatók a kiválasztott teljesítménymutató értékének különbségét számolják ki az adat alkohorszai között. Néhány példa:
+**A modell teljesítményében mutatkozó különbségek**: Ezek a mutatók a kiválasztott teljesítménymutató értékei közötti különbséget számítják ki (eltérést) az adatok alcsoportjai között. Íme néhány példa:
 
-* Pontosságbeli különbség
-* Hibaaránybeli különbség
-* Precizitásbeli különbség
-* Visszahívásbeli különbség
-* Átlagos abszolút hiba (MAE) különbség
+* A pontossági arány különbsége
+* A hibaarány különbsége
+* A precizitás különbsége
+* A visszahívás különbsége
+* Az átlagos abszolút hiba különbsége (MAE)
 
-**Kiválasztási aránybeli különbség**: Ez a mutató a kiválasztási arány (kedvező előrejelzés) különbségét tartalmazza az alkohorszok között. Példa erre a kölcsönjóváhagyási arány különbsége. A kiválasztási arány az egyes kategóriákban 1-nek osztályozott adatpontok aránya (bináris osztályozásban), vagy az előrejelzési értékek eloszlása (regresszióban).
+**A kiválasztási arány különbsége**: Ez a mutató a kiválasztási arány különbségét mutatja (kedvező előrejelzés) az alcsoportok között. Példa erre a hiteljóváhagyási arányok eltérése. A kiválasztási arány azt jelenti, hogy az egyes osztályok adatpontjainak mekkora hányadát sorolja a rendszer az 1-es osztályba (bináris osztályozás esetén) vagy az előrejelzett értékek eloszlása (regresszió esetén).
 
-## Adat elemzés
+## Adatelemzés
 
-> „Ha elég sokáig kínozod az adatokat, bármit beismernek.” – Ronald Coase
+> „Ha elég sokáig kínozzuk az adatokat, bármit bevallanak” – Ronald Coase
 
-Ez a kijelentés talán túlzónak hangzik, de igaz, hogy az adatokat manipulálni lehet bármilyen következtetés támogatására. Néha ez akaratlan is megtörténhet. Emberként mindannyian hordozunk elfogultságot, és gyakran nehéz tudatosan észrevenni, mikor vezetünk be elfogultságot az adatokba. Az igazságosság garantálása az MI-ben és a gépi tanulásban összetett kihívás.
+Ez a kijelentés szélsőségesnek hangzik, de igaz, hogy az adatok manipulálhatók bármilyen következtetés alátámasztására. Az ilyen manipuláció néha nem szándékosan történik. Emberként mindannyiunknak vannak előítéletei, és gyakran nehéz tudatosan felismerni, mikor viszünk elfogultságot az adatokba. A mesterséges intelligencia és a gépi tanulás méltányosságának biztosítása továbbra is összetett kihívás. 
 
-Az adat hatalmas vakfolt a hagyományos modell teljesítménymutatókban. Lehet, hogy magas pontosságod van, de ez nem tükrözi mindig az adatokban rejlő torzításokat. Például, ha egy cég alkalmazotti adatállományában 27% női és 73% férfi felsővezető van, akkor az ezen az adaton tanított álláshirdető MI valószínűleg férfi közönséget céloz meg felső szintű pozíciókra. Az adatok aránytalansága torzítja a modell előrejelzését, egy nemi előítéletet hoz létre az MI-ben.
+Az adatok a hagyományos modell-teljesítménymutatók egyik nagy vakfoltját jelentik. Lehetnek magas pontossági értékei, de ezek nem mindig tükrözik az adatkészletben esetlegesen jelen lévő alapvető adathalmazbeli torzítást. Például ha egy vállalat alkalmazottairól készült adatkészletben a vezetői pozíciók 27%-át nők, 73%-át pedig férfiak töltik be, az ezen tanított álláshirdetési AI-modell főként férfiaknak célozhatja a felső vezetői állások hirdetéseit. Az adatok ilyen aránytalansága eltorzította a modell előrejelzését, és az egyik nemnek kedvezett. Ez méltányossági problémát jelez: a mesterségesintelligencia-modellben nemi torzítás van.  
 
-Az Adat elemzés komponens az RAI irányítópulton segít azonosítani a túl- vagy alulreprezentált területeket az adattömegben. Segít feltárni a hibák és igazságossági problémák gyökerező okát, amelyeket az adatok kiegyensúlyozatlansága vagy egy adott csoport hiánya okoz. A felhasználók vizualizálhatják az adatokat valódi és előrejelzett eredmények, hibacsoportok és jellemzők szerint. Néha egy alulreprezentált csoport felfedezése kiderítheti, hogy a modell nem tanul jól, ezért magas az pontatlanság. Az adatokban meglévő torzítás nem csak igazságossági probléma, hanem azt is jelzi, hogy a modell nem befogadó vagy megbízható.
+A RAI irányítópult Adatelemzés összetevője segít azonosítani azokat a területeket, ahol az adatkészlet túl- vagy alulreprezentált. Segítségével a felhasználók diagnosztizálhatják az adatkiegyensúlyozatlanság vagy egy adott adatcsoport alulreprezentáltsága által előidézett hibák és méltányossági problémák kiváltó okát. Az összetevő lehetővé teszi az adatkészletek vizualizálását az előre jelzett és tényleges eredmények, a hibacsoportok és az egyes jellemzők alapján. Az alulreprezentált adatcsoportok felfedezése néha arra is rámutathat, hogy a modell nem tanul megfelelően, ami magyarázatot adhat a sok pontatlanságra. Az adatok torzítottsága nem csupán méltányossági probléma, hanem azt is jelzi, hogy a modell nem befogadó vagy nem megbízható.
 
-![Adat elemzés komponens az RAI irányítópulton](../../../../translated_images/hu/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+![A RAI irányítópult Adatelemzés összetevője](../../../../translated_images/hu/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
 
-Használd az adat elemzést, amikor szükséged van:
+Adatelemzést akkor használjon, ha a következőkre van szüksége:
 
-* Az adatkészlet statisztikáinak felfedezésére különböző szűrők segítségével, hogy az adatokat különböző dimenziókra (kohorszokra) bontsd.
-* Megérteni az adatkészlet eloszlását különböző kohorszok és jellemzőcsoportok között.
-* Megállapítani, hogy az igazságossággal, hibaanalízissel és okozatisággal kapcsolatos megállapításaid (amelyek más irányítópult komponensekből származnak) az adateloszlás következményei-e.
-* Eldönteni, mely területeken kell több adatot gyűjteni a reprezentációs problémákból, osztálycímke zajból, jellemző zajból, címke torzításból és hasonló tényezőkből eredő hibák enyhítésére.
+* Felfedezni az adatkészlet statisztikáit különböző szűrők kiválasztásával, amelyekkel az adatokat különböző dimenziók mentén bonthatja fel (más néven kohorszok).
+* Megérteni, hogyan oszlik el az adatkészlet a különböző kohorszok és jellemzőcsoportok között.
+* Meghatározni, hogy a méltányossággal, a hibaelemzéssel és az ok-okozati összefüggésekkel kapcsolatos megállapításai (amelyek az irányítópult más összetevőiből származnak) az adatkészlet eloszlásának következményei-e.
+* Eldönteni, mely területeken érdemes több adatot gyűjteni a reprezentációs problémákból, címkezajból, jellemzőzajból, címketorzításból és hasonló tényezőkből eredő hibák mérséklésére.
 
-## Modell értelmezhetőség
+## Modellértelmezhetőség
 
-A gépi tanulási modellek általában fekete dobozok. Nehéz megérteni, hogy mely kulcsfontosságú adatjellemzők befolyásolják egy modell előrejelzését. Fontos átláthatóságot biztosítani arról, miért adja a modell az adott előrejelzést. Például, ha egy MI-rendszer előrejelzi, hogy egy cukorbeteg beteg 30 napon belül kórházba kerül újra, akkor támogatást adó adatokat is kell szolgáltatnia, amelyek az előrejelzést vezérelték. A támogató adatindikátorok átláthatóságot hoznak, hogy az orvosok vagy kórházak megalapozott döntéseket hozhassanak. Emellett a modell előrejelzésének magyarázata az egyéni beteg esetében elszámoltathatóságot és egészségügyi szabályozási megfelelést tesz lehetővé. Amikor gépi tanulási modelleket használsz emberek életére kiható módon, alapvető, hogy megértsd és megmagyarázd, mi befolyásolja a modell viselkedését. A modellmagyarázhatóság és értelmezhetőség olyan kérdésekre ad választ, mint:
+A gépi tanulási modellek gyakran fekete dobozként működnek. Nehéz megérteni, mely fontos adatjellemzők befolyásolják a modell előrejelzését. Fontos átláthatóvá tenni, hogy a modell miért hoz meg egy adott előrejelzést. Ha például egy AI-rendszer azt jelzi előre, hogy egy cukorbeteg páciensnél fennáll a kockázata annak, hogy 30 napon belül ismét kórházba kerül, a rendszernek alá kell tudnia támasztania az előrejelzését megalapozó adatokkal. Az alátámasztó adatmutatók átláthatóságot biztosítanak, és segítik az orvosokat vagy a kórházakat abban, hogy megalapozott döntéseket hozzanak. Emellett az, hogy meg tudjuk magyarázni, miért adott a modell előrejelzést egy adott páciensre, lehetővé teszi az egészségügyi szabályozások betartásának elszámoltatható ellenőrzését. Ha a gépi tanulási modelleket az emberek életére ható módon használjuk, elengedhetetlen megérteni és megmagyarázni, mi befolyásolja a modell működését. A modell magyarázhatósága és értelmezhetősége olyan kérdések megválaszolásában segít, mint például:
 
-* Modellhibakeresés: Miért hibázott a modellem? Hogyan javíthatom a modellem?
-* Ember-MI együttműködés: Hogyan érthetem meg, és bízhatok a modell döntéseiben?
-* Szabályozói megfelelés: Megfelel a modellem a jogi követelményeknek?
+* Modellhibakeresés: Miért követte el ezt a hibát a modellem? Hogyan javíthatok a modellen?
+* Ember és AI együttműködése: Hogyan érthetem meg és bízhatok meg a modell döntéseiben?
+* Szabályozási megfelelőség: Megfelel a modellem a jogi követelményeknek?
 
-Az RAI irányítópult Jellemző fontosság komponense segít a modell hibakeresésében és átfogó megértésében, hogy miként készít előrejelzéseket. Ez egy hasznos eszköz a gépi tanulási szakemberek és döntéshozók számára is, hogy bizonyítékokat mutassanak be arra vonatkozóan, mely jellemzők befolyásolják a modell viselkedését a szabályozói megfelelés érdekében. A felhasználók felfedezhetik a globális és lokális magyarázatokat, amelyek megerősítik, hogy mely jellemzők befolyásolják egy modell előrejelzését. A globális magyarázatok a modell egész előrejelzésére ható legfontosabb jellemzőket sorolják fel. A helyi magyarázatok megmutatják, hogy egy konkrét esetben mely jellemzők vezettek az előrejelzéshez. A helyi magyarázatok értékelése segíthet egy adott eset hibakeresésében vagy auditálásában, hogy jobban megértsük, miért volt a modell előrejelzése helyes vagy helytelen.
+A RAI irányítópult Jellemzők fontossága összetevője segít a hibakeresésben és annak átfogó megértésében, hogyan hoz előrejelzéseket a modell. Hasznos eszköz a gépi tanulással foglalkozó szakemberek és a döntéshozók számára is: megmutatja, és bizonyítékokkal támasztja alá, mely jellemzők befolyásolják a modell működését, ezzel támogatva a szabályozási megfelelést. A felhasználók ezután globális és lokális magyarázatokat is megvizsgálhatnak, hogy ellenőrizzék, mely jellemzők alakítják a modell előrejelzését. A globális magyarázatok felsorolják azokat a fő jellemzőket, amelyek a modell általános előrejelzésére hatottak. A lokális magyarázatok megmutatják, mely jellemzők vezettek a modell egy adott esetre vonatkozó előrejelzéséhez. A lokális magyarázatok értékelése egy konkrét eset hibakeresésében vagy auditálásában is hasznos, mivel segít megérteni és értelmezni, miért adott a modell helyes vagy helytelen előrejelzést. 
 
-![RAI irányítópult Jellemző fontosság komponense](../../../../translated_images/hu/9-feature-importance.cd3193b4bba3fd4b.webp)
+![A RAI irányítópult Jellemzők fontossága összetevője](../../../../translated_images/hu/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globális magyarázatok: például mely jellemzők befolyásolják egy cukorbetegség újra-kórházi felvétel modell egész viselkedését?
-* Lokális magyarázatok: például miért jósolta a modell, hogy egy 60 évnél idősebb, korábbi kórházi felvételekkel rendelkező cukorbeteg beteg újrafelvételre kerül vagy nem kerül 30 napon belül?
+* Globális magyarázatok: Például mely jellemzők befolyásolják általában a cukorbetegek kórházi visszavételét előre jelző modell működését?
+* Lokális magyarázatok: Például miért jelezte előre a rendszer egy korábban kórházban kezelt, 60 év feletti cukorbeteg páciensről, hogy 30 napon belül ismét kórházba kerül vagy sem?
 
-A modell teljesítményének vizsgálata során különböző kohorszokban a Jellemző fontosság megmutatja, hogy egy jellemző milyen hatással van az egyes kohorszokra. Segít felfedni anomáliákat, amikor egy jellemző befolyásának szintjét hasonlítjuk össze az egyes kohorszokon belül a modell hibás előrejelzéseiben. A komponens megmutatja, hogy egy jellemző mely értékei befolyásolták pozitívan vagy negatívan a modell eredményét. Például, ha a modell téves előrejelzést adott, a komponens segítségével mélyebben megnézheted, hogy mely jellemzők vagy jellemző értékek vezettek ehhez az előrejelzéshez. Ez a részletezettség nemcsak a hibakeresést segíti, hanem átláthatóságot és elszámoltathatóságot is biztosít auditálási helyzetekben. Végül a komponens segíthet az igazságossági problémák azonosításában is. Ha például egy érzékeny jellemző, mint az etnikum vagy a nem jelentős befolyással bír a modell előrejelzésére, az a modell rassz vagy nemi torzítását jelezheti.
+A modell különböző kohorszok szerinti teljesítményét vizsgáló hibakeresési folyamat során a Jellemzők fontossága megmutatja, milyen mértékben hat egy jellemző az egyes kohorszokban. Segít feltárni az anomáliákat, amikor összehasonlítjuk, hogy a jellemző milyen mértékben befolyásolja a modell hibás előrejelzéseit. A Jellemzők fontossága összetevő megmutathatja, hogy egy jellemző mely értékei befolyásolták pozitívan vagy negatívan a modell eredményét. Ha például a modell hibás előrejelzést adott, az összetevő lehetővé teszi a részletes vizsgálatot, így meghatározhatja, mely jellemzők vagy jellemzőértékek vezettek az előrejelzéshez. Ez a részletesség nemcsak a hibakeresést segíti, hanem az auditálás során az átláthatóságot és az elszámoltathatóságot is biztosítja. Végül az összetevő a méltányossági problémák azonosításában is segíthet. Ha például egy érzékeny jellemző, például az etnikai hovatartozás vagy a nem, jelentősen befolyásolja a modell előrejelzését, az a modellben jelen lévő faji vagy nemi torzításra utalhat.
 
-![Jellemzők befolyása](../../../../translated_images/hu/9-features-influence.3ead3d3f68a84029.webp)
+![Jellemzők fontossága](../../../../translated_images/hu/9-features-influence.3ead3d3f68a84029.webp)
 
-Használd az értelmezhetőséget, amikor szükséged van:
+Értelmezhetőséget akkor használjon, ha a következőkre van szüksége:
 
-* Megítélni az MI rendszered előrejelzéseinek megbízhatóságát azáltal, hogy megérted, mely jellemzők a legfontosabbak az előrejelzésekhez.
-* Hibakeresési folyamatot megalapozni a modell megértésével, annak megállapítására, hogy egészséges jellemzők alapján működik-e vagy csak hamis korrelációkat használ.
-* Feltárni a potenciális igazságtalansági forrásokat azáltal, hogy megvizsgálod, vannak-e érzékeny jellemzők vagy azokkal erősen korreláló jellemzők az előrejelzés alapjaként.
-* Felhasználói bizalom építése a modell döntéseibe helyi magyarázatok generálásával a döntések bemutatásához.
-* Szabályozói audit elvégzése az MI rendszered modelljeinek ellenőrzésére és a hatás figyelésére az emberekre.
+* Megállapítani, mennyire megbízhatók a mesterségesintelligencia-rendszer előrejelzései, annak megértésével, hogy mely jellemzők a legfontosabbak ezekhez az előrejelzésekhez.
+* Úgy megközelíteni a modell hibakeresését, hogy először megérti a működését, és megállapítja, hogy a modell megbízható jellemzőket használ-e, vagy csupán téves korrelációkra támaszkodik.
+* Feltárni a méltánytalanság lehetséges forrásait annak megértésével, hogy a modell érzékeny jellemzőkre vagy a velük szorosan összefüggő jellemzőkre alapozza-e az előrejelzéseit.
+* Bizalmat kelteni a felhasználókban a modell döntései iránt olyan lokális magyarázatok készítésével, amelyek szemléltetik az eredményeket.
+* Elvégezni egy mesterségesintelligencia-rendszer szabályozási auditját a modellek ellenőrzéséhez, valamint a modell döntései emberekre gyakorolt hatásának nyomon követéséhez.
 
-## Összefoglalás
+## Összegzés
 
-Az összes RAI irányítópult komponens gyakorlati eszköz a gépi tanulási modellek fejlesztéséhez, amelyek kevésbé károsak és megbízhatóbbak a társadalom számára. Javítja az emberi jogok védelmét, csökkenti a bizonyos csoportok igazságtalan megkülönböztetését vagy életlehetőségektől való kizárását; valamint a fizikai vagy lelki sérülések kockázatát. Segít emellett a modell döntéseibe vetett bizalom építésében helyi magyarázatok generálásával az eredmények szemléltetésére. Néhány potenciális kártípus a következőképpen sorolható be:
+A RAI irányítópult összetevői gyakorlati eszközök, amelyek segítenek olyan gépi tanulási modelleket létrehozni, amelyek kevésbé ártalmasak és megbízhatóbbak a társadalom számára. Segítenek megelőzni az emberi jogokat fenyegető veszélyeket; azt, hogy bizonyos csoportokat hátrányosan megkülönböztessenek vagy kizárjanak az életlehetőségekből; valamint a fizikai vagy pszichológiai sérülések kockázatát. Emellett a lokális magyarázatok készítésével segítenek bizalmat építeni a modell döntései iránt, és szemléltetni azok eredményeit. A lehetséges károk közé tartozhatnak például:
 
-- **Elosztás**, ha például egy nem vagy etnikum előnyben részesül a másikkal szemben.
-- **Szolgáltatás minősége**: Ha az adatokat egy adott helyzetre tanítják, de a valóság ennél jóval összetettebb, az gyenge szolgáltatási teljesítményhez vezet.
-- **Stereotipizálás**: Egy adott csoporthoz előre meghatározott tulajdonságok társítása.
+- **Erőforrás-elosztás**, ha például az egyik nemet vagy etnikai csoportot előnyben részesítik a másikkal szemben.
+- **A szolgáltatás minősége**. Ha az adatokat egy konkrét helyzetre tanítja be, miközben a valóság sokkal összetettebb, az gyenge teljesítményű szolgáltatáshoz vezet.
+- **Sztereotipizálás**. Egy adott csoport előre meghatározott tulajdonságokkal való társítása.
+- **Lealacsonyítás**. Valaminek vagy valakinek a méltánytalan bírálata és megbélyegzése.
+- **Túl- vagy alulreprezentáltság**. Arról van szó, hogy egy bizonyos csoport nem jelenik meg egy adott szakmában, és minden olyan szolgáltatás vagy funkció, amely ezt tovább erősíti, hozzájárul a károkozáshoz.
 
-- **Lerontás**. Valami vagy valaki igazságtalan bírálata és megbélyegzése.
-- **Túl- vagy alulreprezentáltság**. Az az ötlet, hogy egy bizonyos csoport nem jelenik meg egy adott szakmában, és bármely olyan szolgáltatás vagy funkció, amely ezt tovább erősíti, káros hatású.
-
-### Azure RAI műszerfal
+### Azure RAI-irányítópult
  
-Az [Azure RAI műszerfal](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) nyílt forráskódú eszközökön alapul, amelyeket vezető akadémiai intézmények és szervezetek, köztük a Microsoft fejlesztettek ki, és amelyek kulcsfontosságúak az adattudósok és az MI fejlesztők számára, hogy jobban megértsék a modell viselkedését, felfedezzék és enyhítsék az MI modellek nemkívánatos problémáit.
+[Azure RAI-irányítópult](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) a vezető tudományos intézmények és szervezetek, köztük a Microsoft által fejlesztett nyílt forráskódú eszközökre épül. Ezek az eszközök nélkülözhetetlenek az adattudósok és MI-fejlesztők számára a modellek viselkedésének jobb megértéséhez, valamint az MI-modellek nem kívánatos problémáinak feltárásához és enyhítéséhez.
 
-- Ismerd meg a különböző összetevők használatát a RAI műszerfal [dokumentációjában.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+- A különböző összetevők használatáról a RAI-irányítópult [dokumentációjából](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Nézd meg néhány RAI műszerfal [mintanaplóját](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) felelősebb MI forgatókönyvek hibakereséséhez az Azure Machine Learning-ben. 
+- Nézd meg a RAI-irányítópult néhány [példajegyzetfüzetét](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) az Azure Machine Learningben felmerülő felelősebb MI-forgatókönyvek hibakereséséhez. 
   
 ---
 ## 🚀 Kihívás 
  
-Annak érdekében, hogy statisztikai vagy adatbeli elfogultság ne alakuljon ki az elején, a következőket kell tennünk: 
+Annak érdekében, hogy eleve megelőzzük a statisztikai vagy adatokból eredő torzítások megjelenését, a következőket kell tennünk: 
 
-- különböző hátterű és nézőpontú emberek dolgozzanak a rendszereken 
-- befektetni olyan adatkészletekbe, amelyek társadalmunk sokszínűségét tükrözik 
-- jobb módszereket fejleszteni az elfogultság felismerésére és korrekciójára, amikor előfordul 
+- gondoskodnunk kell arról, hogy a rendszereken dolgozók sokféle háttérrel és nézőponttal rendelkezzenek 
+- olyan adatkészletekbe kell befektetnünk, amelyek tükrözik társadalmunk sokszínűségét 
+- jobb módszereket kell kidolgoznunk az elfogultság felismerésére és korrigálására, amikor az előfordul 
 
-Gondolj olyan valós helyzetekre, ahol a méltánytalanság nyilvánvaló a modellépítés és -használat során. Mit kellene még figyelembe vennünk? 
+Gondolj olyan valós élethelyzetekre, amelyekben méltánytalanság figyelhető meg a modellek létrehozása és használata során. Mit kell még figyelembe vennünk? 
 
 ## [Előadás utáni kvíz](https://ff-quizzes.netlify.app/en/ml/)
 ## Áttekintés és önálló tanulás 
  
-Ebben a leckében megismerted a felelős MI beépítésének néhány gyakorlati eszközét a gépi tanulásban.  
+Ebben a leckében megismerkedtél a felelős MI gépi tanulásba való beépítésének néhány gyakorlati eszközével.  
 
-Nézd meg ezt a műhelyt, hogy mélyebben belemerülj a témákba: 
+A témák alaposabb megismeréséhez nézd meg ezt a workshopot: 
 
-- Responsible AI Dashboard: Egyablakos megoldás a RAI gyakorlati működtetésére Besmira Nushi és Mehrnoosh Sameki előadásában
+- Felelős MI-irányítópult: egyetlen helyen minden, amire a felelős MI gyakorlatba ültetéséhez szükség van – Besmira Nushi és Mehrnoosh Sameki előadásában
 
-[![Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
+[![Felelős MI-irányítópult: egyetlen helyen minden, amire a felelős MI gyakorlatba ültetéséhez szükség van](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-> 🎥 Kattints a fenti képre a videó megtekintéséhez: Responsible AI Dashboard: Egyablakos megoldás a RAI gyakorlati működtetésére Besmira Nushi és Mehrnoosh Sameki előadásában
+> 🎥 Kattints a fenti képre a videó megtekintéséhez: Felelős MI-irányítópult: egyetlen helyen minden, amire a felelős MI gyakorlatba ültetéséhez szükség van – Besmira Nushi és Mehrnoosh Sameki előadásában
  
-Tekintsd át a következő anyagokat, hogy többet megtudj a felelős MI-ről és hogy hogyan lehet megbízhatóbb modelleket építeni: 
+A felelős MI-ről és a megbízhatóbb modellek létrehozásáról az alábbi anyagokból tájékozódhatsz bővebben: 
 
-- A Microsoft RAI műszerfal eszközei az ML modellek hibakereséséhez: [Responsible AI tools resources](https://aka.ms/rai-dashboard)
+- A Microsoft RAI-irányítópultjának eszközei ML-modellek hibakereséséhez: [A felelős MI eszközeivel kapcsolatos források](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-- Fedezd fel a Responsible AI eszköztárat: [Github](https://github.com/microsoft/responsible-ai-toolbox)
+- Ismerd meg a felelős MI eszköztárát: [Github](https://github.com/microsoft/responsible-ai-toolbox)
 
-- A Microsoft RAI erőforrásközpontja: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- A Microsoft felelős MI-vel foglalkozó forrásközpontja: [Felelős MI-források – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- A Microsoft FATE kutatócsoportja: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- A Microsoft FATE kutatócsoportja: [FATE: Méltányosság, elszámoltathatóság, átláthatóság és etika a mesterséges intelligenciában – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Feladat
 
-[Fedezd fel a RAI műszerfalat](assignment.md)
+[Ismerd meg a RAI-irányítópultot](assignment.md)
 
 ---
 

@@ -1,77 +1,77 @@
-# 逻辑回归用于预测类别
+# 使用逻辑回归预测类别
 
 ![逻辑回归与线性回归信息图](../../../../translated_images/zh-CN/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [课前测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课前测验](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [本课也提供 R 语言版本！](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [本课程提供 R 版本!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## 简介
 
-在本回归课的最后一个单元中，我们将学习逻辑回归（Logistic Regression），这是基础且经典的机器学习技术之一。您可以使用此技术发现模式以预测二元类别。这个糖果是巧克力吗？这种疾病会传染吗？这个客户会选择这个产品吗？
+在这最后一节回归课程中，我们将了解一种基础的 _经典_ 机器学习技术——逻辑回归。你可以使用这种技术发现模式，从而预测二元类别。糖果是巧克力的吗？这种疾病会传染吗？这位顾客会选择这款产品吗？ 
 
-本课您将学到：
+在本课中，你将学习：
 
 - 一个用于数据可视化的新库
-- 逻辑回归的相关技术
+- 逻辑回归技术
 
-✅ 在此 [学习模块](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott) 中加深您对这类回归工作的理解
+✅ 深入了解如何使用这类回归方法，请参阅此 [学习模块](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## 先决条件
 
-在使用过南瓜数据后，我们已经足够熟悉数据，以发现其中有一个二元类别可以使用：`Color`（颜色）。
+处理过南瓜数据后，我们现在已经足够熟悉这些数据，并意识到有一个二元类别可以用于建模： `Color`.
 
-让我们建立一个逻辑回归模型来预测，基于某些变量，_一个给定南瓜可能是什么颜色_（橘色🎃或白色👻）。
+让我们构建一个逻辑回归模型，根据一些变量来预测 _某个南瓜可能是什么颜色_ (橙色 🎃 还是白色 👻).
 
-> 为什么在关于回归的一组课程里讨论二元分类？只是语言上的方便，逻辑回归其实是[一种分类方法](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)，只是基于线性模型。下一组课程将介绍其他分类数据的方法。
+> 为什么在回归专题中讨论二元分类？这只是语言表达上的方便，因为逻辑回归 [实际上是一种分类方法](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression)，尽管它是基于线性模型的。请在下一个专题中了解其他数据分类方法。
 
-## 确定问题
+## 明确问题
 
-本次我们将把它表示为二元：“白色”或“非白色”。数据里还有“条纹”类别，但数量很少，我们不会使用它。且删除缺失值后它会消失。
+在本例中，我们将类别表示为二元值：“白色”或“非白色”。数据集中还有一个“条纹”类别，但样本很少，因此我们不会使用它。无论如何，从数据集中删除空值后，这个类别就会消失。
 
-> 🎃 有趣的事实：我们有时称白南瓜为“鬼南瓜”。它们不易雕刻，所以没有橘色南瓜那么受欢迎，但外形很酷！因此，我们的提问也可以改成“鬼”或“非鬼”。👻
+> 🎃 有趣的是，我们有时会把白色南瓜称为“幽灵”南瓜。它们不太容易雕刻，因此不像橙色南瓜那么受欢迎，不过看起来很酷! 所以我们也可以把问题改写为：“幽灵”或“非幽灵”。👻
 
 ## 关于逻辑回归
 
-逻辑回归与之前讲过的线性回归在几个重要方面不同。
+逻辑回归与之前学过的线性回归有几个重要区别。
 
-[![初学者机器学习 - 理解用于分类的逻辑回归](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "初学者机器学习 - 理解用于分类的逻辑回归")
+[![机器学习初学者 - 了解用于机器学习分类的逻辑回归](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 点击上图观看逻辑回归简短视频概述。
+> 🎥 点击上方图片，观看逻辑回归的简短视频概述。
 
 ### 二元分类
 
-逻辑回归不具备线性回归的所有特性。前者针对二元类别（“白色或非白色”）进行预测，而后者能够预测连续数值，例如给出南瓜产地和收获时间，预测_价格会上涨多少_。
+逻辑回归不具备与线性回归相同的特性。前者用于预测二元类别 (“白色或非白色”) 而后者能够预测连续值，例如根据南瓜的产地和收获时间， _预测它的价格会涨多少_.
 
 ![南瓜分类模型](../../../../translated_images/zh-CN/pumpkin-classifier.562771f104ad5436.webp)
-> 信息图由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 制作
+> 信息图作者： [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### 其他分类
+### 其他分类方式
 
-逻辑回归还有其他类型，包含多项式回归和有序回归：
+逻辑回归还有其他类型，包括多项式和有序逻辑回归：
 
-- <strong>多项式回归</strong>，存在多个类别——“橙色、白色和条纹”。
-- <strong>有序回归</strong>，类别有顺序，适用于如我们按尺寸（迷你、小、中、大、加大、加加大）排序的南瓜。
+- <strong>多项式</strong>, 涉及两个以上的类别——“橙色、白色和条纹”。
+- <strong>有序</strong>, 涉及有序类别；如果我们想按逻辑顺序排列结果，这种方法就很有用，例如按有限的尺寸等级排列南瓜 (迷你、小、中、大、特大、超大).
 
-![多项式与有序回归](../../../../translated_images/zh-CN/multinomial-vs-ordinal.36701b4850e37d86.webp)
+![多项式回归与有序回归](../../../../translated_images/zh-CN/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
 ### 变量不必相关
 
-记得线性回归变量越相关表现越好吗？逻辑回归正好相反——变量不必对齐。这适合本数据，相关性较弱。
+还记得在线性回归中，变量相关性越强，效果就越好吗？逻辑回归正好相反——变量不必彼此相关。这适用于这组相关性较弱的数据。
 
-### 你需要大量干净数据
+### 你需要大量干净的数据
 
-逻辑回归使用越多数据结果越准确；我们的数据集较小，不是最优，需注意。
+使用更多数据时，逻辑回归会给出更准确的结果；我们的数据集较小，并不适合这项任务，因此请记住这一点。
 
-[![初学者机器学习 - 逻辑回归数据分析与准备](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "初学者机器学习 - 逻辑回归数据分析与准备")
+[![机器学习初学者 - 逻辑回归的数据分析与准备](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 点击上图观看线性回归数据准备简短视频概述
+> 🎥 点击上方图片，观看为线性回归准备数据的简短视频概述
 
-✅ 思考哪些数据适合用逻辑回归
+✅ 思考一下，哪些类型的数据适合使用逻辑回归
 
 ## 练习 - 整理数据
 
-先稍作清理，删除缺失值，选取部分列：
+首先，稍微清理一下数据，删除空值，并只选取部分列：
 
 1. 添加以下代码：
 
@@ -80,22 +80,22 @@
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    你随时可以查看你的新数据框：
+    你随时可以查看一下新的数据框：
 
     ```python
     pumpkins.info
     ```
 
-### 可视化 - 类别图
+### 可视化 - 分类图
 
-现在你已经再次加载了 [starter notebook](./notebook.ipynb) 的南瓜数据，并清理了数据以保留一些变量，包括`Color`。让我们用另一个基于 Matplotlib 的库 [Seaborn](https://seaborn.pydata.org/index.html) 在笔记本中可视化数据框。
+到目前为止，你已经再次加载了包含南瓜数据的 [入门笔记本](./notebook.ipynb) 并对数据进行了清理，以保留一个包含若干变量的数据集，其中包括 `Color`。让我们在笔记本中使用另一个库来可视化数据： [Seaborn](https://seaborn.pydata.org/index.html)，它基于我们之前使用过的 Matplotlib。 
 
-Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图比较每个`Variety`和`Color`的分布。
+Seaborn 提供了一些简洁的数据可视化方法。例如，你可以在分类图中比较各 `Variety` 以及 `Color` 的数据分布。
 
-1. 使用`catplot`函数创建该图，使用我们的南瓜数据`pumpkins`，并为每个南瓜类别（橘色或白色）指定颜色映射：
+1. 使用 `catplot` 函数创建这样的图，并使用我们的南瓜数据 `pumpkins`，同时为每种南瓜类别指定颜色映射 (橙色或白色):
 
     ```python
     import seaborn as sns
@@ -113,16 +113,16 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
 
     ![可视化数据网格](../../../../translated_images/zh-CN/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    观察该数据，你可以看到颜色数据与品种的关联。
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ 根据此类别绘图，你能想象出哪些有趣的探索？
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
 ### 数据预处理：特征和标签编码
-我们的南瓜数据中所有列都是字符串。人能直观理解分类数据，但机器理解较难。机器学习算法对数字处理更有效。编码是在数据预处理阶段非常重要步骤，它帮我们将分类数据转换成数字，且不丢失信息。良好编码有助构建优良模型。
+我们的南瓜数据集所有列中的值都是字符串。人类可以直观地处理分类数据，但机器不行。机器学习算法更适合处理数字。因此，编码是数据预处理阶段中非常重要的一步，因为它可以让我们将分类数据转换为数值数据，同时不丢失任何信息。良好的编码有助于构建出色的模型。
 
-特征编码主要有两类编码器：
+特征编码主要有两种编码器：
 
-1. 有序编码器：适用于有顺序的分类变量，如我们数据集的`Item Size`列。它创建映射，将每个类别用数字表示，即该类别在列中的顺序。
+1. 有序编码器：适用于有序变量，也就是数据具有逻辑顺序的分类变量，例如数据集中的 `Item Size` 列。它会建立一种映射，让每个类别由一个数字表示，该数字表示该类别在列中的顺序。
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. 类别编码器：适用于无序分类变量，如我们数据集中除`Item Size`外的特征。它是独热编码，即每个类别用一个二元列表示：如果某南瓜属于该品种，编码变量为1，否则为0。
+2. 分类编码器：适用于名义变量，也就是数据不具有逻辑顺序的分类变量，例如数据集中除 `Item Size` 之外的所有特征。它采用独热编码，这意味着每个类别都由一个二元列表示：如果南瓜属于该 Variety，该编码变量就等于 1，否则等于 0。
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-然后，用`ColumnTransformer`将多个编码器合并为一步并应用于相应列。
+接着， `ColumnTransformer` 用于将多个编码器合并为一个步骤，并将它们应用于相应的列。
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-另一方面，对标签编码，我们用 Scikit-learn 的`LabelEncoder`类工具，把标签规范化为只包含0和1之间值（这里是0和1）。
+另一方面，要对标签进行编码，我们使用 scikit-learn 的 `LabelEncoder` 类，这是一个用于规范化标签的实用类，可确保标签只包含 0 到 n_classes-1 (之间的值；此处为 0 和 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-编码特征和标签完成后，可合并成新数据框`encoded_pumpkins`。
+对特征和标签编码后，我们可以将它们合并到一个新的数据框中 `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ 使用有序编码器对`Item Size`列有什么优势？
+✅ 使用有序编码器处理 `Item Size` 列有什么优点？
 
 ### 分析变量之间的关系
 
-预处理完数据后，我们可以分析特征和标签之间的关系，初步判断模型预测标签的能力。
-最佳做法是绘图。我们将再次用 Seaborn 的 `catplot` 函数，在类别图中展示 `Item Size`、`Variety` 和 `Color` 间的关系。为了更好地绘图，我们使用编码后的 `Item Size` 列和未编码的 `Variety` 列。
+现在我们已经预处理了数据，可以分析特征与标签之间的关系，从而大致了解模型根据特征预测标签的效果。
+进行这类分析的最佳方式是绘制数据图。我们将再次使用 Seaborn 的 `catplot` 函数来可视化 `Item Size`,  `Variety` 和 `Color` 之间的关系。为了更好地绘制数据，我们将使用编码后的 `Item Size` 列和未编码的 `Variety` 列。
 
 ```python
     palette = {
@@ -190,15 +190,15 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![可视化数据的类别图](../../../../translated_images/zh-CN/pumpkins_catplot_2.87a354447880b388.webp)
+![数据可视化猫图](../../../../translated_images/zh-CN/pumpkins_catplot_2.87a354447880b388.webp)
 
-### 使用 swarm plot
+### 使用蜂群图
 
-因为颜色是二元类别（白或非白），它需要“[特殊方法](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) 可视化”。还有其他方式展示该分类与变量的关系。
+由于 Color 是一个二元类别 (白色或非白色)，因此需要采用一种“ [专门的方法](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) 进行可视化”。还有其他方法可以展示该类别与其他变量之间的关系。 
 
-你可以用 Seaborn 的图表并排可视化变量。
+你可以使用 Seaborn 绘图并排可视化变量。
 
-1. 试试“swarm”图，显示数值分布：
+1. 尝试使用“蜂群”图来展示数值分布：
 
     ```python
     palette = {
@@ -208,28 +208,28 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![数据分布的群聚图](../../../../translated_images/zh-CN/swarm_2.efeacfca536c2b57.webp)
+    ![数据可视化蜂群图](../../../../translated_images/zh-CN/swarm_2.efeacfca536c2b57.webp)
 
-<strong>注意</strong>：上述代码可能产生警告，因为 seaborn 无法很好地将大量数据点放入 swarm 图。解决方案是用“size”参数减小标记尺寸，但这会影响图的可读性。
+<strong>注意</strong>: 上面的代码可能会生成警告，因为 seaborn 无法在蜂群图中表示这么多数据点。一个可能的解决办法是使用“size”参数减小标记尺寸。不过请注意，这会影响图表的可读性。
 
 
-> **🧮 给我数学原理**
+> **🧮 数学原理**
 >
-> 逻辑回归基于“最大似然”概念，使用[Sigmoid函数](https://wikipedia.org/wiki/Sigmoid_function)。Sigmoid函数的图形像S形。它把一个值映射到0到1之间。其曲线又叫“逻辑曲线”。公式如下：
+> 逻辑回归依赖于“最大似然”的概念，并使用 [sigmoid 函数](https://wikipedia.org/wiki/Sigmoid_function)。“Sigmoid 函数”在图上看起来像字母“S”。它会接收一个值，并将其映射到 0 到 1 之间的某个位置。它的曲线也称为“逻辑曲线”。其公式如下：
 >
 > ![逻辑函数](../../../../translated_images/zh-CN/sigmoid.8b7ba9d095c789cf.webp)
 >
-> 其中 Sigmoid 中点在 x=0 处，L 是曲线最大值，k 是曲线陡峭程度。若函数值大于0.5，则该二元分类标签为概率的“1”；否则归为“0”。
+> 其中，sigmoid 函数的中点位于 x = 0 处，L 是曲线的最大值，k 是曲线的陡峭程度。如果函数的结果大于 0.5，相应标签就会被赋予二元选项中的类别“1”；否则就会被分类为“0”。
 
 ## 构建模型
 
-在 Scikit-learn 中构建此类二元分类模型异常简便。
+在 Scikit-learn 中，构建模型来完成这类二元分类出乎意料地简单。
 
-[![初学者机器学习 - 逻辑回归分类](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "初学者机器学习 - 逻辑回归分类")
+[![机器学习初学者 - 使用逻辑回归对数据进行分类](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 点击上图观看构建线性回归模型简短视频
+> 🎥 点击上方图片，观看构建线性回归模型的简短视频概述
 
-1. 选择要用在分类模型中的变量，并使用`train_test_split()`拆分训练集和测试集：
+1. 选择要用于分类模型的变量，然后调用相应函数来划分训练集和测试集 `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -241,7 +241,7 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     
     ```
 
-2. 通过调用`fit()`训练模型，然后打印结果：
+2. 现在可以调用相应函数来训练模型 `fit()` 并使用训练数据，然后打印结果：
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -256,7 +256,7 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    查看模型得分情况，考虑到只有约1000行数据，这表现不错：
+    看看模型的成绩单。考虑到你只有大约 1000 行数据，结果还不错：
 
     ```output
                        precision    recall  f1-score   support
@@ -277,76 +277,75 @@ Seaborn 提供了非常棒的数据可视化方式。例如，使用类别绘图
         F1-score:  0.7457627118644068
     ```
 
-## 通过混淆矩阵更好理解
+## 通过混淆矩阵加深理解
 
-你可以打印出[报告](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report)来获得分数，但用[混淆矩阵](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix)更直观理解模型表现。
+虽然你可以通过打印上面的项目来获取成绩报告 [术语](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) 但使用 [混淆矩阵](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) 可能会让你更容易理解模型的表现。
 
-> 🎓 “[混淆矩阵](https://wikipedia.org/wiki/Confusion_matrix)”（或“错误矩阵”）是表格，表达模型真阳性与假阳性、真阴性与假阴性的统计，评估预测准确度。
+> 🎓“[混淆矩阵](https://wikipedia.org/wiki/Confusion_matrix)' (或“误差矩阵”) 是一个用于展示模型真阳性、假阳性、真阴性和假阴性的表格，从而衡量预测的准确性。
 
-1. 使用混淆矩阵，调用 `confusion_matrix()`：
+1. 要使用混淆矩阵，请调用 `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    查看模型的混淆矩阵：
+    看看模型的混淆矩阵：
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-在 Scikit-learn 中，混淆矩阵的行（轴0）是实际标签，列（轴1）是预测标签。
+在 Scikit-learn 中，混淆矩阵的行 (轴 0) 表示真实标签，列 (轴 1) 表示预测标签。
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-这里发生了什么？假设模型要在两个类别中分类南瓜，“白色”和“非白色”。
+这是怎么回事？假设我们的模型需要将南瓜分为两个二元类别：“白色”和“非白色”。
 
-- 如果模型预测为非白色，且实际上确实是非白色，我们称其为真阴性，即左上数字。
-- 如果模型预测为白色，但实际上是非白色，我们称其为假阳性，即左下数字。
-- 如果模型预测为非白色，但实际上是白色，我们称其为假阴性，即右上数字。
-- 如果模型预测为白色，且实际上是白色，我们称其为真阳性，即右下数字。
+- 如果模型将南瓜预测为非白色，而它实际上也属于“非白色”类别，我们就称之为真阴性，对应左上方的数字。
+- 如果模型将南瓜预测为白色，而它实际上属于“非白色”类别，我们就称之为假阴性，对应左下方的数字。 
+- 如果模型将南瓜预测为非白色，而它实际上属于“白色”类别，我们就称之为假阳性，对应右上方的数字。 
+- 如果模型将南瓜预测为白色，而它实际上也属于“白色”类别，我们就称之为真阳性，对应右下方的数字。
 
+你可能已经猜到了，真阳性和真阴性的数量越多越好，而假阳性和假阴性的数量越少越好，这说明模型的表现更佳。
 
-如你所料，拥有较多的真正例和真负例以及较少的假正例和假负例是更理想的，这意味着模型表现更好。
-
-混淆矩阵是如何与精确率和召回率相关联的？请记住，上面打印的分类报告显示了精确率（0.85）和召回率（0.67）。
+混淆矩阵与精确率和召回率有什么关系？还记得上面打印的分类报告显示，精确率为 (0.85) ，召回率为 (0.67).
 
 精确率 = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
 召回率 = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ 问题：根据混淆矩阵，模型表现如何？答：还不错；真负例数量较多，但也存在一些假负例。 
+✅ 问：根据混淆矩阵，模型表现如何？答：还不错；有不少真负例，但也有少数假负例。 
 
-让我们回顾一下之前看到的术语，借助混淆矩阵中 TP/TN 和 FP/FN 的映射关系：
+让我们借助混淆矩阵对 TP/TN 和 FP/FN 的映射，重新回顾一下之前见过的术语：
 
-🎓 精确率：TP/(TP + FP) 在检索的实例中相关实例的比例（例如哪些标签被准确标注）
+🎓 精确率：TP/(TP + FP) 检索到的实例中相关实例所占的比例 (例如，标签被正确标注的比例)
 
-🎓 召回率：TP/(TP + FN) 检索到的相关实例的比例，无论是否标注正确
+🎓 召回率：TP/(TP + FN) 相关实例中被检索到的比例，无论其是否被正确标注
 
-🎓 f1-score: (2 * 精确率 * 召回率)/(精确率 + 召回率) 精确率和召回率的加权平均，最佳值为1，最差为0
+🎓 F1 分数： (2 * 精确率 * 召回率)/(精确率 + 召回率) 精确率和召回率的加权平均值，最佳为 1，最差为 0
 
-🎓 支持度：检索到的每个标签的出现次数
+🎓 支持度：检索到的每个标签出现的次数
 
-🎓 准确率：(TP + TN)/(TP + TN + FP + FN) 对样本的标签预测准确的百分比。
+🎓 准确率： (TP + TN)/(TP + TN + FP + FN) 样本中预测准确的标签所占的百分比。
 
-🎓 宏平均：为每个标签计算未加权的平均指标，不考虑标签不平衡。
+🎓 宏平均：计算每个标签指标的未加权平均值，不考虑标签不平衡。
 
-🎓 加权平均：为每个标签计算的平均指标，通过其支持度（每个标签的真实实例数量）加权，考虑标签不平衡。
+🎓 加权平均：计算每个标签指标的平均值，并根据其支持度加权，从而考虑标签不平衡 (每个标签的真实实例数量).
 
-✅ 如果你想让模型减少假负例的数量，你会关注哪个指标？
+✅ 你能想到，如果想让模型减少假负例的数量，应该关注哪个指标吗？
 
 ## 可视化该模型的 ROC 曲线
 
-[![ML 入门 - 使用 ROC 曲线分析逻辑回归性能](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML 入门 - 使用 ROC 曲线分析逻辑回归性能")
+[![面向初学者的机器学习——使用 ROC 曲线分析逻辑回归的性能](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 点击上方图片观看关于 ROC 曲线的简短视频介绍
+> 🎥 点击上方图片，观看 ROC 曲线的简短概述视频
 
-我们再做一个可视化，来看看所谓的“ROC”曲线：
+我们再做一次可视化，看看所谓的“ROC”曲线：
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -366,34 +365,34 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-使用 Matplotlib 绘制模型的[接收者操作特征](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc)或ROC曲线。ROC曲线常用于观察分类器输出的真阳性与假阳性的关系。“ROC 曲线通常在 Y 轴表示真正例率，在 X 轴表示假正例率。”因此，曲线的陡峭程度以及中间线与曲线之间的空间很重要：你想要一条快速上升并越过这条线的曲线。在我们的例子中，起始处存在假正例，然后曲线正常上升并且越过了那条线：
+使用 Matplotlib 绘制模型的 [接收者操作特征](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) 曲线（简称 ROC）。ROC 曲线常用于观察分类器输出中的真阳性与假阳性。“ROC 曲线通常以真阳性率为 Y 轴，以假阳性率为 X 轴。”因此，曲线的陡峭程度以及曲线与中点线之间的空间都很重要：你希望曲线迅速向上并越过这条线。在我们的例子中，一开始会出现假阳性，随后曲线向上并恰当地越过这条线：
 
 ![ROC](../../../../translated_images/zh-CN/ROC_2.777f20cdfc4988ca.webp)
 
-最后，使用 Scikit-learn 的 [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score)计算实际的“曲线下面积”（AUC）：
+最后，使用 Scikit-learn 的 [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) 计算实际的“曲线下面积” (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
- 结果为 `0.9749908725812341`。鉴于 AUC 范围是 0 到 1，分数越大越好，因为预测完全正确的模型的 AUC 是 1；在这种情况下，该模型 _相当不错_。
+结果为 `0.9749908725812341`。鉴于 AUC 的范围为 0 到 1，分数越高越好，因为预测完全正确的模型其 AUC 为 1；在这个例子中，模型表现 _相当不错_. 
 
-在未来的分类课程中，你将学习如何迭代以提高模型分数。但现在，恭喜你！你已经完成了这些回归课程！
+在今后的分类课程中，你将学习如何反复迭代以提高模型得分。但现在，恭喜你! 你已完成这些回归课程!
 
 ---
 ## 🚀挑战
 
-逻辑回归还有很多内容值得深入！但最好的学习方式是实验。找到适合这类分析的数据集并用它建立一个模型。你学到了什么？提示：尝试 [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) 寻找有趣的数据集。
+关于逻辑回归，还有很多内容值得深入探讨! 但学习的最佳方式是亲自尝试。找一个适合此类分析的数据集，并用它构建一个模型。你有什么发现？提示：试试 [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) 那里有很多有趣的数据集。
 
-## [课后测验](https://ff-quizzes.netlify.app/en/ml/)
+## [课后测验](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
 ## 复习与自学
 
-阅读 [斯坦福大学的这篇论文](https://web.stanford.edu/~jurafsky/slp3/5.pdf) 的前几页，了解逻辑回归的一些实用应用。思考我们到目前为止学习的各种回归任务中，哪些任务更适合哪种回归类型。哪种方法效果最好？
+阅读 [这篇斯坦福大学的论文](https://web.stanford.edu/~jurafsky/slp3/5.pdf) 了解逻辑回归的一些实际用途。思考一下，到目前为止我们学过的两种回归任务中，哪些任务更适合其中一种。哪种方法效果最好？
 
 ## 作业 
 
-[重试这个回归](assignment.md)
+[重试此回归](assignment.md)
 
 ---
 

@@ -1,31 +1,31 @@
-# Klusterointimallit koneoppimiseen
+# Koneoppimisen klusterointimallit
 
-Klusterointi on koneoppimisen tehtävä, jossa pyritään löytämään toisiaan muistuttavia objekteja ja ryhmittelemään ne klustereiksi kutsuttuihin ryhmiin. Se, mikä erottaa klusteroinnin muista koneoppimisen lähestymistavoista, on se, että kaikki tapahtuu automaattisesti, itse asiassa on oikeutettua sanoa, että se on päinvastaista valvotulle oppimiselle.
+Klusterointi on koneoppimisen tehtävä, jossa pyritään löytämään toisiaan muistuttavia kohteita ja ryhmittelemään ne klustereiksi. Klusterointi eroaa muista koneoppimisen lähestymistavoista siinä, että se tapahtuu automaattisesti; itse asiassa voidaan sanoa, että se on ohjatun oppimisen vastakohta.
 
-## Alueellinen aihe: klusterointimallit Nigerian yleisön musiikkimakua varten 🎧
+## Alueellinen aihe: klusterointimallit nigerialaisen yleisön musiikkimaun tarkastelussa 🎧
 
-Nigerian monimuotoisella yleisöllä on monimuotoiset musiikkimieltymykset. Käyttäen Spotifylta poimittua dataa (innoittajana [tämä artikkeli](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), katsotaan hetki Nigeriassa suosittua musiikkia. Tämä tietojoukko sisältää tietoa eri kappaleiden ’tanssittavuus’-pisteestä, 'akustisuudesta', äänenvoimakkuudesta, ’puhekielisyydestä’, suosiosta ja energiasta. On mielenkiintoista tutkia, millaisia kuvioita tästä datasta löytyy!
+Nigerian monimuotoisella yleisöllä on monipuolinen musiikkimaku. Spotify-palvelusta kerättyjen tietojen pohjalta (artikkelin innoittamana [tätä artikkelia](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), tarkastellaan Nigeriassa suosittua musiikkia. Tämä tietoaineisto sisältää tietoja eri kappaleiden ”tanssittavuus”-pisteistä, akustisuudesta, äänekkyydestä, ”puheellisuudesta”, suosiosta ja energisyydestä. Tästä aineistosta on kiinnostavaa löytää kaavoja!
 
-![Vinyylisoitin](../../../translated_images/fi/turntable.f2b86b13c53302dc.webp)
+![Levysoitin](../../../translated_images/fi/turntable.f2b86b13c53302dc.webp)
 
-> Kuva: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> sivustolla <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Kuvaaja: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> sivustolla <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Tässä oppitesarjassa opit uusia tapoja analysoida dataa klusterointimenetelmillä. Klusterointi on erityisen hyödyllistä silloin, kun tietojoukossasi ei ole tunnisteita. Jos tunnisteita kuitenkin on, silloin luokittelumenetelmät, kuten aiemmin oppimasi, voivat olla hyödyllisempiä. Mutta silloin, kun haluat ryhmitellä tunnistamattomia tietoja, klusterointi on erinomainen tapa löytää malleja.
+Tässä oppituntisarjassa tutustut uusiin tapoihin analysoida dataa klusterointitekniikoiden avulla. Klusterointi on erityisen hyödyllistä silloin, kun tietoaineistostasi puuttuvat luokat. Jos aineistossa on luokat, aiemmilla oppitunneilla oppimasi luokittelumenetelmät voivat olla hyödyllisempiä. Kun haluat ryhmitellä luokittelematonta dataa, klusterointi on kuitenkin mainio tapa löytää kaavoja.
 
-> On olemassa hyödyllisiä vähän koodia vaativia työkaluja, jotka auttavat sinua oppimaan klusterointimallien kanssa työskentelyä. Kokeile [Azure ML -ratkaisua tähän tehtävään](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> Saatavilla on hyödyllisiä vähäkoodisia työkaluja, joiden avulla voit oppia työskentelemään klusterointimallien kanssa. Kokeile [Azure ML:ää tähän tehtävään](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Oppitunnit
 
-1. [Johdatus klusterointiin](1-Visualize/README.md)
+1. [Johdanto klusterointiin](1-Visualize/README.md)
 2. [K-Means-klusterointi](2-K-Means/README.md)
 
-## Tekijät
+## Kiitokset
 
-Nämä oppitunnit kirjoitti ja sävelsi 🎶 [Jen Looper](https://www.twitter.com/jenlooper) avustavien arviointien kera [Rishit Dagli](https://rishit_dagli/) ja [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Nämä oppitunnit kirjoitti 🎶 [Jen Looper](https://www.twitter.com/jenlooper) hyödyllisiä arvioita antoivat [Rishit Dagli](https://twitter.com/rishit_dagli) ja [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[Nigerian Songs](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) -tietojoukko on peräisin Kagglesta, ja se on poimittu Spotifylta.
+Aineisto [Nigerian Songs](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) on peräisin Kagglesta, ja se on koottu Spotify-palvelusta kerätyistä tiedoista.
 
-Hyödyllisiä K-Means-esimerkkejä, jotka auttoivat tämän oppitunnin luomisessa, ovat muun muassa tämä [iris-kartoitus](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), tämä [aloitusmuistio](https://www.kaggle.com/prashant111/k-means-clustering-with-python) sekä tämä [hypoteettinen NGO-esimerkki](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Hyödyllisiä K-Means-esimerkkejä, jotka auttoivat tämän oppitunnin laatimisessa, ovat tämä [iiriksen tarkastelu](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), tämä [johdantonotebook](https://www.kaggle.com/prashant111/k-means-clustering-with-python)sekä Kaggle-käyttäjä ankandashin hypoteettinen kansalaisjärjestöesimerkki, joka ei ole enää saatavilla.
 
 ---
 

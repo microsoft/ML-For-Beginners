@@ -1,84 +1,99 @@
-# Visailut
+# Tietovisat
 
-Nämä visailut ovat ML-kurssin ennakko- ja jälkiluennon visailuja osoitteessa https://aka.ms/ml-beginners
+Nämä tietovisat ovat ML-opetussuunnitelman luentoa edeltäviä ja niiden jälkeisiä tietovisoja osoitteessa https://aka.ms/ml-beginners
 
-## Projektin asennus
+## Projektin määritys
 
 ```
-npm install
+npm ci
 ```
 
-### Kääntää ja päivittää automaattisesti kehitystä varten
+Käytä Node.js:n versiota 22.12 tai uudempaa. Sovellus käyttää Vue 3:a, Vue Router 4:ää, Vue I18n 11:tä,
+ja Viteä. Tuotantokoonti sijoitetaan edelleen hakemistoon `dist`.
+
+### Kääntää ja lataa muutokset automaattisesti kehitystä varten
 
 ```
 npm run serve
 ```
 
-### Kääntää ja minimoi tuotantoa varten
+### Kääntää ja pienentää tuotantokäyttöä varten
 
 ```
 npm run build
 ```
 
-### Tarkistaa ja korjaa tiedostoja
+### Tarkistaa tiedostot lint-työkalulla
 
 ```
 npm run lint
 ```
 
+Käytä komentoa `npm run lint -- --fix` automaattisten korjausten tekemiseen.
+
+### Tarkistaa tietovisatiedot ja kielialueiden varakäytännön
+
+```
+npm test
+```
+
+GitHub Actions -työnkulku käyttää Node 26:ta.
+
 ### Mukauta asetuksia
 
-Katso [Asetusten viite](https://cli.vuejs.org/config/).
+Katso [Viten asetusten määritysopas](https://vite.dev/config/). Jos otat sovelluksen käyttöön
+alihakemistossa, koosta se komennolla `npm run build -- --base=/your-path/` ja määritä
+palvelimesi tarjoamaan `index.html` asiakaspuolen reiteille, kuten `/quiz/1`.
 
-Kiitokset: Kiitos tämän visailusovelluksen alkuperäiselle versiolle: https://github.com/arpan45/simple-quiz-vue
+Kiitokset: Kiitos tämän tietovisasovelluksen alkuperäisestä versiosta: https://github.com/arpan45/simple-quiz-vue
 
-## Julkaisu Azureen
+## Käyttöönotto Azuressa
 
-Tässä vaiheittainen opas, joka auttaa sinua alkuun:
+Tässä on vaiheittainen opas, jonka avulla pääset alkuun:
 
-1. Haarauta GitHub-repositorio  
-Varmista, että staattisen verkkosovelluksesi koodi on GitHub-repositoriossasi. Haarauta tämä repositorio.
+1. Tee GitHub-tietovarastosta fork
+Varmista, että staattisen verkkosovelluksesi koodi on GitHub-tietovarastossasi. Tee tästä tietovarastosta fork.
 
-2. Luo Azure Static Web App  
-- Luo [Azure-tili](http://azure.microsoft.com)  
-- Siirry [Azure-portaaliin](https://portal.azure.com)  
-- Klikkaa “Luo resurssi” ja etsi “Static Web App”.  
-- Klikkaa “Luo”.  
+2. Luo Azure Static Web App
+- Luo [Azure-tili](https://azure.microsoft.com/)
+- Siirry [Azure-portaaliin](https://portal.azure.com) 
+- Valitse ”Luo resurssi” ja etsi ”Static Web App”.
+- Valitse ”Luo”.
 
-3. Määritä Static Web App  
-- Perustiedot: Tilaukset: Valitse Azure-tilauksesi.  
-- Resurssiryhmä: Luo uusi resurssiryhmä tai käytä olemassa olevaa.  
-- Nimi: Anna staattiselle verkkosovelluksellesi nimi.  
-- Alue: Valitse käyttäjiäsi lähinnä oleva alue.  
+3. Määritä Static Web App
+- Perustiedot: Tilaus: Valitse Azure-tilauksesi.
+- Resurssiryhmä: Luo uusi resurssiryhmä tai käytä olemassa olevaa.
+- Nimi: Anna staattiselle verkkosovelluksellesi nimi.
+- Alue: Valitse käyttäjiäsi lähinnä oleva alue.
 
-- #### Julkaisun tiedot:  
-- Lähde: Valitse “GitHub”.  
-- GitHub-tili: Valtuuta Azure käyttämään GitHub-tiliäsi.  
-- Organisaatio: Valitse GitHub-organisaatiosi.  
-- Repositorio: Valitse repositorio, joka sisältää staattisen verkkosovelluksesi.  
-- Haara: Valitse haara, josta haluat julkaista.  
+- #### Käyttöönoton tiedot:
+- Lähde: Valitse ”GitHub”.
+- GitHub-tili: Anna Azurelle oikeus käyttää GitHub-tiliäsi.
+- Organisaatio: Valitse GitHub-organisaatiosi.
+- Tietovarasto: Valitse tietovarasto, jossa staattinen verkkosovelluksesi on.
+- Haara: Valitse haara, josta haluat ottaa sovelluksen käyttöön.
 
-- #### Rakennuksen tiedot:  
-- Rakennusasetukset: Valitse kehys, jolla sovelluksesi on rakennettu (esim. React, Angular, Vue jne.).  
-- Sovelluksen sijainti: Määritä kansio, joka sisältää sovelluskoodisi (esim. / jos se on juurihakemistossa).  
-- API:n sijainti: Jos sinulla on API, määritä sen sijainti (valinnainen).  
-- Tulosteen sijainti: Määritä kansio, johon rakennuksen tuloste luodaan (esim. build tai dist).  
+- #### Koontitiedot:
+- Koontimääritykset: Valitse sovelluksesi käyttämä kehys (esim. React, Angular, Vue jne.).
+- Sovelluksen sijainti: Määritä sovelluskoodisi sisältävä kansio (esim. / jos se on juurihakemistossa).
+- API:n sijainti: Jos sinulla on API, määritä sen sijainti (valinnainen).
+- Tulostussijainti: Määritä kansio, johon koonnin tuloste luodaan (esim. build tai dist).
 
-4. Tarkista ja luo  
-Tarkista asetuksesi ja klikkaa “Luo”. Azure luo tarvittavat resurssit ja luo GitHub Actions -työnkulun repositoriossasi.
+4. Tarkista ja luo
+Tarkista asetuksesi ja valitse ”Luo”. Azure määrittää tarvittavat resurssit ja luo GitHub Actions -työnkulun tietovarastoosi.
 
-5. GitHub Actions -työnkulku  
-Azure luo automaattisesti GitHub Actions -työnkulun tiedoston repositoriossasi (.github/workflows/azure-static-web-apps-<nimi>.yml). Tämä työnkulku hoitaa rakennus- ja julkaisuprosessin.
+5. GitHub Actions -työnkulku
+Azure luo automaattisesti GitHub Actions -työnkulkutiedoston tietovarastoosi (.github/workflows/azure-static-web-apps-<name>.yml). Tämä työnkulku hoitaa koonti- ja käyttöönottoprosessin.
 
-6. Seuraa julkaisua  
-Siirry GitHub-repositoriosi “Toiminnot”-välilehteen.  
-Näet työnkulun käynnissä. Tämä työnkulku rakentaa ja julkaisee staattisen verkkosovelluksesi Azureen.  
+6. Seuraa käyttöönottoa
+Siirry GitHub-tietovarastosi ”Actions”-välilehdelle.
+Sinun pitäisi nähdä käynnissä oleva työnkulku. Tämä työnkulku kokoaa staattisen verkkosovelluksesi ja ottaa sen käyttöön Azuressa.
 Kun työnkulku on valmis, sovelluksesi on käytettävissä annetussa Azure-URL-osoitteessa.
 
-### Esimerkki työnkulun tiedostosta
+### Esimerkki työnkulkutiedostosta
 
-Tässä esimerkki siitä, miltä GitHub Actions -työnkulun tiedosto voi näyttää:  
-name: Azure Static Web Apps CI/CD  
+Tässä on esimerkki siitä, miltä GitHub Actions -työnkulkutiedosto voisi näyttää:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -107,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Lisäresurssit  
-- [Azure Static Web Apps -dokumentaatio](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions -dokumentaatio](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Lisäresurssit
+- [Azure Static Web Apps -dokumentaatio](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions -dokumentaatio](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

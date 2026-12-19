@@ -1,153 +1,153 @@
 # Sissejuhatus masinõppesse
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML algajatele - Sissejuhatus masinõppesse algajatele](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML algajatele - Sissejuhatus masinõppesse algajatele")
+[![Masinõpe algajatele – sissejuhatus masinõppesse algajatele](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata lühikest videot selle õppetöö kohta.
+> 🎥 Selle õppetüki lühivideo vaatamiseks klõpsake ülaloleval pildil.
 
-Tere tulemast sellele klassikalisele masinõppe kursusele algajatele! Kas oled selle teema suhtes täiesti uus või kogenud masinõppe praktiseerija, kes soovib mõnes valdkonnas teadmisi värskendada, on meil hea meel, et liitud meiega! Soovime luua sõbraliku alguspunkti sinu masinõppe õppimiseks ja oleksime rõõmsad hinnata, vastata ja kaasata sinu [tagasisidet](https://github.com/microsoft/ML-For-Beginners/discussions).
+Tere tulemast sellele klassikalise masinõppe kursusele! Olenemata sellest, kas olete selle teemaga täiesti algaja või kogenud ML-i praktik, kes soovib mõnda valdkonda värskendada, on meil hea meel, et liitute meiega! Soovime pakkuda sõbralikku stardipaika teie ML-õpingutele ning hindame, vastame teie [tagasisidele](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Sissejuhatus ML-i](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Sissejuhatus ML-i")
+[![Sissejuhatus ML-i](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot: MITi John Guttag tutvustab masinõpet
+> 🎥 Video vaatamiseks klõpsake ülaloleval pildil: MIT-i John Guttag tutvustab masinõpet
 
 ---
 ## Masinõppega alustamine
 
-Enne selle õppekava alustamist pead arvuti seadistama ja valmis panema, et kohapeal sülearvuteid käivitada.
+Enne selle õppekava läbimise alustamist tuleb arvuti seadistada nii, et saaksite märkmikke kohapeal käivitada.
 
-- **Seadista oma arvuti nende videote abil**. Kasuta järgmisi linke, et õppida, [kuidas Python paigaldada](https://youtu.be/CXZYvNRIAKM) süsteemi ja [teksti redaktorit seadistada](https://youtu.be/EU8eayHWoZg) arenduseks.
-- **Õpi Pythoni**. Soovitatav on omada põhiteadmisi [Pythonist](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), programmeerimiskeelest, mis on andmeteadlastele kasulik ja mida me selles kursuses kasutame.
-- **Õpi Node.js ja JavaScripti**. Kasutame selles kursuses ka mõnda korda JavaScripti veebirakenduste ehitamiseks, seega pead olema installinud [node](https://nodejs.org) ja [npm](https://www.npmjs.com/), samuti olema valmis kasutama [Visual Studio Code'i](https://code.visualstudio.com/) nii Pythoni kui ka JavaScripti arenduseks.
-- **Loo GitHubi konto**. Kuna oled meid leidnud siit [GitHubist](https://github.com), võib-olla on sul juba konto, kuid kui ei ole, loo konto ning seejärel loo selle õppekava omaks võtmiseks haru (fork). (Võid meile ka tähe anda 😊)
-- **Tutvu Scikit-learniga**. Tutvu [Scikit-learniga](https://scikit-learn.org/stable/user_guide.html), masinõppe raamatukogude komplektiga, mida me nende õppetundide jooksul kasutame.
+- **Seadistage arvuti nende videote abil**. Järgmiste linkide abil saate teada, [kuidas Pythonit installida](https://youtu.be/CXZYvNRIAKM) oma süsteemi ja [seadistada tekstiredaktori](https://youtu.be/EU8eayHWoZg) arendamiseks.
+- **Õppige Pythonit**. Samuti soovitame omandada põhiteadmised [Pythonist](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), andmeteadlastele kasulikust programmeerimiskeelest, mida sellel kursusel kasutame.
+- **Õppige Node.js-i ja JavaScripti**. Kasutame selle kursuse veebirakenduste loomisel mõnel korral ka JavaScripti, seega peavad teil olema installitud [node](https://nodejs.org) ja [npm](https://www.npmjs.com/) ning [Visual Studio Code](https://code.visualstudio.com/) nii Pythoni kui ka JavaScripti arenduseks.
+- **Looge GitHubi konto**. Kuna leidsite meid siit [GitHubist](https://github.com), võib teil konto juba olemas olla. Kui seda pole, looge konto ja tehke seejärel sellest õppekavast enda tarbeks haru. (Võite meile ka tärni anda 😊)
+- **Tutvuge Scikit-learniga**. Tutvuge [Scikit-learniga](https://scikit-learn.org/stable/user_guide.html), ML-i teekide kogumiga, millele nendes õppetundides viitame.
 
 ---
 ## Mis on masinõpe?
 
-Terminit 'masinõpe' kasutatakse tänapäeval väga sageli ja see on üks populaarsemaid termineid. On üsna tõenäoline, et oled seda sõna vähemalt korra kuulnud, kui sul on mingisugune tehnoloogiateadmiste taust, ükskõik millises valdkonnas tööd teed. Kuid masinõppe toimemehhanismid on enamiku inimeste jaoks mõistatus. Masinõppe algajale võib teema vahel tunduda üle jõu käiv. Seetõttu on oluline mõista, mis masinõpe tegelikult on, ja õppida seda samm-sammult praktiliste näidete kaudu.
+Mõiste „masinõpe” on tänapäeval üks populaarsemaid ja sagedamini kasutatavaid mõisteid. Kui teil on tehnoloogiaga mingigi kokkupuude, olete sellest tõenäoliselt vähemalt korra kuulnud, olenemata sellest, millises valdkonnas töötate. Masinõppe toimimine on aga enamiku inimeste jaoks mõistatus. Masinõppega alustajale võib see teema mõnikord tunduda üle jõu käiv. Seetõttu on oluline mõista, mida masinõpe tegelikult tähendab, ja õppida seda tundma samm-sammult praktiliste näidete abil.
 
 ---
-## Hype kõver
+## Hüpekõver
 
-![ml hype curve](../../../../translated_images/et/hype.07183d711a17aafe.webp)
+![masinõppe hüpekõver](../../../../translated_images/et/hype.07183d711a17aafe.webp)
 
-> Google Trends näitab termini 'masinõpe' hiljutist 'hype kõverat'
+> Google Trends näitab, kuidas on mõiste „masinõpe” hiljutine „hüpekõver” kujunenud
 
 ---
 ## Salapärane universum
 
-Elame universumis, mis on täis põnevaid mõistatusi. Suured teadlased nagu Stephen Hawking, Albert Einstein ja paljud teised on pühendanud oma elu leidmaks sisukat infot, mis paljastab meid ümbritsevate maailmade saladusi. See on inimõppimise seisund: laps õpib uusi asju ja avastab nende maailma ülesehitust aasta-aastalt kuni täiskasvanuks saamiseni.
+Elame universumis, mis on täis põnevaid saladusi. Suured teadlased, näiteks Stephen Hawking, Albert Einstein ja paljud teised, on pühendanud oma elu sisuka teabe otsimisele, mis aitaks avada meid ümbritseva maailma saladusi. Õppimine on inimese loomulik osa: laps õpib kasvades igal aastal uusi asju ja avastab oma maailma ülesehitust, kuni saab täiskasvanuks.
 
 ---
 ## Lapse aju
 
-Lapse aju ja meeled tajuvad oma ümbruse faktilisust ning õpivad järk-järgult elu varjatud mustreid, mis aitavad lapsel koostada loogilisi reegleid õpitud mustrite tuvastamiseks. Inimaju õppimisprotsess muudab inimesed selle maailma kõige keerukamaks elusolendiks. Peale mustrite tuvastamist ja siis nende edasiarendamist võimaldab õppimine meil aastate jooksul ennast üha paremaks teha. See õppimisvõime ja arenev võimekus on seotud kontseptsiooniga, mida nimetatakse [aju plastilisuseks](https://www.simplypsychology.org/brain-plasticity.html). Pealiskaudselt võime leida motivatsioonilisi sarnasusi inimese aju õppimisprotsessi ja masinõppe kontseptsioonide vahel.
+Lapse aju ja meeled tajuvad ümbritseva maailma fakte ning õpivad järk-järgult tundma elu varjatud mustreid, mis aitavad lapsel luua loogilisi reegleid õpitud mustrite tuvastamiseks. Inimaju õppimisprotsess teeb inimesest selle maailma kõige keerukama elusolendi. Varjatud mustreid pidevalt avastades ja nende põhjal uuendusi luues saame end kogu elu jooksul aina paremaks muuta. See õppimisvõime ja arenemisvõime on seotud mõistega [aju plastilisus](https://www.simplypsychology.org/brain-plasticity.html). Pealiskaudsel vaatlusel võib inimaju õppimisprotsessi ja masinõppe mõistete vahel leida mõningaid innustavaid sarnasusi.
 
 ---
-## Inimaju
+## Inimese aju
 
-[Inimaju](https://www.livescience.com/29365-human-brain.html) tajub asju tegelikust maailmast, töötleb tajutud informatsiooni, teeb ratsionaalseid otsuseid ja sooritab teatud tegevusi vastavalt olukorrale. Seda nimetame me intelligentseks käitumiseks. Kui programmeerida masina jaoks intelligentse käitumise sarnane protsess, kutsutakse seda tehisintellektiks (AI).
-
----
-## Mõned terminid
-
-Kuigi terminid võivad segadusse ajada, on masinõpe (ML) tehisintellekti oluline alamvaldkond. **ML tegeleb spetsiaalsete algoritmide kasutamisega, et avastada tähenduslikku informatsiooni ja leida varjatud mustreid tajutud andmetest ratsionaalse otsustusprotsessi toetamiseks**.
+Inimese [aju](https://www.livescience.com/29365-human-brain.html) tajub välismaailma, töötleb saadud teavet, teeb mõistlikke otsuseid ning tegutseb olukorrast lähtudes. Seda nimetame arukaks käitumiseks. Kui programmeerime masinasse aruka käitumise protsessi jäljenduse, nimetatakse seda tehisintellektiks (TI).
 
 ---
-## AI, ML, süvaõpe
+## Mõningad terminid
 
-![AI, ML, deep learning, data science](../../../../translated_images/et/ai-ml-ds.537ea441b124ebf6.webp)
-
-> Diagramm, mis näitab AI, ML, süvaõppe ja andmeteaduse seoseid. Infograafik autorilt [Jen Looper](https://twitter.com/jenlooper) inspireeritud [selle graafikuga](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+Kuigi neid mõisteid võidakse segi ajada, on masinõpe (ML) tehisintellekti oluline alamhulk. **ML tegeleb spetsiaalsete algoritmide abil tajutud andmetest sisuka teabe ja varjatud mustrite leidmisega, et toetada mõistlikku otsustusprotsessi**.
 
 ---
-## Kontseptsioonid, mida käsitleme
+## TI, ML, süvaõpe
 
-Selles õppekavas käsitleme ainult masinõppe põhikontseptsioone, mida algaja peab teadma. Käsitleme seda, mida nimetame „klassikaliseks masinõppeks“, kasutades peamiselt Scikit-learni, suurepärast raamatukogu, mida paljud õpilased kasutavad baasteadmiste omandamiseks. Laiemate tehisintellekti või süvaõppe kontseptsioonide mõistmiseks on masinõppe tugev põhiteadmiste baas hädavajalik, mistõttu pakume seda siin.
+![TI, ML, süvaõpe, andmeteadus](../../../../translated_images/et/ai-ml-ds.537ea441b124ebf6.webp)
+
+> Skeem, mis näitab TI, ML-i, süvaõppe ja andmeteaduse vahelisi seoseid. Infograafika autor [Jen Looper](https://twitter.com/jenlooper) inspireeritud sellest [graafikust](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Selle kursuse jooksul õpid:
+## Käsitletavad mõisted
+
+Selles õppekavas käsitleme ainult masinõppe põhikontseptsioone, mida algaja peaks teadma. Keskendume nn klassikalisele masinõppele ja kasutame peamiselt Scikit-learni – suurepärast teeki, mille abil paljud õppurid õpivad põhitõdesid. Tehisintellekti või süvaõppe laiemate mõistete mõistmiseks on masinõppe põhjalikud teadmised hädavajalikud, seega soovime neid siin tutvustada.
+
+---
+## Sellel kursusel õpite:
 
 - masinõppe põhikontseptsioone
-- masinõppe ajalugu
-- masinõpe ja õiglus
-- regressioonimasinõppe meetodid
-- klassifitseerimismasinõppe meetodid
-- klasterdamise masinõppe meetodid
-- loomuliku keele töötlemise masinõppe meetodid
-- ajaseeria ennustamise masinõppe meetodid
-- tugevdamisõpe
-- masinõppe praktilised rakendused
+- ML-i ajalugu
+- ML-i ja õiglust
+- ML-i regressioonitehnikaid
+- ML-i klassifitseerimistehnikaid
+- ML-i klasterdamistehnikaid
+- ML-i loomuliku keele töötluse tehnikaid
+- ML-i aegridade prognoosimise tehnikaid
+- stiimulõpet
+- ML-i tegeliku elu rakendusi
 
 ---
 ## Mida me ei käsitle
 
-- süvaõpe
-- närvivõrgud
-- tehisintellekt
+- süvaõpet
+- tehisnärvivõrke
+- TI-d
 
-Paremaks õppimiskogemuseks väldime keerukusi, mis on seotud närvivõrkude, „süvaõppe“ – närvivõrkude paljukihtilise mudeliteehitusega – ja tehisintellektiga, mida käsitleme teises õppekavas. Samuti pakume peatselt andmeteaduse õppekava, mis keskendub sellele valdkonna laiemale küljele.
+Õppimise lihtsustamiseks väldime tehisnärvivõrkude keerukust, süvaõpet – tehisnärvivõrkudel põhinevate mitmekihiliste mudelite loomist – ning TI-d, mida käsitleme teises õppekavas. Samuti avaldame peagi andmeteaduse õppekava, mis keskendub selle laiema valdkonna sellele osale.
 
 ---
 ## Miks õppida masinõpet?
 
-Masinõpe, süsteemide vaatenurgast, tähendab automatiseeritud süsteemide loomist, mis suudavad õppida varjatud mustreid andmetest, et aidata teha intelligentseid otsuseid.
+Süsteemide vaatenurgast määratletakse masinõpet kui automaatsete süsteemide loomist, mis suudavad andmetest varjatud mustreid õppida, et aidata teha arukaid otsuseid.
 
-See motivatsioon on vabas vormis inspireeritud sellest, kuidas inimaju õpib teatud asju välistest andmetest.
+See ajend lähtub vabalt sellest, kuidas inimaju õpib teatavaid asju välismaailmast tajutud andmete põhjal.
 
-✅ Mõtle korraks, miks ettevõte võiks eelistada masinõppe strateegiaid kõvade reeglite põhjal loodud mootori asemel.
+✅ Mõelge hetkeks, miks võiks ettevõte soovida kasutada masinõppe strateegiaid selle asemel, et luua kindlaks programmeeritud reeglitel põhinev mootor.
 
 ---
-## Miks on andmekvaliteet oluline
+## Miks on andmete kvaliteet oluline?
 
-Kõrgekvaliteediline andmestik parandab mudeli sooritust. Kehv või mürarikas andmestik võib viia ebatäpsete ennustusteni isegi siis, kui kasutatakse keerukaid masinõppe algoritme.
+Kvaliteetsed andmed parandavad mudeli toimivust. Kehvad või mürarikkad andmed võivad anda ebatäpseid prognoose isegi täiustatud masinõppe algoritmide kasutamisel.
 
 ---
 ## Masinõppe rakendused
 
-Masinõpet kasutatakse peaaegu kõikjal ja see on sama laialt levinud kui andmed, mis voolavad meie ühiskondades, kus neid genereerivad nutitelefonid, ühendatud seadmed ja teised süsteemid. Arvestades tipptasemel masinõppelahenduste tohutut potentsiaali, on teadlased uurinud nende võimet lahendada mitmemõõtmelisi ja multidistsiplinaarseid reaalse elu probleeme suure positiivse tulemusega.
+Masinõpet kasutatakse nüüd peaaegu kõikjal ning see on sama üldlevinud kui meie ühiskonnas liikuvad andmed, mida loovad nutitelefonid, ühendatud seadmed ja muud süsteemid. Tipptasemel masinõppe algoritmide tohutut potentsiaali arvestades on teadlased uurinud, kuidas neid saaks kasutada mitmemõõtmeliste ja eri valdkondi hõlmavate päriselu probleemide lahendamiseks, ning saavutanud märkimisväärseid tulemusi.
 
 ---
-## Masinõppe kasutusnäited
+## ML-i rakendusnäited
 
-**Masinõpet saab kasutada mitmel moel**:
+**Masinõpet saab kasutada mitmel viisil**:
 
-- Haiguste tõenäosuse prognoosimiseks patsiendi meditsiinilise ajaloo või raportite põhjal.
-- Ilmaandmete kasutamiseks ilmaennustuste tegemiseks.
-- Teksti meeleolu mõistmiseks.
-- Valeuudiste tuvastamiseks, et peatada propaganda levik.
+- Haigestumise tõenäosuse ennustamiseks patsiendi haigusloo või analüüside põhjal.
+- Ilmaandmete kasutamiseks ilmaolude prognoosimisel.
+- Teksti hoiaku mõistmiseks.
+- Võltsuudiste tuvastamiseks, et peatada propaganda levik.
 
-Finants, majandus, geoteadus, kosmoseuuringud, biomeditsiinitehnika, kognitiivteadus ja isegi humanitaarteaduste valdkonnad on kohandanud masinõpet, et lahendada oma valdkonna keerukaid, andmetöötlusel põhinevaid probleeme.
+Rahandus, majandus, maateadused, kosmoseuuringud, biomeditsiinitehnika, kognitiivteadus ja isegi humanitaarteadused on võtnud masinõppe kasutusele, et lahendada oma valdkonna keerulisi ja andmetöötlusmahukaid probleeme.
 
 ---
 ## Kokkuvõte
 
-Masinõpe automatiseerib mustrite leidmise protsessi, avastades tähenduslikke teadmisi reaalsetest või genereeritud andmetest. See on osutunud väga väärtuslikuks äris, tervishoius, finantssektoris ja mujal.
+Masinõpe automatiseerib mustrite avastamise protsessi, leides sisukaid teadmisi päriselu- või tehisandmetest. See on osutunud väga väärtuslikuks muu hulgas äri-, tervishoiu- ja finantsvaldkonna rakendustes.
 
-Lähematel aastatel saab masinõppe põhitõdede mõistmine vajalikuks kõigile valdkondade inimestele selle laialdase kasutuselevõtu tõttu.
+Lähitulevikus peavad masinõppe põhialuseid tundma kõigi valdkondade inimesed, kuna selle kasutamine levib laialdaselt.
 
 ---
 # 🚀 Väljakutse
 
-Joonista paberile või kasuta veebirakendust nagu [Excalidraw](https://excalidraw.com/), et kujutada oma arusaama erinevustest AI, ML, süvaõppe ja andmeteaduse vahel. Lisa ideid probleemide kohta, mida iga neist tehnikatest hästi lahendab.
+Joonistage paberile või veebirakenduses, näiteks [Excalidrawis](https://excalidraw.com/), kuidas mõistate TI, ML-i, süvaõppe ja andmeteaduse erinevusi. Lisage näiteid probleemidest, mille lahendamiseks iga tehnika sobib.
 
-# [Pärast loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+# [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
 # Kordamine ja iseseisev õppimine
 
-Et teada saada, kuidas saab pilves töötada masinõppe algoritmidega, järgi seda [õppeteed](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Lisateavet selle kohta, kuidas ML-algoritme pilves kasutada, leiate sellest [õpiteest](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Võta [õppeteekond](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) masinõppe põhialuste kohta.
+Läbige [õpitee](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) ML-i põhialuste kohta.
 
 ---
-# Kodutöö
+# Ülesanne
 
-[Alusta ja käivita](assignment.md)
+[Alustamine](assignment.md)
 
 ---
 

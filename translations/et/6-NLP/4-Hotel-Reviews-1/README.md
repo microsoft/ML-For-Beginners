@@ -1,118 +1,118 @@
-# Sentimentianalüüs hotelliarvustustega - andmete töötlemine
+# Sentimentianalüüs hotelliarvustuste põhjal – andmete töötlemine
 
-Selles osas kasutad eelmistes tundides õpitud tehnikaid, et teha suure andmestiku uurivat andmeanalüüsi. Kui oled saanud hea ülevaate erinevate veergude kasulikkusest, õpid:
+Selles jaotises kasutate eelmistes õppetundides õpitud võtteid suure andmestiku uurivaks andmeanalüüsiks. Kui olete veergude kasulikkusest hea ülevaate saanud, saate teada: 
 
 - kuidas eemaldada mittevajalikud veerud
-- kuidas arvutada uusi andmeid olemasolevate veergude põhjal
-- kuidas salvestada tulemuseks saadud andmestik, et seda kasutada lõppväljakutses
+- kuidas arvutada olemasolevate veergude põhjal uusi andmeid
+- kuidas salvestada saadud andmestik viimases väljakutses kasutamiseks
 
-## [Eelloengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Sissejuhatus
 
-Siiani oled õppinud, et tekstandmed erinevad oluliselt numbrilistest andmetest. Kui tekst on inimese kirjutatud või räägitud, saab seda analüüsida, et leida mustreid ja sagedusi, sentimenti ja tähendust. See tund viib sind reaalse andmestiku ja väljakutse juurde: **[515K hotelliarvustuste andmed Euroopas](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, millel on [CC0: Public Domain litsents](https://creativecommons.org/publicdomain/zero/1.0/). Andmed on kogutud Booking.com-i avalikest allikatest. Andmestiku looja on Jiashen Liu.
+Olete seni õppinud, et tekstandmed erinevad arvandmetest üsna palju. Kui tegemist on inimese kirjutatud või öeldud tekstiga, saab seda analüüsida mustrite, sageduste, sentimentide ja tähenduse leidmiseks. Selles õppetunnis tutvute päris andmestikuga ja lahendate päris väljakutse: **[515 000 Euroopa hotelli arvustust](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** ning sellele kehtib [CC0: üldkasutatav litsents](https://creativecommons.org/publicdomain/zero/1.0/). Andmed kraabiti kokku Booking.com-i avalikest allikatest. Andmestiku looja oli Jiashen Liu.
 
 ### Ettevalmistus
 
-Sul on vaja:
+Teil läheb vaja:
 
-* Võimalust käivitada .ipynb märkmikke Python 3 abil
+* Võimalust käitada Python 3-ga .ipynb-märkmikke
 * pandas
-* NLTK, [mille peaksid kohapeal installima](https://www.nltk.org/install.html)
-* Andmestikku, mis on saadaval Kaggle'is [515K hotelliarvustuste andmed Euroopas](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Selle lahtipakkimata suurus on umbes 230 MB. Laadi see alla NLP tundidega seotud juurkataloogi `/data`.
+* NLTK-d, [mille peaksite kohalikku keskkonda installima](https://www.nltk.org/install.html)
+* Kaggle'is saadaolevat andmestikku [515 000 Euroopa hotelli arvustust](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Pakkimata kujul on selle suurus umbes 230 MB. Laadige see alla NLP-õppetundidega seotud juurkausta `/data` .
 
 ## Uuriv andmeanalüüs
 
-Selles väljakutses eeldatakse, et ehitad hotellisoovituste boti, kasutades sentimentianalüüsi ja külaliste arvustuste hindeid. Kasutatav andmestik sisaldab 1493 erineva hotelli arvustusi 6 linnas.
+Selle väljakutse eelduseks on, et loote sentimentianalüüsi ja külastajate arvustuste hinnete abil hotelli soovitusroboti. Kasutatav andmestik sisaldab 1493 eri hotelli arvustusi kuues linnas. 
 
-Pythonit, hotelliarvustuste andmestikku ja NLTK sentimentianalüüsi kasutades võiksid välja selgitada:
+Pythoni, hotelliarvustuste andmestiku ja NLTK sentimentianalüüsi abil saate teada:
 
-* Millised on arvustustes kõige sagedamini kasutatavad sõnad ja fraasid?
-* Kas hotelli ametlikud *sildid* korreleeruvad arvustuste hinnetega (nt kas negatiivseid arvustusi on rohkem *Noorte lastega perede* puhul kui *Üksikreisijate* puhul, mis võib viidata sellele, et hotell sobib paremini *Üksikreisijatele*)?
-* Kas NLTK sentimentihinded "nõustuvad" hotelli arvustaja numbrilise hindega?
+* Milliseid sõnu ja fraase arvustustes kõige sagedamini kasutatakse?
+* Kas hotelli kirjeldavad ametlikud *sildid* on arvustuste hinnetega korrelatsioonis (nt kas teatud hotelli negatiivsemad arvustused pärinevad sagedamini  *väikeste lastega peredelt* kui *üksi reisijatelt*, mis võib viidata sellele, et hotell sobib paremini *üksi reisijatele*?)
+* Kas NLTK sentimentihinded on hotelliarvustajate antud numbriliste hinnetega kooskõlas?
 
 #### Andmestik
 
-Uurime andmestikku, mille oled alla laadinud ja kohapeal salvestanud. Ava fail redaktoris nagu VS Code või isegi Excelis.
+Uurime allalaaditud ja kohalikku keskkonda salvestatud andmestikku. Avage fail redaktoris, näiteks VS Code'is või Excelis.
 
 Andmestiku päised on järgmised:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Siin on need rühmitatud viisil, mis võib olla lihtsam uurimiseks:  
+Siin on need rühmitatud viisil, mis võib muuta nende uurimise lihtsamaks: 
 ##### Hotelli veerud
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (laiuskraad), `lng` (pikkuskraad)
-  * Kasutades *lat* ja *lng* võiksid Pythoniga koostada kaardi, mis näitab hotelli asukohti (võib-olla värvikoodiga negatiivsete ja positiivsete arvustuste jaoks)
-  * Hotel_Address ei tundu meile otseselt kasulik, ja tõenäoliselt asendame selle riigiga, et lihtsustada sortimist ja otsingut
+  * Kasutades *lat* ja *lng* saate Pythoniga joonistada kaardi, kus on näha hotellide asukohad (ja värvida need negatiivsete ning positiivsete arvustuste põhjal)
+  * Hotel_Address ei tundu meile kuigi kasulik ning asendame selle ilmselt riigiga, et sortimine ja otsimine oleks lihtsam
 
 **Hotelli meta-arvustuste veerud**
 
 * `Average_Score`
-  * Andmestiku looja sõnul on see veerg *Hotelli keskmine hinne, arvutatud viimase aasta viimase kommentaari põhjal*. See tundub ebatavaline viis hinde arvutamiseks, kuid kuna andmed on kogutud, võtame selle praegu tõe pähe. 
+  * Andmestiku looja sõnul on see veerg *hotelli keskmine hinne, mis arvutatakse viimase aasta värskeima kommentaari põhjal*. Selline hinde arvutamise viis tundub ebatavaline, kuid andmed kraabiti sel viisil kokku, seega võime seda praegu sellisena võtta. 
   
-  ✅ Kas saad mõelda teisele viisile keskmise hinde arvutamiseks, tuginedes andmestiku teistele veergudele?
+  ✅ Kas suudate selle andmestiku teiste veergude põhjal välja mõelda veel ühe viisi keskmise hinde arvutamiseks?
 
 * `Total_Number_of_Reviews`
-  * Hotelli saadud arvustuste koguarv - pole selge (ilma koodi kirjutamata), kas see viitab andmestikus olevatele arvustustele.
+  * Selle hotelli saadud arvustuste koguarv – pole selge, (kui just koodi ei kirjuta,) kas see viitab andmestikus olevatele arvustustele.
 * `Additional_Number_of_Scoring`
-  * See tähendab, et arvustaja andis hinde, kuid ei kirjutanud positiivset ega negatiivset arvustust
+  * See tähendab, et hinne anti, kuid arvustaja ei kirjutanud ei positiivset ega negatiivset arvustust
 
-**Arvustuste veerud**
+**Arvustuse veerud**
 
 - `Reviewer_Score`
-  - See on numbriline väärtus, millel on maksimaalselt 1 kümnendkoht vahemikus 2.5 kuni 10
-  - Pole selgitatud, miks 2.5 on madalaim võimalik hinne
+  - See on arvväärtus, millel on maksimaalselt üks komakoht ning mis jääb miinimum- ja maksimumväärtuse 2.5 ja 10 vahele
+  - Ei selgitata, miks on väikseim võimalik hinne 2.5
 - `Negative_Review`
-  - Kui arvustaja ei kirjutanud midagi, on selles väljas "**No Negative**"
-  - Pane tähele, et arvustaja võib kirjutada positiivse arvustuse negatiivse arvustuse veergu (nt "selles hotellis pole midagi halba")
+  - Kui arvustaja midagi ei kirjutanud, on selle välja väärtus "**Negatiivset pole**"
+  - Pange tähele, et arvustaja võib kirjutada negatiivse arvustuse veergu positiivse arvustuse (nt „selles hotellis pole midagi halba”)
 - `Review_Total_Negative_Word_Counts`
-  - Suurem negatiivsete sõnade arv viitab madalamale hindele (ilma sentimenti kontrollimata)
+  - Suurem negatiivsete sõnade arv viitab madalamale hindele (sentimentaalsust kontrollimata)
 - `Positive_Review`
-  - Kui arvustaja ei kirjutanud midagi, on selles väljas "**No Positive**"
-  - Pane tähele, et arvustaja võib kirjutada negatiivse arvustuse positiivse arvustuse veergu (nt "selles hotellis pole üldse midagi head")
+  - Kui arvustaja midagi ei kirjutanud, on selle välja väärtus "**Positiivset pole**"
+  - Pange tähele, et arvustaja võib kirjutada positiivse arvustuse veergu negatiivse arvustuse (nt „selles hotellis pole üldse midagi head”)
 - `Review_Total_Positive_Word_Counts`
-  - Suurem positiivsete sõnade arv viitab kõrgemale hindele (ilma sentimenti kontrollimata)
+  - Suurem positiivsete sõnade arv viitab kõrgemale hindele (sentimentaalsust kontrollimata)
 - `Review_Date` ja `days_since_review`
-  - Võiks rakendada värskuse või vananemise mõõdet arvustusele (vanemad arvustused ei pruugi olla nii täpsed kui uuemad, kuna hotelli juhtkond on muutunud, tehtud on renoveerimistöid või lisatud bassein jne)
+  - Arvustusele võib rakendada värskuse või vananemise mõõdikut (vanemad arvustused ei pruugi olla sama täpsed kui uuemad, sest hotelli juhtkond võib olla vahetunud, tehtud võib olla remont või lisatud bassein jne)
 - `Tags`
-  - Need on lühikesed kirjeldused, mille arvustaja võib valida, et kirjeldada külalise tüüpi (nt üksik või pere), toa tüüpi, peatumise pikkust ja kuidas arvustus esitati. 
-  - Kahjuks on nende siltide kasutamine problemaatiline, vaata allpool olevat jaotist, mis arutleb nende kasulikkuse üle
+  - Need on lühikesed kirjeldused, mille arvustaja võib valida, et kirjeldada, milline külastaja ta oli (nt üksi reisija või pere), millist tüüpi tuba tal oli, kui kaua ta peatus ja kuidas arvustus esitati. 
+  - Kahjuks on nende siltide kasutamine problemaatiline. Vaadake allolevat jaotist, kus käsitletakse nende kasulikkust
 
 **Arvustaja veerud**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - See võib olla tegur soovitusmudelis, näiteks kui suudad kindlaks teha, et produktiivsemad arvustajad, kellel on sadu arvustusi, olid tõenäolisemalt negatiivsed kui positiivsed. Kuid konkreetse arvustuse arvustajat ei ole identifitseeritud unikaalse koodiga ja seetõttu ei saa teda siduda arvustuste kogumiga. Andmestikus on 30 arvustajat, kellel on 100 või rohkem arvustust, kuid on raske näha, kuidas see võiks soovitusmudelit aidata.
+  - See võib olla soovitusmudelis üks tegur. Näiteks võiksite kindlaks teha, kas arvustajad, kes on kirjutanud sadu arvustusi, kalduvad sagedamini andma negatiivseid kui positiivseid hinnanguid. Konkreetse arvustuse kirjutajat ei tähistata aga kordumatu koodiga, mistõttu ei saa teda arvustuste kogumiga seostada. Vähemalt 100 arvustust on kirjutanud 30 arvustajat, kuid on raske näha, kuidas see saaks soovitusmudelit aidata.
 - `Reviewer_Nationality`
-  - Mõned inimesed võivad arvata, et teatud rahvused on tõenäolisemalt positiivse või negatiivse arvustuse andjad rahvusliku kalduvuse tõttu. Ole ettevaatlik selliste anekdootlike vaadete lisamisel oma mudelitesse. Need on rahvuslikud (ja mõnikord rassilised) stereotüübid ning iga arvustaja oli individuaalne, kes kirjutas arvustuse oma kogemuse põhjal. See võis olla filtreeritud läbi mitme prisma, nagu nende varasemad hotellipeatused, läbitud vahemaa ja isiklik temperament. Raske on õigustada arvamust, et nende rahvus oli arvustuse hinde põhjus.
+  - Mõni võib arvata, et teatud rahvustest inimesed annavad rahvusliku kalduvuse tõttu tõenäolisemalt positiivse või negatiivse arvustuse. Olge ettevaatlik, et te ei lisaks oma mudelitesse selliseid anekdootlikke seisukohti. Need on rahvuslikud (ja mõnikord rassilised) stereotüübid ning iga arvustaja oli isik, kes kirjutas arvustuse oma kogemuse põhjal. Seda võisid mõjutada paljud asjaolud, näiteks varasemad hotellis peatumised, läbitud vahemaa ja isiklik temperament. Raske on põhjendada väidet, et arvustuse hinde määras arvustaja rahvus.
 
 ##### Näited
 
 | Keskmine hinne | Arvustuste koguarv | Arvustaja hinne | Negatiivne <br />arvustus                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positiivne arvustus                 | Sildid                                                                                      |
-| -------------- | ------------------ | --------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945               | 2.5             | See ei ole praegu hotell, vaid ehitusplats. Mind terroriseeriti varahommikust ja kogu päeva jooksul vastuvõetamatu ehitusmüraga, kui puhkasin pärast pikka reisi ja töötasin toas. Inimesed töötasid kogu päeva, näiteks naelutajatega kõrvalruumides. Palusin toa vahetust, kuid vaikset tuba polnud saadaval. Asja hullemaks muutmiseks võeti minult ülehinnatud tasu. Lahkusin õhtul, kuna pidin varahommikul lennule minema, ja sain sobiva arve. Päev hiljem tegi hotell minu nõusolekuta veel ühe tasu, mis ületas broneeritud hinna. See on kohutav koht. Ära karista ennast, broneerides siin. | Mitte midagi. Kohutav koht. Hoia eemale. | Ärirännak                                Paar Standard Double Room Peatus 2 ööd |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | See pole praegu hotell, vaid ehitusplats. Mind terroriseeris varahommikust alates ja kogu päeva vastuvõetamatu ehitusmüra, kui puhkasin pärast pikka reisi ja töötasin toas. Inimesed töötasid terve päeva, näiteks naabertubades tungraudvasaratega. Palusin tuba vahetada, kuid ühtegi vaikset tuba polnud saadaval. Asja tegi hullemaks see, et minult küsiti liiga palju raha. Lahkusin õhtul, sest pidin väga varasele lennule minema, ja sain asjakohase arve. Päev hiljem võttis hotell minu nõusolekuta veel ühe summa, mis ületas broneeritud hinna. See on kohutav koht. Ärge karistage end siin broneerides | Mitte midagi. Kohutav koht. Hoidke eemale | Ärireis                                Paar, standardne kaheinimesetuba  Peatus 2 ööd |
 
-Nagu näha, ei olnud sellel külalisel hotellis meeldiv peatus. Hotellil on hea keskmine hinne 7.8 ja 1945 arvustust, kuid see arvustaja andis sellele 2.5 ja kirjutas 115 sõna, kuidas negatiivne nende peatus oli. Kui nad ei kirjutanud midagi Positiivne arvustus veergu, võiks arvata, et midagi positiivset polnud, kuid siiski kirjutasid nad 7 hoiatavat sõna. Kui loeksime ainult sõnu, mitte nende tähendust või sentimenti, võiksime saada arvustaja kavatsusest moonutatud pildi. Kummalisel kombel on nende hinne 2.5 segadust tekitav, sest kui hotellipeatus oli nii halb, miks anda sellele üldse punkte? Andmestikku lähemalt uurides näed, et madalaim võimalik hinne on 2.5, mitte 0. Kõrgeim võimalik hinne on 10.
+Nagu näete, ei olnud see külastaja hotellis viibimisega rahul. Hotelli keskmine hinne on hea – 7.8 – ning sellel on 1945 arvustust, kuid see arvustaja andis hindeks 2.5 ja kirjutas 115 sõna sellest, kui negatiivne tema peatumine oli. Kui ta poleks midagi kirjutanud Positive_Review veergu, võiks arvata, et midagi positiivset polnud, kuid paraku kirjutas ta seitse hoiatavat sõna. Kui loeksime sõnade tähenduse või sentimenti asemel lihtsalt sõnu, võiksime arvustaja kavatsusest saada moonutatud pildi. Kummalisel kombel tekitab segadust tema hinne 2.5: kui hotellis viibimine oli nii halb, miks ta üldse punkte andis? Andmestikku tähelepanelikult uurides näete, et väikseim võimalik hinne on 2.5, mitte 0. Suurim võimalik hinne on 10.
 
 ##### Sildid
 
-Nagu eespool mainitud, esmapilgul tundub idee kasutada `Tags` veergu andmete kategoriseerimiseks mõistlik. Kahjuks ei ole need sildid standardiseeritud, mis tähendab, et ühes hotellis võivad valikud olla *Single room*, *Twin room* ja *Double room*, kuid järgmises hotellis on need *Deluxe Single Room*, *Classic Queen Room* ja *Executive King Room*. Need võivad olla samad asjad, kuid variatsioone on nii palju, et valikuks jääb:
+Nagu eespool mainitud, tundub esmapilgul andmete kategoriseerimine `Tags` abil mõistlik. Kahjuks pole need sildid standardiseeritud, mis tähendab, et ühe hotelli puhul võivad valikud olla näiteks *ühekohaline tuba*, *kahe eraldi voodiga tuba*, ja *kaheinimesetuba*, aga järgmises hotellis võivad need olla *deluxe-klassi ühekohaline tuba*, *klassikaline queen-tuba*, ja *executive-klassi king-tuba*. Need võivad tähistada samu asju, kuid variante on nii palju, et valida tuleb järgmiste võimaluste vahel:
 
-1. Püüda muuta kõik terminid üheks standardiks, mis on väga keeruline, kuna pole selge, milline oleks teisendusteekond igal juhul (nt *Classic single room* vastab *Single room*-ile, kuid *Superior Queen Room with Courtyard Garden or City View* on palju raskem kaardistada)
+1. Püüda kõik terminid ühtseks standardiks teisendada. See on väga keeruline, sest pole selge, milline teisendustee igal juhul valida (nt *klassikaline ühekohaline tuba* vastab väärtusele *ühekohaline tuba* aga *õueaiavaatega või linnavaatega superior-klassi queen-tuba* on palju keerulisem teisendada)
 
-1. Võime võtta NLP lähenemise ja mõõta teatud terminite nagu *Solo*, *Business Traveller* või *Family with young kids* sagedust, kui need kehtivad iga hotelli kohta, ja arvestada seda soovituses  
+1. Võime kasutada NLP-lähenemist ja mõõta teatud terminite sagedust, näiteks *üksi reisija*, *ärireisija*, või *väikeste lastega pere* iga hotelli puhul ning võtta selle soovituses arvesse  
 
-Sildid on tavaliselt (kuid mitte alati) üks väli, mis sisaldab 5–6 komaga eraldatud väärtust, mis vastavad *Reisi tüübile*, *Külaliste tüübile*, *Toa tüübile*, *Ööde arvule* ja *Seadmele, millelt arvustus esitati*. Kuid kuna mõned arvustajad ei täida iga välja (nad võivad jätta ühe tühjaks), ei ole väärtused alati samas järjekorras.
+Sildid on tavaliselt (kuid mitte alati) üks väli, mis sisaldab viie kuni kuue komadega eraldatud väärtuse loendit, mis vastavad järgmistele kategooriatele: *reisi tüüp*, *külastajate tüüp*, *toa tüüp*, *ööde arv*, ja *seadme tüüp, millega arvustus esitati*. Kuna aga osa arvustajaid ei täida kõiki välju (võivad nad mõne tühjaks jätta), ei ole väärtused alati samas järjekorras.
 
-Näiteks võtame *Grupi tüüp*. Selles veerus `Tags` on 1025 unikaalset võimalust ja kahjuks viitavad ainult mõned neist grupile (mõned on toa tüüp jne). Kui filtreerid ainult need, mis mainivad peret, sisaldavad tulemused palju *Family room* tüüpi tulemusi. Kui lisad termini *with*, st loendad *Family with* väärtused, on tulemused paremad, kus üle 80 000 515 000 tulemusest sisaldavad fraasi "Family with young children" või "Family with older children".
+Võtame näiteks *rühma tüübi*. Sellel väljal on veerus 1025 kordumatut võimalust `Tags` , millest kahjuks viitavad rühmale vaid mõned (osa kirjeldab näiteks toatüüpi). Kui filtreerite ainult need, kus mainitakse peret, on tulemustes palju *peretubade* tüüpi tulemusi. Kui lisate termini *koos*, ehk loete kokku väärtused *perega* , on tulemused paremad: enam kui 80 000 tulemusest 515 000-st sisaldab fraasi „väikeste lastega pere” või „vanemate lastega pere”.
 
-See tähendab, et siltide veerg ei ole meile täiesti kasutu, kuid selle kasulikuks muutmiseks on vaja tööd.
+See tähendab, et siltide veerg pole meile täiesti kasutu, kuid selle kasulikuks muutmiseks tuleb veidi tööd teha.
 
-##### Hotelli keskmine hinne
+##### Hotellide keskmine hinne
 
-Andmestikus on mitmeid veidrusi või lahknevusi, mida ma ei suuda välja selgitada, kuid need on siin illustreeritud, et oleksid neist teadlik, kui ehitad oma mudeleid. Kui suudad selle välja selgitada, anna meile teada arutelusektsioonis!
+Andmestikus on mitmeid veidrusi või lahknevusi, mida ma ei suuda selgitada. Toon need siin välja, et oleksite neist mudeleid koostades teadlik. Kui leiate selgituse, andke sellest arutelude jaotises teada!
 
-Andmestikus on järgmised veerud, mis on seotud keskmise hinde ja arvustuste arvuga:
+Andmestikus on järgmised veerud, mis seostuvad keskmise hinde ja arvustuste arvuga: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,25 +120,26 @@ Andmestikus on järgmised veerud, mis on seotud keskmise hinde ja arvustuste arv
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Andmestiku hotell, millel on kõige rohkem arvustusi, on *Britannia International Hotel Canary Wharf* 4789 arvustusega 515 000-st. Kuid kui vaatame selle hotelli `Total_Number_of_Reviews` väärtust, on see 9086. Võiks arvata, et on palju rohkem hindeid ilma arvustusteta, seega võiksime lisada `Additional_Number_of_Scoring` veeru väärtuse. See väärtus on 2682 ja kui lisada see 4789-le, saame 7471, mis on siiski 1615 vähem kui `Total_Number_of_Reviews`.
+Selles andmestikus kõige rohkem arvustusi saanud hotell on *Britannia International Hotel Canary Wharf* sellel on 515 000 arvustusest 4789. Kui aga vaatame selle hotelli `Total_Number_of_Reviews` väärtust, on see 9086. Võiksite oletada, et ilma arvustuseta hindeid on palju rohkem, nii et ehk peaksime lisama veeru `Additional_Number_of_Scoring` väärtuse. See väärtus on 2682 ning selle liitmisel 4789-ga saame 7471, mis jääb siiski 1615 võrra alla `Total_Number_of_Reviews`. 
 
-Kui võtad `Average_Score` veeru, võiks arvata, et see on andmestikus olevate arvustuste keskmine, kuid Kaggle'i kirjeldus on "*Hotelli keskmine hinne, arvutatud viimase aasta viimase kommentaari põhjal*". See ei tundu eriti kasulik, kuid saame arvutada oma keskmise, tuginedes andmestikus olevatele arvustuste hinnetele. Kasutades sama hotelli näitena, on hotelli keskmine hinne antud kui 7.1, kuid arvutatud hinne (keskmine arvustaja hinne *andmestikus*) on 6.8. See on lähedane, kuid mitte sama väärtus, ja võime ainult arvata, et `Additional_Number_of_Scoring` arvustuste hinded tõstsid keskmise 7.1-ni. Kahjuks, kuna puudub viis seda testida või tõestada, on raske kasutada või usaldada `Average_Score`, `Additional_Number_of_Scoring` ja `Total_Number_of_Reviews`, kui need põhinevad andmetel, mida meil pole.
+Kui võtate arvesse `Average_Score` veerge, võiksite oletada, et see on andmestikus olevate arvustuste keskmine hinne, kuid Kaggle'i kirjelduses öeldakse "*Hotelli keskmine hinne, mis arvutatakse viimase aasta värskeima kommentaari põhjal*". See ei tundu kuigi kasulik, kuid saame ise arvutada andmestiku arvustushinnete põhjal keskmise. Kui kasutada sama hotelli näitena, on hotelli keskmiseks hindeks märgitud 7.1, kuid arvutatud hinne (arvustajate keskmine hinne *on* andmestikus) 6.8. See on lähedane, kuid mitte sama väärtus; saame vaid oletada, et `Additional_Number_of_Scoring` arvustused tõstsid keskmise 7.1-ni. Kahjuks on seda väidet võimatu kontrollida või tõestada, mistõttu on seda raske kasutada või usaldada `Average_Score`, `Additional_Number_of_Scoring` ja `Total_Number_of_Reviews` kui need põhinevad andmetel, mida meil pole, või viitavad neile.
 
-Asja veelgi keerulisemaks muutmiseks on hotell, millel on andmestikus arvustuste arvult teine koht, arvutatud keskmise hindega 8.12 ja andmestiku `Average_Score` on 8.1. Kas see õige hinne on juhus või on esimene hotell lahknevus? 
-Võimalik, et see hotell on erandlik ja enamik väärtusi klapivad (kuid mõned mingil põhjusel ei klapi). Järgmises osas kirjutame lühikese programmi, et uurida andmestiku väärtusi ja määrata kindlaks nende õige kasutus (või mittekasutus).
+Asja muudab veelgi keerulisemaks see, et arvustuste arvult teise hotelli arvutatud keskmine hinne on 8.12 ja andmestikus `Average_Score` on 8.1. Kas see õige hinne on kokkusattumus või on esimese hotelli puhul lahknevus? 
 
-> 🚨 Hoiatus
+Eeldades, et need hotellid võivad olla erandid ja et enamik väärtusi langeb kokku (aga mõned mingil põhjusel mitte) kirjutame järgmisena lühikese programmi, et uurida andmestiku väärtusi ja teha kindlaks, kuidas neid õigesti kasutada (või mitte kasutada) .
+
+> 🚨 Ettevaatust
 >
-> Selle andmestikuga töötades kirjutate koodi, mis arvutab midagi tekstist, ilma et peaksite ise teksti lugema või analüüsima. See on NLP olemus – tähenduse või meeleolu tõlgendamine ilma inimese sekkumiseta. Siiski on võimalik, et loete mõningaid negatiivseid arvustusi. Soovitan tungivalt seda mitte teha, sest te ei pea. Mõned neist on rumalad või ebaolulised negatiivsed hotelliarvustused, näiteks "Ilm polnud suurepärane", mis on midagi, mida hotell või keegi teine ei saa kontrollida. Kuid mõnel arvustusel on ka tumedam külg. Mõnikord on negatiivsed arvustused rassistlikud, seksistlikud või vanuselist diskrimineerimist sisaldavad. See on kahetsusväärne, kuid oodatav, kui andmestik on kogutud avalikult veebisaidilt. Mõned arvustajad jätavad arvustusi, mis võivad olla ebameeldivad, ebamugavad või häirivad. Parem on lasta koodil meeleolu mõõta, kui ise neid lugeda ja häiritud olla. Seda öeldes on selliseid arvustusi kirjutavaid inimesi vähemuses, kuid nad eksisteerivad siiski.
+> Selle andmestikuga töötades kirjutad koodi, mis arvutab tekstist midagi, ilma et peaksid teksti ise lugema või analüüsima. See ongi NLP olemus: tähenduse või meelsuse tõlgendamine ilma inimese abita. Siiski võid mõnda negatiivset arvustust lugeda. Soovitan seda mitte teha, sest sa ei pea seda tegema. Mõned arvustused on tobedad või hotelliga seostumatult negatiivsed, näiteks „Ilm polnud suurem asi“ – midagi, mida hotell ega tegelikult keegi teine kontrollida ei saa. Mõnes arvustuses on aga ka varjukülg. Vahel on negatiivsed arvustused rassistlikud, seksistlikud või vanusel põhineva eelarvamusega. See on kahetsusväärne, kuid avalikult veebisaidilt kogutud andmestiku puhul ootuspärane. Mõned arvustajad jätavad arvustusi, mida võiksid pidada maitsetuks, ebamugavaks või häirivaks. Parem on lasta koodil meelsust hinnata, kui neid ise lugeda ja endast välja minna. Samas kirjutab selliseid asju vaid väike osa arvustajatest, kuid neid leidub siiski. 
 
-## Harjutus – Andmete uurimine
+## Harjutus – andmetega tutvumine
 ### Andmete laadimine
 
-Visuaalsest andmete uurimisest piisab, nüüd kirjutate koodi ja saate vastuseid! Selles osas kasutatakse pandas teeki. Teie esimene ülesanne on tagada, et suudate CSV-andmed laadida ja lugeda. Pandas teekil on kiire CSV-laadur, mille tulemus paigutatakse andmeraami, nagu varasemates tundides. Laaditav CSV sisaldab üle poole miljoni rea, kuid ainult 17 veergu. Pandas pakub palju võimsaid viise andmeraamiga töötamiseks, sealhulgas võimalust teha operatsioone igal real.
+Andmete visuaalsest uurimisest piisab; nüüd kirjutad koodi ja saad mõned vastused! Selles osas kasutatakse pandas-teeki. Esimene ülesanne on veenduda, et suudad CSV-andmeid laadida ja lugeda. Pandas-teegis on kiire CSV-laadija, mis paigutab tulemuse andmeraami, nagu eelmistes õppetundides. Laaditavas CSV-failis on üle poole miljoni rea, kuid ainult 17 veergu. Pandas pakub andmeraamiga töötamiseks palju võimsaid võimalusi, sealhulgas võimalust teha toiminguid igal real. 
 
-Alates sellest punktist selles tunnis on koodinäited, koodi selgitused ja arutelu tulemuste tähenduse üle. Kasutage kaasasolevat _notebook.ipynb_-faili oma koodi jaoks.
+Alates sellest õppetunnist leiad koodinäiteid, selgitusi koodi kohta ning arutelu tulemuste tähenduse üle. Kasuta kaasasolevat _notebook.ipynb_ oma koodi jaoks.
 
-Alustame andmefaili laadimisest, mida hakkate kasutama:
+Alustame kasutatava andmefaili laadimisest:
 
 ```python
 # Load the hotel reviews from CSV
@@ -153,50 +154,49 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Nüüd, kui andmed on laaditud, saame nendega operatsioone teha. Hoidke see kood oma programmi alguses järgmise osa jaoks.
+Nüüd, kui andmed on laaditud, saame nendega toiminguid teha. Jäta see kood järgmiseks osaks oma programmi algusesse.
 
-## Andmete uurimine
+## Tutvu andmetega
 
-Antud juhul on andmed juba *puhastatud*, mis tähendab, et need on valmis töötlemiseks ja ei sisalda teistes keeltes märke, mis võiksid algoritme segadusse ajada, kui need eeldavad ainult ingliskeelseid märke.
+Antud juhul on andmed juba *puhastatud*, ehk kasutamiseks valmis ning neis pole muukeelseid märke, mis võiksid ainult ingliskeelseid märke eeldavad algoritmid segadusse ajada. 
 
-✅ Võimalik, et peate töötama andmetega, mis vajavad algset töötlemist enne NLP-tehnikate rakendamist, kuid mitte seekord. Kui peaksite, siis kuidas käsitleksite mitte-ingliskeelseid märke?
+✅ Võimalik, et pead töötlema andmeid, mis vajavad enne NLP-tehnikate rakendamist esmast vormindamist, kuid seekord mitte. Kui peaksid seda tegema, kuidas käsitleksid mitte-ingliskeelseid märke?
 
-Veenduge, et pärast andmete laadimist saate neid koodiga uurida. On väga lihtne keskenduda `Negative_Review` ja `Positive_Review` veergudele. Need on täidetud loomuliku tekstiga, mida teie NLP-algoritmid saavad töödelda. Kuid oodake! Enne NLP ja meeleolu analüüsi hüppamist peaksite järgima allolevat koodi, et veenduda, kas andmestikus antud väärtused vastavad pandasiga arvutatud väärtustele.
+Võta hetk ja veendu, et pärast andmete laadimist saad neid koodi abil uurida. On väga lihtne keskenduda `Negative_Review` ja `Positive_Review` veergudele. Need sisaldavad NLP-algoritmide töödeldavat loomulikku teksti. Aga oota! Enne NLP ja meelsuse juurde asumist järgi allolevat koodi, et kontrollida, kas andmestikus esitatud väärtused vastavad pandasiga arvutatud väärtustele.
 
-## Andmeraami operatsioonid
+## Andmeraamiga tehtavad toimingud
 
-Selle tunni esimene ülesanne on kontrollida, kas järgmised väited on õiged, kirjutades koodi, mis uurib andmeraami (seda muutmata).
+Selle õppetunni esimene ülesanne on kontrollida, kas järgmised väited peavad paika. Kirjuta selleks kood, mis uurib andmeraami (seda muutmata).
 
-> Nagu paljude programmeerimisülesannete puhul, on mitmeid viise selle täitmiseks, kuid hea nõuanne on teha seda kõige lihtsamal ja kergemini mõistetaval viisil, eriti kui see muudab koodi tulevikus lihtsamini arusaadavaks. Andmeraamidega töötades on olemas ulatuslik API, mis sageli pakub tõhusat viisi soovitud toimingu tegemiseks.
+> Nagu paljude programmeerimisülesannete puhul, on ka siin mitu lahendusviisi, kuid hea tava on valida võimalikult lihtne ja arusaadav viis, eriti kui see aitab sul hiljem koodi juurde tagasi tulles sellest hõlpsamini aru saada. Andmeraamide jaoks on põhjalik API, millest leiab sageli tõhusa viisi soovitud tulemuse saavutamiseks.
 
-Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile vastata ilma lahendust vaatamata.
+Käsitle järgmisi küsimusi kodeerimisülesannetena ja proovi neile vastata lahendust vaatamata. 
 
-1. Väljasta just laaditud andmeraami *kuju* (kuju tähendab ridade ja veergude arvu).
-2. Arvutage arvustajate rahvuste sagedus:
-   1. Kui palju erinevaid väärtusi on veerus `Reviewer_Nationality` ja millised need on?
+1. Väljasta andmeraami *shape* mille just laadisid (shape näitab ridade ja veergude arvu)
+2. Arvuta arvustajate rahvuste sagedusjaotus:
+   1. Kui palju on veeru `Reviewer_Nationality` erinevaid väärtusi ja mis need on?
    2. Milline arvustaja rahvus on andmestikus kõige levinum (väljasta riik ja arvustuste arv)?
-   3. Millised on järgmised 10 kõige sagedamini esinevat rahvust ja nende sagedus?
-3. Milline hotell sai kõige rohkem arvustusi iga 10 kõige sagedamini esineva rahvuse arvustajate seas?
-4. Kui palju arvustusi on igal hotellil (hotelli sagedus andmestikus)?
-5. Kuigi andmestikus on iga hotelli jaoks veerg `Average_Score`, saate arvutada ka keskmise skoori (arvutades iga hotelli arvustajate skooride keskmise andmestikus). Lisage oma andmeraamile uus veerg pealkirjaga `Calc_Average_Score`, mis sisaldab arvutatud keskmist. 
-6. Kas mõnel hotellil on sama (ümardatud ühe kümnendkohani) `Average_Score` ja `Calc_Average_Score`?
-   1. Proovige kirjutada Python-funktsioon, mis võtab argumendiks Series (rea) ja võrdleb väärtusi, väljastades sõnumi, kui väärtused ei ole võrdsed. Seejärel kasutage `.apply()` meetodit, et töödelda iga rida funktsiooniga.
-7. Arvutage ja väljasta, kui paljudel ridadel on veeru `Negative_Review` väärtus "No Negative".
-8. Arvutage ja väljasta, kui paljudel ridadel on veeru `Positive_Review` väärtus "No Positive".
-9. Arvutage ja väljasta, kui paljudel ridadel on veeru `Positive_Review` väärtus "No Positive" **ja** veeru `Negative_Review` väärtus "No Negative".
-
+   3. Millised on sageduselt järgmised 10 rahvust ja nende esinemissagedused?
+3. Millist hotelli arvustati kõige sagedamini iga kümne enim esindatud arvustajate rahvuse seas?
+4. Mitu arvustust on iga hotelli kohta (hotelli arvustuste arv) andmestikus?
+5. Kuigi andmestikus on iga hotelli kohta `Average_Score` veerg, saad arvutada ka keskmise punktisumma (võttes iga hotelli puhul andmestikus kõigi arvustajate punktisummade keskmise). Lisa andmeraamile uus veerg pealkirjaga `Calc_Average_Score` ja salvesta sinna arvutatud keskmine. 
+6. Kas mõnel hotellil on sama (ümardatuna ühe komakohani) `Average_Score` ja `Calc_Average_Score`?
+   1. Proovi kirjutada Pythoni funktsioon, mis võtab argumendiks Seriesi (rea) argumendina ning võrdleb väärtusi ja väljastab teate, kui need pole võrdsed. Seejärel kasuta `.apply()` meetodit, et rakendada funktsiooni igale reale.
+7. Arvuta ja väljasta, mitmel real on veeru `Negative_Review` väärtuseks „No Negative“ 
+8. Arvuta ja väljasta, mitmel real on veeru `Positive_Review` väärtuseks „No Positive“
+9. Arvuta ja väljasta, mitmel real on veeru `Positive_Review` väärtuseks „No Positive“ **ja** `Negative_Review` väärtuseks „No Negative“
 ### Koodi vastused
 
-1. Väljasta just laaditud andmeraami *kuju* (kuju tähendab ridade ja veergude arvu).
+1. Väljasta andmeraami *shape* mille just laadisid (shape näitab ridade ja veergude arvu)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Arvutage arvustajate rahvuste sagedus:
+2. Arvuta arvustajate rahvuste sagedusjaotus:
 
-   1. Kui palju erinevaid väärtusi on veerus `Reviewer_Nationality` ja millised need on?
+   1. Kui palju on veeru `Reviewer_Nationality` erinevaid väärtusi ja mis need on?
    2. Milline arvustaja rahvus on andmestikus kõige levinum (väljasta riik ja arvustuste arv)?
 
    ```python
@@ -221,7 +221,7 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Millised on järgmised 10 kõige sagedamini esinevat rahvust ja nende sagedus?
+   3. Millised on sageduselt järgmised 10 rahvust ja nende esinemissagedused?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -244,7 +244,7 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
        France                        7296
       ```
 
-3. Milline hotell sai kõige rohkem arvustusi iga 10 kõige sagedamini esineva rahvuse arvustajate seas?
+3. Millist hotelli arvustati kõige sagedamini iga kümne enim esindatud arvustajate rahvuse seas?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -268,7 +268,7 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Kui palju arvustusi on igal hotellil (hotelli sagedus andmestikus)?
+4. Mitu arvustust on iga hotelli kohta (hotelli arvustuste arv) andmestikus?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -291,9 +291,9 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Võite märgata, et *andmestikus loendatud* tulemused ei vasta väärtusele `Total_Number_of_Reviews`. Ei ole selge, kas see väärtus andmestikus esindas hotelli arvustuste koguarvu, kuid mitte kõiki ei kogutud, või mõnda muud arvutust. `Total_Number_of_Reviews` ei kasutata mudelis, kuna see on ebaselge.
+   Võid märgata, et andmestikus *loendatud* tulemused ei vasta väärtusele `Total_Number_of_Reviews`. Pole selge, kas andmestiku väärtus tähistas hotelli arvustuste koguarvu, millest kõiki ei kogutud, või saadi see mõne muu arvutusega. `Total_Number_of_Reviews` seda ei kasutata mudelis, sest selle tähendus pole selge.
 
-5. Kuigi andmestikus on iga hotelli jaoks veerg `Average_Score`, saate arvutada ka keskmise skoori (arvutades iga hotelli arvustajate skooride keskmise andmestikus). Lisage oma andmeraamile uus veerg pealkirjaga `Calc_Average_Score`, mis sisaldab arvutatud keskmist. Väljasta veerud `Hotel_Name`, `Average_Score` ja `Calc_Average_Score`.
+5. Kuigi andmestikus on iga hotelli kohta `Average_Score` veerg, saad arvutada ka keskmise punktisumma (võttes iga hotelli puhul andmestikus kõigi arvustajate punktisummade keskmise). Lisa andmeraamile uus veerg pealkirjaga `Calc_Average_Score` ja salvesta sinna arvutatud keskmine. Väljasta veerud `Hotel_Name`, `Average_Score`ja `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -315,7 +315,7 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Võite ka imestada `Average_Score` väärtuse üle ja miks see mõnikord erineb arvutatud keskmisest skoorist. Kuna me ei saa teada, miks mõned väärtused klapivad, kuid teised erinevad, on antud juhul kõige ohutum kasutada arvustuste skoori, et keskmine ise arvutada. Seda öeldes on erinevused tavaliselt väga väikesed, siin on hotellid, millel on suurim erinevus andmestiku keskmise ja arvutatud keskmise vahel:
+   Võid ka mõelda, miks `Average_Score` väärtus erineb mõnikord arvutatud keskmisest punktisummast. Kuna me ei tea, miks mõned väärtused langevad kokku, aga teised erinevad, on kõige kindlam arvutada keskmine ise meie käsutuses olevate arvustuste punktisummade põhjal. Erinevused on tavaliselt väga väikesed. Siin on hotellid, mille andmestiku keskmine ja arvutatud keskmine erinevad kõige rohkem:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -331,13 +331,13 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Kuna ainult ühel hotellil on skoori erinevus suurem kui 1, tähendab see, et tõenäoliselt võime erinevuse ignoreerida ja kasutada arvutatud keskmist skoori.
+   Kuna ainult ühe hotelli punktisumma erinevus on suurem kui 1, võime selle erinevuse tõenäoliselt kõrvale jätta ja kasutada arvutatud keskmist punktisummat.
 
-6. Arvutage ja väljasta, kui paljudel ridadel on veeru `Negative_Review` väärtus "No Negative".
+6. Arvuta ja väljasta, mitmel real on veeru `Negative_Review` väärtuseks „No Negative“ 
 
-7. Arvutage ja väljasta, kui paljudel ridadel on veeru `Positive_Review` väärtus "No Positive".
+7. Arvuta ja väljasta, mitmel real on veeru `Positive_Review` väärtuseks „No Positive“
 
-8. Arvutage ja väljasta, kui paljudel ridadel on veeru `Positive_Review` väärtus "No Positive" **ja** veeru `Negative_Review` väärtus "No Negative".
+8. Arvuta ja väljasta, mitmel real on veeru `Positive_Review` väärtuseks „No Positive“ **ja** `Negative_Review` väärtuseks „No Negative“
 
    ```python
    # with lambdas:
@@ -359,9 +359,9 @@ Käsitlege järgmisi küsimusi kui programmeerimisülesandeid ja proovige neile 
    Lambdas took 9.64 seconds
    ```
 
-## Teine viis
+## Teine võimalus
 
-Teine viis loendamiseks ilma Lambdasita ja ridade loendamiseks summa abil:
+Teine võimalus: loenda üksused ilma lambda-funktsioonideta ja kasuta ridade loendamiseks sum-i:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -384,20 +384,20 @@ Teine viis loendamiseks ilma Lambdasita ja ridade loendamiseks summa abil:
    Sum took 0.19 seconds
    ```
 
-   Võite märgata, et on 127 rida, millel on veergudes `Negative_Review` ja `Positive_Review` vastavalt väärtused "No Negative" ja "No Positive". See tähendab, et arvustaja andis hotellile numbrilise skoori, kuid keeldus kirjutamast kas positiivset või negatiivset arvustust. Õnneks on selliste ridade arv väike (127 rida 515738-st ehk 0,02%), seega see tõenäoliselt ei mõjuta meie mudelit ega tulemusi mingis suunas. Kuid te ei pruugi oodata, et arvustuste andmestikus on ridu, kus pole arvustusi, seega tasub andmeid uurida, et selliseid ridu avastada.
+   Võib-olla märkasid, et 127 real on veergude väärtused nii „No Negative“ kui ka „No Positive“ `Negative_Review` ja `Positive_Review` vastavalt. See tähendab, et arvustaja andis hotellile numbrilise punktisumma, kuid ei kirjutanud positiivset ega negatiivset arvustust. Õnneks on selliseid ridu vähe (127 rida 515738-st ehk 0,02%), nii et see ei tohiks meie mudelit ega tulemusi kummaski suunas märkimisväärselt kallutada. Arvustuste andmestikus võib aga olla ootamatu leida ridu, kus arvustust polegi, mistõttu tasub andmeid uurida, et sellised read avastada.
 
-Nüüd, kui olete andmestikku uurinud, filtreerite järgmises tunnis andmeid ja lisate meeleolu analüüsi.
+Nüüd, kui oled andmestikuga tutvunud, filtreerid järgmises õppetunnis andmeid ja lisad meelsusanalüüsi.
 
 ---
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-See tund näitab, nagu nägime varasemates tundides, kui kriitiliselt oluline on mõista oma andmeid ja nende eripärasid enne nende töötlemist. Tekstipõhised andmed vajavad eriti hoolikat uurimist. Uurige erinevaid tekstimahukaid andmestikke ja vaadake, kas suudate avastada valdkondi, mis võivad mudelisse kallutatust või moonutatud meeleolu tuua.
+Nagu nägime eelmistes õppetundides, näitab see õppetund, kui oluline on andmeid ja nende iseärasusi enne nendega toimingute tegemist põhjalikult mõista. Eriti hoolikalt tuleb uurida tekstipõhiseid andmeid. Uuri mitmesuguseid tekstirohkeid andmestikke ja vaata, kas leiad kohti, mis võivad mudelis kallutatust või moonutatud meelsust põhjustada. 
 
-## [Loengu järgne viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õpe
 
-Võtke [see NLP õppeprogramm](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott), et avastada tööriistu, mida proovida kõne- ja tekstimahukate mudelite loomisel.
+Läbi [see NLP õpitee](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) et leida tööriistu, mida kõne- ja tekstirohkete mudelite loomisel proovida.
 
 ## Ülesanne 
 
@@ -405,5 +405,7 @@ Võtke [see NLP õppeprogramm](https://docs.microsoft.com/learn/paths/explore-na
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

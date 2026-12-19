@@ -1,137 +1,136 @@
-# Rakennetaan regressiomalli Scikit-learnillä: neljä regressiotapaa
+# Luo regressiomalli Scikit-learnin avulla: neljä tapaa regressioon
 
-## Aloittelijan huomautus
+## Huomio aloittelijoille
 
-Lineaarista regressiota käytetään, kun haluamme ennustaa **numeerista arvoa** (esimerkiksi talon hinta, lämpötila tai myynti).  
-Se toimii löytämällä suoran linjan, joka parhaiten kuvaa syöteominaisuuksien ja tuloksen välistä suhdetta.
+Lineaarista regressiota käytetään, kun haluamme ennustaa **numeerisen arvon** (esimerkiksi talon hinnan, lämpötilan tai myynnin).
+Se etsii suoran, joka kuvaa parhaiten syöteominaisuuksien ja tuloksen välistä yhteyttä.
 
-Tässä oppitunnissa keskitymme käsitteen ymmärtämiseen ennen edistyneempien regressiotekniikoiden tutkimista.  
-![Lineaarinen vs polynominen regressio infografiikka](../../../../translated_images/fi/linear-polynomial.5523c7cb6576ccab.webp)  
-> Infografiikka: [Dasani Madipalli](https://twitter.com/dasani_decoded)
-## [Esiluentokysely](https://ff-quizzes.netlify.app/en/ml/)
+Tässä oppitunnissa keskitymme käsitteen ymmärtämiseen ennen edistyneempiin regressiotekniikoihin tutustumista.
+![Lineaarisen ja polynomisen regression infografiikka](../../../../translated_images/fi/linear-polynomial.5523c7cb6576ccab.webp)
+> Infografiikan tekijä [Dasani Madipalli](https://twitter.com/dasani_decoded)
+## [Oppituntia edeltävä tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-> ### [Tämä oppitunti on saatavilla myös R-kielellä!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
-### Johdanto
+> ### [Tämä oppitunti on saatavilla R:llä!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+### Johdanto 
 
-Tähän mennessä olet tutustunut siihen, mitä regressio tarkoittaa kurpitsahintojen otosaineiston avulla, jota käytämme läpi tämän oppitunnin. Olet myös visualisoinut sitä Matplotlibilla.
+Tähän mennessä olet tutustunut regressioon kurpitsan hintatietoaineistosta poimittujen esimerkkitietojen avulla. Käytämme kyseistä aineistoa koko tämän oppitunnin ajan. Olet myös visualisoinut tiedot Matplotlibin avulla.
 
-Nyt olet valmis sukeltamaan syvemmälle koneoppimisen regressioon. Vaikka visualisointi auttaa ymmärtämään dataa, koneoppimisen todellinen voima tulee _mallien kouluttamisesta_. Mallit koulutetaan historiallisella datalla automaattisesti kaappaamaan datariippuvuuksia, ja ne antavat sinun ennustaa tuloksia uudelle datalle, jota malli ei ole nähnyt aiemmin.
+Nyt olet valmis perehtymään tarkemmin koneoppimisen regressioon. Visualisointi auttaa hahmottamaan dataa, mutta koneoppimisen todellinen voima perustuu _mallien kouluttamiseen_. Mallit koulutetaan aiempien tietojen avulla, jotta ne oppivat automaattisesti datan riippuvuudet. Niiden avulla voit ennustaa tuloksia uudelle datalle, jota malli ei ole aiemmin nähnyt.
 
-Tässä oppitunnissa opit lisää kahdesta regressiotyypistä: _peruslineaarisesta regressiosta_ ja _polynomiregressiosta_, sekä joitakin näiden tekniikoiden taustalla olevia matematiikkaan liittyviä asioita. Nämä mallit mahdollistavat kurpitsahintojen ennustamisen eri syötedatan perusteella.
+Tässä oppitunnissa opit lisää kahdesta regression tyypistä: _yksinkertaisesta lineaarisesta regressiosta_ ja _polynomisesta regressiosta_, sekä näiden menetelmien taustalla olevasta matematiikasta. Näiden mallien avulla voimme ennustaa kurpitsojen hintoja erilaisten syötetietojen perusteella. 
 
-[![ML for beginners - Understanding Linear Regression](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
+[![Koneoppimista aloittelijoille – lineaarisen regression ymmärtäminen](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsellaksesi lyhyen videon lineaarisesta regressiosta.
+> 🎥 Katso lyhyt yleiskatsaus lineaariseen regressioon napsauttamalla yllä olevaa kuvaa.
 
-> Koko tämän opetussuunnitelman ajan oletamme matemaattisen osaamisen olevan perustasoa, ja pyrimme tekemään aiheesta helposti lähestyttävän opiskelijoille eri aloilta, joten pidä silmällä huomautuksia, 🧮 laskelmakohtia, kaavioita ja muita oppimistyökaluja ymmärtämisen tueksi.
+> Tässä oppimateriaalissa oletamme, että matematiikan tuntemuksesi on vähäistä, ja pyrimme tekemään sisällöstä helposti lähestyttävää myös muilta aloilta tuleville opiskelijoille. Pidä siis silmällä huomautuksia, 🧮-laatikoita, kaavioita ja muita oppimista helpottavia välineitä.
 
 ### Esitiedot
 
-Sinun tulisi nyt olla perehtynyt tässä tarkasteltavan kurpitsadatan rakenteeseen. Se on valmiiksi ladattu ja esipuhdistettu tämän oppitunnin _notebook.ipynb_-tiedostossa. Tiedostossa kurpitsan hinta näytetään tynnyriltä uudessa aineistokehikossa. Varmista, että voit ajaa näitä muistikirjoja Visual Studio Codessa.
+Sinun pitäisi jo tuntea tutkimamme kurpitsadatan rakenne. Se on valmiiksi ladattu ja puhdistettu tämän oppitunnin _notebook.ipynb_ -tiedostoon. Tiedostossa kurpitsan hinta esitetään bushelia kohti uudessa datakehyksessä. Varmista, että voit suorittaa nämä muistikirjat Visual Studio Coden ytimissä.
 
-### Valmistelut
+### Valmistautuminen
 
-Muistutuksena: lataat tämän datan voidaksesi esittää sille kysymyksiä.
+Muistutuksena: lataat nämä tiedot, jotta voit esittää niille kysymyksiä. 
 
-- Milloin on paras aika ostaa kurpitsoja?  
-- Millaisen hinnan voin odottaa pienempien kurpitsojen myyntierästä?  
-- Kannattaako ne ostaa puolikkaan tynnyrin koreissa vai 1 1/9 tynnyrin laatikossa?  
-
+- Milloin kurpitsoja kannattaa ostaa? 
+- Mitä voin odottaa maksavani laatikollisesta minikurpitsoja?
+- Pitäisikö minun ostaa niitä puolen bushelin koreissa vai/1 1/9 bushelin laatikossa?
 Jatketaan tämän datan tutkimista.
 
-Edellisessä oppitunnissa loit Pandas-aineistokehyksen ja täytit sen osalla alkuperäistä aineistoa, jolla hinnat vakioitiin tynnyrin mukaan. Näin kuitenkin sait kerättyä vain noin 400 tietopistettä, ja vain syksyn kuukausilta.
+Edellisessä oppitunnissa loit Pandas-datakehyksen ja täytit sen osalla alkuperäisestä aineistosta sekä yhdenmukaistit hinnat bushelia kohti. Näin sait kuitenkin kerättyä vain noin 400 datapistettä, ja nekin koskivat vain syksyn kuukausia. 
 
-Katso läpi tämän oppitunnin mukana tulevan muistikirjan ladattu data. Data on ladattu esiin, ja pohjakuva hajontakaaviosta näyttää kuukausidatan. Ehkä voimme saada lisätietoa datan luonteesta puhdistamalla sitä lisää.
+Tutustu tämän oppitunnin oheiseen muistikirjaan valmiiksi ladattuihin tietoihin. Data on ladattu valmiiksi, ja alustava hajontakaavio näyttää kuukausitiedot. Ehkä saamme datasta hieman tarkemman kuvan puhdistamalla sitä lisää.
 
-## Lineaarinen regressioviiva
+## Lineaarinen regressiosuora
 
-Kuten opit Oppitunnissa 1, lineaarisen regressioharjoituksen tavoite on pystyä piirtämään viiva, jolla voi:
+Kuten opit oppitunnilla 1, lineaarisen regression tavoitteena on piirtää suora, jonka avulla voidaan:
 
-- **Näyttää muuttujien väliset suhteet**. Esittää muuttujien suhde.  
-- **Tehdä ennusteita**. Tehdä tarkkoja ennusteita, mihin uusi tietopiste sijoittuu suhteessa tuohon viivaan.
+- **Havainnollistaa muuttujien välisiä suhteita**. Havainnollistaa muuttujien välinen suhde
+- **Tehdä ennusteita**. Ennustaa tarkasti, mihin uusi datapiste sijoittuisi suhteessa kyseiseen suoraan. 
+ 
+Tämän tyyppinen suora piirretään tyypillisesti **pienimmän neliösumman regressiolla** . Termi ”pienimmän neliösumman” viittaa siihen, että mallin kokonaisvirhettä pyritään minimoimaan. Mittaamme jokaisen datapisteen kohdalla pystysuuntaisen etäisyyden (jota kutsutaan residuaaliksi) todellisen pisteen ja regressiosuoran välillä.  
 
-Yleensä **Vähimmän neliösumman regressiossa** piirretään juuri tällainen viiva. Termi "vähimmän neliösumma" tarkoittaa sitä, että pyritään minimoimaan mallin kokonaisvirhe. Jokaiselle datapisteelle mitataan pystysuora etäisyys (jota kutsutaan residuaaliksi) varsinaisen pisteen ja regressioviivan välillä.
+Neliöimme nämä etäisyydet kahdesta pääsyystä:  
 
-Nämä etäisyydet korotetaan toiseen potenssiin kahdesta syystä:
+1. **Suuruus suunnan sijaan:** Haluamme käsitellä virheitä −5 ja +5 samalla tavalla. Neliöiminen tekee kaikista arvoista positiivisia.  
 
-1. **Suuruus verrattuna suuntaan:** Haluamme käsitellä virheen -5 samankaltaisena kuin virheen +5. Neliöinti tekee kaikki arvot positiivisiksi.  
+2. **Poikkeavien havaintojen rankaiseminen:** Neliöiminen antaa suuremmille virheille enemmän painoarvoa ja saa suoran pysymään lähempänä kaukana olevia pisteitä.  
 
-2. **Poikkeamien rankaiseminen:** Neliöinti antaa suurempaa painoarvoa isommille virheille, pakottaen viivan pysymään lähempänä kaukana olevia pisteitä.
+Laskemme sitten kaikki nämä neliöidyt arvot yhteen. Tavoitteena on löytää juuri se suora, jolla summa on pienimmillään (eli mahdollisimman pieni arvo)— siitä tulee nimi ”pienimmän neliösumman menetelmä”.  
 
-Sitten lasketaan kaikkien näiden neliöityjen lukujen summa. Tavoitteena on löytää juuri sellainen viiva, jolla tämä summa on pienin mahdollinen – siitä termi "vähimmän neliösumman" johdettu nimi.
-
-> **🧮 Näytä minulle matematiikka**  
->  
-> Tämä viiva, jota kutsutaan _paras sovitusviiva_, voidaan ilmaista [kaavalla](https://en.wikipedia.org/wiki/Simple_linear_regression):  
->  
+> **🧮 Näytä matematiikka** 
+> 
+> Tämä suora, jota kutsutaan _parhaiten sopivaksi suoraksi_ voidaan esittää seuraavalla [yhtälöllä](https://en.wikipedia.org/wiki/Simple_linear_regression): 
+> 
 > ```
 > Y = a + bX
 > ```
->  
-> `X` on 'selittävä muuttuja'. `Y` on 'riippuva muuttuja'. Viivan kulmakerroin on `b` ja `a` on y-leikkaus, joka tarkoittaa `Y`-arvoa, kun `X = 0`.  
->  
->![kulmakertoimen laskeminen](../../../../translated_images/fi/slope.f3c9d5910ddbfcf9.webp)  
->  
-> Ensiksi lasketaan kulmakerroin `b`. Infografiikka: [Jen Looper](https://twitter.com/jenlooper)  
->  
-> Toisin sanoen, viitaten kurpitsadatan alkuperäiseen kysymykseen: "ennustetaan kurpitsan hinta tynnyriltä kuukauden mukaan", `X` tarkoittaisi hintaa ja `Y` myyntikuukautta.  
->  
->![kaavan täydentäminen](../../../../translated_images/fi/calculation.a209813050a1ddb1.webp)  
->  
-> Lasketaan `Y` arvo. Jos maksat noin 4 dollaria, silloin on huhtikuu! Infografiikka: [Jen Looper](https://twitter.com/jenlooper)  
->  
-> Viivan laskemiseen liittyvä matematiikka osoittaa viivan kulman, joka riippuu myös leikkauspisteestä eli missä kohtaa `Y` sijaitsee, kun `X = 0`.
->  
-> Voit tarkastella näiden arvojen laskentatapaa sivustolla [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html). Katso myös [tämä vähimmän neliösumman laskuri](https://www.mathsisfun.com/data/least-squares-calculator.html) nähdäksesi, miten lukujen arvot vaikuttavat viivaan.
+>
+> `X` on ”selittävä muuttuja”. `Y` on ”selitettävä muuttuja”. Suoran kulmakerroin on `b` ja `a` on y-akselin leikkauspiste, joka tarkoittaa muuttujan `Y` arvoa silloin, kun `X = 0`. 
+>
+>![laske kulmakerroin](../../../../translated_images/fi/slope.f3c9d5910ddbfcf9.webp)
+>
+> Laske ensin kulmakerroin `b`. Infografiikan tekijä [Jen Looper](https://twitter.com/jenlooper)
+>
+> Toisin sanoen, kun palaamme kurpitsadataan ja alkuperäiseen kysymykseemme ”ennusta kurpitsan hinta bushelia kohti kuukauden perusteella”, `X` tarkoittaisi hintaa ja `Y` tarkoittaisi myyntikuukautta. 
+>
+>![ratkaise yhtälö](../../../../translated_images/fi/calculation.a209813050a1ddb1.webp)
+>
+> Laske Y:n arvo. Jos hinta on noin $4, kyseessä täytyy olla huhtikuu! Infografiikan tekijä [Jen Looper](https://twitter.com/jenlooper)
+>
+> Suoran laskemisessa käytettävän matematiikan on huomioitava suoran kulmakerroin, joka riippuu myös vakiotermistä eli siitä, missä `Y` sijaitsee, kun `X = 0`.
+>
+> Voit tutustua näiden arvojen laskentatapaan sivustolla [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) . Tutustu myös sivustoon [tämä pienimmän neliösumman laskin](https://www.mathsisfun.com/data/least-squares-calculator.html) ja katso, miten lukuarvot vaikuttavat suoraan.
 
 ## Korrelaatio
 
-Yksi tärkeä termi on vielä ymmärtää: **Korrelaatiokerroin** annettujen X- ja Y-muuttujien välillä. Hajontakaaviolla (scatterplot) voi nopeasti havainnoida tätä kerrointa. Kaavio, jossa datapisteet sijoittuvat siististi yhdelle linjalle, on korkea korrelaatio, kun taas pisteet ovat hajallaan X:n ja Y:n välillä, korrelaatio on matala.
+Seuraavaksi on hyvä ymmärtää termi **korrelaatiokerroin** annettujen X- ja Y-muuttujien välillä. Voit hahmottaa tämän kertoimen nopeasti hajontakaaviosta. Siistiksi suoraksi asettuvat datapisteet osoittavat vahvaa korrelaatiota, kun taas X- ja Y-muuttujien välillä kaikkialle hajautuneet pisteet osoittavat heikkoa korrelaatiota.
 
-Hyvä lineaarinen regressiomalli on sellainen, jolla on korkea (lähempänä kuin 0:aa olevan 1:n suuruinen) korrelaatiokerroin vähimmän neliösumman regressiomenetelmällä piirrettynä.
+Hyvässä lineaarisessa regressiomallissa on korkea (lähempänä arvoa 1 kuin 0) korrelaatiokerroin, kun käytetään pienimmän neliösumman regressiomenetelmää ja regressiosuoraa.
 
-✅ Aja oppituntiin liittyvä muistikirja ja tarkastele kuukausi-hinta hajontakaaviota. Vaikuttaako kurpitsamyynnin kuukausin ja hinnan data korreloivan tiiviisti vai heikosti sen mukaan, miten visualisoit hajontakaavion? Muuttuuko se, jos käytät hienojakoisempaa mittaria kuin `Month`, esim. *vuoden päivää* (päivien määrää vuoden alusta)?
+✅ Suorita tämän oppitunnin oheinen muistikirja ja tarkastele Kuukauden ja hinnan hajontakaaviota. Näyttääkö kurpitsojen myyntihinnan ja kuukauden välinen yhteys hajontakaavion perusteella vahvalta vai heikolta? Muuttuuko tilanne, jos käytät tarkempaa mittaa kuin `Month`, esimerkiksi *vuodenpäivä* (eli vuoden alusta kuluneiden päivien määrä)?
 
-Alla oletamme, että olemme puhdistaneet datan ja saaneet `new_pumpkins`-aineistokehyksen, joka on lähellä seuraavaa:
+Alla olevassa koodissa oletamme, että olemme puhdistaneet datan ja saaneet datakehyksen nimeltä `new_pumpkins`, joka näyttää esimerkiksi tältä:
 
-ID | Month | DayOfYear | Variety | City | Package | Low Price | High Price | Price  
----|-------|-----------|---------|------|---------|-----------|------------|--------  
-70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364  
-71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636  
-72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636  
-73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 17.0 | 17.0 | 15.454545  
-74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
+Tunniste | Kuukausi | Vuodenpäivä | Lajike | Kaupunki | Pakkaus | Alin hinta | Ylin hinta | Hinta
+---|-------|-----------|---------|------|---------|-----------|------------|-------
+70 | 9 | 267 | PIIRAKKATYYPPI | BALTIMORE | 1 1/9 bushelin pahvilaatikot | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | PIIRAKKATYYPPI | BALTIMORE | 1 1/9 bushelin pahvilaatikot | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | PIIRAKKATYYPPI | BALTIMORE | 1 1/9 bushelin pahvilaatikot | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | PIIRAKKATYYPPI | BALTIMORE | 1 1/9 bushelin pahvilaatikot | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | PIIRAKKATYYPPI | BALTIMORE | 1 1/9 bushelin pahvilaatikot | 15.0 | 15.0 | 13.636364
 
-> Data on puhdistettu ja se löytyy [`notebook.ipynb`](notebook.ipynb)-tiedostosta. Olemme suorittaneet samat puhdistustoimet kuin edellisessä oppitunnissa, ja laskeneet `DayOfYear`-sarakkeen seuraavalla lausekkeella:
+> Datan puhdistamiseen käytettävä koodi on saatavilla tiedostossa [`notebook.ipynb`](notebook.ipynb). Puhdistimme datan samoin kuin edellisessä oppitunnissa ja laskimme `DayOfYear` -sarakkeen seuraavalla lausekkeella: 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
-  
-Nyt kun ymmärrät lineaarisen regression taustalla olevan matematiikan, luodaan regressiomalli nähdäksesi, voimmeko ennustaa, millainen kurpitsapakkaus antaa parhaat kurpitsahinnat. Joku, joka ostaa kurpitsoja juhlapyhän koristeeksi, haluaisi tietää tämän optimoidakseen ostoksensa.
+
+Nyt kun ymmärrät lineaarisen regression taustalla olevan matematiikan, luodaan regressiomalli ja selvitetään, voimmeko ennustaa, minkä kurpitsapakkauksen kurpitsoilla on paras hinta. Joku, joka ostaa kurpitsoja pyhäpäivän kurpitsaviljelmää varten, saattaa haluta näitä tietoja voidakseen optimoida viljelmälle ostettavat kurpitsapakkaukset.
 
 ## Korrelaation etsiminen
 
-[![ML for beginners - Looking for Correlation: The Key to Linear Regression](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
+[![Koneoppimista aloittelijoille – korrelaation etsiminen: lineaarisen regression avain](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 Klikkaa yllä olevaa kuvaa lyhyen videon katsomiseksi korrelaatiosta.
+> 🎥 Katso lyhyt yleiskatsaus korrelaatioon napsauttamalla yllä olevaa kuvaa.
 
-Edellisessä oppitunnissa olet varmaankin nähnyt, että eri kuukausien keskimääräinen hinta näyttää tältä:
+Olet luultavasti huomannut edellisen oppitunnin perusteella, että eri kuukausien keskihinnat näyttävät tältä:
 
-<img alt="Kuukausittainen keskihinta" src="../../../../translated_images/fi/barchart.a833ea9194346d76.webp" width="50%"/>
+<img alt="Average price by month" src="../../../../translated_images/fi/barchart.a833ea9194346d76.webp" width="50%"/>
 
-Tämä viittaa siihen, että korrelaatiota pitäisi löytyä, ja voimme kokeilla lineaarisen regression mallia ennustamaan suhdetta `Month` ja `Price` välillä tai `DayOfYear` ja `Price` välillä. Tässä on hajontakaavio, joka näyttää jälkimmäisen suhteen:
+Tämä viittaa siihen, että muuttujien välillä saattaa olla jonkin verran korrelaatiota. Voimme kokeilla lineaarisen regressiomallin kouluttamista ennustamaan muuttujien `Month` ja `Price`välistä yhteyttä tai muuttujien `DayOfYear` ja `Price`välistä yhteyttä. Tässä hajontakaaviossa näkyy jälkimmäinen yhteys:
 
-<img alt="Hajontakaavio: hinta vs. vuoden päivä" src="../../../../translated_images/fi/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/fi/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-Tutkitaan korrelaatiota `corr`-funktiolla:
+Katsotaan, onko muuttujien välillä korrelaatiota käyttämällä `corr` funktiota:
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
-  
-Näyttää siltä, että korrelaatio on melko pieni, noin -0.15 kuukausittain ja -0.17 vuoden päivä -sarakkeen mukaan, mutta saattaa olla toinen tärkeä suhde. Näyttää siltä, että eri kurpitsalajikkeiden hinnat muodostavat erilaisia klustereita. Vahvistaaksesi tämän, piirretään kukin kurpitsaluokka eri värillä. Kun annamme `ax`-parametrin `scatter`-funktiolle, voimme piirtää kaikki pisteet samaan kuvaajaan:
+
+Korrelaatio näyttää olevan melko heikko: `Month` -0,15 ja `DayOfYear`-0,17. Hinnat saattavat kuitenkin liittyä johonkin muuhun tärkeään tekijään. Näyttää siltä, että eri kurpitsalajikkeita vastaavat erilaiset hintaryhmät. Vahvistetaan tämä hypoteesi piirtämällä kunkin kurpitsaluokan pisteet eri värillä. Kun välitämme `ax` parametrin `scatter` piirtämisfunktiolle, voimme esittää kaikki pisteet samassa kaaviossa:
 
 ```python
 ax=None
@@ -140,75 +139,75 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     df = new_pumpkins[new_pumpkins['Variety']==var]
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
-  
-<img alt="Hajontakaavio: hinta vs. vuoden päivä, värikoodattu lajikkeen mukaan" src="../../../../translated_images/fi/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-Tutkimuksemme viittaa siihen, että lajike vaikuttaa kokonaishintaan enemmän kuin todellinen myyntipäivä. Näemme tämän myös palkkikaaviolla:
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/fi/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
+
+Tutkimuksemme viittaa siihen, että lajike vaikuttaa kokonaishintaan enemmän kuin varsinainen myyntipäivä. Tämä näkyy pylväskaaviosta:
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
-  
-<img alt="Palkkikaavio: hinta lajikkeen mukaan" src="../../../../translated_images/fi/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-Keskitytään hetkeksi vain yhteen kurpitsalajikkeeseen, piirakkatyyppeihin, ja katsotaan, miten myyntipäivä vaikuttaa hintaan:
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/fi/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
+
+Tarkastellaan nyt vain yhtä kurpitsalajiketta, piirakkakurpitsaa, ja katsotaan, miten päivämäärä vaikuttaa hintaan:
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="Hajontakaavio: hinta vs. vuoden päivä piirakkalajike" src="../../../../translated_images/fi/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" />
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/fi/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-Jos nyt lasketaan korrelaatio `Price` ja `DayOfYear` välillä käyttäen `corr`-funktiota, saamme noin `-0.27` – mikä tarkoittaa, että ennustavan mallin kouluttaminen on perusteltua.
+Jos nyt laskemme korrelaation muuttujien `Price` ja `DayOfYear` välillä käyttäen `corr` funktiota, saamme suunnilleen tulokseksi `-0.27` — mikä tarkoittaa, että ennustemallin kouluttaminen on järkevää.
 
-> Ennen lineaarisen regressiomallin kouluttamista on tärkeää varmistaa, että datamme on puhdasta. Lineaarinen regressio ei toimi hyvin puuttuvien arvojen kanssa, joten on järkevää poistaa kaikki tyhjät solut:
+> Ennen lineaarisen regressiomallin kouluttamista on tärkeää varmistaa, että data on puhdasta. Lineaarinen regressio ei toimi hyvin puuttuvien arvojen kanssa, joten tyhjät solut kannattaa poistaa:
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
-  
-Toinen tapa voisi olla täyttää nämä tyhjät arvot sarakkeen keskiarvolla.
+
+Vaihtoehtoisesti tyhjät arvot voisi täyttää vastaavan sarakkeen keskiarvolla.
 
 ## Yksinkertainen lineaarinen regressio
 
-[![ML for beginners - Linear and Polynomial Regression using Scikit-learn](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
+[![Koneoppimista aloittelijoille – lineaarinen ja polynominen regressio Scikit-learnin avulla](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-> 🎥 Klikkaa yllä olevaa kuvaa lyhyen videon katsomiseksi lineaarisesta ja polynomiregressiosta.
+> 🎥 Katso lyhyt yleiskatsaus lineaariseen ja polynomiseen regressioon napsauttamalla yllä olevaa kuvaa.
 
-Kouluttaaksemme lineaarisen regressiomallimme käytämme **Scikit-learn**-kirjastoa.
+Lineaarisen regressiomallin kouluttamiseen käytämme **Scikit-learn** -kirjastoa.
 
 ```python
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
-  
-Aloitamme erottamalla syötearvot (ominaisuudet) ja odotetun tuloksen (tunniste) erillisiin numpy-taulukoihin:
+
+Aloitamme erottamalla syötearvot eli (ominaisuudet) ja odotetun tuloksen eli (tunnisteen) omiksi numpy-taulukoikseen:
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
-  
-> Huomaa, että meidän oli tehtävä `reshape` syötedatalle, jotta Linear Regression -paketti ymmärtäisi sen oikein. Lineaarinen regressio odottaa 2-ulotteista taulukkoa syötteenä, jossa jokainen rivin alkio vastaa syöteominaisuuksien vektoria. Meidän tapauksessamme, koska syötteitä on vain yksi, tarvitsemme N&times;1-ulotteisen taulukon, missä N on datasetin koko.
 
-Seuraavaksi meidän tulee jakaa data opetus- ja testiaineistoihin, jotta voimme validoida mallin kouluttamisen jälkeen:
+> Huomaa, että meidän piti muuntaa syötedata `reshape` -muotoon, jotta lineaarisen regression paketti osaisi käsitellä sen oikein. Lineaarinen regressio odottaa syötteeksi 2D-taulukkoa, jossa jokainen rivi vastaa syöteominaisuuksien vektoria. Koska meillä on vain yksi syöte, tarvitsemme taulukon, jonka muoto on N&times;× 1, missä N on aineiston koko.
+
+Seuraavaksi data on jaettava opetus- ja testiaineistoihin, jotta voimme validoida mallimme koulutuksen jälkeen:
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
-  
-Lopuksi varsinainen lineaarisen regression kouluttaminen vaatii vain kaksi koodiriviä. Määrittelemme `LinearRegression`-objektin ja koulutamme sen datalla `fit`-metodilla:
+
+Lopuksi varsinaisen lineaarisen regressiomallin kouluttamiseen tarvitaan vain kaksi koodiriviä. Määritämme `LinearRegression` -olion ja sovitamme sen dataamme käyttämällä `fit` menetelmää:
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-`LinearRegression`-olio `fit`-metodin suorittamisen jälkeen sisältää kaikki regressiokertoimet, joihin pääsee käsiksi `.coef_`-ominaisuudella. Tapauksessamme on vain yksi kerroin, jonka pitäisi olla noin `-0.017`. Tämä tarkoittaa, että hinnat näyttävät laskevan hieman ajan myötä, mutta eivät liian paljon, noin 2 senttiä päivässä. Voimme myös päästä käsiksi regressiolinjan leikkauspisteeseen Y-akselin kanssa käyttämällä `lin_reg.intercept_`-arvoa – se on tapauksessamme noin `21`, mikä osoittaa hinnan vuoden alussa.
+Mallin `LinearRegression` objekti sovituksen `fit`jälkeen sisältää kaikki regression kertoimet, joita voi käyttää `.coef_` -ominaisuuden avulla. Tässä tapauksessa kerroin on vain yksi, ja sen pitäisi olla noin `-0.017`. Tämä tarkoittaa, että hinnat näyttävät laskevan ajan myötä hieman, mutta eivät kovin paljon: noin 2 senttiä päivässä. Voimme myös hakea regression ja Y-akselin leikkauspisteen käyttämällä `lin_reg.intercept_` -ominaisuutta. Arvo on noin `21` tässä tapauksessa, mikä kertoo hinnan vuoden alussa.
 
-Näyttääksemme, kuinka tarkka mallimme on, voimme ennustaa hintoja testidatalla ja mitata sitten, kuinka lähellä ennusteemme ovat odotettuja arvoja. Tämä voidaan tehdä juurikin neliöllisten virheiden keskiarvon neliöjuuren (RMSE) avulla, joka on kaikkien odotettujen ja ennustettujen arvojen neliöllisten erojen keskiarvon neliöjuuri.
+Mallin tarkkuutta voi arvioida ennustamalla hinnat testiaineistolle ja mittaamalla, kuinka lähellä ennusteet ovat odotettuja arvoja. Tämän voi tehdä neliövirheen keskiarvon neliöjuurella (RMSE) -mittarilla, joka on kaikkien odotettujen ja ennustettujen arvojen erotusten neliöiden keskiarvon neliöjuuri.
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -217,15 +216,15 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-Virheemme näyttää olevan noin 2 pistettä, mikä on ~17%. Ei kovin hyvä. Toinen mallin laadun mittari on **määrityskerroin**, jonka saamme näin:
+Virhe näyttää olevan noin 2 pistettä eli ~17 %. Ei kovin hyvä tulos. Toinen mallin laadun mittari on **selitysaste**, , jonka voi laskea näin:
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-Jos arvo on 0, se tarkoittaa, että malli ei ota syötedataa huomioon ja toimii *huonona lineaarisena ennustajana*, joka on yksinkertaisesti tuloksen keskiarvo. Arvo 1 tarkoittaa, että voimme täydellisesti ennustaa kaikki odotetut tulokset. Tapauksessamme kerroin on noin 0.06, mikä on melko matala.
+Jos arvo on 0, malli ei ota syötedataa huomioon, vaan toimii *huonoimpana lineaarisena ennustimena*, , joka on yksinkertaisesti tuloksen keskiarvo. Arvo 1 tarkoittaa, että voimme ennustaa kaikki odotetut tulokset täydellisesti. Tässä tapauksessa kerroin on noin 0,06, mikä on melko vähän.
 
-Voimme myös piirtää testidatan yhdessä regressioviivan kanssa nähdäksesi paremmin, miten regressio toimii tapauksessamme:
+Voimme myös piirtää testidatan ja regressiosuoran yhdessä, jotta regressio toimii tässä tapauksessa havainnollisemmin:
 
 ```python
 plt.scatter(X_test,y_test)
@@ -234,19 +233,19 @@ plt.plot(X_test,pred)
 
 <img alt="Linear regression" src="../../../../translated_images/fi/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
 
-## Polynominen regressio
+## Polynomiregressio
 
-Toinen lineaarisen regression muoto on polynominen regressio. Vaikka joskus muuttujien välillä on lineaarinen suhde – mitä suurempi kurpitsa tilavuudeltaan, sitä korkeampi hinta – joskus nämä suhteet eivät ole suoraan tasossa tai suoralla viivalla esitettävissä.
+Toinen lineaarisen regression tyyppi on polynomiregressio. Muuttujien välillä on toisinaan lineaarinen yhteys – mitä suurempi kurpitsa on tilavuudeltaan, sitä korkeampi on sen hinta – mutta toisinaan tällaista yhteyttä ei voi esittää tasona tai suorana. 
 
-✅ Tässä on [jotakin lisää esimerkkejä](https://online.stat.psu.edu/stat501/lesson/9/9.8) datasta, jossa polynomista regressiota voisi käyttää.
+✅ Tässä on [lisää esimerkkejä](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) datasta, johon voisi käyttää polynomiregressiota
 
-Katso vielä uudestaan suhdetta Päivämäärä ja Hinta. Näyttääkö tämä hajontakaavio siltä, että se pitäisi välttämättä analysoida suoralla viivalla? Eikö hinta voi vaihdella? Tässä tapauksessa voit kokeilla polynomista regressiota.
+Tarkastele uudelleen päivämäärän ja hinnan välistä yhteyttä. Näyttääkö hajontakaavio siltä, että sitä pitäisi välttämättä analysoida suoralla? Eivätkö hinnat voi vaihdella? Tässä tapauksessa voit kokeilla polynomiregressiota.
 
-✅ Polynomit ovat matemaattisia lausekkeita, jotka voivat sisältää yhden tai useamman muuttujan ja kertoimen.
+✅ Polynomit ovat matemaattisia lausekkeita, jotka voivat sisältää yhden tai useamman muuttujan ja kertoimen
 
-Polynominen regressio luo kaarevan viivan sopimaan paremmin ei-lineaariseen dataan. Tapauksessamme, jos lisätään syötteeksi neliöity `DayOfYear`-muuttuja, voimme sovittaa datan paraabelikäyrällä, jolla on minimi tietyn vuodenhetken kohdalla.
+Polynomiregressio muodostaa kaarevan viivan, joka sovittuu paremmin epälineaariseen dataan. Tässä tapauksessa, jos lisäämme syötedataan muuttujan neliön `DayOfYear` muuttujan, voimme sovittaa dataan paraabelin, jonka minimi on jossakin vuoden vaiheessa.
 
-Scikit-learn sisältää hyödyllisen [pipeline-rajapinnan](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) erilaisten datankäsittelyvaiheiden yhdistämiseksi. **Pipeline** on ketju **estimaattoreita**. Tapauksessamme luomme pipeline:n, joka ensin lisää polynomiset piirteet malliin ja sen jälkeen opettaa regression:
+Scikit-learn sisältää kätevän [pipeline-rajapinnan](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) datan käsittelyn eri vaiheiden yhdistämiseen. A **pipeline** on ketju **estimaattoreita**. . Tässä tapauksessa luomme pipelinen, joka lisää ensin malliin polynomipiirteet ja kouluttaa sitten regression:
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -257,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-Käyttäminen `PolynomialFeatures(2)` tarkoittaa, että otamme mukaan kaikki toisen asteen polynomit syötedatasta. Meidän tapauksessamme se tarkoittaa vain `DayOfYear`<sup>2</sup>, mutta jos olisi kaksi syötemuuttujaa X ja Y, se lisäisi termit X<sup>2</sup>, XY ja Y<sup>2</sup>. Voimme myös käyttää korkeampia asteen polynomeja, jos haluamme.
+Käyttämällä `PolynomialFeatures(2)` voimme sisällyttää kaikki syötedatan toisen asteen polynomit. Tässä tapauksessa se tarkoittaa vain `DayOfYear`<sup>2</sup>, mutta jos syötemuuttujia on kaksi, X ja Y, mukaan tulee myös X<sup>2</sup>, XY ja Y<sup>2</sup>. Voimme halutessamme käyttää myös korkeamman asteen polynomeja.
 
-Pipelineja voidaan käyttää samalla tavalla kuin alkuperäistä `LinearRegression`-oliota, eli voimme `fit`-kutsua pipelineen ja käyttää sitten `predict` ennusteiden saamiseksi:
+Pipelineja voi käyttää samalla tavalla kuin alkuperäistä `LinearRegression` objektia, eli voimme `fit` pipelinella ja käyttää sitten `predict` ennustetulosten saamiseen:
 
 ```python
 pred = pipeline.predict(X_test)
@@ -271,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Piirtääksemme sujuvan likimääräiskäyrän käytämme `np.linspace`-funktiota luomaan tasaisesti jakautuneen syötealueen, sen sijaan että piirrämme suoraan järjestämättömälle testidatalle (joka tuottaisi siksak-viivan):
+Tasaisen approksimaatiokäyrän piirtämiseen käytämme `np.linspace` luodaksemme tasavälisen joukon syötearvoja sen sijaan, että piirtäisimme käyrän suoraan järjestämättömän testidatan perusteella (— se tuottaisi siksak-viivan):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -281,40 +280,40 @@ plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
 
-Tässä on kuvaaja, jossa näkyy testidata ja likimääräiskäyrä:
+Tässä on kuvaaja, jossa näkyvät testidata ja approksimaatiokäyrä:
 
 <img alt="Polynomial regression" src="../../../../translated_images/fi/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-Polynomista regressiota käyttämällä saamme hieman alhaisemman RMSE:n ja korkeamman määrityskertoimen, mutta ei merkittävästi. Meidän on otettava huomioon myös muita piirteitä!
+Polynomiregressiolla saamme hieman pienemmän RMSE-arvon ja suuremman selitysasteen, mutta ero ei ole merkittävä. Meidän on otettava huomioon muitakin piirteitä!
 
-> Voit nähdä, että kurpitsojen hinnat ovat alhaisimmillaan jossain Halloweeniin aikaan. Miten selität tämän?
+> Voit nähdä, että kurpitsojen hinnat ovat alimmillaan suunnilleen halloweenin aikaan. Miten selität tämän? 
 
-🎃 Onneksi olkoon, juuri loit mallin, joka voi auttaa ennustamaan kurpitsapiirakan hintoja. Voit luultavasti toistaa saman prosessin kaikille kurpistyyppien lajikkeille, mutta se olisi työlästä. Opitaan nyt, miten otamme kurpitsalajikkeet mukaan malliin!
+🎃 Onnittelut! Loit juuri mallin, joka auttaa ennustamaan piirakkakurpitsojen hintaa. Voit luultavasti toistaa saman menettelyn kaikille kurpitsatyypeille, mutta se olisi työlästä. Opetellaan nyt ottamaan kurpitsan lajike huomioon mallissamme!
 
 ## Kategoriset piirteet
 
-Ihanteellisessa maailmassa haluamme pystyä ennustamaan hintoja eri kurpitsalajikkeille samalla mallilla. Kuitenkin `Variety`-sarake poikkeaa hieman esimerkiksi `Month`-sarakkeesta, koska se sisältää ei-numeerisia arvoja. Tällaisia sarakkeita kutsutaan **kategorisiksi**.
+Ihannetapauksessa haluamme ennustaa eri kurpitsalajikkeiden hintoja samalla mallilla. Kuitenkin `Variety` sarake poikkeaa hieman esimerkiksi sarakkeista `Month`, koska se sisältää muita kuin numeerisia arvoja. Tällaisia sarakkeita kutsutaan **kategorisiksi**.
 
-[![ML aloittelijoille - Kategoristen piirteiden ennusteet lineaarisella regressiolla](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML aloittelijoille - Kategoristen piirteiden ennusteet lineaarisella regressiolla")
+[![Koneoppimista aloittelijoille – kategoristen piirteiden ennustaminen lineaarisella regressiolla](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi lyhyen opetusvideon kategoristen piirteiden käytöstä.
+> 🎥 Katso yllä olevasta kuvasta lyhyt videoesittely kategoristen piirteiden käytöstä.
 
-Tässä näkyy, miten keskihinta riippuu kurpitsalajikkeesta:
+Tässä näet, miten keskihinta riippuu lajikkeesta:
 
 <img alt="Average price by variety" src="../../../../translated_images/fi/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-Ottamaan lajikkeet huomioon meidän täytyy ensin muuntaa ne numeeriseen muotoon eli **enkoodata**. On olemassa useita tapoja tehdä se:
+Jotta lajike voidaan ottaa huomioon, meidän on ensin muunnettava se numeeriseen muotoon eli **koodattava** se. Tähän on useita tapoja:
 
-* Yksinkertainen **numeerinen enkoodaus** luo taulukon eri lajikkeista ja korvaa lajikenimen indeksillä taulukossa. Tämä ei ole paras ratkaisu lineaariselle regressiolle, koska lineaarinen regressio käyttää indeksin numeerista arvoa ja lisää sen tulokseen kerrottuna jollakin kertoimella. Tapauksessamme indeksin numeron ja hinnan suhde ei ole lineaarinen, vaikka indeksit olisi järjestetty jollain tavalla.
-* **One-hot-enkoodaus** korvaa `Variety`-sarakkeen neljällä eri sarakkeella, yksi kullekin lajikkeelle. Kukin sarake sisältää `1` jos rivi on kyseistä lajiketta, ja `0` muuten. Tämä tarkoittaa, että lineaarisessa regressiossa on neljä kerrointa, yksi kullekin kurpitsalajikkeelle, jotka vastaavat "aloitushintaa" (tai oikeammin "lisähintaa") kyseiselle lajikkeelle.
+* Yksinkertaisessa **numeerisessa koodauksessa** muodostetaan taulukko eri lajikkeista ja korvataan sitten lajikkeen nimi sen indeksillä taulukossa. Tämä ei ole paras ratkaisu lineaariseen regressioon, sillä lineaarinen regressio käyttää indeksin varsinaista numeerista arvoa ja lisää sen tulokseen jonkin kertoimen kanssa kerrottuna. Tässä tapauksessa indeksinumeron ja hinnan välinen yhteys on selvästi epälineaarinen, vaikka varmistaisimme, että indeksit on järjestetty tietyllä tavalla.
+* **Yksi-kuumakoodauksessa** sarake korvataan neljällä eri sarakkeella, yksi kutakin lajiketta kohti. Kukin sarake sisältää arvon `Variety` , jos kyseinen rivi kuuluu tiettyyn lajikkeeseen, ja arvon `1` muussa tapauksessa. Lineaarisessa regressiossa on siis neljä kerrointa, yksi kutakin kurpitsalajiketta kohti. Ne määrittävät kyseisen lajikkeen "aloitushinnan" `0` tai oikeammin "lisähinnan" (kyseiselle lajikkeelle.) Alla oleva koodi näyttää, miten lajikkeen voi koodata yksi-kuumakoodauksella:
 
-Alla oleva koodi näyttää, miten lajikkeen voi one-hot-enkoodata:
+TUNNUS
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
 ```
 
- ID | FAIRYTALE | MINIATURE | MIXED HEIRLOOM VARIETIES | PIE TYPE
+ FAIRYTALE | MINIATURE | MIXED HEIRLOOM VARIETIES | PIE TYPE | Jotta voimme kouluttaa lineaarisen regression käyttämällä syötteenä yksi-kuumakoodattua lajiketta, meidän tarvitsee vain alustaa
 ----|-----------|-----------|--------------------------|----------
 70 | 0 | 0 | 0 | 1
 71 | 0 | 0 | 0 | 1
@@ -325,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-Lineaarisen regression kouluttamiseksi one-hot-enkoodatulla lajikkeella syötteenä, meidän tarvitsee vain laittaa `X` ja `y` oikein:
+ja `X` data oikein: `y` Loppuosa koodista on sama kuin edellä käyttämämme lineaarisen regression koulutuksessa. Jos kokeilet sitä, huomaat, että neliövirheen keskiarvo on suunnilleen sama, mutta selitysaste on paljon suurempi
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-Muuten koodi on sama kuin yllä käyttämämme lineaarisen regression opettamiseen. Kun kokeilet tätä, huomaat, että neliöllinen virhe on noin sama, mutta määrityskerroin kohoaa noin 77 %:iin. Vielä tarkempia ennusteita varten voimme ottaa huomioon useampia kategorisia piirteitä sekä numeerisia piirteitä, kuten `Month` tai `DayOfYear`. Saadaksemme yhden suuren piirrejoukon voimme käyttää `join`-metodia:
+. Ennusteiden tarkkuutta voi parantaa entisestään ottamalla huomioon lisää kategorisia piirteitä sekä numeerisia piirteitä, kuten (~77%)tai `Month` . Yhden laajan piirretaulukon muodostamiseen voimme käyttää `DayOfYear`Tässä otamme huomioon myös `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -342,31 +341,31 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-Tässä otamme myös huomioon `City` ja `Package`-tyypin, mikä antaa RMSE-arvoksi 2.84 (10.5%) ja määrityskertoimeksi 0.94!
+ja `City` -tyypin, jolloin RMSE on 2,84 `Package` ja selitysaste 0,94 (10.5%)Kootaan kaikki yhteen!
 
-## Kaiken yhdistäminen
+## Parhaan mallin luomiseksi voimme käyttää yhdistettyä
 
-Parhaan mallin tekemiseksi voimme käyttää yhdistettyä (one-hot-enkoodattua kategorista + numeerista) dataa yllä olevasta esimerkistä yhdessä polynomisen regression kanssa. Tässä on valmiiksi koottu koodi:
+edellä olevan esimerkin yksi-kuumakoodattua kategorista ja numeerista (dataa yhdessä polynomiregression kanssa. Tässä on koko koodi käyttöösi:) Tällä pitäisi saada paras mahdollinen selitysaste, lähes 97 %, ja RMSE = 2,23
 
 ```python
-# aseta koulutusdata
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# tee koulutus- ja testijakauma
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# asenna ja kouluta putkisto
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# ennusta tulokset testidatalle
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# laske RMSE ja selitysaste
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
@@ -374,36 +373,36 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-Tämän pitäisi antaa meille paras määrityskerroin lähes 97% ja RMSE-arvo 2.23 (~8% ennustetarkkuus).
+8 %:n ennustevirhe (~Malli).
 
-| Malli | RMSE | Määritys |
-|-------|-----|---------|
-| `DayOfYear` Lineaarinen | 2.77 (17.2%) | 0.07 |
-| `DayOfYear` Polynominen | 2.73 (17.0%) | 0.08 |
-| `Variety` Lineaarinen | 5.24 (19.7%) | 0.77 |
-| Kaikki piirteet Lineaarinen | 2.84 (10.5%) | 0.94 |
-| Kaikki piirteet Polynominen | 2.23 (8.25%) | 0.97 |
+| RMSE | Selitysaste | Lineaarinen |
+|-------|-----|---------------|
+| `DayOfYear` Polynominen | 2.77 (17.2%) | 0.07 |
+| `DayOfYear` Lineaarinen | 2.73 (17.0%) | 0.08 |
+| `Variety` Kaikki piirteet, lineaarinen | 5.24 (19.7%) | 0.77 |
+| Kaikki piirteet, polynominen | 2.84 (10.5%) | 0.94 |
+| 🏆 Hienoa työtä | 2.23 (8.25%) | 0.97 |
 
-🏆 Hienoa työtä! Loit neljä regressiomallia yhdessä oppitunnissa ja paransit mallin laatua 97 %:iin. Regressio-opin lopussa opit logistisesta regressiosta, jolla voidaan luokitella kategoriat.
+Loit yhden oppitunnin aikana neljä regressiomallia ja paransit mallin laatua 97 prosenttiin. Regression viimeisessä osiossa opit logistista regressiota, jonka avulla luokitellaan kategorioita.! 🚀 Haaste 
 
 ---
-## 🚀Haaste
+## Kokeile muistikirjassa useita eri muuttujia ja tarkastele, miten korrelaatio liittyy mallin tarkkuuteen.
 
-Testaa tässä muistikirjassa useita eri muuttujia nähdäksesi, miten korrelaatio vaikuttaa mallin tarkkuuteen.
+Oppitunnin jälkeinen tietovisa
 
-## [Luentokerran testi](https://ff-quizzes.netlify.app/en/ml/)
+## [Kertaus ja itseopiskelu](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## Kertaus ja itsenäinen opiskelu
+## Tässä oppitunnissa opimme lineaarista regressiota. On olemassa myös muita tärkeitä regressiotyyppejä. Lue vaiheittaisista menetelmistä sekä Ridge-, Lasso- ja Elasticnet-menetelmistä. Hyvä kurssi aiheeseen perehtymiseen on
 
-Tässä oppitunnissa opimme lineaarisesta regressiosta. On myös muita tärkeitä regressiotyyppejä. Lue stepwise-, ridge-, lasso- ja elasticnet-menetelmistä. Hyvä kurssi oppimiseen on [Stanfordin tilastollisen oppimisen kurssi](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning).
+Stanfordin tilastollisen oppimisen kurssi [Tehtävä](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
-## Tehtävä
+## Rakenna malli 
 
-[Laadi malli](assignment.md)
+[Rakenna malli](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Pyrimme tarkkuuteen, mutta ole hyvä ja huomioi, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä pidetään virallisena lähteenä. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tästä käännöksestä johtuvista väärinkäsityksistä tai virhetulkinnoista.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

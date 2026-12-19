@@ -1,32 +1,32 @@
 # Vytvořte webovou aplikaci pro doporučování kuchyní
 
-V této lekci vytvoříte klasifikační model pomocí některých technik, které jste se naučili v předchozích lekcích, a s využitím datasetu lahodných kuchyní, který byl použit v celém tomto seriálu. Navíc vytvoříte malou webovou aplikaci, která bude používat uložený model, využívající webový runtime Onnx.
+V této lekci vytvoříte klasifikační model pomocí některých technik, které jste se naučili v předchozích lekcích, a chutné datové sady kuchyní používané v celé této sérii. Kromě toho vytvoříte malou webovou aplikaci, která bude využívat uložený model prostřednictvím webového běhového prostředí Onnx.
 
-Jedním z nejpraktičtějších využití strojového učení je vytváření doporučovacích systémů, a dnes můžete udělat první krok tímto směrem!
+Jedním z nejužitečnějších praktických využití strojového učení je vytváření doporučovacích systémů a dnes můžete udělat první krok tímto směrem!
 
-[![Prezentace této webové aplikace](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![Ukázka této webové aplikace](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Klikněte na obrázek výše pro video: Jen Looper vytváří webovou aplikaci s klasifikovanými daty o kuchyních
+> 🎥 Kliknutím na obrázek výše spustíte video: Jen Looper vytváří webovou aplikaci pomocí klasifikovaných údajů o kuchyních
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
 V této lekci se naučíte:
 
-- Jak vytvořit model a uložit ho jako Onnx model
-- Jak použít Netron k inspekci modelu
-- Jak použít váš model ve webové aplikaci pro inference
+- Jak vytvořit model a uložit ho jako model Onnx
+- Jak pomocí nástroje Netron prozkoumat model
+- Jak použít model k odvozování ve webové aplikaci
 
 ## Vytvořte svůj model
 
-Vytváření aplikovaných systémů strojového učení je důležitou součástí využívání těchto technologií pro vaše obchodní systémy. Modely můžete použít ve svých webových aplikacích (a tím je použít v offline režimu, pokud je to potřeba) pomocí Onnx.
+Vytváření systémů strojového učení pro praktické využití je důležitou součástí zapojování těchto technologií do firemních systémů. Modely můžete používat ve svých webových aplikacích (a v případě potřeby je tak používat v offline prostředí) pomocí Onnx.
 
-V [předchozí lekci](../../3-Web-App/1-Web-App/README.md) jste vytvořili regresní model o pozorování UFO, "picklovali" ho a použili ho v aplikaci Flask. Zatímco tato architektura je velmi užitečná, jedná se o full-stack Python aplikaci, a vaše požadavky mohou zahrnovat použití JavaScriptové aplikace.
+V [předchozí lekci](../../3-Web-App/1-Web-App/README.md)jste vytvořili regresní model o pozorováních UFO, „serializovali“ ho a použili ve Flaskové aplikaci. Tuto architekturu je užitečné znát, jde však o plnohodnotnou aplikaci v Pythonu a vaše požadavky mohou zahrnovat použití aplikace v JavaScriptu. 
 
-V této lekci můžete vytvořit základní systém založený na JavaScriptu pro inference. Nejprve však musíte natrénovat model a převést ho pro použití s Onnx.
+V této lekci můžete vytvořit základní systém pro odvozování založený na JavaScriptu. Nejprve však musíte natrénovat model a převést ho pro použití s Onnx.
 
-## Cvičení - natrénujte klasifikační model
+## Cvičení – natrénování klasifikačního modelu
 
-Nejprve natrénujte klasifikační model pomocí vyčištěného datasetu kuchyní, který jsme použili.
+Nejprve natrénujte klasifikační model pomocí vyčištěné datové sady kuchyní, kterou jsme použili. 
 
 1. Začněte importem užitečných knihoven:
 
@@ -35,23 +35,23 @@ Nejprve natrénujte klasifikační model pomocí vyčištěného datasetu kuchyn
     import pandas as pd 
     ```
 
-    Potřebujete '[skl2onnx](https://onnx.ai/sklearn-onnx/)', aby vám pomohl převést váš Scikit-learn model do formátu Onnx.
+    Budete potřebovat '[skl2onnx](https://onnx.ai/sklearn-onnx/)' pro převod modelu Scikit-learn do formátu Onnx.
 
-1. Poté pracujte s daty stejným způsobem jako v předchozích lekcích, načtením CSV souboru pomocí `read_csv()`:
+1. Poté pracujte s daty stejně jako v předchozích lekcích: načtěte soubor CSV pomocí `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Odstraňte první dva nepotřebné sloupce a uložte zbývající data jako 'X':
+1. Odstraňte první dva nepotřebné sloupce a zbývající data uložte jako „X“:
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Uložte štítky jako 'y':
+1. Štítky uložte jako „y“:
 
     ```python
     y = data[['cuisine']]
@@ -59,9 +59,9 @@ Nejprve natrénujte klasifikační model pomocí vyčištěného datasetu kuchyn
     
     ```
 
-### Zahajte tréninkovou rutinu
+### Začněte s trénováním
 
-Použijeme knihovnu 'SVC', která má dobrou přesnost.
+Použijeme knihovnu „SVC“, která dosahuje dobré přesnosti.
 
 1. Importujte příslušné knihovny ze Scikit-learn:
 
@@ -72,52 +72,58 @@ Použijeme knihovnu 'SVC', která má dobrou přesnost.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Oddělte trénovací a testovací sady:
+1. Rozdělte data na trénovací a testovací sady se zachováním poměrného zastoupení tříd a vyvažte pouze trénovací sadu:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Vytvořte klasifikační model SVC, jak jste to udělali v předchozí lekci:
+    Použití SMOTE před rozdělením může způsobit únik informací a nadhodnotit skóre vyhodnocení. Testovací sadu ponechte beze změny: měla by obsahovat pouze původní recepty s jejich přirozeným rozložením tříd.
+
+1. Vytvořte klasifikační model SVC stejně jako v předchozí lekci:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Nyní otestujte svůj model, zavolejte `predict()`:
+1. Nyní model otestujte voláním `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Vytiskněte klasifikační zprávu, abyste zkontrolovali kvalitu modelu:
+1. Vypište klasifikační přehled a ověřte kvalitu modelu:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Jak jsme viděli dříve, přesnost je dobrá:
+    Toto je ukázkový přehled výsledků pro původní testovací recepty (výsledky se mohou lišit podle verzí knihoven):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Převod modelu na Onnx
+### Převeďte model do formátu Onnx
 
-Ujistěte se, že převod provádíte s odpovídajícím počtem tensorů. Tento dataset má 380 uvedených ingrediencí, takže musíte tento počet uvést v `FloatTensorType`:
+Převod proveďte se správným počtem prvků Tensoru. Tato datová sada obsahuje 380 uvedených ingrediencí, proto tento počet uveďte v `FloatTensorType`:
 
-1. Proveďte převod s tensorovým číslem 380.
+1. Proveďte převod s počtem prvků Tensoru 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Ujistěte se, že převod provádíte s odpovídajícím počtem tensorů. Tento
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Vytvořte onx a uložte jako soubor **model.onnx**:
+1. Vytvořte onx a uložte ho jako soubor **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Ujistěte se, že převod provádíte s odpovídajícím počtem tensorů. Tento
         f.write(onx.SerializeToString())
     ```
 
-    > Poznámka: Můžete předat [možnosti](https://onnx.ai/sklearn-onnx/parameterized.html) ve vašem skriptu pro převod. V tomto případě jsme nastavili 'nocl' na True a 'zipmap' na False. Protože se jedná o klasifikační model, máte možnost odstranit ZipMap, který produkuje seznam slovníků (není nutné). `nocl` se týká informací o třídách zahrnutých v modelu. Zmenšete velikost svého modelu nastavením `nocl` na 'True'.
+    > Všimněte si, že ve skriptu převodu můžete předat [volby](https://onnx.ai/sklearn-onnx/parameterized.html) V tomto případě jsme předali hodnotu True pro „nocl“ a hodnotu False pro „zipmap“. Protože jde o klasifikační model, můžete odebrat ZipMap, který vytváří seznam slovníků (není nutné). `nocl` označuje zahrnutí informací o třídách do modelu. Zmenšete model nastavením `nocl` na hodnotu „True“. 
 
-Spuštěním celého notebooku nyní vytvoříte Onnx model a uložíte ho do této složky.
+Spuštěním celého notebooku nyní vytvoříte model Onnx a uložíte ho do této složky.
 
-## Zobrazte svůj model
+## Prohlédněte si svůj model
 
-Onnx modely nejsou příliš viditelné ve Visual Studio Code, ale existuje velmi dobrý bezplatný software, který mnoho výzkumníků používá k vizualizaci modelu, aby se ujistili, že je správně vytvořen. Stáhněte si [Netron](https://github.com/lutzroeder/Netron) a otevřete svůj soubor model.onnx. Můžete vidět svůj jednoduchý model vizualizovaný, s jeho 380 vstupy a klasifikátorem uvedeným:
+Modely Onnx nejsou ve Visual Studio Code příliš dobře viditelné, ale existuje velmi dobrý bezplatný software, který mnoho výzkumníků používá k vizualizaci modelu a ověření, že byl správně vytvořen. Stáhněte si [Netron](https://github.com/lutzroeder/Netron) a otevřete soubor model.onnx. Uvidíte vizualizaci jednoduchého modelu s 380 vstupy a uvedeným klasifikátorem:
 
-![Netron vizualizace](../../../../4-Classification/4-Applied/images/netron.png)
+![Vizualizace v Netronu](../../../../translated_images/cs/netron.a05f39410211915e.webp)
 
-Netron je užitečný nástroj pro zobrazení vašich modelů.
+Netron je užitečný nástroj k prohlížení vašich modelů.
 
-Nyní jste připraveni použít tento šikovný model ve webové aplikaci. Vytvořme aplikaci, která se bude hodit, když se podíváte do své lednice a snažíte se zjistit, jakou kombinaci zbylých ingrediencí můžete použít k přípravě dané kuchyně, jak určí váš model.
+Nyní můžete tento šikovný model použít ve webové aplikaci. Pojďme vytvořit aplikaci, která se vám bude hodit, až se podíváte do lednice a budete chtít zjistit, jakou kombinaci zbylých ingrediencí můžete použít k přípravě dané kuchyně podle modelu.
 
 ## Vytvořte webovou aplikaci pro doporučování
 
-Svůj model můžete použít přímo ve webové aplikaci. Tato architektura také umožňuje její lokální provoz a dokonce i offline, pokud je to potřeba. Začněte vytvořením souboru `index.html` ve stejné složce, kde jste uložili svůj soubor `model.onnx`.
+Model můžete použít přímo ve webové aplikaci. Tato architektura vám také umožňuje spouštět ho místně, a v případě potřeby dokonce offline. Začněte vytvořením `index.html` souboru ve stejné složce, do které jste uložili svůj `model.onnx` soubor.
 
-1. V tomto souboru _index.html_ přidejte následující značky:
+1. Do tohoto souboru _index.html_, přidejte následující značky:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Svůj model můžete použít přímo ve webové aplikaci. Tato architektura tak
     </html>
     ```
 
-1. Nyní, v rámci značek `body`, přidejte trochu značek pro zobrazení seznamu zaškrtávacích políček odrážejících některé ingredience:
+1. Nyní v rámci značek `body` přidejte trochu značkovacího kódu, kterým zobrazíte seznam zaškrtávacích políček představujících některé ingredience:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,9 +218,9 @@ Svůj model můžete použít přímo ve webové aplikaci. Tato architektura tak
             </div> 
     ```
 
-    Všimněte si, že každé zaškrtávací políčko má hodnotu. To odráží index, kde se ingredience nachází podle datasetu. Jablko, například, v tomto abecedním seznamu, zabírá pátý sloupec, takže jeho hodnota je '4', protože začínáme počítat od 0. Můžete se podívat na [tabulku ingrediencí](../../../../4-Classification/data/ingredient_indexes.csv), abyste zjistili index dané ingredience.
+    Všimněte si, že každé zaškrtávací políčko má přiřazenou hodnotu. Ta odpovídá indexu, na kterém se daná ingredience nachází v datové sadě. Například jablko je v tomto abecedním seznamu v pátém sloupci, takže jeho hodnota je „4“, protože počítáme od 0. Index dané ingredience můžete zjistit v [tabulce ingrediencí](../../../../4-Classification/data/ingredient_indexes.csv) .
 
-    Pokračujte v práci v souboru index.html, přidejte blok skriptu, kde je model volán po závěrečném uzavíracím `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
 1. Nejprve importujte [Onnx Runtime](https://www.onnxruntime.ai/):
 
@@ -222,9 +228,9 @@ Svůj model můžete použít přímo ve webové aplikaci. Tato architektura tak
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime se používá k umožnění spuštění vašich Onnx modelů na široké škále hardwarových platforem, včetně optimalizací a API pro použití.
+    > Onnx Runtime umožňuje spouštět vaše modely Onnx na široké škále hardwarových platforem, včetně optimalizací a rozhraní API, které k tomu slouží.
 
-1. Jakmile je Runtime na místě, můžete ho zavolat:
+1. Po nastavení běhového prostředí ho můžete zavolat:
 
     ```html
     <script>
@@ -278,43 +284,44 @@ Svůj model můžete použít přímo ve webové aplikaci. Tato architektura tak
 
 V tomto kódu se děje několik věcí:
 
-1. Vytvořili jste pole 380 možných hodnot (1 nebo 0), které budou nastaveny a odeslány modelu pro inference, v závislosti na tom, zda je zaškrtávací políčko zaškrtnuto.
-2. Vytvořili jste pole zaškrtávacích políček a způsob, jak zjistit, zda byla zaškrtnuta, ve funkci `init`, která je volána při spuštění aplikace. Když je zaškrtávací políčko zaškrtnuto, pole `ingredients` se změní tak, aby odráželo vybranou ingredienci.
-3. Vytvořili jste funkci `testCheckboxes`, která kontroluje, zda bylo zaškrtnuto nějaké zaškrtávací políčko.
-4. Používáte funkci `startInference`, když je stisknuto tlačítko, a pokud je zaškrtnuto nějaké zaškrtávací políčko, zahájíte inference.
-5. Rutina inference zahrnuje:
+1. Vytvořili jste pole 380 možných hodnot (1 nebo 0) které se nastaví a odešlou modelu k odvozování podle toho, zda je zaškrtávací políčko dané ingredience zaškrtnuté.
+2. Vytvořili jste pole zaškrtávacích políček a způsob, jak zjistit, zda byla zaškrtnuta, pomocí `init` funkce, která se zavolá při spuštění aplikace. Když je zaškrtnuté některé políčko, `ingredients` pole se upraví tak, aby odráželo zvolenou ingredienci.
+3. Vytvořili jste `testCheckboxes` funkci, která kontroluje, zda bylo zaškrtnuto nějaké políčko.
+4. Použijete funkci `startInference` po stisknutí tlačítka; pokud je zaškrtnuto nějaké políčko, spustíte odvozování.
+5. Postup odvozování zahrnuje:
    1. Nastavení asynchronního načítání modelu
-   2. Vytvoření struktury Tensor pro odeslání modelu
-   3. Vytvoření 'feeds', které odráží vstup `float_input`, který jste vytvořili při trénování modelu (můžete použít Netron k ověření tohoto názvu)
-   4. Odeslání těchto 'feeds' modelu a čekání na odpověď
+   2. Vytvoření struktury Tensor, která se odešle modelu
+   3. Vytvoření položek „feeds“, které odpovídají `float_input` vstupu vytvořenému při trénování modelu (název můžete ověřit v nástroji Netron)
+   4. Odeslání těchto položek „feeds“ modelu a čekání na odpověď
 
 ## Otestujte svou aplikaci
 
-Otevřete terminálovou relaci ve Visual Studio Code ve složce, kde se nachází váš soubor index.html. Ujistěte se, že máte [http-server](https://www.npmjs.com/package/http-server) nainstalovaný globálně, a napište `http-server` na výzvu. Měl by se otevřít localhost a můžete si prohlédnout svou webovou aplikaci. Zkontrolujte, jaká kuchyně je doporučena na základě různých ingrediencí:
+Otevřete ve Visual Studio Code terminál ve složce, ve které se nachází soubor index.html. Ujistěte se, že máte globálně nainstalovaný [http-server](https://www.npmjs.com/package/http-server) a do příkazového řádku zadejte `http-server` . Měla by se otevřít adresa localhost, na které si můžete zobrazit webovou aplikaci. Podle různých ingrediencí ověřte, jaká kuchyně bude doporučena:
 
-![webová aplikace s ingrediencemi](../../../../4-Classification/4-Applied/images/web-app.png)
+![Webová aplikace s ingrediencemi](../../../../translated_images/cs/web-app.4c76450cabe20036.webp)
 
-Gratulujeme, vytvořili jste webovou aplikaci pro 'doporučování' s několika poli. Věnujte nějaký čas rozšíření tohoto systému!
-
+Gratulujeme, vytvořili jste webovou aplikaci pro „doporučování“ s několika poli. Věnujte nějaký čas jejímu dalšímu rozšiřování!
 ## 🚀Výzva
 
-Vaše webová aplikace je velmi jednoduchá, takže ji pokračujte rozšiřovat pomocí ingrediencí a jejich indexů z dat [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv). Jaké kombinace chutí fungují pro vytvoření daného národního jídla?
+Vaše webová aplikace je velmi jednoduchá, proto ji dále rozšiřte pomocí ingrediencí a jejich indexů z [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) . Jaké kombinace chutí se hodí k přípravě konkrétního národního jídla?
 
-## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po lekci](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Zatímco tato lekce se jen dotkla užitečnosti vytváření doporučovacího systému pro ingredience, tato oblast aplikací strojového učení je velmi bohatá na příklady. Přečtěte si více o tom, jak jsou tyto systémy vytvářeny:
+Tato lekce se jen krátce věnovala užitečnosti vytváření systému pro doporučování potravinových ingrediencí, ale tato oblast aplikací strojového učení nabízí mnoho zajímavých příkladů. Přečtěte si více o tom, jak se tyto systémy vytvářejí:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## Úkol 
+## Zadání 
 
-[Vytvořte nový doporučovací systém](assignment.md)
+[Vytvořte novou aplikaci pro doporučování](assignment.md)
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

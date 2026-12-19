@@ -1,8 +1,8 @@
-# Clustering K-Means
+# Regroupement par K-Means
 
 ## [Quiz préalable au cours](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Dans cette leçon, vous apprendrez à créer des clusters à l’aide de Scikit-learn et du jeu de données sur la musique nigériane que vous avez importé précédemment. Nous aborderons les bases du clustering K-Means. Gardez à l’esprit que, comme vous l’avez appris dans la leçon précédente, il existe de nombreuses façons de travailler avec des clusters, et que la méthode utilisée dépend de vos données. Nous allons essayer K-Means, car c’est la technique de clustering la plus courante. Commençons!
+Dans cette leçon, vous apprendrez à créer des clusters à l’aide de Scikit-learn et du jeu de données sur la musique nigériane que vous avez importé précédemment. Nous aborderons les bases du regroupement par K-Means. Gardez à l’esprit que, comme vous l’avez appris dans la leçon précédente, il existe de nombreuses façons de travailler avec les clusters et que la méthode à utiliser dépend de vos données. Nous allons essayer K-Means, car c’est la technique de clustering la plus courante. Commençons!
 
 Termes que vous allez découvrir :
 
@@ -13,30 +13,30 @@ Termes que vous allez découvrir :
 
 ## Introduction
 
-[Clustering K-Means](https://wikipedia.org/wiki/K-means_clustering) est une méthode issue du domaine du traitement du signal. Elle sert à diviser et répartir des groupes de données en « k » clusters à partir d’une série d’observations. Chaque observation contribue à regrouper un point de données donné avec sa « moyenne » la plus proche, autrement dit le centre d’un cluster.
+[Regroupement par K-Means](https://wikipedia.org/wiki/K-means_clustering) est une méthode issue du domaine du traitement du signal. Elle sert à diviser et à répartir des groupes de données en « k » clusters à l’aide d’une série d’observations. Chaque observation contribue à regrouper un point de données donné avec sa moyenne la plus proche, ou le point central d’un cluster.
 
-Les clusters peuvent être représentés sous forme de [diagrammes de Voronoï](https://wikipedia.org/wiki/Voronoi_diagram), qui comprennent un point (ou « graine ») et la région correspondante. 
+Les clusters peuvent être visualisés sous forme de [diagrammes de Voronoï](https://wikipedia.org/wiki/Voronoi_diagram), qui comprennent un point (ou une « graine ») et la région correspondante. 
 
 ![diagramme de Voronoï](../../../../translated_images/fr/voronoi.1dc1613fb0439b95.webp)
 
 > infographie de [Jen Looper](https://twitter.com/jenlooper)
 
-Le processus de clustering K-Means [s’exécute en trois étapes](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Le processus de regroupement par K-Means [se déroule en trois étapes](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. L’algorithme sélectionne k points centraux en les échantillonnant dans le jeu de données. Ensuite, il effectue une boucle :
+1. L’algorithme sélectionne k points centraux en échantillonnant le jeu de données. Ensuite, il effectue les étapes suivantes en boucle :
     1. Il affecte chaque échantillon au centroïde le plus proche.
     2. Il crée de nouveaux centroïdes en calculant la moyenne de tous les échantillons affectés aux centroïdes précédents.
-    3. Ensuite, il calcule la différence entre les nouveaux et les anciens centroïdes et recommence jusqu’à ce que les centroïdes se stabilisent.
+    3. Il calcule ensuite la différence entre les nouveaux et les anciens centroïdes, puis répète l’opération jusqu’à ce que les centroïdes soient stabilisés.
 
-L’un des inconvénients de K-Means est que vous devez définir « k », c’est-à-dire le nombre de centroïdes. Heureusement, la « méthode du coude » permet d’estimer une bonne valeur de départ pour « k ». Vous allez l’essayer dans un instant.
+L’un des inconvénients de K-Means est qu’il faut définir « k », c’est-à-dire le nombre de centroïdes. Heureusement, la « méthode du coude » permet d’estimer une bonne valeur initiale pour « k ». Vous allez l’essayer dans un instant.
 
 ## Prérequis
 
-Dans cette leçon, vous travaillerez dans le fichier [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) qui contient l’importation des données et le nettoyage préliminaire effectués lors de la dernière leçon.
+Dans cette leçon, vous travaillerez dans le [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) fichier qui contient l’importation des données et le nettoyage préliminaire que vous avez effectué lors de la dernière leçon.
 
-## Exercice – préparation
+## Exercice - préparation
 
-Commencez par examiner à nouveau les données sur les chansons.
+Commencez par examiner à nouveau les données sur les morceaux.
 
 1. Créez un diagramme en boîte en appelant `boxplot()` pour chaque colonne :
 
@@ -80,13 +80,13 @@ Commencez par examiner à nouveau les données sur les chansons.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Ces données sont un peu bruitées : en observant chaque colonne sous forme de diagramme en boîte, vous pouvez voir les valeurs aberrantes.
+    Ces données sont un peu bruitées : en observant chaque colonne sous forme de diagramme en boîte, vous pouvez repérer les valeurs aberrantes.
 
     ![outliers](../../../../translated_images/fr/boxplots.8228c29dabd0f292.webp)
 
-Vous pourriez parcourir le jeu de données et supprimer ces valeurs aberrantes, mais les données deviendraient alors assez réduites.
+Vous pourriez parcourir le jeu de données et supprimer ces valeurs aberrantes, mais il ne resterait alors que très peu de données.
 
-1. Pour l’instant, choisissez les colonnes que vous utiliserez pour votre exercice de clustering. Choisissez-en qui ont des plages similaires et encodez la `artist_top_genre` colonne sous forme de données numériques :
+1. Pour l’instant, choisissez les colonnes que vous utiliserez pour votre exercice de clustering. Sélectionnez celles dont les plages de valeurs sont similaires et encodez la `artist_top_genre` colonne sous forme de données numériques :
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Vous pourriez parcourir le jeu de données et supprimer ces valeurs aberrantes, 
     y = le.transform(y)
     ```
 
-1. Vous devez maintenant choisir le nombre de clusters à cibler. Vous savez que nous avons extrait du jeu de données 3 genres musicaux, alors essayons avec 3 :
+1. Vous devez maintenant choisir le nombre de clusters visé. Vous savez qu’il y a 3 genres musicaux que nous avons extraits du jeu de données. Essayons donc avec 3 :
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,7 +118,7 @@ Vous pourriez parcourir le jeu de données et supprimer ces valeurs aberrantes, 
     y_cluster_kmeans
     ```
 
-Un tableau s’affiche avec les clusters prédits (0, 1 ou 2) pour chaque ligne du dataframe.
+Un tableau contenant les clusters prédits s’affiche (0, 1 ou 2) pour chaque ligne du dataframe.
 
 1. Utilisez ce tableau pour calculer un « score de silhouette » :
 
@@ -130,13 +130,13 @@ Un tableau s’affiche avec les clusters prédits (0, 1 ou 2) pour chaque ligne 
 
 ## Score de silhouette
 
-Cherchez un score de silhouette proche de 1. Ce score varie de -1 à 1. Si le score vaut 1, le cluster est dense et bien séparé des autres clusters. Une valeur proche de 0 correspond à des clusters qui se chevauchent, avec des échantillons très proches de la frontière de décision des clusters voisins. [(Source)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Visez un score de silhouette plus proche de 1. Ce score varie de -1 à 1. S’il est égal à 1, le cluster est dense et bien séparé des autres clusters. Une valeur proche de 0 indique des clusters qui se chevauchent, avec des échantillons très proches de la frontière de décision des clusters voisins. [(Source)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Notre score est de **.53**, donc en plein milieu. Cela indique que nos données ne se prêtent pas particulièrement bien à ce type de clustering, mais continuons.
+Notre score est de **.53**, ce qui le place en plein milieu. Cela indique que nos données ne se prêtent pas particulièrement bien à ce type de clustering, mais continuons.
 
-### Exercice – créer un modèle
+### Exercice - construire un modèle
 
-1. Importez `KMeans` et lancez le processus de clustering.
+1. Importez `KMeans` et commencez le processus de clustering.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,7 +149,7 @@ Notre score est de **.53**, donc en plein milieu. Cela indique que nos données 
     
     ```
 
-    Certains éléments méritent une explication.
+    Quelques éléments méritent une explication.
 
     > 🎓 range: These are the iterations of the clustering process
 
@@ -163,7 +163,7 @@ Notre score est de **.53**, donc en plein milieu. Cela indique que nos données 
 
 ### Méthode du coude
 
-Précédemment, vous avez supposé que, puisque vous avez ciblé 3 genres musicaux, vous devriez choisir 3 clusters. Mais est-ce bien le cas ?
+Vous avez précédemment supposé que, puisque vous avez ciblé 3 genres musicaux, vous deviez choisir 3 clusters. Mais est-ce bien le cas ?
 
 1. Utilisez la « méthode du coude » pour vous en assurer.
 
@@ -176,13 +176,13 @@ Précédemment, vous avez supposé que, puisque vous avez ciblé 3 genres musica
     plt.show()
     ```
 
-    Utilisez la `wcss` variable que vous avez créée à l’étape précédente pour générer un graphique montrant où se trouve le « coude », ce qui indique le nombre optimal de clusters. Peut-être qu’il **l’est** 3!
+    Utilisez la `wcss` variable que vous avez créée à l’étape précédente pour créer un graphique qui montre où se trouve le « coude », ce qui indique le nombre optimal de clusters. Peut-être que c’est **c’est** 3!
 
     ![elbow method](../../../../translated_images/fr/elbow.72676169eed744ff.webp)
 
-## Exercice – afficher les clusters
+## Exercice - afficher les clusters
 
-1. Recommencez le processus, cette fois en définissant trois clusters, puis affichez-les sous forme de nuage de points :
+1. Répétez le processus, cette fois en définissant trois clusters, puis affichez-les sous forme de nuage de points :
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,7 +207,7 @@ Précédemment, vous avez supposé que, puisque vous avez ciblé 3 genres musica
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    La précision de ce modèle n’est pas très bonne, et la forme des clusters vous donne une idée de la raison. 
+    La précision de ce modèle n’est pas très bonne, et la forme des clusters vous donne une indication de la raison. 
 
     ![clusters](../../../../translated_images/fr/clusters.b635354640d8e4fd.webp)
 
@@ -220,9 +220,9 @@ Précédemment, vous avez supposé que, puisque vous avez ciblé 3 genres musica
 
 ## Variance
 
-La variance est définie comme « la moyenne des carrés des différences par rapport à la moyenne » [(Source)](https://www.mathsisfun.com/data/standard-deviation.html). Dans le contexte de ce problème de clustering, cela signifie que les valeurs de notre jeu de données ont tendance à trop s’écarter de la moyenne. 
+La variance est définie comme « la moyenne des différences au carré par rapport à la moyenne » [(Source)](https://www.mathsisfun.com/data/standard-deviation.html). Dans le contexte de ce problème de clustering, cela signifie que les valeurs de notre jeu de données ont tendance à trop s’écarter de la moyenne. 
 
-✅ C’est le bon moment pour réfléchir à toutes les façons dont vous pourriez corriger ce problème. Ajuster davantage les données ? Utiliser d’autres colonnes ? Employer un autre algorithme ? Indice : essayez de [normaliser vos données](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) en les mettant à l’échelle et en testant d’autres colonnes.
+✅ C’est le moment idéal pour réfléchir à toutes les façons de corriger ce problème. Modifier un peu plus les données ? Utiliser d’autres colonnes ? Employer un autre algorithme ? Indice : essayez de [mettre vos données à l’échelle](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) pour les normaliser et tester d’autres colonnes.
 
 > Essayez ce «[calculateur de variance](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)» pour mieux comprendre le concept.
 
@@ -230,17 +230,17 @@ La variance est définie comme « la moyenne des carrés des différences par ra
 
 ## 🚀Défi
 
-Prenez le temps d’explorer ce notebook et d’ajuster les paramètres. Pouvez-vous améliorer la précision du modèle en nettoyant davantage les données (en supprimant les valeurs aberrantes, par exemple)? Vous pouvez utiliser des poids pour accorder plus d’importance à certains échantillons de données. Que pouvez-vous faire d’autre pour créer de meilleurs clusters ?
+Prenez le temps d’explorer ce notebook et de modifier les paramètres. Pouvez-vous améliorer la précision du modèle en nettoyant davantage les données (en supprimant les valeurs aberrantes, par exemple)? Vous pouvez utiliser des pondérations pour accorder plus d’importance à certains échantillons de données. Que pouvez-vous faire d’autre pour créer de meilleurs clusters ?
 
-Indice : essayez de mettre vos données à l’échelle. Le notebook contient du code commenté qui ajoute une mise à l’échelle standard afin de rapprocher les plages des colonnes. Vous constaterez que, même si le score de silhouette diminue, le « coude » du graphique s’atténue. En effet, lorsque les données ne sont pas mises à l’échelle, celles qui ont une variance plus faible ont davantage de poids. Pour en savoir plus sur ce problème, lisez [ici](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Indice : essayez de mettre vos données à l’échelle. Le notebook contient du code commenté qui applique une mise à l’échelle standard afin de rapprocher les plages des colonnes de données. Vous constaterez que, tandis que le score de silhouette diminue, le « coude » du graphique s’atténue. En effet, laisser les données sans mise à l’échelle permet aux données présentant moins de variance d’avoir plus de poids. Pour en savoir davantage sur ce problème, lisez [ici](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Quiz de fin de cours](https://ff-quizzes.netlify.app/en/ml/quiz/30)
+## [Quiz après le cours](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Révision et étude autonome
+## Révision et étude personnelle
 
-Consultez un simulateur K-Means [comme celui-ci](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Cet outil vous permet de visualiser des points de données échantillonnés et de déterminer leurs centroïdes. Vous pouvez modifier le caractère aléatoire des données, le nombre de clusters et le nombre de centroïdes. Cela vous aide-t-il à comprendre comment les données peuvent être regroupées ?
+Jetez un œil à un simulateur K-Means [comme celui-ci](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Vous pouvez utiliser cet outil pour visualiser des points de données d’exemple et déterminer leurs centroïdes. Vous pouvez modifier le caractère aléatoire des données, le nombre de clusters et le nombre de centroïdes. Cela vous aide-t-il à comprendre comment les données peuvent être regroupées ?
 
-Consultez également [ce document sur K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) de Stanford.
+Jetez également un œil à [ce document sur K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) de Stanford.
 
 ## Devoir
 

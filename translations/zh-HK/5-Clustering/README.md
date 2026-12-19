@@ -1,31 +1,31 @@
-# 機器學習的群集模型
+# 機器學習的聚類模型
 
-群集是一種機器學習任務，它旨在尋找彼此相似的物件，並將它們分組成所謂的群集。群集與其他機器學習方法的不同之處在於，所有過程是自動進行的，事實上，可以說它是監督式學習的相反。
+聚類是一項機器學習任務，目的是找出彼此相似的物件，並將它們分組成稱為「群集」的組別。聚類與其他機器學習方法不同之處，在於整個過程會自動進行；事實上，可以說它正好與監督式學習相反。
 
-## 地區主題：針對尼日利亞聽眾音樂品味的群集模型 🎧
+## 地區主題：尼日利亞聽眾的音樂品味聚類模型 🎧
 
-尼日利亞多元化的聽眾群體擁有多樣化的音樂品味。我們用從 Spotify 擷取的數據（靈感來自[this article](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)），來看看在尼日利亞受歡迎的一些音樂。這個資料集包含了各種歌曲的「適合跳舞度」分數、「原聲度」、響度、「語音性」、受歡迎度和能量。探索這些數據中的模式會很有趣！
+尼日利亞聽眾的音樂品味各有不同。使用從 Spotify 擷取的數據 (受 [本文](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421))啟發，讓我們看看尼日利亞流行的音樂。這個資料集包含各種歌曲的「舞蹈性」分數、「原聲性」、響度、「語音性」、人氣和能量等數據。從這些數據中找出規律會很有意思!
 
-![A turntable](../../../translated_images/zh-HK/turntable.f2b86b13c53302dc.webp)
+![一部黑膠唱盤](../../../translated_images/zh-HK/turntable.f2b86b13c53302dc.webp)
 
-> 圖片由 <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> 拍攝，來源於 <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> 相片由 <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> 拍攝，刊載於 <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-在這系列課程中，您將會發現使用群集技術分析數據的新方法。當您的資料集缺乏標籤時，群集特別有用。如果資料集中有標籤，那麼像之前課程中學過的分類技術可能會更有用。但在尋找群組無標籤資料的情況下，群集是一個很棒的方式來發現模式。
+在這系列課程中，你會探索使用聚類技術分析數據的新方法。當資料集沒有標籤時，聚類特別有用。如果資料集有標籤，那麼你在之前課程中學過的分類技術可能會更有用。不過，若你想將未標記的數據分組，聚類就是找出規律的絕佳方法。
 
-> 有一些有用的低程式碼工具可以幫助您學習如何使用群集模型。試試 [適用於此任務的 Azure ML](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> 有一些實用的低程式碼工具可以助你學習如何使用聚類模型。不妨試試 [使用 Azure ML 完成這項任務](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## 課程
 
-1. [群集入門](1-Visualize/README.md)
-2. [K-Means 群集](2-K-Means/README.md)
+1. [聚類簡介](1-Visualize/README.md)
+2. [K-Means 聚類](2-K-Means/README.md)
 
-## 版權聲明
+## 鳴謝
 
-這些課程由 [Jen Looper](https://www.twitter.com/jenlooper) 撰寫並作曲 🎶，並由 [Rishit Dagli](https://rishit_dagli/) 及 [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) 提供寶貴的審閱意見。
+這些課程由 [Jen Looper](https://www.twitter.com/jenlooper) 撰寫，並由 [Rishit Dagli](https://twitter.com/rishit_dagli) 和 [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-[尼日利亞歌曲](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) 資料集來自於 Kaggle，資料是從 Spotify 擷取而得。
+「 [Nigerian Songs」](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) 資料集取自 Kaggle，數據是從 Spotify 擷取的。
 
-有助於創建本課程的有用 K-Means 範例包括這個 [鳶尾花資料集探索](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)、這個 [入門筆記本](https://www.kaggle.com/prashant111/k-means-clustering-with-python)，以及這個 [假設性的非政府組織範例](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering)。
+有助於編寫本課程的實用 K-Means 範例包括這個 [鳶尾花資料探索](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering)、這個 [入門筆記本](https://www.kaggle.com/prashant111/k-means-clustering-with-python)，以及 Kaggle 用戶 ankandash 提供的一個假想 NGO 範例（現已無法取得）。
 
 ---
 

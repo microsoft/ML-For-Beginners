@@ -1,14 +1,16 @@
-# Microsoft Open Source Uppförandekod
+# Microsofts uppförandekod för öppen källkod
 
-Det här projektet har antagit [Microsoft Open Source Uppförandekod](https://opensource.microsoft.com/codeofconduct/).
+Det här projektet har antagit [Microsofts uppförandekod för öppen källkod](https://opensource.microsoft.com/codeofconduct/).
 
 Resurser:
 
-- [Microsoft Open Source Uppförandekod](https://opensource.microsoft.com/codeofconduct/)
-- [Microsoft Uppförandekod FAQ](https://opensource.microsoft.com/codeofconduct/faq/)
-- Kontakta [opencode@microsoft.com](mailto:opencode@microsoft.com) vid frågor eller funderingar
+- [Microsofts uppförandekod för öppen källkod](https://opensource.microsoft.com/codeofconduct/)
+- [Vanliga frågor om Microsofts uppförandekod](https://opensource.microsoft.com/codeofconduct/faq/)
+- Kontakta [opencode@microsoft.com](mailto:opencode@microsoft.com) om du har frågor eller funderingar
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

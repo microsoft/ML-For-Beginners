@@ -1,109 +1,124 @@
-# Käännös ja sentimenttianalyysi koneoppimisen avulla
+# Konekäännös ja sentimenttianalyysi koneoppimisen avulla
 
-Aiemmissa oppitunneissa opit rakentamaan yksinkertaisen botin käyttämällä `TextBlob`-kirjastoa, joka hyödyntää koneoppimista taustalla suorittaakseen perusluonteisia luonnollisen kielen käsittelytehtäviä, kuten substantiivilauseiden tunnistamista. Toinen tärkeä haaste laskennallisessa kielitieteessä on lauseen tarkka _kääntäminen_ yhdestä puhutuista tai kirjoitetuista kielistä toiseen.
+Edellisillä oppitunneilla opit rakentamaan perusbotin käyttäen `TextBlob`, kirjastoa, joka hyödyntää taustalla koneoppimista NLP:n perustehtävien, kuten substantiivilausekkeiden poiminnan, suorittamiseen. Toinen tärkeä laskennallisen kielitieteen haaste on tarkka _kääntäminen_ lauseesta yhdestä puhutusta tai kirjoitetusta kielestä toiseen.
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Kääntäminen on erittäin vaikea ongelma, jota monimutkaistaa tuhansien kielten olemassaolo ja niiden hyvin erilaiset kielioppisäännöt. Yksi lähestymistapa on muuntaa yhden kielen, kuten englannin, muodolliset kielioppisäännöt kieleen riippumattomaan rakenteeseen ja sitten kääntää se muuntamalla takaisin toiseen kieleen. Tämä lähestymistapa tarkoittaa seuraavia vaiheita:
+Kääntäminen on hyvin vaikea ongelma, ja sitä mutkistaa se, että kieliä on tuhansia ja niiden kielioppisäännöt voivat olla hyvin erilaisia. Yksi lähestymistapa on muuntaa yhden kielen, kuten englannin, muodolliset kielioppisäännöt kielestä riippumattomaksi rakenteeksi ja kääntää teksti sitten toiselle kielelle muuntamalla se takaisin. Tällöin toimitaan seuraavasti:
 
-1. **Tunnistaminen**. Tunnista tai merkitse syöttökielen sanat substantiiveiksi, verbeiksi jne.
-2. **Käännöksen luominen**. Tuota suora käännös jokaisesta sanasta kohdekielen muodossa.
+1. **Tunnistaminen**. Tunnista tai merkitse lähdekielen sanat substantiiveiksi, verbeiksi jne.
+2. **Luo käännös**. Tuota kullekin sanalle suora käännös kohdekielen muodossa.
 
-### Esimerkkilause, englannista iiriin
+### Esimerkkilause: englannista iiriksi
 
-Englanniksi lause _I feel happy_ koostuu kolmesta sanasta seuraavassa järjestyksessä:
+Englanniksi lause _Olen onnellinen_ koostuu kolmesta sanasta tässä järjestyksessä:
 
-- **subjekti** (I)
-- **verbi** (feel)
-- **adjektiivi** (happy)
+- **subjekti** (minä)
+- **verbi** (tunnen)
+- **adjektiivi** (onnelliseksi)
 
-Kuitenkin iirin kielessä sama lause noudattaa hyvin erilaista kielioppirakennetta – tunteet kuten "*happy*" tai "*sad*" ilmaistaan olevan *jonkun päällä*.
+Iirin kielessä saman lauseen kieliopillinen rakenne on kuitenkin hyvin erilainen – tunteet, kuten "*onnellinen*" tai "*surullinen*" ilmaistaan ikään kuin ne olisivat *päällä* sinulla.
 
-Englanninkielinen lause `I feel happy` olisi iiriksi `Tá athas orm`. *Kirjaimellinen* käännös olisi `Happy is upon me`.
+Englanninkielinen ilmaus `I feel happy` on iiriksi `Tá athas orm`. Kirjaimellinen *kirjaimellinen* käännös olisi `Happy is upon me`.
 
-Iiriä puhuva henkilö, joka kääntää englanniksi, sanoisi `I feel happy`, ei `Happy is upon me`, koska hän ymmärtää lauseen merkityksen, vaikka sanat ja lauserakenne olisivat erilaisia.
+Iirinkielinen puhuja sanoisi englanniksi `I feel happy`, ei `Happy is upon me`, koska hän ymmärtää lauseen merkityksen, vaikka sanat ja lauserakenne ovat erilaiset.
 
-Iirin kielen muodollinen järjestys lauseelle on:
+Iirinkielisen lauseen muodollinen sanajärjestys on:
 
-- **verbi** (Tá eli is)
-- **adjektiivi** (athas eli happy)
-- **subjekti** (orm eli upon me)
+- **verbi** (Tá eli on)
+- **adjektiivi** (áthas eli onnellinen)
+- **subjekti** (orm eli minulla)
 
 ## Kääntäminen
 
-Naivi käännösohjelma saattaisi kääntää vain sanat, jättäen huomiotta lauserakenteen.
+Yksinkertainen käännösohjelma voisi kääntää vain sanat ja sivuuttaa lauserakenteen.
 
-✅ Jos olet oppinut toisen (tai kolmannen tai useamman) kielen aikuisena, olet saattanut aloittaa ajattelemalla omalla äidinkielelläsi, kääntämällä käsitteen sana sanalta päässäsi toiselle kielelle ja sitten puhumalla käännöksesi. Tämä on samanlaista kuin mitä naivit käännösohjelmat tekevät. On tärkeää päästä tämän vaiheen yli, jotta saavutetaan sujuvuus!
+✅ Jos olet oppinut aikuisena toisen (tai kolmannen tai useamman) kielen, olet ehkä aloittanut ajattelemalla äidinkielelläsi, kääntämällä ajatuksen päässäsi sana sanalta toiselle kielelle ja puhumalla sitten käännöksesi. Yksinkertaiset käännösohjelmat toimivat samalla tavalla. Tästä vaiheesta on tärkeää päästä eteenpäin, jotta saavuttaa sujuvan kielitaidon!
 
-Naivi kääntäminen johtaa huonoihin (ja joskus huvittaviin) virhekäännöksiin: `I feel happy` kääntyy kirjaimellisesti `Mise bhraitheann athas` iiriksi. Tämä tarkoittaa (kirjaimellisesti) `me feel happy` eikä ole kelvollinen iirinkielinen lause. Vaikka englanti ja iiri ovat kieliä, joita puhutaan kahdella lähekkäin sijaitsevalla saarella, ne ovat hyvin erilaisia kieliä, joilla on erilaiset kielioppirakenteet.
+Yksinkertainen kääntäminen johtaa huonoihin (ja joskus hulvattomiin) virheellisiin käännöksiin: `I feel happy` kääntyy kirjaimellisesti muotoon `Mise bhraitheann athas` iiriksi. Se tarkoittaa (kirjaimellisesti) `me feel happy` eikä ole kelvollinen iirinkielinen lause. Vaikka englantia ja iiriä puhutaan kahdella lähekkäisellä saarella, ne ovat hyvin erilaisia kieliä, joiden kielioppirakenteet poikkeavat toisistaan.
 
-> Voit katsoa joitakin videoita iirin kielellisistä perinteistä, kuten [tämän](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Voit katsoa videoita iirin kielellisistä perinteistä, esimerkiksi [tämän videon](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Koneoppimisen lähestymistavat
+### Koneoppimiseen perustuvat lähestymistavat
 
-Tähän mennessä olet oppinut muodollisten sääntöjen lähestymistavasta luonnollisen kielen käsittelyyn. Toinen lähestymistapa on jättää sanojen merkitys huomiotta ja _sen sijaan käyttää koneoppimista havaitsemaan kaavoja_. Tämä voi toimia kääntämisessä, jos sinulla on paljon tekstiä (*korpus*) tai tekstejä (*korpukset*) sekä alkuperäisellä että kohdekielellä.
+Tähän mennessä olet tutustunut luonnollisen kielen käsittelyn muodollisiin sääntöihin perustuvaan lähestymistapaan. Toisessa lähestymistavassa sanojen merkitys sivuutetaan ja _sen sijaan koneoppimisen avulla tunnistetaan malleja_. Tämä voi toimia kääntämisessä, jos käytettävissäsi on paljon tekstiä (eli *korpus*) tai tekstejä (*korpuksia*) sekä lähde- että kohdekielellä.
 
-Esimerkiksi, ajatellaan *Ylpeys ja ennakkoluulo* -teosta, tunnettua englantilaista romaania, jonka Jane Austen kirjoitti vuonna 1813. Jos tarkastelet kirjaa englanniksi ja sen ihmisen tekemää käännöstä *ranskaksi*, voisit havaita lauseita, jotka ovat _idiomaattisesti_ käännettyjä toiselle kielelle. Teet tämän kohta.
+Tarkastellaan esimerkiksi *Ylpeyttä ja ennakkoluuloa*, Jane Austenin vuonna 1813 kirjoittamaa tunnettua englantilaista romaania. Jos tutkit kirjaa englanniksi ja sen ihmisen tekemää käännöstä *ranskaksi*, voit havaita, että toisen kielen ilmaukset on _idiomaattisesti_ käännetty toiseen kieleen. Kokeilet tätä kohta.
 
-Esimerkiksi, kun englanninkielinen lause `I have no money` käännetään kirjaimellisesti ranskaksi, siitä saattaa tulla `Je n'ai pas de monnaie`. "Monnaie" on hankala ranskalainen 'väärä ystävä', sillä 'money' ja 'monnaie' eivät ole synonyymejä. Parempi käännös, jonka ihminen voisi tehdä, olisi `Je n'ai pas d'argent`, koska se välittää paremmin merkityksen, että sinulla ei ole rahaa (eikä 'pikkurahaa', joka on 'monnaie'-sanan merkitys).
+Jos esimerkiksi englanninkielinen ilmaus `I have no money` käännetään kirjaimellisesti ranskaksi, tuloksena voi olla `Je n'ai pas de monnaie`. ”Monnaie” on hankala ranskan kielen näennäisvastine, sillä ”money” ja ”monnaie” eivät tarkoita samaa. Ihmisen tekemä parempi käännös voisi olla `Je n'ai pas d'argent`, koska se välittää paremmin sen merkityksen, ettei sinulla ole rahaa (eikä vain ”pientä vaihtorahaa”, jota ”monnaie” tarkoittaa).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/fi/monnaie.606c5fa8369d5c3b.webp)
 
-> Kuva: [Jen Looper](https://twitter.com/jenlooper)
+> Kuvan tekijä [Jen Looper](https://twitter.com/jenlooper)
 
-Jos koneoppimismalli saa tarpeeksi ihmisen tekemiä käännöksiä, joiden perusteella rakentaa mallin, se voi parantaa käännösten tarkkuutta tunnistamalla yleisiä kaavoja teksteissä, jotka asiantuntijakielten puhujat ovat aiemmin kääntäneet.
+Jos ML-mallin kouluttamiseen on käytettävissä riittävästi ihmisten tekemiä käännöksiä, se voi parantaa käännösten tarkkuutta tunnistamalla asiantuntevien kaksikielisten puhujien aiemmin kääntämistä teksteistä yleisiä malleja.
 
-### Harjoitus - kääntäminen
+### Valinnainen harjoitus – konekääntäminen
 
-Voit käyttää `TextBlob`-kirjastoa lauseiden kääntämiseen. Kokeile kuuluisan ensimmäisen lauseen kääntämistä **Ylpeys ja ennakkoluulo** -teoksesta:
+`TextBlob.translate()` poistettiin TextBlobista versiossa 0.18.0. Alla olevissa paikallisissa sentimenttiharjoituksissa käytetään `TextBlob` eikä niissä tarvita käännöspalvelua. Jos haluat tutustua konekääntämiseen, voit halutessasi käyttää `GoogleTranslator` -kirjastosta `deep-translator` -kirjastosta.
+
+Reaaliaikainen kääntäminen on valinnaista. Jos sinulla on internetyhteys ja Google Kääntäjä on käytettävissä, asenna kirjastot aktiiviseen Python-ympäristöösi:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Kokeile teoksen kuuluisaa ensimmäistä lausetta **Ylpeydestä ja ennakkoluulosta**. Tämän esimerkin suorittaminen lähettää lauseen Googlen ulkoiseen käännöspalveluun, joten käytä vain tätä julkaistua Jane Austenin tekstiä – älä koskaan henkilökohtaisia, yksityisiä tai arkaluonteisia tekstejä:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` tekee melko hyvän käännöksen: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Kääntäjä voi tuottaa esimerkiksi tällaisen käännöksen: ”C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!”. Tämä on havainnollistava esimerkki, ei nykyisen suorituksesi tulos; tarkka tulos voi muuttua palvelun päivittyessä.
 
-Voidaan väittää, että TextBlobin käännös on itse asiassa paljon tarkempi kuin kirjan vuoden 1932 ranskankielinen käännös, jonka tekivät V. Leconte ja Ch. Pressoir:
+Vertaa sitä V. Leconten ja Ch. Pressoirin vuonna 1932 tekemään ranskannokseen:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+”C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.”
 
-Tässä tapauksessa koneoppimisen avulla tehty käännös tekee parempaa työtä kuin ihmiskääntäjä, joka tarpeettomasti lisää sanoja alkuperäisen kirjoittajan suuhun selkeyden vuoksi.
+Vuoden 1932 versio sisältää alkuperäistä lausetta enemmän yksityiskohtia. Pohdi esimerkkien avulla, miten käännösvalinnat voivat vaikuttaa merkitykseen ja asiayhteyteen. Kone- tai ihmiskäännös ei ole aina parempi.
 
-> Mikä tässä tapahtuu? Ja miksi TextBlob on niin hyvä kääntämisessä? No, taustalla se käyttää Google Translatea, kehittynyttä tekoälyä, joka pystyy käsittelemään miljoonia lauseita ennustaakseen parhaita merkkijonoja tehtävään. Tässä ei tapahdu mitään manuaalista, ja tarvitset internetyhteyden käyttääksesi `blob.translate`.
+> Mistä tässä on kyse? Taustalla `GoogleTranslator` käyttää Google Kääntäjää, kehittynyttä tekoälyä, joka pystyy jäsentämään miljoonia ilmauksia ja ennustamaan kuhunkin tehtävään parhaiten sopivat merkkijonot. Tämä esimerkki vaatii internetyhteyden mutta ei API-avainta. Teksti lähetetään ulkoiseen palveluun, joten älä käytä arkaluonteisia tai yksityisiä tekstejä. Palvelun saatavuus ja käyttörajoitukset voivat vaikuttaa harjoituksen suorittamiseen.
 
-✅ Kokeile lisää lauseita. Kumpi on parempi, koneoppiminen vai ihmiskäännös? Missä tapauksissa?
+Jos et pääse käyttämään Google Kääntäjää tai se ei ole käytettävissä tai sen käyttöä on rajoitettu, ohita reaaliaikainen esimerkki ja käytä kahta yllä olevaa esimerkkiä. Sinun ei tarvitse osata ranskaa tai asentaa kirjastoa: englanninkielisen lauseen mukaan varakkaan, naimattoman miehen odotetaan haluavan vaimon. Vuoden 1932 tekstissä kuvaillaan lisäksi naapureita, jotka pitävät häntä mahdollisena aviomiehenä tyttärilleen. Tämä asiayhteys auttaa pohtimaan merkitystä, mutta pelkkä pituus ei kerro tarkkuudesta tai sävystä. Pohdi sitten seuraavia kysymyksiä:
+
+- Mitkä englanninkielisen lauseen ajatukset esiintyvät kummassakin esimerkissä? Mikä lisäajatus on vuoden 1932 tekstissä?
+- Miten tämä lisätty asiayhteys vaikuttaa merkitykseen ja tarkkuuteen?
+- Mitä huomaat tekstin pituudesta ja sanamuodoista? Mitkä arviot tarkasta merkityksestä tai sävystä edellyttäisivät ranskan osaamista?
+- Tekeekö yksityiskohtien lisääminen käännöksestä automaattisesti paremman? Miksi tai miksi ei?
+
+✅ Jos reaaliaikainen kääntäminen on käytettävissä, kokeile vielä muutamaa lausetta. Vertaa tuloksia annettuihin esimerkkeihin ja keskustele siitä, milloin erilaiset käännösvalinnat voisivat olla hyödyllisiä.
 
 ## Sentimenttianalyysi
 
-Toinen alue, jossa koneoppiminen voi toimia erittäin hyvin, on sentimenttianalyysi. Ei-koneoppimiseen perustuva lähestymistapa sentimenttiin on tunnistaa sanat ja lauseet, jotka ovat 'positiivisia' ja 'negatiivisia'. Sitten, kun annetaan uusi tekstikappale, lasketaan positiivisten, negatiivisten ja neutraalien sanojen kokonaisarvo sentimentin määrittämiseksi.
+Toinen alue, jolla koneoppiminen voi toimia erittäin hyvin, on sentimenttianalyysi. Sentimentin koneoppimiseen perustumattomassa analyysissä tunnistetaan ”positiivisia” ja ”negatiivisia” sanoja ja ilmauksia. Kun saadaan uusi teksti, lasketaan positiivisten, negatiivisten ja neutraalien sanojen kokonaisarvo, jotta voidaan määrittää tekstin yleinen sentimentti. 
 
-Tämä lähestymistapa on helposti huijattavissa, kuten olet saattanut huomata Marvin-tehtävässä – lause `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` on sarkastinen, negatiivinen sentimenttilause, mutta yksinkertainen algoritmi tunnistaa 'great', 'wonderful', 'glad' positiivisiksi ja 'waste', 'lost' ja 'dark' negatiivisiksi. Kokonaisvaltainen sentimentti kallistuu näiden ristiriitaisten sanojen vuoksi.
+Tämä lähestymistapa on helppo huijata, kuten olet ehkä nähnyt Marvin-tehtävässä – lause `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` ilmaisee sarkastista ja negatiivista sentimenttiä, mutta yksinkertainen algoritmi tunnistaa sanat ”hienoa”, ”ihanaa” ja ”iloinen” positiivisiksi ja sanat ”tuhlausta”, ”kadotin” ja ”pimeää” negatiivisiksi. Nämä ristiriitaiset sanat vaikuttavat kokonaisarvioon sentimentistä.
 
-✅ Pysähdy hetkeksi ja mieti, miten me ihmiset välitämme sarkasmia puhuessamme. Äänenpainolla on suuri merkitys. Kokeile sanoa lause "Well, that film was awesome" eri tavoilla ja huomaa, miten äänesi välittää merkityksen.
+✅ Pysähdy hetkeksi miettimään, miten ihmiset ilmaisevat sarkasmia. Äänenpainolla on suuri merkitys. Kokeile sanoa eri tavoin ilmaus ”No, olipa se elokuva mahtava” ja huomaa, miten äänesi välittää merkityksen.
 
-### Koneoppimisen lähestymistavat
+### Koneoppimiseen perustuvat lähestymistavat
 
-Koneoppimisen lähestymistapa olisi kerätä manuaalisesti negatiivisia ja positiivisia tekstikappaleita – twiittejä, elokuva-arvosteluja tai mitä tahansa, missä ihminen on antanut pisteet *ja* kirjallisen mielipiteen. Sitten NLP-tekniikoita voidaan soveltaa mielipiteisiin ja pisteisiin, jotta kaavat tulevat esiin (esim. positiivisissa elokuva-arvosteluissa esiintyy usein lause 'Oscar worthy' enemmän kuin negatiivisissa arvosteluissa, tai positiivisissa ravintola-arvosteluissa sanotaan 'gourmet' paljon useammin kuin 'disgusting').
+Koneoppimiseen perustuvassa lähestymistavassa kerättäisiin käsin negatiivisia ja positiivisia tekstikokonaisuuksia – twiittejä, elokuva-arvosteluja tai mitä tahansa tekstejä, joille ihminen on antanut arvosanan *ja* kirjoitetun mielipiteen. Mielipiteisiin ja arvosanoihin voidaan sitten soveltaa NLP-tekniikoita, jolloin esiin nousee malleja (esimerkiksi: positiivisissa elokuva-arvosteluissa esiintyy ilmaus ”Oscar-ehdokkuuden arvoinen” useammin kuin negatiivisissa, ja positiivisissa ravintola-arvosteluissa käytetään sanaa ”gourmet” paljon useammin kuin sanaa ”ällöttävä”).
 
-> ⚖️ **Esimerkki**: Jos työskentelisit poliitikon toimistossa ja jokin uusi laki olisi keskustelun alla, äänestäjät saattaisivat kirjoittaa toimistoon sähköposteja, jotka tukevat tai vastustavat kyseistä uutta lakia. Oletetaan, että sinut on määrätty lukemaan sähköpostit ja lajittelemaan ne kahteen pinoon, *puolesta* ja *vastaan*. Jos sähköposteja olisi paljon, voisit tuntea olosi ylivoimaiseksi yrittäessäsi lukea ne kaikki. Eikö olisi mukavaa, jos botti voisi lukea ne kaikki puolestasi, ymmärtää ne ja kertoa, mihin pinoon kukin sähköposti kuuluu? 
+> ⚖️ **Esimerkki**: Jos työskentelisit poliitikon toimistossa ja käsiteltävänä olisi uusi laki, ihmiset saattaisivat lähettää toimistoon sähköposteja, joissa he joko kannattavat lakia tai vastustavat sitä. Oletetaan, että tehtäväksesi annetaan sähköpostien lukeminen ja jakaminen kahteen pinoon: *puolesta* ja *vastaan*. Jos sähköposteja olisi paljon, niiden kaikkien lukeminen voisi tuntua ylivoimaiselta. Eikö olisikin kätevää, jos botti voisi lukea ne kaikki puolestasi, ymmärtää ne ja kertoa, kumpaan pinoon kukin sähköposti kuuluisi? 
 > 
-> Yksi tapa saavuttaa tämä on käyttää koneoppimista. Voisit kouluttaa mallin osalla *vastaan* olevista sähköposteista ja osalla *puolesta* olevista sähköposteista. Malli yhdistäisi tietyt lauseet ja sanat todennäköisemmin vastaan- tai puolesta-sähköposteihin, *mutta se ei ymmärtäisi mitään sisällöstä*, vain että tietyt sanat ja kaavat esiintyvät todennäköisemmin vastaan- tai puolesta-sähköposteissa. Voisit testata sitä joillakin sähköposteilla, joita et ollut käyttänyt mallin kouluttamiseen, ja nähdä, päätyisikö se samaan johtopäätökseen kuin sinä. Kun olisit tyytyväinen mallin tarkkuuteen, voisit käsitellä tulevia sähköposteja lukematta jokaista erikseen.
+> Yksi tapa tehdä tämä on käyttää koneoppimista. Malli koulutettaisiin osalla *vastaan* olevista sähköposteista ja osalla *puolesta* olevista sähköposteista. Malli oppisi yhdistämään ilmauksia ja sanoja vastustamiseen ja kannattamiseen, *mutta se ei ymmärtäisi sisältöä*, vaan ainoastaan sen, että tietyt sanat ja mallit esiintyvät todennäköisemmin *vastustavassa* tai *kannattavassa* sähköpostissa. Voisit testata sitä sähköposteilla, joita et käyttänyt mallin kouluttamiseen, ja katsoa, päätyykö se samaan johtopäätökseen kuin sinä. Kun olisit tyytyväinen mallin tarkkuuteen, voisit käsitellä tulevia sähköposteja lukematta niitä kaikkia itse.
 
-✅ Kuulostaako tämä prosessi samalta kuin prosessit, joita olet käyttänyt aiemmissa oppitunneissa?
+✅ Kuulostaako tämä prosessi samankaltaiselta kuin aiemmilla oppitunneilla käyttämäsi prosessit?
 
-## Harjoitus - sentimenttiset lauseet
+## Harjoitus – sentimenttilauseet
 
-Sentimentti mitataan *polariteetilla* välillä -1–1, mikä tarkoittaa, että -1 on kaikkein negatiivisin sentimentti ja 1 kaikkein positiivisin. Sentimentti mitataan myös 0–1 asteikolla objektiivisuudelle (0) ja subjektiivisuudelle (1).
+Sentimentti mitataan *polaarisuudella* välillä -1–1. Arvo -1 tarkoittaa erittäin negatiivista sentimenttiä ja arvo 1 erittäin positiivista sentimenttiä. Objektiivisuutta mitataan myös välillä 0–1 (0) ja subjektiivisuutta (1).
 
-Tarkastellaan uudelleen Jane Austenin *Ylpeys ja ennakkoluulo* -teosta. Teksti on saatavilla täällä: [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Alla oleva esimerkki näyttää lyhyen ohjelman, joka analysoi kirjan ensimmäisen ja viimeisen lauseen sentimentin ja näyttää sen polariteetin sekä subjektiivisuus/objektiivisuus-pisteet.
+Tutki uudelleen Jane Austenin teosta *Ylpeys ja ennakkoluulo*. Teksti on saatavilla täällä: [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Alla oleva esimerkkiohjelma analysoi kirjan ensimmäisen ja viimeisen lauseen sentimentin ja näyttää niiden sentimentin polaarisuuden ja subjektiivisuuden/sekä objektiivisuusarvon.
 
-Sinun tulisi käyttää `TextBlob`-kirjastoa (kuvattu yllä) sentimentin määrittämiseen (sinun ei tarvitse kirjoittaa omaa sentimenttilaskuria) seuraavassa tehtävässä.
+Tämä harjoitus suoritetaan paikallisesti TextBlobilla, joka sisältyy [kurssin vaatimuksiin](../../../../requirements.txt). Jos teet vain tämän harjoituksen, asenna se `python -m pip install textblob` aktiiviseen ympäristöösi. Sinun ei tarvitse ladata kirjaa eikä `deep-translator` arvioida näitä kahta lausetta.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Näet seuraavan tulosteen:
+Lue `polarity` - ja `subjectivity` arvot, jotka tulostetaan kunkin lauseen viereen. Kumman lauseen TextBlob arvioi positiivisemmaksi? Vertaa sen arviota omaan tulkintaasi sanoista *hyvä onni* ja *lämpimin kiitollisuus*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Haaste – tarkista sentimentin polaarisuus
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Haaste - tarkista sentimentin polariteetti
-
-Tehtäväsi on selvittää sentimentin polariteetin avulla, onko *Ylpeys ja ennakkoluulo* -teoksessa enemmän ehdottoman positiivisia lauseita kuin ehdottoman negatiivisia. Tässä tehtävässä voit olettaa, että polariteettipisteet 1 tai -1 ovat ehdottoman positiivisia tai negatiivisia.
+Tehtäväsi on selvittää sentimentin polaarisuuden avulla, onko teoksessa *Ylpeys ja ennakkoluulo* enemmän täysin positiivisia lauseita kuin täysin negatiivisia. Tässä tehtävässä voit olettaa, että polaarisuusarvo 1 tai -1 tarkoittaa vastaavasti täysin positiivista tai negatiivista sentimenttiä.
 
 **Vaiheet:**
 
-1. Lataa [kopio Ylpeys ja ennakkoluulo -teoksesta](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) Project Gutenbergista .txt-tiedostona. Poista metatiedot tiedoston alusta ja lopusta, jättäen vain alkuperäisen tekstin
-2. Avaa tiedosto Pythonissa ja pura sisältö merkkijonona
-3. Luo TextBlob kirjan merkkijonosta
+1. Valitse **Plain Text UTF-8** -muoto [Project Gutenbergin kirjasivulta](https://www.gutenberg.org/ebooks/1342). Tallenna tiedosto nimellä `pride.txt` sen muistikirjan viereen, jossa suoritat koodin. Poista alun ja lopun metatiedot niin, että jäljelle jää vain kirjan teksti. Tätä koko kirjaa käsittelevää harjoitusta varten TextBlob tarvitsee myös NLTK:n englanninkielisen lausejäsentimen: suorita `python -m nltk.downloader punkt_tab` kerran aktiivisessa ympäristössäsi.
+2. Avaa tiedosto Pythonissa ja poimi sen sisältö merkkijonoksi
+3. Luo TextBlob-olio kirjan merkkijonosta
 4. Analysoi kirjan jokainen lause silmukassa
-   1. Jos polariteetti on 1 tai -1, tallenna lause positiivisten tai negatiivisten viestien taulukkoon tai listaan
-5. Lopuksi tulosta kaikki positiiviset ja negatiiviset lauseet (erikseen) ja niiden lukumäärä.
+   1. Jos polaarisuus on 1 tai -1, tallenna lause positiivisten tai negatiivisten viestien taulukkoon tai luetteloon
+5. Tulosta lopuksi kaikki positiiviset ja negatiiviset lauseet (erikseen) sekä kummankin ryhmän lukumäärä.
 
-Tässä on esimerkkiratkaisu: [ratkaisu](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Tässä on esimerkki [ratkaisusta](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Tietotarkistus
+✅ Osaamisen tarkistus
 
-1. Sentimentti perustuu lauseessa käytettyihin sanoihin, mutta ymmärtääkö koodi *sanat*?
-2. Onko mielestäsi sentimentin polariteetti tarkka, eli toisin sanoen, oletko *samaa mieltä* pisteiden kanssa?
-   1. Erityisesti, oletko samaa mieltä tai eri mieltä seuraavien lauseiden ehdottoman **positiivisesta** polariteetista?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentimentti perustuu lauseessa käytettyihin sanoihin, mutta *ymmärtääkö* koodi sanat?
+2. Onko sentimentin polaarisuus mielestäsi tarkka? Toisin sanoen, *oletko samaa mieltä* arvioista?
+   1. Oletko erityisesti samaa vai eri mieltä näiden lauseiden täysin **positiivisen** polaarisuuden kanssa?
+      * ”Onpa teillä erinomainen isä, tytöt!”, hän sanoi, kun ovi oli suljettu.
+      * ”Olette siis saanut päätökseen arvionne herra Darcysta, oletan”, sanoi neiti Bingley. ”Ja kertokaahan, mikä on tulos?” ”Olen täysin vakuuttunut siitä, ettei herra Darcyssa ole mitään vikaa.
+      * Kuinka ihmeellisesti tällaisia asioita tapahtuukaan!
+      * Inhoan maailmassa eniten juuri tuollaisia asioita.
+      * Charlotte on nähdäkseni erinomainen taloudenhoitaja.
+      * ”Tämä on todella ihastuttavaa.!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Seuraavat 3 lausetta saivat ehdottoman positiivisen sentimentin, mutta tarkemmin luettuna ne eivät ole positiivisia lauseita. Miksi sentimenttianalyysi ajatteli niiden olevan positiivisia lauseita?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Oletko samaa mieltä tai eri mieltä seuraavien lauseiden ehdottoman **negatiivisesta** polariteetista?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Seuraaville kolmelle lauseelle annettiin ehdottoman myönteinen sentimenttiarvio, mutta tarkemmin luettuina ne eivät ole myönteisiä lauseita. Miksi sentimenttianalyysi luokitteli ne myönteisiksi?
+      * Olisin onnellinen, kunhan hänen vierailunsa Netherfieldissä päättyisi!” “Kunpa voisin sanoa jotakin lohduttaakseni sinua”, vastasi Elizabeth; “mutta se ei ole lainkaan vallassani.
+      * Kunpa vain näkisin sinut onnellisena!
+      * Rakas Lizzy, ahdinkomme on hyvin suuri.
+   3. Oletko samaa vai eri mieltä seuraavien lauseiden ehdottoman **negatiivisesta** polariteetista?
+      - Kaikki pitävät hänen ylpeyttään vastenmielisenä.
+      - “Haluaisin tietää, miten hän käyttäytyy tuntemattomien seurassa.” “Saat kuulla sen sitten – mutta valmistaudu johonkin todella kauheaan.
+      - Elizabethista tauko tuntui kauhealta.
+      - Se olisi kauheaa!
 
-✅ Jane Austenin teosten tuntija ymmärtää, että hän käyttää usein kirjojaan kritisoidakseen Englannin regency-kauden yhteiskunnan naurettavimpia puolia. Elizabeth Bennett, *Ylpeys ja ennakkoluulo* -teoksen päähenkilö, on tarkka sosiaalinen havainnoija (kuten kirjailija itse), ja hänen kielensä on usein voimakkaasti vivahteikasta. Jopa Mr. Darcy (tarinan rakkauden kohde) huomauttaa Elizabethin leikkisästä ja kiusoittelevasta kielenkäytöstä: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Jokainen Jane Austenin ihailija tietää, että hän käyttää usein kirjojaan kritisoidakseen Englannin regenssiajan yhteiskunnan naurettavampia piirteitä. Elizabeth Bennett, teoksen päähenkilö *Ylpeys ja ennakkoluulo*, on tarkkanäköinen yhteiskunnan havainnoija (kirjailijan tavoin) ja hänen kielensä on usein hyvin vivahteikasta. Jopa herra Darcy (tarinan rakkauden kohde) huomaa Elizabethin leikkisän ja kiusoittelevan kielenkäytön: ”Olen tuntenut sinut riittävän kauan tietääkseni, että nautit suuresti siitä, että toisinaan esität mielipiteitä, jotka eivät todellisuudessa ole omiasi.”
 
 ---
 
 ## 🚀Haaste
 
-Voitko tehdä Marvinista vielä paremman ottamalla käyttäjän syötteestä muita ominaisuuksia?
+Pystytkö tekemään Marvinista vielä paremman poimimalla käyttäjän syötteestä muita piirteitä?
 
-## [Jälkikysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
 ## Kertaus ja itseopiskelu
-Tekstin sentimentin analysointiin on monia tapoja. Mieti liiketoimintasovelluksia, jotka voisivat hyödyntää tätä tekniikkaa. Pohdi myös, miten se voi mennä pieleen. Lue lisää kehittyneistä yrityskäyttöön tarkoitetuista järjestelmistä, jotka analysoivat sentimenttiä, kuten [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Testaa joitakin yllä olevia Ylpeys ja ennakkoluulo -lauseita ja katso, pystyykö järjestelmä havaitsemaan vivahteita.
 
-## Tehtävä
+Tekstistä voi arvioida sentimenttiä monin tavoin. Mieti, millaisissa yrityssovelluksissa tätä tekniikkaa voitaisiin käyttää ja miten ne voisivat mennä pieleen. Palaa teoksen *Ylpeys ja ennakkoluulo* yllä oleviin esimerkkeihin: mitä kontekstia tai vivahteita sanapohjainen pistemäärä ei tavoita?
 
-[Runoilijan vapaus](assignment.md)
+## Tehtävä 
+
+[Runollinen vapaus](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

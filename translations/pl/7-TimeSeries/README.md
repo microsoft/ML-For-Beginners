@@ -1,26 +1,26 @@
 # Wprowadzenie do prognozowania szeregów czasowych
 
-Czym jest prognozowanie szeregów czasowych? To przewidywanie przyszłych zdarzeń poprzez analizowanie trendów z przeszłości.
+Czym jest prognozowanie szeregów czasowych? Polega na przewidywaniu przyszłych zdarzeń na podstawie analizy trendów z przeszłości.
 
-## Temat regionalny: światowe zużycie energii elektrycznej ✨
+## Temat regionalny: zużycie energii elektrycznej na świecie ✨
 
-W tych dwóch lekcjach zostaniesz wprowadzony do prognozowania szeregów czasowych, stosunkowo mniej znanej dziedziny uczenia maszynowego, która jest jednak niezwykle cenna dla przemysłu i zastosowań biznesowych, między innymi. Chociaż sieci neuronowe mogą być używane do zwiększenia użyteczności tych modeli, my będziemy je studiować w kontekście klasycznego uczenia maszynowego, ponieważ modele pomagają przewidzieć przyszłe wyniki na podstawie przeszłości.
+W tych dwóch lekcjach poznasz prognozowanie szeregów czasowych — nieco mniej znany, ale niezwykle przydatny w przemyśle, biznesie i innych dziedzinach obszar uczenia maszynowego. Sieci neuronowe mogą zwiększyć użyteczność tych modeli, ale omówimy je w kontekście klasycznego uczenia maszynowego, w którym modele pomagają przewidywać przyszłe wyniki na podstawie przeszłości.
 
-Naszym regionalnym skupieniem jest zużycie energii elektrycznej na świecie, interesujący zbiór danych do nauki prognozowania przyszłego zużycia energii na podstawie wzorców dotychczasowego obciążenia. Możesz zobaczyć, jak tego typu prognozowanie może być niezwykle pomocne w środowisku biznesowym.
+Skupimy się na regionalnym przykładzie zużycia energii elektrycznej na świecie — interesującym zbiorze danych, który pozwala poznać prognozowanie przyszłego zużycia energii na podstawie wzorców z przeszłości. Zobaczysz, jak bardzo tego rodzaju prognozy mogą być przydatne w biznesie.
 
-![electric grid](../../../translated_images/pl/electric-grid.0c21d5214db09ffa.webp)
+![sieć elektroenergetyczna](../../../translated_images/pl/electric-grid.0c21d5214db09ffa.webp)
 
-Zdjęcie autorstwa [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) przedstawiające wieże elektroenergetyczne przy drodze w Radżastanie na [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Zdjęcie autorstwa [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) wież elektroenergetycznych przy drodze w Radżastanie, opublikowane w serwisie [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lekcje
 
 1. [Wprowadzenie do prognozowania szeregów czasowych](1-Introduction/README.md)
-2. [Budowanie modeli ARIMA dla szeregów czasowych](2-ARIMA/README.md)
-3. [Budowanie regresora wektorów nośnych (SVR) dla prognozowania szeregów czasowych](3-SVR/README.md)
+2. [Tworzenie modeli szeregów czasowych ARIMA](2-ARIMA/README.md)
+3. [Tworzenie regresora wektorów nośnych do prognozowania szeregów czasowych](3-SVR/README.md)
 
 ## Podziękowania
 
-"Wprowadzenie do prognozowania szeregów czasowych" zostało napisane z ⚡️ przez [Francesca Lazzeri](https://twitter.com/frlazzeri) i [Jen Looper](https://twitter.com/jenlooper). Notatniki pojawiły się po raz pierwszy online w [repozytorium Azure „Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting), oryginalnie napisanym przez Francescę Lazzeri. Lekcję SVR napisał [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+„Wprowadzenie do prognozowania szeregów czasowych” napisano ⚡️ przy współudziale [Francesca Lazzeri](https://twitter.com/frlazzeri) i [Jen Looper](https://twitter.com/jenlooper). Zeszyty po raz pierwszy opublikowano w internecie w [repozytorium Azure „Deep Learning For Time Series”](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) pierwotnie napisanym przez Francescę Lazzeri. Lekcję o SVR napisał [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

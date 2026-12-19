@@ -1,136 +1,136 @@
-# 使用 Scikit-learn 建立迴歸模型：四種迴歸方式
+# 使用 Scikit-learn 建立回歸模型：四種回歸方法
 
-## 初學者筆記
+## 初學者須知
 
-當我們想要預測一個<strong>數值</strong>（例如房價、溫度或銷售額）時，會使用線性迴歸。它透過尋找一條最能代表輸入特徵與輸出之間關係的直線來運作。
+當我們想預測一個 <strong>數值</strong> (例如樓價、溫度或銷售額時，便會使用線性回歸).
+線性回歸透過找出最能代表輸入特徵與輸出之間關係的直線來運作。
 
-在本課程中，我們將先著重理解這個概念，再進一步探討更進階的迴歸技術。  
-![線性與多項式迴歸圖解](../../../../translated_images/zh-MO/linear-polynomial.5523c7cb6576ccab.webp)  
-> 圖解由 [Dasani Madipalli](https://twitter.com/dasani_decoded) 提供  
+本課會先着重理解概念，再探索更進階的回歸技術。
+![線性回歸與多項式回歸資訊圖表](../../../../translated_images/zh-MO/linear-polynomial.5523c7cb6576ccab.webp)
+> 資訊圖表由 [Dasani Madipalli 製作](https://twitter.com/dasani_decoded)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/13)
 
-## [課前小測驗](https://ff-quizzes.netlify.app/en/ml/)
+> ### [本課亦提供 R 語言版本!](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)
+### 簡介 
 
-> ### [本課程也提供 R 語言版本！](../../../../2-Regression/3-Linear/solution/R/lesson_3.html)  
-### 介紹
+到目前為止，你已透過南瓜定價資料集收集的範例資料，探索了回歸的概念；整個課程都會使用這個資料集。你亦使用 Matplotlib 將資料視覺化。
 
-到目前為止，你已經探索過什麼是迴歸，並使用整個課程將會用到的南瓜價格資料集做範例。你也已經運用 Matplotlib 視覺化這些資料。
+現在，你已準備好深入了解機器學習中的回歸。視覺化有助你理解資料，而機器學習的真正力量來自 _訓練模型_. 模型會以歷史資料進行訓練，自動掌握資料之間的依存關係，並讓你預測模型未曾見過的新資料的結果。
 
-現在你已經準備深入了解為機器學習用的迴歸。雖然視覺化讓你可以理解資料，但機器學習的真正威力在於_訓練模型_。模型是透過歷史資料訓練，以自動捕捉資料間的依賴關係，並讓你得以對未見過的新資料進行結果預測。
+本課會進一步介紹兩種回歸： _基本線性回歸_ 以及 _多項式回歸_, 並會講解這些技術背後的一些數學原理。這些模型能讓我們根據不同的輸入資料預測南瓜價格。 
 
-本課程會介紹兩種迴歸方法：_基本線性迴歸_與_多項式迴歸_，並略談其背後的數學原理。這些模型將讓我們依據不同輸入資料預測南瓜價格。
+[![適合初學者的機器學習——了解線性回歸](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "ML for beginners - Understanding Linear Regression")
 
-[![機器學習入門－理解線性迴歸](https://img.youtube.com/vi/CRxFT8oTDMg/0.jpg)](https://youtu.be/CRxFT8oTDMg "機器學習入門－理解線性迴歸")
+> 🎥 按一下上方的圖片，觀看線性回歸的簡短影片概覽。
 
-> 🎥 點擊上方圖片，觀看線性迴歸的短片概述。
+> 本課程假設學員只具備基本的數學知識，並致力讓來自其他領域的學生也能輕鬆學習。請留意筆記、🧮 數學提示、圖表及其他有助理解的學習工具。
 
-> 本課程假設讀者數學基礎不深，並致力於讓來自其他背景的學生也能輕鬆理解，請留意筆記、🧮 計算提示、圖示與其他助學工具。
+### 先備知識
 
-### 前置條件
-
-你現在應該已熟悉我們所探討的南瓜資料結構。本課程的 _notebook.ipynb_ 檔案中已預載並預先清理好資料。該檔案將南瓜價格以每蒲式耳價格顯示於新的資料框中。請確保可於 Visual Studio Code 的內核中順利執行這些筆記本。
+你現在應該已熟悉我們正在檢視的南瓜資料結構。資料已預先載入並完成初步清理，位於本課的 _notebook.ipynb_ 檔案中。檔案內的資料框會以蒲式耳為單位顯示南瓜價格。請確保可以在 Visual Studio Code 的核心中執行這些筆記本。
 
 ### 準備工作
 
-提醒你，載入這些資料是為了向它提出問題：
+提醒一下，載入這些資料是為了向資料提出問題。 
 
-- 什麼時候買南瓜最好？  
-- 一箱迷你南瓜價格會是多少？  
-- 我應該買半蒲式耳籃裝還是一箱 1 1/9 蒲式耳盒裝的？  
-讓我們繼續深入挖掘這些資料。
+- 甚麼時候買南瓜最好？ 
+- 一箱迷你南瓜大約會是多少錢？
+- 應該買半蒲式耳籃裝，還是買 1 1/9 蒲式耳箱裝？
+讓我們繼續深入探索這些資料。
 
-前一課你建立了一個 Pandas 資料框，並用原始資料集的一部分填充，將價格標準化為每蒲式耳價格。但這樣只能得到約 400 筆資料，且只涵蓋秋季的幾個月。
+在上一課中，你建立了一個 Pandas 資料框，並填入原始資料集的一部分，將價格標準化為每蒲式耳的價格。然而，這樣只能取得約 400 個資料點，而且資料只涵蓋秋季月份。 
 
-請查看本課程隨課程提供筆記本中預載的資料。資料已預載，且已繪製初始散點圖以顯示月份。也許我們可以透過更進一步的清理，來了解資料的本質。
+看看本課隨附筆記本中預先載入的資料。資料已預先載入，並繪製了初步散佈圖來呈現月份資料。或許我們可以進一步清理資料，了解其特性。
 
-## 線性迴歸線
+## 線性回歸線
 
-正如你在第一課學到的，線性迴歸的目標是能繪製一條線：
+如第一課所學，線性回歸的目標是繪製一條線，以便：
 
-- <strong>展現變數關係</strong>。展現變數間的關係  
-- <strong>做出預測</strong>。準確預測新資料點相對於此線的位置  
+- <strong>顯示變數之間的關係</strong>. 顯示變數之間的關係
+- <strong>作出預測</strong>. 準確預測新資料點相對於該直線的位置。 
+ 
+一般會使用 <strong>最小二乘回歸</strong> 來繪製這類直線。「最小二乘」指的是在模型中將總誤差降至最低的過程。對於每個資料點，我們會量度其垂直距離 (稱為殘差) 即實際資料點與回歸線之間的距離。  
 
-最常用的做法是<strong>最小平方法迴歸</strong>（Least-Squares Regression）畫出這樣的一條線。“最小平方法”意指在模型中使誤差總和最小化的過程。對每一資料點，我們會測量該點與迴歸線間的垂直距離（稱為殘差）。
+我們將這些距離平方，主要有兩個原因：  
 
-我們將這些距離平方，有兩個主要原因：
+1. **只看大小，不看方向:** 我們希望將 -5 的誤差與 +5 的誤差視為相同。平方會令所有數值變成正數。  
 
-1. **只看大小，不看方向：** 我們想讓漏誤為 -5 與 +5 變成同樣的錯誤大小。平方可將所有數值轉為正數。
+2. **加重離群值的影響:** 平方會令較大的誤差佔更大比重，迫使直線更貼近距離較遠的資料點。  
 
-2. **懲罰離群點：** 平方會使離誤差較大的點權重更重，迫使線盡可能接近這些較遠的點。
+然後將所有平方值相加。我們的目標是找出一條特定的直線，使最終總和達到最低 (即可能的最小值)——這就是「最小二乘」名稱的由來。  
 
-接著，我們加總所有平方後的誤差，我們的目標是找到使此和達最小值的那條直線（故名「最小平方法」）。
-
-> **🧮 數學說明**  
->  
-> 這條線，稱為_最佳擬合線_，其表達式是[一個等式](https://en.wikipedia.org/wiki/Simple_linear_regression)：  
->  
+> **🧮 讓我看看數學原理** 
+> 
+> 這條線稱為 _最佳擬合線_ 可以用以下方式表示： [一條方程式](https://en.wikipedia.org/wiki/Simple_linear_regression): 
+> 
 > ```
 > Y = a + bX
 > ```
->  
-> `X` 是「解釋變數」，`Y` 是「依變數」。線的斜率是 `b`，而 `a` 是 y 截距，也就是當 `X = 0` 時 `Y` 的值。  
->  
->![計算斜率](../../../../translated_images/zh-MO/slope.f3c9d5910ddbfcf9.webp)  
->  
-> 首先計算斜率 `b`。圖解由 [Jen Looper](https://twitter.com/jenlooper) 提供  
->  
-> 換句話說，針對我們南瓜資料的原始問題：「依照月份預測每蒲式耳南瓜價格」，`X` 是價格，`Y` 則是銷售的月份。  
->  
->![完成等式](../../../../translated_images/zh-MO/calculation.a209813050a1ddb1.webp)  
->  
-> 計算 Y 的值。如果你付出約 $4，那一定是四月！圖解由 [Jen Looper](https://twitter.com/jenlooper) 提供  
->  
-> 計算線的數學必須顯示線的斜率，同時取決於截距，即 `X = 0` 時 `Y` 的位置。  
->  
-> 你可以在 [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) 網站看到這些數值的計算方式，也可拜訪[這個最小二乘計算器](https://www.mathsisfun.com/data/least-squares-calculator.html)來觀察數字如何影響線的表現。
+>
+> `X` 是「解釋變數」。 `Y` 是「因變數」。直線的斜率是 `b` 而 `a` 是 y 截距，指的是當 `Y` 時的數值 `X = 0`. 
+>
+>![計算斜率](../../../../translated_images/zh-MO/slope.f3c9d5910ddbfcf9.webp)
+>
+> 首先，計算斜率 `b`。資訊圖表由 [Jen Looper 製作](https://twitter.com/jenlooper)
+>
+> 換言之，對照我們最初的南瓜資料問題：「按月份預測每蒲式耳南瓜的價格」， `X` 代表價格，而 `Y` 代表銷售月份。 
+>
+>![完成方程式](../../../../translated_images/zh-MO/calculation.a209813050a1ddb1.webp)
+>
+> 計算 Y 的值。如果你支付的價格約為 $4，那一定是四月! 資訊圖表由 [Jen Looper 製作](https://twitter.com/jenlooper)
+>
+> 計算直線的數學方法必須呈現其斜率；斜率亦取決於截距，即 `Y` 在 `X = 0`.
+>
+> 時所在的位置。你可以在以下網站查看這些數值的計算方法： [Math is Fun](https://www.mathsisfun.com/data/least-squares-regression.html) 網站。亦可瀏覽 [這個最小二乘計算器](https://www.mathsisfun.com/data/least-squares-calculator.html) 了解數值如何影響直線。
 
 ## 相關性
 
-另一個要理解的詞是給定 X 和 Y 變數間的<strong>相關係數</strong>。透過散佈圖，你可以快速視覺化此係數。點呈現筆直排列的散佈圖表示高度相關，但若資料點在 X 與 Y 間亂散則表示相關性低。
+另一個需要了解的術語是 <strong>相關係數</strong> 用來表示指定 X 和 Y 變數之間的關係。使用散佈圖便能快速將這個係數視覺化。資料點排列成整齊直線的圖表代表相關性高；資料點在 X 和 Y 之間四散分佈的圖表則代表相關性低。
 
-一個良好的線性迴歸模型會在最小平方法與迴歸線下，呈現較高（接近 1 而非 0）的相關係數。
+理想的線性回歸模型應具有較高的 (接近 1 而非 0) 使用最小二乘回歸方法及回歸線計算所得的相關係數。
 
-✅ 執行本課程附帶的筆記本並查看「月份 vs 價格」的散佈圖。依據你對散佈圖的視覺判斷，南瓜銷售的月份與價格看來關聯性高還是低？如果不用 `Month` 而改用更細緻的量度指標，例如_一年中的日數_（即自年初後流逝的天數），這狀況會改變嗎？
+✅ 執行本課隨附的筆記本，查看月份與價格的散佈圖。根據你對散佈圖的觀察，南瓜銷售月份與價格之間的資料關係似乎是高相關還是低相關？如果使用更精細的度量，而不是 `Month`，例如 <em>一年中的日期</em> (（即自年初起計的日數），結果會有變化嗎？)?
 
-下方程式碼中，我們假設已整理好資料，取得名為 `new_pumpkins` 的資料框，如下所示：
+在以下程式碼中，我們假設資料已清理完成，並取得名為 `new_pumpkins`的資料框，如下所示：
 
-ID | Month | DayOfYear | Variety | City | Package | Low Price | High Price | Price
+編號 | 月份 | 一年中的日數 | 品種 | 城市 | 包裝 | 最低價格 | 最高價格 | 價格
 ---|-------|-----------|---------|------|---------|-----------|------------|-------
-70 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
-71 | 9 | 267 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
-72 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 18.0 | 18.0 | 16.363636
-73 | 10 | 274 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 17.0 | 17.0 | 15.454545
-74 | 10 | 281 | PIE TYPE | BALTIMORE | 1 1/9 bushel cartons | 15.0 | 15.0 | 13.636364
+70 | 9 | 267 | 派餡類型 | 巴爾的摩 | 1 1/9 蒲式耳紙箱 | 15.0 | 15.0 | 13.636364
+71 | 9 | 267 | 派餡類型 | 巴爾的摩 | 1 1/9 蒲式耳紙箱 | 18.0 | 18.0 | 16.363636
+72 | 10 | 274 | 派餡類型 | 巴爾的摩 | 1 1/9 蒲式耳紙箱 | 18.0 | 18.0 | 16.363636
+73 | 10 | 274 | 派餡類型 | 巴爾的摩 | 1 1/9 蒲式耳紙箱 | 17.0 | 17.0 | 15.454545
+74 | 10 | 281 | 派餡類型 | 巴爾的摩 | 1 1/9 蒲式耳紙箱 | 15.0 | 15.0 | 13.636364
 
-> 清理資料的程式碼位於 [`notebook.ipynb`](notebook.ipynb) 檔案中。我們採用了前課的相同步驟，並用以下表達式計算 `DayOfYear` 欄位：
+> 清理資料的程式碼可在 [`notebook.ipynb`](notebook.ipynb)找到。我們採用了與上一課相同的清理步驟，並使用以下運算式計算 `DayOfYear` 欄： 
 
 ```python
 day_of_year = pd.to_datetime(pumpkins['Date']).apply(lambda dt: (dt-datetime(dt.year,1,1)).days)
 ```
-  
-了解線性迴歸背後的數學後，我們來建立一個迴歸模型，看看是否可以預測哪種南瓜包裝擁有最佳南瓜價格。採買節慶南瓜的人可能想要這些資訊，以便優化購買南瓜包裝的決策。
+
+現在你已了解線性回歸背後的數學原理，讓我們建立一個回歸模型，看看能否預測哪種南瓜包裝的價格最優惠。為節日南瓜園購買南瓜的人，可能會想取得這些資訊，以便最佳化為園區購買的南瓜包裝。
 
 ## 尋找相關性
 
-[![機器學習入門－尋找相關性：線性迴歸的關鍵](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "機器學習入門－尋找相關性：線性迴歸的關鍵")
+[![適合初學者的機器學習——尋找相關性：線性回歸的關鍵](https://img.youtube.com/vi/uoRq-lW2eQo/0.jpg)](https://youtu.be/uoRq-lW2eQo "ML for beginners - Looking for Correlation: The Key to Linear Regression")
 
-> 🎥 點擊上方影片縮圖，觀看相關性簡介。
+> 🎥 按一下上方的圖片，觀看相關性的簡短影片概覽。
 
-從前一課你可能已看到不同月份的平均價格長這樣：
+你可能已從上一課看到，不同月份的平均價格如下：
 
-<img alt="月份平均價格" src="../../../../translated_images/zh-MO/barchart.a833ea9194346d76.webp" width="50%"/>
+<img alt="Average price by month" src="../../../../translated_images/zh-MO/barchart.a833ea9194346d76.webp" width="50%"/>
 
-這暗示著一定存在某種相關性，我們可以嘗試訓練線性迴歸模型來預測 `Month` 與 `Price`，或是 `DayOfYear` 與 `Price` 的關係。下圖為後者的散點圖：
+這表示兩者應該存在某種相關性，我們可以嘗試訓練線性回歸模型，預測 `Month` 與 `Price`之間的關係，或 `DayOfYear` 與 `Price`之間的關係。以下散佈圖顯示後者的關係：
 
-<img alt="價格與一年中日數的散佈圖" src="../../../../translated_images/zh-MO/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/zh-MO/scatter-dayofyear.bc171c189c9fd553.webp" width="50%" /> 
 
-讓我們用 `corr` 函式檢視是否存在相關性：
+讓我們使用 `corr` 函式，看看兩者是否相關：
 
 ```python
 print(new_pumpkins['Month'].corr(new_pumpkins['Price']))
 print(new_pumpkins['DayOfYear'].corr(new_pumpkins['Price']))
 ```
-  
-看來相關性相當小，按 `Month` 計算是 -0.15，按 `DayOfYear` 是 -0.17，但可能有另一個重要關係—不同南瓜品種似乎對價格產生價格群聚現象。為了驗證此猜想，我們以不同顏色標示每種南瓜品種。藉由在 `scatter` 繪圖函式中傳入 `ax` 參數，我們能將所有點畫在同一張圖上：
+
+看來相關性相當低，使用 `Month` 計算為 -0.15，使用 `DayOfYear`計算則為 -0.17，但可能還存在另一個重要關係。不同南瓜品種似乎各自形成不同的價格群組。為了驗證這個假設，讓我們用不同顏色繪製各個南瓜類別。傳入一個 `ax` 參數至 `scatter` 繪圖函式，就可以在同一張圖表上繪製所有資料點：
 
 ```python
 ax=None
@@ -139,75 +139,75 @@ for i,var in enumerate(new_pumpkins['Variety'].unique()):
     df = new_pumpkins[new_pumpkins['Variety']==var]
     ax = df.plot.scatter('DayOfYear','Price',ax=ax,c=colors[i],label=var)
 ```
-  
-<img alt="價格與一年中日數的散佈圖（彩色標示）" src="../../../../translated_images/zh-MO/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
 
-研判發現品種對整體價格影響較大，而非實際銷售日期。我們可以用長條圖來看：
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/zh-MO/scatter-dayofyear-color.65790faefbb9d54f.webp" width="50%" /> 
+
+我們的調查顯示，品種對整體價格的影響比實際銷售日期更大。從長條圖可以看出這一點：
 
 ```python
 new_pumpkins.groupby('Variety')['Price'].mean().plot(kind='bar')
 ```
-  
-<img alt="品種與價格的長條圖" src="../../../../translated_images/zh-MO/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
 
-目前我們先專注於一種南瓜品種，『派型』，看看日期對價格的影響：
+<img alt="Bar graph of price vs variety" src="../../../../translated_images/zh-MO/price-by-variety.744a2f9925d9bcb4.webp" width="50%" /> 
+
+目前讓我們只聚焦於一種南瓜品種「派餡類型」，看看日期會如何影響價格：
 
 ```python
 pie_pumpkins = new_pumpkins[new_pumpkins['Variety']=='PIE TYPE']
 pie_pumpkins.plot.scatter('DayOfYear','Price') 
 ```
-<img alt="價格與一年中日數的散佈圖（派型）" src="../../../../translated_images/zh-MO/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
+<img alt="Scatter plot of Price vs. Day of Year" src="../../../../translated_images/zh-MO/pie-pumpkins-scatter.d14f9804a53f927e.webp" width="50%" /> 
 
-如果用 `corr` 函式計算 `Price` 與 `DayOfYear` 的相關性，大概會得到 `-0.27`，這代表訓練預測模型是有意義的。
+如果現在計算 `Price` 與 `DayOfYear` 之間的相關性，使用 `corr` 函式，結果會類似 `-0.27` ——這表示訓練預測模型是有意義的。
 
-> 在訓練線性迴歸模型之前，重要的是確保資料清潔。線性迴歸對缺失值表現不佳，因此建議先剔除所有空值：
+> 訓練線性回歸模型之前，必須確保資料乾淨。線性回歸不適用於含有缺失值的資料，因此最好刪除所有空白儲存格：
 
 ```python
-pie_pumpkins.dropna(inplace=True)
+pie_pumpkins = pie_pumpkins.dropna()
 pie_pumpkins.info()
 ```
-  
-另一個作法是用對應欄位的平均值填補這些空缺。
 
-## 簡單線性迴歸
+另一種做法是以相應欄位的平均值填補空白值。
 
-[![機器學習入門－使用 Scikit-learn 作線性與多項式迴歸](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "機器學習入門－使用 Scikit-learn 作線性與多項式迴歸")
+## 簡單線性回歸
 
-> 🎥 點擊上方圖片，觀看線性與多項式迴歸簡介。
+[![適合初學者的機器學習——使用 Scikit-learn 進行線性回歸與多項式回歸](https://img.youtube.com/vi/e4c_UP2fSjg/0.jpg)](https://youtu.be/e4c_UP2fSjg "ML for beginners - Linear and Polynomial Regression using Scikit-learn")
 
-我們將採用<strong>Scikit-learn</strong>套件訓練線性迴歸模型。
+> 🎥 按一下上方的圖片，觀看線性回歸與多項式回歸的簡短影片概覽。
+
+要訓練線性回歸模型，我們會使用 **Scikit-learn** 程式庫。
 
 ```python
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_squared_error
 from sklearn.model_selection import train_test_split
 ```
-  
-首先將輸入特徵與預期輸出（標籤）分別存入 numpy 陣列：
+
+我們先將輸入值 (特徵) 和預期輸出 (標籤) 分別放入不同的 numpy 陣列：
 
 ```python
 X = pie_pumpkins['DayOfYear'].to_numpy().reshape(-1,1)
 y = pie_pumpkins['Price']
 ```
-  
-> 注意，我們對輸入資料做了 `reshape`，讓線性迴歸套件能正確識別。線性迴歸期望輸入為 2D 陣列，其中每一列代表一組輸入特徵向量，因為此處只有一個特徵，故需一個大小為 N×1 的陣列，N 為資料筆數。
 
-接著，我們需要將資料拆分為訓練與測試集，好在訓練後驗證模型成效：
+> 請注意，我們必須先對輸入資料執行 `reshape` ，才能讓線性回歸套件正確理解資料。線性回歸要求輸入為二維陣列，其中每一列都對應一個輸入特徵向量。在我們的情況下，由於只有一個輸入，因此需要形狀為 N&times;× 1 的陣列，其中 N 是資料集的大小。
+
+接着，我們需要將資料分成訓練集和測試集，以便在訓練後驗證模型：
 
 ```python
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 ```
-  
-最後，訓練線性迴歸模型僅需兩行程式碼。我們宣告 `LinearRegression` 物件，並使用 `fit` 方法訓練：
+
+最後，只需兩行程式碼便可訓練線性回歸模型。我們會定義 `LinearRegression` 物件，並使用 `fit` 方法將其套用至資料：
 
 ```python
 lin_reg = LinearRegression()
 lin_reg.fit(X_train,y_train)
 ```
 
-`LinearRegression` 物件在進行 `fit` 後包含了所有回歸的係數，可以用 `.coef_` 屬性存取。在我們的例子中只有一個係數，大約是 `-0.017`。這表示價格隨時間似乎有輕微下降，但幅度不大，大約每天下降 2 分錢。我們也可以用 `lin_reg.intercept_` 存取回歸線與 Y 軸的交叉點——在我們的例子中約為 `21`，表示年初的價格。
+該 `LinearRegression` 物件在 `fit`之後會包含迴歸的所有係數，並可使用 `.coef_` 屬性存取。在我們的例子中，只有一個係數，數值應約為 `-0.017`。這表示價格似乎會隨時間稍微下跌，但幅度不大，每日約下跌 2 仙。我們亦可以使用 `lin_reg.intercept_` ，存取迴歸線與 Y 軸的交點；其數值約為 `21` ，這表示年初時的價格。
 
-要看看我們的模型有多準確，我們可以在測試資料集上預測價格，然後衡量預測值與期望值的接近程度。這可以用均方根誤差 (RMSE) 指標來完成，該指標是所有期望值與預測值平方差的平均後開根號。
+要了解模型的準確度，我們可以使用測試資料集預測價格，然後量度預測值與預期值有多接近。這可以使用均方根誤差 (RMSE) 指標計算，即所有預期值與預測值之間差值平方的平均值，再取平方根。
 
 ```python
 pred = lin_reg.predict(X_test)
@@ -216,15 +216,15 @@ rmse = np.sqrt(mean_squared_error(y_test,pred))
 print(f'RMSE: {rmse:3.3} ({rmse/np.mean(pred)*100:3.3}%)')
 ```
 
-我們的誤差大約是 2 點，約為 ~17%。這不算太好。另一個衡量模型品質的指標是 <strong>決定係數</strong>，可用以下程式取得：
+我們的誤差似乎約為 2 點，即 ~17%。表現不太理想。另一個衡量模型質素的指標是 <strong>決定係數</strong>, ，可以如下取得：
 
 ```python
 score = lin_reg.score(X_train,y_train)
 print('Model determination: ', score)
 ```
-當該值為 0 時，表示模型不考慮輸入資料，僅當作<em>最差線性預測</em>，即結果的平均值。當該值為 1 時，表示我們可以完美預測所有期望輸出。在我們的例子中，決定係數約為 0.06，偏低。
+如果值為 0，表示模型沒有考慮輸入資料，而是採用 <em>最差的線性預測器</em>, ，即結果的平均值。值為 1 則表示我們可以完美預測所有預期輸出。在我們的例子中，係數約為 0.06，相當低。
 
-我們也可以將測試資料與回歸線繪圖，以更好地觀察回歸的效果：
+我們亦可以將測試資料與迴歸線一同繪圖，更清楚地了解迴歸在我們這個例子中的運作方式：
 
 ```python
 plt.scatter(X_test,y_test)
@@ -233,19 +233,19 @@ plt.plot(X_test,pred)
 
 <img alt="Linear regression" src="../../../../translated_images/zh-MO/linear-results.f7c3552c85b0ed1c.webp" width="50%" />
 
-## 多項式回歸
+## 多項式迴歸
 
-線性回歸的另一種類型是多項式回歸。有時候變數之間呈線性關係——體積越大的南瓜價格越高——但有時這種關係無法用平面或直線描述。
+多項式迴歸是另一種線性迴歸。有時變數之間存在線性關係——南瓜體積愈大，價格愈高——但有時這些關係並不能以平面或直線表示。 
 
-✅ 這裡有[更多示例](https://online.stat.psu.edu/stat501/lesson/9/9.8)可以使用多項式回歸的資料
+✅ 以下是 [更多例子](https://online.stat.psu.edu/stat501/Lesson09#polynomial-regression-examples) 這些資料可以使用多項式迴歸分析
 
-再看一次日期與價格的關係。這個散點圖看起來一定要用直線分析嗎？價格難道不會波動？這時可以嘗試多項式回歸。
+再看看日期與價格之間的關係。這個散佈圖是否一定應該用直線分析？價格難道不會波動嗎？在這種情況下，你可以嘗試多項式迴歸。
 
-✅ 多項式是可能包含一個或多個變數與係數的數學表達式
+✅ 多項式是由一個或多個變數及係數組成的數學表示式
 
-多項式回歸會產生一條曲線，以更貼合非線性資料。在我們的情況下，如果將平方的 `DayOfYear` 變數包含進輸入資料，應該能以一條抛物線擬合資料，該曲線在年中的某個點有一個最小值。
+多項式迴歸會建立一條曲線，以更貼合非線性資料。在我們的例子中，如果在輸入資料中加入平方 `DayOfYear` 變數，我們應該就能以拋物線貼合資料，而拋物線會在年內某個位置達到最低點。
 
-Scikit-learn 包含方便的[管道 API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline)來結合不同的資料處理步驟。<strong>管道</strong>是一連串的<strong>估計器</strong>。在我們的例子中，我們會建立一個先增加多項式特徵，再訓練迴歸模型的管道：
+Scikit-learn 提供實用的 [pipeline API](https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.make_pipeline.html?highlight=pipeline#sklearn.pipeline.make_pipeline) ，可將不同的資料處理步驟組合起來。 **pipeline** 是一串由 <strong>估算器</strong>. 組成的流程。在我們的例子中，我們會建立一個流程，先為模型加入多項式特徵，然後訓練迴歸模型：
 
 ```python
 from sklearn.preprocessing import PolynomialFeatures
@@ -256,9 +256,9 @@ pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 ```
 
-使用 `PolynomialFeatures(2)` 表示我們會包含所有二次多項式。就我們例子來說，就是 `DayOfYear`<sup>2</sup>，但對兩個輸入變數 X 和 Y，會加入 X<sup>2</sup>、XY 和 Y<sup>2</sup>。如有需要，也可用更高次方多項式。
+使用 `PolynomialFeatures(2)` 表示我們會加入輸入資料中所有二次多項式。在我們的例子中，這只會加入 `DayOfYear`<sup>2</sup>；但如果有兩個輸入變數 X 和 Y，則會加入 X<sup>2</sup>、XY 和 Y<sup>2</sup>。如有需要，我們亦可以使用更高次數的多項式。
 
-管道可像原始的 `LinearRegression` 物件一樣使用，也就是我們可以在管道上呼叫 `fit`，然後用 `predict` 取得預測結果：
+使用 Pipeline 的方式與原本的 `LinearRegression` 物件相同，即我們可以 `fit` 該流程，然後使用 `predict` 取得預測結果：
 
 ```python
 pred = pipeline.predict(X_test)
@@ -270,7 +270,7 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-要繪製平滑的擬合曲線，我們用 `np.linspace` 產生均勻間距的輸入值範圍，而非直接在無序的測試資料上繪製（那樣會呈現鋸齒狀線）：
+要繪製平滑的近似曲線，我們會使用 `np.linspace` 建立均勻分佈的輸入值範圍，而不是直接以沒有排序的測試資料繪圖 (（否則會產生鋸齒狀曲線）):
 
 ```python
 X_range = np.linspace(X_test.min(), X_test.max(), 100).reshape(-1,1)
@@ -280,40 +280,40 @@ plt.scatter(X_test, y_test)
 plt.plot(X_range, y_range)
 ```
 
-這是包含測試資料和擬合曲線的圖：
+以下是顯示測試資料及近似曲線的圖表：
 
 <img alt="Polynomial regression" src="../../../../translated_images/zh-MO/poly-results.ee587348f0f1f60b.webp" width="50%" />
 
-使用多項式回歸，我們能得到稍低的 RMSE 與稍高的決定係數，但差異不大。我們需要考慮其他特徵！
+使用多項式迴歸後，RMSE 可以稍微降低，決定係數亦可以稍微提高，但改善並不顯著。我們需要考慮其他特徵!
 
-> 你可以看到，最低的南瓜價格大約出現在萬聖節左右。你怎麼解釋這個現象？
+> 你可以看到，南瓜的最低價格大約出現在萬聖節前後。你認為原因是甚麼？ 
 
-🎃 恭喜，你剛剛建立了一個可以幫助預測派南瓜價格的模型。你或許也可以用相同程序針對其他南瓜品種建立模型，但那會很繁瑣。現在讓我們學習如何在模型中考慮南瓜品種！
+🎃 恭喜你，你剛剛建立了一個可以協助預測烘焙南瓜價格的模型。你大概可以對所有南瓜種類重複相同步驟，但這樣會很麻煩。現在讓我們學習如何在模型中考慮南瓜種類!
 
 ## 類別特徵
 
-理想狀況下，我們希望用同一個模型預測不同南瓜品種的價格。然而，`Variety` 欄位與 `Month` 等欄位不同，它包含非數值資料。這類欄位稱為<strong>類別特徵</strong>。
+理想情況下，我們希望能使用同一個模型預測不同南瓜種類的價格。不過， `Variety` 欄位與 `Month`等欄位有些不同，因為它包含非數值。這類欄位稱為 <strong>類別型</strong>.
 
-[![ML for beginners - Categorical Feature Predictions with Linear Regression](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
+[![初學者機器學習——使用線性迴歸預測類別特徵](https://img.youtube.com/vi/DYGliioIAE0/0.jpg)](https://youtu.be/DYGliioIAE0 "ML for beginners - Categorical Feature Predictions with Linear Regression")
 
-> 🎥 點擊上方圖片觀看使用類別特徵的線性回歸短片概述。
+> 🎥 點擊上方圖片，觀看使用類別特徵的簡短影片介紹。
 
-這裡顯示平均價格如何依品種變化：
+以下可以看到平均價格如何因種類而異：
 
 <img alt="Average price by variety" src="../../../../translated_images/zh-MO/price-by-variety.744a2f9925d9bcb4.webp" width="50%" />
 
-要考慮品種，我們首先需要將其轉換為數字形式，稱作<strong>編碼</strong>。有幾種方法：
+要考慮種類，首先需要將其轉換為數值形式，亦即進行 <strong>編碼</strong> 。我們可以用幾種方法處理：
 
-* 簡單的<strong>數值編碼</strong>會建立一張各品種的表，然後用該表的索引取代品種名稱。這對線性回歸來說並不理想，因為線性回歸會直接將索引數值乘以係數相加，但在我們案例中索引號碼與價格的關係很明顯是非線性的，即使我們嘗試將索引做某種特定排序。
-* <strong>獨熱編碼</strong>則會用 4 個不同欄位取代 `Variety`，每個欄位對應一個品種。如果該列是特定品種，該欄位為 `1`，反之為 `0`。這表示線性回歸會有四個係數，分別對應四個品種，代表該品種的“起始價”（或者說“額外價格”）。
+* 簡單的 <strong>數值編碼</strong> 會建立一個包含不同種類的表格，然後以該種類在表格中的索引取代種類名稱。這並不是線性迴歸的最佳做法，因為線性迴歸會使用索引的實際數值，乘以某個係數後加到結果中。在我們的例子中，索引數字與價格之間明顯是非線性關係，即使我們確保索引按某種方式排序亦然。
+* <strong>獨熱編碼</strong> 會將 `Variety` 欄位替換為 4 個不同的欄位，每個種類各佔一欄。每欄會在相應資料列屬於指定種類時填入 `1` ，否則填入 `0` 。這表示線性迴歸會有四個係數，每個南瓜種類各有一個，用來表示該種類的「起始價格」 (更準確地說，是「額外價格」) 。
 
-以下程式示範如何對品種做獨熱編碼：
+以下程式碼示範如何對種類進行獨熱編碼：
 
 ```python
 pd.get_dummies(new_pumpkins['Variety'])
 ```
 
- ID | FAIRYTALE | MINIATURE | MIXED HEIRLOOM VARIETIES | PIE TYPE
+ 編號 | 童話 | 迷你 | 混合古老品種 | 烘焙型
 ----|-----------|-----------|--------------------------|----------
 70 | 0 | 0 | 0 | 1
 71 | 0 | 0 | 0 | 1
@@ -324,14 +324,14 @@ pd.get_dummies(new_pumpkins['Variety'])
 1741 | 0 | 1 | 0 | 0
 1742 | 0 | 1 | 0 | 0
 
-要用獨熱編碼品種作為輸入，訓練線性回歸，只要初始化 `X` 和 `y` 的資料正確即可：
+若要使用獨熱編碼後的種類作為輸入來訓練線性迴歸，只需正確初始化 `X` 並 `y` 處理資料：
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety'])
 y = new_pumpkins['Price']
 ```
 
-其餘程式碼與前面訓練線性回歸時相同。你試試看就會發現均方誤差差不多，但決定係數大幅提高到約 77%。若想更精確，可以同時考慮更多類別特徵及數值特徵，例如 `Month` 或 `DayOfYear`。要合併成一個大特徵陣列，可以用 `join`：
+其餘程式碼與上文用來訓練線性迴歸的程式碼相同。如果你試着執行，會發現均方誤差大致相同，但決定係數高出許多 (~77%)。要進一步提高預測準確度，我們可以考慮更多類別特徵，以及數值特徵，例如 `Month` 或 `DayOfYear`。若要取得一個包含所有特徵的大型陣列，可以使用 `join`:
 
 ```python
 X = pd.get_dummies(new_pumpkins['Variety']) \
@@ -341,31 +341,31 @@ X = pd.get_dummies(new_pumpkins['Variety']) \
 y = new_pumpkins['Price']
 ```
 
-這裡我們也納入 `City` 和 `Package` 類別，得出的 RMSE 是 2.84（10.5%），決定係數為 0.94！
+這裏我們亦會考慮 `City` 和 `Package` 種類，所得的 RMSE 為 2.84 (10.5%)，決定係數為 0.94!
 
-## 綜合應用
+## 綜合運用
 
-要建立最好的模型，我們可以用上述案例的合併（獨熱編碼的類別 + 數值）特徵資料，並搭配多項式回歸。以下是完整程式，方便參考：
+要建立最佳模型，我們可以將上例中的 (獨熱編碼類別資料與數值資料) 結合多項式迴歸使用。以下是完整程式碼，方便你參考：
 
 ```python
-# 設定訓練數據
+# set up training data
 X = pd.get_dummies(new_pumpkins['Variety']) \
         .join(new_pumpkins['Month']) \
         .join(pd.get_dummies(new_pumpkins['City'])) \
         .join(pd.get_dummies(new_pumpkins['Package']))
 y = new_pumpkins['Price']
 
-# 製作訓練-測試分割
+# make train-test split
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
-# 設定並訓練流程
+# setup and train the pipeline
 pipeline = make_pipeline(PolynomialFeatures(2), LinearRegression())
 pipeline.fit(X_train,y_train)
 
-# 預測測試數據結果
+# predict results for test data
 pred = pipeline.predict(X_test)
 
-# 計算均方根誤差及決定係數
+# calculate RMSE and determination
 rmse = mean_squared_error(y_test, pred, squared=False)
 print(f'RMSE: {rmse:3.3} ({rmse/pred.mean()*100:3.3}%)')
 
@@ -373,28 +373,28 @@ score = pipeline.score(X_train,y_train)
 print('Model determination: ', score)
 ```
 
-這應該會給我們接近 97% 的最高決定係數與 RMSE=2.23（約 8% 預測誤差）。
+這樣應可得到最佳結果：決定係數接近 97%，RMSE=2.23 (~預測誤差為 8%).
 
 | 模型 | RMSE | 決定係數 |
 |-------|-----|---------------|
 | `DayOfYear` 線性 | 2.77 (17.2%) | 0.07 |
 | `DayOfYear` 多項式 | 2.73 (17.0%) | 0.08 |
 | `Variety` 線性 | 5.24 (19.7%) | 0.77 |
-| 所有特徵 線性 | 2.84 (10.5%) | 0.94 |
-| 所有特徵 多項式 | 2.23 (8.25%) | 0.97 |
+| 所有特徵線性迴歸 | 2.84 (10.5%) | 0.94 |
+| 所有特徵多項式迴歸 | 2.23 (8.25%) | 0.97 |
 
-🏆 幹得好！在一堂課中建立了四個回歸模型，並將模型品質提升到 97%。在回歸的最後一節，你將學習用於分類判斷的邏輯迴歸。
+🏆 做得好! 你在一節課中建立了四個迴歸模型，並將模型質素提升至 97%。在迴歸的最後一節中，你會學習邏輯迴歸，以判斷類別。 
 
 ---
 ## 🚀挑戰
 
-在此筆記本中測試不同變數，觀察其相關性與模型準確性的關係。
+在這本筆記本中測試幾個不同的變數，看看相關性與模型準確度有何關係。
 
-## [課後小測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/14)
 
-## 複習與自學
+## 複習及自學
 
-本課涵蓋了線性回歸。其他重要的回歸類型還包括階層回歸、嶺回歸、Lasso 與彈性網路。想深入學習可以參考 [Stanford 統計學習課程](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
+本課學習了線性迴歸。迴歸還有其他重要類型。請閱讀逐步迴歸、Ridge、Lasso 和 Elasticnet 技術。想深入學習的話，可以參考這個很好的課程： [史丹福統計學習課程](https://online.stanford.edu/courses/sohs-ystatslearning-statistical-learning)
 
 ## 作業 
 
@@ -403,6 +403,6 @@ print('Model determination: ', score)
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於重要資訊，建議尋求專業人工作翻譯。我們對因使用本翻譯而產生的任何誤解或誤釋不承擔任何責任。
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

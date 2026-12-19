@@ -1,6 +1,6 @@
 # Time Series Forecasting with Support Vector Regressor
 
-In the previous lesson, you learned how to use the ARIMA model to make time series predictions. Now you'll be looking at the Support Vector Regressor model, which is a regression model used to predict continuous data.
+In the previous lesson, you learned how to use an ARIMA model to make time series predictions. Now you'll look at the Support Vector Regressor, a regression model used to predict continuous data.
 
 ## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
@@ -10,15 +10,15 @@ In this lesson, you will discover a specific way to build models with [**SVM**: 
 
 ### SVR in the context of time series [^1]
 
-Before understanding the importance of SVR in time series prediction, here are some of the important concepts that you need to know:
+Before understanding the importance of SVR in time series prediction, here are some important concepts you need to know:
 
-- **Regression:** A supervised learning technique for predicting continuous values from a given set of inputs. The idea is to fit a curve (or line) in the feature space that has the maximum number of data points. [Click here](https://en.wikipedia.org/wiki/Regression_analysis) for more information.
-- **Support Vector Machine (SVM):** A type of supervised machine learning model used for classification, regression and outlier detection. The model is a hyperplane in the feature space, which acts as a boundary in the case of classification and as the best-fit line in the case of regression. In SVM, a kernel function is generally used to transform the dataset into a space with a greater number of dimensions, so that the data can be easily separated. [Click here](https://en.wikipedia.org/wiki/Support-vector_machine) for more information on SVMs.
-- **Support Vector Regressor (SVR):** A type of SVM used to find the best-fit line (which, in the case of SVM, is a hyperplane) that has the maximum number of data points.
+- **Regression:** A supervised learning technique for predicting continuous values from a given set of inputs. The idea is to fit a curve (or line) in the feature space that contains the maximum number of data points. [Click here](https://en.wikipedia.org/wiki/Regression_analysis) for more information.
+- **Support Vector Machine (SVM):** A type of supervised machine learning model used for classification, regression, and outlier detection. The model is a hyperplane in the feature space. For classification, it acts as a boundary, and for regression, it acts as the best-fit line. In SVM, a kernel function is generally used to transform the dataset into a higher-dimensional space, where it can be easily separated. [Click here](https://en.wikipedia.org/wiki/Support-vector_machine) for more information on SVMs.
+- **Support Vector Regressor (SVR):** A type of SVM used to find the best-fit line (which, in the case of SVM, is a hyperplane) that contains the maximum number of data points.
 
 ### Why SVR? [^1]
 
-In the last lesson, you learned about ARIMA, which is a very successful statistical linear method for forecasting time series data. However, in many cases, time series data have *non-linearity* that cannot be captured by linear models. In such cases, SVM's ability to account for non-linearity in the data for regression tasks makes SVR successful in time series forecasting.
+In the last lesson, you learned about ARIMA, a very successful statistical linear method for forecasting time series data. However, in many cases, time series data have *non-linearity*, that cannot be captured by linear models. In such cases, the ability of SVM to account for non-linearity in regression tasks makes SVR successful in time series forecasting.
 
 ## Exercise - build an SVR model
 
@@ -68,9 +68,9 @@ Open the [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-
 
 ### Create training and testing datasets
 
-Now your data is loaded, so you can separate it into training and testing sets. Then you'll reshape the data to create a time-step-based dataset, which will be needed for the SVR. You'll train your model on the training set. After the model has finished training, you'll evaluate its accuracy on the training set, testing set, and then the full dataset to see its overall performance. You need to ensure that the test set covers a later period than the training set to ensure that the model does not gain information from future time periods [^2] (a situation known as *Overfitting*).
+Split the hourly readings by time before creating the input windows. Train on the earlier readings and test on the later ones. Shuffling the readings before the split could let the model learn from dates that were still in the future when a forecast would have been made. [^2]
 
-1. Allocate a two-month period, from September 1 to October 31, 2014, to the training set. The test set will include the two-month period from November 1 to December 31, 2014: [^2]
+1. Use November 1 through December 29, 2014, for training. Keep the final 48 hours, December 30 and 31, for testing: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
@@ -94,9 +94,9 @@ Now your data is loaded, so you can separate it into training and testing sets. 
 
 ### Prepare the data for training
 
-Now, you need to prepare the data for training by filtering and scaling it. Filter your dataset to include only the time periods and columns you need, and scale it to ensure the data is projected in the interval 0,1.
+Now, prepare the data for training by filtering and scaling it. Filter your dataset to include only the time periods and columns you need, and scale it so the data falls within the interval 0 to 1.
 
-1. Filter the original dataset to include only the aforementioned time periods for each set and only the needed 'load' column plus the date: [^2]
+1. Filter the original dataset to include only the aforementioned time periods for each set, and include only the required 'load' column and the date: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -126,7 +126,7 @@ Now, you need to prepare the data for training by filtering and scaling it. Filt
 
 ### Create data with time-steps [^1]
 
-For the SVR, you transform the input data to the form `[batch, timesteps]`. So, you reshape the existing `train_data` and `test_data` so that there is a new dimension that refers to the timesteps. 
+For the SVR, transform the input data into the form `[batch, timesteps]`. So, reshape the existing `train_data` and `test_data` so that there is a new dimension representing the time steps. 
 
 ```python
 # Converting to numpy arrays
@@ -134,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-For this example, we take `timesteps = 5`. So, the inputs to the model are the data for the first 4 timesteps, and the output will be the data for the 5th timestep.
+For this example, we use `timesteps = 5`. So, the inputs to the model are the data for the first 4 time steps, and the output is the data for the 5th time step.
 
 ```python
 timesteps=5
 ```
 
-Converting training data to a 2D tensor using nested list comprehension:
+Convert the training data to a 2D tensor using nested list comprehension:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -151,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Converting testing data to a 2D tensor:
+Convert the testing data to a 2D tensor:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -162,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
- Selecting inputs and outputs from training and testing data:
+ Select inputs and outputs from the training and testing data:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -179,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### Implement SVR [^1]
 
-Now, it's time to implement SVR. To read more about this implementation, you can refer to [this documentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). For our implementation, we follow these steps:
+Now it's time to implement SVR. To read more about this implementation, refer to [this documentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). For our implementation, we follow these steps:
 
-  1. Define the model by calling `SVR()` and passing in the model hyperparameters: kernel, gamma, c and epsilon
+  1. Define the model by calling `SVR()` and passing in the model hyperparameters: kernel, gamma, C, and epsilon
   2. Prepare the model for the training data by calling the `fit()` function
   3. Make predictions by calling the `predict()` function
 
-Now we create an SVR model. Here we use the [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), and set the hyperparameters gamma, C and epsilon to 0.5, 10 and 0.05, respectively.
+Now we create an SVR model. Here we use the [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), and set the hyperparameters gamma, C, and epsilon to 0.5, 10, and 0.05, respectively.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Fit the model on training data [^1]
+#### Fit the model on the training data [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -215,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-You've built your SVR! Now we need to evaluate it.
+`y_train_pred` contains fitted values: predictions for the same windows the model learned from. `y_test_pred` contains 44 separate one-hour-ahead forecasts. Each uses the four preceding **observed** loads, so this is not a single 44-hour forecast.
 
 ### Evaluate your model [^1]
 
-For evaluation, first we will scale the data back to its original scale. Then, to check performance, we will plot the original and predicted time series, and also print the MAPE result.
+For evaluation, we will first scale the data back to its original scale. Then, to check performance, we will plot the original and predicted time series and print the MAPE result.
 
-Scale the predicted and original output:
+Scale the predicted and original outputs:
 
 ```python
 # Scaling the predictions
@@ -241,7 +241,7 @@ print(len(y_train), len(y_test))
 
 #### Check model performance on training and testing data [^1]
 
-We extract the timestamps from the dataset to show on the x-axis of our plot. Note that we are using the first ```timesteps-1``` values as our input for the first output, so the timestamps for the output will start after that.
+We extract the timestamps from the dataset to show on the x-axis of our plot. Note that we use the first ```timesteps-1``` values as input for the first output, so the output timestamps start after that.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -254,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Plot the predictions for training data:
+Plot the predictions for the training data:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -268,7 +268,7 @@ plt.show()
 
 ![training data prediction](../../../../translated_images/en/train-data-predict.3c4ef4e78553104f.webp)
 
-Print MAPE for training data
+Print MAPE for the training data
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -278,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Plot the predictions for testing data
+Plot the predictions for the testing data
 
 ```python
 plt.figure(figsize=(10,3))
@@ -291,7 +291,7 @@ plt.show()
 
 ![testing data prediction](../../../../translated_images/en/test-data-predict.8afc47ee7e52874f.webp)
 
-Print MAPE for testing data
+Print MAPE for the testing data
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -301,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 You have a very good result on the testing dataset!
+Would simply predicting the most recent load do as well? For each test window, use its fourth load to predict the fifth. Compare this baseline's MAPE with the SVR's MAPE on the same 44 test hours, using the original load units.
 
-### Check model performance on full dataset [^1]
+### Check model performance on the full dataset [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -357,21 +357,21 @@ MAPE:  2.0572089029888656 %
 
 
 
-🏆 Very nice plots, showing a model with good accuracy. Well done!
+The full-series plot helps you spot periods where the model misses changes in load. Its MAPE includes training data, so use the separate test score to judge how well the model forecast later hours.
 
 ---
 
 ## 🚀Challenge
 
-- Try tweaking the hyperparameters (gamma, C, epsilon) while creating the model, and evaluate it on the data to see which set of hyperparameters gives the best results on the testing data. To learn more about these hyperparameters, you can refer to the document [here](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Try using different kernel functions for the model and analyze their performance on the dataset. A helpful document can be found [here](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Try using different values for `timesteps` for the model to look back on when making predictions.
+- To try different settings, reserve the last part of the training period for validation. Fit on the earlier part and use the validation hours to choose gamma, C, and epsilon. Keep the test period for a final check after choosing your settings. [Learn more about these hyperparameters](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Try using different kernel functions for the model and analyze their performance on the dataset. You can find a helpful document [here](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Try using different values for `timesteps` the number of time steps the model looks back to make a prediction.
 
 ## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
 ## Review & Self Study
 
-This lesson introduced the application of SVR to time series forecasting. To read more about SVR, you can refer to [this blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). This [documentation on scikit-learn](https://scikit-learn.org/stable/modules/svm.html) provides a more comprehensive explanation of SVMs in general, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression), and other implementation details, such as the different [kernel functions](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) that can be used and their parameters.
+This lesson introduced the application of SVR to time series forecasting. To read more about SVR, refer to [this blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). This [documentation on scikit-learn](https://scikit-learn.org/stable/modules/svm.html) provides a more comprehensive explanation of SVMs in general, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression) and other implementation details, such as the different [kernel functions](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) that can be used, and their parameters.
 
 ## Assignment
 
@@ -382,8 +382,8 @@ This lesson introduced the application of SVR to time series forecasting. To rea
 ## Credits
 
 
-[^1]: The text, code and output in this section were contributed by [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: The text, code and output in this section were taken from [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+[^1]: The text, code, and output in this section were contributed by [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: The text, code, and output in this section were taken from [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 

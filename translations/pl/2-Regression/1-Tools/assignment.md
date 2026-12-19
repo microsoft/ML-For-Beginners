@@ -2,17 +2,19 @@
 
 ## Instrukcje
 
-Zapoznaj się z [zbiorem danych Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) w Scikit-learn. Ten zbiór danych zawiera wiele [celów](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): „Składa się z trzech zmiennych dotyczących ćwiczeń (dane) i trzech zmiennych fizjologicznych (cel) zebranych od dwudziestu mężczyzn w średnim wieku w klubie fitness”.
+Przyjrzyj się [zbiorowi danych Linnerud](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html#sklearn.datasets.load_linnerud) w Scikit-learn. Ten zbiór danych zawiera wiele [zmiennych docelowych](https://scikit-learn.org/stable/datasets/toy_dataset.html#linnerrud-dataset): „Składa się z trzech ćwiczeniowych zestawów (danych) i trzech fizjologicznych (zmiennych docelowych) zebranych od dwudziestu mężczyzn w średnim wieku w klubie fitness”.
 
-W swoich słowach opisz, jak stworzyć model regresji, który przedstawi zależność między obwodem talii a liczbą wykonanych brzuszków. Zrób to samo dla pozostałych punktów danych w tym zbiorze.
+Opisz własnymi słowami, jak utworzyć model regresji, który przedstawiałby zależność między obwodem talii a liczbą wykonanych brzuszków. Zrób to samo dla pozostałych punktów danych w tym zbiorze.
 
 ## Kryteria oceny
 
-| Kryteria                       | Wzorowe                            | Wystarczające                 | Wymaga poprawy             |
+| Kryteria                       | Wzorowo                           | Zadowalająco                      | Wymaga poprawy          |
 | ------------------------------ | ----------------------------------- | ----------------------------- | -------------------------- |
-| Przesłanie opisu               | Przesłano dobrze napisany opis     | Przesłano kilka zdań          | Nie dostarczono opisu      |
+| Prześlij opisowy akapit | Przesłano dobrze napisany akapit | Przesłano kilka zdań | Nie podano opisu |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za autorytatywne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

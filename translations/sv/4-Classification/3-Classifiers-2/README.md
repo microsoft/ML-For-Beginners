@@ -1,44 +1,44 @@
-# Kökklassificerare 2
+# Köksklassificerare 2
 
-I denna andra klassificeringslektion kommer du att utforska fler sätt att klassificera numeriska data. Du kommer också att lära dig om konsekvenserna av att välja en klassificerare över en annan.
+I den här andra lektionen om klassificering får du utforska fler sätt att klassificera numeriska data. Du får också lära dig vilka följder det får att välja en klassificerare framför en annan.
 
-## [Förföreläsningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Förhandsquiz](https://ff-quizzes.netlify.app/en/ml/quiz/23)
 
 ### Förkunskaper
 
-Vi antar att du har slutfört de tidigare lektionerna och har en rensad dataset i din `data`-mapp som heter _cleaned_cuisines.csv_ i roten av denna 4-lektionsmapp.
+Vi utgår från att du har slutfört de föregående lektionerna och har en rensad datamängd i din `data` mapp med namnet _cleaned_cuisines.csv_ i roten av den här mappen med fyra lektioner.
 
-### Förberedelse
+### Förberedelser
 
-Vi har laddat din _notebook.ipynb_-fil med den rensade datasetet och har delat upp den i X- och y-dataframes, redo för modellbyggnadsprocessen.
+Vi har läst in din _notebook.ipynb_ fil med den rensade datamängden och delat upp den i dataframarna X och y, redo för modellbygget.
 
 ## En klassificeringskarta
 
-Tidigare lärde du dig om de olika alternativen du har när du klassificerar data med hjälp av Microsofts fusklapp. Scikit-learn erbjuder en liknande, men mer detaljerad fusklapp som kan hjälpa dig att ytterligare begränsa dina estimatorer (ett annat ord för klassificerare):
+Tidigare har du lärt dig om de olika alternativ du har när du klassificerar data med hjälp av Microsofts fusklapp. Scikit-learn erbjuder en liknande, men mer detaljerad, fusklapp som kan hjälpa dig att begränsa urvalet av estimatorer ytterligare (en annan term för klassificerare):
 
-![ML Map from Scikit-learn](../../../../translated_images/sv/map.e963a6a51349425a.webp)
-> Tips: [besök denna karta online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) och klicka längs vägen för att läsa dokumentation.
+![ML-karta från Scikit-learn](../../../../translated_images/sv/map.e963a6a51349425a.webp)
+> Tips: [besök den här kartan online](https://scikit-learn.org/stable/tutorial/machine_learning_map/) och klicka dig fram längs vägen för att läsa dokumentationen.
 
 ### Planen
 
-Denna karta är mycket hjälpsam när du har en klar förståelse för dina data, då du kan 'gå' längs dess vägar till ett beslut:
+Den här kartan är till stor hjälp när du väl har en tydlig bild av dina data, eftersom du kan ”följa” vägarna fram till ett beslut:
 
-- Vi har >50 prover
+- Vi har >50 exempel
 - Vi vill förutsäga en kategori
 - Vi har märkta data
-- Vi har färre än 100K prover
+- Vi har färre än 100 000 exempel
 - ✨ Vi kan välja en Linear SVC
 - Om det inte fungerar, eftersom vi har numeriska data
-    - Kan vi prova en ✨ KNeighbors Classifier 
-      - Om det inte fungerar, prova ✨ SVC och ✨ Ensemble Classifiers
+    - kan vi prova en ✨ KNeighbors Classifier 
+      - Om det inte fungerar kan vi prova ✨ SVC och ✨ Ensemble Classifiers
 
-Detta är en mycket hjälpsam väg att följa.
+Det här är en mycket användbar väg att följa.
 
-## Övning - dela upp datan
+## Övning – dela upp data
 
-Följande väg bör vi börja med att importera några bibliotek att använda.
+Om vi följer den här vägen bör vi börja med att importera några bibliotek att använda.
 
-1. Importera de nödvändiga biblioteken:
+1. Importera de bibliotek som behövs:
 
     ```python
     from sklearn.neighbors import KNeighborsClassifier
@@ -50,31 +50,38 @@ Följande väg bör vi börja med att importera några bibliotek att använda.
     import numpy as np
     ```
 
-1. Dela upp din tränings- och testdata:
+1. Dela upp tränings- och testdata:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(cuisines_features_df, cuisines_label_df, test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        cuisines_features_df, cuisines_label_df, test_size=0.3,
+        stratify=cuisines_label_df, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
+
+Låt testmängden vara utan översampling så att den bara innehåller ursprungliga recept med sin naturliga klassfördelning. SMOTE måste köras efter uppdelningen och endast på träningsdata, för att undvika informationsläckage vid utvärderingen. Resultaten nedan är exempel; poängen kan variera beroende på biblioteksversioner och klassificerarens slumpmässighet.
 
 ## Linear SVC-klassificerare
 
-Support-Vector clustering (SVC) är ett barn till Support-Vector machines-familjen av ML-tekniker (läs mer om dessa nedan). I denna metod kan du välja en 'kernel' för att bestämma hur etiketterna ska grupperas. Parametern 'C' avser 'reguljärisering' som reglerar parametrarnas inflytande. Kerneln kan vara en av [flera](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); här sätter vi den till 'linear' för att säkerställa att vi utnyttjar linear SVC. Probability är standard satt till 'false'; här sätter vi den till 'true' för att samla sannolikhetsuppskattningar. Vi sätter random state till '0' för att slumpa om datan för att få sannolikheter.
+Supportvektorklustring (SVC) är en underkategori inom familjen supportvektormaskiner, en grupp metoder inom maskininlärning (läs mer om dessa nedan). Med den här metoden kan du välja en ”kärna” för att avgöra hur etiketterna ska grupperas. Parametern ”C” syftar på ”regularisering”, som reglerar parametrarnas inverkan. Kärnan kan vara en av [flera](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC); här anger vi ”linear” för att säkerställa att vi använder Linear SVC. Sannolikhet är som standard ”false”; här anger vi ”true” för att samla in sannolikhetsuppskattningar. Vi anger random_state till ”0” för att blanda data och få sannolikheter.
 
-### Övning - applicera en linear SVC
+### Övning – använd en Linear SVC
 
-Börja med att skapa en array med klassificerare. Du kommer att lägga till successivt till denna array när vi testar.
+Börja med att skapa en array med klassificerare. Du kommer att lägga till fler i den här arrayen allt eftersom vi testar. 
 
 1. Börja med en Linear SVC:
 
     ```python
     C = 10
-    # Skapa olika klassificerare.
+    # Create different classifiers.
     classifiers = {
         'Linear SVC': SVC(kernel='linear', C=C, probability=True,random_state=0)
     }
     ```
 
-2. Träna din modell med Linear SVC och skriv ut en rapport:
+2. Träna modellen med Linear SVC och skriv ut en rapport:
 
     ```python
     n_classifiers = len(classifiers)
@@ -84,151 +91,151 @@ Börja med att skapa en array med klassificerare. Du kommer att lägga till succ
     
         y_pred = classifier.predict(X_test)
         accuracy = accuracy_score(y_test, y_pred)
-        print("Accuracy (train) for %s: %0.1f%% " % (name, accuracy * 100))
+        print("Accuracy (test) for %s: %0.1f%% " % (name, accuracy * 100))
         print(classification_report(y_test,y_pred))
     ```
 
     Resultatet är ganska bra:
 
     ```output
-    Accuracy (train) for Linear SVC: 78.6% 
+    Accuracy (test) for Linear SVC: 74.0%
                   precision    recall  f1-score   support
     
-         chinese       0.71      0.67      0.69       242
-          indian       0.88      0.86      0.87       234
-        japanese       0.79      0.74      0.76       254
-          korean       0.85      0.81      0.83       242
-            thai       0.71      0.86      0.78       227
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ## K-Neighbors-klassificerare
 
-K-Neighbors är en del av "neighbors"-familjen av ML-metoder, som kan användas för både övervakad och oövervakad inlärning. I denna metod skapas ett fördefinierat antal punkter och data samlas runt dessa punkter så att generaliserade etiketter kan förutsägas för datan.
+K-Neighbors ingår i familjen ”neighbors” av metoder inom maskininlärning, som kan användas för både övervakad och oövervakad inlärning. Med den här metoden skapas ett förutbestämt antal punkter, och data samlas kring dessa punkter så att generaliserade etiketter kan förutsägas för data.
 
-### Övning - applicera K-Neighbors-klassificeraren
+### Övning – använd K-Neighbors-klassificeraren
 
-Den tidigare klassificeraren var bra och fungerade väl med datan, men kanske kan vi få bättre noggrannhet. Prova en K-Neighbors-klassificerare.
+Den föregående klassificeraren var bra och fungerade väl med data, men kanske kan vi få ännu bättre träffsäkerhet. Prova en K-Neighbors-klassificerare.
 
-1. Lägg till en rad i din klassificerar-array (lägg till ett kommatecken efter Linear SVC-elementet):
+1. Lägg till en rad i arrayen med klassificerare (lägg till ett kommatecken efter Linear SVC-elementet):
 
     ```python
     'KNN classifier': KNeighborsClassifier(C),
     ```
 
-    Resultatet är lite sämre:
+    Resultatet är något sämre:
 
     ```output
-    Accuracy (train) for KNN classifier: 73.8% 
+    Accuracy (test) for KNN classifier: 66.0%
                   precision    recall  f1-score   support
     
-         chinese       0.64      0.67      0.66       242
-          indian       0.86      0.78      0.82       234
-        japanese       0.66      0.83      0.74       254
-          korean       0.94      0.58      0.72       242
-            thai       0.71      0.82      0.76       227
+         chinese       0.57      0.69      0.63       133
+          indian       0.86      0.82      0.84       179
+        japanese       0.41      0.73      0.53        96
+          korean       0.86      0.53      0.66       240
+            thai       0.56      0.56      0.56        87
     
-        accuracy                           0.74      1199
-       macro avg       0.76      0.74      0.74      1199
-    weighted avg       0.76      0.74      0.74      1199
+        accuracy                           0.66       735
+       macro avg       0.65      0.67      0.64       735
+    weighted avg       0.72      0.66      0.67       735
     ```
 
-    ✅ Läs om [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
+    ✅ Läs mer om [K-Neighbors](https://scikit-learn.org/stable/modules/neighbors.html#neighbors)
 
 ## Support Vector Classifier
 
-Support-Vector-klassificerare är en del av [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine)-familjen av ML-metoder som används för klassificerings- och regressionsuppgifter. SVM "kartlägger träningsdata till punkter i rymden" för att maximera avståndet mellan två kategorier. Efterföljande data kartläggs in i denna rymd så att deras kategori kan förutsägas.
+Supportvektorklassificerare ingår i familjen [Support-Vector Machine](https://wikipedia.org/wiki/Support-vector_machine) av metoder inom maskininlärning som används för klassificerings- och regressionsuppgifter. SVM:er ”avbildar träningsexempel som punkter i ett rum” för att maximera avståndet mellan två kategorier. Efterföljande data avbildas i det här rummet så att kategorin kan förutsägas.
 
-### Övning - applicera en Support Vector Classifier
+### Övning – använd en Support Vector Classifier
 
-Låt oss försöka få lite bättre noggrannhet med en Support Vector Classifier.
+Låt oss försöka få lite bättre träffsäkerhet med en Support Vector Classifier.
 
-1. Lägg till ett kommatecken efter K-Neighbors-elementet, och sedan lägg till denna rad:
+1. Lägg till ett kommatecken efter K-Neighbors-elementet och lägg sedan till den här raden:
 
     ```python
     'SVC': SVC(),
     ```
 
-    Resultatet är ganska bra!
+    Resultatet är riktigt bra!
 
     ```output
-    Accuracy (train) for SVC: 83.2% 
+    Accuracy (test) for SVC: 77.4%
                   precision    recall  f1-score   support
     
-         chinese       0.79      0.74      0.76       242
-          indian       0.88      0.90      0.89       234
-        japanese       0.87      0.81      0.84       254
-          korean       0.91      0.82      0.86       242
-            thai       0.74      0.90      0.81       227
+         chinese       0.68      0.71      0.69       133
+          indian       0.91      0.93      0.92       179
+        japanese       0.61      0.70      0.65        96
+          korean       0.85      0.75      0.80       240
+            thai       0.67      0.69      0.68        87
     
-        accuracy                           0.83      1199
-       macro avg       0.84      0.83      0.83      1199
-    weighted avg       0.84      0.83      0.83      1199
+        accuracy                           0.77       735
+       macro avg       0.74      0.76      0.75       735
+    weighted avg       0.78      0.77      0.78       735
     ```
 
-    ✅ Läs om [Support-Vectors](https://scikit-learn.org/stable/modules/svm.html#svm)
+    ✅ Läs mer om [Supportvektorer](https://scikit-learn.org/stable/modules/svm.html#svm)
 
 ## Ensemble-klassificerare
 
-Låt oss följa vägen hela vägen till slutet, även om det tidigare testet var ganska bra. Låt oss prova några 'Ensemble Classifiers', specifikt Random Forest och AdaBoost:
+Låt oss följa vägen ända till slutet, trots att det föregående testet gick ganska bra. Vi provar några ”Ensemble Classifiers”, särskilt Random Forest och AdaBoost:
 
 ```python
   'RFST': RandomForestClassifier(n_estimators=100),
   'ADA': AdaBoostClassifier(n_estimators=100)
 ```
 
-Resultatet är mycket bra, särskilt för Random Forest:
+Resultaten gör det möjligt för oss att jämföra Random Forest och AdaBoost på samma ursprungliga testrecept:
 
 ```output
-Accuracy (train) for RFST: 84.5% 
+Accuracy (test) for RFST: 77.3%
               precision    recall  f1-score   support
 
-     chinese       0.80      0.77      0.78       242
-      indian       0.89      0.92      0.90       234
-    japanese       0.86      0.84      0.85       254
-      korean       0.88      0.83      0.85       242
-        thai       0.80      0.87      0.83       227
+     chinese       0.69      0.65      0.67       133
+      indian       0.91      0.93      0.92       179
+    japanese       0.61      0.68      0.64        96
+      korean       0.81      0.79      0.80       240
+        thai       0.70      0.70      0.70        87
 
-    accuracy                           0.84      1199
-   macro avg       0.85      0.85      0.84      1199
-weighted avg       0.85      0.84      0.84      1199
+    accuracy                           0.77       735
+   macro avg       0.74      0.75      0.75       735
+weighted avg       0.77      0.77      0.77       735
 
-Accuracy (train) for ADA: 72.4% 
+Accuracy (test) for ADA: 70.7%
               precision    recall  f1-score   support
 
-     chinese       0.64      0.49      0.56       242
-      indian       0.91      0.83      0.87       234
-    japanese       0.68      0.69      0.69       254
-      korean       0.73      0.79      0.76       242
-        thai       0.67      0.83      0.74       227
+     chinese       0.61      0.42      0.50       133
+      indian       0.92      0.88      0.90       179
+    japanese       0.52      0.60      0.56        96
+      korean       0.73      0.79      0.76       240
+        thai       0.59      0.68      0.63        87
 
-    accuracy                           0.72      1199
-   macro avg       0.73      0.73      0.72      1199
-weighted avg       0.73      0.72      0.72      1199
+    accuracy                           0.71       735
+   macro avg       0.67      0.67      0.67       735
+weighted avg       0.71      0.71      0.70       735
 ```
 
-✅ Läs om [Ensemble Classifiers](https://scikit-learn.org/stable/modules/ensemble.html)
+✅ Läs mer om [Ensemble-klassificerare](https://scikit-learn.org/stable/modules/ensemble.html)
 
-Denna metod inom Maskininlärning "kombinerar förutsägelser från flera basestimatorer" för att förbättra modellens kvalitet. I vårt exempel använde vi Random Trees och AdaBoost. 
+Den här metoden inom maskininlärning ”kombinerar förutsägelserna från flera grundläggande estimatorer” för att förbättra modellens kvalitet. I vårt exempel använde vi Random Trees och AdaBoost. 
 
-- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), en genomsnittlig metod, bygger en 'skog' av 'besluts-träd' infunderade med slumpmässighet för att undvika överanpassning. Parametern n_estimators är satt till antalet träd.
+- [Random Forest](https://scikit-learn.org/stable/modules/ensemble.html#forest), en medelvärdesmetod, bygger en ”skog” av ”beslutsträd” med slumpmässiga inslag för att undvika överanpassning. Parametern n_estimators ställs in på antalet träd.
 
-- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) anpassar en klassificerare till en dataset och anpassar sedan kopior av den klassificeraren till samma dataset. Den fokuserar på vikterna av felklassificerade objekt och justerar anpassningen för nästa klassificerare för att korrigera.
+- [AdaBoost](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.AdaBoostClassifier.html) anpassar en klassificerare till en datamängd och anpassar sedan kopior av den klassificeraren till samma datamängd. Den fokuserar på vikterna för felklassificerade objekt och justerar anpassningen för nästa klassificerare så att felen korrigeras.
 
 ---
 
-## 🚀Utmaning
+## 🚀 Utmaning
 
-Var och en av dessa tekniker har ett stort antal parametrar som du kan justera. Undersök standardparametrarna för var och en och fundera på vad justering av dessa parametrar skulle innebära för modellens kvalitet.
+Var och en av dessa metoder har ett stort antal parametrar som du kan justera. Ta reda på vilka standardvärden parametrarna har för varje metod och fundera på vad justeringar av dem skulle innebära för modellens kvalitet.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Efterhandsquiz](https://ff-quizzes.netlify.app/en/ml/quiz/24)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Det finns mycket fackspråk i dessa lektioner, så ta en minut att gå igenom [denna lista](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) med användbar terminologi!
+Det förekommer mycket fackspråk i de här lektionerna, så ta en stund och gå igenom [den här listan](https://docs.microsoft.com/dotnet/machine-learning/resources/glossary?WT.mc_id=academic-77952-leestott) med användbara termer!
 
 ## Uppgift 
 
@@ -238,5 +245,5 @@ Det finns mycket fackspråk i dessa lektioner, så ta en minut att gå igenom [d
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen var medveten om att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår från användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

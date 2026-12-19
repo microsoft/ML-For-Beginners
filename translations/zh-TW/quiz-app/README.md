@@ -1,85 +1,99 @@
 # 測驗
 
-這些測驗是 https://aka.ms/ml-beginners 的機器學習課程的課前和課後測驗。
+這些測驗是 ML 課程的課前與課後測驗，課程位於 https://aka.ms/ml-beginners
 
-## 專案設置
+## 專案設定
 
 ```
-npm install
+npm ci
 ```
 
-### 編譯並熱重載以進行開發
+請使用 Node.js 22.12 或更新版本。此應用程式使用 Vue 3、Vue Router 4、Vue I18n 11，
+以及 Vite。其正式環境建置輸出會保留在 `dist`.
+
+### 編譯並為開發環境進行熱重載
 
 ```
 npm run serve
 ```
 
-### 編譯並壓縮以進行生產環境
+### 編譯並縮小檔案以供正式環境使用
 
 ```
 npm run build
 ```
 
-### 檢查並修復檔案
+### 檢查檔案的 Lint
 
 ```
 npm run lint
 ```
 
-### 自訂配置
+使用 `npm run lint -- --fix` 套用自動修正。
 
-請參閱 [配置參考](https://cli.vuejs.org/config/)。
+### 檢查測驗資料與語系備援
 
-致謝：感謝此測驗應用程式的原始版本：https://github.com/arpan45/simple-quiz-vue
+```
+npm test
+```
 
-## 部署到 Azure
+GitHub Actions 工作流程使用 Node 26。
 
-以下是幫助您開始的逐步指南：
+### 自訂設定
 
-1. Fork GitHub 儲存庫  
-確保您的靜態網頁應用程式代碼在您的 GitHub 儲存庫中。Fork 此儲存庫。
+請參閱 [Vite 設定參考](https://vite.dev/config/)。若要部署
+至子目錄，請使用 `npm run build -- --base=/your-path/` 進行建置，並設定
+您的主機提供 `index.html` 供用戶端路由使用，例如 `/quiz/1`.
 
-2. 建立 Azure 靜態網頁應用程式  
-- 建立 [Azure 帳戶](http://azure.microsoft.com)  
-- 前往 [Azure 入口網站](https://portal.azure.com)  
-- 點擊「建立資源」，然後搜尋「靜態網頁應用程式」。  
-- 點擊「建立」。  
+致謝：感謝此測驗應用程式的原始版本： https://github.com/arpan45/simple-quiz-vue
 
-3. 配置靜態網頁應用程式  
-- 基本設定：  
-  - 訂閱：選擇您的 Azure 訂閱。  
-  - 資源群組：建立新的資源群組或使用現有的資源群組。  
-  - 名稱：為您的靜態網頁應用程式提供一個名稱。  
-  - 區域：選擇最接近您使用者的區域。  
+## 部署至 Azure
 
-- #### 部署詳細資訊：  
-  - 原始碼來源：選擇「GitHub」。  
-  - GitHub 帳戶：授權 Azure 訪問您的 GitHub 帳戶。  
-  - 組織：選擇您的 GitHub 組織。  
-  - 儲存庫：選擇包含靜態網頁應用程式的儲存庫。  
-  - 分支：選擇您要部署的分支。  
+以下是協助您開始使用的逐步指南：
 
-- #### 建置詳細資訊：  
-  - 建置預設：選擇您的應用程式所使用的框架（例如 React、Angular、Vue 等）。  
-  - 應用程式位置：指定包含應用程式代碼的資料夾（例如，如果在根目錄則為 /）。  
-  - API 位置：如果有 API，請指定其位置（可選）。  
-  - 輸出位置：指定生成輸出的資料夾（例如 build 或 dist）。  
+1. 複製 GitHub 存放庫
+請確認靜態網頁應用程式程式碼位於您的 GitHub 存放庫中。請複製此存放庫。
 
-4. 檢查並建立  
-檢查您的設置，然後點擊「建立」。Azure 將設置必要的資源並在您的儲存庫中建立 GitHub Actions 工作流程。
+2. 建立 Azure Static Web App
+- 建立 [Azure 帳戶](https://azure.microsoft.com/)
+- 前往 [Azure 入口網站](https://portal.azure.com) 
+- 按一下「建立資源」，並搜尋「Static Web App」。
+- 按一下「建立」。
 
-5. GitHub Actions 工作流程  
-Azure 會自動在您的儲存庫中建立 GitHub Actions 工作流程檔案（.github/workflows/azure-static-web-apps-<name>.yml）。此工作流程將處理建置和部署過程。
+3. 設定 Static Web App
+- 基本資料：訂用帳戶：選取您的 Azure 訂用帳戶。
+- 資源群組：建立新的資源群組，或使用現有群組。
+- 名稱：為您的靜態網頁應用程式命名。
+- 區域：選擇最接近使用者的區域。
 
-6. 監控部署  
-前往 GitHub 儲存庫中的「Actions」標籤。  
-您應該看到一個工作流程正在運行。此工作流程將建置並部署您的靜態網頁應用程式到 Azure。  
-工作流程完成後，您的應用程式將在提供的 Azure URL 上線。
+- #### 部署詳細資料：
+- 來源：選取「GitHub」。
+- GitHub 帳戶：授權 Azure 存取您的 GitHub 帳戶。
+- 組織：選取您的 GitHub 組織。
+- 存放庫：選擇包含靜態網頁應用程式的存放庫。
+- 分支：選取要用於部署的分支。
 
-### 範例工作流程檔案
+- #### 建置詳細資料：
+- 建置預設值：選擇應用程式所使用的架構 (例如 React、Angular、Vue 等。).
+- 應用程式位置：指定包含應用程式程式碼的資料夾 (例如 / 若位於根目錄).
+- API 位置：如果有 API，請指定其位置 (選用).
+- 輸出位置：指定產生建置輸出的資料夾 (例如 build 或 dist).
 
-以下是 GitHub Actions 工作流程檔案的範例：  
-name: Azure Static Web Apps CI/CD  
+4. 檢閱並建立
+檢閱您的設定，然後按一下「建立」。Azure 會設定必要資源，並在您的存放庫中建立 GitHub Actions 工作流程。
+
+5. GitHub Actions 工作流程
+Azure 會在您的存放庫中自動建立 GitHub Actions 工作流程檔案 (.github/workflows/azure-static-web-apps-<name>.yml)。此工作流程會處理建置與部署程序。
+
+6. 監控部署
+前往 GitHub 存放庫中的「Actions」索引標籤。
+您應該會看到工作流程正在執行。此工作流程會建置靜態網頁應用程式，並將其部署至 Azure。
+工作流程完成後，您的應用程式就會在提供的 Azure URL 上線。
+
+### 工作流程檔案範例
+
+以下是 GitHub Actions 工作流程檔案可能的範例：
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -109,10 +123,12 @@ jobs:
 ```
 
 ### 其他資源
-- [Azure 靜態網頁應用程式文件](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions 文件](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+- [Azure Static Web Apps 文件](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [GitHub Actions 文件](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們努力確保翻譯的準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始語言的文件應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

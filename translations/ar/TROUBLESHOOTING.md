@@ -1,33 +1,33 @@
 # دليل استكشاف الأخطاء وإصلاحها
 
-يساعدك هذا الدليل في حل المشكلات الشائعة أثناء العمل مع منهج تعلم الآلة للمبتدئين. إذا لم تجد حلاً هنا، يرجى التحقق من [مناقشات Discord](https://aka.ms/foundry/discord) أو [فتح قضية](https://github.com/microsoft/ML-For-Beginners/issues).
+يساعدك هذا الدليل على حل المشكلات الشائعة عند استخدام منهج تعلّم الآلة للمبتدئين. إذا لم تجد حلاً هنا، يُرجى الاطلاع على [مناقشات Discord](https://aka.ms/foundry/discord) أو [الإبلاغ عن مشكلة](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## جدول المحتويات
 
-- [مشاكل التثبيت](../..)
-- [مشاكل Jupyter Notebook](../..)
-- [مشاكل حزم Python](../..)
-- [مشاكل بيئة R](../..)
-- [مشاكل تطبيق الاختبارات](../..)
-- [مشاكل البيانات ومسارات الملفات](../..)
-- [رسائل الخطأ الشائعة](../..)
-- [مشاكل الأداء](../..)
-- [البيئة والتكوين](../..)
+- [مشكلات التثبيت](#installation-issues)
+- [مشكلات دفاتر Jupyter](#jupyter-notebook-issues)
+- [مشكلات حزم Python](#python-package-issues)
+- [مشكلات بيئة R](#r-environment-issues)
+- [مشكلات تطبيق الاختبارات](#quiz-application-issues)
+- [مشكلات البيانات ومسارات الملفات](#data-and-file-path-issues)
+- [رسائل الخطأ الشائعة](#common-error-messages)
+- [مشكلات الأداء](#performance-issues)
+- [البيئة والإعدادات](#environment-and-configuration)
 
 ---
 
-## مشاكل التثبيت
+## مشكلات التثبيت
 
 ### تثبيت Python
 
 **المشكلة**: `python: command not found`
 
 **الحل**:
-1. قم بتثبيت Python 3.8 أو أعلى من [python.org](https://www.python.org/downloads/)
+1. ثبّت Python 3.11 أو إصدارًا أحدث من [python.org](https://www.python.org/downloads/)
 2. تحقق من التثبيت: `python --version` أو `python3 --version`
 3. على macOS/Linux، قد تحتاج إلى استخدام `python3` بدلاً من `python`
 
-**المشكلة**: وجود نسخ متعددة من Python تسبب تعارضات
+**المشكلة**: تسبب إصدارات Python المتعددة تعارضات
 
 **الحل**:
 ```bash
@@ -47,17 +47,17 @@ source ml-env/bin/activate
 
 **الحل**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**المشكلة**: Jupyter لا يفتح في المتصفح
+**المشكلة**: لا يفتح Jupyter في المتصفح
 
 **الحل**:
 ```bash
@@ -70,19 +70,20 @@ jupyter notebook --browser=chrome
 
 ### تثبيت R
 
-**المشكلة**: حزم R لا يتم تثبيتها
+**المشكلة**: تعذّر تثبيت حزم R
 
 **الحل**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**المشكلة**: IRkernel غير متوفر في Jupyter
+**المشكلة**: لا يتوفر IRkernel في Jupyter
 
 **الحل**:
 ```r
@@ -93,60 +94,60 @@ IRkernel::installspec(user = TRUE)
 
 ---
 
-## مشاكل Jupyter Notebook
+## مشكلات دفاتر Jupyter
 
-### مشاكل النواة
+### مشكلات النواة
 
-**المشكلة**: النواة تستمر في التوقف أو إعادة التشغيل
+**المشكلة**: تتوقف النواة باستمرار أو يُعاد تشغيلها
 
 **الحل**:
-1. أعد تشغيل النواة: `Kernel → Restart`
-2. امسح المخرجات وأعد التشغيل: `Kernel → Restart & Clear Output`
-3. تحقق من مشاكل الذاكرة (راجع [مشاكل الأداء](../..))
-4. حاول تشغيل الخلايا بشكل فردي لتحديد الكود المسبب للمشكلة
+1. أعِد تشغيل النواة: `Kernel → Restart`
+2. امسح المخرجات وأعِد التشغيل: `Kernel → Restart & Clear Output`
+3. تحقق من مشكلات الذاكرة (راجع [مشكلات الأداء](#performance-issues))
+4. جرّب تشغيل الخلايا كلًّا على حدة لتحديد الشيفرة البرمجية المسببة للمشكلة
 
-**المشكلة**: اختيار نواة Python خاطئة
+**المشكلة**: تم تحديد نواة Python غير صحيحة
 
 **الحل**:
 1. تحقق من النواة الحالية: `Kernel → Change Kernel`
-2. اختر إصدار Python الصحيح
-3. إذا كانت النواة مفقودة، قم بإنشائها:
+2. حدد إصدار Python الصحيح
+3. إذا كانت النواة غير موجودة، فأنشئها:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**المشكلة**: النواة لا تبدأ
+**المشكلة**: لا تبدأ النواة
 
 **الحل**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### مشاكل خلايا الدفتر
+### مشكلات خلايا دفتر الملاحظات
 
-**المشكلة**: الخلايا تعمل ولكن لا تظهر المخرجات
-
-**الحل**:
-1. تحقق مما إذا كانت الخلية لا تزال تعمل (ابحث عن المؤشر `[*]`)
-2. أعد تشغيل النواة وشغل جميع الخلايا: `Kernel → Restart & Run All`
-3. تحقق من وحدة التحكم في المتصفح بحثًا عن أخطاء JavaScript (F12)
-
-**المشكلة**: لا يمكن تشغيل الخلايا - لا يوجد استجابة عند النقر على "Run"
+**المشكلة**: تعمل الخلايا، لكن لا تظهر لها مخرجات
 
 **الحل**:
-1. تحقق مما إذا كان خادم Jupyter لا يزال يعمل في الطرفية
-2. قم بتحديث صفحة المتصفح
-3. أغلق وأعد فتح الدفتر
-4. أعد تشغيل خادم Jupyter
+1. تحقق مما إذا كانت الخلية لا تزال قيد التشغيل (ابحث عن `[*]` المؤشر)
+2. أعِد تشغيل النواة وشغّل جميع الخلايا: `Kernel → Restart & Run All`
+3. تحقق من وحدة تحكم المتصفح بحثًا عن أخطاء JavaScript (F12)
+
+**المشكلة**: تعذّر تشغيل الخلايا — لا توجد استجابة عند النقر على «تشغيل»
+
+**الحل**:
+1. تحقق مما إذا كان خادم Jupyter لا يزال قيد التشغيل في الطرفية
+2. حدّث صفحة المتصفح
+3. أغلق دفتر الملاحظات وأعِد فتحه
+4. أعِد تشغيل خادم Jupyter
 
 ---
 
-## مشاكل حزم Python
+## مشكلات حزم Python
 
 ### أخطاء الاستيراد
 
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **الحل**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **المشكلة**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **الحل**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### تعارضات الإصدارات
 
-**المشكلة**: أخطاء عدم توافق إصدار الحزمة
+**المشكلة**: أخطاء عدم التوافق بين إصدارات الحزم
 
 **الحل**:
 ```bash
@@ -181,27 +182,29 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
 **المشكلة**: `pip install` يفشل بسبب أخطاء الأذونات
 
 **الحل**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### مشاكل تحميل البيانات
+### مشكلات تحميل البيانات
 
 **المشكلة**: `FileNotFoundError` عند تحميل ملفات CSV
 
@@ -220,11 +223,11 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ---
 
-## مشاكل بيئة R
+## مشكلات بيئة R
 
 ### تثبيت الحزم
 
-**المشكلة**: فشل تثبيت الحزمة بسبب أخطاء الترجمة
+**المشكلة**: يفشل تثبيت الحزم بسبب أخطاء التجميع
 
 **الحل**:
 ```r
@@ -240,42 +243,38 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**المشكلة**: `tidyverse` لا يتم تثبيته
+**المشكلة**: `tidyverse` يتعذّر تثبيته
 
 **الحل**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
-### مشاكل RMarkdown
+### مشكلات RMarkdown
 
-**المشكلة**: RMarkdown لا يتم عرضه
+**المشكلة**: يتعذّر عرض RMarkdown
 
 **الحل**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## مشاكل تطبيق الاختبارات
+## مشكلات تطبيق الاختبارات
 
-### البناء والتثبيت
+### الإنشاء والتثبيت
 
 **المشكلة**: `npm install` يفشل
 
@@ -310,7 +309,7 @@ netstat -ano | findstr :8080
 taskkill /PID <PID> /F
 ```
 
-### أخطاء البناء
+### أخطاء الإنشاء
 
 **المشكلة**: `npm run build` يفشل
 
@@ -326,7 +325,7 @@ npm install
 npm run build
 ```
 
-**المشكلة**: أخطاء الفحص تمنع البناء
+**المشكلة**: تمنع أخطاء التدقيق البرمجي عملية الإنشاء
 
 **الحل**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## مشاكل البيانات ومسارات الملفات
+## مشكلات البيانات ومسارات الملفات
 
-### مشاكل المسارات
+### مشكلات المسارات
 
-**المشكلة**: ملفات البيانات غير موجودة عند تشغيل الدفاتر
+**المشكلة**: لم يُعثر على ملفات البيانات عند تشغيل دفاتر الملاحظات
 
 **الحل**:
-1. **قم دائمًا بتشغيل الدفاتر من الدليل الذي يحتوي عليها**
+1. **شغّل دفاتر الملاحظات دائمًا من الدليل الذي يحتويها**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **تحقق من المسارات النسبية في الكود**
+2. **تحقق من المسارات النسبية في الشيفرة البرمجية**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,21 +359,21 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **استخدم المسارات المطلقة إذا لزم الأمر**
+3. **استخدم المسارات المطلقة عند الحاجة**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### ملفات البيانات المفقودة
+### ملفات بيانات مفقودة
 
 **المشكلة**: ملفات مجموعة البيانات مفقودة
 
 **الحل**:
-1. تحقق مما إذا كانت البيانات يجب أن تكون في المستودع - معظم مجموعات البيانات مضمنة
-2. قد تتطلب بعض الدروس تنزيل البيانات - تحقق من README الخاص بالدرس
-3. تأكد من أنك قمت بسحب أحدث التغييرات:
+1. تحقق مما إذا كان ينبغي أن تكون البيانات في المستودع — فمعظم مجموعات البيانات مضمنة فيه
+2. قد تتطلب بعض الدروس تنزيل البيانات — راجع ملف README الخاص بالدرس
+3. تأكد من سحب أحدث التغييرات:
    ```bash
    git pull origin main
    ```
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### أخطاء الذاكرة
 
-**الخطأ**: `MemoryError` أو توقف النواة عند معالجة البيانات
+**الخطأ**: `MemoryError` أو تتوقف النواة عند معالجة البيانات
 
 **الحل**:
 ```python
@@ -404,7 +403,7 @@ gc.collect()
 
 ### تحذيرات التقارب
 
-**التحذير**: `ConvergenceWarning: Maximum number of iterations reached`
+**تحذير**: `ConvergenceWarning: Maximum number of iterations reached`
 
 **الحل**:
 ```python
@@ -419,9 +418,9 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 ```
 
-### مشاكل الرسم
+### مشكلات الرسم البياني
 
-**المشكلة**: الرسومات لا تظهر في Jupyter
+**المشكلة**: لا تظهر الرسوم البيانية في Jupyter
 
 **الحل**:
 ```python
@@ -436,18 +435,18 @@ plt.plot(data)
 plt.show()
 ```
 
-**المشكلة**: رسومات Seaborn تبدو مختلفة أو تظهر أخطاء
+**المشكلة**: تبدو رسوم Seaborn مختلفة أو تُظهر أخطاء
 
 **الحل**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### أخطاء الترميز/Unicode
+### Unicode/أخطاء الترميز
 
 **المشكلة**: `UnicodeDecodeError` عند قراءة الملفات
 
@@ -465,29 +464,29 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ---
 
-## مشاكل الأداء
+## مشكلات الأداء
 
-### بطء تنفيذ الدفاتر
+### بطء تنفيذ دفاتر الملاحظات
 
-**المشكلة**: الدفاتر بطيئة جدًا في التشغيل
+**المشكلة**: يستغرق تشغيل دفاتر الملاحظات وقتًا طويلًا جدًا
 
 **الحل**:
-1. **أعد تشغيل النواة لتحرير الذاكرة**: `Kernel → Restart`
-2. **أغلق الدفاتر غير المستخدمة** لتحرير الموارد
+1. **أعِد تشغيل النواة لتحرير الذاكرة**: `Kernel → Restart`
+2. **أغلق دفاتر الملاحظات غير المستخدمة** لتحرير الموارد
 3. **استخدم عينات بيانات أصغر للاختبار**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **قم بتحليل الكود الخاص بك** لتحديد نقاط الاختناق:
+4. **حلّل أداء الشيفرة البرمجية** للعثور على مواطن البطء:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### استخدام عالي للذاكرة
+### استهلاك مرتفع للذاكرة
 
-**المشكلة**: النظام ينفد من الذاكرة
+**المشكلة**: نفاد ذاكرة النظام
 
 **الحل**:
 ```python
@@ -507,11 +506,11 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## البيئة والتكوين
+## البيئة والإعدادات
 
-### مشاكل البيئة الافتراضية
+### مشكلات البيئة الافتراضية
 
-**المشكلة**: البيئة الافتراضية لا تعمل
+**المشكلة**: لا يتم تفعيل البيئة الافتراضية
 
 **الحل**:
 ```bash
@@ -527,21 +526,21 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**المشكلة**: الحزم مثبتة ولكن غير موجودة في الدفتر
+**المشكلة**: الحزم مثبّتة، لكن لا يعثر عليها دفتر الملاحظات
 
 **الحل**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
 ```
 
-### مشاكل Git
+### مشكلات Git
 
-**المشكلة**: لا يمكن سحب أحدث التغييرات - تعارضات الدمج
+**المشكلة**: تعذّر سحب أحدث التغييرات — تعارضات الدمج
 
 **الحل**:
 ```bash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### تكامل VS Code
 
-**المشكلة**: دفاتر Jupyter لا تفتح في VS Code
+**المشكلة**: لا تفتح دفاتر Jupyter في VS Code
 
 **الحل**:
-1. قم بتثبيت إضافة Python في VS Code
-2. قم بتثبيت إضافة Jupyter في VS Code
-3. اختر مترجم Python الصحيح: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. أعد تشغيل VS Code
+1. ثبّت إضافة Python في VS Code
+2. ثبّت إضافة Jupyter في VS Code
+3. حدد مفسّر Python الصحيح: `Ctrl+Shift+P` → «Python: Select Interpreter»
+4. أعِد تشغيل VS Code
 
 ---
 
 ## موارد إضافية
 
 - **مناقشات Discord**: [اطرح الأسئلة وشارك الحلول في قناة #ml-for-beginners](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [وحدات تعلم الآلة للمبتدئين](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- **Microsoft Learn**: [وحدات تعلّم الآلة للمبتدئين](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 - **دروس الفيديو**: [قائمة تشغيل YouTube](https://aka.ms/ml-beginners-videos)
-- **متتبع القضايا**: [الإبلاغ عن الأخطاء](https://github.com/microsoft/ML-For-Beginners/issues)
+- **متعقّب المشكلات**: [الإبلاغ عن الأخطاء](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## لا تزال تواجه مشاكل؟
+## هل ما زلت تواجه مشكلات؟
 
-إذا جربت الحلول أعلاه وما زلت تواجه مشاكل:
+إذا جرّبت الحلول أعلاه وما زلت تواجه مشكلات:
 
-1. **ابحث عن القضايا الموجودة**: [قضايا GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **تحقق من المناقشات في Discord**: [مناقشات Discord](https://aka.ms/foundry/discord)
-3. **افتح قضية جديدة**: قم بتضمين:
-   - نظام التشغيل والإصدار الخاص بك
-   - إصدار Python/R
-   - رسالة الخطأ (التتبع الكامل)
-   - خطوات إعادة إنتاج المشكلة
-   - ما الذي جربته بالفعل
+1. **ابحث في المشكلات الحالية**: [مشكلات GitHub](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **راجع المناقشات في Discord**: [مناقشات Discord](https://aka.ms/foundry/discord)
+3. **أرسل بلاغًا جديدًا عن مشكلة**: وأدرج فيه:
+   - نظام التشغيل لديك وإصداره
+   - إصدار Python/إصدار R
+   - رسالة الخطأ (التتبّع الكامل للاستدعاءات)
+   - خطوات إعادة إظهار المشكلة
+   - ما جرّبته بالفعل
 
-نحن هنا للمساعدة! 🚀
+نحن هنا لمساعدتك! 🚀
 
 ---
 
-**إخلاء المسؤولية**:  
-تم ترجمة هذا المستند باستخدام خدمة الترجمة الآلية [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى لتحقيق الدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية هو المصدر الموثوق. للحصول على معلومات حساسة، يُوصى بالاستعانة بترجمة بشرية احترافية. نحن غير مسؤولين عن أي سوء فهم أو تفسيرات خاطئة ناتجة عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**تنويه**:
+تمت ترجمة هذا المستند باستخدام خدمة الترجمة بالذكاء الاصطناعي [Co-op Translator](https://github.com/Azure/co-op-translator). بينما نسعى للدقة، يرجى العلم أن الترجمات الآلية قد تحتوي على أخطاء أو عدم دقة. يجب اعتبار المستند الأصلي بلغته الأصلية المصدر الرسمي والمعتمد. للمعلومات الهامة، يُنصح بالاستعانة بترجمة بشرية محترفة. نحن غير مسؤولين عن أي سوء فهم أو تفسير ناتج عن استخدام هذه الترجمة.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

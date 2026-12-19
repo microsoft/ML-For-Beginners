@@ -1,147 +1,147 @@
 # Geschiedenis van machine learning
 
 ![Samenvatting van de geschiedenis van machine learning in een sketchnote](../../../../translated_images/nl/ml-history.a1bdfd4ce1f464d9.webp)
-> Sketchnote door [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Sketchnote van [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pre-college quiz](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![ML voor beginners - Geschiedenis van machine learning](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML voor beginners - Geschiedenis van machine learning")
-
-> 🎥 Klik op de afbeelding hierboven voor een korte video waarin deze les wordt doorgenomen.
-
-In deze les doorlopen we de belangrijkste mijlpalen in de geschiedenis van machine learning en kunstmatige intelligentie.
-
-De geschiedenis van kunstmatige intelligentie (AI) als vakgebied is verweven met de geschiedenis van machine learning, omdat de algoritmen en computationele ontwikkelingen die aan ML ten grondslag liggen, bijdroegen aan de ontwikkeling van AI. Het is nuttig te onthouden dat, terwijl deze vakgebieden als afzonderlijke onderzoeksgebieden in de jaren 1950 begonnen te kristalliseren, belangrijke [algoritmische, statistische, wiskundige, computationele en technische ontdekkingen](https://wikipedia.org/wiki/Timeline_of_machine_learning) deze periode voorafgingen en overlappen. Mensen hebben al [honderden jaren](https://wikipedia.org/wiki/History_of_artificial_intelligence) over deze vragen nagedacht: dit artikel bespreekt de historische intellectuele fundamenten van het idee van een 'denkende machine'.
-
----
-## Opmerkelijke ontdekkingen
-
-- 1763, 1812 [Bayesiaanse Theorema](https://wikipedia.org/wiki/Bayes%27_theorem) en zijn voorgangers. Dit theorema en de toepassingen ervan liggen ten grondslag aan inferentie, die de waarschijnlijkheid van een gebeurtenis op basis van voorafgaande kennis beschrijft.
-- 1805 [Methode van de kleinste kwadraten](https://wikipedia.org/wiki/Least_squares) door de Franse wiskundige Adrien-Marie Legendre. Deze theorie, die je zult leren in onze Regressie-eenheid, helpt bij het passend maken van gegevens.
-- 1913 [Markov-ketens](https://wikipedia.org/wiki/Markov_chain), genoemd naar de Russische wiskundige Andrey Markov, worden gebruikt om een reeks mogelijke gebeurtenissen te beschrijven op basis van een vorige toestand.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) is een type lineaire classifier uitgevonden door de Amerikaanse psycholoog Frank Rosenblatt die ten grondslag ligt aan vooruitgang in deep learning.
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-- 1967 [Dichtstbijzijnde buur](https://wikipedia.org/wiki/Nearest_neighbor) is een algoritme dat oorspronkelijk werd ontworpen om routes in kaart te brengen. In een ML-context wordt het gebruikt om patronen te detecteren.
-- 1970 [Backpropagation](https://wikipedia.org/wiki/Backpropagation) wordt gebruikt om [feedforward neurale netwerken](https://wikipedia.org/wiki/Feedforward_neural_network) te trainen.
-- 1982 [Terugkerende neurale netwerken](https://wikipedia.org/wiki/Recurrent_neural_network) zijn kunstmatige neurale netwerken die zijn afgeleid van feedforward neurale netwerken die temporele grafieken creëren.
+[![ML voor beginners - Geschiedenis van machine learning](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-✅ Doe wat onderzoek. Welke andere data springen eruit als belangrijke mijlpalen in de geschiedenis van ML en AI?
+> 🎥 Klik op de afbeelding hierboven voor een korte video waarin deze les wordt behandeld.
+
+In deze les bespreken we de belangrijkste mijlpalen in de geschiedenis van machine learning en kunstmatige intelligentie.
+
+De geschiedenis van kunstmatige intelligentie (AI) als vakgebied is verweven met de geschiedenis van machine learning, omdat de algoritmen en computationele ontwikkelingen die aan ML ten grondslag liggen, hebben bijgedragen aan de ontwikkeling van AI. Het is goed om te onthouden dat deze vakgebieden als afzonderlijke onderzoeksgebieden in de jaren 50 vorm begonnen te krijgen, maar dat belangrijke [algoritmische, statistische, wiskundige, computationele en technische ontdekkingen](https://wikipedia.org/wiki/Timeline_of_machine_learning) aan dit tijdperk voorafgingen en ermee overlapten. Mensen denken namelijk al [honderden jaren](https://wikipedia.org/wiki/History_of_artificial_intelligence)na over deze vraagstukken: dit artikel bespreekt de historische intellectuele grondslagen van het idee van een 'denkende machine'.
 
 ---
-## 1950: Machines die denken
+## Belangrijke ontdekkingen
 
-Alan Turing, een werkelijk opmerkelijk persoon die [door het publiek in 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) werd gekozen tot de grootste wetenschapper van de 20e eeuw, wordt erkend voor het helpen leggen van de basis voor het concept van een 'machine die kan denken.' Hij worstelde met tegenstanders en zijn eigen behoefte aan empirisch bewijs van dit concept, deels door het creëren van de [Turing-test](https://www.bbc.com/news/technology-18475646), die je zult verkennen in onze NLP-lessen.
+- 1763, 1812 [Bayes' stelling](https://wikipedia.org/wiki/Bayes%27_theorem) en haar voorlopers. Deze stelling en de toepassingen ervan liggen ten grondslag aan inferentie: het beschrijven van de waarschijnlijkheid dat een gebeurtenis plaatsvindt op basis van voorafgaande kennis.
+- 1805 [De kleinste-kwadratentheorie](https://wikipedia.org/wiki/Least_squares) van de Franse wiskundige Adrien-Marie Legendre. Deze theorie, waarover je meer leert in onze module over regressie, helpt bij het aanpassen van gegevens aan een model.
+- 1913 [Markovketens](https://wikipedia.org/wiki/Markov_chain), genoemd naar de Russische wiskundige Andrey Markov, worden gebruikt om een reeks mogelijke gebeurtenissen te beschrijven op basis van een eerdere toestand.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) is een type lineaire classificator, uitgevonden door de Amerikaanse psycholoog Frank Rosenblatt, dat aan de basis ligt van ontwikkelingen op het gebied van deep learning.
+
+---
+
+- 1967 [Naaste buur](https://wikipedia.org/wiki/Nearest_neighbor) is een algoritme dat oorspronkelijk is ontworpen om routes in kaart te brengen. In de context van ML wordt het gebruikt om patronen te herkennen.
+- 1970 [Backpropagation](https://wikipedia.org/wiki/Backpropagation) wordt gebruikt om [feedforward-neurale netwerken](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Recurrente neurale netwerken](https://wikipedia.org/wiki/Recurrent_neural_network) zijn kunstmatige neurale netwerken die zijn afgeleid van feedforward-neurale netwerken en temporele grafieken maken.
+
+✅ Doe wat onderzoek. Welke andere datums springen eruit als keerpunten in de geschiedenis van ML en AI?
+
+---
+## 1950: Denkende machines
+
+Alan Turing, een werkelijk opmerkelijk persoon die door het publiek werd verkozen [tot grootste wetenschapper](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) van de 20e eeuw, heeft mede de basis gelegd voor het concept van een 'machine die kan denken'. Hij kreeg te maken met tegenstanders en had zelf empirisch bewijs nodig voor dit concept. Mede daarom bedacht hij de [Turingtest](https://www.bbc.com/news/technology-18475646), waarover je meer leert in onze lessen over NLP.
 
 ---
 ## 1956: Dartmouth Summer Research Project
 
-"Het Dartmouth Summer Research Project over kunstmatige intelligentie was een baanbrekend evenement voor kunstmatige intelligentie als vakgebied," en het was hier dat de term 'kunstmatige intelligentie' werd bedacht ([bron](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+"Het Dartmouth Summer Research Project on artificial intelligence was een baanbrekende gebeurtenis voor kunstmatige intelligentie als vakgebied", en hier werd de term 'kunstmatige intelligentie' bedacht ([bron](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-> Elk aspect van leren of een ander kenmerk van intelligentie kan in principe zo nauwkeurig beschreven worden dat een machine het kan nabootsen.
+> Elk aspect van leren of een ander kenmerk van intelligentie kan in principe zo nauwkeurig worden beschreven dat een machine het kan nabootsen.
 
 ---
 
-De hoofdonderzoeker, wiskundeprofessor John McCarthy, hoopte "op basis van de veronderstelling door te gaan dat elk aspect van leren of een ander kenmerk van intelligentie in principe zo nauwkeurig kan worden beschreven dat een machine het kan nabootsen." Onder de deelnemers bevond zich een andere grootheid op het gebied, Marvin Minsky.
+De hoofdonderzoeker, wiskundeprofessor John McCarthy, hoopte "uit te gaan van de veronderstelling dat elk aspect van leren of een ander kenmerk van intelligentie in principe zo nauwkeurig kan worden beschreven dat een machine het kan nabootsen." Onder de deelnemers bevond zich ook een andere grootheid uit het vakgebied, Marvin Minsky.
 
-De workshop wordt gecrediteerd voor het initieren en aanmoedigen van verschillende discussies, waaronder "de opkomst van symbolische methoden, systemen gericht op beperkte domeinen (vroege expertsystemen) en deductieve systemen versus inductieve systemen." ([bron](https://wikipedia.org/wiki/Dartmouth_workshop)).
+De workshop zou verschillende discussies op gang hebben gebracht en aangemoedigd, waaronder "de opkomst van symbolische methoden, systemen gericht op beperkte domeinen (vroege expertsystemen), en deductieve systemen tegenover inductieve systemen." ([bron](https://wikipedia.org/wiki/Dartmouth_workshop)).
 
 ---
 ## 1956 - 1974: "De gouden jaren"
 
-Vanaf de jaren 1950 tot halverwege de jaren '70 was het optimisme groot dat AI veel problemen zou kunnen oplossen. In 1967 stelde Marvin Minsky vol vertrouwen dat "Binnen een generatie ... het probleem van het creëren van 'kunstmatige intelligentie' grotendeels zal zijn opgelost." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+Van de jaren 50 tot halverwege de jaren 70 was er veel optimisme en hoop dat AI veel problemen zou kunnen oplossen. In 1967 verklaarde Marvin Minsky vol vertrouwen: "Binnen één generatie ... zal het probleem van het creëren van 'kunstmatige intelligentie' grotendeels zijn opgelost." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
 
-Onderzoek naar natuurlijke taalverwerking bloeide, zoeken werd verfijnd en krachtiger, en het concept van 'micro-werelden' werd gecreëerd, waarbij eenvoudige taken werden uitgevoerd met gewone taalopdrachten.
+Onderzoek naar natuurlijke taalverwerking bloeide op, zoekmethoden werden verfijnd en krachtiger, en het concept van 'microwerelden' ontstond: daarin werden eenvoudige taken uitgevoerd met instructies in gewone taal.
 
 ---
 
-Onderzoek werd goed gefinancierd door overheidsinstanties, er werden vooruitgangen geboekt in berekeningen en algoritmen, en prototypes van intelligente machines werden gebouwd. Enkele van deze machines zijn onder andere:
+Onderzoek werd goed gefinancierd door overheidsinstanties, de rekenkracht en algoritmen werden verbeterd en er werden prototypes van intelligente machines gebouwd. Voorbeelden van zulke machines zijn:
 
-* [Shakey the robot](https://wikipedia.org/wiki/Shakey_the_robot), die kon manoeuvreren en beslissen hoe taken 'intelligent' uit te voeren.
+* [Shakey de robot](https://wikipedia.org/wiki/Shakey_the_robot), die zich kon verplaatsen en kon bepalen hoe hij taken 'intelligent' moest uitvoeren.
 
     ![Shakey, een intelligente robot](../../../../translated_images/nl/shakey.4dc17819c447c05b.webp)
     > Shakey in 1972
 
 ---
 
-* Eliza, een vroege 'chatterbot', kon met mensen converseren en fungeren als een primitieve 'therapeut'. Je leert meer over Eliza in de NLP-lessen.
+* Eliza, een vroege 'chatbot', kon met mensen converseren en optreden als een primitieve 'therapeut'. Je leert meer over Eliza in de lessen over NLP.
 
     ![Eliza, een bot](../../../../translated_images/nl/eliza.84397454cda9559b.webp)
     > Een versie van Eliza, een chatbot
 
 ---
 
-* "Blocks world" was een voorbeeld van een micro-wereld waar blokken gestapeld en gesorteerd konden worden en experimenten in het leren van besluitvorming door machines konden worden getest. Vooruitgangen gebouwd met bibliotheken zoals [SHRDLU](https://wikipedia.org/wiki/SHRDLU) hielpen taalverwerking vooruit te brengen.
+* De 'blokjeswereld' was een voorbeeld van een microwereld waarin blokken konden worden gestapeld en gesorteerd en experimenten konden worden uitgevoerd om machines beslissingen te leren nemen. Ontwikkelingen met bibliotheken zoals [SHRDLU](https://wikipedia.org/wiki/SHRDLU) hielpen de taalverwerking vooruit.
 
-    [![blocks world met SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world met SHRDLU")
+    [![blokjeswereld met SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 Klik op de afbeelding hierboven voor een video: Blocks world met SHRDLU
+    > 🎥 Klik op de afbeelding hierboven voor een video: de blokjeswereld met SHRDLU
 
 ---
-## 1974 - 1980: "AI Winter"
+## 1974 - 1980: "AI-winter"
 
-Halverwege de jaren 1970 werd duidelijk dat de complexiteit van het maken van 'intelligente machines' was onderschat en dat de belofte ervan, gezien de beschikbare rekenkracht, was overdreven. De financiering droogde op en het vertrouwen in het vakgebied nam af. Enkele factoren die het vertrouwen beïnvloedden, waren onder andere:
+Halverwege de jaren 70 werd duidelijk dat de complexiteit van het maken van 'intelligente machines' was onderschat en dat de verwachtingen, gezien de beschikbare rekenkracht, te hooggespannen waren. De financiering droogde op en het vertrouwen in het vakgebied nam af. Enkele problemen die het vertrouwen ondermijnden, waren:
 ---
 - **Beperkingen**. De rekenkracht was te beperkt.
-- **Combinatoire explosie**. Het aantal parameters dat getraind moest worden groeide exponentieel naarmate er meer van computers werd gevraagd, zonder dat de rekenkracht en capaciteit evenredig toenamen.
-- **Gebrek aan data**. Het gebrek aan data bemoeilijkte het proces van testen, ontwikkelen en verfijnen van algoritmen.
-- **Stellen we de juiste vragen?**. De vragen zelf begonnen in twijfel getrokken te worden. Onderzoekers kregen kritiek op hun benaderingen:
-  - De Turing-testen kwamen onder vraag te staan via onder andere de 'Chinese Kamer-theorie' die stelde dat "programmeren van een digitale computer het lijkt alsof die taal begrijpt maar het geen echt begrip kan produceren." ([bron](https://plato.stanford.edu/entries/chinese-room/))
+- **Combinatorische explosie**. Het aantal parameters dat getraind moest worden, groeide exponentieel naarmate er meer van computers werd gevraagd, zonder dat de rekenkracht en mogelijkheden evenredig toenamen.
+- **Gebrek aan gegevens**. Er was een gebrek aan gegevens, wat het testen, ontwikkelen en verfijnen van algoritmen bemoeilijkte.
+- **Stellen we de juiste vragen?**. De vragen die werden gesteld, kwamen zelf ter discussie te staan. Onderzoekers kregen kritiek op hun aanpak:
+  - Turingtests kwamen ter discussie te staan, onder meer door de 'Chinese-kamerhypothese', die stelde dat "het programmeren van een digitale computer de indruk kan wekken dat deze taal begrijpt, maar geen echt begrip kan voortbrengen." ([bron](https://plato.stanford.edu/entries/chinese-room/))
   - De ethiek van het introduceren van kunstmatige intelligenties zoals de "therapeut" ELIZA in de samenleving werd ter discussie gesteld.
 
 ---
 
-Tegelijkertijd begonnen verschillende AI-denkrichtingen zich te vormen. Een tweedeling ontstond tussen ["slordige" en "nette AI"](https://wikipedia.org/wiki/Neats_and_scruffies) praktijken. _Slordige_ labs sleutelden uren aan programma's tot ze de gewenste resultaten hadden. _Nette_ labs "concentreerden zich op logica en formele probleemoplossing". ELIZA en SHRDLU waren bekende _slordige_ systemen. In de jaren 1980, toen de vraag ontstond om ML-systemen reproduceerbaar te maken, kreeg de _nette_ benadering geleidelijk de voorkeur omdat de resultaten daarvan beter uitlegbaar zijn.
+Tegelijkertijd begonnen zich verschillende stromingen binnen AI te vormen. Er ontstond een tweedeling tussen ['rommelige' en 'nette AI'](https://wikipedia.org/wiki/Neats_and_scruffies) benaderingen. _Rommelige_ laboratoria pasten programma's urenlang aan tot ze het gewenste resultaat opleverden. _Nette_ laboratoria "richtten zich op logica en formele probleemoplossing". ELIZA en SHRDLU waren bekende _rommelige_ systemen. In de jaren 80, toen de vraag ontstond om ML-systemen reproduceerbaar te maken, kwam de _nette_ benadering geleidelijk op de voorgrond, omdat de resultaten ervan beter uitlegbaar zijn.
 
 ---
-## Jaren 1980 Expertsystemen
+## Expertsystemen in de jaren 80
 
-Naarmate het vakgebied groeide, werd het nut voor het bedrijfsleven duidelijker, en in de jaren 1980 nam ook de verspreiding van 'expertsystemen' toe. "Expertsystemen waren onder de eerste echt succesvolle vormen van kunstmatige intelligentie (AI) software." ([bron](https://wikipedia.org/wiki/Expert_system)).
+Naarmate het vakgebied groeide, werd het nut ervan voor bedrijven duidelijker. In de jaren 80 nam ook het aantal 'expertsystemen' toe. "Expertsystemen behoorden tot de eerste werkelijk succesvolle vormen van software voor kunstmatige intelligentie (AI) ." ([bron](https://wikipedia.org/wiki/Expert_system)).
 
-Dit type systeem is eigenlijk _hybride_, deels bestaande uit een regelsysteem dat zakelijke vereisten definieert, en een inferentiesysteem dat het regelsysteem gebruikte om nieuwe feiten af te leiden.
+Dit type systeem is eigenlijk _hybride_, en bestaat deels uit een regelsysteem dat bedrijfsvereisten vastlegt en een inferentiesysteem dat het regelsysteem gebruikt om nieuwe feiten af te leiden.
 
-In dit tijdperk was er ook toenemende aandacht voor neurale netwerken.
+In dit tijdperk kwam er ook steeds meer aandacht voor neurale netwerken.
 
 ---
-## 1987 - 1993: AI 'pauze'
+## 1987 - 1993: AI-'afkoeling'
 
-De verspreiding van gespecialiseerd expertsysteem-hardware had het ongelukkige effect dat het te gespecialiseerd werd. De opkomst van personal computers concurreerde ook met deze grote, gespecialiseerde, gecentraliseerde systemen. De democratisering van computing was begonnen en legde uiteindelijk het fundament voor de moderne explosie van big data.
+De grote verspreiding van gespecialiseerde hardware voor expertsystemen had als onbedoeld gevolg dat deze systemen té gespecialiseerd werden. Ook de opkomst van personal computers vormde concurrentie voor deze grote, gespecialiseerde, gecentraliseerde systemen. De democratisering van computers was begonnen en baande uiteindelijk de weg voor de moderne explosie van big data.
 
 ---
 ## 1993 - 2011
 
-Deze periode markeerde een nieuw tijdperk voor ML en AI waarin ze enkele problemen konden oplossen die eerder waren veroorzaakt door een gebrek aan data en rekenkracht. De hoeveelheid data begon snel toe te nemen en breder beschikbaar te worden, voor beter en slechter, vooral met de opkomst van de smartphone rond 2007. De rekenkracht nam exponentieel toe en de algoritmen evolueerden mee. Het vakgebied begon volwassen te worden na de wilde dagen van vroeger.
+In dit tijdperk begon een nieuw tijdperk waarin ML en AI een aantal problemen konden oplossen die eerder waren ontstaan door het gebrek aan gegevens en rekenkracht. De hoeveelheid gegevens begon snel toe te nemen en werd op grotere schaal beschikbaar, met zowel positieve als negatieve gevolgen, vooral door de opkomst van de smartphone rond 2007. De rekenkracht nam exponentieel toe en de algoritmen ontwikkelden zich mee. Het vakgebied begon volwassen te worden toen de ongebreidelde periode van vroeger geleidelijk uitgroeide tot een volwaardige discipline.
 
 ---
 ## Nu
 
-Tegenwoordig raken machine learning en AI bijna elk aspect van ons leven. Dit tijdperk vraagt om een zorgvuldige afweging van de risico's en potentiële effecten van deze algoritmen op menselijke levens. Zoals Brad Smith van Microsoft heeft gezegd: "Informatietechnologie roept kwesties op die gaan over fundamentele mensenrechtenbeschermingen zoals privacy en vrijheid van meningsuiting. Deze kwesties vergroten de verantwoordelijkheid voor technologiebedrijven die deze producten creëren. Wij vinden ook dat het thoughtful overheidsregulatie en de ontwikkeling van normen rond aanvaardbare toepassingen vraagt." ([bron](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Tegenwoordig raken machine learning en AI bijna elk aspect van ons leven. In dit tijdperk is het belangrijk om de risico's en mogelijke gevolgen van deze algoritmen voor mensen goed te begrijpen. Zoals Brad Smith van Microsoft heeft gezegd: "Informatietechnologie roept kwesties op die de kern raken van fundamentele mensenrechtenbescherming, zoals privacy en vrijheid van meningsuiting. Deze kwesties vergroten de verantwoordelijkheid van technologiebedrijven die deze producten maken. Volgens ons vragen ze ook om doordachte overheidsregulering en de ontwikkeling van normen voor aanvaardbaar gebruik" ([bron](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Het is nog onduidelijk wat de toekomst brengt, maar het is belangrijk deze computersystemen en de software en algoritmen die ze gebruiken te begrijpen. We hopen dat dit curriculum je helpt een beter begrip te krijgen zodat je zelf kunt beslissen.
+Het valt nog te bezien wat de toekomst brengt, maar het is belangrijk om deze computersystemen en de software en algoritmen die ze uitvoeren te begrijpen. We hopen dat dit lesprogramma je helpt om ze beter te begrijpen, zodat je zelf een oordeel kunt vormen.
 
-[![De geschiedenis van deep learning](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "De geschiedenis van deep learning")
-> 🎥 Klik op de afbeelding hierboven voor een video: Yann LeCun bespreekt de geschiedenis van deep learning in deze lezing
+[![De geschiedenis van deep learning](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 Klik op de afbeelding hierboven voor een video: Yann LeCun bespreekt in deze lezing de geschiedenis van deep learning
 
 ---
 ## 🚀Uitdaging
 
-Duik in een van deze historische momenten en leer meer over de mensen erachter. Er zijn fascinerende figuren en geen enkele wetenschappelijke ontdekking is ooit in een cultureel vacuüm ontstaan. Wat ontdek jij?
+Verdiep je in een van deze historische momenten en ontdek meer over de mensen die erbij betrokken waren. Het zijn fascinerende personages, en geen enkele wetenschappelijke ontdekking ontstond ooit in een cultureel vacuüm. Wat ontdek je?
 
-## [Post-college quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
 ---
-## Herziening & Zelfstudie
+## Herhaling en zelfstudie
 
-Hier zijn items om naar te luisteren en te kijken:
+Hier zijn items om te bekijken en beluisteren:
 
-[Deze podcast waarin Amy Boyd de evolutie van AI bespreekt](http://runasradio.com/Shows/Show/739)
+[Deze podcast waarin Amy Boyd de ontwikkeling van AI bespreekt](http://runasradio.com/Shows/Show/739)
 
-[![De geschiedenis van AI door Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "De geschiedenis van AI door Amy Boyd")
+[![De geschiedenis van AI door Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 

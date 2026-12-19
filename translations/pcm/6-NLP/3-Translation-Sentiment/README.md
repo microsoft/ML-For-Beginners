@@ -1,29 +1,29 @@
-# Translation and sentiment analysis with ML
+# Translation and sentiment analysis wit ML
 
-For di previous lessons, you don learn how to build one basic bot wey dey use `TextBlob`, one library wey get ML for di background to do basic NLP work like noun phrase extraction. Another big wahala for computational linguistics na how to translate sentence well from one language to another.
+For di previous lessons, you don learn how to build basic bot wey dey use `TextBlob`, library wey dey use ML for background to do basic NLP work like noun phrase extraction. Another important challenge for computational linguistics na correct _translation_ of sentence from one spoken or written language go another one.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz before lecture](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Translation na one hard problem because plenty languages dey and di grammar rules for each language fit dey very different. One way wey dem dey try solve am na to change di grammar rules for one language, like English, into one structure wey no depend on language, then translate am back to another language. Dis method mean say you go follow dis steps:
+Translation na very hard work, and thousands of languages dey make am harder, plus each one fit get grammar rules wey different well-well. One way na to change the formal grammar rules for one language, like English, enter structure wey no depend on any language, then translate am by changing am back to another language. This way mean say you go take these steps:
 
-1. **Identification**. Mark di words for di input language as noun, verb, etc.
-2. **Create translation**. Translate each word directly into di target language format.
+1. **Identify**. Identify or tag the words for the input language as nouns, verbs and so on.
+2. **Create translation**. Produce direct translation of each word for the format of the target language.
 
-### Example sentence, English to Irish
+### Example sentence: English go Irish
 
-For 'English', di sentence _I feel happy_ na three words wey dey follow dis order:
+For 'English', the sentence _I feel happy_ get three words for this order:
 
 - **subject** (I)
 - **verb** (feel)
 - **adjective** (happy)
 
-But for 'Irish' language, di same sentence get different grammar structure - emotions like "*happy*" or "*sad*" dey expressed as something wey dey *upon* you.
+But for 'Irish', the same sentence get grammar structure wey different well-well—emotions like "*happy*" or "*sad*" dem dey express as something wey dey *upon* you.
 
-Di English sentence `I feel happy` for Irish go be `Tá athas orm`. If you wan translate am word for word, e go mean `Happy is upon me`.
+The English phrase `I feel happy` for Irish na `Tá athas orm`. A *direct* translation go be `Happy is upon me`.
 
-Person wey sabi Irish wey dey translate to English go talk `I feel happy`, no be `Happy is upon me`, because dem understand di meaning of di sentence, even if di words and sentence structure dey different.
+Person wey speak Irish and dey translate am go English go talk `I feel happy`, no be `Happy is upon me`, because dem understand the meaning of the sentence, even if the words and sentence structure different.
 
-Di formal order for di sentence for Irish na:
+The formal word order for the sentence for Irish na:
 
 - **verb** (Tá or is)
 - **adjective** (athas, or happy)
@@ -31,79 +31,94 @@ Di formal order for di sentence for Irish na:
 
 ## Translation
 
-One naive translation program fit just dey translate words only, e no go look di sentence structure.
+Basic translation program fit translate only the words and ignore the sentence structure.
 
-✅ If you don learn another language as adult, you fit start by dey think for your native language, dey translate di idea word by word for your head to di second language, then talk di translation. Na dis kind thing naive translation computer programs dey do. To sabi di language well, you go need pass dis stage!
+✅ If you don learn second (or third language or more) as adult, you fit don start by thinking for your native language, translating one idea word by word for your head go the second language, then talking your translation. Naive computer translation programs dey do something similar. E important make you pass this stage so you fit speak fluently!
 
-Naive translation dey lead to bad (and sometimes funny) translations: `I feel happy` go translate word for word to `Mise bhraitheann athas` for Irish. Dis one mean (word for word) `me feel happy` and e no be correct Irish sentence. Even though English and Irish na languages wey dem dey speak for two islands wey dey near each other, dem be very different languages wey get different grammar structures.
+Naive translation dey cause bad (and sometimes very funny) wrong translations: `I feel happy` dey translate literally as `Mise bhraitheann athas` for Irish. That mean say (literally) `me feel happy` and e no be correct Irish sentence. Even though people dey speak English and Irish for two islands wey dey close to each other, the languages different well-well and get different grammar structures.
 
-> You fit watch some videos about Irish language tradition like [dis one](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> You fit watch some videos about Irish language traditions, like [this one](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
-### Machine learning approaches
+### Machine learning methods
 
-So far, you don learn about di formal rules method for natural language processing. Another method na to no look di meaning of di words, but use machine learning to find patterns. Dis one fit work for translation if you get plenty text (a *corpus*) or texts (*corpora*) for both di original and target languages.
+Up to now, you don learn the formal-rules method for natural language processing. Another method na to ignore the meaning of the words, and _use machine learning instead to find patterns_. This fit work for translation if you get plenty text (one *corpus*) or texts (*corpora*) for both the source and target languages.
 
-For example, look di case of *Pride and Prejudice*, one popular English novel wey Jane Austen write for 1813. If you check di book for English and one human translation of di book for *French*, you fit see phrases for one wey dem translate *idiomatically* into di other. You go try am soon.
+For example, make we look at *Pride and Prejudice*, one popular English novel wey Jane Austen write for 1813. If you check the book for English and one human translation of the book for *French*, you fit find phrases for one wey dem don _translate in the natural way_ go the other one. You go try this shortly.
 
-For example, if English phrase like `I have no money` dey translate word for word to French, e fit turn `Je n'ai pas de monnaie`. "Monnaie" na tricky French 'false cognate', because 'money' and 'monnaie' no mean di same thing. Better translation wey human fit do na `Je n'ai pas d'argent`, because e go explain di meaning well say you no get money (no be 'loose change' wey be di meaning of 'monnaie').
+For example, if dem translate English phrase like `I have no money` literally go French, e fit turn to `Je n'ai pas de monnaie`. "Monnaie" na tricky French 'false cognate', because 'money' and 'monnaie' no mean the same thing. Better translation wey human fit do na `Je n'ai pas d'argent`, because e show better say you no get money (instead of 'loose change', wey na the meaning of 'monnaie').
 
 ![monnaie](../../../../translated_images/pcm/monnaie.606c5fa8369d5c3b.webp)
 
 > Image by [Jen Looper](https://twitter.com/jenlooper)
 
-If ML model get enough human translations to build model on, e fit make di translations better by finding common patterns for texts wey expert human speakers of di two languages don translate before.
+If ML model get enough translations wey people do to train am, e fit make translations more correct by finding common patterns for texts wey expert speakers of both languages don translate before.
 
-### Exercise - translation
+### Optional exercise - machine translation
 
-You fit use `TextBlob` to translate sentences. Try di popular first line of **Pride and Prejudice**:
+`TextBlob.translate()` dem remove am for TextBlob 0.18.0. The sentiment exercises wey dey below use `TextBlob` and no need translation service. If you wan explore machine translation, you fit choose to use `GoogleTranslator` from the `deep-translator` library.
+
+Live translation na optional. If you get internet and Google Translate dey available, install the libraries for your active Python environment:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Try the famous first line of **Pride and Prejudice**. When you run this example, e go send the sentence to Google's outside translation service, so use only this Jane Austen text wey don publish. No ever use personal, private, or sensitive text:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` dey do di translation well: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate fit produce translation like this: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". Na example only, e no come from your current run; the exact result fit change as dem update the service.
 
-You fit argue say TextBlob translation dey more correct, sef, than di 1932 French translation of di book by V. Leconte and Ch. Pressoir:
+Compare am with the 1932 French translation of the book by V. Leconte and Ch. Pressoir:
 
 "C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
 
-For dis case, di translation wey ML dey do dey better pass di human translator wey dey add extra words for di original author mouth for 'clarity'.
+The 1932 version add details wey no dey the original sentence. Use the examples to think about how translation choices fit affect meaning and context; machine or human translation no dey always better.
 
-> Wetin dey happen here? And why TextBlob dey translate well? Well, for di background, e dey use Google translate, one advanced AI wey fit check millions of phrases to predict di best strings for di work wey e dey do. Nothing manual dey happen here and you need internet connection to use `blob.translate`.
+> Wetin dey happen here? For background, `GoogleTranslator` dey use Google Translate, one powerful AI wey fit check millions of phrases to predict the best word strings for the work wey dey in front. This example need internet connection but e no need API key. E dey send the text go outside service, so no use sensitive or private text. Whether the service dey available and rate limits fit affect the exercise.
 
-✅ Try more sentences. Which one better, ML or human translation? For which cases?
+If you no fit access Google Translate, or e no dey available or e don reach rate limit, skip the live example and use the two examples above. You no need sabi French or install library: the English sentence talk say dem expect wealthy man wey never marry to want wife. The 1932 passage continue to describe how neighbors dey see am as person wey fit marry their daughters. This context help you discuss meaning, but length alone no show whether the translation correct or the tone. Then think about these questions:
+
+- Which ideas from the English sentence dey inside each example? Which extra idea dey inside the 1932 passage?
+- How the extra context dey affect the meaning and correctness?
+- Wetin you fit notice about the length and wording? To judge the exact meaning or tone, you go need sabi French?
+- If translation add details, e automatically mean say e better? Why or why not?
+
+✅ If live translation dey available, try some more sentences. Compare the results with the examples we provide, and discuss when different translation choices fit useful.
 
 ## Sentiment analysis
 
-Another area wey machine learning dey work well na sentiment analysis. One method wey no use ML to find sentiment na to mark words and phrases wey be 'positive' and 'negative'. Then, if you get new text, calculate di total value of di positive, negative and neutral words to find di overall sentiment. 
+Another area wey machine learning fit work well na sentiment analysis. One method wey no use ML na to find words and phrases wey be 'positive' and 'negative'. Then, when new text come, calculate the total value of the positive, negative and neutral words to find the overall sentiment. 
 
-Dis method fit dey tricked as you don see for di Marvin task - di sentence `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` na sarcastic, negative sentiment sentence, but di simple algorithm go see 'great', 'wonderful', 'glad' as positive and 'waste', 'lost' and 'dark' as negative. Di overall sentiment go dey confused by dis conflicting words.
+This method easy to trick, as you fit don see for the Marvin task—the sentence `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` na sarcastic sentence wey get negative sentiment, but the simple algorithm see 'great', 'wonderful', 'glad' as positive and 'waste', 'lost' and 'dark' as negative. These words wey dey conflict dey influence the overall sentiment.
 
-✅ Stop small and think how we dey use sarcasm as human speakers. Di way we dey talk (tone) dey play big role. Try talk di sentence "Well, that film was awesome" for different ways to see how your voice dey show di meaning.
+✅ Pause small and think about how we people dey show sarcasm. The way voice dey change pitch get big effect. Try talk the phrase "Well, that film was awesome" in different ways to hear how your voice dey show meaning.
 
-### ML approaches
+### ML methods
 
-Di ML method go be to gather negative and positive texts manually - tweets, or movie reviews, or anything wey di human don give score *and* write opinion. Then NLP techniques go dey applied to di opinions and scores, so dat patterns go show (e.g., positive movie reviews dey use di phrase 'Oscar worthy' pass negative movie reviews, or positive restaurant reviews dey use 'gourmet' pass 'disgusting').
+The ML method na to gather negative and positive text by hand—tweets, movie reviews, or anything wey person don give score *and* written opinion. Then NLP methods fit work on the opinions and scores, so patterns go show (for example, positive movie reviews dey use the phrase 'Oscar worthy' more than negative movie reviews, or positive restaurant reviews dey talk 'gourmet' more than 'disgusting').
 
-> ⚖️ **Example**: If you dey work for politician office and dem dey talk about new law, di people fit write emails wey dey support or dey against di law. Imagine say dem tell you to read di emails and sort dem into 2 groups, *for* and *against*. If di emails plenty, e fit tire you to read all of dem. E go sweet if bot fit read all di emails for you, understand dem and tell you which group each email belong. 
+> ⚖️ **Example**: If you work for politician office and dem dey debate new law, people wey you represent fit send emails to the office to support or oppose the new law. Make we say your work na to read the emails and put dem into two groups, *supporting* and *opposing*. If plenty emails dey, e fit tire you to try read all of dem. E no go good if bot fit read all of dem for you, understand dem, and tell you which group each email belong to? 
 > 
-> One way to do am na to use Machine Learning. You go train di model with some *against* emails and some *for* emails. Di model go dey associate phrases and words with di against side and di for side, *but e no go understand di content*, e go just know say some words and patterns dey appear more for *against* or *for* emails. You fit test am with some emails wey you no use train di model, and see if e go get di same result as you. Then, if you dey happy with di accuracy of di model, you fit process future emails without reading each one.
+> One way to do this na to use Machine Learning. You go train the model with some of the *against* emails and some of the *for* emails. The model go tend to connect phrases and words with the against side and the for side, *but e no go understand any of the content*, only say some words and patterns dey more likely to show for *against* or *for* email. You fit test am with some emails wey you no use train the model, then check whether e reach the same conclusion as you. Once you happy with how correct the model be, you fit process future emails without reading each one.
 
-✅ Dis process dey similar to wetin you don use for previous lessons?
+✅ This process sound like any process wey you don use for previous lessons?
 
-## Exercise - sentimental sentences
+## Exercise - sentences with sentiment
 
-Sentiment dey measured with *polarity* of -1 to 1, meaning -1 na di most negative sentiment, and 1 na di most positive. Sentiment dey also measured with 0 - 1 score for objectivity (0) and subjectivity (1).
+Dem dey measure sentiment with one *polarity* score from -1 to 1. -1 mean say the sentiment dey most negative, and 1 mean say e dey most positive. Dem dey also measure sentiment with score from 0 to 1 for objectivity (0) and subjectivity (1).
 
-Look Jane Austen *Pride and Prejudice* again. Di text dey available here for [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Di sample below dey show one short program wey dey analyse di sentiment of di first and last sentences from di book and show di sentiment polarity and subjectivity/objectivity score.
+Look again at Jane Austen's *Pride and Prejudice*. You fit find the text here for [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). The example below show small program wey dey analyse the sentiment of the first and last sentences for the book, and show their sentiment polarity and subjectivity/objectivity score.
 
-You go use di `TextBlob` library (we don talk about am before) to find `sentiment` (you no need write your own sentiment calculator) for di task wey dey below.
+You fit run this exercise for your own computer with TextBlob, wey dey inside the [course requirements](../../../../requirements.txt). If na only this exercise you dey do, install am with `python -m pip install textblob` for your active environment. You no need download the book or `deep-translator` score these two sentences.
 
 ```python
 from textblob import TextBlob
@@ -119,75 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-You go see dis output:
-
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
-
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
+Read the `polarity` and `subjectivity` values wey dey print beside each sentence. Which sentence TextBlob give more positive score? Compare the one wey e choose with wetin you understand from the words *good fortune* and *warmest gratitude*.
 
 ## Challenge - check sentiment polarity
 
-Your task na to find, using sentiment polarity, if *Pride and Prejudice* get more absolutely positive sentences pass absolutely negative ones. For dis task, you fit assume say polarity score of 1 or -1 na absolutely positive or negative.
+Your work na to use sentiment polarity find out whether *Pride and Prejudice* get more completely positive sentences than completely negative ones. For this work, you fit assume say polarity score of 1 mean completely positive, and -1 mean completely negative.
 
 **Steps:**
 
-1. Download one [copy of Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) from Project Gutenberg as .txt file. Remove di metadata for di start and end of di file, leave only di original text.
-2. Open di file for Python and extract di contents as string.
-3. Create one TextBlob using di book string.
-4. Analyse each sentence for di book for loop.
-   1. If di polarity na 1 or -1, keep di sentence for one array or list of positive or negative messages.
-5. For di end, print all di positive sentences and negative sentences (separately) and di number of each.
+1. Choose **Plain Text UTF-8** for the [Project Gutenberg book page](https://www.gutenberg.org/ebooks/1342). Save am as `pride.txt` beside the notebook wey you go run. Remove the extra information for the beginning and end, make only the book text remain. For this whole-book exercise, TextBlob also need NLTK English sentence tokenizer: run `python -m nltk.downloader punkt_tab` once for your active environment.
+2. Open the file for Python and extract the content as string
+3. Create TextBlob with the book string
+4. Use loop to analyse each sentence for the book
+   1. If the polarity na 1 or -1, save the sentence inside array or list of positive or negative messages
+5. At the end, print all the positive and negative sentences (separately) and the number of each one.
 
-Here na one sample [solution](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
+Here get example [solution](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Knowledge Check
+✅ Check wetin you don learn
 
-1. Di sentiment dey based on di words wey dey di sentence, but di code *understand* di words?
-2. You think say di sentiment polarity dey accurate, or you *agree* with di scores?
-   1. Especially, you agree or disagree with di absolute **positive** polarity of di following sentences?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. The sentiment dey depend on the words wey dem use for the sentence, but the code *understand* the words?
+2. You think say the sentiment polarity correct? In other words, you *agree* with the scores?
+   1. Especially, you agree or disagree say these sentences get completely **positive** polarity?
+      * “What an excellent father you have, girls!” she talk after dem close the door.
+      * “I presume say your examination of Mr. Darcy don finish,” Miss Bingley talk; “and abeg, wetin be the result?” “I dey completely sure from am say Mr. Darcy no get any fault.
+      * How wonderful e be as things like this dey happen!
+      * I no like that kind thing pass anything for this world.
+      * Charlotte na excellent manager, I go talk.
+      * “This one really sweet”!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Di next 3 sentences get absolute positive sentiment, but if you read dem well, dem no be positive sentences. Why sentiment analysis think say dem be positive sentences?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. You agree or disagree with di absolute **negative** polarity of di following sentences?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Dem mark di next 3 sentences as fully positive, but if you read dem well, dem no be positive sentences. Why sentiment analysis think say dem be positive sentences?
+      * I go happy when im stay for Netherfield don finish!” “I wish I fit talk anything to comfort you,” Elizabeth answer; “but e dey completely beyond my power.
+      * If only I fit see you happy!
+      * Our wahala, my dear Lizzy, big well well.
+   3. You agree or disagree with di absolute **negative** polarity of di sentences wey follow?
+      - Everybody no like im pride at all.
+      - “I like to know how e dey behave among people wey e no know.” “You go hear am then—but get ready for something wey bad well well.
+      - Di pause make Elizabeth feel terrible.
+      - E go terrible!
 
-✅ Any person wey sabi Jane Austen go understand say she dey use her books to talk about di funny parts of English Regency society. Elizabeth Bennett, di main character for *Pride and Prejudice*, na sharp observer of society (like di author) and di way she dey talk dey full of meaning. Even Mr. Darcy (di love interest for di story) notice Elizabeth playful and teasing way of talking: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Any Jane Austen fan go understand say she often dey use her books to criticize di more ridiculous sides of English society for di Regency period. Elizabeth Bennett, di main character for *Pride and Prejudice*, na person wey sabi observe society well (like di author) and di way she dey use language get plenty hidden shades. Even Mr. Darcy (di person wey she fall in love with for di story) notice Elizabeth playful and teasing way of using language: "I don know you long enough to know say you really enjoy sometimes saying opinions wey no be your own."
 
 ---
 
-## 🚀Challenge
+## 🚀Di Challenge
 
-You fit make Marvin better by extracting other features from di user input?
+You fit make Marvin even better by pulling out other features from wetin user enter?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-## Review & Self Study
+## [Quiz after lecture](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-Plenty ways dey to take find sentiment for text. Make you think about di business wey fit use dis kain technique. Also think about how e fit go wrong. Read more about di advanced enterprise systems wey dey analyze sentiment like [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Try test some of di Pride and Prejudice sentences wey dey above and see if e fit catch di small small meaning.
+## Review and study by yourself
 
-## Assignment 
+Plenty ways dey to estimate sentiment from text. Think of business uses wey fit use dis method and how dem fit go wrong. Go back to di *Pride and Prejudice* examples wey dey above: wetin context or extra meaning score wey dey based on words alone no catch?
 
-[Poetic license](assignment.md)
+## Work to do 
+
+[Di freedom wey poet get](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even as we dey try make am accurate, abeg sabi say automated translations fit get mistake or no dey correct well. Di original dokyument for im native language na di main source wey you go fit trust. For important information, e good make professional human translation dey use. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

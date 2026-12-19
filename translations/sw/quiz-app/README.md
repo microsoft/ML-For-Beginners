@@ -1,85 +1,99 @@
-# Maswali ya Quiz
+# Maswali ya chemsha bongo
 
-Maswali haya ni ya awali na ya baada ya mihadhara kwa mtaala wa ML kwenye https://aka.ms/ml-beginners
+Maswali haya ya chemsha bongo ni ya kabla na baada ya mihadhara kwa mtaala wa ML katika https://aka.ms/ml-beginners
 
-## Usanidi wa Mradi
+## Usanidi wa mradi
 
 ```
-npm install
+npm ci
 ```
 
-### Inakompili na kupakia upya kwa maendeleo
+Tumia Node.js 22.12 au toleo jipya zaidi. Programu hii hutumia Vue 3, Vue Router 4, Vue I18n 11,
+na Vite. Matokeo yake ya uzalishaji hubaki katika `dist`.
+
+### Kompili na upakiaji upya wa moja kwa moja kwa ajili ya uendelezaji
 
 ```
 npm run serve
 ```
 
-### Inakompili na kupunguza kwa uzalishaji
+### Kompili na punguza ukubwa kwa ajili ya uzalishaji
 
 ```
 npm run build
 ```
 
-### Inakagua na kurekebisha faili
+### Kagua faili kwa kutumia linter
 
 ```
 npm run lint
 ```
 
-### Kubadilisha usanidi
+Tumia `npm run lint -- --fix` kutekeleza marekebisho ya kiotomatiki.
 
-Tazama [Marejeleo ya Usanidi](https://cli.vuejs.org/config/).
+### Hukagua data ya maswali ya chemsha bongo na mbadala wa lugha
 
-Shukrani: Asante kwa toleo la awali la programu hii ya quiz: https://github.com/arpan45/simple-quiz-vue
+```
+npm test
+```
+
+Mtiririko wa kazi wa GitHub Actions hutumia Node 26.
+
+### Geuza usanidi upendavyo
+
+Tazama [marejeleo ya usanidi wa Vite](https://vite.dev/config/). Kwa ajili ya uwekaji
+ndani ya saraka ndogo, tengeneza muundo kwa kutumia `npm run build -- --base=/your-path/` na usanidi
+mwenyeji wako atoe `index.html` kwa njia za upande wa mteja kama vile `/quiz/1`.
+
+Shukrani: Asante kwa toleo asilia la programu hii ya maswali ya chemsha bongo: https://github.com/arpan45/simple-quiz-vue
 
 ## Kuweka kwenye Azure
 
-Hapa kuna mwongozo wa hatua kwa hatua wa kukusaidia kuanza:
+Huu hapa mwongozo wa hatua kwa hatua wa kukusaidia kuanza:
 
-1. **Kufork Hifadhi ya GitHub**  
-Hakikisha msimbo wa programu yako ya wavuti ya static uko kwenye hifadhi yako ya GitHub. Fork hifadhi hii.
+1. Tengeneza nakala ya hazina ya GitHub
+Hakikisha msimbo wa programu yako tuli ya wavuti uko kwenye hazina yako ya GitHub. Tengeneza nakala ya hazina hii.
 
-2. **Kuunda Azure Static Web App**  
-- Unda [akaunti ya Azure](http://azure.microsoft.com)  
-- Nenda kwenye [portal ya Azure](https://portal.azure.com)  
-- Bonyeza “Create a resource” na tafuta “Static Web App”.  
-- Bonyeza “Create”.  
+2. Unda Azure Static Web App
+- Unda [akaunti ya Azure](https://azure.microsoft.com/)
+- Nenda kwenye [Azure portal](https://portal.azure.com) 
+- Bofya “Create a resource” na utafute “Static Web App”.
+- Bofya “Create”.
 
-3. **Kusanidi Static Web App**  
-- **Msingi:**  
-  - Subscription: Chagua usajili wako wa Azure.  
-  - Resource Group: Unda kikundi kipya cha rasilimali au tumia kilichopo.  
-  - Name: Toa jina kwa programu yako ya wavuti ya static.  
-  - Region: Chagua eneo lililo karibu zaidi na watumiaji wako.  
+3. Sanidi Static Web App
+- Misingi: Usajili: Chagua usajili wako wa Azure.
+- Kikundi cha rasilimali: Unda kikundi kipya cha rasilimali au tumia kilichopo.
+- Jina: Weka jina la programu yako tuli ya wavuti.
+- Eneo: Chagua eneo lililo karibu zaidi na watumiaji wako.
 
-- #### Maelezo ya Uwekaji:  
-  - Source: Chagua “GitHub”.  
-  - GitHub Account: Ruhusu Azure kufikia akaunti yako ya GitHub.  
-  - Organization: Chagua shirika lako la GitHub.  
-  - Repository: Chagua hifadhi inayoshikilia programu yako ya wavuti ya static.  
-  - Branch: Chagua tawi unalotaka kuweka kutoka.  
+- #### Maelezo ya uwekaji:
+- Chanzo: Chagua “GitHub”.
+- Akaunti ya GitHub: Ipe Azure ruhusa ya kufikia akaunti yako ya GitHub.
+- Shirika: Chagua shirika lako la GitHub.
+- Hazina: Chagua hazina iliyo na programu yako tuli ya wavuti.
+- Tawi: Chagua tawi unalotaka kutumia kuweka programu.
 
-- #### Maelezo ya Ujenzi:  
-  - Build Presets: Chagua mfumo ambao programu yako imejengwa (mfano, React, Angular, Vue, n.k.).  
-  - App Location: Eleza folda inayoshikilia msimbo wa programu yako (mfano, / ikiwa iko kwenye mzizi).  
-  - API Location: Ikiwa una API, eleza eneo lake (hiari).  
-  - Output Location: Eleza folda ambapo matokeo ya ujenzi yanazalishwa (mfano, build au dist).  
+- #### Maelezo ya ujenzi:
+- Mipangilio ya awali ya ujenzi: Chagua mfumo ambao programu yako imetengenezwa nao (kwa mfano, React, Angular, Vue, n.k.).
+- Mahali pa programu: Bainisha folda iliyo na msimbo wa programu yako (kwa mfano, / ikiwa iko kwenye saraka kuu).
+- Mahali pa API: Ikiwa una API, bainisha mahali ilipo (si lazima).
+- Mahali pa matokeo: Bainisha folda ambamo matokeo ya ujenzi huzalishwa (kwa mfano, build au dist).
 
-4. **Kagua na Unda**  
-Kagua mipangilio yako na bonyeza “Create”. Azure itaweka rasilimali zinazohitajika na kuunda faili ya GitHub Actions kwenye hifadhi yako.  
+4. Kagua na Unda
+Kagua mipangilio yako na ubofye “Create”. Azure itasanidi rasilimali zinazohitajika na kuunda mtiririko wa kazi wa GitHub Actions katika hazina yako.
 
-5. **Faili ya GitHub Actions Workflow**  
-Azure itaunda faili ya GitHub Actions workflow kiotomatiki kwenye hifadhi yako (.github/workflows/azure-static-web-apps-<name>.yml). Faili hii itashughulikia mchakato wa ujenzi na uwekaji.  
+5. Mtiririko wa Kazi wa GitHub Actions
+Azure itaunda kiotomatiki faili ya mtiririko wa kazi wa GitHub Actions katika hazina yako (.github/workflows/azure-static-web-apps-<name>.yml). Mtiririko huu wa kazi utashughulikia mchakato wa ujenzi na uwekaji.
 
-6. **Fuatilia Uwekaji**  
-Nenda kwenye kichupo cha “Actions” kwenye hifadhi yako ya GitHub.  
-Unapaswa kuona workflow ikifanya kazi. Workflow hii itajenga na kuweka programu yako ya wavuti ya static kwenye Azure.  
-Baada ya workflow kukamilika, programu yako itakuwa hai kwenye URL iliyotolewa na Azure.  
+6. Fuatilia Uwekaji
+Nenda kwenye kichupo cha “Actions” katika hazina yako ya GitHub.
+Unapaswa kuona mtiririko wa kazi ukiendelea. Mtiririko huu wa kazi utajenga na kuweka programu yako tuli ya wavuti kwenye Azure.
+Mtiririko wa kazi utakapokamilika, programu yako itakuwa hewani kwenye URL ya Azure uliyopewa.
 
-### Mfano wa Faili ya Workflow
+### Mfano wa Faili ya Mtiririko wa Kazi
 
-Hapa kuna mfano wa jinsi faili ya GitHub Actions workflow inaweza kuonekana:  
-name: Azure Static Web Apps CI/CD  
+Huu hapa mfano wa jinsi faili ya mtiririko wa kazi wa GitHub Actions inavyoweza kuonekana:
+jina: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Rasilimali za Ziada  
-- [Nyaraka za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Nyaraka za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Nyenzo za Ziada
+- [Nyaraka za Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Nyaraka za GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

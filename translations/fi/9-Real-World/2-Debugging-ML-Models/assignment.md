@@ -1,16 +1,18 @@
-# Tutustu vastuullisen tekoälyn (RAI) hallintapaneeliin
+# Tutustu vastuulliseen tekoälyyn (RAI) hallintapaneeliin
 
 ## Ohjeet
 
-Tässä oppitunnissa opit RAI-hallintapaneelista, joka on joukko komponentteja, jotka perustuvat "avoimen lähdekoodin" työkaluihin. Sen avulla data-analyytikot voivat suorittaa virheanalyysiä, datan tutkimista, oikeudenmukaisuuden arviointia, mallin tulkintaa, vastaväite/mitä-jos-arviointeja ja kausaalianalyysiä tekoälyjärjestelmissä. Tämän tehtävän tarkoituksena on tutkia joitakin RAI-hallintapaneelin esimerkkien [notebookeja](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) ja raportoida havainnot paperissa tai esityksessä.
+Tässä oppitunnissa opit RAI-hallintapaneelista, avoimen lähdekoodin työkaluihin perustuvasta komponenttien kokoelmasta, joka auttaa datatieteilijöitä tekemään virheanalyysiä, tutkimaan dataa, arvioimaan oikeudenmukaisuutta, tulkitsemaan malleja ja analysoimaan kontrafaktuaalisia/mitä-jos-arviointeja ja syy-seuraussuhteita tekoälyjärjestelmissä. Tässä tehtävässä tutustu joihinkin RAI-hallintapaneelin esimerkki- [muistikirjoihin](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) ja raportoi havainnoistasi kirjallisessa työssä tai esityksessä.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen | Riittävä | Parannusta tarvitaan |
-| -------- | ----------- | -------- | -------------------- |
-|          | Paperi tai PowerPoint-esitys on tehty, jossa käsitellään RAI-hallintapaneelin komponentteja, suoritettua notebookia ja siitä tehtyjä johtopäätöksiä | Paperi on tehty ilman johtopäätöksiä | Paperia ei ole tehty |
+| Kriteerit | Erinomainen | Tyydyttävä | Parannettavaa |
+| -------- | --------- | -------- | ----------------- |
+|          |  Kirjallisessa työssä tai PowerPoint-esityksessä käsitellään RAI-hallintapaneelin komponentteja, suoritettua muistikirjaa ja sen suorittamisesta tehtyjä johtopäätöksiä        |   Kirjallinen työ esitetään ilman johtopäätöksiä       |  Kirjallista työtä ei esitetä                 |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

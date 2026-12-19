@@ -1,26 +1,28 @@
 ## Pour les enseignants
 
-Souhaitez-vous utiliser ce programme dans votre classe ? N’hésitez pas !
+Vous souhaitez utiliser ce programme dans votre classe ? N’hésitez pas!
 
-En fait, vous pouvez l’utiliser directement sur GitHub en utilisant GitHub Classroom.
+En fait, vous pouvez l’utiliser directement dans GitHub grâce à GitHub Classroom.
 
-Pour ce faire, bifurquez ce dépôt. Vous allez devoir créer un dépôt pour chaque leçon, donc il vous faudra extraire chaque dossier dans un dépôt séparé. De cette façon, [GitHub Classroom](https://classroom.github.com/classrooms) pourra récupérer chaque leçon individuellement.
+Pour cela, créez un fork de ce dépôt. Vous devrez créer un dépôt pour chaque leçon, donc extraire chaque dossier dans un dépôt distinct. Ainsi, [GitHub Classroom](https://classroom.github.com/classrooms) pourra récupérer chaque leçon séparément. 
 
-Ces [instructions complètes](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vous donneront une idée de la façon de configurer votre classe.
+Ces [instructions détaillées](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) vous donneront une idée de la façon de configurer votre classe.
 
 ## Utiliser le dépôt tel quel
 
-Si vous souhaitez utiliser ce dépôt tel qu’il est actuellement, sans utiliser GitHub Classroom, cela est également possible. Vous devrez communiquer à vos élèves quelle leçon travailler ensemble.
+Si vous souhaitez utiliser ce dépôt tel qu’il est actuellement, sans passer par GitHub Classroom, c’est également possible. Vous devrez indiquer à vos élèves quelle leçon suivre ensemble.
 
-Dans un format en ligne (Zoom, Teams, ou autre), vous pouvez former des salles de répartition pour les quiz, et accompagner les élèves pour les aider à se préparer à apprendre. Ensuite, invitez les élèves à passer les quiz et à soumettre leurs réponses sous forme de « issues » à un moment donné. Vous pouvez faire de même avec les devoirs, si vous souhaitez que les élèves travaillent collaborativement et ouvertement.
+Pour les notebooks Python, demandez aux apprenants d’utiliser Python 3.11 ou une version ultérieure et d’installer les paquets du cours depuis la racine du dépôt avec `python -m pip install -r requirements.txt`. Pour les leçons R, installez les paquets répertoriés dans `r-packages.txt` avec `pak`; le [guide de démarrage](README.md#getting-started) comprend les commandes pour les deux environnements. Certaines leçons nécessitent également un jeu de données ou un paquet supplémentaire indiqué dans le fichier README de la leçon.
 
-Si vous préférez un format plus privé, demandez à vos élèves de bifurquer le programme, leçon par leçon, dans leurs propres dépôts GitHub en mode privé, et de vous donner l’accès. Ils pourront alors compléter les quiz et les devoirs en privé et vous les soumettre via des issues sur votre dépôt de classe.
+Dans un format en ligne (Zoom, Teams ou une autre plateforme) vous pourriez créer des salles de discussion pour les questionnaires et accompagner les élèves afin de les aider à se préparer. Invitez ensuite les élèves à répondre aux questionnaires et à soumettre leurs réponses sous forme d’« issues » à une heure précise. Vous pourriez faire de même avec les devoirs, si vous souhaitez que les élèves collaborent ouvertement.
 
-Il existe de nombreuses façons de faire fonctionner cela dans un format de classe en ligne. Merci de nous faire savoir ce qui fonctionne le mieux pour vous !
+Si vous préférez un format plus privé, demandez à vos élèves de créer un fork du programme, leçon par leçon, dans leurs propres dépôts GitHub privés, puis de vous y donner accès. Ils pourront alors répondre aux questionnaires et faire les devoirs en privé, puis vous les soumettre via des issues dans le dépôt de votre classe.
 
-## Veuillez nous donner votre avis !
+Il existe de nombreuses façons de faire fonctionner cela dans le cadre d’un cours en ligne. Dites-nous ce qui vous convient le mieux!
 
-Nous voulons que ce programme fonctionne pour vous et vos élèves. Merci de nous laisser un [retour](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Faites-nous part de vos commentaires!
+
+Nous voulons que ce programme vous convienne, à vous et à vos élèves. Faites-nous part de vos [commentaires](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

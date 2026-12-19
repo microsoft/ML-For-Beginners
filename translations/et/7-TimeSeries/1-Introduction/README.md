@@ -1,60 +1,60 @@
 # Sissejuhatus aegridade prognoosimisse
 
-![Aegridade kokkuvõte visandina](../../../../translated_images/et/ml-timeseries.fb98d25f1013fc0c.webp)
+![Aegridade kokkuvõte visuaalse märkme kujul](../../../../translated_images/et/ml-timeseries.fb98d25f1013fc0c.webp)
 
-> Visand Tomomi Imura poolt [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Visuaalse märkme autor on [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Selles ja järgmises õppetükis õpid veidi aegridade prognoosimisest, mis on huvitav ja väärtuslik osa ML teadlase oskuste repertuaarist, kuid on veidi vähem tuntud kui teised teemad. Aegridade prognoosimine on omamoodi "kristallkuul": varasema muutujate, nagu hind, käitumise põhjal saab ennustada selle tulevast potentsiaalset väärtust.
+Selles ja järgmises õppetunnis õpid veidi aegridade prognoosimise kohta. See on masinõppeteadlase tööriistakastis huvitav ja väärtuslik oskus, mida tuntakse mõnevõrra vähem kui muid teemasid. Aegridade prognoosimine on omamoodi „kristallkuul”: muutuja, näiteks hinna, varasema käitumise põhjal saab ennustada selle võimalikku tulevast väärtust.
 
-[![Sissejuhatus aegridade prognoosimisse](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Sissejuhatus aegridade prognoosimisse")
+[![Sissejuhatus aegridade prognoosimisse](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot aegridade prognoosimisest
+> 🎥 Aegridade prognoosimise videot vaadake, klõpsates ülaloleval pildil
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-See on kasulik ja huvitav valdkond, millel on reaalne väärtus äris, arvestades selle otsest rakendust hinnakujunduse, varude ja tarneahela probleemide lahendamisel. Kuigi süvaõppe tehnikaid on hakatud kasutama tulevase jõudluse parema ennustamise jaoks, jääb aegridade prognoosimine valdkonnaks, mida klassikalised ML tehnikad endiselt tugevalt mõjutavad.
+See on kasulik ja huvitav valdkond, millel on ettevõtluses reaalne väärtus, sest seda saab otseselt rakendada hinnastamise, varude ja tarneahelaga seotud probleemide lahendamisel. Kuigi tulevase käitumise paremaks prognoosimiseks on hakatud kasutama süvaõppe tehnikaid, põhineb aegridade prognoosimine endiselt suurel määral klassikalistel masinõppetehnikatel.
 
-> Penn State'i kasulik aegridade õppekava on saadaval [siin](https://online.stat.psu.edu/stat510/lesson/1)
+> Pennsylvania osariigi ülikooli kasuliku aegridade õppekava leiate [siit](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Sissejuhatus
 
-Oletame, et haldad nutikaid parkimismõõtureid, mis annavad andmeid selle kohta, kui tihti ja kui kaua neid aja jooksul kasutatakse.
+Oletame, et haldate nutikate parkimisautomaatide võrgustikku, mis kogub aja jooksul andmeid selle kohta, kui sageli ja kui kaua neid kasutatakse.
 
-> Mis oleks, kui saaksid prognoosida, mõõturi varasema jõudluse põhjal, selle tulevast väärtust vastavalt pakkumise ja nõudluse seadustele?
+> Mis siis, kui saaksite automaadi varasema käitumise põhjal ning pakkumise ja nõudluse seadusi arvestades ennustada selle tulevast väärtust?
 
-Täpne prognoosimine, millal tegutseda, et saavutada oma eesmärk, on väljakutse, mida saab lahendada aegridade prognoosimise abil. Kuigi see ei teeks inimesi õnnelikuks, kui neilt küsitakse rohkem tasu hõivatud aegadel, kui nad otsivad parkimiskohta, oleks see kindel viis tänavate puhastamiseks vajaliku tulu genereerimiseks!
+Selle täpne ennustamine, millal tegutseda, et oma eesmärki saavutada, on keeruline ülesanne, mille lahendamisel võib abi olla aegridade prognoosimisest. Inimestele ei meeldiks, kui neilt võetaks rohkem tasu just kiirel ajal, kui nad parkimiskohta otsivad, kuid see oleks kindel viis teenida tulu tänavate puhastamiseks!
 
-Uurime mõningaid aegridade algoritmide tüüpe ja alustame märkmikuga, et andmeid puhastada ja ette valmistada. Analüüsitavad andmed pärinevad GEFCom2014 prognoosimisvõistluselt. Need sisaldavad 3 aastat tunnipõhiseid elektrikoormuse ja temperatuuriväärtusi ajavahemikus 2012–2014. Arvestades elektrikoormuse ja temperatuuri ajaloolisi mustreid, saab prognoosida elektrikoormuse tulevasi väärtusi.
+Uurime mõningaid aegridade algoritmitüüpe ja alustame märkmikku andmete puhastamiseks ning ettevalmistamiseks. Analüüsitavad andmed pärinevad prognoosimisvõistluselt GEFCom2014. Need koosnevad aastate 2012–2014 kolme aasta tunnipõhistest elektrikoormuse ja temperatuuri väärtustest. Elektrikoormuse ja temperatuuri varasemate mustrite põhjal saate ennustada elektrikoormuse tulevasi väärtusi.
 
-Selles näites õpid prognoosima ühe ajasammu ette, kasutades ainult ajaloolisi koormusandmeid. Enne alustamist on aga kasulik mõista, mis toimub kulisside taga.
+Selles õppetunnis joonistate varasema elektrikoormuse graafiku, selle asemel et prognoosi koostada. Lihtsa ühe tunni võrra ette tehtava prognoosi korral võiksite kasutada selle tunni elektrikoormust järgmise tunni ennustusena. Nii saate **baastaseme**: ehk lihtsa prognoosi, millega mudelit võrrelda.
 
-## Mõned definitsioonid
+## Mõned mõisted
 
-Kui kohtad terminit "aegrida", pead mõistma selle kasutust mitmes erinevas kontekstis.
+Mõiste „aegrida” võib eri kontekstides tähendada erinevaid asju.
 
 🎓 **Aegrida**
 
-Matemaatikas on "aegrida andmepunktide jada, mis on järjestatud (või loetletud või graafikul esitatud) ajajärjekorras. Kõige sagedamini on aegrida järjestikuste võrdselt jaotatud ajapunktide jada." Näiteks aegrida on [Dow Jonesi tööstuskeskmise](https://wikipedia.org/wiki/Time_series) igapäevane sulgemisväärtus. Aegridade graafikute ja statistilise modelleerimise kasutamine on sageli kohatav signaalitöötluses, ilmaprognoosides, maavärinate ennustamises ja muudes valdkondades, kus sündmused toimuvad ja andmepunkte saab aja jooksul graafikul esitada.
+Matemaatikas on „aegrida andmepunktide jada, mis on järjestatud (või loetletud või graafikul kujutatud) ajalises järjekorras. Enamasti on aegrida jada, mille väärtused on mõõdetud järjestikustel, võrdsete ajavahemikega hetkedel.” Aegrida on näiteks [Dow Jonesi tööstuskeskmise](https://wikipedia.org/wiki/Time_series)päevane sulgemisväärtus. Aegridade graafikuid ja statistilist modelleerimist kasutatakse sageli signaalitöötluses, ilmaennustuses, maavärinate prognoosimisel ja muudes valdkondades, kus sündmused toimuvad ning andmepunkte saab ajas kujutada.
 
 🎓 **Aegridade analüüs**
 
-Aegridade analüüs on ülalmainitud aegridade andmete analüüs. Aegridade andmed võivad võtta erinevaid vorme, sealhulgas "katkestatud aegrida", mis tuvastab mustreid aegridade arengus enne ja pärast katkestavat sündmust. Vajalik analüüs sõltub andmete olemusest. Aegridade andmed ise võivad olla numbrite või tähemärkide jadad.
+Aegridade analüüs on eespool kirjeldatud aegridade andmete analüüsimine. Aegridade andmed võivad esineda eri kujul, sealhulgas „katkestatud aegridadena”, mille puhul tuvastatakse mustreid aegridade muutumises enne katkestavat sündmust ja pärast seda. Aegridade jaoks sobiv analüüs sõltub andmete olemusest. Aegridade andmed ise võivad olla arvude või märkide jadad.
 
-Analüüs kasutab mitmesuguseid meetodeid, sealhulgas sagedus- ja ajadomeeni, lineaarseid ja mittelineaarseid meetodeid ning palju muud. [Loe rohkem](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) selle tüüpi andmete analüüsimise viisidest.
+Analüüsimisel kasutatakse mitmesuguseid meetodeid, sealhulgas sagedus- ja ajadomeeni meetodeid ning lineaarseid ja mittelineaarseid meetodeid. [Loe lähemalt](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) seda tüüpi andmete analüüsimise paljude võimaluste kohta.
 
 🎓 **Aegridade prognoosimine**
 
-Aegridade prognoosimine on mudeli kasutamine tulevaste väärtuste ennustamiseks, tuginedes varem kogutud andmete mustritele. Kuigi regressioonimudeleid on võimalik kasutada aegridade andmete uurimiseks, kus ajas indeksid on x-muutujad graafikul, on selliseid andmeid kõige parem analüüsida spetsiaalsete mudelite abil.
+Aegridade prognoosimisel kasutatakse mudelit, et prognoosida tulevasi väärtusi varem kogutud andmetes ilmnenud mustrite põhjal. Kuigi aegridade andmeid saab uurida ka regressioonimudelitega, kasutades graafikul x-tunnustena ajaindekseid, sobivad selliste andmete analüüsimiseks kõige paremini spetsiaalsed mudelitüübid.
 
-Aegridade andmed on järjestatud vaatluste loend, erinevalt andmetest, mida saab analüüsida lineaarse regressiooniga. Kõige levinum mudel on ARIMA, mis on lühend "Autoregressiivne Integreeritud Liikuva Keskmise".
+Aegridade andmed on järjestatud vaatluste loend, erinevalt andmetest, mida saab analüüsida lineaarse regressiooniga. Kõige levinum meetod on ARIMA, lühend nimetusest „Autoregressive Integrated Moving Average” ehk autoregressiivne integreeritud libisev keskmine.
 
-[ARIMA mudelid](https://online.stat.psu.edu/stat510/lesson/1/1.1) "seostavad seeria praegust väärtust varasemate väärtuste ja varasemate prognoosivigadega." Need sobivad kõige paremini ajadomeeni andmete analüüsimiseks, kus andmed on aja jooksul järjestatud.
+[ARIMA-mudelid](https://online.stat.psu.edu/stat510/Lesson01) „seostavad aegridade praeguse väärtuse varasemate väärtuste ja varasemate ennustusvigadega”. Need sobivad kõige paremini ajadomeeni andmete analüüsimiseks, kus andmed on ajas järjestatud.
 
-> ARIMA mudeleid on mitut tüüpi, millest saad rohkem teada [siin](https://people.duke.edu/~rnau/411arim.htm) ja mida käsitletakse järgmises õppetükis.
+> ARIMA-mudeleid on mitut tüüpi. Nende kohta saad lugeda [siit](https://people.duke.edu/~rnau/411arim.htm) ning tutvud nendega järgmises õppetunnis.
 
-Järgmises õppetükis ehitad ARIMA mudeli, kasutades [Ühemuutujalist Aegrida](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), mis keskendub ühele muutujale, mis aja jooksul oma väärtust muudab. Näiteks sellist tüüpi andmed on [see andmestik](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), mis salvestab Mauna Loa observatooriumis igakuise CO2 kontsentratsiooni:
+Järgmises õppetunnis koostad ARIMA-mudeli, kasutades [ühemõõtmelist aegrida](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), mis keskendub ühele ajas muutuvat väärtust omavale muutujale. Seda tüüpi andmete näide on [see andmestik](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , mis sisaldab Mauna Loa observatooriumis mõõdetud igakuist CO2 kontsentratsiooni:
 
-|  CO2   | YearMonth | Year  | Month |
+|  CO2   | AastaKuu | Aasta  | Kuu |
 | :----: | :-------: | :---: | :---: |
 | 330.62 |  1975.04  | 1975  |   1   |
 | 331.40 |  1975.13  | 1975  |   2   |
@@ -69,51 +69,51 @@ Järgmises õppetükis ehitad ARIMA mudeli, kasutades [Ühemuutujalist Aegrida](
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Tuvasta muutuv muutuja selles andmestikus
+✅ Tuvasta selles andmestikus ajas muutuv muutuja
 
 ## Aegridade andmete omadused, mida arvestada
 
-Aegridade andmeid vaadates võid märgata, et neil on [teatud omadused](https://online.stat.psu.edu/stat510/lesson/1/1.1), mida tuleb arvesse võtta ja leevendada, et paremini mõista nende mustreid. Kui pead aegridade andmeid potentsiaalselt "signaaliks", mida soovid analüüsida, võib neid omadusi pidada "müraks". Sageli tuleb seda "müra" vähendada, kasutades mõningaid statistilisi tehnikaid.
+Aegridade andmeid vaadates võid märgata, et neil on [teatud omadused](https://online.stat.psu.edu/stat510/Lesson01) mida tuleb nende mustrite paremaks mõistmiseks arvesse võtta ja leevendada. Kui käsitled aegridade andmeid kui „signaali”, mida soovid analüüsida, võib neid omadusi pidada „müraks”. Sageli tuleb seda „müra” vähendada, tasakaalustades mõningaid omadusi statistiliste meetodite abil.
 
-Siin on mõned mõisted, mida peaksid teadma, et aegridadega töötada:
+Siin on mõned mõisted, mida peaksid aegridadega töötamiseks teadma:
 
 🎓 **Trend**
 
-Trendid on määratletud kui mõõdetavad tõusud ja langused aja jooksul. [Loe rohkem](https://machinelearningmastery.com/time-series-trends-in-python). Aegridade kontekstis on see seotud sellega, kuidas kasutada ja vajadusel eemaldada trende oma aegridadest.
+Trend on aja jooksul toimuv mõõdetav kasv või kahanemine. [Loe lähemalt](https://machinelearningmastery.com/time-series-trends-in-python). Aegridade puhul tähendab see seda, kuidas trende kasutada ja vajaduse korral aegridadest eemaldada.
 
 🎓 **[Hooajalisus](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Hooajalisus on määratletud kui perioodilised kõikumised, näiteks pühadeaegsed müügi tõusud. [Vaata lähemalt](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm), kuidas erinevat tüüpi graafikud kuvavad hooajalisust andmetes.
+Hooajalisus tähendab perioodilisi kõikumisi, näiteks pühadeaegset ostubuumi, mis võib mõjutada müüki. [Vaata](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) kuidas eri tüüpi graafikud andmete hooajalisust kujutavad.
 
-🎓 **Eristuvad väärtused**
+🎓 **Erindid**
 
-Eristuvad väärtused on kaugel standardandmete variatsioonist.
+Erindid jäävad andmete tavapärasest varieeruvusest kaugele.
 
 🎓 **Pikaajaline tsükkel**
 
-Sõltumata hooajalisusest võivad andmed näidata pikaajalist tsüklit, näiteks majanduslangust, mis kestab kauem kui aasta.
+Hooajalisusest sõltumatult võivad andmed näidata pikaajalist tsüklit, näiteks üle aasta kestvat majanduslangust.
 
-🎓 **Püsiv variatsioon**
+🎓 **Konstantne dispersioon**
 
-Aja jooksul võivad mõned andmed näidata püsivaid kõikumisi, näiteks energia kasutamine päeval ja öösel.
+Mõned andmed kõiguvad aja jooksul konstantselt, näiteks energiatarbimine päeval ja öösel.
 
 🎓 **Järsud muutused**
 
-Andmed võivad näidata järsku muutust, mis vajab täiendavat analüüsi. Näiteks COVIDi tõttu ettevõtete järsk sulgemine põhjustas andmetes muutusi.
+Andmetes võib ilmneda järsk muutus, mis vajab täiendavat analüüsi. Näiteks põhjustas ettevõtete järsk sulgemine COVID-i tõttu muutusi andmetes.
 
-✅ Siin on [näidis aegridade graafik](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python), mis näitab igapäevast mängusisese valuuta kulutamist mitme aasta jooksul. Kas suudad tuvastada mõnda ülaltoodud omadust nendes andmetes?
+✅ Siin on [aegridade näidisgraafik](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) mis näitab mängusisese raha igapäevast kulutamist mõne aasta jooksul. Kas suudad nendes andmetes tuvastada mõne eespool loetletud omaduse?
 
-![Mängusisese valuuta kulutamine](../../../../translated_images/et/currency.e7429812bfc8c608.webp)
+![Mängusisese raha kulutamine](../../../../translated_images/et/currency.e7429812bfc8c608.webp)
 
-## Harjutus - alustamine elektritarbimise andmetega
+## Harjutus – alustamine energiatarbimise andmetega
 
-Alustame aegridade mudeli loomist, et prognoosida tulevast elektritarbimist, arvestades varasemat tarbimist.
+Otsime varasema energiatarbimise andmetest mustreid, mis võiksid aidata meil tulevast tarbimist prognoosida.
 
-> Selle näite andmed pärinevad GEFCom2014 prognoosimisvõistluselt. Need sisaldavad 3 aastat tunnipõhiseid elektrikoormuse ja temperatuuriväärtusi ajavahemikus 2012–2014.
+> Selles näites kasutatud andmed pärinevad prognoosimisvõistluselt GEFCom2014. Need koosnevad aastate 2012–2014 kolme aasta tunnipõhistest elektrikoormuse ja temperatuuri väärtustest.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli ja Rob J. Hyndman, "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond", International Journal of Forecasting, vol.32, no.3, pp 896-913, juuli-september, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli ja Rob J. Hyndman, „Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond”, International Journal of Forecasting, kd 32, nr 3, lk 896–913, juuli–september 2016.
 
-1. Ava selle õppetüki `working` kaustas _notebook.ipynb_ fail. Alusta raamatukogude lisamisega, mis aitavad andmeid laadida ja visualiseerida.
+1. Ava selle õppetunni `working` kaustas fail _notebook.ipynb_ . Alusta sellest, et lisad teegid, mis aitavad andmeid laadida ja visualiseerida
 
     ```python
     import os
@@ -122,9 +122,9 @@ Alustame aegridade mudeli loomist, et prognoosida tulevast elektritarbimist, arv
     %matplotlib inline
     ```
 
-    Märkus: kasutad kaasatud `common` kausta faile, mis seadistavad sinu keskkonna ja haldavad andmete allalaadimist.
+    Märkus. Kasutad kaasasolevas `common` kaustas olevaid faile, mis seadistavad keskkonna ja haldavad andmete allalaadimist.
 
-2. Järgmine samm: vaata andmeid andmeraamina, kutsudes `load_data()` ja `head()`:
+2. Järgmiseks uuri andmeid andmeraamina, kasutades `load_data()` ja `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Alustame aegridade mudeli loomist, et prognoosida tulevast elektritarbimist, arv
     energy.head()
     ```
 
-    Näed, et on kaks veergu, mis esindavad kuupäeva ja koormust:
+    Näed, et seal on kaks veergu, mis tähistavad kuupäeva ja koormust:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Alustame aegridade mudeli loomist, et prognoosida tulevast elektritarbimist, arv
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Nüüd, kuva andmed, kutsudes `plot()`:
+3. Nüüd joonista andmete graafik, kasutades `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Alustame aegridade mudeli loomist, et prognoosida tulevast elektritarbimist, arv
     plt.show()
     ```
 
-    ![energia graafik](../../../../translated_images/et/energy-plot.5fdac3f397a910bc.webp)
+    ![energiatarbimise graafik](../../../../translated_images/et/energy-plot.5fdac3f397a910bc.webp)
 
-4. Nüüd, kuva 2014. aasta juuli esimene nädal, andes selle sisendiks `energy` kujul `[kuupäevast]:[kuupäevani]`:
+4. Nüüd joonista 2014. aasta juuli esimese nädala graafik, edastades selle argumendina `energy` järgmisele `[from date]: [to date]` mustrile:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -164,27 +164,29 @@ Alustame aegridade mudeli loomist, et prognoosida tulevast elektritarbimist, arv
 
     ![juuli](../../../../translated_images/et/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Kaunis graafik! Vaata neid graafikuid ja proovi tuvastada mõnda ülaltoodud omadust. Mida saame andmeid visualiseerides järeldada?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-Järgmises õppetükis lood ARIMA mudeli, et teha prognoose.
+Järgmises õppetunnis koostad ARIMA-mudeli prognooside tegemiseks.
 
 ---
 
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-Koosta nimekiri kõigist tööstusharudest ja uurimisvaldkondadest, mis võiksid aegridade prognoosimisest kasu saada. Kas suudad mõelda nende tehnikate rakendusele kunstis? Majandusteaduses? Ökoloogias? Jaekaubanduses? Tööstuses? Rahanduses? Kus veel?
+Koosta loend kõigist tööstusharudest ja uurimisvaldkondadest, millele võiks aegridade prognoosimine kasulik olla. Kas oskad nimetada nende meetodite rakendust kunstis? Ökonomeetrias? Ökoloogias? Jaekaubanduses? Tööstuses? Rahanduses? Kus veel?
 
-## [Järgneva loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Kuigi me ei käsitle neid siin, kasutatakse mõnikord närvivõrke klassikaliste aegridade prognoosimise meetodite täiustamiseks. Loe rohkem nende kohta [selles artiklis](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Kuigi me neid siin ei käsitle, kasutatakse mõnikord klassikaliste aegridade prognoosimise meetodite täiustamiseks närvivõrke. Loe nende kohta lähemalt [sellest artiklist](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Ülesanne
 
-[Visualiseeri veel aegridasid](assignment.md)
+[Visualiseeri veel aegridu](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

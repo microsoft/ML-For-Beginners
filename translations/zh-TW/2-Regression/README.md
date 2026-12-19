@@ -1,45 +1,47 @@
-# 機器學習中的回歸模型
-## 區域主題：北美南瓜價格的回歸模型 🎃
+# 機器學習的迴歸模型
+## 區域主題：北美南瓜價格的迴歸模型 🎃
 
-在北美，南瓜常被雕刻成恐怖的臉孔以慶祝萬聖節。讓我們一起探索這些迷人的蔬菜吧！
+在北美，人們常在萬聖節將南瓜雕刻成嚇人的臉孔。一起來深入認識這些迷人的蔬果吧!
 
-![jack-o-lanterns](../../../translated_images/zh-TW/jack-o-lanterns.181c661a9212457d.webp)
-> 照片由 <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> 提供，來自 <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![南瓜燈](../../../translated_images/zh-TW/jack-o-lanterns.181c661a9212457d.webp)
+> 照片由 <a href="https://unsplash.com/@teutschmann?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Beth Teutschmann</a> 攝於 <a href="https://unsplash.com/s/photos/jack-o-lanterns?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## 你將學到什麼
 
-[![回歸介紹](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "回歸介紹影片 - 點擊觀看！")
-> 🎥 點擊上方圖片觀看本課程的快速介紹影片
+[![迴歸簡介](https://img.youtube.com/vi/5QnJtDad4iQ/0.jpg)](https://youtu.be/5QnJtDad4iQ "Regression Introduction video - Click to Watch!")
+> 🎥 點選上方圖片，觀看本課程的快速導覽影片
 
-本章節的課程涵蓋機器學習中回歸的類型。回歸模型可以幫助確定變數之間的_關係_。這類模型可以預測像是長度、溫度或年齡等數值，從而在分析數據點時揭示變數之間的關聯。
+本單元的課程將介紹機器學習中的各種迴歸類型。迴歸模型可以協助判定變數之間的 _關係_ 。這類模型可以預測長度、溫度或年齡等數值，因此在分析資料點時，能揭示變數之間的關係。
 
-在這系列課程中，你將了解線性回歸和邏輯回歸的差異，以及在什麼情況下應選擇其中一種。
+在這一系列課程中，你將了解線性迴歸和邏輯迴歸的差異，以及何時應該選擇其中一種。
 
-[![機器學習初學者 - 回歸模型介紹](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "機器學習初學者 - 回歸模型介紹")
+[![機器學習入門－機器學習迴歸模型簡介](https://img.youtube.com/vi/XA3OaoW86R8/0.jpg)](https://youtu.be/XA3OaoW86R8 "ML for beginners - Introduction to Regression models for Machine Learning")
 
-> 🎥 點擊上方圖片觀看回歸模型的簡短介紹影片。
+> 🎥 點選上方圖片，觀看介紹迴歸模型的短片。
 
-在這組課程中，你將準備開始機器學習任務，包括配置 Visual Studio Code 以管理筆記本，這是數據科學家常用的環境。你將了解 Scikit-learn，一個機器學習的庫，並在本章節中建立你的第一個模型，重點放在回歸模型上。
+在這一系列課程中，你將做好開始機器學習任務的準備，包括設定 Visual Studio Code 來管理資料科學家常用的筆記本環境。你將認識用於機器學習的程式庫 Scikit-learn，並建立你的第一個模型；本章將著重介紹迴歸模型。
 
-> 有一些實用的低代碼工具可以幫助你學習如何使用回歸模型。試試 [Azure ML 完成這項任務](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> 有一些實用的低程式碼工具可以協助你學習如何使用迴歸模型。不妨試試 [使用 Azure ML 完成這項任務](https://docs.microsoft.com/learn/modules/create-regression-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ### 課程
 
-1. [工具介紹](1-Tools/README.md)
-2. [數據管理](2-Data/README.md)
-3. [線性回歸與多項式回歸](3-Linear/README.md)
-4. [邏輯回歸](4-Logistic/README.md)
+1. [常用工具](1-Tools/README.md)
+2. [管理資料](2-Data/README.md)
+3. [線性與多項式迴歸](3-Linear/README.md)
+4. [邏輯迴歸](4-Logistic/README.md)
 
 ---
 ### 致謝
 
-"回歸模型的機器學習" 由 [Jen Looper](https://twitter.com/jenlooper) 用 ♥️ 編寫
+「迴歸機器學習」由以下作者撰寫，並獻上 ♥️： [Jen Looper](https://twitter.com/jenlooper)
 
-♥️ 測驗貢獻者包括：[Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) 和 [Ornella Altunyan](https://twitter.com/ornelladotcom)
+♥️ 測驗貢獻者包括： [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan) 以及 [Ornella Altunyan](https://twitter.com/ornelladotcom)
 
-南瓜數據集由 [Kaggle 上的這個項目](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) 提供建議，其數據來源於美國農業部發布的 [特產作物終端市場標準報告](https://www.marketnews.usda.gov/mnp/fv-report-config-step1?type=termPrice)。我們基於品種添加了一些關於顏色的數據點以使分佈正常化。這些數據屬於公共領域。
+南瓜資料集由以下來源推薦： [Kaggle 上的這個專案](https://www.kaggle.com/usda/a-year-of-pumpkin-prices) 其資料來源為 [《特色作物終端市場標準報告》](https://www.ams.usda.gov/market-news/fruit-and-vegetable-terminal-markets-standard-reports) 由美國農業部發布。我們根據品種新增了一些顏色資料點，以使分布趨於常態。這些資料屬於公有領域。
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

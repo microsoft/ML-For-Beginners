@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## ภาพรวมของโครงการ
+คำแนะนำสำหรับเอเจนต์เขียนโค้ดที่ทำงานใน **Machine Learning for Beginners**. สำหรับบทนำสำหรับผู้อ่าน โปรดอ่าน [README.md](README.md)กฎสำหรับผู้ร่วมโครงการอยู่ใน [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) และ [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-นี่คือ **Machine Learning for Beginners** หลักสูตรครอบคลุม 12 สัปดาห์ 26 บทเรียนที่เน้นแนวคิดการเรียนรู้ของเครื่องแบบคลาสสิกโดยใช้ Python (ส่วนใหญ่ใช้ Scikit-learn) และ R โครงการนี้ออกแบบมาเพื่อการเรียนรู้ด้วยตนเอง พร้อมด้วยโปรเจกต์แบบลงมือทำ คำถามแบบทดสอบ และงานมอบหมาย แต่ละบทเรียนจะสำรวจแนวคิด ML ผ่านข้อมูลจริงจากวัฒนธรรมและภูมิภาคต่างๆ ทั่วโลก
+## ห้ามแก้ไขไฟล์แปล
 
-องค์ประกอบสำคัญ:
-- **เนื้อหาการศึกษา**: 26 บทเรียนครอบคลุมการแนะนำ ML, การถดถอย, การจำแนกประเภท, การจัดกลุ่ม, NLP, การวิเคราะห์อนุกรมเวลา และการเรียนรู้แบบเสริมแรง
-- **แอปพลิเคชันแบบทดสอบ**: แอปแบบทดสอบที่สร้างด้วย Vue.js พร้อมการประเมินก่อนและหลังบทเรียน
-- **รองรับหลายภาษา**: การแปลอัตโนมัติเป็นมากกว่า 40 ภาษาโดยใช้ GitHub Actions
-- **รองรับสองภาษา**: บทเรียนมีทั้งใน Python (Jupyter notebooks) และ R (ไฟล์ R Markdown)
-- **การเรียนรู้แบบโปรเจกต์**: แต่ละหัวข้อมีโปรเจกต์และงานมอบหมายที่ลงมือทำจริง
+`translations/`, `translated_images/` และโฟลเดอร์ย่อยใด ๆ ที่ชื่อ `translations` หรือ `translated_images` จะถูกสร้างโดย Co-op Translator โดยอัตโนมัติ
 
-## โครงสร้างของ Repository
+- ห้ามแก้ไข ตรวจรูปแบบ เรียกใช้ ตรวจสอบความถูกต้อง ตรวจลิงก์ เปลี่ยนชื่อ ย้าย หรือลบไฟล์ในเส้นทางเหล่านี้
+- ห้ามแปลเนื้อหาด้วยตนเอง แก้ไขเฉพาะต้นฉบับภาษาอังกฤษเท่านั้น แล้วไปป์ไลน์การแปลจะนำไปประมวลผล
+- อย่าใส่เส้นทางเหล่านี้ในสคริปต์ การค้นหา ตัวกรองเส้นทางเวิร์กโฟลว์ หรือรายงานที่คุณเพิ่ม
+- หาก pull request แก้ไขไฟล์แปลด้วยตนเอง ให้ขอให้ผู้ส่งนำการแก้ไขดังกล่าวออก
+- กฎนี้ยังใช้กับโฟลเดอร์ย่อยที่แอปพลิเคชันใช้ด้วย รวมถึง `quiz-app/src/assets/translations/`ห้ามตรวจสอบหรือเรียกใช้คำสั่งที่อ่านไฟล์ในโฟลเดอร์เหล่านี้ ให้ถือว่าไม่สามารถเข้าถึงได้ และแจ้งเมื่อข้อจำกัดนี้ทำให้ไม่สามารถดำเนินการตรวจสอบที่ร้องขอได้
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## ภาพรวมโครงการ
 
-แต่ละโฟลเดอร์บทเรียนมักจะมี:
-- `README.md` - เนื้อหาหลักของบทเรียน
-- `notebook.ipynb` - Jupyter notebook สำหรับ Python
-- `solution/` - โค้ดคำตอบ (เวอร์ชัน Python และ R)
-- `assignment.md` - แบบฝึกหัด
-- `images/` - ทรัพยากรภาพประกอบ
+หลักสูตรแมชชีนเลิร์นนิงคลาสสิกฟรีสำหรับผู้เริ่มต้น ระยะเวลา 12 สัปดาห์ มี 26 บทเรียน แต่ละบทเรียนใช้ข้อมูลจริงจากวัฒนธรรมทั่วโลก ดังนั้นโปรดคงธีม “เดินทางรอบโลก” ลำดับบทเรียน และน้ำเสียงที่เป็นมิตรไว้
 
-## คำสั่งการตั้งค่า
+| โฟลเดอร์ | หัวข้อ |
+| --- | --- |
+| `1-Introduction/` | พื้นฐาน ML ประวัติศาสตร์ ความเป็นธรรม เทคนิค |
+| `2-Regression/` | การถดถอยด้วย Python และ R |
+| `3-Web-App/` | แอป Flask ที่ให้บริการโมเดลที่บันทึกเป็น pickle |
+| `4-Classification/` | ตัวจำแนก รวมถึงแอป ONNX ใน `4-Applied/` |
+| `5-Clustering/` | การจัดกลุ่ม |
+| `6-NLP/` | การประมวลผลภาษาธรรมชาติ |
+| `7-TimeSeries/` | การพยากรณ์ด้วย ARIMA และ SVR |
+| `8-Reinforcement/` | Q-learning และ Gymnasium |
+| `9-Real-World/` | แอปพลิเคชันและ AI ที่มีความรับผิดชอบ |
+| `quiz-app/` | แอปแบบทดสอบ Vue 3 และ Vite (แบบทดสอบ 52 รายการ) |
+| `index.html` | เว็บไซต์ Docsify (ไม่ต้องมีขั้นตอน build) |
 
-### สำหรับบทเรียน Python
+โดยปกติ โฟลเดอร์บทเรียนจะมี `README.md`, `notebook.ipynb`, `solution/` (โน้ตบุ๊ก Python และ `solution/R/*.rmd`), `assignment.md` และ `images/`ให้ใช้ scikit-learn เป็นไลบรารีหลัก ส่วนการเรียนรู้เชิงลึกอยู่ใน AI-for-Beginners ไม่ใช่ที่นี่
 
-บทเรียนส่วนใหญ่ใช้ Jupyter notebooks ติดตั้ง dependencies ที่จำเป็น:
+## คำสั่งตั้งค่า
+
+เช็กเอาต์เฉพาะต้นฉบับภาษาอังกฤษ (การเช็กเอาต์แบบ sparse ให้เรียกใช้ครั้งเดียวหลังโคลน):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### สำหรับบทเรียน R
-
-บทเรียน R อยู่ในโฟลเดอร์ `solution/R/` ในรูปแบบ `.rmd` หรือ `.ipynb`:
+สภาพแวดล้อม Python (Python 3.11 ขึ้นไป):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### สำหรับแอปพลิเคชันแบบทดสอบ
+สภาพแวดล้อม R (เปิดไฟล์ `.rmd` ใน RStudio หรือ VS Code):
 
-แอปแบบทดสอบเป็นแอป Vue.js ที่อยู่ในไดเรกทอรี `quiz-app/`:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+แอปแบบทดสอบ (Node.js 22.12 ขึ้นไป)ภายใต้ข้อยกเว้นสำหรับไฟล์แปล ห้ามเปิดแอปหรือเรียกใช้การทดสอบแบบทดสอบ/และ build เนื่องจากคำสั่งเหล่านี้โหลด `quiz-app/src/assets/translations/` โฟลเดอร์ย่อย CI จะติดตั้ง dependencies และตรวจรูปแบบเฉพาะไฟล์ต้นฉบับที่ไม่ใช่ไฟล์แปล
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### สำหรับเว็บไซต์เอกสาร
-
-เพื่อรันเอกสารในเครื่อง:
+เว็บไซต์ Docsify:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## เวิร์กโฟลว์การพัฒนา
-
-### การทำงานกับ Lesson Notebooks
-
-1. ไปยังไดเรกทอรีบทเรียน (เช่น `2-Regression/1-Tools/`)
-2. เปิด Jupyter notebook:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. ทำเนื้อหาและแบบฝึกหัดในบทเรียน
-4. ตรวจสอบคำตอบในโฟลเดอร์ `solution/` หากจำเป็น
-
-### การพัฒนา Python
-
-- บทเรียนใช้ไลบรารีข้อมูลมาตรฐานของ Python
-- Jupyter notebooks สำหรับการเรียนรู้แบบโต้ตอบ
-- โค้ดคำตอบมีอยู่ในโฟลเดอร์ `solution/` ของแต่ละบทเรียน
-
-### การพัฒนา R
-
-- บทเรียน R อยู่ในรูปแบบ `.rmd` (R Markdown)
-- คำตอบอยู่ในโฟลเดอร์ย่อย `solution/R/`
-- ใช้ RStudio หรือ Jupyter พร้อม R kernel เพื่อรัน R notebooks
-
-### การพัฒนาแอปพลิเคชันแบบทดสอบ
+การส่งออก PDF (Node.js 22 ขึ้นไป พร้อม Google Chrome หรือ Microsoft Edge). `export-pdf.mjs` แปลงบทเรียนที่ระบุไว้ใน `docs/_sidebar.md` เป็น `pdf/readme.pdf`โดยจะไม่อ่าน เชื่อมโยง หรือร้องขอโฟลเดอร์ไฟล์แปล และเบราว์เซอร์อาจโหลดได้เฉพาะรูปภาพภาษาอังกฤษในเครื่องเท่านั้น ระบบจะแยกวิเคราะห์ HTML ของบทเรียนและลบสคริปต์กับเนื้อหาที่ทำงานได้อื่น ๆ ออก จากนั้นแสดงหน้าเว็บโดยปิด JavaScript ตั้งค่า `PDF_BROWSER_PATH` เพื่อใช้เบราว์เซอร์อื่นที่ใช้ Chromium `pdf/readme.pdf` เป็นสำเนาที่เผยแพร่แล้ว ดังนั้นอย่าคอมมิต PDF ที่สร้างใหม่พร้อมการเปลี่ยนแปลงอื่นที่ไม่เกี่ยวข้อง
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## คำแนะนำการทดสอบ
-
-### การทดสอบแอปพลิเคชันแบบทดสอบ
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**หมายเหตุ**: นี่เป็น repository หลักสูตรการศึกษา ไม่มีการทดสอบอัตโนมัติสำหรับเนื้อหาบทเรียน การตรวจสอบทำได้โดย:
-- ทำแบบฝึกหัดในบทเรียน
-- รันเซลล์ใน notebook สำเร็จ
-- ตรวจสอบผลลัพธ์กับคำตอบที่คาดหวังในโฟลเดอร์คำตอบ
-
-## แนวทางการเขียนโค้ด
-
-### โค้ด Python
-- ปฏิบัติตามแนวทาง PEP 8
-- ใช้ชื่อตัวแปรที่ชัดเจนและอธิบายได้
-- เพิ่มคอมเมนต์สำหรับการดำเนินการที่ซับซ้อน
-- Jupyter notebooks ควรมีเซลล์ markdown อธิบายแนวคิด
-
-### JavaScript/Vue.js (แอปแบบทดสอบ)
-- ปฏิบัติตามแนวทางของ Vue.js
-- การตั้งค่า ESLint ใน `quiz-app/package.json`
-- รัน `npm run lint` เพื่อตรวจสอบและแก้ไขปัญหาอัตโนมัติ
-
-### เอกสาร
-- ไฟล์ Markdown ควรชัดเจนและมีโครงสร้างดี
-- รวมตัวอย่างโค้ดใน fenced code blocks
-- ใช้ลิงก์แบบสัมพัทธ์สำหรับการอ้างอิงภายใน
-- ปฏิบัติตามรูปแบบที่มีอยู่แล้ว
-
-## การสร้างและการปรับใช้
-
-### การปรับใช้แอปพลิเคชันแบบทดสอบ
-
-แอปแบบทดสอบสามารถปรับใช้ใน Azure Static Web Apps:
-
-1. **ข้อกำหนดเบื้องต้น**:
-   - บัญชี Azure
-   - Repository GitHub (ที่ fork แล้ว)
-
-2. **ปรับใช้ใน Azure**:
-   - สร้างทรัพยากร Azure Static Web App
-   - เชื่อมต่อกับ Repository GitHub
-   - ตั้งค่าตำแหน่งแอป: `/quiz-app`
-   - ตั้งค่าตำแหน่งผลลัพธ์: `dist`
-   - Azure สร้าง GitHub Actions workflow อัตโนมัติ
-
-3. **GitHub Actions Workflow**:
-   - ไฟล์ workflow สร้างที่ `.github/workflows/azure-static-web-apps-*.yml`
-   - สร้างและปรับใช้อัตโนมัติเมื่อ push ไปยัง branch main
-
-### เอกสาร PDF
-
-สร้าง PDF จากเอกสาร:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## เวิร์กโฟลว์การแปลภาษา
+Codespaces และ dev containers: เปิดรีโพซิทอรีใน Codespace `.devcontainer/` มี Python และ Node ให้ใช้ เมื่อเริ่มทำงานแล้ว ให้เรียกใช้คำสั่ง Python ด้านบน
 
-**สำคัญ**: การแปลภาษาเป็นแบบอัตโนมัติผ่าน GitHub Actions โดยใช้ Co-op Translator
+## คำสั่ง build และทดสอบ
 
-- การแปลจะถูกสร้างอัตโนมัติเมื่อมีการเปลี่ยนแปลง push ไปยัง branch `main`
-- **ห้ามแปลเนื้อหาด้วยตนเอง** - ระบบจัดการให้
-- Workflow กำหนดใน `.github/workflows/co-op-translator.yml`
-- ใช้บริการ Azure AI/OpenAI สำหรับการแปล
-- รองรับมากกว่า 40 ภาษา
-
-## แนวทางการมีส่วนร่วม
-
-### สำหรับผู้มีส่วนร่วมด้านเนื้อหา
-
-1. **Fork repository** และสร้าง feature branch
-2. **แก้ไขเนื้อหาบทเรียน** หากเพิ่ม/อัปเดตบทเรียน
-3. **ห้ามแก้ไขไฟล์ที่แปลแล้ว** - ระบบสร้างอัตโนมัติ
-4. **ทดสอบโค้ดของคุณ** - ตรวจสอบให้แน่ใจว่าเซลล์ใน notebook ทั้งหมดรันสำเร็จ
-5. **ตรวจสอบลิงก์และภาพ** ว่าทำงานถูกต้อง
-6. **ส่ง pull request** พร้อมคำอธิบายที่ชัดเจน
-
-### แนวทางการส่ง Pull Request
-
-- **รูปแบบชื่อเรื่อง**: `[Section] คำอธิบายการเปลี่ยนแปลงโดยย่อ`
-  - ตัวอย่าง: `[Regression] แก้ไขคำผิดในบทเรียน 5`
-  - ตัวอย่าง: `[Quiz-App] อัปเดต dependencies`
-- **ก่อนส่ง**:
-  - ตรวจสอบให้แน่ใจว่าเซลล์ใน notebook ทั้งหมดรันโดยไม่มีข้อผิดพลาด
-  - รัน `npm run lint` หากแก้ไข quiz-app
-  - ตรวจสอบรูปแบบ Markdown
-  - ทดสอบตัวอย่างโค้ดใหม่
-- **PR ต้องมี**:
-  - คำอธิบายการเปลี่ยนแปลง
-  - เหตุผลของการเปลี่ยนแปลง
-  - ภาพหน้าจอหากมีการเปลี่ยนแปลง UI
-- **จรรยาบรรณ**: ปฏิบัติตาม [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md)
-- **CLA**: คุณจะต้องลงนามใน Contributor License Agreement
-
-## โครงสร้างบทเรียน
-
-แต่ละบทเรียนมีรูปแบบที่สม่ำเสมอ:
-
-1. **แบบทดสอบก่อนการบรรยาย** - ทดสอบความรู้พื้นฐาน
-2. **เนื้อหาบทเรียน** - คำแนะนำและคำอธิบายที่เขียนไว้
-3. **การสาธิตโค้ด** - ตัวอย่างแบบลงมือทำใน notebooks
-4. **การตรวจสอบความรู้** - ตรวจสอบความเข้าใจตลอดบทเรียน
-5. **ความท้าทาย** - ใช้แนวคิดด้วยตนเอง
-6. **งานมอบหมาย** - การฝึกฝนเพิ่มเติม
-7. **แบบทดสอบหลังการบรรยาย** - ประเมินผลการเรียนรู้
-
-## อ้างอิงคำสั่งทั่วไป
+ก่อนเสร็จงาน ให้เรียกใช้คำสั่งที่ตรงกับการเปลี่ยนแปลงของคุณ CI ใช้คำสั่งเดียวกัน
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## ทรัพยากรเพิ่มเติม
+- **บทเรียน R:** ติดตั้งแพ็กเกจจาก `r-packages.txt` ด้วย `pak`จากนั้นเรนเดอร์หนึ่งรายการด้วย `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **ลิงก์:** `lychee` ตรวจ Markdown ภาษาอังกฤษ เวิร์กโฟลว์ใน `.github/workflows/validate-content.yml` แสดงอาร์กิวเมนต์และข้อยกเว้นที่แน่นอน แก้ไขหรือเปลี่ยนลิงก์ที่ใช้งานไม่ได้ เพิ่ม URL แบบเจาะจงลงใน `.lycheeignore` หลังจากยืนยันแล้วว่าหน้าเว็บยังใช้งานได้แต่ขัดขวางเครื่องมือตรวจสอบอัตโนมัติเท่านั้น ระบุข้อยกเว้นให้ตรงกับแองเคอร์ เพื่อให้ยังตรวจหน้าอื่น ๆ บนโฮสต์เดียวกันได้
+- **การข้ามโน้ตบุ๊ก:** `.github/scripts/run_notebooks.py` แสดงตัวอย่างที่ไม่สามารถเรียกใช้โดยไม่มีผู้ดูแลได้ เนื่องจากเป็นตัวเริ่มต้นหรือจำเป็นต้องใช้ชุดข้อมูลหรือแพ็กเกจภายนอก ความล้มเหลวในบล็อกโน้ตบุ๊กที่มีการเรียกใช้ทั้งหมดถือว่าการตรวจสอบไม่ผ่าน ให้ลบรายการข้ามเมื่อแก้ไขข้อกำหนดเบื้องต้นแล้ว ตาราง `LONG_RUNNING` ระบุวิธีแก้ปัญหาสำหรับ Gymnasium ซึ่งใช้เวลาฝึกประมาณ 5 ถึง 7 นาที โดยตั้งเวลาหมดอายุต่อเซลล์ให้นานขึ้น
 
-- **Microsoft Learn Collection**: [โมดูล ML สำหรับผู้เริ่มต้น](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **แอปแบบทดสอบ**: [แบบทดสอบออนไลน์](https://ff-quizzes.netlify.app/en/ml/)
-- **กระดานสนทนา**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **วิดีโอแนะนำ**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
+## รูปแบบโค้ดและแนวทางเนื้อหา
 
-## เทคโนโลยีสำคัญ
+- เขียน Python ตาม PEP 8 ใช้ชื่อที่ชัดเจนและคอมเมนต์สั้น ๆ สำหรับขั้นตอนที่ซับซ้อน
+- ใช้ API รุ่นปัจจุบัน: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` แทน `append`และใช้การกำหนดค่าแทน `inplace=True`, `gymnasium` แทน `gym`และอย่าใช้ alias ของ NumPy ที่ถูกนำออกแล้ว เช่น `np.float` หรือ `np.int`.
+- สำหรับโน้ตบุ๊ก ให้ล้างหรือเรียกใช้เอาต์พุตใหม่ เพื่อไม่ให้มี traceback หรือคำเตือนการเลิกใช้ ตั้งค่า `random_state` สำหรับสิ่งใดก็ตามที่สุ่ม เพื่อให้ได้ผลลัพธ์ที่ทำซ้ำได้ ห้ามเก็บข้อมูลลับ โทเค็น หรือเส้นทางส่วนตัวไว้
+- การเขียน: เป็นมิตรกับผู้เริ่มต้น เปิดกว้าง และให้กำลังใจ อธิบายคำศัพท์แต่ละคำเมื่อปรากฏครั้งแรก และพัฒนาโค้ดจากแบบง่ายไปสู่แบบซับซ้อน
+- คงโครงสร้างบทเรียนไว้ ได้แก่ README โน้ตบุ๊ก โซลูชัน งานที่มอบหมาย และแบบทดสอบ รักษาหมายเลขบทเรียน ID แบบทดสอบ ชื่อชุดข้อมูล และลิงก์ให้คงเดิม หากจำเป็นต้องเปลี่ยนชื่อ ให้แก้ไขการอ้างอิงภาษาอังกฤษทั้งหมด
+- การช่วยการเข้าถึง: ใช้ข้อความ alt ที่สื่อความหมายและข้อความลิงก์ที่บอกจุดหมายชัดเจน (ห้ามใช้คำว่า “ที่นี่”)และเรียงระดับหัวข้อตามลำดับ
+- คงตัวอย่างโค้ดใน README ให้เหมือนกับโค้ดในโน้ตบุ๊กหรือโซลูชันที่อธิบายไว้ทุกประการ
 
-- **Python**: ภาษาเริ่มต้นสำหรับบทเรียน ML (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: การใช้งานทางเลือกโดยใช้ tidyverse, tidymodels, caret
-- **Jupyter**: Notebooks แบบโต้ตอบสำหรับบทเรียน Python
-- **R Markdown**: เอกสารสำหรับบทเรียน R
-- **Vue.js 3**: เฟรมเวิร์กสำหรับแอปแบบทดสอบ
-- **Flask**: เฟรมเวิร์กเว็บแอปพลิเคชันสำหรับการปรับใช้โมเดล ML
-- **Docsify**: ตัวสร้างเว็บไซต์เอกสาร
-- **GitHub Actions**: CI/CD และการแปลอัตโนมัติ
+## Dependencies และความปลอดภัย
 
-## ข้อควรพิจารณาด้านความปลอดภัย
+- แพ็กเกจ Python อยู่ใน `requirements.txt` (ผู้เรียน), `requirements-dev.txt` (ผู้ดูแล)และ `requirements-onnx.txt` (dependency สำหรับทดสอบการทำงานของ ONNX Runtime ที่เลือกใช้ได้)นอกจากนี้ บทเรียน Flask ยังมี `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- แพ็กเกจ Node อยู่ใน `package.json` (ที่รูท สำหรับการส่งออก PDF: `marked`, `parse5`ซึ่งแยกวิเคราะห์ HTML ของบทเรียนเพื่อให้ลบเนื้อหาที่ทำงานได้ออกได้ และ `playwright-core`ซึ่งควบคุมเบราว์เซอร์ที่ติดตั้งไว้และไม่ดาวน์โหลดสิ่งใด) และ `quiz-app/package.json`โดยแต่ละรายการมี `package-lock.json`ไฟล์ล็อกต้องใช้ URL ของรีจิสทรีสาธารณะ
+- ตรวจสอบเวอร์ชันปัจจุบันบน PyPI, npm และบันทึกประจำรุ่นของโครงการขณะทำงาน อย่าอาศัยเวอร์ชันที่จำได้ และบันทึกแหล่งที่มาเมื่อเปลี่ยนเวอร์ชันขั้นต่ำหรือเวอร์ชันที่ตรึงไว้
+- อัปเดตทีละธีม เรียกใช้คำสั่งที่เกี่ยวข้องด้านบน และรักษา `npm audit` ให้ไม่มีช่องโหว่ระดับสูงและระดับวิกฤต
+- ห้ามคอมมิตข้อมูลลับ คีย์ API โทเค็น หรือ URL ส่วนตัว
+- เวิร์กโฟลว์ใช้ `permissions: contents: read` เว้นแต่งานจะต้องใช้มากกว่านั้น และให้ตรึง action ด้วย commit SHA แบบเต็ม พร้อมระบุเวอร์ชันไว้ในคอมเมนต์
+- Dependabot เปิด pull request อัปเดตแบบกลุ่มรายสัปดาห์สำหรับ pip, npm, devcontainers, Docker และ GitHub Actions (`.github/dependabot.yml`)ให้รวม pull request จาก Dependabot เฉพาะเมื่อการตรวจสอบผ่านและการเปลี่ยนแปลงเป็นการอัปเดตระดับ minor หรือ patch ส่วนการอัปเดตระดับ major ให้แจ้งผู้ดูแล
+- ไฟล์ Pickle ไม่ปลอดภัยหากมาจากแหล่งที่ไม่น่าเชื่อถือ โหลดเฉพาะโมเดลที่คุณฝึกเอง และให้เว็บแอปเป็นเพียงตัวอย่างการเรียนรู้ที่ทำงานในเครื่อง
 
-- **ไม่มีข้อมูลลับในโค้ด**: ห้าม commit API keys หรือข้อมูลรับรอง
-- **Dependencies**: อัปเดตแพ็กเกจ npm และ pip ให้ทันสมัย
-- **ข้อมูลผู้ใช้**: ตัวอย่างเว็บแอป Flask มีการตรวจสอบข้อมูลเบื้องต้น
-- **ข้อมูลที่ละเอียดอ่อน**: ชุดข้อมูลตัวอย่างเป็นข้อมูลสาธารณะและไม่ละเอียดอ่อน
+## คำแนะนำสำหรับ pull request
 
-## การแก้ไขปัญหา
-
-### Jupyter Notebooks
-
-- **ปัญหา Kernel**: รีสตาร์ท kernel หากเซลล์ค้าง: Kernel → Restart
-- **ข้อผิดพลาดการนำเข้า**: ตรวจสอบให้แน่ใจว่าติดตั้งแพ็กเกจที่จำเป็นทั้งหมดด้วย pip
-- **ปัญหาเส้นทาง**: รัน notebooks จากไดเรกทอรีที่มีไฟล์นั้น
-
-### แอปพลิเคชันแบบทดสอบ
-
-- **npm install ล้มเหลว**: ล้างแคช npm: `npm cache clean --force`
-- **ปัญหาพอร์ต**: เปลี่ยนพอร์ตด้วย: `npm run serve -- --port 8081`
-- **ข้อผิดพลาดการสร้าง**: ลบ `node_modules` และติดตั้งใหม่: `rm -rf node_modules && npm install`
-
-### บทเรียน R
-
-- **แพ็กเกจไม่พบ**: ติดตั้งด้วย: `install.packages("package-name")`
-- **การเรนเดอร์ RMarkdown**: ตรวจสอบให้แน่ใจว่าติดตั้งแพ็กเกจ rmarkdown
-- **ปัญหา Kernel**: อาจต้องติดตั้ง IRkernel สำหรับ Jupyter
-
-## หมายเหตุเฉพาะโครงการ
-
-- นี่เป็นหลักสูตร **การเรียนรู้** ไม่ใช่โค้ดสำหรับการผลิต
-- เน้นที่ **การเข้าใจแนวคิด ML** ผ่านการลงมือทำ
-- ตัวอย่างโค้ดให้ความสำคัญกับ **ความชัดเจนมากกว่าการปรับแต่ง**
-- บทเรียนส่วนใหญ่ **เป็นแบบแยกส่วน** และสามารถทำได้อย่างอิสระ
-- **มีคำตอบให้** แต่ผู้เรียนควรลองทำแบบฝึกหัดก่อน
-- Repository ใช้ **Docsify** สำหรับเอกสารเว็บโดยไม่ต้องมีขั้นตอนการสร้าง
-- **Sketchnotes** ให้สรุปภาพรวมของแนวคิด
-- **รองรับหลายภาษา** ทำให้เนื้อหาเข้าถึงได้ทั่วโลก
+- แตก branch จาก `main` โดยใช้ชื่อสั้น ๆ เช่น `fix/regression-lesson-3-typo`ห้าม force-push ไปยัง `main` หรือหลีกเลี่ยงการป้องกัน branch
+- รูปแบบชื่อเรื่อง: `[Section] Brief description`ตัวอย่างเช่น `[Regression] Fix typo in lesson 5`.
+- ทำให้แต่ละ pull request มีขนาดเล็กและมุ่งเน้นเพียงธีมเดียว
+- ในคำอธิบาย ให้ระบุสิ่งที่เปลี่ยนแปลงและเหตุผล เชื่อมโยง issue ด้วย `Fixes #123`ให้เครดิตผู้ร่วมโครงการที่มีผลงานซึ่งคุณนำมาต่อยอด
+- ก่อนเปิด pull request: เรียกใช้คำสั่งที่เกี่ยวข้องด้านบน ตรวจสอบว่าลิงก์และรูปภาพใช้งานได้ และยืนยันว่าไม่มีการเปลี่ยนแปลงเส้นทางไฟล์แปล
+- ลงนามในข้อตกลงใบอนุญาตสำหรับผู้ร่วมโครงการของ Microsoft และปฏิบัติตาม [หลักจรรยาบรรณ](CODE_OF_CONDUCT.md).
+- การเปลี่ยนแปลงใน `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` และ `CONTRIBUTING.md` ต้องได้รับการตรวจสอบจากผู้ดูแลที่เป็นบุคคล
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้อง แต่โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษามนุษย์ที่มีความเชี่ยวชาญ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความผิดที่เกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

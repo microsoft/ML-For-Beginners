@@ -1,26 +1,28 @@
 ## Eğitimciler için
 
-Bu müfredatı sınıfınızda kullanmak ister misiniz? Lütfen çekinmeden kullanın!
+Bu müfredatı sınıfınızda kullanmak ister misiniz? Lütfen çekinmeyin!
 
-Aslında, bunu GitHub Classroom kullanarak GitHub içinde de kullanabilirsiniz.
+Hatta GitHub Classroom'ı kullanarak doğrudan GitHub içinde de kullanabilirsiniz.
 
-Bunu yapmak için, bu depo çatallayın. Her ders için bir depo oluşturmanız gerekecek, bu yüzden her klasörü ayrı bir depoya çıkarmanız gerekecek. Böylece, [GitHub Classroom](https://classroom.github.com/classrooms) her dersi ayrı ayrı alabilir.
+Bunu yapmak için bu depoyu çatallayın. Her ders için ayrı bir depo oluşturmanız gerekecek; bu nedenle her klasörü ayrı bir depoya çıkarmanız gerekecek. Böylece, [GitHub Classroom](https://classroom.github.com/classrooms) her dersi ayrı ayrı algılayabilir. 
 
-Bu [tam talimatlar](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sınıfınızı nasıl kuracağınız konusunda size bir fikir verecektir.
+Bu [ayrıntılı talimatlar](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) sınıfınızı nasıl kuracağınız konusunda size fikir verecektir.
 
-## Depoyu olduğu gibi kullanmak
+## Depoyu olduğu gibi kullanma
 
-Bu depoyu şu haliyle, GitHub Classroom kullanmadan kullanmak isterseniz, bu da mümkündür. Hangi dersin birlikte çalışılacağını öğrencilerinizle iletişim kurmanız gerekir.
+GitHub Classroom kullanmadan bu depoyu mevcut hâliyle kullanmak isterseniz, bunu da yapabilirsiniz. Öğrencilerinize birlikte hangi derste çalışacağınızı bildirmeniz gerekir.
 
-Çevrimiçi formatta (Zoom, Teams veya başka bir platformda) quizler için küçük gruplar oluşturabilir ve öğrencileri öğrenmeye hazırlanmaları için mentorluk yapabilirsiniz. Ardından öğrencileri quizleri yapmaya ve cevaplarını belirli bir zamanda 'issues' olarak göndermeye davet edebilirsiniz. Eğer öğrencilerin açık bir şekilde birlikte çalışmasını istiyorsanız, ödevler için de aynı yöntemi uygulayabilirsiniz.
+Python not defterleri için katılımcılardan Python 3.11 veya daha yeni bir sürüm kullanmalarını ve kurs paketlerini depo kök dizininden şu komutla yüklemelerini isteyin: `python -m pip install -r requirements.txt`. R dersleri için, `r-packages.txt` dosyasında listelenen paketleri `pak`; [Başlangıç Kılavuzu](README.md#getting-started) her iki ortam için de komutları içerir. Bazı dersler için ayrıca o dersin README dosyasında belirtilen bir veri kümesi veya ek bir paket gerekir.
 
-Daha özel bir format tercih ederseniz, öğrencilerinizden müfredatı ders ders çatallamaları ve kendi GitHub depolarına özel depolar olarak almalarını isteyin, size erişim verin. Böylece quizleri ve ödevleri özel olarak tamamlayabilir ve bunları size sınıfınızın deposunda issues üzerinden gönderebilirler.
+Çevrimiçi bir biçimde (Zoom, Teams veya diğerleri) kısa sınavlar için küçük çalışma odaları oluşturabilir ve öğrencilerin öğrenmeye hazır olmalarına yardımcı olmak üzere onlara rehberlik edebilirsiniz. Ardından öğrencileri kısa sınavlara katılmaya ve yanıtlarını belirli bir zamanda 'issue' olarak göndermeye davet edebilirsiniz. Öğrencilerin ödevler üzerinde açık biçimde birlikte çalışmasını isterseniz aynısını ödevler için de yapabilirsiniz.
 
-Çevrimiçi sınıf formatında bunu çalıştırmanın birçok yolu vardır. Lütfen sizin için en iyi olanı bize bildirin!
+Daha özel bir biçimi tercih ediyorsanız öğrencilerinizden müfredatı ders ders kendi GitHub depolarına özel depo olarak çatallamalarını ve size erişim izni vermelerini isteyin. Böylece kısa sınavları ve ödevleri gizli bir şekilde tamamlayıp sınıf deponuzdaki issue'lar aracılığıyla size gönderebilirler.
 
-## Lütfen düşüncelerinizi bizimle paylaşın!
+Çevrimiçi bir sınıf ortamında bunu uygulamanın pek çok yolu var. Sizin için en iyi neyin işe yaradığını lütfen bize bildirin!
 
-Bu müfredatı sizin ve öğrencileriniz için işe yarar hale getirmek istiyoruz. Lütfen bize [geri bildirimde bulunun](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Düşüncelerinizi bizimle paylaşın!!
+
+Bu müfredatın sizin ve öğrencileriniz için işe yaramasını istiyoruz. Lütfen bize [geri bildiriminizi](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

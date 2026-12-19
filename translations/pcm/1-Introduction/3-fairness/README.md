@@ -1,46 +1,46 @@
-# Building Machine Learning solutions with responsible AI
+# Building Machine Learning solutions wey get responsible AI
  
-![Summary of responsible AI in Machine Learning in a sketchnote](../../../../translated_images/pcm/ml-fairness.ef296ebec6afc98a.webp)
+![Summary of responsible AI for Machine Learning for sketchnote](../../../../translated_images/pcm/ml-fairness.ef296ebec6afc98a.webp)
 > Sketchnote by [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz before lesson](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Introduction
 
-For dis curriculum, you go start to discover how machine learning fit dey affect our everyday life. Even now, system and model dey involved for daily decision-making work, like health care diagnoses, loan approvals or detecting fraud. So e make sense say dis models go work well to give outcomes wey people fit trust. Like any software app, AI systems fit miss expectations or give bad result. Na why e important to fit sabi and explain how AI model dey behave.
+For dis curriculum, you go start to discover how machine learning dey affect our everyday life, and how e fit affect am. Even now, systems and models dey involved for everyday decision-making tasks, like health care diagnosis, loan approval or detecting fraud. So, e important make these models work well so dem fit give results wey people fit trust. Just like any software application, AI systems fit no meet expectation or give result wey no good. Na why e important to understand and explain how AI model dey behave. 
 
-Imagine wetin fit happen if the data wey you dey use build this kind model no get some demographics, like race, gender, political view, religion, or e just too much for some demographics. Wetin you go do if the model output show say e favor some kind demographic? Wetin fit be the consequence for the app? Plus, wetin fit happen if the model get bad outcome wey fit harm people? Who dey responsible for as the AI system dey act? These na some questions we go reason for this curriculum.
+Imagine wetin fit happen if the data wey you dey use build these models no get some groups of people, like people of different race, gender, political view or religion, or if e represent these groups too much. Wetin if person interpret the model result to favor some group? Wetin go happen to the application? Also, wetin go happen if the model give bad result wey harm people? Who go answer for how the AI system dey behave? Na some of these questions we go explore for dis curriculum. 
 
-For dis lesson, you go:
+For dis lesson, you go: 
 
-- Raise your awareness of the importance of fairness in machine learning and fairness-related harms.
-- Become familiar with the practice of exploring outliers and unusual scenarios to ensure reliability and safety
-- Gain understanding on the need to empower everyone by designing inclusive systems
-- Explore how vital it is to protect privacy and security of data and people
-- See the importance of having a glass box approach to explain the behavior of AI models
-- Be mindful of how accountability is essential to build trust in AI systems
+- Understand better why fairness matter for machine learning and the harm wey unfairness fit cause.
+- Know how to check unusual cases and situations to make sure say things dey reliable and safe
+- Understand why we need to empower everybody by designing systems wey include everybody
+- Explore how important e be to protect privacy and security of data and people
+- See why e important to use glass box approach to explain how AI models dey behave
+- Remember say accountability dey important to build trust for AI systems
 
-## Prerequisite
+## Wetin you need know first
 
-As prerequisite, abeg take the "Responsible AI Principles" Learn Path and watch the video wey dey below on top the topic:
+Before you start, abeg follow the "Responsible AI Principles" Learn Path and watch the video wey dey below about the topic:
 
-Learn more about Responsible AI by following this [Learning Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Learn more about Responsible AI by following dis [Learning Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoft's Approach to Responsible AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
+[![Microsoft way to approach Responsible AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Click the image above for a video: Microsoft's Approach to Responsible AI
+> 🎥 Click the image above to watch video: Microsoft's Approach to Responsible AI
 
 ## Fairness
 
-AI systems suppose make everybody fair and no treat similar groups of people different. For example, if AI systems dey give advice on medical treatment, loan applications, or work, dem suppose give same recommendation to everybody wey get similar symptoms, money situation, or professional qualification. Each of us as human carry inherited biases wey fit affect our decisions and actions. This kind biases fit show for the data wey we dey use train AI systems. Sometimes this kin thing fit happen without person intention. E hard to consciously sabi when you dey bring bias into data.
+AI systems suppose treat everybody fairly and no suppose affect similar groups of people in different ways. For example, when AI systems dey give advice about medical treatment, loan applications or employment, dem suppose give the same recommendations to everybody wey get similar symptoms, financial situation or professional qualifications. Every one of us as human being get biases wey we inherit, and dem dey affect our decisions and actions. These biases fit show for the data wey we dey use train AI systems. Sometimes this kind manipulation fit happen without anybody planning am. E often hard to know when you dey add bias to data. 
 
-**“Unfairness”** na to cause bad impacts, or “harms”, to group of people, like those wey dem define based on race, gender, age, or disability status. The main fairness-related harms fit be:
+**“Unfairness”** mean negative effects, or “harm”, wey affect one group of people, like people wey dem define by race, gender, age or disability. The main harms wey relate to fairness fit fall into these groups: 
 
-- **Allocation**, if dem favor one gender or ethnicity pass another.
-- **Quality of service**. If you train data for one kind scenario but reality na much more complex, e go lead to poor service. For example, hand soap dispenser wey no fit detect people with dark skin. [Reference](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Denigration**. To unfairly criticize or label person or thing. For example, image labeling technology wey wrongly label pictures of dark-skinned people as gorillas.
-- **Over- or under- representation**. This na the idea say some group no dey for some job, and any service or function wey still dey promote that dey add to harm.
-- **Stereotyping**. To put one group with pre-assigned attributes. For example, language translation system between English and Turkish fit get mistakes because of stereotypical links between words and gender.
+- **Sharing resources**, if, for example, dem favor one gender or ethnic group pass another one.
+- **Quality of service**. If you train the data for one particular situation, but real life get plenty more complexity, the service fit no work well. For example, one hand soap dispenser wey no dey seem to detect people wey get dark skin. [Reference](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Putting people down**. To criticize and label something or somebody unfairly. For example, one image-labeling technology get bad name because e label images of people wey get dark skin as gorillas.
+- **Representing too much or too little**. The idea be say dem no dey see one particular group for one profession, and any service or function wey continue to promote that thing dey cause harm.
+- **Stereotyping**. Connecting one group of people to attributes wey dem don assign to dem beforehand. For example, one language translation system between English and Turkish fit make mistakes because some words get gender stereotypes attached to dem.
 
 ![translation to Turkish](../../../../translated_images/pcm/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > translation to Turkish
@@ -48,109 +48,109 @@ AI systems suppose make everybody fair and no treat similar groups of people dif
 ![translation back to English](../../../../translated_images/pcm/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > translation back to English
 
-When you dey design and test AI systems, you need make sure AI fair and no dey program to make biased or discriminatory decisions, the kain decision way human being self no suppose make. Guaranteeing fairness for AI and machine learning still na serious social and technical wahala.
+When we dey design and test AI systems, we need make sure say AI dey fair and nobody program am to make biased or discriminatory decisions, wey human beings too no suppose make. Making sure say AI and machine learning dey fair still be one complex challenge wey involve both society and technology. 
 
 ### Reliability and safety
 
-To build trust, AI systems suppose reliable, safe, and consistent for normal and unexpected situations. E important to sabi how AI systems go behave for many kinds situation, especially those wey unusual. When you dey build AI solutions, you need put plenty eye for how you go handle plenty different scenarios wey AI solutions fit face. For example, self-driving car suppose put people safety first. So, the AI wey dey power the car need consider all possible scenario like night, thunderstorm, blizzard, pikin wey dey run cross road, pets, road work and so on. How well AI system fit handle different condition well and safe show how data scientist or AI developer take think am when dem design or test the system.
+To build trust, AI systems need to dey reliable, safe and consistent for normal and unexpected situations. E important to know how AI systems go behave for different situations, especially unusual ones. When we dey build AI solutions, we need focus plenty on how to handle the many different situations wey the AI solutions fit face. For example, self-driving car suppose put people safety first. Because of that, the AI wey dey power the car need consider all the situations wey the car fit encounter, like night, thunderstorm or heavy snow, pikin wey dey run cross road, pets, road construction and others. How well AI system fit handle plenty different conditions reliably and safely show the level of planning wey the data scientist or AI developer do when dem dey design or test the system.  
 
-> [🎥 Click here for a video: Reliability and safety in AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Click here to watch video: Reliability and safety in AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Inclusiveness
 
-AI systems suppose design make everybody fit join and get power. When data scientists and AI developers dey design and implement AI, dem go find and solve any barrier wey fit exclude people without intention. For example, 1 billion people get disability worldwide. With AI progress, dem fit get access to many information and chance easier for their daily life. When you solve these barriers, e go open door to innovate and build AI products wey get better experience wey everybody go benefit.
+Dem suppose design AI systems to involve and empower everybody. When dem dey design and put AI systems to work, data scientists and AI developers dey identify and remove possible things wey fit block people and make dem no fit use the system without anybody planning am. For example, one billion people around the world get disabilities. As AI dey improve, dem fit access plenty information and opportunities more easily for their everyday life. When we remove these barriers, e dey create chances to innovate and develop AI products wey give better experience and benefit everybody. 
 
-> [🎥 Click here for a video: Inclusiveness in AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Click here to watch video: Inclusiveness in AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
 ### Security and privacy 
 
-AI systems suppose dey safe and respect people privacy. People no too trust systems wey fit put their privacy, info, or life for risk. When you dey train machine learning models, you rely on data to get best result. For that reason, e good to consider where data come from and if e pure. For example, na user submit the data or e public? Next, as you dey work with data, e important to develop AI systems capable to protect confidential info and resist attack. As AI dey grow for everywhere, protecting privacy and securing personal and business info na big matter wey dey become more complex. Privacy and data security issues especially need attention for AI because AI systems rely on data to make correct and informed predictions and decisions about people.
+AI systems suppose dey safe and respect people privacy. People no dey trust systems well if dem put their privacy, information or life for danger. When we dey train machine learning models, we dey depend on data to get the best results. As we dey do that, we need consider where the data come from and whether e correct and complete. For example, na users submit the data, or e dey available to everybody? Next, as we dey work with the data, e important to develop AI systems wey fit protect confidential information and stand against attacks. As AI dey spread more, protecting privacy and securing important personal and business information dey become more important and complex. Privacy and data security issues need special attention for AI because AI systems need access to data to make correct and informed predictions and decisions about people. 
 
-> [🎥 Click here for a video: Security in AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Click here to watch video: Security in AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- As industry, we don make better progress for Privacy & security, especially because of regulations like GDPR (General Data Protection Regulation). 
-- But for AI systems, we gerr acknowledge say tension dey between need for more personal data to make system personal and effective – as well as privacy. 
-- Just like how connected computers and internet start, we still dey see increase for security issues wey concern AI. 
-- Meanwhile, we see AI dey use to improve security. For example, most modern anti-virus scanners today dey driven by AI heuristics. 
-- We need make sure say our Data Science process blend well with latest privacy and security practice.
+- As one industry, we don make big progress for Privacy & security, especially because of rules like GDPR (General Data Protection Regulation). 
+- But with AI systems, we must accept say tension dey between the need to collect more personal data to make systems more personal and effective, and privacy. 
+- Just as we see when internet-connected computers first start, we dey also see security problems wey relate to AI increase plenty. 
+- At the same time, we don see people use AI to improve security. For example, most modern antivirus scanners dey use AI heuristics today. 
+- We need make sure say our Data Science processes work well together with the latest privacy and security practices. 
 
 
 ### Transparency
-AI systems suppose make sense. One important part of transparency na to explain how AI systems and their parts dey behave. Make people sabi how and why dem dey function so that dem fit identify any potential problem for performance, safety, privacy, bias, exclusion, or unintended result. Also, those wey dey use AI systems suppose dey honest and open about when, why, and how dem wan deploy dem. Plus, the limitations of the system dem dey use. For example, if bank dey use AI system for consumer loan decision, e important to check the outcome and why data fit influence system’s advice. Governments don start to regulate AI for different industries, so data scientists and organizations must fit explain if AI system meet law, especially when outcome bad.
+AI systems suppose dey easy to understand. One important part of transparency na to explain how AI systems and their parts dey behave. To understand AI systems better, people wey get interest in dem need understand how and why dem dey work. This go help dem identify possible problems with performance, safety and privacy concerns, bias, practices wey dey exclude people or results wey nobody intend. We also believe say people wey dey use AI systems suppose talk honestly and clearly about when, why and how dem decide to use dem, as well as the limits of the systems wey dem dey use. For example, if bank dey use AI system to help am make decisions about consumer loans, e important to check the results and understand which data dey affect the recommendations wey the system dey make. Governments don start to regulate AI for different industries, so data scientists and organizations need explain whether AI system dey meet regulatory requirements, especially if e give result wey no good. 
 
-> [🎥 Click here for a video: Transparency in AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Click here to watch video: Transparency in AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Because AI systems complex wella, e hard to understand how dem work and interpret the results. 
-- This lack of understanding affect how people dey manage, use and document these systems. 
-- More important, this lack of understanding affect decisions wey people dey make using results from these systems. 
+- Because AI systems get plenty complexity, e hard to understand how dem dey work and interpret their results. 
+- This lack of understanding dey affect how people dey manage, use and document these systems. 
+- More importantly, this lack of understanding dey affect the decisions wey people dey make with the results wey these systems produce. 
 
 ### Accountability 
  
-People wey design and run AI systems suppose dey responsible for how their system dey operate. This accountability na especially important for sensitive tech like facial recognition. Recently, demand don grow for facial recognition, especially from law enforcement wey see the tech get potential for things like finding missing children. But, this tech fit also fit be use by government to put people fundamental rights for risk by, for example, to dey watch some people nonstop. So, data scientists and organizations gerr responsible for how their AI system fit affect people or society.
+The people wey design and use AI systems need answer for how their systems dey work. Accountability dey especially important for sensitive technologies like facial recognition. Recently, demand for facial recognition technology don dey grow, especially from law enforcement organizations wey see how dem fit use the technology to find missing children. But governments fit use these technologies to put the basic freedoms of their citizens for danger, for example by making e possible to watch particular people all the time. So, data scientists and organizations need take responsibility for how their AI system dey affect individuals or society.
 
 [![Leading AI Researcher Warns of Mass Surveillance Through Facial Recognition](../../../../translated_images/pcm/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Click the image above for a video: Warnings of Mass Surveillance Through Facial Recognition 
+> 🎥 Click the image above to watch video: Warnings of Mass Surveillance Through Facial Recognition 
 
-For finally, one big question for our generation, as the first wey dey bring AI to society, na how to make sure computers go still dey responsible to people and how to make sure people wey design computers go still dey accountable to everybody else.
+At the end of the day, one of the biggest questions for our generation, as the first generation wey dey bring AI to society, na how we go make sure say computers go continue to answer to people, and how we go make sure say the people wey design computers go answer to everybody else.
 
 ## Impact assessment 
 
-Before you train machine learning model, e important to do impact assessment to sabi the purpose of AI system; wetin e go use for; where e go deploy; and who go dey use am. This one go help reviewers or testers wey dey check the system to know wetin dem suppose consider as potential risk and wetin the consequences fit be.
+Before you train machine learning model, e important to do impact assessment to understand the purpose of the AI system; wetin dem intend to use am for; where dem go use am; and who go interact with the system. These things dey help reviewer(s) or testers wey dey evaluate the system know the things dem need consider when dem dey identify possible risks and expected consequences.
 
-The areas wey you gerr focus when you dey do impact assessment include:
+These na the areas wey you suppose focus on when you dey do impact assessment:
 
-* **Adverse impact on individuals**. Sabi any restriction or requirement, unsupported use or any known limitation wey fit disturb how the system dey work go help make sure say the system no go dey waka for way wey fit harm people.
-* **Data requirements**. To sabi how and where the system go use data go help reviewers check any data rules wey you gerr watch like GDPR or HIPAA. Plus, check if the origin or amount of data enough to train.
-* **Summary of impact**. Gather list of possible harms wey fit show from using the system. For the machine learning lifecycle, dey check if the issues you find don solve or address.
-* **Applicable goals** for each six core principles. See if goals for every principle meet and if gaps dey.
+* **Bad effects on individuals**.  To make sure say nobody go use the system in a way wey fit harm individuals, e important to know about any restriction or requirement, use wey no get support, or any known limit wey dey affect how well the system dey work.
+* **Data requirements**.  If you understand how and where the system go use data, e go help reviewers check any data requirements wey you need remember (for example, GDPR or HIPAA data regulations). Also, check whether the data source or amount of data plenty enough for training.
+* **Impact summary**.  Make list of the harm wey fit come from using the system. As the ML lifecycle dey go on, check whether dem don reduce or address the problems wey dem find.
+* **Goals wey apply** for each of the six main principles. Check whether dem meet the goals for each principle and whether anything still miss.
 
 
 ## Debugging with responsible AI  
 
-Like how you dey debug software app, debugging AI system na important work for find and fix issues wey dey system. Plenty things fit cause model no to work as expected or responsible. Most normal model performance metrics na quantitative total of model’s performance, but dem no complete for check how model fit violate responsible AI principles. Also, machine learning model na black box wey make am hard to understand wetin dey push the outcome or give explanation when e do error. Later for this course, we go learn how to use Responsible AI dashboard to help debug AI systems. The dashboard dey give data scientists and AI developers full tool to do:
+Just like debugging software application, debugging AI system na necessary process to find and fix problems for the system. Plenty things fit make model no work as expected or responsibly. Most traditional ways to measure model performance na number summaries of how well model dey perform, and dem no dey enough to analyze how model dey break responsible AI principles. Also, machine learning model be like black box, so e hard to understand wetin dey cause the result or explain why e make mistake. Later for dis course, we go learn how to use the Responsible AI dashboard to help debug AI systems. The dashboard na one complete tool wey data scientists and AI developers fit use do these things:
 
-* **Error analysis**. To check the error distribution for model wey fit affect system fairness or reliability.
-* **Model overview**. To find where model get performance differences for data groups.
-* **Data analysis**. To understand data distribution and find any bias for data wey fit cause fairness, inclusiveness, and reliability problem.
-* **Model interpretability**. To understand wetin dey affect or influence model’s prediction. This one dey help explain model behavior, wey important for transparency and accountability.
+* **Error analysis**.  To find how errors dey spread for the model and how dem fit affect fairness or reliability of the system.
+* **Model overview**. To find where the model performance dey different across groups of data.
+* **Data analysis**.  To understand how data dey spread and find any possible bias for the data wey fit cause problems with fairness, inclusiveness and reliability.
+* **Model interpretability**. To understand wetin dey affect or influence the model predictions. This dey help explain how the model dey behave, wey matter for transparency and accountability.
 
 
 ## 🚀 Challenge 
  
-To stop harms from show, we gerr:
+To stop harm before e happen, we suppose: 
 
-- get diversity of backgrounds and ideas among the people wey dey work on systems 
-- invest for datasets wey reflect the diversity of our society 
-- develop better ways for all machine learning lifecycle to find and fix irresponsible AI when e show 
+- make sure say people wey dey work on systems get different backgrounds and points of view 
+- put money and effort into datasets wey show the diversity of our society 
+- develop better methods for the whole machine learning lifecycle to detect and correct AI wey no dey responsible whenever e happen 
 
-Think of real-life situation where model no fit trust clear for building and use am. Wetin else we gerr think about? 
+Think about real-life situations where e clear say model no dey trustworthy, both when dem dey build am and when dem dey use am. Wetin else we suppose consider? 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz after lesson](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
 ## Review & Self Study 
  
-For this lesson, you don learn some basics about fairness and unfairness concepts for machine learning.  
+For dis lesson, you don learn some basics about fairness and unfairness for machine learning.  
  
-Watch this workshop to learn more on top the topics: 
+Watch dis workshop to learn more about these topics: 
 
 - In pursuit of responsible AI: Bringing principles to practice by Besmira Nushi, Mehrnoosh Sameki and Amit Sharma
 
-[![Responsible AI Toolbox: Na open-source framework wey dem dey use build responsible AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Na open-source framework wey dem dey use build responsible AI")
+[![Responsible AI Toolbox: open-source framework wey dem fit use build AI wey dey responsible](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klik di pikcha wey dey up for one video: RAI Toolbox: Na open-source framework wey dem dey use build responsible AI by Besmira Nushi, Mehrnoosh Sameki, and Amit Sharma
+> 🎥 Click di image wey dey up for video: RAI Toolbox: Open-source framework wey dem fit use build AI wey dey responsible, by Besmira Nushi, Mehrnoosh Sameki, and Amit Sharma
 
-Also, read: 
+Read dis one too: 
 
-- Microsoft RAI resource center: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsoft RAI resource center: [Resources for Responsible AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoft FATE research group: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Microsoft FATE research group: [FATE: Fairness, Accountability, Transparency, and Ethics for AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 RAI Toolbox: 
 
 - [Responsible AI Toolbox GitHub repository](https://github.com/microsoft/responsible-ai-toolbox)
 
-Read about Azure Machine Learning tools to make sure say fairness dey:
+Read about di tools wey Azure Machine Learning get to make sure say dem dey fair:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 

@@ -1,46 +1,46 @@
 # Prognozowanie szeregów czasowych za pomocą ARIMA
 
-W poprzedniej lekcji dowiedziałeś się trochę o prognozowaniu szeregów czasowych i załadowałeś zestaw danych pokazujący zmienność obciążenia elektrycznego w określonym okresie czasu.
+W poprzedniej lekcji poznano podstawy prognozowania szeregów czasowych i wczytano zbiór danych pokazujący wahania obciążenia elektrycznego w pewnym okresie.
 
-[![Wprowadzenie do ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Wprowadzenie do ARIMA")
+[![Wprowadzenie do ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Kliknij obrazek powyżej, aby obejrzeć wideo: Krótkie wprowadzenie do modeli ARIMA. Przykład jest wykonany w R, ale koncepcje są uniwersalne.
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film: Krótkie wprowadzenie do modeli ARIMA. Przykład wykonano w języku R, ale omówione koncepcje są uniwersalne.
 
-## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Wprowadzenie
 
-W tej lekcji odkryjesz konkretny sposób budowania modeli za pomocą [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Modele ARIMA są szczególnie dobrze dostosowane do danych wykazujących [niestacjonarność](https://wikipedia.org/wiki/Stationary_process).
+W tej lekcji poznasz konkretny sposób budowania modeli za pomocą [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Modele ARIMA szczególnie dobrze nadają się do dopasowywania danych wykazujących [niestacjonarność](https://wikipedia.org/wiki/Stationary_process).
 
-## Podstawowe pojęcia
+## Pojęcia ogólne
 
-Aby móc pracować z ARIMA, musisz znać kilka kluczowych pojęć:
+Aby móc pracować z ARIMA, trzeba poznać kilka pojęć:
 
-- 🎓 **Stacjonarność**. W kontekście statystycznym stacjonarność odnosi się do danych, których rozkład nie zmienia się w czasie. Dane niestacjonarne wykazują wahania wynikające z trendów, które muszą zostać przekształcone, aby można je było analizować. Na przykład sezonowość może wprowadzać wahania w danych i może zostać wyeliminowana poprzez proces 'różnicowania sezonowego'.
+- 🎓 **Stacjonarność**. W kontekście statystycznym stacjonarność oznacza, że rozkład danych nie zmienia się wraz z przesunięciem w czasie. Dane niestacjonarne wykazują natomiast wahania spowodowane trendami, które należy przekształcić, aby można je było analizować. Na przykład sezonowość może powodować wahania danych, które można wyeliminować przez proces „różnicowania sezonowego”.
 
-- 🎓 **[Różnicowanie](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Różnicowanie danych, również w kontekście statystycznym, odnosi się do procesu przekształcania danych niestacjonarnych w dane stacjonarne poprzez usunięcie ich niestałego trendu. "Różnicowanie usuwa zmiany poziomu szeregu czasowego, eliminując trend i sezonowość, a tym samym stabilizując średnią szeregu czasowego." [Artykuł Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Różnicowanie](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Różnicowanie danych, również w kontekście statystycznym, to proces przekształcania danych niestacjonarnych w stacjonarne przez usunięcie zmiennego trendu. „Różnicowanie usuwa zmiany poziomu szeregu czasowego, eliminując trend i sezonowość, a tym samym stabilizując średnią szeregu czasowego”. [Artykuł Shixionga i in.](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA w kontekście szeregów czasowych
 
-Rozłóżmy części ARIMA, aby lepiej zrozumieć, jak pomaga nam modelować szeregi czasowe i dokonywać prognoz.
+Przyjrzyjmy się poszczególnym elementom ARIMA, aby lepiej zrozumieć, jak pomaga modelować szeregi czasowe i tworzyć dla nich prognozy.
 
-- **AR - AutoRegressive**. Modele autoregresyjne, jak sama nazwa wskazuje, analizują wcześniejsze wartości w danych, aby wyciągać wnioski na ich temat. Te wcześniejsze wartości nazywane są 'lagami'. Przykładem mogą być dane pokazujące miesięczną sprzedaż ołówków. Całkowita sprzedaż każdego miesiąca byłaby traktowana jako 'zmienna ewoluująca' w zestawie danych. Model jest budowany w taki sposób, że "zmienna ewoluująca jest regresowana na swoje wcześniejsze wartości (tzw. lags)." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR — autoregresja**. Modele autoregresyjne, jak wskazuje ich nazwa, sięgają „wstecz” w czasie, aby analizować wcześniejsze wartości danych i formułować na ich podstawie założenia. Te wcześniejsze wartości nazywane są „opóźnieniami”. Przykładem mogą być dane przedstawiające miesięczną sprzedaż ołówków. Łączna sprzedaż z każdego miesiąca byłaby w zbiorze danych uznawana za „zmienną ewoluującą”. Model ten buduje się tak, że „interesującą nas zmienną ewoluującą poddaje się regresji względem jej własnych opóźnionych (czyli wcześniejszych) wartości”. [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - Integrated**. W przeciwieństwie do podobnych modeli 'ARMA', 'I' w ARIMA odnosi się do jego aspektu *[zintegrowanego](https://wikipedia.org/wiki/Order_of_integration)*. Dane są 'zintegrowane', gdy zastosowane zostaną kroki różnicowania w celu wyeliminowania niestacjonarności.
+- **I — różnicowanie**. W odróżnieniu od podobnych modeli „ARMA”, litera „I” w ARIMA odnosi się do aspektu *[całkowania](https://wikipedia.org/wiki/Order_of_integration)* . Dane są „całkowane”, gdy stosuje się kolejne kroki różnicowania, aby wyeliminować niestacjonarność.
 
-- **MA - Moving Average**. Aspekt [średniej ruchomej](https://wikipedia.org/wiki/Moving-average_model) w tym modelu odnosi się do zmiennej wyjściowej, która jest określana na podstawie obserwacji bieżących i wcześniejszych wartości lagów.
+- **MA — średnia ruchoma**. Aspekt [średniej ruchomej](https://wikipedia.org/wiki/Moving-average_model) tego modelu odnosi się do zmiennej wyjściowej, która jest wyznaczana na podstawie bieżących i wcześniejszych wartości opóźnień.
 
-Podsumowanie: ARIMA jest używana do dopasowania modelu do specyficznej formy danych szeregów czasowych tak dokładnie, jak to możliwe.
+Podsumowując: ARIMA służy do jak najdokładniejszego dopasowania modelu do specyficznej postaci danych szeregów czasowych.
 
-## Ćwiczenie - budowa modelu ARIMA
+## Ćwiczenie — zbuduj model ARIMA
 
-Otwórz folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) w tej lekcji i znajdź plik [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Otwórz folder [_/roboczy_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) tej lekcji i znajdź plik [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Uruchom notebook, aby załadować bibliotekę Python `statsmodels`; będzie ona potrzebna do modeli ARIMA.
+1. Uruchom notebook, aby wczytać bibliotekę `statsmodels` Python; będzie potrzebna do modeli ARIMA.
 
-1. Załaduj niezbędne biblioteki.
+1. Wczytaj wymagane biblioteki
 
-1. Następnie załaduj kilka dodatkowych bibliotek przydatnych do wizualizacji danych:
+1. Teraz wczytaj kilka dodatkowych bibliotek przydatnych do tworzenia wykresów danych:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Otwórz folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/m
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Załaduj dane z pliku `/data/energy.csv` do dataframe Pandas i przejrzyj je:
+1. Wczytaj dane z pliku `/data/energy.csv` do ramki danych Pandas i przyjrzyj się im:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Zobrazuj wszystkie dostępne dane dotyczące energii od stycznia 2012 do grudnia 2014. Nie powinno być niespodzianek, ponieważ widzieliśmy te dane w poprzedniej lekcji:
+1. Narysuj wykres wszystkich dostępnych danych o energii od stycznia 2012 do grudnia 2014. Nie powinno być niespodzianek, ponieważ widzieliśmy te dane w poprzedniej lekcji:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -81,20 +81,18 @@ Otwórz folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/m
 
     Teraz zbudujmy model!
 
-### Tworzenie zbiorów danych treningowych i testowych
+### Utwórz zbiory treningowy i testowy
 
-Po załadowaniu danych możesz podzielić je na zbiory treningowe i testowe. Model będzie trenowany na zbiorze treningowym. Jak zwykle, po zakończeniu treningu modelu, jego dokładność zostanie oceniona za pomocą zbioru testowego. Musisz upewnić się, że zbiór testowy obejmuje późniejszy okres czasu niż zbiór treningowy, aby model nie uzyskał informacji z przyszłych okresów czasu.
+Podziel odczyty godzinowe według czasu, nie tasując ich. Zacznij od wcześniejszych odczytów użytych do trenowania, a następnie sprawdź prognozy względem późniejszych odczytów, które nie były jeszcze dostępne w chwili tworzenia każdej prognozy.
 
-1. Przeznacz dwumiesięczny okres od 1 września do 31 października 2014 na zbiór treningowy. Zbiór testowy będzie obejmował dwumiesięczny okres od 1 listopada do 31 grudnia 2014:
+1. Do trenowania użyj okresu od 1 listopada do 29 grudnia 2014 roku. Ostatnie 48 godzin, 30 i 31 grudnia, pozostaw do testowania:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Ponieważ dane te odzwierciedlają dzienne zużycie energii, istnieje silny wzorzec sezonowy, ale zużycie jest najbardziej podobne do zużycia w bardziej niedawnych dniach.
-
-1. Zobrazuj różnice:
+1. Wizualizuj różnice:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Po załadowaniu danych możesz podzielić je na zbiory treningowe i testowe. Mod
     plt.show()
     ```
 
-    ![dane treningowe i testowe](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![dane treningowe i testowe](../../../../translated_images/pl/train-test.8928d14e5b91fc94.webp)
 
-    Dlatego użycie stosunkowo małego okna czasowego do trenowania danych powinno być wystarczające.
+### Przygotuj dane do trenowania
 
-    > Uwaga: Ponieważ funkcja, której używamy do dopasowania modelu ARIMA, wykorzystuje walidację wewnętrzną podczas dopasowywania, pominiemy dane walidacyjne.
+Teraz przygotuj dane do trenowania, filtrując je i skalując. Odfiltruj zbiór danych tak, aby zawierał tylko potrzebne przedziały czasu i kolumny, a następnie przeskaluj dane, aby mieściły się w przedziale od 0 do 1.
 
-### Przygotowanie danych do treningu
-
-Teraz musisz przygotować dane do treningu, wykonując filtrowanie i skalowanie danych. Przefiltruj swój zestaw danych, aby uwzględnić tylko potrzebne okresy czasu i kolumny, oraz skalowanie, aby upewnić się, że dane są przedstawione w przedziale 0,1.
-
-1. Przefiltruj oryginalny zestaw danych, aby uwzględnić tylko wspomniane okresy czasu dla każdego zbioru oraz tylko potrzebną kolumnę 'load' plus datę:
+1. Odfiltruj pierwotny zbiór danych tak, aby dla każdego zestawu zawierał tylko wspomniane przedziały czasu oraz potrzebną kolumnę „load” i datę:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +126,7 @@ Teraz musisz przygotować dane do treningu, wykonując filtrowanie i skalowanie 
     Test data shape:  (48, 1)
     ```
 
-1. Skaluj dane, aby znajdowały się w zakresie (0, 1).
+1. Przeskaluj dane do zakresu (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Teraz musisz przygotować dane do treningu, wykonując filtrowanie i skalowanie 
     train.head(10)
     ```
 
-1. Zobrazuj dane oryginalne vs. skalowane:
+1. Zwizualizuj dane oryginalne i przeskalowane:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ Teraz musisz przygotować dane do treningu, wykonując filtrowanie i skalowanie 
     plt.show()
     ```
 
-    ![oryginalne](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![oryginalne](../../../../translated_images/pl/original.b2b15efe0ce92b87.webp)
 
-    > Dane oryginalne
+    > The original data
 
-    ![skalowane](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/pl/scaled.e35258ca5cd3d43f.webp)
 
-    > Dane skalowane
+    > The scaled data
 
-1. Teraz, gdy skalowane dane zostały skalibrowane, możesz skalować dane testowe:
+1. Po skalibrowaniu przeskalowanych danych możesz przeskalować dane testowe:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### Implementacja ARIMA
+### Zaimplementuj ARIMA
 
-Czas zaimplementować ARIMA! Teraz użyjesz biblioteki `statsmodels`, którą zainstalowałeś wcześniej.
+Czas zaimplementować ARIMA! Teraz użyjesz biblioteki `statsmodels` zainstalowanej wcześniej.
 
-Musisz teraz wykonać kilka kroków:
+Teraz wykonaj kilka kroków
 
-   1. Zdefiniuj model, wywołując `SARIMAX()` i przekazując parametry modelu: parametry p, d i q oraz parametry P, D i Q.
-   2. Przygotuj model do danych treningowych, wywołując funkcję `fit()`.
-   3. Dokonaj prognoz, wywołując funkcję `forecast()` i określając liczbę kroków (tzw. `horyzont`) do prognozowania.
+   1. Zdefiniuj model, wywołując `SARIMAX()` i przekazując parametry modelu: p, d i q oraz P, D i Q.
+   2. Przygotuj model na danych treningowych, wywołując funkcję fit() .
+   3. Utwórz prognozy, wywołując funkcję `forecast()` i określając liczbę kroków (do `horizon`) prognozowania.
 
-> 🎓 Do czego służą te wszystkie parametry? W modelu ARIMA są 3 parametry, które pomagają modelować główne aspekty szeregu czasowego: sezonowość, trend i szum. Te parametry to:
+> 🎓 Do czego służą te wszystkie parametry? W modelu ARIMA są 3 parametry pomagające modelować główne cechy szeregu czasowego: sezonowość, trend i szum. Są to:
 
-`p`: parametr związany z aspektem autoregresyjnym modelu, który uwzględnia *przeszłe* wartości.
-`d`: parametr związany z zintegrowaną częścią modelu, który wpływa na ilość *różnicowania* (🎓 pamiętasz różnicowanie 👆?) stosowanego do szeregu czasowego.
+`p`: parametr związany z autoregresyjnym aspektem modelu, który uwzględnia *wcześniejsze* wartości.
+`d`: parametr związany z częścią zintegrowaną modelu, który wpływa na zakres *różnicowania* (🎓 pamiętasz różnicowanie 👆?) stosowanego do szeregu czasowego.
 `q`: parametr związany z częścią modelu dotyczącą średniej ruchomej.
 
-> Uwaga: Jeśli Twoje dane mają aspekt sezonowy - a te dane go mają - używamy sezonowego modelu ARIMA (SARIMA). W takim przypadku musisz użyć innego zestawu parametrów: `P`, `D` i `Q`, które opisują te same powiązania co `p`, `d` i `q`, ale odpowiadają sezonowym komponentom modelu.
+> Uwaga: jeśli dane mają charakter sezonowy — a te dane go mają — używamy sezonowego modelu ARIMA (SARIMA). W takim przypadku należy użyć dodatkowego zestawu parametrów: `P`, `D`oraz `Q` opisujących te same zależności co `p`, `d`oraz `q`, ale odpowiadających sezonowym składowym modelu.
 
-1. Zacznij od ustawienia preferowanej wartości horyzontu. Spróbujmy 3 godziny:
+1. Zacznij od ustawienia preferowanej wartości horyzontu. Spróbujmy 3 godzin:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Musisz teraz wykonać kilka kroków:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Wybór najlepszych wartości dla parametrów modelu ARIMA może być trudny, ponieważ jest to w pewnym stopniu subiektywne i czasochłonne. Możesz rozważyć użycie funkcji `auto_arima()` z biblioteki [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Wybór najlepszych wartości parametrów modelu ARIMA może być trudny, ponieważ jest częściowo subiektywny i czasochłonny. Możesz rozważyć użycie funkcji `auto_arima()` z biblioteki [`pyramid` biblioteki](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Na razie spróbuj ręcznie wybrać wartości, aby znaleźć dobry model.
+1. Na razie spróbuj ręcznie dobrać wartości, aby znaleźć dobry model.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Musisz teraz wykonać kilka kroków:
     print(results.summary())
     ```
 
-    Zostanie wydrukowana tabela wyników.
+    Zostanie wyświetlona tabela wyników.
 
-Zbudowałeś swój pierwszy model! Teraz musimy znaleźć sposób na jego ocenę.
+Zbudowano pierwszy model! Teraz musimy znaleźć sposób, aby go ocenić.
 
-### Ocena modelu
+### Oceń swój model
 
-Aby ocenić model, możesz przeprowadzić tzw. walidację `walk forward`. W praktyce modele szeregów czasowych są ponownie trenowane za każdym razem, gdy dostępne są nowe dane. Pozwala to modelowi na dokonanie najlepszej prognozy na każdym kroku czasowym.
+Powyższe podsumowanie opisuje dopasowanie do danych treningowych. Aby sprawdzić, jak dobrze model prognozuje kolejne godziny, użyj **oceny kroczącej**. Poniższa pętla dopasowuje model do 720 najnowszych odczytów godzinowych i prognozuje kolejne trzy godziny, zanim pozna wartości ich obciążenia.
 
-Rozpoczynając od początku szeregu czasowego, używając tej techniki, trenuj model na zbiorze danych treningowych. Następnie dokonaj prognozy na kolejny krok czasowy. Prognoza jest oceniana w porównaniu do znanej wartości. Zbiór treningowy jest następnie rozszerzany o znaną wartość, a proces jest powtarzany.
-
-> Uwaga: Powinieneś utrzymać stałe okno zbioru treningowego dla bardziej efektywnego treningu, tak aby za każdym razem, gdy dodajesz nową obserwację do zbioru treningowego, usunąć obserwację z początku zbioru.
-
-Ten proces zapewnia bardziej solidne oszacowanie, jak model będzie działał w praktyce. Jednak wiąże się to z kosztem obliczeniowym tworzenia tak wielu modeli. Jest to akceptowalne, jeśli dane są małe lub model jest prosty, ale może stanowić problem na dużą skalę.
-
-Walidacja walk-forward jest złotym standardem oceny modeli szeregów czasowych i jest zalecana w Twoich projektach.
+Po każdej prognozie dodaj tylko pierwszy nowo zaobserwowany odczyt obciążenia i usuń najstarszy odczyt. Następna prognoza zaczyna się godzinę później, a nie trzy godziny później. Dzięki temu okno treningowe zachowuje ten sam rozmiar, choć ponowne dopasowywanie modelu na każdym kroku zajmuje czas.
 
 1. Najpierw utwórz punkt danych testowych dla każdego kroku HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | obciążenie | obciążenie+1 | obciążenie+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walidacja walk-forward jest złotym standardem oceny modeli szeregów czasowych 
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Dane są przesunięte poziomo zgodnie z punktem horyzontu.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Dokonaj prognoz na danych testowych, używając tego podejścia z przesuwającym się oknem w pętli o długości danych testowych:
+1. Utwórz prognozy dla danych testowych, stosując podejście z przesuwanym oknem w pętli o długości równej długości danych testowych:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walidacja walk-forward jest złotym standardem oceny modeli szeregów czasowych 
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Możesz obserwować proces treningu:
+    Możesz obserwować przebieg trenowania:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +284,7 @@ Walidacja walk-forward jest złotym standardem oceny modeli szeregów czasowych 
     ```
 
     Wynik
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | znacznik czasu | godz.   | prognoza | wartość rzeczywista   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,19 +292,20 @@ Walidacja walk-forward jest złotym standardem oceny modeli szeregów czasowych 
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Obserwuj prognozy danych godzinowych w porównaniu do rzeczywistego obciążenia. Jak dokładne są te prognozy?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### Sprawdź dokładność modelu
 
-Sprawdź dokładność swojego modelu, testując jego średni absolutny błąd procentowy (MAPE) dla wszystkich prognoz.
-> **🧮 Pokaż mi matematykę**
+Sprawdź dokładność modelu, obliczając średni bezwzględny błąd procentowy (MAPE) dla wszystkich prognoz.
+
+> **🧮 Pokaż mi obliczenia**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/pl/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) jest używany do przedstawienia dokładności prognozy jako stosunku zdefiniowanego przez powyższy wzór. Różnica między rzeczywistą wartością a przewidywaną wartością  
-jest dzielona przez wartość rzeczywistą.  
-„Wartość bezwzględna w tym obliczeniu jest sumowana dla każdego prognozowanego punktu w czasie i dzielona przez liczbę dopasowanych punktów n.” [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Wyraź równanie w kodzie:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) służy do przedstawiania dokładności prognoz jako stosunku zdefiniowanego powyższym wzorem. Różnicę między wartością rzeczywistą<sub>t</sub> a prognozowaną<sub>t</sub> dzieli się przez wartość rzeczywistą<sub>t</sub>. „Wartości bezwzględne w tym obliczeniu sumuje się dla każdego prognozowanego punktu w czasie, a następnie dzieli przez liczbę dopasowanych punktów n”. [Wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Zapisz równanie w kodzie:
 
     ```python
     if(HORIZON > 1):
@@ -330,9 +319,9 @@ jest dzielona przez wartość rzeczywistą.
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE prognozy dla jednego kroku:  0.5570581332313952 %
+    MAPE prognozy jednoetapowej: 0.5570581332313952 %
 
-1. Wyświetl MAPE prognozy wielokrokowej:
+1. Wyświetl MAPE prognozy wieloetapowej:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -342,12 +331,12 @@ jest dzielona przez wartość rzeczywistą.
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Najlepiej, gdy wynik jest niski: pamiętaj, że prognoza z MAPE równym 10 oznacza, że jest ona o 10% niedokładna.
+    Im niższy MAPE, tym lepiej. Jako punkt odniesienia spróbuj przewidywać ostatnie zaobserwowane obciążenie dla wszystkich trzech godzin każdej prognozy. Porównaj błąd tej metody z błędem modelu dla tych samych godzin testowych, analizując osobno każdy horyzont prognozy.
 
-1. Ale jak zawsze, łatwiej jest zobaczyć tego rodzaju miarę dokładności wizualnie, więc zróbmy wykres:
+1. Jak zawsze, taki pomiar dokładności łatwiej ocenić na wykresie, więc go narysujmy:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -358,8 +347,8 @@ jest dzielona przez wartość rzeczywistą.
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -372,21 +361,21 @@ jest dzielona przez wartość rzeczywistą.
     plt.show()
     ```
 
-    ![model szeregów czasowych](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![modelu szeregów czasowych](../../../../translated_images/pl/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Bardzo ładny wykres, pokazujący model o dobrej dokładności. Świetna robota!
+W których miejscach prognoza dobrze odzwierciedla obciążenie, a gdzie nie trafia w szczyt?
 
 ---
 
-## 🚀Wyzwanie
+## 🚀 Wyzwanie
 
-Zgłęb sposoby testowania dokładności modelu szeregów czasowych. W tej lekcji omawiamy MAPE, ale czy istnieją inne metody, które możesz wykorzystać? Zbadaj je i opisz. Pomocny dokument znajdziesz [tutaj](https://otexts.com/fpp2/accuracy.html)
+Poznaj sposoby testowania dokładności modelu szeregów czasowych. W tej lekcji omawiamy MAPE, ale czy można zastosować inne metody? Wyszukaj je i opisz. Przydatny dokument znajdziesz [tutaj](https://otexts.com/fpp2/accuracy.html)
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Przegląd i samodzielna nauka
+## Powtórka i nauka własna
 
-Ta lekcja dotyczy jedynie podstaw prognozowania szeregów czasowych za pomocą ARIMA. Poświęć trochę czasu na pogłębienie wiedzy, przeglądając [to repozytorium](https://microsoft.github.io/forecasting/) i różne typy modeli, aby poznać inne sposoby budowania modeli szeregów czasowych.
+Ta lekcja obejmuje tylko podstawy prognozowania szeregów czasowych za pomocą ARIMA. Poświęć trochę czasu na pogłębienie wiedzy, zagłębiając się w [to repozytorium](https://microsoft.github.io/forecasting/) i jego różne typy modeli, aby poznać inne sposoby tworzenia modeli szeregów czasowych.
 
 ## Zadanie
 
@@ -394,5 +383,7 @@ Ta lekcja dotyczy jedynie podstaw prognozowania szeregów czasowych za pomocą A
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

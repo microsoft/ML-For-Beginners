@@ -1,46 +1,46 @@
-# Bygga maskininlärningslösningar med ansvarsfull AI
+# Bygga lösningar för maskininlärning med ansvarsfull AI
  
-![Sammanfattning av ansvarsfull AI i maskininlärning i en sketchnote](../../../../translated_images/sv/ml-fairness.ef296ebec6afc98a.webp)
+![Sammanfattning av ansvarsfull AI inom maskininlärning i en sketchnote](../../../../translated_images/sv/ml-fairness.ef296ebec6afc98a.webp)
 > Sketchnote av [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Förquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz före lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Introduktion
 
-I denna kursplan kommer du att börja upptäcka hur maskininlärning kan påverka och påverkar våra dagliga liv. Redan nu är system och modeller involverade i dagliga beslutsuppgifter, såsom vårddiagnoser, låneansökningar eller bedrägeribekämpning. Därför är det viktigt att dessa modeller fungerar bra för att ge resultat som går att lita på. Precis som vilken mjukvaruapplikation som helst kommer AI-system att kunna missa förväntningar eller ge oönskade utfall. Därför är det avgörande att kunna förstå och förklara beteendet hos en AI-modell.
+I den här läroplanen börjar du upptäcka hur maskininlärning påverkar och kan påverka våra vardagsliv. Redan nu är system och modeller involverade i dagliga beslut, till exempel diagnoser inom vården, låneansökningar och bedrägeridetektion. Därför är det viktigt att modellerna fungerar väl och ger resultat som går att lita på. Precis som alla programvaror kan AI-system inte leva upp till förväntningarna eller ge oönskade resultat. Därför är det viktigt att kunna förstå och förklara hur en AI-modell fungerar. 
 
-Föreställ dig vad som kan hända när datan du använder för att bygga dessa modeller saknar vissa demografiska grupper, såsom ras, kön, politisk åskådning, religion, eller oproportionerligt representerar sådana grupper. Vad händer när modellens output tolkas som att favorisera vissa demografier? Vad blir konsekvensen för applikationen? Dessutom, vad händer när modellen ger ett skadligt utfall som är skadligt för människor? Vem är ansvarig för AI-systemets beteende? Detta är några frågor vi kommer att utforska i denna kursplan.
+Tänk dig vad som kan hända när data som används för att bygga modellerna saknar vissa demografiska grupper, till exempel utifrån etnicitet, kön, politisk åskådning eller religion, eller när vissa grupper är oproportionerligt representerade. Vad händer om modellens resultat tolkas på ett sätt som gynnar en viss demografisk grupp? Vilka konsekvenser får det för tillämpningen? Och vad händer när modellen ger ett negativt resultat som skadar människor? Vem ansvarar för hur AI-systemet fungerar? Det här är några av frågorna som vi utforskar i den här läroplanen. 
 
-I denna lektion kommer du att:
+I den här lektionen kommer du att: 
 
-- Öka din medvetenhet om vikten av rättvisa i maskininlärning och skador relaterade till rättvisa.
-- Bli bekant med praktiken att utforska avvikare och ovanliga scenarier för att säkerställa pålitlighet och säkerhet.
-- Få förståelse för behovet att stärka alla genom att designa inkluderande system.
-- Utforska hur viktigt det är att skydda integritet och säkerhet för data och människor.
-- Se vikten av att ha en "glaslåda"-metod för att förklara AI-modellernas beteende.
-- Vara medveten om hur ansvarstagande är avgörande för att bygga förtroende i AI-system.
+- Bli mer medveten om vikten av rättvisa inom maskininlärning och om skador som kan uppstå när rättvisan brister.
+- Bekanta dig med hur man undersöker avvikande värden och ovanliga scenarier för att säkerställa tillförlitlighet och säkerhet
+- Förstå behovet av att stärka alla genom att utforma inkluderande system
+- Utforska hur viktigt det är att skydda personers och datas integritet och säkerhet
+- Se vikten av ett transparent arbetssätt för att förklara hur AI-modeller fungerar
+- Tänka på hur viktigt ansvarstagande är för att skapa förtroende för AI-system
 
 ## Förkunskaper
 
-Som förkunskap, ta gärna "Principer för ansvarsfull AI" lärvägen och se videon nedan om ämnet:
+Som förkunskap bör du gå utbildningsvägen ”Principer för ansvarsfull AI” och titta på videon nedan om ämnet:
 
-Lär dig mer om ansvarsfull AI genom att följa denna [Learning Path](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Läs mer om ansvarsfull AI genom att följa den här [utbildningsvägen](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsofts tillvägagångssätt för ansvarsfull AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsofts tillvägagångssätt för ansvarsfull AI")
+[![Microsofts förhållningssätt till ansvarsfull AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klicka på bilden ovan för en video: Microsofts tillvägagångssätt för ansvarsfull AI
+> 🎥 Klicka på bilden ovan för att se en video: Microsofts förhållningssätt till ansvarsfull AI
 
 ## Rättvisa
 
-AI-system bör behandla alla rättvist och undvika att påverka liknande grupper av människor på olika sätt. Till exempel när AI-system ger vägledning om medicinsk behandling, låneansökningar eller anställning, bör de göra samma rekommendationer till alla med liknande symptom, ekonomiska förhållanden eller yrkeskvalifikationer. Var och en av oss bär påvärkande förutfattade meningar som påverkar våra beslut och handlingar. Dessa bias kan synas i den data som används för att träna AI-system. Sådana manipulationer kan ibland ske oavsiktligt. Det är ofta svårt att medvetet veta när man introducerar bias i data.
+AI-system bör behandla alla rättvist och undvika att påverka liknande grupper av människor på olika sätt. När AI-system till exempel ger råd om medicinsk behandling, låneansökningar eller anställning bör de ge samma rekommendationer till personer med liknande symtom, ekonomiska förutsättningar eller yrkesmässiga kvalifikationer. Vi människor bär alla med oss ärvda fördomar som påverkar våra beslut och handlingar. Dessa fördomar kan finnas i data som vi använder för att träna AI-system. Sådan påverkan kan ibland ske oavsiktligt. Det är ofta svårt att medvetet upptäcka när man för in bias i data. 
 
-**"Orättvisa"** inkluderar negativa effekter, eller "skador", för en grupp människor, såsom de definierade utifrån ras, kön, ålder eller funktionshindringssstatus. De huvudsakliga rättvise-relaterade skadorna kan klassificeras som:
+**“Orättvisa”** omfattar negativa konsekvenser, eller ”skador”, för en grupp människor, till exempel grupper som definieras utifrån etnicitet, kön, ålder eller funktionsnedsättning. De viktigaste skadorna som rör rättvisa kan delas in i följande kategorier: 
 
-- **Tilldelning**, om till exempel ett kön eller en etnicitet favoriseras över en annan.
-- **Tjänstekvalitet**. Om du tränar data för ett specifikt scenario men verkligheten är mycket mer komplex, leder det till en dåligt fungerande tjänst. Till exempel en handtvålsdispenser som inte kunde känna av personer med mörk hud. [Referens](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Nedsmakning**. Att orättvist kritisera och märka något eller någon negativt. Till exempel, en bildigenkänningsteknologi som ökända felmärkte bilder på mörkhyade personer som gorillor.
-- **Över- eller undersrepresentation**. Idén är att en viss grupp inte ses i ett visst yrke, och någon tjänst eller funktion som fortsätter att främja detta bidrar till skada.
-- **Stereotyper**. Att associera en viss grupp med förutbestämda egenskaper. Till exempel en språköversättningssystem mellan engelska och turkiska kan ha felaktigheter på grund av ord med stereotyper kopplade till kön.
+- **Fördelning**, om exempelvis ett kön eller en etnisk grupp gynnas framför en annan.
+- **Tjänsternas kvalitet**. Om du tränar modellen på data för ett specifikt scenario, trots att verkligheten är mycket mer komplex, leder det till en tjänst som fungerar dåligt. Ett exempel är en tvåldispenser som inte verkar kunna känna av personer med mörk hud. [Referens](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Nedsättande framställning**. Att orättvist kritisera och stämpla något eller någon. Till exempel stämplade en bildmärkningsteknik beryktat bilder av personer med mörk hud som gorillor.
+- **Över- eller underrepresentation**. Tanken är att en viss grupp inte syns i ett visst yrke, och att alla tjänster eller funktioner som fortsätter att förstärka detta bidrar till skada.
+- **Stereotypisering**. Att koppla en viss grupp till förutbestämda egenskaper. Till exempel kan ett språköversättningssystem mellan engelska och turkiska innehålla felaktigheter på grund av ord med stereotypa könsassociationer.
 
 ![översättning till turkiska](../../../../translated_images/sv/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > översättning till turkiska
@@ -48,107 +48,107 @@ AI-system bör behandla alla rättvist och undvika att påverka liknande grupper
 ![översättning tillbaka till engelska](../../../../translated_images/sv/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > översättning tillbaka till engelska
 
-Vid design och testning av AI-system behöver vi säkerställa att AI är rättvist och inte programmerat att fatta partiska eller diskriminerande beslut, vilket människor också är förbjudna från att göra. Att garantera rättvisa i AI och maskininlärning är fortfarande en komplex socioteknisk utmaning.
+När vi utformar och testar AI-system måste vi säkerställa att AI är rättvis och inte programmeras att fatta partiska eller diskriminerande beslut, sådana som människor också är förbjudna att fatta. Att säkerställa rättvisa inom AI och maskininlärning är fortfarande en komplex socioteknisk utmaning. 
 
-### Pålitlighet och säkerhet
+### Tillförlitlighet och säkerhet
 
-För att bygga förtroende måste AI-system vara pålitliga, säkra och konsekventa under normala och oväntade förhållanden. Det är viktigt att veta hur AI-system kommer att bete sig i olika situationer, särskilt när det gäller avvikare. När man bygger AI-lösningar måste man lägga stor vikt vid hur man hanterar en mängd olika omständigheter som AI-lösningarna kan stöta på. Till exempel måste en självkörande bil prioritera människors säkerhet högst. Därför måste AI:n som driver bilen beakta alla möjliga scenarier som bilen kan möta, såsom natt, åskväder eller snöstormar, barn som springer över vägen, husdjur, vägbyggen etc. Hur väl ett AI-system kan hantera ett brett spektrum av förhållanden pålitligt och säkert speglar nivån av förutseende som dataforskaren eller AI-utvecklaren tog i beaktande vid design eller testning av systemet.
+För att skapa förtroende måste AI-system vara tillförlitliga, säkra och konsekventa under normala och oväntade förhållanden. Det är viktigt att veta hur AI-system kommer att bete sig i olika situationer, särskilt när de stöter på avvikande fall. När man bygger AI-lösningar måste man lägga stor vikt vid hur man ska hantera många olika omständigheter som lösningarna kan komma att möta. En självkörande bil måste till exempel prioritera människors säkerhet. Därför måste AI-systemet som driver bilen ta hänsyn till alla tänkbara scenarier som bilen kan stöta på, till exempel mörker, åskväder eller snöstormar, barn som springer ut på gatan, husdjur, vägarbeten och så vidare. Hur väl ett AI-system på ett tillförlitligt och säkert sätt kan hantera ett brett spektrum av förhållanden speglar hur mycket dataforskaren eller AI-utvecklaren tog hänsyn till under utformningen och testningen av systemet.  
 
-> [🎥 Klicka här för en video: Pålitlighet och säkerhet i AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Klicka här för en video: Tillförlitlighet och säkerhet inom AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Inkludering
 
-AI-system bör utformas för att engagera och stärka alla. Vid design och implementering av AI-system identifierar och åtgärdar dataforskare och AI-utvecklare potentiella hinder i systemet som oavsiktligt kan exkludera människor. Till exempel finns det 1 miljard människor med funktionsnedsättningar runt om i världen. Med AI:s framsteg kan de få tillgång till en mängd information och möjligheter mycket lättare i sitt dagliga liv. Genom att hantera dessa hinder skapas möjligheter att innovativt utveckla AI-produkter med bättre upplevelser som gynnar alla.
+AI-system bör utformas för att engagera och stärka alla. När dataforskare och AI-utvecklare utformar och implementerar AI-system identifierar och åtgärdar de potentiella hinder i systemet som oavsiktligt skulle kunna utestänga människor. Det finns till exempel en miljard människor med funktionsnedsättningar i världen. Med AI:s framsteg kan de lättare få tillgång till ett brett utbud av information och möjligheter i vardagen. Genom att undanröja hindren skapas möjligheter att utveckla innovativa AI-produkter med bättre upplevelser som gynnar alla. 
 
-> [🎥 Klicka här för en video: Inkludering i AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Klicka här för en video: Inkludering inom AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Säkerhet och integritet
+### Säkerhet och integritet 
 
-AI-system bör vara säkra och respektera människors integritet. Människor har mindre förtroende för system som äventyrar deras integritet, information eller liv. Vid träning av maskininlärningsmodeller förlitar vi oss på data för att producera bästa resultat. I detta måste datakällan och dess integritet beaktas. Till exempel, var datan användarskickad eller offentligt tillgänglig? Vidare, när man arbetar med data är det avgörande att utveckla AI-system som kan skydda konfidentiell information och motstå attacker. I takt med att AI blir allt vanligare blir skydd av integritet och säkerhet för viktiga person- och företagsuppgifter mer kritiskt och komplext. Integritets- och datasäkerhetsfrågor kräver särskild uppmärksamhet för AI eftersom tillgång till data är väsentligt för att AI-system ska kunna göra exakta och välinformerade förutsägelser och beslut om människor.
+AI-system bör vara säkra och respektera människors integritet. Människor har mindre förtroende för system som utsätter deras integritet, information eller liv för risker. När vi tränar maskininlärningsmodeller förlitar vi oss på data för att få bästa möjliga resultat. Då måste vi ta hänsyn till datans ursprung och integritet. Har användaren till exempel skickat in uppgifterna, eller är de offentligt tillgängliga? När vi arbetar med data är det dessutom avgörande att utveckla AI-system som kan skydda konfidentiell information och stå emot attacker. I takt med att AI blir allt vanligare blir det allt viktigare och mer komplicerat att skydda integriteten och säkra viktig personlig information och företagsinformation. Frågor om integritet och datasäkerhet kräver särskild uppmärksamhet inom AI, eftersom tillgång till data är avgörande för att AI-system ska kunna göra korrekta och välgrundade förutsägelser och beslut om människor. 
 
-> [🎥 Klicka här för en video: Säkerhet i AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klicka här för en video: Säkerhet inom AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Som bransch har vi gjort stora framsteg inom integritet och säkerhet, mycket drivet av regler som GDPR (Allmän dataskyddsförordning).
-- Ändå måste vi med AI-system erkänna spänningen mellan behovet av mer personlig data för att göra systemen mer personliga och effektiva – och integritet.
-- Precis som med internets uppkomst och uppkopplade datorer ser vi också en stor ökning av antalet säkerhetsproblem relaterade till AI.
-- Samtidigt har vi sett AI användas för att förbättra säkerheten. Som exempel drivs de flesta moderna antivirus-scanners idag av AI-heuristik.
-- Vi måste säkerställa att våra data science-processer harmoniskt integreras med de senaste praxis inom integritet och säkerhet.
+- Som bransch har vi gjort stora framsteg inom integritet och säkerhet, till stor del tack vare regler som GDPR (Allmänna dataskyddsförordningen). 
+- Men med AI-system måste vi erkänna konflikten mellan behovet av mer personuppgifter för att göra systemen mer personliga och effektiva och behovet av integritet. 
+- Precis som när uppkopplade datorer och internet slog igenom ser vi nu också en kraftig ökning av antalet säkerhetsproblem kopplade till AI. 
+- Samtidigt har vi sett hur AI används för att förbättra säkerheten. De flesta moderna antivirusprogram bygger till exempel numera på AI-baserad heuristik. 
+- Vi måste se till att våra datavetenskapliga processer fungerar väl tillsammans med den senaste utvecklingen inom integritet och säkerhet. 
 
 
 ### Transparens
-AI-system bör vara begripliga. En avgörande del av transparens är att förklara beteendet hos AI-system och deras komponenter. Förbättrad förståelse av AI-system kräver att intressenter förstår hur och varför de fungerar så att de kan identifiera potentiella prestandaproblem, säkerhets- och integritetsproblem, bias, exkluderande metoder eller oönskade utfall. Vi tror också att de som använder AI-system bör vara ärliga och öppna om när, varför och hur de väljer att använda dem, samt vilka begränsningar systemen har. Till exempel, om en bank använder ett AI-system för att stödja sina konsumentlånebeslut, är det viktigt att granska resultaten och förstå vilken data som påverkar systemets rekommendationer. Regeringar börjar reglera AI över olika branscher, så dataforskare och organisationer måste kunna förklara om ett AI-system uppfyller regleringskrav, särskilt då det finns oönskade utfall.
+AI-system bör vara begripliga. En viktig del av transparens är att förklara hur AI-system och deras komponenter fungerar. För att öka förståelsen av AI-system behöver intressenterna förstå hur och varför systemen fungerar, så att de kan identifiera potentiella prestandaproblem, säkerhets- och integritetsproblem, bias, exkluderande metoder eller oavsiktliga resultat. Vi anser också att de som använder AI-system bör vara ärliga och öppna med när, varför och hur de väljer att använda systemen, liksom med systemens begränsningar. Om en bank till exempel använder ett AI-system som stöd för beslut om konsumentlån är det viktigt att granska resultaten och förstå vilka data som påverkar systemets rekommendationer. Regeringar börjar reglera AI inom olika branscher, så dataforskare och organisationer måste förklara om ett AI-system uppfyller myndighetskraven, särskilt när resultatet är oönskat. 
 
-> [🎥 Klicka här för en video: Transparens i AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klicka här för en video: Transparens inom AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Eftersom AI-system är så komplexa är det svårt att förstå hur de fungerar och tolka resultaten.
-- Denna brist på förståelse påverkar hur dessa system hanteras, operativsätts och dokumenteras.
-- Denna brist på förståelse påverkar viktigare besluten som fattas med hjälp av resultaten dessa system producerar.
+- Eftersom AI-system är så komplexa är det svårt att förstå hur de fungerar och tolka resultaten. 
+- Denna bristande förståelse påverkar hur systemen hanteras, används i praktiken och dokumenteras. 
+- Ännu viktigare är att denna bristande förståelse påverkar de beslut som fattas utifrån resultaten från systemen. 
 
-### Ansvar
+### Ansvarstagande 
  
-De som designar och lanserar AI-system måste vara ansvariga för hur deras system fungerar. Behovet av ansvarstagande är särskilt viktigt för känslig användning som ansiktsigenkänning. På senare tid har efterfrågan på ansiktsigenkänningsteknologi ökat, särskilt från brottsbekämpande myndigheter som ser teknikens potential i användningar som att hitta försvunna barn. Dessa teknologier skulle dock potentiellt kunna användas av en regering för att sätta medborgarnas grundläggande friheter i riskzonen, till exempel genom att möjliggöra kontinuerlig övervakning av specifika individer. Därför behöver dataforskare och organisationer vara ansvariga för hur deras AI-system påverkar individer eller samhället.
+De som utformar och använder AI-system måste ta ansvar för hur systemen fungerar. Ansvarstagande är särskilt viktigt vid känsliga tillämpningar, som ansiktsigenkänning. På senare tid har efterfrågan på teknik för ansiktsigenkänning ökat, särskilt från brottsbekämpande myndigheter som ser teknikens potential för ändamål som att hitta försvunna barn. Men myndigheter skulle potentiellt kunna använda tekniken för att äventyra medborgarnas grundläggande friheter, till exempel genom att möjliggöra kontinuerlig övervakning av enskilda personer. Därför måste dataforskare och organisationer ta ansvar för hur deras AI-system påverkar individer och samhället.
 
-[![Ledande AI-forskare varnar för massövervakning via ansiktsigenkänning](../../../../translated_images/sv/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsofts tillvägagångssätt för ansvarsfull AI")
+[![Framstående AI-forskare varnar för massövervakning med ansiktsigenkänning](../../../../translated_images/sv/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klicka på bilden ovan för en video: Varningar om massövervakning genom ansiktsigenkänning
+> 🎥 Klicka på bilden ovan för att se en video: Varningar om massövervakning med ansiktsigenkänning 
 
-I slutändan är en av de största frågorna för vår generation, som den första generationen som för AI till samhället, hur vi ska säkerställa att datorer förblir ansvariga inför människor och hur vi ska säkerställa att de som designar datorer förblir ansvariga inför alla andra.
+En av vår generations största frågor är hur vi, som den första generationen som för in AI i samhället, ska se till att datorer förblir ansvariga inför människor och att de som utformar datorer förblir ansvariga inför alla andra.
 
-## Påverkansbedömning
+## Konsekvensbedömning 
 
-Innan du tränar en maskininlärningsmodell är det viktigt att genomföra en påverkansbedömning för att förstå syftet med AI-systemet; vad den tänkta användningen är; var det ska användas; och vem som kommer interagera med systemet. Detta är hjälpsamt för granskare eller testare som utvärderar systemet att veta vilka faktorer de ska ta hänsyn till vid identifiering av potentiella risker och förväntade konsekvenser.
+Innan en maskininlärningsmodell tränas är det viktigt att göra en konsekvensbedömning för att förstå AI-systemets syfte, den avsedda användningen, var systemet ska användas och vilka som kommer att interagera med det. Detta är användbart för granskare(i plural) eller testare som utvärderar systemet, så att de vet vilka faktorer de ska ta hänsyn till när de identifierar potentiella risker och förväntade konsekvenser.
 
-Följande är fokusområden vid genomförande av en påverkansbedömning:
+Följande områden bör stå i fokus när en konsekvensbedömning görs:
 
-* **Negativ påverkan på individer**. Att vara medveten om eventuella begränsningar eller krav, otillåten användning eller kända begränsningar som hindrar systemets prestanda är avgörande för att säkerställa att systemet inte används på ett sätt som kan skada individer.
-* **Datakrav**. Att få en förståelse för hur och var systemet kommer att använda data gör det möjligt för granskare att undersöka eventuella datakrav som man behöver ta hänsyn till (t.ex. GDPR- eller HIPAA-regler). Dessutom undersöka om källa eller mängd av data är tillräcklig för träning.
-* **Sammanfattning av påverkan**. Samla en lista över potentiella skador som kan uppstå vid användning av systemet. Under hela ML-livscykeln, granska om de identifierade problemen mildras eller åtgärdas.
-* **Tillämpliga mål** för var och en av de sex kärnprinciperna. Utvärdera om målen från varje princip uppfylls och om det finns några luckor.
-
-
-## Felsökning med ansvarsfull AI
-
-Precis som vid felsökning av en mjukvaruapplikation är felsökning av ett AI-system en nödvändig process för att identifiera och lösa problem i systemet. Det finns många faktorer som kan påverka att en modell inte presterar som förväntat eller ansvarsfullt. De flesta traditionella mått på modellprestanda är kvantitativa sammanlagda mått på modellens prestation, vilket inte är tillräckligt för att analysera hur en modell bryter mot principerna för ansvarsfull AI. Dessutom är en maskininlärningsmodell en svart låda som gör det svårt att förstå vad som driver dess resultat eller ge förklaring när den gör ett misstag. Senare i denna kurs kommer vi att lära oss hur man använder Responsible AI-instrumentpanelen för att felsöka AI-system. Instrumentpanelen erbjuder ett helhetsverktyg för dataforskare och AI-utvecklare att utföra:
-
-* **Felanalyser**. För att identifiera felens fördelning i modellen som kan påverka systemets rättvisa eller pålitlighet.
-* **Modellöversikt**. För att upptäcka var det finns skillnader i modellens prestanda över olika datakoherter.
-* **Dataanalys**. För att förstå datadistributionen och identifiera eventuell bias i data som kan leda till frågor kring rättvisa, inkludering och pålitlighet.
-* **Modellförklarbarhet**. För att förstå vad som påverkar eller styr modellens förutsägelser. Detta hjälper till att förklara modellens beteende, vilket är viktigt för transparens och ansvarstagande.
+* **Negativ påverkan på individer**.  Det är viktigt att känna till eventuella begränsningar eller krav, användningsområden som inte stöds eller kända begränsningar som försämrar systemets prestanda, så att systemet inte används på ett sätt som kan skada individer.
+* **Datakrav**.  Om granskare förstår hur och var systemet kommer att använda data kan de undersöka vilka datakrav de behöver vara uppmärksamma på (t.ex. dataskyddsregler som GDPR eller HIPAA). Undersök också om datakällan eller datamängden är tillräcklig för träningen.
+* **Sammanfattning av konsekvenser**.  Sammanställ en lista över potentiella skador som kan uppstå vid användning av systemet. Under hela ML-livscykeln bör man granska om de identifierade problemen har begränsats eller åtgärdats.
+* **Tillämpliga mål** för var och en av de sex grundprinciperna. Bedöm om målen för varje princip uppfylls och om det finns några brister.
 
 
-## 🚀 Utmaning
+## Felsökning med ansvarsfull AI  
+
+Precis som vid felsökning av ett program är felsökning av ett AI-system en nödvändig process för att identifiera och lösa problem i systemet. Många faktorer kan göra att en modell inte fungerar som förväntat eller på ett ansvarsfullt sätt. De flesta traditionella mått på modellprestanda är kvantitativa sammanfattningar av modellens prestanda, vilket inte räcker för att analysera hur en modell bryter mot principerna för ansvarsfull AI. Dessutom är en maskininlärningsmodell en svart låda, vilket gör det svårt att förstå vad som ligger bakom resultatet eller förklara varför modellen gör fel. Senare i kursen lär vi oss att använda instrumentpanelen för ansvarsfull AI för att felsöka AI-system. Instrumentpanelen ger dataforskare och AI-utvecklare ett heltäckande verktyg för att utföra följande:
+
+* **Felanalys**.  Identifiera hur modellens fel är fördelade och hur det kan påverka systemets rättvisa eller tillförlitlighet.
+* **Modellöversikt**. Upptäcka var det finns skillnader i modellens prestanda mellan olika datagrupper.
+* **Dataanalys**.  Förstå datafördelningen och identifiera eventuell bias i data som kan leda till problem med rättvisa, inkludering och tillförlitlighet.
+* **Modelltolkning**. Förstå vad som påverkar modellens förutsägelser. Det hjälper till att förklara hur modellen fungerar, vilket är viktigt för transparens och ansvarstagande.
+
+
+## 🚀 Utmaning 
  
-För att förhindra att skador uppstår från början borde vi:
+För att förebygga att skador uppstår från första början bör vi: 
 
-- ha en mångfald av bakgrunder och perspektiv bland de som arbetar med systemen
-- investera i dataset som speglar vår samhälls mångfald
-- utveckla bättre metoder under hela maskininlärningslivscykeln för att upptäcka och rätta till ansvars- och AI-relaterade brister när de uppstår
+- se till att personerna som arbetar med systemen har varierande bakgrunder och perspektiv 
+- investera i datauppsättningar som speglar mångfalden i vårt samhälle 
+- utveckla bättre metoder genom hela maskininlärningens livscykel för att upptäcka och korrigera oansvarig AI när det förekommer 
 
-Tänk på verkliga scenarier där en modells opålitlighet är uppenbar vid modellbygge och användning. Vad mer bör vi beakta?
+Tänk på verkliga situationer där det tydligt framgår att en modell inte är tillförlitlig när den byggs och används. Vad mer bör vi ta hänsyn till? 
 
-## [Efter-quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Granskning & Självstudier
+## Repetition och självstudier 
  
-I denna lektion har du lärt dig grunderna i begreppen rättvisa och orättvisa inom maskininlärning.
+I den här lektionen har du lärt dig grunderna i begreppen rättvisa och orättvisa inom maskininlärning.  
  
-Titta på denna workshop för att fördjupa dig i ämnena:
+Titta på den här workshopen för att fördjupa dig i ämnena: 
 
-- Mot ansvarsfull AI: Förverkliga principer i praktiken av Besmira Nushi, Mehrnoosh Sameki och Amit Sharma
+- Mot ansvarsfull AI: från principer till praktik av Besmira Nushi, Mehrnoosh Sameki och Amit Sharma
 
-[![Responsible AI Toolbox: Ett open-source ramverk för att bygga ansvarsfull AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Ett open-source ramverk för att bygga ansvarsfull AI")
+[![Responsible AI Toolbox: Ett ramverk med öppen källkod för att bygga ansvarsfull AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klicka på bilden ovan för en video: RAI Toolbox: Ett open-source ramverk för att bygga ansvarsfull AI av Besmira Nushi, Mehrnoosh Sameki och Amit Sharma
+> 🎥 Klicka på bilden ovan för att se en video: RAI Toolbox: Ett ramverk med öppen källkod för att bygga ansvarsfull AI av Besmira Nushi, Mehrnoosh Sameki och Amit Sharma
 
 Läs också: 
 
-- Microsofts RAI resurscenter: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsofts resurscenter för ansvarsfull AI: [Resurser om ansvarsfull AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsofts FATE forskargrupp: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Microsofts forskargrupp för FATE: [FATE: Rättvisa, ansvarsskyldighet, transparens och etik inom AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 RAI Toolbox: 
 
-- [Responsible AI Toolbox GitHub-förråd](https://github.com/microsoft/responsible-ai-toolbox)
+- [GitHub-lagringsplatsen för Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
 
 Läs om Azure Machine Learnings verktyg för att säkerställa rättvisa:
 

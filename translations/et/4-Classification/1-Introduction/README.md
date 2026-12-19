@@ -1,67 +1,67 @@
-# Sissejuhatus klassifikatsiooni
+# Sissejuhatus klassifitseerimisse
 
-Nendes neljas õppetunnis uurid klassikalise masinõppe põhivaldkonda - _klassifikatsiooni_. Vaatame erinevate klassifikatsioonialgoritmide kasutamist andmekogumiga, mis käsitleb Aasia ja India suurepäraseid kööke. Loodetavasti oled näljane!
+Nendes neljas õppetükis tutvud masinõppe ühe põhiteemaga – _klassifitseerimisega_. Vaatame läbi mitmesuguste klassifitseerimisalgoritmide kasutamise Aasia ja India suurepäraste köökide andmestikuga. Loodetavasti läheb kõht tühjaks!
 
-![ainult näpuotsaga!](../../../../translated_images/et/pinch.1b035ec9ba7e0d40.webp)
+![ainult näpuotsatäis!](../../../../translated_images/et/pinch.1b035ec9ba7e0d40.webp)
 
-> Tähista pan-Aasia kööke nendes õppetundides! Pilt: [Jen Looper](https://twitter.com/jenlooper)
+> Tähistame neis õppetükkides Aasia köökide mitmekesisust! Pildi autor [Jen Looper](https://twitter.com/jenlooper)
 
-Klassifikatsioon on [juhendatud õppe](https://wikipedia.org/wiki/Supervised_learning) vorm, mis sarnaneb paljuski regressioonitehnikatega. Kui masinõpe seisneb väärtuste või nimede ennustamises andmekogumite abil, siis klassifikatsioon jaguneb üldiselt kahte rühma: _binaarne klassifikatsioon_ ja _mitmeklassiline klassifikatsioon_.
+Klassifitseerimine on üks [juhendatud õppe](https://wikipedia.org/wiki/Supervised_learning) vorm, millel on regressioonimeetoditega palju ühist. Kui masinõppe eesmärk on andmestike abil väärtusi või objektide nimetusi ennustada, jaguneb klassifitseerimine üldjuhul kahte rühma: _binaarne klassifitseerimine_ ja _mitmeklassiline klassifitseerimine_.
 
-[![Sissejuhatus klassifikatsiooni](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Sissejuhatus klassifikatsiooni")
+[![Sissejuhatus klassifitseerimisse](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot: MIT-i John Guttag tutvustab klassifikatsiooni
+> 🎥 Video vaatamiseks klõpsa ülaloleval pildil: MIT-i John Guttag tutvustab klassifitseerimist
 
-Pea meeles:
+Tuleta meelde:
 
-- **Lineaarne regressioon** aitas sul ennustada muutujate vahelisi seoseid ja teha täpseid prognoose, kuhu uus andmepunkt selle joone suhtes paigutub. Näiteks võisid ennustada _kõrvitsa hinda septembris vs. detsembris_.
-- **Logistiline regressioon** aitas sul avastada "binaarseid kategooriaid": selle hinnapunkti juures, _kas kõrvits on oranž või mitte-oranž_?
+- **Lineaarne regressioon** aitas sul ennustada muutujatevahelisi seoseid ja määrata täpselt, kuhu uus andmepunkt selle joone suhtes paikneb. Nii said näiteks ennustada, _mis hinnaga võiks kõrvits olla septembris ja mis hinnaga detsembris_, näiteks.
+- **Logistiline regressioon** aitas sul leida „binaarseid kategooriaid”: kas selle hinna juures _on see kõrvits oranž või mitteoranž_?
 
-Klassifikatsioon kasutab erinevaid algoritme, et määrata andmepunkti silt või klass. Töötame selle köögiandmetega, et näha, kas koostisosade rühma jälgides suudame kindlaks teha selle päritoluköögi.
+Klassifitseerimine kasutab mitmesuguseid algoritme, et määrata andmepunkti märgend või klass. Uurime seda köögiandmestikku ja vaatame, kas saame koostisosade kogumi põhjal kindlaks teha, millise köögi juurde see kuulub.
 
-## [Eel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengueelne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [See õppetund on saadaval ka R-is!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [See õppetund on saadaval R-is!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Sissejuhatus
 
-Klassifikatsioon on üks masinõppe teadlase ja andmeteadlase põhitegevusi. Alates binaarse väärtuse ("kas see e-kiri on rämpspost või mitte?") lihtsast klassifikatsioonist kuni keeruka pildiklassifikatsiooni ja segmentatsioonini arvutinägemise abil, on alati kasulik andmeid klassidesse sorteerida ja neilt küsimusi küsida.
+Klassifitseerimine on masinõppe uurijate ja andmeteadlaste üks põhitegevusi. Alates binaarse väärtuse lihtsast klassifitseerimisest („kas see meil on rämpspost või mitte?”)kuni keeruka piltide klassifitseerimise ja segmenteerimiseni arvutinägemise abil on andmete klassidesse sortimise ja nende kohta küsimuste esitamise oskus alati kasulik.
 
-Teaduslikumalt öeldes loob sinu klassifikatsioonimeetod ennustava mudeli, mis võimaldab kaardistada sisendmuutujate ja väljundmuutujate vahelisi seoseid.
+Teaduslikumalt sõnastades loob sinu klassifitseerimismeetod ennustusmudeli, mis võimaldab kaardistada sisendmuutujate ja väljundmuutujate vahelisi seoseid.
 
-![binaarne vs. mitmeklassiline klassifikatsioon](../../../../translated_images/et/binary-multiclass.b56d0c86c81105a6.webp)
+![binaarne ja mitmeklassiline klassifitseerimine](../../../../translated_images/et/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Binaarsed vs. mitmeklassilised probleemid, mida klassifikatsioonialgoritmid peavad lahendama. Infograafika: [Jen Looper](https://twitter.com/jenlooper)
+> Binaarsed ja mitmeklassilised probleemid, millega klassifitseerimisalgoritmid tegelevad. Infograafika autor [Jen Looper](https://twitter.com/jenlooper)
 
-Enne kui alustame andmete puhastamise, visualiseerimise ja ML-ülesannete ettevalmistamise protsessi, õpime veidi erinevaid viise, kuidas masinõpet saab kasutada andmete klassifitseerimiseks.
+Enne andmete puhastamist, visualiseerimist ja masinõppeülesanneteks ettevalmistamist tutvume veidi lähemalt eri viisidega, kuidas masinõpet andmete klassifitseerimiseks kasutada saab.
 
-Klassifikatsioon, mis on tuletatud [statistikast](https://wikipedia.org/wiki/Statistical_classification), kasutab klassikalise masinõppe raames tunnuseid, nagu `smoker`, `weight` ja `age`, et määrata _tõenäosust X haiguse tekkeks_. Juhendatud õppe tehnikana, mis sarnaneb varasemate regressiooniharjutustega, on sinu andmed märgistatud ja ML-algoritmid kasutavad neid silte, et klassifitseerida ja ennustada andmekogumi klasse (või 'tunnuseid') ning määrata need rühma või tulemusse.
+Tuletatud [statistikast](https://wikipedia.org/wiki/Statistical_classification), klassikalises masinõppes kasutatakse klassifitseerimiseks tunnuseid, näiteks `smoker`, `weight`, ja `age` et määrata _tõenäosust haigestuda X-i_. Sarnaselt varem tehtud regressiooniharjutustele on see juhendatud õppe meetod: andmed on märgendatud ning masinõppe algoritmid kasutavad neid märgendeid klasside määramiseks ja ennustamiseks (ehk andmestiku „tunnuseid”) ning nende rühma või tulemusega seostamiseks.
 
-✅ Kujuta hetkeks ette andmekogumit köökide kohta. Mida võiks mitmeklassiline mudel vastata? Mida võiks binaarne mudel vastata? Mis siis, kui tahaksid kindlaks teha, kas antud köök kasutab tõenäoliselt lambaläätse? Mis siis, kui tahaksid näha, kas saad kingitud toidukotist, mis sisaldab tähtaniisi, artišokki, lillkapsast ja mädarõigast, valmistada tüüpilise India roa?
+✅ Mõtle korraks köökide andmestikule. Millistele küsimustele saaks mitmeklassiline mudel vastata? Millistele küsimustele saaks vastata binaarne mudel? Mis siis, kui sooviksid kindlaks teha, kas mõnes köögis kasutatakse tõenäoliselt lambaläätse? Mis siis, kui tahaksid teada, kas tähtaniisi, artišokkide, lillkapsa ja mädarõikaga toidukotist saaks valmistada tüüpilise India roa?
 
-[![Hullud müstilised korvid](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Hullud müstilised korvid")
+[![Hullud salapärased korvid](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Klõpsa ülaloleval pildil, et vaadata videot. Saate 'Chopped' kogu idee seisneb 'müstilises korvis', kus kokad peavad valmistama roa juhuslikult valitud koostisosadest. Kindlasti aitaks ML-mudel!
+> 🎥 Video vaatamiseks klõpsa ülaloleval pildil. Saate „Chopped” kogu idee keerleb „salapärase korvi” ümber, milles olevatest juhuslikest koostisosadest peavad kokad mõne roa valmistama. Kindlasti oleks masinõppemudel abiks olnud!
 
-## Tere, 'klassifikaator'
+## Tere, „klassifitseerija”!
 
-Küsimus, mida tahame selle köögiandmekogumi kohta küsida, on tegelikult **mitmeklassiline küsimus**, kuna meil on mitu võimalikku rahvuskööki, millega töötada. Arvestades koostisosade kogumit, millisesse nendest paljudest klassidest andmed sobivad?
+Küsimus, mida selle köökide andmestiku kohta esitada tahame, on tegelikult **mitmeklassiline küsimus**, sest meil on mitu võimalikku rahvuskööki, millega töötada. Millisesse neist klassidest kuulub koostisosade kogum?
 
-Scikit-learn pakub mitmeid erinevaid algoritme andmete klassifitseerimiseks, sõltuvalt probleemist, mida soovid lahendada. Järgmistes kahes õppetunnis õpid mitmeid neist algoritmidest.
+Scikit-learn pakub andmete klassifitseerimiseks mitut eri algoritmi, mille valik sõltub lahendatavast probleemist. Järgmises kahes õppetükis tutvud neist algoritmidest mitmega.
 
-## Harjutus - puhasta ja tasakaalusta oma andmed
+## Harjutus – andmete puhastamine ja tasakaalustamine
 
-Esimene ülesanne enne projekti alustamist on andmete puhastamine ja **tasakaalustamine**, et saada paremaid tulemusi. Alusta kaustas oleva tühja _notebook.ipynb_ failiga.
+Enne projektiga alustamist tuleb kõigepealt andmed puhastada ja uurida, kuidas neid **tasakaalustada** Alusta selle kausta juurkaustas olevast tühjast failist _notebook.ipynb_ .
 
-Esimene asi, mida installida, on [imblearn](https://imbalanced-learn.org/stable/). See on Scikit-learn pakett, mis võimaldab sul andmeid paremini tasakaalustada (õpid sellest ülesandest rohkem hetkega).
+Kõigepealt tuleb paigaldada [imblearn](https://imbalanced-learn.org/stable/). See on Scikit-learni pakett, mis aitab sul andmeid paremini tasakaalustada (saad selle ülesande kohta veidi aja pärast rohkem teada).
 
-1. `imblearn`i installimiseks käivita `pip install` järgmiselt:
+1. Paigaldamiseks `imblearn`käivita `pip install`, näiteks nii:
 
     ```python
     pip install imblearn
     ```
 
-1. Impordi paketid, mida vajad andmete importimiseks ja visualiseerimiseks, samuti impordi `SMOTE` `imblearn`ist.
+1. Impordi andmete importimiseks ja visualiseerimiseks vajalikud paketid ning impordi ka `SMOTE` paketist `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Esimene asi, mida installida, on [imblearn](https://imbalanced-learn.org/stable/
     from imblearn.over_sampling import SMOTE
     ```
 
-    Nüüd oled valmis andmeid importima.
+    Nüüd saad andmeid lugema asuda.
 
-1. Järgmine ülesanne on andmete importimine:
+1. Järgmisena impordime andmed:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   `read_csv()` abil loetakse csv-faili _cusines.csv_ sisu ja paigutatakse see muutujasse `df`.
+   Kasutades `read_csv()` loetakse CSV-faili sisu _cusines.csv_ ja salvestatakse see muutujasse `df`.
 
 1. Kontrolli andmete kuju:
 
@@ -87,7 +87,7 @@ Esimene asi, mida installida, on [imblearn](https://imbalanced-learn.org/stable/
     df.head()
     ```
 
-   Esimesed viis rida näevad välja sellised:
+   Esimesed viis rida näevad välja nii:
 
     ```output
     |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
@@ -99,13 +99,13 @@ Esimene asi, mida installida, on [imblearn](https://imbalanced-learn.org/stable/
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Saa andmete kohta infot, kutsudes `info()`:
+1. Selle andmestiku kohta teabe saamiseks kutsu välja `info()`:
 
     ```python
     df.info()
     ```
 
-    Väljund sarnaneb:
+    Väljund näeb välja nii:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,11 +115,11 @@ Esimene asi, mida installida, on [imblearn](https://imbalanced-learn.org/stable/
     memory usage: 7.2+ MB
     ```
 
-## Harjutus - köökide tundmaõppimine
+## Harjutus – köökide tundmaõppimine
 
-Nüüd muutub töö huvitavamaks. Uurime andmete jaotust köökide kaupa.
+Nüüd läheb töö huvitavamaks. Uurime andmete jaotust köökide kaupa 
 
-1. Joonista andmed ribadena, kutsudes `barh()`:
+1. Joonista andmed tulpdiagrammina, kutsudes välja `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
@@ -127,9 +127,9 @@ Nüüd muutub töö huvitavamaks. Uurime andmete jaotust köökide kaupa.
 
     ![köögiandmete jaotus](../../../../translated_images/et/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Kööke on piiratud arv, kuid andmete jaotus on ebaühtlane. Saad selle parandada! Enne seda uurime veidi rohkem.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Uuri, kui palju andmeid on saadaval köögi kohta, ja prindi see välja:
+1. Vaata, kui palju andmeid on iga köögi kohta, ja kuva tulemus:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Nüüd muutub töö huvitavamaks. Uurime andmete jaotust köökide kaupa.
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Väljund näeb välja selline:
+    väljund näeb välja nii:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Nüüd muutub töö huvitavamaks. Uurime andmete jaotust köökide kaupa.
     korean df: (799, 385)
     ```
 
-## Koostisosade avastamine
+## Koostisosade uurimine
 
-Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpilised koostisosad köögi kaupa. Peaksid eemaldama korduvad andmed, mis tekitavad segadust köökide vahel, nii et uurime seda probleemi.
+Nüüd saad andmeid põhjalikumalt uurida ja leida, millised koostisosad on igale köögile tüüpilised. Puhasta andmed korduvatest koostisosadest, mis tekitavad köökide vahel segadust. Tutvume selle probleemiga.
 
-1. Loo Pythonis funktsioon `create_ingredient()`, et luua koostisosade andmeraam. See funktsioon alustab ebaolulise veeru eemaldamisega ja sorteerib koostisosad nende arvu järgi:
+1. Loo funktsioon `create_ingredient()` Pythonis koostisosade andmeraami loomiseks. Funktsioon eemaldab esmalt kasutu veeru ja järjestab seejärel koostisosad nende esinemissageduse järgi:
 
     ```python
     def create_ingredient_df(df):
@@ -170,9 +170,9 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
         return ingredient_df
     ```
 
-   Nüüd saad selle funktsiooni abil aimu kümnest kõige populaarsemast koostisosast köögi kaupa.
+   Nüüd saad selle funktsiooni abil välja selgitada iga köögi kümme kõige populaarsemat koostisosa.
 
-1. Kutsu `create_ingredient()` ja joonista see, kutsudes `barh()`:
+1. Kutsu välja `create_ingredient()` ja joonista tulemus, kutsudes välja `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
@@ -181,7 +181,7 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
 
     ![tai](../../../../translated_images/et/thai.0269dbab2e78bd38.webp)
 
-1. Tee sama jaapani andmete jaoks:
+1. Tee sama Jaapani andmetega:
 
     ```python
     japanese_ingredient_df = create_ingredient_df(japanese_df)
@@ -190,7 +190,7 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
 
     ![jaapani](../../../../translated_images/et/japanese.30260486f2a05c46.webp)
 
-1. Nüüd hiina koostisosade jaoks:
+1. Järgmisena Hiina koostisosad:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
@@ -199,7 +199,7 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
 
     ![hiina](../../../../translated_images/et/chinese.e62cafa5309f111a.webp)
 
-1. Joonista india koostisosad:
+1. Joonista India koostisosad:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
@@ -208,7 +208,7 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
 
     ![india](../../../../translated_images/et/indian.2c4292002af1a1f9.webp)
 
-1. Lõpuks joonista korea koostisosad:
+1. Lõpuks joonista Korea koostisosad:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
@@ -217,9 +217,9 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
 
     ![korea](../../../../translated_images/et/korean.4a4f0274f3d9805a.webp)
 
-1. Nüüd eemalda kõige levinumad koostisosad, mis tekitavad segadust erinevate köökide vahel, kutsudes `drop()`:
+1. Nüüd eemalda kõige tavalisemad koostisosad, mis tekitavad eri köökide vahel segadust, kutsudes välja `drop()`: 
 
-   Kõigile meeldib riis, küüslauk ja ingver!
+   Kõigile meeldivad riis, küüslauk ja ingver!
 
     ```python
     feature_df= df.drop(['cuisine','Unnamed: 0','rice','garlic','ginger'], axis=1)
@@ -227,27 +227,29 @@ Nüüd saad sügavamale andmetesse kaevuda ja teada saada, millised on tüüpili
     feature_df.head()
     ```
 
-## Tasakaalusta andmekogum
+## Andmestiku tasakaalustamine
 
-Nüüd, kui oled andmed puhastanud, kasuta [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Synthetic Minority Over-sampling Technique" - et neid tasakaalustada.
+Nüüd, kui oled andmed puhastanud, kasuta [SMOTE-t](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) – „Synthetic Minority Over-sampling Technique” ehk sünteetilist vähemusklassi ülevalimitamist –, et andmestik tasakaalustada.
 
-1. Kutsu `fit_resample()`, see strateegia genereerib uusi näidiseid interpolatsiooni teel.
+See on vaid demonstratsioon: salvestame puhastatud algandmed, mitte need sünteetilised näited. Järgmistes õppetükkides jaga andmed kõigepealt osadeks ja rakenda SMOTE-t ainult treeningandmestikule. Ülevalim enne andmete jagamist lekib teavet treening- ja testandmete vahel ning võib hindamistulemusi kunstlikult suurendada. Testandmestik peaks sisaldama ainult algseid näiteid nende loomuliku klassijaotusega. Ristvalideerimiseks kasuta `imblearn` konveierit, et SMOTE töötaks ainult igas treeningjaotises.
+
+1. Kutsu välja `fit_resample()`, see strateegia loob interpoleerimise teel uusi näiteid.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Andmete tasakaalustamine annab paremaid tulemusi nende klassifitseerimisel. Mõtle binaarsele klassifikatsioonile. Kui enamik sinu andmetest kuulub ühte klassi, ennustab ML-mudel seda klassi sagedamini, lihtsalt seetõttu, et selle kohta on rohkem andmeid. Andmete tasakaalustamine eemaldab selle tasakaalustamatuse.
+    Andmete tasakaalustamine annab klassifitseerimisel parema tulemuse. Mõtle binaarsele klassifitseerimisele. Kui suurem osa sinu andmetest kuulub ühte klassi, ennustab masinõppemudel seda klassi sagedamini lihtsalt seetõttu, et selle kohta on rohkem andmeid. Tasakaalustamine parandab andmete viltust jaotust ning aitab seda ebavõrdsust vähendada. 
 
-1. Nüüd saad kontrollida silte koostisosa kohta:
+1. Nüüd saad kontrollida koostisosade kaupa märgendite arvu:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Väljund näeb välja selline:
+    Väljund näeb välja nii:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Nüüd, kui oled andmed puhastanud, kasuta [SMOTE](https://imbalanced-learn.org/
     Name: cuisine, dtype: int64
     ```
 
-    Andmed on kenad ja puhtad, tasakaalustatud ja väga maitsvad!
+    Andmed on kenasti puhastatud ja tasakaalustatud ning näevad väga isuäratavad välja! 
 
-1. Viimane samm on salvestada tasakaalustatud andmed, sealhulgas sildid ja tunnused, uude andmeraami, mida saab eksportida faili:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Võid andmeid veel kord vaadata, kasutades `transformed_df.head()` ja `transformed_df.info()`. Salvesta nende andmete koopia, et kasutada tulevastes õppetundides:
+1. Viimase sammuna ühenda algsed märgendid ja puhastatud tunnused, jättes tasakaalustamata andmed hilisemate õppetükkide jaoks alles:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    See värske CSV-fail on nüüd leitav juurandmete kaustas.
+1. Andmeid saad veel kord vaadata, kasutades `cleaned_df.head()` ja `cleaned_df.info()`. Salvesta neist koopia hilisemates õppetükkides kasutamiseks:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Selle värske CSV-faili leiad nüüd andmekausta juurkaustast.
 
 ---
 
-## 🚀Väljakutse
+## 🚀 Väljakutse
 
-See õppekava sisaldab mitmeid huvitavaid andmekogumeid. Uuri `data` kaustu ja vaata, kas mõni sisaldab andmekogumeid, mis sobiksid binaarseks või mitmeklassiliseks klassifikatsiooniks? Milliseid küsimusi küsiksid selle andmekogumi kohta?
+Selles õppekavas on mitu huvitavat andmestikku. Uuri `data` kaustu ja vaata, kas neis leidub binaarseks või mitmeklassiliseks klassifitseerimiseks sobivaid andmestikke. Milliseid küsimusi sa nende andmete kohta esitaksid?
 
-## [Järel-loengu viktoriin](https://ff-quizzes.netlify.app/en/ml/)
+## [Loengujärgne viktoriin](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Ülevaade ja iseseisev õppimine
+## Kordamine ja iseseisev õppimine
 
-Uuri SMOTE API-d. Millisteks kasutusjuhtudeks see kõige paremini sobib? Milliseid probleeme see lahendab?
+Tutvu SMOTE API-ga. Millisteks kasutusjuhtudeks see kõige paremini sobib? Milliseid probleeme see lahendab?
 
-## Ülesanne
+## Ülesanne 
 
-[Uuri klassifikatsioonimeetodeid](assignment.md)
+[Tutvu klassifitseerimismeetoditega](assignment.md)
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

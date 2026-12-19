@@ -1,14 +1,16 @@
-# Studieren Sie die Solver
+# Die Solver untersuchen
 ## Anweisungen
 
-In dieser Lektion haben Sie die verschiedenen Solver kennengelernt, die Algorithmen mit einem maschinellen Lernprozess kombinieren, um ein genaues Modell zu erstellen. Gehen Sie die im Unterricht aufgeführten Solver durch und wählen Sie zwei aus. Vergleichen und kontrastieren Sie diese beiden Solver in Ihren eigenen Worten. Welche Art von Problem lösen sie? Wie arbeiten sie mit verschiedenen Datenstrukturen? Warum würden Sie einen gegenüber dem anderen bevorzugen? 
+In dieser Lektion hast du die verschiedenen Solver kennengelernt, die Algorithmen mit einem maschinellen Lernprozess kombinieren, um ein präzises Modell zu erstellen. Gehe die in der Lektion aufgeführten Solver durch und wähle zwei aus. Vergleiche diese beiden Solver in eigenen Worten und arbeite ihre Gemeinsamkeiten und Unterschiede heraus. Welche Art von Problem lösen sie? Wie arbeiten sie mit verschiedenen Datenstrukturen? Warum würdest du den einen dem anderen vorziehen? 
 ## Bewertungskriterien
 
-| Kriterien | Vorbildlich                                                                                   | Angemessen                                      | Verbesserungswürdig          |
-| --------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------- | ---------------------------- |
-|           | Eine .doc-Datei wird mit zwei Absätzen vorgelegt, die jeden Solver durchdacht vergleichen.    | Eine .doc-Datei wird mit nur einem Absatz vorgelegt | Die Aufgabe ist unvollständig |
+| Kriterien | Ausgezeichnet                                                                                      | Ausreichend                                         | Verbesserungsbedarf            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | Eine .doc-Datei mit zwei Absätzen – je einem zu jedem Solver – wird vorgelegt. Die Solver werden darin durchdacht miteinander verglichen. | Eine .doc-Datei mit nur einem Absatz wird vorgelegt. | Die Aufgabe ist unvollständig. |
 
 ---
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner ursprünglichen Sprache sollte als maßgebliche Quelle betrachtet werden. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

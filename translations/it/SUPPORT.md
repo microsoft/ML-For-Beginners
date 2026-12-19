@@ -1,20 +1,24 @@
-# Supporto
-## Come segnalare problemi e ottenere aiuto  
+# Assistenza
+## Come segnalare problemi e ottenere assistenza  
 
-Prima di segnalare un problema, consulta la nostra [Guida alla Risoluzione dei Problemi](TROUBLESHOOTING.md) per soluzioni ai problemi comuni relativi all'installazione, configurazione e utilizzo delle lezioni.
+Prima di aprire una segnalazione, consulta la nostra [Guida alla risoluzione dei problemi](TROUBLESHOOTING.md) per trovare soluzioni ai problemi più comuni relativi all'installazione, alla configurazione e all'esecuzione delle lezioni.
 
-Questo progetto utilizza GitHub Issues per tracciare bug e richieste di funzionalità. Cerca tra i problemi esistenti prima di aprirne uno nuovo per evitare duplicati. Per nuovi problemi, segnalare il bug o la richiesta di funzionalità come un nuovo Issue.
+Questo progetto usa GitHub Issues per tenere traccia di bug e richieste di funzionalità. Cerca tra le 
+segnalazioni prima di aprirne di nuove per evitare duplicati. Per le nuove segnalazioni, invia la segnalazione di bug o 
+richiesta di funzionalità come una nuova segnalazione.
 
-Per aiuto e domande sull'utilizzo di questo progetto, puoi anche:
-- Consultare la [Guida alla Risoluzione dei Problemi](TROUBLESHOOTING.md)
-- Visitare il nostro [canale Discord Discussions #ml-for-beginners](https://aka.ms/foundry/discord)
-- Segnalare un problema
+Per assistenza e domande sull'utilizzo di questo progetto, puoi anche:
+- Consulta la [Guida alla risoluzione dei problemi](TROUBLESHOOTING.md)
+- Visita le nostre [Discord Discussions #canale ml-for-beginners](https://aka.ms/foundry/discord)
+- Apri una segnalazione
 
-## Politica di Supporto Microsoft  
+## Criteri di supporto Microsoft  
 
 Il supporto per questo repository è limitato alle risorse elencate sopra.
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un esperto umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

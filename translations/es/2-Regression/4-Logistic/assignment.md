@@ -1,16 +1,17 @@
-# Reintentando algo de Regresión
+# Volviendo a probar algunas regresiones
 
 ## Instrucciones
 
-En la lección, utilizaste un subconjunto de los datos de calabazas. Ahora, regresa a los datos originales e intenta usar todos ellos, limpiados y estandarizados, para construir un modelo de Regresión Logística.
-
+En la lección, utilizaste un subconjunto de los datos de calabazas. Ahora, vuelve a los datos originales e intenta utilizarlos todos, una vez depurados y estandarizados, para crear un modelo de regresión logística.
 ## Rúbrica
 
-| Criterios | Ejemplar                                                               | Adecuado                                                     | Necesita Mejorar                                            |
-| --------- | ---------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
-|           | Se presenta un notebook con un modelo bien explicado y con buen rendimiento | Se presenta un notebook con un modelo que tiene un rendimiento mínimo | Se presenta un notebook con un modelo de bajo rendimiento o ninguno |
+| Criterios | Sobresaliente                                                               | Adecuado                                                     | Necesita mejorar                                           |
+| -------- | ----------------------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+|          | Se presenta un cuaderno con un modelo bien explicado y de buen rendimiento | Se presenta un cuaderno con un modelo de rendimiento mínimo | Se presenta un cuaderno con un modelo de rendimiento deficiente o sin modelo |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

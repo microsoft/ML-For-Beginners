@@ -1,31 +1,31 @@
-# Klasterdamise mudelid masinõppes
+# Masinõppe klasterdamismudelid
 
-Klasterdamine on masinõppe ülesanne, kus püütakse leida sarnaseid objekte ja rühmitada need hulkrühmadeks, mida nimetatakse klastriteks. See, mis eristab klasterdamist teistest masinõppe meetoditest, on see, et protsess toimub automaatselt, tegelikult võib öelda, et see on vastupidine juhendatud õpetamisele.
+Klasterdamine on masinõppe ülesanne, mille käigus otsitakse üksteisega sarnanevaid objekte ja rühmitatakse need klastriteks. Klasterdamine erineb teistest masinõppe lähenemisviisidest selle poolest, et kõik toimub automaatselt. Võib isegi öelda, et see on juhendatud õppe vastand.
 
-## Regionaalne teema: klasterdamise mudelid Nigeeria publiku muusikamaitse jaoks 🎧
+## Piirkondlik teema: klasterdamismudelid Nigeeria kuulajaskonna muusikamaitse põhjal 🎧
 
-Nigeeria mitmekesine publik omab erinevaid muusikamaitseid. Kasutades Spotify'st kogutud andmeid (inspireeritud [selle artikli](https://towardsdatascience.com/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421) järgi), vaatleme muusikat, mis on Nigeerias populaarne. See andmekogum sisaldab erinevate lugude 'tantsitavuse' skoori, 'akustilisuse', valjususe, 'kõnelisuse', populaarsuse ja energia kohta käivaid andmeid. Huvitav on avastada selles andmetes mustreid!
+Nigeeria mitmekesisel kuulajaskonnal on mitmekesine muusikamaitse. Spotify'st kogutud andmeid kasutades (sellest inspireerituna: [see artikkel](https://medium.com/data-science/country-wise-visual-analysis-of-music-taste-using-spotify-api-seaborn-in-python-77f5b749b421)), vaatame, milline muusika on Nigeerias populaarne. See andmestik sisaldab teavet eri laulude „danceability” skoori, „acousticness’i”, valjuse, „speechiness’i”, populaarsuse ja energia kohta. Neid andmeid uurides on huvitav mustreid avastada!
 
-![Vinüülplaat](../../../translated_images/et/turntable.f2b86b13c53302dc.webp)
+![Vinüülplaadimängija](../../../translated_images/et/turntable.f2b86b13c53302dc.webp)
 
-> Foto autor <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> saidilt <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> Foto autor: <a href="https://unsplash.com/@marcelalaskoski?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Marcela Laskoski</a> veebisaidil <a href="https://unsplash.com/s/photos/nigerian-music?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-Selles õppesarjas avastate uusi viise andmete analüüsimiseks klasterdamistehnikate abil. Klasterdamine on eriti kasulik, kui teie andmekogumil pole silte. Kui silte on, võivad kasulikumad olla klassifitseerimistehnikad, mida õppisite eelmistes õppetundides. Aga juhtudel, kui soovite rühmitada sildistamata andmeid, on klasterdamine suurepärane viis mustrite avastamiseks.
+Selles õppetundide sarjas avastad uusi viise andmete analüüsimiseks klasterdamistehnikate abil. Klasterdamine on eriti kasulik siis, kui sinu andmestikul puuduvad sildid. Kui sildid on olemas, võivad olla kasulikumad klassifitseerimistehnikad, mida õppisid eelmistes õppetundides. Kui aga soovid rühmitada siltideta andmeid, on klasterdamine suurepärane viis mustrite avastamiseks.
 
-> On olemas kasulikke madala koodiga tööriistu, mis aitavad teil klasterdamismudelitega töötamist õppida. Proovige selle ülesande jaoks [Azure ML-i](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> On olemas kasulikke vähese koodiga tööriistu, mis aitavad sul klasterdamismudelite kasutamist õppida. Proovi [selle ülesande jaoks Azure ML-i](https://docs.microsoft.com/learn/modules/create-clustering-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## Õppetunnid
 
 1. [Sissejuhatus klasterdamisse](1-Visualize/README.md)
 2. [K-Meansi klasterdamine](2-K-Means/README.md)
 
-## Täname
+## Tänuavaldused
 
-Neid õppetunde kirjutas 🎶 [Jen Looper](https://www.twitter.com/jenlooper), kasulike kommentaaridega [Rishit Dagli](https://rishit_dagli/) ja [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
+Need õppetunnid kirjutas 🎶 [Jen Looper](https://www.twitter.com/jenlooper) abivalmilt üle vaadanud [Rishit Dagli](https://twitter.com/rishit_dagli) ja [Muhammad Sakib Khan Inan](https://twitter.com/Sakibinan).
 
-Andmestik [Nigeeria laulud](https://www.kaggle.com/sootersaalu/nigerian-songs-spotify) pärineb Kaggle'ist, kogutud Spotify'st.
+Andmestik „ [Nigeeria laulud”](https://www.kaggle.com/datasets/sootersaalu/nigerian-songs-spotify) pärines Kaggle'ist ja põhines Spotify'st kraabitud andmetel.
 
-Kasulikud K-Meansi näited, mis aitasid selle õppetunni loomisel, sisaldavad seda [iris andmete uurimise](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), seda [sissejuhatavat märkmikku](https://www.kaggle.com/prashant111/k-means-clustering-with-python) ja seda [hüpoteetilist mittetulundusühingu näidet](https://www.kaggle.com/ankandash/pca-k-means-clustering-hierarchical-clustering).
+Selle õppetunni koostamisel olid abiks järgmised K-Meansi näited: [iiriste andmestiku uurimine](https://www.kaggle.com/bburns/iris-exploration-pca-k-means-and-gmm-clustering), [sissejuhatav märkmik](https://www.kaggle.com/prashant111/k-means-clustering-with-python)ning Kaggle'i kasutaja ankandashi hüpoteetiline vabaühenduse näide, mis pole enam saadaval.
 
 ---
 

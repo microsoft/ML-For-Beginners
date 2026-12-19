@@ -1,50 +1,50 @@
-# Bouw een Webapplicatie voor Cuisines Aanbevelingen
+# Een keukenrecommender-webapp bouwen
 
-In deze les ga je een classificatiemodel bouwen met behulp van enkele technieken die je in eerdere lessen hebt geleerd, en met de dataset van heerlijke gerechten die in deze serie wordt gebruikt. Daarnaast bouw je een kleine webapplicatie om een opgeslagen model te gebruiken, waarbij je gebruik maakt van Onnx's web runtime.
+In deze les bouw je een classificatiemodel met technieken die je in eerdere lessen hebt geleerd en de heerlijke keukendataset die in deze reeks is gebruikt. Daarnaast bouw je een kleine webapp die een opgeslagen model gebruikt met de Onnx-web-runtime.
 
-Een van de meest praktische toepassingen van machine learning is het bouwen van aanbevelingssystemen, en vandaag kun je de eerste stap in die richting zetten!
+Een van de nuttigste praktische toepassingen van machine learning is het bouwen van aanbevelingssystemen, en vandaag kun je daarin je eerste stap zetten!
 
-[![Presentatie van deze webapp](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![Deze webapp presenteren](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Klik op de afbeelding hierboven voor een video: Jen Looper bouwt een webapp met geclassificeerde gerechten data
+> 🎥 Klik op de afbeelding hierboven voor een video: Jen Looper bouwt een webapp met geclassificeerde keukengegevens
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz voorafgaand aan de les](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
 In deze les leer je:
 
 - Hoe je een model bouwt en opslaat als een Onnx-model
 - Hoe je Netron gebruikt om het model te inspecteren
-- Hoe je je model gebruikt in een webapplicatie voor inferentie
+- Hoe je je model in een webapp gebruikt voor inferentie
 
-## Bouw je model
+## Je model bouwen
 
-Het bouwen van toegepaste ML-systemen is een belangrijk onderdeel van het benutten van deze technologieën voor je bedrijfsprocessen. Je kunt modellen gebruiken binnen je webapplicaties (en dus ook offline indien nodig) door gebruik te maken van Onnx.
+Het bouwen van toegepaste ML-systemen is een belangrijk onderdeel van het benutten van deze technologieën voor je bedrijfssystemen. Je kunt modellen gebruiken in je webapplicaties (en ze zo indien nodig offline gebruiken) door Onnx te gebruiken.
 
-In een [vorige les](../../3-Web-App/1-Web-App/README.md) heb je een regressiemodel gebouwd over UFO-waarnemingen, het "gepickled" en gebruikt in een Flask-app. Hoewel deze architectuur erg nuttig is om te kennen, is het een full-stack Python-app, en je vereisten kunnen het gebruik van een JavaScript-applicatie omvatten.
+In een [vorige les](../../3-Web-App/1-Web-App/README.md), bouwde je een regressiemodel over UFO-waarnemingen, 'picklede' je het en gebruikte je het in een Flask-app. Hoewel deze architectuur heel nuttig is om te kennen, gaat het om een full-stack Python-app, en mogelijk vereisen je behoeften het gebruik van een JavaScript-applicatie. 
 
-In deze les kun je een eenvoudig JavaScript-gebaseerd systeem bouwen voor inferentie. Maar eerst moet je een model trainen en converteren voor gebruik met Onnx.
+In deze les kun je een eenvoudig op JavaScript gebaseerd systeem voor inferentie bouwen. Eerst moet je echter een model trainen en het converteren voor gebruik met Onnx.
 
-## Oefening - train classificatiemodel
+## Oefening - classificatiemodel trainen
 
-Train eerst een classificatiemodel met behulp van de opgeschoonde gerechten dataset die we hebben gebruikt.
+Train eerst een classificatiemodel met de opgeschoonde keukendataset die we eerder hebben gebruikt. 
 
-1. Begin met het importeren van nuttige bibliotheken:
+1. Begin met het importeren van handige bibliotheken:
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    Je hebt '[skl2onnx](https://onnx.ai/sklearn-onnx/)' nodig om je Scikit-learn model te converteren naar Onnx-formaat.
+    Je hebt '[skl2onnx](https://onnx.ai/sklearn-onnx/)' nodig om je Scikit-learn-model te converteren naar Onnx-indeling.
 
-1. Werk vervolgens met je data op dezelfde manier als in eerdere lessen, door een CSV-bestand te lezen met `read_csv()`:
+1. Werk vervolgens met je gegevens op dezelfde manier als in eerdere lessen, door een CSV-bestand in te lezen met `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Verwijder de eerste twee onnodige kolommen en sla de resterende data op als 'X':
+1. Verwijder de eerste twee overbodige kolommen en sla de resterende gegevens op als 'X':
 
     ```python
     X = data.iloc[:,2:]
@@ -59,11 +59,11 @@ Train eerst een classificatiemodel met behulp van de opgeschoonde gerechten data
     
     ```
 
-### Start de trainingsroutine
+### Begin met de trainingsroutine
 
-We gebruiken de 'SVC'-bibliotheek die een goede nauwkeurigheid heeft.
+We gebruiken de bibliotheek 'SVC', die een goede nauwkeurigheid biedt.
 
-1. Importeer de juiste bibliotheken van Scikit-learn:
+1. Importeer de juiste bibliotheken uit Scikit-learn:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@ We gebruiken de 'SVC'-bibliotheek die een goede nauwkeurigheid heeft.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Splits de trainings- en testsets:
+1. Splits de gegevens in trainings- en testsets, met behoud van de klasseverhoudingen, en balanceer daarna alleen de trainingsset:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Bouw een SVC-classificatiemodel zoals je deed in de vorige les:
+    SMOTE toepassen vóór het splitsen kan leiden tot datalekken en de evaluatiescores vertekenen. Laat de testset ongewijzigd: deze mag alleen originele recepten bevatten met hun natuurlijke klasseverdeling.
+
+1. Bouw een SVC-classificatiemodel zoals je in de vorige les hebt gedaan:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Test nu je model door `predict()` aan te roepen:
+1. Test nu je model door aan te roepen `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Print een classificatierapport om de kwaliteit van het model te controleren:
+1. Druk een classificatierapport af om de kwaliteit van het model te controleren:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Zoals we eerder zagen, is de nauwkeurigheid goed:
+    Hier is een voorbeeldrapport voor de oorspronkelijke testrecepten (de resultaten kunnen verschillen per bibliotheekversie):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
-### Converteer je model naar Onnx
+### Je model converteren naar Onnx
 
-Zorg ervoor dat je de conversie uitvoert met het juiste aantal tensors. Deze dataset heeft 380 ingrediënten vermeld, dus je moet dat aantal noteren in `FloatTensorType`:
+Zorg ervoor dat je de conversie uitvoert met het juiste aantal tensoren. Deze dataset bevat 380 ingrediënten, dus je moet dat aantal opgeven in `FloatTensorType`:
 
-1. Converteer met een tensor aantal van 380.
+1. Converteer met een aantal tensoren van 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Zorg ervoor dat je de conversie uitvoert met het juiste aantal tensors. Deze dat
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Maak de onx en sla op als een bestand **model.onnx**:
+1. Maak het onx-bestand aan en sla het op als **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Zorg ervoor dat je de conversie uitvoert met het juiste aantal tensors. Deze dat
         f.write(onx.SerializeToString())
     ```
 
-    > Let op, je kunt [opties](https://onnx.ai/sklearn-onnx/parameterized.html) doorgeven in je conversiescript. In dit geval hebben we 'nocl' ingesteld op True en 'zipmap' op False. Omdat dit een classificatiemodel is, heb je de optie om ZipMap te verwijderen, wat een lijst van woordenboeken produceert (niet nodig). `nocl` verwijst naar klasse-informatie die in het model wordt opgenomen. Verminder de grootte van je model door `nocl` op 'True' te zetten.
+    > Let op: je kunt [opties](https://onnx.ai/sklearn-onnx/parameterized.html) doorgeven in je conversiescript. In dit geval hebben we 'nocl' ingesteld op True en 'zipmap' op False. Omdat dit een classificatiemodel is, kun je ZipMap verwijderen, dat een lijst met woordenboeken oplevert (niet noodzakelijk). `nocl` verwijst naar het opnemen van klasse-informatie in het model. Verklein je model door in te stellen `nocl` op 'True'. 
 
-Door het hele notebook uit te voeren, wordt nu een Onnx-model gebouwd en opgeslagen in deze map.
+Als je nu het volledige notebook uitvoert, wordt er een Onnx-model gemaakt en in deze map opgeslagen.
 
-## Bekijk je model
+## Je model bekijken
 
-Onnx-modellen zijn niet erg zichtbaar in Visual Studio Code, maar er is een zeer goede gratis software die veel onderzoekers gebruiken om het model te visualiseren en te controleren of het correct is gebouwd. Download [Netron](https://github.com/lutzroeder/Netron) en open je model.onnx-bestand. Je kunt je eenvoudige model visualiseren, met zijn 380 inputs en classifier vermeld:
+Onnx-modellen zijn niet erg goed zichtbaar in Visual Studio Code, maar er is uitstekende gratis software die veel onderzoekers gebruiken om modellen te visualiseren en te controleren of ze correct zijn gebouwd. Download [Netron](https://github.com/lutzroeder/Netron) en open je model.onnx-bestand. Je kunt je eenvoudige model gevisualiseerd zien, met de 380 invoerwaarden en de classifier:
 
-![Netron visual](../../../../4-Classification/4-Applied/images/netron.png)
+![Netron-visualisatie](../../../../translated_images/nl/netron.a05f39410211915e.webp)
 
 Netron is een handig hulpmiddel om je modellen te bekijken.
 
-Nu ben je klaar om dit handige model te gebruiken in een webapplicatie. Laten we een app bouwen die van pas komt wanneer je in je koelkast kijkt en probeert te bepalen welke combinatie van je overgebleven ingrediënten je kunt gebruiken om een bepaald gerecht te koken, zoals bepaald door je model.
+Nu ben je klaar om dit handige model in een webapp te gebruiken. Laten we een app bouwen die van pas komt wanneer je in je koelkast kijkt en probeert te bepalen welke combinatie van restjes je kunt gebruiken om een bepaalde keuken te bereiden, zoals voorspeld door je model.
 
-## Bouw een aanbevelingswebapplicatie
+## Een aanbevelingswebapplicatie bouwen
 
-Je kunt je model direct gebruiken in een webapplicatie. Deze architectuur stelt je ook in staat om het lokaal en zelfs offline te draaien indien nodig. Begin met het maken van een `index.html`-bestand in dezelfde map waar je je `model.onnx`-bestand hebt opgeslagen.
+Je kunt je model rechtstreeks in een webapp gebruiken. Met deze architectuur kun je het ook lokaal uitvoeren en indien nodig zelfs offline. Begin met het maken van een `index.html` bestand in dezelfde map waarin je je `model.onnx` bestand hebt opgeslagen.
 
-1. Voeg in dit bestand _index.html_ de volgende markup toe:
+1. Voeg in dit bestand _index.html_, de volgende markup toe:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Je kunt je model direct gebruiken in een webapplicatie. Deze architectuur stelt 
     </html>
     ```
 
-1. Voeg nu binnen de `body`-tags een beetje markup toe om een lijst met selectievakjes weer te geven die enkele ingrediënten weerspiegelen:
+1. Voeg nu binnen de `body` tags wat markup toe om een lijst met selectievakjes voor enkele ingrediënten weer te geven:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,9 +218,9 @@ Je kunt je model direct gebruiken in een webapplicatie. Deze architectuur stelt 
             </div> 
     ```
 
-    Merk op dat elk selectievakje een waarde heeft. Dit weerspiegelt de index waar het ingrediënt wordt gevonden volgens de dataset. Appel, bijvoorbeeld, in deze alfabetische lijst, bezet de vijfde kolom, dus de waarde is '4' omdat we beginnen met tellen vanaf 0. Je kunt de [ingrediënten spreadsheet](../../../../4-Classification/data/ingredient_indexes.csv) raadplegen om de index van een bepaald ingrediënt te ontdekken.
+    Merk op dat elk selectievakje een waarde krijgt. Dit is de index van de plaats waar het ingrediënt in de dataset staat. Apple staat bijvoorbeeld op de vijfde kolom in deze alfabetische lijst, dus de waarde is '4', omdat we vanaf 0 tellen. Je kunt het [ingrediëntenwerkblad](../../../../4-Classification/data/ingredient_indexes.csv) raadplegen om de index van een bepaald ingrediënt te vinden.
 
-    Ga verder met je werk in het index.html-bestand en voeg een scriptblok toe waar het model wordt aangeroepen na de laatste sluitende `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
 1. Importeer eerst de [Onnx Runtime](https://www.onnxruntime.ai/):
 
@@ -222,9 +228,9 @@ Je kunt je model direct gebruiken in een webapplicatie. Deze architectuur stelt 
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime wordt gebruikt om je Onnx-modellen te laten draaien op een breed scala aan hardwareplatforms, inclusief optimalisaties en een API om te gebruiken.
+    > Onnx Runtime maakt het mogelijk om je Onnx-modellen op een breed scala aan hardwareplatforms uit te voeren, met inbegrip van optimalisaties en een API voor het gebruik ervan.
 
-1. Zodra de Runtime is geïnstalleerd, kun je deze aanroepen:
+1. Zodra de Runtime klaarstaat, kun je deze aanroepen:
 
     ```html
     <script>
@@ -276,34 +282,34 @@ Je kunt je model direct gebruiken in een webapplicatie. Deze architectuur stelt 
     </script>
     ```
 
-In deze code gebeuren er verschillende dingen:
+In deze code gebeuren verschillende dingen:
 
-1. Je hebt een array van 380 mogelijke waarden (1 of 0) gemaakt die worden ingesteld en naar het model worden gestuurd voor inferentie, afhankelijk van of een ingrediënt selectievakje is aangevinkt.
-2. Je hebt een array van selectievakjes gemaakt en een manier om te bepalen of ze zijn aangevinkt in een `init`-functie die wordt aangeroepen wanneer de applicatie start. Wanneer een selectievakje is aangevinkt, wordt de `ingredients`-array aangepast om het gekozen ingrediënt weer te geven.
-3. Je hebt een `testCheckboxes`-functie gemaakt die controleert of een selectievakje is aangevinkt.
-4. Je gebruikt de `startInference`-functie wanneer de knop wordt ingedrukt en, als een selectievakje is aangevinkt, start je inferentie.
+1. Je hebt een array gemaakt met 380 mogelijke waarden (1 of 0) die worden ingesteld en naar het model gestuurd voor inferentie, afhankelijk van of een selectievakje voor een ingrediënt is aangevinkt.
+2. Je hebt een array met selectievakjes gemaakt en een manier om te bepalen of ze zijn aangevinkt in een `init` functie die wordt aangeroepen wanneer de applicatie start. Wanneer een selectievakje is aangevinkt, wordt de `ingredients` array aangepast aan het gekozen ingrediënt.
+3. Je hebt een `testCheckboxes` functie gemaakt die controleert of er selectievakjes zijn aangevinkt.
+4. Je gebruikt de `startInference` functie wanneer op de knop wordt gedrukt; als er selectievakjes zijn aangevinkt, start je de inferentie.
 5. De inferentieroutine omvat:
-   1. Het instellen van een asynchrone laadactie van het model
-   2. Het maken van een Tensor-structuur om naar het model te sturen
-   3. Het maken van 'feeds' die de `float_input` input weerspiegelt die je hebt gemaakt bij het trainen van je model (je kunt Netron gebruiken om die naam te verifiëren)
-   4. Het sturen van deze 'feeds' naar het model en wachten op een reactie
+   1. Asynchroon laden van het model instellen
+   2. Een Tensor-structuur maken om naar het model te sturen
+   3. 'feeds' maken die overeenkomen met de `float_input` invoer die je hebt gemaakt toen je je model trainde (je kunt Netron gebruiken om die naam te controleren)
+   4. Deze 'feeds' naar het model sturen en op een antwoord wachten
 
-## Test je applicatie
+## Je applicatie testen
 
-Open een terminalsessie in Visual Studio Code in de map waar je index.html-bestand zich bevindt. Zorg ervoor dat je [http-server](https://www.npmjs.com/package/http-server) globaal hebt geïnstalleerd en typ `http-server` bij de prompt. Er zou een localhost moeten openen en je kunt je webapp bekijken. Controleer welk gerecht wordt aanbevolen op basis van verschillende ingrediënten:
+Open een terminalsessie in Visual Studio Code in de map waarin je index.html-bestand staat. Controleer of je [http-server](https://www.npmjs.com/package/http-server) globaal hebt geïnstalleerd en typ `http-server` bij de prompt. Er zou een localhost moeten openen, waar je je webapp kunt bekijken. Controleer welke keuken wordt aanbevolen op basis van verschillende ingrediënten:
 
-![ingredient web app](../../../../4-Classification/4-Applied/images/web-app.png)
+![webapp voor ingrediënten](../../../../translated_images/nl/web-app.4c76450cabe20036.webp)
 
-Gefeliciteerd, je hebt een 'aanbevelings'-webapp gemaakt met een paar velden. Neem de tijd om dit systeem verder uit te bouwen!
+Gefeliciteerd, je hebt een aanbevelingswebapp gemaakt met een paar velden. Neem de tijd om dit systeem verder uit te bouwen!
 ## 🚀Uitdaging
 
-Je webapp is erg minimaal, dus blijf deze uitbreiden met ingrediënten en hun indexen uit de [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) data. Welke smaakcombinaties werken om een bepaald nationaal gerecht te creëren?
+Je webapp is erg eenvoudig, dus bouw deze verder uit met ingrediënten en hun indexen uit de [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) gegevens. Welke smaakcombinaties zijn geschikt voor een bepaald nationaal gerecht?
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz na afloop van de les](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Review & Zelfstudie
+## Herhaling en zelfstudie
 
-Hoewel deze les slechts kort ingaat op het nut van het creëren van een aanbevelingssysteem voor voedselingrediënten, is dit gebied van ML-toepassingen zeer rijk aan voorbeelden. Lees meer over hoe deze systemen worden gebouwd:
+Deze les heeft slechts kort de bruikbaarheid aangestipt van een aanbevelingssysteem voor voedingsingrediënten. Dit toepassingsgebied van ML is rijk aan voorbeelden. Lees meer over hoe deze systemen worden gebouwd:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
@@ -311,9 +317,11 @@ Hoewel deze les slechts kort ingaat op het nut van het creëren van een aanbevel
 
 ## Opdracht 
 
-[Maak een nieuwe aanbeveling](assignment.md)
+[Bouw een nieuwe recommender](assignment.md)
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

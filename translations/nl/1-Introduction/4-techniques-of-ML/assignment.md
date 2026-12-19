@@ -1,16 +1,18 @@
-# Interview een data scientist
+# Interview een datawetenschapper
 
 ## Instructies
 
-In jouw bedrijf, een gebruikersgroep, of onder je vrienden of medestudenten, praat met iemand die professioneel werkt als data scientist. Schrijf een kort verslag (500 woorden) over hun dagelijkse bezigheden. Zijn ze specialisten, of werken ze 'full stack'?
+Praat in je bedrijf, in een gebruikersgroep of onder je vrienden of medestudenten met iemand die beroepsmatig als datawetenschapper werkt. Schrijf een kort verslag (500 woorden) over diens dagelijkse werkzaamheden. Is die persoon gespecialiseerd, of werkt die ‘full stack’?
 
-## Rubric
+## Beoordelingsrubriek
 
-| Criteria | Uitmuntend                                                                         | Voldoende                                                        | Verbetering nodig     |
-| -------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------- |
-|          | Een essay van de juiste lengte, met toegeschreven bronnen, gepresenteerd als een .doc-bestand | Het essay is slecht toegeschreven of korter dan de vereiste lengte | Geen essay gepresenteerd |
+| Criteria | Uitstekend                                                                            | Voldoende                                                           | Voor verbetering vatbaar     |
+| -------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------ | --------------------- |
+|          | Een essay van de juiste lengte, met bronvermeldingen, wordt ingediend als .doc-bestand | Het essay bevat gebrekkige bronvermeldingen of is korter dan vereist | Er wordt geen essay ingediend |
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

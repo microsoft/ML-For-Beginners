@@ -1,16 +1,18 @@
-# Få en bot til at svare tilbage
+# Få en bot til at svare igen
 
 ## Instruktioner
 
-I de tidligere lektioner programmerede du en grundlæggende bot, som du kunne chatte med. Denne bot giver tilfældige svar, indtil du siger 'bye'. Kan du gøre svarene lidt mindre tilfældige og udløse specifikke svar, hvis du siger bestemte ting, som 'hvorfor' eller 'hvordan'? Tænk lidt over, hvordan maskinlæring kunne gøre denne type arbejde mindre manuelt, mens du udvider din bot. Du kan bruge NLTK- eller TextBlob-bibliotekerne til at gøre dine opgaver lettere.
+I de seneste lektioner har du programmeret en grundlæggende bot, som du kan chatte med. Denne bot giver tilfældige svar, indtil du siger »farvel«. Kan du gøre svarene lidt mindre tilfældige og få botten til at svare, hvis du siger bestemte ting, som »hvorfor« eller »hvordan«? Tænk lidt over, hvordan maskinlæring kan gøre denne type arbejde mindre manuelt, efterhånden som du udvider din bot. Du kan bruge bibliotekerne NLTK eller TextBlob til at gøre opgaverne lettere.
 
 ## Bedømmelseskriterier
 
-| Kriterier | Fremragende                                  | Tilstrækkelig                                    | Kræver forbedring       |
-| --------- | -------------------------------------------- | ------------------------------------------------ | ----------------------- |
-|           | En ny bot.py-fil præsenteres og dokumenteres | En ny bot-fil præsenteres, men den indeholder fejl | En fil præsenteres ikke |
+| Kriterier | Fremragende                                     | Tilstrækkelig                                         | Skal forbedres       |
+| -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
+|          | En ny bot.py-fil præsenteres og dokumenteres | En ny bot-fil præsenteres, men den indeholder fejl | Der præsenteres ingen fil |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

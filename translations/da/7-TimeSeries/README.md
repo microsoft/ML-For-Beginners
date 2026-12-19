@@ -1,26 +1,26 @@
-# Introduktion til tidsserieprognoser
+# Introduktion til tidsrækkeprognoser
 
-Hvad er tidsserieprognoser? Det handler om at forudsige fremtidige begivenheder ved at analysere tendenser fra fortiden.
+Hvad er tidsrækkeprognoser? Det handler om at forudsige fremtidige hændelser ved at analysere tidligere tendenser.
 
-## Regionalt emne: verdensomspændende elforbrug ✨
+## Regionalt emne: globalt elforbrug ✨
 
-I disse to lektioner vil du blive introduceret til tidsserieprognoser, et noget mindre kendt område inden for maskinlæring, som alligevel er ekstremt værdifuldt for industrien og erhvervsapplikationer blandt andre felter. Mens neurale netværk kan bruges til at forbedre nytten af disse modeller, vil vi studere dem i konteksten af klassisk maskinlæring, da modeller hjælper med at forudsige fremtidig ydeevne baseret på fortiden.
+I disse to lektioner bliver du introduceret til tidsrækkeprognoser, et noget mindre kendt område inden for maskinlæring, som ikke desto mindre er yderst værdifuldt inden for blandt andet industri og erhverv. Neurale netværk kan bruges til at øge disse modellers anvendelighed, men vi vil studere dem i forbindelse med klassisk maskinlæring, hvor modellerne hjælper med at forudsige fremtidige resultater ud fra fortiden.
 
-Vores regionale fokus er elektricitetsforbrug i verden, et interessant datasæt til at lære om prognoser for fremtidigt strømforbrug baseret på mønstre i tidligere belastning. Du kan se, hvordan denne slags prognoser kan være ekstremt nyttige i en forretningsmæssig sammenhæng.
+Vores regionale fokus er verdens elforbrug, et interessant datasæt til at lære at forudsige fremtidigt strømforbrug ud fra mønstre i tidligere belastning. Du kan se, hvordan denne type prognoser kan være yderst nyttige i erhvervslivet.
 
-![electric grid](../../../translated_images/da/electric-grid.0c21d5214db09ffa.webp)
+![elnet](../../../translated_images/da/electric-grid.0c21d5214db09ffa.webp)
 
-Foto af [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) af elektriske tårne på en vej i Rajasthan på [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+Foto af [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) med elmaster langs en vej i Rajasthan på [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## Lektioner
 
-1. [Introduktion til tidsserieprognoser](1-Introduction/README.md)
-2. [Bygning af ARIMA tidsseriemodeller](2-ARIMA/README.md)
-3. [Bygning af Support Vector Regressor til tidsserieprognoser](3-SVR/README.md)
+1. [Introduktion til tidsrækkeprognoser](1-Introduction/README.md)
+2. [Opbygning af ARIMA-tidsrækkemodeller](2-ARIMA/README.md)
+3. [Opbygning af en supportvektorregressor til tidsrækkeprognoser](3-SVR/README.md)
 
-## Credits
+## Krediteringer
 
-"Introduktion til tidsserieprognoser" blev skrevet med ⚡️ af [Francesca Lazzeri](https://twitter.com/frlazzeri) og [Jen Looper](https://twitter.com/jenlooper). Notebooks blev først offentliggjort online i [Azure "Deep Learning For Time Series" repo](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) oprindeligt skrevet af Francesca Lazzeri. SVR-lektionen blev skrevet af [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
+"Introduktion til tidsrækkeprognoser" er skrevet med ⚡️ af [Francesca Lazzeri](https://twitter.com/frlazzeri) og [Jen Looper](https://twitter.com/jenlooper). Notebooks blev først offentliggjort online i [Azure "Deep Learning For Time Series"-repoet](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) oprindeligt skrevet af Francesca Lazzeri. Lektionen om SVR blev skrevet af [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD)
 
 ---
 

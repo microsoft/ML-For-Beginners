@@ -1,23 +1,25 @@
-# 後書き: 古典的機械学習の実世界での応用
+# 補遺：古典的機械学習の実世界での応用
 
-このカリキュラムのこのセクションでは、古典的な機械学習の実世界での応用例を紹介します。インターネットを徹底的に調査し、ニューラルネットワークやディープラーニング、AIをできるだけ避けた上で、これらの戦略を使用した応用に関するホワイトペーパーや記事を見つけました。機械学習がビジネスシステム、生態学的応用、金融、芸術や文化などでどのように活用されているかを学びましょう。
+このカリキュラムのセクションでは、古典的機械学習の実世界での応用例をいくつか紹介します。ニューラルネットワーク、ディープラーニング、AIをできるだけ避けながら、これらの手法を活用した応用例についてのホワイトペーパーや記事をインターネット上で探しました。ビジネスシステム、生態学への応用、金融、芸術と文化など、さまざまな分野で機械学習がどのように使われているかを学びましょう。
 
-![chess](../../../translated_images/ja/chess.e704a268781bdad8.webp)
+![チェス](../../../translated_images/ja/chess.e704a268781bdad8.webp)
 
-> 写真提供: <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> on <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+> 写真提供： <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> 、掲載先： <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## レッスン
 
 1. [機械学習の実世界での応用](1-Applications/README.md)
-2. [責任あるAIダッシュボードコンポーネントを使用した機械学習モデルのデバッグ](2-Debugging-ML-Models/README.md)
+2. [Responsible AI ダッシュボードのコンポーネントを使用した機械学習モデルのデバッグ](2-Debugging-ML-Models/README.md)
 
 ## クレジット
 
-「機械学習の実世界での応用」は、[Jen Looper](https://twitter.com/jenlooper) と [Ornella Altunyan](https://twitter.com/ornelladotcom) を含むチームによって執筆されました。
+「実世界での応用」は、以下を含むチームによって執筆されました： [Jen Looper](https://twitter.com/jenlooper) および [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-「責任あるAIダッシュボードコンポーネントを使用した機械学習モデルのデバッグ」は、[Ruth Yakubu](https://twitter.com/ruthieyakubu) によって執筆されました。
+「Responsible AI ダッシュボードのコンポーネントを使用したモデルのデバッグ」は、次の人物が執筆しました： [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**免責事項**:  
-この文書はAI翻訳サービス[Co-op Translator](https://github.com/Azure/co-op-translator)を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

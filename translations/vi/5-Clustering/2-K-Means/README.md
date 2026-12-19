@@ -1,42 +1,42 @@
 # Phân cụm K-Means
 
-## [Câu hỏi trước bài học](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra trước bài học](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Trong bài học này, bạn sẽ học cách tạo các cụm bằng cách sử dụng Scikit-learn và bộ dữ liệu âm nhạc Nigeria mà bạn đã nhập trước đó. Chúng ta sẽ tìm hiểu những điều cơ bản về K-Means để phân cụm. Hãy nhớ rằng, như bạn đã học trong bài trước, có nhiều cách để làm việc với các cụm và phương pháp bạn sử dụng phụ thuộc vào dữ liệu của bạn. Chúng ta sẽ thử K-Means vì đây là kỹ thuật phân cụm phổ biến nhất. Bắt đầu nào!
+Trong bài học này, bạn sẽ tìm hiểu cách tạo các cụm bằng Scikit-learn và bộ dữ liệu nhạc Nigeria mà bạn đã nhập ở phần trước. Chúng ta sẽ tìm hiểu những kiến thức cơ bản về K-Means để phân cụm. Hãy nhớ rằng, như bạn đã học trong bài trước, có nhiều cách để làm việc với các cụm và phương pháp bạn sử dụng phụ thuộc vào dữ liệu của mình. Chúng ta sẽ thử K-Means vì đây là kỹ thuật phân cụm phổ biến nhất. Bắt đầu nào!
 
-Các thuật ngữ bạn sẽ học:
+Các thuật ngữ bạn sẽ tìm hiểu:
 
 - Điểm số Silhouette
-- Phương pháp Elbow
-- Quán tính (Inertia)
-- Phương sai (Variance)
+- Phương pháp khuỷu tay
+- Quán tính
+- Phương sai
 
 ## Giới thiệu
 
-[Phân cụm K-Means](https://wikipedia.org/wiki/K-means_clustering) là một phương pháp xuất phát từ lĩnh vực xử lý tín hiệu. Nó được sử dụng để chia và phân nhóm dữ liệu thành 'k' cụm bằng cách sử dụng một loạt các quan sát. Mỗi quan sát hoạt động để nhóm một điểm dữ liệu gần nhất với 'mean' của nó, hoặc điểm trung tâm của một cụm.
+[Phân cụm K-Means](https://wikipedia.org/wiki/K-means_clustering) là một phương pháp bắt nguồn từ lĩnh vực xử lý tín hiệu. Phương pháp này được dùng để chia và phân nhóm dữ liệu thành 'k' cụm thông qua một chuỗi quan sát. Mỗi quan sát giúp nhóm một điểm dữ liệu vào cụm có giá trị 'trung bình' gần nhất, hay điểm trung tâm của cụm.
 
-Các cụm có thể được hình dung dưới dạng [biểu đồ Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), bao gồm một điểm (hoặc 'hạt giống') và vùng tương ứng của nó.
+Các cụm có thể được hình dung dưới dạng [biểu đồ Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), bao gồm một điểm (hay 'hạt giống') và vùng tương ứng với điểm đó. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![biểu đồ Voronoi](../../../../translated_images/vi/voronoi.1dc1613fb0439b95.webp)
 
-> Đồ họa thông tin bởi [Jen Looper](https://twitter.com/jenlooper)
+> đồ họa thông tin của [Jen Looper](https://twitter.com/jenlooper)
 
-Quy trình phân cụm K-Means [thực hiện theo ba bước](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Quy trình phân cụm K-Means [được thực hiện qua ba bước](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Thuật toán chọn số lượng điểm trung tâm k bằng cách lấy mẫu từ tập dữ liệu. Sau đó, nó lặp lại:
-    1. Gán mỗi mẫu cho điểm trung tâm gần nhất.
-    2. Tạo các điểm trung tâm mới bằng cách lấy giá trị trung bình của tất cả các mẫu được gán cho các điểm trung tâm trước đó.
-    3. Sau đó, tính toán sự khác biệt giữa các điểm trung tâm mới và cũ và lặp lại cho đến khi các điểm trung tâm ổn định.
+1. Thuật toán chọn k điểm trung tâm bằng cách lấy mẫu từ tập dữ liệu. Sau đó, thuật toán lặp lại các bước sau:
+    1. Gán mỗi mẫu cho tâm cụm gần nhất.
+    2. Tạo các tâm cụm mới bằng cách lấy giá trị trung bình của tất cả mẫu được gán cho các tâm cụm trước đó.
+    3. Sau đó, tính độ chênh lệch giữa các tâm cụm mới và cũ rồi lặp lại cho đến khi các tâm cụm ổn định.
 
-Một nhược điểm của việc sử dụng K-Means là bạn cần xác định 'k', tức là số lượng điểm trung tâm. May mắn thay, phương pháp 'elbow' giúp ước tính giá trị khởi đầu tốt cho 'k'. Bạn sẽ thử nó ngay bây giờ.
+Một nhược điểm của K-Means là bạn cần xác định 'k', tức số lượng tâm cụm. May mắn là 'phương pháp khuỷu tay' giúp ước tính một giá trị khởi đầu phù hợp cho 'k'. Bạn sẽ thử phương pháp này ngay sau đây.
 
 ## Điều kiện tiên quyết
 
-Bạn sẽ làm việc trong tệp [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) của bài học này, bao gồm việc nhập dữ liệu và làm sạch sơ bộ mà bạn đã thực hiện trong bài học trước.
+Trong bài học này, bạn sẽ làm việc với tệp [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) có dữ liệu đã nhập và được làm sạch sơ bộ như bạn đã thực hiện trong bài học trước.
 
 ## Bài tập - chuẩn bị
 
-Bắt đầu bằng cách xem lại dữ liệu bài hát.
+Trước tiên, hãy xem lại dữ liệu bài hát.
 
 1. Tạo biểu đồ hộp, gọi `boxplot()` cho mỗi cột:
 
@@ -80,13 +80,13 @@ Bắt đầu bằng cách xem lại dữ liệu bài hát.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Dữ liệu này hơi nhiễu: bằng cách quan sát mỗi cột dưới dạng biểu đồ hộp, bạn có thể thấy các giá trị ngoại lai.
+    Dữ liệu này hơi nhiễu: khi quan sát từng cột dưới dạng biểu đồ hộp, bạn có thể thấy các giá trị ngoại lệ.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/vi/boxplots.8228c29dabd0f292.webp)
 
-Bạn có thể đi qua tập dữ liệu và loại bỏ các giá trị ngoại lai này, nhưng điều đó sẽ làm cho dữ liệu khá ít.
+Bạn có thể xem qua tập dữ liệu và loại bỏ những giá trị ngoại lệ này, nhưng như vậy dữ liệu sẽ trở nên khá ít.
 
-1. Hiện tại, hãy chọn các cột bạn sẽ sử dụng cho bài tập phân cụm. Chọn các cột có phạm vi tương tự và mã hóa cột `artist_top_genre` dưới dạng dữ liệu số:
+1. Hiện tại, hãy chọn những cột bạn sẽ dùng cho bài tập phân cụm. Chọn các cột có phạm vi giá trị tương tự và mã hóa cột `artist_top_genre` thành dữ liệu dạng số:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Bạn có thể đi qua tập dữ liệu và loại bỏ các giá trị ngoạ
     y = le.transform(y)
     ```
 
-1. Bây giờ bạn cần chọn số lượng cụm để nhắm mục tiêu. Bạn biết có 3 thể loại bài hát mà chúng ta đã phân loại từ tập dữ liệu, vì vậy hãy thử 3:
+1. Bây giờ, bạn cần chọn số cụm muốn nhắm đến. Bạn biết rằng có 3 thể loại bài hát được phân tách từ tập dữ liệu, vậy hãy thử 3 cụm:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Bạn có thể đi qua tập dữ liệu và loại bỏ các giá trị ngoạ
     y_cluster_kmeans
     ```
 
-Bạn sẽ thấy một mảng được in ra với các cụm dự đoán (0, 1 hoặc 2) cho mỗi hàng của dataframe.
+Bạn sẽ thấy một mảng được in ra, trong đó có các cụm dự đoán (0, 1 hoặc 2) cho mỗi hàng trong dataframe.
 
-1. Sử dụng mảng này để tính toán 'điểm số silhouette':
+1. Dùng mảng này để tính 'điểm Silhouette':
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Bạn sẽ thấy một mảng được in ra với các cụm dự đoán (0, 1
     score
     ```
 
-## Điểm số Silhouette
+## Điểm Silhouette
 
-Tìm điểm số silhouette gần 1. Điểm số này dao động từ -1 đến 1, và nếu điểm số là 1, cụm sẽ dày đặc và tách biệt tốt với các cụm khác. Giá trị gần 0 đại diện cho các cụm chồng chéo với các mẫu rất gần ranh giới quyết định của các cụm lân cận. [(Nguồn)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Hãy tìm điểm Silhouette gần 1 hơn. Điểm này nằm trong khoảng từ -1 đến 1; nếu điểm bằng 1, cụm sẽ dày đặc và tách biệt rõ với các cụm khác. Giá trị gần 0 biểu thị các cụm chồng lấn, với các mẫu nằm rất gần ranh giới quyết định của những cụm lân cận. [(Nguồn)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Điểm số của chúng ta là **.53**, tức là ở mức trung bình. Điều này cho thấy dữ liệu của chúng ta không thực sự phù hợp với loại phân cụm này, nhưng hãy tiếp tục.
+Điểm của chúng ta là **.53**, nằm ngay khoảng giữa. Điều này cho thấy dữ liệu không thực sự phù hợp với kiểu phân cụm này, nhưng hãy tiếp tục.
 
 ### Bài tập - xây dựng mô hình
 
-1. Nhập `KMeans` và bắt đầu quá trình phân cụm.
+1. Nhập `KMeans` và bắt đầu quy trình phân cụm.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Tìm điểm số silhouette gần 1. Điểm số này dao động từ -1 đ�
     
     ```
 
-    Có một vài phần cần giải thích.
+    Có một vài phần ở đây cần được giải thích.
 
-    > 🎓 range: Đây là số lần lặp của quá trình phân cụm.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Xác định việc tạo số ngẫu nhiên để khởi tạo điểm trung tâm." [Nguồn](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "tổng bình phương trong cụm" đo khoảng cách trung bình bình phương của tất cả các điểm trong một cụm đến điểm trung tâm của cụm. [Nguồn](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: Thuật toán K-Means cố gắng chọn các điểm trung tâm để giảm thiểu 'inertia', "một thước đo mức độ gắn kết nội bộ của các cụm." [Nguồn](https://scikit-learn.org/stable/modules/clustering.html). Giá trị này được thêm vào biến wcss trong mỗi lần lặp.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: Trong [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means), bạn có thể sử dụng tối ưu hóa 'k-means++', giúp "khởi tạo các điểm trung tâm để (thường) cách xa nhau, dẫn đến kết quả có thể tốt hơn so với khởi tạo ngẫu nhiên."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Phương pháp Elbow
+### Phương pháp khuỷu tay
 
-Trước đó, bạn đã suy đoán rằng, vì bạn đã nhắm mục tiêu 3 thể loại bài hát, bạn nên chọn 3 cụm. Nhưng có đúng như vậy không?
+Trước đó, bạn suy luận rằng vì muốn nhắm đến 3 thể loại bài hát nên cần chọn 3 cụm. Nhưng có đúng vậy không?
 
-1. Sử dụng phương pháp 'elbow' để đảm bảo.
+1. Hãy dùng 'phương pháp khuỷu tay' để kiểm tra.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Trước đó, bạn đã suy đoán rằng, vì bạn đã nhắm mục tiêu 3
     plt.show()
     ```
 
-    Sử dụng biến `wcss` mà bạn đã xây dựng ở bước trước để tạo biểu đồ hiển thị nơi 'gấp khúc' trong elbow, điều này cho thấy số lượng cụm tối ưu. Có thể nó **đúng là** 3!
+    Dùng biến `wcss` mà bạn đã tạo ở bước trước để lập biểu đồ thể hiện vị trí 'chỗ gấp khúc' của khuỷu tay, qua đó chỉ ra số cụm tối ưu. Có thể nó **là** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/vi/elbow.72676169eed744ff.webp)
 
 ## Bài tập - hiển thị các cụm
 
-1. Thử lại quy trình, lần này đặt ba cụm và hiển thị các cụm dưới dạng biểu đồ phân tán:
+1. Thử lại quy trình, lần này đặt số cụm là ba và hiển thị các cụm dưới dạng biểu đồ phân tán:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,46 +207,48 @@ Trước đó, bạn đã suy đoán rằng, vì bạn đã nhắm mục tiêu 3
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Độ chính xác của mô hình này không tốt lắm, và hình dạng của các cụm cho bạn một gợi ý tại sao.
+    Độ chính xác của mô hình này không cao lắm, và hình dạng các cụm cho bạn biết lý do. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/vi/clusters.b635354640d8e4fd.webp)
 
-    Dữ liệu này quá mất cân bằng, quá ít tương quan và có quá nhiều phương sai giữa các giá trị cột để phân cụm tốt. Thực tế, các cụm được hình thành có thể bị ảnh hưởng hoặc lệch nhiều bởi ba thể loại mà chúng ta đã xác định ở trên. Đó là một quá trình học tập!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Trong tài liệu của Scikit-learn, bạn có thể thấy rằng một mô hình như thế này, với các cụm không được phân định rõ ràng, có vấn đề về 'phương sai':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Đồ họa thông tin từ Scikit-learn
+    ![problem models](../../../../translated_images/vi/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Phương sai
 
-Phương sai được định nghĩa là "trung bình của các bình phương sai khác từ giá trị trung bình" [(Nguồn)](https://www.mathsisfun.com/data/standard-deviation.html). Trong bối cảnh của vấn đề phân cụm này, nó đề cập đến dữ liệu mà các số trong tập dữ liệu của chúng ta có xu hướng lệch quá nhiều so với giá trị trung bình.
+Phương sai được định nghĩa là “trung bình của bình phương các độ lệch so với giá trị trung bình” [(Nguồn)](https://www.mathsisfun.com/data/standard-deviation.html). Trong bối cảnh bài toán phân cụm này, khái niệm đó nói đến việc các giá trị trong tập dữ liệu có xu hướng lệch khá nhiều so với giá trị trung bình. 
 
-✅ Đây là thời điểm tuyệt vời để suy nghĩ về tất cả các cách bạn có thể khắc phục vấn đề này. Tinh chỉnh dữ liệu thêm một chút? Sử dụng các cột khác? Sử dụng thuật toán khác? Gợi ý: Thử [chuẩn hóa dữ liệu của bạn](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) để làm cho nó đồng nhất và thử nghiệm các cột khác.
+✅ Đây là thời điểm thích hợp để suy nghĩ về những cách bạn có thể khắc phục vấn đề này. Tinh chỉnh dữ liệu thêm một chút? Dùng các cột khác? Dùng thuật toán khác? Gợi ý: Hãy thử [chuẩn hóa dữ liệu theo tỷ lệ](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) để chuẩn hóa dữ liệu và thử các cột khác.
 
-> Thử '[máy tính phương sai](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' để hiểu thêm về khái niệm này.
+> Hãy thử “[công cụ tính phương sai](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)” này để hiểu thêm về khái niệm.
 
 ---
 
 ## 🚀Thử thách
 
-Dành thời gian với notebook này, tinh chỉnh các tham số. Bạn có thể cải thiện độ chính xác của mô hình bằng cách làm sạch dữ liệu thêm (ví dụ như loại bỏ các giá trị ngoại lai)? Bạn có thể sử dụng trọng số để tăng trọng số cho các mẫu dữ liệu nhất định. Bạn còn có thể làm gì để tạo ra các cụm tốt hơn?
+Hãy dành thời gian thử nghiệm với notebook này và tinh chỉnh các tham số. Bạn có thể cải thiện độ chính xác của mô hình bằng cách làm sạch dữ liệu kỹ hơn (chẳng hạn như loại bỏ các giá trị ngoại lệ)không? Bạn có thể dùng trọng số để tăng mức độ ảnh hưởng của một số mẫu dữ liệu. Bạn còn có thể làm gì để tạo ra các cụm tốt hơn?
 
-Gợi ý: Thử chuẩn hóa dữ liệu của bạn. Có mã được bình luận trong notebook thêm chuẩn hóa tiêu chuẩn để làm cho các cột dữ liệu giống nhau hơn về phạm vi. Bạn sẽ thấy rằng mặc dù điểm số silhouette giảm xuống, nhưng 'gấp khúc' trong biểu đồ elbow trở nên mượt mà hơn. Điều này là do để dữ liệu không được chuẩn hóa cho phép dữ liệu có ít phương sai hơn mang trọng số lớn hơn. Đọc thêm về vấn đề này [tại đây](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Gợi ý: Hãy thử chuẩn hóa dữ liệu theo tỷ lệ. Trong notebook có đoạn mã được chú thích để thêm bước chuẩn hóa tiêu chuẩn, giúp phạm vi giá trị của các cột dữ liệu gần nhau hơn. Bạn sẽ thấy điểm Silhouette giảm xuống, nhưng 'chỗ gấp khúc' trong biểu đồ khuỷu tay trở nên thoải hơn. Điều này là do khi không chuẩn hóa dữ liệu, các dữ liệu có phương sai thấp hơn sẽ có trọng số lớn hơn. Hãy đọc thêm về vấn đề này [tại đây](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Câu hỏi sau bài học](https://ff-quizzes.netlify.app/en/ml/)
+## [Bài kiểm tra sau bài học](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Ôn tập & Tự học
+## Ôn tập và tự học
 
-Xem một trình mô phỏng K-Means [như thế này](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Bạn có thể sử dụng công cụ này để hình dung các điểm dữ liệu mẫu và xác định các điểm trung tâm của chúng. Bạn có thể chỉnh sửa độ ngẫu nhiên của dữ liệu, số lượng cụm và số lượng điểm trung tâm. Điều này có giúp bạn hiểu cách dữ liệu có thể được nhóm lại không?
+Hãy xem Trình mô phỏng K-Means [chẳng hạn như công cụ này](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Bạn có thể dùng công cụ này để trực quan hóa các điểm dữ liệu mẫu và xác định tâm cụm của chúng. Bạn có thể chỉnh sửa tính ngẫu nhiên của dữ liệu, số lượng cụm và số lượng tâm cụm. Công cụ này có giúp bạn hình dung cách nhóm dữ liệu không?
 
-Ngoài ra, hãy xem [tài liệu về K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) từ Stanford.
+Ngoài ra, hãy xem [tài liệu hướng dẫn về K-Means này](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) của Stanford.
 
 ## Bài tập
 
-[Thử các phương pháp phân cụm khác](assignment.md)
+[Thử các phương pháp phân cụm khác nhau](assignment.md)
 
 ---
 
-**Tuyên bố miễn trừ trách nhiệm**:  
-Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc không chính xác. Tài liệu gốc bằng ngôn ngữ bản địa nên được coi là nguồn thông tin chính thức. Đối với các thông tin quan trọng, chúng tôi khuyến nghị sử dụng dịch vụ dịch thuật chuyên nghiệp từ con người. Chúng tôi không chịu trách nhiệm cho bất kỳ sự hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

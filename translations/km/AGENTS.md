@@ -1,339 +1,148 @@
 # AGENTS.md
 
-## Project Overview
+សេចក្តីណែនាំសម្រាប់ភ្នាក់ងារសរសេរកូដដែលធ្វើការក្នុង **ការរៀនម៉ាស៊ីនសម្រាប់អ្នកចាប់ផ្តើម**. សម្រាប់ការណែនាំសម្រាប់មនុស្ស សូមអាន [README.md](README.md)។ ច្បាប់សម្រាប់មនុស្សមាននៅក្នុង [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) និង [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-នេះគឺជាឯកសារ **ការសិក្សា ម៉ាស៊ីនរៀនសម្រាប់អ្នកចាប់ផ្តើម** ដែលមានកម្មវិធីសិក្សាប្រមាណ ១២ សប្ដាហ៍ មានមេរៀន ២៦ មេរៀនគ្របដណ្តប់គំនិតម៉ាស៊ីនរៀនបុរាណ ដោយប្រើ Python (ជាសំខាន់ជាមួយ Scikit-learn) និង R។ ឃ្លាំងទាក់ទងនេះត្រូវបានរចនាឡើងជាឋានសិក្សាដោយខ្លួនឯង មានគម្រោងដៃ អ្នកសាកល្បង និងការងារសិក្សា រៀងរាល់មេរៀនស្វែងយល់ពីមូលដ្ឋាន ML តាមរយៈទិន្នន័យពិតពីវប្បធម៌ និងតំបន់ផ្សេងៗជុំវិញពិភពលោក។
+## កុំកែប្រែឯកសារបកប្រែ
 
-ធាតុសំខាន់ៗ៖
-- **មាតិកាសិក្សា**៖ ២៦ មេរៀនគ្របដណ្តប់ការណែនាំអំពី ML, ការត្រួតពិនិត្យទំនាក់ទំនង, ការបែងចែកចំណាត់ថ្នាក់, ការបែងចែកក្រុម, NLP, លំដាប់ពេលវេលា និងការរៀនពង្រឹង
-- **កម្មវិធីសាកល្បង**៖ កម្មវិធីសាកល្បងមួយបង្កើតជាមួយ Vue.js មានការវាស់ថ្នាក់មុន និងក្រោយមេរៀន
-- **គាំទ្រភាសាច្រើន**៖ បម្លែងភាសាឡើងវិញដោយស្វ័យប្រវត្តិទៅជាភាសាបានជាង ៤០ ភាសាតាមរយៈ GitHub Actions
-- **គាំទ្រភាសាគូ**៖ មេរៀនអាចប្រើបានទាំង Python (សៀវភៅកិច្ចការលើ Jupyter) និង R (ឯកសារ R Markdown)
-- **ការសិក្សាដើមឯកសារ**៖ រៀងរាល់ប្រធានបទមានគម្រោង និងការងារអនុវត្ត
+`translations/`, `translated_images/` និងថតរងណាមួយដែលមានឈ្មោះ `translations` ឬ `translated_images` ត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិដោយ Co-op Translator។
 
-## Repository Structure
+- កុំកែសម្រួល ពិនិត្យ lint ប្រតិបត្តិ ផ្ទៀងផ្ទាត់ ពិនិត្យតំណ ប្តូរឈ្មោះ ផ្លាស់ទី ឬលុបឯកសារក្នុងផ្លូវទាំងនេះឡើយ។
+- កុំបកប្រែខ្លឹមសារដោយដៃ។ កែសម្រួលតែប្រភពជាភាសាអង់គ្លេសប៉ុណ្ណោះ; បំពង់ដំណើរការបកប្រែនឹងទទួលយកវា។
+- កុំបញ្ចូលផ្លូវទាំងនេះក្នុងស្គ្រីប ការស្វែងរក តម្រងផ្លូវនៃលំហូរការងារ ឬរបាយការណ៍ណាមួយដែលអ្នកបន្ថែម។
+- គួរស្នើឱ្យសំណើទាញយកដែលកែសម្រួលឯកសារបកប្រែដោយដៃ លុបការកែប្រែទាំងនោះចេញ។
+- ច្បាប់នេះក៏អនុវត្តចំពោះថតរងដែលកម្មវិធីប្រើប្រាស់ រួមទាំង `quiz-app/src/assets/translations/`ផងដែរ។ កុំត្រួតពិនិត្យ ឬប្រតិបត្តិពាក្យបញ្ជាដែលអានឯកសារក្នុងថតទាំងនេះ; ចាត់ទុកថាឯកសារទាំងនោះមិនអាចប្រើបាន ហើយរាយការណ៍នៅពេលវារារាំងការត្រួតពិនិត្យដែលបានស្នើសុំ។
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## ទិដ្ឋភាពទូទៅនៃគម្រោង
 
-ថតមេរៀនរៀងរាល់មេរៀនធម្មតានឹងមាន៖
-- `README.md` - មាតិកាមេរៀនសំខាន់
-- `notebook.ipynb` - សៀវភៅកិច្ចការចេញពី Jupyter Python
-- `solution/` - កូដដំណោះស្រាយ (Python និង R)
-- `assignment.md` - លំហាត់អនុវត្ត
-- `images/` - ឯកសារទ្រព្យសម្បត្តិរូបភាព
+វគ្គសិក្សារៀនម៉ាស៊ីនបុរាណឥតគិតថ្លៃរយៈពេល ១២ សប្តាហ៍ មាន ២៦ មេរៀន សម្រាប់អ្នកចាប់ផ្តើម។ មេរៀននីមួយៗប្រើទិន្នន័យពិតពីវប្បធម៌ជុំវិញពិភពលោក ដូច្នេះសូមរក្សាប្រធានបទ «ធ្វើដំណើរជុំវិញពិភពលោក» លំដាប់មេរៀន និងសំនៀងរាក់ទាក់។
 
-## Setup Commands
+| ថត | ប្រធានបទ |
+| --- | --- |
+| `1-Introduction/` | មូលដ្ឋាន ML ប្រវត្តិសាស្ត្រ ភាពយុត្តិធម៌ បច្ចេកទេស |
+| `2-Regression/` | ការតំរែតំរង់ដោយប្រើ Python និង R |
+| `3-Web-App/` | កម្មវិធី Flask ដែលបម្រើម៉ូដែលដែលបាន pickle |
+| `4-Classification/` | កម្មវិធីចាត់ថ្នាក់ រួមទាំងកម្មវិធី ONNX នៅក្នុង `4-Applied/` |
+| `5-Clustering/` | ការដាក់ជាក្រុម |
+| `6-NLP/` | ដំណើរការភាសាធម្មជាតិ |
+| `7-TimeSeries/` | ការព្យាករណ៍ដោយប្រើ ARIMA និង SVR |
+| `8-Reinforcement/` | ការរៀន Q-learning និង Gymnasium |
+| `9-Real-World/` | កម្មវិធីប្រើប្រាស់ និង AI ប្រកបដោយទំនួលខុសត្រូវ |
+| `quiz-app/` | កម្មវិធីសំណួរ Vue 3 និង Vite (សំណួរ ៥២) |
+| `index.html` | គេហទំព័រ Docsify (មិនចាំបាច់បង្កើតជាមុន) |
 
-### For Python Lessons
+ថតមេរៀនជាទូទៅមាន `README.md`, `notebook.ipynb`, `solution/` (សៀវភៅកត់ត្រា Python និង `solution/R/*.rmd`), `assignment.md` និង `images/`។ រក្សា scikit-learn ជាបណ្ណាល័យស្នូល។ ការរៀនស៊ីជម្រៅជាកម្មសិទ្ធិរបស់ AI-for-Beginners មិនមែននៅទីនេះទេ។
 
-មេរៀនភាគច្រើនប្រើសៀវភៅកិច្ចការជាមួយ Jupyter។ តំឡើងអ្វីដែលត្រូវការ៖
+## ពាក្យបញ្ជារៀបចំ
+
+ទាញយកតែប្រភពជាភាសាអង់គ្លេស (ការទាញយកតែផ្នែកដែលត្រូវការ ដំណើរការម្តងបន្ទាប់ពីក្លូន):
 
 ```bash
-# តំឡើង Python 3.8+ ប្រសិនបើមិនបានតំឡើងរួចជាមុន
-python --version
-
-# តំឡើង Jupyter
-pip install jupyter
-
-# តំឡើងបណ្ណាល័យ ML រួមៗ
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# សម្រាប់មេរៀនជាក់លាក់ សូមពិនិត្យតម្រូវការជាក់លាក់សម្រាប់មេរៀននោះ
-# ឧទាហរណ៍៖ មេរៀនកម្មវិធីវេប
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### For R Lessons
-
-មេរៀន R ស្ថិតក្នុងថត `solution/R/` ជាឯកសារ `.rmd` ឬ `.ipynb`៖
+បរិស្ថាន Python (Python 3.11 ឬថ្មីជាងនេះ):
 
 ```bash
-# ដំឡើង R និងកញ្ចប់ដែលត្រូវការ
-# នៅក្នុងកុងសូល R:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### For Quiz Application
+បរិស្ថាន R (បើកឯកសារ `.rmd` នៅក្នុង RStudio ឬ VS Code):
 
-កម្មវិធីសាកល្បងគឺនូវកម្មវិធី Vue.js ដែលស្ថិតនៅថត `quiz-app/`៖
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+កម្មវិធីសំណួរ (Node.js 22.12 ឬថ្មីជាងនេះ). ក្រោមការដកចេញពីការបកប្រែ កុំចាប់ផ្តើមកម្មវិធី ឬដំណើរការតេស្តសំណួរ/បង្កើត៖ វាផ្ទុក `quiz-app/src/assets/translations/` ថត។ CI ដំឡើងភាពអាស្រ័យ ហើយពិនិត្យ lint តែឯកសារប្រភពដែលមិនមែនជាការបកប្រែប៉ុណ្ណោះ។
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### For Documentation Site
-
-ដើម្បីរត់គេហទំព័រឯកសារនៅក្នុងម៉ាស៊ីនកុំព្យូទ័រ៖
+គេហទំព័រ Docsify៖
 
 ```bash
-# ដំឡើង Docsify
-npm install -g docsify-cli
-
-# សេវាកម្មពីឫសហាងស្តុក
-docsify serve
-
-# ចូលប្រើនៅ http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Development Workflow
-
-### Working with Lesson Notebooks
-
-១. ទៅកាន់ថតមេរៀន (ឧ. `2-Regression/1-Tools/`)
-២. បើកសៀវភៅកិច្ចការជា Jupyter:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-
-៣. ធ្វើខ្សែសំរាប់កម្រិតមេរៀននិងលំហាត់
-៤. ពិនិត្យដំណោះស្រាយក្នុងថត `solution/` ប្រសិនបើចាំបាច់
-
-### Python Development
-
-- មេរៀនប្រើបណ្ណាល័យវិទ្យាសាស្ដ្រទិន្នន័យ Python ស្តង់ដារ
-- សៀវភៅកិច្ចការជា Jupyter សម្រាប់សិក្សាផ្ទាល់
-- កូដដំណោះស្រាយមានក្នុងថត `solution/` រាល់មេរៀន
-
-### R Development
-
-- មេរៀន R មានទ្រង់ទ្រាយ `.rmd` (R Markdown)
-- ដំណោះស្រាយស្ថិតនៅក្នុងថត `solution/R/`
-- ប្រើ RStudio ឬ Jupyter ជាមួយកឺណែល R ដើម្បីរត់សៀវភៅ R
-
-### Quiz Application Development
+ការនាំចេញជា PDF (Node.js 22 ឬថ្មីជាងនេះ ព្រមទាំង Google Chrome ឬ Microsoft Edge). `export-pdf.mjs` បម្លែងមេរៀនដែលមានរាយក្នុង `docs/_sidebar.md` ទៅជា `pdf/readme.pdf`។ វាមិនដែលអាន ភ្ជាប់ ឬស្នើសុំថតបកប្រែទេ ហើយកម្មវិធីរុករកអាចផ្ទុកតែរូបភាពជាភាសាអង់គ្លេសក្នុងមូលដ្ឋានប៉ុណ្ណោះ។ HTML របស់មេរៀនត្រូវបានញែក និងសម្អាតស្គ្រីប ព្រមទាំងមាតិកាសកម្មផ្សេងទៀត ហើយទំព័រត្រូវបានបង្ហាញដោយបិទ JavaScript។ កំណត់ `PDF_BROWSER_PATH` ដើម្បីប្រើកម្មវិធីរុករកផ្សេងទៀតដែលផ្អែកលើ Chromium។ `pdf/readme.pdf` ជាច្បាប់ចម្លងដែលបានបោះពុម្ពផ្សាយ ដូច្នេះកុំ commit PDF ដែលបានបង្កើតឡើងវិញ ហើយមានការផ្លាស់ប្តូរមិនពាក់ព័ន្ធ។
 
 ```bash
-cd quiz-app
-
-# ចាប់ផ្តើមម៉ាស៊ីនមេអភិវឌ្ឍន៍
-npm run serve
-# ចូលប្រើនៅ http://localhost:8080
-
-# សាងសង់សម្រាប់ផលិតកម្ម
-npm run build
-
-# ពិនិត្យនិងជួសជុលឯកសារ
-npm run lint
-```
-
-## Testing Instructions
-
-### Quiz Application Testing
-
-```bash
-cd quiz-app
-
-# ពិនិត្យកូដ
-npm run lint
-
-# សង់ដើម្បីផ្ទៀងផ្ទាត់ថាមិនមានកំហុសណាមួយ
-npm run build
-```
-
-**Note**: នេះគឺជាឃ្លាំងមេរៀនសំរាប់ការអប់រំបំផុត។ គ្មានការធ្វើតេស្តស្វ័យប្រវត្តិសម្រាប់មាតិកាមេរៀនទេ។ ការផ្ទៀងផ្ទាត់ត្រូវបានធ្វើតាម៖
-- បញ្ចប់លំហាត់មេរៀន
-- រត់កោដ្ឋ Jupyter ឲ្យបានជោគជ័យ
-- ពិនិត្យលទ្ធផលអោយទៅតាមការរំពឹងទុកក្នុងដំណោះស្រាយ
-
-## Code Style Guidelines
-
-### Python Code
-- បន្ទាប់បន្សាំនូវគន្លង PEP 8
-- ប្រើឈ្មោះអថេរបញ្ជាក់ច្បាស់
-- កំណត់សំគាល់សម្រាប់ដំណើរការលំបាក
-- សៀវភៅ Jupyter ត្រូវមានកោដ្ឋ markdown សំរាប់ពន្យល់គំនិត
-
-### JavaScript/Vue.js (Quiz App)
-- គោរពតាមម៉ូដែល Vue.js
-- ការកំណត់ ESLint នៅក្នុង `quiz-app/package.json`
-- រត់ `npm run lint` ដើម្បីពិនិត្យ និងជួសជុលបញ្ហា
-
-### Documentation
-- ឯកសារ markdown គួរតែល្អ និងមានរចនាសម្ព័ន្ធល្អ
-- រួមបញ្ចូលខេនដេមកូដនៅក្នុងប្រអប់បិទបើក
-- ប្រើតំណភ្ជាប់ទាក់ទងសម្រាប់យោងខាងក្នុង
-- គោរពទ្រង់ទ្រាយដែលមានរួចជាមុន
-
-## Build and Deployment
-
-### Quiz Application Deployment
-
-កម្មវិធីសាកល្បងអាចប្រើបានក្នុង Azure Static Web Apps៖
-
-១. **លក្ខខណ្ឌមុន**៖
-   - គណនី Azure
-   - ឃ្លាំង GitHub (បាន fork រួច)
-
-២. **បញ្ចូនទៅ Azure**៖
-   - បង្កើតធនធាន Azure Static Web App
-   - ភ្ជាប់ទៅឃ្លាំង GitHub
-   - កំណត់ទីតាំងកម្មវិធី: `/quiz-app`
-   - កំណត់ទីតាំងលទ្ធផល: `dist`
-   - Azure បង្កើត GitHub Actions workflow ដោយស្វ័យប្រវត្តិ
-
-៣. **GitHub Actions Workflow**៖
-   - គំនិតកម្មវិធី workflow នៅ `.github/workflows/azure-static-web-apps-*.yml`
-   - បង្កើត និងដាក់ចេញស្វ័យប្រវត្តិពេល push ទៅផ្នែក main
-
-### Documentation PDF
-
-បង្កើត PDF ពីឯកសារអ្នកតាំង៖
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Translation Workflow
+Codespaces និង dev containers៖ បើកឃ្លាំងកូដក្នុង Codespace។ `.devcontainer/` ផ្តល់ Python និង Node។ ដំណើរការពាក្យបញ្ជា Python ខាងលើនៅពេលវាចាប់ផ្តើម។
 
-**សំខាន់**៖ ការប្រែបកបម្លែងនៅតែបន្តដោយស្វ័យប្រវត្តិតាមរយៈ GitHub Actions ប្រើកម្មវិធី Co-op Translator។
+## ពាក្យបញ្ជាបង្កើត និងតេស្ត
 
-- ការប្រែបកបម្លែងបានបង្កើតឡើងដោយស្វ័យប្រវត្តិពេលមានការផ្លាស់ប្តូរនៅផ្នែក `main`
-- **សូមមិន​ប្រែទាំងអស់ដោយដៃ** - ប្រព័ន្ធបានដោះស្រាយនេះ
-- កម្មវិធី workflow មាននៅ `.github/workflows/co-op-translator.yml`
-- ប្រើសេវា AI/OpenAI របស់ Azure សម្រាប់បកប្រែ
-- គាំទ្រភាសាជាង ៤០
-
-## Contributing Guidelines
-
-### For Content Contributors
-
-១. **ធ្វើ fork** ឃ្លាំងហើយបង្កើតសាខាកំណត់ឡើងវិញ
-២. **បង្កើតការផ្លាស់ប្តូរមេរៀន** ប្រសិនបើបន្ថែម/ធ្វើបច្ចុប្បន្នភាពមេរៀន
-៣. **កុំដូរ ឯកសារប្រែ** - ពួកវាត្រូវបានបង្កើតស្វ័យប្រវត្តិ
-៤. **ធ្វើតេស្តកូដ** - បញ្ចប់ការរត់នៃកោដ្ឋឲ្យបានជោគជ័យ
-៥. **ពិនិត្យតំណភ្ជាប់ និងរូបភាព** ឲ្យបានត្រឹមត្រូវ
-៦. **ដាក់ស្នើ pull request** ជាមួយការពិពណ៌នាច្បាស់លាស់
-
-### Pull Request Guidelines
-
-- **ទ្រង់ទ្រាយចំណងជើង**៖ `[ផ្នែក] សេចក្ដីពិពណ៌នាខ្លីអំពីការផ្លាស់ប្តូរ`
-  - ឧ.៖ `[Regression] កែសម្រួលកំហុសពាក្យនៅមេរៀនលេខ ៥`
-  - ឧ.៖ `[Quiz-App] បច្ចុប្បន្នភាពអស់កល្បជំនួយ`
-- **មុនដាក់ស្នើ**៖
-  - ឆែកថាឲ្យកោដ្ឋ Jupyter រត់បានទាំងអស់ដោយគ្មានកំហុស
-  - រត់ `npm run lint` ប្រសិនបើកែប្រែកម្មវិធីសាកល្បង
-  - ពិនិត្យទ្រង់ទ្រាយ markdown
-  - សាកល្បងឧទាហរណ៍កូដថ្មីៗ
-- **PR ត្រូវមាន**៖
-  - ពិពណ៌នាអំពីការផ្លាស់ប្តូរ
-  - ហេតុផលនៃការផ្លាស់ប្តូរ
-  - រូបថតផ្ទាំងពេល UI ផ្លាស់ប្តូរ
-- **Code of Conduct**៖ គោរពតាម [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md)
-- **CLA**៖ អ្នកត្រូវចុះហត្ថបទ Contributor License Agreement
-
-## Lesson Structure
-
-រៀងរាល់មេរៀនមានលំនាំដូចតទៅ៖
-
-១. **សាកល្បងមុនបង្ហាញមេរៀន** - តេស្តចំណេះដឹងមូលដ្ឋាន
-២. **មាតិកាមេរៀន** - វិធានការនិងពណ៌នាច្បាស់លាស់
-៣. **ការបង្ហាញកូដ** - ឧទាហរណ៍អនុវត្តក្នុងសៀវភៅកិច្ចការចេញពីសៀវភៅ
-៤. **ការត្រួតពិនិត្យចំណេះដឹង** - បញ្ជាក់ការយល់ដឹងរបស់អ្នកសិក្សា
-៥. **សកម្មភាពប défi** - អនុវត្តគំនិតដោយឯករាជ្យ
-៦. **ការងារសិក្សា** - លំហាត់បន្ថែម
-៧. **សាកល្បងក្រោយបង្ហាញមេរៀន** - វាស់តម្លៃលទ្ធផលការសិក្សា
-
-## Common Commands Reference
+មុនពេលបញ្ចប់ សូមដំណើរការអ្វីដែលត្រូវនឹងការផ្លាស់ប្តូររបស់អ្នក។ CI ប្រើពាក្យបញ្ជាដូចគ្នា។
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # ចាប់ផ្តើមម៉ាស៊ីនបម្រើ Jupyter
-jupyter notebook notebook.ipynb     # បើកសៀវភៅកំណត់សម្រាប់ជាក់លាក់
-pip install -r requirements.txt     # ដំឡើង依赖项 (នៅពេលមាន)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# កម្មវិធីសំណួរ
-cd quiz-app
-npm install                        # ដំឡើង依赖项
-npm run serve                      # ម៉ាស៊ីនបម្រើអភិវឌ្ឍន៍
-npm run build                      # សង់ការផលិត
-npm run lint                       # ពិនិត្យនិងជួសជុលកូដ
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# ឯកសារ
-docsify serve                      # បម្រើឯកសារនៅលើម៉ាស៊ីនដំណើរការផ្ទាល់
-npm run convert                    # បង្កើតឯកសារ PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# ដំណើរការការងារ Git
-git checkout -b feature/my-change  # បង្កើតសាខាឯកសារ
-git add .                         # រៀបចំការផ្លាស់ប្ដូរ
-git commit -m "Description"       # ប្តឹងការផ្លាស់ប្ដូរ
-git push origin feature/my-change # ទំនាក់ទំនងទៅពីចម្ងាយ
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Additional Resources
+- **មេរៀន R:** ដំឡើងកញ្ចប់ពី `r-packages.txt` ដោយប្រើ `pak`បន្ទាប់មកបង្ហាញមួយដោយប្រើ `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **តំណ:** `lychee` ពិនិត្យ Markdown ជាភាសាអង់គ្លេស។ លំហូរការងារនៅក្នុង `.github/workflows/validate-content.yml` បង្ហាញអាគុយម៉ង់ និងការដកចេញយ៉ាងជាក់លាក់។ ជួសជុល ឬជំនួសតំណដែលខូច។ បន្ថែម URL ជាក់លាក់ទៅ `.lycheeignore` តែបន្ទាប់ពីបញ្ជាក់ថាទំព័រនោះនៅដំណើរការ ប៉ុន្តែរារាំងអ្នកពិនិត្យស្វ័យប្រវត្តិ។ ភ្ជាប់យុថ្កាទៅករណីលើកលែងនីមួយៗ ដើម្បីឱ្យទំព័រផ្សេងទៀតនៅលើម៉ាស៊ីនដូចគ្នានៅតែត្រូវបានពិនិត្យ។
+- **ការរំលងសៀវភៅកត់ត្រា:** `.github/scripts/run_notebooks.py` រាយបញ្ជីគំរូដែលមិនអាចដំណើរការដោយគ្មានការត្រួតពិនិត្យ ព្រោះវាជាគំរូចាប់ផ្តើម ឬត្រូវការសំណុំទិន្នន័យ/កញ្ចប់ខាងក្រៅ។ កំហុសក្នុងប្លុកសៀវភៅកត់ត្រាណាមួយដែលបានដំណើរការ នឹងធ្វើឱ្យការផ្ទៀងផ្ទាត់បរាជ័យ; លុបការរំលងចេញនៅពេលតម្រូវការជាមុនត្រូវបានដោះស្រាយ។ តារាងរបស់វា `LONG_RUNNING` ផ្តល់ដំណោះស្រាយ Gymnasium ដែលចំណាយពេលហ្វឹកហាត់ប្រហែល ៥ ទៅ ៧ នាទី ដូច្នេះត្រូវកំណត់ពេលអស់សម្រាប់ក្រឡានីមួយៗឱ្យយូរជាងធម្មតា។
 
-- **Microsoft Learn Collection**: [ម៉ូឌុល ML សម្រាប់អ្នកចាប់ផ្តើម](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **កម្មវិធីសាកល្បង**: [ការសាកល្បងអនឡាញ](https://ff-quizzes.netlify.app/en/ml/)
-- **ពិភាក្សាជួយគ្នា**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **វីដេអូមើលឆ្លងកាត់**: [Playlists YouTube](https://aka.ms/ml-beginners-videos)
+## រចនាប័ទ្មកូដ និងអនុសញ្ញាខ្លឹមសារ
 
-## Key Technologies
+- សរសេរ Python តាម PEP 8 ដោយប្រើឈ្មោះច្បាស់លាស់ និងមតិយោបល់ខ្លីៗសម្រាប់ជំហានស្មុគស្មាញ។
+- ប្រើ API បច្ចុប្បន្ន៖ `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` ជំនួសឱ្យ `append`ការកំណត់តម្លៃ ជំនួសឱ្យ `inplace=True`, `gymnasium` ជំនួសឱ្យ `gym`ហើយកុំប្រើឈ្មោះក្លែងក្លាយ NumPy ដែលត្រូវបានដកចេញ ដូចជា `np.float` ឬ `np.int`.
+- សៀវភៅកត់ត្រា៖ សម្អាត ឬប្រតិបត្តិលទ្ធផលឡើងវិញ ដើម្បីកុំឱ្យមាន traceback ឬការព្រមានអំពីការលែងប្រើ។ កំណត់ `random_state` សម្រាប់អ្វីៗដែលប្រើភាពចៃដន្យ ដើម្បីឱ្យលទ្ធផលអាចធ្វើឡើងវិញបាន។ កុំរក្សាទុកអាថ៌កំបាំង ថូខិន ឬផ្លូវឯកជន។
+- ការសរសេរ៖ ងាយយល់សម្រាប់អ្នកចាប់ផ្តើម រួសរាយរាក់ទាក់ និងលើកទឹកចិត្ត។ កំណត់និយមន័យពាក្យនីមួយៗនៅពេលវាបង្ហាញខ្លួនលើកដំបូង ហើយបង្កើនភាពស្មុគស្មាញនៃកូដបន្តិចម្តងៗ។
+- រក្សារចនាសម្ព័ន្ធមេរៀន៖ README សៀវភៅកត់ត្រា ដំណោះស្រាយ កិច្ចការ និងសំណួរ។ រក្សាលេខមេរៀន លេខសម្គាល់សំណួរ ឈ្មោះសំណុំទិន្នន័យ និងតំណឱ្យមានស្ថិរភាព។ ប្រសិនបើអ្នកត្រូវប្តូរឈ្មោះអ្វីមួយ សូមធ្វើបច្ចុប្បន្នភាពរាល់ការយោងជាភាសាអង់គ្លេស។
+- ភាពងាយស្រួលប្រើ៖ អត្ថបទជំនួសដែលមានន័យ អត្ថបទតំណដែលពិពណ៌នាច្បាស់លាស់ (កុំប្រើពាក្យ «ទីនេះ»)ហើយលំដាប់កម្រិតចំណងជើងត្រូវត្រឹមត្រូវ។
+- រក្សាផ្នែកកូដក្នុង README ឱ្យដូចគ្នាបេះបិទនឹងកូដក្នុងសៀវភៅកត់ត្រា ឬដំណោះស្រាយដែលវាពិពណ៌នា។
 
-- **Python**: ភាសាសំខាន់សម្រាប់មេរៀន ML (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: ជម្រើសផ្សេងក្នុងការប្រើ tidyverse, tidymodels, caret
-- **Jupyter**: សៀវភៅកិច្ចការផ្លូវចូលសម្រាប់មេរៀន Python
-- **R Markdown**: ឯកសារសម្រាប់មេរៀន R
-- **Vue.js 3**: ស៊ុមកម្មវិធីសាកល្បង
-- **Flask**: ស៊ុមកម្មវិធីតំបន់វេបសម្រាប់ដាក់ម៉ូដែល ML
-- **Docsify**: កម្មវិធីបង្កើតគេហទំព័រកម្រងឯកសារ
-- **GitHub Actions**: CI/CD និងការប្រែបកស្វ័យប្រវត្តិ
+## ភាពអាស្រ័យ និងសុវត្ថិភាព
 
-## Security Considerations
+- កញ្ចប់ Python ស្ថិតនៅក្នុង `requirements.txt` (អ្នកសិក្សា), `requirements-dev.txt` (អ្នកថែទាំគម្រោង)និង `requirements-onnx.txt` (ភាពអាស្រ័យសម្រាប់តេស្តសាកល្បង ONNX Runtime ដែលជាជម្រើស)។ មេរៀន Flask ក៏មាន `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- កញ្ចប់ Node ស្ថិតនៅក្នុង `package.json` (ឫសគម្រោង សម្រាប់ការនាំចេញជា PDF៖ `marked`, `parse5`ដែលញែក HTML របស់មេរៀន ដើម្បីលុបមាតិកាសកម្មចេញ និង `playwright-core`ដែលគ្រប់គ្រងកម្មវិធីរុករកដែលបានដំឡើង ហើយមិនទាញយកអ្វីទេ) និង `quiz-app/package.json`ដែលនីមួយៗមាន `package-lock.json`។ ឯកសារចាក់សោត្រូវប្រើ URL របស់បញ្ជីឈ្មោះសាធារណៈ។
+- ស្វែងរកកំណែបច្ចុប្បន្ននៅលើ PyPI, npm និងកំណត់ចំណាំការចេញផ្សាយរបស់គម្រោងនៅពេលដំណើរការ។ កុំផ្អែកលើកំណែដែលចងចាំ ហើយកត់ត្រាប្រភពនៅពេលអ្នកផ្លាស់ប្តូរកំណែអប្បបរមា ឬកំណែដែលបានកំណត់។
+- ដំឡើងកំណែប្រធានបទម្តងមួយៗ ដំណើរការពាក្យបញ្ជាដែលត្រូវគ្នាខាងលើ ហើយរក្សា `npm audit` ឱ្យគ្មានចំណុចរកឃើញកម្រិតខ្ពស់ និងធ្ងន់ធ្ងរ។
+- កុំ commit អាថ៌កំបាំង សោ API ថូខិន ឬ URL ឯកជនឡើយ។
+- លំហូរការងារប្រើ `permissions: contents: read` លុះត្រាតែការងារត្រូវការច្រើនជាងនេះ ហើយត្រូវបិទខ្ទាស់ action ទៅ SHA commit ពេញលេញ ដោយដាក់កំណែនៅក្នុងមតិយោបល់។
+- Dependabot បើកសំណើធ្វើបច្ចុប្បន្នភាពប្រចាំសប្តាហ៍ដែលបានដាក់ជាក្រុម សម្រាប់ pip, npm, devcontainers, Docker និង GitHub Actions (`.github/dependabot.yml`)។ បញ្ចូលសំណើទាញយករបស់ Dependabot តែពេលការត្រួតពិនិត្យទាំងអស់ជោគជ័យ និងការផ្លាស់ប្តូរជាកំណែបន្ថែម ឬកំណែជួសជុលប៉ុណ្ណោះ។ សម្គាល់ការធ្វើបច្ចុប្បន្នភាពកំណែធំៗជូនអ្នកថែទាំគម្រោង។
+- Pickle មិនមានសុវត្ថិភាពសម្រាប់ឯកសារដែលមិនគួរឱ្យទុកចិត្តទេ។ ផ្ទុកតែម៉ូដែលដែលអ្នកបានហ្វឹកហាត់ដោយខ្លួនឯងប៉ុណ្ណោះ ហើយរក្សាកម្មវិធីគេហទំព័រជាគំរូសិក្សាក្នុងមូលដ្ឋាន។
 
-- **គ្មានសម្ងាត់ក្នុងកូដ**: មិនបណ្តេញ API key ឬស្នាក់ហេតុវិញ
-- **ការពឹងផ្អែក**: រក្សាឲ្យ npm និង pip ឡើងវិញជានិច្ច
-- **ការបញ្ចូលអ្នកប្រើ**: ឧទាហរណ៍វេប Flask មានការត្រួតពិនិត្យ input មូលដ្ឋាន
-- **ទិន្នន័យរបស់អ្នកប្រើ**: ឧទាហរណ៍ទិន្នន័យពេញចិត្ត និងមិនសំខាន់
+## សេចក្តីណែនាំសម្រាប់សំណើទាញយក
 
-## Troubleshooting
-
-### Jupyter Notebooks
-
-- **បញ្ហាគឺណែល**: ចាប់ផ្តើមឡើងវិញ kernel ប្រសិនបើកោដ្ឋអង្គភាពផ្អាក: Kernel → Restart
-- **បញ្ហានាំចូល**: ច្បាស់ថាមិនខ្វះការដំឡើងបណ្ណាល័យជាមួយ pip
-- **បញ្ហាផ្លូវការដំណើរការ**: រត់សៀវភៅពីថតមេរបស់វា
-
-### Quiz Application
-
-- **npm install បរាជ័យ**: សម្អាត cache npm: `npm cache clean --force`
-- **ប្រហោង port ប្រកែក**: ផ្លាស់ប្តូរប្រហោងជាមួយ: `npm run serve -- --port 8081`
-- **បញ្ហាការសង់**: លុប `node_modules` ហើយដំឡើងឡើងវិញ: `rm -rf node_modules && npm install`
-
-### R Lessons
-
-- **កញ្ចប់មិនមានជារៀងរាល់ថ្ងៃ**: ដំឡើងជាមួយ: `install.packages("package-name")`
-- **ការបម្រុង RMarkdown**: ប្រាកដថាកញ្ចប់ rmarkdown ត្រូវបានដំឡើង
-- **បញ្ហាគឺណែល**: អាចត្រូវដំឡើង IRkernel សម្រាប់ Jupyter
-
-## Project-Specific Notes
-
-- នេះជាកម្មវិធីសិក្សាទូទៅ មិនមែនគឺកូដផលិតកម្ម
-- ផ្តោតលើការយល់ដឹងគំនិត ML តាមការអនុវត្តទាំងអស់
-- ឧទាហរណ៍កូដផ្តោតលើភាពវចនាធិប្បាយល្អ
-- មេរៀនភាគច្រើនមានតែម្ដង ហើយអាចបញ្ចប់ដោយខ្លួនឯង
-- បានផ្តល់ដំណោះស្រាយ ប៉ុន្តែអ្នកសិក្សាគួរព្យាយាមលំហាត់ជាមុន
-- ឃ្លាំងប្រើ Docsify សម្រាប់បង្កើតគេហទំព័រឯកសារដោយគ្មានដំណើរការសង់
-- សេចក្ដីសង្ខេបជារូបភាព (Sketchnotes) ផ្តល់ការពន្យល់យ៉ាងច្បាស់អំពីគំនិត
-- គាំទ្រភាសាច្រើនធ្វើឲ្យមាតិកាដំណើរការជាសកល
+- បង្កើត branch ពី `main` ដោយប្រើឈ្មោះខ្លី ដូចជា `fix/regression-lesson-3-typo`។ កុំបង្ខំ push ទៅកាន់ `main` ឬរំលងការការពារ branch ឡើយ។
+- ទម្រង់ចំណងជើង៖ `[Section] Brief description`ឧទាហរណ៍ `[Regression] Fix typo in lesson 5`.
+- រក្សាសំណើទាញយកនីមួយៗឱ្យតូច និងផ្តោតលើប្រធានបទតែមួយ។
+- ក្នុងការពិពណ៌នា សូមប្រាប់ថាមានអ្វីផ្លាស់ប្តូរ និងហេតុអ្វី។ ភ្ជាប់បញ្ហាដោយប្រើ `Fixes #123`។ ផ្តល់កិត្តិយសដល់អ្នករួមចំណែកដែលការងាររបស់ពួកគេជាមូលដ្ឋានសម្រាប់ការងាររបស់អ្នក។
+- មុនពេលបើកសំណើ៖ ដំណើរការពាក្យបញ្ជាដែលពាក់ព័ន្ធខាងលើ ពិនិត្យថាតំណ និងរូបភាពដំណើរការ ហើយបញ្ជាក់ថាគ្មានផ្លូវបកប្រែណាមួយត្រូវបានផ្លាស់ប្តូរ។
+- ចុះហត្ថលេខាលើកិច្ចព្រមព្រៀងអាជ្ញាបណ្ណអ្នករួមចំណែករបស់ Microsoft ហើយអនុវត្តតាម [ក្រមសីលធម៌](CODE_OF_CONDUCT.md).
+- ការផ្លាស់ប្តូរទៅលើ `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` និង `CONTRIBUTING.md` ត្រូវការការពិនិត្យដោយអ្នកថែទាំគម្រោងដែលជាមនុស្ស។
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**ការជម្រាបជូន**៖  
-ឯកសារនេះត្រូវបានបកប្រែដោយប្រើសេវាកម្មបកប្រែ AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ខណៈពេលយើងខិតខំប្រឹងប្រែងសម្រាប់ភាពត្រឹមត្រូវ សូមកត់សម្គាល់ថាការបកប្រែដោយស្វ័យប្រវត្តិអាចមានកំហុសឬភាពមិនត្រឹមត្រូវខ្លះ។ ឯកសារដើមក្នុងភាសាម្ចាស់ដើមគួរត្រូវបានគេយកសម្រាប់ប្រភពត្រឹមត្រូវជាចម្បង។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមផ្តល់អនុសាសន៍ការបកប្រែដោយអ្នកជំនាញមនុស្ស។ យើងមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកប្រែខុសៗណាមួយ ដែលបណ្តាលមកពីការប្រើប្រាស់ការបកប្រែនេះទេ។
+**ការបដិសេធ**:
+ឯកសារនេះត្រូវបានបម្លែងភាសា ដោយប្រើសេវាបម្លែងភាសា AI [Co-op Translator](https://github.com/Azure/co-op-translator)។ ទោះយើងខ្ញុំមានក្តីប្រាថ្នាឱ្យបានច្បាស់លាស់ តែសូមយល់ដឹងថាការបម្លែងដោយស្វ័យប្រវត្តិក៏អាចមានកំហុសឬភាពមិនត្រឹមត្រូវ។ ឯកសារដើមជាភាសាទីតាំងគួរត្រូវបានគេប្រើជាប្រភពច្បាស់លាស់។ សម្រាប់ព័ត៌មានសំខាន់ៗ សូមណែនាំឱ្យប្រើប្រាស់ការប្រែដោយមនុស្សជំនាញ។ យើងខ្ញុំមិនទទួលខុសត្រូវចំពោះការយល់ច្រឡំ ឬការបកស្រាយខុសបន្ទាប់ពីការប្រើប្រាស់ការបម្លែងនេះនោះទេ។
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

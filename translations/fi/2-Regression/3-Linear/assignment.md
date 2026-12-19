@@ -2,15 +2,17 @@
 
 ## Ohjeet
 
-Tässä oppitunnissa opit rakentamaan mallin käyttämällä sekä lineaarista että polynomista regressiota. Käytä tätä tietoa löytääksesi datasetin tai käytä Scikit-learnin sisäänrakennettuja dataset-kokoelmia rakentaaksesi uuden mallin. Selitä muistikirjassasi, miksi valitsit käyttämäsi tekniikan, ja osoita mallisi tarkkuus. Jos malli ei ole tarkka, selitä miksi.
+Tällä oppitunnilla näytettiin, miten malli rakennetaan sekä lineaarisella että polynomisella regressiolla. Etsi tämän tiedon pohjalta tietojoukko tai käytä jotakin Scikit-learnin valmiista tietojoukoista uuden mallin rakentamiseen. Selitä muistikirjassasi, miksi valitsit kyseisen menetelmän, ja osoita mallisi tarkkuus. Jos se ei ole tarkka, selitä miksi.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen                                                 | Riittävä                   | Parannettavaa                  |
-| -------- | ----------------------------------------------------------- | -------------------------- | ------------------------------ |
-|          | esittää täydellisen muistikirjan hyvin dokumentoidulla ratkaisulla | ratkaisu on keskeneräinen  | ratkaisu on virheellinen tai sisältää bugeja |
+| Kriteerit | Erinomainen                                                    | Riittävä                   | Vaatii parantamista               |
+| -------- | ------------------------------------------------------------ | -------------------------- | ------------------------------- |
+|          | esittää täydellisen muistikirjan, jossa on hyvin dokumentoitu ratkaisu | ratkaisu on keskeneräinen | ratkaisussa on virheitä tai ohjelmointivirheitä |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

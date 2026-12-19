@@ -1,118 +1,118 @@
-# Otel Yorumlarıyla Duygu Analizi - Verilerin İşlenmesi
+# Otel yorumlarıyla duygu analizi - verilerin işlenmesi
 
-Bu bölümde, önceki derslerde öğrendiğiniz teknikleri kullanarak büyük bir veri seti üzerinde keşifsel veri analizi yapacaksınız. Çeşitli sütunların faydasını iyi bir şekilde anladıktan sonra şunları öğreneceksiniz:
+Bu bölümde, büyük bir veri kümesi üzerinde keşif amaçlı veri analizi yapmak için önceki derslerdeki teknikleri kullanacaksınız. Çeşitli sütunların ne kadar yararlı olduğunu iyice anladıktan sonra şunları öğreneceksiniz: 
 
-- Gereksiz sütunların nasıl kaldırılacağını
-- Mevcut sütunlara dayanarak yeni verilerin nasıl hesaplanacağını
-- Ortaya çıkan veri setinin son zorlukta kullanılmak üzere nasıl kaydedileceğini
+- gereksiz sütunları nasıl kaldıracağınızı
+- mevcut sütunlara dayanarak bazı yeni verileri nasıl hesaplayacağınızı
+- elde edilen veri kümesini son görevde kullanmak üzere nasıl kaydedeceğinizi
 
-## [Ders Öncesi Testi](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi sınavı](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Giriş
 
-Şimdiye kadar, metin verilerinin sayısal veri türlerinden oldukça farklı olduğunu öğrendiniz. Eğer bu metin bir insan tarafından yazılmış veya söylenmişse, desenler, sıklıklar, duygular ve anlamlar bulmak için analiz edilebilir. Bu ders sizi gerçek bir veri seti ve gerçek bir zorlukla tanıştırıyor: **[Avrupa'daki 515K Otel Yorumları Verisi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**. Bu veri seti [CC0: Kamu Malı Lisansı](https://creativecommons.org/publicdomain/zero/1.0/) ile lisanslanmıştır ve Booking.com'dan kamuya açık kaynaklardan toplanmıştır. Veri setinin yaratıcısı Jiashen Liu'dur.
+Şimdiye kadar metin verilerinin sayısal veri türlerinden oldukça farklı olduğunu öğrendiniz. Bir insan tarafından yazılmış ya da söylenmiş metin; örüntüleri ve sıklıkları, duygu durumunu ve anlamı bulmak için analiz edilebilir. Bu derste sizi gerçek bir veri kümesi ve gerçek bir görev bekliyor: **[Avrupa'daki 515K Otel Yorumları Verisi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** ve şu lisansı içeriyor: [CC0: Kamu Malı lisansı](https://creativecommons.org/publicdomain/zero/1.0/). Veriler, Booking.com'dan herkese açık kaynaklardan kazınmıştır. Veri kümesinin oluşturucusu Jiashen Liu'dur.
 
 ### Hazırlık
 
-İhtiyacınız olacaklar:
+Şunlara ihtiyacınız olacak:
 
-* Python 3 kullanarak .ipynb not defterlerini çalıştırma yeteneği
+* Python 3 kullanarak .ipynb not defterlerini çalıştırabilme
 * pandas
-* NLTK, [yerel olarak yüklemeniz gereken](https://www.nltk.org/install.html)
-* Kaggle'dan indirilebilen veri seti [Avrupa'daki 515K Otel Yorumları Verisi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Sıkıştırılmış haliyle yaklaşık 230 MB boyutundadır. Bu NLP dersleriyle ilişkili kök `/data` klasörüne indirin.
+* NLTK, [bunu yerel olarak kurmalısınız](https://www.nltk.org/install.html)
+* Kaggle'da bulunan veri kümesi [Avrupa'daki 515K Otel Yorumları Verisi](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Sıkıştırılmış hali açıldığında yaklaşık 230 MB'tır. Bunu kök dizine indirin `/data` bu NLP dersleriyle ilişkili klasör.
 
-## Keşifsel Veri Analizi
+## Keşif amaçlı veri analizi
 
-Bu zorluk, duygu analizi ve misafir yorum puanlarını kullanarak bir otel öneri botu oluşturduğunuzu varsayar. Kullanacağınız veri seti, 6 şehirdeki 1493 farklı otelin yorumlarını içerir.
+Bu görevde, duygu analizi ve konuk yorumlarının puanlarını kullanarak bir otel öneri botu geliştirdiğiniz varsayılıyor. Kullanacağınız veri kümesi, 6 şehirdeki 1493 farklı otele ait yorumları içeriyor. 
 
-Python, bir otel yorumları veri seti ve NLTK'nin duygu analizi kullanılarak şunları öğrenebilirsiniz:
+Python, otel yorumlarından oluşan bir veri kümesi ve NLTK'nin duygu analiziyle şunları bulabilirsiniz:
 
-* Yorumlarda en sık kullanılan kelime ve ifadeler nelerdir?
-* Bir oteli tanımlayan resmi *etiketler*, yorum puanlarıyla ilişkili mi (örneğin, *Küçük çocuklu aile* için bir otelin daha olumsuz yorumları, *Yalnız gezgin* için olanlardan daha fazla mı, bu da otelin *Yalnız gezginler* için daha uygun olduğunu gösterebilir mi)?
-* NLTK duygu puanları, otel yorumcunun sayısal puanıyla 'uyumlu' mu?
+* Yorumlarda en sık kullanılan sözcükler ve ifadeler hangileri?
+* Otelin tanımında kullanılan resmi *etiketler* yorum puanlarıyla örtüşüyor mu (örneğin, belirli bir otelle ilgili daha olumsuz yorumlar  *Family with young children* grubundan mı geliyor *Solo traveller*, belki de bu, otelin daha uygun olduğunu gösteriyordur *Solo travellers*?)
+* NLTK'nin duygu puanları, otel yorumcularının sayısal puanlarıyla “örtüşüyor” mu?
 
-#### Veri Seti
+#### Veri kümesi
 
-Yerel olarak indirdiğiniz ve kaydettiğiniz veri setini keşfedelim. Dosyayı VS Code veya Excel gibi bir editörde açın.
+İndirip yerel olarak kaydettiğiniz veri kümesini inceleyelim. Dosyayı VS Code gibi bir düzenleyicide, hatta Excel'de açın.
 
-Veri setindeki başlıklar şunlardır:
+Veri kümesinin başlıkları şunlardır:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-İncelemesi daha kolay olması için şu şekilde gruplandırılmıştır:
-##### Otel Sütunları
+İncelemesi daha kolay olabilecek şekilde gruplandırılmış halleri şöyle: 
+##### Otel sütunları
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (enlem), `lng` (boylam)
-  * *lat* ve *lng* kullanarak, otel konumlarını gösteren bir harita oluşturabilirsiniz (belki olumsuz ve olumlu yorumlar için renk kodlaması yaparak)
-  * Hotel_Address bizim için açıkça faydalı görünmüyor ve daha kolay sıralama ve arama için bunu bir ülke ile değiştirebiliriz.
+  * Şunları kullanarak *lat* ve *lng* Python'la otel konumlarını gösteren bir harita çizebilirsiniz (belki olumsuz ve olumlu yorumlara göre renklendirerek)
+  * Hotel_Address bizim için pek kullanışlı görünmüyor; muhtemelen daha kolay sıralama ve arama için bunu bir ülke adıyla değiştireceğiz
 
-**Otel Meta-Yorum Sütunları**
+**Otel meta-yorum sütunları**
 
 * `Average_Score`
-  * Veri seti yaratıcısına göre, bu sütun *Otelin Ortalama Puanı, son bir yıldaki en son yorumlara dayanarak hesaplanmıştır*. Bu, puanı hesaplamak için alışılmadık bir yol gibi görünüyor, ancak bu veri kazındığı için şimdilik olduğu gibi kabul edebiliriz.
+  * Veri kümesinin oluşturucusuna göre, bu sütun *son bir yıldaki en güncel yoruma göre hesaplanan otelin Ortalama Puanı*. Bu, puanı hesaplamanın alışılmadık bir yolu gibi görünüyor; ancak veriler kazınmış olduğundan şimdilik olduğu gibi kabul edebiliriz. 
   
-  ✅ Bu verilerdeki diğer sütunlara dayanarak, ortalama puanı hesaplamak için başka bir yol düşünebilir misiniz?
+  ✅ Bu verilerdeki diğer sütunlara dayanarak ortalama puanı hesaplamanın başka bir yolunu düşünebilir misiniz?
 
 * `Total_Number_of_Reviews`
-  * Bu otelin aldığı toplam yorum sayısı - bu, veri setindeki yorumlara mı atıfta bulunuyor (kod yazmadan) net değil.
+  * Bu otelin aldığı toplam yorum sayısı; ancak bunun (biraz kod yazmadan) veri kümesindeki yorumları ifade edip etmediği belli değil.
 * `Additional_Number_of_Scoring`
-  * Bu, bir puan verildiği ancak yorumcunun olumlu veya olumsuz bir yorum yazmadığı anlamına gelir.
+  * Bu, bir yorum puanı verildiği ancak yorumcunun olumlu ya da olumsuz bir yorum yazmadığı anlamına gelir
 
-**Yorum Sütunları**
+**Yorum sütunları**
 
 - `Reviewer_Score`
-  - Bu, 2.5 ile 10 arasında en fazla 1 ondalık basamağa sahip bir sayısal değerdir.
-  - Neden 2.5'in mümkün olan en düşük puan olduğu açıklanmamıştır.
+  - Bu, 2.5 ile 10 arasındaki en düşük ve en yüksek değerler arasında, en fazla bir ondalık basamak içeren sayısal bir değerdir
+  - En düşük puanın neden 2.5 olduğu açıklanmamış
 - `Negative_Review`
-  - Eğer bir yorumcu hiçbir şey yazmadıysa, bu alan "**No Negative**" içerecektir.
-  - Bir yorumcu, Olumsuz yorum sütununda olumlu bir yorum yazabilir (örneğin, "bu otelde kötü bir şey yok").
+  - Yorumcu hiçbir şey yazmadıysa, bu alanda "**Olumsuz Yok**"
+  - Yorumcunun Olumsuz yorum sütununa olumlu bir yorum yazabileceğini unutmayın (ör. “bu otelle ilgili kötü hiçbir şey yok”)
 - `Review_Total_Negative_Word_Counts`
-  - Daha yüksek olumsuz kelime sayıları, daha düşük bir puanı gösterir (duygusallık kontrol edilmeden).
+  - Daha yüksek olumsuz sözcük sayısı, daha düşük bir puana işaret eder (duygu durumunu kontrol etmeden)
 - `Positive_Review`
-  - Eğer bir yorumcu hiçbir şey yazmadıysa, bu alan "**No Positive**" içerecektir.
-  - Bir yorumcu, Olumlu yorum sütununda olumsuz bir yorum yazabilir (örneğin, "bu otelde hiç iyi bir şey yok").
+  - Yorumcu hiçbir şey yazmadıysa, bu alanda "**Olumlu Yok**"
+  - Yorumcunun Olumlu yorum sütununa olumsuz bir yorum yazabileceğini unutmayın (ör. “bu otelde iyi hiçbir şey yok”)
 - `Review_Total_Positive_Word_Counts`
-  - Daha yüksek olumlu kelime sayıları, daha yüksek bir puanı gösterir (duygusallık kontrol edilmeden).
+  - Daha yüksek olumlu sözcük sayısı, daha yüksek bir puana işaret eder (duygu durumunu kontrol etmeden)
 - `Review_Date` ve `days_since_review`
-  - Bir yorum için tazelik veya bayatlık ölçüsü uygulanabilir (daha eski yorumlar, otel yönetimi değiştiği, yenilemeler yapıldığı veya bir havuz eklendiği için daha yeni yorumlar kadar doğru olmayabilir).
+  - Bir yoruma güncellik ya da eskilik ölçütü uygulanabilir (otel yönetimi değişmiş, yenileme yapılmış ya da havuz eklenmiş olabileceğinden eski yorumlar yenileri kadar doğru olmayabilir.)
 - `Tags`
-  - Bunlar, bir yorumcunun kendilerini tanımlamak için seçebileceği kısa tanımlayıcılardır (örneğin, yalnız veya aile, oda türü, kalış süresi ve yorumun nasıl gönderildiği).
-  - Ne yazık ki, bu etiketleri kullanmak sorunludur, aşağıdaki bölümde faydaları tartışılmıştır.
+  - Bunlar, yorumcunun kendisini tanımlamak için seçebileceği kısa açıklamalardır (ör. yalnız seyahat eden ya da aile), sahip oldukları oda türü, konaklama süresi ve yorumun nasıl gönderildiği. 
+  - Ne yazık ki bu etiketleri kullanmak sorunludur; yararlarını ele alan aşağıdaki bölüme bakın
 
-**Yorumcu Sütunları**
+**Yorumcu sütunları**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Bu, bir öneri modelinde bir faktör olabilir, örneğin, yüzlerce yorumu olan daha üretken yorumcuların olumsuz olmaktan çok olumlu olma olasılığının daha yüksek olduğunu belirleyebilirseniz. Ancak, herhangi bir belirli yorumun yorumcusu benzersiz bir kodla tanımlanmadığından, bir dizi yorumla ilişkilendirilemez. 100 veya daha fazla yorumu olan 30 yorumcu vardır, ancak bunun öneri modeline nasıl yardımcı olabileceğini görmek zordur.
+  - Örneğin, yüzlerce yorum yazan daha üretken yorumcuların olumluya kıyasla olumsuz yorum yazma olasılığının daha yüksek olduğunu belirleyebilseydiniz, bu bir öneri modelinde etken olabilirdi. Ancak herhangi bir yorumun yorumcusu benzersiz bir kodla tanımlanmıyor ve bu nedenle bir yorum kümesiyle ilişkilendirilemiyor. 100 veya daha fazla yorumu olan 30 yorumcu var, ancak bunun öneri modeline nasıl katkı sağlayacağını anlamak zor.
 - `Reviewer_Nationality`
-  - Bazı insanlar, belirli milletlerin ulusal eğilimleri nedeniyle olumlu veya olumsuz bir yorum yapma olasılığının daha yüksek olduğunu düşünebilir. Modellerinize bu tür anekdot görüşleri dahil ederken dikkatli olun. Bunlar ulusal (ve bazen ırksal) stereotiplerdir ve her yorumcu, deneyimlerine dayanarak bir yorum yazan bireylerdir. Bu, önceki otel konaklamaları, seyahat edilen mesafe ve kişisel mizaç gibi birçok mercekten filtrelenmiş olabilir. Yorum puanının nedeni olarak milliyetlerini düşünmek zor bir iddiadır.
+  - Bazı kişiler, ulusal eğilimler nedeniyle belirli milliyetlerden insanların olumlu ya da olumsuz yorum verme olasılığının daha yüksek olduğunu düşünebilir. Bu tür anekdota dayalı görüşleri modellerinize katarken dikkatli olun. Bunlar ulusal (ve kimi zaman ırksal) kalıp yargılardır; her yorumcu, kendi deneyimine dayanarak yorum yazmış bir bireydir. Önceki otel konaklamaları, seyahat mesafesi ve kişisel mizacı gibi pek çok unsur deneyimlerini etkilemiş olabilir. Yorum puanının nedeninin yorumcunun milliyeti olduğunu düşünmek pek savunulabilir değildir.
 
 ##### Örnekler
 
-| Ortalama Puan | Toplam Yorum Sayısı | Yorumcu Puanı | Olumsuz <br />Yorum                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Olumlu Yorum                     | Etiketler                                                                                  |
-| -------------- | ------------------- | ------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                | 2.5           | Bu şu anda bir otel değil, bir inşaat alanı. Uzun bir yolculuktan sonra dinlenirken ve odada çalışırken sabah erken saatlerden itibaren ve tüm gün boyunca kabul edilemez inşaat gürültüsüyle terörize edildim. İnsanlar tüm gün boyunca, yani bitişik odalarda matkaplarla çalışıyordu. Oda değişikliği talep ettim ancak sessiz bir oda mevcut değildi. Daha da kötüsü, fazla ücret alındım. Akşam saatlerinde erken bir uçuş için ayrılmam gerektiği için çıkış yaptım ve uygun bir fatura aldım. Bir gün sonra otel, rezervasyon fiyatını aşan bir tutarı izinsiz olarak tekrar tahsil etti. Bu korkunç bir yer. Kendinize ceza vermeyin, burada rezervasyon yapmayın. | Hiçbir şey. Korkunç bir yer. Uzak durun. | İş gezisi, Çift, Standart Çift Kişilik Oda, 2 gece konaklama |
+| Ortalama Puan | Toplam Yorum Sayısı | Yorumcu Puanı | Olumsuz <br />Yorum                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Olumlu Yorum                 | Etiketler                                                                                      |
+| -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| 7.8            | 1945                   | 2.5              | This is  currently not a hotel but a construction site I was terrorized from early  morning and all day with unacceptable building noise while resting after a  long trip and working in the room People were working all day i e with  jackhammers in the adjacent rooms I asked for a room change but no silent  room was available To make things worse I was overcharged I checked out in  the evening since I had to leave very early flight and received an appropriate  bill A day later the hotel made another charge without my consent in excess  of booked price It's a terrible place Don't punish yourself by booking  here | Nothing  Terrible place Stay away | Business trip                                Couple Standard Double  Room Stayed 2 nights |
 
-Gördüğünüz gibi, bu misafir otelde mutlu bir konaklama geçirmemiş. Otelin 7.8 gibi iyi bir ortalama puanı ve 1945 yorumu var, ancak bu yorumcu 2.5 puan vermiş ve konaklamalarının ne kadar olumsuz olduğuna dair 115 kelime yazmış. Eğer Olumlu_Yorum sütununda hiçbir şey yazmamış olsaydı, hiçbir olumlu şey olmadığını varsayabilirdiniz, ancak ne yazık ki 7 kelimelik bir uyarı yazmışlar. Eğer kelimeleri saymak yerine kelimelerin anlamını veya duygusunu hesaba katmazsak, yorumcunun niyetine dair çarpık bir görüşe sahip olabiliriz. Garip bir şekilde, 2.5 puanı kafa karıştırıcı çünkü bu otel konaklaması bu kadar kötüydü, neden hiç puan versin? Veri setini yakından incelediğinizde, mümkün olan en düşük puanın 2.5, sıfır olmadığını göreceksiniz. En yüksek puan ise 10.
+Gördüğünüz gibi bu konuk otelde mutlu bir konaklama geçirmemiş. Otelin ortalama puanı 7.8 ve 1945 yorumu var; ancak bu yorumcu otele 2.5 puan vermiş ve konaklamasının ne kadar olumsuz geçtiğini anlatan 115 sözcük yazmış. Eğer Positive_Review sütununa hiçbir şey yazmamış olsaydı, olumlu hiçbir şey yaşamadığını düşünebilirdiniz; ancak ne yazık ki 7 sözcükle uyarıda bulunmuş. Sözcüklerin anlamını ya da duygusunu değil de yalnızca sayısını hesaplarsak yorumcunun niyetini yanlış değerlendirebiliriz. Garip bir şekilde, 2.5 puan vermesi kafa karıştırıcı; konaklama bu kadar kötüyse neden hiç puan vermiş? Veri kümesini yakından incelediğinizde mümkün olan en düşük puanın 0 değil 2.5 olduğunu göreceksiniz. Mümkün olan en yüksek puan ise 10'dur.
 
 ##### Etiketler
 
-Yukarıda belirtildiği gibi, ilk bakışta `Tags` sütununu kullanarak verileri kategorize etmek mantıklı görünüyor. Ne yazık ki, bu etiketler standartlaştırılmamış, bu da şu anlama geliyor: bir otelde seçenekler *Tek kişilik oda*, *İkiz oda* ve *Çift kişilik oda* olabilirken, bir sonraki otelde *Deluxe Tek Kişilik Oda*, *Klasik Queen Oda* ve *Executive King Oda* olabilir. Bunlar aynı şeyler olabilir, ancak o kadar çok varyasyon var ki seçenek şu hale gelir:
+Yukarıda belirtildiği gibi, ilk bakışta verileri sınıflandırmak için `Tags` kullanma fikri mantıklı görünüyor. Ne yazık ki bu etiketler standartlaştırılmamış; bu da bir otelde seçeneklerin şöyle olabileceği anlamına geliyor: *Single room*, *Twin room*, ve *Double room*, ancak sonraki otelde seçenekler şöyle olabilir: *Deluxe Single Room*, *Classic Queen Room*, ve *Executive King Room*. Bunlar aynı şeyler olabilir, ancak o kadar çok farklılık var ki şu seçenekler ortaya çıkıyor:
 
-1. Tüm terimleri tek bir standarda dönüştürmeye çalışmak, bu çok zordur çünkü her durumda dönüşüm yolunun ne olacağı açık değildir (örneğin, *Klasik tek kişilik oda* *Tek kişilik oda*ya eşlenebilir, ancak *Avlu Bahçesi veya Şehir Manzaralı Superior Queen Oda* eşlemesi çok daha zordur).
+1. Her durumda hangi dönüşüm yolunun izleneceği belli olmadığından, tüm terimleri tek bir standartta birleştirmeye çalışmak çok zordur (ör. *Classic single room* şuna karşılık gelir: *Single room* ancak *Superior Queen Room with Courtyard Garden or City View* ifadesini eşleştirmek çok daha zordur)
 
-1. Bir NLP yaklaşımı benimseyip, her otel için *Yalnız*, *İş Seyahatinde*, veya *Küçük çocuklu aile* gibi belirli terimlerin sıklığını ölçebilir ve bunu öneri modeline dahil edebiliriz.
+1. NLP yaklaşımı uygulayıp şu tür belirli terimlerin sıklığını ölçebiliriz: *Solo*, *Business Traveller*, veya *Family with young kids* ve bunların her otel için geçerliliğini belirleyerek öneriye katabiliriz  
 
-Etiketler genellikle (ancak her zaman değil) *Seyahat türü*, *Misafir türü*, *Oda türü*, *Gece sayısı* ve *Yorumun gönderildiği cihaz türü* ile hizalanan 5 ila 6 virgülle ayrılmış değerden oluşan tek bir alan içerir. Ancak, bazı yorumcular her alanı doldurmadığı için (birini boş bırakabilirler), değerler her zaman aynı sırada değildir.
+Etiketler genellikle (ama her zaman değil,) 5 ila 6 virgülle ayrılmış değerden oluşan ve şu alanlarla eşleşen tek bir alandır: *Seyahat türü*, *Konuk türü*, *Oda türü*, *Gece sayısı*, ve *Yorumun gönderildiği cihaz türü*. Ancak bazı yorumcular her alanı doldurmadığından (bir alanı boş bırakabilirler), değerler her zaman aynı sırada olmaz.
 
-Örneğin, *Grup türü* alın. Bu sütunda `Tags` alanında 1025 benzersiz olasılık vardır ve ne yazık ki bunların yalnızca bir kısmı bir gruba atıfta bulunur (bazıları oda türüdür vb.). Yalnızca aileyi belirtenleri filtrelerseniz, sonuçlar birçok *Aile odası* türü sonucu içerir. *ile* terimini dahil ederseniz, yani *Küçük çocuklu aile* veya *Büyük çocuklu aile* ifadelerini sayarsanız, sonuçlar daha iyidir ve 515.000 sonucun 80.000'inden fazlası bu ifadeleri içerir.
+Örnek olarak şu alanı ele alalım: *Grup türü*. Bu alanda 1025 benzersiz olasılık vardır `Tags` sütununda ve ne yazık ki bunlardan yalnızca bazıları bir grubu ifade eder; (bazıları oda türü vb. ile ilgilidir). Yalnızca aileden söz edenleri filtrelerseniz sonuçlarda çok sayıda *Family room* türü sonucu bulunur. Şu terimi de eklerseniz *with*, yani şu ifadeyi içeren *Family with* değerleri sayarsanız, sonuçlar iyileşir; 515.000 sonucun 80.000'den fazlasında “Family with young children” veya “Family with older children” ifadesi yer alır.
 
-Bu, etiketler sütununun tamamen işe yaramaz olmadığını, ancak işe yarar hale getirmek için biraz çaba gerektirdiğini gösterir.
+Bu, etiketler sütununun bizim için tamamen işe yaramaz olmadığı, ancak onu yararlı hale getirmek için biraz çalışma gerektiği anlamına gelir.
 
-##### Ortalama Otel Puanı
+##### Otelin ortalama puanı
 
-Veri setiyle ilgili çözemedim ancak modellerinizi oluştururken farkında olmanız için burada gösterilen birkaç tuhaflık veya tutarsızlık vardır. Eğer çözerseniz, lütfen tartışma bölümünde bizimle paylaşın!
+Veri kümesinde açıklayamadığım, ancak modellerinizi oluştururken farkında olmanız için burada gösterilen bazı tuhaflıklar ve tutarsızlıklar var. Sebebini bulursanız lütfen tartışma bölümünde bize bildirin.!
 
-Veri seti, ortalama puan ve yorum sayısıyla ilgili şu sütunlara sahiptir:
+Veri kümesinde ortalama puan ve yorum sayısıyla ilgili şu sütunlar bulunuyor: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Veri seti, ortalama puan ve yorum sayısıyla ilgili şu sütunlara sahiptir:
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Bu veri setindeki en fazla yoruma sahip tek otel, *Britannia International Hotel Canary Wharf* olup 515.000 yorumdan 4789'una sahiptir. Ancak, bu otel için `Total_Number_of_Reviews` değeri 9086'dır. Belki de birçok daha fazla puanın yorum içermediğini varsayabilirsiniz, bu yüzden belki `Additional_Number_of_Scoring` sütun değerini eklemeliyiz. Bu değer 2682'dir ve 4789'a eklenmesi 7471 eder, bu da hala `Total_Number_of_Reviews` değerinden 1615 eksiktir.
+Bu veri kümesinde en fazla yoruma sahip tek otel *Britannia International Hotel Canary Wharf* ve 515.000 yorumun 4789'una sahip. Ancak bu otelin `Total_Number_of_Reviews` değerine bakarsak bunun 9086 olduğunu görürüz. Yorum içermeyen çok sayıda puan olduğunu düşünebilirsiniz; bu durumda `Additional_Number_of_Scoring` sütunundaki değeri de eklemeliyiz. Bu değer 2682'dir ve bunu 4789'a eklediğimizde 7471 eder; bu da hâlâ `Total_Number_of_Reviews`. 
 
-`Average_Score` sütununu alırsanız, bunun veri setindeki yorumların ortalaması olduğunu varsayabilirsiniz, ancak Kaggle açıklaması "*Otelin Ortalama Puanı, son bir yıldaki en son yorumlara dayanarak hesaplanmıştır*" şeklindedir. Bu çok kullanışlı görünmüyor, ancak veri setindeki yorum puanlarına dayanarak kendi ortalamamızı hesaplayabiliriz. Aynı oteli örnek olarak kullanırsak, otelin ortalama puanı 7.1 olarak verilmiştir, ancak veri setindeki hesaplanan puan (yorumcu puanlarının ortalaması) 6.8'dir. Bu yakın, ancak aynı değer değil ve yalnızca `Additional_Number_of_Scoring` yorumlarında verilen puanların ortalamayı 7.1'e yükselttiğini varsayabiliriz. Ne yazık ki, bu iddiayı test etmenin veya kanıtlamanın bir yolu olmadığından, `Average_Score`, `Additional_Number_of_Scoring` ve `Total_Number_of_Reviews` değerlerini kullanmak veya güvenmek zordur.
+değerinden 1615 eksiktir. Eğer `Average_Score` sütunlarını ele alırsanız bunun veri kümesindeki yorumların ortalaması olduğunu düşünebilirsiniz; ancak Kaggle'daki açıklama şöyledir: "*Son bir yıldaki en güncel yoruma göre hesaplanan otelin Ortalama Puanı*". Bu pek kullanışlı görünmüyor; ancak veri kümesindeki yorum puanlarına dayanarak kendi ortalamamızı hesaplayabiliriz. Aynı oteli örnek alırsak ortalama otel puanı 7.1 olarak verilmiş, ancak hesaplanan (ortalama yorumcu puanı *veri* kümesinde) 6.8'dir. Bu yakın ama aynı değer değil; tek tahminimiz, `Additional_Number_of_Scoring` yorumların ortalamayı 7.1'e çıkardığıdır. Ne yazık ki bu iddiayı sınamanın ya da kanıtlamanın bir yolu olmadığından, `Average_Score`, `Additional_Number_of_Scoring` ve `Total_Number_of_Reviews` sahip olmadığımız verilere dayandıklarında veya onlara atıfta bulunduklarında bunları kullanmak ya da onlara güvenmek zordur.
 
-Durumu daha da karmaşık hale getirmek için, ikinci en yüksek yorum sayısına sahip otelin hesaplanan ortalama puanı 8.12 ve veri setindeki `Average_Score` 8.1'dir. Bu doğru puan bir tesadüf mü yoksa ilk otel bir tutarsızlık mı?
+İşleri daha da karmaşık hale getirmek gerekirse, en çok yoruma sahip ikinci otelin hesaplanan ortalama puanı 8.12 iken veri kümesindeki `Average_Score` puan 8.1'dir. Bu doğru puanın tesadüf mü olduğu, yoksa ilk otelde bir tutarsızlık mı bulunduğu belirsizdir. 
 
-Bu otelin bir aykırı değer olabileceği ve belki de çoğu değerin uyumlu olduğu (ancak bazı nedenlerle bazıları uyumsuz) olasılığı üzerine, veri setindeki değerleri keşfetmek ve değerlerin doğru kullanımını (veya kullanılmamasını) belirlemek için bir sonraki adımda kısa bir program yazacağız.
-> 🚨 Bir uyarı notu
+Bu otellerin aykırı değer olabileceği ve belki de değerlerin çoğunun birbirini tuttuğu (ancak bazılarının bir nedenle tutmadığı olasılığını göz önünde bulundurarak,) veri kümesindeki değerleri incelemek ve doğru kullanımı belirlemek için sonraki adımda kısa bir program yazacağız (ya da kullanılmamasını) belirleyeceğiz.
+
+> 🚨 Dikkat edilmesi gereken bir nokta
 >
-> Bu veri setiyle çalışırken, metni kendiniz okumadan veya analiz etmeden metinden bir şeyler hesaplayan kod yazacaksınız. Bu, NLP'nin özüdür: bir insanın yapmasına gerek kalmadan anlamı veya duyguyu yorumlamak. Ancak, bazı olumsuz yorumları okumanız mümkün olabilir. Bunu yapmamanızı tavsiye ederim, çünkü buna gerek yok. Bazıları saçma veya alakasız olumsuz otel yorumlarıdır, örneğin "Hava güzel değildi" gibi, otelin veya herhangi birinin kontrolü dışında olan bir şey. Ancak bazı yorumların karanlık bir tarafı da vardır. Bazen olumsuz yorumlar ırkçı, cinsiyetçi veya yaş ayrımcı olabilir. Bu talihsiz bir durumdur, ancak halka açık bir web sitesinden alınmış bir veri setinde beklenebilir. Bazı yorumcular, hoş olmayan, rahatsız edici veya üzücü bulabileceğiniz yorumlar bırakabilir. Duyguyu kodun ölçmesine izin vermek, onları kendiniz okuyup üzülmekten daha iyidir. Bununla birlikte, bu tür şeyler yazanlar azınlıktadır, ancak yine de varlar.
-## Alıştırma - Veri Keşfi
-### Veriyi Yükleme
+> Bu veri kümesiyle çalışırken, metni kendiniz okumak veya çözümlemek zorunda kalmadan metinden bir şey hesaplayan kodlar yazacaksınız. NLP'nin özü, bir insanın bunu yapmasına gerek kalmadan anlamı veya duyguyu yorumlamaktır. Ancak olumsuz yorumlardan bazılarını okuyabilirsiniz. Okumanıza gerek olmadığı için bunu yapmamanızı öneririm. Bazıları saçma veya konuyla ilgisiz olumsuz otel yorumlarıdır; örneğin otelin, hatta herhangi birinin kontrolü dışında olan “Hava pek iyi değildi” gibi yorumlar. Ancak bazı yorumların karanlık bir yanı da vardır. Olumsuz yorumlar bazen ırkçı, cinsiyetçi veya yaş ayrımcılığı içeren ifadeler barındırır. Herkese açık bir web sitesinden kazınmış bir veri kümesinde bununla karşılaşmak üzücü olsa da beklenen bir durumdur. Bazı yorumcular rahatsız edici, huzursuz edici veya incitici bulabileceğiniz yorumlar yazar. Yorumları kendiniz okuyup üzülmek yerine, duyguyu kodun ölçmesine izin vermek daha iyi. Bununla birlikte, bu tür şeyler yazanlar azınlıkta olsa da yine de varlar. 
 
-Veriyi görsel olarak incelemek yeterli, şimdi biraz kod yazıp bazı sorulara cevap bulacaksınız! Bu bölümde pandas kütüphanesi kullanılacak. İlk göreviniz, CSV verisini yükleyip okuyabildiğinizden emin olmak. Pandas kütüphanesi hızlı bir CSV yükleyiciye sahiptir ve sonuç, önceki derslerde olduğu gibi bir dataframe'e yerleştirilir. Yüklediğimiz CSV dosyası yarım milyondan fazla satır içeriyor, ancak sadece 17 sütun var. Pandas, bir dataframe ile etkileşim kurmak için birçok güçlü yöntem sunar, bunlar arasında her satırda işlemler yapma yeteneği de bulunur.
+## Alıştırma - Veri keşfi
+### Verileri yükleme
 
-Bu dersten itibaren, kod parçacıkları ve kodun açıklamaları ile sonuçların ne anlama geldiği hakkında bazı tartışmalar yer alacak. Kodunuzu yazmak için _notebook.ipynb_ dosyasını kullanın.
+Verileri görsel olarak incelemek şimdilik yeterli; artık biraz kod yazıp bazı yanıtlar bulacaksınız! Bu bölümde pandas kütüphanesi kullanılıyor. İlk göreviniz CSV verilerini yükleyip okuyabildiğinizden emin olmak. pandas kütüphanesi hızlı bir CSV yükleyicisine sahiptir ve önceki derslerde olduğu gibi sonuç bir veri çerçevesine yerleştirilir. Yüklediğimiz CSV'de yarım milyondan fazla satır, ancak yalnızca 17 sütun var. pandas, her satırda işlem yapabilme olanağı da dahil olmak üzere, bir veri çerçevesiyle etkileşim kurmak için pek çok güçlü yöntem sunar. 
 
-Hadi kullanacağınız veri dosyasını yüklemekle başlayalım:
+Bu dersten itibaren kod parçacıkları, kodla ilgili açıklamalar ve sonuçların ne anlama geldiğine dair tartışmalar göreceksiniz. Birlikte verilen _notebook.ipynb_ dosyasını kodlarınız için kullanın.
+
+Kullanacağınız veri dosyasını yükleyerek başlayalım:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Veri yüklendikten sonra, üzerinde bazı işlemler yapabiliriz. Bu kodu programınızın bir sonraki bölümü için en üstte tutun.
+Veriler artık yüklendiğine göre, üzerinde bazı işlemler yapabiliriz. Sonraki bölüm için bu kodu programınızın en üstünde tutun.
 
-## Veriyi Keşfetme
+## Verileri keşfetme
 
-Bu durumda, veri zaten *temiz* durumda, yani üzerinde çalışmaya hazır ve yalnızca İngilizce karakterler bekleyen algoritmaları zorlayabilecek diğer dillerdeki karakterlere sahip değil.
+Bu durumda veriler zaten *temiz*, yani çalışmaya hazır; yalnızca İngilizce karakterler bekleyen algoritmaların sorun yaşamasına yol açabilecek başka dillerde karakterler içermiyor. 
 
-✅ NLP tekniklerini uygulamadan önce veriyi biçimlendirmek için bazı ilk işlemler yapmanız gerekebilir, ancak bu sefer gerek yok. Eğer gerekseydi, İngilizce olmayan karakterleri nasıl ele alırdınız?
+✅ NLP tekniklerini uygulamadan önce biçimlendirmek için başlangıçta işlem yapmanız gereken verilerle çalışmanız gerekebilir, ancak bu kez öyle değil. Gerekseydi İngilizce olmayan karakterleri nasıl ele alırdınız?
 
-Veri yüklendikten sonra, kodla keşfedebildiğinizden emin olun. `Negative_Review` ve `Positive_Review` sütunlarına odaklanmak çok kolaydır. Bu sütunlar, NLP algoritmalarınızın işlemesi için doğal metinlerle doludur. Ama durun! NLP ve duygu analizine geçmeden önce, aşağıdaki kodu takip ederek veri setindeki değerlerin pandas ile hesapladığınız değerlerle eşleşip eşleşmediğini kontrol etmelisiniz.
+Veriler yüklendikten sonra kodla inceleyebildiğinizden emin olmak için biraz zaman ayırın. Şu sütunlara odaklanmak çok cazip gelebilir: `Negative_Review` ve `Positive_Review` sütunlarına. Bunlar, NLP algoritmalarınızın işleyeceği doğal metinlerle dolu. Ama durun!! NLP'ye ve duygu analizine geçmeden önce, veri kümesinde verilen değerlerin pandas ile hesapladığınız değerlerle eşleşip eşleşmediğini belirlemek için aşağıdaki kodu izlemelisiniz.
 
-## Dataframe İşlemleri
+## Dataframe işlemleri
 
-Bu dersteki ilk görev, aşağıdaki varsayımların doğru olup olmadığını kontrol etmek için dataframe'i inceleyen kod yazmaktır (değiştirmeden).
+Bu dersteki ilk görev, veri çerçevesini inceleyen bir kod yazarak aşağıdaki iddiaların doğru olup olmadığını kontrol etmektir (üzerinde değişiklik yapmadan).
 
-> Birçok programlama görevinde olduğu gibi, bunu tamamlamanın birkaç yolu vardır, ancak iyi bir tavsiye, özellikle gelecekte bu koda geri döndüğünüzde anlaması daha kolay olacaksa, en basit ve en kolay yolu seçmektir. Dataframe'lerle çalışırken, genellikle istediğiniz şeyi verimli bir şekilde yapmanın bir yolunu sunan kapsamlı bir API vardır.
+> Birçok programlama görevinde olduğu gibi bunu tamamlamanın birkaç yolu vardır; ancak özellikle gelecekte bu koda geri döndüğünüzde anlamanız daha kolay olacaksa, bunu mümkün olan en basit ve kolay yoldan yapmanız iyi olur. Veri çerçeveleri, istediğiniz işlemi verimli bir şekilde yapmanın çoğu zaman bir yolunu sunan kapsamlı bir API'ye sahiptir.
 
-Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmeden cevaplamaya çalışın.
+Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözüme bakmadan yanıtlamaya çalışın. 
 
-1. Yüklediğiniz dataframe'in *şeklini* yazdırın (şekil, satır ve sütun sayısıdır).
-2. İnceleyenlerin milliyetleri için frekans sayımını hesaplayın:
-   1. `Reviewer_Nationality` sütununda kaç farklı değer var ve bunlar neler?
-   2. Veri setinde en yaygın inceleyen milliyeti hangisi (ülke ve inceleme sayısını yazdırın)?
-   3. En sık bulunan sonraki 10 milliyet ve frekans sayıları nelerdir?
-3. En sık bulunan 10 inceleyen milliyeti için en çok incelenen otel hangisiydi?
-4. Veri setindeki otel başına kaç inceleme var (otel frekans sayımı)?
-5. Veri setindeki her otel için tüm inceleyen puanlarının ortalamasını alarak bir ortalama puan hesaplayabilirsiniz. Dataframe'inize `Calc_Average_Score` başlıklı yeni bir sütun ekleyin ve bu hesaplanan ortalamayı içerir. 
-6. Herhangi bir otelin `Average_Score` ve `Calc_Average_Score` değerleri (1 ondalık basamağa yuvarlanmış) aynı mı?
-   1. Bir Series (satır) argümanını alan ve değerleri karşılaştıran, eşit olmadığında bir mesaj yazdıran bir Python fonksiyonu yazmayı deneyin. Ardından `.apply()` yöntemini kullanarak her satırı bu fonksiyonla işleyin.
-7. `Negative_Review` sütununda "No Negative" değerine sahip kaç satır olduğunu hesaplayın ve yazdırın.
-8. `Positive_Review` sütununda "No Positive" değerine sahip kaç satır olduğunu hesaplayın ve yazdırın.
-9. `Positive_Review` sütununda "No Positive" **ve** `Negative_Review` sütununda "No Negative" değerine sahip kaç satır olduğunu hesaplayın ve yazdırın.
+1. Az önce yüklediğiniz veri çerçevesinin *shape* değerini yazdırın (shape, satır ve sütun sayısıdır)
+2. Yorumcuların uyruklarının sıklık sayılarını hesaplayın:
+   1. Sütun için kaç farklı değer var `Reviewer_Nationality` ve bunlar neler?
+   2. Veri kümesinde en yaygın yorumcu uyruğu hangisi? (Ülkeyi ve yorum sayısını yazdırın)?
+   3. Sıklığı en yüksek sonraki 10 uyruk hangileri ve bunların sıklık sayıları nedir?
+3. En çok yorum yapan 10 uyruk grubunun her biri için en sık yorum yapılan otel hangisiydi?
+4. Otel başına kaç yorum var (otelin sıklık sayısı) veri kümesinde?
+5. Veri kümesindeki her otel için bir `Average_Score` sütunu olsa da ortalama puanı da hesaplayabilirsiniz (veri kümesindeki tüm yorumcu puanlarının her otel için ortalamasını alarak). Hesaplanan ortalamayı içeren bir sütun başlığıyla veri çerçevenize yeni bir sütun ekleyin: `Calc_Average_Score` Hesaplanan ortalamayı içeren 
+6. aynı (değerine sahip oteller var mı (1 ondalık basamağa yuvarlandığında)) `Average_Score` ve `Calc_Average_Score`?
+   1. Series alan bir Python işlevi yazmayı deneyin (satırını) argüman olarak alıp değerleri karşılaştıran ve değerler eşit olmadığında bir mesaj yazdıran. Ardından her satırı bu işlevle işlemek için `.apply()` yöntemini kullanın.
+7. Sütun değerleri `Negative_Review` "No Negative" olan satır sayısını hesaplayıp yazdırın 
+8. Sütun değerleri `Positive_Review` "No Positive" olan satır sayısını hesaplayıp yazdırın
+9. Sütun değerleri `Positive_Review` "No Positive" olan satır sayısını hesaplayıp yazdırın **ve** `Negative_Review` değerleri "No Negative" olan
+### Kod yanıtları
 
-### Kod Cevapları
-
-1. Yüklediğiniz dataframe'in *şeklini* yazdırın (şekil, satır ve sütun sayısıdır).
+1. Az önce yüklediğiniz veri çerçevesinin *shape* değerini yazdırın (shape, satır ve sütun sayısıdır)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. İnceleyenlerin milliyetleri için frekans sayımını hesaplayın:
+2. Yorumcuların uyruklarının sıklık sayılarını hesaplayın:
 
-   1. `Reviewer_Nationality` sütununda kaç farklı değer var ve bunlar neler?
-   2. Veri setinde en yaygın inceleyen milliyeti hangisi (ülke ve inceleme sayısını yazdırın)?
+   1. Sütun için kaç farklı değer var `Reviewer_Nationality` ve bunlar neler?
+   2. Veri kümesinde en yaygın yorumcu uyruğu hangisi? (Ülkeyi ve yorum sayısını yazdırın)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. En sık bulunan sonraki 10 milliyet ve frekans sayıları nelerdir?
+   3. Sıklığı en yüksek sonraki 10 uyruk hangileri ve bunların sıklık sayıları nedir?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
        France                        7296
       ```
 
-3. En sık bulunan 10 inceleyen milliyeti için en çok incelenen otel hangisiydi?
+3. En çok yorum yapan 10 uyruk grubunun her biri için en sık yorum yapılan otel hangisiydi?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Veri setindeki otel başına kaç inceleme var (otel frekans sayımı)?
+4. Otel başına kaç yorum var (otelin sıklık sayısı) veri kümesinde?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Veri setinde *sayılan* sonuçların `Total_Number_of_Reviews` değerleriyle eşleşmediğini fark edebilirsiniz. Bu değerin otelin toplam inceleme sayısını temsil ettiği, ancak hepsinin kazınmadığı veya başka bir hesaplama yapıldığı açık değildir. Bu belirsizlik nedeniyle `Total_Number_of_Reviews` modelde kullanılmaz.
+   Şunu fark edebilirsiniz: *veri kümesinde sayılan* sonuçlar, içindeki değerle eşleşmiyor `Total_Number_of_Reviews`. Veri kümesindeki bu değerin otelin toplam yorum sayısını mı (ancak yorumların tümü kazınmamış olabilir) yoksa başka bir hesabı mı temsil ettiği açık değil. `Total_Number_of_Reviews` Bu belirsizlik nedeniyle modelde kullanılmıyor.
 
-5. Veri setindeki her otel için tüm inceleyen puanlarının ortalamasını alarak bir ortalama puan hesaplayabilirsiniz. Dataframe'inize `Calc_Average_Score` başlıklı yeni bir sütun ekleyin ve bu hesaplanan ortalamayı içerir. `Hotel_Name`, `Average_Score` ve `Calc_Average_Score` sütunlarını yazdırın.
+5. Veri kümesindeki her otel için bir `Average_Score` sütunu olsa da ortalama puanı da hesaplayabilirsiniz (veri kümesindeki tüm yorumcu puanlarının her otel için ortalamasını alarak). Hesaplanan ortalamayı içeren bir sütun başlığıyla veri çerçevenize yeni bir sütun ekleyin. Sütunları yazdırın: `Calc_Average_Score` hesaplanan ortalamayı içeren. Sütunları yazdırın `Hotel_Name`, `Average_Score`ve `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   `Average_Score` değerinin neden bazen hesaplanan ortalama puandan farklı olduğunu merak edebilirsiniz. Bazı değerlerin eşleştiğini, ancak diğerlerinde bir fark olduğunu bilmediğimiz için, bu durumda en güvenli yol, sahip olduğumuz inceleme puanlarını kullanarak ortalamayı kendimiz hesaplamaktır. Bununla birlikte, farklar genellikle çok küçüktür, işte veri seti ortalaması ile hesaplanan ortalama arasındaki en büyük sapmaya sahip oteller:
+   değerini ve bunun neden bazen hesaplanan ortalama puandan farklı olduğunu da merak edebilirsiniz. Değerlerden bazılarının neden eşleştiğini, bazılarınınsa neden farklı olduğunu bilemediğimiz için, bu durumda elimizdeki yorum puanlarını kullanarak ortalamayı kendimiz hesaplamak en güvenli seçenektir. Bununla birlikte, farklılıklar genellikle çok küçüktür. Veri kümesindeki ortalama ile hesaplanan ortalama arasında en büyük sapma olan oteller şunlardır: `Average_Score` Değer
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Sadece 1 otelin puan farkı 1'den büyük olduğundan, farkı görmezden gelip hesaplanan ortalama puanı kullanabiliriz.
+   Puan farkı 1'den büyük olan yalnızca 1 otel bulunduğundan, bu farkı muhtemelen göz ardı edip hesaplanan ortalama puanı kullanabiliriz.
 
-6. `Negative_Review` sütununda "No Negative" değerine sahip kaç satır olduğunu hesaplayın ve yazdırın.
+6. Sütun değerleri `Negative_Review` "No Negative" olan satır sayısını hesaplayıp yazdırın 
 
-7. `Positive_Review` sütununda "No Positive" değerine sahip kaç satır olduğunu hesaplayın ve yazdırın.
+7. Sütun değerleri `Positive_Review` "No Positive" olan satır sayısını hesaplayıp yazdırın
 
-8. `Positive_Review` sütununda "No Positive" **ve** `Negative_Review` sütununda "No Negative" değerine sahip kaç satır olduğunu hesaplayın ve yazdırın.
+8. Sütun değerleri `Positive_Review` "No Positive" olan satır sayısını hesaplayıp yazdırın **ve** `Negative_Review` değerleri "No Negative" olan
 
    ```python
    # with lambdas:
@@ -358,9 +359,9 @@ Aşağıdaki soruları kodlama görevleri olarak ele alın ve çözümü görmed
    Lambdas took 9.64 seconds
    ```
 
-## Başka Bir Yol
+## Başka bir yol
 
-Lambda kullanmadan öğeleri saymanın başka bir yolu ve satırları saymak için toplamı kullanmak:
+Lambda kullanmadan öğeleri saymanın ve satırları saymak için sum kullanmanın başka bir yolu:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,20 +384,20 @@ Lambda kullanmadan öğeleri saymanın başka bir yolu ve satırları saymak iç
    Sum took 0.19 seconds
    ```
 
-   `Negative_Review` ve `Positive_Review` sütunlarında sırasıyla "No Negative" ve "No Positive" değerine sahip 127 satır olduğunu fark etmiş olabilirsiniz. Bu, inceleyen kişinin otele bir sayısal puan verdiği, ancak ne olumlu ne de olumsuz bir inceleme yazmayı reddettiği anlamına gelir. Neyse ki bu, küçük bir satır miktarıdır (127 satırdan 515738'e, yani %0.02), bu nedenle modelimizi veya sonuçlarımızı belirli bir yönde çarpıtmayacaktır, ancak bir inceleme veri setinde hiç inceleme olmayan satırların olmasını beklememiş olabilirsiniz, bu nedenle bu tür satırları keşfetmek için veriyi incelemek önemlidir.
+   Sütunlarda hem "No Negative" hem de "No Positive" değerleri bulunan 127 satır olduğunu fark etmiş olabilirsiniz `Negative_Review` ve `Positive_Review` sırasıyla. Bu, yorumcunun otele sayısal bir puan verdiği, ancak olumlu veya olumsuz bir yorum yazmadığı anlamına gelir. Neyse ki bu satır sayısı azdır (515738 satırın 127'si, yani %0,02); dolayısıyla modelimizi veya sonuçlarımızı belirli bir yönde çarpıtması muhtemel değildir. Yine de bir yorum veri kümesinde hiç yorum içermeyen satırlar olmasını beklememiş olabilirsiniz; bu tür satırları keşfetmek için verileri incelemeye değer.
 
-Artık veri setini keşfettiğinize göre, bir sonraki derste veriyi filtreleyecek ve bazı duygu analizleri ekleyeceksiniz.
+Veri kümesini artık incelediğinize göre, sonraki derste verileri filtreleyecek ve duygu analizi ekleyeceksiniz.
 
 ---
-## 🚀Meydan Okuma
+## 🚀Meydan okuma
 
-Bu ders, önceki derslerde gördüğümüz gibi, verinizi ve tuhaflıklarını anlamanın ne kadar kritik olduğunu gösteriyor. Özellikle metin tabanlı veriler dikkatli bir inceleme gerektirir. Çeşitli metin ağırlıklı veri setlerini inceleyin ve bir modele önyargı veya çarpık duygu ekleyebilecek alanları keşfedip edemeyeceğinizi görün.
+Bu ders, önceki derslerde gördüğümüz gibi, veriler üzerinde işlem yapmadan önce verilerinizi ve kendilerine özgü özelliklerini anlamanın ne kadar kritik olduğunu gösteriyor. Özellikle metin tabanlı veriler dikkatle incelenmelidir. Metin bakımından zengin çeşitli veri kümelerini derinlemesine inceleyin ve bir modelde yanlılığa veya çarpık duygu analizine yol açabilecek noktaları bulup bulamayacağınıza bakın. 
 
-## [Ders Sonrası Test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## İnceleme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-[Bu NLP Öğrenme Yolunu](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) alarak konuşma ve metin ağırlıklı modeller oluştururken denenecek araçları keşfedin.
+Şu [NLP Öğrenme Yolunu](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) izleyerek, konuşma ve metin ağırlıklı modeller oluştururken deneyebileceğiniz araçları keşfedin.
 
 ## Ödev 
 
@@ -404,5 +405,7 @@ Bu ders, önceki derslerde gördüğümüz gibi, verinizi ve tuhaflıklarını a
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

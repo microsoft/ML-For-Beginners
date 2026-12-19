@@ -1,32 +1,34 @@
-# वर्गीकरण के साथ शुरुआत करें
+# वर्गीकरण की शुरुआत
 
 ## क्षेत्रीय विषय: स्वादिष्ट एशियाई और भारतीय व्यंजन 🍜
 
-एशिया और भारत में, भोजन परंपराएं बेहद विविध और बहुत स्वादिष्ट हैं! चलिए क्षेत्रीय व्यंजनों के बारे में डेटा देखते हैं ताकि उनके सामग्री को समझने की कोशिश की जा सके।
+एशिया और भारत में, खान-पान की परंपराएँ बेहद विविध और बहुत स्वादिष्ट हैं! आइए क्षेत्रीय व्यंजनों के डेटा को देखकर उनकी सामग्री को समझने की कोशिश करें।
 
-![थाई भोजन विक्रेता](../../../translated_images/hi/thai-food.c47a7a7f9f05c218.webp)
-> फोटो <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">लिशेंग चांग</a> द्वारा <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">अनस्प्लैश</a> पर
-
+![थाई भोजन बेचने वाला विक्रेता](../../../translated_images/hi/thai-food.c47a7a7f9f05c218.webp)
+> फ़ोटो: <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> द्वारा <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">पर</a>
+  
 ## आप क्या सीखेंगे
 
-इस खंड में, आप अपने पिछले रिग्रेशन अध्ययन पर आधारित होकर अन्य वर्गीकरणकर्ताओं के बारे में जानेंगे, जिन्हें आप डेटा को बेहतर तरीके से समझने के लिए उपयोग कर सकते हैं।
+इस अनुभाग में, आप प्रतिगमन के अपने पिछले अध्ययन को आगे बढ़ाएँगे और अन्य वर्गीकारकों के बारे में सीखेंगे, जिनका उपयोग आप डेटा को बेहतर ढंग से समझने के लिए कर सकते हैं।
 
-> ऐसे उपयोगी लो-कोड टूल्स हैं जो आपको वर्गीकरण मॉडल के साथ काम करने के बारे में सीखने में मदद कर सकते हैं। इस कार्य के लिए [Azure ML](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott) आज़माएं।
+> कुछ उपयोगी लो-कोड टूल हैं, जो वर्गीकरण मॉडल के साथ काम करना सीखने में आपकी मदद कर सकते हैं। इसके लिए आज़माएँ [Azure ML](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## पाठ
 
 1. [वर्गीकरण का परिचय](1-Introduction/README.md)
-2. [अधिक वर्गीकरणकर्ता](2-Classifiers-1/README.md)
-3. [कुछ अन्य वर्गीकरणकर्ता](3-Classifiers-2/README.md)
-4. [एप्लाइड एमएल: एक वेब ऐप बनाएं](4-Applied/README.md)
+2. [अन्य वर्गीकारक](2-Classifiers-1/README.md)
+3. [कुछ और वर्गीकारक](3-Classifiers-2/README.md)
+4. [अनुप्रयुक्त ML: एक वेब ऐप बनाएँ](4-Applied/README.md)
 
-## श्रेय
+## आभार
 
-"वर्गीकरण के साथ शुरुआत करें" को ♥️ के साथ [कैसी ब्रेविउ](https://www.twitter.com/cassiebreviu) और [जेन लूपर](https://www.twitter.com/jenlooper) द्वारा लिखा गया था।
+“वर्गीकरण की शुरुआत” ♥️ के साथ लिखी गई थी [Cassie Breviu](https://www.twitter.com/cassiebreviu) और [Jen Looper](https://www.twitter.com/jenlooper)
 
-स्वादिष्ट व्यंजनों का डेटासेट [कागल](https://www.kaggle.com/hoandan/asian-and-indian-cuisines) से लिया गया था।
+स्वादिष्ट व्यंजनों का डेटासेट यहाँ से लिया गया था [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
-**अस्वीकरण**:  
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनुवादित किया गया है। जबकि हम सटीकता सुनिश्चित करने का प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवाद में त्रुटियां या अशुद्धियां हो सकती हैं। मूल भाषा में उपलब्ध मूल दस्तावेज़ को प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

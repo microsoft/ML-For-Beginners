@@ -1,50 +1,49 @@
 # Train Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) don design am so say all di environments dey use di same API - dat na di same methods `reset`, `step` and `render`, and di same way wey dem dey arrange **action space** and **observation space**. So e suppose dey possible to use di same reinforcement learning algorithms for different environments wit small code changes.
+[Gymnasium](https://gymnasium.farama.org/) dem design am so wey all environments dey provide the same API — dat is, the same methods `reset`, `step` and `render`, plus the same abstractions of **action space** and **observation space**. Specifically, `reset()` dey return `(observation, info)`, `step(action)` dey return `(observation, reward, terminated, truncated, info)`, and dem dey configure rendering through `render_mode` wen dem dey call `gym.make(...)`. So e suppose dey possible to adapt the same reinforcement learning algorithms to different environments with small code changes.
 
 ## Mountain Car Environment
 
-[Mountain Car environment](https://gym.openai.com/envs/MountainCar-v0/) get one car wey dey stuck for valley:
+[Mountain Car environment](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) get one car wey stuck inside valley:
 
-<img src="../../../../translated_images/pcm/mountaincar.43d56e588ce581c2.webp" width="300"/>
+<img src="../../../../translated_images/pcm/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
 
-Di goal na to commot for di valley and capture di flag, by doing one of di actions wey dey below for each step:
+Di goal na to comot from di valley and capture di flag, by doing one of these actions at each step:
 
 | Value | Meaning |
 |---|---|
-| 0 | Press gas go left |
-| 1 | No press gas |
-| 2 | Press gas go right |
+| 0 | Accelerate go left |
+| 1 | No accelerate |
+| 2 | Accelerate go right |
 
-Di main wahala for dis problem be say di car engine no strong reach to climb di mountain one time. So, di only way wey e fit succeed na to dey drive go front and back to gather momentum.
+But di main trick for dis problem be say di car engine no strong enough to climb di mountain in one go. So di only way to succeed na to drive back and forth to build up momentum.
 
-Observation space get only two values:
+Di observation space get only two values:
 
 | Num | Observation  | Min | Max |
 |-----|--------------|-----|-----|
 |  0  | Car Position | -1.2| 0.6 |
 |  1  | Car Velocity | -0.07 | 0.07 |
 
-Di reward system for di mountain car dey somehow tricky:
+Di reward system for Mountain Car get some tricky parts:
 
- * Reward of 0 go dey if di agent reach di flag (position = 0.5) for di top of di mountain.
- * Reward of -1 go dey if di position of di agent dey less than 0.5.
+ * Di agent dey receive reward of `-1` for every timestep until di episode end, to encourage am make e reach di flag in as few steps as possible (di registered reward threshold na `-110`).
 
-Episode go end if di car position pass 0.5, or if di episode length pass 200.
+Di episode dey end when di car reach di flag for position `>= 0.5` (`terminated=True`), or when di 200-step time limit reach (`truncated=True`).
 ## Instructions
 
-Make we use our reinforcement learning algorithm to solve di mountain car problem. Start wit di existing [notebook.ipynb](notebook.ipynb) code, change di environment, adjust di state discretization functions, and try make di existing algorithm train wit small code changes. Fine-tune di result by adjusting hyperparameters.
+Adapt our reinforcement learning algorithm to solve di Mountain Car problem. Start with di existing [notebook.ipynb](notebook.ipynb) code, change to di new environment, change di state discretization functions, and try make di existing algorithm train with as few code changes as possible. Optimize di result by adjusting hyperparameters.
 
-> **Note**: You go need adjust hyperparameters to make di algorithm work well. 
+> **Note**: You go likely need to adjust hyperparameters make di algorithm converge. 
 ## Rubric
 
-| Criteria | Exemplary | Adequate | Needs Improvement |
+| Criteria | Excellent | Okay | Needs Improvement |
 | -------- | --------- | -------- | ----------------- |
-|          | Q-Learning algorithm don successfully change from CartPole example, wit small code changes, and e fit solve di problem of capturing di flag under 200 steps. | New Q-Learning algorithm wey dem find online don dey used, but e dey well-documented; or existing algorithm don dey used, but e no reach di desired result | Student no fit successfully use any algorithm, but e don try well well towards di solution (e don implement state discretization, Q-Table data structure, etc.) |
+|          | Dem successfully adapt di Q-Learning algorithm from di CartPole example with small code changes, and e fit solve di problem of capturing di flag in under 200 steps. | Dem use one new Q-Learning algorithm from di Internet, but e get good documentation; or dem adapt di existing algorithm, but e no reach di results dem want | Student no fit successfully adapt any algorithm, but e don make big steps towards di solution (e don implement state discretization, Q-Table data structure, and so on.) |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis docu wey you dey see don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) take translate am. Even though we dey try make sure say e correct, abeg no forget say machine translation fit get mistake or no too accurate. Di original docu for di language wey dem first write am na di main correct one. If na important matter, e go better make you use professional human translation. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

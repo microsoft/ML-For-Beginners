@@ -1,16 +1,18 @@
-# Prueba con un modelo diferente
+# Prueba un modelo diferente
 
 ## Instrucciones
 
-Ahora que has creado una aplicación web utilizando un modelo de Regresión entrenado, utiliza uno de los modelos de una lección anterior de Regresión para rehacer esta aplicación web. Puedes mantener el estilo o diseñarla de manera diferente para reflejar los datos de calabazas. Asegúrate de cambiar las entradas para que se ajusten al método de entrenamiento de tu modelo.
+Ahora que has creado una aplicación web con un modelo de regresión entrenado, usa uno de los modelos de una lección anterior sobre regresión para rehacer esta aplicación web. Puedes mantener el estilo o diseñarla de otra manera para que refleje los datos de las calabazas. Asegúrate de cambiar las entradas para que reflejen el método de entrenamiento de tu modelo.
 
 ## Rúbrica
 
-| Criterios                 | Ejemplar                                                  | Adecuado                                                  | Necesita Mejora                        |
+| Criterios                   | Excelente                                                 | Adecuado                                                  | Necesita mejorar                      |
 | -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | La aplicación web funciona como se espera y está desplegada en la nube | La aplicación web tiene fallos o muestra resultados inesperados | La aplicación web no funciona correctamente |
+| | La aplicación web funciona según lo esperado y está implementada en la nube | La aplicación web tiene defectos o muestra resultados inesperados | La aplicación web no funciona correctamente |
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

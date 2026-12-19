@@ -2,15 +2,17 @@
 
 ## Ohjeet
 
-Olet alkanut oppia aikasarjojen ennustamista tarkastelemalla, millaista dataa tämä erityinen mallinnus vaatii. Olet visualisoinut energiaan liittyvää dataa. Nyt etsi muita datatyyppejä, jotka hyötyisivät aikasarjojen ennustamisesta. Löydä kolme esimerkkiä (kokeile [Kaggle](https://kaggle.com) ja [Azure Open Datasets](https://azure.microsoft.com/en-us/services/open-datasets/catalog/?WT.mc_id=academic-77952-leestott)) ja luo muistikirja niiden visualisoimiseksi. Merkitse muistikirjaan kaikki erityiset ominaisuudet, kuten kausivaihtelut, äkilliset muutokset tai muut trendit.
+Olet aloittanut aikasarjaennustamisen opiskelun tarkastelemalla sellaista dataa, joka edellyttää tätä erityistä mallintamista. Olet visualisoinut energiaan liittyvää dataa. Etsi nyt muuta dataa, jolle aikasarjaennustamisesta olisi hyötyä. Etsi kolme esimerkkiä (kokeile [Kaggle](https://kaggle.com) ja [Azure Open Datasets](https://azure.microsoft.com/en-us/services/open-datasets/catalog/?WT.mc_id=academic-77952-leestott)) ja luo muistikirja niiden visualisointia varten. Merkitse muistiin niiden erityispiirteet (kausivaihtelu, äkilliset muutokset tai muut trendit) muistikirjaan.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen                                           | Riittävä                                            | Parannusta tarvitaan                                                                     |
-| -------- | ----------------------------------------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-|          | Kolme datasettiä on visualisoitu ja selitetty muistikirjassa | Kaksi datasettiä on visualisoitu ja selitetty muistikirjassa | Vain vähän datasettiä on visualisoitu tai selitetty muistikirjassa, tai esitetty data on riittämätöntä |
+| Kriteerit | Erinomainen                                              | Riittävä                                             | Parannettavaa                                                                         |
+| -------- | ------------------------------------------------------ | ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+|          | Kolme tietojoukkoa on esitetty kuvaajina ja selitetty muistikirjassa | Kaksi tietojoukkoa on esitetty kuvaajina ja selitetty muistikirjassa | Vain muutama tietojoukko on esitetty kuvaajina tai selitetty muistikirjassa, tai esitetty data ei ole riittävää |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

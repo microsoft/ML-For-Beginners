@@ -1,22 +1,24 @@
 # Support
 ## Sådan indsender du problemer og får hjælp  
 
-Før du indsender et problem, skal du tjekke vores [Fejlfindingsguide](TROUBLESHOOTING.md) for løsninger på almindelige problemer med installation, opsætning og afvikling af lektioner.
+Før du indsender et problem, kan du se vores [fejlfindingsvejledning](TROUBLESHOOTING.md) for løsninger på almindelige problemer med installation, konfiguration og afvikling af lektioner.
 
-Dette projekt bruger GitHub Issues til at spore fejl og funktionsanmodninger. Søg venligst blandt de eksisterende 
-issues, før du opretter nye, for at undgå dubletter. For nye issues, indsend din fejl eller 
-funktionsanmodning som en ny Issue.
+Dette projekt bruger GitHub Issues til at spore fejl og funktionsønsker. Søg venligst efter eksisterende 
+problemer, før du indsender nye, for at undgå dubletter. Hvis du vil indsende et nyt problem, skal du oprette din fejlrapport eller 
+dit funktionsønske som et nyt Issue.
 
-For hjælp og spørgsmål om brugen af dette projekt kan du også:
-- Tjekke [Fejlfindingsguiden](TROUBLESHOOTING.md)
-- Besøge vores [Discord-diskussioner #ml-for-beginners kanal](https://aka.ms/foundry/discord)
-- Indsende en issue
+Hvis du har brug for hjælp eller har spørgsmål om brugen af dette projekt, kan du også:
+- Se [fejlfindingsvejledningen](TROUBLESHOOTING.md)
+- Besøge vores [Discord-diskussioner #ml-for-beginners-kanalen](https://aka.ms/foundry/discord)
+- Indsende et problem
 
-## Microsoft Supportpolitik  
+## Microsofts supportpolitik  
 
-Support for dette repository er begrænset til de ressourcer, der er nævnt ovenfor.
+Support til dette repository er begrænset til ressourcerne ovenfor.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal det bemærkes, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

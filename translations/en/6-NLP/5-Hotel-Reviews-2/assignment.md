@@ -2,15 +2,17 @@
 
 ## Instructions
 
-Now that you’ve learned how to use NLTK to analyze sentiment in text, experiment with a different dataset. You’ll likely need to perform some data preprocessing, so create a notebook and document your thought process. What insights do you gain?
+Now that you have learned about using NLTK to assign sentiment to text, try a different dataset. You will probably need to do some data processing around it, so create a notebook and document your thought process. What do you discover?
 
 ## Rubric
 
-| Criteria | Outstanding                                                                                                      | Satisfactory                              | Needs Improvement      |
-| -------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
-|          | A comprehensive notebook and dataset are provided, with well-documented cells explaining the sentiment analysis | The notebook lacks clear explanations     | The notebook has major issues |
+| Criteria | Exemplary                                                                                                         | Adequate                                  | Needs Improvement      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | A complete notebook and dataset are presented with well-documented cells explaining how the sentiment is assigned | The notebook is missing good explanations | The notebook is flawed |
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

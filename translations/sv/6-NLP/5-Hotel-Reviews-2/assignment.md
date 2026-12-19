@@ -1,16 +1,18 @@
-# Prova ett annat dataset
+# Prova en annan datauppsättning
 
 ## Instruktioner
 
-Nu när du har lärt dig att använda NLTK för att analysera sentiment i text, prova ett annat dataset. Du kommer troligtvis behöva bearbeta datan, så skapa en notebook och dokumentera din tankeprocess. Vad upptäcker du?
+Nu när du har lärt dig att använda NLTK för att klassificera textens sentiment kan du prova en annan datauppsättning. Du kommer förmodligen att behöva bearbeta data, så skapa en notebook och dokumentera hur du resonerar. Vad upptäcker du?
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt                                                                                                   | Tillräckligt                              | Behöver förbättras     |
-| --------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------- |
-|           | En komplett notebook och dataset presenteras med väl dokumenterade celler som förklarar hur sentiment analyseras | Notebooken saknar bra förklaringar        | Notebooken är bristfällig |
+| Kriterier | Utmärkt                                                                                                         | Godtagbar                                  | Behöver förbättras      |
+| -------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ---------------------- |
+|          | En komplett notebook och datauppsättning presenteras, med väl dokumenterade celler som förklarar hur sentimentet klassificeras | Notebooken saknar tydliga förklaringar | Notebooken innehåller brister |
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

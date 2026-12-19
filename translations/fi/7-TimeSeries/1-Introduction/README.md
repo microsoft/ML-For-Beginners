@@ -1,60 +1,60 @@
-# Johdanto aikasarjojen ennustamiseen
+# Johdatus aikasarjojen ennustamiseen
 
-![Yhteenveto aikasarjoista sketchnotessa](../../../../sketchnotes/ml-timeseries.png)
+![Yhteenveto aikasarjoista muistiinpanokuvana](../../../../translated_images/fi/ml-timeseries.fb98d25f1013fc0c.webp)
 
-> Sketchnote: [Tomomi Imura](https://www.twitter.com/girlie_mac)
+> Muistiinpanokuvan teki [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Tässä ja seuraavassa oppitunnissa opit hieman aikasarjojen ennustamisesta, joka on mielenkiintoinen ja arvokas osa koneoppimistutkijan työkalupakkia, mutta vähemmän tunnettu kuin monet muut aiheet. Aikasarjojen ennustaminen on eräänlainen "kristallipallo": aiempien suorituskykytietojen, kuten hinnan, perusteella voit ennustaa sen tulevaa potentiaalista arvoa.
+Tässä oppitunnissa ja seuraavassa opit hieman aikasarjojen ennustamisesta. Se on mielenkiintoinen ja hyödyllinen osa koneoppimisen asiantuntijan työkalupakkia, mutta hieman vähemmän tunnettu kuin muut aiheet. Aikasarjojen ennustaminen on eräänlainen ”kristallipallo”: muuttujan, kuten hinnan, aiemman kehityksen perusteella voit ennustaa sen tulevaa mahdollista arvoa.
 
-[![Johdanto aikasarjojen ennustamiseen](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Johdanto aikasarjojen ennustamiseen")
+[![Johdatus aikasarjojen ennustamiseen](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon aikasarjojen ennustamisesta
+> 🎥 Katso video aikasarjojen ennustamisesta napsauttamalla yllä olevaa kuvaa
 
-## [Esiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Tämä on hyödyllinen ja mielenkiintoinen ala, jolla on todellista arvoa liiketoiminnalle, koska sillä on suora sovellus hinnoitteluun, varastonhallintaan ja toimitusketjun ongelmiin. Vaikka syväoppimistekniikoita on alettu käyttää tulevan suorituskyvyn ennustamisessa, aikasarjojen ennustaminen on edelleen ala, jossa klassiset koneoppimismenetelmät ovat keskeisessä roolissa.
+Ala on hyödyllinen ja mielenkiintoinen, ja sillä on todellista liiketoiminnallista arvoa, koska sitä voidaan soveltaa suoraan hinnoitteluun, varastonhallintaan ja toimitusketjuun liittyviin ongelmiin. Vaikka syväoppimistekniikoita on alettu käyttää tulevan kehityksen parempaan ennustamiseen, aikasarjojen ennustaminen perustuu edelleen vahvasti klassisiin koneoppimistekniikoihin.
 
-> Penn Staten hyödyllinen aikasarjojen opetusmateriaali löytyy [täältä](https://online.stat.psu.edu/stat510/lesson/1)
+> Penn Staten hyödyllinen aikasarjaopintokokonaisuus löytyy [täältä](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Johdanto
 
-Oletetaan, että ylläpidät älykkäiden parkkimittareiden verkostoa, joka tuottaa dataa siitä, kuinka usein niitä käytetään ja kuinka pitkään ajan kuluessa.
+Oletetaan, että ylläpidät älykkäiden pysäköintimittareiden joukkoa, joka antaa tietoja siitä, kuinka usein ja kuinka pitkään niitä käytetään.
 
-> Mitä jos voisit ennustaa mittarin tulevan arvon sen aiemman suorituskyvyn perusteella kysynnän ja tarjonnan lakien mukaisesti?
+> Entä jos voisit mittarin aiemman toiminnan perusteella ennustaa sen tulevan arvon kysynnän ja tarjonnan lakien mukaisesti?
 
-Tarkka ennustaminen siitä, milloin toimia tavoitteen saavuttamiseksi, on haaste, jota voidaan käsitellä aikasarjojen ennustamisen avulla. Vaikka korkeammat hinnat ruuhka-aikoina eivät ilahduttaisi parkkipaikkaa etsiviä ihmisiä, se olisi varma tapa kerätä tuloja katujen siivoamiseen!
+Sen ennustaminen tarkasti, milloin pitäisi toimia tavoitteesi saavuttamiseksi, on haaste, johon aikasarjojen ennustaminen voi auttaa. Ihmiset eivät ilahtuisi siitä, että heiltä veloitetaan enemmän silloin, kun pysäköintipaikkaa etsiessään liikenne on vilkasta, mutta se olisi varma tapa kerätä tuloja katujen puhdistamiseen!
 
-Tutustutaan joihinkin aikasarjojen algoritmeihin ja aloitetaan muistikirja datan puhdistamiseksi ja valmistamiseksi. Analysoitava data on peräisin GEFCom2014-ennustuskilpailusta. Se sisältää kolmen vuoden tuntikohtaiset sähkönkulutus- ja lämpötilatiedot vuosilta 2012–2014. Historiallisten sähkönkulutuksen ja lämpötilan mallien perusteella voit ennustaa sähkönkulutuksen tulevia arvoja.
+Tutustutaan joihinkin aikasarja-algoritmeihin ja aloitetaan muistikirja, jossa siistitään ja valmistellaan dataa. Analysoitava data on peräisin GEFCom2014-ennustuskilpailusta. Se sisältää tuntikohtaiset sähkönkuormituksen ja lämpötilan arvot kolmelta vuodelta, vuosilta 2012–2014. Sähkönkuormituksen ja lämpötilan aiempien mallien perusteella voit ennustaa tulevia sähkönkuormituksen arvoja.
 
-Tässä esimerkissä opit ennustamaan yhden aikavälin eteenpäin käyttäen vain historiallista kulutusdataa. Ennen aloittamista on kuitenkin hyödyllistä ymmärtää, mitä kulissien takana tapahtuu.
+Tässä oppitunnissa kuvaat aiempaa kuormitusta ennustamisen sijaan. Yksinkertaisessa yhden tunnin päähän ulottuvassa ennusteessa voit käyttää tämän tunnin kuormitusta seuraavan tunnin ennusteena. Näin saat **vertailutason**: eli yksinkertaisen ennusteen, johon mallia voi verrata.
 
-## Joitakin määritelmiä
+## Muutamia määritelmiä
 
-Kun kohtaat termin "aikasarja", sinun täytyy ymmärtää sen käyttö useissa eri yhteyksissä.
+Kun kohtaat termin ”aikasarja”, sinun on ymmärrettävä, miten sitä käytetään useissa eri yhteyksissä.
 
 🎓 **Aikasarja**
 
-Matematiikassa "aikasarja on datapisteiden sarja, joka on indeksoitu (tai listattu tai piirretty) aikajärjestyksessä. Yleisimmin aikasarja on sekvenssi, joka on otettu peräkkäisinä yhtä välein olevina ajankohtina." Esimerkki aikasarjasta on [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series) -indeksin päivittäinen päätösarvo. Aikasarjojen kuvaajien ja tilastollisen mallinnuksen käyttö on yleistä signaalinkäsittelyssä, säätiedotuksessa, maanjäristysten ennustamisessa ja muilla aloilla, joissa tapahtumat tapahtuvat ja datapisteet voidaan piirtää ajan yli.
+Matematiikassa aikasarja on aikasijainnin mukaan indeksoitu (tai lueteltu tai kuvaajaksi piirretty) aikajärjestykseen. Yleisimmin aikasarja on havaintojen sarja, joka on kerätty peräkkäisinä, tasavälein toistuvina ajankohtina.” Esimerkki aikasarjasta on [Dow Jones Industrial Average -indeksin](https://wikipedia.org/wiki/Time_series)päivittäinen päätösarvo. Aikasarjakuvaajia ja tilastollista mallinnusta käytetään usein signaalinkäsittelyssä, sääennusteissa, maanjäristysten ennustamisessa ja muilla aloilla, joilla tapahtumia esiintyy ja havaintoja voidaan esittää ajan kuluessa kuvaajina.
 
-🎓 **Aikasarjojen analyysi**
+🎓 **Aikasarja-analyysi**
 
-Aikasarjojen analyysi tarkoittaa edellä mainitun aikasarjadatan analysointia. Aikasarjadata voi olla eri muodoissa, mukaan lukien "keskeytetyt aikasarjat", jotka havaitsevat kuvioita aikasarjan kehityksessä ennen ja jälkeen keskeyttävän tapahtuman. Tarvittava analyysityyppi riippuu datan luonteesta. Aikasarjadata voi olla numeromuotoista tai merkkimuotoista.
+Aikasarja-analyysi tarkoittaa edellä mainittujen aikasarjatietojen analysointia. Aikasarjadata voi olla monenlaista, kuten ”katkonainen aikasarja”, jolla havaitaan aikasarjan kehityksen malleja keskeyttävän tapahtuman edeltävältä ja sitä seuraavalta ajalta. Aikasarjan analysointiin tarvittava menetelmä riippuu datan luonteesta. Aikasarjadata voi itsessään koostua numeroista tai merkeistä.
 
-Analyysi käyttää monenlaisia menetelmiä, mukaan lukien taajuusalueen ja aika-alueen menetelmät, lineaariset ja epälineaariset menetelmät ja paljon muuta. [Lue lisää](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) tavoista analysoida tämän tyyppistä dataa.
+Analyysissä voidaan käyttää erilaisia menetelmiä, kuten taajuusalue- ja aika-alueanalyysiä sekä lineaarisia ja epälineaarisia menetelmiä. [Lue lisää](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) monista tavoista analysoida tällaisia tietoja.
 
 🎓 **Aikasarjojen ennustaminen**
 
-Aikasarjojen ennustaminen tarkoittaa mallin käyttöä tulevien arvojen ennustamiseen aiemmin kerätyn datan mallien perusteella. Vaikka regressiomalleja voidaan käyttää aikasarjadatan tutkimiseen, jossa ajan indeksit ovat x-muuttujia kuvaajassa, tällaista dataa on parasta analysoida erityyppisillä malleilla.
+Aikasarjojen ennustamisessa mallin avulla ennustetaan tulevia arvoja aiemmin kerätystä datasta havaittujen mallien perusteella. Aikasarjadataa voidaan tutkia regressiomalleilla, joissa kuvaajan x-muuttujina käytetään aikaindeksejä, mutta tällainen data kannattaa analysoida erityisillä malleilla.
 
-Aikasarjadata on järjestettyjen havaintojen lista, toisin kuin data, jota voidaan analysoida lineaarisella regressiolla. Yleisin malli on ARIMA, joka on lyhenne sanoista "Autoregressive Integrated Moving Average".
+Aikasarjadata on järjestettyjen havaintojen luettelo, toisin kuin lineaarisella regressiolla analysoitava data. Yleisin menetelmä on ARIMA, lyhenne sanoista ”Autoregressive Integrated Moving Average” eli autoregressiivinen integroitu liukuva keskiarvo.
 
-[ARIMA-mallit](https://online.stat.psu.edu/stat510/lesson/1/1.1) "liittävät sarjan nykyisen arvon aiempiin arvoihin ja aiempiin ennustusvirheisiin." Ne sopivat parhaiten aika-alueen datan analysointiin, jossa data on järjestetty ajan mukaan.
+[ARIMA-mallit](https://online.stat.psu.edu/stat510/Lesson01) ”yhdistävät aikasarjan nykyarvon sen aiempiin arvoihin ja aiempiin ennustevirheisiin.” Ne sopivat parhaiten aika-alueen datan analysointiin, sillä data on järjestetty ajan mukaan.
 
-> ARIMA-malleja on useita tyyppejä, joista voit oppia lisää [täältä](https://people.duke.edu/~rnau/411arim.htm), ja joita käsitellään seuraavassa oppitunnissa.
+> ARIMA-malleja on useita tyyppejä. Voit lukea niistä [täältä](https://people.duke.edu/~rnau/411arim.htm) ja perehdyt niihin seuraavassa oppitunnissa.
 
-Seuraavassa oppitunnissa rakennat ARIMA-mallin käyttäen [Univariate Time Series](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm) -dataa, joka keskittyy yhteen muuttujaan, joka muuttaa arvoaan ajan kuluessa. Esimerkki tällaisesta datasta on [tämä datasetti](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), joka tallentaa kuukausittaisen CO2-pitoisuuden Mauna Loa -observatoriossa:
+Seuraavassa oppitunnissa rakennat ARIMA-mallin käyttäen [Yksiulotteisia aikasarjoja](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), joissa keskitytään yhteen muuttujaan, jonka arvo muuttuu ajan myötä. Esimerkki tällaisesta datasta on [tämä tietojoukko](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , johon on tallennettu Mauna Loan observatorion kuukausittaiset CO2-pitoisuudet:
 
-|  CO2   | YearMonth | Year  | Month |
+|  CO2   | VuosiKuukausi | Vuosi  | Kuukausi |
 | :----: | :-------: | :---: | :---: |
 | 330.62 |  1975.04  | 1975  |   1   |
 | 331.40 |  1975.13  | 1975  |   2   |
@@ -69,51 +69,51 @@ Seuraavassa oppitunnissa rakennat ARIMA-mallin käyttäen [Univariate Time Serie
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Tunnista muuttuja, joka muuttuu ajan kuluessa tässä datasetissä.
+✅ Tunnista tässä tietojoukossa muuttuja, joka muuttuu ajan kuluessa
 
-## Aikasarjadatan ominaisuudet, jotka kannattaa huomioida
+## Huomioitavia aikasarjadatan ominaisuuksia
 
-Kun tarkastelet aikasarjadataa, saatat huomata, että sillä on [tiettyjä ominaisuuksia](https://online.stat.psu.edu/stat510/lesson/1/1.1), jotka sinun täytyy ottaa huomioon ja lieventää, jotta ymmärrät sen kuvioita paremmin. Jos pidät aikasarjadataa potentiaalisena "signaalina", jota haluat analysoida, nämä ominaisuudet voidaan ajatella "kohinana". Usein sinun täytyy vähentää tätä "kohinaa" käyttämällä tilastollisia tekniikoita.
+Aikasarjadataa tarkastellessasi saatat huomata, että siinä on [tiettyjä ominaisuuksia](https://online.stat.psu.edu/stat510/Lesson01) jotka on otettava huomioon ja joiden vaikutusta on lievennettävä, jotta sen malleja voi ymmärtää paremmin. Jos ajattelet aikasarjadataa mahdollisena analysoitavana ”signaalina”, näitä ominaisuuksia voi pitää ”kohinana”. Tätä ”kohinaa” on usein vähennettävä kompensoimalla joitakin näistä ominaisuuksista tilastollisin menetelmin.
 
-Tässä on joitakin käsitteitä, jotka sinun tulisi tuntea voidaksesi työskennellä aikasarjojen kanssa:
+Tässä on käsitteitä, jotka sinun tulisi tuntea voidaksesi käsitellä aikasarjoja:
 
 🎓 **Trendit**
 
-Trendit määritellään mitattaviksi nousuiksi ja laskuiksi ajan kuluessa. [Lue lisää](https://machinelearningmastery.com/time-series-trends-in-python). Aikasarjojen yhteydessä kyse on siitä, miten trendejä käytetään ja tarvittaessa poistetaan aikasarjoista.
+Trendeillä tarkoitetaan mitattavissa olevia nousuja ja laskuja ajan kuluessa. [Lue lisää](https://machinelearningmastery.com/time-series-trends-in-python). Aikasarjojen yhteydessä kyse on siitä, miten trendejä voi hyödyntää ja tarvittaessa poistaa aikasarjasta.
 
 🎓 **[Kausivaihtelu](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Kausivaihtelu määritellään säännöllisiksi vaihteluiksi, kuten esimerkiksi lomasesonkien vaikutuksiksi myyntiin. [Tutustu](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) siihen, miten erilaiset kuvaajat esittävät kausivaihtelua datassa.
+Kausivaihtelulla tarkoitetaan säännöllisin väliajoin tapahtuvia vaihteluita, kuten juhlapyhien aiheuttamaa myyntipiikkiä. [Katso](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) miten erilaiset kuvaajat esittävät datan kausivaihtelua.
 
-🎓 **Poikkeamat**
+🎓 **Poikkeavat havainnot**
 
-Poikkeamat ovat kaukana normaalista datan vaihtelusta.
+Poikkeavat havainnot ovat kaukana datan tavanomaisesta vaihtelusta.
 
-🎓 **Pitkän aikavälin syklit**
+🎓 **Pitkän aikavälin suhdannevaihtelu**
 
-Kausivaihtelusta riippumatta data voi osoittaa pitkän aikavälin syklejä, kuten talouden laskusuhdanteita, jotka kestävät yli vuoden.
+Datassa voi kausivaihtelusta riippumatta näkyä pitkän aikavälin suhdannevaihtelua, kuten yli vuoden kestävän taloudellisen taantuman kaltaisia ilmiöitä.
 
-🎓 **Vakio vaihtelu**
+🎓 **Vakioinen varianssi**
 
-Ajan kuluessa jotkut datat osoittavat vakioita vaihteluita, kuten energiankulutus päivällä ja yöllä.
+Joissakin tiedoissa vaihtelu pysyy ajan myötä vakiona, kuten energian käytössä päivällä ja yöllä.
 
 🎓 **Äkilliset muutokset**
 
-Data voi osoittaa äkillisiä muutoksia, jotka vaativat lisäanalyysiä. Esimerkiksi COVID-pandemian aiheuttama yritysten sulkeminen aiheutti muutoksia datassa.
+Datassa voi näkyä äkillinen muutos, joka saattaa vaatia lisäanalyysia. Esimerkiksi yritysten äkillinen sulkeminen COVID-19:n vuoksi aiheutti muutoksia datassa.
 
-✅ Tässä on [esimerkkikuvaaja aikasarjasta](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python), joka näyttää päivittäisen pelin sisäisen valuutan käytön muutaman vuoden ajalta. Voitko tunnistaa mitään yllä mainituista ominaisuuksista tässä datassa?
+✅ Tässä on [esimerkki aikasarjakuvaajasta](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) joka näyttää pelissä käytetyn virtuaalivaluutan päivittäisen määrän usean vuoden ajalta. Tunnistatko tästä datasta yllä lueteltuja ominaisuuksia?
 
-![Pelivaluutan käyttö](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Pelissä käytetyn virtuaalivaluutan määrä](../../../../translated_images/fi/currency.e7429812bfc8c608.webp)
 
-## Harjoitus - sähkönkulutusdatan käsittely
+## Harjoitus – aloittaminen sähkönkäyttödatalla
 
-Aloitetaan aikasarjamallin luominen, joka ennustaa tulevaa sähkönkulutusta aiemman kulutuksen perusteella.
+Etsitään aiemman sähkönkäytön malleja, jotka voisivat auttaa ennustamaan tulevaa käyttöä.
 
-> Tämän esimerkin data on peräisin GEFCom2014-ennustuskilpailusta. Se sisältää kolmen vuoden tuntikohtaiset sähkönkulutus- ja lämpötilatiedot vuosilta 2012–2014.
+> Tämän esimerkin data on peräisin GEFCom2014-ennustuskilpailusta. Se sisältää tuntikohtaiset sähkönkuormituksen ja lämpötilan arvot kolmelta vuodelta, vuosilta 2012–2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli ja Rob J. Hyndman, "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond", International Journal of Forecasting, vol.32, no.3, pp 896-913, heinä-syyskuu, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli ja Rob J. Hyndman, ”Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond”, International Journal of Forecasting, vol. 32, nro 3, s. 896–913, heinäkuu–syyskuu 2016.
 
-1. Avaa tämän oppitunnin `working`-kansiossa _notebook.ipynb_-tiedosto. Aloita lisäämällä kirjastot, jotka auttavat sinua lataamaan ja visualisoimaan dataa:
+1. Siirry `working` -kansioon ja avaa tiedosto _notebook.ipynb_ . Aloita lisäämällä kirjastoja, joiden avulla voit ladata ja visualisoida dataa
 
     ```python
     import os
@@ -122,9 +122,9 @@ Aloitetaan aikasarjamallin luominen, joka ennustaa tulevaa sähkönkulutusta aie
     %matplotlib inline
     ```
 
-    Huomaa, että käytät mukana tulevan `common`-kansion tiedostoja, jotka asettavat ympäristön ja käsittelevät datan lataamisen.
+    Huomaa, että käytät mukana toimitetun `common` kansion tiedostoja. Ne määrittävät ympäristösi ja huolehtivat datan lataamisesta.
 
-2. Tarkastele seuraavaksi dataa dataframe-muodossa kutsumalla `load_data()` ja `head()`:
+2. Tarkastele seuraavaksi dataa DataFrame-taulukkona kutsumalla `load_data()` ja `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Aloitetaan aikasarjamallin luominen, joka ennustaa tulevaa sähkönkulutusta aie
     energy.head()
     ```
 
-    Näet, että datassa on kaksi saraketta, jotka edustavat päivämäärää ja kulutusta:
+    Näet, että taulukossa on kaksi saraketta, jotka kuvaavat päivämäärää ja kuormitusta:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Aloitetaan aikasarjamallin luominen, joka ennustaa tulevaa sähkönkulutusta aie
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Piirrä nyt data kutsumalla `plot()`:
+3. Piirrä sitten data kuvaajaksi kutsumalla `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Aloitetaan aikasarjamallin luominen, joka ennustaa tulevaa sähkönkulutusta aie
     plt.show()
     ```
 
-    ![energiakuvaaja](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![energiakuvaaja](../../../../translated_images/fi/energy-plot.5fdac3f397a910bc.webp)
 
-4. Piirrä nyt vuoden 2014 heinäkuun ensimmäinen viikko antamalla se syötteenä `energy`-muuttujalle `[alkupäivä]:[loppupäivä]`-muodossa:
+4. Piirrä seuraavaksi heinäkuun 2014 ensimmäinen viikko antamalla se syötteeksi `energy` -muodossa `[from date]: [to date]` :
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,23 +162,23 @@ Aloitetaan aikasarjamallin luominen, joka ennustaa tulevaa sähkönkulutusta aie
     plt.show()
     ```
 
-    ![heinäkuu](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![heinäkuu](../../../../translated_images/fi/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Upea kuvaaja! Tarkastele näitä kuvaajia ja katso, voitko tunnistaa mitään yllä mainituista ominaisuuksista. Mitä voimme päätellä datan visualisoinnista?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-Seuraavassa oppitunnissa luot ARIMA-mallin ennusteiden tekemiseksi.
+Seuraavassa oppitunnissa luot ARIMA-mallin, jolla tehdään ennusteita.
 
 ---
 
-## 🚀Haaste
+## 🚀 Haaste
 
-Tee lista kaikista teollisuudenaloista ja tutkimusalueista, jotka hyötyisivät aikasarjojen ennustamisesta. Voitko keksiä sovelluksen näille tekniikoille taiteessa? Taloustieteessä? Ekologiassa? Vähittäiskaupassa? Teollisuudessa? Rahoituksessa? Missä muualla?
+Laadi luettelo kaikista toimialoista ja tutkimusaloista, joille aikasarjojen ennustamisesta voisi olla hyötyä. Keksitkö tekniikoille sovelluksen taiteessa? Ekonometrisessä tutkimuksessa? Ekologiassa? Vähittäiskaupassa? Teollisuudessa? Rahoitusalalla? Missä muualla?
 
-## [Jälkiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Oppitunnin jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Vaikka emme käsittele niitä tässä, neuroverkkoja käytetään joskus parantamaan klassisia aikasarjojen ennustusmenetelmiä. Lue lisää niistä [tässä artikkelissa](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Vaikka emme käsittele niitä tässä, neuroverkkoja käytetään toisinaan aikasarjojen ennustamisen klassisten menetelmien tehostamiseen. Lue niistä lisää [tästä artikkelista](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Tehtävä
 
@@ -186,5 +186,7 @@ Vaikka emme käsittele niitä tässä, neuroverkkoja käytetään joskus paranta
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

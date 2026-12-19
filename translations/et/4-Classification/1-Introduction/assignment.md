@@ -1,16 +1,18 @@
-# Uurige klassifitseerimismeetodeid
+# Avasta klassifitseerimismeetodeid
 
 ## Juhised
 
-[Scikit-learn dokumentatsioonis](https://scikit-learn.org/stable/supervised_learning.html) leiate suure nimekirja viisidest, kuidas andmeid klassifitseerida. Tehke väike otsing nende dokumentide seas: teie eesmärk on otsida klassifitseerimismeetodeid ja sobitada need selle õppekava andmestikuga, küsimusega, mida saate selle kohta esitada, ja klassifitseerimistehnikaga. Looge arvutustabel või tabel .doc-failis ja selgitage, kuidas andmestik töötaks klassifitseerimisalgoritmiga.
+Tutvuge [Scikit-learni dokumentatsiooniga](https://scikit-learn.org/stable/supervised_learning.html) kust leiate pika loendi andmete klassifitseerimise viisidest. Tehke dokumentatsioonis väike otsinguret: otsige klassifitseerimismeetodeid ning sobitage kokku selle õppekava andmestik, küsimus, mida selle põhjal küsida saab, ja klassifitseerimistehnika. Koostage .doc-failis arvutustabel või tabel ning selgitage, kuidas andmestik klassifitseerimisalgoritmiga sobiks.
 
 ## Hindamiskriteeriumid
 
-| Kriteerium | Näidis                                                                                                                             | Piisav                                                                                                                             | Vajab parandamist                                                                                                                                             |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|            | esitatud on dokument, mis annab ülevaate 5 algoritmist koos klassifitseerimistehnikaga. Ülevaade on hästi selgitatud ja üksikasjalik. | esitatud on dokument, mis annab ülevaate 3 algoritmist koos klassifitseerimistehnikaga. Ülevaade on hästi selgitatud ja üksikasjalik. | esitatud on dokument, mis annab ülevaate vähem kui kolmest algoritmist koos klassifitseerimistehnikaga ning ülevaade ei ole hästi selgitatud ega üksikasjalik. |
+| Kriteeriumid | Suurepärane                                                                                                                           | Piisav                                                                                                                            | Vajab parandamist                                                                                                                                             |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|          | Esitatud dokumendis antakse ülevaade viiest algoritmist ja ühest klassifitseerimistehnikast. Ülevaade on hästi selgitatud ja üksikasjalik. | Esitatud dokumendis antakse ülevaade kolmest algoritmist ja ühest klassifitseerimistehnikast. Ülevaade on hästi selgitatud ja üksikasjalik. | Esitatud dokumendis antakse ülevaade vähem kui kolmest algoritmist ja ühest klassifitseerimistehnikast ning ülevaade pole hästi selgitatud ega üksikasjalik. |
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

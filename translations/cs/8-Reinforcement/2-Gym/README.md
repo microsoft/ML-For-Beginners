@@ -1,93 +1,100 @@
-# CartPole Bruslení
+# Bruslení s CartPole
 
-Problém, který jsme řešili v předchozí lekci, se může zdát jako hračka, která nemá skutečné využití v reálných situacích. To však není pravda, protože mnoho reálných problémů má podobný scénář – například hraní šachů nebo Go. Jsou podobné, protože také máme hrací desku s danými pravidly a **diskrétní stav**.
+Problém, který jsme řešili v předchozí lekci, se může zdát jako čistě teoretický a pro situace z reálného života nepříliš použitelný. Není tomu tak, protože stejný scénář se týká i mnoha problémů z reálného světa – například hraní šachů nebo Go. Jsou podobné, protože máme také desku s danými pravidly a **diskrétní stav**.
 
-## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz před lekcí](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Úvod
 
-V této lekci použijeme stejné principy Q-Learningu na problém s **kontinuálním stavem**, tj. stavem, který je definován jedním nebo více reálnými čísly. Budeme se zabývat následujícím problémem:
+V této lekci použijeme stejné principy Q-Learningu na problém s **spojitým stavem**, tedy stavem určeným jedním nebo více reálnými čísly. Budeme řešit následující problém:
 
-> **Problém**: Pokud chce Petr utéct vlkovi, musí se naučit pohybovat rychleji. Uvidíme, jak se Petr může naučit bruslit, konkrétně udržovat rovnováhu, pomocí Q-Learningu.
+> **Problém**: Pokud chce Peter uniknout vlkovi, musí se umět pohybovat rychleji. Uvidíme, jak se Peter může naučit bruslit, konkrétně udržovat rovnováhu, pomocí Q-Learningu.
 
-![Velký útěk!](../../../../8-Reinforcement/2-Gym/images/escape.png)
+![Velký útěk!](../../../../translated_images/cs/escape.18862db9930337e3.webp)
 
-> Petr a jeho přátelé jsou kreativní, aby unikli vlkovi! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
+> Peter a jeho přátelé vymýšlejí, jak uniknout vlkovi! Obrázek od [Jen Looper](https://twitter.com/jenlooper)
 
-Použijeme zjednodušenou verzi udržování rovnováhy známou jako problém **CartPole**. Ve světě CartPole máme horizontální jezdec, který se může pohybovat doleva nebo doprava, a cílem je udržet vertikální tyč na vrcholu jezdce.
+Použijeme zjednodušenou verzi udržování rovnováhy známou jako problém **CartPole** . Ve světě cartpole máme vodorovnou plošinu, která se může pohybovat doleva nebo doprava, a cílem je udržet svislou tyč na plošině v rovnováze.
+
+<img alt="a cartpole" src="../../../../translated_images/cs/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
 ## Předpoklady
 
-V této lekci budeme používat knihovnu **OpenAI Gym** k simulaci různých **prostředí**. Kód této lekce můžete spustit lokálně (např. z Visual Studio Code), v takovém případě se simulace otevře v novém okně. Při spuštění kódu online může být nutné provést některé úpravy kódu, jak je popsáno [zde](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+V této lekci použijeme **Gymnasium** (udržovaného nástupce původního OpenAI Gym) k simulaci různých **prostředí**. Kód této lekce můžete spustit lokálně (například ve Visual Studio Code nebo Jupyter Notebooku), v takovém případě vytvoření prostředí pomocí `render_mode="human"` otevře simulaci v novém okně. Při spuštění v bezobrazovkovém nebo cloudovém prostředí bez displeje vynechte `render_mode` během trénování nebo použijte `render_mode="rgb_array"` k zachycení snímků jako obrázků.
 
-## OpenAI Gym
+## Gymnasium
 
-V předchozí lekci byly pravidla hry a stav definovány třídou `Board`, kterou jsme si sami vytvořili. Zde použijeme speciální **simulační prostředí**, které bude simulovat fyziku za udržováním rovnováhy tyče. Jedno z nejpopulárnějších simulačních prostředí pro trénování algoritmů posilovaného učení se nazývá [Gym](https://gym.openai.com/), které spravuje [OpenAI](https://openai.com/). Pomocí tohoto gymu můžeme vytvořit různá **prostředí** od simulace CartPole až po hry Atari.
+V předchozí lekci byla pravidla hry a stav určeny `Board` třídou, kterou jsme definovali sami. Zde použijeme speciální **simulační prostředí**, , které bude simulovat fyziku tyče udržované v rovnováze. Jednou z nejpopulárnějších simulačních knihoven pro trénování algoritmů posilovaného učení je [Gymnasium](https://gymnasium.farama.org/), které spravuje [Farama Foundation](https://farama.org/). Pomocí Gymnasium můžeme vytvářet různá **prostředí**, pro úlohy od klasických problémů řízení, jako je CartPole, až po hry Atari.
 
-> **Poznámka**: Další prostředí dostupná v OpenAI Gym si můžete prohlédnout [zde](https://gym.openai.com/envs/#classic_control).
+> **Poznámka**: Další klasická prostředí pro řízení můžete prozkoumat v [dokumentaci Gymnasium](https://gymnasium.farama.org/environments/classic_control/).
 
-Nejprve nainstalujeme gym a importujeme potřebné knihovny (blok kódu 1):
+Nejprve nainstalujeme Gymnasium (včetně doplňku `classic-control` pro vykreslování CartPole) a importujeme potřebné knihovny (blok kódu 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## Cvičení – inicializace prostředí CartPole
+## Cvičení – inicializace prostředí cartpole
 
-Pro práci s problémem udržování rovnováhy CartPole musíme inicializovat odpovídající prostředí. Každé prostředí je spojeno s:
+Abychom mohli pracovat s problémem udržování rovnováhy cartpole, musíme inicializovat příslušné prostředí. Každé prostředí má:
 
-- **Prostor pozorování**, který definuje strukturu informací, které získáváme z prostředí. U problému CartPole získáváme polohu tyče, rychlost a některé další hodnoty.
+- **prostor pozorování** který určuje strukturu informací, jež z prostředí získáváme. V případě problému cartpole získáváme polohu tyče, rychlost a několik dalších hodnot.
 
-- **Prostor akcí**, který definuje možné akce. V našem případě je prostor akcí diskrétní a skládá se ze dvou akcí – **doleva** a **doprava**. (blok kódu 2)
+- **prostor akcí** který určuje možné akce. V našem případě je prostor akcí diskrétní a tvoří ho dvě akce – **doleva** a **doprava**. (blok kódu 2)
 
-1. Pro inicializaci napište následující kód:
+1. Chcete-li prostředí inicializovat s místním zobrazovacím oknem, předejte `render_mode="human"` do `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-Abychom viděli, jak prostředí funguje, spusťme krátkou simulaci na 100 kroků. V každém kroku poskytujeme jednu z akcí, které mají být provedeny – v této simulaci náhodně vybíráme akci z `action_space`.
+Abychom zjistili, jak prostředí funguje, spusťme krátkou simulaci na 100 kroků. V každém kroku zadáme jednu z akcí, která se má provést – v této simulaci jen náhodně vybereme akci z `action_space`. 
 
-1. Spusťte níže uvedený kód a podívejte se, k čemu vede.
+1. Spusťte následující kód a podívejte se, k čemu povede. Protože prostředí bylo vytvořeno pomocí `render_mode="human"`, Gymnasium vykresluje každý krok automaticky – není třeba volat `env.render()` ručně. Po skončení epizody prostředí resetujte (`terminated or truncated`).
 
-    ✅ Pamatujte, že je preferováno spustit tento kód na lokální instalaci Pythonu! (blok kódu 3)
+    ✅ Doporučujeme spouštět tento kód v místní instalaci Pythonu! (blok kódu 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Měli byste vidět něco podobného tomuto obrázku:
+    Měli byste vidět něco podobného jako na tomto obrázku:
 
-    ![nevyvážený CartPole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Během simulace potřebujeme získat pozorování, abychom rozhodli, jak jednat. Ve skutečnosti funkce `step` vrací aktuální pozorování, funkci odměny a příznak `done`, který označuje, zda má smysl pokračovat v simulaci nebo ne: (blok kódu 4)
+1. Během simulace potřebujeme získávat pozorování, abychom se mohli rozhodnout, jak jednat. V Gymnasium funkce `reset()` vrací `(observation, info)`a `step()` vrací pět hodnot: aktuální pozorování, odměnu, `terminated` příznak (informující o tom, že tyč spadla nebo vozík vyjel mimo hranice), příznak `truncated` informující o tom, že (epizoda dosáhla maximálního počtu kroků)a `info` slovník. Epizoda končí, když nastane buď `terminated` nebo `truncated` je `True`: (blok kódu 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    V notebooku byste měli vidět něco podobného tomuto výstupu:
+    Ve výstupu notebooku byste měli vidět něco takového:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -100,99 +107,101 @@ Abychom viděli, jak prostředí funguje, spusťme krátkou simulaci na 100 krok
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    Vektor pozorování, který je vrácen při každém kroku simulace, obsahuje následující hodnoty:
+    Vektor pozorování vracený při každém kroku simulace obsahuje následující hodnoty:
     - Poloha vozíku
     - Rychlost vozíku
     - Úhel tyče
     - Rychlost otáčení tyče
 
-1. Získejte minimální a maximální hodnotu těchto čísel: (blok kódu 5)
+1. Získejte minimální a maximální hodnoty těchto čísel: (blok kódu 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Můžete si také všimnout, že hodnota odměny při každém kroku simulace je vždy 1. To je proto, že naším cílem je přežít co nejdéle, tj. udržet tyč v přiměřeně vertikální poloze po co nejdelší dobu.
+    Také si můžete všimnout, že hodnota odměny je při každém kroku simulace vždy 1. Je to proto, že naším cílem je přežít co nejdéle, tedy udržet tyč co nejdéle v přibližně svislé poloze.
 
-    ✅ Ve skutečnosti je simulace CartPole považována za vyřešenou, pokud se nám podaří získat průměrnou odměnu 195 během 100 po sobě jdoucích pokusů.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
-## Diskretizace stavu
+## Diskretizace stavů
 
-V Q-Learningu potřebujeme vytvořit Q-Tabulku, která definuje, co dělat v každém stavu. Abychom toho dosáhli, musí být stav **diskrétní**, přesněji řečeno, musí obsahovat konečný počet diskrétních hodnot. Proto musíme nějak **diskretizovat** naše pozorování, mapovat je na konečnou množinu stavů.
+V Q-Learningu potřebujeme vytvořit Q-tabulku, která určuje, co dělat v každém stavu. Abychom to mohli udělat, stav musí být **diskrétní**, přesněji řečeno, musí obsahovat konečný počet diskrétních hodnot. Proto musíme nějak **diskretizovat** naše pozorování a převést je na konečnou množinu stavů.
 
-Existuje několik způsobů, jak to udělat:
+Můžeme to provést několika způsoby:
 
-- **Rozdělení na intervaly**. Pokud známe interval určité hodnoty, můžeme tento interval rozdělit na několik **intervalů** a poté nahradit hodnotu číslem intervalu, do kterého patří. To lze provést pomocí metody numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html). V tomto případě budeme přesně znát velikost stavu, protože bude záviset na počtu intervalů, které vybereme pro digitalizaci.
+- **Rozdělení do intervalů**. Pokud známe interval určité hodnoty, můžeme ho rozdělit na několik **intervalů**, a poté hodnotu nahradit číslem intervalu, do kterého patří. To lze provést pomocí metody numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . V tomto případě budeme přesně znát velikost stavového prostoru, protože bude záviset na počtu intervalů, které pro diskretizaci zvolíme.
+  
+✅ Pomocí lineární interpolace můžeme hodnoty převést na určitý konečný interval (například od −20 do 20), a poté čísla zaokrouhlením převést na celá čísla. Tím máme o něco menší kontrolu nad velikostí stavového prostoru, zvlášť pokud neznáme přesné rozsahy vstupních hodnot. Například v našem případě 2 ze 4 hodnot nemají horní/dolní meze, což může vést k nekonečnému počtu stavů.
 
-✅ Můžeme použít lineární interpolaci k přivedení hodnot na nějaký konečný interval (např. od -20 do 20) a poté převést čísla na celá čísla zaokrouhlením. To nám dává o něco menší kontrolu nad velikostí stavu, zejména pokud neznáme přesné rozsahy vstupních hodnot. Například v našem případě 2 ze 4 hodnot nemají horní/dolní hranice svých hodnot, což může vést k nekonečnému počtu stavů.
+V našem příkladu zvolíme druhý přístup. Jak si můžete později všimnout, navzdory nedefinovaným horním/dolním mezím tyto hodnoty jen zřídka překračují určité konečné intervaly, takže stavy s extrémními hodnotami budou velmi vzácné.
 
-V našem příkladu použijeme druhý přístup. Jak si možná později všimnete, navzdory nedefinovaným horním/dolním hranicím tyto hodnoty zřídka nabývají hodnot mimo určité konečné intervaly, takže tyto stavy s extrémními hodnotami budou velmi vzácné.
-
-1. Zde je funkce, která vezme pozorování z našeho modelu a vytvoří čtveřici 4 celých čísel: (blok kódu 6)
+1. Zde je funkce, která převezme pozorování z našeho modelu a vytvoří n-tici 4 celočíselných hodnot: (blok kódu 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Prozkoumejme také jinou metodu diskretizace pomocí intervalů: (blok kódu 7)
+1. Pojďme také prozkoumat další metodu diskretizace pomocí intervalů: (blok kódu 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervals of values for each parameter
-    nbins = [20,20,10,10] # number of bins for each parameter
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Nyní spusťme krátkou simulaci a pozorujme tyto diskrétní hodnoty prostředí. Vyzkoušejte `discretize` i `discretize_bins` a podívejte se, zda je mezi nimi rozdíl.
+1. Nyní spusťme krátkou simulaci a sledujme diskrétní hodnoty prostředí. Vyzkoušejte obě možnosti `discretize` a `discretize_bins` a podívejte se, zda mezi nimi najdete rozdíl.
 
-    ✅ `discretize_bins` vrací číslo intervalu, které je 0-based. Takže pro hodnoty vstupní proměnné kolem 0 vrací číslo ze středu intervalu (10). U `discretize` jsme se nestarali o rozsah výstupních hodnot, což umožňuje, aby byly negativní, takže hodnoty stavu nejsou posunuté a 0 odpovídá 0. (blok kódu 8)
+    ✅ discretize_bins vrací číslo intervalu, které začíná od 0. Pro vstupní hodnoty proměnné blízké 0 tedy vrací číslo ze středu intervalu (10). Při diskretizaci jsme neomezovali rozsah výstupních hodnot, takže mohou být záporné. Hodnoty stavů proto nejsou posunuté a 0 odpovídá 0. (blok kódu 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Odkomentujte řádek začínající `env.render`, pokud chcete vidět, jak prostředí funguje. Jinak jej můžete spustit na pozadí, což je rychlejší. Tento "neviditelný" způsob provádění použijeme během procesu Q-Learningu.
+    ✅ Protože vynecháme `render_mode`, simulace běží bez zobrazovacího okna na pozadí, což je mnohem rychlejší. Předejte `render_mode="human"` do `gym.make` pokud chcete sledovat její průběh. Tento bezobrazovkový režim použijeme během trénovací smyčky Q-Learningu.
 
-## Struktura Q-Tabulky
+## Struktura Q-tabulky
 
-V naší předchozí lekci byl stav jednoduchý pár čísel od 0 do 8, a proto bylo pohodlné reprezentovat Q-Tabulku pomocí numpy tenzoru s tvarem 8x8x2. Pokud použijeme diskretizaci pomocí intervalů, velikost našeho stavového vektoru je také známá, takže můžeme použít stejný přístup a reprezentovat stav pomocí pole tvaru 20x20x10x10x2 (zde 2 je dimenze prostoru akcí a první dimenze odpovídají počtu intervalů, které jsme vybrali pro každou z hodnot v prostoru pozorování).
+V předchozí lekci byl stav jednoduchou dvojicí čísel od 0 do 8, a proto bylo vhodné reprezentovat Q-tabulku jako tenzor numpy o tvaru 8×8×2. Pokud použijeme diskretizaci pomocí intervalů, známe také velikost stavového vektoru, takže můžeme použít stejný přístup a reprezentovat stav polem o tvaru 20×20×10×10×2 (Zde 2 označuje dimenzi prostoru akcí a první dimenze odpovídají počtu intervalů zvolených pro jednotlivé parametry v prostoru pozorování).
 
-Nicméně někdy přesné rozměry prostoru pozorování nejsou známé. V případě funkce `discretize` si nikdy nemůžeme být jisti, že náš stav zůstane v určitých mezích, protože některé z původních hodnot nejsou omezené. Proto použijeme mírně odlišný přístup a reprezentujeme Q-Tabulku pomocí slovníku.
+Někdy však přesné rozměry prostoru pozorování nejsou známy. V případě funkce `discretize` nemůžeme mít jistotu, že náš stav zůstane v určitých mezích, protože některé původní hodnoty nejsou omezené. Použijeme proto trochu jiný přístup a Q-tabulku budeme reprezentovat slovníkem. 
 
-1. Použijte dvojici *(state,action)* jako klíč slovníku a hodnota by odpovídala hodnotě položky Q-Tabulky. (blok kódu 9)
+1. Použijte dvojici *(stav, akce)* jako klíč slovníku a hodnota bude odpovídat položce Q-tabulky. (blok kódu 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Zde také definujeme funkci `qvalues()`, která vrací seznam hodnot Q-Tabulky pro daný stav, který odpovídá všem možným akcím. Pokud položka není přítomna v Q-Tabulce, vrátíme 0 jako výchozí hodnotu.
+    Zde také definujeme funkci `qvalues()`, která vrací seznam hodnot Q-tabulky pro daný stav odpovídající všem možným akcím. Pokud položka v Q-tabulce není, vrátíme jako výchozí hodnotu 0.
 
-## Začněme Q-Learning
+## Začněme s Q-Learningem
 
-Nyní jsme připraveni naučit Petra udržovat rovnováhu!
+Nyní jsme připraveni naučit Petera udržovat rovnováhu!
 
-1. Nejprve nastavme některé hyperparametry: (blok kódu 10)
+1. Nejprve nastavme několik hyperparametrů: (blok kódu 10)
 
     ```python
     # hyperparameters
@@ -201,142 +210,168 @@ Nyní jsme připraveni naučit Petra udržovat rovnováhu!
     epsilon = 0.90
     ```
 
-    Zde `alpha` je **rychlost učení**, která určuje, do jaké míry bychom měli upravit aktuální hodnoty Q-Tabulky při každém kroku. V předchozí lekci jsme začali s hodnotou 1 a poté jsme `alpha` snížili na nižší hodnoty během tréninku. V tomto příkladu ji ponecháme konstantní jen pro jednoduchost, a můžete experimentovat s úpravou hodnot `alpha` později.
+    Zde `alpha` je **rychlost učení** , která určuje, do jaké míry máme při každém kroku upravit aktuální hodnoty Q-tabulky. V předchozí lekci jsme začali na hodnotě 1 a poté jsme ji během trénování snižovali `alpha` na nižší hodnoty. V tomto příkladu ji pro jednoduchost ponecháme konstantní; později můžete experimentovat s úpravou hodnoty `alpha` .
 
-    `gamma` je **faktor diskontování**, který ukazuje, do jaké míry bychom měli upřednostňovat budoucí odměnu před aktuální odměnou.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` je **faktor průzkumu/využití**, který určuje, zda bychom měli preferovat průzkum před využitím nebo naopak. V našem algoritmu budeme v `epsilon` procentech případů vybírat další akci podle hodnot Q-Tabulky a ve zbývajícím počtu případů provedeme náhodnou akci. To nám umožní prozkoumat oblasti prostoru hledání, které jsme dosud neviděli.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Z hlediska udržování rovnováhy – výběr náhodné akce (průzkum) by působil jako náhodný úder špatným směrem a tyč by se musela naučit, jak obnovit rovnováhu z těchto "chyb".
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
 ### Vylepšení algoritmu
 
-Můžeme také provést dvě vylepšení našeho algoritmu z předchozí lekce:
+Algoritmus z předchozí lekce můžeme také dvěma způsoby vylepšit:
 
-- **Výpočet průměrné kumulativní odměny** během několika simulací. Pokrok budeme tisknout každých 5000 iterací a průměrnou kumulativní odměnu za toto období zprůměrujeme. To znamená, že pokud získáme více než 195 bodů, můžeme problém považovat za vyřešený, a to s ještě vyšší kvalitou, než je požadováno.
+- **Výpočet průměrné kumulativní odměny**, za určitý počet simulací. Pokrok vypíšeme každých 5000 epizod a zprůměrujeme kumulativní odměnu v každém úseku 5000 epizod. V Gymnasium mohou `CartPole-v1`epizody trvat až 500 kroků a registrovaný práh odměny je **475**.
+  
+- **Výpočet maximálního průměrného kumulativního výsledku**, `Qmax`a uložení kopie Q-tabulky odpovídající tomuto výsledku (`Qbest`). Při spuštění trénování si všimnete, že někdy průměrný kumulativní výsledek začne klesat. Chceme proto zachovat hodnoty Q-tabulky odpovídající nejlepšímu modelu zaznamenanému během trénování.
 
-- **Výpočet maximálního průměrného kumulativního výsledku**, `Qmax`, a uložíme Q-Tabulku odpovídající tomuto výsledku. Když spustíte trénink, všimnete si, že někdy průměrný kumulativní výsledek začne klesat, a chceme si uchovat hodnoty Q-Tabulky, které odpovídají nejlepšímu modelu pozorovanému během tréninku.
-
-1. Sbírejte všechny kumulativní odměny při každé simulaci do vektoru `rewards` pro další vykreslení. (blok kódu 11)
+1. Shromážděte všechny kumulativní odměny z každé simulace do `rewards` vektoru pro následné vykreslení. (blok kódu 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
         # == do the simulation ==
-        while not done:
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # exploitation - chose the action according to Q-Table probabilities
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # exploration - randomly chose the action
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
+
         # == Periodically print results and calculate average reward ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Co si můžete všimnout z těchto výsledků:
+Z těchto výsledků si můžete všimnout následujícího:
 
-- **Blízko našeho cíle**. Jsme velmi blízko dosažení cíle získat 195 kumulativních odměn během 100+ po sobě jdoucích běhů simulace, nebo jsme toho možná již dosáhli! I když získáme menší čísla, stále to nevíme, protože průměrujeme přes 5000 běhů a pouze 100 běhů je požadováno v rámci formálních kritérií.
+- **Porovnání trénovacích průměrů s prahem**. Během trénování stále náhodně prozkoumáváme (`1 - epsilon` po danou část času) a počítáme průměr z 5000 epizod, takže trénovací průměry mohou být nižší než při vyhodnocení naučené politiky chamtivým způsobem. Chcete-li ověřit, zda politika dosahuje prahu odměny prostředí `CartPole-v1`ve výši **475** (z maximálních 500 kroků), vyhodnoťte ji `Qbest` během 100 nezávislých epizod bez průzkumu.
+  
+- **Odměna začne klesat**. Někdy začne odměna klesat, což znamená, že již naučené hodnoty v Q-tabulce můžeme „zničit“ hodnotami, které situaci zhorší.
 
-- **Odměna začíná klesat**. Někdy odměna začne klesat, což znamená, že můžeme "zničit" již naučené hodnoty v Q-Tabulce těmi, které situaci zhoršují.
+Tento jev je názornější, když vykreslíme průběh trénování.
 
-Toto pozorování je jasněji viditelné, pokud vykreslíme průběh tréninku.
+## Vykreslení průběhu trénování
 
-## Vykreslení průběhu tréninku
-
-Během tréninku jsme sbírali hodnotu kumulativní odměny při každé iteraci do vektoru `rewards`. Takto to vypadá, když to vykreslíme proti číslu iterace:
+Během trénování jsme do vektoru `rewards` shromáždili hodnoty kumulativní odměny při každé iteraci. Takto vypadá jejich vykreslení v závislosti na čísle iterace:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![surový průběh](../../../../8-Reinforcement/2-Gym/images/train_progress_raw.png)
+![surový průběh](../../../../translated_images/cs/train_progress_raw.2adfdf2daea09c59.webp)
 
-Z tohoto grafu není možné nic říct, protože kvůli povaze stochastického procesu tréninku se délka tréninkových sezení značně liší. Aby měl tento graf větší smysl, můžeme vypočítat **běžný průměr** přes sérii experimentů, řekněme 100. To lze pohodlně provést pomocí `np.convolve`: (blok kódu 12)
+Z tohoto grafu nelze nic vyčíst, protože kvůli povaze stochastického procesu trénování se délka trénovacích relací značně liší. Aby nám tento graf dával větší smysl, můžeme vypočítat **klouzavý průměr** z řady experimentů, řekněme 100. To lze snadno provést pomocí `np.convolve`: (bloku kódu 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
-![průběh tréninku](../../../../8-Reinforcement/2-Gym/images/train_progress_runav.png)
+![průběh trénování](../../../../translated_images/cs/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Úprava hyperparametrů
+## Proměnlivé hyperparametry
 
-Aby bylo učení stabilnější, má smysl upravit některé z našich hyperparametrů během tréninku. Konkrétně:
+Aby bylo učení stabilnější, dává smysl během trénování upravovat některé hyperparametry. Konkrétně:
 
-- **Pro rychlost učení**, `alpha`, můžeme začít s hodnotami blízkými 1 a poté tento parametr postupně snižovat. S časem budeme získávat dobré pravděpodobnostní hodnoty v Q-Tabulce, a proto bychom je měli upravovat mírně, a ne zcela přepisovat novými hodnotami.
+- **U rychlosti učení**, `alpha`, můžeme začít s hodnotami blízkými 1 a pak parametr postupně snižovat. Postupem času získáme v Q-tabulce dobré hodnoty pravděpodobností, a proto bychom je měli upravovat jen mírně, nikoli je úplně přepisovat novými hodnotami.
 
-- **Zvýšení epsilon**. Můžeme chtít `epsilon` pomalu zvyšovat, aby se méně prozkoumávalo a více využívalo. Pravděpodobně má smysl začít s nižší hodnotou `epsilon` a postupně ji zvýšit téměř na 1.
-> **Úkol 1**: Experimentujte s hodnotami hyperparametrů a zjistěte, zda můžete dosáhnout vyššího kumulativního odměny. Dosahujete více než 195?
-> **Úkol 2**: Aby bylo možné problém formálně vyřešit, je potřeba dosáhnout průměrné odměny 195 během 100 po sobě jdoucích běhů. Měřte to během tréninku a ujistěte se, že jste problém formálně vyřešili!
+- **Zvyšujte epsilon**. Možná budeme chtít hodnotu `epsilon` pomalu zvyšovat, abychom méně prozkoumávali a více využívali. Pravděpodobně má smysl začít s nižší hodnotou `epsilon`a postupně ji zvýšit téměř na 1.
 
-## Vidět výsledek v akci
+> **Úkol 1**: Experimentujte s hodnotami hyperparametrů a zjistěte, zda dokážete dosáhnout vyšší kumulativní odměny. Jak blízko se dokážete dostat k `CartPole-v1` prahové hodnotě odměny 475 (maximum je 500)?
 
-Bylo by zajímavé skutečně vidět, jak se naučený model chová. Spusťme simulaci a použijme stejnou strategii výběru akcí jako během tréninku, tedy vzorkování podle pravděpodobnostního rozdělení v Q-Tabulce: (blok kódu 13)
+> **Úkol 2**: Vyhodnoťte svou natrénovanou strategii (`Qbest`) během 100 nezávislých epizod (s vypnutým prozkoumáváním) a ověřte, zda průměrná odměna dosahuje `CartPole-v1` prahové hodnoty 475!
+
+## Ukázka výsledku v akci
+
+Bylo by zajímavé podívat se, jak se natrénovaný model skutečně chová. Spusťme simulaci a použijme stejnou strategii výběru akcí jako při trénování, tedy vzorkování podle rozdělení pravděpodobnosti v Q-tabulce: (bloku kódu 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Měli byste vidět něco podobného:
+Měli byste vidět něco takového:
 
-![balancující cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![balancující vozík s tyčí](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Výzva
 
-> **Úkol 3**: Zde jsme používali finální verzi Q-Tabulky, která nemusí být ta nejlepší. Pamatujte, že jsme uložili nejlépe fungující Q-Tabulku do proměnné `Qbest`! Vyzkoušejte stejný příklad s nejlépe fungující Q-Tabulkou tím, že zkopírujete `Qbest` do `Q`, a sledujte, zda zaznamenáte rozdíl.
+> **Úkol 3**: Používali jsme zde konečnou kopii Q-tabulky, která nemusí být nejlepší. Nezapomeňte, že jsme nejvýkonnější Q-tabulku uložili do `Qbest` proměnné! Vyzkoušejte stejný příklad s nejvýkonnější Q-tabulkou tak, že ji zkopírujete `Qbest` do `Q` a zjistěte, zda zaznamenáte rozdíl.
 
-> **Úkol 4**: Zde jsme na každém kroku nevybírali nejlepší akci, ale spíše vzorkovali podle odpovídajícího pravděpodobnostního rozdělení. Mělo by větší smysl vždy vybírat nejlepší akci s nejvyšší hodnotou v Q-Tabulce? To lze provést pomocí funkce `np.argmax`, která zjistí číslo akce odpovídající nejvyšší hodnotě v Q-Tabulce. Implementujte tuto strategii a sledujte, zda zlepší balancování.
+> **Úkol 4**: Zde jsme v každém kroku nevybírali nejlepší akci, ale vzorkovali jsme podle odpovídajícího rozdělení pravděpodobnosti. Nedávalo by větší smysl vždy vybrat nejlepší akci s nejvyšší hodnotou v Q-tabulce? To lze provést pomocí `np.argmax` funkce, která zjistí číslo akce odpovídající nejvyšší hodnotě v Q-tabulce. Implementujte tuto strategii a ověřte, zda zlepší udržování rovnováhy.
 
-## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/)
+## [Kvíz po přednášce](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Zadání
-[Vytrénujte Mountain Car](assignment.md)
+[Natrénujte Mountain Car](assignment.md)
 
 ## Závěr
 
-Nyní jsme se naučili, jak trénovat agenty, aby dosáhli dobrých výsledků pouze tím, že jim poskytneme funkci odměny, která definuje požadovaný stav hry, a dáme jim příležitost inteligentně prozkoumat prostor hledání. Úspěšně jsme aplikovali algoritmus Q-Learning v případech diskrétních i spojitých prostředí, ale s diskrétními akcemi.
+Naučili jsme se trénovat agenty tak, aby dosahovali dobrých výsledků, když jim poskytneme pouze funkci odměny definující požadovaný stav hry a umožníme jim inteligentně prozkoumávat prostor možností. Úspěšně jsme použili algoritmus Q-Learning v diskrétních i spojitých prostředích, ovšem s diskrétními akcemi.
 
-Je také důležité studovat situace, kdy je stav akcí spojitý a kdy je prostor pozorování mnohem složitější, například obraz z obrazovky hry Atari. V těchto problémech často potřebujeme použít výkonnější techniky strojového učení, jako jsou neuronové sítě, abychom dosáhli dobrých výsledků. Tyto pokročilejší témata jsou předmětem našeho nadcházejícího pokročilého kurzu AI.
+Důležité je také zkoumat situace, kdy je spojitý i stav akcí a pozorovací prostor je mnohem složitější, například obrazovka hry Atari. V takových úlohách často potřebujeme k dosažení dobrých výsledků používat výkonnější techniky strojového učení, například neuronové sítě. Těmto pokročilejším tématům se věnuje náš připravovaný pokročilejší kurz AI.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

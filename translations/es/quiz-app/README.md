@@ -9,9 +9,9 @@ npm ci
 ```
 
 Usa Node.js 22.12 o una versión posterior. La aplicación usa Vue 3, Vue Router 4, Vue I18n 11,
-y Vite. El resultado de producción se mantiene en `dist`.
+y Vite. La compilación de producción se guarda en `dist`.
 
-### Compila y recarga en caliente para el desarrollo
+### Compila y recarga automáticamente para el desarrollo
 
 ```
 npm run serve
@@ -23,7 +23,7 @@ npm run serve
 npm run build
 ```
 
-### Analiza archivos
+### Analiza los archivos
 
 ```
 npm run lint
@@ -31,51 +31,53 @@ npm run lint
 
 Usa `npm run lint -- --fix` para aplicar correcciones automáticas.
 
-### Comprueba los datos de los cuestionarios y la alternativa de idioma
+### Comprueba los datos de los cuestionarios y la alternativa de configuración regional
 
 ```
 npm test
 ```
 
+El flujo de trabajo de GitHub Actions usa Node 26.
+
 ### Personalizar la configuración
 
-Consulta la [referencia de configuración de Vite](https://vite.dev/config/). Para una implementación
-en un subdirectorio, compila con `npm run build -- --base=/your-path/` y configura
+Consulta la [referencia de configuración de Vite](https://vite.dev/config/). Para implementar la aplicación
+en un subdirectorio, compílala con `npm run build -- --base=/your-path/` y configura
 tu servidor para que sirva `index.html` para rutas del lado del cliente, como `/quiz/1`.
 
 Créditos: Gracias a la versión original de esta aplicación de cuestionarios: https://github.com/arpan45/simple-quiz-vue
 
 ## Implementación en Azure
 
-Aquí tienes una guía paso a paso para ayudarte a empezar:
+Aquí tienes una guía paso a paso para empezar:
 
-1. Crea una bifurcación del repositorio de GitHub
+1. Bifurca un repositorio de GitHub
 Asegúrate de que el código de tu aplicación web estática esté en tu repositorio de GitHub. Bifurca este repositorio.
 
 2. Crea una aplicación web estática de Azure
-- Crea una [cuenta de Azure](http://azure.microsoft.com)
+- Crea una [cuenta de Azure](https://azure.microsoft.com/)
 - Ve al [portal de Azure](https://portal.azure.com) 
 - Haz clic en «Crear un recurso» y busca «Static Web App».
 - Haz clic en «Crear».
 
 3. Configura la aplicación web estática
-- Aspectos básicos: Suscripción: selecciona tu suscripción de Azure.
-- Grupo de recursos: crea un nuevo grupo de recursos o usa uno existente.
-- Nombre: proporciona un nombre para tu aplicación web estática.
-- Región: elige la región más cercana a tus usuarios.
+- Aspectos básicos: Suscripción: Selecciona tu suscripción de Azure.
+- Grupo de recursos: Crea un grupo de recursos nuevo o usa uno existente.
+- Nombre: Asigna un nombre a tu aplicación web estática.
+- Región: Elige la región más cercana a tus usuarios.
 
 - #### Detalles de implementación:
-- Origen: selecciona «GitHub».
-- Cuenta de GitHub: autoriza a Azure para que acceda a tu cuenta de GitHub.
-- Organización: selecciona tu organización de GitHub.
-- Repositorio: elige el repositorio que contiene tu aplicación web estática.
-- Rama: selecciona la rama desde la que quieras implementar.
+- Origen: Selecciona «GitHub».
+- Cuenta de GitHub: Autoriza a Azure para acceder a tu cuenta de GitHub.
+- Organización: Selecciona tu organización de GitHub.
+- Repositorio: Elige el repositorio que contiene tu aplicación web estática.
+- Rama: Selecciona la rama desde la que quieres implementar.
 
 - #### Detalles de compilación:
-- Ajustes preestablecidos de compilación: elige el framework con el que está creada tu aplicación (p. ej., React, Angular, Vue, etc.).
-- Ubicación de la aplicación: especifica la carpeta que contiene el código de tu aplicación (p. ej., / si está en la raíz).
-- Ubicación de la API: si tienes una API, especifica su ubicación (opcional).
-- Ubicación de salida: especifica la carpeta donde se genera el resultado de la compilación (p. ej., build o dist).
+- Ajustes preestablecidos de compilación: Elige el framework con el que está creada tu aplicación (p. ej., React, Angular, Vue, etc.).
+- Ubicación de la aplicación: Especifica la carpeta que contiene el código de tu aplicación (p. ej., / si está en la raíz).
+- Ubicación de la API: Si tienes una API, especifica su ubicación (opcional).
+- Ubicación de salida: Especifica la carpeta en la que se genera la compilación (p. ej., build o dist).
 
 4. Revisa y crea
 Revisa la configuración y haz clic en «Crear». Azure configurará los recursos necesarios y creará un flujo de trabajo de GitHub Actions en tu repositorio.
@@ -86,11 +88,11 @@ Azure creará automáticamente un archivo de flujo de trabajo de GitHub Actions 
 6. Supervisa la implementación
 Ve a la pestaña «Actions» de tu repositorio de GitHub.
 Deberías ver un flujo de trabajo en ejecución. Este flujo de trabajo compilará e implementará tu aplicación web estática en Azure.
-Cuando finalice el flujo de trabajo, tu aplicación estará disponible en la URL de Azure proporcionada.
+Cuando termine el flujo de trabajo, tu aplicación estará disponible en la URL de Azure proporcionada.
 
 ### Archivo de flujo de trabajo de ejemplo
 
-Aquí tienes un ejemplo de cómo podría ser el archivo de flujo de trabajo de GitHub Actions:
+Este es un ejemplo de cómo podría ser el archivo de flujo de trabajo de GitHub Actions:
 name: Azure Static Web Apps CI/CD
 ```
 on:

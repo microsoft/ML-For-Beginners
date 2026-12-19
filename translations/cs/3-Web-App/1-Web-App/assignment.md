@@ -1,16 +1,18 @@
-# Vyzkoušejte jiný model
+# Zkuste jiný model
 
 ## Pokyny
 
-Nyní, když jste vytvořili jednu webovou aplikaci pomocí natrénovaného regresního modelu, použijte jeden z modelů z předchozí lekce o regresi k přepracování této webové aplikace. Můžete zachovat styl nebo ji navrhnout jinak, aby odpovídala datům o dýních. Dávejte pozor na změnu vstupů tak, aby odpovídaly metodě trénování vašeho modelu.
+Nyní, když jste vytvořili jednu webovou aplikaci pomocí natrénovaného regresního modelu, použijte některý z modelů z dřívější lekce o regresi a vytvořte tuto webovou aplikaci znovu. Můžete zachovat původní styl nebo ji navrhnout jinak tak, aby odrážela data o dýních. Nezapomeňte změnit vstupy tak, aby odpovídaly způsobu trénování vašeho modelu.
 
-## Hodnocení
+## Hodnoticí kritéria
 
-| Kritéria                  | Vynikající                                               | Přiměřené                                               | Vyžaduje zlepšení                     |
-| -------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------- |
-| | Webová aplikace funguje podle očekávání a je nasazena do cloudu | Webová aplikace obsahuje chyby nebo vykazuje neočekávané výsledky | Webová aplikace nefunguje správně |
+| Kritéria                   | Vynikající                                                 | Dostačující                                                  | Vyžaduje zlepšení                      |
+| -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
+| | Webová aplikace funguje podle očekávání a je nasazená v cloudu | Webová aplikace obsahuje chyby nebo vykazuje neočekávané výsledky | Webová aplikace nefunguje správně |
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádné nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

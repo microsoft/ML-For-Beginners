@@ -1,16 +1,17 @@
-# Jaribu Mbinu Tofauti za Kuweka Makundi
+# Jaribu mbinu tofauti za kuweka data katika makundi
 
 ## Maelekezo
 
-Katika somo hili ulijifunza kuhusu Kuweka Makundi kwa K-Means. Wakati mwingine K-Means haiwezi kufaa kwa data yako. Tengeneza daftari (notebook) ukitumia data kutoka kwenye masomo haya au kutoka mahali pengine (toa chanzo cha data yako) na onyesha mbinu tofauti ya kuweka makundi BILA kutumia K-Means. Umejifunza nini? 
+Katika somo hili umejifunza kuhusu uwekaji wa data katika makundi kwa kutumia K-Means. Wakati mwingine K-Means haifai kwa data yako. Tengeneza daftari ukitumia data kutoka katika masomo haya au chanzo kingine (taja chanzo chako) na uonyeshe mbinu tofauti ya kuweka data katika makundi ISIOTUMIA K-Means. Umejifunza nini? 
+## Vigezo vya tathmini
 
-## Rubric
-
-| Vigezo   | Bora Kabisa                                                    | Inayokubalika                                                      | Inayohitaji Kuboreshwa       |
-| -------- | -------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------- |
-|          | Daftari linaoneshwa na lina mfano wa kuweka makundi ulioelezwa vizuri | Daftari linaoneshwa bila maelezo mazuri na/au halijakamilika       | Kazi isiyokamilika inawasilishwa |
+| Vigezo | Bora kabisa                                                       | Inatosha                                                             | Inahitaji kuboreshwa            |
+| -------- | --------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
+|          | Daftari limewasilishwa likiwa na modeli ya uwekaji wa data katika makundi iliyoandikwa vizuri | Daftari limewasilishwa bila nyaraka nzuri na/au halijakamilika | Kazi isiyokamilika imewasilishwa |
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

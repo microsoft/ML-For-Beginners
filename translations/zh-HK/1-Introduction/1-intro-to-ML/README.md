@@ -1,153 +1,153 @@
-# Introduction to machine learning
+# 機器學習簡介
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
----
-
-[![ML for beginners - Introduction to Machine Learning for Beginners](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
-
-> 🎥 點擊上方圖片觀看本課程的短片教學。
-
-歡迎參加這個為初學者而設的經典機器學習課程！無論你是對這個主題毫無認識，還是有經驗的機器學習從業者想要溫習某個範疇，我們都非常歡迎你加入！我們希望為你的機器學習學習之路建立一個友善的起點，並很樂意評估、回應並納入你的[反饋](https://github.com/microsoft/ML-For-Beginners/discussions)。
-
-[![Introduction to ML](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
-
-> 🎥 點擊上方圖片觀看視頻：MIT 的 John Guttag 介紹機器學習
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
-## Getting started with machine learning
 
-在開始本課程之前，你需要先設定好你的電腦，準備好本地執行 notebook。
+[![初學者的機器學習——機器學習入門](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-- <strong>跟著這些影片設定你的機器</strong>。利用以下連結學習[如何安裝 Python](https://youtu.be/CXZYvNRIAKM)於你的系統，以及[設定文字編輯器](https://youtu.be/EU8eayHWoZg)作開發環境。
-- **學習 Python**。同時建議具備 [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott) 的基本認識，這是數據科學家常用的程式語言，本課程亦會使用。
-- **學習 Node.js 與 JavaScript**。本課程中建構網頁應用時會用到 JavaScript，因此你需要安裝 [node](https://nodejs.org) 及 [npm](https://www.npmjs.com/)，並安裝 [Visual Studio Code](https://code.visualstudio.com/) 作 Python 和 JavaScript 開發之用。
-- **建立 GitHub 帳號**。既然你已在 [GitHub](https://github.com) 上找到我們，你可能已有帳號，如果沒有，請建立一個，然後 fork 本課程以便個人使用。（也歡迎給我們點個 star 😊）
-- **探索 Scikit-learn**。熟悉一下我們課程中會提及的 [Scikit-learn](https://scikit-learn.org/stable/user_guide.html)，這是一套非常好用的機器學習函式庫，許多學生用它來學習基礎。
+> 🎥 點擊上方圖片，觀看逐步講解本課內容的短片。
 
----
-## What is machine learning?
+歡迎參加這個為初學者而設的傳統機器學習課程! 無論你是初次接觸這個主題，還是有經驗的機器學習從業者，想重溫某個範疇，我們都很高興你加入我們! 我們希望為你的機器學習學習之旅創造一個友善的起點，並樂意評估、回覆及採納你的 [意見](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-「機器學習」是現今最流行且經常被提及的詞彙之一。如果你對科技有一點認識，無論你工作在哪個領域，很大機會你都至少聽過這個詞。可是大多數人對機器學習的運作原理仍是一團迷霧。對於初學者來說，這個主題有時候會顯得非常難以掌握。因此，理解機器學習究竟是甚麼、一步步透過實際例子來學習它是非常重要的。
+[![機器學習簡介](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
+
+> 🎥 點擊上方圖片觀看影片：MIT 的 John Guttag 介紹機器學習
 
 ---
-## The hype curve
+## 開始學習機器學習
 
-![ml hype curve](../../../../translated_images/zh-HK/hype.07183d711a17aafe.webp)
+開始學習本課程前，你需要設定好電腦，確保可以在本機執行筆記本。
 
-> Google 趨勢展示了「機器學習」一詞近期的「熱潮曲線」
-
----
-## A mysterious universe
-
-我們生活在一個充滿迷人謎團的宇宙中。偉大的科學家如 Stephen Hawking、Albert Einstein 等，獻出生命追尋有意義的資訊，以揭示我們周遭世界的奧秘。這是人類學習的本質：一個小孩隨著成長年年學習新事物，揭開其世界的結構。
-
----
-## The child's brain
-
-孩童的大腦與感官感知周遭事實，逐漸學習生命中隱藏的模式，這幫助孩子制定邏輯規則來識別學到的模式。人類大腦的學習過程造就了人類作為世界上最複雜的生物。透過持續發現隱藏模式並加以創新，我們能終生改進自己。這種學習能力及不斷演進的能力與一種稱為[大腦可塑性](https://www.simplypsychology.org/brain-plasticity.html)的概念相關。表面上，我們可從人腦學習過程與機器學習的概念中找到一些激勵性的相似之處。
+- <strong>觀看以下影片設定你的電腦</strong>. 使用以下連結了解如何 [安裝 Python](https://youtu.be/CXZYvNRIAKM) 到你的系統上，並 [設定文字編輯器](https://youtu.be/EU8eayHWoZg) 以便進行開發。
+- **學習 Python**. 此外，建議你具備 [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott)的基本認識。這是一種對數據科學家很有用的程式語言，本課程亦會使用。
+- **學習 Node.js 和 JavaScript**. 本課程亦會在製作網頁應用程式時使用 JavaScript，因此你需要安裝 [node](https://nodejs.org) 和 [npm](https://www.npmjs.com/) ，並安裝 [Visual Studio Code](https://code.visualstudio.com/) 以便開發 Python 和 JavaScript。
+- **建立 GitHub 帳戶**. 既然你在這裏找到我們， [GitHub](https://github.com)你可能已經有帳戶；如果還沒有，請建立帳戶，然後複製這個課程的分支，供自己使用。 (也歡迎給我們一顆星 😊)
+- **探索 Scikit-learn**. 熟悉一下 [Scikit-learn](https://scikit-learn.org/stable/user_guide.html)這是一套我們在課堂中會提及的機器學習程式庫。
 
 ---
-## The human brain
+## 甚麼是機器學習？
 
-[人類大腦](https://www.livescience.com/29365-human-brain.html)感知世界，處理所得資訊，依據情況做出理性決策，並執行某些行動。這就是我們所謂的智能行為。當我們將智能行為過程模擬編程到機器上，即稱為人工智能 (AI)。
-
----
-## Some terminology
-
-雖然這些名詞容易混淆，機器學習 (ML) 是人工智能的重要子集。**機器學習專注於使用專門的演算法，從感知到的數據中挖掘有意義的資訊與隱藏模式，輔助理性決策過程。**
+「機器學習」是當今最受歡迎、最常用的詞語之一。如果你對科技有一定認識，無論從事哪個領域，很可能至少聽過這個詞一次。然而，對大多數人來說，機器學習的運作方式仍然是個謎。對初學者而言，這個主題有時會令人覺得難以應付。因此，了解機器學習實際上是甚麼，並透過實際例子逐步學習，十分重要。
 
 ---
-## AI, ML, Deep Learning
+## 炒作曲線
 
-![AI, ML, deep learning, data science](../../../../translated_images/zh-HK/ai-ml-ds.537ea441b124ebf6.webp)
+![機器學習炒作曲線](../../../../translated_images/zh-HK/hype.07183d711a17aafe.webp)
 
-> 顯示人工智能、機器學習、深度學習及數據科學之間關係的圖表。資訊圖由 [Jen Looper](https://twitter.com/jenlooper) 製作，靈感來自於[此圖](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
-
----
-## Concepts to cover
-
-本課程將只涵蓋初學者必須知道的機器學習核心概念。我們主要使用 Scikit-learn 探討所謂的「經典機器學習」，這是許多學生用來學習基礎的優秀函式庫。想要理解更廣泛的人工智能或深度學習概念，紮實的機器學習基礎知識必不可少，因此我們希望在這裡提供它。
+> Google Trends 顯示「機器學習」一詞近期的「炒作曲線」
 
 ---
-## In this course you will learn:
+## 神秘的宇宙
 
-- 機器學習核心概念
-- 機器學習歷史
+我們身處一個充滿奇妙謎團的宇宙。Stephen Hawking、Albert Einstein 等偉大科學家，一生都致力尋找有意義的資訊，揭開周遭世界的謎團。這就是人類學習的本質：人類孩子在成長至成年人的過程中，年復一年地學習新事物，逐步了解自己所處世界的結構。
+
+---
+## 孩子的大腦
+
+孩子的大腦和感官會感知周遭環境，並逐漸學會生活中隱藏的模式，從而建立邏輯規則，辨認已學會的模式。人類大腦的學習過程，令人成為世上最複雜的生物。透過不斷發現隱藏模式並在此基礎上創新，我們能在一生中持續進步。這種學習能力和演化能力，與一個稱為 [腦部可塑性](https://www.simplypsychology.org/brain-plasticity.html)的概念有關。表面上，我們可以在人類大腦的學習過程和機器學習概念之間，找到一些鼓舞人心的相似之處。
+
+---
+## 人類大腦
+
+這個 [人類大腦](https://www.livescience.com/29365-human-brain.html) 會感知現實世界中的事物，處理所感知的資訊，作出理性決定，並根據情況採取特定行動。這就是我們所說的智能行為。當我們把這種智能行為過程仿製並編入機器時，便稱為人工智能 (AI).
+
+---
+## 一些術語
+
+雖然這些術語容易混淆，但機器學習 (ML) 是人工智能的一個重要子集。 **機器學習旨在運用專門的演算法，從感知到的數據中找出有意義的資訊和隱藏模式，以支持理性決策過程**.
+
+---
+## 人工智能、機器學習、深度學習
+
+![人工智能、機器學習、深度學習、數據科學](../../../../translated_images/zh-HK/ai-ml-ds.537ea441b124ebf6.webp)
+
+> 圖表展示人工智能、機器學習、深度學習和數據科學之間的關係。資訊圖表由 [Jen Looper](https://twitter.com/jenlooper) 參考自 [這張圖](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+
+---
+## 要學習的概念
+
+在本課程中，我們只會涵蓋初學者必須掌握的機器學習核心概念。我們會主要使用 Scikit-learn，介紹所謂的「傳統機器學習」。這是一個優秀的程式庫，許多學生都會用它來學習基礎知識。要理解人工智能或深度學習的更廣泛概念，扎實的機器學習基礎知識不可或缺，因此我們希望在這裏提供這些內容。
+
+---
+## 在本課程中，你會學到：
+
+- 機器學習的核心概念
+- 機器學習的歷史
 - 機器學習與公平性
 - 回歸機器學習技術
 - 分類機器學習技術
-- 叢集機器學習技術
+- 分群機器學習技術
 - 自然語言處理機器學習技術
 - 時間序列預測機器學習技術
 - 強化學習
-- 機器學習的真實世界應用
+- 機器學習的實際應用
 
 ---
-## What we will not cover
+## 本課程不會涵蓋的內容
 
 - 深度學習
 - 神經網絡
-- AI
+- 人工智能
 
-為了提供更好的學習體驗，我們將避開神經網絡、「深度學習」(使用多層神經網絡的模型建構)以及人工智能相關複雜性，這些會於另一個課程詳細探討。我們亦將提供即將推出的數據科學課程以聚焦這個更大的領域。
-
----
-## Why study machine learning?
-
-從系統角度來看，機器學習是創造能自動學習數據中隱藏模式，幫助做出智能決策的系統。
-
-這種動機大致來自於人腦如何根據外界感知到的數據學習某些東西。
-
-✅ 想一想，為何企業會用機器學習策略，而非只用硬編碼規則引擎。
+為了提供更好的學習體驗，我們會避開神經網絡的複雜內容、以神經網絡建立多層模型的「深度學習」，以及人工智能；這些內容會在另一個課程中討論。我們亦會在日後推出數據科學課程，專門探討這個更大領域中的相關範疇。
 
 ---
-## Why data quality matters
+## 為甚麼要學習機器學習？
 
-高質量數據能提升模型表現。即使使用先進的機器學習演算法，劣質或雜訊數據仍會導致預測不準。
+從系統角度來看，機器學習是指建立能從數據中學習隱藏模式的自動化系統，以協助作出智能決策。
 
----
-## Applications of machine learning
+這個想法大致受到人類大腦學習某些事物的方式啟發：大腦會根據從外部世界感知到的數據進行學習。
 
-機器學習應用已存在於各處，如同不斷流動於我們社會的數據，這些數據由智能手機、連接設備及其他系統產生。考慮到尖端機器學習演算法的巨大潛力，研究人員一直探索其解決多維且跨學科現實問題的能力，並取得良好成果。
-
----
-## Examples of applied ML
-
-<strong>機器學習的用法多種多樣</strong>：
-
-- 從患者的醫療歷史或報告預測疾病可能性。
-- 利用天氣數據預測氣象事件。
-- 理解文本的情感傾向。
-- 偵測假新聞以停止宣傳散播。
-
-金融、經濟、地球科學、太空探索、生物醫學工程、認知科學甚至人文領域都已採用機器學習來解決其艱難且數據處理密集的問題。
+✅ 花一分鐘想想，為甚麼企業會想嘗試使用機器學習策略，而不是建立一個以硬編碼規則為本的引擎。
 
 ---
-## Conclusion
+## 數據質素為何重要
 
-機器學習通過從現實或生成的數據中挖掘有意義的洞見，自動化了模式發現過程。它已證明在商業、健康及金融等應用中極具價值。
-
-不久的將來，由於其廣泛應用，各行各業人員學習機器學習基礎將成為必須。
+高質素的數據能提升模型表現。即使使用先進的機器學習演算法，質素差或帶有雜訊的數據也可能導致預測不準確。
 
 ---
-# 🚀 Challenge
+## 機器學習的應用
 
-用紙張或線上軟件如[Excalidraw](https://excalidraw.com/)繪製你對人工智能、機器學習、深度學習及數據科學的差異的理解。加上這些技術適合解決問題的一些想法。
-
-# [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+機器學習的應用現時幾乎無處不在，正如流經社會各處的數據一樣普及；這些數據由智能手機、連接裝置及其他系統產生。鑑於最先進的機器學習演算法潛力巨大，研究人員一直探索這些演算法解決多維度、跨學科現實問題的能力，並取得了許多正面成果。
 
 ---
-# Review & Self Study
+## 機器學習的應用例子
 
-欲了解如何在雲端操作機器學習演算法，請跟隨此[學習路徑](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott)。
+<strong>機器學習有很多用途</strong>:
 
-上這個[學習路徑](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott)了解機器學習基礎。
+- 根據病人的病歷或報告，預測其患病的可能性。
+- 利用天氣數據預測天氣狀況。
+- 了解文本的情感傾向。
+- 偵測假新聞，阻止宣傳訊息散播。
+
+金融、經濟、地球科學、太空探索、生物醫學工程、認知科學，甚至人文學科，都已採用機器學習來解決各自領域中繁重且涉及大量數據處理的問題。
 
 ---
-# Assignment
+## 總結
 
-[Get up and running](assignment.md)
+機器學習透過從現實世界或生成的數據中找出有意義的見解，將發現模式的過程自動化。它已證明在商業、醫療和金融等領域的應用中極具價值。
+
+由於機器學習已廣泛應用，對於來自任何領域的人來說，在不久的將來掌握機器學習基礎都會是必需的。
+
+---
+# 🚀 挑戰
+
+在紙上或使用網上應用程式（例如） [Excalidraw](https://excalidraw.com/)繪畫或整理你對人工智能、機器學習、深度學習和數據科學之間差異的理解。再列出一些適合由這些技術解決的問題。
+
+# [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/2)
+
+---
+# 複習及自學
+
+如想進一步了解如何在雲端使用機器學習演算法，請按照這個 [學習路徑](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+
+參加一個 [學習路徑](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) 了解機器學習基礎。
+
+---
+# 作業
+
+[開始使用](assignment.md)
 
 ---
 
