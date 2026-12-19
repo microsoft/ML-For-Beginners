@@ -1,46 +1,46 @@
-# Bygge maskinlæringsløsninger med ansvarlig AI
+# Bygging av løsninger for maskinlæring med ansvarlig KI
  
-![Sammendrag av ansvarlig AI i maskinlæring i en sketchnote](../../../../translated_images/no/ml-fairness.ef296ebec6afc98a.webp)
+![Sammendrag av ansvarlig KI i maskinlæring som sketchnote](../../../../translated_images/no/ml-fairness.ef296ebec6afc98a.webp)
 > Sketchnote av [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Forhåndsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Introduksjon
 
-I dette pensumet vil du begynne å oppdage hvordan maskinlæring kan og påvirker vårt daglige liv. Selv nå er systemer og modeller involvert i daglige beslutningsoppgaver, slik som helsediagnoser, lånegodkjenninger eller å oppdage svindel. Derfor er det viktig at disse modellene fungerer godt for å gi resultater som er pålitelige. Som med enhver programvareapplikasjon, vil AI-systemer kunne skuffe forventninger eller ha et uønsket resultat. Derfor er det essensielt å kunne forstå og forklare oppførselen til en AI-modell.
+I dette læreopplegget skal du begynne å utforske hvordan maskinlæring påvirker – og kan påvirke – hverdagen vår. Allerede nå brukes systemer og modeller i daglige beslutningsprosesser, for eksempel ved medisinske diagnoser, lånegodkjenninger og avdekking av svindel. Derfor er det viktig at disse modellene fungerer godt og gir pålitelige resultater. Akkurat som alle andre programvareapplikasjoner kan KI-systemer ikke innfri forventningene eller gi uønskede resultater. Derfor er det viktig å kunne forstå og forklare hvordan en KI-modell oppfører seg. 
 
-Tenk over hva som kan skje når dataene du bruker for å bygge disse modellene mangler visse demografiske grupper, som rase, kjønn, politisk syn, religion, eller overrepresenterer slike grupper uforholdsmessig. Hva skjer når modellens output tolkes til fordel for noen demografiske grupper? Hva er konsekvensene for applikasjonen? I tillegg, hva skjer når modellen har et negativt utfall og skader mennesker? Hvem er ansvarlig for AI-systemets oppførsel? Dette er noen av spørsmålene vi vil utforske i dette pensumet.
+Tenk deg hva som kan skje hvis dataene du bruker til å bygge disse modellene, mangler bestemte demografiske grupper, for eksempel basert på etnisitet, kjønn, politisk ståsted eller religion, eller hvis slike grupper er uforholdsmessig godt representert. Hva skjer hvis modellens resultat tolkes slik at det favoriserer en demografisk gruppe? Hvilke konsekvenser får det for applikasjonen? Og hva skjer når modellen gir et negativt resultat som skader mennesker? Hvem har ansvaret for hvordan KI-systemene oppfører seg? Dette er noen av spørsmålene vi skal utforske i dette læreopplegget. 
 
-I denne leksjonen vil du:
+I denne leksjonen skal du: 
 
-- Øke bevisstheten rundt viktigheten av rettferdighet i maskinlæring og skader knyttet til rettferdighet.
-- Bli kjent med praksisen med å utforske avvik og uvanlige scenarioer for å sikre pålitelighet og sikkerhet.
-- Få forståelse for behovet for å styrke alle ved å designe inkluderende systemer.
-- Utforske hvor viktig det er å beskytte personvern og datasikkerhet.
-- Se viktigheten av å benytte en åpen tilnærming for å forklare oppførselen til AI-modeller.
-- Være oppmerksom på hvordan ansvarlighet er viktig for å bygge tillit til AI-systemer.
+- Bli mer bevisst på hvor viktig rettferdighet i maskinlæring er, og på skader knyttet til manglende rettferdighet.
+- Bli kjent med hvordan man undersøker avvik og uvanlige scenarioer for å sikre pålitelighet og trygghet
+- Forstå behovet for å styrke alle ved å utforme inkluderende systemer
+- Utforske hvor viktig det er å beskytte personvernet og sikkerheten til data og mennesker
+- Se hvor viktig det er med en gjennomsiktig tilnærming for å forklare hvordan KI-modeller oppfører seg
+- Være bevisst på at ansvarlighet er avgjørende for å bygge tillit til KI-systemer
 
-## Forutsetning
+## Forkunnskaper
 
-Som forutsetning, vennligst gjennomfør "Responsible AI Principles" læringssti og se videoen nedenfor om temaet:
+Som forkunnskap kan du ta læringsløpet «Responsible AI Principles» og se videoen nedenfor om emnet:
 
-Lær mer om ansvarlig AI ved å følge denne [Læringsstien](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Finn ut mer om ansvarlig KI ved å følge dette [læringsløpet](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsofts tilnærming til ansvarlig AI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsofts tilnærming til ansvarlig AI")
+[![Microsofts tilnærming til ansvarlig KI](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klikk på bildet ovenfor for en video: Microsofts tilnærming til ansvarlig AI
+> 🎥 Klikk på bildet ovenfor for å se en video: Microsofts tilnærming til ansvarlig KI
 
 ## Rettferdighet
 
-AI-systemer bør behandle alle rettferdig og unngå å påvirke like grupper av mennesker på forskjellige måter. For eksempel, når AI-systemer gir veiledning om medisinsk behandling, lånesøknader eller ansettelser, bør de gi samme anbefalinger til alle med lignende symptomer, økonomiske forhold eller faglige kvalifikasjoner. Hver av oss mennesker bærer med oss arvede skjevheter som påvirker våre beslutninger og handlinger. Disse skjevhetene kan være synlige i dataene vi bruker til å trene AI-systemer. Slike manipulasjoner kan noen ganger skje utilsiktet. Det er ofte vanskelig å bevisst vite når du introduserer skjevheter i data.
+KI-systemer bør behandle alle rettferdig og unngå å påvirke tilsvarende grupper av mennesker på ulike måter. Når KI-systemer for eksempel gir veiledning om medisinsk behandling, lånesøknader eller ansettelser, bør de gi de samme anbefalingene til alle med tilsvarende symptomer, økonomiske forhold eller yrkeskvalifikasjoner. Vi mennesker bærer alle med oss fordommer vi har arvet, som påvirker beslutningene og handlingene våre. Disse skjevhetene kan komme til uttrykk i dataene vi bruker til å lære opp KI-systemer. Slik skjevhet kan noen ganger oppstå utilsiktet. Det er ofte vanskelig å være bevisst på når man introduserer skjevheter i dataene. 
 
-**"Urettferdighet"** omfatter negative konsekvenser, eller "skader", for en gruppe mennesker, slik som de definert ut ifra rase, kjønn, alder eller funksjonshemming. De viktigste rettferdighetsrelaterte skadene kan klassifiseres som:
+**“Urettferdighet”** omfatter negative konsekvenser, eller «skader», for en gruppe mennesker, for eksempel grupper definert ut fra etnisitet, kjønn, alder eller funksjonsnedsettelse. De viktigste skadene knyttet til rettferdighet kan klassifiseres slik: 
 
-- **Fordeling**, hvis for eksempel ett kjønn eller en etnisitet favoriseres over en annen.
-- **Tjenestekvalitet**. Hvis du trener data for ett spesifikt scenario, men virkeligheten er mye mer kompleks, fører det til en tjeneste som presterer dårlig. For eksempel en håndsåpedispenser som ikke ser ut til å kunne oppfatte personer med mørk hud. [Referanse](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Nedvurdering**. Å urettferdig kritisere og merke noe eller noen. For eksempel en bildeetiketteringsteknologi som beryktet merket bilder av mørkhudede personer som gorillaer.
-- **Over- eller underrepresentasjon**. Ideen er at en viss gruppe ikke sees i et bestemt yrke, og enhver tjeneste eller funksjon som fortsetter å fremme dette bidrar til skade.
-- **Stereotypisering**. Assosiere en gruppe med forhåndstildelte egenskaper. For eksempel kan et språköversettelsessystem mellom engelsk og tyrkisk ha unøyaktigheter på grunn av ord med stereotypiske kjønnsforeninger.
+- **Fordeling**, hvis for eksempel ett kjønn eller én etnisk gruppe favoriseres framfor en annen.
+- **Tjenestekvalitet**. Hvis du lærer opp modellen med data fra ett bestemt scenario, mens virkeligheten er mye mer kompleks, kan resultatet bli en tjeneste som fungerer dårlig. For eksempel en håndsåpedispenser som tilsynelatende ikke klarte å registrere personer med mørk hud. [Referanse](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Nedvurdering**. Å kritisere og stemple noe eller noen urettferdig. For eksempel ble en teknologi for bildemerking beryktet for å feilaktig merke bilder av personer med mørk hud som gorillaer.
+- **Over- eller underrepresentasjon**. Tanken er at en bestemt gruppe ikke forbindes med et bestemt yrke, og at tjenester eller funksjoner som fortsetter å fremme dette, bidrar til skade.
+- **Stereotypisering**. Å knytte en bestemt gruppe til forhåndsbestemte egenskaper. For eksempel kan et system for oversettelse mellom engelsk og tyrkisk være unøyaktig på grunn av ord med stereotype kjønnsassosiasjoner.
 
 ![oversettelse til tyrkisk](../../../../translated_images/no/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > oversettelse til tyrkisk
@@ -48,109 +48,109 @@ AI-systemer bør behandle alle rettferdig og unngå å påvirke like grupper av 
 ![oversettelse tilbake til engelsk](../../../../translated_images/no/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > oversettelse tilbake til engelsk
 
-Når vi designer og tester AI-systemer, må vi sikre at AI er rettferdig og ikke programmert til å ta skjeve eller diskriminerende beslutninger, noe mennesker også er forhindret fra å gjøre. Å garantere rettferdighet i AI og maskinlæring er fortsatt en kompleks sosioteknisk utfordring.
+Når vi utformer og tester KI-systemer, må vi sørge for at KI er rettferdig og ikke er programmert til å ta skjeve eller diskriminerende beslutninger, noe mennesker også er forhindret fra å gjøre. Å sikre rettferdighet i KI og maskinlæring er fortsatt en kompleks sosioteknisk utfordring. 
 
 ### Pålitelighet og sikkerhet
 
-For å bygge tillit må AI-systemer være pålitelige, sikre og konsistente under normale og uventede forhold. Det er viktig å vite hvordan AI-systemer oppfører seg i ulike situasjoner, spesielt når de er avvik. Når man bygger AI-løsninger, må det legges stor vekt på hvordan man håndterer et bredt spekter av omstendigheter AI-løsningene kan møte. For eksempel må en selvkjørende bil sette menneskers sikkerhet høyest. Derfor må AI som styrer bilen ta hensyn til alle mulige scenarioer bilen kan komme over, som natt, tordenvær eller snøstormer, barn som løper over gaten, kjæledyr, veiarbeid osv. Hvor godt et AI-system kan håndtere et bredt spekter av forhold pålitelig og trygt reflekterer nivået av forutseenhet dataforskeren eller AI-utvikleren tok hensyn til under design eller testing av systemet.
+For å bygge tillit må KI-systemer være pålitelige, trygge og konsekvente under både normale og uventede forhold. Det er viktig å vite hvordan KI-systemer vil oppføre seg i ulike situasjoner, særlig når de møter avvik. Når vi bygger KI-løsninger, må vi legge stor vekt på hvordan de skal håndtere et bredt spekter av omstendigheter. En selvkjørende bil må for eksempel sette menneskers sikkerhet øverst. KI-en som styrer bilen, må derfor ta hensyn til alle mulige situasjoner den kan møte, for eksempel natt, tordenvær eller snøstorm, barn som løper ut i veien, kjæledyr, veiarbeid osv. Hvor godt et KI-system pålitelig og trygt håndterer et bredt spekter av forhold, gjenspeiler hvor godt dataforskeren eller KI-utvikleren forutså slike forhold under utformingen eller testingen av systemet.  
 
-> [🎥 Klikk her for en video: Pålitelighet og sikkerhet i AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Klikk her for å se en video: Pålitelighet og sikkerhet i KI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Inkludering
 
-AI-systemer bør designes for å engasjere og styrke alle. Når man designer og implementerer AI-systemer, identifiserer og adresserer dataforskere og utviklere potensielle barrierer i systemet som utilsiktet kan ekskludere mennesker. For eksempel er det 1 milliard mennesker med funksjonshemming i verden. Med AI sin fremgang kan de lettere få tilgang til et bredt spekter av informasjon og muligheter i hverdagen. Ved å adressere barrierene skaper man muligheter for innovasjon og utvikling av AI-produkter med bedre brukeropplevelser som gagner alle.
+KI-systemer bør utformes slik at alle kan delta og få økt innflytelse. Når dataforskere og KI-utviklere utformer og implementerer KI-systemer, identifiserer og håndterer de mulige hindringer i systemet som utilsiktet kan føre til at mennesker utestenges. Det finnes for eksempel én milliard mennesker med funksjonsnedsettelser verden over. Takket være utviklingen innen KI får de lettere tilgang til et bredt spekter av informasjon og muligheter i hverdagen. Når vi fjerner hindringene, skaper vi muligheter for innovasjon og utvikling av KI-produkter som gir bedre opplevelser for alle. 
 
-> [🎥 Klikk her for en video: Inkludering i AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Klikk her for å se en video: Inkludering i KI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Sikkerhet og personvern
+### Sikkerhet og personvern 
 
-AI-systemer bør være trygge og respektere menneskers personvern. Folk har mindre tillit til systemer som setter deres privatliv, informasjon eller liv i fare. Når man trener maskinlæringsmodeller, er vi avhengig av data for å oppnå best mulig resultater. Da må opprinnelsen til dataene og integriteten vurderes. For eksempel, kom dataene fra brukeren selv eller var det offentlig tilgjengelig? Videre er det avgjørende å utvikle AI-systemer som kan beskytte konfidensiell informasjon og motstå angrep. Ettersom AI blir mer utbredt, blir det stadig viktigere og mer komplekst å beskytte personvern og sikre viktig personlig og forretningsinformasjon. Spesielt krever personvern og datasikkerhet grundig oppmerksomhet i AI fordi datatilgang er avgjørende for at AI-systemer kan gjøre nøyaktige og informerte prediksjoner og beslutninger om mennesker.
+KI-systemer bør være trygge og respektere personvernet. Folk har mindre tillit til systemer som setter personvernet, informasjonen eller livene deres i fare. Når vi trener maskinlæringsmodeller, bruker vi data for å oppnå best mulig resultater. Da må vi ta hensyn til hvor dataene kommer fra, og om de er intakte. Ble dataene for eksempel sendt inn av en bruker, eller var de offentlig tilgjengelige? Når vi arbeider med dataene, er det dessuten avgjørende å utvikle KI-systemer som kan beskytte konfidensiell informasjon og motstå angrep. Etter hvert som KI blir mer utbredt, blir det stadig viktigere og mer komplisert å beskytte personvernet og sikre viktig personlig informasjon og bedriftsinformasjon. Personvern og datasikkerhet krever særlig oppmerksomhet i forbindelse med KI, fordi tilgang til data er avgjørende for at KI-systemer skal kunne lage nøyaktige og velinformerte forutsigelser og beslutninger om mennesker. 
 
-> [🎥 Klikk her for en video: Sikkerhet i AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klikk her for å se en video: Sikkerhet i KI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Som bransje har vi gjort betydelige fremskritt innen personvern og sikkerhet, drevet i stor grad av regelverk som GDPR (General Data Protection Regulation).
-- Likevel må vi med AI-systemer erkjenne spenningen mellom behovet for mer personlig data for å gjøre systemene mer personlige og effektive – og personvern.
-- Akkurat som ved internettets fødsel med tilkoblede datamaskiner, ser vi også en stor økning i antall sikkerhetsproblemer knyttet til AI.
-- Samtidig har vi sett AI brukt til å forbedre sikkerhet. For eksempel drives de fleste moderne antivirusprogrammer i dag av AI-basert heuristikk.
-- Vi må sikre at våre data science-prosesser harmonerer med de nyeste personvern- og sikkerhetspraksisene.
+- Som bransje har vi gjort store fremskritt innen personvern og sikkerhet, særlig drevet fram av regelverk som GDPR (personvernforordningen). 
+- Med KI-systemer må vi likevel erkjenne spenningen mellom behovet for mer personopplysninger for å gjøre systemene mer personlige og effektive – og personvernet. 
+- På samme måte som da internett gjorde tilkoblede datamaskiner vanlige, ser vi også en kraftig økning i antall sikkerhetsproblemer knyttet til KI. 
+- Samtidig har vi sett at KI brukes til å forbedre sikkerheten. De fleste moderne virusskannere baserer seg for eksempel nå på KI-heuristikk. 
+- Vi må sørge for at datavitenskapsprosessene våre harmonerer med den nyeste praksisen innen personvern og sikkerhet. 
 
 
 ### Åpenhet
-AI-systemer bør være forståelige. En viktig del av åpenhet er å forklare oppførselen til AI-systemer og deres komponenter. Bedre forståelse av AI-systemer krever at interessenter forstår hvordan og hvorfor de fungerer slik at de kan identifisere potensielle ytelsesproblemer, sikkerhets- og personvernhensyn, skjevheter, ekskluderende praksiser eller utilsiktede resultater. Vi mener også at de som bruker AI-systemer bør være ærlige og åpne om når, hvorfor og hvordan de velger å bruke dem, samt begrensningene ved systemene de benytter. For eksempel, hvis en bank bruker et AI-system til å støtte sine forbrukslånsbeslutninger, er det viktig å undersøke resultatene og forstå hvilke data som påvirker systemets anbefalinger. Regjeringer begynner å regulere AI på tvers av industrier, så dataforskere og organisasjoner må forklare om et AI-system oppfyller regulatoriske krav, spesielt når det er et uønsket resultat.
+KI-systemer bør være forståelige. En viktig del av åpenhet er å forklare hvordan KI-systemer og komponentene deres oppfører seg. For at KI-systemer skal bli lettere å forstå, må interessentene forstå hvordan og hvorfor de fungerer, slik at de kan oppdage mulige ytelsesproblemer, sikkerhets- og personvernutfordringer, skjevheter, praksiser som fører til utestenging eller utilsiktede resultater. Vi mener også at de som bruker KI-systemer, bør være ærlige og åpne om når, hvorfor og hvordan de velger å ta dem i bruk, samt om begrensningene ved systemene de bruker. Hvis en bank for eksempel bruker et KI-system til å støtte beslutninger om forbrukslån, er det viktig å undersøke resultatene og forstå hvilke data som påvirker systemets anbefalinger. Myndigheter begynner å regulere KI på tvers av bransjer, så dataforskere og organisasjoner må kunne forklare om et KI-system oppfyller regulatoriske krav, særlig når resultatet er uønsket. 
 
-> [🎥 Klikk her for en video: Åpenhet i AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klikk her for å se en video: Åpenhet i KI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Fordi AI-systemer er så komplekse, er det vanskelig å forstå hvordan de fungerer og tolke resultatene.
-- Denne mangelen på forståelse påvirker måten disse systemene forvaltes, operasjonaliseres og dokumenteres på.
-- Enda viktigere påvirker denne mangelen på forståelse beslutningene som tas basert på systemenes resultater.
+- KI-systemer er så komplekse at det er vanskelig å forstå hvordan de fungerer og tolke resultatene. 
+- Denne mangelen på forståelse påvirker hvordan systemene administreres, settes i drift og dokumenteres. 
+- Enda viktigere er det at denne mangelen på forståelse påvirker beslutningene som tas på grunnlag av resultatene systemene produserer. 
 
-### Ansvarlighet
+### Ansvarlighet 
  
-De som designer og deployerer AI-systemer må holdes ansvarlige for hvordan systemene deres opererer. Behovet for ansvarlighet er særlig viktig for sensitive teknologier som ansiktsgjenkjenning. Nylig har det vært en økende etterspørsel etter ansiktsgjenkjenningsteknologi, spesielt fra rettshåndhevende myndigheter som ser potensialet i teknologien for bruk som å finne savnede barn. Disse teknologiene kan imidlertid potensielt bli brukt av en regjering til å sette borgernes grunnleggende friheter i fare, for eksempel ved å muliggjøre kontinuerlig overvåkning av spesifikke individer. Derfor må dataforskere og organisasjoner være ansvarlige for hvordan deres AI-system påvirker individer eller samfunnet.
+De som utformer og tar i bruk KI-systemer, må stå til ansvar for hvordan systemene fungerer. Ansvarlighet er særlig viktig for teknologier med sensitive bruksområder, som ansiktsgjenkjenning. I det siste har etterspørselen etter ansiktsgjenkjenningsteknologi økt, særlig fra politimyndigheter som ser potensialet i bruksområder som å finne savnede barn. Disse teknologiene kan imidlertid også brukes av myndigheter til å sette innbyggernes grunnleggende friheter i fare, for eksempel ved å muliggjøre kontinuerlig overvåking av bestemte personer. Dataforskere og organisasjoner må derfor ta ansvar for hvordan KI-systemene deres påvirker enkeltpersoner og samfunnet.
 
-[![Ledende AI-forsker advarer mot masseovervåkning gjennom ansiktsgjenkjenning](../../../../translated_images/no/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsofts tilnærming til ansvarlig AI")
+[![Ledende KI-forsker advarer om masseovervåking med ansiktsgjenkjenning](../../../../translated_images/no/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klikk på bildet ovenfor for en video: Advarsler om masseovervåkning gjennom ansiktsgjenkjenning
+> 🎥 Klikk på bildet ovenfor for å se en video: Advarsler om masseovervåking med ansiktsgjenkjenning 
 
-Til syvende og sist er et av de største spørsmålene for vår generasjon, som er den første som introduserer AI i samfunnet, hvordan man sikrer at datamaskiner forblir ansvarlige overfor mennesker og hvordan de som designer datamaskiner forblir ansvarlige overfor alle andre.
+Et av de viktigste spørsmålene for vår generasjon – den første generasjonen som bringer KI inn i samfunnet – er hvordan vi kan sørge for at datamaskiner fortsatt står til ansvar overfor mennesker, og at menneskene som utformer datamaskinene, står til ansvar overfor alle andre.
 
-## Påvirkningsvurdering
+## Konsekvensvurdering 
 
-Før du trener en maskinlæringsmodell, er det viktig å gjennomføre en påvirkningsvurdering for å forstå hensikten med AI-systemet; hva den tiltenkte bruken er; hvor det skal implementeres; og hvem som vil samhandle med systemet. Dette er nyttig for vurderere eller testere som evaluerer systemet for å vite hvilke faktorer de bør ta hensyn til når de identifiserer potensielle risikoer og forventede konsekvenser.
+Før en maskinlæringsmodell trenes, er det viktig å gjennomføre en konsekvensvurdering for å forstå formålet med KI-systemet, hva det er ment å brukes til, hvor det skal tas i bruk, og hvem som skal samhandle med systemet. Dette er nyttig for faggransk(ere) eller testere som vurderer systemet, slik at de vet hvilke faktorer de bør ta hensyn til når de identifiserer mulige risikoer og forventede konsekvenser.
 
-Følgende er fokusområder ved gjennomføring av en påvirkningsvurdering:
+Følgende områder bør vektlegges når man gjennomfører en konsekvensvurdering:
 
-* **Negativ påvirkning på individer**. Det er avgjørende å være klar over eventuelle restriksjoner eller krav, uautorisert bruk eller kjente begrensninger som hindrer systemets ytelse for å sikre at systemet ikke brukes på en måte som kan skade individer.
-* **Datakrav**. Å forstå hvordan og hvor systemet skal bruke data gjør det mulig for vurderere å utforske eventuelle datakrav du må ta hensyn til (f.eks. GDPR eller HIPAA-reguleringer). I tillegg bør man undersøke om kilden og mengden data er tilstrekkelig for trening.
-* **Oppsummering av påvirkning**. Samle en liste over potensielle skader som kan oppstå ved bruk av systemet. Gjennom hele ML-livssyklusen må det vurderes om identifiserte problemer blir redusert eller adressert.
-* **Gjeldene mål** for hvert av de seks kjerneprinsippene. Vurdere om målene i hver av prinsippene er oppfylt og om det finnes noen hull.
-
-
-## Feilsøking med ansvarlig AI
-
-På samme måte som feilsøking av en programvareapplikasjon, er feilsøking av et AI-system en nødvendig prosess for å identifisere og løse problemer i systemet. Mange faktorer kan påvirke at en modell ikke presterer som forventet eller ansvarlig. De fleste tradisjonelle modellprestasjonsscore er kvantitative aggregater av modellens ytelse, som ikke er tilstrekkelige for å analysere hvordan en modell bryter med prinsippene for ansvarlig AI. Videre er en maskinlæringsmodell en svart boks som gjør det vanskelig å forstå hva som driver resultatet eller gi forklaring når den gjør en feil. Senere i dette kurset vil vi lære hvordan man bruker dashbordet for ansvarlig AI til å hjelpe med å feilsøke AI-systemer. Dashbordet gir et helhetlig verktøy for dataforskere og AI-utviklere til å utføre:
-
-* **Feilanalyse**. For å identifisere feiltall i modellen som kan påvirke systemets rettferdighet eller pålitelighet.
-* **Modelloversikt**. For å oppdage hvor det er ulikheter i modellens ytelse på tvers av datagrupper.
-* **Dataanalyse**. For å forstå datadistribusjonen og identifisere eventuelle skjevheter i dataene som kan føre til problemer med rettferdighet, inkludering og pålitelighet.
-* **Modelltolkbarhet**. For å forstå hva som påvirker eller styrer modellens prediksjoner. Dette hjelper med å forklare modellens oppførsel, som er viktig for åpenhet og ansvarlighet.
+* **Negativ påvirkning på enkeltpersoner**.  Det er avgjørende å være klar over eventuelle begrensninger eller krav, bruk som ikke støttes, eller kjente begrensninger som hindrer systemets ytelse, slik at systemet ikke brukes på en måte som kan skade enkeltpersoner.
+* **Datakrav**.  Når faggranskere forstår hvordan og hvor systemet bruker data, kan de undersøke eventuelle datakrav de bør være oppmerksomme på (f.eks. GDPR- eller HIPAA-regelverk for data). I tillegg bør de undersøke om kilden eller datamengden er tilstrekkelig for opplæring.
+* **Sammendrag av konsekvenser**.  Lag en liste over mulige skader som kan oppstå ved bruk av systemet. Gjennom hele livssyklusen for maskinlæring bør dere undersøke om de identifiserte problemene blir begrenset eller håndtert.
+* **Relevante mål** for hvert av de seks grunnprinsippene. Vurder om målene for hvert prinsipp er nådd, og om det finnes mangler.
 
 
-## 🚀 Utfordring
+## Feilsøking med ansvarlig KI  
+
+Akkurat som ved feilsøking i en programvareapplikasjon er feilsøking i et KI-system en nødvendig prosess for å identifisere og løse problemer i systemet. Mange faktorer kan føre til at en modell ikke presterer som forventet eller ikke opptrer ansvarlig. De fleste tradisjonelle måltall for modellens ytelse er kvantitative sammenstillinger av modellens resultater, og de er ikke tilstrekkelige for å analysere hvordan en modell bryter med prinsippene for ansvarlig KI. Dessuten er en maskinlæringsmodell en svart boks, noe som gjør det vanskelig å forstå hva som ligger bak resultatene, eller å forklare hvorfor den gjør feil. Senere i dette kurset lærer vi hvordan vi kan bruke instrumentbordet for ansvarlig KI til å feilsøke KI-systemer. Instrumentbordet gir dataforskere og KI-utviklere et helhetlig verktøy for å utføre:
+
+* **Feilanalyse**.  For å identifisere hvordan feilene i modellen fordeler seg, noe som kan påvirke systemets rettferdighet eller pålitelighet.
+* **Modelloversikt**. For å finne ut hvor det er forskjeller i modellens ytelse på tvers av datakohorter.
+* **Dataanalyse**.  For å forstå datafordelingen og identifisere mulige skjevheter i dataene som kan føre til problemer med rettferdighet, inkludering og pålitelighet.
+* **Modelltolkning**. For å forstå hva som påvirker modellens forutsigelser. Dette gjør det lettere å forklare hvordan modellen oppfører seg, noe som er viktig for åpenhet og ansvarlighet.
+
+
+## 🚀 Utfordring 
  
-For å forhindre at skader oppstår i utgangspunktet, bør vi:
+For å hindre at skade oppstår i utgangspunktet, bør vi: 
 
-- ha mangfold i bakgrunn og perspektiver blant de som jobber med systemene
-- investere i datasett som reflekterer mangfoldet i samfunnet vårt
-- utvikle bedre metoder gjennom hele maskinlæringslivssyklusen for å oppdage og rette opp uansvarlig AI når det oppstår
+- sørge for at menneskene som arbeider med systemene, har ulik bakgrunn og ulike perspektiver 
+- investere i datasett som gjenspeiler mangfoldet i samfunnet vårt 
+- utvikle bedre metoder gjennom hele livssyklusen for maskinlæring for å oppdage og korrigere uansvarlig KI når det oppstår 
 
-Tenk på virkelige scenarioer hvor en modells upålitelighet er tydelig i modellbygging og bruk. Hva mer bør vi vurdere?
+Tenk på virkelige scenarioer der en modell viser seg å være lite pålitelig under modellbygging og bruk. Hva annet bør vi ta hensyn til? 
 
-## [Etter-forelesningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Gjennomgang & Selvstudium
+## Repetisjon og selvstudium 
  
-I denne leksjonen har du lært noen grunnleggende konsepter om rettferdighet og urettferdighet i maskinlæring.
+I denne leksjonen har du lært noen grunnleggende begreper om rettferdighet og urettferdighet i maskinlæring.  
  
-Se denne workshopen for å fordype deg i temaene:
+Se denne workshopen for å fordype deg i temaene: 
 
-- På jakt etter ansvarlig AI: Bringe prinsipper til praksis av Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
+- På vei mot ansvarlig KI: Fra prinsipper til praksis av Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
 
-[![Responsible AI Toolbox: Et åpen kildekode rammeverk for å bygge ansvarlig AI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Et åpen kildekode rammeverk for å bygge ansvarlig AI")
+[![RAI Toolbox: Et rammeverk med åpen kildekode for å bygge ansvarlig KI](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klikk på bildet over for en video: RAI Toolbox: Et åpen kildekode rammeverk for å bygge ansvarlig AI av Besmira Nushi, Mehrnoosh Sameki, og Amit Sharma
+> 🎥 Klikk på bildet ovenfor for å se en video: RAI Toolbox: Et rammeverk med åpen kildekode for å bygge ansvarlig KI, av Besmira Nushi, Mehrnoosh Sameki og Amit Sharma
 
 Les også: 
 
-- Microsofts RAI ressurs senter: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsofts ressurssenter for ansvarlig KI: [Ressurser for ansvarlig KI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsofts FATE forskningsgruppe: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Microsofts forskningsgruppe for FATE: [FATE: Rettferdighet, ansvarlighet, åpenhet og etikk innen KI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 RAI Toolbox: 
 
-- [Responsible AI Toolbox GitHub repository](https://github.com/microsoft/responsible-ai-toolbox)
+- [RAI Toolbox-repositoriet på GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-Les om Azure Machine Learnings verktøy for å sikre rettferdighet:
+Les om verktøyene i Azure Machine Learning for å sikre rettferdighet:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 

@@ -1,57 +1,57 @@
-# Bygg en webapp for matanbefalinger
+# Bygg en nettapp for kjøkkenanbefalinger
 
-I denne leksjonen skal du bygge en klassifiseringsmodell ved hjelp av noen av teknikkene du har lært i tidligere leksjoner, samt det deilige matdatasettet som har blitt brukt gjennom denne serien. I tillegg skal du lage en liten webapp for å bruke en lagret modell, ved hjelp av Onnx sin web-runtime.
+I denne leksjonen skal du bygge en klassifiseringsmodell ved hjelp av noen av teknikkene du har lært i tidligere leksjoner, og det deilige kjøkkendatasettet som er brukt gjennom hele denne serien. I tillegg skal du bygge en liten nettapp som bruker en lagret modell ved hjelp av Onnx sin kjøretid for nettlesere.
 
-En av de mest nyttige praktiske bruksområdene for maskinlæring er å lage anbefalingssystemer, og du kan ta det første steget i den retningen i dag!
+En av de mest nyttige praktiske bruksområdene for maskinlæring er å bygge anbefalingssystemer, og du kan ta det første steget i den retningen i dag!
 
-[![Presentere denne webappen](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
+[![Her er nettappen](https://img.youtube.com/vi/17wdM9AHMfg/0.jpg)](https://youtu.be/17wdM9AHMfg "Applied ML")
 
-> 🎥 Klikk på bildet over for en video: Jen Looper lager en webapp ved hjelp av klassifisert matdata
+> 🎥 Klikk på bildet ovenfor for å se en video: Jen Looper bygger en nettapp ved hjelp av klassifiserte kjøkkendata
 
-## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/25)
 
-I denne leksjonen vil du lære:
+I denne leksjonen lærer du:
 
-- Hvordan bygge en modell og lagre den som en Onnx-modell
-- Hvordan bruke Netron for å inspisere modellen
-- Hvordan bruke modellen din i en webapp for inferens
+- Hvordan du bygger en modell og lagrer den som en Onnx-modell
+- Hvordan du bruker Netron til å inspisere modellen
+- Hvordan du bruker modellen i en nettapp til inferens
 
 ## Bygg modellen din
 
-Å bygge anvendte ML-systemer er en viktig del av å utnytte disse teknologiene for dine forretningssystemer. Du kan bruke modeller i webapplikasjonene dine (og dermed bruke dem i en offline-kontekst om nødvendig) ved hjelp av Onnx.
+Å bygge systemer for anvendt maskinlæring er en viktig del av å ta i bruk disse teknologiene i virksomhetens systemer. Du kan bruke modeller i nettapplikasjonene dine (og dermed bruke dem i en frakoblet kontekst ved behov) ved å bruke Onnx.
 
-I en [tidligere leksjon](../../3-Web-App/1-Web-App/README.md) bygde du en regresjonsmodell om UFO-observasjoner, "picklet" den, og brukte den i en Flask-app. Selv om denne arkitekturen er veldig nyttig å kjenne til, er det en full-stack Python-app, og kravene dine kan inkludere bruk av en JavaScript-applikasjon.
+I en [tidligere leksjon](../../3-Web-App/1-Web-App/README.md), bygde du en regresjonsmodell om UFO-observasjoner, «syltet» den og brukte den i en Flask-app. Selv om denne arkitekturen er svært nyttig å kjenne til, er den en fullstack Python-app, og kravene dine kan omfatte bruk av en JavaScript-applikasjon. 
 
-I denne leksjonen kan du bygge et grunnleggende JavaScript-basert system for inferens. Først må du imidlertid trene en modell og konvertere den for bruk med Onnx.
+I denne leksjonen kan du bygge et grunnleggende JavaScript-basert system for inferens. Først må du imidlertid trene en modell og konvertere den slik at den kan brukes med Onnx.
 
-## Øvelse - tren klassifiseringsmodell
+## Øvelse – tren en klassifiseringsmodell
 
-Først, tren en klassifiseringsmodell ved hjelp av det rensede matdatasettet vi brukte.
+Tren først en klassifiseringsmodell ved hjelp av det rensede kjøkkendatasettet vi brukte. 
 
-1. Start med å importere nyttige biblioteker:
+1. Begynn med å importere nyttige biblioteker:
 
     ```python
     !pip install skl2onnx
     import pandas as pd 
     ```
 
-    Du trenger '[skl2onnx](https://onnx.ai/sklearn-onnx/)' for å hjelpe med å konvertere Scikit-learn-modellen din til Onnx-format.
+    Du trenger «[skl2onnx](https://onnx.ai/sklearn-onnx/)» for å konvertere Scikit-learn-modellen din til Onnx-format.
 
-1. Deretter, arbeid med dataene dine på samme måte som du gjorde i tidligere leksjoner, ved å lese en CSV-fil med `read_csv()`:
+1. Deretter behandler du dataene på samme måte som i tidligere leksjoner, ved å lese en CSV-fil med `read_csv()`:
 
     ```python
     data = pd.read_csv('../data/cleaned_cuisines.csv')
     data.head()
     ```
 
-1. Fjern de to første unødvendige kolonnene og lagre de gjenværende dataene som 'X':
+1. Fjern de to første unødvendige kolonnene, og lagre de gjenværende dataene som «X»:
 
     ```python
     X = data.iloc[:,2:]
     X.head()
     ```
 
-1. Lagre etikettene som 'y':
+1. Lagre etikettene som «y»:
 
     ```python
     y = data[['cuisine']]
@@ -61,9 +61,9 @@ Først, tren en klassifiseringsmodell ved hjelp av det rensede matdatasettet vi 
 
 ### Start treningsrutinen
 
-Vi skal bruke 'SVC'-biblioteket som har god nøyaktighet.
+Vi bruker «SVC»-biblioteket, som har god nøyaktighet.
 
-1. Importer de relevante bibliotekene fra Scikit-learn:
+1. Importer de riktige bibliotekene fra Scikit-learn:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -72,52 +72,58 @@ Vi skal bruke 'SVC'-biblioteket som har god nøyaktighet.
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report
     ```
 
-1. Del opp trenings- og testsett:
+1. Del opp i trenings- og testsett, behold klasseproporsjonene, og balanser deretter bare treningssettet:
 
     ```python
-    X_train, X_test, y_train, y_test = train_test_split(X,y,test_size=0.3)
+    from imblearn.over_sampling import SMOTE
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, stratify=y, random_state=42)
+    X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
     ```
 
-1. Bygg en SVC-klassifiseringsmodell slik du gjorde i den forrige leksjonen:
+    Å bruke SMOTE før oppdelingen kan føre til informasjonslekkasje og blåse opp evalueringsresultatene. La testsettet være uendret: Det skal bare inneholde opprinnelige oppskrifter med sin naturlige klassefordeling.
+
+1. Bygg en SVC-klassifiseringsmodell slik du gjorde i forrige leksjon:
 
     ```python
     model = SVC(kernel='linear', C=10, probability=True,random_state=0)
     model.fit(X_train,y_train.values.ravel())
     ```
 
-1. Test modellen din ved å kalle `predict()`:
+1. Test nå modellen ved å kalle `predict()`:
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-1. Skriv ut en klassifiseringsrapport for å sjekke modellens kvalitet:
+1. Skriv ut en klassifiseringsrapport for å kontrollere kvaliteten på modellen:
 
     ```python
     print(classification_report(y_test,y_pred))
     ```
 
-    Som vi så tidligere, er nøyaktigheten god:
+    Her er et eksempel på en rapport for de opprinnelige testoppskriftene (resultatene kan variere mellom bibliotekversjoner):
 
     ```output
                     precision    recall  f1-score   support
     
-         chinese       0.72      0.69      0.70       257
-          indian       0.91      0.87      0.89       243
-        japanese       0.79      0.77      0.78       239
-          korean       0.83      0.79      0.81       236
-            thai       0.72      0.84      0.78       224
+         chinese       0.61      0.66      0.64       133
+          indian       0.92      0.92      0.92       179
+        japanese       0.55      0.61      0.58        96
+          korean       0.81      0.72      0.76       240
+            thai       0.65      0.68      0.66        87
     
-        accuracy                           0.79      1199
-       macro avg       0.79      0.79      0.79      1199
-    weighted avg       0.79      0.79      0.79      1199
+        accuracy                           0.74       735
+       macro avg       0.71      0.72      0.71       735
+    weighted avg       0.75      0.74      0.74       735
     ```
 
 ### Konverter modellen din til Onnx
 
-Sørg for å gjøre konverteringen med riktig Tensor-nummer. Dette datasettet har 380 ingredienser oppført, så du må notere det nummeret i `FloatTensorType`:
+Pass på at du utfører konverteringen med riktig antall tensorer. Dette datasettet har 380 oppførte ingredienser, så du må angi dette tallet i `FloatTensorType`:
 
-1. Konverter med et tensor-nummer på 380.
+1. Konverter med et tensorantall på 380.
 
     ```python
     from skl2onnx import convert_sklearn
@@ -127,7 +133,7 @@ Sørg for å gjøre konverteringen med riktig Tensor-nummer. Dette datasettet ha
     options = {id(model): {'nocl': True, 'zipmap': False}}
     ```
 
-1. Lag onx-filen og lagre den som **model.onnx**:
+1. Opprett onx, og lagre den som en fil **model.onnx**:
 
     ```python
     onx = convert_sklearn(model, initial_types=initial_type, options=options)
@@ -135,25 +141,25 @@ Sørg for å gjøre konverteringen med riktig Tensor-nummer. Dette datasettet ha
         f.write(onx.SerializeToString())
     ```
 
-    > Merk, du kan sende inn [alternativer](https://onnx.ai/sklearn-onnx/parameterized.html) i konverteringsskriptet ditt. I dette tilfellet sendte vi inn 'nocl' som True og 'zipmap' som False. Siden dette er en klassifiseringsmodell, har du muligheten til å fjerne ZipMap som produserer en liste med ordbøker (ikke nødvendig). `nocl` refererer til klasseinformasjon som inkluderes i modellen. Reduser modellens størrelse ved å sette `nocl` til 'True'.
+    > Merk at du kan sende inn [options](https://onnx.ai/sklearn-onnx/parameterized.html) i konverteringsskriptet. I dette tilfellet sendte vi inn «nocl» som True og «zipmap» som False. Siden dette er en klassifiseringsmodell, kan du velge å fjerne ZipMap, som oppretter en liste med ordbøker (ikke nødvendig). `nocl` viser til at klasseinformasjon er inkludert i modellen. Reduser størrelsen på modellen ved å sette `nocl` til «True». 
 
-Hvis du kjører hele notebooken, vil du nå bygge en Onnx-modell og lagre den i denne mappen.
+Når du kjører hele notatboken, bygges det nå en Onnx-modell som lagres i denne mappen.
 
 ## Vis modellen din
 
-Onnx-modeller er ikke veldig synlige i Visual Studio Code, men det finnes en veldig god gratis programvare som mange forskere bruker for å visualisere modellen og sikre at den er riktig bygget. Last ned [Netron](https://github.com/lutzroeder/Netron) og åpne model.onnx-filen din. Du kan se den enkle modellen visualisert, med sine 380 input og klassifiserer listet opp:
+Onnx-modeller er ikke særlig synlige i Visual Studio Code, men det finnes et svært godt gratisprogram som mange forskere bruker til å visualisere modellen og kontrollere at den er riktig bygget. Last ned [Netron](https://github.com/lutzroeder/Netron) og åpne model.onnx-filen. Du kan se en visualisering av den enkle modellen din, med de 380 inndataene og klassifikatoren:
 
-![Netron visual](../../../../4-Classification/4-Applied/images/netron.png)
+![Visualisering i Netron](../../../../translated_images/no/netron.a05f39410211915e.webp)
 
-Netron er et nyttig verktøy for å se modellene dine.
+Netron er et nyttig verktøy for å vise modellene dine.
 
-Nå er du klar til å bruke denne flotte modellen i en webapp. La oss bygge en app som vil være nyttig når du ser i kjøleskapet ditt og prøver å finne ut hvilken kombinasjon av ingredienser du kan bruke for å lage en bestemt matrett, som bestemt av modellen din.
+Nå er du klar til å bruke denne smarte modellen i en nettapp. La oss bygge en app som kan være nyttig når du ser i kjøleskapet og prøver å finne ut hvilke kombinasjoner av rester du kan bruke til å lage en bestemt type mat, ifølge modellen din.
 
-## Bygg en anbefalingswebapplikasjon
+## Bygg en nettapplikasjon for anbefalinger
 
-Du kan bruke modellen din direkte i en webapp. Denne arkitekturen lar deg også kjøre den lokalt og til og med offline om nødvendig. Start med å lage en `index.html`-fil i samme mappe der du lagret `model.onnx`-filen.
+Du kan bruke modellen direkte i en nettapp. Denne arkitekturen lar deg også kjøre den lokalt og til og med frakoblet ved behov. Begynn med å opprette en `index.html` fil i samme mappe som du lagret `model.onnx` filen.
 
-1. I denne filen _index.html_, legg til følgende markup:
+1. I denne filen _index.html_, legger du til følgende markering:
 
     ```html
     <!DOCTYPE html>
@@ -167,7 +173,7 @@ Du kan bruke modellen din direkte i en webapp. Denne arkitekturen lar deg også 
     </html>
     ```
 
-1. Nå, arbeid innenfor `body`-taggene, og legg til litt markup for å vise en liste med avkrysningsbokser som reflekterer noen ingredienser:
+1. Nå legger du til litt markering mellom `body` -taggene for å vise en liste med avmerkingsbokser for noen ingredienser:
 
     ```html
     <h1>Check your refrigerator. What can you create?</h1>
@@ -212,19 +218,19 @@ Du kan bruke modellen din direkte i en webapp. Denne arkitekturen lar deg også 
             </div> 
     ```
 
-    Legg merke til at hver avkrysningsboks har en verdi. Dette reflekterer indeksen der ingrediensen finnes i henhold til datasettet. Eple, for eksempel, i denne alfabetiske listen, opptar den femte kolonnen, så verdien er '4' siden vi begynner å telle fra 0. Du kan konsultere [ingredients spreadsheet](../../../../4-Classification/data/ingredient_indexes.csv) for å finne en gitt ingrediens sin indeks.
+    Legg merke til at hver avmerkingsboks har en verdi. Denne viser til indeksen der ingrediensen finnes i datasettet. Eple ligger for eksempel i denne alfabetiske listen i den femte kolonnen, så verdien er «4» siden vi starter opptellingen på 0. Du kan bruke [regnearket med ingredienser](../../../../4-Classification/data/ingredient_indexes.csv) for å finne indeksen til en bestemt ingrediens.
 
-    Fortsett arbeidet ditt i index.html-filen, og legg til en script-blokk der modellen kalles etter den siste lukkende `</div>`.
+    Continuing your work in the index.html file, add a script block where the model is called after the final closing `</div>`. 
 
-1. Først, importer [Onnx Runtime](https://www.onnxruntime.ai/):
+1. Importer først [Onnx Runtime](https://www.onnxruntime.ai/):
 
     ```html
     <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.9.0/dist/ort.min.js"></script> 
     ```
 
-    > Onnx Runtime brukes for å muliggjøre kjøring av Onnx-modeller på tvers av et bredt spekter av maskinvareplattformer, inkludert optimaliseringer og en API for bruk.
+    > Onnx Runtime brukes til å gjøre det mulig å kjøre Onnx-modellene dine på et bredt utvalg av maskinvareplattformer, med blant annet optimaliseringer og et API du kan bruke.
 
-1. Når Runtime er på plass, kan du kalle den:
+1. Når kjøretiden er på plass, kan du kalle den:
 
     ```html
     <script>
@@ -278,43 +284,44 @@ Du kan bruke modellen din direkte i en webapp. Denne arkitekturen lar deg også 
 
 I denne koden skjer det flere ting:
 
-1. Du opprettet et array med 380 mulige verdier (1 eller 0) som skal settes og sendes til modellen for inferens, avhengig av om en ingrediens avkrysningsboks er krysset av.
-2. Du opprettet et array med avkrysningsbokser og en måte å avgjøre om de var krysset av i en `init`-funksjon som kalles når applikasjonen starter. Når en avkrysningsboks er krysset av, endres `ingredients`-arrayet for å reflektere den valgte ingrediensen.
-3. Du opprettet en `testCheckboxes`-funksjon som sjekker om noen avkrysningsboks er krysset av.
-4. Du bruker `startInference`-funksjonen når knappen trykkes, og hvis noen avkrysningsboks er krysset av, starter du inferens.
-5. Inferensrutinen inkluderer:
-   1. Oppsett av en asynkron last av modellen
+1. Du opprettet en matrise med 380 mulige verdier (1 eller 0) som skal angis og sendes til modellen for inferens, avhengig av om det er krysset av for en ingrediens.
+2. Du opprettet en matrise med avmerkingsbokser og en måte å avgjøre om det var krysset av for dem i en `init` funksjon som kalles når applikasjonen starter. Når det krysses av for en avmerkingsboks, endres `ingredients` matrisen slik at den gjenspeiler den valgte ingrediensen.
+3. Du opprettet en `testCheckboxes` funksjon som kontrollerer om det er krysset av for noen avmerkingsbokser.
+4. Du bruker `startInference` -funksjonen når det trykkes på knappen, og hvis det er krysset av for en avmerkingsboks, starter du inferensen.
+5. Inferensrutinen omfatter:
+   1. Konfigurering av asynkron lasting av modellen
    2. Opprettelse av en Tensor-struktur som skal sendes til modellen
-   3. Opprettelse av 'feeds' som reflekterer `float_input`-input som du opprettet da du trente modellen din (du kan bruke Netron for å verifisere det navnet)
-   4. Sending av disse 'feeds' til modellen og venter på et svar
+   3. Opprettelse av «feeds» som gjenspeiler `float_input` inndataene du opprettet da du trente modellen (du kan bruke Netron til å kontrollere navnet)
+   4. Sending av disse «feedene» til modellen og venting på svar
 
 ## Test applikasjonen din
 
-Åpne en terminalsesjon i Visual Studio Code i mappen der index.html-filen din ligger. Sørg for at du har [http-server](https://www.npmjs.com/package/http-server) installert globalt, og skriv `http-server` ved ledeteksten. En localhost skal åpne seg, og du kan se webappen din. Sjekk hvilken matrett som anbefales basert på ulike ingredienser:
+Åpne en terminaløkt i Visual Studio Code i mappen der index.html-filen ligger. Kontroller at du har [http-server](https://www.npmjs.com/package/http-server) installert globalt, og skriv `http-server` ved ledeteksten. Et localhost-vindu skal åpnes, og du kan se nettappen din. Se hvilken type mat som anbefales basert på ulike ingredienser:
 
-![ingredient web app](../../../../4-Classification/4-Applied/images/web-app.png)
+![nettapp for ingredienser](../../../../translated_images/no/web-app.4c76450cabe20036.webp)
 
-Gratulerer, du har laget en 'anbefalings'-webapp med noen få felt. Ta deg tid til å bygge ut dette systemet!
-
+Gratulerer, du har laget en «anbefalingsapp» med noen få felt. Bruk litt tid på å videreutvikle dette systemet!
 ## 🚀Utfordring
 
-Webappen din er veldig enkel, så fortsett å bygge den ut ved hjelp av ingredienser og deres indekser fra [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv)-data. Hvilke smakskombinasjoner fungerer for å lage en gitt nasjonalrett?
+Nettappen din er svært enkel, så fortsett å videreutvikle den ved å bruke ingredienser og indeksene deres fra [ingredient_indexes](../../../../4-Classification/data/ingredient_indexes.csv) dataene. Hvilke smakskombinasjoner passer til en bestemt nasjonalrett?
 
-## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/26)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
-Selv om denne leksjonen bare berørte nytten av å lage et anbefalingssystem for matingredienser, er dette området innen ML-applikasjoner veldig rikt på eksempler. Les mer om hvordan disse systemene bygges:
+Denne leksjonen har bare så vidt berørt nytten av å lage et anbefalingssystem for matingredienser. Dette området innen maskinlæringsapplikasjoner er rikt på eksempler. Les mer om hvordan slike systemer bygges:
 
 - https://www.sciencedirect.com/topics/computer-science/recommendation-engine
 - https://www.technologyreview.com/2014/08/25/171547/the-ultimate-challenge-for-recommendation-engines/
 - https://www.technologyreview.com/2015/03/23/168831/everything-is-a-recommendation/
 
-## Oppgave
+## Oppgave 
 
-[Bygg en ny anbefaler](assignment.md)
+[Bygg en ny anbefalingsapp](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,17 @@
-# Ruokakulttuurien luokittelijat 1
+# Ruokakulttuurien luokittimet 1
 
-Tässä oppitunnissa käytät viimeiseltä oppitunnilta tallentamaasi tasapainoista, siistiä ruokakulttuureja käsittelevää aineistoa.
+Tässä oppitunnissa käytät edellisellä oppitunnilla tallentamaasi aineistoa, joka sisältää runsaasti puhdasta ja tasapainottamatonta ruokakulttuureihin liittyvää dataa.
 
-Käytät tätä aineistoa erilaisten luokittelijoiden kanssa _ennustaaksesi tietyn kansallisen ruokakulttuurin perustuen joukkoon ainesosia_. Samalla opit lisää erilaisista tavoista, joilla algoritmeja voidaan hyödyntää luokittelutehtävissä.
+Käytät tätä aineistoa useiden erilaisten luokittimien kanssa _ennustamaan tietyn maan keittiön ainesosaryhmän perusteella_. Samalla opit lisää tavoista, joilla algoritmeja voidaan hyödyntää luokittelutehtävissä.
 
-## [Luennon ennakkotentti](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Valmistautuminen
 
-Oletetaan, että olet suorittanut [Oppitunti 1](../1-Introduction/README.md), varmista että _cleaned_cuisines.csv_ -tiedosto on olemassa `/data`-kansion juuressa näitä neljää oppituntia varten.
+Jos suoritit [Oppitunnin 1](../1-Introduction/README.md), varmista, että _siivottu_cuisines.csv_ tiedosto sijaitsee `/data` näiden neljän oppitunnin juurikansiossa.
 
-## Harjoitus - ennusta kansallinen ruokakulttuuri
+## Harjoitus – ennusta maan keittiö
 
-1. Työskentele tässä oppitunnin _notebook.ipynb_-kansiossa ja tuo tiedosto yhdessä Pandas-kirjaston kanssa:
+1. Työskentele tämän oppitunnin _notebook.ipynb_ kansiossa ja tuo tämä tiedosto sekä Pandas-kirjasto:
 
     ```python
     import pandas as pd
@@ -30,17 +30,18 @@ Oletetaan, että olet suorittanut [Oppitunti 1](../1-Introduction/README.md), va
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Tuo nyt useita muita kirjastoja:
+1. Tuo seuraavaksi vielä muutama kirjasto:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Jaa X- ja y-koordinaatit kahdeksi dataframeksi koulutusta varten. `cuisine` voi olla labelien dataframe:
+1. Jaa X- ja y-koordinaatit kahteen DataFrameen koulutusta varten. `cuisine` voi olla luokkien DataFrame:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,14 +59,14 @@ Oletetaan, että olet suorittanut [Oppitunti 1](../1-Introduction/README.md), va
     Name: cuisine, dtype: object
     ```
 
-1. Pudota `Unnamed: 0`-sarake ja `cuisine`-sarake kutsumalla `drop()`. Tallenna loput datasta koulutettaviksi ominaisuuksiksi:
+1. Poista `Unnamed: 0` sarake ja `cuisine` sarake ja nimeä `drop()`. Tallenna loput tiedoista koulutettaviksi piirteiksi:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Ominaisuutesi näyttävät tältä:
+    Piirteesi näyttävät tältä:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -77,114 +78,125 @@ Oletetaan, että olet suorittanut [Oppitunti 1](../1-Introduction/README.md), va
 
 Nyt olet valmis kouluttamaan mallisi!
 
-## Luokittelijan valinta
+## Luokittimen valitseminen
 
-Nyt kun data on puhdas ja valmis koulutukseen, sinun täytyy päättää, mitä algoritmia käyttää.
+Nyt kun tietosi ovat puhtaita ja valmiita koulutukseen, sinun on päätettävä, mitä algoritmia käytät. 
 
-Scikit-learn ryhmittelee luokittelun ohjattuun oppimiseen, ja tässä kategoriassa on monia tapoja luokitella. [Monipuolisuus](https://scikit-learn.org/stable/supervised_learning.html) voi ensi näkemältä olla hämmentävää. Seuraavat menetelmät sisältävät kaikki luokittelutekniikoita:
+Scikit-learn sijoittaa luokittelun ohjattuun oppimiseen, ja tässä kategoriassa on monia tapoja luokitella. [Valikoima](https://scikit-learn.org/stable/supervised_learning.html) voi ensi silmäyksellä tuntua varsin hämmentävältä. Kaikki seuraavat menetelmät sisältävät luokittelutekniikoita:
 
 - Lineaariset mallit
 - Tukivektorikoneet
-- Stokastinen gradienttilaskenta
+- Stokastinen gradienttilaskeutuminen
 - Lähimmät naapurit
 - Gaussiset prosessit
 - Päätöspuut
-- Kokonaismenetelmät (äänestävä luokittelija)
-- Moniluokka- ja usean ulostulon algoritmit (moniluokkainen ja monimerkintäinen luokittelu, moniluokkainen usean ulostulon luokittelu)
+- Ensemble-menetelmät (Äänestysluokitin)
+- Moniluokkaiset ja moniulostuloiset algoritmit (moniluokkainen ja monilaputettu luokittelu, moniluokkainen moniulostuloluokittelu)
 
-> Voit myös käyttää [neuroverkkoja datan luokitteluun](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), mutta se on tämän oppitunnin ulkopuolella.
+> Voit käyttää myös [neuroverkkoja datan luokitteluun](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), mutta se ei kuulu tämän oppitunnin aihepiiriin.
 
-### Mikä luokittelija valitaan?
+### Mikä luokitin kannattaa valita?
 
-Joten, minkä luokittelijan valitset? Usein on järkevää kokeilla useampaa ja etsiä hyvää tulosta. Scikit-learn tarjoaa [rinnakkaisvertailun](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) luodulla datalla vertaillen KNeighborsia, kahta SVC-versiota, GaussianProcessClassifieria, DecisionTreeClassifieria, RandomForestClassifieria, MLPClassifieria, AdaBoostClassifieria, GaussianNB:tä ja QuadraticDiscrinationAnalysistä tuloksineen visuaalisesti:
+Minkä luokittimen siis valitsisit? Usein kannattaa kokeilla useita ja etsiä hyvää tulosta. Scikit-learn tarjoaa [rinnakkaisvertailun](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) luodulla aineistolla. Siinä vertaillaan KNeighbors-, SVC-luokittimia kahdella tavalla, GaussianProcessClassifier-, DecisionTreeClassifier-, RandomForestClassifier-, MLPClassifier-, AdaBoostClassifier- ja GaussianNB-luokittimia sekä QuadraticDiscrinationAnalysis-menetelmää, ja tulokset esitetään visuaalisesti: 
 
-![luokittelijoiden vertailu](../../../../translated_images/fi/comparison.edfab56193a85e7f.webp)
-> Kaaviot luotu Scikit-learnin dokumentaatiossa
+![luokittimien vertailu](../../../../translated_images/fi/comparison.edfab56193a85e7f.webp)
+> Scikit-learnin dokumentaatiosta luotuja kaavioita
 
-> AutoML ratkaisee tämän ongelman siististi ajamalla nämä vertailut pilvessä, jolloin voit valita parhaan algoritmin datallesi. Kokeile sitä [tässä](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML ratkaisee tämän ongelman kätevästi suorittamalla vertailut pilvessä, jolloin voit valita aineistollesi parhaiten sopivan algoritmin. Kokeile [tätä](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### Parempi lähestymistapa
 
-Parempi tapa kuin arvailla villeinä on seurata tämän ladattavan [ML Cheat sheetin](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) vinkkejä. Sieltä löydämme, että moniluokkaiseen ongelmaamme on muutama vaihtoehto:
+Sen sijaan, että arvailisit summittaisesti, kannattaa seurata ladattavan [koneoppimisen muistilistan](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)ohjeita. Näemme siitä, että moniluokkaiseen ongelmaamme on muutamia vaihtoehtoja:
 
-![moniluokkaisten ongelmien vinkkilista](../../../../translated_images/fi/cheatsheet.07a475ea444d2223.webp)
-> Ote Microsoftin algoritmivinkkilistasta, joka kuvaa moniluokkalun luokitteluvaihtoehtoja
+![muistilista moniluokkaisiin ongelmiin](../../../../translated_images/fi/cheatsheet.07a475ea444d2223.webp)
+> Ote Microsoftin algoritmien muistilistasta, jossa käsitellään moniluokkaisen luokittelun vaihtoehtoja
 
-✅ Lataa tämä vinkkilista, tulosta se ja laita seinällesi roikkumaan!
+✅ Lataa tämä muistilista, tulosta se ja ripusta seinällesi!
 
 ### Päättely
 
-Katsotaan, voimmeko perustella eri lähestymistavat annetuin rajoituksin:
+Katsotaan, voimmeko päätellä, mitkä lähestymistavat sopivat asettamiimme rajoituksiin:
 
-- **Neuroverkot ovat liian raskaita**. Ottaen huomioon puhtaan, mutta pienen datasetimme ja että koulutus tapahtuu paikallisesti muistikirjojen kautta, neuroverkot ovat liian raskaita tähän tehtävään.
-- **Ei kaksiluokkaista luokittelijaa**. Emme käytä kaksiluokkaista luokittelijaa, joten one-vs-all suljetaan pois.
-- **Päätöspuu tai logistinen regressio voisi toimia**. Päätöspuu voisi toimia, samoin logistinen regressio moniluokkaiseen dataan.
-- **Moniluokkainen Boosted Decision Trees ratkaisee eri ongelman**. Moniluokkainen vahvistettu päätöspuu soveltuu paremmin parametrisiin tehtäviin, kuten rankingien rakentamiseen, joten se ei ole meille käyttökelpoinen.
+- **Neuroverkot ovat liian raskaita**. Aineistomme on puhdas mutta pieni, ja koulutamme mallia paikallisesti muistikirjoissa, joten neuroverkot ovat tähän tehtävään liian raskaita.
+- **Kaksiluokkainen luokitin tarvitsee moniluokkaisen strategian**. Voimme käyttää one-vs-rest-menetelmää ja kouluttaa jokaiselle keittiölle binääriluokittimen, joka erottaa sen kaikista muista.
+- **Päätöspuu tai logistinen regressio voisi toimia**. Päätöspuu voisi toimia, samoin logistinen regressio moniluokkaiselle datalle. 
+- **Moniluokkaiset tehostetut päätöspuut ratkaisevat eri ongelman**. Moniluokkainen tehostettu päätöspuu soveltuu parhaiten epäparametrisiin tehtäviin, kuten järjestyksien muodostamiseen suunniteltuihin tehtäviin, joten siitä ei ole meille hyötyä.
 
-### Scikit-learnin käyttö
+### Scikit-learnin käyttäminen 
 
-Käytämme Scikit-learnia datan analysointiin. Kuitenkin logistiikkaregressiota on monia erilaisia tapoja käyttää Scikit-learnissa. Tutustu [parametreihin](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
+Käytämme Scikit-learnia aineistomme analysointiin. Logistista regressiota voi kuitenkin käyttää Scikit-learnissa monin eri tavoin. Tutustu [annettaviin parametreihin](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Käytännössä tärkeimmät parametrit ovat `multi_class` ja `solver` - joita tarvitsee määrittää pyytäessämme Scikit-learnia suorittamaan logistisen regression. `multi_class` määrittää tietyn käyttäytymisen. `solver` on käytettävä algoritmi. Kaikki solverit eivät sovi yhteen kaikkien `multi_class` -arvojen kanssa.
+Meidän on valittava moniluokkainen strategia ja `solver` kun pyydämme Scikit-learnia suorittamaan logistisen regression. Parametri `multi_class` poistettiin käytöstä Scikit-learnin versiossa 1.5 ja on sittemmin poistettu, joten käytämme asetusta `OneVsRestClassifier` one-vs-rest-strategian valitsemiseen eksplisiittisesti.
 
-Dokumenttien mukaan moniluokkaisessa tapauksessa koulutusalgoritmi:
+Dokumentaation mukaan koulutusalgoritmi toimii moniluokkaisessa tapauksessa näin:
 
-- **Käyttää one-vs-rest (OvR) -metodia**, jos `multi_class` on asetettu arvoksi `ovr`
-- **Käyttää ristientropiahäviötä**, jos `multi_class` on asetettu arvoksi `multinomial`. (Tällä hetkellä `multinomial` on tuettu vain `lbfgs`, `sag`, `saga` ja `newton-cg` -solverien kanssa.)
+- **Käyttää one-vs-rest- (OvR) menetelmää** kun `LogisticRegression` kääritään luokkaan [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). Näin koulutetaan yksi binääriluokitin luokkaa kohden, ja voimme käyttää `liblinear` ratkaisinta, joka tukee vain binääriluokittelua.
+- **Käyttää multinomiaalista ristientropiahäviötä** kun `LogisticRegression` käytetään suoraan moniluokkaista luokittelua tukevan ratkaisimen kanssa, kuten `lbfgs`, `sag`, `saga`tai `newton-cg`.
 
-> 🎓 'Skenaario' voi olla 'ovr' (one-vs-rest) tai 'multinomial'. Koska logistinen regressio on suunniteltu binääriluokitteluun, nämä skenaariot mahdollistavat paremman tuen moniluokkaluille luokittelutehtäville. [lähde](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 Tässä mainittu menetelmä voi olla joko 'ovr' (one-vs-rest) tai 'multinomial'. Koska logistinen regressio on alun perin suunniteltu binääriluokitteluun, näiden menetelmien avulla se pystyy käsittelemään paremmin moniluokkaisia luokittelutehtäviä. [lähde](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'Solveri' on määritelty algoritmiksi, jota käytetään optimointiongelmassa. [lähde](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 Ratkaisin määritellään optimointiongelmassa käytettäväksi algoritmiksi. [lähde](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn tarjoaa tämän taulukon selittämään, miten solverit käsittelevät erilaisia datarakenteiden haasteita:
+Scikit-learn tarjoaa tämän taulukon, joka selittää, miten ratkaisimet käsittelevät erityyppisten tietorakenteiden asettamia haasteita:
 
-![solverit](../../../../translated_images/fi/solvers.5fc648618529e627.webp)
+![ratkaisimet](../../../../translated_images/fi/solvers.5fc648618529e627.webp)
 
-## Harjoitus - jaa data
+## Harjoitus – jaa data
 
-Voimme keskittyä logistiseen regressioon ensimmäisen koulutusyrityksenä, kun opit siitä hiljattain edellisellä tunnilla.  
-Jaa data koulutus- ja testiryhmiin kutsumalla `train_test_split()`:
+Voimme keskittyä ensimmäisessä koulutuskokeilussamme logistiseen regressioon, sillä opit siitä hiljattain edellisessä oppitunnissa.
+Jaa aineistosi koulutus- ja testiryhmiin kutsumalla `train_test_split()`, säilyttäen luokkien osuudet käyttämällä `stratify`. Käytä sitten SMOTEa vain koulutusdatassa:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Harjoitus - käytä logistista regressiota
+Älä koskaan tasapainota testijoukkoa uudelleen: sen tulee sisältää vain alkuperäisiä reseptejä niiden luonnollisessa luokkajakaumassa. SMOTEn käyttäminen ennen jakoa vuotaa tietoa koulutus- ja testijoukkojen välillä ja voi kasvattaa arviointituloksia keinotekoisesti.
 
-Koska käytät moniluokkaista tapausta, sinun täytyy valita, mitä _skenaariota_ ja _solveria_ käytetään. Käytä LogisticRegressionia moniluokkaisella asetuksella ja **liblinear**-solveria kouluttaaksesi.
+## Harjoitus – käytä logistista regressiota
 
-1. Luo logistinen regressio, jossa `multi_class` on asetettu `ovr`:ksi ja `solver` `liblinear`iksi:
+Koska kyseessä on moniluokkainen tapaus, sinun on valittava, mitä _menetelmää_ käytät ja minkä _ratkaisimen_ asetat. Kääri LogisticRegression OneVsRestClassifier-luokkaan ja käytä **liblinear** ratkaisinta koulutukseen.
+
+1. Luo one-vs-rest-logistinen regressiomalli ja aseta ratkaisimeksi `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Kokeile eri solveria, esimerkiksi `lbfgs`, joka usein on oletus
+    ✅ Kokeile toista ratkaisinta, kuten `lbfgs`, joka on usein oletusarvo.
 
-    > Huomaa, käytä Pandasin [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) -funktiota, kun haluat tasoittaa dataasi tarvittaessa.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Tarkkuus on hyvä, yli **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Voit nähdä tämän mallin toiminnassa testaamalla yhden datarivin (#50):
+1. Näet mallin toiminnassa testaamalla yhden datarivin (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Tuloste on:
+    Tulos tulostetaan:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Kokeile eri rivinumeroa ja tarkista tulokset
-1. Digging deeper, you can check for the accuracy of this prediction:
+   ✅ Kokeile toista rivinumeroa ja tarkista tulokset
+
+1. Voit perehtyä tarkemmin tarkistamalla tämän ennusteen tarkkuuden:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ Koska käytät moniluokkaista tapausta, sinun täytyy valita, mitä _skenaariota
     topPrediction.head()
     ```
 
-    The result is printed - Indian cuisine is its best guess, with good probability:
+    Tulos tulostetaan – korean keittiö on mallin paras arvaus, ja todennäköisyys on suuri:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Voitko selittää, miksi malli on melko varma, että kyseessä on intialainen keittiö?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Get more detail by printing a classification report, as you did in the regression lessons:
+1. Saat lisätietoja tulostamalla luokitteluraportin, kuten teit regressio-opinnoissa:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | täsmällisyys | saanti | F1-pistemäärä | havaintojen määrä |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | kiinalainen      | 0.72      | 0.71   | 0.72     | 133     |
+    | intialainen       | 0.92      | 0.95   | 0.94     | 179     |
+    | japanilainen     | 0.62      | 0.68   | 0.65     | 96      |
+    | korealainen       | 0.85      | 0.77   | 0.81     | 240     |
+    | thaimaalainen         | 0.70      | 0.77   | 0.73     | 87      |
+    | tarkkuus     |           |        | 0.79     | 735     |
+    | makrokeskiarvo    | 0.76      | 0.78   | 0.77     | 735     |
+    | painotettu keskiarvo | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀Challenge
+## 🚀 Haaste
 
-In this lesson, you used your cleaned data to build a machine learning model that can predict a national cuisine based on a series of ingredients. Take some time to read through the many options Scikit-learn provides to classify data. Dig deeper into the concept of 'solver' to understand what goes on behind the scenes.
+Tässä oppitunnissa käytit siivottua dataasi koneoppimismallin rakentamiseen. Malli pystyy ennustamaan kansallisen keittiön ainesosien perusteella. Tutustu rauhassa Scikit-learnin tarjoamiin moniin vaihtoehtoihin datan luokitteluun. Perehdy tarkemmin ”ratkaisijan” käsitteeseen, jotta ymmärrät, mitä konepellin alla tapahtuu.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Oppitunnin jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Review & Self Study
+## Kertaus ja itsenäinen opiskelu
 
-Dig a little more into the math behind logistic regression in [this lesson](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## Assignment 
+Tutustu hieman tarkemmin logistisen regression taustalla olevaan matematiikkaan [tässä oppitunnissa](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Tehtävä 
 
-[Study the solvers](assignment.md)
+[Tutustu ratkaisijoihin](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, ole hyvä ja huomioi, että automatisoiduissa käännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä tulee pitää auktoriteettisena lähteenä. Tärkeiden tietojen kohdalla suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä johtuvista väärinkäsityksistä tai virheellisistä tulkinnoista.
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

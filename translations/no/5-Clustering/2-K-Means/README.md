@@ -1,44 +1,44 @@
-# K-Means klynging
+# K-Means-klynging
 
-## [Pre-forelesningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-I denne leksjonen vil du lære hvordan du lager klynger ved hjelp av Scikit-learn og det nigerianske musikkdatasettet du importerte tidligere. Vi skal dekke det grunnleggende om K-Means for klynging. Husk at, som du lærte i den forrige leksjonen, finnes det mange måter å jobbe med klynger på, og metoden du bruker avhenger av dataene dine. Vi skal prøve K-Means siden det er den mest vanlige klyngemetoden. La oss komme i gang!
+I denne leksjonen lærer du hvordan du oppretter klynger ved hjelp av Scikit-learn og det nigerianske musikkdatasettet du importerte tidligere. Vi går gjennom det grunnleggende om K-Means-klynging. Husk at det finnes mange måter å arbeide med klynger på, slik du lærte i den forrige leksjonen, og hvilken metode du bruker, avhenger av dataene dine. Vi skal prøve K-Means, siden det er den vanligste klyngeteknikken. La oss sette i gang!
 
-Begreper du vil lære om:
+Begreper du skal lære om:
 
-- Silhuett-score
-- Albuemetoden
-- Inertia
+- Silhuettskåring
+- Albue-metoden
+- Inerti
 - Varians
 
-## Introduksjon
+## Innledning
 
-[K-Means klynging](https://wikipedia.org/wiki/K-means_clustering) er en metode som stammer fra signalbehandling. Den brukes til å dele og gruppere datasett i 'k' klynger basert på en serie observasjoner. Hver observasjon jobber for å gruppere et gitt datapunkt nærmest sin 'gjennomsnittlige verdi', eller midtpunktet i en klynge.
+[K-Means-klynging](https://wikipedia.org/wiki/K-means_clustering) er en metode som stammer fra signalbehandling. Den brukes til å dele og gruppere data i «k»-klynger ved hjelp av en rekke observasjoner. Hver observasjon bidrar til å plassere et gitt datapunkt i gruppen til det nærmeste «gjennomsnittet», eller sentrumspunktet til en klynge.
 
-Klyngene kan visualiseres som [Voronoi-diagrammer](https://wikipedia.org/wiki/Voronoi_diagram), som inkluderer et punkt (eller 'frø') og dets tilhørende område.
+Klyngene kan visualiseres som [Voronoi-diagrammer](https://wikipedia.org/wiki/Voronoi_diagram), som omfatter et punkt (eller en «kjerne») og det tilhørende området. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![Voronoi-diagram](../../../../translated_images/no/voronoi.1dc1613fb0439b95.webp)
 
-> Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+> infografikk av [Jen Looper](https://twitter.com/jenlooper)
 
-K-Means klyngingsprosessen [utføres i tre trinn](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+K-Means-klyngeprosessen [foregår i tre trinn](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritmen velger et k-antall midtpunkter ved å ta prøver fra datasettet. Deretter gjentas følgende:
-    1. Den tilordner hver prøve til det nærmeste midtpunktet.
-    2. Den lager nye midtpunkter ved å ta gjennomsnittsverdien av alle prøvene som er tilordnet de tidligere midtpunktene.
-    3. Deretter beregner den forskjellen mellom de nye og gamle midtpunktene og gjentar til midtpunktene stabiliseres.
+1. Algoritmen velger k sentre ved å trekke utvalg fra datasettet. Deretter gjentar den følgende trinn:
+    1. Den tilordner hvert utvalg til det nærmeste tyngdepunktet.
+    2. Den oppretter nye tyngdepunkter ved å beregne gjennomsnittsverdien av alle utvalgene som ble tilordnet de forrige tyngdepunktene.
+    3. Deretter beregner den forskjellen mellom de nye og de gamle tyngdepunktene, og gjentar prosessen til tyngdepunktene stabiliserer seg.
 
-En ulempe med å bruke K-Means er at du må bestemme 'k', altså antallet midtpunkter. Heldigvis kan 'albuemetoden' hjelpe med å estimere en god startverdi for 'k'. Du skal prøve det om et øyeblikk.
+En ulempe ved K-Means er at du må fastsette «k», altså antallet tyngdepunkter. Heldigvis kan «albue-metoden» hjelpe deg med å anslå en god startverdi for «k». Du skal prøve den om litt.
 
-## Forutsetninger
+## Forutsetning
 
-Du vil jobbe i denne leksjonens [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb)-fil, som inkluderer dataimporten og den innledende rengjøringen du gjorde i forrige leksjon.
+I denne leksjonen skal du arbeide med [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) -filen, som inneholder dataimporten og den innledende rensingen du utførte i forrige leksjon.
 
-## Øvelse - forberedelse
+## Øvelse – forberedelser
 
-Start med å ta en ny titt på sangdataene.
+Begynn med å se på sangdataene en gang til.
 
-1. Lag et boksplott ved å kalle `boxplot()` for hver kolonne:
+1. Opprett et boksplott ved å kalle `boxplot()` for hver kolonne:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Start med å ta en ny titt på sangdataene.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Disse dataene er litt støyete: ved å observere hver kolonne som et boksplott kan du se uteliggere.
+    Disse dataene er litt støyete: Hvis du ser på hver kolonne som et boksplott, kan du se avvikere.
 
-    ![uteliggere](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/no/boxplots.8228c29dabd0f292.webp)
 
-Du kunne gått gjennom datasettet og fjernet disse uteliggerne, men det ville gjort dataene ganske minimale.
+Du kan gå gjennom datasettet og fjerne disse avvikerne, men da blir det ganske lite data igjen.
 
-1. For nå, velg hvilke kolonner du vil bruke til klyngingsøvelsen. Velg kolonner med lignende verdier og kod `artist_top_genre`-kolonnen som numeriske data:
+1. Foreløpig velger du hvilke kolonner du vil bruke i klyngeøvelsen. Velg kolonner med lignende verdiområder, og kod `artist_top_genre` kolonnen som numeriske data:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Du kunne gått gjennom datasettet og fjernet disse uteliggerne, men det ville gj
     y = le.transform(y)
     ```
 
-1. Nå må du velge hvor mange klynger du vil målrette. Du vet at det er 3 sangsjangre som vi har skilt ut fra datasettet, så la oss prøve med 3:
+1. Nå må du velge hvor mange klynger du vil sikte mot. Du vet at vi har hentet ut tre sangsjangre fra datasettet, så la oss prøve med tre:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Du kunne gått gjennom datasettet og fjernet disse uteliggerne, men det ville gj
     y_cluster_kmeans
     ```
 
-Du ser en matrise som skrives ut med forutsagte klynger (0, 1 eller 2) for hver rad i dataframen.
+Du ser en matrise med predikerte klynger skrevet ut (0, 1 eller 2) for hver rad i DataFrame-en.
 
-1. Bruk denne matrisen til å beregne en 'silhuett-score':
+1. Bruk denne matrisen til å beregne en «silhuettskår»:
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Du ser en matrise som skrives ut med forutsagte klynger (0, 1 eller 2) for hver 
     score
     ```
 
-## Silhuett-score
+## Silhuettskår
 
-Se etter en silhuett-score nærmere 1. Denne scoren varierer fra -1 til 1, og hvis scoren er 1, er klyngen tett og godt adskilt fra andre klynger. En verdi nær 0 representerer overlappende klynger med prøver som er veldig nær beslutningsgrensen til naboklyngene. [(Kilde)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Se etter en silhuettskår som ligger nærmere 1. Skåren varierer fra -1 til 1. Hvis den er 1, er klyngen tett og godt atskilt fra andre klynger. En verdi nær 0 representerer overlappende klynger, der utvalgene ligger svært nær beslutningsgrensen til naboklyngene. [(Kilde)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Vår score er **0,53**, altså midt på treet. Dette indikerer at dataene våre ikke er spesielt godt egnet for denne typen klynging, men la oss fortsette.
+Skåren vår er **.53**, altså midt på treet. Det tyder på at dataene våre ikke egner seg spesielt godt for denne typen klyngedannelse, men la oss fortsette.
 
-### Øvelse - bygg en modell
+### Øvelse – bygg en modell
 
-1. Importer `KMeans` og start klyngingsprosessen.
+1. Importer `KMeans` og start klyngeprosessen.
 
     ```python
     from sklearn.cluster import KMeans
@@ -151,21 +151,21 @@ Vår score er **0,53**, altså midt på treet. Dette indikerer at dataene våre 
 
     Det er noen deler her som fortjener en forklaring.
 
-    > 🎓 range: Dette er iterasjonene av klyngingsprosessen.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Bestemmer tilfeldig tallgenerering for initialisering av midtpunkter." [Kilde](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "Summen av kvadrerte avstander innenfor klyngen" måler den kvadrerte gjennomsnittsavstanden for alle punktene innenfor en klynge til klyngens midtpunkt. [Kilde](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: K-Means-algoritmer forsøker å velge midtpunkter for å minimere 'inertia', "et mål på hvor internt sammenhengende klynger er." [Kilde](https://scikit-learn.org/stable/modules/clustering.html). Verdien legges til variabelen wcss ved hver iterasjon.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: I [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) kan du bruke 'k-means++'-optimalisering, som "initialiserer midtpunktene til å være (generelt) langt fra hverandre, noe som gir sannsynligvis bedre resultater enn tilfeldig initialisering."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Albuemetoden
+### Albue-metoden
 
-Tidligere antok du at, siden du har målrettet 3 sangsjangre, bør du velge 3 klynger. Men er det tilfelle?
+Tidligere antok du at du burde velge tre klynger fordi du siktet mot tre sangsjangre. Men stemmer det?
 
-1. Bruk 'albuemetoden' for å være sikker.
+1. Bruk «albue-metoden» for å være sikker.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Tidligere antok du at, siden du har målrettet 3 sangsjangre, bør du velge 3 kl
     plt.show()
     ```
 
-    Bruk variabelen `wcss` som du bygde i forrige steg til å lage et diagram som viser hvor 'knekkpunktet' i albuen er, som indikerer det optimale antallet klynger. Kanskje det **er** 3!
+    Bruk `wcss` variabelen du opprettet i forrige trinn, til å lage et diagram som viser hvor «svingen» i albuen er, og dermed det optimale antallet klynger. Kanskje det **er** 3!
 
-    ![albuemetoden](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/no/elbow.72676169eed744ff.webp)
 
-## Øvelse - vis klyngene
+## Øvelse – vis klyngene
 
-1. Prøv prosessen igjen, denne gangen med tre klynger, og vis klyngene som et spredningsdiagram:
+1. Prøv prosessen på nytt, denne gangen med tre klynger, og vis klyngene i et spredningsplott:
 
     ```python
     from sklearn.cluster import KMeans
@@ -195,7 +195,7 @@ Tidligere antok du at, siden du har målrettet 3 sangsjangre, bør du velge 3 kl
     plt.show()
     ```
 
-1. Sjekk modellens nøyaktighet:
+1. Kontroller modellens nøyaktighet:
 
     ```python
     labels = kmeans.labels_
@@ -207,46 +207,48 @@ Tidligere antok du at, siden du har målrettet 3 sangsjangre, bør du velge 3 kl
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Denne modellens nøyaktighet er ikke særlig god, og formen på klyngene gir deg et hint om hvorfor.
+    Denne modellen er ikke særlig nøyaktig, og formen på klyngene gir deg et hint om hvorfor. 
 
-    ![klynger](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/no/clusters.b635354640d8e4fd.webp)
 
-    Disse dataene er for ubalanserte, for lite korrelerte, og det er for mye varians mellom kolonneverdiene til å klynge godt. Faktisk er klyngene som dannes sannsynligvis sterkt påvirket eller skjevfordelt av de tre sjangerkategoriene vi definerte ovenfor. Det var en læringsprosess!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    I Scikit-learns dokumentasjon kan du se at en modell som denne, med klynger som ikke er særlig godt avgrenset, har et 'varians'-problem:
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problematiske modeller](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografikk fra Scikit-learn
+    ![problem models](../../../../translated_images/no/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Varians
 
-Varians er definert som "gjennomsnittet av de kvadrerte forskjellene fra gjennomsnittet" [(Kilde)](https://www.mathsisfun.com/data/standard-deviation.html). I konteksten av dette klyngeproblemet refererer det til data der tallene i datasettet har en tendens til å avvike litt for mye fra gjennomsnittet.
+Varians defineres som «gjennomsnittet av de kvadrerte avvikene fra gjennomsnittet» [(Kilde)](https://www.mathsisfun.com/data/standard-deviation.html). I denne klyngeoppgaven viser det til at tallene i datasettet vårt har en tendens til å avvike litt for mye fra gjennomsnittet. 
 
-✅ Dette er et godt tidspunkt å tenke på alle måtene du kan rette opp dette problemet. Justere dataene litt mer? Bruke andre kolonner? Bruke en annen algoritme? Hint: Prøv [å skalere dataene dine](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) for å normalisere dem og teste andre kolonner.
+✅ Dette er et godt tidspunkt å tenke på alle måtene du kan løse dette problemet på. Justere dataene litt mer? Bruke andre kolonner? Bruke en annen algoritme? Tips: Prøv å [skalere dataene dine](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) for å normalisere dem, og test andre kolonner.
 
-> Prøv denne '[varianskalkulatoren](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' for å forstå konseptet litt bedre.
+> Prøv denne «[varianskalkulatoren](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)» for å forstå konseptet litt bedre.
 
 ---
 
 ## 🚀Utfordring
 
-Bruk litt tid på denne notebooken og juster parametere. Kan du forbedre modellens nøyaktighet ved å rense dataene mer (for eksempel fjerne uteliggere)? Du kan bruke vekter for å gi mer vekt til visse datapunkter. Hva annet kan du gjøre for å lage bedre klynger?
+Bruk litt tid på denne notatboken og juster parametrene. Kan du forbedre modellens nøyaktighet ved å rense dataene mer (for eksempel ved å fjerne avvikere)? Du kan bruke vekter for å gi bestemte datautvalg større betydning. Hva annet kan du gjøre for å lage bedre klynger?
 
-Hint: Prøv å skalere dataene dine. Det er kommentert kode i notebooken som legger til standard skalering for å få datakolonnene til å ligne hverandre mer når det gjelder verdier. Du vil oppdage at selv om silhuett-scoren går ned, jevner 'knekkpunktet' i albuegrafen seg ut. Dette skyldes at å la dataene være uskalert gjør at data med mindre varians får mer vekt. Les mer om dette problemet [her](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Tips: Prøv å skalere dataene dine. Det finnes kommentert kode i notatboken som legger til standardskalering, slik at verdiområdene til datakolonnene blir mer like. Du vil se at selv om silhuettskåren går ned, blir «knekket» i albuegrafen jevnere. Dette skyldes at uskalering gjør at data med mindre varians får større betydning. Les litt mer om dette problemet [her](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Etter-forelesningsquiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Gjennomgang & Selvstudium
+## Repetisjon og selvstudium
 
-Ta en titt på en K-Means-simulator [som denne](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Du kan bruke dette verktøyet til å visualisere prøvedatapunkter og bestemme midtpunktene deres. Du kan redigere dataens tilfeldighet, antall klynger og antall midtpunkter. Hjelper dette deg med å få en idé om hvordan dataene kan grupperes?
+Ta en titt på en K-Means-simulator [som denne](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Du kan bruke dette verktøyet til å visualisere datapunkter og finne tyngdepunktene deres. Du kan endre hvor tilfeldige dataene er, antallet klynger og antallet tyngdepunkter. Hjelper dette deg med å forstå hvordan dataene kan grupperes?
 
-Ta også en titt på [dette handoutet om K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) fra Stanford.
+Ta også en titt på [dette støttearket om K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) fra Stanford.
 
 ## Oppgave
 
-[Prøv forskjellige klyngemetoder](assignment.md)
+[Prøv ulike klyngemetoder](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

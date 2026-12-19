@@ -1,46 +1,49 @@
 # Tren Mountain Car
 
-[OpenAI Gym](http://gym.openai.com) er designet slik at alle miljøer tilbyr samme API - altså de samme metodene `reset`, `step` og `render`, og de samme abstraksjonene for **handlingsrom** og **observasjonsrom**. Derfor bør det være mulig å tilpasse de samme forsterkningslæringsalgoritmene til forskjellige miljøer med minimale kodeendringer.
+[Gymnasium](https://gymnasium.farama.org/) er utformet slik at alle miljøer har det samme API-et – det vil si de samme metodene `reset`, `step` og `render`, og de samme abstraksjonene for **handlingsrom** og **observasjonsrom**. Nærmere bestemt `reset()` returnerer `(observation, info)`, `step(action)` returnerer `(observation, reward, terminated, truncated, info)`, og gjengivelsen konfigureres via `render_mode` ved kall til `gym.make(...)`. Det bør derfor være mulig å tilpasse de samme algoritmene for forsterkende læring til ulike miljøer med minimale kodeendringer.
 
 ## Et Mountain Car-miljø
 
-[Mountain Car-miljøet](https://gym.openai.com/envs/MountainCar-v0/) inneholder en bil som sitter fast i en dal:
+[Mountain Car-miljøet](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) inneholder en bil som sitter fast i en dal:
 
-Målet er å komme seg ut av dalen og fange flagget, ved å utføre en av følgende handlinger på hvert steg:
+<img src="../../../../translated_images/no/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+Målet er å komme seg ut av dalen og fange flagget ved å utføre én av følgende handlinger ved hvert steg:
 
 | Verdi | Betydning |
 |---|---|
-| 0 | Akselerer til venstre |
+| 0 | Akselerer mot venstre |
 | 1 | Ikke akselerer |
-| 2 | Akselerer til høyre |
+| 2 | Akselerer mot høyre |
 
-Hovedutfordringen i dette problemet er imidlertid at bilens motor ikke er sterk nok til å klatre opp fjellet i én enkelt passering. Derfor er den eneste måten å lykkes på å kjøre frem og tilbake for å bygge opp nok moment.
+Hovedutfordringen med dette problemet er imidlertid at bilmotoren ikke er sterk nok til å kjøre opp fjellet i ett forsøk. Den eneste måten å lykkes på er derfor å kjøre fram og tilbake for å bygge opp fart.
 
-Observasjonsrommet består kun av to verdier:
+Observasjonsrommet består av bare to verdier:
 
-| Nr | Observasjon  | Min | Maks |
+| Nummer | Observasjon  | Min | Maks |
 |-----|--------------|-----|-----|
 |  0  | Bilens posisjon | -1.2| 0.6 |
 |  1  | Bilens hastighet | -0.07 | 0.07 |
 
-Belønningssystemet for Mountain Car er ganske utfordrende:
+Belønningssystemet for Mountain Car er ganske vrient:
 
- * En belønning på 0 gis hvis agenten når flagget (posisjon = 0.5) på toppen av fjellet.
- * En belønning på -1 gis hvis agentens posisjon er mindre enn 0.5.
+ * Agenten får en belønning på `-1` ved hvert tidssteg helt til episoden avsluttes, noe som oppmuntrer den til å nå flagget på så få steg som mulig (den registrerte belønningsgrensen er `-110`).
 
-Episoden avsluttes hvis bilens posisjon er mer enn 0.5, eller hvis episodens lengde overstiger 200.
+Episoden avsluttes når bilen når flagget ved posisjonen `>= 0.5` (`terminated=True`), eller når tidsgrensen på 200 steg nås (`truncated=True`).
 ## Instruksjoner
 
-Tilpass vår forsterkningslæringsalgoritme for å løse Mountain Car-problemet. Start med eksisterende [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb)-kode, bytt ut miljøet, endre funksjonene for diskretisering av tilstander, og prøv å få den eksisterende algoritmen til å trene med minimale kodeendringer. Optimaliser resultatet ved å justere hyperparametere.
+Tilpass algoritmen vår for forsterkende læring slik at den løser Mountain Car-problemet. Ta utgangspunkt i den eksisterende [notebook.ipynb](notebook.ipynb) koden, bytt ut miljøet, endre funksjonene for diskretisering av tilstanden, og prøv å få den eksisterende algoritmen til å trenes med minimale kodeendringer. Optimaliser resultatet ved å justere hyperparametere.
 
-> **Merk**: Justering av hyperparametere vil sannsynligvis være nødvendig for at algoritmen skal konvergere. 
+> **Merk**: Det kan være nødvendig å justere hyperparametrene for å få algoritmen til å konvergere. 
 ## Vurderingskriterier
 
-| Kriterier | Eksemplarisk | Tilfredsstillende | Trenger forbedring |
+| Kriterier | Fremragende | Tilfredsstillende | Trenger forbedring |
 | -------- | --------- | -------- | ----------------- |
-|          | Q-Learning-algoritmen er vellykket tilpasset fra CartPole-eksempelet, med minimale kodeendringer, og er i stand til å løse problemet med å fange flagget på under 200 steg. | En ny Q-Learning-algoritme er hentet fra Internett, men er godt dokumentert; eller eksisterende algoritme er tilpasset, men oppnår ikke ønskede resultater | Studenten klarte ikke å tilpasse noen algoritme vellykket, men har gjort betydelige fremskritt mot løsningen (implementert tilstands-diskretisering, Q-Tabell datastruktur, osv.) |
+|          | Q-Learning-algoritmen er tilpasset fra CartPole-eksemplet med minimale kodeendringer, og klarer å løse problemet med å fange flagget på under 200 steg. | En ny Q-Learning-algoritme er hentet fra internett, men er godt dokumentert, eller en eksisterende algoritme er tilpasset, men oppnår ikke de ønskede resultatene | Studenten klarte ikke å ta i bruk noen algoritme på en vellykket måte, men har gjort betydelige fremskritt mot en løsning (implementerte tilstandsdiskretisering, Q-tabellens datastruktur osv.) |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,58 +1,58 @@
-# Introduktion til tidsserieforudsigelse
+# Introduktion til tidsserieprognoser
 
-![Oversigt over tidsserier i en sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Opsummering af tidsserier i en sketchnote](../../../../translated_images/da/ml-timeseries.fb98d25f1013fc0c.webp)
 
 > Sketchnote af [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-I denne lektion og den næste vil du lære lidt om tidsserieforudsigelse, en interessant og værdifuld del af en ML-forskers repertoire, som er lidt mindre kendt end andre emner. Tidsserieforudsigelse er en slags 'krystalkugle': baseret på tidligere præstationer af en variabel, såsom pris, kan du forudsige dens fremtidige potentielle værdi.
+I denne lektion og den næste lærer du lidt om tidsserieprognoser, et interessant og værdifuldt område i en ML-forskers værktøjskasse, som er lidt mindre kendt end andre emner. Tidsserieprognoser er en slags »krystalkugle«: På baggrund af en variabels tidligere udvikling, f.eks. en pris, kan du forudsige dens mulige fremtidige værdi.
 
-[![Introduktion til tidsserieforudsigelse](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduktion til tidsserieforudsigelse")
+[![Introduktion til tidsserieprognoser](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Klik på billedet ovenfor for en video om tidsserieforudsigelse
+> 🎥 Klik på billedet ovenfor for at se en video om tidsserieprognoser
 
-## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Det er et nyttigt og interessant felt med reel værdi for erhvervslivet, givet dets direkte anvendelse på problemer som prissætning, lagerbeholdning og forsyningskædeproblemer. Selvom dyb læringsteknikker er begyndt at blive brugt til at opnå flere indsigter for bedre at forudsige fremtidige præstationer, forbliver tidsserieforudsigelse et felt, der i høj grad er informeret af klassiske ML-teknikker.
+Det er et nyttigt og interessant felt med reel værdi for virksomheder, fordi det kan anvendes direkte på problemer med prissætning, lagerbeholdning og forsyningskæder. Selvom deep learning-teknikker er begyndt at blive brugt til at få mere indsigt og dermed forbedre forudsigelser af fremtidige resultater, bygger tidsserieprognoser stadig i høj grad på klassiske ML-teknikker.
 
-> Penn States nyttige tidsseriecurriculum kan findes [her](https://online.stat.psu.edu/stat510/lesson/1)
+> Penn States nyttige pensum om tidsserier findes [her](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Introduktion
 
-Forestil dig, at du vedligeholder en række smarte parkeringsmålere, der giver data om, hvor ofte de bruges, og hvor længe over tid.
+Forestil dig, at du administrerer en række smarte parkeringsmålere, der leverer data om, hvor ofte og hvor længe de bruges over tid.
 
-> Hvad hvis du kunne forudsige, baseret på målerens tidligere præstationer, dens fremtidige værdi i henhold til udbud og efterspørgsel?
+> Hvad nu, hvis du på baggrund af målerens tidligere udvikling kunne forudsige dens fremtidige værdi i henhold til lovene om udbud og efterspørgsel?
 
-At forudsige præcist, hvornår man skal handle for at opnå sit mål, er en udfordring, der kunne tackles med tidsserieforudsigelse. Det ville ikke gøre folk glade at blive opkrævet mere i travle perioder, når de leder efter en parkeringsplads, men det ville være en sikker måde at generere indtægter til at rengøre gaderne!
+Det er en udfordring at forudsige præcist, hvornår man skal handle for at nå sit mål, og tidsserieprognoser kan hjælpe med at løse den. Folk bliver næppe glade for at skulle betale mere i travle perioder, når de leder efter en parkeringsplads, men det ville være en sikker måde at skabe indtægter til rengøring af gaderne på!
 
-Lad os udforske nogle af typerne af tidsseriealgoritmer og starte en notebook for at rense og forberede nogle data. De data, du vil analysere, er taget fra GEFCom2014-forudsigelseskonkurrencen. Det består af 3 års timelige elforbrug og temperaturværdier mellem 2012 og 2014. Givet de historiske mønstre for elforbrug og temperatur kan du forudsige fremtidige værdier for elforbrug.
+Lad os udforske nogle typer tidsseriealgoritmer og starte en notesbog, hvor vi kan rense og klargøre data. De data, du skal analysere, stammer fra prognosekonkurrencen GEFCom2014. De består af tre års værdier for elforbrug og temperatur pr. time fra 2012 til 2014. Ud fra de historiske mønstre for elforbrug og temperatur kan du forudsige fremtidige værdier for elforbruget.
 
-I dette eksempel vil du lære, hvordan man forudsiger ét tidssteg fremad ved kun at bruge historiske forbrugsdata. Før du starter, er det dog nyttigt at forstå, hvad der foregår bag kulisserne.
+I denne lektion afbilder du det historiske elforbrug i stedet for at lave en prognose. Til en simpel prognose én time frem kunne du bruge denne times elforbrug som forudsigelse for den næste time. Det giver dig en **referenceprognose**: en enkel prognose, som du kan sammenligne en model med.
 
 ## Nogle definitioner
 
-Når du støder på begrebet 'tidsserie', skal du forstå dets anvendelse i flere forskellige sammenhænge.
+Når du støder på begrebet »tidsserie«, skal du forstå, hvordan det bruges i flere forskellige sammenhænge.
 
 🎓 **Tidsserie**
 
-I matematik er "en tidsserie en række datapunkter indekseret (eller listet eller grafet) i tidsorden. Oftest er en tidsserie en sekvens taget på successive lige store punkter i tid." Et eksempel på en tidsserie er den daglige lukningsværdi af [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Brug af tidsserieplots og statistisk modellering ses ofte i signalbehandling, vejrforudsigelse, jordskælvforudsigelse og andre felter, hvor begivenheder opstår, og datapunkter kan plottes over tid.
+I matematik er »en tidsserie en række datapunkter indekseret (eller opført eller afbildet) i tidsrækkefølge. En tidsserie er oftest en sekvens, der er indsamlet på fortløbende, jævnt fordelte tidspunkter.« Et eksempel på en tidsserie er den daglige lukkekurs for [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Tidsserieplot og statistisk modellering bruges ofte inden for signalbehandling, vejrudsigt, jordskælvsforudsigelse og andre områder, hvor hændelser finder sted, og datapunkter kan afbildes over tid.
 
 🎓 **Tidsserieanalyse**
 
-Tidsserieanalyse er analysen af ovennævnte tidsseriedata. Tidsseriedata kan tage forskellige former, herunder 'afbrudte tidsserier', som opdager mønstre i en tidsseries udvikling før og efter en afbrydende begivenhed. Den type analyse, der er nødvendig for tidsserien, afhænger af dataens natur. Tidsseriedata kan selv tage form af serier af tal eller tegn.
+Tidsserieanalyse er analyse af de ovennævnte tidsseriedata. Tidsseriedata kan have forskellige former, herunder »afbrudte tidsserier«, der registrerer mønstre i en tidsseries udvikling før og efter en afbrydende hændelse. Den nødvendige analysetype afhænger af tidsseriedataenes karakter. Tidsseriedata kan bestå af talrækker eller tegnrækker.
 
-Analysen, der skal udføres, bruger en række metoder, herunder frekvensdomæne og tidsdomæne, lineær og ikke-lineær og mere. [Lær mere](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) om de mange måder at analysere denne type data på.
+Analysen udføres ved hjælp af en række forskellige metoder, herunder frekvensdomæne- og tidsdomænemetoder samt lineære og ikke-lineære metoder. [Læs mere](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) om de mange måder at analysere denne type data på.
 
-🎓 **Tidsserieforudsigelse**
+🎓 **Tidsserieprognoser**
 
-Tidsserieforudsigelse er brugen af en model til at forudsige fremtidige værdier baseret på mønstre vist af tidligere indsamlede data, som de opstod i fortiden. Selvom det er muligt at bruge regressionsmodeller til at udforske tidsseriedata, med tidsindekser som x-variabler på et plot, analyseres sådanne data bedst ved hjælp af specielle typer modeller.
+Tidsserieprognoser bruger en model til at forudsige fremtidige værdier ud fra mønstre i data, der tidligere er indsamlet over tid. Det er muligt at bruge regressionsmodeller til at udforske tidsseriedata med tidsindeks som x-variabler i et plot, men den slags data analyseres bedst med særlige typer modeller.
 
-Tidsseriedata er en liste over ordnede observationer, i modsætning til data, der kan analyseres ved lineær regression. Den mest almindelige er ARIMA, et akronym, der står for "Autoregressive Integrated Moving Average".
+Tidsseriedata er en liste over ordnede observationer, i modsætning til data, der kan analyseres med lineær regression. Den mest almindelige model er ARIMA, en forkortelse for »Autoregressive Integrated Moving Average«.
 
-[ARIMA-modeller](https://online.stat.psu.edu/stat510/lesson/1/1.1) "relaterer den nuværende værdi af en serie til tidligere værdier og tidligere forudsigelsesfejl." De er mest passende til at analysere tidsdomænedata, hvor data er ordnet over tid.
+[ARIMA-modeller](https://online.stat.psu.edu/stat510/Lesson01) »relaterer en series aktuelle værdi til tidligere værdier og tidligere prognosefejl.« De egner sig bedst til analyse af tidsdomænedata, hvor dataene er ordnet over tid.
 
-> Der er flere typer ARIMA-modeller, som du kan lære om [her](https://people.duke.edu/~rnau/411arim.htm), og som du vil berøre i den næste lektion.
+> Der findes flere typer ARIMA-modeller, som du kan læse om [her](https://people.duke.edu/~rnau/411arim.htm) og som du vil se nærmere på i næste lektion.
 
-I den næste lektion vil du bygge en ARIMA-model ved hjælp af [Univariate Time Series](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), som fokuserer på én variabel, der ændrer sin værdi over tid. Et eksempel på denne type data er [dette datasæt](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm), der registrerer den månedlige CO2-koncentration ved Mauna Loa-observatoriet:
+I næste lektion bygger du en ARIMA-model ved hjælp af [univariat tidsserie](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), som fokuserer på én variabel, der ændrer værdi over tid. Et eksempel på denne type data er [dette datasæt](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) , der registrerer den månedlige CO2-koncentration ved Mauna Loa-observatoriet:
 
 |  CO2   | YearMonth | Year  | Month |
 | :----: | :-------: | :---: | :---: |
@@ -69,51 +69,51 @@ I den næste lektion vil du bygge en ARIMA-model ved hjælp af [Univariate Time 
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Identificer den variabel, der ændrer sig over tid i dette datasæt
+✅ Identificér den variabel, der ændrer sig over tid i dette datasæt
 
-## Tidsseriedatas karakteristika, der skal overvejes
+## Egenskaber ved tidsseriedata, du bør tage højde for
 
-Når du ser på tidsseriedata, kan du bemærke, at det har [visse karakteristika](https://online.stat.psu.edu/stat510/lesson/1/1.1), som du skal tage højde for og afhjælpe for bedre at forstå dets mønstre. Hvis du betragter tidsseriedata som potentielt leverende et 'signal', som du vil analysere, kan disse karakteristika betragtes som 'støj'. Du vil ofte have brug for at reducere denne 'støj' ved at afhjælpe nogle af disse karakteristika ved hjælp af statistiske teknikker.
+Når du ser på tidsseriedata, vil du måske bemærke, at de har [visse egenskaber](https://online.stat.psu.edu/stat510/Lesson01) som du skal tage højde for og håndtere for bedre at forstå mønstrene. Hvis du betragter tidsseriedata som et muligt »signal«, du vil analysere, kan disse egenskaber opfattes som »støj«. Ofte er du nødt til at reducere denne »støj« ved at kompensere for nogle af egenskaberne ved hjælp af statistiske teknikker.
 
 Her er nogle begreber, du bør kende for at kunne arbejde med tidsserier:
 
-🎓 **Trends**
+🎓 **Tendenser**
 
-Trends defineres som målbare stigninger og fald over tid. [Læs mere](https://machinelearningmastery.com/time-series-trends-in-python). I konteksten af tidsserier handler det om, hvordan man bruger og, hvis nødvendigt, fjerner trends fra din tidsserie.
+Tendenser defineres som målbare stigninger og fald over tid. [Læs mere](https://machinelearningmastery.com/time-series-trends-in-python). I forbindelse med tidsserier handler det om, hvordan man håndterer og om nødvendigt fjerner tendenser fra tidsserien.
 
-🎓 **[Sæsonvariation](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
+🎓 **[Sæsonudsving](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Sæsonvariation defineres som periodiske udsving, såsom julehandlen, der kan påvirke salget. [Tag et kig](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) på, hvordan forskellige typer plots viser sæsonvariation i data.
+Sæsonudsving defineres som periodiske udsving, f.eks. travlhed i højtider, der kan påvirke salget. [Se nærmere](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) på, hvordan forskellige typer plot viser sæsonudsving i data.
 
-🎓 **Udkast**
+🎓 **Afvigende værdier**
 
-Udkast er datapunkter, der ligger langt fra den normale datavarians.
+Afvigende værdier ligger langt fra den normale variation i dataene.
 
 🎓 **Langsigtet cyklus**
 
-Uafhængigt af sæsonvariation kan data vise en langsigtet cyklus, såsom en økonomisk nedgang, der varer længere end et år.
+Uafhængigt af sæsonudsving kan data vise en langsigtet cyklus, f.eks. en økonomisk nedgang, der varer længere end et år.
 
 🎓 **Konstant varians**
 
-Over tid viser nogle data konstante udsving, såsom energiforbrug dag og nat.
+Nogle data viser konstante udsving over tid, f.eks. energiforbrug om dagen og om natten.
 
 🎓 **Pludselige ændringer**
 
-Data kan vise en pludselig ændring, der kræver yderligere analyse. Den pludselige lukning af virksomheder på grund af COVID, for eksempel, forårsagede ændringer i data.
+Dataene kan vise en pludselig ændring, som kræver nærmere analyse. Nedlukningen af virksomheder på grund af COVID forårsagede f.eks. ændringer i dataene.
 
-✅ Her er et [eksempel på et tidsserieplot](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python), der viser dagligt forbrug af in-game valuta over nogle år. Kan du identificere nogle af de karakteristika, der er nævnt ovenfor, i disse data?
+✅ Her er et [eksempel på et tidsserieplot](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) der viser forbruget af valuta i et spil pr. dag over nogle år. Kan du identificere nogle af egenskaberne ovenfor i disse data?
 
-![In-game valuta forbrug](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Forbrug af valuta i spillet](../../../../translated_images/da/currency.e7429812bfc8c608.webp)
 
-## Øvelse - kom i gang med data om energiforbrug
+## Øvelse – kom godt i gang med data om elforbrug
 
-Lad os komme i gang med at oprette en tidsseriemodel for at forudsige fremtidigt energiforbrug baseret på tidligere forbrug.
+Lad os se efter mønstre i tidligere elforbrug, som kan hjælpe os med at forudsige fremtidigt forbrug.
 
-> Dataene i dette eksempel er taget fra GEFCom2014-forudsigelseskonkurrencen. Det består af 3 års timelige elforbrug og temperaturværdier mellem 2012 og 2014.
+> Dataene i dette eksempel stammer fra prognosekonkurrencen GEFCom2014. De består af tre års værdier for elforbrug og temperatur pr. time fra 2012 til 2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli og Rob J. Hyndman, "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond", International Journal of Forecasting, vol.32, no.3, pp 896-913, juli-september, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli og Rob J. Hyndman, »Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond«, International Journal of Forecasting, vol. 32, nr. 3, s. 896-913, juli-september 2016.
 
-1. I `working`-mappen for denne lektion, åbn _notebook.ipynb_-filen. Start med at tilføje biblioteker, der vil hjælpe dig med at indlæse og visualisere data
+1. Åbn `working` mappen til denne lektion, og åbn _notebook.ipynb_ filen. Start med at tilføje biblioteker, som kan hjælpe dig med at indlæse og visualisere data
 
     ```python
     import os
@@ -122,7 +122,7 @@ Lad os komme i gang med at oprette en tidsseriemodel for at forudsige fremtidigt
     %matplotlib inline
     ```
 
-    Bemærk, at du bruger filerne fra den medfølgende `common`-mappe, som opsætter dit miljø og håndterer download af data.
+    Bemærk, at du bruger filerne fra den medfølgende `common` mappe, som opsætter dit miljø og håndterer download af dataene.
 
 2. Undersøg derefter dataene som en dataframe ved at kalde `load_data()` og `head()`:
 
@@ -132,7 +132,7 @@ Lad os komme i gang med at oprette en tidsseriemodel for at forudsige fremtidigt
     energy.head()
     ```
 
-    Du kan se, at der er to kolonner, der repræsenterer dato og forbrug:
+    Du kan se, at der er to kolonner, som repræsenterer dato og elforbrug:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Lad os komme i gang med at oprette en tidsseriemodel for at forudsige fremtidigt
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Nu, plot dataene ved at kalde `plot()`:
+3. Afbild nu dataene ved at kalde `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Lad os komme i gang med at oprette en tidsseriemodel for at forudsige fremtidigt
     plt.show()
     ```
 
-    ![energiplot](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![plot over energiforbrug](../../../../translated_images/da/energy-plot.5fdac3f397a910bc.webp)
 
-4. Nu, plot den første uge af juli 2014 ved at angive den som input til `energy` i `[fra dato]: [til dato]`-mønsteret:
+4. Afbild nu den første uge i juli 2014 ved at angive den som input til `energy` i `[from date]: [to date]` formatet:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,29 +162,31 @@ Lad os komme i gang med at oprette en tidsseriemodel for at forudsige fremtidigt
     plt.show()
     ```
 
-    ![juli](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![juli](../../../../translated_images/da/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Et smukt plot! Tag et kig på disse plots og se, om du kan bestemme nogle af de karakteristika, der er nævnt ovenfor. Hvad kan vi udlede ved at visualisere dataene?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-I den næste lektion vil du oprette en ARIMA-model for at lave nogle forudsigelser.
+I næste lektion opretter du en ARIMA-model for at lave prognoser.
 
 ---
 
 ## 🚀Udfordring
 
-Lav en liste over alle de industrier og områder, du kan komme i tanke om, der ville drage fordel af tidsserieforudsigelse. Kan du tænke på en anvendelse af disse teknikker inden for kunst? Inden for økonometrik? Økologi? Detailhandel? Industri? Finans? Hvor ellers?
+Lav en liste over alle de brancher og undersøgelsesområder, du kan komme i tanke om, som kunne have gavn af tidsserieprognoser. Kan du komme i tanke om anvendelser af disse teknikker inden for kunst? Økonometri? Økologi? Detailhandel? Industri? Finans? Hvor ellers?
 
-## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Selvom vi ikke dækker dem her, bruges neurale netværk nogle gange til at forbedre klassiske metoder til tidsserieforudsigelse. Læs mere om dem [i denne artikel](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Selvom vi ikke gennemgår dem her, bruges neurale netværk nogle gange til at forbedre klassiske metoder til tidsserieprognoser. Læs mere om dem [i denne artikel](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Opgave
 
-[Visualiser flere tidsserier](assignment.md)
+[Visualisér flere tidsserier](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

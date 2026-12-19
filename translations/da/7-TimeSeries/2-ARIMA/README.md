@@ -1,44 +1,44 @@
 # Tidsserieprognoser med ARIMA
 
-I den forrige lektion lærte du lidt om tidsserieprognoser og indlæste et datasæt, der viser udsving i elektrisk belastning over en tidsperiode.
+I den forrige lektion lærte du lidt om tidsserieprognoser og indlæste et datasæt, der viser udsvingene i den elektriske belastning over en periode.
 
-[![Introduktion til ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduktion til ARIMA")
+[![Introduktion til ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Klik på billedet ovenfor for en video: En kort introduktion til ARIMA-modeller. Eksemplet er lavet i R, men konceptet er universelt.
+> 🎥 Klik på billedet ovenfor for at se en video: En kort introduktion til ARIMA-modeller. Eksemplet er lavet i R, men begreberne er universelle.
 
-## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Introduktion
 
-I denne lektion vil du lære en specifik metode til at bygge modeller med [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA-modeller er særligt velegnede til at tilpasse data, der viser [ikke-stationaritet](https://wikipedia.org/wiki/Stationary_process).
+I denne lektion vil du opdage en bestemt måde at bygge modeller med [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). ARIMA-modeller er særligt velegnede til at tilpasse data, der udviser [ikke-stationaritet](https://wikipedia.org/wiki/Stationary_process).
 
 ## Generelle begreber
 
-For at kunne arbejde med ARIMA er der nogle begreber, du skal kende til:
+For at kunne arbejde med ARIMA er der nogle begreber, du skal kende:
 
-- 🎓 **Stationaritet**. Fra et statistisk perspektiv refererer stationaritet til data, hvis fordeling ikke ændrer sig, når den forskydes i tid. Ikke-stationære data viser derimod udsving på grund af tendenser, som skal transformeres for at kunne analyseres. Sæsonvariationer kan for eksempel introducere udsving i data og kan fjernes ved en proces kaldet 'sæsonmæssig differencering'.
+- 🎓 **Stationaritet**. I statistisk sammenhæng henviser stationaritet til data, hvis fordeling ikke ændres, når dataene forskydes i tid. Ikke-stationære data viser altså udsving på grund af tendenser, som skal transformeres for at kunne analyseres. Sæsonudsving kan for eksempel skabe udsving i dataene og kan fjernes ved hjælp af en proces kaldet 'sæsondifferensiering'.
 
-- 🎓 **[Differencering](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Differencering af data, igen fra et statistisk perspektiv, refererer til processen med at transformere ikke-stationære data for at gøre dem stationære ved at fjerne deres ikke-konstante tendens. "Differencering fjerner ændringer i niveauet af en tidsserie, eliminerer tendens og sæsonvariation og stabiliserer dermed gennemsnittet af tidsserien." [Papir af Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Differensdannelse](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Differensdannelse af data henviser, igen i statistisk sammenhæng, til processen med at transformere ikke-stationære data til stationære data ved at fjerne den ikke-konstante tendens. "Differensdannelse fjerner ændringer i niveauet for en tidsserie, eliminerer tendens og sæsonudsving og stabiliserer dermed tidsseriens middelværdi." [Artikel af Shixiong m.fl.](https://arxiv.org/abs/1904.07632)
 
-## ARIMA i konteksten af tidsserier
+## ARIMA i forbindelse med tidsserier
 
-Lad os pakke ARIMA's dele ud for bedre at forstå, hvordan det hjælper os med at modellere tidsserier og lave forudsigelser baseret på dem.
+Lad os gennemgå delene af ARIMA for bedre at forstå, hvordan modellen hjælper os med at modellere tidsserier og lave prognoser for dem.
 
-- **AR - for AutoRegressiv**. Autoregressive modeller ser, som navnet antyder, 'tilbage' i tiden for at analysere tidligere værdier i dine data og lave antagelser om dem. Disse tidligere værdier kaldes 'lags'. Et eksempel kunne være data, der viser månedlige salg af blyanter. Hver måneds salgstal ville blive betragtet som en 'udviklende variabel' i datasættet. Denne model bygges ved, at "den udviklende variabel af interesse regresseres på sine egne forsinkede (dvs. tidligere) værdier." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR – for AutoRegressive**. Autoregressive modeller ser, som navnet antyder, 'tilbage' i tiden for at analysere tidligere værdier i dine data og drage antagelser om dem. Disse tidligere værdier kaldes 'lag'. Et eksempel kunne være data, der viser det månedlige salg af blyanter. Hver måneds samlede salg betragtes som en 'udviklende variabel' i datasættet. Denne model bygges ved, at "den udviklende variabel af interesse regresseres på sine egne laggede (dvs. tidligere) værdier." [Wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - for Integreret**. I modsætning til de lignende 'ARMA'-modeller refererer 'I' i ARIMA til dens *[integrerede](https://wikipedia.org/wiki/Order_of_integration)* aspekt. Dataene bliver 'integreret', når differenceringstrin anvendes for at eliminere ikke-stationaritet.
+- **I – for Integrated**. I modsætning til de lignende 'ARMA'-modeller henviser 'I'et' i ARIMA til modellens *[integrerede](https://wikipedia.org/wiki/Order_of_integration)* aspekt. Dataene er 'integrerede', når der anvendes differensdannelse for at eliminere ikke-stationaritet.
 
-- **MA - for Glidende Gennemsnit**. Det [glidende gennemsnit](https://wikipedia.org/wiki/Moving-average_model)-aspekt af denne model refererer til outputvariablen, der bestemmes ved at observere de aktuelle og tidligere værdier af lags.
+- **MA – for Moving Average**. Modellens [glidende gennemsnits](https://wikipedia.org/wiki/Moving-average_model) aspekt henviser til outputvariablen, der bestemmes ved at observere de aktuelle og tidligere lagværdier.
 
-Kort sagt: ARIMA bruges til at få en model til at passe så tæt som muligt til den særlige form for tidsseriedata.
+Kort sagt bruges ARIMA til at tilpasse en model så tæt som muligt til den særlige form for tidsseriedata.
 
-## Øvelse - byg en ARIMA-model
+## Øvelse – byg en ARIMA-model
 
-Åbn [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working)-mappen i denne lektion og find filen [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Åbn mappen [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) i denne lektion, og find filen [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Kør notebooken for at indlæse Python-biblioteket `statsmodels`; du skal bruge dette til ARIMA-modeller.
+1. Kør notesbogen for at indlæse `statsmodels` Python-biblioteket; du skal bruge det til ARIMA-modeller.
 
-1. Indlæs nødvendige biblioteker.
+1. Indlæs de nødvendige biblioteker
 
 1. Indlæs nu flere biblioteker, der er nyttige til at plotte data:
 
@@ -63,14 +63,14 @@ Kort sagt: ARIMA bruges til at få en model til at passe så tæt som muligt til
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Indlæs data fra filen `/data/energy.csv` i en Pandas dataframe og kig på det:
+1. Indlæs dataene fra `/data/energy.csv` filen i en Pandas-dataramme, og tag et kig:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Plot alle tilgængelige energidata fra januar 2012 til december 2014. Der bør ikke være nogen overraskelser, da vi så disse data i den sidste lektion:
+1. Plot alle de tilgængelige energidata fra januar 2012 til december 2014. Der burde ikke være nogen overraskelser, da vi så disse data i den forrige lektion:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Kort sagt: ARIMA bruges til at få en model til at passe så tæt som muligt til
     plt.show()
     ```
 
-    Nu skal vi bygge en model!
+    Lad os nu bygge en model!
 
 ### Opret trænings- og testdatasæt
 
-Nu er dine data indlæst, så du kan opdele dem i trænings- og testdatasæt. Du vil træne din model på træningssættet. Som sædvanligt, efter at modellen er færdig med at træne, vil du evaluere dens nøjagtighed ved hjælp af testdatasættet. Du skal sikre dig, at testdatasættet dækker en senere periode end træningssættet for at sikre, at modellen ikke får information fra fremtidige tidsperioder.
+Opdel timemålingerne efter tid uden at blande dem. Begynd med de tidligste målinger til træning, og sammenlign derefter prognoserne med senere målinger, som endnu ikke var tilgængelige, da hver prognose blev lavet.
 
-1. Tildel en to-måneders periode fra 1. september til 31. oktober 2014 til træningssættet. Testdatasættet vil inkludere to-måneders perioden fra 1. november til 31. december 2014:
+1. Brug perioden fra 1. november til 29. december 2014 til træning. Gem de sidste 48 timer, den 30. og 31. december, til test:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Da disse data afspejler det daglige energiforbrug, er der et stærkt sæsonmønster, men forbruget ligner mest forbruget i de mere nylige dage.
-
-1. Visualiser forskellene:
+1. Visualisér forskellene:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Nu er dine data indlæst, så du kan opdele dem i trænings- og testdatasæt. Du
     plt.show()
     ```
 
-    ![trænings- og testdata](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
-
-    Derfor bør det være tilstrækkeligt at bruge et relativt lille tidsvindue til at træne dataene.
-
-    > Bemærk: Da den funktion, vi bruger til at tilpasse ARIMA-modellen, bruger in-sample validering under tilpasning, vil vi udelade valideringsdata.
+    ![trænings- og testdata](../../../../translated_images/da/train-test.8928d14e5b91fc94.webp)
 
 ### Forbered dataene til træning
 
-Nu skal du forberede dataene til træning ved at udføre filtrering og skalering af dine data. Filtrer dit datasæt, så det kun inkluderer de nødvendige tidsperioder og kolonner, og skaler dataene for at sikre, at de projiceres i intervallet 0,1.
+Nu skal du forberede dataene til træning ved at filtrere og skalere dem. Filtrér datasættet, så det kun indeholder de tidsperioder og kolonner, du har brug for, og skalér dataene, så de afbildes i intervallet 0,1.
 
-1. Filtrer det originale datasæt, så det kun inkluderer de nævnte tidsperioder pr. sæt og kun inkluderer den nødvendige kolonne 'load' plus datoen:
+1. Filtrér det oprindelige datasæt, så det kun omfatter de ovennævnte tidsperioder for hvert sæt og kun den nødvendige kolonne 'load' samt datoen:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Nu skal du forberede dataene til træning ved at udføre filtrering og skalering
     print('Test data shape: ', test.shape)
     ```
 
-    Du kan se formen af dataene:
+    Du kan se dataenes form:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. Skaler dataene til at være i intervallet (0, 1).
+1. Skalér dataene, så de ligger i intervallet (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Nu skal du forberede dataene til træning ved at udføre filtrering og skalering
     train.head(10)
     ```
 
-1. Visualiser de originale vs. skalerede data:
+1. Visualisér de oprindelige data sammenlignet med de skalerede data:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,40 +142,40 @@ Nu skal du forberede dataene til træning ved at udføre filtrering og skalering
     plt.show()
     ```
 
-    ![original](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![oprindelige](../../../../translated_images/da/original.b2b15efe0ce92b87.webp)
 
-    > De originale data
+    > The original data
 
-    ![skaleret](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/da/scaled.e35258ca5cd3d43f.webp)
 
-    > De skalerede data
+    > The scaled data
 
-1. Nu hvor du har kalibreret de skalerede data, kan du skalere testdataene:
+1. Nu, hvor du har kalibreret de skalerede data, kan du skalere testdataene:
 
     ```python
     test['load'] = scaler.transform(test)
     test.head()
     ```
 
-### Implementer ARIMA
+### Implementér ARIMA
 
-Det er tid til at implementere ARIMA! Du vil nu bruge `statsmodels`-biblioteket, som du installerede tidligere.
+Det er tid til at implementere ARIMA! Du skal nu bruge `statsmodels` biblioteket, som du installerede tidligere.
 
-Nu skal du følge flere trin:
+Nu skal du følge flere trin
 
-   1. Definer modellen ved at kalde `SARIMAX()` og angive modelparametrene: p-, d- og q-parametre samt P-, D- og Q-parametre.
-   2. Forbered modellen til træningsdataene ved at kalde funktionen `fit()`.
-   3. Lav forudsigelser ved at kalde funktionen `forecast()` og angive antallet af trin (horisonten), der skal forudsiges.
+   1. Definér modellen ved at kalde `SARIMAX()` og angive modelparametrene: parametrene p, d og q samt parametrene P, D og Q.
+   2. Forbered modellen til træningsdataene ved at kalde funktionen fit() .
+   3. Lav forudsigelser ved at kalde funktionen `forecast()` og angive antallet af trin (for `horizon`) prognosen.
 
-> 🎓 Hvad er alle disse parametre til? I en ARIMA-model er der 3 parametre, der bruges til at hjælpe med at modellere de vigtigste aspekter af en tidsserie: sæsonvariation, tendens og støj. Disse parametre er:
+> 🎓 Hvad bruges alle disse parametre til? I en ARIMA-model er der 3 parametre, som hjælper med at modellere de vigtigste aspekter af en tidsserie: sæsonudsving, tendens og støj. Parametrene er:
 
-`p`: parameteren, der er forbundet med den autoregressive del af modellen, som inkorporerer *tidligere* værdier.  
-`d`: parameteren, der er forbundet med den integrerede del af modellen, som påvirker mængden af *differencering* (🎓 husk differencering 👆?) der skal anvendes på en tidsserie.  
-`q`: parameteren, der er forbundet med den glidende gennemsnitsdel af modellen.
+`p`: parameteren, der er knyttet til modellens autoregressive aspekt, og som inddrager *tidligere* værdier.
+`d`: parameteren, der er knyttet til modellens integrerede del, og som påvirker omfanget af *differensdannelse* (🎓 Husk differensdannelse 👆?) der skal anvendes på en tidsserie.
+`q`: parameteren, der er knyttet til modellens glidende gennemsnitsdel.
 
-> Bemærk: Hvis dine data har en sæsonmæssig komponent - hvilket disse data har - bruger vi en sæsonmæssig ARIMA-model (SARIMA). I så fald skal du bruge et andet sæt parametre: `P`, `D` og `Q`, som beskriver de samme associationer som `p`, `d` og `q`, men svarer til de sæsonmæssige komponenter i modellen.
+> Bemærk: Hvis dine data har et sæsonpræget aspekt – hvilket disse data har – bruger vi en sæsonbestemt ARIMA-model (SARIMA). I så fald skal du bruge et andet sæt parametre: `P`, `D`, og `Q` som beskriver de samme sammenhænge som `p`, `d`, og `q`, men svarer til modellens sæsonkomponenter.
 
-1. Start med at indstille din foretrukne horisontværdi. Lad os prøve 3 timer:
+1. Start med at angive din foretrukne prognosehorisont. Lad os prøve 3 timer:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Nu skal du følge flere trin:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Det kan være udfordrende at vælge de bedste værdier for en ARIMA-models parametre, da det er noget subjektivt og tidskrævende. Du kan overveje at bruge en `auto_arima()`-funktion fra [`pyramid`-biblioteket](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Det kan være vanskeligt at vælge de bedste værdier for parametrene i en ARIMA-model, da det til en vis grad er subjektivt og tidskrævende. Du kan overveje at bruge en `auto_arima()` funktion fra [`pyramid` biblioteket](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Prøv for nu nogle manuelle valg for at finde en god model.
+1. Prøv indtil videre nogle manuelle valg for at finde en god model.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Nu skal du følge flere trin:
     print(results.summary())
     ```
 
-    En tabel med resultater udskrives.
+    En resultattabel udskrives.
 
 Du har bygget din første model! Nu skal vi finde en måde at evaluere den på.
 
-### Evaluer din model
+### Evaluér din model
 
-For at evaluere din model kan du udføre den såkaldte `walk forward`-validering. I praksis bliver tidsseriemodeller gen-trænet hver gang nye data bliver tilgængelige. Dette giver modellen mulighed for at lave den bedste forudsigelse på hvert tidspunkt.
+Resuméet ovenfor beskriver et fit til træningsdataene. Brug **evaluering med fremadskridende vindue**. Løkken nedenfor tilpasser en model til de seneste 720 timemålinger og forudsiger de næste tre timer, før nogen af deres belastningsværdier er kendt.
 
-Startende fra begyndelsen af tidsserien, træner du modellen på træningsdatasættet. Derefter laver du en forudsigelse for det næste tidspunkt. Forudsigelsen evalueres mod den kendte værdi. Træningssættet udvides derefter til at inkludere den kendte værdi, og processen gentages.
+Efter hver prognose tilføjes kun den først observerede nye belastningsværdi, og den ældste måling fjernes. Den næste prognose begynder en time senere, ikke tre timer senere. På den måde bevares træningsvinduets størrelse, selvom det tager tid at tilpasse modellen igen ved hvert trin.
 
-> Bemærk: Du bør holde træningssættets vindue fast for mere effektiv træning, så hver gang du tilføjer en ny observation til træningssættet, fjerner du observationen fra begyndelsen af sættet.
-
-Denne proces giver en mere robust estimering af, hvordan modellen vil præstere i praksis. Dog kommer det med den beregningsmæssige omkostning ved at skabe så mange modeller. Dette er acceptabelt, hvis dataene er små eller modellen er simpel, men kan være et problem i stor skala.
-
-Walk-forward validering er guldstandarden for evaluering af tidsseriemodeller og anbefales til dine egne projekter.
-
-1. Først, opret et testdatapunkt for hvert HORIZON-trin.
+1. Opret først et testdatapunkt for hvert HORIZON-trin.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | belastning | belastning+1 | belastning+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Walk-forward validering er guldstandarden for evaluering af tidsseriemodeller og
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Dataene forskydes horisontalt i henhold til deres horisontpunkt.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Lav forudsigelser på dine testdata ved hjælp af denne glidende vinduesmetode i en løkke på størrelse med testdatasættets længde:
+1. Lav forudsigelser for dine testdata ved hjælp af denne tilgang med et glidende vindue i en løkke med samme længde som testdataene:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Walk-forward validering er guldstandarden for evaluering af tidsseriemodeller og
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Du kan se træningen foregå:
+    Du kan følge med i træningen:
 
     ```output
     2014-12-30 00:00:00
@@ -295,8 +283,8 @@ Walk-forward validering er guldstandarden for evaluering af tidsseriemodeller og
     eval_df.head()
     ```
 
-    Output  
-    |     |            | timestamp | h   | prediction | actual   |
+    Output
+    |     |            | tidsstempel | t   | forudsigelse | faktisk   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,17 +292,20 @@ Walk-forward validering er guldstandarden for evaluering af tidsseriemodeller og
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Observer forudsigelsen af den timelige data sammenlignet med den faktiske belastning. Hvor nøjagtig er den?
 
-### Tjek modellens nøjagtighed
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Tjek nøjagtigheden af din model ved at teste dens gennemsnitlige absolutte procentfejl (MAPE) over alle forudsigelserne.
+### Kontrollér modellens nøjagtighed
+
+Kontrollér modellens nøjagtighed ved at teste dens gennemsnitlige absolutte procentvise fejl (MAPE) for alle forudsigelserne.
+
 > **🧮 Vis mig matematikken**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/da/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) bruges til at vise forudsigelsesnøjagtighed som et forhold defineret af ovenstående formel. Forskellen mellem faktisk og forudsagt deles med den faktiske værdi. "Den absolutte værdi i denne beregning summeres for hvert forudsagt tidspunkt og deles med antallet af tilpassede punkter n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Udtryk ligningen i kode:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) bruges til at vise forudsigelsesnøjagtigheden som et forholdstal, der er defineret af formlen ovenfor. Forskellen mellem den faktiske<sub>t</sub> og den forudsagte<sub>t</sub> divideres med den faktiske<sub>t</sub>. "Den absolutte værdi i denne beregning summeres for hvert forudsagt tidspunkt og divideres med antallet af tilpassede punkter n." [Wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Skriv ligningen som kode:
 
     ```python
     if(HORIZON > 1):
@@ -328,9 +319,9 @@ Tjek nøjagtigheden af din model ved at teste dens gennemsnitlige absolutte proc
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE for ét trin:  0.5570581332313952 %
+    MAPE for en et-trinsprognose: 0.5570581332313952 %
 
-1. Udskriv MAPE for multi-trins prognose:
+1. Udskriv MAPE for prognosen med flere trin:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -340,12 +331,12 @@ Tjek nøjagtigheden af din model ved at teste dens gennemsnitlige absolutte proc
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Et lavt tal er bedst: husk, at en prognose med en MAPE på 10 er 10% ved siden af.
+    En lavere MAPE er bedre. Prøv som grundlinje at forudsige den senest observerede belastning for alle tre timer i hver prognose. Sammenlign dens fejl med modellens fejl for de samme testtimer, én prognosehorisont ad gangen.
 
-1. Men som altid er det nemmere at se denne type nøjagtighedsmåling visuelt, så lad os plotte det:
+1. Men som altid er det lettere at se denne type nøjagtighedsmåling visuelt, så lad os plotte den:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -356,8 +347,8 @@ Tjek nøjagtigheden af din model ved at teste dens gennemsnitlige absolutte proc
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -370,21 +361,21 @@ Tjek nøjagtigheden af din model ved at teste dens gennemsnitlige absolutte proc
     plt.show()
     ```
 
-    ![en tidsseriemodel](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![en tidsseriemodel](../../../../translated_images/da/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Et rigtig flot plot, der viser en model med god nøjagtighed. Godt arbejde!
+Hvor følger prognosen belastningen tæt, og hvor overser den en top?
 
 ---
 
 ## 🚀Udfordring
 
-Undersøg metoder til at teste nøjagtigheden af en tidsseriemodel. Vi berører MAPE i denne lektion, men er der andre metoder, du kunne bruge? Undersøg dem og annotér dem. Et nyttigt dokument kan findes [her](https://otexts.com/fpp2/accuracy.html)
+Undersøg, hvordan man kan teste nøjagtigheden af en tidsseriemodel. Vi berører MAPE i denne lektion, men findes der andre metoder, du kan bruge? Undersøg dem, og skriv noter om dem. Du kan finde et nyttigt dokument [her](https://otexts.com/fpp2/accuracy.html)
 
-## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Denne lektion berører kun det grundlæggende i tidsserieprognoser med ARIMA. Brug lidt tid på at uddybe din viden ved at undersøge [dette repository](https://microsoft.github.io/forecasting/) og dets forskellige modeltyper for at lære andre måder at bygge tidsseriemodeller på.
+Denne lektion berører kun det grundlæggende i tidsserieprognoser med ARIMA. Brug lidt tid på at uddybe din viden ved at dykke ned i [dette repository](https://microsoft.github.io/forecasting/) og dets forskellige modeltyper for at lære andre måder at opbygge tidsseriemodeller på.
 
 ## Opgave
 
@@ -392,5 +383,7 @@ Denne lektion berører kun det grundlæggende i tidsserieprognoser med ARIMA. Br
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

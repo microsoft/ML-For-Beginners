@@ -1,18 +1,20 @@
-# ML-aarteenetsintä
+# Koneoppimisen aarteenetsintä
 
 ## Ohjeet
 
-Tässä oppitunnissa opit monista tosielämän käyttötapauksista, jotka on ratkaistu klassisella koneoppimisella. Vaikka syväoppimisen, uusien tekniikoiden ja työkalujen sekä neuroverkkojen hyödyntäminen on nopeuttanut työkalujen kehittämistä näillä aloilla, klassinen koneoppiminen tämän oppimateriaalin tekniikoilla on edelleen erittäin arvokasta.
+Tällä oppitunnilla opit monista tosielämän käyttökohteista, joissa ongelmia on ratkaistu perinteisellä koneoppimisella. Syväoppimisen, tekoälyn uusien tekniikoiden ja työkalujen sekä neuroverkkojen hyödyntäminen on nopeuttanut näiden alojen työkalujen kehittämistä, mutta tämän opetussuunnitelman tekniikoita käyttävällä perinteisellä koneoppimisella on edelleen suuri arvo.
 
-Tässä tehtävässä kuvittele, että osallistut hackathoniin. Käytä oppimateriaalista oppimiasi asioita ehdottaaksesi ratkaisua klassisella koneoppimisella johonkin tämän oppitunnin aikana käsiteltyyn sektoriin liittyvään ongelmaan. Luo esitys, jossa kerrot, miten aiot toteuttaa ideasi. Lisäpisteitä saat, jos onnistut keräämään esimerkkidataa ja rakentamaan koneoppimismallin tukemaan konseptiasi!
+Kuvittele tässä tehtävässä osallistuvasi hackathoniin. Hyödynnä opetussuunnitelmassa oppimaasi ja ehdota perinteiseen koneoppimiseen perustuvaa ratkaisua jonkin tällä oppitunnilla käsitellyn alan ongelmaan. Laadi esitys, jossa kerrot, miten toteuttaisit ideasi. Saat lisäpisteitä, jos pystyt keräämään esimerkkidataa ja rakentamaan koneoppimismallin ideasi tueksi!
 
 ## Arviointikriteerit
 
-| Kriteeri | Erinomainen                                                        | Riittävä                                         | Parannettavaa          |
-| -------- | ------------------------------------------------------------------ | ----------------------------------------------- | ---------------------- |
-|          | PowerPoint-esitys on tehty - lisäpisteitä mallin rakentamisesta    | Ei-innovatiivinen, perustason esitys on tehty   | Työ on keskeneräinen   |
+| Kriteerit | Erinomainen                                                           | Riittävä                                          | Vaatii parantamista      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | PowerPoint-esitys on laadittu – mallin rakentamisesta saa lisäpisteitä | Esitys on tavanomainen ja perustasoinen, eikä siinä ole uusia ideoita | Työ on keskeneräinen |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

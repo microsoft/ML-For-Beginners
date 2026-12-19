@@ -1,16 +1,18 @@
-# Lag en regresjonsmodell
+# Opprett en regresjonsmodell
 
 ## Instruksjoner
 
-I denne leksjonen lærte du hvordan du bygger en modell ved hjelp av både lineær og polynomisk regresjon. Bruk denne kunnskapen til å finne et datasett eller bruk ett av Scikit-learns innebygde datasett for å lage en ny modell. Forklar i notatboken din hvorfor du valgte teknikken du gjorde, og demonstrer modellens nøyaktighet. Hvis den ikke er nøyaktig, forklar hvorfor.
+I denne leksjonen lærte du hvordan du bygger en modell ved hjelp av både lineær og polynomisk regresjon. Bruk denne kunnskapen til å finne et datasett eller bruke et av de innebygde datasettene i Scikit-learn for å bygge en ny modell. Forklar i notatboken hvorfor du valgte den aktuelle teknikken, og vis hvor nøyaktig modellen din er. Hvis den ikke er nøyaktig, forklar hvorfor.
 
 ## Vurderingskriterier
 
-| Kriterier | Eksemplarisk                                               | Tilfredsstillende          | Trenger forbedring             |
-| --------- | ---------------------------------------------------------- | -------------------------- | ------------------------------ |
-|           | presenterer en fullstendig notatbok med en godt dokumentert løsning | løsningen er ufullstendig  | løsningen er mangelfull eller feilaktig |
+| Kriterier | Fremragende                                                    | Tilstrekkelig                   | Trenger forbedring               |
+| -------- | ------------------------------------------------------------ | -------------------------- | ------------------------------- |
+|          | presenterer en komplett notatbok med en godt dokumentert løsning | løsningen er ufullstendig | løsningen har feil eller mangler |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

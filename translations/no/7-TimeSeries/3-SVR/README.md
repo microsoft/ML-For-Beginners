@@ -1,32 +1,32 @@
-# Tidsserieprognoser med Support Vector Regressor
+# Tidsserieprognoser med støttevektorregresjon
 
-I forrige leksjon lærte du hvordan du bruker ARIMA-modellen til å lage tidsserieprediksjoner. Nå skal vi se på Support Vector Regressor-modellen, som er en regresjonsmodell brukt til å forutsi kontinuerlige data.
+I forrige leksjon lærte du hvordan du bruker ARIMA-modellen til å lage tidsserieprognoser. Nå skal du se nærmere på støttevektorregresjonsmodellen, en regresjonsmodell som brukes til å forutsi kontinuerlige data.
 
-## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/) 
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
-## Introduksjon
+## Innledning
 
-I denne leksjonen vil du oppdage en spesifikk måte å bygge modeller med [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) for regresjon, eller **SVR: Support Vector Regressor**. 
+I denne leksjonen skal du utforske en bestemt måte å bygge modeller på med [**SVM**: **S**tøtte **V**ektor **M**askin](https://en.wikipedia.org/wiki/Support-vector_machine) for regresjon, eller **SVR: støttevektorregresjon**. 
 
-### SVR i konteksten av tidsserier [^1]
+### SVR i sammenheng med tidsserier [^1]
 
-Før du forstår viktigheten av SVR i tidsserieprediksjon, er det noen viktige konsepter du bør kjenne til:
+Før du forstår hvor viktig SVR er for tidsserieprognoser, er her noen viktige begreper du bør kjenne til:
 
-- **Regresjon:** En overvåket læringsteknikk for å forutsi kontinuerlige verdier basert på et gitt sett med input. Ideen er å tilpasse en kurve (eller linje) i funksjonsrommet som har flest mulig datapunkter. [Klikk her](https://en.wikipedia.org/wiki/Regression_analysis) for mer informasjon.
-- **Support Vector Machine (SVM):** En type overvåket maskinlæringsmodell brukt til klassifisering, regresjon og deteksjon av avvik. Modellen er et hyperplan i funksjonsrommet, som i tilfelle klassifisering fungerer som en grense, og i tilfelle regresjon fungerer som den beste tilpassede linjen. I SVM brukes vanligvis en Kernel-funksjon for å transformere datasettet til et rom med høyere dimensjoner, slik at de blir lettere separerbare. [Klikk her](https://en.wikipedia.org/wiki/Support-vector_machine) for mer informasjon om SVM.
-- **Support Vector Regressor (SVR):** En type SVM som finner den beste tilpassede linjen (som i tilfelle SVM er et hyperplan) som har flest mulig datapunkter.
+- **Regresjon:** En overvåket læringsteknikk for å forutsi kontinuerlige verdier ut fra et gitt sett med inndata. Tanken er å tilpasse en kurve (eller linje) i funksjonsrommet som har flest mulig datapunkter. [Klikk her](https://en.wikipedia.org/wiki/Regression_analysis) for mer informasjon.
+- **Støttevektormaskin (SVM):** En type overvåket maskinlæringsmodell som brukes til klassifisering, regresjon og deteksjon av uteliggere. Modellen er et hyperplan i funksjonsrommet, som ved klassifisering fungerer som en grense og ved regresjon som den best tilpassede linjen. I SVM brukes det vanligvis en kjernefunksjon til å transformere datasettet til et rom med flere dimensjoner, slik at punktene lettere kan skilles fra hverandre. [Klikk her](https://en.wikipedia.org/wiki/Support-vector_machine) for mer informasjon om SVM-er.
+- **Støttevektorregresjon (SVR):** En type SVM som finner linjen som passer best (som i SVM er et hyperplan) som har flest mulig datapunkter.
 
 ### Hvorfor SVR? [^1]
 
-I forrige leksjon lærte du om ARIMA, som er en svært vellykket statistisk lineær metode for å forutsi tidsseriedata. Men i mange tilfeller har tidsseriedata *ikke-linearitet*, som ikke kan modelleres av lineære metoder. I slike tilfeller gjør SVMs evne til å ta hensyn til ikke-linearitet i dataene for regresjonsoppgaver SVR vellykket i tidsserieprognoser.
+I forrige leksjon lærte du om ARIMA, en svært vellykket statistisk lineær metode for å lage prognoser for tidsseriedata. Tidsseriedata er imidlertid ofte *ikke-lineære*, og kan derfor ikke modelleres med lineære modeller. I slike tilfeller gjør SVMs evne til å håndtere ikke-linearitet i data ved regresjonsoppgaver SVR godt egnet til tidsserieprognoser.
 
-## Øvelse - bygg en SVR-modell
+## Øvelse – bygg en SVR-modell
 
-De første stegene for datapreparering er de samme som i forrige leksjon om [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+De første trinnene i dataforberedelsen er de samme som i forrige leksjon om [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Åpne [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working)-mappen i denne leksjonen og finn [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb)-filen.[^2]
+Åpne [_/arbeids_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) mappen i denne leksjonen, og finn [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) filen.[^2]
 
-1. Kjør notebooken og importer de nødvendige bibliotekene: [^2]
+1. Kjør notatboken og importer de nødvendige bibliotekene:  [^2]
 
    ```python
    import sys
@@ -47,7 +47,7 @@ De første stegene for datapreparering er de samme som i forrige leksjon om [ARI
    from common.utils import load_data, mape
    ```
 
-2. Last inn dataene fra `/data/energy.csv`-filen til en Pandas-datastruktur og se på dem: [^2]
+2. Last inn dataene fra `/data/energy.csv` filen i en Pandas-dataramme, og ta en titt:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
@@ -62,15 +62,15 @@ De første stegene for datapreparering er de samme som i forrige leksjon om [ARI
    plt.show()
    ```
 
-   ![full data](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![hele datasettet](../../../../translated_images/no/full-data.a82ec9957e580e97.webp)
 
-   Nå skal vi bygge vår SVR-modell.
+   Nå skal vi bygge SVR-modellen vår.
 
 ### Opprett trenings- og testdatasett
 
-Nå er dataene dine lastet inn, så du kan dele dem opp i trenings- og testsett. Deretter vil du omforme dataene for å lage et tidsstegbasert datasett som vil være nødvendig for SVR. Du vil trene modellen på treningssettet. Etter at modellen er ferdig trent, vil du evaluere dens nøyaktighet på treningssettet, testsettet og deretter hele datasettet for å se den generelle ytelsen. Du må sørge for at testsettet dekker en senere tidsperiode enn treningssettet for å sikre at modellen ikke får informasjon fra fremtidige tidsperioder [^2] (en situasjon kjent som *Overfitting*).
+Del opp timeavlesningene kronologisk før du oppretter inndatavinduene. Tren på de tidligere avlesningene, og test på de senere. Hvis avlesningene stokkes før delingen, kan modellen lære fra datoer som fortsatt lå i framtiden da prognosen skulle ha blitt laget. [^2]
 
-1. Tildel en to-måneders periode fra 1. september til 31. oktober 2014 til treningssettet. Testsettet vil inkludere to-måneders perioden fra 1. november til 31. desember 2014: [^2]
+1. Bruk perioden fra 1. november til og med 29. desember 2014 til trening. Hold av de siste 48 timene, 30. og 31. desember, til testing: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
@@ -88,13 +88,15 @@ Nå er dataene dine lastet inn, så du kan dele dem opp i trenings- og testsett.
    plt.show()
    ```
 
-   ![training and testing data](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![trenings- og testdata](../../../../translated_images/no/train-test.ead0cecbfc341921.webp)
 
-### Forbered dataene for trening
 
-Nå må du forberede dataene for trening ved å filtrere og skalere dataene dine. Filtrer datasettet for kun å inkludere de tidsperiodene og kolonnene du trenger, og skaler for å sikre at dataene projiseres i intervallet 0,1.
 
-1. Filtrer det originale datasettet for kun å inkludere de nevnte tidsperiodene per sett og kun inkludere den nødvendige kolonnen 'load' pluss datoen: [^2]
+### Forbered dataene til trening
+
+Nå må du forberede dataene til trening ved å filtrere og skalere dem. Filtrer datasettet slik at det bare inneholder tidsperiodene og kolonnene du trenger, og skaler dataene slik at de ligger i intervallet 0 til 1.
+
+1. Filtrer det opprinnelige datasettet slik at hvert delsett bare inneholder de nevnte tidsperiodene og den nødvendige kolonnen «load», i tillegg til datoen: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,14 +111,14 @@ Nå må du forberede dataene for trening ved å filtrere og skalere dataene dine
    Test data shape:  (48, 1)
    ```
    
-2. Skaler treningsdataene til å være i området (0, 1): [^2]
+2. Skaler treningsdataene slik at verdiene ligger i området (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Nå skalerer du testdataene: [^2]
+4. Skaler nå testdataene: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
@@ -124,7 +126,7 @@ Nå må du forberede dataene for trening ved å filtrere og skalere dataene dine
 
 ### Opprett data med tidssteg [^1]
 
-For SVR transformerer du inputdataene til formen `[batch, timesteps]`. Så du omformer de eksisterende `train_data` og `test_data` slik at det er en ny dimensjon som refererer til tidsstegene. 
+For SVR transformerer du inndataene til formen `[batch, timesteps]`. Du omformer altså de eksisterende `train_data` og `test_data` slik at det legges til en ny dimensjon som viser til tidsstegene. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-For dette eksempelet tar vi `timesteps = 5`. Så input til modellen er dataene for de første 4 tidsstegene, og output vil være dataene for det 5. tidssteget.
+I dette eksemplet bruker vi `timesteps = 5`. Inndataene til modellen blir dermed dataene for de første fire tidsstegene, og utdataene blir dataene for det femte tidssteget.
 
 ```python
 timesteps=5
 ```
 
-Konverter treningsdata til 2D tensor ved hjelp av nested list comprehension:
+Konverter treningsdataene til en 2D-tensor ved hjelp av nestede listeuttrykk:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Konverter testdata til 2D tensor:
+Konverter testdataene til en 2D-tensor:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Velg input og output fra trenings- og testdata:
+ Velg inndata og utdata fra trenings- og testdataene:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,11 +179,11 @@ print(x_test.shape, y_test.shape)
 
 ### Implementer SVR [^1]
 
-Nå er det på tide å implementere SVR. For å lese mer om denne implementeringen, kan du referere til [denne dokumentasjonen](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). For vår implementering følger vi disse stegene:
+Nå er det på tide å implementere SVR. Du finner mer informasjon om denne implementasjonen i [denne dokumentasjonen](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). I implementasjonen følger vi disse trinnene:
 
-  1. Definer modellen ved å kalle `SVR()` og sende inn modellens hyperparametere: kernel, gamma, c og epsilon
-  2. Forbered modellen for treningsdataene ved å kalle funksjonen `fit()`
-  3. Lag prediksjoner ved å kalle funksjonen `predict()`
+  1. Definer modellen ved å kalle `SVR()` og angi modellens hyperparametere: kernel, gamma, c og epsilon
+  2. Klargjør modellen for treningsdataene ved å kalle `fit()` funksjonen
+  3. Lag prediksjoner ved å kalle `predict()` funksjonen
 
 Nå oppretter vi en SVR-modell. Her bruker vi [RBF-kjernen](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), og setter hyperparameterne gamma, C og epsilon til henholdsvis 0.5, 10 og 0.05.
 
@@ -189,7 +191,7 @@ Nå oppretter vi en SVR-modell. Her bruker vi [RBF-kjernen](https://scikit-learn
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Tren modellen på treningsdata [^1]
+#### Tilpass modellen til treningsdataene [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Lag modellprediksjoner [^1]
+#### Lag prediksjoner med modellen [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Du har bygget din SVR! Nå må vi evaluere den.
+`y_train_pred` inneholder tilpassede verdier: prediksjoner for de samme vinduene som modellen lærte fra. `y_test_pred` inneholder 44 separate prognoser én time fram i tid. Hver prognose bruker de fire foregående **observerte** lastverdiene, så dette er ikke én enkelt prognose 44 timer fram i tid.
 
-### Evaluer modellen din [^1]
+### Evaluer modellen [^1]
 
-For evaluering skal vi først skalere dataene tilbake til vår originale skala. Deretter, for å sjekke ytelsen, skal vi plotte den originale og predikerte tidsserien, og også skrive ut MAPE-resultatet.
+Først skalerer vi dataene tilbake til den opprinnelige skalaen. Deretter vurderer vi ytelsen ved å plotte den opprinnelige tidsserien og den predikerte tidsserien, og skriver også ut MAPE-resultatet.
 
-Skaler den predikerte og originale outputen:
+Skaler de predikerte og opprinnelige utdataene tilbake:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Sjekk modellens ytelse på trenings- og testdata [^1]
+#### Kontroller modellens ytelse på trenings- og testdataene [^1]
 
-Vi henter tidsstemplene fra datasettet for å vise på x-aksen i vårt plot. Merk at vi bruker de første ```timesteps-1``` verdiene som input for den første outputen, så tidsstemplene for outputen vil starte etter det.
+Vi henter tidsstemplene fra datasettet, slik at de vises på x-aksen i plottet. Merk at vi bruker de første ```timesteps-1``` verdiene som inndata for den første utverdien, så tidsstemplene for utdataene begynner etter disse.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Plot prediksjonene for treningsdata:
+Plott prediksjonene for treningsdataene:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![training data prediction](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![prediksjon for treningsdata](../../../../translated_images/no/train-data-predict.3c4ef4e78553104f.webp)
 
-Skriv ut MAPE for treningsdata
+Skriv ut MAPE for treningsdataene
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Plot prediksjonene for testdata
+Plott prediksjonene for testdataene
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![testing data prediction](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![prediksjon for testdata](../../../../translated_images/no/test-data-predict.8afc47ee7e52874f.webp)
 
-Skriv ut MAPE for testdata
+Skriv ut MAPE for testdataene
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Du har et veldig godt resultat på testdatasettet!
+Ville det fungert like bra å bare forutsi den nyeste lastverdien? Bruk den fjerde lastverdien i hvert testvindu til å forutsi den femte. Sammenlign MAPE for denne grunnlinjen med SVR-modellens MAPE for de samme 44 testtimene, målt i de opprinnelige lastenhetene.
 
-### Sjekk modellens ytelse på hele datasettet [^1]
+### Kontroller modellens ytelse på hele datasettet [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![full data prediction](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![prediksjon for hele datasettet](../../../../translated_images/no/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Veldig fine plott som viser en modell med god nøyaktighet. Bra jobbet!
+
+
+Plottet for hele tidsserien gjør det lettere å oppdage perioder der modellen ikke fanger opp endringer i lasten. MAPE-en omfatter treningsdata, så bruk den separate testverdien for å vurdere hvor godt modellen forutsa de senere timene.
 
 ---
 
 ## 🚀Utfordring
 
-- Prøv å justere hyperparameterne (gamma, C, epsilon) mens du oppretter modellen og evaluer på dataene for å se hvilke sett med hyperparametere som gir de beste resultatene på testdataene. For å lære mer om disse hyperparameterne, kan du referere til dokumentet [her](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Prøv å bruke forskjellige kjernefunksjoner for modellen og analyser deres ytelse på datasettet. Et nyttig dokument kan finnes [her](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Prøv å bruke forskjellige verdier for `timesteps` for modellen for å se tilbake og lage prediksjoner.
+- For å prøve ulike innstillinger kan du reservere den siste delen av treningsperioden til validering. Tilpass modellen til den tidligere delen, og bruk valideringstimene til å velge gamma, C og epsilon. Behold testperioden til en avsluttende kontroll etter at du har valgt innstillingene. [Les mer om disse hyperparameterne](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Prøv ulike kjernefunksjoner i modellen, og analyser hvordan de fungerer på datasettet. Du finner et nyttig dokument [her](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Prøv ulike verdier for `timesteps` som modellen kan bruke til å se tilbake når den lager prediksjoner.
 
-## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Gjennomgang & Selvstudie
+## Gjennomgang og selvstudium
 
-Denne leksjonen var en introduksjon til bruken av SVR for tidsserieprognoser. For å lese mer om SVR, kan du referere til [denne bloggen](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Denne [dokumentasjonen på scikit-learn](https://scikit-learn.org/stable/modules/svm.html) gir en mer omfattende forklaring om SVM generelt, [SVR](https://scikit-learn.org/stable/modules/svm.html#regression) og også andre implementeringsdetaljer som de forskjellige [kjernefunksjonene](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) som kan brukes, og deres parametere.
+Denne leksjonen introduserte bruken av SVR til tidsserieprognoser. Hvis du vil lese mer om SVR, kan du se [dette blogginnlegget](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Denne [dokumentasjonen for scikit-learn](https://scikit-learn.org/stable/modules/svm.html) gir en grundigere forklaring av SVM-er generelt, [SVR-er](https://scikit-learn.org/stable/modules/svm.html#regression) og andre implementasjonsdetaljer, for eksempel de ulike [kjernefunksjonene](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) som kan brukes, og parameterne deres.
 
 ## Oppgave
 
 [En ny SVR-modell](assignment.md)
 
-## Krediteringer
 
-[^1]: Teksten, koden og outputen i denne seksjonen ble bidratt av [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Teksten, koden og outputen i denne seksjonen ble hentet fra [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+## Bidragsytere
+
+
+[^1]: Teksten, koden og resultatene i denne delen er laget av [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Teksten, koden og resultatene i denne delen er hentet fra [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

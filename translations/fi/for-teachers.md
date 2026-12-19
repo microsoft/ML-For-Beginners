@@ -1,26 +1,28 @@
-## Kouluttajille
+## Opettajille
 
-Haluaisitko käyttää tätä opetussuunnitelmaa luokassasi? Ole hyvä vain!
+Haluaisitko käyttää tätä opetussuunnitelmaa opetuksessasi? Käytä sitä toki!
 
-Itse asiassa voit käyttää sitä myös GitHubin sisällä käyttämällä GitHub Classroomia.
+Voit itse asiassa käyttää sitä suoraan GitHubissa GitHub Classroomin avulla.
 
-Tehdäksesi niin, haarauta tämä repo. Sinun täytyy luoda repo jokaiselle oppitunnille, joten sinun täytyy erotella jokainen kansio omaksi repoksi. Näin [GitHub Classroom](https://classroom.github.com/classrooms) voi noutaa jokaisen oppitunnin erikseen.
+Tee se haarukoimalla tämä repo. Tarvitset jokaiselle oppitunnille oman repon, joten sinun täytyy purkaa kukin kansio erilliseksi repoksi. Näin [GitHub Classroom](https://classroom.github.com/classrooms) voi ottaa jokaisen oppitunnin käyttöön erikseen. 
 
-Nämä [täydelliset ohjeet](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) antavat sinulle käsityksen siitä, miten luoda oma luokkasi.
+Nämä [kattavat ohjeet](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) auttavat sinua hahmottamaan, miten luokkahuoneesi otetaan käyttöön.
 
-## Käyttämällä repoa sellaisenaan
+## Repon käyttäminen sellaisenaan
 
-Jos haluat käyttää tätä repoa sellaisenaan ilman GitHub Classroomin käyttöä, sekin onnistuu. Sinun täytyy vain viestiä opiskelijoillesi, mitä oppituntia yhdessä työstätte.
+Jos haluat käyttää tätä repoa sellaisenaan ilman GitHub Classroomia, sekin onnistuu. Sinun täytyy sopia oppilaidesi kanssa, mitä oppituntia käytte yhdessä läpi.
 
-Verkkoympäristössä (Zoom, Teams tai muu) voit muodostaa pienryhmiä visoille ja ohjata opiskelijoita valmistautumaan oppimistilanteeseen. Kutsu sitten opiskelijat tekemään visat ja lähettämään vastauksensa 'issues'-tai tehtävälistana tiettyyn aikaan. Voit toimia samalla tavalla myös tehtävien kanssa, jos haluat opiskelijoiden tekevän yhteistyötä avoimesti.
+Python-muistikirjoissa pyydä oppijoita käyttämään Python 3.11:tä tai uudempaa ja asentamaan kurssin paketit repositorion juuresta komennolla `python -m pip install -r requirements.txt`. R-oppitunneilla asenna tiedostossa `r-packages.txt` komennolla `pak`; [Aloitusopas](README.md#getting-started) sisältää kummankin ympäristön komennot. Joillakin oppitunneilla tarvitaan myös aineisto tai lisäpaketti, joka mainitaan kyseisen oppitunnin README-tiedostossa.
 
-Jos haluat yksityisemmän muodon, pyydä opiskelijoita haarauttamaan opetussuunnitelma kappale kappaleelta omiin GitHub-repoihinsa yksityisinä repozitoriona ja antamaan sinulle pääsyn. Sitten he voivat tehdä visat ja tehtävät yksityisesti ja lähettää ne sinulle issuesien kautta luokkarepossa.
+Verkko-opetuksessa (Zoomissa, Teamsissa tai muussa vastaavassa palvelussa) voit ehkä muodostaa tietovisojen ajaksi pienryhmiä ja toimia opiskelijoiden mentorina auttaaksesi heitä valmistautumaan oppimiseen. Pyydä sitten opiskelijoita vastaamaan tietovisoihin ja lähettämään vastauksensa 'issueina' tiettyyn aikaan mennessä. Voit toimia samoin tehtävien kanssa, jos haluat opiskelijoiden työskentelevän yhteistyössä avoimesti.
 
-On monia tapoja saada tämä toimimaan verkkoluokkamuodossa. Kerro meille, mikä toimii parhaiten sinulle!
+Jos haluat yksityisemmän toteutustavan, pyydä opiskelijoita haarukoimaan opetussuunnitelma oppitunti kerrallaan omiin GitHub-repoihinsa yksityisinä repoina ja antamaan sinulle niihin käyttöoikeus. Sen jälkeen he voivat tehdä tietovisat ja tehtävät yksityisesti ja lähettää ne sinulle luokkahuoneesi repossa olevien issueiden kautta.
 
-## Kerro meille mielipiteesi!
+Verkko-opetuksessa tämän voi toteuttaa monella tavalla. Kerro meille, mikä toimii sinulle parhaiten!
 
-Haluamme tehdä tästä opetussuunnitelmasta toimivan sinulle ja opiskelijoillesi. Anna meille [palautetta](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Kerro meille ajatuksesi!
+
+Haluamme, että tämä opetussuunnitelma toimii sinulle ja oppilaillesi. Anna meille [palautetta](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

@@ -1,46 +1,46 @@
-# Vastuuullisen tekoälyn avulla koneoppimisratkaisujen rakentaminen
+# Koneoppimisratkaisujen rakentaminen vastuullisen tekoälyn avulla
  
-![Yhteenveto vastuullisesta tekoälystä koneoppimisessa luonnoskuvana](../../../../translated_images/fi/ml-fairness.ef296ebec6afc98a.webp)
-> Luonnos [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Yhteenveto vastuullisesta tekoälystä koneoppimisessa sketchnote-kuvana](../../../../translated_images/fi/ml-fairness.ef296ebec6afc98a.webp)
+> Sketchnoten tekijä: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Esiluentokilpailu](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Johdanto
 
-Tässä oppimateriaalissa alat tutkia, miten koneoppiminen vaikuttaa ja on jo vaikuttanut jokapäiväiseen elämäämme. Jo nyt järjestelmät ja mallit ovat mukana päivittäisissä päätöksentekotehtävissä, kuten terveydenhuollon diagnooseissa, lainapäätöksissä tai petosten havaitsemisessa. Siksi on tärkeää, että nämä mallit toimivat hyvin ja tuottavat luotettavia tuloksia. Aivan kuten mikä tahansa ohjelmistosovellus, myös tekoälyjärjestelmät voivat pettää odotukset tai aiheuttaa ei-toivottuja tuloksia. Siksi on olennaista pystyä ymmärtämään ja selittämään tekoälymallin toimintaa. 
+Tällä kurssilla alat tutustua siihen, miten koneoppiminen vaikuttaa ja voi vaikuttaa jokapäiväiseen elämäämme. Jo nyt järjestelmät ja mallit osallistuvat päivittäiseen päätöksentekoon esimerkiksi terveydenhuollon diagnooseissa, lainahakemusten käsittelyssä ja petosten havaitsemisessa. Siksi on tärkeää, että nämä mallit toimivat hyvin ja tuottavat luotettavia tuloksia. Kuten kaikilla ohjelmistosovelluksilla, myös tekoälyjärjestelmillä on puutteita tai niiden tulokset voivat olla ei-toivottuja. Siksi on olennaista pystyä ymmärtämään ja selittämään tekoälymallin toimintaa. 
 
-Kuvittele, mitä voi tapahtua, kun tietoa, jolla näitä malleja rakennetaan, puuttuu tiettyjä väestöryhmiä, kuten rotua, sukupuolta, poliittista näkökantaa, uskontoa, tai kun kyseiset väestöryhmät on edustettu suhteettoman paljon. Entä kun mallin tulos tulkitaan suosimaan jotakin väestöryhmää? Mikä on sovelluksen seuraus? Lisäksi mitä tapahtuu, kun mallin tulos on haitallinen ihmisille? Kuka vastaa tekoälyjärjestelmän toiminnasta? Näitä kysymyksiä tarkastelemme tässä oppimateriaalissa. 
+Kuvittele, mitä voi tapahtua, jos näiden mallien rakentamiseen käyttämistäsi tiedoista puuttuu tiettyjä väestöryhmiä, kuten rodun, sukupuolen, poliittisen näkemyksen tai uskonnon mukaan määriteltyjä ryhmiä, tai jos jotkin ryhmät ovat niissä suhteettoman yliedustettuina. Entä jos mallin tulkitaan suosivan jotakin väestöryhmää? Mitä seurauksia sillä on sovellukselle? Entä mitä tapahtuu, jos mallin tulos on haitallinen ja vahingoittaa ihmisiä? Kuka on vastuussa tekoälyjärjestelmän toiminnasta? Näitä kysymyksiä tarkastelemme tällä kurssilla. 
 
-Tässä oppitunnissa:
+Tässä oppitunnissa: 
 
-- Nostetaan tietoisuutta oikeudenmukaisuuden merkityksestä koneoppimisessa ja oikeudenmukaisuuteen liittyvistä haitoista.
-- Tutustutaan poikkeamien ja epätavallisten tilanteiden tutkimiseen luotettavuuden ja turvallisuuden varmistamiseksi.
-- Saadaan ymmärrystä tarpeesta voimaannuttaa kaikki suunnittelemalla osallistavia järjestelmiä.
-- Tutustutaan siihen, kuinka tärkeää on suojella ihmisten ja tietojen yksityisyyttä ja turvallisuutta.
-- Nähdään, miten tärkeää on käyttää läpinäkyvää (“glasstipparimallia”) lähestymistapaa tekoälymallien käyttäytymisen selittämiseksi.
-- Huomioidaan, kuinka vastuuvelvollisuus on olennaista luottamuksen rakentamisessa tekoälyjärjestelmiin.
+- Opit ymmärtämään oikeudenmukaisuuden merkityksen koneoppimisessa ja siihen liittyvät haitat.
+- Tutustut poikkeamien ja epätavallisten tilanteiden tarkasteluun luotettavuuden ja turvallisuuden varmistamiseksi.
+- Ymmärrät, miksi kaikkia tulisi voimaannuttaa suunnittelemalla osallistavia järjestelmiä.
+- Tutkit, miten tärkeää on suojata tietojen ja ihmisten yksityisyyttä ja turvallisuutta.
+- Näet, miten tärkeää on käyttää läpinäkyvää lähestymistapaa tekoälymallien toiminnan selittämiseen.
+- Opit, miten vastuullisuus on olennaista luottamuksen rakentamisessa tekoälyjärjestelmiin.
 
-## Edellytys
+## Ennakkovaatimus
 
-Edellytyksenä on, että suoritat "Vastuullisen tekoälyn periaatteet" -oppimispolun ja katsot alla olevan videon aiheesta:
+Suorita ennakkovaatimuksena "Responsible AI Principles" -oppimispolku ja katso alla oleva aiheeseen liittyvä video:
 
-Opi lisää vastuullisesta tekoälystä seuraamalla tätä [Oppimispolkua](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Tutustu vastuulliseen tekoälyyn tarkemmin seuraamalla tätä [oppimispolkua](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoftin lähestymistapa vastuulliseen tekoälyyn](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoftin lähestymistapa vastuulliseen tekoälyyn")
+[![Microsoftin lähestymistapa vastuulliseen tekoälyyn](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon: Microsoftin lähestymistapa vastuulliseen tekoälyyn
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa: Microsoftin lähestymistapa vastuulliseen tekoälyyn
 
 ## Oikeudenmukaisuus
 
-Tekoälyjärjestelmien tulisi kohdella kaikkia oikeudenmukaisesti ja välttää vaikuttamasta samankaltaisiin ihmisryhmiin eri tavoilla. Esimerkiksi kun tekoälyjärjestelmät antavat ohjeita lääketieteellisestä hoidosta, lainahakemuksista tai työllistymisestä, niiden pitäisi antaa samanlaiset suositukset kaikille samankaltaisin oirein, taloudellisin olosuhtein tai ammatillisin pätevyysin varustetuille henkilöille. Me ihmiset kannaamme mukanaan perittyjä ennakkoluuloja, jotka vaikuttavat päätöksiimme ja toimintaamme. Nämä ennakkoluulot voivat näkyä käyttäjädataan, jota hyödynnämme tekoälyjärjestelmien kouluttamisessa. Tällainen manipulointi voi toisinaan tapahtua tahattomasti. On usein vaikeaa tietoisesti tunnistaa, milloin olet tuomassa ennakkoluuloa dataan. 
+Tekoälyjärjestelmien tulee kohdella kaikkia oikeudenmukaisesti ja välttää erilaista vaikutusta samankaltaisiin ihmisryhmiin. Kun tekoälyjärjestelmät esimerkiksi antavat ohjeita lääketieteellisestä hoidosta, lainahakemuksista tai työllistymisestä, niiden tulee antaa samat suositukset kaikille, joilla on samankaltaiset oireet, taloudellinen tilanne tai ammatillinen pätevyys. Meillä kaikilla ihmisillä on perittyjä ennakkoluuloja, jotka vaikuttavat päätöksiimme ja tekoihimme. Nämä ennakkoluulot voivat näkyä tekoälyjärjestelmien koulutuksessa käyttämissämme tiedoissa. Tällaista vääristymää voi joskus syntyä tahattomasti. Usein on vaikea tiedostaa, milloin tietoihin tulee lisänneeksi vinoumaa. 
 
-**”Epäoikeudenmukaisuus”** käsittää negatiiviset vaikutukset eli ”haitat” ryhmälle ihmisiä, esimerkiksi rodun, sukupuolen, iän tai vammaisuuden perusteella määritellyt. Keskeiset oikeudenmukaisuuteen liittyvät haitat voidaan luokitella seuraavasti:
+**“Epäoikeudenmukaisuus”** aiheuttaa kielteisiä vaikutuksia eli ”haittoja” ihmisryhmälle, joka voi olla määritelty esimerkiksi rodun, sukupuolen, iän tai vamman perusteella. Oikeudenmukaisuuteen liittyvät keskeiset haitat voidaan luokitella seuraavasti: 
 
-- **Jakaminen**, kun esimerkiksi sukupuolta tai etnistä taustaa suositaan toisen kustannuksella.
-- **Palvelun laatu**. Jos data on koulutettu tiettyyn tilanteeseen, mutta todellisuus on paljon monimutkaisempi, se johtaa heikosti toimivaan palveluun. Esimerkiksi käsisaippua-annostelija, joka ei näytä tunnistavan tummaihoisia ihmisiä. [Lähde](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Halventaminen**. Epäoikeudenmukainen arvostelu ja leimaaminen jostakin tai jostakin henkilöstä. Esimerkiksi kuvantunnistusteknologia, joka pahamaineisesti leimasi tummaihoisia kuvia gorilloiksi.
-- **Ylitys- tai alipainoisuus**. Ajatus siitä, että tietty ryhmä ei näy tietyssä ammatissa, ja mikä tahansa palvelu tai toiminto, joka ylläpitää tätä, aiheuttaa haittoja.
-- **Stereotypiointi**. Tietyn ryhmän yhdistäminen ennalta määrättyihin ominaisuuksiin. Esimerkiksi englannin ja turkin kielten käännösjärjestelmässä voi olla epätarkkuuksia, koska sanoilla on sukupuoleen liittyviä stereotypioita.
+- **Resurssien jakautuminen**, esimerkiksi silloin, kun yhtä sukupuolta tai etnistä ryhmää suositaan toisen kustannuksella.
+- **Palvelun laatu**. Jos koulutat mallin vain yhtä tiettyä tilannetta varten, vaikka todellisuus on paljon monimutkaisempi, palvelu toimii huonosti. Esimerkiksi nestesaippua-annostelija ei tuntunut tunnistavan tummaihoisia ihmisiä. [Viite](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Halventaminen**. Jonkin tai jonkun epäoikeudenmukaista arvostelua ja leimaamista. Esimerkiksi kuvien nimeämistekniikka tunnetusti luokitteli tummaihoisten ihmisten kuvia virheellisesti gorilloiksi.
+- **Yli- tai aliedustus**. Tässä on kyse siitä, ettei tiettyä ryhmää nähdä tietyssä ammatissa, ja kaikki tätä käsitystä ylläpitävät palvelut tai toiminnot aiheuttavat haittaa.
+- **Stereotypioiden vahvistaminen**. Tietyn ryhmän yhdistäminen ennalta määrättyihin ominaisuuksiin. Esimerkiksi englannin ja turkin välinen käännösjärjestelmä voi tuottaa virheitä sukupuoleen liittyviä stereotypioita sisältävien sanojen vuoksi.
 
 ![käännös turkiksi](../../../../translated_images/fi/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > käännös turkiksi
@@ -48,111 +48,111 @@ Tekoälyjärjestelmien tulisi kohdella kaikkia oikeudenmukaisesti ja välttää 
 ![käännös takaisin englanniksi](../../../../translated_images/fi/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > käännös takaisin englanniksi
 
-Suunnitellessamme ja testatessamme tekoälyjärjestelmiä meidän tulee varmistaa, että tekoäly on oikeudenmukaista eikä ohjelmoitu tekemään vinoutuneita tai syrjiviä päätöksiä, joita ihmisiltäkin on kielletty tekemästä. Vastuullisuuden takaaminen tekoälyssä ja koneoppimisessa on kuitenkin monimutkainen sosiotekninen haaste.
+Tekoälyjärjestelmiä suunniteltaessa ja testattaessa on varmistettava, että ne ovat oikeudenmukaisia eikä niitä ole ohjelmoitu tekemään puolueellisia tai syrjiviä päätöksiä, joita ihmisetkään eivät saa tehdä. Oikeudenmukaisuuden varmistaminen tekoälyssä ja koneoppimisessa on edelleen monimutkainen sosiotekninen haaste. 
 
 ### Luotettavuus ja turvallisuus
 
-Luottamuksen rakentamiseksi tekoälyjärjestelmien tulee olla luotettavia, turvallisia ja johdonmukaisia normaaleissa ja odottamattomissa olosuhteissa. On tärkeää tietää, miten tekoäly käyttäytyy eri tilanteissa, erityisesti poikkeustapauksissa. Rakentaessamme tekoälyratkaisuja tulee panostaa siihen, miten käsitellä laajaa kirjoa olosuhteita, joita tekoälyratkaisut kohtaavat. Esimerkiksi itseajavan auton tulee asettaa turvallisuus etusijalle. Tämän vuoksi auton tekoälyn tulee ottaa huomioon kaikki mahdolliset tilanteet, joita auto voi kohdata, kuten yö, myrskyt tai lumimyrskyt, lapset juoksemassa kadun yli, lemmikit, liikennejärjestelyt jne. Kuinka hyvin tekoälyjärjestelmä voi käsitellä laajan valikoiman olosuhteita luotettavasti ja turvallisesti heijastaa sitä, kuinka hyvin datatieteilijä tai tekoälykehittäjä on ottanut erilaiset tilanteet huomioon suunnittelun tai testauksen aikana.
+Luottamuksen rakentamiseksi tekoälyjärjestelmien on oltava luotettavia, turvallisia ja johdonmukaisia niin tavallisissa kuin odottamattomissakin tilanteissa. On tärkeää tietää, miten tekoälyjärjestelmät toimivat erilaisissa tilanteissa, etenkin poikkeustapauksissa. Tekoälyratkaisuja rakennettaessa on keskityttävä merkittävästi siihen, miten ratkaisut selviytyvät monenlaisista tilanteista. Esimerkiksi itseohjautuvan auton on asetettava ihmisten turvallisuus etusijalle. Siksi autoa ohjaavan tekoälyn on otettava huomioon kaikki mahdolliset tilanteet, kuten yö, ukkosmyrskyt tai lumimyrskyt, kadun yli juoksevat lapset, lemmikit ja tietyöt. Se, miten hyvin tekoälyjärjestelmä selviytyy luotettavasti ja turvallisesti monenlaisista olosuhteista, kertoo siitä, kuinka kattavasti datatieteilijä tai tekoälyn kehittäjä on ennakoinut tilanteita järjestelmää suunnitellessaan tai testatessaan.  
 
-> [🎥 Klikkaa tästä videoon: Luotettavuus ja turvallisuus tekoälyssä](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Katso video napsauttamalla tästä: tekoälyn luotettavuus ja turvallisuus](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
-### Osallisuus
+### Osallistavuus
 
-Tekoälyjärjestelmät tulisi suunnitella siten, että ne osallistuivat ja voimaannuttavat kaikkia. Kun tekoälyjärjestelmiä suunnittelevat ja toteuttavat datatieteilijät ja tekoälykehittäjät, heidän tulee tunnistaa ja käsitellä mahdollisia esteitä järjestelmässä, jotka voisivat tahattomasti syrjiä ihmisiä. Esimerkiksi maailmassa on miljardi vammaista ihmistä. Tekoälyn kehityksen myötä he voivat päästä helpommin käsiksi laajaan valikoimaan tietoa ja mahdollisuuksia päivittäisessä elämässään. Esteiden käsittely luo mahdollisuuksia innovoida ja kehittää tekoälytuotteita, joissa on parempia käyttökokemuksia, jotka hyödyttävät kaikkia.
+Tekoälyjärjestelmät tulee suunnitella niin, että ne osallistavat ja voimaannuttavat kaikkia. Tekoälyjärjestelmiä suunnitellessaan ja toteuttaessaan datatieteilijöiden ja tekoälyn kehittäjien tulee tunnistaa ja poistaa mahdolliset esteet, jotka voisivat tahattomasti sulkea ihmisiä järjestelmän ulkopuolelle. Esimerkiksi maailmanlaajuisesti miljardilla ihmisellä on jokin vamma. Tekoälyn kehittyessä he voivat saada helpommin käyttöönsä monenlaista tietoa ja mahdollisuuksia jokapäiväisessä elämässään. Esteiden poistaminen luo mahdollisuuksia innovoida ja kehittää tekoälytuotteita, jotka tarjoavat parempia kokemuksia ja hyödyttävät kaikkia. 
 
-> [🎥 Klikkaa tästä videoon: Osallisuus tekoälyssä](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Katso video napsauttamalla tästä: tekoälyn osallistavuus](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Turvallisuus ja yksityisyys
+### Turvallisuus ja yksityisyys 
 
-Tekoälyjärjestelmien tulee olla turvallisia ja kunnioittaa ihmisten yksityisyyttä. Ihmiset luottavat vähemmän järjestelmiin, jotka asettavat heidän yksityisyytensä, tietonsa tai henkensä vaaraan. Koneoppimismalleja kouluttaessamme luotamme dataan parhaan tuloksen saamiseksi. Tässä prosessissa tulee ottaa huomioon datan alkuperä ja eheys. Esimerkiksi onko data käyttäjän lähettämää vai julkisesti saatavilla? Lisäksi on ratkaisevan tärkeää kehittää tekoälyjärjestelmiä, jotka pystyvät suojaamaan luottamuksellisia tietoja ja vastustamaan hyökkäyksiä. Kun tekoäly yleistyy, yksityisyyden suojaaminen ja tärkeiden henkilö- ja yritystietojen suojaaminen tulee yhä tärkeämmäksi ja monimutkaisemmaksi. Yksityisyyteen ja tietoturvaan liittyvät kysymykset vaativat erityistä huomiota tekoälyssä, sillä datan käyttö on oleellista tekoälyjärjestelmille, jotta ne voivat tehdä tarkkoja ja tietoon perustuvia ennusteita ja päätöksiä ihmisistä.
+Tekoälyjärjestelmien tulee olla turvallisia ja kunnioittaa ihmisten yksityisyyttä. Ihmiset luottavat vähemmän järjestelmiin, jotka vaarantavat heidän yksityisyytensä, tietonsa tai henkensä. Koneoppimismalleja kouluttaessamme hyödynnämme tietoja parhaiden tulosten saavuttamiseksi. Tällöin on huomioitava tietojen alkuperä ja eheys. Ovatko tiedot esimerkiksi käyttäjien toimittamia vai julkisesti saatavilla? Lisäksi tietojen käsittelyn yhteydessä on ratkaisevan tärkeää kehittää tekoälyjärjestelmiä, jotka suojaavat luottamuksellisia tietoja ja kestävät hyökkäyksiä. Tekoälyn yleistyessä yksityisyyden suojaaminen sekä tärkeiden henkilökohtaisten ja liiketoimintaan liittyvien tietojen turvaaminen käy yhä kriittisemmäksi ja monimutkaisemmaksi. Yksityisyyteen ja tietoturvaan liittyvät kysymykset vaativat tekoälyn yhteydessä erityistä huomiota, sillä tietojen saatavuus on olennaista, jotta tekoälyjärjestelmät voivat tehdä ihmisistä tarkkoja ja perusteltuja ennusteita ja päätöksiä. 
 
-> [🎥 Klikkaa tästä videoon: Turvallisuus tekoälyssä](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Katso video napsauttamalla tästä: tekoälyn turvallisuus](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Alan tasolla olemme tehneet merkittäviä edistysaskeleita yksityisyydessä ja turvallisuudessa, joita sääntelyt kuten GDPR (Yleinen tietosuoja-asetus) ovat merkittävästi edistäneet.
-- Kuitenkin tekoälyjärjestelmien kohdalla meidän on tunnustettava jännite henkilökohtaisen datan tarpeen ja yksityisyyden välillä; eli että järjestelmät tarvitsevat enemmän henkilökohtaista dataa toimiakseen henkilökohtaisesti ja tehokkaasti – mutta yksityisyyttä on silti suojeltava.
-- Samoin kuin internetin myötä yhdistettyjen tietokoneiden syntyessä, näemme myös suuren kasvun tekoälyyn liittyvissä tietoturvakysymyksissä.
-- Samaan aikaan olemme nähneet tekoälyn käytön turvallisuuden parantamiseksi. Esimerkiksi useimmat nykyaikaiset virustorjuntaohjelmat perustuvat tekoälyn heuristiikkaan.
-- Meidän on varmistettava, että datatieteen prosessimme sulautuvat saumattomasti uusimpien yksityisyys- ja tietoturvakäytäntöjen kanssa.
+- Toimialana olemme edistyneet merkittävästi yksityisyyden suojassa ja tietoturvassa, ja kehitystä ovat vauhdittaneet erityisesti GDPR:n kaltaiset säädökset (yleinen tietosuoja-asetus). 
+- Tekoälyjärjestelmien kohdalla meidän on kuitenkin tunnistettava jännite sen välillä, että järjestelmistä halutaan henkilökohtaisempia ja tehokkaampia käyttämällä enemmän henkilötietoja, ja yksityisyyden suojan välillä. 
+- Aivan kuten internetiin yhdistettyjen tietokoneiden yleistyessä, näemme nyt tekoälyyn liittyvien tietoturvaongelmien määrän kasvavan voimakkaasti. 
+- Samalla olemme nähneet, että tekoälyä käytetään tietoturvan parantamiseen. Esimerkiksi useimmat nykyaikaiset virustorjuntaohjelmat hyödyntävät nykyään tekoälyyn perustuvia heuristiikkoja. 
+- Meidän on varmistettava, että datatieteen prosessimme sopivat saumattomasti yhteen uusimpien yksityisyyden suojaa ja tietoturvaa koskevien käytäntöjen kanssa. 
 
 
 ### Läpinäkyvyys
-Tekoälyjärjestelmien tulee olla ymmärrettäviä. Läpinäkyvyyden tärkeä osa on selittää tekoälyjärjestelmien ja niiden komponenttien käyttäytymistä. Tekoälyjärjestelmien parempi ymmärtäminen vaatii, että sidosryhmät ymmärtävät, miten ja miksi ne toimivat, jotta he voivat tunnistaa mahdollisia suorituskykyyn, turvallisuuteen ja yksityisyyteen liittyviä ongelmia, vinoumia, syrjiviä käytäntöjä tai ei-toivottuja tuloksia. Uskomme myös, että tekoälyjärjestelmiä käyttävien tulisi olla rehellisiä ja avoimia siitä, milloin, miksi ja miten he päättävät käyttää niitä. Sekä järjestelmien rajoituksista. Esimerkiksi, jos pankki käyttää tekoälyjärjestelmää kuluttajalainojen päätöksenteon tukena, on tärkeää tarkastella tuloksia ja ymmärtää, mikä data vaikuttaa järjestelmän suosituksiin. Hallitukset ovat alkaneet säädellä tekoälyä eri aloilla, joten datatieteilijöiden ja organisaatioiden tulee kyetä selittämään, täyttääkö tekoälyjärjestelmä sääntelyvaatimukset, erityisesti kun tulos on ei-toivottu.
+Tekoälyjärjestelmien tulee olla ymmärrettäviä. Läpinäkyvyyden keskeinen osa on tekoälyjärjestelmien ja niiden osien toiminnan selittäminen. Tekoälyjärjestelmien ymmärrettävyyden parantaminen edellyttää, että sidosryhmät ymmärtävät, miten ja miksi järjestelmät toimivat. Näin ne voivat tunnistaa mahdolliset suorituskykyongelmat, turvallisuus- ja yksityisyydensuojanäkökohdat, vinoumat, poissulkevat käytännöt ja tahattomat seuraukset. Uskomme myös, että tekoälyjärjestelmien käyttäjien tulee kertoa avoimesti, milloin, miksi ja miten he päättävät ottaa niitä käyttöön. Lisäksi heidän tulee kertoa käyttämiensä järjestelmien rajoituksista. Jos esimerkiksi pankki käyttää tekoälyjärjestelmää kuluttajille myönnettävistä lainoista päättämisen tukena, on tärkeää tarkastella tuloksia ja ymmärtää, mitkä tiedot vaikuttavat järjestelmän suosituksiin. Hallitukset alkavat säännellä tekoälyn käyttöä eri toimialoilla, joten datatieteilijöiden ja organisaatioiden on selitettävä, täyttääkö tekoälyjärjestelmä sääntelyvaatimukset, erityisesti silloin, kun tulos on ei-toivottu. 
 
-> [🎥 Klikkaa tästä videoon: Läpinäkyvyys tekoälyssä](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Katso video napsauttamalla tästä: tekoälyn läpinäkyvyys](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Koska tekoälyjärjestelmät ovat niin monimutkaisia, on vaikeaa ymmärtää, miten ne toimivat ja tulkita tuloksia.
-- Tämä ymmärryksen puute vaikuttaa siihen, miten järjestelmiä hallitaan, käytetään tuotannossa ja dokumentoidaan.
-- Tämä ymmärryksen puute vaikuttaa vielä enemmän niihin päätöksiin, joita tehdään näiden järjestelmien tuottamien tulosten perusteella.
+- Tekoälyjärjestelmät ovat niin monimutkaisia, että niiden toimintaa ja tulosten tulkintaa on vaikea ymmärtää. 
+- Ymmärryksen puute vaikuttaa siihen, miten näitä järjestelmiä hallitaan, otetaan käyttöön ja dokumentoidaan. 
+- Vielä tärkeämpää on, että ymmärryksen puute vaikuttaa päätöksiin, joita tehdään näiden järjestelmien tuottamien tulosten perusteella. 
 
-### Vastuuvelvollisuus
+### Vastuullisuus 
  
-Ihmisten, jotka suunnittelevat ja ottavat käyttöön tekoälyjärjestelmiä, täytyy olla vastuussa siitä, miten heidän järjestelmänsä toimivat. Vastuuvelvollisuuden tarve on erityisen tärkeää herkille käyttösovelluksille, kuten kasvojentunnistukselle. Viime aikoina kasvojentunnistusteknologian kysyntä on kasvanut, erityisesti lainvalvontaviranomaisten keskuudessa, jotka näkevät teknologian potentiaalin esimerkiksi kadonneiden lasten löytämisessä. Kuitenkin näitä teknologioita voisi mahdollisesti käyttää hallitus asettamaan kansalaisten perusoikeudet vaaraan, esimerkiksi mahdollistamalla jatkuvan valvonnan tiettyjen yksilöiden osalta. Siksi datatieteilijöiden ja organisaatioiden tulee olla vastuussa siitä, miten heidän tekoälyjärjestelmänsä vaikuttaa yksilöihin ja yhteiskuntaan.
+Tekoälyjärjestelmien suunnittelijat ja käyttöönottajat ovat vastuussa järjestelmiensä toiminnasta. Vastuullisuus on erityisen tärkeää silloin, kun käytössä on herkkiä teknologioita, kuten kasvojentunnistus. Kasvojentunnistusteknologian kysyntä on viime aikoina kasvanut, erityisesti lainvalvontaviranomaisten keskuudessa, sillä ne näkevät teknologialla olevan käyttöä esimerkiksi kadonneiden lasten löytämisessä. Hallitus voisi kuitenkin käyttää näitä teknologioita vaarantaakseen kansalaistensa perusvapaudet esimerkiksi mahdollistamalla tiettyjen henkilöiden jatkuvan valvonnan. Siksi datatieteilijöiden ja organisaatioiden on kannettava vastuu siitä, miten niiden tekoälyjärjestelmät vaikuttavat yksilöihin tai yhteiskuntaan.
 
-[![Johtava tekoälytutkija varoittaa massavalvonnasta kasvojentunnistuksen kautta](../../../../translated_images/fi/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoftin lähestymistapa vastuulliseen tekoälyyn")
+[![Johtava tekoälytutkija varoittaa kasvojentunnistukseen perustuvasta massavalvonnasta](../../../../translated_images/fi/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsoaksesi videon: Varoituksia massavalvonnasta kasvojentunnistuksen kautta
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa: varoituksia kasvojentunnistukseen perustuvasta massavalvonnasta 
 
-Lopulta yksi suurimmista kysymyksistä sukupolvellemme, ensimmäiselle, joka tuo tekoälyn yhteiskuntaan, on, miten varmistamme, että tietokoneet pysyvät vastuullisina ihmisille ja miten varmistamme, että tietokoneiden suunnittelijat pysyvät vastuullisina kaikille muille.
+Yksi sukupolvemme suurimmista kysymyksistä on lopulta se, miten tietokoneet pidetään vastuullisina ihmisille ja miten varmistetaan, että tietokoneita suunnittelevat ihmiset ovat vastuussa kaikille muille. Olemme ensimmäinen sukupolvi, joka tuo tekoälyn osaksi yhteiskuntaa.
 
-## Vaikutusten arviointi
+## Vaikutustenarviointi 
 
-Ennen koneoppimismallin kouluttamista on tärkeää tehdä vaikutusten arviointi ymmärtääkseen tekoälyjärjestelmän tarkoituksen; mihin se on tarkoitettu; missä sitä käytetään; ja kuka järjestelmän kanssa tulee olemaan vuorovaikutuksessa. Nämä auttavat järjestelmää arvioivia tarkastajia tai testaajia tietämään, mitä tekijöitä tulee ottaa huomioon riskien ja odotettujen seurausten tunnistamisessa.
+Ennen koneoppimismallin kouluttamista on tärkeää tehdä vaikutustenarviointi, jossa selvitetään tekoälyjärjestelmän tarkoitus, suunniteltu käyttötapa, käyttöönottopaikka ja järjestelmän käyttäjät. Nämä tiedot auttavat järjestelmän arvioijaa(t) tai testaajia tunnistamaan huomioon otettavat tekijät, kun he arvioivat mahdollisia riskejä ja odotettavissa olevia seurauksia.
 
-Seuraavat ovat keskeisiä alueita vaikutusten arvioinnissa:
+Vaikutustenarvioinnissa keskitytään seuraaviin osa-alueisiin:
 
-* **Adversiiviset vaikutukset yksilöihin**. On tärkeää olla tietoinen rajoituksista, vaatimuksista, tukemattomasta käytöstä tai tunnetuista rajoitteista, jotka voivat haitata järjestelmän suorituskykyä, jotta järjestelmää ei käytettäisi tavalla, joka voisi aiheuttaa haittaa yksilöille.
-* **Datan vaatimukset**. Ymmärtäminen, miten ja missä järjestelmä käyttää dataa, antaa arvioijille mahdollisuuden harkita mahdollisia datavaatimuksia (esim. GDPR- tai HIPAA-tietosäädökset). Lisäksi on tarkasteltava, onko datan lähde tai määrä riittävä koulutukseen.
-* **Vaikutusten yhteenveto**. Kerää luettelo mahdollisista haitoista, jotka voivat syntyä järjestelmän käytöstä. Koneoppimisen elinkaaren aikana tarkastetaan, onko tunnistetut ongelmat lievennetty tai käsitelty.
-* **Sovellettavat tavoitteet** kaikille kuudelle ydinperiaatteelle. Arvioidaan, onko periaatteiden tavoitteet saavutettu ja onko aukkoja.
-
-
-## Virheiden etsiminen vastuullisella tekoälyllä  
-
-Samoin kuin ohjelmistosovelluksen virheiden etsiminen, myös tekoälyjärjestelmän virheiden etsiminen on välttämätön prosessi järjestelmän ongelmien tunnistamiseksi ja ratkaisemiseksi. On monia tekijöitä, jotka voivat vaikuttaa mallin odottamattomaan tai vastuuttomaan toimintaan. Useimmat perinteiset mallin suorituskykymittarit antavat määrällisen yhteenvedon mallin suorituskyvystä, mutta ne eivät riitä analysoimaan, miten malli rikkoo vastuullisen tekoälyn periaatteita. Lisäksi koneoppimismalli on musta laatikko, mikä vaikeuttaa ymmärtämistä, mikä ohjaa sen tulosta tai selityksen antamista virheen tapahtuessa. Myöhemmin tässä kurssissa opimme käyttämään Responsible AI -hallintapaneelia auttamaan tekoälyjärjestelmien virheiden etsimisessä. Hallintapaneeli tarjoaa kokonaisvaltaisen työkalun datatieteilijöille ja tekoälykehittäjille suorittaa:
-
-* **Virheanalyysi**. Virheen jakautumisen tunnistamiseksi, mikä voi vaikuttaa järjestelmän oikeudenmukaisuuteen tai luotettavuuteen.
-* **Mallin yleiskatsaus**. Löytää mallin suorituskyvyn eroja eri dataryhmien välillä.
-* **Datan analyysi**. Ymmärtää datan jakautuminen ja tunnistaa mahdolliset vinoumat datassa, jotka voisivat johtaa oikeudenmukaisuuden, osallistavuuden ja luotettavuuden ongelmiin.
-* **Mallin tulkittavuus**. Ymmärtää, mikä vaikuttaa tai ohjaa mallin ennusteita. Tämä auttaa selittämään mallin käyttäytymistä, mikä on tärkeää läpinäkyvyyden ja vastuuvelvollisuuden kannalta.
+* **Haitalliset vaikutukset yksilöihin**.  On tärkeää tuntea mahdolliset rajoitukset ja vaatimukset, käyttötavat, joita ei tueta, sekä tunnetut suorituskykyä heikentävät rajoitteet, jotta järjestelmää ei käytettäisi tavalla, joka voisi vahingoittaa yksilöitä.
+* **Tietovaatimukset**.  Kun arvioijat ymmärtävät, miten ja missä järjestelmä käyttää tietoja, he voivat selvittää, mitkä tietovaatimukset on otettava huomioon (esim. GDPR:n tai HIPAA:n tietosäännökset). Lisäksi on arvioitava, riittävätkö tietolähde tai tietojen määrä koulutukseen.
+* **Vaikutusten yhteenveto**.  Laadi luettelo mahdollisista haitoista, joita järjestelmän käytöstä voi seurata. Tarkastele koko ML:n elinkaaren ajan, onko tunnistettuja ongelmia lievennetty tai ratkaistu.
+* **Sovellettavat tavoitteet** kunkin kuuden keskeisen periaatteen osalta. Arvioi, täyttyvätkö kunkin periaatteen tavoitteet ja onko niissä puutteita.
 
 
-## 🚀 Haaste
+## Virheenkorjaus vastuullisen tekoälyn avulla  
+
+Tekoälyjärjestelmän virheenkorjaus on ohjelmistosovelluksen virheenkorjauksen tavoin välttämätön prosessi, jossa järjestelmän ongelmat tunnistetaan ja ratkaistaan. Monet tekijät voivat johtaa siihen, ettei malli toimi odotetulla tai vastuullisella tavalla. Useimmat perinteiset mallin suorituskykymittarit ovat mallin suorituskyvyn määrällisiä yhteenvetoja, eivätkä ne riitä analysoimaan, miten malli rikkoo vastuullisen tekoälyn periaatteita. Lisäksi koneoppimismalli on musta laatikko, minkä vuoksi on vaikea ymmärtää, mikä vaikuttaa sen tulokseen, tai selittää, miksi se tekee virheen. Myöhemmin tällä kurssilla opimme käyttämään vastuullisen tekoälyn koontinäyttöä tekoälyjärjestelmien virheenkorjauksen tukena. Koontinäyttö tarjoaa datatieteilijöille ja tekoälyn kehittäjille kattavan työkalun seuraaviin tehtäviin:
+
+* **Virheanalyysi**.  Mallin virheiden jakauman tunnistamiseen; virheet voivat vaikuttaa järjestelmän oikeudenmukaisuuteen tai luotettavuuteen.
+* **Mallin yleiskatsaus**. Mallin suorituskykyerojen tunnistamiseen eri dataryhmien välillä.
+* **Data-analyysi**.  Datan jakauman ymmärtämiseen ja mahdollisen vinouman tunnistamiseen; vinouma voi aiheuttaa ongelmia oikeudenmukaisuudessa, osallistavuudessa ja luotettavuudessa.
+* **Mallin tulkittavuus**. Mallin ennusteisiin vaikuttavien tekijöiden ymmärtämiseen. Tämä auttaa selittämään mallin toimintaa, mikä on tärkeää läpinäkyvyyden ja vastuullisuuden kannalta.
+
+
+## 🚀 Haaste 
  
-Haittojen ehkäisemiseksi jo lähtökohtaisesti meidän tulisi:
+Jotta haittoja ei syntyisi alun perinkään, meidän tulisi: 
 
-- työllistää erilaisia taustoja ja näkökulmia omaavia ihmisiä järjestelmien parissa työskentelevien joukossa
-- panostaa aineistoihin, jotka kuvastavat yhteiskuntamme monimuotoisuutta
-- kehittää parempia menetelmiä koneoppimisen elinkaaren eri vaiheissa vastuuttoman tekoälyn havaitsemiseksi ja korjaamiseksi
+- varmistaa, että järjestelmien parissa työskentelevillä on monenlaisia taustoja ja näkökulmia 
+- panostaa tietoaineistoihin, jotka heijastavat yhteiskuntamme monimuotoisuutta 
+- kehittää parempia menetelmiä vastuuttoman tekoälyn havaitsemiseksi ja korjaamiseksi koneoppimisen elinkaaren kaikissa vaiheissa 
 
-Mieti todellisia tilanteita, joissa mallin epäluotettavuus ilmenee mallin rakentamisessa ja käytössä. Mitä muuta meidän pitäisi huomioida? 
+Mieti tosielämän tilanteita, joissa mallin epäluotettavuus näkyy mallin rakentamisessa ja käytössä. Mitä muuta meidän tulisi ottaa huomioon? 
 
-## [Jälkikoe](https://ff-quizzes.netlify.app/en/ml/)
+## [Lopputietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Kertaus ja itsenäinen opiskelu
+## Kertaus ja itsenäinen opiskelu 
  
-Tässä oppitunnissa olet oppinut koneoppimisen oikeudenmukaisuuden ja epäoikeudenmukaisuuden peruskäsitteitä.  
+Tässä oppitunnissa opit koneoppimisen oikeudenmukaisuuden ja epäoikeudenmukaisuuden peruskäsitteitä.  
  
-Katso tämä työpaja syventääksesi aiheita: 
+Syvenny aiheisiin katsomalla tämä työpaja: 
 
-- Responsible AI:n tavoitteena: Periaatteiden vieminen käytäntöön, esittäjinä Besmira Nushi, Mehrnoosh Sameki ja Amit Sharma
+- Kohti vastuullista tekoälyä: periaatteista käytäntöön. Tekijät: Besmira Nushi, Mehrnoosh Sameki ja Amit Sharma
 
-[![Responsible AI Toolbox: Avoimen lähdekoodin kehys vastuullisen tekoälyn rakentamiseen](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Avoimen lähdekoodin kehys vastuullisen tekoälyn rakentamiseen")
+[![Vastuullisen tekoälyn työkalupakki: avoimen lähdekoodin viitekehys vastuullisen tekoälyn rakentamiseen](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi videon: RAI Toolbox: Avoimen lähdekoodin kehys vastuullisen tekoälyn rakentamiseen esittäjinä Besmira Nushi, Mehrnoosh Sameki ja Amit Sharma
+> 🎥 Napsauta yllä olevaa kuvaa katsoaksesi videon: RAI Toolbox: avoimen lähdekoodin viitekehys vastuullisen tekoälyn rakentamiseen, esittäjinä Besmira Nushi, Mehrnoosh Sameki ja Amit Sharma
 
 Lue myös: 
 
-- Microsoftin RAI-resurssikeskus: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsoftin vastuullisen tekoälyn resurssikeskus: [Vastuullisen tekoälyn resurssit – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoftin FATE-tutkimusryhmä: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Microsoftin FATE-tutkimusryhmä: [FATE: oikeudenmukaisuus, vastuullisuus, läpinäkyvyys ja etiikka tekoälyssä – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-RAI Toolbox:
+RAI Toolbox: 
 
-- [Responsible AI Toolboxin GitHub-repositorio](https://github.com/microsoft/responsible-ai-toolbox)
+- [Responsible AI Toolboxin GitHub-tietovarasto](https://github.com/microsoft/responsible-ai-toolbox)
 
-Lue Azure Machine Learningin työkaluista oikeudenmukaisuuden varmistamiseen:
+Lue Azure Machine Learningin työkaluista oikeudenmukaisuuden varmistamiseksi:
 
-- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott)
+- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Tehtävä
 

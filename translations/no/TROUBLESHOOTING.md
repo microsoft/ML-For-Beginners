@@ -1,33 +1,33 @@
-# Feilsøkingsguide
+# Feilsøkingsveiledning
 
-Denne guiden hjelper deg med å løse vanlige problemer når du jobber med Machine Learning for Beginners-kurset. Hvis du ikke finner en løsning her, kan du sjekke våre [Discord-diskusjoner](https://aka.ms/foundry/discord) eller [åpne en sak](https://github.com/microsoft/ML-For-Beginners/issues).
+Denne veiledningen hjelper deg med å løse vanlige problemer når du bruker læreplanen Machine Learning for Beginners. Hvis du ikke finner en løsning her, kan du se i [Discord-diskusjoner](https://aka.ms/foundry/discord) eller [opprette en sak](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## Innholdsfortegnelse
 
-- [Installasjonsproblemer](../..)
-- [Problemer med Jupyter Notebook](../..)
-- [Problemer med Python-pakker](../..)
-- [Problemer med R-miljøet](../..)
-- [Problemer med quiz-applikasjonen](../..)
-- [Data- og filbaneproblemer](../..)
-- [Vanlige feilmeldinger](../..)
-- [Ytelsesproblemer](../..)
-- [Miljø og konfigurasjon](../..)
+- [Installasjonsproblemer](#installation-issues)
+- [Problemer med Jupyter Notebook](#jupyter-notebook-issues)
+- [Problemer med Python-pakker](#python-package-issues)
+- [Problemer med R-miljøet](#r-environment-issues)
+- [Problemer med quizprogrammet](#quiz-application-issues)
+- [Problemer med data og filbaner](#data-and-file-path-issues)
+- [Vanlige feilmeldinger](#common-error-messages)
+- [Ytelsesproblemer](#performance-issues)
+- [Miljø og konfigurasjon](#environment-and-configuration)
 
 ---
 
 ## Installasjonsproblemer
 
-### Python-installasjon
+### Installere Python
 
 **Problem**: `python: command not found`
 
 **Løsning**:
-1. Installer Python 3.8 eller nyere fra [python.org](https://www.python.org/downloads/)
-2. Verifiser installasjonen: `python --version` eller `python3 --version`
+1. Installer Python 3.11 eller nyere fra [python.org](https://www.python.org/downloads/)
+2. Bekreft installasjonen: `python --version` eller `python3 --version`
 3. På macOS/Linux kan det hende du må bruke `python3` i stedet for `python`
 
-**Problem**: Konflikter mellom flere Python-versjoner
+**Problem**: Flere Python-versjoner skaper konflikter
 
 **Løsning**:
 ```bash
@@ -41,23 +41,23 @@ ml-env\Scripts\activate
 source ml-env/bin/activate
 ```
 
-### Jupyter-installasjon
+### Installere Jupyter
 
 **Problem**: `jupyter: command not found`
 
 **Løsning**:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**Problem**: Jupyter åpnes ikke i nettleseren
+**Problem**: Jupyter starter ikke i nettleseren
 
 **Løsning**:
 ```bash
@@ -68,15 +68,16 @@ jupyter notebook --browser=chrome
 # Look for: http://localhost:8888/?token=...
 ```
 
-### R-installasjon
+### Installere R
 
-**Problem**: R-pakker installeres ikke
+**Problem**: R-pakker kan ikke installeres
 
 **Løsning**:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
@@ -95,33 +96,33 @@ IRkernel::installspec(user = TRUE)
 
 ## Problemer med Jupyter Notebook
 
-### Kernel-problemer
+### Kjerneproblemer
 
-**Problem**: Kernel fortsetter å krasje eller starte på nytt
-
-**Løsning**:
-1. Start kernel på nytt: `Kernel → Restart`
-2. Tøm utdata og start på nytt: `Kernel → Restart & Clear Output`
-3. Sjekk for minneproblemer (se [Ytelsesproblemer](../..))
-4. Prøv å kjøre celler individuelt for å identifisere problematisk kode
-
-**Problem**: Feil Python-kernel valgt
+**Problem**: Kjernen avsluttes eller starter på nytt hele tiden
 
 **Løsning**:
-1. Sjekk gjeldende kernel: `Kernel → Change Kernel`
+1. Start kjernen på nytt: `Kernel → Restart`
+2. Tøm utdataene og start på nytt: `Kernel → Restart & Clear Output`
+3. Se etter minneproblemer (se [Ytelsesproblemer](#performance-issues))
+4. Prøv å kjøre cellene én om gangen for å finne problematisk kode
+
+**Problem**: Feil Python-kjerne er valgt
+
+**Løsning**:
+1. Kontroller gjeldende kjerne: `Kernel → Change Kernel`
 2. Velg riktig Python-versjon
-3. Hvis kernel mangler, opprett den:
+3. Hvis kjernen mangler, oppretter du den:
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**Problem**: Kernel starter ikke
+**Problem**: Kjernen starter ikke
 
 **Løsning**:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
@@ -129,17 +130,17 @@ python -m ipykernel install --user
 
 ### Problemer med notebook-celler
 
-**Problem**: Celler kjører, men viser ingen utdata
+**Problem**: Cellene kjører, men viser ingen utdata
 
 **Løsning**:
-1. Sjekk om cellen fortsatt kjører (se etter `[*]`-indikator)
-2. Start kernel på nytt og kjør alle celler: `Kernel → Restart & Run All`
-3. Sjekk nettleserkonsollen for JavaScript-feil (F12)
+1. Kontroller om cellen fortsatt kjører (se etter `[*]` indikatoren)
+2. Start kjernen på nytt og kjør alle cellene: `Kernel → Restart & Run All`
+3. Se etter JavaScript-feil i nettleserkonsollen (F12)
 
-**Problem**: Kan ikke kjøre celler - ingen respons når du klikker "Run"
+**Problem**: Kan ikke kjøre celler – ingen respons når du klikker på «Kjør»
 
 **Løsning**:
-1. Sjekk om Jupyter-serveren fortsatt kjører i terminalen
+1. Kontroller om Jupyter-serveren fortsatt kjører i terminalen
 2. Oppdater nettlesersiden
 3. Lukk og åpne notebooken på nytt
 4. Start Jupyter-serveren på nytt
@@ -154,10 +155,10 @@ python -m ipykernel install --user
 
 **Løsning**:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
 **Problem**: `ImportError: cannot import name 'X' from 'sklearn'`
@@ -165,7 +166,7 @@ pip install scikit-learn pandas numpy matplotlib seaborn
 **Løsning**:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,7 +174,7 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### Versjonskonflikter
 
-**Problem**: Feil relatert til inkompatible pakkeversjoner
+**Problem**: Feil på grunn av inkompatible pakkeversjoner
 
 **Løsning**:
 ```bash
@@ -181,29 +182,31 @@ python -c "import sklearn; print(sklearn.__version__)"
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**Problem**: `pip install` feiler med tillatelsesfeil
+**Problem**: `pip install` mislykkes med tillatelsesfeil
 
 **Løsning**:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### Problemer med datalasting
+### Problemer med datainnlasting
 
-**Problem**: `FileNotFoundError` ved lasting av CSV-filer
+**Problem**: `FileNotFoundError` ved innlasting av CSV-filer
 
 **Løsning**:
 ```python
@@ -222,9 +225,9 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ## Problemer med R-miljøet
 
-### Pakkeinstallasjon
+### Installere pakker
 
-**Problem**: Pakkeinstallasjon feiler med kompilasjonsfeil
+**Problem**: Installasjon av pakker mislykkes med kompileringsfeil
 
 **Løsning**:
 ```r
@@ -240,44 +243,40 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**Problem**: `tidyverse` installeres ikke
+**Problem**: `tidyverse` kan ikke installeres
 
 **Løsning**:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### Problemer med RMarkdown
 
-**Problem**: RMarkdown rendrer ikke
+**Problem**: RMarkdown kan ikke gjengis
 
 **Løsning**:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
 
 ---
 
-## Problemer med quiz-applikasjonen
+## Problemer med quizprogrammet
 
 ### Bygging og installasjon
 
-**Problem**: `npm install` feiler
+**Problem**: `npm install` mislykkes
 
 **Løsning**:
 ```bash
@@ -312,7 +311,7 @@ taskkill /PID <PID> /F
 
 ### Byggefeil
 
-**Problem**: `npm run build` feiler
+**Problem**: `npm run build` mislykkes
 
 **Løsning**:
 ```bash
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## Data- og filbaneproblemer
+## Problemer med data og filbaner
 
-### Banerelaterte problemer
+### Problemer med filbaner
 
-**Problem**: Datafiler ikke funnet ved kjøring av notebooks
+**Problem**: Datafiler blir ikke funnet når notebooker kjøres
 
 **Løsning**:
-1. **Kjør alltid notebooks fra deres inneholdende mappe**
+1. **Kjør alltid notebooker fra katalogen de ligger i**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **Sjekk relative baner i koden**
+2. **Kontroller relative filbaner i koden**
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,7 +359,7 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **Bruk absolutte baner hvis nødvendig**
+3. **Bruk absolutte filbaner ved behov**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
@@ -372,8 +371,8 @@ npm run lint -- --fix
 **Problem**: Datasettfiler mangler
 
 **Løsning**:
-1. Sjekk om data skal være i repository - de fleste datasett er inkludert
-2. Noen leksjoner kan kreve nedlasting av data - sjekk README for leksjonen
+1. Kontroller om dataene skal finnes i repositoriet – de fleste datasettene er inkludert
+2. Noen leksjoner kan kreve at du laster ned data – se README-filen for leksjonen
 3. Sørg for at du har hentet de nyeste endringene:
    ```bash
    git pull origin main
@@ -385,7 +384,7 @@ npm run lint -- --fix
 
 ### Minnefeil
 
-**Feil**: `MemoryError` eller kernel krasjer ved databehandling
+**Feil**: `MemoryError` eller kjernen avsluttes når data behandles
 
 **Løsning**:
 ```python
@@ -402,7 +401,7 @@ import gc
 gc.collect()
 ```
 
-### Konvergeringsadvarsler
+### Konvergensadvarsler
 
 **Advarsel**: `ConvergenceWarning: Maximum number of iterations reached`
 
@@ -421,7 +420,7 @@ X_scaled = scaler.fit_transform(X)
 
 ### Problemer med plotting
 
-**Problem**: Plot vises ikke i Jupyter
+**Problem**: Plott vises ikke i Jupyter
 
 **Løsning**:
 ```python
@@ -436,20 +435,20 @@ plt.plot(data)
 plt.show()
 ```
 
-**Problem**: Seaborn-plots ser annerledes ut eller gir feil
+**Problem**: Seaborn-plott ser annerledes ut eller gir feil
 
 **Løsning**:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
-### Unicode-/kodingsfeil
+### Unicode/Kodingsfeil
 
-**Problem**: `UnicodeDecodeError` ved lesing av filer
+**Problem**: `UnicodeDecodeError` når filer leses
 
 **Løsning**:
 ```python
@@ -467,19 +466,19 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## Ytelsesproblemer
 
-### Langsom kjøring av notebooks
+### Treg kjøring av notebooker
 
-**Problem**: Notebooks er veldig trege å kjøre
+**Problem**: Notebooker kjører svært sakte
 
 **Løsning**:
-1. **Start kernel på nytt for å frigjøre minne**: `Kernel → Restart`
-2. **Lukk ubrukte notebooks** for å frigjøre ressurser
-3. **Bruk mindre datasett for testing**:
+1. **Start kjernen på nytt for å frigjøre minne**: `Kernel → Restart`
+2. **Lukk notebooker som ikke er i bruk** for å frigjøre ressurser
+3. **Bruk mindre datautvalg til testing**:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **Profiler koden din** for å finne flaskehalser:
+4. **Profiler koden** for å finne flaskehalser:
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
@@ -511,7 +510,7 @@ for batch in np.array_split(df, 10):
 
 ### Problemer med virtuelle miljøer
 
-**Problem**: Virtuelt miljø aktiveres ikke
+**Problem**: Det virtuelle miljøet aktiveres ikke
 
 **Løsning**:
 ```bash
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**Problem**: Pakker er installert, men ikke funnet i notebook
+**Problem**: Pakker er installert, men blir ikke funnet i notebooken
 
 **Løsning**:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,7 +540,7 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Git-problemer
 
-**Problem**: Kan ikke hente de nyeste endringene - konflikt ved sammenslåing
+**Problem**: Kan ikke hente de nyeste endringene – flettekonflikter
 
 **Løsning**:
 ```bash
@@ -559,24 +558,24 @@ git checkout --theirs path/to/file  # Take remote version
 git checkout --ours path/to/file    # Keep your version
 ```
 
-### Integrasjon med VS Code
+### VS Code-integrasjon
 
-**Problem**: Jupyter-notebooks åpnes ikke i VS Code
+**Problem**: Jupyter-notebooker åpnes ikke i VS Code
 
 **Løsning**:
 1. Installer Python-utvidelsen i VS Code
 2. Installer Jupyter-utvidelsen i VS Code
-3. Velg riktig Python-tolk: `Ctrl+Shift+P` → "Python: Select Interpreter"
+3. Velg riktig Python-tolker: `Ctrl+Shift+P` → «Python: Select Interpreter»
 4. Start VS Code på nytt
 
 ---
 
-## Tilleggsressurser
+## Flere ressurser
 
-- **Discord-diskusjoner**: [Still spørsmål og del løsninger i #ml-for-beginners-kanalen](https://aka.ms/foundry/discord)
+- **Discord-diskusjoner**: [Still spørsmål og del løsninger i kanalen #ml-for-beginners](https://aka.ms/foundry/discord)
 - **Microsoft Learn**: [ML for Beginners-moduler](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Videotutorials**: [YouTube-spilleliste](https://aka.ms/ml-beginners-videos)
-- **Feilsporing**: [Rapporter feil](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Videoveiledninger**: [YouTube-spilleliste](https://aka.ms/ml-beginners-videos)
+- **Saksoversikt**: [Rapporter feil](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
@@ -585,17 +584,19 @@ git checkout --ours path/to/file    # Keep your version
 Hvis du har prøvd løsningene ovenfor og fortsatt opplever problemer:
 
 1. **Søk etter eksisterende saker**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **Sjekk diskusjoner på Discord**: [Discord-diskusjoner](https://aka.ms/foundry/discord)
-3. **Åpne en ny sak**: Inkluder:
+2. **Se diskusjoner i Discord**: [Discord-diskusjoner](https://aka.ms/foundry/discord)
+3. **Opprett en ny sak**: Ta med:
    - Operativsystem og versjon
-   - Python-/R-versjon
-   - Feilmelding (full traceback)
-   - Steg for å gjenskape problemet
+   - Python-/versjon for R
+   - Feilmelding (fullstendig sporingsrapport)
+   - Trinn for å gjenskape problemet
    - Hva du allerede har prøvd
 
 Vi er her for å hjelpe! 🚀
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiserte oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

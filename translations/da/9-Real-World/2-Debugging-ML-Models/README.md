@@ -1,168 +1,170 @@
-# Postscript: Model Debugging i Maskinlæring ved hjælp af komponenter fra Responsible AI-dashboardet
+# Efterord: Fejlfinding af modeller i maskinlæring ved hjælp af komponenter i dashboardet for ansvarlig AI
+ 
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
+## [Quiz før forelæsningen](https://ff-quizzes.netlify.app/en/ml/)
+ 
 ## Introduktion
 
-Maskinlæring påvirker vores daglige liv. AI finder vej ind i nogle af de mest betydningsfulde systemer, der berører os som individer og som samfund, fra sundhedspleje, finans, uddannelse og beskæftigelse. For eksempel er systemer og modeller involveret i daglige beslutningsprocesser, såsom sundhedsdiagnoser eller afsløring af svindel. Som følge heraf mødes fremskridt inden for AI og den accelererede adoption med udviklende samfundsmæssige forventninger og stigende regulering. Vi ser konstant områder, hvor AI-systemer ikke lever op til forventningerne; de afslører nye udfordringer; og regeringer begynder at regulere AI-løsninger. Derfor er det vigtigt, at disse modeller analyseres for at sikre retfærdige, pålidelige, inkluderende, transparente og ansvarlige resultater for alle.
+Maskinlæring påvirker vores hverdag. AI finder vej ind i nogle af de vigtigste systemer, der påvirker os som enkeltpersoner og som samfund, fra sundhedsvæsen, økonomi, uddannelse og beskæftigelse. Systemer og modeller indgår for eksempel i daglige beslutningsopgaver såsom diagnosticering i sundhedsvæsenet eller afsløring af svindel. Som følge heraf mødes fremskridtene inden for AI og den accelererede indførelse af teknologien af skiftende samfundsmæssige forventninger og øget regulering. Vi ser konstant områder, hvor AI-systemer fortsat ikke lever op til forventningerne; de afdækker nye udfordringer, og regeringer begynder at regulere AI-løsninger. Derfor er det vigtigt at analysere disse modeller for at sikre retfærdige, pålidelige, inkluderende og gennemsigtige resultater, som alle kan stilles til ansvar for.
 
-I dette pensum vil vi se på praktiske værktøjer, der kan bruges til at vurdere, om en model har problemer med ansvarlig AI. Traditionelle debugging-teknikker inden for maskinlæring er ofte baseret på kvantitative beregninger såsom samlet nøjagtighed eller gennemsnitligt fejl-tab. Forestil dig, hvad der kan ske, når de data, du bruger til at bygge disse modeller, mangler visse demografiske grupper, såsom race, køn, politisk holdning, religion, eller uforholdsmæssigt repræsenterer sådanne grupper. Hvad med når modellens output tolkes til at favorisere en bestemt demografisk gruppe? Dette kan føre til over- eller underrepræsentation af disse følsomme egenskabsgrupper, hvilket resulterer i retfærdigheds-, inklusions- eller pålidelighedsproblemer fra modellen. En anden faktor er, at maskinlæringsmodeller ofte betragtes som "black boxes", hvilket gør det svært at forstå og forklare, hvad der driver modellens forudsigelser. Alle disse er udfordringer, som dataforskere og AI-udviklere står over for, når de ikke har tilstrækkelige værktøjer til at debugge og vurdere en models retfærdighed eller troværdighed.
+I dette undervisningsforløb ser vi på praktiske værktøjer, der kan bruges til at vurdere, om en model har problemer med ansvarlig AI. Traditionelle metoder til fejlfinding af maskinlæring bygger ofte på kvantitative beregninger såsom samlet nøjagtighed eller gennemsnitligt fejltab. Forestil dig, hvad der kan ske, hvis de data, du bruger til at opbygge disse modeller, mangler bestemte demografiske grupper, såsom race, køn, politisk overbevisning eller religion, eller repræsenterer sådanne grupper uforholdsmæssigt meget. Hvad hvis modellens output fortolkes, så det favoriserer en bestemt demografisk gruppe? Det kan føre til en over- eller underrepræsentation af disse følsomme funktionsgrupper og dermed skabe problemer med retfærdighed, inklusion eller pålidelighed i modellen. En anden faktor er, at maskinlæringsmodeller betragtes som sorte bokse, hvilket gør det svært at forstå og forklare, hvad der driver modellens forudsigelser. Alt dette er udfordringer, som dataforskere og AI-udviklere står over for, når de ikke har tilstrækkelige værktøjer til at fejlfinde og vurdere en models retfærdighed eller troværdighed.
 
-I denne lektion vil du lære at debugge dine modeller ved hjælp af:
+I denne lektion lærer du, hvordan du foretager fejlfinding af dine modeller ved hjælp af:
 
-- **Fejlanalyse**: Identificer, hvor i din datadistribution modellen har høje fejlrater.
-- **Modeloversigt**: Udfør sammenlignende analyser på tværs af forskellige datakohorter for at opdage uligheder i modellens præstationsmålinger.
-- **Dataanalyse**: Undersøg, hvor der kan være over- eller underrepræsentation af dine data, som kan skævvride din model til at favorisere én demografisk gruppe frem for en anden.
-- **Feature Importance**: Forstå hvilke egenskaber der driver modellens forudsigelser på et globalt eller lokalt niveau.
+-	**Fejlanalyse**: finde ud af, hvor i din datafordeling modellen har høje fejlrater.
+-	**Modeloversigt**: udføre sammenlignende analyser på tværs af forskellige datakohorter for at opdage forskelle i modellens præstationsmål.
+-	**Dataanalyse**: undersøge, om dine data er over- eller underrepræsenteret på måder, der kan få modellen til at favorisere én demografisk gruppe frem for en anden.
+-	**Funktionsvigtighed**: forstå, hvilke funktioner der driver modellens forudsigelser på globalt eller lokalt niveau.
 
 ## Forudsætning
 
-Som forudsætning bedes du gennemgå [Responsible AI tools for developers](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Tag som forudsætning venligst kurset [Værktøjer til ansvarlig AI for udviklere](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif om Responsible AI Tools](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF om værktøjer til ansvarlig AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Fejlanalyse
 
-Traditionelle præstationsmålinger for modeller, der bruges til at måle nøjagtighed, er ofte beregninger baseret på korrekte vs. forkerte forudsigelser. For eksempel kan det at fastslå, at en model er nøjagtig 89% af tiden med et fejl-tab på 0,001, betragtes som en god præstation. Fejl er dog ofte ikke jævnt fordelt i det underliggende datasæt. Du kan få en modelnøjagtighed på 89%, men opdage, at der er forskellige områder i dine data, hvor modellen fejler 42% af tiden. Konsekvensen af disse fejlmønstre med visse datagrupper kan føre til retfærdigheds- eller pålidelighedsproblemer. Det er afgørende at forstå områder, hvor modellen klarer sig godt eller dårligt. De dataområder, hvor der er et højt antal unøjagtigheder i din model, kan vise sig at være en vigtig demografisk gruppe.
+Traditionelle mål for modellens ydeevne, der bruges til at måle nøjagtighed, er for det meste beregninger baseret på korrekte kontra forkerte forudsigelser. For eksempel kan det betragtes som en god præstation, hvis en model er 89 % nøjagtig med et fejltab på 0,001. Fejl er ofte ikke jævnt fordelt i det underliggende datasæt. Modellen kan have en nøjagtighed på 89 %, men du opdager måske, at der er forskellige områder af dine data, hvor modellen fejler 42 % af tiden. Disse fejlsituationer for bestemte datagrupper kan føre til problemer med retfærdighed eller pålidelighed. Det er vigtigt at forstå, hvor modellen klarer sig godt, og hvor den ikke gør. Dataområderne med mange unøjagtigheder i modellen kan vise sig at svare til en vigtig demografisk gruppe.  
 
-![Analyser og debug model-fejl](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analysér og fejlfind modelresultater](../../../../translated_images/da/ea-error-distribution.117452e1177c1dd8.webp)
 
-Fejlanalyse-komponenten på RAI-dashboardet viser, hvordan model-fejl er fordelt på tværs af forskellige kohorter med en trævisualisering. Dette er nyttigt til at identificere egenskaber eller områder, hvor der er en høj fejlrater i dit datasæt. Ved at se, hvor de fleste af modellens unøjagtigheder kommer fra, kan du begynde at undersøge årsagen. Du kan også oprette datakohorter til at udføre analyser på. Disse datakohorter hjælper i debugging-processen med at afgøre, hvorfor modelpræstationen er god i én kohorte, men fejlagtig i en anden.
+Fejlanalysekomponenten i RAI-dashboardet viser med en trævisualisering, hvordan modelsvigt fordeler sig på tværs af forskellige kohorter. Dette er nyttigt til at finde funktioner eller områder i datasættet med en høj fejlrate. Når du ser, hvor de fleste af modellens unøjagtigheder stammer fra, kan du begynde at undersøge den grundlæggende årsag. Du kan også oprette datakohorter til analyse. Disse datakohorter hjælper med fejlfindingsprocessen, så du kan afgøre, hvorfor modellen fungerer godt i én kohorte, men giver fejl i en anden.   
 
-![Fejlanalyse](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Fejlanalyse](../../../../translated_images/da/ea-error-cohort.6886209ea5d438c4.webp)
 
-De visuelle indikatorer på trædiagrammet hjælper med at lokalisere problemområderne hurtigere. For eksempel, jo mørkere rød farve en træknude har, jo højere er fejlraten.
+De visuelle indikatorer på trækortet hjælper med hurtigere at finde problemområder. For eksempel gælder det, at jo mørkere rød en knude i træet er, desto højere er fejlprocenten.  
 
-Heatmap er en anden visualiseringsfunktion, som brugere kan anvende til at undersøge fejlraten ved hjælp af én eller to egenskaber for at finde bidragende faktorer til modellens fejl på tværs af hele datasættet eller kohorter.
+Varmekort er en anden visualiseringsfunktion, som brugere kan anvende til at undersøge fejlprocenten ved hjælp af én eller to funktioner og finde årsager til modelfejl på tværs af et helt datasæt eller bestemte kohorter.
 
-![Fejlanalyse Heatmap](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Varmekort til fejlanalyse](../../../../translated_images/da/ea-heatmap.8d27185e28cee383.webp)
 
 Brug fejlanalyse, når du har brug for at:
 
-* Få en dyb forståelse af, hvordan model-fejl er fordelt på tværs af et datasæt og på tværs af flere input- og egenskabsdimensioner.
-* Bryde de samlede præstationsmålinger ned for automatisk at opdage fejlagtige kohorter og informere dine målrettede afhjælpningstrin.
+* Få en dyb forståelse af, hvordan modelfejl fordeler sig på tværs af et datasæt og flere input- og funktionsdimensioner.
+* Opdele de samlede præstationsmål for automatisk at finde fejlbehæftede kohorter og målrette afhjælpende tiltag.
 
 ## Modeloversigt
 
-Evaluering af en maskinlæringsmodels præstation kræver en holistisk forståelse af dens adfærd. Dette kan opnås ved at gennemgå mere end én måling, såsom fejlrater, nøjagtighed, recall, præcision eller MAE (Mean Absolute Error) for at finde uligheder blandt præstationsmålinger. Én præstationsmåling kan se godt ud, men unøjagtigheder kan afsløres i en anden måling. Derudover hjælper sammenligning af målinger for uligheder på tværs af hele datasættet eller kohorter med at belyse, hvor modellen klarer sig godt eller dårligt. Dette er især vigtigt for at se modellens præstation blandt følsomme vs. ufølsomme egenskaber (f.eks. patientens race, køn eller alder) for at afdække potentiel uretfærdighed, modellen måtte have. For eksempel kan det at opdage, at modellen er mere fejlagtig i en kohorte med følsomme egenskaber, afsløre potentiel uretfærdighed.
+Evaluering af en maskinlæringsmodels ydeevne kræver en helhedsforståelse af dens adfærd. Det kan opnås ved at gennemgå flere mål, såsom fejlrate, nøjagtighed, genkaldelse, præcision eller MAE (Gennemsnitlig absolut fejl) for at finde forskelle mellem præstationsmålene. Et præstationsmål ser måske godt ud, men unøjagtigheder kan komme frem i et andet mål. Desuden hjælper sammenligning af målene på tværs af hele datasættet eller forskellige kohorter med at afdække, hvor modellen fungerer godt, og hvor den ikke gør. Dette er især vigtigt, når man ser på modellens præstation for følsomme kontra ikke-følsomme funktioner (f.eks. patientens race, køn eller alder) for at afdække potentiel uretfærdighed i modellen. Hvis man for eksempel opdager, at modellen har flere fejl i en kohorte med følsomme funktioner, kan det afsløre potentiel uretfærdighed i modellen.
 
-Modeloversigt-komponenten på RAI-dashboardet hjælper ikke kun med at analysere præstationsmålinger for datarepræsentationen i en kohorte, men giver også brugerne mulighed for at sammenligne modellens adfærd på tværs af forskellige kohorter.
+Modeloversigtskomponenten i RAI-dashboardet hjælper ikke blot med at analysere præstationsmålene for datarepræsentationen i en kohorte, men giver også brugerne mulighed for at sammenligne modellens adfærd på tværs af forskellige kohorter.
 
-![Datasæt-kohorter - modeloversigt i RAI-dashboardet](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Datakohorter – modeloversigt i RAI-dashboardet](../../../../translated_images/da/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Komponentens egenskabsbaserede analysefunktionalitet giver brugerne mulighed for at indsnævre datasubgrupper inden for en bestemt egenskab for at identificere anomalier på et detaljeret niveau. For eksempel har dashboardet indbygget intelligens til automatisk at generere kohorter for en bruger-valgt egenskab (f.eks. *"time_in_hospital < 3"* eller *"time_in_hospital >= 7"*). Dette gør det muligt for en bruger at isolere en bestemt egenskab fra en større datagruppe for at se, om den er en nøglefaktor for modellens fejlagtige resultater.
+Komponentens funktionsbaserede analysefunktion giver brugerne mulighed for at indsnævre dataundergrupper inden for en bestemt funktion og identificere afvigelser på et detaljeret niveau. Dashboardet har for eksempel indbygget intelligens, der automatisk opretter kohorter for en funktion, som brugeren har valgt (f.eks. *"time_in_hospital < 3"* eller *"time_in_hospital >= 7"*). Dermed kan brugeren isolere en bestemt funktion fra en større datagruppe for at se, om den er en vigtig faktor bag modellens fejlagtige resultater.
 
-![Egenskabskohorter - modeloversigt i RAI-dashboardet](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Funktionskohorter – modeloversigt i RAI-dashboardet](../../../../translated_images/da/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Modeloversigt-komponenten understøtter to klasser af ulighedsmålinger:
+Modeloversigtskomponenten understøtter to klasser af mål for forskelle:
 
-**Ulighed i modelpræstation**: Disse sæt af målinger beregner uligheden (forskellen) i værdierne for den valgte præstationsmåling på tværs af data-subgrupper. Her er nogle eksempler:
+**Forskelle i modellens ydeevne**: Disse målsæt danner grundlag for at beregne forskellen (afvigelsen) i værdierne for det valgte præstationsmål på tværs af dataundergrupper. Her er nogle eksempler:
 
-* Ulighed i nøjagtighedsrate
-* Ulighed i fejlrater
-* Ulighed i præcision
-* Ulighed i recall
-* Ulighed i Mean Absolute Error (MAE)
+* Forskel i nøjagtighed
+* Forskel i fejlrate
+* Forskel i præcision
+* Forskel i genkaldelse
+* Forskel i gennemsnitlig absolut fejl (MAE)
 
-**Ulighed i udvælgelsesrate**: Denne måling indeholder forskellen i udvælgelsesrate (gunstig forudsigelse) blandt subgrupper. Et eksempel på dette er ulighed i lånegodkendelsesrater. Udvælgelsesrate betyder andelen af datapunkter i hver klasse klassificeret som 1 (i binær klassifikation) eller fordelingen af forudsigelsesværdier (i regression).
+**Forskel i udvælgelsesrate**: Dette mål angiver forskellen i udvælgelsesraten (positiv forudsigelse) mellem undergrupper. Et eksempel er forskellen i godkendelsesrater for lån. Udvælgelsesrate betyder andelen af datapunkter i hver klasse, der klassificeres som 1 (ved binær klassifikation) eller fordelingen af forudsigelsesværdier (ved regression).
 
 ## Dataanalyse
 
-> "Hvis du torturerer data længe nok, vil de tilstå hvad som helst" - Ronald Coase
+> "Hvis man torturerer data længe nok, vil de tilstå hvad som helst" – Ronald Coase
 
-Denne udtalelse lyder ekstrem, men det er sandt, at data kan manipuleres til at understøtte enhver konklusion. Sådan manipulation kan nogle gange ske utilsigtet. Som mennesker har vi alle bias, og det er ofte svært at bevidst vide, hvornår man introducerer bias i data. At garantere retfærdighed i AI og maskinlæring forbliver en kompleks udfordring.
+Udsagnet lyder ekstremt, men det er sandt, at data kan manipuleres til at understøtte enhver konklusion. En sådan manipulation kan nogle gange ske utilsigtet. Som mennesker har vi alle fordomme, og det er ofte svært bevidst at opdage, hvornår vi selv introducerer skævhed i data. Det er fortsat en kompleks udfordring at sikre retfærdighed i AI og maskinlæring. 
 
-Data er et stort blindt punkt for traditionelle modelpræstationsmålinger. Du kan have høje nøjagtighedsscorer, men dette afspejler ikke altid den underliggende databias, der kunne være i dit datasæt. For eksempel, hvis et datasæt af medarbejdere har 27% kvinder i lederstillinger i en virksomhed og 73% mænd på samme niveau, kan en jobannoncerings-AI-model, der er trænet på disse data, målrette sig mest mod en mandlig målgruppe for seniorjobstillinger. Denne ubalance i data skævvred modellens forudsigelse til at favorisere ét køn. Dette afslører et retfærdighedsproblem, hvor der er kønsbias i AI-modellen.
+Data er en stor blind vinkel for traditionelle mål for modellens ydeevne. Du kan have høj nøjagtighed, men det afspejler ikke altid den underliggende skævhed i dataene, som kan være til stede i datasættet. Hvis et datasæt over ansatte for eksempel viser, at 27 % af lederne i en virksomhed er kvinder og 73 % mænd, kan en AI-model til jobannoncer, der trænes på disse data, primært målrette annoncer om ledende stillinger mod mænd. Denne ubalance i dataene skævvred modellens forudsigelser til fordel for ét køn. Det afslører et retfærdighedsproblem, hvor AI-modellen har kønsskævhed.  
 
-Dataanalyse-komponenten på RAI-dashboardet hjælper med at identificere områder, hvor der er over- og underrepræsentation i datasættet. Den hjælper brugere med at diagnosticere årsagen til fejl og retfærdighedsproblemer, der introduceres fra dataubalancer eller manglende repræsentation af en bestemt datagruppe. Dette giver brugerne mulighed for at visualisere datasæt baseret på forudsagte og faktiske resultater, fejlgrupper og specifikke egenskaber. Nogle gange kan det at opdage en underrepræsenteret datagruppe også afsløre, at modellen ikke lærer godt, hvilket resulterer i høje unøjagtigheder. At have en model med databias er ikke kun et retfærdighedsproblem, men viser også, at modellen ikke er inkluderende eller pålidelig.
+Dataanalysekomponenten i RAI-dashboardet hjælper med at identificere områder, hvor datasættet er over- eller underrepræsenteret. Den hjælper brugerne med at finde de grundlæggende årsager til fejl og retfærdighedsproblemer, der skyldes ubalancer i dataene eller manglende repræsentation af en bestemt datagruppe. Brugerne kan visualisere datasæt ud fra forudsagte og faktiske resultater, fejlgrupper og bestemte funktioner. Nogle gange kan opdagelsen af en underrepræsenteret datagruppe også vise, at modellen ikke lærer godt, hvilket forklarer de mange unøjagtigheder. En model med skæve data er ikke blot et retfærdighedsproblem, men viser også, at modellen ikke er inkluderende eller pålidelig.
 
-![Dataanalyse-komponent på RAI-dashboardet](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Dataanalysekomponent i RAI-dashboardet](../../../../translated_images/da/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+
 
 Brug dataanalyse, når du har brug for at:
 
-* Udforske dine datasætstatistikker ved at vælge forskellige filtre for at opdele dine data i forskellige dimensioner (også kendt som kohorter).
-* Forstå fordelingen af dit datasæt på tværs af forskellige kohorter og egenskabsgrupper.
-* Afgøre, om dine fund relateret til retfærdighed, fejlanalyse og kausalitet (afledt fra andre dashboard-komponenter) skyldes dit datasæts fordeling.
-* Beslutte, i hvilke områder du skal indsamle flere data for at afhjælpe fejl, der kommer fra repræsentationsproblemer, label-støj, egenskabsstøj, label-bias og lignende faktorer.
+* Undersøge statistikker for datasættet ved at vælge forskellige filtre, der opdeler dataene i forskellige dimensioner (også kaldet kohorter).
+* Forstå, hvordan datasættet fordeler sig på tværs af forskellige kohorter og funktionsgrupper.
+* Afgøre, om dine resultater vedrørende retfærdighed, fejlanalyse og kausalitet (fra andre dashboardkomponenter) skyldes fordelingen i datasættet.
+* Beslutte, på hvilke områder der skal indsamles flere data for at afhjælpe fejl, som skyldes repræsentationsproblemer, støj i etiketter eller funktioner, skævhed i etiketter og lignende faktorer.
 
-## Modelfortolkning
+## Modelinterpretabilitet
 
-Maskinlæringsmodeller har en tendens til at være "black boxes". Det kan være udfordrende at forstå, hvilke nøgleegenskaber der driver en models forudsigelse. Det er vigtigt at give gennemsigtighed i forhold til, hvorfor en model laver en bestemt forudsigelse. For eksempel, hvis et AI-system forudsiger, at en diabetisk patient er i risiko for at blive genindlagt på et hospital inden for mindre end 30 dage, bør det kunne give understøttende data, der førte til denne forudsigelse. At have understøttende dataindikatorer skaber gennemsigtighed, der hjælper klinikere eller hospitaler med at træffe velinformerede beslutninger. Derudover gør det muligt at forklare, hvorfor en model lavede en forudsigelse for en individuel patient, at man kan opfylde ansvarlighed med sundhedsreguleringer. Når du bruger maskinlæringsmodeller på måder, der påvirker menneskers liv, er det afgørende at forstå og forklare, hvad der påvirker en models adfærd. Model-forklarbarhed og fortolkning hjælper med at besvare spørgsmål i scenarier såsom:
+Maskinlæringsmodeller er ofte sorte bokse. Det kan være svært at forstå, hvilke vigtige datafunktioner der driver modellens forudsigelser. Det er vigtigt at være gennemsigtig omkring, hvorfor en model laver en bestemt forudsigelse. Hvis et AI-system for eksempel forudsiger, at en patient med diabetes risikerer at blive genindlagt på et hospital inden for 30 dage, bør det kunne fremlægge de data, der ligger til grund for forudsigelsen. Understøttende dataindikatorer skaber gennemsigtighed og hjælper klinikere eller hospitaler med at træffe velinformerede beslutninger. Desuden skaber muligheden for at forklare, hvorfor en model lavede en forudsigelse for en bestemt patient, ansvarlighed i forhold til sundhedsregler. Når du bruger maskinlæringsmodeller på måder, der påvirker menneskers liv, er det afgørende at forstå og forklare, hvad der påvirker modellens adfærd. Forklarlighed og interpretabilitet i modeller hjælper med at besvare spørgsmål i situationer som:
 
-* Model-debugging: Hvorfor lavede min model denne fejl? Hvordan kan jeg forbedre min model?
-* Menneske-AI-samarbejde: Hvordan kan jeg forstå og stole på modellens beslutninger?
-* Regulatorisk overholdelse: Opfylder min model lovkrav?
+* Fejlfinding af modeller: Hvorfor lavede min model denne fejl? Hvordan kan jeg forbedre modellen?
+* Samarbejde mellem mennesker og AI: Hvordan kan jeg forstå og have tillid til modellens beslutninger?
+* Overholdelse af regler: Opfylder min model de juridiske krav?
 
-Feature Importance-komponenten på RAI-dashboardet hjælper dig med at debugge og få en omfattende forståelse af, hvordan en model laver forudsigelser. Det er også et nyttigt værktøj for maskinlæringsprofessionelle og beslutningstagere til at forklare og vise beviser for egenskaber, der påvirker en models adfærd for regulatorisk overholdelse. Brugere kan derefter udforske både globale og lokale forklaringer for at validere, hvilke egenskaber der driver en models forudsigelse. Globale forklaringer viser de vigtigste egenskaber, der påvirkede en models samlede forudsigelse. Lokale forklaringer viser, hvilke egenskaber der førte til en models forudsigelse for en individuel sag. Muligheden for at evaluere lokale forklaringer er også nyttig i debugging eller revision af en specifik sag for bedre at forstå og fortolke, hvorfor en model lavede en korrekt eller ukorrekt forudsigelse.
+Komponenten Funktionsvigtighed i RAI-dashboardet hjælper dig med at fejlfinde og få en omfattende forståelse af, hvordan en model laver forudsigelser. Den er også et nyttigt værktøj for maskinlæringsspecialister og beslutningstagere, der skal forklare og dokumentere, hvilke funktioner der påvirker en models adfærd med henblik på at overholde regler. Brugerne kan derefter udforske både globale og lokale forklaringer for at validere, hvilke funktioner der driver modellens forudsigelser. Globale forklaringer viser de vigtigste funktioner, der påvirkede modellens samlede forudsigelser. Lokale forklaringer viser, hvilke funktioner der førte til modellens forudsigelse i et bestemt tilfælde. Muligheden for at evaluere lokale forklaringer er også nyttig ved fejlfinding eller revision af et konkret tilfælde for bedre at forstå og fortolke, hvorfor modellen lavede en korrekt eller ukorrekt forudsigelse. 
 
-![Feature Importance-komponent på RAI-dashboardet](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Komponenten Funktionsvigtighed i RAI-dashboardet](../../../../translated_images/da/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Globale forklaringer: For eksempel, hvilke egenskaber påvirker den samlede adfærd af en diabetes-hospital-genindlæsningsmodel?
-* Lokale forklaringer: For eksempel, hvorfor blev en diabetisk patient over 60 år med tidligere indlæggelser forudsagt til at blive genindlagt eller ikke genindlagt inden for 30 dage på et hospital?
+* Globale forklaringer: Hvilke funktioner påvirker for eksempel den overordnede adfærd i en model, der forudsiger genindlæggelse på hospitalet for diabetespatienter?
+* Lokale forklaringer: Hvorfor forudsagde modellen for eksempel, at en diabetespatient over 60 år med tidligere indlæggelser ville eller ikke ville blive genindlagt på hospitalet inden for 30 dage?
 
-I debugging-processen med at undersøge en models præstation på tværs af forskellige kohorter viser Feature Importance, hvilken grad af indflydelse en egenskab har på tværs af kohorter. Det hjælper med at afsløre anomalier, når man sammenligner niveauet af indflydelse, egenskaben har på at drive en models fejlagtige forudsigelser. Feature Importance-komponenten kan vise, hvilke værdier i en egenskab der positivt eller negativt påvirkede modellens resultat. For eksempel, hvis en model lavede en ukorrekt forudsigelse, giver komponenten dig mulighed for at bore ned og identificere, hvilke egenskaber eller egenskabsværdier der drev forudsigelsen. Dette detaljeringsniveau hjælper ikke kun med debugging, men skaber gennemsigtighed og ansvarlighed i revisionssituationer. Endelig kan komponenten hjælpe dig med at identificere retfærdighedsproblemer. For at illustrere, hvis en følsom egenskab såsom etnicitet eller køn har stor indflydelse på at drive en models forudsigelse, kan dette være et tegn på race- eller kønsbias i modellen.
+Når modellens ydeevne undersøges på tværs af forskellige kohorter som led i fejlfindingsprocessen, viser Funktionsvigtighed, hvor stor indflydelse en funktion har på tværs af kohorterne. Det hjælper med at afdække afvigelser ved at sammenligne, hvor stor indflydelse funktionen har på modellens fejlagtige forudsigelser. Komponenten Funktionsvigtighed kan vise, hvilke værdier i en funktion der påvirkede modellens resultat positivt eller negativt. Hvis modellen for eksempel lavede en ukorrekt forudsigelse, kan du bruge komponenten til at gå i dybden og finde de funktioner eller funktionsværdier, der førte til forudsigelsen. Denne detaljeringsgrad hjælper ikke blot med fejlfinding, men sikrer også gennemsigtighed og ansvarlighed i forbindelse med revisioner. Endelig kan komponenten hjælpe dig med at identificere problemer med retfærdighed. Hvis en følsom funktion såsom etnicitet eller køn for eksempel har stor indflydelse på modellens forudsigelser, kan det være tegn på race- eller kønsskævhed i modellen.
 
-![Feature Importance](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Funktionsvigtighed](../../../../translated_images/da/9-features-influence.3ead3d3f68a84029.webp)
 
-Brug fortolkning, når du har brug for at:
+Brug interpretabilitet, når du har brug for at:
 
-* Afgøre, hvor troværdige din AI-models forudsigelser er ved at forstå, hvilke egenskaber der er mest vigtige for forudsigelserne.
-* Tilgå debugging af din model ved først at forstå den og identificere, om modellen bruger sunde egenskaber eller blot falske korrelationer.
-* Afsløre potentielle kilder til uretfærdighed ved at forstå, om modellen baserer forudsigelser på følsomme egenskaber eller på egenskaber, der er stærkt korreleret med dem.
-* Opbygge brugerens tillid til modellens beslutninger ved at generere lokale forklaringer for at illustrere deres resultater.
-* Fuldføre en regulatorisk revision af et AI-system for at validere modeller og overvåge modellens beslutningers indvirkning på mennesker.
+* Afgøre, hvor troværdige dit AI-systems forudsigelser er, ved at forstå, hvilke funktioner der er vigtigst for forudsigelserne.
+* Gribe fejlfindingen af din model an ved først at forstå modellen og finde ud af, om den bruger hensigtsmæssige funktioner eller blot falske korrelationer.
+* Afdække potentielle kilder til uretfærdighed ved at undersøge, om modellen baserer sine forudsigelser på følsomme funktioner eller på funktioner, der er stærkt korrelerede med dem.
+* Skabe brugertillid til modellens beslutninger ved at generere lokale forklaringer, der belyser resultaterne.
+* Gennemføre en regelmæssig revision af et AI-system for at validere modeller og overvåge modellens beslutningers indvirkning på mennesker.
 
 ## Konklusion
 
-Alle komponenterne i RAI-dashboardet er praktiske værktøjer, der hjælper dig med at bygge maskinlæringsmodeller, der er mindre skadelige og mere troværdige for samfundet. Det forbedrer forebyggelsen af trusler mod menneskerettigheder; diskrimination eller eksklusion af visse grupper fra livsmuligheder; og risikoen for fysisk eller psykologisk skade. Det hjælper også med at opbygge tillid til modellens beslutninger ved at generere lokale forklaringer for at illustrere deres resultater. Nogle af de potentielle skader kan klassificeres som:
+Alle komponenterne i RAI-dashboardet er praktiske værktøjer, der hjælper dig med at opbygge maskinlæringsmodeller, som er mindre skadelige og mere troværdige for samfundet. De forbedrer forebyggelsen af trusler mod menneskerettighederne, diskrimination af eller udelukkelse af bestemte grupper fra livsmuligheder samt risikoen for fysisk eller psykisk skade. De hjælper også med at skabe tillid til modellens beslutninger ved at generere lokale forklaringer, der belyser resultaterne. Nogle potentielle skadevirkninger kan kategoriseres som:
 
-- **Allokering**, hvis et køn eller en etnicitet for eksempel favoriseres frem for en anden.
-- **Kvalitet af service**. Hvis du træner data til et specifikt scenarie, men virkeligheden er langt mere kompleks, fører det til en dårligt fungerende service.
-- **Stereotyper**. At associere en given gruppe med forudbestemte attributter.
-- **Nedvurdering**. At kritisere og mærke noget eller nogen uretfærd
-- **Over- eller underrepræsentation**. Ideen er, at en bestemt gruppe ikke er repræsenteret i et bestemt erhverv, og enhver tjeneste eller funktion, der fortsat fremmer dette, bidrager til skade.
+- **Fordeling**, hvis eksempelvis ét køn eller én etnicitet favoriseres frem for en anden.
+- **Servicekvalitet**. Hvis du træner data til ét bestemt scenarie, mens virkeligheden er langt mere kompleks, fører det til en dårligt fungerende tjeneste.
+- **Stereotyper**. At knytte bestemte egenskaber til en bestemt gruppe på forhånd.
+- **Nedgørelse**. At kritisere og stemple noget eller nogen på urimelig vis.
+- **Over- eller underrepræsentation**. Tanken er, at en bestemt gruppe ikke er repræsenteret i et bestemt erhverv, og at enhver tjeneste eller funktion, der bliver ved med at fremme dette, bidrager til skade.
 
 ### Azure RAI-dashboard
+ 
+[Azure RAI-dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) er bygget på open source-værktøjer, der er udviklet af førende akademiske institutioner og organisationer, herunder Microsoft, og som er afgørende for, at dataforskere og AI-udviklere bedre kan forstå modellers adfærd samt opdage og afhjælpe uønskede problemer i AI-modeller.
 
-[Azure RAI-dashboard](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) er bygget på open source-værktøjer udviklet af førende akademiske institutioner og organisationer, herunder Microsoft. Disse værktøjer er afgørende for dataforskere og AI-udviklere til bedre at forstå modeladfærd, opdage og afhjælpe uønskede problemer i AI-modeller.
+- Lær, hvordan du bruger de forskellige komponenter, ved at se nærmere på RAI-dashboardets [dokumentation.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Lær, hvordan du bruger de forskellige komponenter, ved at tjekke RAI-dashboardets [dokumentation.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Se nogle RAI-dashboard [eksempelsnotebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) til fejlfinding af mere ansvarlige AI-scenarier i Azure Machine Learning.
-
+- Se nogle af RAI-dashboardets [eksempelnotesbøger](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) til fejlfinding i mere ansvarlige AI-scenarier i Azure Machine Learning. 
+  
 ---
-## 🚀 Udfordring
+## 🚀 Udfordring 
+ 
+For at forhindre statistiske eller datamæssige skævheder i at opstå fra starten bør vi: 
 
-For at forhindre, at statistiske eller datamæssige skævheder opstår fra starten, bør vi:
+- sikre, at de personer, der arbejder med systemer, har forskellige baggrunde og perspektiver 
+- investere i datasæt, der afspejler mangfoldigheden i vores samfund 
+- udvikle bedre metoder til at opdage og korrigere skævheder, når de opstår 
 
-- sikre en mangfoldighed af baggrunde og perspektiver blandt de personer, der arbejder på systemerne
-- investere i datasæt, der afspejler mangfoldigheden i vores samfund
-- udvikle bedre metoder til at opdage og rette skævheder, når de opstår
+Tænk på virkelige scenarier, hvor uretfærdighed er tydelig i forbindelse med udvikling og brug af modeller. Hvad bør vi ellers tage højde for? 
 
-Tænk på virkelige scenarier, hvor uretfærdighed er tydelig i modeludvikling og brug. Hvad bør vi ellers overveje?
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## Gennemgang og selvstudium 
+ 
+I denne lektion har du lært om nogle af de praktiske værktøjer til at indarbejde ansvarlig AI i maskinlæring.  
 
-## [Quiz efter forelæsningen](https://ff-quizzes.netlify.app/en/ml/)
-## Gennemgang & Selvstudie
+Se denne workshop for at dykke dybere ned i emnerne: 
 
-I denne lektion har du lært nogle af de praktiske værktøjer til at integrere ansvarlig AI i maskinlæring.
+- Responsible AI Dashboard: Én samlet løsning til at omsætte RAI til praksis af Besmira Nushi og Mehrnoosh Sameki
 
-Se denne workshop for at dykke dybere ned i emnerne:
+[![Responsible AI Dashboard: Én samlet løsning til at omsætte RAI til praksis](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice af Besmira Nushi og Mehrnoosh Sameki
+> 🎥 Klik på billedet ovenfor for at se en video: Responsible AI Dashboard: Én samlet løsning til at omsætte RAI til praksis af Besmira Nushi og Mehrnoosh Sameki
+ 
+Se følgende materialer for at lære mere om ansvarlig AI, og hvordan man bygger mere troværdige modeller: 
 
-[![Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
+- Microsofts RAI-dashboardværktøjer til fejlfinding i ML-modeller: [Ressourcer om værktøjer til ansvarlig AI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-> 🎥 Klik på billedet ovenfor for at se videoen: Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice af Besmira Nushi og Mehrnoosh Sameki
+- Udforsk værktøjssættet til ansvarlig AI: [Github](https://github.com/microsoft/responsible-ai-toolbox)
 
-Referér til følgende materialer for at lære mere om ansvarlig AI og hvordan man bygger mere pålidelige modeller:
+- Microsofts ressourcecenter for RAI: [Ressourcer om ansvarlig AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsofts RAI-dashboardværktøjer til fejlfinding af ML-modeller: [Ressourcer til ansvarlige AI-værktøjer](https://aka.ms/rai-dashboard)
-
-- Udforsk Responsible AI-værktøjskassen: [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Microsofts RAI-ressourcecenter: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Microsofts FATE-forskningsgruppe: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Microsofts FATE-forskningsgruppe: [FATE: Retfærdighed, ansvarlighed, gennemsigtighed og etik i AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Opgave
 
@@ -170,5 +172,7 @@ Referér til følgende materialer for at lære mere om ansvarlig AI og hvordan m
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at opnå nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

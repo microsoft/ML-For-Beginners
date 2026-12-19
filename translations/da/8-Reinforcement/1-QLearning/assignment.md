@@ -1,32 +1,32 @@
-# En Mere Realistisk Verden
+# En mere realistisk verden
 
-I vores situation kunne Peter bevæge sig rundt næsten uden at blive træt eller sulten. I en mere realistisk verden skal han sætte sig ned og hvile fra tid til anden og også sørge for at spise. Lad os gøre vores verden mere realistisk ved at implementere følgende regler:
+I vores situation kunne Peter bevæge sig rundt næsten uden at blive træt eller sulten. I en mere realistisk verden er vi nødt til at sætte os ned og hvile fra tid til anden og også sørge for at få noget at spise. Lad os gøre vores verden mere realistisk ved at implementere følgende regler:
 
-1. Ved at bevæge sig fra et sted til et andet mister Peter **energi** og opbygger noget **træthed**.
+1. Når Peter bevæger sig fra ét sted til et andet, mister han **energi** og får noget **træthed**.
 2. Peter kan få mere energi ved at spise æbler.
-3. Peter kan slippe af med træthed ved at hvile under træet eller på græsset (dvs. gå ind på en brætposition med et træ eller græs - grøn mark).
-4. Peter skal finde og dræbe ulven.
-5. For at dræbe ulven skal Peter have visse niveauer af energi og træthed, ellers taber han kampen.
-
+3. Peter kan slippe af med træthed ved at hvile under træet eller på græsset (dvs. ved at gå ind på et felt på brættet med et træ eller græs – et grønt felt)
+4. Peter skal finde og dræbe ulven
+5. For at dræbe ulven skal Peter have bestemte niveauer af energi og træthed, ellers taber han kampen.
 ## Instruktioner
 
-Brug den originale [notebook.ipynb](../../../../8-Reinforcement/1-QLearning/notebook.ipynb) som udgangspunkt for din løsning.
+Brug den oprindelige [notebook.ipynb](notebook.ipynb) notebook som udgangspunkt for din løsning.
 
-Modificer belønningsfunktionen ovenfor i henhold til spillets regler, kør forstærkningslæringsalgoritmen for at lære den bedste strategi for at vinde spillet, og sammenlign resultaterne af tilfældig gang med din algoritme med hensyn til antal vundne og tabte spil.
+Tilpas belønningsfunktionen ovenfor efter spillets regler, kør forstærkningslæringsalgoritmen for at lære den bedste strategi til at vinde spillet, og sammenlign resultaterne af tilfældig vandring med din algoritme målt på antallet af vundne og tabte spil.
 
-> **Note**: I din nye verden er tilstanden mere kompleks og inkluderer, udover menneskets position, også trætheds- og energiniveauer. Du kan vælge at repræsentere tilstanden som en tuple (Bræt, energi, træthed), eller definere en klasse for tilstanden (du kan også vælge at aflede den fra `Board`), eller endda modificere den originale `Board`-klasse inde i [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
+> **Bemærk**: I din nye verden er tilstanden mere kompleks og omfatter ud over personens position også niveauerne af træthed og energi. Du kan vælge at repræsentere tilstanden som en tupel (Board,energy,fatigue), eller definere en klasse for tilstanden (du kan også vælge at nedarve den fra `Board`), eller endda ændre den oprindelige `Board` klasse i [rlboard.py](../../../../8-Reinforcement/1-QLearning/rlboard.py).
 
-I din løsning skal du beholde koden, der er ansvarlig for strategien med tilfældig gang, og sammenligne resultaterne af din algoritme med tilfældig gang til sidst.
+Behold i din løsning den kode, der står for strategien med tilfældig vandring, og sammenlign resultaterne af din algoritme med tilfældig vandring til sidst.
 
-> **Note**: Du kan være nødt til at justere hyperparametre for at få det til at fungere, især antallet af epoker. Fordi succesen i spillet (kampen mod ulven) er en sjælden begivenhed, kan du forvente en meget længere træningstid.
+> **Bemærk**: Du skal muligvis justere hyperparametrene for at få det til at fungere, især antallet af epoker. Da det er sjældent at vinde spillet ved at (kæmpe mod ulven) , kan du forvente en meget længere træningstid.
+## Bedømmelseskriterier
 
-## Vurderingskriterier
-
-| Kriterier | Fremragende                                                                                                                                                                                             | Tilstrækkelig                                                                                                                                                                                | Kræver Forbedring                                                                                                                          |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-|           | En notebook præsenteres med definitionen af de nye verdensregler, Q-Learning-algoritmen og nogle tekstforklaringer. Q-Learning er i stand til markant at forbedre resultaterne sammenlignet med tilfældig gang. | Notebook præsenteres, Q-Learning er implementeret og forbedrer resultaterne sammenlignet med tilfældig gang, men ikke markant; eller notebook er dårligt dokumenteret, og koden er ikke velstruktureret | Der er gjort nogle forsøg på at omdefinere verdens regler, men Q-Learning-algoritmen fungerer ikke, eller belønningsfunktionen er ikke fuldt defineret |
+| Kriterier | Fremragende                                                                                                                                                                                             | Tilstrækkeligt                                                                                                                                                                                | Skal forbedres                                                                                                                          |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+|          | Der er fremlagt en notebook med definitionen af nye verdensregler, Q-Learning-algoritmen og nogle tekstforklaringer. Q-Learning forbedrer resultaterne markant sammenlignet med tilfældig vandring. | Der er fremlagt en notebook, Q-Learning er implementeret og forbedrer resultaterne sammenlignet med tilfældig vandring, men ikke markant; eller notebooken er dårligt dokumenteret, og koden er ikke velstruktureret | Der er gjort et forsøg på at omdefinere verdens regler, men Q-Learning-algoritmen fungerer ikke, eller belønningsfunktionen er ikke fuldt defineret |
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på at sikre nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der måtte opstå som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

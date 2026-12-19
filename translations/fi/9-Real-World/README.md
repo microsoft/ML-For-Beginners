@@ -1,23 +1,25 @@
-# Jälkikirjoitus: Klassisen koneoppimisen todelliset sovellukset
+# Jälkikirjoitus: klassisen koneoppimisen tosielämän sovelluksia
 
-Tässä osiossa tutustut klassisen koneoppimisen todellisiin sovelluksiin. Olemme etsineet internetistä tutkimusartikkeleita ja kirjoituksia sovelluksista, joissa on käytetty näitä strategioita, välttäen mahdollisimman paljon neuroverkkoja, syväoppimista ja tekoälyä. Opit, miten koneoppimista hyödynnetään liiketoimintajärjestelmissä, ekologisissa sovelluksissa, rahoituksessa, taiteessa ja kulttuurissa sekä muilla aloilla.
+Tässä opetussuunnitelman osiossa tutustut klassisen koneoppimisen joihinkin tosielämän sovelluksiin. Olemme haravoineet internetiä löytääksemme valkoisia kirjoja ja artikkeleita sovelluksista, joissa näitä strategioita on käytetty. Olemme välttäneet neuroverkkoja, syväoppimista ja tekoälyä niin paljon kuin mahdollista. Opi, miten koneoppimista käytetään liiketoimintajärjestelmissä, ekologisissa sovelluksissa, rahoitusalalla, taiteessa ja kulttuurissa sekä muualla.
 
-![chess](../../../9-Real-World/images/chess.jpg)
+![shakki](../../../translated_images/fi/chess.e704a268781bdad8.webp)
 
 > Kuva: <a href="https://unsplash.com/@childeye?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alexis Fauvet</a> palvelussa <a href="https://unsplash.com/s/photos/artificial-intelligence?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
 ## Oppitunti
 
-1. [Koneoppimisen todelliset sovellukset](1-Applications/README.md)
-2. [Koneoppimismallien virheenkorjaus vastuullisen tekoälyn hallintapaneelikomponenttien avulla](2-Debugging-ML-Models/README.md)
+1. [Koneoppimisen tosielämän sovelluksia](1-Applications/README.md)
+2. [Mallin virheenkorjaus koneoppimisessa Responsible AI -koontinäytön komponenttien avulla](2-Debugging-ML-Models/README.md)
 
 ## Tekijät
 
-"Todelliset sovellukset" on kirjoitettu tiimin toimesta, johon kuuluivat muun muassa [Jen Looper](https://twitter.com/jenlooper) ja [Ornella Altunyan](https://twitter.com/ornelladotcom).
+”Tosielämän sovellukset” -tekstin kirjoitti joukko ihmisiä, joihin kuuluivat [Jen Looper](https://twitter.com/jenlooper) ja [Ornella Altunyan](https://twitter.com/ornelladotcom).
 
-"Koneoppimismallien virheenkorjaus vastuullisen tekoälyn hallintapaneelikomponenttien avulla" on kirjoittanut [Ruth Yakubu](https://twitter.com/ruthieyakubu).
+”Mallin virheenkorjaus koneoppimisessa Responsible AI -koontinäytön komponenttien avulla” -tekstin kirjoitti [Ruth Yakubu](https://twitter.com/ruthieyakubu)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

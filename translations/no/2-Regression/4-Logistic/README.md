@@ -1,77 +1,77 @@
 # Logistisk regresjon for å forutsi kategorier
 
-![Infografikk om logistisk vs. lineær regresjon](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infografikk om logistisk kontra lineær regresjon](../../../../translated_images/no/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Quiz før forelesning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før leksjonen](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
 > ### [Denne leksjonen er tilgjengelig i R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
-## Introduksjon
+## Innledning
 
-I denne siste leksjonen om regresjon, en av de grunnleggende _klassiske_ ML-teknikkene, skal vi se nærmere på logistisk regresjon. Du kan bruke denne teknikken til å oppdage mønstre for å forutsi binære kategorier. Er dette godteri sjokolade eller ikke? Er denne sykdommen smittsom eller ikke? Vil denne kunden velge dette produktet eller ikke?
+I denne siste leksjonen om regresjon skal vi se nærmere på en av de grunnleggende _klassiske_ ML-teknikkene: logistisk regresjon. Denne teknikken brukes til å oppdage mønstre for å forutsi binære kategorier. Er dette godteriet sjokolade eller ikke? Er denne sykdommen smittsom eller ikke? Kommer denne kunden til å velge dette produktet eller ikke? 
 
-I denne leksjonen vil du lære:
+I denne leksjonen lærer du:
 
 - Et nytt bibliotek for datavisualisering
 - Teknikker for logistisk regresjon
 
-✅ Fordyp deg i å arbeide med denne typen regresjon i dette [Learn-modulet](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Få en dypere forståelse av hvordan du arbeider med denne typen regresjon i denne [Læringsmodulen](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Forutsetning
+## Forutsetninger
 
-Etter å ha jobbet med gresskar-dataene, er vi nå kjent nok med dem til å innse at det finnes én binær kategori vi kan jobbe med: `Color`.
+Etter å ha arbeidet med gresskardataene kjenner vi dem nå godt nok til å se at det finnes én binær kategori vi kan bruke: `Color`.
 
-La oss bygge en logistisk regresjonsmodell for å forutsi, gitt noen variabler, _hvilken farge et gitt gresskar sannsynligvis har_ (oransje 🎃 eller hvit 👻).
+La oss bygge en logistisk regresjonsmodell for å forutsi, gitt noen variabler, _hvilken farge et gitt gresskar sannsynligvis har_ (oransje 🎃 eller hvitt 👻).
 
-> Hvorfor snakker vi om binær klassifisering i en leksjon om regresjon? Bare av språklig bekvemmelighet, siden logistisk regresjon [egentlig er en klassifiseringsmetode](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), om enn en lineær-basert en. Lær om andre måter å klassifisere data på i neste leksjonsgruppe.
+> Hvorfor snakker vi om binær klassifisering i en leksjonsgruppe om regresjon? Bare av språklige bekvemmelighetshensyn, ettersom logistisk regresjon [egentlig er en klassifiseringsmetode](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), selv om den er lineærbasert. Lær om andre måter å klassifisere data på i den neste leksjonsgruppen.
 
-## Definer spørsmålet
+## Formuler spørsmålet
 
-For vårt formål vil vi uttrykke dette som en binær: 'Hvit' eller 'Ikke hvit'. Det finnes også en 'stripet' kategori i datasettet vårt, men det er få forekomster av den, så vi vil ikke bruke den. Den forsvinner uansett når vi fjerner nullverdier fra datasettet.
+For vårt formål uttrykker vi dette binært: «White» eller «Not White». Datasettet vårt har også en kategori for «Striped», men det finnes få forekomster av den, så vi bruker den ikke. Den forsvinner uansett når vi fjerner nullverdier fra datasettet.
 
-> 🎃 Fun fact: Vi kaller noen ganger hvite gresskar for 'spøkelsesgresskar'. De er ikke veldig lette å skjære ut, så de er ikke like populære som de oransje, men de ser kule ut! Så vi kunne også formulert spørsmålet vårt som: 'Spøkelse' eller 'Ikke spøkelse'. 👻
+> 🎃 Morsomt faktum: Hvite gresskar kalles noen ganger «spøkelsesgresskar». De er ikke så enkle å skjære ut, så de er ikke like populære som de oransje, men de ser kule ut! Vi kan altså også omformulere spørsmålet slik: «Ghost» eller «Not Ghost». 👻
 
 ## Om logistisk regresjon
 
 Logistisk regresjon skiller seg fra lineær regresjon, som du lærte om tidligere, på noen viktige måter.
 
-[![ML for nybegynnere - Forstå logistisk regresjon for maskinlæringsklassifisering](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for nybegynnere - Forstå logistisk regresjon for maskinlæringsklassifisering")
+[![ML for nybegynnere – Forstå logistisk regresjon for maskinlæringsklassifisering](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Klikk på bildet ovenfor for en kort videooversikt over logistisk regresjon.
+> 🎥 Klikk på bildet over for en kort videooversikt over logistisk regresjon.
 
 ### Binær klassifisering
 
-Logistisk regresjon tilbyr ikke de samme funksjonene som lineær regresjon. Den førstnevnte gir en prediksjon om en binær kategori ("hvit eller ikke hvit"), mens den sistnevnte er i stand til å forutsi kontinuerlige verdier, for eksempel gitt opprinnelsen til et gresskar og tidspunktet for innhøstingen, _hvor mye prisen vil stige_.
+Logistisk regresjon har ikke de samme egenskapene som lineær regresjon. Førstnevnte gir en prediksjon om en binær kategori («white eller not white») mens sistnevnte kan forutsi kontinuerlige verdier, for eksempel hvor mye prisen på et gresskar vil stige, gitt gresskarets opprinnelse og innhøstingstidspunkt, _hvor mye prisen vil stige_.
 
-![Gresskar klassifiseringsmodell](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
+![Modell for klassifisering av gresskar](../../../../translated_images/no/pumpkin-classifier.562771f104ad5436.webp)
 > Infografikk av [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
 ### Andre klassifiseringer
 
-Det finnes andre typer logistisk regresjon, inkludert multinomial og ordinal:
+Det finnes andre typer logistisk regresjon, blant annet multinomisk og ordinal:
 
-- **Multinomial**, som innebærer å ha mer enn én kategori - "Oransje, Hvit og Stripet".
-- **Ordinal**, som innebærer ordnede kategorier, nyttig hvis vi ønsket å ordne resultatene våre logisk, som våre gresskar som er ordnet etter et begrenset antall størrelser (mini, sm, med, lg, xl, xxl).
+- **Multinomisk**, som innebærer at det finnes mer enn én kategori – «Orange, White, and Striped».
+- **Ordinal**, som innebærer ordnede kategorier. Dette er nyttig hvis vi vil ordne resultatene logisk, for eksempel gresskarene våre, som er ordnet etter et begrenset antall størrelser (mini,sm,med,lg,xl,xxl).
 
-![Multinomial vs ordinal regresjon](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomisk kontra ordinal regresjon](../../../../translated_images/no/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Variabler trenger IKKE å korrelere
+### Variablene TRENGER IKKE å korrelere
 
-Husker du hvordan lineær regresjon fungerte bedre med mer korrelerte variabler? Logistisk regresjon er det motsatte - variablene trenger ikke å samsvare. Dette fungerer for disse dataene som har noe svake korrelasjoner.
+Husk hvordan lineær regresjon fungerte bedre med variabler som korrelerte sterkere? Logistisk regresjon er motsatt – variablene trenger ikke å henge sammen. Det passer for disse dataene, som har nokså svake korrelasjoner.
 
 ### Du trenger mye rene data
 
-Logistisk regresjon gir mer nøyaktige resultater hvis du bruker mer data; vårt lille datasett er ikke optimalt for denne oppgaven, så husk det.
+Logistisk regresjon gir mer nøyaktige resultater hvis du bruker mer data. Det lille datasettet vårt er ikke optimalt for denne oppgaven, så ha det i bakhodet.
 
-[![ML for nybegynnere - Dataanalyse og forberedelse for logistisk regresjon](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for nybegynnere - Dataanalyse og forberedelse for logistisk regresjon")
+[![ML for nybegynnere – Dataanalyse og klargjøring for logistisk regresjon](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Klikk på bildet ovenfor for en kort videooversikt over forberedelse av data for lineær regresjon
+> 🎥 Klikk på bildet over for en kort videooversikt over klargjøring av data for lineær regresjon
 
-✅ Tenk på hvilke typer data som egner seg godt for logistisk regresjon
+✅ Tenk over hvilke typer data som egner seg godt for logistisk regresjon
 
-## Øvelse - rydd opp i dataene
+## Øvelse – rydd opp i dataene
 
-Først, rydd opp i dataene litt, fjern nullverdier og velg bare noen av kolonnene:
+Rydd først litt opp i dataene ved å fjerne nullverdier og bare velge noen av kolonnene:
 
 1. Legg til følgende kode:
 
@@ -80,22 +80,22 @@ Først, rydd opp i dataene litt, fjern nullverdier og velg bare noen av kolonnen
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Du kan alltid ta en titt på din nye dataframe:
+    Du kan alltid ta en titt på den nye datarammen din:
 
     ```python
     pumpkins.info
     ```
 
-### Visualisering - kategorisk plott
+### Visualisering – kategoriplott
 
-Nå har du lastet opp [startnotatboken](../../../../2-Regression/4-Logistic/notebook.ipynb) med gresskar-data igjen og ryddet den slik at du har et datasett som inneholder noen få variabler, inkludert `Color`. La oss visualisere dataene i notatboken ved hjelp av et annet bibliotek: [Seaborn](https://seaborn.pydata.org/index.html), som er bygget på Matplotlib som vi brukte tidligere.
+Nå har du lastet inn [startnotatblokken](./notebook.ipynb) med gresskardata på nytt og ryddet i den slik at datasettet inneholder noen få variabler, blant annet `Color`. La oss visualisere datarammen i notatblokken ved hjelp av et annet bibliotek: [Seaborn](https://seaborn.pydata.org/index.html), som bygger på Matplotlib, som vi brukte tidligere. 
 
-Seaborn tilbyr noen smarte måter å visualisere dataene dine på. For eksempel kan du sammenligne distribusjoner av dataene for hver `Variety` og `Color` i et kategorisk plott.
+Seaborn har noen smarte måter å visualisere dataene på. Du kan for eksempel sammenligne fordelingen av dataene for hver `Variety` og `Color` i et kategoriplott.
 
-1. Lag et slikt plott ved å bruke funksjonen `catplot`, med gresskar-dataene `pumpkins`, og spesifisere en fargekartlegging for hver gresskarkategori (oransje eller hvit):
+1. Lag et slikt plott ved å bruke `catplot` funksjonen med gresskardataene våre `pumpkins`, og angi en fargetilordning for hver gresskarkategori (oransje eller hvit):
 
     ```python
     import seaborn as sns
@@ -111,18 +111,18 @@ Seaborn tilbyr noen smarte måter å visualisere dataene dine på. For eksempel 
     )
     ```
 
-    ![Et rutenett med visualiserte data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Et rutenett med visualiserte data](../../../../translated_images/no/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Ved å observere dataene kan du se hvordan `Color`-dataene relaterer seg til `Variety`.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Gitt dette kategoriske plottet, hvilke interessante utforskninger kan du forestille deg?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Datapreprosessering: funksjons- og etikettkoding
-Datasettet vårt inneholder strengverdier for alle kolonnene. Å jobbe med kategoriske data er intuitivt for mennesker, men ikke for maskiner. Maskinlæringsalgoritmer fungerer godt med tall. Derfor er koding et veldig viktig steg i datapreprosesseringen, siden det lar oss gjøre kategoriske data om til numeriske data, uten å miste informasjon. God koding fører til å bygge en god modell.
+### Forbehandling av data: koding av egenskaper og etiketter
+Gresskardatasettet vårt inneholder strengverdier i alle kolonnene. Det er intuitivt for mennesker å arbeide med kategoriske data, men ikke for maskiner. Maskinlæringsalgoritmer fungerer godt med tall. Derfor er koding et svært viktig trinn i forbehandlingen av data, siden det gjør det mulig å gjøre kategoriske data om til numeriske data uten å miste informasjon. God koding bidrar til å bygge en god modell.
 
-For funksjonskoding finnes det to hovedtyper av kodere:
+Det finnes to hovedtyper kodere for koding av egenskaper:
 
-1. Ordinal koder: passer godt for ordinale variabler, som er kategoriske variabler der dataene følger en logisk rekkefølge, som kolonnen `Item Size` i datasettet vårt. Den lager en kartlegging slik at hver kategori representeres av et tall, som er rekkefølgen til kategorien i kolonnen.
+1. Ordinal koder: egner seg godt for ordinale variabler, som er kategoriske variabler der dataene følger en logisk rekkefølge, slik som `Item Size` kolonnen i datasettet vårt. Den lager en tilordning der hver kategori representeres av et tall, som angir kategoriens rekkefølge i kolonnen.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -132,7 +132,7 @@ For funksjonskoding finnes det to hovedtyper av kodere:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Kategorisk koder: passer godt for nominelle variabler, som er kategoriske variabler der dataene ikke følger en logisk rekkefølge, som alle funksjonene bortsett fra `Item Size` i datasettet vårt. Det er en one-hot encoding, som betyr at hver kategori representeres av en binær kolonne: den kodede variabelen er lik 1 hvis gresskaret tilhører den `Variety` og 0 ellers.
+2. Kategorisk koder: egner seg godt for nominale variabler, som er kategoriske variabler der dataene ikke følger en logisk rekkefølge, slik som alle egenskapene som er forskjellige fra `Item Size` i datasettet vårt. Dette er en én-av-N-koding, som betyr at hver kategori representeres av en binær kolonne: Den kodede variabelen er lik 1 hvis gresskaret tilhører denne Variety-kategorien, og ellers 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -140,7 +140,7 @@ For funksjonskoding finnes det to hovedtyper av kodere:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-Deretter brukes `ColumnTransformer` til å kombinere flere kodere i ett enkelt steg og anvende dem på de riktige kolonnene.
+Deretter `ColumnTransformer` brukes til å kombinere flere kodere i ett enkelt trinn og bruke dem på de aktuelle kolonnene.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -153,7 +153,7 @@ Deretter brukes `ColumnTransformer` til å kombinere flere kodere i ett enkelt s
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-For å kode etiketten bruker vi scikit-learn-klassen `LabelEncoder`, som er en hjelpeklasse for å normalisere etiketter slik at de bare inneholder verdier mellom 0 og n_classes-1 (her, 0 og 1).
+For å kode etiketten bruker vi derimot scikit-learn-klassen `LabelEncoder` som er en verktøyklasse for å normalisere etiketter, slik at de bare inneholder verdier mellom 0 og n_classes-1 (her: 0 og 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -161,17 +161,17 @@ For å kode etiketten bruker vi scikit-learn-klassen `LabelEncoder`, som er en h
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-Når vi har kodet funksjonene og etiketten, kan vi slå dem sammen til en ny dataframe `encoded_pumpkins`.
+Når vi har kodet egenskapene og etiketten, kan vi slå dem sammen til en ny dataramme `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
-✅ Hva er fordelene med å bruke en ordinal koder for kolonnen `Item Size`?
+✅ Hvilke fordeler er det ved å bruke en ordinal koder for `Item Size` kolonnen?
 
 ### Analyser forholdet mellom variabler
 
-Nå som vi har forhåndsprosesserte dataene, kan vi analysere forholdet mellom funksjonene og etiketten for å få en idé om hvor godt modellen vil kunne forutsi etiketten gitt funksjonene.
-Den beste måten å utføre denne typen analyse på er å plotte dataene. Vi bruker igjen Seaborn-funksjonen `catplot` for å visualisere forholdet mellom `Item Size`, `Variety` og `Color` i et kategorisk plott. For å bedre plotte dataene bruker vi den kodede kolonnen `Item Size` og den ukodede kolonnen `Variety`.
+Nå som vi har forbehandlet dataene våre, kan vi analysere forholdet mellom egenskapene og etiketten for å få en idé om hvor godt modellen vil kunne forutsi etiketten ut fra egenskapene.
+Den beste måten å utføre denne typen analyse på er å plotte dataene. Vi bruker igjen Seaborn-funksjonen `catplot` for å visualisere forholdet mellom `Item Size`,  `Variety` og `Color` i et kategoriplott. For å plotte dataene bedre bruker vi den kodede `Item Size` kolonnen og den ukodede `Variety` kolonnen.
 
 ```python
     palette = {
@@ -190,15 +190,15 @@ Den beste måten å utføre denne typen analyse på er å plotte dataene. Vi bru
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-![Et kategorisk plott av visualiserte data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Et catplot av visualiserte data](../../../../translated_images/no/pumpkins_catplot_2.87a354447880b388.webp)
 
-### Bruk et swarm-plott
+### Bruk et svermdiagram
 
-Siden `Color` er en binær kategori (Hvit eller Ikke), trenger den 'en [spesialisert tilnærming](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) til visualisering'. Det finnes andre måter å visualisere forholdet mellom denne kategorien og andre variabler.
+Siden Color er en binær kategori (White eller Not), krever den en [spesialisert tilnærming](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) til visualisering. Det finnes andre måter å visualisere forholdet mellom denne kategorien og andre variabler på. 
 
 Du kan visualisere variabler side om side med Seaborn-plott.
 
-1. Prøv et 'swarm'-plott for å vise distribusjonen av verdier:
+1. Prøv et «swarm»-plott for å vise verdiers fordeling:
 
     ```python
     palette = {
@@ -208,27 +208,28 @@ Du kan visualisere variabler side om side med Seaborn-plott.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Et swarm-plott av visualiserte data](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![En sverm av visualiserte data](../../../../translated_images/no/swarm_2.efeacfca536c2b57.webp)
 
-**Vær oppmerksom**: koden ovenfor kan generere en advarsel, siden Seaborn har problemer med å representere så mange datapunkter i et swarm-plott. En mulig løsning er å redusere størrelsen på markøren ved å bruke parameteren 'size'. Vær imidlertid oppmerksom på at dette påvirker lesbarheten til plottet.
+**Vær oppmerksom**: Koden over kan generere en advarsel, siden seaborn ikke klarer å vise så mange datapunkter i et swarm-plott. En mulig løsning er å redusere størrelsen på markøren ved å bruke parameteren «size». Vær imidlertid oppmerksom på at dette påvirker hvor lett plottet er å lese.
+
 
 > **🧮 Vis meg matematikken**
 >
-> Logistisk regresjon baserer seg på konseptet 'maksimal sannsynlighet' ved bruk av [sigmoid-funksjoner](https://wikipedia.org/wiki/Sigmoid_function). En 'Sigmoid-funksjon' på et plott ser ut som en 'S'-form. Den tar en verdi og kartlegger den til et sted mellom 0 og 1. Kurven kalles også en 'logistisk kurve'. Formelen ser slik ut:
+> Logistisk regresjon bygger på konseptet «maksimal sannsynlighet» ved hjelp av [sigmoidfunksjoner](https://wikipedia.org/wiki/Sigmoid_function). En «sigmoidfunksjon» ser ut som en S når den tegnes i et plott. Den tar en verdi og avbilder den til et sted mellom 0 og 1. Kurven kalles også en «logistisk kurve». Formelen ser slik ut:
 >
-> ![logistisk funksjon](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistisk funksjon](../../../../translated_images/no/sigmoid.8b7ba9d095c789cf.webp)
 >
-> der sigmoids midtpunkt befinner seg ved x's 0-punkt, L er kurvens maksimumsverdi, og k er kurvens bratthet. Hvis resultatet av funksjonen er mer enn 0.5, vil etiketten i spørsmålet bli gitt klassen '1' av det binære valget. Hvis ikke, vil den bli klassifisert som '0'.
+> der sigmoidfunksjonens midtpunkt ligger ved x = 0, L er kurvens maksimale verdi, og k er kurvens bratthet. Hvis funksjonens resultat er større enn 0,5, får den aktuelle etiketten klasse «1» i det binære valget. Hvis ikke klassifiseres den som «0».
 
-## Bygg modellen din
+## Bygg modellen
 
-Å bygge en modell for å finne disse binære klassifiseringene er overraskende enkelt i Scikit-learn.
+Det er overraskende enkelt å bygge en modell for denne binære klassifiseringen i Scikit-learn.
 
-[![ML for nybegynnere - Logistisk regresjon for klassifisering av data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for nybegynnere - Logistisk regresjon for klassifisering av data")
+[![ML for nybegynnere – Logistisk regresjon for klassifisering av data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Klikk på bildet ovenfor for en kort videooversikt over å bygge en lineær regresjonsmodell
+> 🎥 Klikk på bildet over for en kort videooversikt over hvordan du bygger en lineær regresjonsmodell
 
-1. Velg variablene du vil bruke i klassifiseringsmodellen din og del opp trenings- og testsett ved å kalle `train_test_split()`:
+1. Velg variablene du vil bruke i klassifiseringsmodellen, og del opp trenings- og testsettene ved å kalle `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -240,7 +241,7 @@ Du kan visualisere variabler side om side med Seaborn-plott.
     
     ```
 
-2. Nå kan du trene modellen din ved å kalle `fit()` med treningsdataene dine, og skrive ut resultatet:
+2. Nå kan du trene modellen ved å kalle `fit()` med treningsdataene dine, og skrive ut resultatet:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -255,7 +256,7 @@ Du kan visualisere variabler side om side med Seaborn-plott.
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Ta en titt på modellens resultattavle. Det er ikke dårlig, med tanke på at du bare har rundt 1000 rader med data:
+    Ta en titt på resultattavlen til modellen. Den er ikke verst, med tanke på at du bare har rundt 1000 datarader:
 
     ```output
                        precision    recall  f1-score   support
@@ -276,75 +277,75 @@ Du kan visualisere variabler side om side med Seaborn-plott.
         F1-score:  0.7457627118644068
     ```
 
-## Bedre forståelse via en forvirringsmatrise
+## Bedre forståelse med en forvekslingsmatrise
 
-Mens du kan få en resultattavlerapport [termer](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ved å skrive ut elementene ovenfor, kan du kanskje forstå modellen din bedre ved å bruke en [forvirringsmatrise](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) for å hjelpe oss med å forstå hvordan modellen presterer.
+Du kan få en rapport med resultater [termer](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) ved å skrive ut elementene over, men du forstår kanskje modellen bedre ved å bruke en [forvekslingsmatrise](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) for å forstå hvordan modellen presterer.
 
-> 🎓 En '[forvirringsmatrise](https://wikipedia.org/wiki/Confusion_matrix)' (eller 'feilmatrise') er en tabell som uttrykker modellens sanne vs. falske positive og negative, og dermed måler nøyaktigheten av prediksjonene.
+> 🎓 En «[forvekslingsmatrise](https://wikipedia.org/wiki/Confusion_matrix)' (eller «feilmatrise») er en tabell som viser modellens sanne og falske positive og negative resultater, og dermed måler hvor nøyaktige prediksjonene er.
 
-1. For å bruke en forvirringsmatrise, kall `confusion_matrix()`:
+1. For å bruke forvekslingsmatrisen kaller du `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Ta en titt på modellens forvirringsmatrise:
+    Ta en titt på forvekslingsmatrisen til modellen:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-I Scikit-learn er rader (akse 0) faktiske etiketter og kolonner (akse 1) predikerte etiketter.
+I Scikit-learn viser radene i forvekslingsmatrisen (akse 0) de faktiske etikettene, og kolonnene viser (akse 1) de predikerte etikettene.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Hva skjer her? La oss si at modellen vår blir bedt om å klassifisere gresskar mellom to binære kategorier, kategori 'hvit' og kategori 'ikke-hvit'.
+Hva skjer her? La oss si at modellen vår blir bedt om å klassifisere gresskar i to binære kategorier: kategorien «white» og kategorien «not-white».
 
-- Hvis modellen din forutsier et gresskar som ikke hvitt og det faktisk tilhører kategorien 'ikke-hvit', kaller vi det en sann negativ, vist av det øverste venstre tallet.
-- Hvis modellen din forutsier et gresskar som hvitt og det faktisk tilhører kategorien 'ikke-hvit', kaller vi det en falsk negativ, vist av det nederste venstre tallet.
-- Hvis modellen din forutsier et gresskar som ikke hvitt og det faktisk tilhører kategorien 'hvit', kaller vi det en falsk positiv, vist av det øverste høyre tallet.
-- Hvis modellen din forutsier et gresskar som hvitt og det faktisk tilhører kategorien 'hvit', kaller vi det en sann positiv, vist av det nederste høyre tallet.
+- Hvis modellen predikerer at et gresskar ikke er hvitt, og det faktisk tilhører kategorien «not-white», kaller vi det en sann negativ prediksjon, vist med tallet øverst til venstre.
+- Hvis modellen predikerer at et gresskar er hvitt, og det faktisk tilhører kategorien «not-white», kaller vi det en falsk negativ prediksjon, vist med tallet nederst til venstre. 
+- Hvis modellen predikerer at et gresskar ikke er hvitt, og det faktisk tilhører kategorien «white», kaller vi det en falsk positiv prediksjon, vist med tallet øverst til høyre. 
+- Hvis modellen predikerer at et gresskar er hvitt, og det faktisk tilhører kategorien «white», kaller vi det en sann positiv prediksjon, vist med tallet nederst til høyre.
 
-Som du kanskje har gjettet, er det å foretrekke å ha et større antall sanne positive og sanne negative og et lavere antall falske positive og falske negative, noe som innebærer at modellen presterer bedre.
-Hvordan henger forvirringsmatrisen sammen med presisjon og tilbakekalling? Husk, klassifiseringsrapporten som ble skrevet ut ovenfor viste presisjon (0.85) og tilbakekalling (0.67).
+Som du kanskje har gjettet, er det best å ha et høyt antall sanne positive og sanne negative prediksjoner, og et lavt antall falske positive og falske negative prediksjoner. Det betyr at modellen presterer bedre.
+
+Hvordan henger forvekslingsmatrisen sammen med presisjon og gjenfinning? Husk at klassifiseringsrapporten som ble skrevet ut over, viste presisjon (0.85) og gjenfinning (0.67).
 
 Presisjon = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-Tilbakekalling = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
+Gjenfinning = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ Spørsmål: Ifølge forvirringsmatrisen, hvordan gjorde modellen det? Svar: Ikke dårlig; det er et godt antall sanne negative, men også noen få falske negative.
+✅ S: Ifølge forvirringsmatrisen, hvordan gjorde modellen det? S: Ikke verst; det er mange sanne negative, men også noen falske negative. 
 
-La oss gå tilbake til begrepene vi så tidligere ved hjelp av forvirringsmatrisens kartlegging av TP/TN og FP/FN:
+La oss gå tilbake til begrepene vi så tidligere, ved hjelp av forvirringsmatrisens oversikt over TP/TN og FP/FN:
 
-🎓 Presisjon: TP/(TP + FP) Andelen relevante instanser blant de hentede instansene (f.eks. hvilke etiketter som ble godt merket)
+🎓 Presisjon: TP/(TP + FP) Andelen relevante forekomster blant de hentede forekomstene (f.eks. hvilke etiketter som ble merket riktig)
 
-🎓 Tilbakekalling: TP/(TP + FN) Andelen relevante instanser som ble hentet, enten de var godt merket eller ikke
+🎓 Gjenfinning: TP/(TP + FN) Andelen relevante forekomster som ble hentet, uavhengig av om de var merket riktig eller ikke
 
-🎓 f1-score: (2 * presisjon * tilbakekalling)/(presisjon + tilbakekalling) Et vektet gjennomsnitt av presisjon og tilbakekalling, der det beste er 1 og det verste er 0
+🎓 F1-poengsum: (2 * presisjon * gjenfinning)/(presisjon + gjenfinning) Et vektet gjennomsnitt av presisjon og gjenfinning, der best er 1 og verst er 0
 
-🎓 Støtte: Antall forekomster av hver etikett som ble hentet
+🎓 Støtte: Antallet forekomster av hver hentede etikett
 
-🎓 Nøyaktighet: (TP + TN)/(TP + TN + FP + FN) Prosentandelen av etiketter som ble korrekt forutsagt for et utvalg.
+🎓 Nøyaktighet: (TP + TN)/(TP + TN + FP + FN) Prosentandelen etiketter som ble predikert korrekt for et utvalg.
 
-🎓 Makro Gjennomsnitt: Beregningen av det uvektede gjennomsnittet av metrikker for hver etikett, uten å ta hensyn til ubalanse i etiketter.
+🎓 Makrogjennomsnitt: Beregningen av gjennomsnittet av måleverdiene for hver etikett uten vekting, uten å ta hensyn til ubalanse mellom etikettene.
 
-🎓 Vektet Gjennomsnitt: Beregningen av gjennomsnittet av metrikker for hver etikett, som tar hensyn til ubalanse i etiketter ved å vekte dem etter deres støtte (antall sanne instanser for hver etikett).
+🎓 Vektet gjennomsnitt: Beregningen av gjennomsnittet av måleverdiene for hver etikett, der det tas hensyn til ubalanse mellom etikettene ved å vekte dem etter støtteverdien (antallet sanne forekomster for hver etikett).
 
-✅ Kan du tenke deg hvilken metrikk du bør følge med på hvis du vil at modellen din skal redusere antall falske negative?
+✅ Kan du tenke deg hvilken måleverdi du bør følge med på hvis du vil at modellen skal redusere antallet falske negative?
 
-## Visualiser ROC-kurven for denne modellen
+## Visualiser ROC-kurven til denne modellen
 
-[![ML for nybegynnere - Analyse av logistisk regresjonsytelse med ROC-kurver](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for nybegynnere - Analyse av logistisk regresjonsytelse med ROC-kurver")
-
+[![ML for nybegynnere – analyse av logistisk regresjons ytelse med ROC-kurver](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
 > 🎥 Klikk på bildet ovenfor for en kort videooversikt over ROC-kurver
 
-La oss gjøre én visualisering til for å se den såkalte 'ROC'-kurven:
+La oss lage enda en visualisering for å se den såkalte «ROC»-kurven:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -364,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Ved hjelp av Matplotlib, plott modellens [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) eller ROC. ROC-kurver brukes ofte for å få en oversikt over utdataene fra en klassifiserer i form av sanne vs. falske positive. "ROC-kurver har vanligvis sanne positive på Y-aksen, og falske positive på X-aksen." Dermed er brattheten på kurven og avstanden mellom midtlinjen og kurven viktig: du vil ha en kurve som raskt går opp og over linjen. I vårt tilfelle er det falske positive i starten, og deretter går linjen opp og over riktig:
+Bruk Matplotlib til å plotte modellens [Receiver Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) eller ROC. ROC-kurver brukes ofte til å få et bilde av klassifikatorens resultater når det gjelder sanne kontra falske positive. «ROC-kurver viser vanligvis sann positiv-rate på Y-aksen og falsk positiv-rate på X-aksen.» Derfor er kurvens bratthet og avstanden mellom midtlinjen og kurven viktig: Du ønsker en kurve som raskt stiger opp og over linjen. I vårt tilfelle er det noen falske positive fra starten av, og deretter stiger linjen ordentlig opp og over:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/no/ROC_2.777f20cdfc4988ca.webp)
 
-Til slutt, bruk Scikit-learns [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) for å beregne den faktiske 'Area Under the Curve' (AUC):
+Til slutt bruker du Scikit-learns [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) til å beregne den faktiske «arealet under kurven» (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Resultatet er `0.9749908725812341`. Siden AUC varierer fra 0 til 1, ønsker du en høy score, ettersom en modell som er 100 % korrekt i sine prediksjoner vil ha en AUC på 1; i dette tilfellet er modellen _ganske god_. 
+Resultatet er `0.9749908725812341`. Siden AUC varierer fra 0 til 1, ønsker du en høy poengsum. En modell som predikerer 100 % riktig, vil ha en AUC på 1; i dette tilfellet er modellen _ganske god_. 
 
-I fremtidige leksjoner om klassifiseringer vil du lære hvordan du kan iterere for å forbedre modellens resultater. Men for nå, gratulerer! Du har fullført disse regresjonsleksjonene!
+I kommende leksjoner om klassifisering lærer du hvordan du kan iterere for å forbedre modellens poengsummer. Men foreløpig: gratulerer! Du har fullført disse leksjonene om regresjon!
 
 ---
 ## 🚀Utfordring
 
-Det er mye mer å utforske når det gjelder logistisk regresjon! Men den beste måten å lære på er å eksperimentere. Finn et datasett som egner seg til denne typen analyse og bygg en modell med det. Hva lærer du? tips: prøv [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) for interessante datasett.
+Det er mye mer å utforske når det gjelder logistisk regresjon! Men den beste måten å lære på er å eksperimentere. Finn et datasett som passer for denne typen analyse, og bygg en modell med det. Hva lærer du? Tips: prøv [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) for å finne interessante datasett.
 
-## [Quiz etter forelesning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/16)
 
-## Gjennomgang & Selvstudium
+## Repetisjon og selvstudium
 
-Les de første sidene av [denne artikkelen fra Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) om noen praktiske bruksområder for logistisk regresjon. Tenk på oppgaver som egner seg bedre for den ene eller den andre typen regresjonsoppgaver som vi har studert så langt. Hva ville fungert best?
+Les de første sidene av [denne artikkelen fra Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) om noen praktiske bruksområder for logistisk regresjon. Tenk over hvilke oppgaver som passer best for den ene eller den andre typen regresjonsoppgaver vi har studert så langt. Hva vil fungere best?
 
 ## Oppgave 
 
-[Prøv denne regresjonen på nytt](assignment.md)
+[Prøv denne regresjonsoppgaven på nytt](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vennligst vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

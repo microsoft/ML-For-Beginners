@@ -1,16 +1,18 @@
-# Tutki muita visualisointitapoja klusterointia varten
+# Tutki muita klusteroinnin visualisointeja
 
 ## Ohjeet
 
-Tässä oppitunnissa olet käyttänyt joitakin visualisointitekniikoita saadaksesi käsityksen siitä, miten dataa voidaan piirtää klusterointia varten. Hajontakaaviot ovat erityisen hyödyllisiä ryhmien löytämisessä. Tutki erilaisia tapoja ja kirjastoja hajontakaavioiden luomiseen ja dokumentoi työsi muistikirjaan. Voit käyttää tämän oppitunnin dataa, muiden oppituntien dataa tai itse hankkimaasi dataa (muista kuitenkin mainita sen lähde muistikirjassasi). Piirrä joitakin hajontakaavioita ja selitä, mitä havaitsit.
+Tässä oppitunnissa olet tutustunut joihinkin visualisointitekniikoihin, joiden avulla saat käsityksen datan kuvaamisesta ennen sen klusterointia. Erityisesti hajontakaaviot ovat hyödyllisiä objektiryhmien löytämisessä. Tutki erilaisia tapoja ja kirjastoja hajontakaavioiden luomiseen ja dokumentoi työsi muistikirjaan. Voit käyttää tämän oppitunnin tai muiden oppituntien dataa tai itse hankkimaasi dataa (mainitse kuitenkin sen lähde muistikirjassasi). Piirrä dataa hajontakaavioiden avulla ja selitä, mitä huomaat.
 
 ## Arviointikriteerit
 
-| Kriteeri | Erinomainen                                                   | Riittävä                                                                                 | Parannettavaa                      |
-| -------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------- |
-|          | Muistikirjassa on esitetty viisi hyvin dokumentoitua hajontakaaviota | Muistikirjassa on alle viisi hajontakaaviota ja dokumentointi on vähemmän kattavaa       | Esitetty muistikirja on puutteellinen |
+| Kriteerit | Erinomainen                                                      | Tyydyttävä                                                                                 | Parannettavaa                   |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
+|          | Muistikirjassa esitellään viisi hyvin dokumentoitua hajontakaaviota | Muistikirjassa esitellään alle viisi hajontakaaviota, ja niiden dokumentointi on puutteellisempaa | Esitellään keskeneräinen muistikirja |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

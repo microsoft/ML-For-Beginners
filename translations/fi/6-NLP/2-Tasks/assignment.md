@@ -1,16 +1,18 @@
-# Tee botista vastaava
+# Saa botti vastaamaan
 
 ## Ohjeet
 
-Aiemmissa oppitunneissa ohjelmoit perusbotin, jonka kanssa voi jutella. Tämä botti antaa satunnaisia vastauksia, kunnes sanot 'bye'. Voitko tehdä vastauksista hieman vähemmän satunnaisia ja laukaista vastauksia, jos sanot tiettyjä asioita, kuten 'miksi' tai 'miten'? Mieti, miten koneoppiminen voisi tehdä tämän tyyppisestä työstä vähemmän manuaalista, kun laajennat bottiasi. Voit käyttää NLTK- tai TextBlob-kirjastoja helpottaaksesi tehtäviäsi.
+Edellisillä oppitunneilla ohjelmoit yksinkertaisen botin, jonka kanssa voi keskustella. Tämä botti antaa satunnaisia vastauksia, kunnes sanot ”bye”. Voitko tehdä vastauksista hieman vähemmän satunnaisia ja saada botin vastaamaan, kun sanot tiettyjä asioita, kuten ”why” tai ”how”? Mieti hieman, miten koneoppiminen voisi vähentää tämäntyyppisen työn manuaalisuutta, kun kehität bottiasi edelleen. Voit helpottaa tehtäviäsi NLTK- tai TextBlob-kirjastojen avulla.
 
-## Arviointikriteerit
+## Arviointiperusteet
 
-| Kriteeri | Erinomainen                                  | Riittävä                                         | Parannusta tarvitaan    |
-| -------- | -------------------------------------------- | ------------------------------------------------ | ----------------------- |
-|          | Uusi bot.py-tiedosto on esitetty ja dokumentoitu | Uusi bot-tiedosto on esitetty, mutta siinä on virheitä | Tiedostoa ei ole esitetty |
+| Kriteerit | Erinomainen                                     | Riittävä                                         | Kaipaa parantamista       |
+| -------- | --------------------------------------------- | ------------------------------------------------ | ----------------------- |
+|          | Uusi bot.py-tiedosto on mukana ja dokumentoitu | Uusi bottitiedosto on mukana, mutta siinä on virheitä | Tiedostoa ei ole mukana |
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

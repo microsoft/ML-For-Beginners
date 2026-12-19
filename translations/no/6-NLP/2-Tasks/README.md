@@ -1,46 +1,46 @@
-# Vanlige oppgaver og teknikker innen naturlig språkprosessering
+# Vanlige oppgaver og teknikker innen behandling av naturlig språk
 
-For de fleste oppgaver innen *naturlig språkprosessering* må teksten som skal behandles brytes ned, analyseres, og resultatene lagres eller kryssrefereres med regler og datasett. Disse oppgavene lar programmereren utlede _meningen_, _intensjonen_ eller bare _frekvensen_ av termer og ord i en tekst.
+For de fleste *oppgaver innen behandling av naturlig språk* må teksten som skal behandles, deles opp, undersøkes, og resultatene lagres eller kryssrefereres med regler og datasett. Disse oppgavene gjør det mulig for programmereren å utlede _betydningen_ eller _hensikten_ eller bare _hyppigheten_ av termer og ord i en tekst.
 
-## [Quiz før forelesning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-La oss utforske vanlige teknikker som brukes i tekstbehandling. Kombinert med maskinlæring hjelper disse teknikkene deg med å analysere store mengder tekst effektivt. Før du bruker ML på disse oppgavene, la oss forstå problemene en NLP-spesialist møter.
+La oss se på vanlige teknikker som brukes til å behandle tekst. Kombinert med maskinlæring hjelper disse teknikkene deg med å analysere store tekstmengder på en effektiv måte. Men før vi bruker maskinlæring på disse oppgavene, skal vi se nærmere på problemene en spesialist på behandling av naturlig språk møter.
 
-## Vanlige oppgaver innen NLP
+## Vanlige oppgaver innen behandling av naturlig språk
 
-Det finnes ulike måter å analysere en tekst på. Det er oppgaver du kan utføre, og gjennom disse oppgavene kan du få en forståelse av teksten og trekke konklusjoner. Disse oppgavene utføres vanligvis i en sekvens.
+Det finnes ulike måter å analysere en tekst du jobber med på. Du kan utføre forskjellige oppgaver, og gjennom disse kan du få en forståelse av teksten og trekke konklusjoner. Vanligvis utfører du oppgavene i en bestemt rekkefølge.
 
 ### Tokenisering
 
-Det første de fleste NLP-algoritmer må gjøre, er sannsynligvis å dele opp teksten i tokens, eller ord. Selv om dette høres enkelt ut, kan det være utfordrende å ta hensyn til tegnsetting og ulike språks ord- og setningsavgrensninger. Du må kanskje bruke ulike metoder for å bestemme hvor grensene går.
+Det første de fleste algoritmer for behandling av naturlig språk må gjøre, er sannsynligvis å dele teksten opp i tokener eller ord. Selv om dette høres enkelt ut, kan det være vanskelig å ta hensyn til tegnsetting og skilletegn mellom ord og setninger i ulike språk. Det kan hende du må bruke forskjellige metoder for å fastslå grensene.
 
-![tokenisering](../../../../6-NLP/2-Tasks/images/tokenization.png)
-> Tokenisering av en setning fra **Pride and Prejudice**. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+![tokenisering](../../../../translated_images/no/tokenization.1641a160c66cd2d9.webp)
+> Tokenisering av en setning fra **Stolthet og fordom**. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
 
-### Embeddings
+### Ordvektorer
 
-[Ord-embeddings](https://wikipedia.org/wiki/Word_embedding) er en måte å konvertere tekstdata til numeriske verdier. Embeddings gjøres slik at ord med lignende betydning eller ord som ofte brukes sammen, grupperes sammen.
+[Ordvektorer](https://wikipedia.org/wiki/Word_embedding) er en måte å konvertere tekstdataene dine til tall på. Ordvektorene lages slik at ord med lignende betydning, eller ord som brukes sammen, grupperes sammen.
 
-![ord-embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "I have the highest respect for your nerves, they are my old friends." - Ord-embeddings for en setning i **Pride and Prejudice**. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+![ordvektorer](../../../../translated_images/no/embedding.2cf8953c4b3101d1.webp)
+> «Jeg har den største respekt for nervene dine; de er mine gamle venner.» – Ordvektorer for en setning i **Stolthet og fordom**. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Prøv [dette interessante verktøyet](https://projector.tensorflow.org/) for å eksperimentere med ord-embeddings. Ved å klikke på ett ord vises klynger av lignende ord: 'toy' grupperes med 'disney', 'lego', 'playstation' og 'console'.
+✅ Prøv [dette interessante verktøyet](https://projector.tensorflow.org/) for å eksperimentere med ordvektorer. Hvis du klikker på et ord, vises grupper med lignende ord: «toy» grupperes sammen med «disney», «lego», «playstation» og «console».
 
-### Parsing og ordklassemerking
+### Parsing og ordklassetagging
 
-Hvert ord som er tokenisert, kan merkes som en ordklasse – et substantiv, verb eller adjektiv. Setningen `the quick red fox jumped over the lazy brown dog` kan for eksempel merkes som fox = substantiv, jumped = verb.
+Hvert tokeniserte ord kan merkes med ordklassen sin – substantiv, verb eller adjektiv. Setningen `the quick red fox jumped over the lazy brown dog` kan tagges med ordklasser slik: fox = substantiv, jumped = verb.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![parsing](../../../../translated_images/no/parse.d0c5bbe1106eae8f.webp)
 
-> Parsing av en setning fra **Pride and Prejudice**. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+> Parsing av en setning fra **Stolthet og fordom**. Infografikk av [Jen Looper](https://twitter.com/jenlooper)
 
-Parsing innebærer å gjenkjenne hvilke ord som er relatert til hverandre i en setning – for eksempel `the quick red fox jumped` er en adjektiv-substantiv-verb-sekvens som er separat fra sekvensen `lazy brown dog`.
+Parsing går ut på å gjenkjenne hvilke ord som hører sammen i en setning – for eksempel `the quick red fox jumped` er en sekvens med adjektiv–substantiv–verb som er forskjellig fra `lazy brown dog` sekvensen.  
 
-### Ord- og frasefrekvenser
+### Hyppighet av ord og uttrykk
 
-En nyttig prosedyre når man analyserer en stor tekstmengde, er å bygge en ordbok over hvert ord eller hver frase av interesse og hvor ofte de forekommer. Frasen `the quick red fox jumped over the lazy brown dog` har en ord-frekvens på 2 for "the".
+En nyttig fremgangsmåte når man analyserer store tekstmengder, er å lage en ordbok over alle interessante ord og uttrykk, og registrere hvor ofte de forekommer. Uttrykket `the quick red fox jumped over the lazy brown dog` har en ordhyppighet på 2 for «the».
 
-La oss se på et eksempel der vi teller frekvensen av ord. Rudyard Kiplings dikt "The Winners" inneholder følgende vers:
+La oss se på en eksempeltekst der vi teller hvor ofte ord forekommer. Diktet The Winners av Rudyard Kipling inneholder følgende vers:
 
 ```output
 What the moral? Who rides may read.
@@ -51,78 +51,80 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Siden frasefrekvenser kan være enten store- og småbokstavsfølsomme eller ikke, har frasen `a friend` en frekvens på 2, `the` har en frekvens på 6, og `travels` har en frekvens på 2.
+Siden hyppigheten av uttrykk kan være uavhengig av store og små bokstaver eller skille mellom dem etter behov, har uttrykket `a friend` en hyppighet på 2, og `the` har en hyppighet på 6, mens `travels` har hyppigheten 2.
 
 ### N-grammer
 
-En tekst kan deles opp i sekvenser av ord med en bestemt lengde: ett ord (unigram), to ord (bigram), tre ord (trigram) eller et hvilket som helst antall ord (n-grammer).
+En tekst kan deles opp i sekvenser med et bestemt antall ord: ett ord (unigram), to ord (bigrammer), tre ord (trigrammer) eller et hvilket som helst antall ord (n-grammer).
 
-For eksempel gir `the quick red fox jumped over the lazy brown dog` med en n-gram-verdi på 2 følgende n-grammer:
+For eksempel `the quick red fox jumped over the lazy brown dog` gir en n-gram-score på 2 følgende n-grammer:
 
-1. the quick  
-2. quick red  
-3. red fox  
-4. fox jumped  
-5. jumped over  
-6. over the  
-7. the lazy  
-8. lazy brown  
-9. brown dog  
+1. the quick 
+2. quick red 
+3. red fox
+4. fox jumped 
+5. jumped over 
+6. over the 
+7. the lazy 
+8. lazy brown 
+9. brown dog
 
-Det kan være lettere å visualisere det som en glidende boks over setningen. Her er det for n-grammer med 3 ord, der n-grammet er uthevet i hver setning:
+Det kan være enklere å se for seg dette som en boks som glir over setningen. Her er et eksempel med n-grammer på 3 ord; n-grammet står med fet skrift i hver setning:
 
-1.   <u>**the quick red**</u> fox jumped over the lazy brown dog  
-2.   the **<u>quick red fox</u>** jumped over the lazy brown dog  
-3.   the quick **<u>red fox jumped</u>** over the lazy brown dog  
-4.   the quick red **<u>fox jumped over</u>** the lazy brown dog  
-5.   the quick red fox **<u>jumped over the</u>** lazy brown dog  
-6.   the quick red fox jumped **<u>over the lazy</u>** brown dog  
-7.   the quick red fox jumped over <u>**the lazy brown**</u> dog  
-8.   the quick red fox jumped over the **<u>lazy brown dog</u>**  
+1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
+2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
+3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
+4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
+5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
+6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
+7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
+8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
 
-![n-grammer glidende vindu](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![Glidende vindu for n-grammer](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> N-gram-verdi på 3: Infografikk av [Jen Looper](https://twitter.com/jenlooper)
+> N-gramverdi på 3: Infografikk av [Jen Looper](https://twitter.com/jenlooper)
 
-### Substantivfrase-ekstraksjon
+### Uthenting av substantivfraser
 
-I de fleste setninger finnes det et substantiv som er subjektet eller objektet i setningen. På engelsk kan det ofte identifiseres ved at det har 'a', 'an' eller 'the' foran seg. Å identifisere subjektet eller objektet i en setning ved å 'ekstrahere substantivfrasen' er en vanlig oppgave i NLP når man forsøker å forstå meningen med en setning.
+I de fleste setninger finnes det et substantiv som er setningens subjekt eller objekt. På engelsk kan man ofte kjenne det igjen ved at det står «a», «an» eller «the» foran. Å identifisere subjektet eller objektet i en setning ved å «hente ut substantivfrasen» er en vanlig oppgave innen behandling av naturlig språk når man prøver å forstå betydningen av en setning.
 
-✅ I setningen "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.", kan du identifisere substantivfrasene?
+✅ Kan du finne substantivfrasene i setningen «I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.»?
 
-I setningen `the quick red fox jumped over the lazy brown dog` er det 2 substantivfraser: **quick red fox** og **lazy brown dog**.
+I setningen `the quick red fox jumped over the lazy brown dog` finnes det to substantivfraser: **quick red fox** og **lazy brown dog**.
 
 ### Sentimentanalyse
 
-En setning eller tekst kan analyseres for sentiment, eller hvor *positiv* eller *negativ* den er. Sentiment måles i *polarisering* og *objektivitet/subjektivitet*. Polarisering måles fra -1,0 til 1,0 (negativ til positiv) og 0,0 til 1,0 (mest objektiv til mest subjektiv).
+En setning eller tekst kan analyseres for sentiment, altså hvor *positiv* eller *negativ* den er. Sentiment måles som *polaritet* og *objektivitet/subjektivitet*. Polariteten måles fra -1,0 til 1,0 (fra negativ til positiv) og fra 0,0 til 1,0 (fra mest objektiv til mest subjektiv).
 
-✅ Senere vil du lære at det finnes ulike måter å bestemme sentiment på ved hjelp av maskinlæring, men én måte er å ha en liste over ord og fraser som er kategorisert som positive eller negative av en menneskelig ekspert, og bruke den modellen på tekst for å beregne en polarisering. Kan du se hvordan dette kan fungere i noen tilfeller og mindre godt i andre?
+✅ Senere lærer du at det finnes ulike måter å fastslå sentiment på ved hjelp av maskinlæring. Én måte er å lage en liste over ord og uttrykk som en menneskelig ekspert har kategorisert som positive eller negative, og bruke denne modellen på tekst for å beregne en polaritetsscore. Ser du hvordan dette kan fungere i noen tilfeller, men fungere dårligere i andre?
+
+Verktøy for behandling av naturlig språk lærer mønstre fra teksten de bygges på, og kan derfor fungere forskjellig på tvers av språk, dialekter og kulturelle sammenhenger. En sentimentscore kan overse sarkasme, idiomer, negasjoner eller den omkringliggende samtalen. Se på scoren som et spor du kan undersøke, ikke som en vurdering av en person.
 
 ### Bøyning
 
-Bøyning lar deg ta et ord og finne entalls- eller flertallsformen av ordet.
+Bøyning gjør det mulig å ta et ord og finne ordets entalls- eller flertallsform.
 
-### Lemmatization
+### Lemmatisering
 
-En *lemma* er roten eller grunnordet for en gruppe ord, for eksempel har *flew*, *flies*, *flying* en lemma av verbet *fly*.
+Et *lemma* er grunnformen eller oppslagsformen for en gruppe ord, for eksempel *flew*, *flies*, *flying* har verbet *fly*.
 
-Det finnes også nyttige databaser tilgjengelige for NLP-forskere, spesielt:
+Det finnes også nyttige databaser for forskere innen behandling av naturlig språk, særlig:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) er en database over ord, synonymer, antonymer og mange andre detaljer for hvert ord på mange forskjellige språk. Den er utrolig nyttig når man forsøker å bygge oversettelser, stavekontroller eller språklige verktøy av alle slag.
+[WordNet](https://wordnet.princeton.edu/) er en database med ord, synonymer, antonymer og mange andre opplysninger om hvert ord på en rekke språk. Den er svært nyttig når man skal lage oversettelser, stavekontroller eller språkverktøy av alle slag.
 
-## NLP-biblioteker
+## Biblioteker for behandling av naturlig språk
 
-Heldigvis trenger du ikke bygge alle disse teknikkene selv, da det finnes utmerkede Python-biblioteker som gjør det mye mer tilgjengelig for utviklere som ikke er spesialister på naturlig språkprosessering eller maskinlæring. De neste leksjonene inkluderer flere eksempler på disse, men her vil du lære noen nyttige eksempler som hjelper deg med neste oppgave.
+Heldigvis trenger du ikke å lage alle disse teknikkene selv. Det finnes utmerkede Python-biblioteker som gjør dem langt mer tilgjengelige for utviklere som ikke er spesialister på behandling av naturlig språk eller maskinlæring. De neste leksjonene inneholder flere eksempler på slike biblioteker, men her får du lære noen nyttige eksempler som vil hjelpe deg med den neste oppgaven.
 
-### Øvelse – bruk av `TextBlob`-biblioteket
+### Øvelse – bruk av `TextBlob` biblioteket
 
-La oss bruke et bibliotek kalt TextBlob, da det inneholder nyttige API-er for å håndtere denne typen oppgaver. TextBlob "står på skuldrene til giganter som [NLTK](https://nltk.org) og [pattern](https://github.com/clips/pattern), og fungerer godt med begge." Det har en betydelig mengde ML innebygd i sitt API.
+La oss bruke et bibliotek som heter TextBlob, siden det inneholder nyttige API-er for slike oppgaver. TextBlob «står på skuldrene til kjempene [NLTK](https://nltk.org) og [pattern](https://github.com/clips/pattern), og fungerer godt sammen med begge.» Det har en betydelig mengde maskinlæring innebygd i API-et.
 
-> Merk: En nyttig [Quick Start](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart)-guide er tilgjengelig for TextBlob og anbefales for erfarne Python-utviklere.
+> Merk: En nyttig [hurtigstartguide](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) for TextBlob finnes for erfarne Python-utviklere 
 
-Når du forsøker å identifisere *substantivfraser*, tilbyr TextBlob flere alternativer for å finne substantivfraser.
+Når du prøver å identifisere *substantivfraser*, tilbyr TextBlob flere ulike ekstraktorer for å finne substantivfraser. 
 
 1. Ta en titt på `ConllExtractor`.
 
@@ -138,24 +140,24 @@ Når du forsøker å identifisere *substantivfraser*, tilbyr TextBlob flere alte
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Hva skjer her? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) er "En substantivfrase-ekstraktor som bruker chunk parsing trent med ConLL-2000 treningskorpus." ConLL-2000 refererer til 2000-konferansen om Computational Natural Language Learning. Hvert år arrangerte konferansen en workshop for å takle et vanskelig NLP-problem, og i 2000 var det substantivchunking. En modell ble trent på Wall Street Journal, med "seksjoner 15-18 som treningsdata (211727 tokens) og seksjon 20 som testdata (47377 tokens)". Du kan se prosedyrene som ble brukt [her](https://www.clips.uantwerpen.be/conll2000/chunking/) og [resultatene](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Hva foregår her? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) er «en substantivfraseekstraktor som bruker chunk-parsing trent på treningskorpuset ConLL-2000». ConLL-2000 viser til konferansen Conference on Computational Natural Language Learning i 2000. Hvert år arrangerte konferansen en workshop for å ta for seg et vanskelig problem innen behandling av naturlig språk, og i 2000 var temaet gruppering av substantiv. En modell ble trent på Wall Street Journal, med «delene 15–18 som treningsdata (211727 tokener) og del 20 som testdata (47377 tokener)». Du kan lese [artikkelen om den delte oppgaven](https://aclanthology.org/W00-0726/) og [resultatene](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Utfordring – forbedre boten din med NLP
+### Utfordring – forbedre boten din med behandling av naturlig språk
 
-I forrige leksjon bygde du en veldig enkel Q&A-bot. Nå skal du gjøre Marvin litt mer sympatisk ved å analysere innspillene dine for sentiment og skrive ut et svar som matcher sentimentet. Du må også identifisere en `noun_phrase` og spørre om den.
+I forrige leksjon bygde du en svært enkel spørsmål-og-svar-bot. Nå skal du gjøre Marvin litt mer empatisk ved å analysere sentimentet i inndataene dine og skrive ut et svar som passer til sentimentet. Du må også identifisere en `noun_phrase` og spørre om den.
 
-Stegene dine når du bygger en bedre samtalebot:
+Slik bygger du en bedre samtalebot:
 
-1. Skriv ut instruksjoner som forklarer brukeren hvordan de kan samhandle med boten.  
-2. Start en løkke:  
-   1. Godta brukerens input.  
-   2. Hvis brukeren har bedt om å avslutte, avslutt.  
-   3. Behandle brukerens input og bestem passende sentimentrespons.  
-   4. Hvis en substantivfrase oppdages i sentimentet, gjør den til flertall og spør om mer input om det emnet.  
-   5. Skriv ut respons.  
-3. Gå tilbake til steg 2.  
+1. Skriv ut instruksjoner som forklarer brukeren hvordan boten skal brukes
+2. Start løkken 
+   1. Ta imot brukerens inndata
+   2. Hvis brukeren har bedt om å avslutte, avslutt
+   3. Behandle brukerens inndata og finn et passende sentimentsvar
+   4. Hvis det finnes en substantivfrase i sentimentet, sett den i flertall og be om mer informasjon om temaet
+   5. Skriv ut svaret
+3. gå tilbake til trinn 2
 
-Her er kodeeksempelet for å bestemme sentiment ved hjelp av TextBlob. Merk at det kun er fire *graderinger* av sentimentrespons (du kan ha flere hvis du ønsker):
+Her er en kodebit som bruker TextBlob til å fastslå sentiment. Merk at det bare finnes fire *graderinger* av sentimentsvar (men du kan gjerne ha flere):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Her er et eksempel på utdata for å veilede deg (brukerinput er på linjer som starter med >):
+Her er noen eksempelutdata som kan hjelpe deg (brukerens inndata står på linjene som begynner med >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-En mulig løsning på oppgaven finner du [her](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py).
+En mulig løsning på oppgaven er [her](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
 ✅ Kunnskapssjekk
 
-1. Tror du de sympatiske responsene ville 'lure' noen til å tro at boten faktisk forsto dem?  
-2. Gjør identifiseringen av substantivfrasen boten mer 'troverdig'?  
-3. Hvorfor kan det være nyttig å trekke ut en 'substantivfrase' fra en setning?  
+1. Tror du at de empatiske svarene ville «lure» noen til å tro at boten faktisk forsto dem?
+2. Blir boten mer «troverdig» av å identifisere substantivfrasen?
+3. Hvorfor kan det være nyttig å hente ut en «substantivfrase» fra en setning?
 
 ---
 
-Implementer boten i kunnskapssjekken ovenfor og test den på en venn. Kan den lure dem? Kan du gjøre boten din mer 'troverdig'?
+Implementer boten fra den forrige kunnskapssjekken, og test den på en venn. Klarer den å lure vennen? Kan du gjøre boten mer «troverdig»?
 
 ## 🚀Utfordring
 
-Ta en oppgave fra kunnskapssjekken ovenfor og prøv å implementere den. Test boten på en venn. Kan den lure dem? Kan du gjøre boten din mer 'troverdig'?
+Velg en oppgave fra den forrige kunnskapssjekken og prøv å implementere den. Test boten på en venn. Klarer den å lure vennen? Kan du gjøre boten mer «troverdig»?
 
-## [Quiz etter forelesning](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz etter forelesningen](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Gjennomgang og selvstudium
+## Repetisjon og selvstudium
 
-I de neste leksjonene vil du lære mer om sentimentanalyse. Undersøk denne interessante teknikken i artikler som disse på [KDNuggets](https://www.kdnuggets.com/tag/nlp).
+I de neste leksjonene lærer du mer om sentimentanalyse. Les om denne interessante teknikken i artikler som disse hos [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
-## Oppgave
+## Oppgave 
 
 [Få en bot til å svare](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,87 +1,87 @@
 # Johdatus koneoppimiseen
 
-## [Ennakkoluentokysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/1)
 
 ---
 
-[![ML aloittelijoille - Johdatus koneoppimiseen aloittelijoille](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML aloittelijoille - Johdatus koneoppimiseen aloittelijoille")
+[![Koneoppiminen aloittelijoille – johdatus koneoppimiseen aloittelijoille](https://img.youtube.com/vi/6mSx_KJxcHI/0.jpg)](https://youtu.be/6mSx_KJxcHI "ML for beginners - Introduction to Machine Learning for Beginners")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsomaan lyhyt video, jossa käydään läpi tämä oppitunti.
+> 🎥 Napsauta yllä olevaa kuvaa, niin näet lyhyen videon, jossa tämä oppitunti käydään läpi.
 
-Tervetuloa tälle kurssille klassisesta koneoppimisesta aloittelijoille! Olitpa täysin uusi aiheessa tai kokenut koneoppimisen harjoittaja, joka haluaa kerrata jotakin aluetta, olemme iloisia, että liityt seuraamme! Haluamme luoda ystävällisen aloituspaikan koneoppimisen opiskelullesi ja otamme mielellämme vastaan, arvioimme ja sisällytämme palautteesi [palautteeseen](https://github.com/microsoft/ML-For-Beginners/discussions).
+Tervetuloa tälle klassisen koneoppimisen kurssille aloittelijoille! Olitpa sitten täysin uusi aiheen parissa tai kokenut koneoppimisen osaaja, joka haluaa kerrata jotakin osa-aluetta, olemme iloisia, että liityt joukkoomme! Haluamme luoda ystävällisen lähtökohdan koneoppimisen opiskeluusi ja ottaisimme mielellämme vastaan palautettasi, vastaisimme siihen ja hyödyntäisimme sitä [palaute](https://github.com/microsoft/ML-For-Beginners/discussions).
 
-[![Johdatus ML:ään](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Johdatus ML:ään")
+[![Johdatus koneoppimiseen](https://img.youtube.com/vi/h0e2HAPTGF4/0.jpg)](https://youtu.be/h0e2HAPTGF4 "Introduction to ML")
 
-> 🎥 Klikkaa yllä olevaa kuvaa videoon: MIT:n John Guttag esittelee koneoppimisen
+> 🎥 Napsauta yllä olevaa kuvaa, niin näet videon, jossa MIT:n John Guttag esittelee koneoppimista
 
 ---
 ## Koneoppimisen aloittaminen
 
-Ennen kuin aloitat tämän opetussuunnitelman, sinun täytyy saada tietokoneesi käyttövalmiiksi ja pystyä suorittamaan muistikirjoja paikallisesti.
+Ennen tämän oppimateriaalin aloittamista sinun on valmisteltava tietokoneesi niin, että voit suorittaa muistikirjoja paikallisesti.
 
-- **Konfiguroi koneesi näillä videoilla**. Käytä seuraavia linkkejä oppiaksesi [kuinka Python asennetaan](https://youtu.be/CXZYvNRIAKM) järjestelmääsi ja [tekstieditori kehitykseen](https://youtu.be/EU8eayHWoZg).
-- **Opiskele Pythonia**. On myös suositeltavaa saada perustiedot [Pythonista](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), ohjelmointikielestä, joka on hyödyllinen datatieteilijöille ja jota käytämme tässä kurssissa.
-- **Opiskele Node.js:ää ja JavaScriptiä**. Käytämme myös JavaScriptiä muutaman kerran tässä kurssissa verkkosovelluksia rakentaessa, joten tarvitset [noden](https://nodejs.org) ja [npm:n](https://www.npmjs.com/) asennettuna sekä [Visual Studio Code](https://code.visualstudio.com/) niin Python- kuin JavaScript-kehitykseen.
-- **Luo GitHub-tili**. Koska löysit meidät täältä [GitHubista](https://github.com), sinulla saattaa jo olla tili, mutta jos ei, luo se ja tee kurssin versiosta oma haarasi (fork). (Voit myös antaa meille tähden 😊)
-- **Tutustu Scikit-learniin**. Tutustu [Scikit-learniin](https://scikit-learn.org/stable/user_guide.html), joukkoon koneoppimiskirjastoja, joita viittaamme näissä oppitunneissa.
-
----
-## Mikä on koneoppiminen?
-
-Termi 'koneoppiminen' on yksi tämän päivän suosituimmista ja yleisesti käytetyistä termeistä. On hyvin mahdollista, että olet kuullut tämän termin ainakin kerran, jos sinulla on jonkinasteista teknologiaan liittyvää tuttavuutta, riippumatta siitä, millä alalla työskentelet. Koneoppimisen mekanismit ovat kuitenkin useimmille ihmisille mysteeri. Koneoppimisen aloittelijalle aihe voi toisinaan tuntua ylivoimaiselta. Siksi on tärkeää ymmärtää, mitä koneoppiminen todella on, ja oppia siitä askel askeleelta käytännön esimerkkien kautta.
+- **Määritä tietokoneesi näiden videoiden avulla**. Seuraavien linkkien avulla opit [asentamaan Pythonin](https://youtu.be/CXZYvNRIAKM) järjestelmääsi ja [ottamaan käyttöön tekstieditorin](https://youtu.be/EU8eayHWoZg) kehitystyötä varten.
+- **Opiskele Pythonia**. Suosittelemme myös, että sinulla on perustiedot kielestä [Python](https://docs.microsoft.com/learn/paths/python-language/?WT.mc_id=academic-77952-leestott), joka on datatieteilijöille hyödyllinen ohjelmointikieli ja jota käytämme tällä kurssilla.
+- **Opiskele Node.js:ää ja JavaScriptiä**. Käytämme kurssilla muutaman kerran myös JavaScriptiä verkkosovellusten rakentamiseen, joten sinun on asennettava [node](https://nodejs.org) ja [npm](https://www.npmjs.com/) sekä otettava käyttöön [Visual Studio Code](https://code.visualstudio.com/) sekä Python- että JavaScript-kehitystä varten.
+- **Luo GitHub-tili**. Koska löysit meidät täältä [GitHubista](https://github.com), sinulla saattaa jo olla tili. Jos ei, luo sellainen ja tee tästä oppimateriaalista oma haarasi. (Voit myös antaa meille tähden 😊)
+- **Tutustu Scikit-learniin**. Tutustu [Scikit-learniin](https://scikit-learn.org/stable/user_guide.html), koneoppimiskirjastokokoelmaan, johon viittaamme näissä oppitunneissa.
 
 ---
-## Hype-käyrä
+## Mitä koneoppiminen on?
 
-![ml hype curve](../../../../translated_images/fi/hype.07183d711a17aafe.webp)
-
-> Google Trends näyttää termin 'machine learning' viimeaikaisen 'hype-käyrän'
+Termi ”koneoppiminen” on nykyään yksi suosituimmista ja useimmin käytetyistä termeistä. On varsin todennäköistä, että olet kuullut sen ainakin kerran, jos tunnet teknologiaa jossain määrin ja alasta riippumatta. Koneoppimisen toimintaperiaatteet ovat kuitenkin useimmille ihmisille mysteeri. Aihe voi joskus tuntua aloittelijasta ylivoimaiselta. Siksi on tärkeää ymmärtää, mitä koneoppiminen oikeastaan on, ja tutustua siihen vaihe vaiheelta käytännön esimerkkien avulla.
 
 ---
-## Salaperäinen universumi
+## Hypen käyrä
 
-Elämme universumissa, joka on täynnä kiehtovia mysteerejä. Suuret tiedemiehet kuten Stephen Hawking, Albert Einstein ja monet muut ovat omistaneet elämänsä merkityksellisen tiedon etsintään, joka paljastaa ympäröivän maailman salaisuudet. Tämä on ihmisen oppimisen ehto: lapsi oppii uusia asioita ja paljastaa maailmansa rakenteita vuosi vuodelta kasvaessaan aikuiseksi.
+![koneoppimisen hypen käyrä](../../../../translated_images/fi/hype.07183d711a17aafe.webp)
+
+> Google Trends näyttää termin ”koneoppiminen” viimeaikaisen ”hypen käyrän”
+
+---
+## Salaperäinen maailmankaikkeus
+
+Elämme maailmankaikkeudessa, joka on täynnä kiehtovia mysteerejä. Suuret tiedemiehet, kuten Stephen Hawking, Albert Einstein ja monet muut, ovat omistaneet elämänsä merkityksellisen tiedon etsimiselle, jotta he voisivat paljastaa ympäröivän maailman salaisuuksia. Oppiminen kuuluu ihmisyyteen: lapsi oppii uusia asioita ja löytää ympäröivän maailman rakenteita vuosi vuodelta kasvaessaan aikuiseksi.
 
 ---
 ## Lapsen aivot
 
-Lapsen aivot ja aistit havaitsevat ympäristön tosiasiat ja oppivat vähitellen elämän piilotettuja kaavoja, jotka auttavat lasta muodostamaan loogisia sääntöjä oppimiensa kaavojen tunnistamiseksi. Ihmisaivojen oppimisprosessi tekee ihmisistä maailman kehittyneimmät elävät olennot. Jatkuva oppiminen piilotettujen kaavojen löytämisen kautta ja niiden kehittäminen mahdollistaa itsemme parantamisen koko elämämme ajan. Tämä oppimiskyky ja kehittyvä kapasiteetti liittyy käsitteeseen, jota kutsutaan [aivojen plastisuudeksi](https://www.simplypsychology.org/brain-plasticity.html). Pinnallisesti voimme löytää motivaatioita ihmisaivojen oppimisprosessin ja koneoppimisen käsitteiden välillä.
+Lapsen aivot ja aistit havainnoivat ympäristön tapahtumia ja oppivat vähitellen elämän piileviä lainalaisuuksia, joiden avulla lapsi voi muodostaa loogisia sääntöjä oppimiensa mallien tunnistamiseen. Ihmisaivojen oppimisprosessi tekee ihmisistä tämän maailman kehittyneimpiä eläviä olentoja. Jatkuva oppiminen piileviä malleja löytämällä ja niiden pohjalta innovoimalla auttaa meitä kehittymään yhä paremmiksi koko elämämme ajan. Tämä oppimiskyky ja kehittyvä kyvykkyys liittyvät käsitteeseen nimeltä [aivojen plastisuus](https://www.simplypsychology.org/brain-plasticity.html). Pintapuolisesti tarkasteltuna ihmisaivojen oppimisprosessin ja koneoppimisen käsitteiden välillä voi nähdä motivoivia yhtäläisyyksiä.
 
 ---
-## Ihmisen aivot
+## Ihmisaivot
 
-[Ihminen aivot](https://www.livescience.com/29365-human-brain.html) havaitsevat asioita todellisesta maailmasta, käsittelevät havaittua tietoa, tekevät järkeviä päätöksiä ja suorittavat toimintoja tilanteiden perusteella. Tätä kutsutaan älykkääksi käyttäytymiseksi. Kun ohjelmoimme koneelle älykkään käyttäytymisprosessin kopion, sitä kutsutaan tekoälyksi (AI).
-
----
-## Jotkin termit
-
-Vaikka termejä voi sekoittaa, koneoppiminen (ML) on tärkeä osa tekoälyä. **Koneoppimisessa käytetään erikoistuneita algoritmeja merkityksellisen tiedon löytämiseksi ja piilotettujen kaavojen paljastamiseksi havaituista datoista järkevän päätöksenteon tukemiseksi**.
+Ihmisen [aivot](https://www.livescience.com/29365-human-brain.html) havainnoivat todellista maailmaa, käsittelevät havaittua tietoa, tekevät järkeviä päätöksiä ja toimivat tilanteen mukaan. Tätä kutsumme älykkääksi käyttäytymiseksi. Kun ohjelmoimme koneeseen älykkään käyttäytymisprosessin jäljitelmän, sitä kutsutaan tekoälyksi (AI).
 
 ---
-## AI, ML, syväoppiminen
+## Muutamia käsitteitä
 
-![AI, ML, deep learning, data science](../../../../translated_images/fi/ai-ml-ds.537ea441b124ebf6.webp)
-
-> Kaavio, joka näyttää AI:n, ML:n, syväoppimisen ja datatieteen väliset suhteet. Infografiikka Jen Looperin (@jenlooper) tekemänä, innoittajana [tämä kuva](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
+Vaikka käsitteet menevät helposti sekaisin, koneoppiminen (ML) on tärkeä tekoälyn osa-alue. **Koneoppimisessa käytetään erikoistuneita algoritmeja merkityksellisen tiedon löytämiseen ja havaituista tiedoista piilevien mallien tunnistamiseen järkevän päätöksenteon tueksi**.
 
 ---
-## Käsitteitä, jotka käsitellään
+## Tekoäly, koneoppiminen ja syväoppiminen
 
-Tässä opetussuunnitelmassa käsittelemme vain koneoppimisen keskeiset käsitteet, jotka aloittelijan on tunnettava. Käymme läpi niin sanotun 'klassisen koneoppimisen', pääasiassa käyttäen Scikit-learnia, erinomaista kirjastoa, jota monet opiskelijat käyttävät perusteiden oppimiseen. Yleisemmän tekoälyn tai syväoppimisen käsitteiden ymmärtäminen vaatii vahvaa perusosaamista koneoppimisesta, jonka haluamme tarjota täällä.
+![Tekoäly, koneoppiminen, syväoppiminen ja datatiede](../../../../translated_images/fi/ai-ml-ds.537ea441b124ebf6.webp)
+
+> Kaavio tekoälyn, koneoppimisen, syväoppimisen ja datatieteen välisistä suhteista. Infografiikan laatinut [Jen Looper](https://twitter.com/jenlooper) inspiraationa [tämä grafiikka](https://softwareengineering.stackexchange.com/questions/366996/distinction-between-ai-ml-neural-networks-deep-learning-and-data-mining)
 
 ---
-## Tässä kurssissa opit:
+## Käsiteltävät aiheet
+
+Tässä oppimateriaalissa käsittelemme vain koneoppimisen keskeisiä käsitteitä, jotka aloittelijan on hyvä tuntea. Opiskelemme niin sanottua ”klassista koneoppimista” pääasiassa erinomaisen Scikit-learn-kirjaston avulla, jota monet opiskelijat käyttävät perusteiden opetteluun. Tekoälyn tai syväoppimisen laajempien käsitteiden ymmärtäminen edellyttää vankkoja koneoppimisen perusteita, ja siksi haluamme tarjota tämän oppimateriaalin.
+
+---
+## Tällä kurssilla opit:
 
 - koneoppimisen keskeiset käsitteet
-- koneoppimisen historian
+- koneoppimisen historia
 - koneoppimisen ja oikeudenmukaisuuden
-- regressio-ML-tekniikat
-- luokittelu-ML-tekniikat
-- klusterointimenetelmät ML:ssä
-- luonnollisen kielen käsittelyn ML-tekniikat
-- aikasarjaennusteiden ML-tekniikat
-- vahvistusoppiminen
-- ML:n todellisen maailman sovellukset
+- koneoppimisen regressiomenetelmät
+- koneoppimisen luokittelumenetelmät
+- koneoppimisen klusterointimenetelmät
+- koneoppimisen luonnollisen kielen käsittelymenetelmät
+- koneoppimisen aikasarjaennustemenetelmät
+- vahvistusoppimisen
+- koneoppimisen tosielämän sovellukset
 
 ---
 ## Mitä emme käsittele
@@ -90,64 +90,64 @@ Tässä opetussuunnitelmassa käsittelemme vain koneoppimisen keskeiset käsitte
 - neuroverkot
 - tekoäly
 
-Parempaa oppimiskokemusta varten vältämme neuroverkkojen, 'syväoppimisen' - monikerroksisten mallien rakentamisen neuroverkkojen avulla - ja tekoälyn monimutkaisuuksia, joita käsittelemme eri opetussuunnitelmassa. Tarjoamme myös tulevaisuudessa datatieteeseen keskittyvän opintopolun tämän laajemman alan osalta.
+Oppimisen helpottamiseksi vältämme neuroverkkojen monimutkaisuudet, ”syväoppimisen” eli monikerroksisten mallien rakentamisen neuroverkoilla sekä tekoälyn käsittelyn; näitä aiheita käsittelemme toisessa oppimateriaalissa. Julkaisemme myös myöhemmin datatieteen oppimateriaalin, jossa keskitytään tämän laajemman alan kyseiseen osa-alueeseen.
 
 ---
 ## Miksi opiskella koneoppimista?
 
-Koneoppiminen järjestelmien näkökulmasta määritellään automatisoitujen järjestelmien luomiseksi, jotka voivat oppia piilotettuja kaavoja datasta auttaakseen tekemään älykkäitä päätöksiä.
+Järjestelmien näkökulmasta koneoppiminen määritellään sellaisten automatisoitujen järjestelmien luomiseksi, jotka voivat oppia tiedoista piileviä malleja älykkään päätöksenteon tueksi.
 
-Tämä motivaatio on löyhästi innoittamana siitä, miten ihmisaivot oppivat tiettyjä asioita niiden havainnoimasta ulkomaailmasta.
+Tätä ajatusta on innoittanut väljästi se, miten ihmisaivot oppivat asioita ulkomaailmasta havaitsemansa tiedon perusteella.
 
-✅ Mieti hetki, miksi yrityksen kannattaisi yrittää hyödyntää koneoppimista verrattuna kovakoodattuun sääntöpohjaiseen moottoriin.
+✅ Pohdi hetki, miksi yritys haluaisi käyttää koneoppimisstrategioita sen sijaan, että se loisi kiinteästi koodattuihin sääntöihin perustuvan järjestelmän.
 
 ---
-## Miksi datan laatu on tärkeää
+## Miksi tiedon laatu on tärkeää
 
-Korkealaatuinen data parantaa mallin suorituskykyä. Huono tai meluisa data voi johtaa epätarkkoihin ennusteisiin, jopa edistyneitä koneoppimisalgoritmeja käytettäessä.
+Laadukas tieto parantaa mallin suorituskykyä. Heikkolaatuinen tai kohinainen tieto voi johtaa epätarkkoihin ennusteisiin myös kehittyneitä koneoppimisalgoritmeja käytettäessä.
 
 ---
 ## Koneoppimisen sovellukset
 
-Koneoppimisen sovelluksia on nykyään lähes kaikkialla ja ne ovat yhtä yleisiä kuin data, joka virtaa yhteiskunnissamme älypuhelimista, liitetyistä laitteista ja muista järjestelmistä. Huippuluokan koneoppimisalgoritmien valtavan potentiaalin vuoksi tutkijat ovat tutkineet niiden kykyä ratkaista monimuotoisia ja moniammatillisia todellisen elämän ongelmia erinomaisin tuloksin.
+Koneoppimista sovelletaan nykyään lähes kaikkialla, yhtä laajasti kuin yhteiskunnissamme liikkuvaa tietoa, jota älypuhelimemme, verkkoon liitetyt laitteemme ja muut järjestelmämme tuottavat. Tutkijat ovat tarkastelleet huippuluokan koneoppimisalgoritmien valtavaa potentiaalia ja selvittäneet, miten niiden avulla voitaisiin ratkaista moniulotteisia ja monialaisia tosielämän ongelmia erittäin tuloksellisesti.
 
 ---
-## Käytännön esimerkkejä ML:stä
+## Esimerkkejä koneoppimisen sovelluksista
 
-**Voit käyttää koneoppimista monin tavoin**:
+**Koneoppimista voi käyttää monin tavoin**:
 
-- Ennustamaan sairauksien todennäköisyyttä potilaan sairaushistorian tai raporttien perusteella.
-- Hyödyntämään säädataa sääilmiöiden ennustamiseen.
-- Ymmärtämään tekstin tunnetehoa.
-- Havaitsemaan valeuutisia propagandan leviämisen pysäyttämiseksi.
+- Sairauden todennäköisyyden ennustamiseen potilaan sairaushistorian tai tutkimusraporttien perusteella.
+- Säätietojen hyödyntämiseen sääilmiöiden ennustamisessa.
+- Tekstin sävyn ymmärtämiseen.
+- Valeuutisten tunnistamiseen propagandan leviämisen estämiseksi.
 
-Rahoitus, taloustiede, maantiede, avaruustutkimus, biolääketieteellinen tekniikka, kognitiotiede ja jopa humanistiset alat ovat omaksuneet koneoppimisen ratkaisuna kovan datankäsittelyn ongelmiinsa.
+Rahoituksessa, taloustieteessä, geotieteissä, avaruustutkimuksessa, biolääketieteellisessä tekniikassa, kognitiotieteessä ja jopa humanistisilla aloilla on otettu käyttöön koneoppimista, jotta voidaan ratkaista alojen vaativia ja runsaasti tiedonkäsittelyä edellyttäviä ongelmia.
 
 ---
 ## Yhteenveto
 
-Koneoppiminen automatisoi kaavojen löytämisen prosessin löytämällä merkityksellisiä havaintoja todellisesta tai tuotetusta datasta. Se on osoittautunut erittäin arvokkaaksi liiketoiminnassa, terveydessä ja rahoituksessa, muiden alojen ohella.
+Koneoppiminen automatisoi mallien löytämistä etsimällä merkityksellisiä havaintoja todellisesta tai tuotetusta tiedosta. Se on osoittautunut erittäin hyödylliseksi muun muassa liiketoiminnassa, terveydenhuollossa ja rahoitusalalla.
 
-Lähitulevaisuudessa koneoppimisen perusteiden ymmärtäminen on välttämätöntä ihmisille kaikilla aloilla laajan käyttöönoton vuoksi.
+Lähitulevaisuudessa koneoppimisen perusteiden ymmärtämisestä tulee sen laajan käyttöönoton vuoksi välttämätöntä kaikilla aloilla toimiville ihmisille.
 
 ---
 # 🚀 Haaste
 
-Piirrä paperille tai käytä verkkosovellusta kuten [Excalidrawia](https://excalidraw.com/) kuvaamaan ymmärrystäsi AI:n, ML:n, syväoppimisen ja datatieteen eroista. Lisää ideoita ongelmista, joita kukin näistä tekniikoista osaa ratkaista hyvin.
+Luonnostele paperille tai verkkosovelluksessa, kuten [Excalidrawissa](https://excalidraw.com/), miten ymmärrät tekoälyn, koneoppimisen, syväoppimisen ja datatieteen erot. Lisää mukaan esimerkkejä ongelmista, joiden ratkaisemiseen kukin näistä tekniikoista sopii.
 
-# [Jälkikokeilu](https://ff-quizzes.netlify.app/en/ml/)
+# [Luentojakson jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/2)
 
 ---
-# Kertaaminen ja itsenäinen opiskelu
+# Kertaus ja itsenäinen opiskelu
 
-Jos haluat oppia lisää siitä, miten voit työskennellä koneoppimisalgoritmien kanssa pilvessä, seuraa tätä [Oppimispolkua](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
+Jos haluat oppia lisää koneoppimisalgoritmien käytöstä pilvipalveluissa, seuraa tätä [oppimispolkua](https://docs.microsoft.com/learn/paths/create-no-code-predictive-models-azure-machine-learning/?WT.mc_id=academic-77952-leestott).
 
-Osallistu [Oppimispolkuun](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott), jossa käsitellään koneoppimisen perusteet.
+Suorita [oppimispolku](https://docs.microsoft.com/learn/modules/introduction-to-machine-learning/?WT.mc_id=academic-77952-leestott) koneoppimisen perusteista.
 
 ---
 # Tehtävä
 
-[Ota ensin käyttöön ja käynnisty](assignment.md)
+[Ota käyttöön](assignment.md)
 
 ---
 

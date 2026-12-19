@@ -1,118 +1,118 @@
-# Sentimentanalyse med hotelanmeldelser - bearbejdning af data
+# Sentimentanalyse af hotelanmeldelser – behandling af dataene
 
-I denne sektion vil du bruge teknikkerne fra de tidligere lektioner til at lave en udforskende dataanalyse af et stort datasæt. Når du har fået en god forståelse af nytten af de forskellige kolonner, vil du lære:
+I dette afsnit bruger du teknikkerne fra de foregående lektioner til at udføre en eksplorativ dataanalyse af et stort datasæt. Når du har fået en god forståelse af, hvad de forskellige kolonner kan bruges til, lærer du: 
 
-- hvordan man fjerner unødvendige kolonner
-- hvordan man beregner nye data baseret på de eksisterende kolonner
-- hvordan man gemmer det resulterende datasæt til brug i den endelige udfordring
+- hvordan du fjerner unødvendige kolonner
+- hvordan du beregner nye data ud fra de eksisterende kolonner
+- hvordan du gemmer det resulterende datasæt, så det kan bruges i den afsluttende udfordring
 
-## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Introduktion
 
-Indtil videre har du lært, hvordan tekstdata adskiller sig fra numeriske datatyper. Hvis det er tekst skrevet eller talt af et menneske, kan det analyseres for at finde mønstre, frekvenser, sentiment og mening. Denne lektion introducerer dig til et reelt datasæt med en reel udfordring: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, som inkluderer en [CC0: Public Domain-licens](https://creativecommons.org/publicdomain/zero/1.0/). Det blev indsamlet fra Booking.com fra offentlige kilder. Skaberen af datasættet er Jiashen Liu.
+Indtil nu har du lært, at tekstdata er meget forskellige fra numeriske data. Tekst, der er skrevet eller sagt af et menneske, kan analyseres for at finde mønstre og hyppigheder, holdninger og betydninger. I denne lektion skal du arbejde med et virkeligt datasæt og en virkelig udfordring: **[515.000 hotelanmeldelser i Europa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** og har en [CC0-licens til offentlig ejendom](https://creativecommons.org/publicdomain/zero/1.0/). Det blev indsamlet fra offentligt tilgængelige kilder på Booking.com. Datasættet blev oprettet af Jiashen Liu.
 
 ### Forberedelse
 
 Du skal bruge:
 
-* Muligheden for at køre .ipynb-notebooks med Python 3
+* Mulighed for at køre .ipynb-notesbøger med Python 3
 * pandas
-* NLTK, [som du bør installere lokalt](https://www.nltk.org/install.html)
-* Datasættet, som er tilgængeligt på Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Det fylder omkring 230 MB, når det er udpakket. Download det til rodmappen `/data`, der er tilknyttet disse NLP-lektioner.
+* NLTK, [som du skal installere lokalt](https://www.nltk.org/install.html)
+* Datasættet, som findes på Kaggle [515.000 hotelanmeldelser i Europa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Det fylder cirka 230 MB udpakket. Download det til rod `/data` mappen, der hører til disse NLP-lektioner.
 
-## Udforskende dataanalyse
+## Eksplorativ dataanalyse
 
-Denne udfordring antager, at du bygger en hotelanbefalingsbot ved hjælp af sentimentanalyse og gæsteanmeldelsesscores. Datasættet, du vil bruge, indeholder anmeldelser af 1493 forskellige hoteller i 6 byer.
+I denne udfordring antages det, at du bygger en hotelanbefalingsbot ved hjælp af sentimentanalyse og gæsternes anmeldelsesscorer. Det datasæt, du skal bruge, indeholder anmeldelser af 1493 forskellige hoteller i 6 byer. 
 
 Ved hjælp af Python, et datasæt med hotelanmeldelser og NLTK's sentimentanalyse kan du finde ud af:
 
-* Hvilke ord og sætninger bruges hyppigst i anmeldelserne?
-* Korrelerer de officielle *tags*, der beskriver et hotel, med anmeldelsesscores (f.eks. er der flere negative anmeldelser for et bestemt hotel fra *Familie med små børn* end fra *Solorejsende*, hvilket måske indikerer, at det er bedre for *Solorejsende*)?
-* Er NLTK's sentiment scores enige med hotelanmelderens numeriske score?
+* Hvilke ord og vendinger bruges hyppigst i anmeldelserne?
+* Stemmer hotellets officielle *etiketter* til beskrivelse af hotellet overens med anmeldelsesscorerne (f.eks. om de mere negative anmeldelser af et bestemt hotel kommer fra  *Familier med små børn* snarere end fra *Rejsende alene*, hvilket måske tyder på, at hotellet er bedre egnet til *rejsende alene*?)
+* Er NLTK's sentimentanalysec scorer enige med hotelanmelderens numeriske score?
 
 #### Datasæt
 
-Lad os udforske det datasæt, du har downloadet og gemt lokalt. Åbn filen i en editor som VS Code eller endda Excel.
+Lad os undersøge det datasæt, du har downloadet og gemt lokalt. Åbn filen i et redigeringsprogram som VS Code eller endda Excel.
 
-Overskrifterne i datasættet er som følger:
+Kolonneoverskrifterne i datasættet er:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Her er de grupperet på en måde, der måske er lettere at undersøge:  
+Her er de grupperet på en måde, der måske gør dem lettere at gennemgå: 
 ##### Hotelkolonner
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (breddegrad), `lng` (længdegrad)
-  * Ved hjælp af *lat* og *lng* kunne du lave et kort med Python, der viser hotellernes placeringer (måske farvekodet for negative og positive anmeldelser)
-  * Hotel_Address er ikke umiddelbart nyttig for os, og vi vil sandsynligvis erstatte den med et land for lettere sortering og søgning
+  * Ved hjælp af *lat* og *lng* kan du tegne et kort med hotelplaceringerne i Python (eventuelt farvekodet efter negative og positive anmeldelser)
+  * Hotel_Address er ikke umiddelbart nyttigt for os, så vi erstatter det sandsynligvis med et land for at gøre sortering og søgning lettere
 
-**Hotel Meta-review kolonner**
+**Kolonner med hotelmetadata**
 
 * `Average_Score`
-  * Ifølge datasættets skaber er denne kolonne *Gennemsnitsscore for hotellet, beregnet baseret på den seneste kommentar i det sidste år*. Dette virker som en usædvanlig måde at beregne scoren på, men det er de data, der er indsamlet, så vi må tage det for gode varer for nu.
-
-  ✅ Baseret på de andre kolonner i dette datasæt, kan du komme på en anden måde at beregne gennemsnitsscoren på?
+  * Ifølge datasættets ophavsmand er denne kolonne *hotellets gennemsnitsscore, beregnet ud fra den seneste kommentar inden for det seneste år*. Det virker som en usædvanlig måde at beregne scoren på, men det er de indsamlede data, så indtil videre må vi tage dem for pålydende. 
+  
+  ✅ Kan du ud fra de andre kolonner i disse data komme i tanke om en anden måde at beregne gennemsnitsscoren på?
 
 * `Total_Number_of_Reviews`
-  * Det samlede antal anmeldelser, dette hotel har modtaget - det er ikke klart (uden at skrive noget kode), om dette refererer til anmeldelserne i datasættet.
+  * Det samlede antal anmeldelser, hotellet har modtaget – det er ikke klart (uden at skrive noget kode) om dette henviser til anmeldelserne i datasættet.
 * `Additional_Number_of_Scoring`
-  * Dette betyder, at en anmeldelsesscore blev givet, men ingen positiv eller negativ anmeldelse blev skrevet af anmelderen.
+  * Det betyder, at der blev givet en anmeldelsesscore, men at anmelderen ikke skrev nogen positiv eller negativ anmeldelse
 
 **Anmeldelseskolonner**
 
 - `Reviewer_Score`
-  - Dette er en numerisk værdi med højst 1 decimal mellem minimums- og maksimumsværdierne 2.5 og 10
-  - Det er ikke forklaret, hvorfor 2.5 er den lavest mulige score
+  - Dette er en numerisk værdi med højst én decimal, mellem minimums- og maksimumværdierne 2.5 og 10
+  - Det forklares ikke, hvorfor 2.5 er den lavest mulige score
 - `Negative_Review`
-  - Hvis en anmelder ikke skrev noget, vil dette felt have "**No Negative**"
-  - Bemærk, at en anmelder kan skrive en positiv anmeldelse i kolonnen Negative review (f.eks. "der er intet dårligt ved dette hotel")
+  - Hvis en anmelder ikke skrev noget, vil dette felt indeholde "**Ingen negativ anmeldelse**"
+  - Bemærk, at en anmelder kan skrive en positiv anmeldelse i kolonnen for negative anmeldelser (f.eks. »der er ikke noget dårligt ved dette hotel«)
 - `Review_Total_Negative_Word_Counts`
-  - Højere antal negative ord indikerer en lavere score (uden at kontrollere sentimentet)
+  - Et højere antal negative ord tyder på en lavere score (uden at kontrollere sentimentet)
 - `Positive_Review`
-  - Hvis en anmelder ikke skrev noget, vil dette felt have "**No Positive**"
-  - Bemærk, at en anmelder kan skrive en negativ anmeldelse i kolonnen Positive review (f.eks. "der er absolut intet godt ved dette hotel")
+  - Hvis en anmelder ikke skrev noget, vil dette felt indeholde "**Ingen positiv anmeldelse**"
+  - Bemærk, at en anmelder kan skrive en negativ anmeldelse i kolonnen for positive anmeldelser (f.eks. »der er slet ikke noget godt ved dette hotel«)
 - `Review_Total_Positive_Word_Counts`
-  - Højere antal positive ord indikerer en højere score (uden at kontrollere sentimentet)
+  - Et højere antal positive ord tyder på en højere score (uden at kontrollere sentimentet)
 - `Review_Date` og `days_since_review`
-  - En friskheds- eller forældelsesfaktor kan anvendes på en anmeldelse (ældre anmeldelser er måske ikke lige så præcise som nyere, fordi hotelledelsen har ændret sig, renoveringer er blevet udført, eller en pool er blevet tilføjet osv.)
+  - Man kan anvende et mål for en anmeldelses aktualitet eller alder (ældre anmeldelser er måske ikke lige så præcise som nyere, fordi hotellets ledelse er blevet udskiftet, der er foretaget renoveringer, eller der er blevet tilføjet en swimmingpool osv.)
 - `Tags`
-  - Disse er korte beskrivelser, som en anmelder kan vælge for at beskrive typen af gæst, de var (f.eks. solo eller familie), typen af værelse, de havde, længden af opholdet og hvordan anmeldelsen blev indsendt.
-  - Desværre er brugen af disse tags problematisk, se afsnittet nedenfor, der diskuterer deres nytte.
+  - Dette er korte beskrivelser, som en anmelder kan vælge for at angive, hvilken type gæst vedkommende var (f.eks. alene eller med familie), hvilken type værelse vedkommende havde, opholdets længde, og hvordan anmeldelsen blev indsendt. 
+  - Desværre er det problematisk at bruge disse etiketter. Se afsnittet nedenfor, hvor deres anvendelighed diskuteres
 
 **Anmelderkolonner**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Dette kan være en faktor i en anbefalingsmodel, for eksempel hvis du kan afgøre, at mere produktive anmeldere med hundredevis af anmeldelser er mere tilbøjelige til at være negative frem for positive. Dog er anmelderen af en bestemt anmeldelse ikke identificeret med en unik kode og kan derfor ikke knyttes til et sæt anmeldelser. Der er 30 anmeldere med 100 eller flere anmeldelser, men det er svært at se, hvordan dette kan hjælpe anbefalingsmodellen.
+  - Dette kan være en faktor i en anbefalingsmodel. For eksempel kunne du finde ud af, om anmeldere, der skriver mange anmeldelser, oftere er negative end positive. Anmelderen bag en bestemt anmeldelse identificeres dog ikke med en unik kode og kan derfor ikke knyttes til en samling anmeldelser. Der er 30 anmeldere med 100 eller flere anmeldelser, men det er svært at se, hvordan det kan hjælpe anbefalingsmodellen.
 - `Reviewer_Nationality`
-  - Nogle mennesker kunne tro, at visse nationaliteter er mere tilbøjelige til at give en positiv eller negativ anmeldelse på grund af en national tilbøjelighed. Vær forsigtig med at bygge sådanne anekdotiske synspunkter ind i dine modeller. Disse er nationale (og nogle gange racemæssige) stereotyper, og hver anmelder var en individuel person, der skrev en anmeldelse baseret på deres oplevelse. Det kan være blevet filtreret gennem mange linser såsom deres tidligere hotelophold, den tilbagelagte afstand og deres personlige temperament. At tro, at deres nationalitet var årsagen til en anmeldelsesscore, er svært at retfærdiggøre.
+  - Nogle tror måske, at visse nationaliteter er mere tilbøjelige til at skrive positive eller negative anmeldelser på grund af nationale tilbøjeligheder. Vær forsigtig med at indbygge sådanne anekdotiske forestillinger i dine modeller. Det er nationale (og undertiden racemæssige) stereotyper, og hver anmelder var et individ, der skrev en anmeldelse baseret på sine egne oplevelser. Oplevelserne kan være blevet påvirket af mange faktorer, såsom tidligere hotelophold, rejsens afstand og personligt temperament. Det er svært at begrunde, at anmelderens nationalitet skulle være årsagen til en anmeldelsesscore.
 
 ##### Eksempler
 
-| Average  Score | Total Number   Reviews | Reviewer   Score | Negative <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive   Review                 | Tags                                                                                      |
+| Gennemsnits- score | Samlet antal anmeldelser | Anmelderens score | Negativ <br />anmeldelse                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positiv anmeldelse                 | Etiketter                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Dette er i øjeblikket ikke et hotel, men en byggeplads. Jeg blev terroriseret fra tidlig morgen og hele dagen med uacceptabel byggestøj, mens jeg hvilede efter en lang rejse og arbejdede på værelset. Folk arbejdede hele dagen, f.eks. med trykluftbor i de tilstødende værelser. Jeg bad om at få skiftet værelse, men der var ikke noget stille værelse tilgængeligt. For at gøre det værre blev jeg overopkrævet. Jeg tjekkede ud om aftenen, da jeg skulle rejse tidligt med fly og modtog en passende regning. En dag senere foretog hotellet en anden opkrævning uden mit samtykke, som oversteg den bookede pris. Det er et forfærdeligt sted. Straf ikke dig selv ved at booke her. | Intet. Forfærdeligt sted. Hold dig væk. | Forretningsrejse Par Standard dobbeltværelse Opholdt sig 2 nætter |
+| 7.8            | 1945                   | 2.5              | Dette er i øjeblikket ikke et hotel, men en byggeplads. Jeg blev terroriseret fra tidligt om morgenen og hele dagen af uacceptabel byggestøj, mens jeg hvilede mig efter en lang rejse og arbejdede på værelset. Folk arbejdede hele dagen, f.eks. med tryklufthamre i de tilstødende værelser. Jeg bad om at få et andet værelse, men der var ikke noget stille værelse ledigt. For at gøre tingene endnu værre blev jeg opkrævet for meget. Jeg tjekkede ud om aftenen, da jeg skulle med et meget tidligt fly, og fik en passende regning. En dag senere opkrævede hotellet mig endnu et beløb uden mit samtykke, ud over den bestilte pris. Det er et forfærdeligt sted. Straf ikke dig selv ved at bestille her | Intet. Forfærdeligt sted. Hold dig væk | Forretningsrejse                                Par Standard-dobbeltværelse Opholdt sig 2 nætter |
 
-Som du kan se, havde denne gæst ikke et godt ophold på dette hotel. Hotellet har en god gennemsnitsscore på 7.8 og 1945 anmeldelser, men denne anmelder gav det 2.5 og skrev 115 ord om, hvor negativt deres ophold var. Hvis de ikke skrev noget i kolonnen Positive_Review, kunne man antage, at der ikke var noget positivt, men de skrev dog 7 advarselsord. Hvis vi kun tæller ord i stedet for betydningen eller sentimentet af ordene, kunne vi få et skævt billede af anmelderens hensigt. Mærkeligt nok er deres score på 2.5 forvirrende, fordi hvis hotelopholdet var så dårligt, hvorfor give det overhovedet nogen point? Ved at undersøge datasættet nøje vil du se, at den lavest mulige score er 2.5, ikke 0. Den højest mulige score er 10.
+Som du kan se, havde denne gæst ikke et behageligt ophold på hotellet. Hotellet har en god gennemsnitsscore på 7.8 og 1945 anmeldelser, men denne anmelder gav det 2.5 og skrev 115 ord om, hvor negativt opholdet var. Hvis vedkommende slet ikke havde skrevet noget i kolonnen Positive_Review Positive_Review
 
-##### Tags
+##### Etiketter
 
-Som nævnt ovenfor giver det ved første øjekast mening at bruge `Tags` til at kategorisere dataene. Desværre er disse tags ikke standardiserede, hvilket betyder, at i et givet hotel kan mulighederne være *Single room*, *Twin room* og *Double room*, men i det næste hotel er de *Deluxe Single Room*, *Classic Queen Room* og *Executive King Room*. Disse kan være de samme ting, men der er så mange variationer, at valget bliver:
+Som nævnt ovenfor virker det ved første øjekast fornuftigt at bruge `Tags` til at kategorisere dataene. Desværre er disse etiketter ikke standardiserede, hvilket betyder, at mulighederne på et bestemt hotel kan være *Enkeltværelse*, *To enkeltsenge*, og *Dobbeltværelse*, men på det næste hotel er de *Deluxe-enkeltværelse*, *Klassisk værelse med queensize-seng*, og *Executive-værelse med kingsize-seng*. Det kan være de samme ting, men der er så mange variationer, at man må vælge mellem at:
 
-1. Forsøg på at ændre alle termer til en enkelt standard, hvilket er meget vanskeligt, fordi det ikke er klart, hvad konverteringsvejen ville være i hvert tilfælde (f.eks. *Classic single room* maps til *Single room*, men *Superior Queen Room with Courtyard Garden or City View* er meget sværere at mappe).
+1. Forsøge at ændre alle betegnelser til én standard, hvilket er meget vanskeligt, fordi det ikke er klart, hvordan konverteringen skal foregå i hvert enkelt tilfælde (f.eks. *Klassisk enkeltværelse* svarer til *Enkeltværelse* men *Superior-værelse med queensize-seng og udsigt over gårdhaven eller byen* er meget sværere at omsætte)
 
-1. Vi kan tage en NLP-tilgang og måle hyppigheden af visse termer som *Solo*, *Business Traveller* eller *Family with young kids*, som de gælder for hvert hotel, og inkludere det i anbefalingen.
+1. Vi kan anvende en NLP-tilgang og måle hyppigheden af bestemte betegnelser som *Alene*, *Forretningsrejsende*, eller *Familie med små børn* for hvert hotel og lade det indgå i anbefalingen  
 
-Tags er normalt (men ikke altid) et enkelt felt, der indeholder en liste over 5 til 6 kommaseparerede værdier, der svarer til *Type of trip*, *Type of guests*, *Type of room*, *Number of nights* og *Type of device review was submitted on*. Men fordi nogle anmeldere ikke udfylder hvert felt (de kan efterlade et tomt), er værdierne ikke altid i samme rækkefølge.
+Etiketterne er som regel (men ikke altid) ét enkelt felt, der indeholder en liste med 5 til 6 kommaseparerede værdier, som svarer til *Rejsetype*, *Gæstetype*, *Værelsestype*, *Antal overnatninger*, og *Enhedstypen, som anmeldelsen blev indsendt fra*. Men fordi nogle anmeldere ikke udfylder alle felterne (kan de efterlade et felt tomt), står værdierne ikke altid i samme rækkefølge.
 
-Som et eksempel, tag *Type of group*. Der er 1025 unikke muligheder i dette felt i kolonnen `Tags`, og desværre refererer kun nogle af dem til en gruppe (nogle er typen af værelse osv.). Hvis du filtrerer kun dem, der nævner familie, indeholder resultaterne mange *Family room*-typer. Hvis du inkluderer termen *with*, dvs. tæller *Family with*-værdierne, er resultaterne bedre, med over 80.000 af de 515.000 resultater, der indeholder sætningen "Family with young children" eller "Family with older children".
+Tag som eksempel *Gruppetype*. Der er 1025 unikke muligheder i dette felt i `Tags` kolonnen, og desværre henviser kun nogle af dem til en gruppe (nogle angiver f.eks. værelsestypen). Hvis du kun filtrerer efter dem, der nævner familie, indeholder resultaterne mange *Familieværelse* værelsestyper. Hvis du medtager udtrykket *med*, dvs. tæller værdierne *Familie med* bliver resultaterne bedre: Over 80.000 af de 515.000 resultater indeholder udtrykket »Familie med små børn« eller »Familie med større børn«.
 
-Dette betyder, at tags-kolonnen ikke er helt ubrugelig for os, men det vil kræve noget arbejde at gøre den nyttig.
+Det betyder, at kolonnen med etiketter ikke er helt ubrugelig for os, men det kræver lidt arbejde at gøre den nyttig.
 
-##### Gennemsnitlig hotelscore
+##### Hotellets gennemsnitsscore
 
-Der er en række mærkværdigheder eller uoverensstemmelser med datasættet, som jeg ikke kan finde ud af, men de er illustreret her, så du er opmærksom på dem, når du bygger dine modeller. Hvis du finder ud af det, så lad os det vide i diskussionssektionen!
+Der er en række mærkværdigheder eller uoverensstemmelser i datasættet, som jeg ikke kan forklare. De er vist her, så du er opmærksom på dem, når du bygger dine modeller. Hvis du finder ud af, hvad der foregår, så fortæl os det gerne i diskussionsafsnittet!
 
-Datasættet har følgende kolonner, der relaterer sig til gennemsnitsscore og antal anmeldelser:
+Datasættet har følgende kolonner, der vedrører gennemsnitsscoren og antallet af anmeldelser: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Datasættet har følgende kolonner, der relaterer sig til gennemsnitsscore og an
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Det hotel med flest anmeldelser i dette datasæt er *Britannia International Hotel Canary Wharf* med 4789 anmeldelser ud af 515.000. Men hvis vi ser på værdien `Total_Number_of_Reviews` for dette hotel, er den 9086. Du kunne antage, at der er mange flere scores uden anmeldelser, så måske skulle vi tilføje værdien i kolonnen `Additional_Number_of_Scoring`. Den værdi er 2682, og hvis vi lægger den til 4789, får vi 7471, hvilket stadig er 1615 mindre end `Total_Number_of_Reviews`.
+Det enkelte hotel med flest anmeldelser i dette datasæt er *Britannia International Hotel Canary Wharf* med 4789 anmeldelser ud af 515.000. Men hvis vi ser på `Total_Number_of_Reviews` værdien for dette hotel, er den 9086. Du kunne formode, at der findes mange flere scorer uden anmeldelser, så måske bør vi lægge værdien i kolonnen `Additional_Number_of_Scoring` Additional_Number_of_Scoring `Total_Number_of_Reviews`. 
 
-Hvis du tager kolonnen `Average_Score`, kunne du antage, at det er gennemsnittet af anmeldelserne i datasættet, men beskrivelsen fra Kaggle er "*Gennemsnitsscore for hotellet, beregnet baseret på den seneste kommentar i det sidste år*". Det virker ikke særlig nyttigt, men vi kan beregne vores eget gennemsnit baseret på anmeldelsesscores i datasættet. Ved at bruge det samme hotel som eksempel er den gennemsnitlige hotelscore angivet som 7.1, men den beregnede score (gennemsnitlig anmelder-score *i* datasættet) er 6.8. Dette er tæt på, men ikke den samme værdi, og vi kan kun gætte på, at de scores, der er givet i `Additional_Number_of_Scoring`-anmeldelserne, øgede gennemsnittet til 7.1. Desværre, uden nogen måde at teste eller bevise den påstand, er det svært at bruge eller stole på `Average_Score`, `Additional_Number_of_Scoring` og `Total_Number_of_Reviews`, når de er baseret på eller refererer til data, vi ikke har.
+til. Den værdi er 2682, og når vi lægger den til 4789, får vi 7.471, hvilket stadig er 1615 mindre end `Average_Score` Hvis du tager kolonnerne "*Hotel_Name, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score*". kunne du formode, at det er gennemsnittet af anmeldelserne i datasættet, men beskrivelsen på Kaggle lyder: (Hotellets gennemsnitsscore, beregnet ud fra den seneste kommentar inden for det seneste år *Det virker ikke særlig nyttigt, men vi kan beregne vores eget gennemsnit ud fra anmeldelsesscorerne i datasættet. Hvis vi bruger det samme hotel som eksempel, er hotellets gennemsnitsscore angivet til 7.1, men den beregnede score* den gennemsnitlige anmeldelsesscore) i `Additional_Number_of_Scoring` datasættet `Average_Score`, `Additional_Number_of_Scoring` er 6.8. Det er tæt på, men ikke den samme værdi, og vi kan kun gætte på, at scorerne i `Total_Number_of_Reviews` anmeldelserne øgede gennemsnittet til 7.1. Da der desværre ikke er nogen måde at teste eller bevise den påstand på, er det svært at bruge eller stole på
 
-For at komplicere tingene yderligere har hotellet med det næsthøjeste antal anmeldelser en beregnet gennemsnitsscore på 8.12, og datasættets `Average_Score` er 8.1. Er denne korrekte score en tilfældighed, eller er det første hotel en uoverensstemmelse?
+disse værdier `Average_Score` og 
 
-På muligheden for, at disse hoteller måske er outliers, og at måske de fleste af værdierne stemmer overens (men nogle gør det ikke af en eller anden grund), vil vi skrive et kort program næste gang for at udforske værdierne i datasættet og bestemme den korrekte brug (eller ikke-brug) af værdierne.
-> 🚨 En advarsel  
->  
-> Når du arbejder med dette datasæt, vil du skrive kode, der beregner noget ud fra teksten uden at skulle læse eller analysere teksten selv. Dette er essensen af NLP, at fortolke mening eller følelser uden at en menneskelig person behøver at gøre det. Dog er det muligt, at du vil læse nogle af de negative anmeldelser. Jeg vil opfordre dig til ikke at gøre det, fordi det ikke er nødvendigt. Nogle af dem er fjollede eller irrelevante negative hotelanmeldelser, såsom "Vejret var ikke godt", noget der ligger uden for hotellets eller nogen andens kontrol. Men der er også en mørk side ved nogle anmeldelser. Nogle gange er de negative anmeldelser racistiske, sexistiske eller aldersdiskriminerende. Dette er uheldigt, men forventeligt i et datasæt, der er hentet fra en offentlig hjemmeside. Nogle anmeldere efterlader anmeldelser, som du vil finde smagløse, ubehagelige eller oprørende. Det er bedre at lade koden måle følelsen end at læse dem selv og blive ked af det. Når det er sagt, er det en minoritet, der skriver sådanne ting, men de findes stadig.
-## Øvelse - Dataudforskning
-### Indlæs data
+kolonnerne (når de er baseret på eller henviser til data, vi ikke har.) For at gøre tingene endnu mere komplicerede har hotellet med det næsthøjeste antal anmeldelser en beregnet gennemsnitsscore på 8.12, og datasættets (værdi) er 8.1. Er denne korrekte score et tilfælde, eller er der en uoverensstemmelse ved det første hotel?
 
-Det er nok med at undersøge data visuelt, nu skal du skrive noget kode og få nogle svar! Denne sektion bruger pandas-biblioteket. Din allerførste opgave er at sikre, at du kan indlæse og læse CSV-data. Pandas-biblioteket har en hurtig CSV-loader, og resultatet placeres i en dataframe, som i tidligere lektioner. Den CSV-fil, vi indlæser, har over en halv million rækker, men kun 17 kolonner. Pandas giver dig mange kraftfulde måder at interagere med en dataframe på, herunder muligheden for at udføre operationer på hver række.
+> 🚨 En advarsel
+>
+> Når du arbejder med dette datasæt, skriver du kode, der beregner noget ud fra teksten, uden at du selv behøver at læse eller analysere teksten. Det er essensen af NLP: at fortolke betydning eller sentiment uden at skulle have et menneske til at gøre det. Det er dog muligt, at du kommer til at læse nogle af de negative anmeldelser. Jeg vil opfordre dig til at lade være, for det er ikke nødvendigt. Nogle af dem er fjollede eller irrelevante negative hotelanmeldelser, f.eks. »Vejret var ikke godt«, hvilket er uden for hotellets eller faktisk nogens kontrol. Men nogle anmeldelser har også en mørk side. Nogle gange er de negative anmeldelser racistiske, sexistiske eller aldersdiskriminerende. Det er beklageligt, men forventeligt i et datasæt, der er indsamlet fra et offentligt websted. Nogle anmeldere skriver ting, som du måske finder stødende, ubehagelige eller oprørende. Det er bedre at lade koden måle sentimentet end selv at læse anmeldelserne og blive ked af det. Når det er sagt, er det kun et mindretal, der skriver den slags, men de findes alligevel. 
 
-Fra nu af i denne lektion vil der være kodeeksempler og nogle forklaringer af koden samt diskussioner om, hvad resultaterne betyder. Brug den medfølgende _notebook.ipynb_ til din kode.
+## Øvelse – dataudforskning
+### Indlæs dataene
 
-Lad os starte med at indlæse datafilen, du skal bruge:
+Nu er det nok med at undersøge dataene visuelt; nu skal du skrive noget kode og finde nogle svar! Dette afsnit bruger pandas-biblioteket. Din allerførste opgave er at sikre, at du kan indlæse og læse CSV-dataene. Pandas-biblioteket har en hurtig CSV-indlæser, og resultatet placeres i en dataframe, ligesom i tidligere lektioner. Den CSV-fil, vi indlæser, har over en halv million rækker, men kun 17 kolonner. Pandas giver dig mange effektive måder at arbejde med en dataframe på, herunder muligheden for at udføre handlinger på hver række. 
+
+Fra nu af vil der i denne lektion være kodestykker, nogle forklaringer af koden og en diskussion af, hvad resultaterne betyder. Brug den medfølgende _notebook.ipynb_ til din kode.
+
+Lad os begynde med at indlæse datafilen, du skal bruge:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Nu hvor dataene er indlæst, kan vi udføre nogle operationer på dem. Hold denne kode øverst i dit program til den næste del.
+Nu, hvor dataene er indlæst, kan vi udføre nogle handlinger på dem. Behold denne kode øverst i dit program til næste del.
 
 ## Udforsk dataene
 
-I dette tilfælde er dataene allerede *rene*, hvilket betyder, at de er klar til at arbejde med og ikke indeholder tegn på andre sprog, der kunne forstyrre algoritmer, der kun forventer engelske tegn.
+I dette tilfælde er dataene allerede *rensede*, det vil sige, at de er klar til brug, og at de ikke indeholder tegn fra andre sprog, som kan forvirre algoritmer, der forventer kun engelske tegn. 
 
-✅ Du kan komme til at arbejde med data, der kræver en indledende behandling for at formatere dem, før du anvender NLP-teknikker, men ikke denne gang. Hvis du skulle, hvordan ville du håndtere ikke-engelske tegn?
+✅ Du skal måske arbejde med data, der kræver en indledende behandling for at formatere dem, før du anvender NLP-teknikker, men ikke denne gang. Hvis du skulle gøre det, hvordan ville du håndtere tegn, der ikke er engelske?
 
-Tag et øjeblik til at sikre, at når dataene er indlæst, kan du udforske dem med kode. Det er meget nemt at fokusere på kolonnerne `Negative_Review` og `Positive_Review`. De er fyldt med naturlig tekst, som dine NLP-algoritmer kan bearbejde. Men vent! Før du springer ind i NLP og sentimentanalyse, bør du følge koden nedenfor for at sikre, at de værdier, der er angivet i datasættet, matcher de værdier, du beregner med pandas.
+Brug et øjeblik på at sikre, at du kan udforske dataene med kode, når de er indlæst. Det er meget nemt at ville fokusere på `Negative_Review` og `Positive_Review` kolonnerne. De indeholder naturlig tekst, som dine NLP-algoritmer kan behandle. Men vent! Før du går i gang med NLP og sentimentanalyse, bør du følge koden nedenfor for at fastslå, om værdierne i datasættet stemmer overens med de værdier, du beregner med pandas.
 
-## Dataframe-operationer
+## Dataframe-handlinger
 
-Den første opgave i denne lektion er at kontrollere, om følgende påstande er korrekte ved at skrive noget kode, der undersøger dataframen (uden at ændre den).
+Den første opgave i denne lektion er at kontrollere, om følgende påstande er korrekte, ved at skrive kode, der undersøger dataframe (uden at ændre den).
 
-> Som med mange programmeringsopgaver er der flere måder at løse dette på, men et godt råd er at gøre det på den enkleste, letteste måde, især hvis det vil være lettere at forstå, når du vender tilbage til denne kode i fremtiden. Med dataframes er der en omfattende API, der ofte har en måde at gøre det, du ønsker, effektivt.
+> Som ved mange programmeringsopgaver er der flere måder at løse opgaven på, men et godt råd er at gøre det så enkelt og let som muligt, især hvis det gør koden lettere at forstå, når du vender tilbage til den senere. Dataframes har et omfattende API, som ofte indeholder en effektiv måde at gøre det, du ønsker.
 
-Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden at kigge på løsningen.
+Behandl følgende spørgsmål som kodningsopgaver, og prøv at besvare dem uden at se på løsningen. 
 
-1. Udskriv *formen* af den dataframe, du lige har indlæst (formen er antallet af rækker og kolonner).
-2. Beregn frekvensoptællingen for anmeldernationaliteter:
-   1. Hvor mange forskellige værdier er der for kolonnen `Reviewer_Nationality`, og hvad er de?
-   2. Hvilken anmeldernationalitet er den mest almindelige i datasættet (udskriv land og antal anmeldelser)?
-   3. Hvad er de næste 10 mest hyppigt forekommende nationaliteter og deres frekvensoptælling?
-3. Hvilket hotel blev anmeldt mest for hver af de 10 mest hyppige anmeldernationaliteter?
-4. Hvor mange anmeldelser er der pr. hotel (frekvensoptælling af hotel) i datasættet?
-5. Selvom der er en kolonne `Average_Score` for hvert hotel i datasættet, kan du også beregne en gennemsnitsscore (beregne gennemsnittet af alle anmelderes scorer i datasættet for hvert hotel). Tilføj en ny kolonne til din dataframe med kolonneoverskriften `Calc_Average_Score`, der indeholder det beregnede gennemsnit.
+1. Udskriv *shape* for den dataframe, du lige har indlæst (shape er antallet af rækker og kolonner)
+2. Beregn hyppighedsfordelingen for anmeldernes nationaliteter:
+   1. Hvor mange forskellige værdier findes der i kolonnen `Reviewer_Nationality` og hvilke er de?
+   2. Hvilken nationalitet er mest almindelig blandt anmelderne i datasættet (udskriv land og antal anmeldelser)?
+   3. Hvilke er de næste 10 hyppigst forekommende nationaliteter, og hvad er deres hyppighed?
+3. Hvilket hotel havde flest anmeldelser for hver af de 10 hyppigste nationaliteter blandt anmelderne?
+4. Hvor mange anmeldelser er der pr. hotel (hyppighed for hotellet) i datasættet?
+5. Selvom der er en `Average_Score` kolonne for hvert hotel i datasættet, kan du også beregne en gennemsnitlig score (ved at beregne gennemsnittet af alle anmeldernes scorer i datasættet for hvert hotel). Tilføj en ny kolonne til din dataframe med kolonneoverskriften `Calc_Average_Score` med det beregnede gennemsnit. 
 6. Har nogle hoteller samme (afrundet til 1 decimal) `Average_Score` og `Calc_Average_Score`?
-   1. Prøv at skrive en Python-funktion, der tager en Series (række) som argument og sammenligner værdierne, og udskriver en besked, når værdierne ikke er ens. Brug derefter `.apply()`-metoden til at behandle hver række med funktionen.
-7. Beregn og udskriv, hvor mange rækker der har kolonneværdien `Negative_Review` som "No Negative".
-8. Beregn og udskriv, hvor mange rækker der har kolonneværdien `Positive_Review` som "No Positive".
-9. Beregn og udskriv, hvor mange rækker der har kolonneværdien `Positive_Review` som "No Positive" **og** `Negative_Review` som "No Negative".
+   1. Prøv at skrive en Python-funktion, der tager en Series (række) som argument og sammenligner værdierne. Funktionen skal udskrive en besked, når værdierne ikke er ens. Brug derefter metoden `.apply()` til at behandle hver række med funktionen.
+7. Beregn og udskriv, hvor mange rækker der har værdier i kolonnen `Negative_Review` på "No Negative" 
+8. Beregn og udskriv, hvor mange rækker der har værdier i kolonnen `Positive_Review` på "No Positive"
+9. Beregn og udskriv, hvor mange rækker der har værdier i kolonnen `Positive_Review` på "No Positive" **og** `Negative_Review` værdier på "No Negative"
+### Løsningsforslag til koden
 
-### Kodesvar
-
-1. Udskriv *formen* af den dataframe, du lige har indlæst (formen er antallet af rækker og kolonner).
+1. Udskriv *shape* for den dataframe, du lige har indlæst (shape er antallet af rækker og kolonner)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Beregn frekvensoptællingen for anmeldernationaliteter:
+2. Beregn hyppighedsfordelingen for anmeldernes nationaliteter:
 
-   1. Hvor mange forskellige værdier er der for kolonnen `Reviewer_Nationality`, og hvad er de?
-   2. Hvilken anmeldernationalitet er den mest almindelige i datasættet (udskriv land og antal anmeldelser)?
+   1. Hvor mange forskellige værdier findes der i kolonnen `Reviewer_Nationality` og hvilke er de?
+   2. Hvilken nationalitet er mest almindelig blandt anmelderne i datasættet (udskriv land og antal anmeldelser)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Hvad er de næste 10 mest hyppigt forekommende nationaliteter og deres frekvensoptælling?
+   3. Hvilke er de næste 10 hyppigst forekommende nationaliteter, og hvad er deres hyppighed?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
        France                        7296
       ```
 
-3. Hvilket hotel blev anmeldt mest for hver af de 10 mest hyppige anmeldernationaliteter?
+3. Hvilket hotel havde flest anmeldelser for hver af de 10 hyppigste nationaliteter blandt anmelderne?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Hvor mange anmeldelser er der pr. hotel (frekvensoptælling af hotel) i datasættet?
+4. Hvor mange anmeldelser er der pr. hotel (hyppighed for hotellet) i datasættet?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -289,10 +290,10 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
    |       Mercure Paris Porte d Orleans        |           110           |         10          |
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
+   
+   Du bemærker måske, at det *antal, der er talt i datasættet* ikke stemmer overens med værdien i `Total_Number_of_Reviews`. Det er uklart, om denne værdi i datasættet repræsenterer det samlede antal anmeldelser, hotellet havde, hvoraf ikke alle blev indsamlet, eller om den er resultatet af en anden beregning. `Total_Number_of_Reviews` bruges derfor ikke i modellen på grund af denne uklarhed.
 
-   Du bemærker måske, at resultaterne *optalt i datasættet* ikke matcher værdien i `Total_Number_of_Reviews`. Det er uklart, om denne værdi i datasættet repræsenterede det samlede antal anmeldelser, hotellet havde, men ikke alle blev skrabet, eller en anden beregning. `Total_Number_of_Reviews` bruges ikke i modellen på grund af denne uklarhed.
-
-5. Selvom der er en kolonne `Average_Score` for hvert hotel i datasættet, kan du også beregne en gennemsnitsscore (beregne gennemsnittet af alle anmelderes scorer i datasættet for hvert hotel). Tilføj en ny kolonne til din dataframe med kolonneoverskriften `Calc_Average_Score`, der indeholder det beregnede gennemsnit. Udskriv kolonnerne `Hotel_Name`, `Average_Score` og `Calc_Average_Score`.
+5. Selvom der er en `Average_Score` kolonne for hvert hotel i datasættet, kan du også beregne en gennemsnitlig score (ved at beregne gennemsnittet af alle anmeldernes scorer i datasættet for hvert hotel). Tilføj en ny kolonne til din dataframe med kolonneoverskriften `Calc_Average_Score` med det beregnede gennemsnit. Udskriv kolonnerne `Hotel_Name`, `Average_Score`, og `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Du undrer dig måske også over værdien `Average_Score` og hvorfor den nogle gange er forskellig fra den beregnede gennemsnitsscore. Da vi ikke kan vide, hvorfor nogle af værdierne matcher, men andre har en forskel, er det sikrest i dette tilfælde at bruge de anmeldelsesscorer, vi har, til at beregne gennemsnittet selv. Når det er sagt, er forskellene normalt meget små, her er hotellerne med den største afvigelse mellem datasættets gennemsnit og det beregnede gennemsnit:
+   Du undrer dig måske også over `Average_Score` værdien, og hvorfor den nogle gange afviger fra den beregnede gennemsnitsscore. Da vi ikke kan vide, hvorfor nogle værdier stemmer overens, mens andre afviger, er det i dette tilfælde sikrest selv at beregne gennemsnittet ud fra de anmeldelsesscorer, vi har. Når det er sagt, er forskellene som regel meget små. Her er hotellerne med de største afvigelser mellem datasættets gennemsnit og det beregnede gennemsnit:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Med kun 1 hotel, der har en forskel i score større end 1, betyder det, at vi sandsynligvis kan ignorere forskellen og bruge den beregnede gennemsnitsscore.
+   Da kun ét hotel har en forskel i scoren på mere end 1, kan vi sandsynligvis se bort fra forskellen og bruge den beregnede gennemsnitsscore.
 
-6. Beregn og udskriv, hvor mange rækker der har kolonneværdien `Negative_Review` som "No Negative".
+6. Beregn og udskriv, hvor mange rækker der har værdier i kolonnen `Negative_Review` på "No Negative" 
 
-7. Beregn og udskriv, hvor mange rækker der har kolonneværdien `Positive_Review` som "No Positive".
+7. Beregn og udskriv, hvor mange rækker der har værdier i kolonnen `Positive_Review` på "No Positive"
 
-8. Beregn og udskriv, hvor mange rækker der har kolonneværdien `Positive_Review` som "No Positive" **og** `Negative_Review` som "No Negative".
+8. Beregn og udskriv, hvor mange rækker der har værdier i kolonnen `Positive_Review` på "No Positive" **og** `Negative_Review` værdier på "No Negative"
 
    ```python
    # with lambdas:
@@ -358,9 +359,9 @@ Behandl følgende spørgsmål som kodningsopgaver og forsøg at besvare dem uden
    Lambdas took 9.64 seconds
    ```
 
-## En anden metode
+## En anden måde
 
-En anden måde at tælle elementer uden Lambdas og bruge sum til at tælle rækkerne:
+En anden måde er at tælle elementer uden lambdafunktioner og bruge sum til at tælle rækkerne:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,26 +384,28 @@ En anden måde at tælle elementer uden Lambdas og bruge sum til at tælle rækk
    Sum took 0.19 seconds
    ```
 
-   Du har måske bemærket, at der er 127 rækker, der har både "No Negative" og "No Positive" værdier for kolonnerne `Negative_Review` og `Positive_Review` henholdsvis. Det betyder, at anmelderen gav hotellet en numerisk score, men undlod at skrive enten en positiv eller negativ anmeldelse. Heldigvis er dette et lille antal rækker (127 ud af 515738, eller 0,02%), så det vil sandsynligvis ikke skævvride vores model eller resultater i nogen bestemt retning, men du havde måske ikke forventet, at et datasæt med anmeldelser ville have rækker uden anmeldelser, så det er værd at udforske dataene for at opdage rækker som denne.
+   Du har måske bemærket, at der er 127 rækker, hvor kolonnerne har både værdierne "No Negative" og "No Positive" `Negative_Review` og `Positive_Review` henholdsvis. Det betyder, at anmelderen gav hotellet en numerisk score, men undlod at skrive en positiv eller negativ anmeldelse. Heldigvis er der kun få sådanne rækker (127 ud af 515738, eller 0,02 %), så det vil sandsynligvis ikke påvirke vores model eller resultater i nogen bestemt retning. Du havde måske ikke forventet, at et datasæt med anmeldelser indeholdt rækker uden anmeldelser, så det er værd at udforske dataene for at finde sådanne rækker.
 
-Nu hvor du har udforsket datasættet, vil du i den næste lektion filtrere dataene og tilføje noget sentimentanalyse.
+Nu, hvor du har udforsket datasættet, skal du i næste lektion filtrere dataene og tilføje sentimentanalyse.
 
 ---
 ## 🚀Udfordring
 
-Denne lektion demonstrerer, som vi så i tidligere lektioner, hvor kritisk vigtigt det er at forstå dine data og deres særheder, før du udfører operationer på dem. Tekstbaserede data kræver især omhyggelig granskning. Grav igennem forskellige teksttunge datasæt og se, om du kan opdage områder, der kunne introducere bias eller skævvredet sentiment i en model.
+Denne lektion viser, ligesom vi så i tidligere lektioner, hvor vigtigt det er at forstå dine data og deres særheder, før du udfører handlinger på dem. Tekstbaserede data kræver især grundig granskning. Undersøg forskellige datasæt med meget tekst, og se, om du kan finde forhold, der kan skabe skævhed eller forvrænge sentimentet i en model. 
 
-## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Tag [denne læringssti om NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) for at opdage værktøjer, du kan prøve, når du bygger tale- og teksttunge modeller.
+Tag [dette læringsforløb om NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) for at finde værktøjer, du kan afprøve, når du bygger modeller med tale og store mængder tekst.
 
-## Opgave
+## Opgave 
 
 [NLTK](assignment.md)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

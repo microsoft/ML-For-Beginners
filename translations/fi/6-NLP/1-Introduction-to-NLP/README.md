@@ -1,105 +1,105 @@
-# Johdatus luonnollisen kielen käsittelyyn
+# Johdanto luonnollisen kielen käsittelyyn
 
-Tässä oppitunnissa käsitellään lyhyesti *luonnollisen kielen käsittelyn* historiaa ja keskeisiä käsitteitä, joka on osa-alue *laskennallisesta kielitieteestä*.
+Tällä oppitunnilla käydään lyhyesti läpi historiaa ja tärkeitä käsitteitä aiheesta *luonnollisen kielen käsittely*, , joka on osa-alue *laskennallista kielitiedettä*.
 
-## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/31)
 
 ## Johdanto
 
-NLP, kuten sitä yleisesti kutsutaan, on yksi tunnetuimmista alueista, joilla koneoppimista on sovellettu ja käytetty tuotanto-ohjelmistoissa.
+NLP eli luonnollisen kielen käsittely on yksi tunnetuimmista alueista, joilla koneoppimista on sovellettu ja käytetty tuotanto-ohjelmistoissa.
 
-✅ Voitko keksiä ohjelmistoja, joita käytät päivittäin ja joissa todennäköisesti on mukana NLP:tä? Entä tekstinkäsittelyohjelmat tai mobiilisovellukset, joita käytät säännöllisesti?
+✅ Tuleeko mieleesi jokin päivittäin käyttämäsi ohjelmisto, jossa todennäköisesti hyödynnetään NLP:tä? Entä tekstinkäsittelyohjelmat tai mobiilisovellukset, joita käytät säännöllisesti?
 
 Opit seuraavista aiheista:
 
-- **Kielten idea**. Miten kielet kehittyivät ja mitkä ovat olleet keskeiset tutkimusalueet.
-- **Määritelmät ja käsitteet**. Opit myös määritelmiä ja käsitteitä siitä, miten tietokoneet käsittelevät tekstiä, mukaan lukien jäsennys, kielioppi sekä substantiivien ja verbien tunnistaminen. Oppitunnilla on joitakin koodausharjoituksia, ja useita tärkeitä käsitteitä esitellään, joita opit koodaamaan myöhemmin seuraavissa oppitunneissa.
+- **Kielet**. Miten kielet ovat kehittyneet ja mitkä ovat olleet niiden tutkimuksen tärkeimmät osa-alueet.
+- **Määritelmiä ja käsitteitä**. Opit myös tietokoneiden tekstinkäsittelyyn liittyviä määritelmiä ja käsitteitä, kuten jäsentämisen, kieliopin sekä substantiivien ja verbien tunnistamisen. Oppitunnilla tehdään myös joitakin ohjelmointitehtäviä ja esitellään useita tärkeitä käsitteitä, joita opit ohjelmoimaan myöhemmillä oppitunneilla.
 
 ## Laskennallinen kielitiede
 
-Laskennallinen kielitiede on tutkimus- ja kehitysalue, joka on ollut olemassa vuosikymmeniä ja tutkii, miten tietokoneet voivat työskennellä kielten kanssa, jopa ymmärtää, kääntää ja kommunikoida niiden avulla. Luonnollisen kielen käsittely (NLP) on siihen liittyvä ala, joka keskittyy siihen, miten tietokoneet voivat käsitellä "luonnollisia" eli ihmisten käyttämiä kieliä.
+Laskennallinen kielitiede on vuosikymmeniä jatkunut tutkimus- ja kehitysala, jolla tutkitaan, miten tietokoneet voivat käsitellä kieliä ja jopa ymmärtää, kääntää ja viestiä niillä. Luonnollisen kielen käsittely (NLP) on tähän liittyvä ala, jossa keskitytään siihen, miten tietokoneet voivat käsitellä luonnollisia eli ihmisten käyttämiä kieliä.
 
-### Esimerkki - puheentunnistus puhelimessa
+### Esimerkki – puheentunnistus puhelimessa
 
-Jos olet koskaan sanellut puhelimellesi sen sijaan, että kirjoittaisit, tai kysynyt virtuaaliassistentilta kysymyksen, puheesi on muutettu tekstimuotoon ja sitten käsitelty tai *jäsennetty* puhumallasi kielellä. Tunnistetut avainsanat on sitten käsitelty muotoon, jonka puhelin tai assistentti voi ymmärtää ja käyttää.
+Jos olet joskus sanellut puhelimellesi kirjoittamisen sijaan tai esittänyt kysymyksen virtuaaliavustajalle, puheesi on muunnettu tekstiksi ja sitten käsitelty eli *jäsennetty* käyttämälläsi kielellä. Tunnistetut avainsanat käsiteltiin sitten muotoon, jonka puhelin tai avustaja pystyi ymmärtämään ja jonka perusteella se saattoi toimia.
 
-![ymmärrys](../../../../6-NLP/1-Introduction-to-NLP/images/comprehension.png)
-> Todellinen kielellinen ymmärrys on vaikeaa! Kuva: [Jen Looper](https://twitter.com/jenlooper)
+![ymmärtäminen](../../../../translated_images/fi/comprehension.619708fc5959b0f6.webp)
+> Kielen todellinen ymmärtäminen on vaikeaa! Kuvan tekijä: [Jen Looper](https://twitter.com/jenlooper)
 
-### Miten tämä teknologia on mahdollista?
+### Miten tämä teknologia on mahdollinen?
 
-Tämä on mahdollista, koska joku kirjoitti tietokoneohjelman tekemään sen. Muutama vuosikymmen sitten jotkut tieteiskirjailijat ennustivat, että ihmiset puhuisivat enimmäkseen tietokoneilleen ja tietokoneet ymmärtäisivät aina tarkalleen, mitä he tarkoittavat. Valitettavasti ongelma osoittautui vaikeammaksi kuin monet kuvittelivat, ja vaikka se on nykyään paljon paremmin ymmärretty ongelma, täydellisen luonnollisen kielen käsittelyn saavuttamisessa on merkittäviä haasteita, erityisesti lauseen merkityksen ymmärtämisessä. Tämä on erityisen vaikea ongelma, kun kyseessä on huumorin ymmärtäminen tai tunteiden, kuten sarkasmin, havaitseminen lauseessa.
+Tämä on mahdollista, koska joku kirjoitti tietokoneohjelman sitä varten. Muutama vuosikymmen sitten jotkut tieteiskirjailijat ennustivat, että ihmiset puhuisivat enimmäkseen tietokoneilleen ja että tietokoneet ymmärtäisivät aina täsmälleen, mitä he tarkoittivat. Ongelma osoittautui kuitenkin monien kuvittelemia vaikeammaksi. Vaikka ymmärrämme sitä nykyään paljon paremmin, täydellisen luonnollisen kielen käsittelyn saavuttamiseen liittyy yhä merkittäviä haasteita, kun tavoitteena on ymmärtää lauseen merkitys. Erityisen vaikeaa on huumorin ymmärtäminen tai tunteiden, kuten sarkasmin, tunnistaminen lauseesta.
 
-Tässä vaiheessa saatat muistaa koulutunnit, joissa opettaja käsitteli lauseen kieliopillisia osia. Joissakin maissa oppilaille opetetaan kielioppia ja kielitiedettä omana oppiaineenaan, mutta monissa maissa nämä aiheet sisältyvät kielen oppimiseen: joko ensimmäisen kielen oppimiseen alakoulussa (lukemisen ja kirjoittamisen oppiminen) ja mahdollisesti toisen kielen oppimiseen yläkoulussa tai lukiossa. Älä huoli, jos et ole asiantuntija erottamaan substantiiveja verbeistä tai adverbejä adjektiiveista!
+Ehkä muistat tässä vaiheessa koulun äidinkielentunnit, joilla opettaja käsitteli lauseen kielioppia. Joissakin maissa oppilaille opetetaan kielioppia ja kielitiedettä erillisenä oppiaineena, mutta monissa maissa nämä aiheet sisältyvät kielen opiskeluun: joko oman äidinkielen opiskeluun peruskoulussa (lukemaan ja kirjoittamaan oppimisena) ja ehkä toisen kielen opiskeluun yläkoulussa tai lukiossa. Älä huoli, vaikka et osaisi erottaa substantiiveja verbeistä tai adverbejä adjektiiveista!
 
-Jos sinulla on vaikeuksia erottaa *yksinkertainen preesens* ja *preesensin kestomuoto*, et ole yksin. Tämä on haastavaa monille ihmisille, jopa kielen äidinkielisille puhujille. Hyvä uutinen on, että tietokoneet ovat todella hyviä soveltamaan muodollisia sääntöjä, ja opit kirjoittamaan koodia, joka voi *jäsentää* lauseen yhtä hyvin kuin ihminen. Suurempi haaste, jota tarkastelet myöhemmin, on lauseen *merkityksen* ja *tunteen* ymmärtäminen.
+Jos sinulla on vaikeuksia erottaa toisistaan *preesens* ja *kestopreesens*, et ole yksin. Tämä on monille ihmisille haastavaa, jopa kielen äidinkielisille puhujille. Hyvä uutinen on, että tietokoneet osaavat soveltaa muodollisia sääntöjä todella hyvin, ja opit kirjoittamaan koodia, jolla voi *jäsentää* lauseen ihmisen tavoin. Myöhemmin tarkastelet suurempaa haastetta: lauseen *merkityksen*, ja *tunnelatauksen*, ymmärtämistä.
 
 ## Esitiedot
 
-Tämän oppitunnin pääasiallinen esitieto on kyky lukea ja ymmärtää oppitunnin kieltä. Oppitunnilla ei ole matemaattisia ongelmia tai yhtälöitä ratkaistavaksi. Vaikka alkuperäinen kirjoittaja kirjoitti tämän oppitunnin englanniksi, se on myös käännetty muille kielille, joten saatat lukea käännöstä. Esimerkeissä käytetään useita eri kieliä (vertaillaan eri kielten kielioppisääntöjä). Näitä ei *käännetä*, mutta selittävä teksti on, joten merkitys pitäisi olla selvä.
+Tämän oppitunnin tärkein esitieto on, että osaat lukea ja ymmärtää oppitunnin kieltä. Ratkaistavana ei ole matematiikan tehtäviä tai yhtälöitä. Alkuperäinen tekijä kirjoitti oppitunnin englanniksi, mutta se on käännetty myös muille kielille, joten saatat lukea käännöstä. Esimerkeissä käytetään useita eri kieliä (eri kielten kielioppisääntöjen vertailuun). Näitä esimerkkejä *ei* ole käännetty, mutta selittävät tekstit on, joten merkityksen pitäisi olla selvä.
 
-Koodausharjoituksissa käytät Pythonia, ja esimerkit käyttävät Python 3.8:aa.
+Ohjelmointitehtävissä käytät Pythonia, ja esimerkeissä käytetään Python 3.8:aa.
 
-Tässä osiossa tarvitset ja käytät:
+Tässä osiossa tarvitset seuraavia:
 
-- **Python 3 -osaaminen**. Python 3 -ohjelmointikielen ymmärtäminen, tämä oppitunti käyttää syötettä, silmukoita, tiedostojen lukemista ja taulukoita.
-- **Visual Studio Code + laajennus**. Käytämme Visual Studio Codea ja sen Python-laajennusta. Voit myös käyttää haluamaasi Python-IDE:tä.
-- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) on yksinkertaistettu tekstinkäsittelykirjasto Pythonille. Seuraa TextBlob-sivuston ohjeita asentaaksesi sen järjestelmääsi (asenna myös korpukset, kuten alla näytetään):
+- **Python 3:n perusteet**.  Python 3 -ohjelmoinnin perusteet: tällä oppitunnilla käytetään syötteitä, silmukoita, tiedostojen lukemista ja taulukoita.
+- **Visual Studio Code ja laajennus**. Käytämme Visual Studio Codea ja sen Python-laajennusta. Voit käyttää myös haluamaasi Python-IDE:tä.
+- **TextBlob**. [TextBlob](https://github.com/sloria/TextBlob) on yksinkertaistettu tekstinkäsittelykirjasto Pythonille. Asenna se järjestelmääsi TextBlob-sivuston ohjeiden mukaan (ja asenna myös korpukset alla olevien ohjeiden mukaisesti):
 
    ```bash
    pip install -U textblob
    python -m textblob.download_corpora
    ```
 
-> 💡 Vinkki: Voit ajaa Pythonia suoraan VS Code -ympäristöissä. Katso [dokumentaatio](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) saadaksesi lisätietoja.
+> 💡 Vinkki: Voit suorittaa Pythonia suoraan VS Code -ympäristöissä. Katso lisätietoja [dokumentaatiosta](https://code.visualstudio.com/docs/languages/python?WT.mc_id=academic-77952-leestott) .
 
-## Keskustelu koneiden kanssa
+## Keskustelua koneiden kanssa
 
-Historia siitä, miten tietokoneet saadaan ymmärtämään ihmisten kieltä, ulottuu vuosikymmenten taakse, ja yksi varhaisimmista tutkijoista, joka pohti luonnollisen kielen käsittelyä, oli *Alan Turing*.
+Yritykset saada tietokoneet ymmärtämään ihmisten kieltä ulottuvat vuosikymmenten taakse. Yksi ensimmäisistä luonnollisen kielen käsittelyä pohtineista tutkijoista oli *Alan Turing*.
 
-### 'Turingin testi'
+### Turingin testi
 
-Kun Turing tutki *tekoälyä* 1950-luvulla, hän pohti, voisiko ihmisen ja tietokoneen välille (kirjoitetun viestinnän kautta) järjestää keskustelutestin, jossa ihminen ei olisi varma, keskusteleeko hän toisen ihmisen vai tietokoneen kanssa.
+Tutkiessaan *tekoälyä* 1950-luvulla Turing pohti, voisiko keskusteluun perustuvan testin järjestää ihmiselle ja tietokoneelle (kirjallisen viestinnän avulla) niin, ettei keskusteleva ihminen tietäisi, keskusteliko hän toisen ihmisen vai tietokoneen kanssa.
 
-Jos tietyn keskustelun jälkeen ihminen ei pystyisi määrittämään, olivatko vastaukset peräisin tietokoneelta vai ei, voitaisiinko tietokoneen sanoa *ajattelevan*?
+Jos ihminen ei tietyn mittaisen keskustelun jälkeen pystyisi päättelemään, olivatko vastaukset peräisin tietokoneelta, voisiko silloin sanoa, että tietokone *ajattelee*?
 
-### Inspiraatio - 'imitaatiopeli'
+### Innoittajana ”jäljittelypeli”
 
-Idea tähän tuli juhlapelistä nimeltä *Imitaatiopeli*, jossa kuulustelija on yksin huoneessa ja hänen tehtävänään on määrittää, kumpi kahdesta henkilöstä (toisessa huoneessa) on mies ja kumpi nainen. Kuulustelija voi lähettää muistiinpanoja ja hänen täytyy yrittää keksiä kysymyksiä, joissa kirjalliset vastaukset paljastavat mysteerihenkilön sukupuolen. Tietenkin toisen huoneen pelaajat yrittävät hämätä kuulustelijaa vastaamalla kysymyksiin tavalla, joka johtaa harhaan tai hämmentää kuulustelijaa, samalla kun he antavat vaikutelman rehellisestä vastauksesta.
+Ajatus sai alkunsa seurapelistä nimeltä *Jäljittelypeli* jossa kuulustelija on yksin huoneessa ja hänen tehtävänään on päätellä, kumpi kahdesta ihmisestä (toisessa huoneessa) on mies ja kumpi nainen. Kuulustelija voi lähettää viestejä, ja hänen on yritettävä keksiä kysymyksiä, joiden kirjalliset vastaukset paljastavat salaperäisen henkilön sukupuolen. Toisessa huoneessa olevat pelaajat yrittävät tietenkin huijata kuulustelijaa vastaamalla kysymyksiin tavalla, joka johtaa häntä harhaan tai hämmentää häntä, mutta saa vastaukset samalla vaikuttamaan rehellisiltä.
 
 ### Elizan kehittäminen
 
-1960-luvulla MIT:n tutkija *Joseph Weizenbaum* kehitti [*Elizan*](https://wikipedia.org/wiki/ELIZA), tietokoneen "terapeutin", joka kysyi ihmiseltä kysymyksiä ja antoi vaikutelman ymmärtävänsä heidän vastauksensa. Kuitenkin, vaikka Eliza pystyi jäsentämään lauseen ja tunnistamaan tiettyjä kieliopillisia rakenteita ja avainsanoja antaakseen järkevän vastauksen, sitä ei voitu sanoa *ymmärtävän* lausetta. Jos Elizalle esitettiin lause, joka noudatti muotoa "**Olen** <u>surullinen</u>", se saattoi järjestää ja korvata sanoja lauseessa muodostaakseen vastauksen "Kuinka kauan olet ollut <u>surullinen</u>". 
+1960-luvulla MIT:n tutkija nimeltä *Joseph Weizenbaum* kehitti [*Elizan*](https://wikipedia.org/wiki/ELIZA), tietokonepohjaisen ”terapeutin”, joka esitti ihmiselle kysymyksiä ja vaikutti ymmärtävän vastauksia. Vaikka Eliza pystyi jäsentämään lauseita ja tunnistamaan tiettyjä kielioppirakenteita ja avainsanoja antaakseen järkevän vastauksen, sen ei kuitenkaan voitu sanoa *ymmärtävän* lausetta. Jos Elizalle annettiin lause, joka noudatti muotoa "**Olen** <u>surullinen</u>”, se saattoi järjestellä lauseen sanoja uudelleen ja korvata niitä muodostaakseen vastauksen ”Kuinka kauan olet ollut **sinä** <u>surullinen</u>". 
 
-Tämä antoi vaikutelman, että Eliza ymmärsi väitteen ja esitti jatkokysymyksen, kun todellisuudessa se vain muutti aikamuotoa ja lisäsi joitakin sanoja. Jos Eliza ei pystynyt tunnistamaan avainsanaa, johon sillä oli vastaus, se antoi sen sijaan satunnaisen vastauksen, joka saattoi sopia moniin eri väitteisiin. Elizaa oli helppo huijata, esimerkiksi jos käyttäjä kirjoitti "**Sinä olet** <u>polkupyörä</u>", se saattoi vastata "Kuinka kauan olen ollut <u>polkupyörä</u>?", sen sijaan että antaisi järkevämmän vastauksen.
+Tämä loi vaikutelman, että Eliza ymmärsi lausuman ja esitti jatkokysymyksen, vaikka todellisuudessa se vain muutti aikamuotoa ja lisäsi muutaman sanan. Jos Eliza ei tunnistanut avainsanaa, johon sillä oli vastaus, se antoi satunnaisen vastauksen, joka olisi voinut sopia moneen erilaiseen lausumaan. Elizaa oli helppo huijata: jos käyttäjä esimerkiksi kirjoitti "**Sinä olet** polkupyörä <u>polkupyörä</u>”, se saattoi vastata: ”Kuinka kauan **minä olen ollut** polkupyörä <u>polkupyörä</u>?”, sen sijaan että se olisi antanut harkitumman vastauksen.
 
-[![Keskustelu Elizan kanssa](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Keskustelu Elizan kanssa")
+[![Keskustelu Elizan kanssa](https://img.youtube.com/vi/RMK9AphfLco/0.jpg)](https://youtu.be/RMK9AphfLco "Chatting with Eliza")
 
-> 🎥 Klikkaa yllä olevaa kuvaa nähdäksesi videon alkuperäisestä ELIZA-ohjelmasta
+> 🎥 Katso video alkuperäisestä ELIZA-ohjelmasta napsauttamalla yllä olevaa kuvaa
 
-> Huom: Voit lukea alkuperäisen kuvauksen [Elizasta](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract), joka julkaistiin vuonna 1966, jos sinulla on ACM-tili. Vaihtoehtoisesti voit lukea Elizasta [wikipediassa](https://wikipedia.org/wiki/ELIZA).
+> Huomautus: Voit lukea alkuperäisen kuvauksen ohjelmasta [Eliza](https://cacm.acm.org/magazines/1966/1/13317-elizaa-computer-program-for-the-study-of-natural-language-communication-between-man-and-machine/abstract) vuodelta 1966, jos sinulla on ACM-tili. Voit myös lukea Elizasta [Wikipediasta](https://wikipedia.org/wiki/ELIZA)
 
-## Harjoitus - yksinkertaisen keskustelubotin koodaaminen
+## Harjoitus – yksinkertaisen keskustelubotin ohjelmointi
 
-Keskustelubotti, kuten Eliza, on ohjelma, joka pyytää käyttäjän syötettä ja vaikuttaa ymmärtävän ja vastaavan älykkäästi. Toisin kuin Eliza, meidän bottimme ei sisällä useita sääntöjä, jotka antavat sille vaikutelman älykkäästä keskustelusta. Sen sijaan botillamme on vain yksi kyky: pitää keskustelu käynnissä satunnaisilla vastauksilla, jotka saattavat toimia melkein missä tahansa triviaalissa keskustelussa.
+Elizan kaltainen keskustelubotti on ohjelma, joka pyytää käyttäjältä syötteitä ja vaikuttaa ymmärtävän ja vastaavan niihin älykkäästi. Toisin kuin Elizassa, botissamme ei ole useita sääntöjä, joiden avulla se vaikuttaisi käyvän älykästä keskustelua. Sen sijaan botilla on vain yksi kyky: se pitää keskustelua yllä satunnaisilla vastauksilla, jotka sopivat lähes mihin tahansa yksinkertaiseen keskusteluun.
 
 ### Suunnitelma
 
-Vaiheet keskustelubotin rakentamisessa:
+Keskustelubotin rakentamisen vaiheet:
 
-1. Tulosta ohjeet, joissa neuvotaan käyttäjää, miten olla vuorovaikutuksessa botin kanssa
-2. Käynnistä silmukka
-   1. Hyväksy käyttäjän syöte
-   2. Jos käyttäjä pyytää lopettamaan, lopeta
-   3. Käsittele käyttäjän syöte ja määritä vastaus (tässä tapauksessa vastaus on satunnainen valinta mahdollisten yleisten vastausten listasta)
+1. Tulosta ohjeet, joissa neuvotaan, miten botin kanssa keskustellaan
+2. Aloita silmukka
+   1. Pyydä käyttäjältä syöte
+   2. Jos käyttäjä haluaa lopettaa, poistu
+   3. Käsittele käyttäjän syöte ja määritä vastaus (tässä tapauksessa vastaus valitaan satunnaisesti mahdollisten yleisluontoisten vastausten luettelosta)
    4. Tulosta vastaus
-3. Palaa kohtaan 2
+3. palaa vaiheeseen 2
 
 ### Botin rakentaminen
 
-Luodaan botti seuraavaksi. Aloitetaan määrittelemällä joitakin lauseita.
+Luodaan seuraavaksi botti. Aloitamme määrittelemällä joitakin ilmauksia.
 
-1. Luo tämä botti itse Pythonilla seuraavilla satunnaisilla vastauksilla:
+1. Toteuta botti itse Pythonilla käyttämällä seuraavia satunnaisia vastauksia:
 
     ```python
     random_responses = ["That is quite interesting, please tell me more.",
@@ -110,7 +110,7 @@ Luodaan botti seuraavaksi. Aloitetaan määrittelemällä joitakin lauseita.
                         "Did you catch the game last night?"]
     ```
 
-    Tässä on esimerkkituloste ohjeeksi (käyttäjän syöte alkaa `>`-merkillä):
+    Tässä on esimerkki tulosteesta, joka auttaa sinua (käyttäjän syöte on riveillä, jotka alkavat merkkijonolla `>`):
 
     ```output
     Hello, I am Marvin, the simple robot.
@@ -133,32 +133,32 @@ Luodaan botti seuraavaksi. Aloitetaan määrittelemällä joitakin lauseita.
     It was nice talking to you, goodbye!
     ```
 
-    Yksi mahdollinen ratkaisu tehtävään löytyy [täältä](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
+    Yksi mahdollinen ratkaisu tehtävään on [tässä](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/1-Introduction-to-NLP/solution/bot.py)
 
-    ✅ Pysähdy ja pohdi
+    ✅ Stop and consider
 
-    1. Uskotko, että satunnaiset vastaukset voisivat "huijata" jonkun ajattelemaan, että botti todella ymmärtää häntä?
-    2. Mitä ominaisuuksia botilla pitäisi olla, jotta se olisi tehokkaampi?
-    3. Jos botti todella ymmärtäisi lauseen merkityksen, pitäisikö sen myös "muistaa" aiempien lauseiden merkitys keskustelussa?
+    1. Do you think the random responses would 'trick' someone into thinking that the bot actually understood them?
+    2. What features would the bot need to be more effective?
+    3. If a bot could really 'understand' the meaning of a sentence, would it need to 'remember' the meaning of previous sentences in a conversation too?
 
 ---
 
 ## 🚀Haaste
 
-Valitse yksi yllä olevista "pysähdy ja pohdi" -elementeistä ja yritä joko toteuttaa se koodissa tai kirjoittaa ratkaisu paperille pseudokoodina.
+Valitse jokin yllä olevista ”pysähdy ja pohdi” -kohdista ja kokeile joko toteuttaa se koodina tai kirjoittaa ratkaisu paperille pseudokoodina.
 
-Seuraavassa oppitunnissa opit useista muista lähestymistavoista luonnollisen kielen jäsentämiseen ja koneoppimiseen.
+Seuraavalla oppitunnilla opit useista muista tavoista jäsentää luonnollista kieltä ja hyödyntää koneoppimista.
 
-## [Jälkikysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Jälkitietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/32)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tutustu alla oleviin viitteisiin lisälukumahdollisuuksina.
+Tutustu alla oleviin lähteisiin lisälukemiseksi.
 
-### Viitteet
+### Lähteet
 
-1. Schubert, Lenhart, "Computational Linguistics", *The Stanford Encyclopedia of Philosophy* (Spring 2020 Edition), Edward N. Zalta (ed.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
-2. Princeton University "About WordNet." [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
+1. Schubert, Lenhart, ”Computational Linguistics”, *The Stanford Encyclopedia of Philosophy* (Kevään 2020 painos), Edward N. Zalta (toim.), URL = <https://plato.stanford.edu/archives/spr2020/entries/computational-linguistics/>.
+2. Princeton University, ”About WordNet.” [WordNet](https://wordnet.princeton.edu/). Princeton University. 2010. 
 
 ## Tehtävä 
 
@@ -166,5 +166,7 @@ Tutustu alla oleviin viitteisiin lisälukumahdollisuuksina.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

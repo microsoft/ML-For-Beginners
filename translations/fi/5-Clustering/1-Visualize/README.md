@@ -1,115 +1,115 @@
 # Johdanto klusterointiin
 
-Klusterointi on eräänlainen [ohjaamaton oppiminen](https://wikipedia.org/wiki/Unsupervised_learning), joka olettaa, että aineisto on merkitsemätöntä tai että sen syötteitä ei ole yhdistetty ennalta määriteltyihin tuloksiin. Se käyttää erilaisia algoritmeja järjestääkseen merkitsemätöntä dataa ja tarjotakseen ryhmittelyjä havaittujen mallien perusteella.
+Klusterointi on eräs [ohjaamattoman oppimisen](https://wikipedia.org/wiki/Unsupervised_learning) muoto, jossa oletetaan, että aineistoa ei ole luokiteltu tai että sen syötteitä ei ole yhdistetty ennalta määritettyihin tuloksiin. Se käyttää erilaisia algoritmeja luokitellun aineiston läpikäymiseen ja ryhmittelyyn aineistosta havaitsemiensa mallien perusteella. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You, esittäjänä PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klikkaa yllä olevaa kuvaa videota varten. Opiskellessasi koneoppimista klusteroinnin avulla, nauti muutamista Nigerian Dance Hall -kappaleista – tämä on erittäin suosittu kappale vuodelta 2014 PSquarelta.
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa. Kun opiskelet koneoppimisen klusterointia, nauti samalla nigerialaisista dancehall-kappaleista – tämä on PSquaren vuonna 2014 julkaistu erittäin suosittu kappale.
 
-## [Esiluentoharjoitus](https://ff-quizzes.netlify.app/en/ml/)
+## [Luentoa edeltävä tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Johdanto
 
-[Klusterointi](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) on erittäin hyödyllinen tiedon tutkimisessa. Katsotaan, voiko se auttaa löytämään trendejä ja malleja siinä, miten Nigerian yleisöt kuluttavat musiikkia.
+[Klusterointi](https://doi.org/10.1007/978-0-387-30164-8_124) on erittäin hyödyllistä aineiston tutkimisessa. Katsotaan, auttaako se löytämään trendejä ja malleja siinä, miten nigerialaiset kuuntelevat musiikkia.
 
-✅ Käytä minuutti miettiäksesi klusteroinnin käyttötarkoituksia. Todellisessa elämässä klusterointi tapahtuu aina, kun sinulla on pino pyykkiä ja sinun täytyy lajitella perheen jäsenten vaatteet 🧦👕👖🩲. Data-analytiikassa klusterointia käytetään, kun pyritään analysoimaan käyttäjän mieltymyksiä tai määrittelemään minkä tahansa merkitsemättömän aineiston ominaisuuksia. Klusterointi auttaa ikään kuin järjestämään kaaosta, kuten sukan laatikkoa.
+✅ Mieti hetki klusteroinnin käyttötarkoituksia. Tosielämässä klusterointia tapahtuu aina, kun sinulla on kasa pyykkiä ja sinun täytyy lajitella perheenjäsentesi vaatteet 🧦👕👖🩲. Datatieteessä klusterointia käytetään esimerkiksi analysoitaessa käyttäjän mieltymyksiä tai määritettäessä luokittelemattoman aineiston ominaisuuksia. Klusterointi auttaa tavallaan löytämään järjestystä kaaoksesta, kuten sukkalaatikosta.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Johdanto koneoppimiseen](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klikkaa yllä olevaa kuvaa videota varten: MIT:n John Guttag esittelee klusterointia
+> 🎥 Katso video napsauttamalla yllä olevaa kuvaa: MIT:n John Guttag esittelee klusterointia
 
-Ammatillisessa käytössä klusterointia voidaan käyttää muun muassa markkinasegmentoinnissa, esimerkiksi määrittelemään, mitkä ikäryhmät ostavat mitä tuotteita. Toinen käyttötarkoitus voi olla poikkeavuuksien havaitseminen, esimerkiksi petosten tunnistaminen luottokorttitapahtumien tiedoista. Tai klusterointia voidaan käyttää kasvaimien määrittämiseen kokoelmasta lääkinnällisiä skannauksia.
+Ammatillisessa yhteydessä klusterointia voidaan käyttää esimerkiksi markkinoiden segmentointiin ja sen määrittämiseen, mitä tuotteita minkäkin ikäryhmän edustajat ostavat. Toinen käyttötarkoitus on poikkeamien havaitseminen, esimerkiksi petosten tunnistaminen luottokorttitapahtumien aineistosta. Klusteroinnilla voi myös etsiä kasvaimia lääketieteellisten kuvausten joukosta. 
 
-✅ Mieti hetki, kuinka olet saattanut kohdata klusterointia "luonnossa", pankki-, verkkokauppa- tai liiketoimintaympäristössä.
+✅ Mieti hetki, missä olet voinut kohdata klusterointia tosielämässä esimerkiksi pankki-, verkkokauppa- tai yritysympäristössä.
 
-> 🎓 Mielenkiintoista: klusterianalyysin juuret ovat antropologiassa ja psykologiassa 1930-luvulla. Voitko kuvitella, miten sitä saatettiin käyttää?
+> 🎓 Mielenkiintoista kyllä, klusterianalyysi sai alkunsa antropologian ja psykologian aloilla 1930-luvulla. Voitko kuvitella, mihin sitä on voitu käyttää?
 
-Vaihtoehtoisesti sitä voisi käyttää hakutulosten ryhmittelyssä – esimerkiksi ostoslinkkien, kuvien tai arvostelujen mukaan. Klusterointi on hyödyllinen, kun sinulla on suuri aineisto, jota haluat vähentää ja jolle haluat tehdä tarkempaa analyysiä, joten menetelmää voidaan käyttää oppimaan aineistosta ennen muiden mallien rakentamista.
+Sitä voisi käyttää myös hakutulosten ryhmittelyyn esimerkiksi ostoslinkkien, kuvien tai arvostelujen mukaan. Klusterointi on hyödyllistä, kun sinulla on suuri aineisto, jota haluat supistaa ja analysoida tarkemmin. Tekniikan avulla voidaan siis oppia aineistosta ennen muiden mallien rakentamista.
 
-✅ Kun aineistosi on järjestetty klustereihin, sille annetaan klusteritunnus, ja tätä tekniikkaa voidaan käyttää aineiston yksityisyyden säilyttämiseen; dataan voidaan viitata sen sijaan klusteritunnuksen avulla, ennemmin kuin paljastavien tunnistettavien tietojen perusteella. Voitko keksiä muita syitä, miksi viittaisit klusteritunnukseen ennemmin kuin muihin klusterin osiin?
+✅ Kun aineistosi on järjestetty klustereihin, määrität sille klusteritunnuksen. Tämä tekniikka voi olla hyödyllinen aineiston yksityisyyden säilyttämisessä: voit viitata datapisteeseen sen klusteritunnuksella paljastavampien tunnistetietojen sijaan. Keksitkö muita syitä, miksi viittaisit klusterin tunnukseen etkä muihin klusterin ominaisuuksiin sen tunnistamiseksi?
 
-Syvennä klusterointitekniikoiden ymmärrystäsi tässä [Learn-moduulissa](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+Syvennä ymmärrystäsi klusterointitekniikoista tässä [oppimismoduulissa](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
 ## Klusteroinnin aloittaminen
 
-[Scikit-learn tarjoaa laajan valikoiman](https://scikit-learn.org/stable/modules/clustering.html) menetelmiä klusterointiin. Valintasi riippuu käyttötarkoituksesta. Dokumentaation mukaan jokaisella menetelmällä on erilaisia etuja. Tässä on yksinkertaistettu taulukko Scikit-learnin tukemista menetelmistä ja niiden sopivista käyttötapauksista:
+[Scikit-learn tarjoaa laajan valikoiman](https://scikit-learn.org/stable/modules/clustering.html) klusterointimenetelmiä. Valitsemasi menetelmä riippuu käyttötapauksestasi. Dokumentaation mukaan kullakin menetelmällä on erilaisia etuja. Tässä on yksinkertaistettu taulukko Scikit-learnin tukemista menetelmistä ja niiden sopivista käyttötapauksista:
 
-| Menetelmän nimi               | Käyttötapaus                                                          |
-| :--------------------------- | :-------------------------------------------------------------------- |
-| K-Means                      | yleiskäyttö, induktiivinen                                            |
-| Affinity propagation         | monta, epätasaisia klustereita, induktiivinen                        |
-| Mean-shift                   | monta, epätasaisia klustereita, induktiivinen                        |
-| Spectral clustering          | vähän, tasaisia klustereita, transduktiivinen                       |
-| Ward hierarchical clustering | monta, rajattuja klustereita, transduktiivinen                      |
-| Agglomerative clustering     | monta, rajattuja, epä-Euklidisia etäisyyksiä, transduktiivinen      |
-| DBSCAN                       | ei-tasainen geometria, epätasaisia klustereita, transduktiivinen   |
-| OPTICS                       | ei-tasainen geometria, epätasaisia vaihtelevan tiheyden klustereita, transduktiivinen |
-| Gaussian mixtures            | tasainen geometria, induktiivinen                                   |
-| BIRCH                        | suuri aineisto poikkeavien arvojen kanssa, induktiivinen            |
+| Menetelmän nimi                  | Käyttötapaus                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | yleiskäyttöinen, induktiivinen                                             |
+| Affinity propagation         | useita epätasaisia klustereita, induktiivinen                                       |
+| Mean-shift                   | useita epätasaisia klustereita, induktiivinen                                       |
+| Spectral clustering          | muutama tasainen klusteri, transduktiivinen                                       |
+| Ward hierarchical clustering | useita rajoitettuja klustereita, transduktiivinen                               |
+| Agglomerative clustering     | useita rajoitettuja klustereita, ei-euklidiset etäisyydet, transduktiivinen               |
+| DBSCAN                       | ei-tasomainen geometria, epätasaiset klusterit, transduktiivinen                       |
+| OPTICS                       | ei-tasomainen geometria, epätasaiset klusterit, joiden tiheys vaihtelee, transduktiivinen |
+| Gaussian mixtures            | tasomainen geometria, induktiivinen                                               |
+| BIRCH                        | suuri aineisto, jossa on poikkeavia havaintoja, induktiivinen                                 |
 
-> 🎓 Miten luomme klustereita liittyy vahvasti siihen, miten keräämme datapisteet ryhmiin. Puretaan hieman sanastoa:
+> 🎓 Klustereiden muodostamistapa liittyy vahvasti siihen, miten keräämme datapisteitä ryhmiksi. Tutustutaanpa muutamiin käsitteisiin:
 >
-> 🎓 ['Transduktiivinen' vs. 'induktiivinen'](https://wikipedia.org/wiki/Transduction_(machine_learning))
+> 🎓 ['Transduktiivinen' ja 'induktiivinen'](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Transduktiivinen päättely perustuu havainnoituihin harjoitus tapauksiin, jotka vastaavat tiettyihin testitapauksiin. Induktiivinen päättely perustuu harjoitustapauksiin, jotka yhdistetään yleisiin sääntöihin, joita sovelletaan vasta sitten testitapauksiin.
+> Transduktiivinen päättely johdetaan havaituista harjoitustapauksista, jotka vastaavat tiettyjä testitapauksia. Induktiivinen päättely johdetaan harjoitustapauksista, joiden perusteella luodaan yleisiä sääntöjä, joita vasta sitten sovelletaan testitapauksiin. 
 > 
-> Esimerkki: Kuvittele, että sinulla on aineisto, joka on osittain merkitty. Jotkin asiat ovat 'levyjä', jotkut 'cd-levyjä', ja osa on tyhjiä. Tehtäväsi on antaa merkinnät tyhjille. Jos valitset induktiivisen lähestymistavan, koulutat mallin etsimään 'levyjä' ja 'cd-levyjä', ja sovellat noita merkintöjä merkitsemättömälle aineistolle. Tämä lähestymistapa vaikeutuu luokittelemaan asioita, jotka ovat oikeasti 'kassetteja'. Transduktiivinen lähestymistapa puolestaan käsittelee tuntematonta dataa tehokkaammin, kun se ryhmittelee samanlaisia kohteita yhteen ja sitten antaa ryhmälle merkinnän. Tässä tapauksessa klusterit voisivat kuvastaa 'pyöreitä musiikkijuttuja' ja 'neliönmuotoisia musiikkijuttuja'.
+> Esimerkki: Kuvittele, että sinulla on aineisto, josta vain osa on luokiteltu. Osa on 'vinyylilevyjä', osa 'CD-levyjä' ja osa tyhjiä. Tehtäväsi on antaa luokitukset tyhjille. Jos valitset induktiivisen lähestymistavan, koulutat mallin etsimään 'vinyylilevyjä' ja 'CD-levyjä' ja sovellat näitä luokituksia luokittelemattomaan aineistoosi. Tällä lähestymistavalla on vaikeuksia luokitella kohteita, jotka ovatkin kasetteja. Transduktiivinen lähestymistapa puolestaan käsittelee tätä tuntematonta aineistoa tehokkaammin, sillä se ryhmittelee samankaltaiset kohteet yhteen ja antaa sitten ryhmälle luokituksen. Tässä tapauksessa klusterit voisivat vastata 'pyöreitä musiikkiesineitä' ja 'nelikulmaisia musiikkiesineitä'. 
 > 
-> 🎓 ['Ei-tasainen' vs. 'tasainen' geometria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 ['Ei-tasomainen' ja 'tasomainen' geometria](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Matematiikasta johdettuna, ei-tasainen vs. tasainen geometria viittaa mittaustapaan pisteiden välisille etäisyyksille joko 'tasaisen' ([Euklidisen](https://wikipedia.org/wiki/Euclidean_geometry)) tai 'ei-tasaisen' (ei-euklidisen) geometrian menetelmillä.
+> Matemaattisesta terminologiasta johdettu ilmaus ei-tasomainen ja tasomainen geometria viittaa siihen, miten pisteiden väliset etäisyydet mitataan joko 'tasomaisilla' ([euklidisilla](https://wikipedia.org/wiki/Euclidean_geometry)) tai 'ei-tasomaisilla' (ei-euklidisilla) geometrisilla menetelmillä. 
 >
-> Tässä yhteydessä 'tasainen' tarkoittaa euklidista geometriaa (jonka osia opetetaan 'tasogeometriana'), ja ei-tasainen tarkoittaa ei-euklidista geometriaa. Mitä geometrialla on tekemistä koneoppimisen kanssa? Koska molemmat alat pohjautuvat matematiikkaan, on löydettävä yleinen tapa mitata etäisyyksiä klustereiden pisteiden välillä, ja se voidaan tehdä 'tasaisesti' tai 'ei-tasaisesti', datan luonteen mukaan. [Euklidiset etäisyydet](https://wikipedia.org/wiki/Euclidean_distance) mitataan kahden pisteen välisen janan pituutena. [Ei-euklidiset etäisyydet](https://wikipedia.org/wiki/Non-Euclidean_geometry) mitataan käyrää pitkin. Jos datasi, kun sen visualisoi, ei vaikuta olevan tasolla, saatat tarvita erityisen algoritmin sen käsittelyyn.
+>'Tasomainen' viittaa tässä yhteydessä euklidiseen geometriaan, (josta osaa opetetaan 'tasogeometriana'), ja ei-tasomainen viittaa ei-euklidiseen geometriaan. Miten geometria liittyy koneoppimiseen? Koska molemmat alat pohjautuvat matematiikkaan, klusterien pisteiden välisten etäisyyksien mittaamiseen täytyy olla yhteinen tapa. Mittaaminen voidaan tehdä 'tasomaisesti' tai 'ei-tasomaisesti' aineiston luonteen mukaan. [Euklidiset etäisyydet](https://wikipedia.org/wiki/Euclidean_distance) mitataan kahden pisteen välisen janan pituutena. [Ei-euklidiset etäisyydet](https://wikipedia.org/wiki/Non-Euclidean_geometry) mitataan käyrää pitkin. Jos aineistosi visualisointi näyttää siltä, ettei se sijaitse tasossa, saatat tarvita erikoistuneen algoritmin sen käsittelyyn.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/fi/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografiikka: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infografiikka tasomaisesta ja ei-tasomaisesta geometriasta](../../../../translated_images/fi/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografiikan tekijä: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
 > 🎓 ['Etäisyydet'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Klusterit määritellään niiden etäisyysmatriisin perusteella, eli etäisyyksien mittausten mukaan pisteiden välillä. Tätä etäisyyttä voidaan mitata useilla tavoilla. Euklidiset klusterit määritellään pisteiden arvojen keskiarvon perusteella, ja niillä on 'keskipiste' eli sentroidi. Etäisyydet mitataan siis sentroidiin. Ei-euklidiset etäisyydet viittaavat 'klustroideihin', läheisimpään pisteeseen muiden pisteiden joukossa. Klustroidit voidaan määritellä monin tavoin.
+> Klusterit määritellään etäisyysmatriisin eli esimerkiksi pisteiden välisten etäisyyksien perusteella. Etäisyyttä voidaan mitata muutamalla tavalla. Euklidiset klusterit määritellään pistearvojen keskiarvon perusteella, ja niihin kuuluu 'sentroidi' eli keskipiste. Etäisyydet mitataan siis etäisyytenä tähän sentroidiin. Ei-euklidisissa etäisyyksissä puhutaan 'klustroideista', jotka ovat muita pisteitä lähimpänä olevia pisteitä. Klustroidit voidaan puolestaan määritellä monella tavalla.
 > 
-> 🎓 ['Rajoitettu'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 ['Rajoitteet'](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Rajoitettu klusterointi](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) yhdistelee 'puolivalvottua' oppimista tähän ohjaamattomaan menetelmään. Pisteiden väliset suhteet merkitään 'ei voi yhdistää' tai 'täytyy yhdistää', jolloin dataan kohdistuu tiettyjä sääntöjä.
+> [Rajoitteita hyödyntävä klusterointi](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) tuo 'puoliohjatun' oppimisen osaksi tätä ohjaamatonta menetelmää. Pisteiden väliset suhteet merkitään joko 'ei saa yhdistää' tai 'täytyy yhdistää', jolloin aineistolle asetetaan sääntöjä.
 >
-> Esimerkki: Jos algoritmi päästetään vapaaksi aineistoon, jossa on merkitsemätöntä tai osittain merkittyä dataa, sen tuottamat klusterit voivat olla huonolaatuisia. Yllä olevassa esimerkissä klusterit saattaisivat ryhmitellä 'pyöreät musiikkijutut', 'neliönmuotoiset musiikkijutut', 'kolmion muotoiset jutut' ja 'keksit'. Jos annetaan joukko rajoituksia tai sääntöjä ("esineen täytyy olla muovia", "esineen pitää pystyä tuottamaan musiikkia"), tämä voi auttaa rajoittamaan algoritmia tekemään parempia valintoja.
+>Esimerkki: Jos algoritmin annetaan käsitellä vapaasti luokittelematonta tai osittain luokiteltua aineistoa, sen tuottamat klusterit voivat olla heikkolaatuisia. Yllä olevassa esimerkissä klusterit saattaisivat ryhmitellä yhteen 'pyöreitä musiikkiesineitä', 'nelikulmaisia musiikkiesineitä', 'kolmiomaisia esineitä' ja 'keksejä'. Jos aineistolle annetaan joitakin rajoitteita eli noudatettavia sääntöjä, kuten ("esineen on oltava muovia", "esineen on pystyttävä tuottamaan musiikkia") algoritmia voidaan näin 'rajoittaa' tekemään parempia valintoja.
 > 
 > 🎓 'Tiheys'
 > 
-> Data, joka on 'kohinaista', katsotaan olevan 'tiheää'. Etäisyydet pisteiden välillä kussakin klusterissa voivat tarkastelun mukaan olla tiheämpiä tai harvempia, eli kyseessä voi olla 'väkijoukko' tai harvasta jakautunut joukko. Tällöin data on analysoitava sopivalla klusterointimenetelmällä. [Tässä artikkelissa](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) havainnollistetaan eroa K-Means- ja HDBSCAN-algoritmien välillä kohinaisen aineiston epätasaisen klusteritiheyden tutkimisessa.
+> 'Kohinainen' aineisto katsotaan 'tiheäksi'. Sen klustereiden pisteiden väliset etäisyydet voivat tarkasteltaessa osoittautua tiheydeltään vaihteleviksi eli enemmän tai vähemmän 'ahtaiksi'. Tällainen aineisto on siksi analysoitava sopivalla klusterointimenetelmällä. [Tässä artikkelissa](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) havainnollistetaan K-Means-klusteroinnin ja HDBSCAN-algoritmien käytön eroa kohinaisen aineiston tutkimisessa, kun klustereiden tiheydet vaihtelevat.
 
 ## Klusterointialgoritmit
 
-Klusterointialgoritmeja on yli 100, ja niiden käyttö riippuu datan luonteesta. Käydään läpi joitakin merkittävimpiä:
+Klusterointialgoritmeja on yli 100, ja niiden käyttö riippuu käsiteltävän aineiston luonteesta. Tutustutaanpa joihinkin tärkeimpiin:
 
-- **Hierarkkinen klusterointi**. Jos kohde luokitellaan sen etäisyyden perusteella lähimpään objektiin, eikä kauempana olevaan, klusterit muodostuvat läheisten jäsenten etäisyyksien perusteella muihin kohteisiin. Scikit-learnin agglomeraatio on hierarkkinen klusterointimenetelmä.
+- **Hierarkkinen klusterointi**. Jos kohde luokitellaan sen perusteella, kuinka lähellä se on toista kohdetta, eikä kauempana olevaa kohdetta, klusterit muodostetaan niiden jäsenten etäisyyksien perusteella muihin kohteisiin. Scikit-learnin agglomeratiivinen klusterointi on hierarkkinen menetelmä.
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/fi/hierarchical.bf59403aa43c8c47.webp)
-   > Infografiikka: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografiikka hierarkkisesta klusteroinnista](../../../../translated_images/fi/hierarchical.bf59403aa43c8c47.webp)
+   > Infografiikan tekijä: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Sentroidi-klusterointi**. Tämä suosittu algoritmi vaatii, että valitaan 'k', eli muodostettavien klusterien lukumäärä, jonka jälkeen algoritmi määrittää klusterin keskipisteen ja kerää dataa sen ympärille. [K-means-klusterointi](https://wikipedia.org/wiki/K-means_clustering) on suosittu sentroidi-klusteroinnin versio. Keskiarvo määräytyy lähimmän keskiarvon mukaan, mistä nimi. Klusterin neliöity etäisyys minimoidaan.
+- **Sentroidiklusterointi**. Tässä suositussa algoritmissa valitaan ensin 'k' eli muodostettavien klustereiden määrä. Sen jälkeen algoritmi määrittää klusterin keskipisteen ja kokoaa datapisteitä sen ympärille. [K-means-klusterointi](https://wikipedia.org/wiki/K-means_clustering) on suosittu sentroidiklusteroinnin muoto. Keskipiste määritetään lähimmän keskiarvon perusteella, mistä menetelmän nimi tulee. Klusterin neliöetäisyys minimoidaan.
 
-   ![Centroid clustering Infographic](../../../../translated_images/fi/centroid.097fde836cf6c918.webp)
-   > Infografiikka: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografiikka sentroidiklusteroinnista](../../../../translated_images/fi/centroid.097fde836cf6c918.webp)
+   > Infografiikan tekijä: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Jakautumispohjainen klusterointi**. Perustuu tilastolliseen mallintamiseen, jossa arvioidaan todennäköisyys, että datapiste kuuluu klusteriin, ja osoitetaan se vastaavasti. Gaussin seosmenetelmät kuuluvat tähän tyyppiin.
+- **Jakaumapohjainen klusterointi**. Tilastolliseen mallinnukseen perustuvassa jakaumapohjaisessa klusteroinnissa määritetään todennäköisyys, jolla datapiste kuuluu klusteriin, ja piste sijoitetaan sen mukaisesti. Gaussiset sekoitusmallit kuuluvat tähän tyyppiin.
 
-- **Tiheysperusteinen klusterointi**. Datapisteet jaetaan klustereihin niiden tiheyden mukaan, eli niiden ryhmittymisen perusteella toistensa ympärille. Etäällä ryhmästä olevat pisteet katsotaan poikkeamiksi tai kohinaksi. DBSCAN, Mean-shift ja OPTICS ovat tämän tyyppisiä klusterointimenetelmiä.
+- **Tiheyspohjainen klusterointi**. Datapisteet sijoitetaan klustereihin niiden tiheyden eli toistensa ympärille ryhmittymisen perusteella. Ryhmästä kaukana olevia datapisteitä pidetään poikkeavina havaintoina tai kohinana. DBSCAN, Mean-shift ja OPTICS ovat tämän tyyppisiä klusterointimenetelmiä.
 
-- **Verkkopohjainen klusterointi**. Moniulotteisille aineistoille luodaan ruudukko, ja data jaetaan ruudukon soluihin, jolloin muodostuu klustereita.
+- **Ruudukkopohjainen klusterointi**. Moniulotteisia aineistoja varten luodaan ruudukko, ja aineisto jaetaan ruudukon soluihin, jolloin muodostuu klustereita.
 
-## Harjoitus – klusteroi dataasi
+## Harjoitus – klusteroi aineistosi
 
-Klusterointia haetaan vahvistetuksi hyvästä visualisoinnista, joten aloitetaan musiikkidatan visualisoinnilla. Tämä harjoitus auttaa meitä päättämään, mitä klusterointimenetelmiä meidän kannattaa tehokkaimmin käyttää tämän datan luonteeseen.
+Klusterointitekniikka hyötyy suuresti asianmukaisesta visualisoinnista, joten aloitetaan visualisoimalla musiikkiaineistomme. Tämän harjoituksen avulla päätämme, mitkä klusterointimenetelmät sopivat parhaiten tämän aineiston luonteeseen.
 
-1. Avaa tämän kansion [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) tiedosto.
+1. Avaa [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) tiedosto tästä kansiosta.
 
-1. Tuo `Seaborn`-paketti hyvää datan visualisointia varten.
+1. Tuo `Seaborn` paketti laadukasta aineiston visualisointia varten.
 
     ```python
     !pip install seaborn
     ```
 
-1. Lisää kappaletiedot tiedostosta [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Lataa dataframe, jossa on tietoa kappaleista. Valmistaudu tutkimaan tätä dataa tuomalla kirjastot ja tulostamalla aineisto:
+1. Lisää kappaleiden tiedot tiedostosta [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Lataa dataframe, jossa on kappaleita koskevia tietoja. Valmistaudu tutkimaan aineistoa tuomalla kirjastot ja tulostamalla aineiston sisältö:
 
     ```python
     import matplotlib.pyplot as plt
@@ -119,7 +119,7 @@ Klusterointia haetaan vahvistetuksi hyvästä visualisoinnista, joten aloitetaan
     df.head()
     ```
 
-    Tarkista muutamat ensimmäiset rivit datasta:
+    Tarkista aineiston muutama ensimmäinen rivi:
 
     |     | name                     | album                        | artist              | artist_top_genre | release_date | length | popularity | danceability | acousticness | energy | instrumentalness | liveness | loudness | speechiness | tempo   | time_signature |
     | --- | ------------------------ | ---------------------------- | ------------------- | ---------------- | ------------ | ------ | ---------- | ------------ | ------------ | ------ | ---------------- | -------- | -------- | ----------- | ------- | -------------- |
@@ -163,13 +163,13 @@ Klusterointia haetaan vahvistetuksi hyvästä visualisoinnista, joten aloitetaan
     memory usage: 66.4+ KB
     ```
 
-1. Tarkista vielä kerran puuttuvat arvot kutsumalla `isnull()` ja varmistamalla, että summa on 0:
+1. Tarkista vielä puuttuvien arvojen määrä kutsumalla `isnull()` ja varmistamalla, että summa on 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Näyttää hyvälle:
+    Näyttää hyvältä:
 
     ```output
     name                0
@@ -197,22 +197,22 @@ Klusterointia haetaan vahvistetuksi hyvästä visualisoinnista, joten aloitetaan
     df.describe()
     ```
 
-    |       | release_date | length      | popularity | danceability | acousticness | energy   | instrumentalness | liveness | loudness  | speechiness | tempo      | time_signature |
+    |       | release_date | pituus      | suosio | tanssittavuus | akustisuus | energia   | instrumentaalisuus | elävän esityksen vaikutelma | äänekkyys  | puheenomaisuus | tempo      | time_signature |
     | ----- | ------------ | ----------- | ---------- | ------------ | ------------ | -------- | ---------------- | -------- | --------- | ----------- | ---------- | -------------- |
-    | count | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
-    | mean  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
-    | std   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
+    | määrä | 530          | 530         | 530        | 530          | 530          | 530      | 530              | 530      | 530       | 530         | 530        | 530            |
+    | keskiarvo  | 2015.390566  | 222298.1698 | 17.507547  | 0.741619     | 0.265412     | 0.760623 | 0.016305         | 0.147308 | -4.953011 | 0.130748    | 116.487864 | 3.986792       |
+    | keskihajonta   | 3.131688     | 39696.82226 | 18.992212  | 0.117522     | 0.208342     | 0.148533 | 0.090321         | 0.123588 | 2.464186  | 0.092939    | 23.518601  | 0.333701       |
     | min   | 1998         | 89488       | 0          | 0.255        | 0.000665     | 0.111    | 0                | 0.0283   | -19.362   | 0.0278      | 61.695     | 3              |
     | 25%   | 2014         | 199305      | 0          | 0.681        | 0.089525     | 0.669    | 0                | 0.07565  | -6.29875  | 0.0591      | 102.96125  | 4              |
     | 50%   | 2016         | 218509      | 13         | 0.761        | 0.2205       | 0.7845   | 0.000004         | 0.1035   | -4.5585   | 0.09795     | 112.7145   | 4              |
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
-    | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
+    | maks   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Jos työskentelemme klusteroinnin parissa, valvomatonta menetelmää, joka ei vaadi merkittyjä tietoja, miksi näytämme näitä tietoja tunnisteilla? Datatutkimuksen vaiheessa ne ovat hyödyllisiä, mutta klusterointialgoritmien toimintaan ne eivät ole välttämättömiä. Voisit yhtä hyvin poistaa sarakeotsikot ja viitata tietoihin sarakenumeron avulla.
+> 🤔 Jos käytämme klusterointia, ohjaamatonta menetelmää, joka ei edellytä nimettyä dataa, miksi esitämme tämän datan nimikkeiden kanssa? Niistä on hyötyä datan tutkimisvaiheessa, mutta klusterointialgoritmit eivät tarvitse niitä. Voit yhtä hyvin poistaa sarakeotsikot ja viitata dataan sarakenumeron perusteella. 
 
-Katso datan yleisiä arvoja. Huomaa, että suosiota voi olla '0', mikä tarkoittaa kappaleita, joilla ei ole sijoitusta. Poistetaan nämä pian.
+Tarkastele datan yleisiä arvoja. Huomaa, että suosio voi olla ”0”, mikä tarkoittaa kappaleita, joilla ei ole sijoitusta. Poistetaan ne pian.
 
-1. Käytä pylväsdiagrammia selvittääksesi suosituimmat genret:
+1. Selvitä suosituimmat genret pylväskaavion avulla:
 
     ```python
     import seaborn as sns
@@ -224,11 +224,11 @@ Katso datan yleisiä arvoja. Huomaa, että suosiota voi olla '0', mikä tarkoitt
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/fi/popular.9c48d84b3386705f.webp)
+    ![suosituimmat](../../../../translated_images/fi/popular.9c48d84b3386705f.webp)
 
-✅ Jos haluat nähdä enemmän ylin arvoista, vaihda ylin `[:5]` suuremmaksi arvoksi tai poista se nähdäksesi kaikki.
+✅ Jos haluat nähdä lisää kärkisijoja, muuta top-parametrin arvo `[:5]` suuremmaksi tai poista se nähdäksesi kaikki.
 
-Huomaa, että kun ylin genre on kuvattu nimellä 'Missing', se tarkoittaa, että Spotify ei luokitellut sitä, joten poistetaan se.
+Huomaa, että jos kärkigenreksi on merkitty ”Missing”, Spotify ei ole luokitellut sitä. Poistetaan siis se.
 
 1. Poista puuttuvat tiedot suodattamalla ne pois
 
@@ -245,11 +245,13 @@ Huomaa, että kun ylin genre on kuvattu nimellä 'Missing', se tarkoittaa, että
 
     ![most popular](../../../../translated_images/fi/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Selvästi kolme parasta genreä hallitsevat tätä datasettiä. Keskitytään `afro dancehalliin`, `afropoppiin` ja `nigerian poppiin`, lisäksi suodatetaan datasetti poistamaan kaikki, joiden popularity-arvo on 0 (mikä tarkoittaa, että niitä ei ole luokiteltu suosion mukaan datasetissä ja niitä voidaan pitää kohinana tarkoituksiamme varten):
+1. Kolme suosituinta genreä hallitsevat tätä tietojoukkoa selvästi. Keskitytään genreihin `afro dancehall`, `afropop`, ja `nigerian pop`, ja suodatetaan lisäksi tietojoukosta pois kaikki, joiden suosion arvo on 0 ((eli niitä ei ole luokiteltu suosion perusteella, joten ne voidaan tässä yhteydessä katsoa kohinaksi)):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Huomaa, että kun ylin genre on kuvattu nimellä 'Missing', se tarkoittaa, että
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Tee nopea testi nähdäksesi, korreloiko data erityisen vahvasti:
+1. Tee nopea testi selvittääksesi, korreloiko data erityisen vahvasti jollakin tavalla:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -265,21 +267,21 @@ Huomaa, että kun ylin genre on kuvattu nimellä 'Missing', se tarkoittaa, että
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/fi/correlation.a9356bb798f5eea5.webp)
+    ![korrelaatiot](../../../../translated_images/fi/correlation.a9356bb798f5eea5.webp)
 
-    Ainoa vahva korrelaatio on `energian` ja `loudnessin` välillä, mikä ei ole kovin yllättävää, koska kova ääni on yleensä melko energistä. Muuten korrelaatiot ovat melko heikkoja. On mielenkiintoista nähdä, mitä klusterointialgoritmi saa tästä datasta aikaan.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Huomaa, että korrelaatio ei tarkoita kausaatiota! Meillä on todiste korrelaatiosta, mutta ei kausaliteetista. [Hauska nettisivu](https://tylervigen.com/spurious-correlations) tarjoaa kuvia jotka korostavat tätä asiaa.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Onko tässä datasetissä jonkinlaista yhtenevyyttä kappaleen koetun suosion ja tanssittavuuden välillä? FacetGrid näyttää, että siellä on konsentrisia renkaita, jotka asettuvat rinnakkain genrestä riippumatta. Voisiko olla, että Nigerialaiset maut yhtenevät tietyllä tanssittavuuden tasolla tällä genrellä?
+Onko tässä tietojoukossa havaittavissa yhtenevyyttä kappaleen koetun suosion ja tanssittavuuden välillä? FacetGrid-kaavio näyttää samankeskisiä ympyröitä, jotka asettuvat kohdakkain genrestä riippumatta. Voisiko olla, että nigerialaisten musiikkimieltymykset yhtenevät tämän genren tietyn tanssittavuustason kohdalla?  
 
-✅ Kokeile eri datapisteitä (energia, loudness, speechiness) ja useampia tai eri musiikillisia genrejä. Mitä voit löytää? Katso `df.describe()` -taulukkoa nähdäksesi datan yleistä hajontaa.
+✅ Kokeile eri datapisteitä (energia, äänekkyys, puheenomaisuus) ja muita tai erilaisia musiikkigenrejä. Mitä voit selvittää? Katso `df.describe()` taulukosta, miten datapisteet jakautuvat yleisesti.
 
-### Harjoitus - datan jakauma
+### Harjoitus – datan jakauma
 
-Ovatko nämä kolme genreä merkittävästi erilaisia tanssittavuuden kokemuksen suhteen suosion perusteella?
+Eroavatko nämä kolme genreä merkittävästi siinä, miten niiden tanssittavuus koetaan suosion perusteella?
 
-1. Tarkastele kolmen parhaan genren datan jakaumaa suosion ja tanssittavuuden suhteen annetulla x- ja y-akselilla.
+1. Tarkastele kolmen suosituimman genren datan jakaumaa suosion ja tanssittavuuden suhteen valittujen x- ja y-akselien avulla.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,11 +293,11 @@ Ovatko nämä kolme genreä merkittävästi erilaisia tanssittavuuden kokemuksen
     )
     ```
 
-    Voit löytää konsentrisia renkaita yleisen yhtymäkohdan ympärillä, jotka näyttävät pisteiden jakauman.
+    Voit havaita samankeskisiä ympyröitä yleisen yhtymäkohdan ympärillä, mikä havainnollistaa pisteiden jakaumaa.
 
-    > 🎓 Huomaa, että tämä esimerkki käyttää KDE (Kernel Density Estimate) -graafia, joka esittää dataa jatkuvana todennäköisyystiheyskäyränä. Tämä mahdollistaa datan tulkinnan työskenneltäessä useiden jakaumien kanssa.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Yleisesti ottaen kolme genreä asettuvat löyhästi suosionsa ja tanssittavuuden suhteen. Klustereiden määrittäminen tässä löyhästi linjatussa datassa tulee olemaan haaste:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/fi/distribution.9be11df42356ca95.webp)
 
@@ -307,29 +309,29 @@ Ovatko nämä kolme genreä merkittävästi erilaisia tanssittavuuden kokemuksen
        .add_legend()
     ```
 
-    Sama hajontakaavio näyttää samanlaisen yhtymän kuvion
+    Samoilla akseleilla piirretty hajontakaavio näyttää samankaltaisen yhtenevyyden
 
     ![Facetgrid](../../../../translated_images/fi/facetgrid.9b2e65ce707eba1f.webp)
 
-Yleisesti klusterointia varten hajontakaavioita voidaan käyttää näyttämään datan klustereita, joten tämän visualisoinnin hallitseminen on erittäin hyödyllistä. Seuraavassa oppitunnissa käytämme tätä suodatettua dataa ja k-means-klusterointia löytääksemme ryhmiä, jotka näyttävät limittäytyvän mielenkiintoisella tavalla.
+Klusteroinnissa hajontakaavioilla voidaan yleisesti havainnollistaa datan klustereita, joten tämän visualisointityypin hallitseminen on erittäin hyödyllistä. Seuraavassa oppitunnissa käytämme tätä suodatettua dataa k-means-klusterointiin löytääksemme datasta ryhmiä, jotka vaikuttavat menevän päällekkäin kiinnostavilla tavoilla.
 
 ---
 
 ## 🚀Haaste
 
-Valmistautuessasi seuraavaan oppituntiin, tee kaavio erilaisista klusterointialgoritmeista, joita voit löytää ja käyttää tuotantoympäristössä. Minkälaisia ongelmia klusterointi yrittää ratkaista?
+Valmistele seuraavaa oppituntia varten kaavio erilaisista klusterointialgoritmeista, joita voit löytää ja käyttää tuotantoympäristössä. Millaisia ongelmia klusteroinnilla pyritään ratkaisemaan?
 
-## [Luennon jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/)
+## [Oppitunnin jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
-## Kertaus & Itsenäinen opiskelu
+## Kertaus ja itseopiskelu
 
-Ennen kuin sovellat klusterointialgoritmeja, kuten olemme oppineet, on hyvä ymmärtää datasetin luonne. Lue tästä aiheesta lisää [täältä](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Kuten olemme oppineet, ennen klusterointialgoritmien käyttöä kannattaa ymmärtää tietojoukon luonne. Lue lisää aiheesta [täältä](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Tämä hyödyllinen artikkeli](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) esittelee erilaisia tapoja, joilla klusterointialgoritmit toimivat erilaisissa datamuodoissa.
+[Tässä hyödyllisessä artikkelissa](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) käydään läpi, miten erilaiset klusterointialgoritmit käyttäytyvät erimuotoisten datan jakaumien yhteydessä.
 
 ## Tehtävä
 
-[Tutki muita klusteroinnin visualisointimenetelmiä](assignment.md)
+[Tutustu muihin klusteroinnin visualisointitapoihin](assignment.md)
 
 ---
 

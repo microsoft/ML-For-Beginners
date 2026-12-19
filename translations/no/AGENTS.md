@@ -1,336 +1,148 @@
 # AGENTS.md
 
+Instruksjoner for kodeagenter som arbeider i **Machine Learning for Beginners**. For introduksjonen for mennesker, les [README.md](README.md). Regler for bidragsytere finnes i [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) og [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+## Ikke rør oversettelsene
+
+`translations/`, `translated_images/` og enhver undermappe som heter `translations` eller `translated_images` genereres automatisk av Co-op Translator.
+
+- Rediger, lint, kjør, valider, sjekk lenker i, gi nytt navn til, flytt eller slett aldri filer i disse banene.
+- Ikke oversett innhold manuelt. Rediger bare den engelske kilden; oversettelsesprosessen tar den derfra.
+- Ikke ta med disse banene i skript, søk, filter for arbeidsflytbaner eller rapporter du legger til.
+- Be om at en pull-forespørsel som redigerer oversatte filer manuelt, fjerner disse endringene.
+- Denne regelen gjelder også for undermapper som brukes av applikasjoner, inkludert `quiz-app/src/assets/translations/`. Ikke undersøk eller kjør kommandoer som leser filer i disse mappene; behandle dem som utilgjengelige, og opplys om dette hindrer en forespurt kontroll.
+
 ## Prosjektoversikt
 
-Dette er **Maskinlæring for nybegynnere**, et omfattende 12-ukers, 26-leksjons pensum som dekker klassiske maskinlæringskonsepter ved bruk av Python (primært med Scikit-learn) og R. Repositoriet er designet som en selvstyrt læringsressurs med praktiske prosjekter, quizzer og oppgaver. Hver leksjon utforsker ML-konsepter gjennom virkelige data fra ulike kulturer og regioner verden over.
+Et gratis 12-ukers kurs i klassisk maskinlæring for nybegynnere, med 26 leksjoner. Hver leksjon bruker ekte data fra kulturer over hele verden, så behold temaet «en reise rundt i verden», rekkefølgen på leksjonene og den vennlige tonen.
 
-Hovedkomponenter:
-- **Pedagogisk innhold**: 26 leksjoner som dekker introduksjon til ML, regresjon, klassifisering, klynging, NLP, tidsserier og forsterkende læring
-- **Quiz-applikasjon**: Quiz-app basert på Vue.js med vurderinger før og etter leksjoner
-- **Flerspråklig støtte**: Automatiserte oversettelser til 40+ språk via GitHub Actions
-- **To-språklig støtte**: Leksjoner tilgjengelig både i Python (Jupyter-notebooks) og R (R Markdown-filer)
-- **Prosjektbasert læring**: Hvert tema inkluderer praktiske prosjekter og oppgaver
+| Mappe | Tema |
+| --- | --- |
+| `1-Introduction/` | Grunnleggende ML, historie, rettferdighet, teknikker |
+| `2-Regression/` | Regresjon med Python og R |
+| `3-Web-App/` | Flask-app som serverer en picklet modell |
+| `4-Classification/` | Klassifikatorer, samt ONNX-appen i `4-Applied/` |
+| `5-Clustering/` | Klyngedannelse |
+| `6-NLP/` | Naturlig språkbehandling |
+| `7-TimeSeries/` | Prognoser med ARIMA og SVR |
+| `8-Reinforcement/` | Q-læring og Gymnasium |
+| `9-Real-World/` | Applikasjoner og ansvarlig KI |
+| `quiz-app/` | Vue 3- og Vite-quizapp (52 quizer) |
+| `index.html` | Docsify-nettsted (ingen byggetrinn) |
 
-## Repositoriets struktur
+En leksjonsmappe inneholder vanligvis `README.md`, `notebook.ipynb`, `solution/` (Python-notatbok og `solution/R/*.rmd`), `assignment.md` og `images/`. Behold scikit-learn som hovedbibliotek. Dyp læring hører hjemme i AI-for-Beginners, ikke her.
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## Kommandoer for oppsett
 
-Hver leksjonsmappe inneholder vanligvis:
-- `README.md` - Hovedinnholdet i leksjonen
-- `notebook.ipynb` - Python Jupyter-notebook
-- `solution/` - Løsningskode (Python- og R-versjoner)
-- `assignment.md` - Øvingsoppgaver
-- `images/` - Visuelle ressurser
-
-## Oppsettskommandoer
-
-### For Python-leksjoner
-
-De fleste leksjoner bruker Jupyter-notebooks. Installer nødvendige avhengigheter:
+Hent bare den engelske kilden (sparse checkout, kjør én gang etter kloning):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### For R-leksjoner
-
-R-leksjoner finnes i `solution/R/`-mapper som `.rmd` eller `.ipynb`-filer:
+Python-miljø (Python 3.11 eller nyere):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### For Quiz-applikasjonen
+R-miljø (åpne `.rmd` filene i RStudio eller VS Code):
 
-Quiz-appen er en Vue.js-applikasjon som ligger i `quiz-app/`-katalogen:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Quizapp (Node.js 22.12 eller nyere). Ikke start appen eller kjør quiztester/bygg: de laster inn den nestede `quiz-app/src/assets/translations/` mappen. CI installerer avhengigheter og kjører lint bare på kildefiler som ikke er oversettelser.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### For dokumentasjonsnettstedet
-
-For å kjøre dokumentasjonen lokalt:
+Docsify-nettsted:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Utviklingsarbeidsflyt
-
-### Arbeide med leksjonsnotebooks
-
-1. Naviger til leksjonsmappen (f.eks. `2-Regression/1-Tools/`)
-2. Åpne Jupyter-notebook:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Jobb deg gjennom leksjonsinnholdet og oppgavene
-4. Sjekk løsninger i `solution/`-mappen hvis nødvendig
-
-### Python-utvikling
-
-- Leksjoner bruker standard Python-biblioteker for datavitenskap
-- Jupyter-notebooks for interaktiv læring
-- Løsningskode tilgjengelig i hver leksjons `solution/`-mappe
-
-### R-utvikling
-
-- R-leksjoner er i `.rmd`-format (R Markdown)
-- Løsninger finnes i `solution/R/`-undermapper
-- Bruk RStudio eller Jupyter med R-kjerne for å kjøre R-notebooks
-
-### Quiz-applikasjonsutvikling
+PDF-eksport (Node.js 22 eller nyere, samt Google Chrome eller Microsoft Edge). `export-pdf.mjs` konverterer leksjonene som er oppført i `docs/_sidebar.md` til `pdf/readme.pdf`. Den leser, lenker til eller ber aldri om oversettelsesmapper, og nettleseren kan bare laste inn lokale engelske bilder. HTML for leksjonene analyseres og renses for skript og annet aktivt innhold, og siden vises med JavaScript deaktivert. Angi `PDF_BROWSER_PATH` for å bruke en annen Chromium-basert nettleser. `pdf/readme.pdf` er den publiserte kopien, så ikke sjekk inn en regenerert PDF med uvedkommende endringer.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Testinstruksjoner
-
-### Testing av quiz-applikasjonen
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Merk**: Dette er primært et pedagogisk pensum-repositorium. Det finnes ingen automatiserte tester for leksjonsinnhold. Validering gjøres gjennom:
-- Fullføring av leksjonsoppgaver
-- Kjøre notebook-celler vellykket
-- Sjekke output mot forventede resultater i løsninger
-
-## Retningslinjer for kodestil
-
-### Python-kode
-- Følg PEP 8-stilretningslinjer
-- Bruk klare, beskrivende variabelnavn
-- Inkluder kommentarer for komplekse operasjoner
-- Jupyter-notebooks bør ha markdown-celler som forklarer konsepter
-
-### JavaScript/Vue.js (Quiz-app)
-- Følger Vue.js-stilguide
-- ESLint-konfigurasjon i `quiz-app/package.json`
-- Kjør `npm run lint` for å sjekke og automatisk fikse problemer
-
-### Dokumentasjon
-- Markdown-filer bør være klare og godt strukturerte
-- Inkluder kodeeksempler i avgrensede kodeblokker
-- Bruk relative lenker for interne referanser
-- Følg eksisterende formateringskonvensjoner
-
-## Bygging og distribusjon
-
-### Distribusjon av quiz-applikasjonen
-
-Quiz-appen kan distribueres til Azure Static Web Apps:
-
-1. **Forutsetninger**:
-   - Azure-konto
-   - GitHub-repositorium (allerede forked)
-
-2. **Distribuer til Azure**:
-   - Opprett Azure Static Web App-ressurs
-   - Koble til GitHub-repositorium
-   - Sett app-plassering: `/quiz-app`
-   - Sett output-plassering: `dist`
-   - Azure oppretter automatisk GitHub Actions-arbeidsflyt
-
-3. **GitHub Actions-arbeidsflyt**:
-   - Arbeidsflytfil opprettet i `.github/workflows/azure-static-web-apps-*.yml`
-   - Bygger og distribuerer automatisk ved push til hovedgrenen
-
-### Dokumentasjon PDF
-
-Generer PDF fra dokumentasjonen:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Oversettelsesarbeidsflyt
+Codespaces og utviklingscontainere: Åpne repositoriet i et Codespace. `.devcontainer/` gir deg Python og Node. Kjør Python-kommandoene ovenfor når det har startet.
 
-**Viktig**: Oversettelser er automatisert via GitHub Actions ved bruk av Co-op Translator.
+## Kommandoer for bygging og testing
 
-- Oversettelser genereres automatisk når endringer pushes til `main`-grenen
-- **IKKE oversett innhold manuelt** - systemet håndterer dette
-- Arbeidsflyt definert i `.github/workflows/co-op-translator.yml`
-- Bruker Azure AI/OpenAI-tjenester for oversettelse
-- Støtter 40+ språk
-
-## Retningslinjer for bidrag
-
-### For innholdsbidragsytere
-
-1. **Fork repositoriet** og opprett en feature branch
-2. **Gjør endringer i leksjonsinnholdet** hvis du legger til/oppdaterer leksjoner
-3. **Ikke endre oversatte filer** - de genereres automatisk
-4. **Test koden din** - sørg for at alle notebook-celler kjører vellykket
-5. **Verifiser lenker og bilder** fungerer korrekt
-6. **Send inn en pull request** med klar beskrivelse
-
-### Retningslinjer for pull requests
-
-- **Tittelformat**: `[Seksjon] Kort beskrivelse av endringer`
-  - Eksempel: `[Regression] Fiks skrivefeil i leksjon 5`
-  - Eksempel: `[Quiz-App] Oppdater avhengigheter`
-- **Før innsending**:
-  - Sørg for at alle notebook-celler kjører uten feil
-  - Kjør `npm run lint` hvis du endrer quiz-app
-  - Verifiser markdown-formatering
-  - Test eventuelle nye kodeeksempler
-- **PR må inkludere**:
-  - Beskrivelse av endringer
-  - Årsak til endringer
-  - Skjermbilder hvis UI-endringer
-- **Code of Conduct**: Følg [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md)
-- **CLA**: Du må signere Contributor License Agreement
-
-## Leksjonsstruktur
-
-Hver leksjon følger et konsistent mønster:
-
-1. **Quiz før leksjon** - Test grunnleggende kunnskap
-2. **Leksjonsinnhold** - Skriftlige instruksjoner og forklaringer
-3. **Kodeeksempler** - Praktiske eksempler i notebooks
-4. **Kunnskapssjekker** - Verifiser forståelse underveis
-5. **Utfordring** - Bruk konsepter selvstendig
-6. **Oppgave** - Utvidet praksis
-7. **Quiz etter leksjon** - Vurder læringsutbytte
-
-## Referanse for vanlige kommandoer
+Kjør det som passer til endringen din før du er ferdig. CI bruker de samme kommandoene.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Ekstra ressurser
+- **R-leksjoner:** installer pakker fra `r-packages.txt` med `pak`, og gjengi deretter én med `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Lenker:** `lychee` kontrollerer engelsk Markdown. Arbeidsflyten i `.github/workflows/validate-content.yml` viser de nøyaktige argumentene og unntakene. Reparer eller erstatt døde lenker. Legg bare til en nøyaktig URL i `.lycheeignore` etter at du har bekreftet at siden er tilgjengelig, men blokkerer automatiske kontrollere. Avgrens hvert unntak med et anker, slik at andre sider på samme vert fortsatt kontrolleres.
+- **Notatbøker som hoppes over:** `.github/scripts/run_notebooks.py` viser eksempler som ikke kan kjøres uten tilsyn fordi de er utgangspunkt eller krever eksterne datasett eller pakker. Feil i alle kjørte notatblokkceller gjør valideringen mislykket; fjern et unntak når forutsetningen er oppfylt. Tabellen `LONG_RUNNING` angir tidsavbruddet for hver celle for Gymnasium-løsningen, som trenes i omtrent 5 til 7 minutter, til en lengre varighet.
 
-- **Microsoft Learn Collection**: [ML for Beginners-moduler](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Quiz-app**: [Online quizzer](https://ff-quizzes.netlify.app/en/ml/)
-- **Diskusjonsforum**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Videogjennomganger**: [YouTube-spilleliste](https://aka.ms/ml-beginners-videos)
+## Konvensjoner for kodestil og innhold
 
-## Viktige teknologier
+- Skriv Python i tråd med PEP 8, med tydelige navn og korte kommentarer for vanskelige trinn.
+- Bruk oppdaterte API-er: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` i stedet for `append`, tilordning i stedet for `inplace=True`, `gymnasium` i stedet for `gym`, og unngå fjernede NumPy-aliaser som `np.float` eller `np.int`.
+- Notatbøker: Tøm eller kjør utdataene på nytt, slik at ingen inneholder sporingslogger eller advarsler om foreldede funksjoner. Angi `random_state` for alt som er tilfeldig, slik at resultatene kan gjentas. Lagre aldri hemmeligheter, tokener eller private baner.
+- Skriving: Vær nybegynnervennlig, imøtekommende og oppmuntrende. Forklar hvert begrep første gang det dukker opp, og bygg opp koden fra enkel til kompleks.
+- Behold leksjonsstrukturen: README, notatbok, løsning, oppgave og quizer. Behold leksjonsnumre, quiz-ID-er, datasett-navn og lenker uendret. Hvis du må endre navn på noe, oppdater alle referanser på engelsk.
+- Tilgjengelighet: meningsfull alternativ tekst, beskrivende lenketekst (aldri «her»), og overskriftsnivåer i riktig rekkefølge.
+- Hold kodeeksempler i README identiske med koden i notatboken eller løsningen de beskriver.
 
-- **Python**: Hovedspråk for ML-leksjoner (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Alternativ implementering med tidyverse, tidymodels, caret
-- **Jupyter**: Interaktive notebooks for Python-leksjoner
-- **R Markdown**: Dokumenter for R-leksjoner
-- **Vue.js 3**: Rammeverk for quiz-applikasjonen
-- **Flask**: Webapplikasjonsrammeverk for distribusjon av ML-modeller
-- **Docsify**: Generator for dokumentasjonsnettsted
-- **GitHub Actions**: CI/CD og automatiserte oversettelser
+## Avhengigheter og sikkerhet
 
-## Sikkerhetsvurderinger
+- Python-pakker ligger i `requirements.txt` (deltakere), `requirements-dev.txt` (vedlikeholdere), og `requirements-onnx.txt` (den valgfrie avhengigheten ONNX Runtime for røyktester). Flask-leksjonen har også `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Node-pakker ligger i `package.json` (rotmappen for PDF-eksporten: `marked`, `parse5`, som analyserer HTML for leksjonene slik at aktivt innhold kan fjernes, og `playwright-core`, som styrer en installert nettleser og ikke laster ned noe) og `quiz-app/package.json`, begge med en `package-lock.json`. Låsefiler må bruke URL-er til offentlige pakkeregistre.
+- Slå opp gjeldende versjoner på PyPI og npm, og i prosjektets versjonsnotater, når du arbeider med endringen. Ikke stol på versjoner du husker; oppgi kilden når du endrer en minimumsversjon eller en låst versjon.
+- Oppgrader én pakkegruppe om gangen, kjør de relevante kommandoene ovenfor, og hold `npm audit` fri for alvorlige og kritiske funn.
+- Sjekk aldri inn hemmeligheter, API-nøkler, tokener eller private URL-er.
+- Arbeidsflyter bruker `permissions: contents: read` med mindre en jobb trenger mer, og lås handlinger til en fullstendig commit-SHA med versjonen i en kommentar.
+- Dependabot åpner ukentlige grupperte oppdateringer for pip, npm, devcontainers, Docker og GitHub Actions (`.github/dependabot.yml`). Slå sammen en Dependabot-pull-forespørsel bare når kontrollene består og endringen er en mindre versjonsoppdatering eller en feilretting. Merk større oppdateringer for en vedlikeholder.
+- Pickle er ikke trygt for filer du ikke stoler på. Last bare inn modeller du har trent selv, og behold nettappene som lokale læringsdemoer.
 
-- **Ingen hemmeligheter i kode**: Aldri legg inn API-nøkler eller legitimasjon
-- **Avhengigheter**: Hold npm- og pip-pakker oppdatert
-- **Brukerinndata**: Flask-webapp-eksempler inkluderer grunnleggende validering av input
-- **Sensitive data**: Eksempeldatasett er offentlige og ikke-sensitive
+## Instruksjoner for pull-forespørsler
 
-## Feilsøking
-
-### Jupyter-notebooks
-
-- **Kjerneproblemer**: Start kjerne på nytt hvis celler henger: Kernel → Restart
-- **Importfeil**: Sørg for at alle nødvendige pakker er installert med pip
-- **Stiproblemer**: Kjør notebooks fra deres inneholdende katalog
-
-### Quiz-applikasjon
-
-- **npm install feiler**: Tøm npm-cache: `npm cache clean --force`
-- **Portkonflikter**: Endre port med: `npm run serve -- --port 8081`
-- **Byggefeil**: Slett `node_modules` og installer på nytt: `rm -rf node_modules && npm install`
-
-### R-leksjoner
-
-- **Pakke ikke funnet**: Installer med: `install.packages("package-name")`
-- **RMarkdown-rendering**: Sørg for at rmarkdown-pakken er installert
-- **Kjerneproblemer**: Kan trenge å installere IRkernel for Jupyter
-
-## Prosjektspesifikke notater
-
-- Dette er primært et **læringspensum**, ikke produksjonskode
-- Fokus er på **forståelse av ML-konsepter** gjennom praktisk øvelse
-- Kodeeksempler prioriterer **klarhet fremfor optimalisering**
-- De fleste leksjoner er **selvstendige** og kan fullføres uavhengig
-- **Løsninger er tilgjengelige**, men lærende bør forsøke oppgavene først
-- Repositoriet bruker **Docsify** for webdokumentasjon uten byggeprosess
-- **Sketchnotes** gir visuelle oppsummeringer av konsepter
-- **Flerspråklig støtte** gjør innholdet globalt tilgjengelig
+- Opprett en gren fra `main` med et kort navn, for eksempel `fix/regression-lesson-3-typo`. Ikke bruk force-push på `main` eller omgå grenbeskyttelsen.
+- Tittelformat: `[Section] Brief description`, for eksempel `[Regression] Fix typo in lesson 5`.
+- Hold hver pull-forespørsel liten og knyttet til ett tema.
+- Beskriv hva som er endret og hvorfor. Koble til saker med `Fixes #123`. Gi anerkjennelse til bidragsytere som du bygger videre på arbeidet til.
+- Før du åpner den: Kjør de relevante kommandoene ovenfor, kontroller at lenker og bilder fungerer, og bekreft at ingen oversettelsesbaner er endret.
+- Signer Microsoft Contributor License Agreement og følg [Code of Conduct](CODE_OF_CONDUCT.md).
+- Endringer i `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` og `CONTRIBUTING.md` må gjennomgås av en menneskelig vedlikeholder.
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi tilstreber nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det originale dokumentet på sitt opprinnelige språk bør anses som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokumentet er oversatt ved hjelp av AI-oversettelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selv om vi streber etter nøyaktighet, vær oppmerksom på at automatiske oversettelser kan inneholde feil eller unøyaktigheter. Det opprinnelige dokumentet på originalspråket skal betraktes som den autoritative kilden. For kritisk informasjon anbefales profesjonell menneskelig oversettelse. Vi er ikke ansvarlige for eventuelle misforståelser eller feiltolkninger som oppstår ved bruk av denne oversettelsen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

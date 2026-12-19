@@ -1,118 +1,118 @@
-# Sentimenttianalyysi hotelliarvosteluilla – datan käsittely
+# Mielipideanalyysi hotelliarvosteluista – tietojen käsittely
 
-Tässä osassa käytät edellisten oppituntien menetelmiä tutkiaksesi laajaa aineistoa. Kun ymmärrät eri sarakkeiden hyödyllisyyden, opit:
+Tässä osiossa käytät aiempien oppituntien tekniikoita suuren tietojoukon tutkivaan analysointiin. Kun olet saanut hyvän käsityksen eri sarakkeiden hyödyllisyydestä, opit: 
 
-- miten poistaa tarpeettomat sarakkeet
-- miten laskea uutta tietoa olemassa olevien sarakkeiden perusteella
-- miten tallentaa lopullista haastetta varten muokattu aineisto
+- poistamaan tarpeettomat sarakkeet
+- laskemaan uusia tietoja olemassa olevien sarakkeiden perusteella
+- tallentamaan tuloksena olevan tietojoukon käytettäväksi lopullisessa haasteessa
 
-## [Esiluentokoe](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Johdanto
 
-Olet oppinut, että tekstuaalinen data poikkeaa merkittävästi numeerisesta datasta. Jos teksti on ihmisen kirjoittamaa tai puhuma, sitä voidaan analysoida löytääkseen kuvioita, esiintymistiheyksiä, tunteita ja merkityksiä. Tämä oppitunti vie sinut oikeaan tietoaineistoon ja aitoon haasteeseen: **[515 000 hotelliarvostelua Euroopasta](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)**, ja aineisto on julkaistu [CC0: Public Domain -lisenssillä](https://creativecommons.org/publicdomain/zero/1.0/). Se on kerätty Booking.comin julkisista lähteistä. Aineiston tekijä on Jiashen Liu.
+Olet tähän mennessä oppinut, miten tekstidata eroaa huomattavasti numeerisista tietotyypeistä. Ihmisen kirjoittamaa tai puhumaa tekstiä voidaan analysoida kuvioiden, esiintymistiheyksien, mielipiteiden ja merkitysten löytämiseksi. Tällä oppitunnilla tutustut todelliseen tietojoukkoon ja todelliseen haasteeseen: **[515 000 hotelliarvostelua Euroopassa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** ja sen lisenssi on [CC0: Public Domain](https://creativecommons.org/publicdomain/zero/1.0/). Tiedot on kerätty Booking.comista julkisista lähteistä. Tietojoukon luoja on Jiashen Liu.
 
-### Valmistelut
+### Valmistautuminen
 
-Tarvitset seuraavaa:
+Tarvitset:
 
-* Kyvyn suorittaa .ipynb-muotoisia muistikirjoja käyttäen Python 3:a
-* pandas-kirjaston
-* NLTK:n, [jonka tulee asentaa paikallisesti](https://www.nltk.org/install.html)
-* Aineiston, joka on saatavilla Kagglesta: [515 000 hotelliarvostelua Euroopasta](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Pakkaamattomana noin 230 MB. Lataa se `/data`-kansioon, joka liittyy näihin NLP-oppitunteihin.
+* mahdollisuuden suorittaa .ipynb-muistikirjoja Python 3:lla
+* pandasin
+* NLTK:n, [joka sinun tulee asentaa paikallisesti](https://www.nltk.org/install.html)
+* Kagglesta saatavan tietojoukon [515 000 hotelliarvostelua Euroopassa](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Pakkaamattomana sen koko on noin 230 Mt. Lataa se tämän NLP-oppituntisarjan juureen `/data` kuuluvaan kansioon.
 
-## Tutkiva datan analyysi
+## Tutkiva data-analyysi
 
-Tässä haasteessa rakennat hotellisuositusbottia käyttäen sentimenttianalyysiä ja asiakkaiden arvosteluja. Käyttämäsi aineisto sisältää arvosteluja 1493 eri hotellista kuudessa kaupungissa.
+Tässä haasteessa oletetaan, että rakennat hotellisuositusbotin mielipideanalyysin ja asiakkaiden arvostelupisteiden avulla. Käyttämäsi tietojoukko sisältää arvosteluja 1 493 eri hotellista kuudessa kaupungissa. 
 
-Pythonin, hotelliarvosteluaineiston ja NLTK:n sentimenttianalyysin avulla voit selvittää:
+Pythonin, hotelliarvostelut sisältävän tietojoukon ja NLTK:n mielipideanalyysin avulla voit selvittää seuraavaa:
 
-* Mitkä sanat ja ilmaisut ovat eniten käytettyjä arvosteluissa?
-* Korreloivatko hotellin viralliset *tags*-tägit arvostelupisteiden kanssa (esim. onko enemmän negatiivisia arvosteluja *Perhe lapsineen* -tägillä kuin *Yksin matkustava*, mikä saattaisi viitata siihen, että hotelli sopii paremmin *Yksin matkustaville*)?
-* Vastaavatko NLTK:n sentimenttipisteet hotelliarvostelijan numeerisia pisteitä?
+* Mitkä sanat ja ilmaukset esiintyvät arvosteluissa useimmin?
+* Vastaavatko viralliset *tunnisteet* hotellin kuvauksessa arvostelupisteitä (esimerkiksi saako jokin hotelli enemmän kielteisiä arvosteluja asiakkailta, jotka ovat  *pienten lasten kanssa matkustavia perheitä,* kuin *yksin matkustavia*, mikä saattaa viitata siihen, että se sopii paremmin *yksin matkustaville*?)
+* Ovatko NLTK:n mielipidepisteet samaa mieltä hotelliarvostelijoiden antamien numeeristen pisteiden kanssa?
 
-#### Aineisto
+#### Tietojoukko
 
-Tutustutaan ladattuun ja paikallisesti tallennettuun aineistoon. Avaa tiedosto esimerkiksi VS Codessa tai Excelissä.
+Tutustutaan lataamaasi ja paikallisesti tallentamaasi tietojoukkoon. Avaa tiedosto editorissa, kuten VS Codessa tai vaikka Excelissä.
 
-Aineiston sarakkeet ovat seuraavat:
+Tietojoukon otsikot ovat seuraavat:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Tässä sarakkeet ryhmiteltyinä helpompaan tarkasteluun:
-##### Hotelli-sarakkeet
+Tässä ne on ryhmitelty tavalla, joka saattaa helpottaa niiden tarkastelua: 
+##### Hotellia koskevat sarakkeet
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (leveysaste), `lng` (pituusaste)
-  * Näillä latitude- ja longitude-tiedoilla voisi piirtää Pythonilla kartan hotellien sijainneista (esim. väritettynä negatiivisten ja positiivisten arvostelujen mukaan)
-  * Hotel_Address ei vaikuta kovin hyödylliseltä, ja saatamme korvata sen maalla helpompaa lajittelua ja hakua varten
+  * Käyttämällä *lat* ja *lng* voit piirtää Pythonilla kartan, jossa hotellien sijainnit näkyvät (ehkä väritettyinä kielteisten ja myönteisten arvostelujen mukaan)
+  * Hotel_Address ei vaikuta meille kovin hyödylliseltä, ja korvaamme sen luultavasti maalla, jotta tietoja olisi helpompi lajitella ja hakea
 
-**Hotellin meta-arvostelusarakkeet**
+**Hotellin metaarvostelusarakkeet**
 
 * `Average_Score`
-  * Aineiston luojan mukaan tämä sarake kertoo *hotellin keskimääräisen pisteen, laskettuna viime vuoden uusimman kommentin perusteella*. Tämä tapa vaikuttaa erikoiselta, mutta se on kerätty data, joten voimme ottaa sen väliaikaisena arvona.
+  * Tietojoukon luojan mukaan tämä sarake sisältää hotellin *keskimääräisen pistemäärän, joka on laskettu viimeisimmän vuoden aikana annetun kommentin perusteella*. Pistemäärän laskeminen tällä tavalla vaikuttaa epätavalliselta, mutta tiedot on kerätty näin, joten voimme toistaiseksi hyväksyä ne sellaisinaan. 
   
-  ✅ Voisitko keksiä toisen tavan laskea keskipiste tämän aineiston muista sarakkeista?
+  ✅ Pystytkö päättelemään tämän tietojoukon muiden sarakkeiden perusteella jonkin toisen tavan laskea keskimääräinen pistemäärä?
 
 * `Total_Number_of_Reviews`
-  * Hotellin saamien arvostelujen kokonaismäärä – ei ole selvää (ilman koodin kirjoittamista), viittaako tämä tämän aineiston arvosteluihin.
+  * Hotellin saamien arvostelujen kokonaismäärä – ei ole selvää, (ilman koodin kirjoittamista) viitataanko tässä tietojoukon arvosteluihin.
 * `Additional_Number_of_Scoring`
-  * Tämä tarkoittaa, että arvostelupiste annettiin, mutta positiivista tai negatiivista arvostelua ei kirjoitettu
+  * Tämä tarkoittaa, että arvostelupisteet on annettu, mutta arvostelija ei ole kirjoittanut myönteistä eikä kielteistä arvostelua
 
 **Arvostelusarakkeet**
 
 - `Reviewer_Score`
-  - Numeerinen arvo korkeintaan yhdellä desimaalilla, vaihtelu 2.5 ja 10 välillä
-  - Ei selitetä, miksi alin piste on 2.5
+  - Numeerinen arvo, jossa on enintään yksi desimaali ja joka sijoittuu pienimmän ja suurimman arvon 2,5 ja 10 välille
+  - Ei selitetä, miksi pienin mahdollinen pistemäärä on 2,5
 - `Negative_Review`
-  - Jos arvostelija ei kirjoittanut mitään, tässä lukee "**No Negative**" (ei negatiivista)
-  - Huomaa, että arvostelija voi kirjoittaa positiivisen arvostelun tähän kenttään (esim. "tässä hotellissa ei ole mitään huonoa")
+  - Jos arvostelija ei ole kirjoittanut mitään, tässä kentässä lukee "**Ei kielteistä**"
+  - Huomaa, että arvostelija saattaa kirjoittaa myönteisen arvostelun kielteisen arvostelun sarakkeeseen (esimerkiksi ”tässä hotellissa ei ole mitään huonoa”)
 - `Review_Total_Negative_Word_Counts`
-  - Korkeampi negatiivisten sanojen määrä usein tarkoittaa matalampaa pistettä (ilman sentimentin tarkistusta)
+  - Suurempi kielteisten sanojen määrä merkitsee pienempää pistemäärää (tarkistamatta, kuinka kielteinen sävy on)
 - `Positive_Review`
-  - Jos arvostelija ei kirjoittanut mitään, tässä lukee "**No Positive**" (ei positiivista)
-  - Huomaa, että arvostelija voi kirjoittaa negatiivisen arvostelun tähän kenttään (esim. "tässä hotellissa ei ole lainkaan mitään hyvää")
+  - Jos arvostelija ei ole kirjoittanut mitään, tässä kentässä lukee "**Ei myönteistä**"
+  - Huomaa, että arvostelija saattaa kirjoittaa kielteisen arvostelun myönteisen arvostelun sarakkeeseen (esimerkiksi ”tässä hotellissa ei ole mitään hyvää”)
 - `Review_Total_Positive_Word_Counts`
-  - Korkeampi positiivisten sanojen määrä usein tarkoittaa korkeampaa pistettä (ilman sentimentin tarkistusta)
+  - Suurempi myönteisten sanojen määrä merkitsee suurempaa pistemäärää (tarkistamatta, kuinka myönteinen sävy on)
 - `Review_Date` ja `days_since_review`
-  - Arvostelun tuoreudelle tai vanhentuneisuudelle voisi antaa painoarvon (vanhemmat arvostelut eivät ehkä ole enää yhtä oikeita, koska hotellin johto on vaihtunut, remontteja on tehty tai uima-allas lisätty jne.)
+  - Arvosteluun voidaan soveltaa tuoreus- tai vanhenemismittaria (vanhemmat arvostelut eivät ehkä ole yhtä paikkansapitäviä kuin uudemmat, koska hotellin johto on saattanut vaihtua, tiloja on ehkä remontoitu tai sinne on lisätty uima-allas jne.)
 - `Tags`
-  - Nämä ovat lyhyitä kuvauksia, joita arvostelija on voinut valita kuvaamaan vierailijan tyyppiä (esim. yksin matkustava tai perhe), huonetyyppiä, oleskelun kestoa ja miten arvostelu on jätetty.
-  - Valitettavasti näiden tägien käyttö on hankalaa – katso alla oleva osio, jossa niiden hyödyllisyyttä käsitellään
+  - Nämä ovat lyhyitä kuvauksia, joilla arvostelija voi kertoa, millainen vieras hän oli (esimerkiksi yksin matkustava tai perheenjäsen), minkätyyppisessä huoneessa hän yöpyi, kuinka kauan hän viipyi ja miten arvostelu lähetettiin. 
+  - Valitettavasti näiden tunnisteiden käyttö on ongelmallista. Katso alta osio, jossa käsitellään niiden hyödyllisyyttä.
 
-**Arvostelijan sarakkeet**
+**Arvostelijaa koskevat sarakkeet**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Tämä voisi olla tekijä suositusmallissa, jos pystyisit toteamaan, että aktiivisemmat arvostelijat kirjoittavat todennäköisemmin negatiivisia kuin positiivisia arvioita. Kuitenkaan yksittäistä arvostelijaa ei tunnisteta uniikilla koodilla, joten arvioita ei voi yhdistää tiettyihin arvostelijoihin. 30 arvostelijalla on 100 tai useampia arvosteluja, mutta vaikea nähdä, miten tämä auttaisi suositusmallia.
+  - Tämä saattaa olla suositusmallissa huomioon otettava tekijä. Voisit esimerkiksi selvittää, antavatko satoja arvosteluja kirjoittaneet aktiivisemmat arvostelijat todennäköisemmin kielteisiä kuin myönteisiä arvosteluja. Yksittäisen arvostelun kirjoittajaa ei kuitenkaan tunnisteta yksilöllisellä koodilla, joten häntä ei voi yhdistää arvostelujoukkoon. Vähintään 100 arvostelua kirjoittaneita arvostelijoita on 30, mutta on vaikea nähdä, miten tästä olisi hyötyä suositusmallissa.
 - `Reviewer_Nationality`
-  - Jotkut saattavat ajatella, että kansallisuus vaikuttaa positiivisten tai negatiivisten arvostelujen todennäköisyyteen. Ole varovainen sisällyttäessäsi tällaisia ennakko-olettamuksia malleihisi. Ne ovat kansalliseen (ja joskus rotuun liittyvään) stereotypiaan perustuvia, vaikka jokainen arvostelija on yksilö, joka kirjoitti arvostelunsa kokemuksensa perusteella. Kokemus voi olla suodatettu monien asioiden, kuten aiempien hotelliyöpymisten, matkustetun matkan ja henkilökohtaisen temperamentin, kautta. On vaikea perustella, että kansallisuus olisi arvostelupisteen syy.
+  - Jotkut saattavat ajatella, että tiettyjen kansallisuuksien edustajat antavat kansallisen taipumuksensa vuoksi todennäköisemmin myönteisiä tai kielteisiä arvosteluja. Ole varovainen, ettet rakenna tällaisia anekdootteihin perustuvia oletuksia malleihisi. Nämä ovat kansallisia (ja joskus myös rodullisia) stereotypioita, ja jokainen arvostelija oli yksilö, joka kirjoitti arvostelun oman kokemuksensa perusteella. Kokemukseen ovat saattaneet vaikuttaa monet tekijät, kuten aiemmat hotelliyöpymiset, matkan pituus ja henkilökohtainen temperamentti. On vaikea perustella ajatusta, että arvostelupisteet johtuivat arvostelijan kansallisuudesta.
 
 ##### Esimerkkejä
 
-| Average  Score | Total Number   Reviews | Reviewer   Score | Negative <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive   Review                 | Tags                                                                                      |
+| Keskimääräinen pistemäärä | Arvostelujen kokonaismäärä | Arvostelijan pistemäärä | Kielteinen <br />arvostelu                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Myönteinen arvostelu                 | Tunnisteet                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Tämä on tällä hetkellä rakennustyömaa, jossa minut terrorisoitiin varhain aamulla ja koko päivän sietämättömällä rakennusmelulla, kun lepäsin pitkän matkan jälkeen ja työskentelin huoneessa. Ihmiset työskentelivät koko päivän, eli käytettiin piikkaajia viereisissä huoneissa. Pyysin huoneenvaihtoa, mutta hiljaista huonetta ei ollut tarjolla. Pahentaakseni tilannetta minulta veloitettiin liikaa. Check-out illalla, koska minun piti lähteä hyvin aikaisella lennolla, sain asianmukaisen laskun. Päivää myöhemmin hotelli veloitti toisen maksun ilman suostumustani, yli varatun hinnan. Tämä paikka on kamala. Älä rankaise itseäsi varaamalla tänne | Ei mitään Kamala paikka, pysy poissa | Työmatka Pariskunta Standard Double Room Majoitus 2 yötä |
+| 7.8            | 1945                   | 2.5              | Tämä ei tällä hetkellä ole hotelli vaan rakennustyömaa. Minua piinasi aamusta alkaen ja koko päivän ajan sietämätön rakennusmelu, kun yritin levätä pitkän matkan jälkeen ja työskennellä huoneessa. Ihmiset työskentelivät koko päivän, esimerkiksi käyttivät iskuvasaroita viereisissä huoneissa. Pyysin huoneenvaihtoa, mutta hiljaista huonetta ei ollut saatavilla. Tilannetta pahensi se, että minulta veloitettiin liikaa. Kirjauduin ulos illalla, koska minun piti lähteä hyvin aikaisella lennolla, ja sain asianmukaisen laskun. Päivää myöhemmin hotelli veloitti kortiltani uudelleen ilman suostumustani, ja summa ylitti varatun hinnan. Kamala paikka. Älä rankaise itseäsi varaamalla täältä. | Ei mitään. Kamala paikka. Pysy poissa. | Työmatka                                Pariskunta, standard-kahden hengen huone, yöpyi 2 yötä |
 
-Kuten näet, tämä asiakas ei viihtynyt hotellissa. Hotellilla on hyvä keskimääräinen piste 7.8 ja 1945 arvostelua, mutta tämä arvostelija antoi sille 2.5 ja kirjoitti 115 sanaa siitä, kuinka negatiivinen heidän oleskelunsa oli. Jos he eivät olisi kirjoittaneet mitään Positive_Review-kenttään, voisi kuvitella, ettei mitään positiivista ollut, mutta he kirjoittivat kuitenkin 7 varoittavaa sanaa. Jos vain laskemme sanat tunteiden tai merkityksen sijaan, arvostelun sisältö voi vääristyä. Heidän pisteensä 2.5 on outo, koska jos hotelli oli niin huono, miksi antaa pisteitä lainkaan? Tutkimalla aineistoa tarkemmin huomaat, että alin mahdollinen pistemäärä on 2.5, ei 0. Korkein mahdollinen on 10.
+Kuten näet, tämä vieras ei viihtynyt hotellissa. Hotellin keskimääräinen pistemäärä on hyvä 7,8 ja arvosteluja on 1 945, mutta tämä arvostelija antoi sille 2,5 pistettä ja kirjoitti 115 sanaa siitä, miten kielteinen hänen kokemuksensa oli. Jos hän ei olisi kirjoittanut mitään Positive_Review -sarakkeeseen, voisit päätellä, ettei kokemuksessa ollut mitään myönteistä. Hän kirjoitti kuitenkin seitsemän sanaa varoitukseksi. Jos laskisimme vain sanat niiden merkityksen tai sävyn sijaan, voisimme saada vääristyneen kuvan arvostelijan tarkoituksesta. Outoa kyllä, pistemäärä 2,5 hämmentää: jos hotellissa yöpyminen oli niin kamalaa, miksi antaa sille lainkaan pisteitä? Kun tutkit tietojoukkoa tarkasti, huomaat, että pienin mahdollinen pistemäärä on 2,5 eikä 0. Suurin mahdollinen pistemäärä on 10.
 
-##### Tags-tägit
+##### Tunnisteet
 
-Kuten aiemmin mainittu, ensimmäiseltä silmäykseltä idee käyttää `Tags`-kenttää luokitukseen vaikuttaa järkevältä. Valitettavasti nämä tägät eivät ole standardoituja, mikä tarkoittaa, että toisessa hotellissa vaihtoehdot voivat olla *Yhden hengen huone*, *Kahden hengen huone* ja *Parihuone*, mutta toisessa hotellissa ne voivat olla *Deluxe yhden hengen huone*, *Classic Queen -huone* ja *Executive King -huone*. Nämä voivat tarkoittaa samaa asiaa, mutta kun vaihteluita on niin paljon, vaihtoehdot ovat:
+Kuten yllä mainittiin, ensisilmäyksellä vaikuttaa järkevältä käyttää `Tags` tietojen luokitteluun. Valitettavasti tunnisteita ei ole standardoitu, joten tietyssä hotellissa vaihtoehtoina voivat olla *Yhden hengen huone*, *Kahden erillisen vuoteen huone*, ja *Kahden hengen huone*, mutta seuraavassa hotellissa vaihtoehdot ovat *Deluxe-yhden hengen huone*, *Classic Queen -huone*, ja *Executive King -huone*. Nämä saattavat tarkoittaa samoja asioita, mutta erilaisia vaihtoehtoja on niin paljon, että valittavana on joko:
 
-1. Yrittää muuttaa kaikki termit yhdeksi standardiksi, mikä on hyvin vaikeaa, koska ei ole selvää, mikä muunto olisi missäkin tapauksessa (esimerkiksi *Classic yhden hengen huone* vastaa *Yhden hengen huonetta*, mutta *Superior Queen Room with Courtyard Garden or City View* on paljon vaikeampi muuntaa)
+1. yrittää muuttaa kaikki ilmaukset yhdeksi standardiksi, mikä on hyvin vaikeaa, koska kussakin tapauksessa ei ole selvää, miten muunnos pitäisi tehdä (esim. *Classic-yhden hengen huone* vastaa *yhden hengen huonetta* mutta *Superior Queen -huonetta, josta on näkymä sisäpihan puutarhaan tai kaupunkiin,* on paljon vaikeampi muuntaa)
 
-1. Voidaan käyttää NLP-menetelmää ja mitata tiettyjen termien, kuten *Solo*, *Business Traveller* tai *Family with young kids*, esiintymistiheyttä hotellikohtaisesti ja ottaa se mukaan suositukseen
+1. Voimme käyttää NLP-lähestymistapaa ja mitata tiettyjen ilmausten, kuten *Yksin*, *Liikematkustaja*, tai *Perhe, jolla on pieniä lapsia,* esiintymistiheyttä kunkin hotellin kohdalla ja ottaa sen huomioon suosituksessa  
 
-Tägit ovat yleensä (mutta eivät aina) yksi kenttä, jossa on 5–6 pilkuilla eroteltua arvoa, jotka vastaavat matkustustyyppiä, asiakastyyppiä, huonetyyppiä, yöpymisten määrää ja laitetta, jolla arvostelu lähetettiin. Jotkut arvostelijat eivät kuitenkaan täytä kaikkia kenttiä, joten arvot eivät ole aina samassa järjestyksessä.
+Tunnisteet muodostavat yleensä (mutta eivät aina) yhden kentän, joka sisältää pilkuilla erotellun 5–6 arvon luettelon. Arvot vastaavat seuraavia tietoja: *Matkan tyyppi*, *Vieraiden tyyppi*, *Huoneen tyyppi*, *Öiden määrä*, ja *Arvostelun lähettämiseen käytetyn laitteen tyyppi*. Koska jotkut arvostelijat eivät täytä kaikkia kenttiä (vaan saattavat jättää jonkin kentän tyhjäksi), arvot eivät aina ole samassa järjestyksessä.
 
-Esimerkiksi *Ryhmän tyyppi* -kentässä on 1025 erilaista arvoa `Tags`-sarakkeessa, mutta valitettavasti vain osa viittaa ryhmään (osa liittyy huonetyyppiin jne.). Jos suodatat vain perhettä koskevat, tuloksissa on paljon *Perhehuone* -tyyppisiä tuloksia. Jos mukaan otetaan termi *with*, eli lasketaan *Family with* -arvot, tulokset ovat parempia: yli 80 000 tuloksesta 515 000:sta sisältää ilmaisun "Family with young children" tai "Family with older children".
+Otetaan esimerkiksi *Seurueen tyyppi*. Tällä kentällä on 1 025 yksilöllistä arvoa `Tags` sarakkeessa, ja valitettavasti vain osa niistä viittaa seurueeseen (jotkin viittaavat esimerkiksi huonetyyppiin). Jos suodatat vain perheeseen viittaavat arvot, tuloksissa on paljon *Perhehuone* -tyyppisiä tuloksia. Jos sisällytät ilmauksen *kanssa*, eli lasket *Perhe, jolla on* sisältävät arvot, tulokset ovat parempia: yli 80 000:ssa 515 000 tuloksesta esiintyy ilmaus ”Perhe, jolla on pieniä lapsia” tai ”Perhe, jolla on vanhempia lapsia”.
 
-Tämä tarkoittaa, että tägisarakkeen avulla voi olla hyödyllistä, mutta sen tekeminen käyttökelpoiseksi vaatii työtä.
+Tämä tarkoittaa, ettei tunnistesarake ole meille täysin hyödytön, mutta sen hyödylliseksi tekeminen vaatii työtä.
 
-##### Keskimääräinen hotellin piste
+##### Hotellin keskimääräinen pistemäärä
 
-Aineistossa on joitain outouksia tai ristiriitaisuuksia, joita en pysty selittämään, mutta jotka esitetään tässä, jotta tiedät niistä mallia rakentaessasi. Jos ratkaiset asian, ilmoitathan siitä keskusteluosiossa!
+Tietojoukossa on useita erikoisuuksia tai ristiriitaisuuksia, joita en osaa selittää. Esittelen ne tässä, jotta tiedät niistä malleja rakentaessasi. Jos saat selville, mistä on kyse, kerro siitä keskusteluosiossa!!
 
-Aineistossa on seuraavat sarakkeet, jotka liittyvät keskipisteeseen ja arvostelujen määrään:
+Tietojoukossa on seuraavat keskimääräiseen pistemäärään ja arvostelujen määrään liittyvät sarakkeet: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,91 +120,90 @@ Aineistossa on seuraavat sarakkeet, jotka liittyvät keskipisteeseen ja arvostel
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Yhden hotellin suurin arvostelujen määrä tässä aineistossa on *Britannia International Hotel Canary Wharf* 4789 arvostelua 515 000:sta. Mutta jos katsot `Total_Number_of_Reviews` -arvoa tässä hotellissa, se on 9086. Voisit päätellä, että on paljon pisteitä ilman arvostelua, joten lisätään mukaan myös `Additional_Number_of_Scoring` -arvo. Tämä on 2682, ja sen lisääminen 4789:ään antaa 7 471, mikä on silti 1615 vähemmän kuin `Total_Number_of_Reviews`.
+Tämän tietojoukon eniten arvosteluja saanut yksittäinen hotelli on *Britannia International Hotel Canary Wharf* ja sillä on 4 789 arvostelua 515 000 arvostelusta. Jos kuitenkin tarkastelemme tämän hotellin `Total_Number_of_Reviews` arvoa, se on 9 086. Voit päätellä, että pisteitä on annettu huomattavasti enemmän kuin arvosteluja, joten ehkä meidän pitäisi lisätä mukaan `Additional_Number_of_Scoring` sarakkeen arvo. Se on 2 682, ja kun se lisätään lukuun 4 789, saadaan 7 471, joka jää silti 1 615:llä pienemmäksi kuin `Total_Number_of_Reviews`. 
 
-Jos katsoo `Average_Score` -saraketta, voisi päätellä, että se on aineiston arvostelujen keskiarvo, mutta Kagglessa kuvaillaan sitä seuraavasti: "*Eniten ajankohtaisen viime vuoden kommentin mukaan laskettu hotellin keskipiste*". Tämä ei vaikuta kovin hyödylliseltä, mutta voimme laskea oman keskiarvon arvostelupisteiden perusteella aineistosta. Käyttäen samaa hotellia esimerkkinä, keskimääräinen hotellin piste on annettu arvoksi 7.1, mutta laskettu (aineistossa olevien arvostelijoiden keskiarvo) on 6.8. Se on lähellä, mutta ei sama, ja voimme vain arvata, että `Additional_Number_of_Scoring` -arvostelut nostivat keskiarvon 7.1:een. Valitettavasti, kun tätä ei voi testata tai todistaa, on vaikea luottaa tai käyttää `Average_Score`, `Additional_Number_of_Scoring` ja `Total_Number_of_Reviews` arvoja, kun ne perustuvat tai viittaavat dataan, jota meillä ei ole.
+Jos tarkastelet `Average_Score` sarakkeita, voit päätellä, että kyseessä on tietojoukon arvostelujen keskiarvo. Kagglessa annettu kuvaus on kuitenkin seuraava: "*Hotellin keskimääräinen pistemäärä, joka on laskettu viimeisimmän vuoden aikana annetun kommentin perusteella*". Tämä ei vaikuta kovin hyödylliseltä, mutta voimme laskea oman keskiarvon tietojoukon arvostelupisteiden perusteella. Kun käytämme esimerkkinä samaa hotellia, hotellin keskimääräiseksi pistemääräksi ilmoitetaan 7,1, mutta laskettu pistemäärä (arvostelijoiden antamien pisteiden keskiarvo *tässä* tietojoukossa) on 6,8. Se on lähellä ilmoitettua arvoa, mutta ei sama, ja voimme vain arvailla, että `Additional_Number_of_Scoring` arvostelut nostivat keskiarvon arvoon 7,1. Valitettavasti väitettä ei voi testata tai todistaa, joten sen käyttäminen tai siihen luottaminen on vaikeaa `Average_Score`, `Additional_Number_of_Scoring` ja `Total_Number_of_Reviews` kun ne perustuvat tietoihin, joita meillä ei ole, tai viittaavat tällaisiin tietoihin.
 
-Tilannetta monimutkaistaa se, että toiseksi suurimman arvostelumäärän hotelli saa laskettua keskipisteeksi 8.12 ja aineiston `Average_Score` on 8.1. Onko tämä oikea piste sattumaa vai onko ensimmäinen hotelli poikkeama?
+Tilannetta mutkistaa entisestään se, että toiseksi eniten arvosteluja saaneen hotellin laskettu keskiarvo on 8,12 ja tietojoukon `Average_Score` arvo on 8,1. Onko tämä oikea pistemäärä sattumaa vai poikkeaako ensimmäisen hotellin arvo muista? 
 
-
-On mahdollista, että nämä hotellit saattavat olla poikkeuksia ja että ehkä suurin osa arvoista täsmää (mutta jotkut eivät jostain syystä), kirjoitamme seuraavaksi lyhyen ohjelman tutkiaksemme datasetin arvoja ja määrittääksemme arvojen oikean käytön (tai käyttämättömyyden).
+Voisi ajatella, että nämä hotellit ovat poikkeuksia ja että useimpien arvojen pitäisi täsmätä, (vaikka jotkin eivät jostain syystä täsmää) Seuraavaksi kirjoitamme lyhyen ohjelman, jolla tutkimme tietojoukon arvoja ja selvitämme, miten niitä tulisi käyttää (tai olla käyttämättä) näitä arvoja.
 
 > 🚨 Varoituksen sana
 >
-> Kun työskentelet tämän datasetin kanssa, kirjoitat koodia, joka laskee jotain tekstistä ilman, että sinun tarvitsee itse lukea tai analysoida tekstiä. Tämä on NLP:n ydin, tulkita merkitys tai tunnelma ilman ihmisen osallistumista. On kuitenkin mahdollista, että luet joitakin negatiivisia arvosteluja. Kehotan sinua olemaan tekemättä niin, koska sinun ei tarvitse. Jotkut niistä ovat typeriä tai merkityksettömiä negatiivisia hotelliarvosteluja, kuten "Sää ei ollut hyvä", jotain hotellin hallinnan ulkopuolella, tai oikeastaan kenenkään hallinnan ulkopuolella. Mutta joissakin arvosteluissa on myös pimeä puoli. Joskus negatiiviset arvostelut ovat rasistisia, seksistisiä tai ikään perustuvia. Tämä on valitettavaa mutta odotettavissa julkisen verkkosivuston keräämässä datasetissä. Jotkut arvostelijat jättävät arvosteluja, jotka koet epämiellyttävinä, epämukavina tai loukkaavina. On parempi antaa koodin mitata tunnelmaa kuin lukea niitä itse ja loukkaantua. Tosin tällaisia kirjoittavia on vähemmistönä, mutta heitä on kuitenkin olemassa.
+> Kun työskentelet tämän tietojoukon parissa, kirjoitat koodia, joka laskee tekstistä jotakin ilman, että sinun tarvitsee itse lukea tai analysoida tekstiä. Tämä on NLP:n ydin: merkityksen tai tunnesävyn tulkitseminen ilman, että ihmisen tarvitsee tehdä sitä. On kuitenkin mahdollista, että luet joitakin kielteisiä arvosteluja. Kehotan sinua olemaan lukematta niitä, sillä sinun ei tarvitse. Osa niistä on hölmöjä tai aiheettomia kielteisiä hotelli arvosteluja, kuten ”Sää ei ollut kovin hyvä” – asia, johon hotelli tai oikeastaan kukaan ei voi vaikuttaa. Joissakin arvosteluissa on kuitenkin myös synkempi puolensa. Kielteiset arvostelut voivat toisinaan olla rasistisia, seksistisiä tai ikäsyrjiviä. Tämä on valitettavaa, mutta odotettavissa julkiselta verkkosivustolta kerätystä tietojoukosta. Jotkut arvostelijat kirjoittavat asioita, joita voisit pitää mauttomina, epämukavina tai järkyttävinä. On parempi antaa koodin mitata tunnesävy kuin lukea arvostelut itse ja pahoittaa mielesi. Tällaisia asioita kirjoittavia arvostelijoita on kuitenkin vähemmistö, vaikka heitä onkin olemassa. 
 
-## Harjoitus - Datan tutkiminen
-### Lataa data
+## Harjoitus – tietojen tutkiminen
+### Lataa tiedot
 
-Dataa on tutkittu visuaalisesti tarpeeksi, nyt kirjoitat koodia ja saat vastauksia! Tämä osio käyttää pandas-kirjastoa. Ensimmäinen tehtäväsi on varmistaa, että pystyt lataamaan ja lukemaan CSV-dataa. Pandas-kirjastolla on nopea CSV-lataaja, ja tulos sijoitetaan dataframeen, kuten aiemmissa oppitunneissa. Lataamamme CSV:ssä on yli puoli miljoonaa riviä, mutta vain 17 saraketta. Pandas tarjoaa monia tehokkaita tapoja käsitellä dataa, mukaan lukien mahdollisuuden suorittaa operaatioita jokaiselle riville.
+Tietojen tarkastelu visuaalisesti riittää; kirjoitat nyt koodia ja saat vastauksia! Tässä osiossa käytetään pandas-kirjastoa. Ensimmäinen tehtäväsi on varmistaa, että pystyt lataamaan ja lukemaan CSV-tiedot. pandas-kirjastossa on nopea CSV-lataaja, ja tulos sijoitetaan DataFrameen, kuten aiemmilla oppitunneilla. Ladattavassa CSV-tiedostossa on yli puoli miljoonaa riviä mutta vain 17 saraketta. Pandas tarjoaa monia tehokkaita tapoja käsitellä DataFramea, kuten mahdollisuuden suorittaa toimintoja jokaiselle riville. 
 
-Tästä oppitunnista eteenpäin on mukana koodipätkiä ja joitain selityksiä sekä keskustelua tuloksista. Käytä mukana tullutta _notebook.ipynb_-tiedostoa koodillesi.
+Tästä eteenpäin oppitunnilla on koodiesimerkkejä, joitakin selityksiä koodista sekä keskustelua siitä, mitä tulokset tarkoittavat. Käytä mukana toimitettua tiedostoa _notebook.ipynb_ koodiasi varten.
 
 Aloitetaan lataamalla käyttämäsi datatiedosto:
 
 ```python
-# Lataa hotelliarvostelut CSV-tiedostosta
+# Load the hotel reviews from CSV
 import pandas as pd
 import time
-# tuodaan time, jotta aloitus- ja lopetusaikaa voidaan käyttää tiedoston latausajan laskemiseen
+# importing time so the start and end time can be used to calculate file loading time
 print("Loading data file now, this could take a while depending on file size")
 start = time.time()
-# df on 'DataFrame' - varmista, että latasit tiedoston data-kansioon
+# df is 'DataFrame' - make sure you downloaded the file to the data folder
 df = pd.read_csv('../../data/Hotel_Reviews.csv')
 end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Nyt kun data on ladattu, voimme tehdä siihen operaatioita. Pidä tämä koodi ohjelmasi yläosassa seuraavaa osaa varten.
+Kun tiedot on ladattu, voimme suorittaa niille toimintoja. Pidä tämä koodi ohjelmasi alussa seuraavaa osaa varten.
 
-## Tutki dataa
+## Tutki tietoja
 
-Tässä tapauksessa data on jo *puhdasta*, eli se on valmis käsiteltäväksi eikä sisällä muita kuin englantilaisia merkkejä, jotka voisivat sotkea algoritmit.
+Tässä tapauksessa tiedot ovat jo *puhdistettuja*, eli ne ovat valmiita käsiteltäviksi, eikä niissä ole muunkielisiä merkkejä, jotka voisivat aiheuttaa ongelmia algoritmeille, jotka odottavat vain englanninkielisiä merkkejä. 
 
-✅ Saatat joutua työskentelemään datan kanssa, joka vaatii jonkinlaista esikäsittelyä ennen NLP-teknisten menetelmien soveltamista, mutta ei tällä kertaa. Mutta jos joutuisit, kuinka käsittelisit ei-englanninkielisiä merkkejä?
+✅ Saatat joutua käsittelemään tietoja, jotka vaativat esikäsittelyä muotoilun vuoksi ennen NLP-tekniikoiden soveltamista, mutta tällä kertaa näin ei ole. Jos niin pitäisi tehdä, miten käsittelisit muita kuin englanninkielisiä merkkejä?
 
-Varmista hetki, että datan latauduttua voit tutkia sitä koodilla. On hyvin helppo keskittyä sarakkeisiin `Negative_Review` ja `Positive_Review`. Niissä on luonnollista tekstiä, jota NLP-algoritmit voivat käsitellä. Mutta odota! Ennen kuin hyppäät NLP:n ja tunnelman analysointiin, sinun pitäisi seurata alla olevaa koodia tarkistaaksesi, vastaavatko datasetissä annetut arvot arvoja, jotka lasket pandasilla.
+Varmista hetki, että voit tutkia tietoja koodilla niiden lataamisen jälkeen. On hyvin helppoa keskittyä `Negative_Review` ja `Positive_Review` sarakkeisiin. Ne sisältävät luonnollista tekstiä NLP-algoritmiesi käsiteltäväksi. Mutta odota! Ennen kuin siirryt NLP:hen ja tunnesävyyn, tarkista alla olevalla koodilla, vastaavatko tietojoukon arvot pandasilla laskemiasi arvoja.
 
-## Dataframen operoinnit
+## DataFramen toiminnot
 
-Ensimmäinen tehtävä tässä oppitunnissa on tarkistaa, ovatko seuraavat väittämät oikein kirjoittamalla koodi, joka tutkii dataframeta (ilman sen muuttamista).
+Tämän oppitunnin ensimmäisenä tehtävänä on tarkistaa, pitävätkö seuraavat väittämät paikkansa. Kirjoita sitä varten koodia, joka tutkii DataFramea (muuttamatta sitä).
 
-> Kuten monissa ohjelmointitehtävissä, on useita tapoja suorittaa tämä, mutta hyvä neuvo on tehdä se yksinkertaisimmalla, helpoimmalla tavalla, erityisesti jos on helpompaa ymmärtää tätä koodia myöhemmin. Dataframella on laaja API, joka usein mahdollistaa halutun tekemisen tehokkaasti.
+> Kuten monissa ohjelmointitehtävissä, tämänkin voi tehdä monella tavalla. Hyvä neuvo on valita yksinkertaisin ja helpoin tapa, etenkin jos koodi on silloin helpompi ymmärtää, kun palaat siihen myöhemmin. DataFrameille on kattava API, josta löytyy usein tehokas tapa tehdä haluamasi.
 
-Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ratkaisun katsomista.
+Käsittele seuraavia kysymyksiä koodaustehtävinä ja yritä vastata niihin katsomatta ratkaisua. 
 
-1. Tulosta juuri lataamasi dataframen *muoto* (muoto on rivien ja sarakkeiden lukumäärä)
-2. Laske arvostelijoiden kansallisuuksien esiintymistiheys:
-   1. Kuinka monta eri arvoa sarakkeessa `Reviewer_Nationality` on ja mitkä ne ovat?
-   2. Mikä arvostelijan kansallisuus on yleisin datasetissä (tulosta maa ja arvostelujen määrä)?
-   3. Mitkä ovat seuraavat 10 yleisintä kansallisuutta ja niiden esiintymistiheys?
-3. Mikä oli yleisimmin arvosteltu hotelli kullekin kymmenelle yleiselle arvostelijakansallisuudelle?
-4. Kuinka monta arvostelua hotellilla on datasetissä (hotellin esiintymistiheys)?
-5. Vaikka datasetissä on sarake `Average_Score` jokaiselle hotellille, voit myös laskea keskiarvon (otsikoiden kaikkien arvostelijoiden pisteiden keskiarvon jokaiselle hotellille). Lisää dataframeesi uusi sarake otsikolla `Calc_Average_Score`, joka sisältää lasketun keskiarvon.
-6. Onko joillakin hotelleilla sama (pyöristettynä 1 desimaaliin) `Average_Score` ja `Calc_Average_Score`?
-   1. Yritä kirjoittaa Python-funktio, joka ottaa sarjan (rivin) argumentiksi ja vertaa arvoja, tulostaen viestin, kun arvot eivät ole yhtä suuret. Käytä sitten `.apply()`-metodia käsittelemään jokainen rivi funktiolla.
-7. Laske ja tulosta, kuinka monessa rivissä sarakkeen `Negative_Review` arvo on "No Negative" 
-8. Laske ja tulosta, kuinka monessa rivissä sarakkeen `Positive_Review` arvo on "No Positive"
-9. Laske ja tulosta, kuinka monessa rivissä sarakkeen `Positive_Review` arvo on "No Positive" **ja** sarakkeen `Negative_Review` arvo on "No Negative"
+1. Tulosta *muoto* juuri lataamastasi DataFramesta (muoto tarkoittaa rivien ja sarakkeiden määrää)
+2. Laske arvostelijoiden kansallisuuksien esiintymistiheydet:
+   1. Kuinka monta erillistä arvoa sarakkeessa on `Reviewer_Nationality` ja mitä ne ovat?
+   2. Mikä arvostelijan kansallisuus on tietojoukossa yleisin (tulosta maa ja arvostelujen määrä)?
+   3. Mitkä ovat seuraavaksi 10 yleisintä kansallisuutta ja niiden esiintymistiheydet?
+3. Mikä hotelli sai eniten arvosteluja kunkin 10 yleisimmän arvostelijakansallisuuden joukossa?
+4. Kuinka monta arvostelua kullakin hotellilla on (hotellin esiintymistiheys) tietojoukossa?
+5. Vaikka tietojoukossa on `Average_Score` sarake kutakin hotellia varten, voit myös laskea keskimääräisen pistemäärän (laskemalla kunkin hotellin kaikkien arvostelijoiden antamien pisteiden keskiarvon tietojoukossa). Lisää DataFrameen uusi sarake, jonka otsikko on `Calc_Average_Score` ja joka sisältää lasketun keskiarvon. 
+6. Onko joillakin hotelleilla sama (yhden desimaalin tarkkuudella pyöristettynä) `Average_Score` ja `Calc_Average_Score`?
+   1. Kokeile kirjoittaa Python-funktio, joka ottaa Series-olion (rivin) argumentikseen ja vertaa arvoja sekä tulostaa viestin, jos arvot eivät ole samat. Käytä sitten `.apply()` metodia funktion suorittamiseen jokaisella rivillä.
+7. Laske ja tulosta, kuinka monella rivillä sarakkeen `Negative_Review` arvot ovat ”No Negative” 
+8. Laske ja tulosta, kuinka monella rivillä sarakkeen `Positive_Review` arvot ovat ”No Positive”
+9. Laske ja tulosta, kuinka monella rivillä sarakkeen `Positive_Review` arvot ovat ”No Positive” **ja** `Negative_Review` arvot ovat ”No Negative”
 ### Koodivastaukset
 
-1. Tulosta juuri lataamasi dataframen *muoto* (muoto on rivien ja sarakkeiden lukumäärä)
+1. Tulosta *muoto* juuri lataamastasi DataFramesta (muoto tarkoittaa rivien ja sarakkeiden määrää)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Laske arvostelijoiden kansallisuuksien esiintymistiheys:
+2. Laske arvostelijoiden kansallisuuksien esiintymistiheydet:
 
-   1. Kuinka monta eri arvoa sarakkeessa `Reviewer_Nationality` on ja mitkä ne ovat?
-   2. Mikä arvostelijan kansallisuus on yleisin datasetissä (tulosta maa ja arvostelujen määrä)?
+   1. Kuinka monta erillistä arvoa sarakkeessa on `Reviewer_Nationality` ja mitä ne ovat?
+   2. Mikä arvostelijan kansallisuus on tietojoukossa yleisin (tulosta maa ja arvostelujen määrä)?
 
    ```python
-   # value_counts() luo Series-olion, jolla on tässä tapauksessa indeksi ja arvot, eli maa ja kuinka usein ne esiintyvät arvioijan kansalaisuuksissa
+   # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
    nationality_freq = df["Reviewer_Nationality"].value_counts()
    print("There are " + str(nationality_freq.size) + " different nationalities")
-   # tulosta Seriesin ensimmäiset ja viimeiset rivit. Vaihda nationality_freq.to_string() tulostaaksesi kaikki tiedot
+   # print first and last rows of the Series. Change to nationality_freq.to_string() to print all of the data
    print(nationality_freq) 
    
    There are 227 different nationalities
@@ -222,12 +221,12 @@ Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ra
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Mitkä ovat seuraavat 10 yleisintä kansallisuutta ja niiden esiintymistiheys?
+   3. Mitkä ovat seuraavaksi 10 yleisintä kansallisuutta ja niiden esiintymistiheydet?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
-      # Huomaa, että arvoissa on alussa välilyönti, strip() poistaa sen tulostusta varten
-      # Mitkä ovat 10 yleisintä kansallisuutta ja niiden esiintymistiheydet?
+      # Notice there is a leading space on the values, strip() removes that for printing
+      # What is the top 10 most common nationalities and their frequencies?
       print("The next 10 highest frequency reviewer nationalities are:")
       print(nationality_freq[1:11].to_string())
       
@@ -245,15 +244,15 @@ Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ra
        France                        7296
       ```
 
-3. Mikä oli yleisimmin arvosteltu hotelli kullekin kymmenelle yleiselle arvostelijakansallisuudelle?
+3. Mikä hotelli sai eniten arvosteluja kunkin 10 yleisimmän arvostelijakansallisuuden joukossa?
 
    ```python
-   # Mikä oli eniten arvosteltu hotelli kymmenen suosituimman kansallisuuden joukossa
-   # Yleensä Pandasissa vältät eksplisiittisiä silmukoita, mutta halusin näyttää uuden dataframen luomisen kriteerien avulla (älä tee tätä suurilla tietomäärillä, koska se voi olla hyvin hidasta)
+   # What was the most frequently reviewed hotel for the top 10 nationalities
+   # Normally with pandas you will avoid an explicit loop, but wanted to show creating a new dataframe using criteria (don't do this with large amounts of data because it could be very slow)
    for nat in nationality_freq[:10].index:
-      # Ensin poimi kaikki rivit, jotka täyttävät kriteerit, uuteen dataframeen
+      # First, extract all the rows that match the criteria into a new dataframe
       nat_df = df[df["Reviewer_Nationality"] == nat]   
-      # Nyt haetaan hotellin esiintymistiheys
+      # Now get the hotel freq
       freq = nat_df["Hotel_Name"].value_counts()
       print("The most reviewed hotel for " + str(nat).strip() + " was " + str(freq.index[0]) + " with " + str(freq[0]) + " reviews.") 
       
@@ -269,16 +268,16 @@ Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ra
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Kuinka monta arvostelua hotellilla on datasetissä (hotellin esiintymistiheys)?
+4. Kuinka monta arvostelua kullakin hotellilla on (hotellin esiintymistiheys) tietojoukossa?
 
    ```python
-   # Luo ensin uusi dataframe vanhan pohjalta poistamalla tarpeettomat sarakkeet
+   # First create a new dataframe based on the old one, removing the uneeded columns
    hotel_freq_df = df.drop(["Hotel_Address", "Additional_Number_of_Scoring", "Review_Date", "Average_Score", "Reviewer_Nationality", "Negative_Review", "Review_Total_Negative_Word_Counts", "Positive_Review", "Review_Total_Positive_Word_Counts", "Total_Number_of_Reviews_Reviewer_Has_Given", "Reviewer_Score", "Tags", "days_since_review", "lat", "lng"], axis = 1)
    
-   # Ryhmittele rivit Hotel_Name mukaan, laske ne ja laita tulos uuteen sarakkeeseen Total_Reviews_Found
+   # Group the rows by Hotel_Name, count them and put the result in a new column Total_Reviews_Found
    hotel_freq_df['Total_Reviews_Found'] = hotel_freq_df.groupby('Hotel_Name').transform('count')
    
-   # Poista kaikki päällekkäiset rivit
+   # Get rid of all the duplicated rows
    hotel_freq_df = hotel_freq_df.drop_duplicates(subset = ["Hotel_Name"])
    display(hotel_freq_df) 
    ```
@@ -292,31 +291,31 @@ Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ra
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Saatat huomata, että datasetissä *lasketut* tulokset eivät vastaa arvoa `Total_Number_of_Reviews`. Ei ole selvää, kuvaako datasetin arvo hotellin kokonaistarvostelumäärää, mutta kaikki arvostelut eivät ole mukana, vai onko kyseessä muu laskelma. Arvoa `Total_Number_of_Reviews` ei käytetä mallissa tämän epäselvyyden vuoksi.
+   Saatat huomata, että *tietojoukossa laskettu* tulos ei vastaa arvoa `Total_Number_of_Reviews`. Ei ole selvää, tarkoittiko tämä tietojoukon arvo hotellin arvostelujen kokonaismäärää, vaikka kaikkia niitä ei kerätty, vai perustuiko se johonkin muuhun laskentaan. `Total_Number_of_Reviews` ei käytetä mallissa tämän epäselvyyden vuoksi.
 
-5. Vaikka datasetissä on sarake `Average_Score` jokaiselle hotellille, voit myös laskea keskiarvon (kaikkien arvostelijoiden pisteiden keskiarvon jokaiselle hotellille). Lisää dataframeresultsiisi uusi sarake otsikolla `Calc_Average_Score`, joka sisältää tämän lasketun keskiarvon. Tulosta sarakkeet `Hotel_Name`, `Average_Score` ja `Calc_Average_Score`.
+5. Vaikka tietojoukossa on `Average_Score` sarake kutakin hotellia varten, voit myös laskea keskimääräisen pistemäärän (laskemalla kunkin hotellin kaikkien arvostelijoiden antamien pisteiden keskiarvon tietojoukossa). Lisää DataFrameen uusi sarake, jonka otsikko on `Calc_Average_Score` ja joka sisältää lasketun keskiarvon. Tulosta sarakkeet `Hotel_Name`, `Average_Score`ja `Calc_Average_Score`.
 
    ```python
-   # määrittele funktio, joka ottaa rivin ja suorittaa sillä jonkin laskelman
+   # define a function that takes a row and performs some calculation with it
    def get_difference_review_avg(row):
      return row["Average_Score"] - row["Calc_Average_Score"]
    
-   # 'mean' on matemaattinen sana 'keskiarvolle'
+   # 'mean' is mathematical word for 'average'
    df['Calc_Average_Score'] = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
    
-   # Lisää uusi sarake, jossa on kahden keskiarvopistemäärän välinen ero
+   # Add a new column with the difference between the two average scores
    df["Average_Score_Difference"] = df.apply(get_difference_review_avg, axis = 1)
    
-   # Luo df ilman kaikkia Hotel_Name-kentän päällekkäisyyksiä (joten vain 1 rivi per hotelli)
+   # Create a df without all the duplicates of Hotel_Name (so only 1 row per hotel)
    review_scores_df = df.drop_duplicates(subset = ["Hotel_Name"])
    
-   # Järjestä dataframe löytääksesi pienimmän ja suurimman keskiarvopistemäärän eron
+   # Sort the dataframe to find the lowest and highest average score difference
    review_scores_df = review_scores_df.sort_values(by=["Average_Score_Difference"])
    
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Saatat myös pohtia `Average_Score`-arvoa ja miksi se joskus eroaa lasketusta keskiarvosta. Koska emme voi tietää, miksi jotkut arvot täsmäävät, mutta toiset eroavat, on tässä tapauksessa turvallisinta käyttää laskettuja arvostelupisteitä keskiarvon laskemiseen itse. Tosin erot ovat yleensä hyvin pieniä, tässä ovat hotellit, joilla on suurimmat poikkeamat datasetin keskiarvosta ja lasketusta keskiarvosta:
+   Saatat myös pohtia `Average_Score` arvoa ja sitä, miksi se poikkeaa toisinaan lasketusta keskiarvosta. Koska emme tiedä, miksi jotkin arvot täsmäävät mutta toiset poikkeavat toisistaan, tässä tapauksessa on turvallisinta laskea keskiarvo itse käytettävissä olevien arvostelupisteiden perusteella. Erot ovat yleensä hyvin pieniä. Tässä ovat hotellit, joiden tietojoukon keskiarvon ja lasketun keskiarvon välinen poikkeama on suurin:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -332,16 +331,16 @@ Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ra
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Kun vain yhdellä hotellilla ero pisteissä on yli 1, voimme todennäköisesti jättää erot huomioimatta ja käyttää laskettua keskiarvosummaa.
+   Koska vain yhdellä hotellilla pisteiden ero on yli 1, voimme luultavasti sivuuttaa eron ja käyttää laskettua keskiarvoa.
 
-6. Laske ja tulosta, kuinka monessa rivissä sarakkeen `Negative_Review` arvo on "No Negative" 
+6. Laske ja tulosta, kuinka monella rivillä sarakkeen `Negative_Review` arvot ovat ”No Negative” 
 
-7. Laske ja tulosta, kuinka monessa rivissä sarakkeen `Positive_Review` arvo on "No Positive"
+7. Laske ja tulosta, kuinka monella rivillä sarakkeen `Positive_Review` arvot ovat ”No Positive”
 
-8. Laske ja tulosta, kuinka monessa rivissä sarakkeen `Positive_Review` arvo on "No Positive" **ja** sarakkeen `Negative_Review` arvo on "No Negative"
+8. Laske ja tulosta, kuinka monella rivillä sarakkeen `Positive_Review` arvot ovat ”No Positive” **ja** `Negative_Review` arvot ovat ”No Negative”
 
    ```python
-   # lambda-funktioiden kanssa:
+   # with lambdas:
    start = time.time()
    no_negative_reviews = df.apply(lambda x: True if x['Negative_Review'] == "No Negative" else False , axis=1)
    print("Number of No Negative reviews: " + str(len(no_negative_reviews[no_negative_reviews == True].index)))
@@ -362,10 +361,10 @@ Kohtele seuraavia kysymyksiä kooditehtävinä ja yritä vastata niihin ilman ra
 
 ## Toinen tapa
 
-Toinen tapa laskea kohteet ilman lambda-funktioita ja käyttää summaa rivien laskemiseen:
+Voit laskea kohteet myös toisella tavalla ilman lambda-funktioita ja laskea rivit sum-funktiolla:
 
    ```python
-   # ilman lambdoja (käyttämällä sekoitusta merkintöjä näyttämään, että voit käyttää molempia)
+   # without lambdas (using a mixture of notations to show you can use both)
    start = time.time()
    no_negative_reviews = sum(df.Negative_Review == "No Negative")
    print("Number of No Negative reviews: " + str(no_negative_reviews))
@@ -385,22 +384,22 @@ Toinen tapa laskea kohteet ilman lambda-funktioita ja käyttää summaa rivien l
    Sum took 0.19 seconds
    ```
 
-   Saatat huomata, että 127 rivillä molempien sarakkeiden `Negative_Review` ja `Positive_Review` arvot ovat vastaavasti "No Negative" ja "No Positive". Tämä tarkoittaa, että arvostelija antoi hotellille numeerisen arvion, mutta ei kirjoittanut positiivista eikä negatiivista arvostelua. Onneksi tämä on pieni osuus riveistä (127 / 515738, eli 0,02 %), joten se ei todennäköisesti vinouta mallia tai tuloksia, mutta et ehkä odottanut arvosteludatan sisältävän rivejä ilman varsinaisia arvosteluja, joten datan tutkiminen tällaisten rivien löytämiseksi on tärkeää.
+   Olet ehkä huomannut, että 127 rivillä sarakkeissa on sekä ”No Negative” että ”No Positive” `Negative_Review` ja `Positive_Review` arvot. Tämä tarkoittaa, että arvostelija antoi hotellille numeerisen arvosanan mutta jätti kirjoittamatta sekä myönteisen että kielteisen arvostelun. Onneksi rivejä on vähän (127 yhteensä 515738 rivistä eli 0,02 %), joten tämä ei luultavasti vääristä malliamme tai tuloksiamme mihinkään suuntaan. Et ehkä kuitenkaan olisi odottanut arvostelutietojoukon sisältävän rivejä, joilla ei ole arvosteluja lainkaan, joten tällaiset rivit kannattaa etsiä tietoja tutkimalla.
 
-Nyt kun olet tutkinut datasetin, voit seuraavassa oppitunnissa suodattaa dataa ja lisätä tunnelman analysoinnin.
+Nyt kun olet tutkinut tietojoukon, suodatat seuraavalla oppitunnilla tiedot ja lisäät niihin tunnesävyn analysointia.
 
 ---
-## 🚀Haaste
+## 🚀 Haaste
 
-Tämä oppitunti osoittaa, kuten aiemmissa oppitunneissa, kuinka kriittistä on ymmärtää oma data ja sen ominaisuudet ennen operaatioiden tekemistä. Erityisesti tekstipohjainen data vaatii huolellista tarkastelua. Kaiva eri tekstipainotteisia datasettejä ja katso, löydätkö alueita, jotka voisivat aiheuttaa vinoutumia tai vääristynyttä tunnelmaa mallissa.
+Tämä oppitunti osoittaa, kuten aiemmilla oppitunneilla näimme, kuinka tärkeää on ymmärtää tietoja ja niiden erityispiirteitä ennen niiden käsittelyä. Erityisesti tekstipohjaisia tietoja on tarkasteltava huolellisesti. Tutki erilaisia paljon tekstiä sisältäviä tietojoukkoja ja selvitä, löydätkö niistä tekijöitä, jotka voivat aiheuttaa vinoumaa tai vääristää mallin tunnesävyä. 
 
-## [Luenton jälkeinen tietovisa](https://ff-quizzes.netlify.app/en/ml/)
+## [Luentoa seuraava tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Kertaus & Itsenäinen opiskelu
+## Kertaus ja itseopiskelu
 
-Suosittelemme [tätä oppimispolkua NLP:stä](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) löytääksesi työkaluja puhe- ja tekstipainotteisten mallien rakentamiseen.
+Suorita [tämä NLP-oppimispolku](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) ja tutustu työkaluihin, joita voit kokeilla puhetta ja tekstiä runsaasti sisältäviä malleja rakentaessasi.
 
-## Tehtävä
+## Tehtävä 
 
 [NLTK](assignment.md)
 

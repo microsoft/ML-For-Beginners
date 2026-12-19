@@ -1,23 +1,23 @@
-[![GitHub license](https://img.shields.io/github/license/microsoft/ML-For-Beginners.svg)](https://github.com/microsoft/ML-For-Beginners/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+[![GitHub-lisenssi](https://img.shields.io/github/license/microsoft/ML-For-Beginners.svg)](https://github.com/microsoft/ML-For-Beginners/blob/main/LICENSE)
+[![GitHub-avustajat](https://img.shields.io/github/contributors/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/graphs/contributors/)
+[![GitHub-ongelmat](https://img.shields.io/github/issues/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/issues/)
+[![GitHubin pull-pyynnöt](https://img.shields.io/github/issues-pr/microsoft/ML-For-Beginners.svg)](https://GitHub.com/microsoft/ML-For-Beginners/pulls/)
+[![Tervetuloa tekemään pull-pyyntöjä](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/microsoft/ML-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ML-For-Beginners/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/microsoft/ML-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ML-For-Beginners/network/)
-[![GitHub stars](https://img.shields.io/github/stars/microsoft/ML-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ML-For-Beginners/stargazers/)
+[![GitHub-seuraajat](https://img.shields.io/github/watchers/microsoft/ML-For-Beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ML-For-Beginners/watchers/)
+[![GitHub-haarat](https://img.shields.io/github/forks/microsoft/ML-For-Beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ML-For-Beginners/network/)
+[![GitHub-tähdet](https://img.shields.io/github/stars/microsoft/ML-For-Beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ML-For-Beginners/stargazers/)
 
 ### 🌐 Monikielinen tuki
 
-#### Tuettuna GitHub Actionin kautta (automaattinen ja aina ajan tasalla)
+#### Käännöksiä ylläpitää [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabia](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgaria](../bg/README.md) | [Burmese (Myanmar)](../my/README.md) | [Kiina (yksinkertaistettu)](../zh-CN/README.md) | [Kiina (perinteinen, Hong Kong)](../zh-HK/README.md) | [Kiina (perinteinen, Macao)](../zh-MO/README.md) | [Kiina (perinteinen, Taiwan)](../zh-TW/README.md) | [Kroatia](../hr/README.md) | [Tsekki](../cs/README.md) | [Tanska](../da/README.md) | [Hollanti](../nl/README.md) | [Viro](../et/README.md) | [Suomi](./README.md) | [Ranska](../fr/README.md) | [Saksa](../de/README.md) | [Kreikka](../el/README.md) | [Heprea](../he/README.md) | [Hindi](../hi/README.md) | [Unkari](../hu/README.md) | [Indonesia](../id/README.md) | [Italia](../it/README.md) | [Japani](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Korea](../ko/README.md) | [Liettua](../lt/README.md) | [Malaiji](../ms/README.md) | [Malaijalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepali](../ne/README.md) | [Nigerian Pidgin](../pcm/README.md) | [Norja](../no/README.md) | [Persia (Farsi)](../fa/README.md) | [Puola](../pl/README.md) | [Portugali (Brasilia)](../pt-BR/README.md) | [Portugali (Portugali)](../pt-PT/README.md) | [Punjab (Gurmukhi)](../pa/README.md) | [Romania](../ro/README.md) | [Venäjä](../ru/README.md) | [Serbia (kyrillinen)](../sr/README.md) | [Slovakki](../sk/README.md) | [Slovenia](../sl/README.md) | [Espanja](../es/README.md) | [Swahili](../sw/README.md) | [Ruotsi](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamili](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Turkki](../tr/README.md) | [Ukraina](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnam](../vi/README.md)
+[arabia](../ar/README.md) | [bengali](../bn/README.md) | [bulgaria](../bg/README.md) | [burma (Myanmar)](../my/README.md) | [kiina (yksinkertaistettu)](../zh-CN/README.md) | [kiina (perinteinen, Hongkong)](../zh-HK/README.md) | [kiina (perinteinen, Macao)](../zh-MO/README.md) | [kiina (perinteinen, Taiwan)](../zh-TW/README.md) | [kroatia](../hr/README.md) | [tšekki](../cs/README.md) | [tanska](../da/README.md) | [hollanti](../nl/README.md) | [viro](../et/README.md) | [suomi](./README.md) | [ranska](../fr/README.md) | [saksa](../de/README.md) | [kreikka](../el/README.md) | [heprea](../he/README.md) | [hindi](../hi/README.md) | [unkari](../hu/README.md) | [indonesia](../id/README.md) | [italia](../it/README.md) | [japani](../ja/README.md) | [kannada](../kn/README.md) | [khmer](../km/README.md) | [korea](../ko/README.md) | [liettua](../lt/README.md) | [malaiji](../ms/README.md) | [malajalam](../ml/README.md) | [marathi](../mr/README.md) | [nepali](../ne/README.md) | [Nigerian pidgin](../pcm/README.md) | [norja](../no/README.md) | [persia (farsi)](../fa/README.md) | [puola](../pl/README.md) | [portugali (Brasilia)](../pt-BR/README.md) | [portugali (Portugali)](../pt-PT/README.md) | [pandžabi (gurmukhi)](../pa/README.md) | [romania](../ro/README.md) | [venäjä](../ru/README.md) | [serbia (kyrillinen)](../sr/README.md) | [slovakki](../sk/README.md) | [sloveeni](../sl/README.md) | [espanja](../es/README.md) | [swahili](../sw/README.md) | [ruotsi](../sv/README.md) | [tagalog (filipino)](../tl/README.md) | [tamili](../ta/README.md) | [telugu](../te/README.md) | [thai](../th/README.md) | [turkki](../tr/README.md) | [ukraina](../uk/README.md) | [urdu](../ur/README.md) | [vietnam](../vi/README.md)
 
-> **Haluatko mieluummin kloonata paikallisesti?**
+> **Kloonaa mieluummin paikallisesti?**
 >
-> Tämä arkisto sisältää yli 50 kieliversiota, mikä lisää latauskoon merkittävästi. Jos haluat kloonata ilman käännöksiä, käytä sparse checkout -toimintoa:
+> Tässä tietovarastossa on yli 50 kielikäännöstä, mikä kasvattaa latauksen kokoa huomattavasti. Voit kloonata tietovaraston ilman käännöksiä käyttämällä harvaa uloskuittausta:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -33,163 +33,191 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Tämä antaa sinulle kaiken tarvittavan kurssin suorittamiseen huomattavasti nopeammalla latauksella.
+> Näin saat kaiken kurssin suorittamiseen tarvittavan paljon nopeammalla latauksella.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
 #### Liity yhteisöömme
 
 [![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/nTYy5BXMWG)](https://discord.gg/nTYy5BXMWG)
 
-Meillä on käynnissä Discordissa sarja "Learn with AI", lue lisää ja liity mukaan osoitteessa [Learn with AI Series](https://aka.ms/learnwithai/discord) ajalla 18.-30. syyskuuta 2025. Saat vinkkejä ja niksejä GitHub Copilotin käytöstä Data Scienticessä.
+# Koneoppimista aloittelijoille – opetussuunnitelma
 
-![Learn with AI series](../../translated_images/fi/3.9b58fd8d6c373c20.webp)
+> 🌍 Matkusta ympäri maailmaa ja tutustu koneoppimiseen eri kulttuurien kautta 🌍
 
-# Koneoppiminen aloittelijoille - Opintokokonaisuus
+Microsoftin Cloud Advocates -tiimi tarjoaa mielellään 12 viikon ja 26 oppitunnin opetussuunnitelman aiheesta **koneoppiminen**. Tällä opetussuunnitelmalla opit, mitä joskus kutsutaan **perinteiseksi koneoppimiseksi**, käyttäen pääasiassa Scikit-learnia kirjastona ja jättäen syväoppimisen käsittelyn meidän [Tekoälyä aloittelijoille -opetussuunnitelmaamme](https://aka.ms/ai4beginners)Yhdistä nämä oppitunnit myös [Data Science for Beginners -opetussuunnitelmaan](https://aka.ms/ds4beginners).!
 
-> 🌍 Matkusta ympäri maailmaa tutkiessamme koneoppimista maailman kulttuurien kautta 🌍
-
-Microsoftin Cloud Advocates tarjoaa 12 viikon, 26 oppitunnin opintokokonaisuuden, joka käsittelee **koneoppimista**. Tässä opintokokonaisuudessa opit niin kutsutusta **klassillisesta koneoppimisesta**, pääasiassa Scikit-learn -kirjastoa käyttäen ja syväoppimista välttäen, josta kerrotaan [AI for Beginners -opintokokonaisuudessa](https://aka.ms/ai4beginners). Yhdistä nämä oppitunnit myös ['Data Science for Beginners' -opintokokonaisuuteemme](https://aka.ms/ds4beginners).
-
-Matkusta kanssamme ympäri maailmaa soveltaen klassisia tekniikoita eri alueiden aineistoihin. Jokaisessa oppitunnissa on ennen ja jälkeen oppitunnin kyselyt, kirjalliset ohjeet oppitunnin suorittamiseksi, ratkaisu, tehtävä ja muuta. Projektipohjainen opetusmetodi antaa mahdollisuuden oppia tekemällä, mikä on todistettu tapa uusien taitojen omaksumiseen.
+Matkusta kanssamme ympäri maailmaa, kun sovellamme näitä perinteisiä tekniikoita eri puolilta maailmaa saatuihin tietoihin. Jokainen oppitunti sisältää ennen oppituntia ja sen jälkeen tehtävät tietovisat, kirjalliset ohjeet oppitunnin suorittamiseen, ratkaisun, tehtävän ja muuta. Projektipohjainen pedagogiikkamme auttaa oppimaan tekemällä – tämä on todistetusti toimiva tapa saada uudet taidot juurtumaan.
 
 **✍️ Suuret kiitokset kirjoittajillemme** Jen Looper, Stephen Howell, Francesca Lazzeri, Tomomi Imura, Cassie Breviu, Dmitry Soshnikov, Chris Noring, Anirban Mukherjee, Ornella Altunyan, Ruth Yakubu ja Amy Boyd
 
 **🎨 Kiitokset myös kuvittajillemme** Tomomi Imura, Dasani Madipalli ja Jen Looper
 
-**🙏 Erityiskiitos 🙏 Microsoft Student Ambassador -kirjoittajille, tarkastajille ja sisällön tekijöille**, erityisesti Rishit Dagli, Muhammad Sakib Khan Inan, Rohan Raj, Alexandru Petrescu, Abhishek Jaiswal, Nawrin Tabassum, Ioan Samuila ja Snigdha Agarwal
+**🙏 Erityiskiitokset Microsoft Student Ambassador -kirjoittajillemme, arvioijillemme ja sisällöntuottajillemme**, erityisesti Rishit Daglille, Muhammad Sakib Khan Inanille, Rohan Rajille, Alexandru Petrescuille, Abhishek Jaiswalille, Nawrin Tabassumille, Ioan Samuilalle ja Snigdha Agarwalille
 
-**🤩 Erityiskiitos Microsoft Student Ambassadors Eric Wanjau, Jasleen Sondhi ja Vidushi Gupta opastamme R-oppitunneille!**
+**🤩 Lisäksi suuret kiitokset Microsoft Student Ambassadoreille Eric Wanjaulle, Jasleen Sondhille ja Vidushi Guptalle R-oppitunneistamme!**
 
-# Aloittaminen
+# Näin pääset alkuun
 
-Noudata näitä ohjeita:
-1. **Forkkaa arkisto**: Klikkaa oikean yläkulman "Fork"-painiketta.
-2. **Kloonaa arkisto**: `git clone https://github.com/microsoft/ML-For-Beginners.git`
+Aloita haarauttamalla ja kloonaamalla kurssi. Jos sinulla on jo Python 3.11 tai uudempi versio, alla olevilla komennoilla luodaan eristetty ympäristö ja asennetaan kurssin paketit.
 
-> 💡 **Nopea aloitusvinkki:** Haluatko aloittaa selaimessa ilman Pythonin asentamista paikallisesti? Käytä [GitHub Codespaces](https://github.com/features/codespaces) -palvelua luodaksesi pilvipohjaisen kehitysympäristön omalle forkillesi. Avaa vihreä **Code**-valikko, valitse **Codespaces** ja luo kooditila; asenna kukin oppitunti vaatimat riippuvuudet tarpeen mukaan.
+1. **Haarauta tietovarasto**: Napsauta tämän sivun oikeassa yläkulmassa olevaa ”Fork”-painiketta.
+2. **Kloonaa haarauttamasi tietovarasto**: Suorita `git clone https://github.com/<your-github-name>/ML-For-Beginners.git`ja sitten `cd ML-For-Beginners`.
+3. **Luo Python-ympäristö** tietovaraston kansiossa:
 
-> [löydä kaikki tämän kurssin lisämateriaalit Microsoft Learnin kokoelmastamme](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+   ```bash
+   python -m venv .venv
+   # Windows PowerShell:
+   .venv\Scripts\Activate.ps1
+   # macOS or Linux:
+   source .venv/bin/activate
+   python -m pip install -r requirements.txt
+   ```
 
-> 🔧 **Tarvitsetko apua?** Katso [Vianmääritysohjeet](TROUBLESHOOTING.md) tavallisten ongelmien ratkaisuksi installaatiossa, asennuksessa ja oppituntien suorittamisessa.
+   Ympäristö pitää kurssin paketit erillään muista Python-projekteista. Voit avata muistikirjat käynnistämällä JupyterLabin komennolla `jupyter lab`. Yksittäisissä oppitunneissa voidaan myös luetella README-tiedostossa tarvittavia lisäpaketteja tai -aineistoja.
+
+Asenna R-oppitunteja varten R ja suorita nämä komennot tietovaraston juurikansiosta R-konsolissa. Pakettien luettelo on sama kuin R:n validointityönkulussa:
+
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+RStudio sisältää Pandocin R Markdown -tiedostojen renderöintiä varten. Jos käytät jotakin muuta editoria, asenna Pandoc [virallisten ohjeiden mukaan](https://pandoc.org/installing.html).
+
+> 💡 **Pikavinkki:** Haluatko aloittaa selaimessa? Käytä [GitHub Codespacesia](https://github.com/features/codespaces) luodaksesi haarautetulle tietovarastollesi pilvipohjaisen kehitysympäristön. Avaa vihreä **Koodi** valikko, valitse **Codespaces**, ja luo codespace. Suorita sen päätteessä komento `python -m pip install -r requirements.txt`; yksittäisissä oppitunneissa voidaan luetella tarvittavia lisäaineistoja tai -paketteja.
+
+> [löydät kaikki kurssin lisäresurssit Microsoft Learn -kokoelmastamme](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+
+> 🔧 **Tarvitsetko apua?** Tutustu [vianmääritysoppaaseemme](TROUBLESHOOTING.md) josta löydät ratkaisuja yleisiin asennukseen, käyttöönottoon ja oppituntien suorittamiseen liittyviin ongelmiin.
 
 
-**[Opiskelijat](https://aka.ms/student-page)** käyttääkseen tätä opintokokonaisuutta, forkkaa koko arkisto omaan GitHub-tiliisi ja suorita harjoitukset itseksesi tai ryhmässä:
+**[Opiskelijat](https://aka.ms/student-page)**, Jos haluat käyttää tätä opetussuunnitelmaa, haarauta koko tietovarasto omalle GitHub-tilillesi ja tee harjoitukset yksin tai ryhmässä:
 
-- Aloita esiluennon kyselyllä.
-- Lue luento ja suorita tehtävät, pysähdy ja pohdi jokaisen osaamisen tarkistuksen kohdalla.
-- Yritä luoda projektit ymmärtämällä oppitunnit sen sijaan, että suoritat valmiin ratkaisukoodin; ratkaisukoodi on kuitenkin saatavilla jokaisen projektilähtöisen oppitunnin `/solution`-kansiossa.
-- Osallistu jälkiluennon kyselyyn.
+- Aloita ennen oppituntia tehtävällä tietovisalla.
+- Lue oppitunti ja tee tehtävät pysähtyen pohtimaan jokaista tiedon tarkistuspistettä.
+- Pyri tekemään projektit ymmärtämällä oppitunnit sen sijaan, että suorittaisit ratkaisukoodin; koodi löytyy kuitenkin kunkin projektipohjaisen oppitunnin `/solution` kansioista.
+- Tee oppitunnin jälkeinen tietovisa.
 - Suorita haaste.
-- Suorita tehtävä.
-- Suorittettuasi oppituntiryhmän, käy [Keskustelualueella](https://github.com/microsoft/ML-For-Beginners/discussions) ja "oppi ääneen" täyttämällä sopiva PAT-arviointilomake. 'PAT' on edistymisarviointityökalu, joka on lomake, jonka täytät edistääksesi oppimistasi. Voit myös kommentoida muiden PAT-lomakkeita, jolloin voimme oppia yhdessä.
+- Tee tehtävä.
+- Kun olet suorittanut oppituntikokonaisuuden, käy [keskustelualueella](https://github.com/microsoft/ML-For-Beginners/discussions) ja ”oppi ääneen” täyttämällä sopiva PAT-arviointirubriikki. PAT eli edistymisen arviointityökalu on rubriikki, jonka täyttämällä edistät oppimistasi. Voit myös reagoida muiden PAT-arviointeihin, jotta voimme oppia yhdessä.
 
-> Syventävään opiskeluun suosittelemme seuraavia [Microsoft Learn](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/k7o7tg1gp306q4?WT.mc_id=academic-77952-leestott) -moduleita ja oppimispolkuja.
+> Suosittelemme jatko-opiskeluun seuraavia [Microsoft Learnin](https://docs.microsoft.com/en-us/users/jenlooper-2911/collections/k7o7tg1gp306q4?WT.mc_id=academic-77952-leestott) moduuleja ja oppimispolkuja.
 
-**Opettajille**, olemme [sisältäneet joitakin ehdotuksia](for-teachers.md) tämän opintokokonaisuuden käytöstä.
-
----
-
-## Videoiden läpikäynti
-
-Osa oppitunneista on saatavilla lyhyinä videoina. Löydät ne upotettuina oppitunteihin tai [ML for Beginners -soittolistalta Microsoft Developer YouTube -kanavalla](https://aka.ms/ml-beginners-videos) klikkaamalla alla olevaa kuvaa.
-
-[![ML for beginners banner](../../translated_images/fi/ml-for-beginners-video-banner.63f694a100034bc6.webp)](https://aka.ms/ml-beginners-videos)
+**Opettajat**, olemme [sisällyttäneet joitakin ehdotuksia](for-teachers.md) tämän opetussuunnitelman käyttöön.
 
 ---
 
-## Tapaa tiimi
+## Videoesittelyt
 
-[![Promo video](../../images/ml.gif)](https://youtu.be/Tj1XWrDSYJU)
+Osa oppitunneista on saatavilla lyhyinä videoina. Löydät ne oppituntien yhteydestä tai [ML for Beginners -soittolistalta Microsoft Developerin YouTube-kanavalta](https://aka.ms/ml-beginners-videos) napsauttamalla alla olevaa kuvaa.
 
-**Gif tekijä** [Mohit Jaisal](https://linkedin.com/in/mohitjaisal)
+[![Koneoppimista aloittelijoille -banneri](../../translated_images/fi/ml-for-beginners-video-banner.63f694a100034bc6.webp)](https://aka.ms/ml-beginners-videos)
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsellaksesi videon projektista ja sen tekijöistä!
+---
+
+## Tutustu tiimiin
+
+[![Mainosvideo](../../images/ml.gif)](https://youtu.be/Tj1XWrDSYJU)
+
+**GIF-kuvan tekijä** [Mohit Jaisal](https://linkedin.com/in/mohitjaisal)
+
+> 🎥 Napsauta yllä olevaa kuvaa, niin näet videon projektista ja sen tekijöistä!
 
 ---
 
 ## Pedagogiikka
 
-Olemme valinneet kaksi pedagogista periaatetta tämän opintokokonaisuuden rakentamiseen: sen tulee olla käytännönläheinen **projektipohjainen** ja sisältää **säännöllisiä kyselyjä**. Lisäksi opintokokonaisuudessa on yhteinen **teema** liittämään kokonaisuus yhteen.
+Olemme valinneet tätä opetussuunnitelmaa laatiessamme kaksi pedagogista periaatetta: varmistaa, että opiskelu on käytännönläheistä **ja projektipohjaista** sekä että siihen sisältyy **usein toistuvia tietovisoja**. Lisäksi tällä opetussuunnitelmalla on yhteinen **teema** joka sitoo sen yhteen.
 
-Varmistamalla, että sisältö vastaa projekteja, prosessi on opiskelijoille mielekkäämpi ja käsitteiden omaksuminen tehostuu. Lisäksi matalan panoksen kysely ennen luentoa suuntaa opiskelijan huomion oppimiseen, kun jälkiluennon kysely vahvistaa opitut asiat. Tämä opintokokonaisuus on suunniteltu joustavaksi ja hauskaksi ja se voidaan suorittaa kokonaan tai osissa. Projektit alkavat pieninä ja kasvavat monimutkaisemmiksi 12 viikon syklin lopussa. Tämä opintokokonaisuus sisältää myös jälkisanat koneoppimisen käytännön sovelluksista, joita voi käyttää lisäpisteinä tai keskustelun pohjana.
+Kun sisältö kytkeytyy projekteihin, oppiminen kiinnostaa opiskelijoita enemmän ja käsitteet jäävät paremmin mieleen. Lisäksi ennen oppituntia tehtävä vähäpanoksinen tietovisa auttaa suuntaamaan opiskelijan ajatukset opittavaan aiheeseen, ja toinen tietovisa oppitunnin jälkeen vahvistaa oppimista entisestään. Tämä opetussuunnitelma on suunniteltu joustavaksi ja hauskaksi, ja sen voi suorittaa kokonaan tai osittain. Projektit alkavat pienimuotoisina ja muuttuvat yhä monimutkaisemmiksi 12 viikon jakson loppua kohti. Opetussuunnitelmaan sisältyy myös jälkikirjoitus koneoppimisen tosielämän sovelluksista, joita voi käyttää lisäpisteitä tuovana tehtävänä tai keskustelun pohjana.
 
-> Löydät [käyttäytymissäännöt](CODE_OF_CONDUCT.md), [osallistumisohjeet](CONTRIBUTING.md), [käännökset](..) ja [vianmäärityksen](TROUBLESHOOTING.md) ohjeet. Otamme mielellämme vastaan rakentavaa palautetta!
+> Tutustu [toimintaohjeeseemme](CODE_OF_CONDUCT.md), [osallistumisesta](CONTRIBUTING.md), [ja käännöksistä](..)sekä [vianmääritysohjeisiin](TROUBLESHOOTING.md) ja anna mielellään rakentavaa palautetta!
 
 ## Jokainen oppitunti sisältää
 
-- valinnaisen luonnosmuistiinpanon
+- valinnaisen kuvitellun muistiinpanon
 - valinnaisen lisävideon
-- videoiden läpikäynnin (vain joissain oppitunneissa)
-- [esiluennon alkulämmittelykyselyn](https://ff-quizzes.netlify.app/en/ml/)
+- videoesittelyn (vain joissakin oppitunneissa)
+- [ennen oppituntia tehtävän lämmittelyvisan](https://ff-quizzes.netlify.app/en/ml/)
 - kirjallisen oppitunnin
 - projektipohjaisissa oppitunneissa vaiheittaiset ohjeet projektin rakentamiseen
-- tietämystarkistukset
+- tiedon tarkistuspisteitä
 - haasteen
 - lisälukemista
 - tehtävän
-- [jälkiluennon kyselyn](https://ff-quizzes.netlify.app/en/ml/)
+- [oppitunnin jälkeisen tietovisan](https://ff-quizzes.netlify.app/en/ml/)
 
-> **Huomio kielistä**: Nämä oppitunnit on pääasiassa kirjoitettu Pythonilla, mutta moni on saatavilla myös R-kielellä. Suorittaaksesi R-oppitunnin, mene `/solution`-kansioon ja etsi sieltä R-oppitunnit. Niissä on .rmd-pääte, joka kuvaa **R Markdown** -tiedostoa, joka on yksinkertaisesti määriteltynä `koodilohkojen` (R:n tai muiden kielten) ja `YAML-otsikon` (joka ohjaa tulosteen muotoilua kuten PDF) yhdistelmä Markdown-dokumentissa. Se toimii erinomaisena kirjoitusalustana data science -tehtäviin, koska se mahdollistaa koodisi, sen tulosteet ja ajatuksesi kirjoittamisen Markdown-muodossa. Lisäksi R Markdown -dokumentit voidaan tuottaa PDF-, HTML- tai Word-muotoisina.
+> **Huomautus kielistä**: Nämä oppitunnit on kirjoitettu pääasiassa Pythonilla, mutta monista on saatavilla myös R-versio. Suorittaaksesi R-oppitunnin siirry `/solution` kansioon ja etsi R-oppitunnit. Niiden tiedostotunniste on .rmd, joka tarkoittaa **R Markdown** tiedostoa, jonka voi määritellä yksinkertaisesti niin, että se sisältää `code chunks` (R-koodia tai muita kieliä) sekä `YAML header` (ohjeet tulosteiden, kuten PDF:n, muotoiluun) asiakirjassa `Markdown document`. Siksi se on esimerkillinen tietojenkäsittelytieteen kirjoituskehys, sillä sen avulla voit yhdistää koodisi, sen tulosteet ja ajatuksesi kirjoittamalla ne Markdown-muodossa. Lisäksi R Markdown -asiakirjat voidaan muuntaa tulostemuotoihin, kuten PDF-, HTML- tai Word-muotoon.
 
-> **Huomio kyselyistä**: Kaikki kyselyt löytyvät [Quiz App -kansiosta](../../quiz-app), yhteensä 52 kyselyä kolmella kysymyksellä kukin. Ne on linkitetty oppitunneissa, mutta kyselyappia voi ajaa myös paikallisesti; noudata `quiz-app`-kansion ohjeita paikalliseen isännöintiin tai julkaisuun Azureen.
+> **Huomautus tietovisoista**: Kaikki tietovisat ovat kansiossa [Quiz App -kansio](../../quiz-app), ja niitä on yhteensä 52, kussakin kolme kysymystä. Niihin on linkit oppitunneilla, mutta tietovisapalvelua voi käyttää paikallisesti; seuraa `quiz-app` kansion ohjeita palvelun isännöimiseen paikallisesti tai käyttöönottoon Azuressa.
 
-| Oppitunnin numero |                             Aihe                              |                   Oppituntiryhmä                   | Oppimistavoitteet                                                                                                             |                                                              Linkitetty oppitunti                                                               |                        Kirjoittaja                        |
+| Oppitunnin numero |                             Aihe                              |                   Oppituntiryhmä                   | Oppimistavoitteet                                                                                                             |                                                              Linkitetty oppitunti                                                               |                        Tekijä                        |
 | :-----------: | :------------------------------------------------------------: | :-------------------------------------------------: | ------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------: |
-|      01       |                Johdatus koneoppimiseen                |      [Introduction](1-Introduction/README.md)       | Opettele koneoppimisen peruskäsitteet                                                                                |                                             [Lesson](1-Introduction/1-intro-to-ML/README.md)                                             |                       Muhammad                       |
-|      02       |                Koneoppimisen historia                 |      [Introduction](1-Introduction/README.md)       | Opi tämän alan taustalla oleva historia                                                                                         |                                            [Lesson](1-Introduction/2-history-of-ML/README.md)                                            |                     Jen and Amy                      |
-|      03       |                 Oikeudenmukaisuus ja koneoppiminen                  |      [Introduction](1-Introduction/README.md)       | Mitkä ovat tärkeät filosofiset kysymykset oikeudenmukaisuudesta, jotka opiskelijoiden tulisi ottaa huomioon rakentaessaan ja soveltaessaan ML-malleja? |                                              [Lesson](1-Introduction/3-fairness/README.md)                                               |                        Tomomi                        |
-|      04       |                Koneoppimisen tekniikat                 |      [Introduction](1-Introduction/README.md)       | Mitä tekniikoita ML-tutkijat käyttävät rakentaakseen ML-malleja?                                                                       |                                          [Lesson](1-Introduction/4-techniques-of-ML/README.md)                                           |                    Chris and Jen                     |
-|      05       |                   Johdatus regressioon                   |        [Regression](2-Regression/README.md)         | Aloita Pythonin ja Scikit-learnin käytöllä regressiomalleihin                                                                  |         [Python](2-Regression/1-Tools/README.md) • [R](../../2-Regression/1-Tools/solution/R/lesson_1.html)         |      Jen • Eric Wanjau       |
-|      06       |                Pohjois-Amerikan kurpitsahinnat 🎃                |        [Regression](2-Regression/README.md)         | Visualisoi ja siivoa data ML-valmistelua varten                                                                                  |          [Python](2-Regression/2-Data/README.md) • [R](../../2-Regression/2-Data/solution/R/lesson_2.html)          |      Jen • Eric Wanjau       |
-|      07       |                Pohjois-Amerikan kurpitsahinnat 🎃                |        [Regression](2-Regression/README.md)         | Rakenna lineaarisia ja polynomisia regressiomalleja                                                                                   |        [Python](2-Regression/3-Linear/README.md) • [R](../../2-Regression/3-Linear/solution/R/lesson_3.html)        |      Jen ja Dmitry • Eric Wanjau       |
-|      08       |                Pohjois-Amerikan kurpitsahinnat 🎃                |        [Regression](2-Regression/README.md)         | Rakenna logistisen regression malli                                                                                               |     [Python](2-Regression/4-Logistic/README.md) • [R](../../2-Regression/4-Logistic/solution/R/lesson_4.html)      |      Jen • Eric Wanjau       |
-|      09       |                          Web-sovellus 🔌                          |           [Web App](3-Web-App/README.md)            | Rakenna web-sovellus käyttämään koulutettua malliasi                                                                                       |                                                 [Python](3-Web-App/1-Web-App/README.md)                                                  |                         Jen                          |
-|      10       |                 Johdatus luokitteluun                 |    [Classification](4-Classification/README.md)     | Siivoa, valmistele ja visualisoi dataasi; johdatus luokitteluun                                                            | [Python](4-Classification/1-Introduction/README.md) • [R](../../4-Classification/1-Introduction/solution/R/lesson_10.html)  | Jen ja Cassie • Eric Wanjau |
-|      11       |             Herkulliset aasialaiset ja intialaiset ruoat 🍜             |    [Classification](4-Classification/README.md)     | Johdatus luokittelijoihin                                                                                                     | [Python](4-Classification/2-Classifiers-1/README.md) • [R](../../4-Classification/2-Classifiers-1/solution/R/lesson_11.html) | Jen ja Cassie • Eric Wanjau |
-|      12       |             Herkulliset aasialaiset ja intialaiset ruoat 🍜             |    [Classification](4-Classification/README.md)     | Lisää luokittelijoita                                                                                                                | [Python](4-Classification/3-Classifiers-2/README.md) • [R](../../4-Classification/3-Classifiers-2/solution/R/lesson_12.html) | Jen ja Cassie • Eric Wanjau |
-|      13       |             Herkulliset aasialaiset ja intialaiset ruoat 🍜             |    [Classification](4-Classification/README.md)     | Rakenna suosittelija web-sovellus mallisi avulla                                                                                    |                                              [Python](4-Classification/4-Applied/README.md)                                              |                         Jen                          |
-|      14       |                   Johdatus klusterointiin                   |        [Clustering](5-Clustering/README.md)         | Siivoa, valmistele ja visualisoi dataasi; johdatus klusterointiin                                                                |         [Python](5-Clustering/1-Visualize/README.md) • [R](../../5-Clustering/1-Visualize/solution/R/lesson_14.html)         |      Jen • Eric Wanjau       |
-|      15       |              Tutki nigerialaista musiikkimakua 🎧              |        [Clustering](5-Clustering/README.md)         | Tutki K-Means klusterointimenetelmää                                                                                           |           [Python](5-Clustering/2-K-Means/README.md) • [R](../../5-Clustering/2-K-Means/solution/R/lesson_15.html)           |      Jen • Eric Wanjau       |
-|      16       |        Johdatus luonnollisen kielen käsittelyyn ☕️         |   [Natural language processing](6-NLP/README.md)    | Opi NLP:n perusteet rakentamalla yksinkertainen botti                                                                             |                                             [Python](6-NLP/1-Introduction-to-NLP/README.md)                                              |                       Stephen                        |
-|      17       |                      Yleiset NLP-tehtävät ☕️                      |   [Natural language processing](6-NLP/README.md)    | Syvennä NLP-tietämystäsi ymmärtämällä yleiset tehtävät, joita tarvitaan kielellisten rakenteiden käsittelyssä                          |                                                    [Python](6-NLP/2-Tasks/README.md)                                                     |                       Stephen                        |
-|      18       |             Käännös ja tunnesisällön analyysi ♥️              |   [Natural language processing](6-NLP/README.md)    | Käännös ja tunteiden analyysi Jane Austenin avulla                                                                             |                                            [Python](6-NLP/3-Translation-Sentiment/README.md)                                             |                       Stephen                        |
-|      19       |                  Euroopan romanttiset hotellit ♥️                  |   [Natural language processing](6-NLP/README.md)    | Tunnesisällön analyysi hotelliarvosteluilla 1                                                                                         |                                               [Python](6-NLP/4-Hotel-Reviews-1/README.md)                                                |                       Stephen                        |
-|      20       |                  Euroopan romanttiset hotellit ♥️                  |   [Natural language processing](6-NLP/README.md)    | Tunnesisällön analyysi hotelliarvosteluilla 2                                                                                         |                                               [Python](6-NLP/5-Hotel-Reviews-2/README.md)                                                |                       Stephen                        |
-|      21       |            Johdatus aikasarjaennusteisiin             |        [Time series](7-TimeSeries/README.md)        | Johdatus aikasarjaennusteisiin                                                                                         |                                             [Python](7-TimeSeries/1-Introduction/README.md)                                              |                      Francesca                       |
-|      22       | ⚡️ Maailman sähkönkulutus ⚡️ - aikasarjaennuste ARIMAlla |        [Time series](7-TimeSeries/README.md)        | Aikasarjaennuste ARIMAlla                                                                                              |                                                 [Python](7-TimeSeries/2-ARIMA/README.md)                                                 |                      Francesca                       |
-|      23       |  ⚡️ Maailman sähkönkulutus ⚡️ - aikasarjaennuste SVR:llä  |        [Time series](7-TimeSeries/README.md)        | Aikasarjaennuste Support Vector Regressorin avulla                                                                           |                                                  [Python](7-TimeSeries/3-SVR/README.md)                                                  |                       Anirban                        |
-|      24       |             Johdatus vahvistusoppimiseen             | [Reinforcement learning](8-Reinforcement/README.md) | Johdatus vahvistusoppimiseen Q-Learningin avulla                                                                          |                                             [Python](8-Reinforcement/1-QLearning/README.md)                                              |                        Dmitry                        |
-|      25       |                 Auta Peteriä välttämään susi! 🐺                  | [Reinforcement learning](8-Reinforcement/README.md) | Vahvistusoppimisen Gym                                                                                                      |                                                [Python](8-Reinforcement/2-Gym/README.md)                                                 |                        Dmitry                        |
-|  Jälkikirjoitus   |            Todelliset ML-skenaariot ja sovellukset            |      [ML in the Wild](9-Real-World/README.md)       | Mielenkiintoisia ja valaisevia todellisen maailman sovelluksia klassisesta ML:stä                                                               |                                             [Lesson](9-Real-World/1-Applications/README.md)                                              |                         Tiimi                         |
-|  Jälkikirjoitus   |            Mallin virheenkorjaus ML:ssä RAI-hallintapaneelin avulla            |      [ML in the Wild](9-Real-World/README.md)       | Mallin virheenkorjaus koneoppimisessa käyttäen Responsible AI -hallintapaneelin komponentteja                                                              |                                             [Lesson](9-Real-World/2-Debugging-ML-Models/README.md)                                              |                     Ruth Yakubu                      |
+|      01       |                Koneoppimisen esittely                |      [Johdanto](1-Introduction/README.md)       | Tutustu koneoppimisen peruskäsitteisiin                                                                                |                                             [Oppitunti](1-Introduction/1-intro-to-ML/README.md)                                             |                       Muhammad                       |
+|      02       |                Koneoppimisen historia                 |      [Johdanto](1-Introduction/README.md)       | Tutustu alan historiaan                                                                                         |                                            [Oppitunti](1-Introduction/2-history-of-ML/README.md)                                            |                     Jen ja Amy                      |
+|      03       |                 Oikeudenmukaisuus ja koneoppiminen                  |      [Johdanto](1-Introduction/README.md)       | Mitkä ovat oikeudenmukaisuuteen liittyvät tärkeät filosofiset kysymykset, joita opiskelijoiden tulisi pohtia koneoppimismalleja rakentaessaan ja soveltaessaan? |                                              [Oppitunti](1-Introduction/3-fairness/README.md)                                               |                        Tomomi                        |
+|      04       |                Koneoppimisen tekniikat                 |      [Johdanto](1-Introduction/README.md)       | Mitä tekniikoita koneoppimisen tutkijat käyttävät koneoppimismallien rakentamiseen?                                                                       |                                          [Oppitunti](1-Introduction/4-techniques-of-ML/README.md)                                           |                    Chris ja Jen                     |
+|      05       |                   Regressioesittely                   |        [Regressio](2-Regression/README.md)         | Aloita Pythonin ja Scikit-learnin käyttö regressiomalleissa                                                                  |         [Python](2-Regression/1-Tools/README.md) • [R](../../2-Regression/1-Tools/solution/R/lesson_1.html)         |      Jen • Eric Wanjau       |
+|      06       |                Pohjois-Amerikan kurpitsan hinnat 🎃                |        [Regressio](2-Regression/README.md)         | Visualisoi ja siivoa data koneoppimista varten                                                                                  |          [Python](2-Regression/2-Data/README.md) • [R](../../2-Regression/2-Data/solution/R/lesson_2.html)          |      Jen • Eric Wanjau       |
+|      07       |                Pohjois-Amerikan kurpitsan hinnat 🎃                |        [Regressio](2-Regression/README.md)         | Rakenna lineaarisia ja polynomisia regressiomalleja                                                                                   |        [Python](2-Regression/3-Linear/README.md) • [R](../../2-Regression/3-Linear/solution/R/lesson_3.html)        |      Jen ja Dmitry • Eric Wanjau       |
+|      08       |                Pohjois-Amerikan kurpitsan hinnat 🎃                |        [Regressio](2-Regression/README.md)         | Rakenna logistinen regressiomalli                                                                                               |     [Python](2-Regression/4-Logistic/README.md) • [R](../../2-Regression/4-Logistic/solution/R/lesson_4.html)      |      Jen • Eric Wanjau       |
+|      09       |                          Verkkosovellus 🔌                          |           [Verkkosovellus](3-Web-App/README.md)            | Rakenna verkkosovellus koulutetun mallisi käyttöön                                                                                       |                                                 [Python](3-Web-App/1-Web-App/README.md)                                                  |                         Jen                          |
+|      10       |                 Luokittelun esittely                 |    [Luokittelu](4-Classification/README.md)     | Siivoa, esikäsittele ja visualisoi dataasi; luokittelun esittely                                                            | [Python](4-Classification/1-Introduction/README.md) • [R](../../4-Classification/1-Introduction/solution/R/lesson_10.html)  | Jen ja Cassie • Eric Wanjau |
+|      11       |             Herkullisia aasialaisia ja intialaisia ruokia 🍜             |    [Luokittelu](4-Classification/README.md)     | Luokittelijoiden esittely                                                                                                     | [Python](4-Classification/2-Classifiers-1/README.md) • [R](../../4-Classification/2-Classifiers-1/solution/R/lesson_11.html) | Jen ja Cassie • Eric Wanjau |
+|      12       |             Herkullisia aasialaisia ja intialaisia ruokia 🍜             |    [Luokittelu](4-Classification/README.md)     | Lisää luokittelijoita                                                                                                                | [Python](4-Classification/3-Classifiers-2/README.md) • [R](../../4-Classification/3-Classifiers-2/solution/R/lesson_12.html) | Jen ja Cassie • Eric Wanjau |
+|      13       |             Herkullisia aasialaisia ja intialaisia ruokia 🍜             |    [Luokittelu](4-Classification/README.md)     | Rakenna mallisi avulla suosittelijan verkkosovellus                                                                                    |                                              [Python](4-Classification/4-Applied/README.md)                                              |                         Jen                          |
+|      14       |                   Klusteroinnin esittely                   |        [Klusterointi](5-Clustering/README.md)         | Siivoa, esikäsittele ja visualisoi dataasi; klusteroinnin esittely                                                                |         [Python](5-Clustering/1-Visualize/README.md) • [R](../../5-Clustering/1-Visualize/solution/R/lesson_14.html)         |      Jen • Eric Wanjau       |
+|      15       |              Nigerialaisten musiikkimakujen tutkiminen 🎧              |        [Klusterointi](5-Clustering/README.md)         | Tutustu K-Means-klusterointimenetelmään                                                                                           |           [Python](5-Clustering/2-K-Means/README.md) • [R](../../5-Clustering/2-K-Means/solution/R/lesson_15.html)           |      Jen • Eric Wanjau       |
+|      16       |        Luonnollisen kielen käsittelyn esittely ☕️         |   [Luonnollisen kielen käsittely](6-NLP/README.md)    | Tutustu NLP:n perusteisiin rakentamalla yksinkertainen botti                                                                             |                                             [Python](6-NLP/1-Introduction-to-NLP/README.md)                                              |                       Stephen                        |
+|      17       |                      Yleiset NLP-tehtävät ☕️                      |   [Luonnollisen kielen käsittely](6-NLP/README.md)    | Syvennä NLP-osaamistasi tutustumalla yleisiin tehtäviin, joita tarvitaan kielen rakenteiden käsittelyssä                          |                                                    [Python](6-NLP/2-Tasks/README.md)                                                     |                       Stephen                        |
+|      18       |             Kääntäminen ja mielipideanalyysi ♥️              |   [Luonnollisen kielen käsittely](6-NLP/README.md)    | Kääntäminen ja mielipideanalyysi Jane Austenin avulla                                                                             |                                            [Python](6-NLP/3-Translation-Sentiment/README.md)                                             |                       Stephen                        |
+|      19       |                  Euroopan romanttiset hotellit ♥️                  |   [Luonnollisen kielen käsittely](6-NLP/README.md)    | Mielipideanalyysi hotelliarvosteluista 1                                                                                         |                                               [Python](6-NLP/4-Hotel-Reviews-1/README.md)                                                |                       Stephen                        |
+|      20       |                  Euroopan romanttiset hotellit ♥️                  |   [Luonnollisen kielen käsittely](6-NLP/README.md)    | Mielipideanalyysi hotelliarvosteluista 2                                                                                         |                                               [Python](6-NLP/5-Hotel-Reviews-2/README.md)                                                |                       Stephen                        |
+|      21       |            Aikasarjaennustamisen esittely             |        [Aikasarjat](7-TimeSeries/README.md)        | Aikasarjaennustamisen esittely                                                                                         |                                             [Python](7-TimeSeries/1-Introduction/README.md)                                              |                      Francesca                       |
+|      22       | ⚡️ Maailman sähkönkulutus ⚡️ – aikasarjaennustaminen ARIMA-menetelmällä |        [Aikasarjat](7-TimeSeries/README.md)        | Aikasarjaennustaminen ARIMA-menetelmällä                                                                                              |                                                 [Python](7-TimeSeries/2-ARIMA/README.md)                                                 |                      Francesca                       |
+|      23       |  ⚡️ Maailman sähkönkulutus ⚡️ – aikasarjaennustaminen SVR-menetelmällä  |        [Aikasarjat](7-TimeSeries/README.md)        | Aikasarjaennustaminen Support Vector Regressorilla                                                                           |                                                  [Python](7-TimeSeries/3-SVR/README.md)                                                  |                       Anirban                        |
+|      24       |             Vahvistusoppimisen esittely             | [Vahvistusoppiminen](8-Reinforcement/README.md) | Vahvistusoppimisen esittely Q-Learningin avulla                                                                          |                                             [Python](8-Reinforcement/1-QLearning/README.md)                                              |                        Dmitry                        |
+|      25       |                 Auta Peteriä välttämään susi! 🐺                  | [Vahvistusoppiminen](8-Reinforcement/README.md) | Vahvistusoppiminen Gymnasiumilla                                                                                           |                                                [Python](8-Reinforcement/2-Gym/README.md)                                                 |                        Dmitry                        |
+|  Jälkisana   |            Koneoppiminen tosielämässä: tilanteet ja sovellukset            |      [Koneoppiminen käytännössä](9-Real-World/README.md)       | Mielenkiintoisia ja valaisevia klassisen koneoppimisen tosielämän sovelluksia                                                               |                                             [Oppitunti](9-Real-World/1-Applications/README.md)                                              |                         Tiimi                         |
+|  Jälkisana   |            Mallien virheenkorjaus koneoppimisessa RAI-koontinäytön avulla            |      [Koneoppiminen käytännössä](9-Real-World/README.md)       | Mallien virheenkorjaus koneoppimisessa Responsible AI -koontinäytön komponenteilla                                                              |                                             [Oppitunti](9-Real-World/2-Debugging-ML-Models/README.md)                                              |                     Ruth Yakubu                      |
 
-> [löydä kaikki lisäresurssit tälle kurssille Microsoft Learn -kokoelmastamme](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+> [Löydät kaikki kurssin lisäresurssit Microsoft Learn -kokoelmastamme](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
 
 ## Offline-käyttö
 
-Voit käyttää tätä dokumentaatiota offline-tilassa käyttämällä [Docsifya](https://docsify.js.org/#/). Tehdä fork tämän repositorion, [asennat Docsifyn](https://docsify.js.org/#/quickstart) paikalliselle koneellesi ja kirjoita sitten tämän repositorion juurikansiossa `docsify serve`. Sivusto on käytettävissä portissa 3000 paikallisella koneellasi: `localhost:3000`.
+Voit käyttää tätä dokumentaatiota offline-tilassa [Docsify](https://docsify.js.org/#/). Haarauta tämä repositorio, [asenna Docsify](https://docsify.js.org/#/quickstart) paikalliselle koneellesi ja kirjoita sitten tämän repositorion juurikansiossa `docsify serve`. Sivusto tarjotaan localhostin portissa 3000: `localhost:3000`.
 
-## PDF:t
+## PDF-tiedostot
 
-Löydät opetussuunnitelman PDF-version linkkeineen [täältä](https://microsoft.github.io/ML-For-Beginners/pdf/readme.pdf).
+Lataa [opetussuunnitelma PDF-tiedostona linkkeineen](https://microsoft.github.io/ML-For-Beginners/pdf/readme.pdf).
+
+Voit luoda oman kopion englanninkielisistä oppitunneista asentamalla [Node.js](https://nodejs.org/) version 22 tai uudemman sekä Google Chromen tai Microsoft Edgen. Suorita sitten nämä komennot tämän repositorion juurikansiossa:
+
+```bash
+npm ci
+npm run convert
+```
+
+PDF-tiedosto tallennetaan nimellä `pdf/readme.pdf` ja sen oppituntijärjestys vastaa tiedostossa `docs/_sidebar.md`määritettyä järjestystä. Jos haluat käyttää muuta Chromium-pohjaista selainta, määritä `PDF_BROWSER_PATH` ympäristömuuttujaksi sen ohjelmatiedosto.
 
 
-## 🎒 Muut kurssit 
+## 🎒 Muita kursseja 
 
 Tiimimme tuottaa myös muita kursseja! Tutustu:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j Aloittelijoille](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js Aloittelijoille](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain Aloittelijoille](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j aloittelijoille](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js aloittelijoille](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain aloittelijoille](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
 ### Azure / Edge / MCP / Agentit
-[![AZD Aloittelijoille](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![Edge AI Aloittelijoille](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![MCP Aloittelijoille](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI Agentit Aloittelijoille](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![AZD aloittelijoille](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Edge-tekoäly aloittelijoille](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![MCP aloittelijoille](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tekoälyagentit aloittelijoille](https://img.shields.io/badge/AI%20Agents%20for%20Beginners-00C49A?style=for-the-badge&labelColor=E5E7EB&color=00C49A)](https://github.com/microsoft/ai-agents-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
@@ -201,48 +229,48 @@ Tiimimme tuottaa myös muita kursseja! Tutustu:
 
 ---
  
-### Ydinkoulutus
-[![ML aloittelijoille](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
-[![Data Science aloittelijoille](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
-[![AI aloittelijoille](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
+### Perusopinnot
+[![Koneoppiminen aloittelijoille](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Datatiede aloittelijoille](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
+[![Tekoäly aloittelijoille](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Kyberturvallisuus aloittelijoille](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
-[![Web-kehitys aloittelijoille](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
-[![IoT aloittelijoille](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
+[![Verkkokehitys aloittelijoille](https://img.shields.io/badge/Web%20Dev%20for%20Beginners-EC4899?style=for-the-badge&labelColor=E5E7EB&color=EC4899)](https://aka.ms/webdev-beginners?WT.mc_id=academic-105485-koreyst)
+[![Esineiden internet aloittelijoille](https://img.shields.io/badge/IoT%20for%20Beginners-14B8A6?style=for-the-badge&labelColor=E5E7EB&color=14B8A6)](https://aka.ms/iot-beginners?WT.mc_id=academic-105485-koreyst)
 [![XR-kehitys aloittelijoille](https://img.shields.io/badge/XR%20Development%20for%20Beginners-38BDF8?style=for-the-badge&labelColor=E5E7EB&color=38BDF8)](https://github.com/microsoft/xr-development-for-beginners?WT.mc_id=academic-105485-koreyst)
 
 ---
  
 ### Copilot-sarja
-[![Copilot tekoälypariohjelmointiin](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
-[![Copilot C#/.NET:lle](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Copilot Seikkailu](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Copilot tekoälyavusteiseen pariohjelmointiin](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
+[![Copilot-seikkailu](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## Apua saamaan
+## Ohjeen saaminen
 
-Jos jäät jumiin tai sinulla on kysyttävää koneoppimisen opiskelussa tai tekoälysovellusten rakentamisessa, älä huoli — apua on saatavilla.
+Jos jäät jumiin tai sinulla on kysyttävää koneoppimisen opiskelusta tai tekoälysovellusten rakentamisesta, älä huoli — apua on saatavilla.
 
 Voit liittyä keskusteluihin muiden oppijoiden ja kehittäjien kanssa, esittää kysymyksiä ja jakaa ideoitasi yhteisön kanssa.
 
-- Liity yhteisöön esittääksesi kysymyksiä ja oppiaksesi muiden kanssa
-- Keskustele koneoppimisen käsitteistä ja projektin ideoista
+- Liity yhteisöön esittääksesi kysymyksiä ja oppiaksesi yhdessä muiden kanssa
+- Keskustele koneoppimisen käsitteistä ja projekti-ideoista
 - Saat ohjausta kokeneilta kehittäjiltä
 
-Tukevan yhteisön tarjoama tuki on loistava tapa kehittää taitojasi ja ratkaista ongelmia nopeammin.
+Kannustava yhteisö on loistava tapa kehittää taitojasi ja ratkaista ongelmia nopeammin.
 
-[Microsoft Foundry Discord Community](https://discord.gg/nTYy5BXMWG)
+[Microsoft Foundry Discord -yhteisö](https://discord.gg/nTYy5BXMWG)
 
-Jos kohtaat bugeja, virheitä tai sinulla on parannusehdotuksia, voit myös avata **Issue**-kohdan tässä repossa ongelman raportoimiseksi.
+Jos kohtaat ohjelmointivirheitä tai muita virheitä tai sinulla on parannusehdotuksia, voit myös avata **ongelmailmoituksen** tässä repositoriossa.
 
-Tuotepalautetta varten tai etsiäksesi olemassa olevia yhteisöpostauksia, käy Kehittäjäfoorumilla:
+Jos haluat antaa palautetta tuotteesta tai etsiä aiempia yhteisöjulkaisuja, käy Developer Forumissa:
 
 [![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Microsoft_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
-## Lisäopiskeluvinkkejä
+## Lisää oppimisvinkkejä
 
-- Käy läpi muistiinpanot jokaisen oppitunnin jälkeen paremman ymmärtämisen saavuttamiseksi.
+- Kertaa muistiinpanot jokaisen oppitunnin jälkeen, jotta ymmärrät asiat paremmin.
 - Harjoittele algoritmien toteuttamista itse.
-- Tutki todellisia datasettejä oppimiisi käsitteisiin perustuen.
+- Tutki tosielämän tietojoukkoja opittuja käsitteitä hyödyntäen.
 
 ---
 

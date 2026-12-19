@@ -1,32 +1,32 @@
-# Tidsserieforudsigelse med Support Vector Regressor
+# Tidsserieprognoser med Support Vector Regressor
 
-I den forrige lektion lærte du, hvordan man bruger ARIMA-modellen til at lave tidsserieforudsigelser. Nu skal du se på Support Vector Regressor-modellen, som er en regressionsmodel, der bruges til at forudsige kontinuerlige data.
+I den forrige lektion lærte du at bruge ARIMA-modellen til at lave tidsserieprognoser. Nu skal du se nærmere på Support Vector Regressor-modellen, som er en regressionsmodel, der bruges til at forudsige kontinuerlige data.
 
-## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/) 
+## [Quiz før lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Introduktion
 
-I denne lektion vil du opdage en specifik måde at bygge modeller med [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) til regression, eller **SVR: Support Vector Regressor**. 
+I denne lektion lærer du en bestemt måde at bygge modeller med [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) til regression, eller **SVR: Support Vector Regressor**. 
 
-### SVR i konteksten af tidsserier [^1]
+### SVR i forbindelse med tidsserier [^1]
 
-Før du forstår vigtigheden af SVR i tidsserieforudsigelse, er her nogle af de vigtige begreber, du skal kende:
+Før du forstår, hvorfor SVR er vigtig til tidsserieprognoser, er her nogle af de vigtige begreber, du skal kende:
 
-- **Regression:** En superviseret læringsteknik til at forudsige kontinuerlige værdier ud fra et givet sæt input. Ideen er at tilpasse en kurve (eller linje) i funktionsrummet, der har det maksimale antal datapunkter. [Klik her](https://en.wikipedia.org/wiki/Regression_analysis) for mere information.
-- **Support Vector Machine (SVM):** En type superviseret maskinlæringsmodel, der bruges til klassifikation, regression og detektion af outliers. Modellen er et hyperplan i funktionsrummet, som i tilfælde af klassifikation fungerer som en grænse, og i tilfælde af regression fungerer som den bedst tilpassede linje. I SVM bruges en Kernel-funktion generelt til at transformere datasættet til et rum med et højere antal dimensioner, så de kan adskilles lettere. [Klik her](https://en.wikipedia.org/wiki/Support-vector_machine) for mere information om SVM'er.
-- **Support Vector Regressor (SVR):** En type SVM, der finder den bedst tilpassede linje (som i SVM er et hyperplan), der har det maksimale antal datapunkter.
+- **Regression:** En overvåget læringsteknik til at forudsige kontinuerlige værdier ud fra et givet sæt input. Idéen er at tilpasse en kurve (eller linje) i egenskabsrummet, som har det maksimale antal datapunkter. [Klik her](https://en.wikipedia.org/wiki/Regression_analysis) for at få flere oplysninger.
+- **Support Vector Machine (SVM):** En type overvåget maskinlæringsmodel, der bruges til klassifikation, regression og registrering af afvigende værdier. Modellen er et hyperplan i egenskabsrummet, som i forbindelse med klassifikation fungerer som en grænse og i forbindelse med regression fungerer som den bedst tilpassede linje. I SVM bruges der generelt en kernefunktion til at transformere datasættet til et rum med flere dimensioner, så det nemmere kan adskilles. [Klik her](https://en.wikipedia.org/wiki/Support-vector_machine) for at få flere oplysninger om SVM'er.
+- **Support Vector Regressor (SVR):** En type SVM, der finder den bedst tilpassede linje (som i tilfældet med SVM er et hyperplan) der har det maksimale antal datapunkter.
 
 ### Hvorfor SVR? [^1]
 
-I den sidste lektion lærte du om ARIMA, som er en meget succesfuld statistisk lineær metode til at forudsige tidsseriedata. Men i mange tilfælde har tidsseriedata *ikke-linearitet*, som ikke kan kortlægges af lineære modeller. I sådanne tilfælde gør SVM's evne til at tage højde for ikke-linearitet i data til regression SVR succesfuld i tidsserieforudsigelse.
+I den forrige lektion lærte du om ARIMA, som er en meget effektiv statistisk lineær metode til at forudsige tidsseriedata. I mange tilfælde udviser tidsseriedata dog *ikke-linearitet*, som ikke kan modelleres med lineære modeller. I sådanne tilfælde gør SVM's evne til at tage højde for ikke-linearitet i dataene ved regressionsopgaver SVR effektiv til tidsserieprognoser.
 
-## Øvelse - byg en SVR-model
+## Øvelse – byg en SVR-model
 
-De første trin til datapreparation er de samme som i den forrige lektion om [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+De første trin i dataforberedelsen er de samme som i den forrige lektion om [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Åbn mappen [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) i denne lektion og find filen [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb). [^2]
+Åbn [_/arbejds_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) mappen i denne lektion, og find [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) filen.[^2]
 
-1. Kør notebooken og importer de nødvendige biblioteker: [^2]
+1. Kør notesbogen, og importér de nødvendige biblioteker:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ De første trin til datapreparation er de samme som i den forrige lektion om [AR
    from common.utils import load_data, mape
    ```
 
-2. Indlæs data fra filen `/data/energy.csv` til en Pandas dataframe og kig på dem: [^2]
+2. Indlæs dataene fra `/data/energy.csv` filen i en Pandas-dataframe, og tag et kig:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. Plot alle de tilgængelige energidata fra januar 2012 til december 2014: [^2]
+3. Plot alle tilgængelige energidata fra januar 2012 til december 2014: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ De første trin til datapreparation er de samme som i den forrige lektion om [AR
    plt.show()
    ```
 
-   ![fulde data](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![fulde data](../../../../translated_images/da/full-data.a82ec9957e580e97.webp)
 
-   Nu skal vi bygge vores SVR-model.
+   Lad os nu bygge vores SVR-model.
 
 ### Opret trænings- og testdatasæt
 
-Nu er dine data indlæst, så du kan opdele dem i trænings- og testdatasæt. Derefter skal du omforme dataene for at skabe et tidsbaseret datasæt, som vil være nødvendigt for SVR. Du træner din model på træningssættet. Når modellen er færdig med at træne, evaluerer du dens nøjagtighed på træningssættet, testsættet og derefter det fulde datasæt for at se den samlede ydeevne. Du skal sikre dig, at testsættet dækker en senere periode end træningssættet for at sikre, at modellen ikke får information fra fremtidige tidsperioder [^2] (en situation kendt som *overfitting*).
+Opdel timeaflæsningerne efter tid, før du opretter inputvinduerne. Træn på de tidligere aflæsninger, og test på de senere. Hvis du blander rækkefølgen af aflæsningerne før opdelingen, kan modellen komme til at lære ud fra datoer, der stadig lå i fremtiden på det tidspunkt, hvor prognosen skulle være lavet. [^2]
 
-1. Tildel en to-måneders periode fra 1. september til 31. oktober 2014 til træningssættet. Testsættet vil inkludere to-måneders perioden fra 1. november til 31. december 2014: [^2]
+1. Brug perioden fra 1. november til 29. december 2014 til træning. Gem de sidste 48 timer, den 30. og 31. december, til test: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Visualiser forskellene: [^2]
+2. Visualisér forskellene: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Nu er dine data indlæst, så du kan opdele dem i trænings- og testdatasæt. De
    plt.show()
    ```
 
-   ![trænings- og testdata](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![trænings- og testdata](../../../../translated_images/da/train-test.ead0cecbfc341921.webp)
+
+
 
 ### Forbered dataene til træning
 
-Nu skal du forberede dataene til træning ved at udføre filtrering og skalering af dine data. Filtrer dit datasæt, så det kun inkluderer de tidsperioder og kolonner, du har brug for, og skaler dataene for at sikre, at de projiceres i intervallet 0,1.
+Nu skal du forberede dataene til træning ved at filtrere og skalere dem. Filtrér datasættet, så det kun indeholder de tidsperioder og kolonner, du har brug for, og skalér dataene, så de ligger i intervallet 0,1.
 
-1. Filtrer det originale datasæt, så det kun inkluderer de nævnte tidsperioder pr. sæt og kun inkluderer den nødvendige kolonne 'load' plus datoen: [^2]
+1. Filtrér det oprindelige datasæt, så hvert sæt kun indeholder de førnævnte tidsperioder og den nødvendige kolonne 'load' samt datoen: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,22 +111,22 @@ Nu skal du forberede dataene til træning ved at udføre filtrering og skalering
    Test data shape:  (48, 1)
    ```
    
-2. Skaler træningsdataene til at være i intervallet (0, 1): [^2]
+2. Skalér træningsdataene, så de ligger i intervallet (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Skaler nu testdataene: [^2]
+4. Skalér nu testdataene: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
    ```
 
-### Opret data med tidssteg [^1]
+### Opret data med tidstrin [^1]
 
-For SVR transformerer du inputdataene til formen `[batch, timesteps]`. Så du omformer de eksisterende `train_data` og `test_data`, så der er en ny dimension, der refererer til tidsstegene.
+For SVR skal du transformere inputdataene, så de får formen `[batch, timesteps]`. Du omformer altså de eksisterende `train_data` og `test_data` så der kommer en ny dimension, som repræsenterer tidstrinnene. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-I dette eksempel tager vi `timesteps = 5`. Så input til modellen er dataene for de første 4 tidssteg, og output vil være dataene for det 5. tidssteg.
+I dette eksempel tager vi `timesteps = 5`. Modellens input er altså dataene for de første 4 tidstrin, og outputtet er dataene for det 5. tidstrin.
 
 ```python
 timesteps=5
 ```
 
-Konvertering af træningsdata til 2D tensor ved hjælp af nested list comprehension:
+Konvertering af træningsdata til en 2D-tensor ved hjælp af indlejret listeforståelse:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Konvertering af testdata til 2D tensor:
+Konvertering af testdata til en 2D-tensor:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Udvælgelse af input og output fra trænings- og testdata:
+ Valg af input og output fra trænings- og testdata:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -175,21 +177,21 @@ print(x_test.shape, y_test.shape)
 (44, 4) (44, 1)
 ```
 
-### Implementer SVR [^1]
+### Implementér SVR [^1]
 
-Nu er det tid til at implementere SVR. For at læse mere om denne implementering kan du referere til [denne dokumentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). For vores implementering følger vi disse trin:
+Nu er det tid til at implementere SVR. Du kan læse mere om denne implementering i [denne dokumentation](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). I vores implementering følger vi disse trin:
 
-  1. Definer modellen ved at kalde `SVR()` og angive modelhyperparametrene: kernel, gamma, c og epsilon
-  2. Forbered modellen til træningsdataene ved at kalde funktionen `fit()`
-  3. Lav forudsigelser ved at kalde funktionen `predict()`
+  1. Definér modellen ved at kalde `SVR()` og angive modellens hyperparametre: kernel, gamma, c og epsilon
+  2. Forbered modellen til træningsdataene ved at kalde `fit()` funktionen
+  3. Lav forudsigelser ved at kalde `predict()` funktionen
 
-Nu opretter vi en SVR-model. Her bruger vi [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel) og sætter hyperparametrene gamma, C og epsilon til henholdsvis 0.5, 10 og 0.05.
+Nu opretter vi en SVR-model. Her bruger vi [RBF-kerne](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), og angiver hyperparametrene gamma, C og epsilon til henholdsvis 0.5, 10 og 0.05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Tilpas modellen til træningsdata [^1]
+#### Tilpas modellen til træningsdataene [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Lav model-forudsigelser [^1]
+#### Lav modelforudsigelser [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Du har bygget din SVR! Nu skal vi evaluere den.
+`y_train_pred` indeholder tilpassede værdier: forudsigelser for de samme vinduer, som modellen blev trænet på. `y_test_pred` indeholder 44 separate prognoser én time frem. Hver prognose bruger de fire forudgående **observerede** load-værdier, så der er ikke tale om én samlet prognose 44 timer frem.
 
-### Evaluer din model [^1]
+### Evaluér din model [^1]
 
-For evaluering skal vi først skalere dataene tilbage til vores originale skala. Derefter, for at kontrollere ydeevnen, vil vi plotte den originale og forudsagte tidsserie og også udskrive MAPE-resultatet.
+Til evalueringen skalerer vi først dataene tilbage til den oprindelige skala. Derefter undersøger vi modellens ydeevne ved at plotte de oprindelige og forudsagte tidsserier og udskrive MAPE-resultatet.
 
-Skaler det forudsagte og originale output:
+Skalér de forudsagte og oprindelige værdier tilbage:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Kontroller modelens ydeevne på trænings- og testdata [^1]
+#### Undersøg modellens ydeevne på trænings- og testdata [^1]
 
-Vi udtrækker tidsstemplerne fra datasættet for at vise dem på x-aksen i vores plot. Bemærk, at vi bruger de første ```timesteps-1``` værdier som input til det første output, så tidsstemplerne for output vil starte derefter.
+Vi henter tidsstemplerne fra datasættet, så de kan vises på plottets x-akse. Bemærk, at vi bruger de første ```timesteps-1``` værdier som input til det første output, så tidsstemplerne for outputtet begynder efter disse værdier.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Plot forudsigelserne for træningsdata:
+Plot forudsigelserne for træningsdataene:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![forudsigelse af træningsdata](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![forudsigelser for træningsdata](../../../../translated_images/da/train-data-predict.3c4ef4e78553104f.webp)
 
-Udskriv MAPE for træningsdata
+Udskriv MAPE for træningsdataene
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Plot forudsigelserne for testdata
+Plot forudsigelserne for testdataene
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![forudsigelse af testdata](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![forudsigelser for testdata](../../../../translated_images/da/test-data-predict.8afc47ee7e52874f.webp)
 
-Udskriv MAPE for testdata
+Udskriv MAPE for testdataene
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Du har et meget godt resultat på testdatasættet!
+Ville det være lige så godt blot at forudsige den seneste load-værdi? Brug for hvert testvindue dets fjerde load-værdi til at forudsige den femte. Sammenlign denne baselines MAPE med SVR-modellens MAPE for de samme 44 testtimer ved hjælp af de oprindelige load-enheder.
 
-### Kontroller modelens ydeevne på det fulde datasæt [^1]
+### Undersøg modellens ydeevne på hele datasættet [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![forudsigelse af fulde data](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![forudsigelser for fulde data](../../../../translated_images/da/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Meget flotte plots, der viser en model med god nøjagtighed. Godt arbejde!
+
+
+Plottet for hele tidsserien hjælper dig med at finde perioder, hvor modellen ikke rammer ændringer i load. Dets MAPE omfatter træningsdata, så brug den separate testscore til at vurdere, hvor godt modellen forudsagde de senere timer.
 
 ---
 
 ## 🚀Udfordring
 
-- Prøv at justere hyperparametrene (gamma, C, epsilon) under oprettelsen af modellen og evaluer på dataene for at se, hvilket sæt hyperparametre giver de bedste resultater på testdataene. For at lære mere om disse hyperparametre kan du referere til dokumentet [her](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Prøv at bruge forskellige kernel-funktioner til modellen og analyser deres ydeevne på datasættet. Et nyttigt dokument kan findes [her](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Prøv at bruge forskellige værdier for `timesteps` for modellen til at kigge tilbage for at lave forudsigelser.
+- Hvis du vil prøve forskellige indstillinger, kan du reservere den sidste del af træningsperioden til validering. Tilpas modellen til den tidligere del, og brug valideringstimerne til at vælge gamma, C og epsilon. Gem testperioden til den endelige kontrol, når du har valgt indstillingerne. [Læs mere om disse hyperparametre](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Prøv at bruge forskellige kernefunktioner til modellen, og analysér deres ydeevne på datasættet. Du kan finde et nyttigt dokument [her](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Prøv at bruge forskellige værdier for `timesteps` for at bestemme, hvor langt tilbage modellen skal se for at lave en forudsigelse.
 
-## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz efter lektionen](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Gennemgang & Selvstudie
+## Gennemgang og selvstudium
 
-Denne lektion introducerede anvendelsen af SVR til tidsserieforudsigelse. For at læse mere om SVR kan du referere til [denne blog](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Denne [dokumentation om scikit-learn](https://scikit-learn.org/stable/modules/svm.html) giver en mere omfattende forklaring om SVM'er generelt, [SVR'er](https://scikit-learn.org/stable/modules/svm.html#regression) og også andre implementeringsdetaljer såsom de forskellige [kernel-funktioner](https://scikit-learn.org/stable/modules/svm.html#kernel-functions), der kan bruges, og deres parametre.
+Formålet med denne lektion var at introducere brugen af SVR til tidsserieprognoser. Du kan læse mere om SVR i [dette blogindlæg](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Denne [dokumentation om scikit-learn](https://scikit-learn.org/stable/modules/svm.html) giver en mere omfattende forklaring af SVM'er generelt, [SVR'er](https://scikit-learn.org/stable/modules/svm.html#regression) og også andre implementeringsdetaljer, såsom de forskellige [kernefunktioner](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) der kan bruges, og deres parametre.
 
 ## Opgave
 
 [En ny SVR-model](assignment.md)
 
-## Credits
 
-[^1]: Teksten, koden og output i dette afsnit blev bidraget af [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Teksten, koden og output i dette afsnit blev taget fra [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+## Bidragydere
+
+
+[^1]: Teksten, koden og outputtet i dette afsnit er bidraget af [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Teksten, koden og outputtet i dette afsnit er hentet fra [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Ansvarsfraskrivelse**:  
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os ikke ansvar for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfraskrivelse**:
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

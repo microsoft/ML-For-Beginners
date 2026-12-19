@@ -1,67 +1,67 @@
 # Johdanto luokitteluun
 
-Näissä neljässä oppitunnissa tutustut klassisen koneoppimisen keskeiseen osa-alueeseen - _luokitteluun_. Käymme läpi erilaisia luokittelualgoritmeja käyttäen datasettiä, joka käsittelee Aasian ja Intian upeita keittiöitä. Toivottavasti olet nälkäinen!
+Näillä neljällä oppitunnilla tutustut klassisen koneoppimisen keskeiseen osa-alueeseen – _luokitteluun_. Käymme läpi erilaisten luokittelualgoritmien käyttöä aineistolla, joka käsittelee kaikkia Aasian ja Intian loistavia keittiöitä. Toivottavasti sinulla on nälkä!
 
-![vain ripaus!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![vain ripaus!](../../../../translated_images/fi/pinch.1b035ec9ba7e0d40.webp)
 
-> Juhlista pan-aasialaisia keittiöitä näissä oppitunneissa! Kuva: [Jen Looper](https://twitter.com/jenlooper)
+> Juhlista näillä oppitunneilla yleisaasialaisia keittiöitä! Kuva: [Jen Looper](https://twitter.com/jenlooper)
 
-Luokittelu on [ohjatun oppimisen](https://wikipedia.org/wiki/Supervised_learning) muoto, joka muistuttaa paljon regressiotekniikoita. Jos koneoppiminen keskittyy arvojen tai nimien ennustamiseen datasetin avulla, luokittelu jakautuu yleensä kahteen ryhmään: _binääriluokittelu_ ja _moniluokittelu_.
+Luokittelu on eräs [ohjatun oppimisen](https://wikipedia.org/wiki/Supervised_learning) muoto, jolla on paljon yhteistä regressiomenetelmien kanssa. Jos koneoppimisessa on kyse arvojen tai nimien ennustamisesta asioille aineistojen avulla, luokittelu jakautuu yleensä kahteen ryhmään: _binääriluokittelu_ ja _moniluokkaluokittelu_.
 
-[![Johdanto luokitteluun](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Johdanto luokitteluun")
+[![Johdanto luokitteluun](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsellaksesi videota: MIT:n John Guttag esittelee luokittelua
+> 🎥 Napsauta yllä olevaa kuvaa katsoaksesi videon: MIT:n John Guttag esittelee luokittelua
 
 Muista:
 
-- **Lineaarinen regressio** auttoi sinua ennustamaan muuttujien välisiä suhteita ja tekemään tarkkoja ennusteita siitä, mihin uusi datapiste sijoittuu suhteessa viivaan. Esimerkiksi, voit ennustaa _mikä kurpitsan hinta olisi syyskuussa verrattuna joulukuuhun_.
-- **Logistinen regressio** auttoi sinua löytämään "binääriluokkia": tietyllä hintatasolla, _onko kurpitsa oranssi vai ei-oranssi_?
+- **Lineaarinen regressio** auttoi ennustamaan muuttujien välisiä suhteita ja tekemään tarkkoja ennusteita siitä, mihin uusi datapiste sijoittuisi suhteessa kyseiseen suoraan. Voit siis esimerkiksi ennustaa, _mikä kurpitsan hinta olisi syyskuussa verrattuna joulukuuhun_, esimerkiksi.
+- **Logistinen regressio** auttoi löytämään ”binääriluokkia”: tässä hintapisteessä, _onko tämä kurpitsa oranssi vai ei-oranssi_?
 
-Luokittelu käyttää erilaisia algoritmeja määrittääkseen datapisteen luokan tai tunnisteen. Työskentelemme tämän keittiödata-aineiston kanssa nähdäksemme, voimmeko ainesosaryhmän perusteella määrittää sen alkuperäisen keittiön.
+Luokittelussa käytetään erilaisia algoritmeja datapisteen tunnisteen tai luokan määrittämiseen. Tarkastellaan tätä keittiöaineistoa ja selvitetään, voimmeko ainesosaryhmää havainnoimalla päätellä, mistä keittiöstä se on peräisin.
 
-## [Esiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkotesti](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
-> ### [Tämä oppitunti on saatavilla myös R-kielellä!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
+> ### [Tämä oppitunti on saatavilla R-kielellä!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Johdanto
 
-Luokittelu on yksi koneoppimisen tutkijan ja data-analyytikon keskeisistä tehtävistä. Perusluokittelusta binäärisen arvon ("onko tämä sähköposti roskapostia vai ei?") monimutkaiseen kuvien luokitteluun ja segmentointiin tietokonenäön avulla, on aina hyödyllistä pystyä järjestämään data luokkiin ja esittämään kysymyksiä siitä.
+Luokittelu on yksi koneoppimistutkijan ja datatieteilijän perustehtävistä. Yksinkertaisesta binääriarvon luokittelusta (”Onko tämä sähköposti roskapostia vai ei?”)aina monimutkaiseen kuvien luokitteluun ja segmentointiin konenäön avulla, datan lajittelu luokkiin ja sitä koskevien kysymysten esittäminen on aina hyödyllistä.
 
-Tieteellisemmin ilmaistuna luokittelumenetelmäsi luo ennustavan mallin, joka mahdollistaa syötemuuttujien ja tulosmuuttujien välisen suhteen kartoittamisen.
+Tieteellisemmin ilmaistuna luokittelumenetelmäsi luo ennustavan mallin, jonka avulla voit kuvata syötemuuttujien ja tulosmuuttujien välisen suhteen.
 
-![binäärinen vs. moniluokittelu](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![binääri- ja moniluokkaluokittelu](../../../../translated_images/fi/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Binääriset vs. moniluokitusongelmat, joita luokittelualgoritmit käsittelevät. Infografiikka: [Jen Looper](https://twitter.com/jenlooper)
+> Binääri- ja moniluokkaongelmat, joita luokittelualgoritmien on käsiteltävä. Infografiikan tekijä [Jen Looper](https://twitter.com/jenlooper)
 
-Ennen kuin aloitamme datan puhdistamisen, visualisoinnin ja valmistelun koneoppimistehtäviämme varten, opitaan hieman siitä, miten koneoppimista voidaan hyödyntää datan luokittelussa.
+Ennen kuin aloitamme datan puhdistamisen, visualisoinnin ja valmistelun koneoppimistehtäviä varten, tutustutaan hieman eri tapoihin, joilla koneoppimista voidaan hyödyntää datan luokittelussa.
 
-Luokittelu, joka on johdettu [tilastotieteestä](https://wikipedia.org/wiki/Statistical_classification), käyttää ominaisuuksia, kuten `smoker`, `weight` ja `age`, määrittääkseen _todennäköisyyden sairastua X-tautiin_. Ohjatun oppimisen tekniikkana, joka muistuttaa aiemmin suorittamiasi regressioharjoituksia, datasi on merkitty, ja koneoppimisalgoritmit käyttävät näitä merkintöjä luokitellakseen ja ennustaakseen datasetin luokkia (tai 'ominaisuuksia') ja liittääkseen ne ryhmään tai lopputulokseen.
+Perustuu [tilastotieteeseen](https://wikipedia.org/wiki/Statistical_classification)klassisessa koneoppimisessa tehtävässä luokittelussa käytetään piirteitä, kuten `smoker`, `weight`ja `age` määrittämään _todennäköisyyttä sairastua X-tautiin_. Ohjatun oppimisen tekniikkana, samoin kuin aiemmin tekemissäsi regressioharjoituksissa, tässä datasi on merkitty luokilla ja koneoppimisalgoritmit käyttävät näitä merkintöjä luokkien luokitteluun ja ennustamiseen (eli ”piirteet”) aineistosta ja niiden osoittamiseksi ryhmään tai tulokseen.
 
-✅ Mieti hetki datasettiä, joka käsittelee keittiöitä. Mitä moniluokittelumalli voisi vastata? Mitä binäärimalli voisi vastata? Entä jos haluaisit selvittää, käyttääkö tietty keittiö todennäköisesti sarviapilaa? Entä jos haluaisit nähdä, voisitko luoda tyypillisen intialaisen ruokalajin, kun sinulle annetaan lahjaksi ruokakassi, joka sisältää tähtianista, artisokkaa, kukkakaalia ja piparjuurta?
+✅ Kuvittele hetki keittiöitä käsittelevää aineistoa. Mihin kysymyksiin moniluokkamalli voisi vastata? Entä binäärimalli? Entä jos haluaisit selvittää, käytetäänkö tietyssä keittiössä todennäköisesti sarviapilaa? Entä jos haluaisit selvittää, voisitko valmistaa tyypillisen intialaisen ruoan, jos saisit lahjaksi ruokakassin, joka on täynnä tähtianista, artisokkia, kukkakaalia ja piparjuurta?
 
-[![Hullut mysteerikorit](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Hullut mysteerikorit")
+[![Hulluja yllätyskoreja](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Klikkaa yllä olevaa kuvaa katsellaksesi videota. Ohjelman 'Chopped' koko idea perustuu 'mysteerikoriin', jossa kokkien täytyy valmistaa ruokalaji satunnaisista ainesosista. Koneoppimismalli olisi varmasti auttanut!
+> 🎥 Napsauta yllä olevaa kuvaa katsoaksesi videon. Chopped-ohjelman koko idea perustuu ”yllätyskoriin”, jossa kokkien on valmistettava ruoka satunnaisesti valituista ainesosista. Koneoppimismalli olisi varmasti auttanut!
 
-## Hei 'luokittelija'
+## Hei, luokitin
 
-Kysymys, jonka haluamme esittää tästä keittiödatasta, on itse asiassa **moniluokittelukysymys**, koska meillä on useita mahdollisia kansallisia keittiöitä, joiden kanssa työskennellä. Kun annetaan joukko ainesosia, mihin näistä monista luokista data sopii?
+Tähän keittiöaineistoon liittyvä kysymys on itse asiassa **moniluokkainen kysymys**, sillä käsiteltävänä on useita mahdollisia kansallisia keittiöitä. Mihin näistä monista luokista ainesoserä sopii?
 
-Scikit-learn tarjoaa useita erilaisia algoritmeja datan luokitteluun riippuen siitä, millaisen ongelman haluat ratkaista. Seuraavissa kahdessa oppitunnissa opit useista näistä algoritmeista.
+Scikit-learn tarjoaa useita erilaisia algoritmeja datan luokitteluun ongelman tyypin mukaan. Seuraavilla kahdella oppitunnilla opit useista näistä algoritmeista.
 
-## Harjoitus - puhdista ja tasapainota datasi
+## Harjoitus – datan puhdistaminen ja tasapainottaminen
 
-Ensimmäinen tehtävä ennen projektin aloittamista on puhdistaa ja **tasapainottaa** datasi saadaksesi parempia tuloksia. Aloita tyhjällä _notebook.ipynb_-tiedostolla tämän kansion juurihakemistossa.
+Ensimmäinen tehtävä ennen projektin aloittamista on puhdistaa data ja selvittää, miten sitä voi **tasapainottaa** . Aloita tämän kansion juurihakemistossa olevasta tyhjästä _notebook.ipynb_ tiedostosta.
 
-Ensimmäinen asennettava asia on [imblearn](https://imbalanced-learn.org/stable/). Tämä on Scikit-learn-paketti, joka auttaa sinua tasapainottamaan dataa paremmin (opit tästä tehtävästä lisää hetken kuluttua).
+Asenna ensin [imblearn](https://imbalanced-learn.org/stable/). Tämä on Scikit-learn-paketti, jonka avulla voit tasapainottaa dataa paremmin (opit tästä tehtävästä lisää hetken kuluttua).
 
-1. Asenna `imblearn` suorittamalla `pip install` seuraavasti:
+1. Asenna `imblearn`suorittamalla `pip install`esimerkiksi näin:
 
     ```python
     pip install imblearn
     ```
 
-1. Tuo tarvittavat paketit datan tuontia ja visualisointia varten, ja tuo myös `SMOTE` `imblearn`-kirjastosta.
+1. Tuo paketit, joita tarvitset datan tuomiseen ja visualisointiin. Tuo myös `SMOTE` from `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,15 +71,15 @@ Ensimmäinen asennettava asia on [imblearn](https://imbalanced-learn.org/stable/
     from imblearn.over_sampling import SMOTE
     ```
 
-    Nyt olet valmis tuomaan datan seuraavaksi.
+    Nyt olet valmis lukemaan datan seuraavaksi.
 
-1. Seuraava tehtävä on tuoda data:
+1. Seuraavaksi tuodaan data:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   `read_csv()` lukee csv-tiedoston _cusines.csv_ sisällön ja sijoittaa sen muuttujaan `df`.
+   Käyttämällä `read_csv()` luet csv-tiedoston sisällön _cusines.csv_ ja sijoitat sen muuttujaan `df`.
 
 1. Tarkista datan muoto:
 
@@ -99,13 +99,13 @@ Ensimmäinen asennettava asia on [imblearn](https://imbalanced-learn.org/stable/
     | 4   | 69         | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
     ```
 
-1. Hanki tietoa tästä datasta kutsumalla `info()`:
+1. Hae tietoja tästä datasta kutsumalla `info()`:
 
     ```python
     df.info()
     ```
 
-    Tulosteesi näyttää tältä:
+    Tuloste näyttää tältä:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Ensimmäinen asennettava asia on [imblearn](https://imbalanced-learn.org/stable/
     memory usage: 7.2+ MB
     ```
 
-## Harjoitus - keittiöiden tutkiminen
+## Harjoitus – keittiöaineistoon tutustuminen
 
-Nyt työ alkaa muuttua mielenkiintoisemmaksi. Tutkitaan datan jakautumista keittiöittäin.
+Nyt työ alkaa muuttua kiinnostavammaksi. Selvitetään datan jakautuminen keittiöittäin 
 
-1. Piirrä data palkkeina kutsumalla `barh()`:
+1. Piirrä data pylväinä kutsumalla `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![keittiöiden datan jakautuminen](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![keittiöaineiston jakauma](../../../../translated_images/fi/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Keittiöitä on rajallinen määrä, mutta datan jakautuminen on epätasaista. Voit korjata sen! Ennen kuin teet niin, tutki hieman lisää.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Selvitä, kuinka paljon dataa on saatavilla keittiöittäin ja tulosta se:
+1. Selvitä, kuinka paljon dataa kustakin keittiöstä on saatavilla, ja tulosta tiedot:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Nyt työ alkaa muuttua mielenkiintoisemmaksi. Tutkitaan datan jakautumista keitt
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Tulosteesi näyttää tältä:
+    tuloste näyttää tältä:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Nyt työ alkaa muuttua mielenkiintoisemmaksi. Tutkitaan datan jakautumista keitt
     korean df: (799, 385)
     ```
 
-## Ainesosien tutkiminen
+## Ainesosien selvittäminen
 
-Nyt voit syventyä dataan ja oppia, mitkä ovat tyypilliset ainesosat keittiöittäin. Sinun tulisi poistaa toistuva data, joka aiheuttaa sekaannusta keittiöiden välillä, joten opitaan tästä ongelmasta.
+Nyt voit tutkia dataa syvemmin ja selvittää, mitkä ovat kunkin keittiön tyypillisiä ainesosia. Siivoa pois toistuva data, joka aiheuttaa sekaannusta keittiöiden välillä, joten tutustutaan tähän ongelmaan.
 
-1. Luo Pythonissa funktio `create_ingredient()`, joka luo ainesosadataframen. Tämä funktio aloittaa poistamalla hyödyttömän sarakkeen ja lajittelee ainesosat niiden määrän mukaan:
+1. Luo funktio `create_ingredient()` Pythonissa ainesosien DataFrame-taulukon luomiseksi. Funktio aloittaa pudottamalla pois hyödyttömän sarakkeen ja järjestää ainesosat niiden lukumäärän mukaan:
 
     ```python
     def create_ingredient_df(df):
@@ -170,16 +170,16 @@ Nyt voit syventyä dataan ja oppia, mitkä ovat tyypilliset ainesosat keittiöit
         return ingredient_df
     ```
 
-   Nyt voit käyttää tätä funktiota saadaksesi käsityksen kymmenestä suosituimmasta ainesosasta keittiöittäin.
+   Nyt voit käyttää tätä funktiota saadaksesi käsityksen kunkin keittiön kymmenestä suosituimmasta ainesosasta.
 
-1. Kutsu `create_ingredient()` ja piirrä se kutsumalla `barh()`:
+1. Kutsu funktiota `create_ingredient()` ja piirrä kuvaaja kutsumalla `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![thaimaalainen](../../../../translated_images/fi/thai.0269dbab2e78bd38.webp)
 
 1. Tee sama japanilaiselle datalle:
 
@@ -188,36 +188,36 @@ Nyt voit syventyä dataan ja oppia, mitkä ovat tyypilliset ainesosat keittiöit
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![japanilainen](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![japanilainen](../../../../translated_images/fi/japanese.30260486f2a05c46.webp)
 
-1. Nyt kiinalaisille ainesosille:
+1. Seuraavaksi kiinalaiset ainesosat:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![kiinalainen](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![kiinalainen](../../../../translated_images/fi/chinese.e62cafa5309f111a.webp)
 
-1. Piirrä intialaiset ainesosat:
+1. Piirrä kuvaaja intialaisista ainesosista:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![intialainen](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![intialainen](../../../../translated_images/fi/indian.2c4292002af1a1f9.webp)
 
-1. Lopuksi piirrä korealaiset ainesosat:
+1. Piirrä lopuksi kuvaaja korealaisista ainesosista:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korealainen](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![korealainen](../../../../translated_images/fi/korean.4a4f0274f3d9805a.webp)
 
-1. Poista nyt yleisimmät ainesosat, jotka aiheuttavat sekaannusta eri keittiöiden välillä, kutsumalla `drop()`:
+1. Poista nyt yleisimmät ainesosat, jotka sekoittavat eri keittiöt keskenään, kutsumalla `drop()`: 
 
    Kaikki rakastavat riisiä, valkosipulia ja inkivääriä!
 
@@ -227,27 +227,29 @@ Nyt voit syventyä dataan ja oppia, mitkä ovat tyypilliset ainesosat keittiöit
     feature_df.head()
     ```
 
-## Tasapainota datasetti
+## Tasapainota aineisto
 
-Nyt kun olet puhdistanut datan, käytä [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Synthetic Minority Over-sampling Technique" -menetelmää tasapainottamiseen.
+Nyt kun olet puhdistanut datan, käytä [SMOTEa](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) – ”Synthetic Minority Over-sampling Technique” – tasapainottaaksesi sen.
 
-1. Kutsu `fit_resample()`, tämä strategia luo uusia näytteitä interpoloinnin avulla.
+Tämä on vain havainnollistus: tallennamme puhdistetun alkuperäisen datan, emme näitä synteettisiä näytteitä. Seuraavilla oppitunneilla jaa data ensin osiin ja käytä SMOTEa vain opetusjoukkoon. Uudelleenotanta ennen jakoa vuotaa tietoa opetus- ja testinäytteiden välillä ja voi paisuttaa arviointituloksia. Testijoukossa tulisi olla vain alkuperäisiä näytteitä niiden luonnollisessa luokkajakaumassa. Ristiinvalidoinnissa käytä `imblearn` pipelinea, jotta SMOTE suoritetaan vain kunkin opetusjaon sisällä.
+
+1. Kutsu `fit_resample()`, tämä strategia luo uusia näytteitä interpoloimalla.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Tasapainottamalla datasi saat parempia tuloksia sen luokittelussa. Mieti binääriluokittelua. Jos suurin osa datastasi kuuluu yhteen luokkaan, koneoppimismalli ennustaa todennäköisemmin kyseistä luokkaa, koska sille on enemmän dataa. Datatasapainotus poistaa tämän epätasapainon.
+    Datan tasapainottaminen parantaa luokittelun tuloksia. Mieti binääriluokittelua. Jos suurin osa datastasi kuuluu yhteen luokkaan, koneoppimismalli ennustaa tätä luokkaa useammin vain siksi, että siitä on enemmän dataa. Datan tasapainottaminen korjaa vinoutunutta dataa ja auttaa poistamaan tämän epätasapainon. 
 
-1. Nyt voit tarkistaa ainesosien tunnisteiden määrät:
+1. Nyt voit tarkistaa tunnisteiden määrät ainesosittain:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Tulosteesi näyttää tältä:
+    Tuloste näyttää tältä:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Nyt kun olet puhdistanut datan, käytä [SMOTE](https://imbalanced-learn.org/dev
     Name: cuisine, dtype: int64
     ```
 
-    Data on nyt siisti, tasapainoinen ja erittäin herkullinen!
+    Data on siistiä ja puhdasta, tasapainossa ja erittäin herkullista! 
 
-1. Viimeinen vaihe on tallentaa tasapainotettu data, mukaan lukien tunnisteet ja ominaisuudet, uuteen dataframeen, joka voidaan viedä tiedostoon:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Voit tarkastella dataa vielä kerran käyttämällä `transformed_df.head()` ja `transformed_df.info()`. Tallenna kopio tästä datasta tulevia oppitunteja varten:
+1. Viimeinen vaihe on yhdistää alkuperäiset tunnisteet ja puhdistetut piirteet säilyttäen epätasapainoinen data tulevia oppitunteja varten:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    Tämä uusi CSV löytyy nyt juuridatan kansiosta.
+1. Voit vielä tarkastella dataa käyttämällä `cleaned_df.head()` ja `cleaned_df.info()`. Tallenna tästä datasta kopio tulevia oppitunteja varten:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Tämä uusi CSV-tiedosto löytyy nyt datakansion juurihakemistosta.
 
 ---
 
 ## 🚀Haaste
 
-Tämä opetusohjelma sisältää useita mielenkiintoisia datasettejä. Tutki `data`-kansioita ja katso, sisältävätkö ne datasettejä, jotka sopisivat binääriseen tai moniluokitteluun? Mitä kysymyksiä esittäisit tästä datasetistä?
+Tämä opetussuunnitelma sisältää useita kiinnostavia aineistoja. Tutki `data` kansioita ja katso, sisältääkö jokin niistä binääri- tai moniluokkaluokitteluun sopivia aineistoja. Millaisia kysymyksiä esittäisit tästä aineistosta?
 
-## [Jälkiluennon kysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Jälkitesti](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Kertaus ja itseopiskelu
+## Kertaus ja itsenäinen opiskelu
 
-Tutki SMOTE:n APIa. Mihin käyttötarkoituksiin se sopii parhaiten? Mitä ongelmia se ratkaisee?
+Tutustu SMOTEn ohjelmointirajapintaan. Mihin käyttötapauksiin se sopii parhaiten? Mitä ongelmia se ratkaisee?
 
 ## Tehtävä 
 
-[Tutki luokittelumenetelmiä](assignment.md)
+[Tutustu luokittelumenetelmiin](assignment.md)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

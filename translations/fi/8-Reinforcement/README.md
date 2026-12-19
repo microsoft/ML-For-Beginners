@@ -1,58 +1,60 @@
-# Johdatus vahvistusoppimiseen
+# Johdanto vahvistusoppimiseen
 
-Vahvistusoppiminen, RL, nähdään yhtenä koneoppimisen perusparadigmoista, yhdessä ohjatun oppimisen ja ohjaamattoman oppimisen kanssa. RL keskittyy päätöksentekoon: oikeiden päätösten tekemiseen tai ainakin oppimiseen niistä.
+Vahvistusoppiminen (RL) nähdään yhtenä koneoppimisen perusparadigmoista ohjatun ja ohjaamattoman oppimisen rinnalla. RL:ssä on kyse päätöksistä: oikeiden päätösten tekemisestä tai ainakin niistä oppimisesta.
 
-Kuvittele, että sinulla on simuloitu ympäristö, kuten osakemarkkinat. Mitä tapahtuu, jos asetat tietyn sääntelyn? Onko sillä positiivinen vai negatiivinen vaikutus? Jos jotain negatiivista tapahtuu, sinun täytyy ottaa tämä _negatiivinen vahvistus_, oppia siitä ja muuttaa suuntaa. Jos tulos on positiivinen, sinun täytyy rakentaa sen _positiivisen vahvistuksen_ varaan.
+Kuvittele simuloitu ympäristö, kuten osakemarkkinat. Mitä tapahtuu, jos asetat voimaan tietyn sääntelyn? Onko sillä myönteinen vai kielteinen vaikutus? Jos tapahtuu jotain kielteistä, sinun on otettava tämä _negatiivinen vahvistaminen_, opittava siitä ja muutettava suuntaa. Jos tulos on myönteinen, sinun on hyödynnettävä tätä _positiivista vahvistamista_.
 
-![peter ja susi](../../../8-Reinforcement/images/peter.png)
+![Pekka ja susi](../../../translated_images/fi/peter.779730f9ba3a8a8d.webp)
 
-> Peter ja hänen ystävänsä yrittävät paeta nälkäistä sutta! Kuva: [Jen Looper](https://twitter.com/jenlooper)
+> Pekan ja hänen ystäviensä on paettava nälkäistä sutta! Kuvan tekijä [Jen Looper](https://twitter.com/jenlooper)
 
-## Alueellinen aihe: Peter ja susi (Venäjä)
+## Alueellinen aihe: Pekka ja susi (Venäjä)
 
-[Peter ja susi](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) on venäläisen säveltäjän [Sergei Prokofjevin](https://en.wikipedia.org/wiki/Sergei_Prokofiev) kirjoittama musiikillinen satu. Se kertoo nuoresta pioneeri Peteristä, joka rohkeasti lähtee talostaan metsän aukealle jahtamaan sutta. Tässä osiossa koulutamme koneoppimisalgoritmeja, jotka auttavat Peteriä:
+[Pekka ja susi](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) on venäläisen säveltäjän kirjoittama musiikillinen satu [Sergei Prokofjev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Se kertoo nuoresta pioneerista Pekasta, joka lähtee rohkeasti kotoaan metsänaukiolle jahtaamaan sutta. Tässä osiossa koulutamme koneoppimisalgoritmeja, jotka auttavat Pekkaa:
 
-- **Tutkimaan** ympäröivää aluetta ja rakentamaan optimaalisen navigointikartan
-- **Oppimaan** käyttämään skeittilautaa ja tasapainottamaan sillä, jotta hän voi liikkua nopeammin.
+- **Tutkimaan** ympäristöä ja laatimaan optimaalisen navigointikartan
+- **Oppimaan** käyttämään rullalautaa ja tasapainoilemaan sen päällä, jotta hän voi liikkua nopeammin.
 
-[![Peter ja susi](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
+[![Pekka ja susi](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
 
-> 🎥 Klikkaa yllä olevaa kuvaa kuunnellaksesi Prokofjevin Peter ja susi
+> 🎥 Kuuntele Prokofjevin Pekka ja susi napsauttamalla yllä olevaa kuvaa
 
 ## Vahvistusoppiminen
 
-Aiemmissa osioissa olet nähnyt kaksi esimerkkiä koneoppimisongelmista:
+Edellisissä osioissa olet tutustunut kahteen koneoppimisongelmaan:
 
-- **Ohjattu oppiminen**, jossa meillä on datakokonaisuuksia, jotka ehdottavat esimerkkiratkaisuja ongelmaan, jonka haluamme ratkaista. [Luokittelu](../4-Classification/README.md) ja [regressio](../2-Regression/README.md) ovat ohjatun oppimisen tehtäviä.
-- **Ohjaamaton oppiminen**, jossa meillä ei ole merkittyä harjoitusdataa. Tärkein esimerkki ohjaamattomasta oppimisesta on [Klusterointi](../5-Clustering/README.md).
+- **Ohjatussa oppimisessa**, meillä on aineistoja, jotka tarjoavat esimerkkiratkaisuja ongelmaan, jonka haluamme ratkaista. [Luokittelu](../4-Classification/README.md) ja [regressio](../2-Regression/README.md) ovat ohjatun oppimisen tehtäviä.
+- **Ohjaamattomassa oppimisessa**, meillä ei ole merkittyjä opetusdata-aineistoja. Ohjaamattoman oppimisen tärkein esimerkki on [klusterointi](../5-Clustering/README.md).
 
-Tässä osiossa esittelemme uuden tyyppisen oppimisongelman, joka ei vaadi merkittyä harjoitusdataa. Tällaisia ongelmia on useita:
+Tässä osiossa esittelemme uudenlaisen oppimisongelman, joka ei edellytä merkittyjä opetusdata-aineistoja. Tällaisia ongelmia on useita tyyppejä:
 
-- **[Puoliohjattu oppiminen](https://wikipedia.org/wiki/Semi-supervised_learning)**, jossa meillä on paljon merkitsemätöntä dataa, jota voidaan käyttää mallin esikoulutukseen.
-- **[Vahvistusoppiminen](https://wikipedia.org/wiki/Reinforcement_learning)**, jossa agentti oppii käyttäytymään tekemällä kokeita jossain simuloidussa ympäristössä.
+- **[Puoliohjattu oppiminen](https://wikipedia.org/wiki/Semi-supervised_learning)**, jossa meillä on paljon merkitsemätöntä dataa, jota voidaan käyttää mallin esikouluttamiseen.
+- **[Vahvistusoppiminen](https://wikipedia.org/wiki/Reinforcement_learning)**, jossa agentti oppii toimimaan tekemällä kokeita simuloidussa ympäristössä.
 
-### Esimerkki - tietokonepeli
+### Esimerkki – tietokonepeli
 
-Oletetaan, että haluat opettaa tietokoneen pelaamaan peliä, kuten shakkia tai [Super Mario](https://wikipedia.org/wiki/Super_Mario). Jotta tietokone voisi pelata peliä, sen täytyy ennustaa, mikä siirto tehdään kussakin pelitilanteessa. Vaikka tämä saattaa vaikuttaa luokitteluongelmalta, se ei ole sitä - koska meillä ei ole datakokonaisuutta, jossa olisi tilat ja vastaavat toiminnot. Vaikka meillä saattaisi olla dataa, kuten olemassa olevia shakkimatseja tai pelaajien Super Mario -pelitallenteita, on todennäköistä, että tämä data ei riittävästi kata suurta määrää mahdollisia tiloja.
+Oletetaan, että haluat opettaa tietokoneen pelaamaan peliä, kuten shakkia tai [Super Mariota](https://wikipedia.org/wiki/Super_Mario). Jotta tietokone voi pelata peliä, sen on ennustettava, mikä siirto kussakin pelitilanteessa pitäisi tehdä. Tämä saattaa vaikuttaa luokitteluongelmalta, mutta sitä se ei ole, sillä meillä ei ole aineistoa, joka sisältäisi pelitilanteita ja niitä vastaavia toimintoja. Meillä saattaa olla jonkin verran dataa, kuten aiempia shakkipartioita tai tallenteita Super Marioa pelaavista pelaajista, mutta se ei todennäköisesti kata riittävän suurta määrää mahdollisia pelitilanteita.
 
-Sen sijaan, että etsisimme olemassa olevaa pelidataa, **Vahvistusoppiminen** (RL) perustuu ideaan, että *tietokone pelaa* monta kertaa ja tarkkailee tulosta. Näin ollen vahvistusoppimisen soveltamiseen tarvitaan kaksi asiaa:
+Sen sijaan, että etsisimme valmiita pelidataa, **vahvistusoppiminen** ((RL)) perustuu ajatukseen, että *annetaan tietokoneen pelata* monta kertaa ja tarkkaillaan tulosta. Vahvistusoppimisen soveltamiseen tarvitaan siis kaksi asiaa:
 
-- **Ympäristö** ja **simulaattori**, jotka mahdollistavat pelin pelaamisen monta kertaa. Tämä simulaattori määrittelisi kaikki pelisäännöt sekä mahdolliset tilat ja toiminnot.
+- **ympäristö** ja **simulaattori,** joiden avulla voimme pelata peliä monta kertaa. Simulaattori määrittää kaikki pelin säännöt sekä mahdolliset pelitilanteet ja toiminnot.
 
-- **Palkintofunktio**, joka kertoo, kuinka hyvin suoriuduimme kunkin siirron tai pelin aikana.
+- **palkkiofunktio,**, joka kertoo, miten hyvin suoriuduimme kunkin siirron tai pelin aikana.
 
-Suurin ero muiden koneoppimisen tyyppien ja RL:n välillä on se, että RL:ssä emme yleensä tiedä, voitammeko vai häviämme, ennen kuin peli on ohi. Näin ollen emme voi sanoa, onko tietty siirto yksinään hyvä vai ei - saamme palkinnon vasta pelin lopussa. Tavoitteemme on suunnitella algoritmeja, jotka mahdollistavat mallin kouluttamisen epävarmoissa olosuhteissa. Opimme yhdestä RL-algoritmista nimeltä **Q-oppiminen**.
+Muiden koneoppimisen tyyppien ja vahvistusoppimisen tärkein ero on se, että vahvistusoppimisessa emme yleensä tiedä, voitimmeko vai hävisimmekö, ennen kuin peli on päättynyt. Siksi emme voi sanoa, onko jokin yksittäinen siirto hyvä vai ei – saamme palkkion vasta pelin lopussa. Tavoitteenamme on suunnitella algoritmeja, joiden avulla voimme kouluttaa mallia epävarmoissa olosuhteissa. Tutustumme erääseen vahvistusoppimisalgoritmiin, jonka nimi on **Q-oppiminen**.
 
 ## Oppitunnit
 
-1. [Johdatus vahvistusoppimiseen ja Q-oppimiseen](1-QLearning/README.md)
-2. [Simulaatioympäristön käyttö Gymissä](2-Gym/README.md)
+1. [Johdanto vahvistusoppimiseen ja Q-oppimiseen](1-QLearning/README.md)
+2. [Gymnasium-simulointiympäristön käyttäminen](2-Gym/README.md)
 
 ## Tekijät
 
-"Johdatus vahvistusoppimiseen" on kirjoitettu ♥️:lla [Dmitry Soshnikov](http://soshnikov.com)
+”Johdanto vahvistusoppimiseen” on kirjoittanut ♥️ [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

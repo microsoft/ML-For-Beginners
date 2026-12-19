@@ -1,77 +1,77 @@
 # Logistinen regressio kategorioiden ennustamiseen
 
-![Logistinen vs. lineaarinen regressio -infografiikka](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Logistinen vs. lineaarinen regressio – infografiikka](../../../../translated_images/fi/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Esiluentakysely](https://ff-quizzes.netlify.app/en/ml/)
+## [Ennakkokysely](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Tämä oppitunti on saatavilla myös R-kielellä!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Tämä oppitunti on saatavilla R-kielellä!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Johdanto
 
-Tässä viimeisessä oppitunnissa regressiosta, joka on yksi perinteisistä _klassisen_ koneoppimisen tekniikoista, tarkastelemme logistista regressiota. Tätä tekniikkaa käytetään mallintamaan ja ennustamaan binäärisiä kategorioita. Onko tämä karkki suklaata vai ei? Onko tämä tauti tarttuva vai ei? Valitseeko asiakas tämän tuotteen vai ei?
+Tässä Regression viimeisessä oppitunnissa käsittelemme yhtä perus- _klassista_ koneoppimistekniikkaa: logistista regressiota. Tämän tekniikan avulla voit löytää malleja binääristen kategorioiden ennustamiseen. Onko tämä karkki suklaata vai ei? Onko tämä sairaus tarttuva vai ei? Valitseeko tämä asiakas tämän tuotteen vai ei? 
 
 Tässä oppitunnissa opit:
 
-- Uuden kirjaston datan visualisointiin
+- Uuden kirjaston visualisointiin
 - Logistisen regression tekniikoita
 
-✅ Syvennä ymmärrystäsi tämän tyyppisestä regressiosta tässä [Learn-moduulissa](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Syvennä ymmärrystäsi tämäntyyppisestä regressiosta tässä [oppimismoduulissa](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
-## Esitiedot
+## Edellytykset
 
-Työskenneltyämme kurpitsadataa käyttäen olemme nyt riittävän tuttuja sen kanssa huomataksemme, että siinä on yksi binäärinen kategoria, jonka kanssa voimme työskennellä: `Color`.
+Kun olemme työskennelleet kurpitsadata-aineiston parissa, tunnemme sen jo riittävän hyvin ja tiedämme, että siinä on yksi binäärinen kategoria, jota voimme käsitellä: `Color`.
 
-Rakennetaan logistinen regressiomalli ennustamaan, _minkä värinen tietty kurpitsa todennäköisesti on_ (oranssi 🎃 vai valkoinen 👻).
+Rakennetaan logistisen regression malli ennustamaan muuttujien perusteella, _minkä värinen kurpitsa todennäköisesti on_ (oranssi 🎃 vai valkoinen 👻).
 
-> Miksi puhumme binäärisestä luokittelusta regressiota käsittelevässä oppitunnissa? Ainoastaan kielellisen mukavuuden vuoksi, sillä logistinen regressio on [todellisuudessa luokittelumenetelmä](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), vaikkakin lineaarinen sellainen. Opit muista tavoista luokitella dataa seuraavassa oppituntiryhmässä.
+> Miksi binääristä luokittelua käsitellään regressiota käsittelevässä oppituntikokonaisuudessa? Vain kielellisen mukavuuden vuoksi, sillä logistinen regressio on [itse asiassa luokittelumenetelmä](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), vaikkakin lineaariseen malliin perustuva. Seuraavassa oppituntikokonaisuudessa tutustut muihin tapoihin luokitella dataa.
 
 ## Määrittele kysymys
 
-Tässä yhteydessä ilmaisemme tämän binäärisesti: 'Valkoinen' tai 'Ei valkoinen'. Datasetissämme on myös 'raidallinen' kategoria, mutta sen esiintymiä on vähän, joten emme käytä sitä. Se katoaa joka tapauksessa, kun poistamme datasetistä puuttuvat arvot.
+Tarkoituksiamme varten esitämme tämän binäärisenä valintana: ”Valkoinen” tai ”Ei valkoinen”. Aineistossamme on myös ”raidallinen”-kategoria, mutta siitä on vain muutamia havaintoja, joten emme käytä sitä. Se katoaa joka tapauksessa, kun poistamme aineistosta puuttuvat arvot.
 
-> 🎃 Hauska fakta: kutsumme joskus valkoisia kurpitsoja 'aavekurpitsoiksi'. Niitä ei ole kovin helppo kaivertaa, joten ne eivät ole yhtä suosittuja kuin oranssit, mutta ne näyttävät siisteiltä! Voisimme siis myös muotoilla kysymyksemme näin: 'Aave' vai 'Ei aave'. 👻
+> 🎃 Hauska fakta: valkoisia kurpitsoja kutsutaan joskus ”aavekurpitsoiksi”. Niitä ei ole kovin helppo kaivertaa, joten ne eivät ole yhtä suosittuja kuin oranssit, mutta ne näyttävät hienoilta! Voisimme siis muotoilla kysymyksemme myös näin: ”Aave” vai ”Ei aave”. 👻
 
 ## Tietoa logistisesta regressiosta
 
-Logistinen regressio eroaa aiemmin oppimastasi lineaarisesta regressiosta muutamalla tärkeällä tavalla.
+Logistinen regressio eroaa muutamalla tärkeällä tavalla aiemmin käsittelemästäsi lineaarisesta regressiosta.
 
-[![ML aloittelijoille - Logistisen regression ymmärtäminen koneoppimisen luokittelussa](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML aloittelijoille - Logistisen regression ymmärtäminen koneoppimisen luokittelussa")
+[![Koneoppimista aloittelijoille – Logistisen regression ymmärtäminen koneoppimisen luokittelua varten](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 Klikkaa yllä olevaa kuvaa saadaksesi lyhyen videoesittelyn logistisesta regressiosta.
+> 🎥 Napsauta yllä olevaa kuvaa nähdäksesi lyhyen yleiskatsausvideon logistisesta regressiosta.
 
 ### Binäärinen luokittelu
 
-Logistinen regressio ei tarjoa samoja ominaisuuksia kuin lineaarinen regressio. Edellinen tarjoaa ennusteen binäärisestä kategoriasta ("valkoinen tai ei valkoinen"), kun taas jälkimmäinen pystyy ennustamaan jatkuvia arvoja, esimerkiksi kurpitsan alkuperän ja sadonkorjuuajan perusteella, _kuinka paljon sen hinta nousee_.
+Logistinen regressio ei tarjoa samoja ominaisuuksia kuin lineaarinen regressio. Ensin mainitulla voidaan ennustaa binäärinen kategoria (”valkoinen vai ei valkoinen”) kun taas jälkimmäisellä voidaan ennustaa jatkuvia arvoja, esimerkiksi kurpitsan alkuperän ja sadonkorjuuajan perusteella, _kuinka paljon sen hinta nousee_.
 
-![Kurpitsan luokittelumalli](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
-> Infografiikka: [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Kurpitsojen luokittelumalli](../../../../translated_images/fi/pumpkin-classifier.562771f104ad5436.webp)
+> Infografiikan tekijä: [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Muut luokittelut
+### Muita luokittelutyyppejä
 
-Logistisessa regressiossa on myös muita tyyppejä, kuten multinomiaalinen ja ordinaalinen:
+Logistisesta regressiosta on myös muita tyyppejä, kuten multinomiaalinen ja ordinaalinen regressio:
 
-- **Multinomiaalinen**, jossa on useampi kuin yksi kategoria - "Oranssi, Valkoinen ja Raidallinen".
-- **Ordinaalinen**, jossa on järjestettyjä kategorioita, hyödyllinen, jos haluamme järjestää tulokset loogisesti, kuten kurpitsat, jotka on järjestetty kokojen mukaan (mini, sm, med, lg, xl, xxl).
+- **Multinomiaalinen regressio**, jossa kategorioita on useampia kuin yksi – ”oranssi, valkoinen ja raidallinen”.
+- **Ordinaalinen regressio**, jossa kategoriat ovat järjestyksessä. Se on hyödyllinen, jos haluamme järjestää tulokset loogisesti, kuten kurpitsat, jotka on jaoteltu rajalliseen määrään kokoluokkia (mini, pieni, keskikokoinen, suuri, erittäin suuri, jättikokoinen).
 
-![Multinomiaalinen vs. ordinaalinen regressio](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomiaalinen ja ordinaalinen regressio](../../../../translated_images/fi/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
 ### Muuttujien EI tarvitse korreloida
 
-Muistatko, kuinka lineaarinen regressio toimi paremmin korreloivien muuttujien kanssa? Logistinen regressio on päinvastainen - muuttujien ei tarvitse olla linjassa. Tämä sopii tälle datalle, jossa korrelaatiot ovat melko heikkoja.
+Muistatko, miten lineaarinen regressio toimi paremmin, kun muuttujat korreloivat vahvemmin? Logistinen regressio toimii päinvastoin – muuttujien ei tarvitse olla yhteydessä toisiinsa. Tämä sopii aineistoomme, jossa korrelaatiot ovat melko heikkoja.
 
 ### Tarvitset paljon puhdasta dataa
 
-Logistinen regressio antaa tarkempia tuloksia, jos käytät enemmän dataa; pieni datasetimme ei ole optimaalinen tähän tehtävään, joten pidä tämä mielessä.
+Logistinen regressio antaa tarkempia tuloksia, kun käytät enemmän dataa. Pieni aineistomme ei ole tähän tehtävään ihanteellinen, joten pidä tämä mielessä.
 
-[![ML aloittelijoille - Datan analysointi ja valmistelu logistista regressiota varten](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML aloittelijoille - Datan analysointi ja valmistelu logistista regressiota varten")
+[![Koneoppimista aloittelijoille – Datan analysointi ja valmistelu logistista regressiota varten](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 Klikkaa yllä olevaa kuvaa saadaksesi lyhyen videoesittelyn datan valmistelusta lineaarista regressiota varten.
+> 🎥 Napsauta yllä olevaa kuvaa nähdäksesi lyhyen yleiskatsausvideon datan valmistelusta lineaarista regressiota varten
 
-✅ Mieti, millaiset datatyypit sopisivat hyvin logistiseen regressioon.
+✅ Mieti, millainen data sopisi hyvin logistiseen regressioon
 
-## Harjoitus - siivoa data
+## Harjoitus – siisti data
 
-Ensiksi siivoa dataa hieman, poista puuttuvat arvot ja valitse vain tietyt sarakkeet:
+Siivoa ensin dataa hieman poistamalla puuttuvat arvot ja valitsemalla vain osa sarakkeista:
 
 1. Lisää seuraava koodi:
 
@@ -80,22 +80,22 @@ Ensiksi siivoa dataa hieman, poista puuttuvat arvot ja valitse vain tietyt sarak
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Voit aina vilkaista uutta dataframeasi:
+    Voit aina vilkaista uutta datakehystäsi:
 
     ```python
     pumpkins.info
     ```
 
-### Visualisointi - kategorinen kaavio
+### Visualisointi – kategorinen kuvaaja
 
-Olet nyt ladannut [aloitusmuistion](../../../../2-Regression/4-Logistic/notebook.ipynb) kurpitsadatalla ja siivonnut sen niin, että datasetissä on muutama muuttuja, mukaan lukien `Color`. Visualisoidaan dataframe muistiossa käyttäen eri kirjastoa: [Seaborn](https://seaborn.pydata.org/index.html), joka on rakennettu aiemmin käyttämämme Matplotlibin päälle.
+Olet jo ladannut [aloitusmuistikirjan](./notebook.ipynb) kurpitsadataa varten uudelleen ja siistinyt aineiston säilyttäen muutaman muuttujan sisältävän datajoukon, johon kuuluu myös `Color`. Visualisoidaan datakehys muistikirjassa eri kirjastoa käyttäen: [Seaborn](https://seaborn.pydata.org/index.html), joka perustuu Matplotlibiin, jota käytimme aiemmin. 
 
-Seaborn tarjoaa käteviä tapoja visualisoida dataa. Esimerkiksi voit verrata datan jakaumia jokaiselle `Variety`- ja `Color`-arvolle kategorisessa kaaviossa.
+Seaborn tarjoaa näppäriä tapoja datan visualisointiin. Voit esimerkiksi verrata kunkin `Variety` ja `Color` arvojen jakaumia kategorisessa kuvaajassa.
 
-1. Luo tällainen kaavio käyttämällä `catplot`-funktiota, käyttäen kurpitsadataamme `pumpkins` ja määrittämällä värikartta jokaiselle kurpitsakategorialle (oranssi tai valkoinen):
+1. Luo tällainen kuvaaja käyttämällä `catplot` funktiota kurpitsadatamme kanssa `pumpkins`ja määrittämällä värikartoituksen kullekin kurpitsakategorialle (oranssi tai valkoinen):
 
     ```python
     import seaborn as sns
@@ -111,19 +111,18 @@ Seaborn tarjoaa käteviä tapoja visualisoida dataa. Esimerkiksi voit verrata da
     )
     ```
 
-    ![Visualisoidun datan ruudukko](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Visualisoidun datan ruudukko](../../../../translated_images/fi/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Tarkastelemalla dataa voit nähdä, miten `Color`-data liittyy `Variety`-arvoon.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Mitä mielenkiintoisia tutkimusaiheita voit keksiä tämän kategorisen kaavion perusteella?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
 ### Datan esikäsittely: ominaisuuksien ja luokkien koodaus
+Kurpitsa-aineistomme kaikki sarakkeet sisältävät merkkijonoarvoja. Kategorisen datan käsittely on ihmisille intuitiivista, mutta koneille ei. Koneoppimisalgoritmit toimivat hyvin numeroiden kanssa. Siksi koodaus on erittäin tärkeä vaihe datan esikäsittelyssä: sen avulla kategorinen data voidaan muuntaa numeeriseksi menettämättä tietoa. Hyvä koodaus auttaa rakentamaan hyvän mallin.
 
-Datasetissämme kaikki sarakkeet sisältävät merkkijonoarvoja. Kategorisen datan käsittely on ihmisille intuitiivista, mutta ei koneille. Koneoppimisalgoritmit toimivat hyvin numeroiden kanssa. Siksi koodaus on erittäin tärkeä vaihe datan esikäsittelyssä, koska se mahdollistaa kategorisen datan muuttamisen numeeriseksi dataksi ilman tietojen menetystä. Hyvä koodaus johtaa hyvän mallin rakentamiseen.
+Ominaisuuksien koodaukseen on kaksi pääasiallista koodaustyyppiä:
 
-Ominaisuuksien koodaukseen on kaksi päätyyppiä:
-
-1. Ordinaalikoodaus: sopii hyvin ordinaalisille muuttujille, jotka ovat kategorisia muuttujia, joiden data noudattaa loogista järjestystä, kuten datasetimme `Item Size` -sarake. Tämä luo kartoituksen, jossa jokainen kategoria esitetään numerolla, joka on sarakkeen kategorian järjestysnumero.
+1. Ordinaalinen kooderi: sopii hyvin ordinaalisille muuttujille eli kategorisille muuttujille, joiden arvot noudattavat loogista järjestystä, kuten aineistomme `Item Size` sarake. Se muodostaa vastaavuuden, jossa kutakin kategoriaa edustaa numero, joka ilmaisee kategorian järjestyksen sarakkeessa.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -133,7 +132,7 @@ Ominaisuuksien koodaukseen on kaksi päätyyppiä:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Kategorinen koodaus: sopii hyvin nominaalisille muuttujille, jotka ovat kategorisia muuttujia, joiden data ei noudata loogista järjestystä, kuten kaikki muut datasetin ominaisuudet paitsi `Item Size`. Tämä on yksi-hot-koodaus, mikä tarkoittaa, että jokainen kategoria esitetään binäärisellä sarakkeella: koodattu muuttuja on yhtä kuin 1, jos kurpitsa kuuluu kyseiseen `Variety`-arvoon, ja 0 muuten.
+2. Kategorinen kooderi: sopii hyvin nominaalisille muuttujille eli kategorisille muuttujille, joiden arvot eivät noudata loogista järjestystä, kuten kaikille muille aineistomme ominaisuuksille kuin `Item Size` -sarakkeelle. Koodaus on one-hot-koodausta, jossa kutakin kategoriaa edustaa binäärinen sarake: koodatun muuttujan arvo on 1, jos kurpitsa kuuluu kyseiseen Variety-luokkaan, ja muutoin 0.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -141,8 +140,7 @@ Ominaisuuksien koodaukseen on kaksi päätyyppiä:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Sitten `ColumnTransformer`-luokkaa käytetään yhdistämään useita koodauksia yhdeksi vaiheeksi ja soveltamaan niitä sopiviin sarakkeisiin.
+Sen jälkeen `ColumnTransformer` yhdistää useita koodereita yhdeksi vaiheeksi ja soveltaa niitä oikeisiin sarakkeisiin.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -155,8 +153,7 @@ Sitten `ColumnTransformer`-luokkaa käytetään yhdistämään useita koodauksia
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Toisaalta luokan koodaamiseen käytämme scikit-learnin `LabelEncoder`-luokkaa, joka on apuluokka normalisoimaan luokat siten, että ne sisältävät vain arvoja välillä 0 ja n_classes-1 (tässä 0 ja 1).
+Luokan koodaamiseen käytämme puolestaan scikit-learnin `LabelEncoder` luokkaa, joka on apuluokka luokkien arvojen normalisointiin niin, että ne sisältävät vain arvoja välillä 0– n_classes-1 (tässä tapauksessa 0 ja 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -164,18 +161,17 @@ Toisaalta luokan koodaamiseen käytämme scikit-learnin `LabelEncoder`-luokkaa, 
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-Kun olemme koodanneet ominaisuudet ja luokan, voimme yhdistää ne uuteen dataframeen `encoded_pumpkins`.
+Kun olemme koodanneet ominaisuudet ja luokan, voimme yhdistää ne uuteen datakehykseen `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
+✅ Mitä etuja ordinaalisen kooderin käyttämisestä on `Item Size` sarakkeelle?
 
-✅ Mitkä ovat ordinaalikoodauksen edut `Item Size` -sarakkeelle?
+### Muuttujien välisten suhteiden analysointi
 
-### Analysoi muuttujien välisiä suhteita
-
-Nyt kun olemme esikäsitelleet datamme, voimme analysoida ominaisuuksien ja luokan välisiä suhteita saadaksemme käsityksen siitä, kuinka hyvin malli pystyy ennustamaan luokan annettujen ominaisuuksien perusteella. Paras tapa suorittaa tämäntyyppinen analyysi on datan visualisointi. Käytämme jälleen Seabornin `catplot`-funktiota visualisoidaksemme suhteet `Item Size`-, `Variety`- ja `Color`-arvojen välillä kategorisessa kaaviossa. Visualisointia varten käytämme koodattua `Item Size` -saraketta ja koodaamatonta `Variety`-saraketta.
+Nyt kun olemme esikäsitelleet datamme, voimme analysoida ominaisuuksien ja luokan välisiä suhteita saadaksemme käsityksen siitä, kuinka hyvin malli pystyy ennustamaan luokan ominaisuuksien perusteella.
+Tällainen analyysi kannattaa tehdä piirtämällä data. Käytämme jälleen Seabornin `catplot` funktiota visualisoidaksemme muuttujien `Item Size`,  `Variety` ja `Color` välisiä suhteita kategorisessa kuvaajassa. Datan kuvaamiseen paremmin käytämme koodattua `Item Size` saraketta ja koodaamatonta `Variety` saraketta.
 
 ```python
     palette = {
@@ -194,16 +190,15 @@ Nyt kun olemme esikäsitelleet datamme, voimme analysoida ominaisuuksien ja luok
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
+![Visualisoidun datan catplot-kaavio](../../../../translated_images/fi/pumpkins_catplot_2.87a354447880b388.webp)
 
-![Visualisoidun datan kaavio](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+### Käytä parvikuvaajaa
 
-### Käytä swarm-kaaviota
+Koska Color on binäärinen kategoria (Valkoinen tai ei), sen visualisointiin tarvitaan ” [erityinen lähestymistapa](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) ”. Tämän kategorian ja muiden muuttujien välistä suhdetta voi visualisoida myös muilla tavoilla. 
 
-Koska `Color` on binäärinen kategoria (valkoinen tai ei), se tarvitsee '[erikoistuneen lähestymistavan](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar)' visualisointiin. On olemassa muita tapoja visualisoida tämän kategorian suhde muihin muuttujiin.
+Voit visualisoida muuttujia rinnakkain Seabornin kuvaajilla.
 
-Voit visualisoida muuttujia rinnakkain Seabornin kaavioilla.
-
-1. Kokeile 'swarm'-kaaviota arvojen jakauman näyttämiseksi:
+1. Kokeile parvikuvaajaa arvojen jakauman esittämiseen:
 
     ```python
     palette = {
@@ -213,27 +208,28 @@ Voit visualisoida muuttujia rinnakkain Seabornin kaavioilla.
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Visualisoidun datan swarm-kaavio](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Visualisoidun datan parvi](../../../../translated_images/fi/swarm_2.efeacfca536c2b57.webp)
 
-**Huomio**: Yllä oleva koodi saattaa tuottaa varoituksen, koska Seaborn ei pysty esittämään näin suurta määrää datapisteitä swarm-kaaviossa. Mahdollinen ratkaisu on pienentää merkkien kokoa käyttämällä 'size'-parametria. Huomaa kuitenkin, että tämä voi vaikuttaa kaavion luettavuuteen.
+**Huomio**: yllä oleva koodi saattaa antaa varoituksen, koska seaborn ei pysty esittämään näin suurta määrää datapisteitä parvikuvaajassa. Yksi mahdollinen ratkaisu on pienentää merkkiä käyttämällä size-parametria. Huomaa kuitenkin, että tämä vaikuttaa kuvaajan luettavuuteen.
 
-> **🧮 Näytä matematiikka**
+
+> **🧮 Matikkaa käytännössä**
 >
-> Logistinen regressio perustuu 'maksimimäärän todennäköisyyden' käsitteeseen käyttäen [sigmoidifunktioita](https://wikipedia.org/wiki/Sigmoid_function). 'Sigmoidifunktio' näyttää graafilla 'S'-muotoiselta. Se ottaa arvon ja muuntaa sen välillä 0 ja 1. Sen käyrää kutsutaan myös 'logistiseksi käyräksi'. Sen kaava näyttää tältä:
+> Logistinen regressio perustuu ”suurimman uskottavuuden” käsitteeseen, jossa käytetään [sigmoidifunktioita](https://wikipedia.org/wiki/Sigmoid_function). Kuvaajassa sigmoidifunktio näyttää S-kirjaimen muotoiselta. Se ottaa arvon ja muuntaa sen joksikin välillä 0–1. Sen käyrää kutsutaan myös logistiseksi käyräksi. Sen kaava näyttää tältä:
 >
-> ![logistinen funktio](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistinen funktio](../../../../translated_images/fi/sigmoid.8b7ba9d095c789cf.webp)
 >
-> missä sigmoidin keskipiste on x:n 0-pisteessä, L on käyrän maksimiarvo ja k on käyrän jyrkkyys. Jos funktion tulos on yli 0,5, kyseinen luokka saa binäärisen valinnan arvon '1'. Muussa tapauksessa se luokitellaan arvoksi '0'.
+> Sigmoidin keskipiste on kohdassa x = 0, L on käyrän enimmäisarvo ja k kuvaa käyrän jyrkkyyttä. Jos funktion tulos on suurempi kuin 0,5, kyseinen luokka saa binäärisessä valinnassa arvon ”1”. Muussa tapauksessa sen arvoksi luokitellaan ”0”.
 
 ## Rakenna mallisi
 
-Binäärisen luokittelun mallin rakentaminen on yllättävän suoraviivaista Scikit-learnilla.
+Mallin rakentaminen näiden binääriluokkien löytämiseksi on yllättävän helppoa Scikit-learnin avulla.
 
-[![ML aloittelijoille - Logistinen regressio datan luokitteluun](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML aloittelijoille - Logistinen regressio datan luokitteluun")
+[![Koneoppimista aloittelijoille – Logistinen regressio datan luokitteluun](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 Klikkaa yllä olevaa kuvaa saadaksesi lyhyen videoesittelyn logistisen regressiomallin rakentamisesta.
+> 🎥 Napsauta yllä olevaa kuvaa nähdäksesi lyhyen yleiskatsausvideon lineaarisen regressiomallin rakentamisesta
 
-1. Valitse muuttujat, joita haluat käyttää luokittelumallissasi, ja jaa data koulutus- ja testijoukkoihin kutsumalla `train_test_split()`:
+1. Valitse luokittelumallissa käytettävät muuttujat ja jaa data opetus- ja testijoukkoihin kutsumalla `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -245,7 +241,7 @@ Binäärisen luokittelun mallin rakentaminen on yllättävän suoraviivaista Sci
     
     ```
 
-2. Nyt voit kouluttaa mallisi kutsumalla `fit()` koulutusdatalla ja tulostaa sen tuloksen:
+2. Nyt voit opettaa mallisi kutsumalla `fit()` opetusdatallasi ja tulostamalla tuloksen:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -260,7 +256,7 @@ Binäärisen luokittelun mallin rakentaminen on yllättävän suoraviivaista Sci
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Tarkastele mallisi tulostaulukkoa. Se ei ole huono, kun otetaan huomioon, että sinulla on vain noin 1000 riviä dataa:
+    Tutustu mallisi tulostaulukkoon. Se ei ole huono, kun ottaa huomioon, että dataa on vain noin 1 000 riviä:
 
     ```output
                        precision    recall  f1-score   support
@@ -281,74 +277,75 @@ Binäärisen luokittelun mallin rakentaminen on yllättävän suoraviivaista Sci
         F1-score:  0.7457627118644068
     ```
 
-## Parempi ymmärrys virhemaatriksin avulla
+## Parempi ymmärrys sekaannusmatriisin avulla
 
-Vaikka voit saada tulostaulukon raportin [termeistä](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) tulostamalla yllä olevat kohteet, saatat ymmärtää malliasi helpommin käyttämällä [virhemaatriksia](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) mallin suorituskyvyn arvioimiseen.
+Voit tulostaa tulostaulukon raportin [termit](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) yllä olevilla komennoilla, mutta mallia voi olla helpompi ymmärtää käyttämällä [sekaannusmatriisia](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) mallin toiminnan ymmärtämiseen.
 
-> 🎓 '[Virhemaatriksi](https://wikipedia.org/wiki/Confusion_matrix)' (tai 'virhemaatriksi') on taulukko, joka ilmaisee mallisi todelliset vs. väärät positiiviset ja negatiiviset arvot, ja siten arvioi ennusteiden tarkkuutta.
+> 🎓 ”[sekaannusmatriisi](https://wikipedia.org/wiki/Confusion_matrix)' (eli ”virhematriisi”) on taulukko, joka esittää mallin oikeat ja väärät positiiviset ja negatiiviset tulokset ja auttaa näin arvioimaan ennusteiden tarkkuutta.
 
-1. Käytä virhemaatriksia kutsumalla `confusion_matrix()`:
+1. Käytä sekaannusmatriisia kutsumalla `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
     confusion_matrix(y_test, predictions)
     ```
 
-    Tarkastele mallisi virhemaatriksia:
+    Tutustu mallisi sekaannusmatriisiin:
 
     ```output
     array([[162,   4],
            [ 11,  22]])
     ```
 
-Scikit-learnissa virhemaatriksin rivit (akseli 0) ovat todellisia luokkia ja sarakkeet (akseli 1) ovat ennustettuja luokkia.
+Scikit-learnissä sekaannusmatriisin rivit (akselilla 0) ovat todellisia luokkia ja sarakkeet (akselilla 1) ovat ennustettuja luokkia.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Mitä tässä tapahtuu? Oletetaan, että malliamme pyydetään luokittelemaan kurpitsat kahteen binääriseen kategoriaan, kategoriaan 'valkoinen' ja kategoriaan 'ei-valkoinen'.
+Mitä tässä tapahtuu? Oletetaan, että malliamme pyydetään luokittelemaan kurpitsat kahteen binääriseen kategoriaan: ”valkoinen” ja ”ei valkoinen”.
 
-- Jos mallisi ennustaa kurpitsan ei-valkoiseksi ja se kuuluu todellisuudessa kategoriaan 'ei-valkoinen', kutsumme sitä oikeaksi negatiiviseksi (TN), joka näkyy vasemmassa yläkulmassa.
-- Jos mallisi ennustaa kurpitsan valkoiseksi ja se kuuluu todellisuudessa kategoriaan 'ei-valkoinen', kutsumme sitä vääräksi positiiviseksi (FP), joka näkyy oikeassa yläkulmassa.
-- Jos mallisi ennustaa kurpitsan ei-valkoiseksi ja se kuuluu todellisuudessa kategoriaan 'valkoinen', kutsumme sitä vääräksi negatiiviseksi (FN), joka näkyy vasemmassa alakulmassa.
-- Jos mallisi ennustaa kurpitsan valkoiseksi ja se kuuluu todellisuudessa kategoriaan 'valkoinen', kutsumme sitä oikeaksi positiiviseksi (TP), joka näkyy oikeassa alakulmassa.
+- Jos mallisi ennustaa kurpitsan olevan ei-valkoinen ja se todellisuudessa kuuluu luokkaan ”ei valkoinen”, kyseessä on oikea negatiivinen tulos, jota kuvaa vasemman yläkulman luku.
+- Jos mallisi ennustaa kurpitsan olevan valkoinen, vaikka se todellisuudessa kuuluu luokkaan ”ei valkoinen”, kyseessä on väärä negatiivinen tulos, jota kuvaa vasemman alakulman luku. 
+- Jos mallisi ennustaa kurpitsan olevan ei-valkoinen, vaikka se todellisuudessa kuuluu luokkaan ”valkoinen”, kyseessä on väärä positiivinen tulos, jota kuvaa oikean yläkulman luku. 
+- Jos mallisi ennustaa kurpitsan olevan valkoinen ja se todellisuudessa kuuluu luokkaan ”valkoinen”, kyseessä on oikea positiivinen tulos, jota kuvaa oikean alakulman luku.
 
-Kuten arvata saattaa, on toivottavaa, että oikeiden positiivisten ja oikeiden negatiivisten määrä on suuri ja väärien positiivisten ja väärien negatiivisten määrä pieni, mikä tarkoittaa, että malli toimii paremmin.
-Miten sekaannusmatriisi liittyy tarkkuuteen ja kattavuuteen? Muista, että yllä tulostettu luokitteluraportti näytti tarkkuuden (0.85) ja kattavuuden (0.67).
+Kuten ehkä arvasit, oikeita positiivisia ja negatiivisia tuloksia on hyvä olla paljon ja vääriä positiivisia ja negatiivisia tuloksia vähän. Tämä kertoo mallin paremmasta suorituskyvystä.
+
+Miten sekaannusmatriisi liittyy tarkkuuteen ja saantiin? Muista, että yllä tulostetussa luokitteluraportissa tarkkuus oli (0.85) ja saanti (0.67).
 
 Tarkkuus = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
-Kattavuus = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
+Saanti = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ K: Miten malli suoriutui sekaannusmatriisin perusteella? V: Ei huono; on hyvä määrä oikeita negatiivisia, mutta myös joitakin vääriä negatiivisia.
+✅ K: Miten malli suoriutui sekaannusmatriisin perusteella? V: Ei huonosti; todellisia negatiivisia tapauksia on mukavasti, mutta myös muutamia vääriä negatiivisia. 
 
-Palataan aiemmin nähtyihin termeihin sekaannusmatriisin TP/TN ja FP/FN -kartoituksen avulla:
+Palataan aiemmin näkemiimme termeihin sekaannusmatriisin TP/TN ja FP/FN-luokituksen avulla:
 
-🎓 Tarkkuus: TP/(TP + FP) Relevanttien tapausten osuus haetuista tapauksista (esim. mitkä tunnisteet merkittiin oikein)
+🎓 Tarkkuus: TP/(TP + FP) Relevanttien tapausten osuus haetuista tapauksista (esim. mitkä luokat luokiteltiin oikein)
 
-🎓 Kattavuus: TP/(TP + FN) Relevanttien tapausten osuus, jotka haettiin, riippumatta siitä, merkittiinkö ne oikein vai ei
+🎓 Saanti: TP/(TP + FN) Niiden relevanttien tapausten osuus, jotka haettiin, riippumatta siitä, luokiteltiinko ne oikein vai ei
 
-🎓 f1-pisteet: (2 * tarkkuus * kattavuus)/(tarkkuus + kattavuus) Painotettu keskiarvo tarkkuudesta ja kattavuudesta, paras arvo on 1 ja huonoin 0
+🎓 F1-pistemäärä: (2 * tarkkuus * saanti)/(tarkkuus + saanti) Tarkkuuden ja saannin painotettu keskiarvo; paras arvo on 1 ja huonoin 0
 
-🎓 Tuki: Haettujen tunnisteiden esiintymien lukumäärä
+🎓 Tuki: kunkin haetun luokan esiintymien määrä
 
-🎓 Tarkkuus: (TP + TN)/(TP + TN + FP + FN) Oikein ennustettujen tunnisteiden prosenttiosuus näytteestä.
+🎓 Oikeellisuus: (TP + TN)/(TP + TN + FP + FN) Oikein ennustettujen luokkien prosenttiosuus otoksessa.
 
-🎓 Makrokeskiarvo: Painottamattomien keskiarvojen laskeminen kullekin tunnisteelle, ottamatta huomioon tunnisteiden epätasapainoa.
+🎓 Makrokeskiarvo: kunkin luokan mittareiden painottamaton keskiarvo, jossa luokkien epätasapainoa ei huomioida.
 
-🎓 Painotettu keskiarvo: Keskiarvojen laskeminen kullekin tunnisteelle, ottaen huomioon tunnisteiden epätasapaino painottamalla niitä niiden tuen (kunkin tunnisteen oikeiden tapausten lukumäärän) mukaan.
+🎓 Painotettu keskiarvo: kunkin luokan mittareiden keskiarvo, jossa luokkien epätasapaino huomioidaan painottamalla niitä tuen mukaan (todellisten tapausten määrä kussakin luokassa).
 
-✅ Voitko miettiä, mitä metriikkaa sinun tulisi seurata, jos haluat vähentää väärien negatiivisten määrää?
+✅ Osaatko päätellä, mitä mittaria sinun kannattaa tarkkailla, jos haluat mallisi vähentävän väärien negatiivisten määrää?
 
-## Visualisoi tämän mallin ROC-käyrä
+## Havainnollista tämän mallin ROC-käyrää
 
-[![ML aloittelijoille - Logistisen regressiomallin suorituskyvyn analysointi ROC-käyrillä](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML aloittelijoille - Logistisen regressiomallin suorituskyvyn analysointi ROC-käyrillä")
+[![Koneoppimisen alkeet – logistisen regression suorituskyvyn analysointi ROC-käyrien avulla](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 Klikkaa yllä olevaa kuvaa saadaksesi lyhyen videokatsauksen ROC-käyristä
+> 🎥 Katso yllä olevaa kuvaa napsauttamalla lyhyt videoesittely ROC-käyristä
 
-Tehdään vielä yksi visualisointi, jotta näemme niin sanotun 'ROC'-käyrän:
+Tehdään vielä yksi visualisointi, jolla nähdään niin sanottu ROC-käyrä:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -368,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Käyttämällä Matplotlibia, piirrä mallin [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) eli ROC. ROC-käyriä käytetään usein luokittelijan tulosten tarkasteluun oikeiden ja väärien positiivisten osalta. "ROC-käyrillä Y-akselilla on yleensä oikeiden positiivisten osuus ja X-akselilla väärien positiivisten osuus." Käyrän jyrkkyys ja väli keskilinjan ja käyrän välillä ovat tärkeitä: haluat käyrän, joka nopeasti nousee ja menee linjan yli. Meidän tapauksessamme on aluksi vääriä positiivisia, ja sitten linja nousee ja menee kunnolla yli:
+Piirretään Matplotlibin avulla mallin [vastaanottimen toimintaominaisuuskäyrä](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) eli ROC-käyrä. ROC-käyriä käytetään usein luokittelijan tulosten tarkasteluun todellisten ja väärien positiivisten tapausten näkökulmasta. ”ROC-käyrissä todellisten positiivisten osuus on yleensä Y-akselilla ja väärien positiivisten osuus X-akselilla.” Siksi käyrän jyrkkyydellä ja sen ja keskipisteen kautta kulkevan suoran välisellä alueella on merkitystä: käyrän pitäisi nousta nopeasti suoran yläpuolelle. Meidän tapauksessamme aluksi esiintyy vääriä positiivisia tapauksia, minkä jälkeen käyrä nousee asianmukaisesti suoran yläpuolelle:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC-käyrä](../../../../translated_images/fi/ROC_2.777f20cdfc4988ca.webp)
 
-Lopuksi, käytä Scikit-learnin [`roc_auc_score` APIa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) laskeaksesi todellinen 'Area Under the Curve' (AUC):
+Laske lopuksi Scikit-learnin [`roc_auc_score` ohjelmointirajapinnan](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) avulla varsinainen ”käyrän alapuolinen pinta-ala” (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
 ```
-Tulos on `0.9749908725812341`. Koska AUC vaihtelee välillä 0–1, haluat korkean pistemäärän, sillä malli, joka on 100 % oikeassa ennusteissaan, saa AUC-arvon 1; tässä tapauksessa malli on _melko hyvä_.
+Tulos on `0.9749908725812341`. Koska AUC-arvo vaihtelee välillä 0–1, haluamme sen olevan suuri: täydellisen oikein ennustavan mallin AUC-arvo on 1. Tässä tapauksessa malli on _melko hyvä_. 
 
-Tulevissa luokitteluun liittyvissä oppitunneissa opit, kuinka voit parantaa mallisi pisteitä iteratiivisesti. Mutta nyt, onneksi olkoon! Olet suorittanut nämä regressio-oppitunnit!
-
----
-## 🚀Haaste
-
-Logistiseen regressioon liittyy paljon enemmän! Mutta paras tapa oppia on kokeilla. Etsi datasetti, joka sopii tämän tyyppiseen analyysiin, ja rakenna malli sen avulla. Mitä opit? vinkki: kokeile [Kagglea](https://www.kaggle.com/search?q=logistic+regression+datasets) löytääksesi mielenkiintoisia datasettejä.
-
-## [Luennon jälkeinen kysely](https://ff-quizzes.netlify.app/en/ml/)
-
-## Kertaus & Itseopiskelu
-
-Lue [tämän Stanfordin artikkelin](https://web.stanford.edu/~jurafsky/slp3/5.pdf) ensimmäiset sivut logistisen regression käytännön sovelluksista. Mieti tehtäviä, jotka sopivat paremmin jommallekummalle regressiotyypille, joita olemme tähän mennessä opiskelleet. Mikä toimisi parhaiten?
-
-## Tehtävä
-
-[Uudelleen yrittäminen tässä regressiossa](assignment.md)
+Luokittelua käsittelevillä tulevilla oppitunneilla opit, miten voit iteroida mallisi pistemäärien parantamiseksi. Mutta nyt onnittelut! Olet suorittanut nämä regressio-oppitunnit!
 
 ---
+## 🚀 Haaste
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+Logistisesta regressiosta löytyy vielä paljon muutakin tutkittavaa! Mutta paras tapa oppia on kokeilla. Etsi tällaiseen analyysiin sopiva tietojoukko ja rakenna sen avulla malli. Mitä opit? Vinkki: kokeile [Kagglea](https://www.kaggle.com/search?q=logistic+regression+datasets) ja etsi kiinnostavia tietojoukkoja.
+
+## [Luentoa seuraava tietovisa](https://ff-quizzes.netlify.app/en/ml/quiz/16)
+
+## Kertaus ja itsenäinen opiskelu
+
+Lue ensimmäiset sivut [tästä Stanfordin artikkelista](https://web.stanford.edu/~jurafsky/slp3/5.pdf) logistisen regression käytännön sovelluksista. Pohdi, millaiset tehtävät sopivat paremmin jompaankumpaan tähän mennessä käsittelemäämme regressiotyyppiin. Kumpi toimisi parhaiten?
+
+## Tehtävä 
+
+[Kertaa tämä regressio-osio](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
