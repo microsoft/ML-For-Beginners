@@ -1,26 +1,26 @@
-# टाइम सिरिज फोरकास्टिंगचे परिचय
+# कालमालिका पूर्वानुमानाची ओळख
 
-टाइम सिरिज फोरकास्टिंग म्हणजे काय? हे भूतकाळातील ट्रेंडचे विश्लेषण करून भविष्यकालीन घटना अनुमान करण्याबद्दल आहे.
+कालमालिका पूर्वानुमान म्हणजे काय? भूतकाळातील प्रवृत्तींचे विश्लेषण करून भविष्यातील घटनांचा अंदाज लावणे.
 
-## प्रादेशिक विषय: जागतिक वीज वापर ✨
+## प्रादेशिक विषय: जगभरातील विजेचा वापर ✨
 
-या दोन धड्यांमध्ये, तुम्हाला टाइम सिरिज फोरकास्टिंगची ओळख करून दिली जाईल, जी मशीन लर्निंगमधील एक काहीशी कमी परिचित पण उद्योग आणि व्यवसायासह इतर क्षेत्रांसाठी अत्यंत मौल्यवान क्षेत्र आहे. न्यूरल नेटवर्क्सचा वापर या मॉडेल्सच्या उपयुक्ततेसाठी केला जाऊ शकतो, परंतु आपण क्लासिकल मशीन लर्निंगच्या संदर्भात हे अभ्यास करू जे भविष्यातील कामगिरी भूतकाळावर आधारित अंदाज करण्यास मदत करतात.
+या दोन धड्यांमध्ये तुम्हाला कालमालिका पूर्वानुमानाची ओळख करून दिली जाईल. हा मशीन लर्निंगमधील तुलनेने कमी परिचित असला, तरी उद्योग आणि व्यवसायासह इतर क्षेत्रांतील उपयोगांसाठी अत्यंत मौल्यवान विषय आहे. या मॉडेल्सची उपयुक्तता वाढवण्यासाठी न्यूरल नेटवर्क्सचा वापर करता येतो; तरी आपण त्यांचा अभ्यास शास्त्रीय मशीन लर्निंगच्या संदर्भात करू, कारण ही मॉडेल्स भूतकाळाच्या आधारे भविष्यातील कामगिरीचा अंदाज घेण्यास मदत करतात.
 
-आमचा प्रादेशिक लक्ष जागतिक वीज वापरावर आहे, जे भूतकाळातील लोडच्या नमुन्यांवर आधारित भविष्यातील वीज वापराचे अंदाज करण्यासाठी शिकण्यासारखा एक मनोरंजक डेटा सेट आहे. तुम्हाला कसे ह्या प्रकारचा फोरकास्टिंग व्यावसायिक वातावरणात अत्यंत उपयुक्त ठरू शकतो हे दिसेल.
+आपला प्रादेशिक केंद्रबिंदू जगातील विजेचा वापर हा आहे. भूतकाळातील विजेच्या मागणीच्या नमुन्यांवरून भविष्यातील वीजवापराचा अंदाज कसा बांधता येतो, हे शिकण्यासाठी हा एक रंजक डेटासेट आहे. व्यावसायिक वातावरणात अशा प्रकारचे पूर्वानुमान किती उपयुक्त ठरू शकते, हे तुम्ही पाहू शकता.
 
-![electric grid](../../../translated_images/mr/electric-grid.0c21d5214db09ffa.webp)
+![वीजजाळे](../../../translated_images/mr/electric-grid.0c21d5214db09ffa.webp)
 
-फोटो [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) यांनी राजस्थानमधील एका रस्त्यावरच्या विद्युत टॉवर्सचा, [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) वरून
+छायाचित्र: [Peddi Sai hrithik](https://unsplash.com/@shutter_log?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) यांचे राजस्थानमधील रस्त्यावरील विद्युत मनोऱ्यांचे छायाचित्र, [Unsplash](https://unsplash.com/s/photos/electric-india?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 ## धडे
 
-1. [टाइम सिरिज फोरकास्टिंगचे परिचय](1-Introduction/README.md)
-2. [ARIMA टाइम सिरिज मॉडेल्स तयार करणे](2-ARIMA/README.md)
-3. [टाइम सिरिज फोरकास्टिंगसाठी सपोर्ट व्हेक्टर रिग्रेशनर तयार करणे](3-SVR/README.md)
+1. [कालमालिका पूर्वानुमानाची ओळख](1-Introduction/README.md)
+2. [ARIMA कालमालिका मॉडेल्स तयार करणे](2-ARIMA/README.md)
+3. [कालमालिका पूर्वानुमानासाठी Support Vector Regressor तयार करणे](3-SVR/README.md)
 
-## क्रेडिट्स
+## आभार
 
-"टाइम सिरिज फोरकास्टिंगचे परिचय" ⚡️ [Francesca Lazzeri](https://twitter.com/frlazzeri) आणि [Jen Looper](https://twitter.com/jenlooper) यांनी लिहिले आहे. नोटबुक्स प्रथम [Azure "Deep Learning For Time Series" रेपो](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) मध्ये ऑनलाईन दिसले जे मूळतः Francesca Lazzeri यांनी लिहिले होते. SVR धडा [Anirban Mukherjee](https://github.com/AnirbanMukherjeeXD) यांनी लिहिला आहे.
+“कालमालिका पूर्वानुमानाची ओळख” हा धडा ⚡️ सह [Francesca Lazzeri](https://twitter.com/frlazzeri) आणि [Jen Looper](https://twitter.com/jenlooper)यांनी लिहिला. नोटबुक्स प्रथम ऑनलाइन [Azure “Deep Learning For Time Series” रेपो](https://github.com/Azure/DeepLearningForTimeSeriesForecasting) मध्ये दिसली; हे रेपो मूळतः Francesca Lazzeri यांनी लिहिले. SVR चा धडा [Anirban Mukherjee यांनी लिहिला.](https://github.com/AnirbanMukherjeeXD)
 
 ---
 
