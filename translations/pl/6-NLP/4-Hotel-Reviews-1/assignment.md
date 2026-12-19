@@ -2,9 +2,11 @@
 
 ## Instrukcje
 
-NLTK to znana biblioteka wykorzystywana w lingwistyce komputerowej i przetwarzaniu języka naturalnego. Skorzystaj z okazji, aby przeczytać '[książkę NLTK](https://www.nltk.org/book/)' i spróbować wykonać jej ćwiczenia. W tym nieocenianym zadaniu będziesz mieć możliwość lepszego poznania tej biblioteki.
+NLTK to znana biblioteka wykorzystywana w lingwistyce komputerowej i NLP. Skorzystaj z okazji, aby przeczytać „[książkę NLTK](https://www.nltk.org/book/)” i wypróbować zawarte w niej ćwiczenia. W tym nieocenianym zadaniu poznasz tę bibliotekę lepiej.
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić poprawność tłumaczenia, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

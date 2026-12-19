@@ -1,47 +1,47 @@
-# Takviye Öğrenmeye ve Q-Öğrenmeye Giriş
+# Pekiştirmeli Öğrenmeye ve Q-Learning'e Giriş
 
-![Makine öğreniminde takviyenin özeti bir çizim notunda](../../../../translated_images/tr/ml-reinforcement.94024374d63348db.webp)
-> Çizim notu [Tomomi Imura](https://www.twitter.com/girlie_mac) tarafından yapıldı
+![Makine öğrenmesinde pekiştirmeyi özetleyen bir sketchnote](../../../../translated_images/tr/ml-reinforcement.94024374d63348db.webp)
+> Sketchnote: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Takviye öğrenme üç önemli kavramı içerir: ajan, bazı durumlar ve durum başına bir eylem kümesi. Belirli bir durumda bir eylem gerçekleştirildiğinde, ajana bir ödül verilir. Tekrar düşünün, bilgisayar oyunu Super Mario. Siz Mario'sunuz, bir oyun seviyesindesiniz ve bir uçurumun kenarında duruyorsunuz. Üstünüzde bir madeni para var. Siz Mario olarak, bir oyun seviyesinde, belirli bir pozisyondasınız ... bu sizin durumunuzdur. Bir adım sağa hareket etmek (bir eylem) sizi uçurumdan aşağı düşürecek ve bu size düşük sayısal bir puan verecektir. Ancak, zıplama düğmesine basmak size bir puan kazandıracak ve hayatta kalmanızı sağlayacaktır. Bu olumlu bir sonuçtur ve size pozitif sayısal bir puan vermelidir.
+Pekiştirmeli öğrenme üç önemli kavramı içerir: ajan, bazı durumlar ve her durum için bir eylem kümesi. Ajan, belirtilen bir durumda bir eylemi gerçekleştirerek ödül alır. Yine bilgisayar oyunu Super Mario'yu düşünün. Mario sizsiniz ve bir oyun seviyesinde, uçurumun kenarında duruyorsunuz. Üstünüzde bir madeni para var. Mario olarak bir oyun seviyesinde belirli bir konumda olmanız... sizin durumunuzdur. Bir adım sağa gitmek (bir eylemdir) sizi uçurumdan aşağı düşürür ve düşük bir sayısal puan almanıza neden olur. Ancak zıplama düğmesine basmak size bir puan kazandırır ve hayatta kalmanızı sağlar. Bu olumlu bir sonuçtur ve pozitif bir sayısal puan kazandırmalıdır.
 
-Takviye öğrenmeyi ve bir simülatörü (oyunu) kullanarak, hayatta kalmak ve mümkün olduğunca çok puan kazanmak için nasıl oynanacağını öğrenebilirsiniz.
+Pekiştirmeli öğrenme ve bir simülatör (oyun)kullanarak, hayatta kalmak ve olabildiğince çok puan kazanmak olan ödülü en üst düzeye çıkarmak için oyunu nasıl oynayacağınızı öğrenebilirsiniz.
 
-[![Takviye Öğrenmeye Giriş](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
+[![Pekiştirmeli Öğrenmeye Giriş](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
-> 🎥 Dmitry'nin Takviye Öğrenme konusunu tartışmasını dinlemek için yukarıdaki resme tıklayın
+> 🎥 Dmitry'nin Pekiştirmeli Öğrenme hakkında konuşmasını dinlemek için yukarıdaki görsele tıklayın
 
-## [Ders Öncesi Quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Önkoşullar ve Kurulum
+## Ön koşullar ve Kurulum
 
-Bu derste Python'da bazı kodlar ile deney yapacağız. Bu dersteki Jupyter Notebook kodlarını ya kendi bilgisayarınızda ya da bulutta bir yerde çalıştırabilmelisiniz.
+Bu derste Python kodlarıyla denemeler yapacağız. Bu dersteki Jupyter Notebook kodunu bilgisayarınızda veya bulutta bir yerde çalıştırabilmeniz gerekir.
 
-[ders not defterini](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) açabilir ve bu dersi takip ederek kodları oluşturabilirsiniz.
+Açıp [ders not defterini](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) bu derste ilerleyerek uygulamayı oluşturabilirsiniz.
 
-> **Not:** Bu kodu buluttan açıyorsanız, ayrıca not defteri kodunda kullanılan [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) dosyasını da indirmeniz gerekir. Not defteri ile aynı dizine ekleyin.
+> **Not:** Bu kodu buluttan açıyorsanız, ayrıca [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) not defteri kodunda kullanılan dosyayı da almanız gerekir. Dosyayı not defteriyle aynı dizine ekleyin. Şunların `numpy`, `matplotlib`ve `opencv-python` yüklü olduğundan emin olun (`pip install numpy matplotlib opencv-python`)çünkü `rlboard.py` panoyu işlemek için OpenCV kullanır (`cv2`) .
 
 ## Giriş
 
-Bu derste, Rus besteci [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev)'in müzikal masalından esinlenerek, **[Peter ve Kurt](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)** dünyasını keşfedeceğiz. Peter'ın çevresini keşfetmesi, lezzetli elmalar toplaması ve kurttan kaçınması için **Takviye Öğrenme** kullanacağız.
+Bu derste, şu dünyanın **[Peter ve Kurt](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, Rus besteci tarafından yazılmış müzikal bir masal olan [Sergei Prokofiev'in](https://en.wikipedia.org/wiki/Sergei_Prokofiev)eserinden esinlenen **Pekiştirmeli Öğrenme** ile Peter'ın çevresini keşfetmesini, lezzetli elmaları toplamasını ve kurtla karşılaşmaktan kaçınmasını sağlayacağız.
 
-**Takviye Öğrenme** (RL), birçok deney yaparak bir **ajanın** bir **çevrede** en iyi davranışı öğrenmesini sağlayan bir öğrenme tekniğidir. Bu çevredeki ajanın bir **hedefi** olmalı, bu hedef bir **ödül fonksiyonu** ile tanımlanır.
+**Pekiştirmeli Öğrenme** (RL) bir **ajanın** bir **ortamda** çok sayıda deney yaparak en uygun davranışı öğrenmesini sağlayan bir öğrenme tekniğidir. Bu ortamdaki bir ajanın belirli bir **hedefi**, bir **ödül işlevi**.
 
-## Çevre
+## Ortam
 
-Basitlik için, Peter’ın dünyasını `genişlik` x `yükseklik` boyutlarında kare bir tahta gibi düşünelim:
+Basitlik adına Peter'ın dünyasını, boyutu `width` x `height`olan kare bir tahta olarak düşünelim; şöyle:
 
-![Peter'ın Çevresi](../../../../translated_images/tr/environment.40ba3cb66256c93f.webp)
+![Peter'ın Ortamı](../../../../translated_images/tr/environment.40ba3cb66256c93f.webp)
 
-Bu tahtadaki her hücre:
+Bu tahtadaki her hücre şunlardan biri olabilir:
 
-* Peter ve diğer canlıların yürüyebileceği **yeryüzü**
-* Elbette yürüyemeyeceğiniz **su**
-* Dinlenebileceğiniz bir yer olan **ağaç** veya **ot**
-* Peter'ın kendini beslemek için bulmayı çok isteyeceği bir **elma**
-* Tehlikeli olan ve kaçınılması gereken bir **kurt**
+* **zemin**, Peter ve diğer yaratıkların üzerinde yürüyebileceği.
+* **su**, üzerinde elbette yürüyemeyeceğiniz.
+* bir **ağaç** veya **çimen**, dinlenebileceğiniz bir yer.
+* bir **elma**, Peter'ın kendini beslemek için bulmaktan memnun olacağı bir şeyi temsil eden.
+* bir **kurt**, tehlikeli olan ve kaçınılması gereken.
 
-Bu çevre ile çalışmak için kod içeren ayrı bir Python modülü vardır, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py). Bu kod konuyu anlamak için önemli olmadığından modülü içe aktaracağız ve örnek tahtayı oluşturmak için kullanacağız (kod bloğu 1):
+Ayrı bir Python modülü [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py)bulunur; bu modül ortamla çalışacak kodu içerir. Bu kod kavramlarımızı anlamak açısından önemli olmadığından, modülü içe aktararak örnek tahtayı oluşturmak için kullanacağız (kod bloğu 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Bu kod, yukarıdaki çevre resmine benzer bir çıktı vermelidir.
+Bu kod, yukarıdakine benzer bir ortam resmi yazdırmalıdır.
 
 ## Eylemler ve politika
 
-Örneğimizde, Peter’ın hedefi elmayı bulabilmek, kurt ve diğer engellerden kaçınmak olacaktır. Bunu yapmak için, aslında etrafta yürüyerek elmayı bulmalıdır.
+Örneğimizde Peter'ın amacı, kurttan ve diğer engellerden kaçınırken bir elma bulmak olacaktır. Bunun için bir elma bulana kadar etrafta dolaşabilir.
 
-Bu nedenle, herhangi bir konumda aşağıdaki eylemlerden birini seçebilir: yukarı, aşağı, sola ve sağa.
+Dolayısıyla herhangi bir konumda şu eylemlerden birini seçebilir: yukarı, aşağı, sol ve sağ.
 
-Bu eylemleri bir sözlük olarak tanımlayacağız ve bunları karşılık gelen koordinat değişim çiftlerine eşleyeceğiz. Örneğin, sağa hareket (`R`) `(1,0)` çiftine karşılık gelir. (kod bloğu 2):
+Bu eylemleri bir sözlük olarak tanımlayacak ve karşılık gelen koordinat değişiklik çiftleriyle eşleştireceğiz. Örneğin sağa hareket etmek (`R`) bir çiftle ifade edilir `(1,0)`. (kod bloğu 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Özetle, bu senaryonun stratejisi ve hedefi şunlardır:
+Özetle, bu senaryonun stratejisi ve hedefi şöyledir:
 
-- Ajanımızın (Peter) **stratejisi**, **politikası** olarak adlandırılan bir fonksiyonla tanımlanır. Politika, verilen bir durumda hangi eylemin seçileceğini döndürür. Bizim durumumuzda, problemin durumu, oyuncunun mevcut pozisyonu da dahil olmak üzere tahtayla temsil edilir.
+- **Ajanımızın**, stratejisi (Peter) adı verilen bir **politika**. Politika, herhangi bir durumda eylemi döndüren bir işlevdir. Bizim durumumuzda problem durumu, oyuncunun mevcut konumu da dahil olmak üzere tahtayla temsil edilir.
 
-- Takviye öğrenmenin **hedefi** ise problemi verimli şekilde çözmemizi sağlayacak iyi bir politika öğrenmektir. Ancak başlangıç olarak en basit politika olan **rastgele yürüyüş**ü ele alalım.
+- **Pekiştirmeli öğrenmenin**, hedefi, sonunda problemi verimli bir şekilde çözmemizi sağlayacak iyi bir politika öğrenmektir. Ancak başlangıç noktası olarak, **rastgele yürüyüş**.
 
 ## Rastgele yürüyüş
 
-İlk olarak, rastgele yürüyüş stratejisini uygulayarak problemimizi çözelim. Rastgele yürüyüşte, izin verilen eylemler arasından rastgele bir sonraki eylemi seçeriz, ta ki elmaya ulaşana kadar (kod bloğu 3).
+Önce rastgele yürüyüş stratejisini uygulayarak problemimizi çözelim. Rastgele yürüyüşte, elmaya ulaşana kadar izin verilen eylemler arasından bir sonraki eylemi rastgele seçeriz (kod bloğu 3).
 
-1. Aşağıdaki kod ile rastgele yürüyüşü uygulayın:
+1. Aşağıdaki kodla rastgele yürüyüşü uygulayın:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # adım sayısı
-        # başlangıç konumunu ayarla
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # başarı!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # kurt tarafından yenildi veya boğuldu
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # gerçek hareketi yap
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    `walk` çağrısı, her çalıştırmada farklı olabilir, karşılık gelen yol uzunluğunu döndürmelidir.
+    Çağrısı `walk` karşılık gelen yolun uzunluğunu döndürmelidir; bu uzunluk bir çalıştırmadan diğerine değişebilir. 
 
-1. Yürüyüş deneyini belirli sayıda (örneğin 100) tekrarlayın ve elde edilen istatistikleri yazdırın (kod bloğu 4):
+1. Yürüyüş deneyini birkaç kez çalıştırın (örneğin 100 kez)ve elde edilen istatistikleri yazdırın (kod bloğu 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ action_idx = { a : i for i,a in enumerate(actions.keys()) }
     print_statistics(random_policy)
     ```
 
-    Yolun ortalama uzunluğu yaklaşık 30-40 adım civarındadır ki bu oldukça fazladır. En yakın elmaya ortalama mesafe yaklaşık 5-6 adımdır.
+    Bir yolun ortalama uzunluğunun yaklaşık 30-40 adım olduğuna dikkat edin. En yakın elmaya olan ortalama mesafenin yaklaşık 5-6 adım olduğu düşünüldüğünde bu oldukça fazladır.
 
-    Peter’ın rastgele yürüyüş sırasında hareketi şöyle görünür:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Peter’ın Rastgele Yürüyüşü](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
-## Ödül fonksiyonu
+## Ödül işlevi
 
-Politikamızı daha akıllı yapmak için hangi hareketlerin diğerlerinden "daha iyi" olduğunu anlamamız gerekir. Bunun için amacımızı tanımlamalıyız.
+Politikamızı daha akıllı hâle getirmek için hangi hamlelerin diğerlerinden "daha iyi" olduğunu anlamamız gerekir. Bunu yapmak için hedefimizi tanımlamalıyız.
 
-Amaç, her durum için bir puan değeri döndürecek bir **ödül fonksiyonu** olarak tanımlanabilir. Sayı ne kadar büyükse, ödül fonksiyonu o kadar iyidir. (kod bloğu 5)
+Hedef, bir **ödül işlevi**, cinsinden tanımlanabilir; bu işlev her durum için bir puan değeri döndürür. Sayı ne kadar yüksekse ödül işlevi de o kadar iyidir. (kod bloğu 5)
 
 ```python
 move_reward = -0.1
@@ -154,70 +154,70 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Ödül fonksiyonları ile ilgili ilginç olan şey, çoğu durumda *önemli ödülün oyunun sonunda verilmesidir*. Bu, algoritmamızın sonunda pozitif ödüle götüren "iyi" adımları hatırlaması ve önemini artırması gerekir anlamına gelir. Benzer şekilde, kötü sonuçlara götüren tüm hareketler caydırılmalıdır.
+Ödül işlevleriyle ilgili ilginç bir nokta, çoğu durumda *oyunun sonuna kadar kayda değer bir ödül almamamızdır*. Bu, algoritmamızın oyun sonunda pozitif bir ödüle götüren "iyi" adımları bir şekilde hatırlaması ve bunların önemini artırması gerektiği anlamına gelir. Benzer şekilde, kötü sonuçlara yol açan tüm hamlelerin caydırılması gerekir.
 
-## Q-Öğrenme
+## Q-Learning
 
-Burada tartışacağımız algoritmanın adı **Q-Öğrenme**dir. Bu algoritmada politika, **Q-Tablosu** adı verilen bir fonksiyon (veya veri yapısı) ile tanımlanır. Bu tablo, verilen bir durumdaki her eylemin "iyiliğini" kaydeder.
+Burada ele alacağımız algoritmanın adı **Q-Learning'dir**. Bu algoritmada politika, (veya bir veri yapısı) olan bir işlevle tanımlanır; buna **Q-Tablosu**. denir. Bu tablo, belirli bir durumdaki eylemlerin her birinin "iyiliğini" kaydeder.
 
-Q-Tablosu denmesinin nedeni, genellikle bir tablo veya çok boyutlu dizi olarak temsil edilmesinin uygun olmasıdır. Tahtamız `genişlik` x `yükseklik` boyutunda olduğundan, Q-Tablosunu `genişlik` x `yükseklik` x `len(actions)` şekline sahip bir numpy dizisi olarak temsil edebiliriz: (kod bloğu 6)
+Q-Tablosu olarak adlandırılır; çünkü onu bir tablo veya çok boyutlu dizi olarak göstermek çoğu zaman kullanışlıdır. Tahtamızın boyutları `width` x `height`olduğundan, Q-Tablosunu şu şekle sahip bir numpy dizisiyle gösterebiliriz: `width` x `height` x `len(actions)`: (kod bloğu 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Q-Tablosundaki tüm değerleri eşit bir değerle, bizim durumumuzda 0.25 ile başlatıyoruz. Bu, her durumda tüm hareketlerin eşit iyi olduğu "rastgele yürüyüş" politikasına karşılık gelir. Q-Tablosunu tahtada görselleştirmek için `plot` fonksiyonuna geçebiliriz: `m.plot(Q)`.
+Q-Tablosundaki tüm değerleri aynı değerle, bizim durumumuzda 0.25 ile başlattığımıza dikkat edin. Bu, "rastgele yürüyüş" politikasına karşılık gelir; çünkü her durumda tüm hamleler eşit derecede iyidir. Q-Tablosunu tahtada görselleştirmek için `plot` işlevine aktarabiliriz: `m.plot(Q)`.
 
-![Peter'ın Çevresi](../../../../translated_images/tr/env_init.04e8f26d2d60089e.webp)
+![Peter'ın Ortamı](../../../../translated_images/tr/env_init.04e8f26d2d60089e.webp)
 
-Her hücrenin merkezinde, tercih edilen hareket yönünü gösteren bir "ok" vardır. Tüm yönler eşit olduğundan bir nokta görüntülenir.
+Her hücrenin ortasında tercih edilen hareket yönünü gösteren bir "ok" bulunur. Tüm yönler eşit olduğundan bir nokta görüntülenir.
 
-Şimdi simülasyonu çalıştırıp çevremizi keşfetmeli ve Q-Tablosu değerlerinin daha iyi dağılımını öğrenmeliyiz; bu da elmaya giden yolu çok daha hızlı bulmamızı sağlar.
+Şimdi simülasyonu çalıştırmamız, ortamımızı keşfetmemiz ve Q-Tablosu değerlerinin daha iyi bir dağılımını öğrenmemiz gerekiyor. Böylece elmaya giden yolu çok daha hızlı bulabiliriz.
 
-## Q-Öğrenmenin Özeti: Bellman Denklemi
+## Q-Learning'in Özü: Bellman Denklemi
 
-Hareket etmeye başladığımızda, her eylemin karşılık geldiği bir ödül olur, yani teorik olarak bir sonraki eylemi en yüksek anlık ödüle göre seçebiliriz. Ancak, çoğu durumda bu hareket elmaya ulaşmamızı sağlamaz, bu nedenle hemen hangi yönün daha iyi olduğunu belirleyemeyiz.
+Hareket etmeye başladıktan sonra her eylemin karşılık gelen bir ödülü olur; yani teorik olarak bir sonraki eylemi en yüksek anlık ödüle göre seçebiliriz. Ancak çoğu durumda hamle, elmaya ulaşma hedefimize erişmemizi sağlamaz ve bu nedenle hangi yönün daha iyi olduğuna hemen karar veremeyiz.
 
-> Unutmayın ki önemli olan anlık sonuç değil, simülasyonun sonunda elde edeceğimiz nihai sonuçtur.
+> Önemli olanın anlık sonuç değil, simülasyonun sonunda elde edeceğimiz nihai sonuç olduğunu unutmayın.
 
-Bu gecikmeli ödülü hesaba katmak için **[dinamik programlama](https://en.wikipedia.org/wiki/Dynamic_programming)** prensiplerini kullanmamız gerekir, böylece problemimizi özyinelemeli olarak düşünebiliriz.
+Bu gecikmeli ödülü hesaba katmak için **[dinamik programlama](https://en.wikipedia.org/wiki/Dynamic_programming)**, ilkelerini kullanmamız gerekir; bunlar problemimizi özyinelemeli olarak ele almamızı sağlar.
 
-Diyelim şimdi *s* durumundayız ve bir sonraki durumda *s'* gitmek istiyoruz. Böyle yaparak ödül fonksiyonuyla tanımlanan anlık ödül *r(s,a)* ve bazı gelecekteki ödüller alacağız. Q-Tablomuz her eylemin "çekiciliğini" doğru yansıtıyorsa, *s'* durumunda *Q(s',a')* değerinin maksimum olduğu eylemi *a* olarak seçeceğiz. Böylece, *s* durumunda alabileceğimiz en iyi gelecekteki ödül `max`<sub>a'</sub>*Q(s',a')* olarak tanımlanır (maksimum burada *s'* durumundaki tüm olası *a'* eylemleri üzerinden hesaplanır).
+Şu anda durumda olduğumuzu *s*, ve bir sonraki duruma geçmek istediğimizi *s'*. varsayalım. Bunu yaptığımızda anlık ödül olan *r(s,a)*, ödül işlevi tarafından tanımlanan değeri ve buna ek olarak bir miktar gelecekteki ödülü alırız. Q-Tablosunun her eylemin "çekiciliğini" doğru biçimde yansıttığını varsayarsak, *s'* durumunda en büyük *Q* değerine karşılık gelen bir eylem *seçeceğiz; bu değer(s',a')*. Böylece, *s* durumunda elde edebileceğimiz en iyi olası gelecek ödül şöyle tanımlanır: `max`<sub>a'</sub>*Q(s',a')* (buradaki maksimum, mümkün olan tüm eylemler üzerinden hesaplanır *a'* durumundaki *s'*).
 
-Bu, durum *s* ve eylem *a* için Q-Tablosu değerini hesaplayan **Bellman formülünü** verir:
+Bu da, **Bellman formülünü** verilen eylemle *s*, durumundaki Q-Tablosu değerini hesaplamak için verir: *a*:
 
-<img src="../../../../translated_images/tr/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/tr/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Burada γ, şu anlama gelen **indirim faktörü**dür: mevcut ödülü gelecekteki ödüle kıyasla ne ölçüde tercih edeceğinizi belirler.
+Burada γ, **indirgeme katsayısı** olarak adlandırılır ve gelecek ödüle kıyasla mevcut ödülü ne ölçüde tercih etmeniz gerektiğini (veya tersini) belirler.
 
 ## Öğrenme Algoritması
 
-Yukarıdaki denklemi kullanarak öğrenme algoritmamızın sözde kodunu yazabiliriz:
+Yukarıdaki denklemle öğrenme algoritmamızın sözde kodunu artık yazabiliriz:
 
-* Q-Tablosu Q'yu tüm durumlar ve eylemler için eşit sayılar ile başlat
-* Öğrenme oranı α ← 1 olarak ayarla
-* Simülasyonu birçok kez tekrarla
-   1. Rastgele konumda başla
-   1. Tekrarla
-        1. *s* durumunda bir eylem *a* seç
-        2. Yeni bir durum *s'* hareket ederek eylemi gerçekleştir
-        3. Oyun sonu koşulu varsa veya toplam ödül çok düşükse - simülasyondan çık  
-        4. Yeni durumda ödül *r* hesapla
-        5. Bellman denklemine göre Q-Fonksiyonunu güncelle: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+* Tüm durum ve eylemler için eşit sayılarla Q Q-Tablosunu başlatın
+* Öğrenme oranını α ← 1 olarak ayarlayın
+* Simülasyonu birçok kez tekrarlayın
+   1. Rastgele bir konumdan başlayın
+   1. Tekrarlayın
+        1. Bir eylem seçin *a* durumunda *s*
+        2. Yeni bir duruma geçmek için eylemi gerçekleştirin *s'*
+        3. Oyunun bitiş koşuluyla karşılaşırsak veya toplam ödül çok düşükse simülasyondan çıkın  
+        4. Yeni durumdaki *r* ödülünü hesaplayın
+        5. Q işlevini Bellman denklemine göre güncelleyin: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Toplam ödülü güncelle ve α’yı azalt.
+        7. Toplam ödülü güncelleyin ve α değerini azaltın.
 
-## Sömürme vs. keşif
+## Sömürme ve keşfetme
 
-Yukarıdaki algoritmada, 2.1 adımında eylemin nasıl seçileceğini belirtmedik. Eğer eylemi rastgele seçersek, rastgele **keşif** yapacağız ve büyük olasılıkla sık öleceğiz ve normalde gitmeyeceğimiz yerleri keşfedeceğiz. Alternatif olarak, zaten bildiğimiz Q-Tablosu değerlerini **sömürerek** (en yüksek Q değeri ile) en iyi eylemi seçebiliriz. Ancak bu, diğer durumları keşfetmemizi engeller ve optimal çözümü bulamayabiliriz.
+Yukarıdaki algoritmada, 2.1. adımda bir eylemi tam olarak nasıl seçmemiz gerektiğini belirtmedik. Eylemi rastgele seçersek ortamı rastgele **keşfederiz** ve muhtemelen sık sık ölür, normalde gitmeyeceğimiz bölgeleri de keşfederiz. Alternatif bir yaklaşım, bildiğimiz Q-Tablosu değerlerini **sömürmek** ve böylece en iyi eylemi seçmek olacaktır; (durumda Q-Tablosu değeri daha yüksek olan eylemi) s *Ancak bu, diğer durumları keşfetmemizi engeller ve en iyi çözümü bulamamamız olasıdır.*. Bu da diğer durumları keşfetmemizi engeller ve muhtemelen en iyi çözümü bulamayız.
 
-Bu nedenle, en iyi yaklaşım keşif ile sömürme arasında denge kurmaktır. Bu, *s* durumunda eylemi Q-Tablosundaki değerlere oranla seçerek yapılabilir. Başlangıçta, Q-Tablosu değerleri eşit olduğunda seçim rastgele olur, ancak çevreyi öğrendikçe ajan zaman zaman keşfedilmemiş yola gitmesine izin vererek optimal rotayı takip eder.
+Dolayısıyla en iyi yaklaşım, keşfetme ile sömürme arasında denge kurmaktır. Bu, durumdaki eylemi *s* Q-Tablosu değerleriyle orantılı olasılıklarla seçerek yapılabilir. Başlangıçta Q-Tablosu değerleri aynı olduğundan bu, rastgele seçime karşılık gelir; ancak çevremiz hakkında daha fazla şey öğrendikçe, ajanın zaman zaman keşfedilmemiş bir yolu seçmesine izin verirken en uygun rotayı izleme olasılığımız artar.
 
 ## Python uygulaması
 
-Şimdi öğrenme algoritmasını uygulamaya hazırız. Bunu yapmadan önce Q-Tablosundaki keyfi sayıları uygun eylemlerin olasılık vektörüne dönüştürecek bir fonksiyona ihtiyacımız var.
+Artık öğrenme algoritmasını uygulamaya hazırız. Bunu yapmadan önce, Q-Tablosundaki keyfi sayıları karşılık gelen eylemler için bir olasılık vektörüne dönüştürecek bir işleve de ihtiyacımız var.
 
-1. `probs()` fonksiyonunu oluşturun:
+1. Bir işlev oluşturun `probs()`:
 
     ```python
     def probs(v,eps=1e-4):
@@ -226,43 +226,43 @@ Bu nedenle, en iyi yaklaşım keşif ile sömürme arasında denge kurmaktır. B
         return v
     ```
 
-    Başlangıçta vektörün tüm bileşenleri aynı olduğunda 0’a bölmeyi önlemek için orijinal vektöre birkaç `eps` ekliyoruz.
+    Birkaç tane ekliyoruz `eps` İlk durumda vektörün tüm bileşenleri aynıyken sıfıra bölme hatasını önlemek için özgün vektöre.
 
-Öğrenme algoritmasını 5000 deney, yani **epoch** boyunca çalıştırın: (kod bloğu 8)
+Öğrenme algoritmasını 5000 deney boyunca çalıştırın; bu deneylere **epok**: (denir (kod bloğu 8))
 ```python
-    for epoch in range(5000):
-    
-        # Başlangıç noktasını seç
-        m.random_start()
-        
-        # Seyahate başla
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # Oyuncunun tahtanın dışına çıkmasına izin veriyoruz, bu bölümün sonlanmasına neden olur
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Bu algoritmayı çalıştırdıktan sonra Q-Tablosu, her adımdaki farklı eylemlerin çekiciliğini define eden değerlerle güncellenmiş olmalıdır. Q-Tablosunu görselleştirerek, her hücreye hareket yönünü gösterecek bir vektör çizebiliriz. Basitlik için ok yerine küçük bir daire çizeriz.
+Bu algoritmayı çalıştırdıktan sonra Q-Tablosu, her adımda farklı eylemlerin çekiciliğini tanımlayan değerlerle güncellenmiş olmalıdır. Q-Tablosunu, her hücrede istenen hareket yönünü gösterecek bir vektör çizerek görselleştirmeyi deneyebiliriz. Basitlik adına ok ucu yerine küçük bir daire çiziyoruz.
 
-<img src="../../../../translated_images/tr/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/tr/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
-## Politikayı kontrol etme
+## Politikayı denetleme
 
-Q-Tablosu her durumdaki eylemin "çekiciliğini" listelediği için, bunu dünyamızda etkin navigasyon tanımlamak için kullanmak oldukça kolaydır. En basit durumda, en yüksek Q-Tablosu değerine karşılık gelen eylemi seçebiliriz: (kod bloğu 9)
+Q-Table her durumdaki her eylemin “çekiciliğini” listelediğinden, dünyamızda verimli gezinmeyi tanımlamak için onu kullanmak oldukça kolaydır. En basit durumda, Q-Table’daki en yüksek değere karşılık gelen eylemi seçebiliriz: (kod bloğu 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
+> Yukarıdaki kodu birkaç kez çalıştırırsanız, bazen “takıldığını” ve çalışmayı durdurmak için not defterindeki STOP düğmesine basmanız gerektiğini fark edebilirsiniz. Bunun nedeni, optimal Q-Value açısından iki durumun birbirini “gösterdiği” durumların ortaya çıkabilmesidir; bu durumda ajan, bu durumlar arasında sonsuza kadar gidip gelir.
 
-> Yukarıdaki kodu birkaç kez denerseniz, bazen "takıldığını" fark edebilirsiniz ve durdurmak için defterdeki STOP düğmesine basmanız gerekebilir. Bu, iki durumun optimal Q-Değeri açısından birbirine "işaret ettiği" durumlar olabileceği için olur ve bu durumda ajanlar bu durumlar arasında sonsuza kadar gezinir.
+## 🚀Meydan okuma
 
-## 🚀Meydan Okuma
+> **Görev 1:** Şunu değiştirin: `walk` yolun maksimum uzunluğunu belirli bir adım sayısıyla sınırlandırmak için (örneğin 100), ve yukarıdaki kodun zaman zaman bu değeri döndürdüğünü gözlemleyin.
 
-> **Görev 1:** `walk` fonksiyonunu, yolun maksimum uzunluğunu belirli bir adım sayısıyla (örneğin 100) sınırlayacak şekilde değiştirin ve yukarıdaki kodun zaman zaman bu değeri döndürdüğünü gözlemleyin.
+> **Görev 2:** Şunu değiştirin: `walk` daha önce bulunduğu yerlere geri dönmemesini sağlayacak şekilde işlevini. Bu, `walk` öğesinin döngüye girmesini önler; ancak ajan yine de kaçamadığı bir yerde “mahsur” kalabilir.
 
-> **Görev 2:** `walk` fonksiyonunu, daha önce bulunduğu yerlere geri gitmemesi için değiştirin. Bu, `walk`'un döngüye girmesini önleyecektir, ancak ajan yine de kaçamayacağı bir konumda "tuzaklanabilir".
+## Gezinme
 
-## Navigasyon
-
-Daha iyi bir navigasyon politikası, eğitim sırasında kullandığımız, sömürü ve keşfi birleştiren politika olurdu. Bu politikada, Q-Tablosundaki değerlere orantılı olarak her eylemi belirli bir olasılıkla seçeriz. Bu strateji, ajanın zaten keşfettiği bir konuma geri dönmesine neden olabilir, ancak aşağıdaki koddaki gibi, istenen konuma çok kısa ortalama yol ile ulaşmayı sağlar (unutmayın, `print_statistics` simülasyonu 100 kez çalıştırır): (kod bloğu 10)
+Daha iyi bir gezinme politikası, eğitim sırasında kullandığımız; yararlanma ile keşfi birleştiren politika olacaktır. Bu politikada, her eylemi Q-Table’daki değerlerle orantılı belirli bir olasılıkla seçeriz. Bu strateji yine de ajanın daha önce keşfettiği bir konuma geri dönmesine yol açabilir; ancak aşağıdaki koddan da görebileceğiniz gibi, istenen konuma giden ortalama yolun çok kısa olmasını sağlar (şunu unutmayın: `print_statistics` simülasyonu 100 kez çalıştırır): (kod bloğu 10)
 
 ```python
 def qpolicy(m):
@@ -297,25 +296,25 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Bu kodu çalıştırdıktan sonra, öncekine kıyasla çok daha küçük bir ortalama yol uzunluğu elde etmelisiniz, yaklaşık 3-6 arasında.
+Bu kodu çalıştırdıktan sonra, öncekinden çok daha kısa, 3-6 aralığında bir ortalama yol uzunluğu elde etmelisiniz.
 
-## Öğrenme sürecini incelemek
+## Öğrenme sürecini inceleme
 
-Belirttiğimiz gibi, öğrenme süreci, keşif ve problem alanının yapısı hakkındaki kazanılmış bilgiyi kullanma arasında bir dengedir. Öğrenmenin sonuçlarının (ajanın hedefe kısa yol bulmasına yardımcı olma yeteneği) geliştiğini gördük, ancak ortalama yol uzunluğunun öğrenme sürecinde nasıl davrandığını gözlemlemek de ilginçtir:
+Daha önce de belirttiğimiz gibi, öğrenme süreci; keşif ile problem uzayının yapısı hakkında edinilen bilgiden yararlanma arasında bir dengedir. Öğrenme sürecinin (ajana hedefe giden kısa bir yol bulmasında yardımcı olma becerisinin) iyileştiğini gördük; ancak öğrenme süreci boyunca ortalama yol uzunluğunun nasıl değiştiğini gözlemlemek de ilginçtir:
 
-<img src="../../../../translated_images/tr/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/tr/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Öğrenmeler şu şekilde özetlenebilir:
+Öğrenme süreci şu şekilde özetlenebilir:
 
-- **Ortalama yol uzunluğu artar**. Burada gördüğümüz, başlangıçta ortalama yol uzunluğunun arttığıdır. Bu muhtemelen çevre hakkında hiçbir şey bilmediğimizde, kötü durumlara, suya veya kurda takılma ihtimalimizin yüksek olmasından kaynaklanır. Daha çok şey öğrendikçe ve bu bilgiyi kullanmaya başladıkça, çevreyi daha uzun süre keşfedebiliriz, ancak hala elmaların nerede olduğunu çok iyi bilmiyoruz.
+- **Ortalama yol uzunluğu artar**. Burada gördüğümüz, ortalama yol uzunluğunun önce artmasıdır. Bunun nedeni muhtemelen çevre hakkında hiçbir şey bilmediğimizde su ya da kurt gibi tehlikeli durumlarda mahsur kalma olasılığımızın yüksek olmasıdır. Daha fazla şey öğrendikçe ve bu bilgiyi kullanmaya başladıkça çevreyi daha uzun süre keşfedebiliriz; ancak elmaların nerede olduğunu hâlâ pek iyi bilmiyoruz.
 
-- **Öğrendikçe yol uzunluğu azalır**. Yeterince öğrendiğimizde, ajanın hedefe ulaşması kolaylaşır ve yol uzunluğu azalmaya başlar. Ancak hala keşfe açığız, bu yüzden genellikle en iyi yoldan sapar ve yeni seçenekleri keşfederiz, bu da yolu optimalden daha uzun yapar.
+- **Daha fazla öğrendikçe yol uzunluğu azalır**. Yeterince öğrendiğimizde, ajanın hedefe ulaşması kolaylaşır ve yol uzunluğu azalmaya başlar. Ancak keşfe hâlâ açık olduğumuzdan, çoğu zaman en iyi yoldan sapar ve yeni seçenekleri keşfederiz; bu da yolu en uygun uzunluğundan daha uzun hâle getirir.
 
-- **Uzunluk ani artış gösterir**. Bu grafikte ayrıca şu anlaşılıyor ki, belirli bir zamanda uzunluk ani şekilde artmıştır. Bu, sürecin stokastik doğasını ve Q-Tablosu katsayılarının yeni değerlerle üzerine yazılarak "bozulabileceğini" gösterir. Bu ideal olarak öğrenme oranını azaltarak en aza indirilmelidir (örneğin, eğitim sonunda Q-Tablo değerlerini sadece küçük bir değerle güncelleriz).
+- **Uzunluk aniden artar**. Bu grafikte gözlemlediğimiz bir başka şey de uzunluğun bir noktada aniden artmasıdır. Bu, sürecin stokastik doğasını ve Q-Table katsayılarını yeni değerlerle değiştirerek zaman zaman onları “bozabileceğimizi” gösterir. Öğrenme oranını düşürerek bunun en aza indirilmesi gerekir (örneğin eğitimin sonlarına doğru Q-Table değerlerini yalnızca küçük miktarlarda değiştiririz).
 
-Genel olarak, öğrenme sürecinin başarısı ve kalitesi, öğrenme oranı, öğrenme oranı azalışı ve indirim faktörü gibi parametrelere önemli ölçüde bağlıdır. Bunlar genellikle **hiperparametreler** olarak adlandırılır ve eğitim sırasında optimize ettiğimiz **parametre**lerden (örneğin Q-Tablosu katsayıları) ayrılır. En iyi hiperparametre değerlerini bulma sürecine **hiperparametre optimizasyonu** denir ve ayrı bir konudur.
+Genel olarak, öğrenme sürecinin başarısının ve kalitesinin öğrenme oranı, öğrenme oranının azalması ve iskonto faktörü gibi parametrelere önemli ölçüde bağlı olduğunu unutmamak önemlidir. Bunlara genellikle **hiperparametreler**, bunları eğitim sırasında optimize ettiğimiz **parametrelerden**, ayırt etmek için ((örneğin, Q-Table katsayıları)). En iyi hiperparametre değerlerini bulma süreci **hiperparametre optimizasyonu**, olarak adlandırılır ve başlı başına ayrı bir konuyu hak eder.
 
-## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası sınav](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Ödev 
 [Daha Gerçekçi Bir Dünya](assignment.md)

@@ -1,16 +1,18 @@
-# Poszukiwanie bota
+# Poszukaj bota
 
 ## Instrukcje
 
-Boty są wszędzie. Twoje zadanie: znajdź jednego i zaadoptuj go! Możesz je znaleźć na stronach internetowych, w aplikacjach bankowych oraz przez telefon, na przykład gdy dzwonisz do firm finansowych po poradę lub informacje o koncie. Przeanalizuj bota i sprawdź, czy możesz go zdezorientować. Jeśli uda Ci się go zdezorientować, dlaczego tak się stało? Napisz krótką pracę na temat swoich doświadczeń.
+Boty są wszędzie. Twoje zadanie: znajdź jednego i zaadoptuj go! Możesz znaleźć je na stronach internetowych, w aplikacjach bankowych oraz przez telefon, na przykład dzwoniąc do firm świadczących usługi finansowe, aby uzyskać poradę lub informacje o koncie. Przeanalizuj bota i sprawdź, czy uda Ci się go zmylić. Jeśli uda Ci się zmylić bota, zastanów się, dlaczego tak się stało. Napisz krótką pracę o swoich doświadczeniach.
 
-## Kryteria oceny
+## Kryteria oceniania
 
-| Kryteria | Wzorowe                                                                                                      | Wystarczające                               | Wymaga poprawy        |
-| -------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------- | --------------------- |
-|          | Napisano pełną stronę pracy, wyjaśniając przypuszczalną architekturę bota i opisując swoje doświadczenia z nim | Praca jest niekompletna lub słabo zbadana   | Praca nie została złożona |
+| Kryteria | Wyróżniający                                                                                                     | Wystarczający                                     | Wymaga poprawy     |
+| -------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- |
+|          | Napisano pracę na pełną stronę, wyjaśniającą przypuszczalną architekturę bota i opisującą doświadczenia z nim | Praca jest niekompletna lub oparta na niewystarczających badaniach | Nie oddano pracy |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

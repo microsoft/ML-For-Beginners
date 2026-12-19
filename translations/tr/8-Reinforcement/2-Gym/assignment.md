@@ -1,48 +1,49 @@
-# Dağ Arabası Eğitimi
+# Mountain Car Eğitimi
 
-[OpenAI Gym](http://gym.openai.com), tüm ortamların aynı API'yi sağladığı şekilde tasarlanmıştır - yani aynı `reset`, `step` ve `render` yöntemleri ve **eylem alanı** ve **gözlem alanı** için aynı soyutlamalar. Bu nedenle, aynı pekiştirmeli öğrenme algoritmalarını farklı ortamlara minimum kod değişikliği ile uyarlamak mümkün olmalıdır.
+[Gymnasium](https://gymnasium.farama.org/) tüm ortamların aynı API'yi, yani aynı yöntemleri sunacağı şekilde tasarlanmıştır `reset`, `step` ve `render`, ayrıca şu soyutlamalar da aynıdır: **eylem uzayı** ve **gözlem uzayı**. Özellikle, `reset()` döndürür `(observation, info)`, `step(action)` döndürür `(observation, reward, terminated, truncated, info)`, görüntüleme ise şu kullanılırken yapılandırılır: `render_mode` çağrılırken `gym.make(...)`. Böylece aynı pekiştirmeli öğrenme algoritmalarını, kodda en az değişiklik yaparak farklı ortamlara uyarlamak mümkün olmalıdır.
 
-## Bir Dağ Arabası Ortamı
+## Bir Mountain Car Ortamı
 
-[Dağ Arabası ortamı](https://gym.openai.com/envs/MountainCar-v0/), bir vadide sıkışmış bir arabayı içerir:
+[Mountain Car ortamı](https://gymnasium.farama.org/environments/classic_control/mountain_car/) (`MountainCar-v0`) bir vadide mahsur kalmış bir araba içerir:
 
-Amaç, vadiden çıkmak ve bayrağı yakalamaktır. Bunun için her adımda aşağıdaki eylemlerden birini gerçekleştirebilirsiniz:
+<img src="../../../../translated_images/tr/mountaincar.43d56e588ce581c2.webp" alt="Mountain Car environment: a car sits in a valley below a flag on the hill." width="300"/>
+
+Amaç, aşağıdaki eylemlerden birini her adımda gerçekleştirerek vadiden çıkmak ve bayrağı ele geçirmektir:
 
 | Değer | Anlam |
 |---|---|
-| 0 | Sola hızlan |
+| 0 | Sola doğru hızlan |
 | 1 | Hızlanma |
-| 2 | Sağa hızlan |
+| 2 | Sağa doğru hızlan |
 
-Bu problemin asıl püf noktası, arabanın motorunun dağı tek bir seferde tırmanacak kadar güçlü olmamasıdır. Bu nedenle, başarılı olmanın tek yolu ileri geri giderek momentum kazanmaktır.
+Ancak bu problemin asıl püf noktası, arabanın motorunun dağı tek seferde tırmanacak kadar güçlü olmamasıdır. Bu nedenle başarılı olmanın tek yolu, hız kazanmak için ileri geri gitmektir.
 
-Gözlem alanı sadece iki değerden oluşur:
+Gözlem uzayı yalnızca iki değerden oluşur:
 
-| Num | Gözlem       | Min   | Max   |
-|-----|--------------|-------|-------|
-|  0  | Araba Pozisyonu | -1.2  | 0.6   |
-|  1  | Araba Hızı       | -0.07 | 0.07  |
+| No. | Gözlem  | En Az | En Çok |
+|-----|--------------|-----|-----|
+|  0  | Araba Konumu | -1.2| 0.6 |
+|  1  | Araba Hızı | -0.07 | 0.07 |
 
-Dağ arabası için ödül sistemi oldukça karmaşıktır:
+Mountain Car için ödül sistemi oldukça inceliklidir:
 
- * Ajan, dağın tepesindeki bayrağa ulaştığında (pozisyon = 0.5), 0 ödül kazanır.
- * Ajanın pozisyonu 0.5'ten küçükse, -1 ödül kazanır.
+ * Ajan şu kadar ödül alır: `-1` bölüm sona erene kadar her zaman adımında; bu, bayrağa mümkün olan en az adımda ulaşmasını teşvik eder (kayıtlı ödül eşiği `-110`).
 
-Bölüm, araba pozisyonu 0.5'ten büyük olduğunda veya bölüm uzunluğu 200'ü aştığında sona erer.
-
+Bölüm, araba şu konuma ulaştığında sona erer: `>= 0.5` (`terminated=True`), ya da 200 adımlık zaman sınırına ulaşıldığında (`truncated=True`).
 ## Talimatlar
 
-Pekiştirmeli öğrenme algoritmamızı dağ arabası problemini çözmek için uyarlayın. Mevcut [notebook.ipynb](../../../../8-Reinforcement/2-Gym/notebook.ipynb) koduyla başlayın, yeni ortamı yerine koyun, durum ayrıklaştırma fonksiyonlarını değiştirin ve mevcut algoritmayı minimum kod değişikliği ile eğitmeye çalışın. Sonuçları hiperparametreleri ayarlayarak optimize edin.
+Pekiştirmeli öğrenme algoritmamızı Mountain Car problemini çözecek şekilde uyarlayın. Mevcut [notebook.ipynb](notebook.ipynb) koduyla başlayın, yeni ortamı kullanacak şekilde değiştirin, durum ayrıklaştırma işlevlerini değiştirin ve mevcut algoritmanın kodda en az değişiklikle eğitilmesini sağlamaya çalışın. Hiperparametreleri ayarlayarak sonucu iyileştirin.
 
-> **Not**: Algoritmanın yakınsamasını sağlamak için hiperparametre ayarlamaları gerekebilir.
+> **Not**: Algoritmanın yakınsamasını sağlamak için hiperparametrelerin ayarlanması gerekebilir. 
+## Değerlendirme Ölçütleri
 
-## Değerlendirme Kriterleri
-
-| Kriter | Örnek | Yeterli | Geliştirme Gerekli |
-|--------|-------|---------|--------------------|
-|        | Q-Öğrenme algoritması, minimum kod değişikliği ile CartPole örneğinden başarıyla uyarlanmış ve 200 adımın altında bayrağı yakalama problemini çözebilmiştir. | İnternetten yeni bir Q-Öğrenme algoritması alınmış, ancak iyi belgelenmiş; ya da mevcut algoritma uyarlanmış, ancak istenen sonuçlara ulaşamamış. | Öğrenci herhangi bir algoritmayı başarıyla uyarlayamamış, ancak çözüm yolunda önemli adımlar atmıştır (durum ayrıklaştırma, Q-Tablo veri yapısı vb. uygulanmış). |
+| Ölçütler | Üstün | Yeterli | Geliştirilmeli |
+| -------- | --------- | -------- | ----------------- |
+|          | Q-Learning algoritması, CartPole örneğinden kodda en az değişiklik yapılarak başarıyla uyarlanmış ve 200 adımdan kısa sürede bayrağı ele geçirme problemini çözebilir. | İnternetten yeni bir Q-Learning algoritması alınmış ve iyi belgelenmiştir; veya mevcut bir algoritma uyarlanmış ancak istenen sonuçlara ulaşamamıştır | Öğrenci herhangi bir algoritmayı başarıyla uyarlayamamış, ancak çözüme yönelik önemli ilerleme kaydetmiştir (durum ayrıklaştırmasını, Q-Tablosu veri yapısını vb. uyguladı.) |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul edilmez.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

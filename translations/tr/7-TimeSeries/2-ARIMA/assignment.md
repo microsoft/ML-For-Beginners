@@ -1,16 +1,17 @@
-# Yeni Bir ARIMA Modeli
+# Yeni bir ARIMA modeli
 
 ## Talimatlar
 
-Artık bir ARIMA modeli oluşturduğunuza göre, yeni bir veri setiyle yeni bir model oluşturun (örneğin [Duke'ten bu veri setlerinden birini](http://www2.stat.duke.edu/~mw/ts_data_sets.html) deneyin). Çalışmanızı bir not defterinde açıklayın, verileri ve modelinizi görselleştirin ve doğruluğunu MAPE kullanarak test edin.
-
+Bir ARIMA modeli oluşturduğunuza göre, yeni verilerle yeni bir model oluşturun (birini deneyin [Duke'taki bu veri kümelerinden](http://www2.stat.duke.edu/~mw/ts_data_sets.html). Çalışmanızı bir not defterinde açıklama notlarıyla belgeleyin, verileri ve modelinizi görselleştirin ve MAPE kullanarak doğruluğunu test edin.
 ## Değerlendirme Ölçütleri
 
-| Kriter   | Örnek Niteliğinde                                                                                                  | Yeterli                                                 | Geliştirmeye İhtiyaç Var           |
-| -------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- | ----------------------------------- |
-|          | Yeni bir ARIMA modeli oluşturulmuş, test edilmiş ve görselleştirmelerle açıklanmış bir not defteri sunulmuştur.    | Sunulan not defteri açıklama içermiyor veya hatalar barındırıyor | Eksik bir not defteri sunulmuştur |
+| Ölçütler | Üstün                                                                                                           | Yeterli                                                 | Geliştirilmesi Gerekiyor                   |
+| -------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------- |
+|          | Yeni bir ARIMA modelinin oluşturulduğu, test edildiği ve görselleştirmelerle açıklandığı, doğruluğunun belirtildiği bir not defteri sunulur. | Sunulan not defterine açıklama notları eklenmemiştir veya not defteri hatalar içerir | Tamamlanmamış bir not defteri sunulur |
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalar için sorumluluk kabul etmiyoruz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

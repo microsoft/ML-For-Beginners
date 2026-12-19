@@ -1,58 +1,60 @@
-# Introduzione al reinforcement learning
+# Introduzione all'apprendimento per rinforzo
 
-Il reinforcement learning, RL, è considerato uno dei paradigmi fondamentali del machine learning, accanto al supervised learning e all'unsupervised learning. RL riguarda le decisioni: prendere le decisioni giuste o almeno imparare da esse.
+L'apprendimento per rinforzo, RL, è considerato uno dei paradigmi fondamentali dell'apprendimento automatico, insieme all'apprendimento supervisionato e a quello non supervisionato. L'RL riguarda le decisioni: prendere quelle giuste o, almeno, imparare da esse.
 
-Immagina di avere un ambiente simulato, come il mercato azionario. Cosa succede se imponi una determinata regolamentazione? Ha un effetto positivo o negativo? Se accade qualcosa di negativo, devi prendere questo _rinforzo negativo_, imparare da esso e cambiare rotta. Se invece l'esito è positivo, devi costruire su quel _rinforzo positivo_.
+Immagina di avere un ambiente simulato, come il mercato azionario. Cosa succede se imponi una determinata regolamentazione? Ha un effetto positivo o negativo? Se succede qualcosa di negativo, devi considerare questo _rinforzo negativo_, imparare da esso e cambiare rotta. Se il risultato è positivo, devi basarti su questo _rinforzo positivo_.
 
-![peter and the wolf](../../../translated_images/it/peter.779730f9ba3a8a8d.webp)
+![Pierino e il lupo](../../../translated_images/it/peter.779730f9ba3a8a8d.webp)
 
-> Peter e i suoi amici devono scappare dal lupo affamato! Immagine di [Jen Looper](https://twitter.com/jenlooper)
+> Pierino e i suoi amici devono sfuggire al lupo affamato! Immagine di [Jen Looper](https://twitter.com/jenlooper)
 
 ## Argomento regionale: Pierino e il lupo (Russia)
 
-[Pierino e il lupo](https://it.wikipedia.org/wiki/Pierino_e_il_lupo) è una fiaba musicale scritta dal compositore russo [Sergei Prokofiev](https://it.wikipedia.org/wiki/Sergej_Prokof%27ev). È la storia del giovane pioniere Pierino, che coraggiosamente esce di casa per andare nella radura della foresta a caccia del lupo. In questa sezione, addestreremo algoritmi di machine learning che aiuteranno Pierino a:
+[Pierino e il lupo](https://en.wikipedia.org/wiki/Peter_and_the_Wolf) è una fiaba musicale scritta dal compositore russo [Sergej Prokof'ev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). È la storia del giovane pioniere Pierino, che esce coraggiosamente di casa per raggiungere una radura nel bosco e dare la caccia al lupo. In questa sezione addestreremo algoritmi di apprendimento automatico che aiuteranno Pierino a:
 
-- **Esplorare** l'area circostante e costruire una mappa di navigazione ottimale.
-- **Imparare** a usare uno skateboard e a mantenere l'equilibrio, per spostarsi più velocemente.
+- **Esplorare** i dintorni e creare una mappa di navigazione ottimale
+- **Imparare** a usare uno skateboard e a mantenersi in equilibrio, per spostarsi più velocemente.
 
 [![Pierino e il lupo](https://img.youtube.com/vi/Fmi5zHg4QSM/0.jpg)](https://www.youtube.com/watch?v=Fmi5zHg4QSM)
 
-> 🎥 Clicca sull'immagine sopra per ascoltare Pierino e il lupo di Prokofiev
+> 🎥 Fai clic sull'immagine qui sopra per ascoltare Pierino e il lupo di Prokof'ev
 
-## Reinforcement learning
+## Apprendimento per rinforzo
 
-Nelle sezioni precedenti, hai visto due esempi di problemi di machine learning:
+Nelle sezioni precedenti hai visto due esempi di problemi di apprendimento automatico:
 
-- **Supervised**, in cui abbiamo dataset che suggeriscono soluzioni campione al problema che vogliamo risolvere. [Classificazione](../4-Classification/README.md) e [regressione](../2-Regression/README.md) sono compiti di supervised learning.
-- **Unsupervised**, in cui non abbiamo dati di addestramento etichettati. L'esempio principale di unsupervised learning è il [Clustering](../5-Clustering/README.md).
+- **Supervisionato**, quando disponiamo di insiemi di dati che suggeriscono soluzioni di esempio al problema che vogliamo risolvere. [La classificazione](../4-Classification/README.md) e [la regressione](../2-Regression/README.md) sono attività di apprendimento supervisionato.
+- **Non supervisionato**, quando non disponiamo di dati di addestramento etichettati. L'esempio principale di apprendimento non supervisionato è [il clustering](../5-Clustering/README.md).
 
-In questa sezione, ti introdurremo a un nuovo tipo di problema di apprendimento che non richiede dati di addestramento etichettati. Esistono diversi tipi di tali problemi:
+In questa sezione ti presenteremo un nuovo tipo di problema di apprendimento che non richiede dati di addestramento etichettati. Esistono diversi tipi di problemi di questo genere:
 
-- **[Apprendimento semi-supervisionato](https://it.wikipedia.org/wiki/Apprendimento_semi-supervisionato)**, in cui abbiamo molti dati non etichettati che possono essere utilizzati per pre-addestrare il modello.
-- **[Reinforcement learning](https://it.wikipedia.org/wiki/Apprendimento_per_ricompensa)**, in cui un agente impara come comportarsi eseguendo esperimenti in un ambiente simulato.
+- **[Apprendimento semi-supervisionato](https://wikipedia.org/wiki/Semi-supervised_learning)**, quando disponiamo di molti dati non etichettati che possono essere usati per preaddestrare il modello.
+- **[Apprendimento per rinforzo](https://wikipedia.org/wiki/Reinforcement_learning)**, in cui un agente impara come comportarsi conducendo esperimenti in un ambiente simulato.
 
-### Esempio - videogioco
+### Esempio: videogioco
 
-Supponiamo di voler insegnare a un computer a giocare a un videogioco, come gli scacchi o [Super Mario](https://it.wikipedia.org/wiki/Super_Mario). Per far giocare il computer, dobbiamo fargli prevedere quale mossa fare in ciascuno degli stati del gioco. Anche se potrebbe sembrare un problema di classificazione, non lo è - perché non abbiamo un dataset con stati e azioni corrispondenti. Anche se potremmo avere alcuni dati, come partite di scacchi esistenti o registrazioni di giocatori che giocano a Super Mario, è probabile che tali dati non coprano sufficientemente un numero abbastanza grande di stati possibili.
+Supponiamo che tu voglia insegnare a un computer a giocare a un gioco, come gli scacchi o [Super Mario](https://wikipedia.org/wiki/Super_Mario). Per far giocare il computer, dobbiamo fargli prevedere quale mossa effettuare in ciascuno stato del gioco. Anche se può sembrare un problema di classificazione, non lo è, perché non disponiamo di un insieme di dati con stati e azioni corrispondenti. Potremmo avere alcuni dati, come partite di scacchi già giocate o registrazioni di persone che giocano a Super Mario, ma è probabile che non coprano un numero sufficientemente ampio di stati possibili.
 
-Invece di cercare dati di gioco esistenti, il **Reinforcement Learning** (RL) si basa sull'idea di *far giocare il computer* molte volte e osservare il risultato. Pertanto, per applicare il Reinforcement Learning, abbiamo bisogno di due cose:
+Invece di cercare dati di gioco già esistenti, **l'apprendimento per rinforzo** ((RL)) si basa sull'idea di *far giocare il computer* molte volte e osservarne il risultato. Pertanto, per applicare l'apprendimento per rinforzo, servono due elementi:
 
-- **Un ambiente** e **un simulatore** che ci permettano di giocare molte volte. Questo simulatore definirebbe tutte le regole del gioco, così come gli stati e le azioni possibili.
+- **Un ambiente** e **un simulatore** che ci consentano di giocare molte volte. Questo simulatore definisce tutte le regole del gioco, nonché gli stati e le azioni possibili.
 
-- **Una funzione di ricompensa**, che ci dica quanto bene abbiamo fatto durante ogni mossa o partita.
+- **Una funzione di ricompensa**, che ci indichi quanto bene abbiamo agito durante ogni mossa o partita.
 
-La principale differenza tra altri tipi di machine learning e RL è che in RL tipicamente non sappiamo se vinciamo o perdiamo fino a quando non terminiamo la partita. Pertanto, non possiamo dire se una certa mossa da sola sia buona o meno - riceviamo una ricompensa solo alla fine della partita. Il nostro obiettivo è progettare algoritmi che ci permettano di addestrare un modello in condizioni di incertezza. Impareremo un algoritmo di RL chiamato **Q-learning**.
+La differenza principale tra gli altri tipi di apprendimento automatico e l'RL è che, di solito, nell'RL non sappiamo se abbiamo vinto o perso fino alla fine della partita. Di conseguenza, non possiamo dire se una singola mossa sia buona o meno: riceviamo una ricompensa solo alla fine della partita. Il nostro obiettivo è progettare algoritmi che ci consentano di addestrare un modello in condizioni di incertezza. Vedremo un algoritmo di RL chiamato **Q-learning**.
 
 ## Lezioni
 
-1. [Introduzione al reinforcement learning e al Q-Learning](1-QLearning/README.md)
-2. [Utilizzo di un ambiente di simulazione gym](2-Gym/README.md)
+1. [Introduzione all'apprendimento per rinforzo e al Q-Learning](1-QLearning/README.md)
+2. [Uso di un ambiente di simulazione Gymnasium](2-Gym/README.md)
 
-## Crediti
+## Riconoscimenti
 
-"L'introduzione al Reinforcement Learning" è stata scritta con ♥️ da [Dmitry Soshnikov](http://soshnikov.com)
+«Introduzione all'apprendimento per rinforzo» è stato scritto con ♥️ da [Dmitry Soshnikov](http://soshnikov.com)
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

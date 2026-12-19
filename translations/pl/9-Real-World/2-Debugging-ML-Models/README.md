@@ -1,175 +1,174 @@
-# Postscript: Debugowanie modelu w uczeniu maszynowym za pomocą komponentów pulpitu odpowiedzialnej AI
+# Postscriptum: debugowanie modeli w uczeniu maszynowym za pomocą składników pulpitu nawigacyjnego Responsible AI
  
 
 ## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
  
 ## Wprowadzenie
 
-Uczenie maszynowe wpływa na nasze codzienne życie. AI znajduje zastosowanie w niektórych z najważniejszych systemów, które mają wpływ na nas jako jednostki, jak i na społeczeństwo, od opieki zdrowotnej, finansów, edukacji po zatrudnienie. Na przykład, systemy i modele uczestniczą w codziennych zadaniach decyzyjnych, takich jak diagnozy zdrowotne czy wykrywanie oszustw. W konsekwencji, postęp w AI wraz z przyspieszonym wdrożeniem są spotykane z ewoluującymi oczekiwaniami społecznymi i rosnącymi regulacjami. Ciągle widzimy obszary, w których systemy AI nadal nie spełniają oczekiwań; ujawniają nowe wyzwania; a rządy zaczynają regulować rozwiązania AI. Dlatego ważne jest, aby te modele były analizowane, aby dostarczać sprawiedliwe, wiarygodne, inkluzywne, przejrzyste i odpowiedzialne wyniki dla wszystkich.
+Uczenie maszynowe wpływa na nasze codzienne życie. Sztuczna inteligencja znajduje zastosowanie w najważniejszych systemach, które oddziałują na nas jako jednostki i na całe społeczeństwo — od opieki zdrowotnej, finansów, edukacji po zatrudnienie. Systemy i modele uczestniczą na przykład w codziennych procesach decyzyjnych, takich jak diagnozowanie chorób czy wykrywanie oszustw. Wraz z postępem AI i jej coraz szybszym wdrażaniem rosną oczekiwania społeczne, a przepisy są stopniowo zaostrzane. Nieustannie obserwujemy sytuacje, w których systemy AI nie spełniają oczekiwań, ujawniają nowe wyzwania, a rządy zaczynają regulować rozwiązania AI. Dlatego ważne jest, aby analizować te modele i zapewniać wszystkim sprawiedliwe, niezawodne, inkluzywne, przejrzyste i rozliczalne wyniki.
 
-W tym programie zajęć przyjrzymy się praktycznym narzędziom, które można wykorzystać do oceny, czy model ma problemy z odpowiedzialną AI. Tradycyjne techniki debugowania uczenia maszynowego opierają się na obliczeniach ilościowych, takich jak zagregowana dokładność czy średnia strata błędu. Wyobraź sobie, co może się stać, gdy dane, których używasz do budowy tych modeli, nie uwzględniają pewnych demografii, takich jak rasa, płeć, poglądy polityczne, religia, albo dysproporcjonalnie reprezentują takie demografie. A co, gdy wynik modelu jest interpretowany na korzyść jednej grupy demograficznej? Może to wprowadzić nad- lub niedoreprezentację tych wrażliwych grup cech, powodując problemy ze sprawiedliwością, inkluzywnością lub wiarygodnością modelu. Kolejnym czynnikiem jest to, że modele uczenia maszynowego są uważane za czarne skrzynki, co utrudnia zrozumienie i wyjaśnienie czynników wpływających na predykcję modelu. Wszystkie te wyzwania stoją przed naukowcami danych i deweloperami AI, gdy nie dysponują odpowiednimi narzędziami do debugowania oraz oceny sprawiedliwości i wiarygodności modelu.
+W ramach tego programu przyjrzymy się praktycznym narzędziom, które pomagają ocenić, czy model powoduje problemy związane z odpowiedzialną AI. Tradycyjne techniki debugowania uczenia maszynowego opierają się zwykle na obliczeniach ilościowych, takich jak zagregowana dokładność lub średni błąd. Wyobraź sobie, co może się stać, gdy w danych użytych do budowy modelu brakuje określonych grup demograficznych, na przykład ze względu na rasę, płeć, poglądy polityczne lub religię, albo gdy grupy te są w nich nieproporcjonalnie licznie reprezentowane. Co, jeśli wyniki modelu są interpretowane jako faworyzujące określoną grupę demograficzną? Może to prowadzić do nadmiernej lub niedostatecznej reprezentacji tych wrażliwych grup cech, a w rezultacie do problemów ze sprawiedliwością, inkluzywnością lub niezawodnością modelu. Kolejnym czynnikiem jest to, że modele uczenia maszynowego uważa się za czarne skrzynki, przez co trudno zrozumieć i wyjaśnić, co wpływa na ich przewidywania. To właśnie z takimi wyzwaniami mierzą się naukowcy zajmujący się danymi i twórcy AI, gdy brakuje im odpowiednich narzędzi do debugowania oraz oceny sprawiedliwości i wiarygodności modelu.
 
-W tej lekcji nauczysz się debugowania swoich modeli za pomocą:
+W tej lekcji dowiesz się, jak debugować modele za pomocą następujących narzędzi:
 
--	**Analizy błędów**: identyfikacji miejsc w rozkładzie danych, w których model ma wysokie wskaźniki błędów.
--	**Przeglądu modelu**: przeprowadzenia analizy porównawczej różnych kohort danych w celu wykrycia rozbieżności w metrykach wydajności modelu.
--	**Analizy danych**: zbadania, gdzie może występować nad- lub niedoreprezentacja danych, która może powodować faworyzowanie przez model jednej grupy demograficznej nad inną.
--	**Ważności cech**: zrozumienia, które cechy wpływają na predykcje modelu na poziomie globalnym lub lokalnym.
+-	**Analiza błędów**: zidentyfikować obszary rozkładu danych, w których model ma wysoki wskaźnik błędów.
+-	**Przegląd modelu**: przeprowadzać analizę porównawczą różnych kohort danych, aby wykrywać różnice w metrykach wydajności modelu.
+-	**Analiza danych**: sprawdzić, czy dane są nadmiernie lub niedostatecznie reprezentowane, co może skłaniać model do faworyzowania jednej grupy demograficznej kosztem innej.
+-	**Ważność cech**: zrozumieć, które cechy wpływają na przewidywania modelu globalnie lub lokalnie.
 
 ## Wymagania wstępne
 
-Jako wymóg wstępny, proszę zapoznaj się z przeglądem [Narzędzi odpowiedzialnej AI dla deweloperów](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+W ramach przygotowania zapoznaj się z materiałem [Narzędzia Responsible AI dla deweloperów](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif na temat Narzędzi odpowiedzialnej AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![Animacja dotycząca narzędzi Responsible AI](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Analiza błędów
 
-Tradycyjne metryki wydajności modelu używane do mierzenia dokładności to głównie obliczenia bazujące na prawidłowych vs nieprawidłowych predykcjach. Na przykład, stwierdzenie, że model jest dokładny w 89% przypadków ze stratą błędu 0,001 może być uznane za dobrą wydajność. Błędy często nie są równomiernie rozłożone w twoim zbiorze danych. Możesz uzyskać 89% dokładności modelu, ale odkryć, że są różne obszary danych, dla których model zawodzi w 42% przypadków. Konsekwencją takich wzorców błędów w określonych grupach danych mogą być problemy ze sprawiedliwością lub wiarygodnością. Kluczowe jest zrozumienie obszarów, w których model działa dobrze lub słabo. Regiony danych, gdzie model popełnia wiele błędów, mogą okazać się ważną grupą demograficzną.
+Tradycyjne metryki wydajności modelu służące do pomiaru dokładności opierają się głównie na obliczaniu liczby poprawnych i niepoprawnych przewidywań. Na przykład dokładność modelu na poziomie 89% i błąd wynoszący 0,001 można uznać za dobry wynik. Błędy często nie są równomiernie rozłożone w podstawowym zbiorze danych. Model może uzyskać dokładność 89%, a jednocześnie okazać się, że w różnych obszarach danych zawodzi w 42% przypadków. Takie wzorce błędów w określonych grupach danych mogą prowadzić do problemów ze sprawiedliwością lub niezawodnością. Niezbędne jest zrozumienie, w jakich obszarach model działa dobrze, a w jakich nie. Obszary danych, w których model popełnia wiele błędów, mogą okazać się istotnymi grupami demograficznymi.  
 
-![Analiza i debugowanie błędów modelu](../../../../translated_images/pl/ea-error-distribution.117452e1177c1dd8.webp)
+![Analizuj błędy modelu i debuguj go](../../../../translated_images/pl/ea-error-distribution.117452e1177c1dd8.webp)
 
-Komponent Analizy błędów na pulpicie RAI ilustruje, jak rozkładają się błędy modelu w różnych kohortach za pomocą wizualizacji drzewa. Jest to przydatne do identyfikacji cech lub obszarów, gdzie występuje wysoki wskaźnik błędów w twoim zbiorze danych. Widząc, skąd pochodzą największe nieścisłości modelu, możesz rozpocząć dochodzenie przyczyn źródłowych. Możesz też tworzyć kohorty danych w celu przeprowadzenia analizy. Te kohorty pomagają podczas procesu debugowania, aby określić, dlaczego model działa dobrze w jednej kohorcie, a błędnie w innej.
+Składnik Analiza błędów na pulpicie nawigacyjnym RAI przedstawia za pomocą wizualizacji drzewa rozkład błędów modelu w różnych kohortach. Ułatwia to identyfikację cech lub obszarów zbioru danych, w których występuje wysoki odsetek błędów. Gdy zobaczysz, skąd pochodzą najczęstsze błędy modelu, możesz zacząć badać ich przyczyny. Możesz także tworzyć kohorty danych do analizy. Pomagają one w debugowaniu i ustaleniu, dlaczego model działa dobrze w jednej kohorcie, a w innej popełnia błędy.   
 
 ![Analiza błędów](../../../../translated_images/pl/ea-error-cohort.6886209ea5d438c4.webp)
 
-Wizualne wskaźniki na mapie drzewa pomagają szybszej lokalizacji problematycznych obszarów. Na przykład, im ciemniejszy odcień czerwonego ma węzeł drzewa, tym wyższy wskaźnik błędów.
+Wskaźniki wizualne na mapie drzewa pomagają szybciej lokalizować problematyczne obszary. Na przykład im ciemniejszy odcień czerwieni ma węzeł drzewa, tym wyższy jest wskaźnik błędów.  
 
-Mapa cieplna to kolejna funkcja wizualizacyjna, którą użytkownicy mogą wykorzystać w badaniu wskaźnika błędów, używając jednej lub dwóch cech, aby znaleźć przyczynę błędów modelu w całym zbiorze danych lub kohortach.
+Mapa cieplna to kolejna funkcja wizualizacji, która pozwala analizować wskaźnik błędów za pomocą jednej lub dwóch cech, aby znaleźć źródło błędów modelu w całym zbiorze danych lub w poszczególnych kohortach.
 
 ![Mapa cieplna analizy błędów](../../../../translated_images/pl/ea-heatmap.8d27185e28cee383.webp)
 
-Wykorzystaj analizę błędów, gdy potrzebujesz:
+Korzystaj z analizy błędów, gdy chcesz:
 
-* Dogłębnie zrozumieć, jak rozkładają się błędy modelu w zbiorze danych i w różnych wymiarach wejścia oraz cech.
-* Rozłożyć zagregowane metryki wydajności, aby automatycznie odkrywać błędne kohorty i informować o ukierunkowanych działaniach naprawczych.
+* Dogłębnie zrozumieć rozkład błędów modelu w zbiorze danych oraz w wielu wymiarach wejściowych i cechach.
+* Rozbić zagregowane metryki wydajności, aby automatycznie wykryć kohorty, w których występują błędy, i zaplanować ukierunkowane działania naprawcze.
 
 ## Przegląd modelu
 
-Ocena wydajności modelu uczenia maszynowego wymaga uzyskania całościowego zrozumienia jego zachowania. Można to osiągnąć, analizując więcej niż jedną metrykę, taką jak wskaźnik błędów, dokładność, recall, precyzję czy MAE (średni bezwzględny błąd) w celu znalezienia rozbieżności pomiędzy metrykami wydajności. Jedna metryka może wyglądać dobrze, ale niedokładności mogą się ujawnić w innej mierze. Dodatkowo porównanie metryk pod kątem rozbieżności w całym zbiorze danych lub w kohortach pomaga zobaczyć, gdzie model działa dobrze, a gdzie nie. Jest to szczególnie ważne przy ocenianiu wydajności modelu między cechami wrażliwymi a niewrażliwymi (np. rasa pacjenta, płeć czy wiek), aby odkryć potencjalną niesprawiedliwość modelu. Na przykład, odkrycie, że model jest bardziej błędny w kohorcie zawierającej wrażliwe cechy, może ujawnić potencjalną niesprawiedliwość modelu.
+Ocena wydajności modelu uczenia maszynowego wymaga całościowego zrozumienia jego działania. Można to osiągnąć, analizując więcej niż jedną metrykę, na przykład wskaźnik błędów, dokładność, czułość, precyzję lub MAE (średni błąd bezwzględny) aby wykryć różnice między metrykami wydajności. Jedna metryka może wyglądać dobrze, podczas gdy inna ujawni niedokładności. Ponadto porównanie metryk dla całego zbioru danych lub poszczególnych kohort pozwala lepiej zrozumieć, w jakich obszarach model działa dobrze, a w jakich nie. Jest to szczególnie ważne przy ocenie wydajności modelu dla cech wrażliwych i niewrażliwych (np. rasy pacjenta, płci lub wieku) aby wykryć potencjalną niesprawiedliwość modelu. Na przykład stwierdzenie, że model częściej popełnia błędy w kohorcie zawierającej cechy wrażliwe, może ujawnić potencjalną niesprawiedliwość modelu.
 
-Komponent Przeglądu modelu na pulpicie RAI pomaga nie tylko w analizie metryk wydajności danych reprezentowanych w kohorcie, ale daje użytkownikom możliwość porównania zachowania modelu w różnych kohortach.
+Składnik Przegląd modelu na pulpicie nawigacyjnym RAI pomaga nie tylko analizować metryki wydajności dla reprezentacji danych w kohorcie, ale także umożliwia porównywanie działania modelu w różnych kohortach.
 
-![Kohorty zbioru danych - przegląd modelu na pulpicie RAI](../../../../translated_images/pl/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
+![Kohorty zbioru danych — przegląd modelu na pulpicie nawigacyjnym RAI](../../../../translated_images/pl/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-Funkcjonalność analizy cech w tym komponencie pozwala użytkownikom zawęzić podgrupy danych w ramach konkretnej cechy, aby zidentyfikować anomalie na szczegółowym poziomie. Na przykład, pulpit posiada wbudowaną inteligencję do automatycznego generowania kohort dla wybranej cechy (np. *"time_in_hospital < 3"* lub *"time_in_hospital >= 7"*). Pozwala to użytkownikowi odseparować jedną cechę z większej grupy danych, aby sprawdzić, czy jest ona kluczowym czynnikiem wpływającym na błędne wyniki modelu.
+Funkcja analizy opartej na cechach tego składnika pozwala użytkownikom zawęzić analizę do podgrup danych w ramach określonej cechy, aby szczegółowo identyfikować anomalie. Na przykład pulpit nawigacyjny automatycznie generuje kohorty dla cechy wybranej przez użytkownika (np. *"time_in_hospital < 3"* lub *"time_in_hospital >= 7"*). Dzięki temu użytkownik może wyodrębnić określoną cechę z większej grupy danych i sprawdzić, czy ma ona istotny wpływ na błędne wyniki modelu.
 
-![Kohorty cech - przegląd modelu na pulpicie RAI](../../../../translated_images/pl/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
+![Kohorty cech — przegląd modelu na pulpicie nawigacyjnym RAI](../../../../translated_images/pl/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Komponent Przeglądu modelu obsługuje dwa rodzaje metryk rozbieżności:
+Składnik Przegląd modelu obsługuje dwie klasy metryk różnic:
 
-**Rozbieżność w wydajności modelu**: Zestawy tych metryk obliczają różnicę (rozbieżność) w wartościach wybranej metryki wydajności w różnych podgrupach danych. Oto kilka przykładów:
+**Różnica w wydajności modelu**: Te zestawy metryk obliczają różnicę (różnicę) wartości wybranej metryki wydajności między podgrupami danych. Oto kilka przykładów:
 
-* Rozbieżność w wskaźniku dokładności
-* Rozbieżność w wskaźniku błędów
-* Rozbieżność w precyzji
-* Rozbieżność w recallu
-* Rozbieżność w średnim bezwzględnym błędzie (MAE)
+* Różnica w dokładności
+* Różnica we wskaźniku błędów
+* Różnica w precyzji
+* Różnica w czułości
+* Różnica w średnim błędzie bezwzględnym (MAE)
 
-**Rozbieżność w wskaźniku selekcji**: Ta metryka zawiera różnicę we wskaźniku selekcji (korzystnej predykcji) między podgrupami. Przykładem może być rozbieżność w stopach zatwierdzania pożyczek. Wskaźnik selekcji oznacza ułamek punktów danych w każdej klasie sklasyfikowanych jako 1 (w klasyfikacji binarnej) lub rozkład wartości predykcji (w regresji).
+**Różnica we wskaźniku wyboru**: Ta metryka przedstawia różnicę we wskaźniku wyboru (korzystnego przewidywania) między podgrupami. Przykładem jest różnica we wskaźnikach zatwierdzania kredytów. Wskaźnik wyboru oznacza odsetek punktów danych w każdej klasie sklasyfikowanych jako 1 (w klasyfikacji binarnej) lub rozkład wartości przewidywanych (w regresji).
 
 ## Analiza danych
 
-> "Jeśli będziesz długo torturować dane, przyznają się do wszystkiego" - Ronald Coase
+> „Jeśli będziesz wystarczająco długo torturować dane, przyznają się do wszystkiego” — Ronald Coase
 
-To stwierdzenie brzmi ekstremalnie, ale prawdą jest, że dane można manipulować, aby wspierać każde wnioski. Taka manipulacja czasem dzieje się nieświadomie. Jako ludzie wszyscy mamy uprzedzenia, i często trudno świadomie zauważyć, kiedy wprowadzamy je do danych. Zapewnienie sprawiedliwości w AI i uczeniu maszynowym pozostaje złożonym wyzwaniem.
+To stwierdzenie brzmi skrajnie, ale prawdą jest, że danymi można manipulować tak, by potwierdzały dowolny wniosek. Czasami do takiej manipulacji dochodzi nieumyślnie. Wszyscy jesteśmy ludźmi i mamy uprzedzenia, a często trudno nam świadomie dostrzec, kiedy wprowadzamy je do danych. Zapewnienie sprawiedliwości w AI i uczeniu maszynowym nadal stanowi złożone wyzwanie. 
 
-Dane to ogromny ślepy punkt dla tradycyjnych metryk wydajności modelu. Możesz mieć wysokie wskaźniki dokładności, ale to nie zawsze odzwierciedla ukryte uprzedzenia danych, które mogą znajdować się w zbiorze. Na przykład, jeśli zbiór pracowników ma 27% kobiet na stanowiskach kierowniczych i 73% mężczyzn na tym samym poziomie, model AI do reklamowania pracy trenowany na takich danych może kierować swoje reklamy głównie do mężczyzn na stanowiska wyższego szczebla. Taka nierównowaga w danych wypaczyła predykcję modelu na korzyść jednej płci. To ujawnia problem sprawiedliwości, gdzie model AI ma uprzedzenia płciowe.
+Dane są ogromnym martwym punktem tradycyjnych metryk wydajności modelu. Możesz uzyskać wysoką dokładność, ale nie zawsze odzwierciedla ona ukryte uprzedzenia obecne w zbiorze danych. Na przykład jeśli w zbiorze danych o pracownikach 27% stanowisk kierowniczych w firmie zajmują kobiety, a 73% mężczyźni, model AI do reklamowania ofert pracy wytrenowany na tych danych może kierować reklamy stanowisk wyższego szczebla głównie do mężczyzn. Ta nierównowaga w danych spowodowała, że przewidywania modelu faworyzują jedną płeć. Ujawnia to problem ze sprawiedliwością — uprzedzenia związane z płcią w modelu AI.  
 
-Komponent Analizy danych na pulpicie RAI pomaga zidentyfikować obszary nad- i niedoreprezentacji w zbiorze danych. Umożliwia użytkownikom diagnozowanie przyczyn błędów i problemów ze sprawiedliwością wynikających z nierówności danych lub braku reprezentacji określonej grupy danych. Daje możliwość wizualizacji zbiorów danych na podstawie przewidywanych i rzeczywistych wyników, grup błędów oraz konkretnych cech. Czasem odkrycie niedoreprezentowanej grupy danych może również ujawnić, że model źle uczy się danych, co powoduje wysoką liczbę błędów. Posiadanie modelu z uprzedzeniami danych nie jest tylko problemem sprawiedliwości, ale również pokazuje, że model nie jest inkluzywny ani wiarygodny.
+Składnik Analiza danych na pulpicie nawigacyjnym RAI pomaga identyfikować obszary nadmiernej i niedostatecznej reprezentacji w zbiorze danych. Ułatwia użytkownikom diagnozowanie źródeł błędów i problemów ze sprawiedliwością wynikających z nierównowagi danych lub braku reprezentacji określonej grupy. Umożliwia wizualizację zbiorów danych według przewidywanych i rzeczywistych wyników, grup błędów oraz konkretnych cech. Odkrycie niedostatecznie reprezentowanej grupy danych może czasem również ujawnić, że model nie uczy się prawidłowo, co prowadzi do dużej liczby błędów. Uprzedzenia w danych modelu to nie tylko problem ze sprawiedliwością — wskazują także, że model nie jest inkluzywny ani niezawodny.
 
-![Komponent Analizy danych na pulpicie RAI](../../../../translated_images/pl/dataanalysis-cover.8d6d0683a70a5c1e.webp)
+![Składnik Analiza danych na pulpicie nawigacyjnym RAI](../../../../translated_images/pl/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
 
-Wykorzystaj analizę danych, gdy potrzebujesz:
+Korzystaj z analizy danych, gdy chcesz:
 
-* Eksplorować statystyki swojego zbioru danych, wybierając różne filtry, aby podzielić dane na różne wymiary (znane również jako kohorty).
-* Zrozumieć rozkład swojego zbioru danych w różnych kohortach i grupach cech.
-* Określić, czy Twoje spostrzeżenia dotyczące sprawiedliwości, analizy błędów i przyczynowości (pochodzące z innych komponentów pulpitu) są wynikiem rozkładu Twojego zbioru danych.
-* Zdecydować, w jakich obszarach trzeba zebrać więcej danych, aby złagodzić błędy wynikające z problemów z reprezentacją, szumu etykiet, szumu cech, uprzedzeń etykiet i podobnych czynników.
+* Poznać statystyki zbioru danych, wybierając różne filtry i dzieląc dane na różne wymiary (zwane także kohortami).
+* Zrozumieć rozkład zbioru danych w różnych kohortach i grupach cech.
+* Ustalić, czy wnioski dotyczące sprawiedliwości, analizy błędów i przyczynowości (uzyskane z innych składników pulpitu nawigacyjnego) wynikają z rozkładu danych w zbiorze.
+* Zdecydować, w których obszarach zebrać więcej danych, aby ograniczyć błędy wynikające z problemów z reprezentacją, szumu etykiet, szumu cech, stronniczości etykiet i podobnych czynników.
 
 ## Interpretowalność modelu
 
-Modele uczenia maszynowego mają zwykle charakter czarnej skrzynki. Zrozumienie, które kluczowe cechy danych wpływają na predykcję modelu, może być trudne. Ważne jest, aby zapewnić przejrzystość, dlaczego model dokonuje określonej predykcji. Na przykład, jeśli system AI przewiduje, że pacjent diabetyk jest zagrożony szybkim ponownym przyjęciem do szpitala w mniej niż 30 dni, powinien być w stanie dostarczyć dane wspierające tę predykcję. Posiadanie wskaźników wspierających zapewnia przejrzystość, co pomaga klinicystom lub szpitalom podejmować dobrze poinformowane decyzje. Ponadto, możliwość wyjaśnienia, dlaczego model dokonał predykcji dla konkretnego pacjenta, umożliwia rozliczalność w zgodzie z przepisami zdrowotnymi. Gdy wykorzystujesz modele uczenia maszynowego w sposób wpływający na życie ludzi, kluczowe jest rozumienie i wyjaśnianie, co wpływa na zachowanie modelu. Wyjaśnialność i interpretowalność modelu pomaga odpowiedzieć na pytania w takich scenariuszach jak:
+Modele uczenia maszynowego są często czarnymi skrzynkami. Ustalenie, które kluczowe cechy danych wpływają na przewidywania modelu, może być trudne. Ważne jest zapewnienie przejrzystości, dzięki której wiadomo, dlaczego model generuje określone przewidywanie. Na przykład jeśli system AI przewiduje, że pacjent chorujący na cukrzycę jest narażony na ponowną hospitalizację w ciągu mniej niż 30 dni, powinien przedstawić dane uzasadniające tę prognozę. Wskaźniki oparte na danych zapewniają przejrzystość i pomagają lekarzom oraz szpitalom podejmować świadome decyzje. Ponadto możliwość wyjaśnienia, dlaczego model wygenerował przewidywanie dotyczące konkretnego pacjenta, zapewnia rozliczalność zgodnie z przepisami dotyczącymi opieki zdrowotnej. Gdy korzystasz z modeli uczenia maszynowego w sposób wpływający na ludzkie życie, kluczowe jest zrozumienie i wyjaśnienie, co kształtuje działanie modelu. Wyjaśnialność i interpretowalność modelu pomagają odpowiadać na pytania w takich sytuacjach jak:
 
-* Debugowanie modelu: Dlaczego mój model popełnił ten błąd? Jak mogę go poprawić?
-* Współpraca człowiek-AI: Jak mogę zrozumieć i zaufać decyzjom modelu?
-* Zgodność regulacyjna: Czy mój model spełnia wymagania prawne?
+* Debugowanie modelu: Dlaczego mój model popełnił ten błąd? Jak mogę go ulepszyć?
+* Współpraca człowieka z AI: Jak zrozumieć decyzje modelu i im zaufać?
+* Zgodność z przepisami: Czy mój model spełnia wymogi prawne?
 
-Komponent Ważności cech na pulpicie RAI pomaga debugować i uzyskać wszechstronne zrozumienie, jak model dokonuje predykcji. To także przydatne narzędzie dla specjalistów uczenia maszynowego i decydentów do wyjaśniania i pokazywania dowodów na wpływ cech na zachowanie modelu dla zgodności regulacyjnej. Następnie użytkownicy mogą eksplorować zarówno wyjaśnienia globalne, jak i lokalne, by potwierdzić, które cechy kierowały predykcją modelu. Wyjaśnienia globalne wymieniają główne cechy wpływające na ogólną predykcję modelu. Wyjaśnienia lokalne pokazują, które cechy doprowadziły do predykcji modelu dla konkretnego przypadku. Możliwość oceny wyjaśnień lokalnych jest również pomocna w debugowaniu lub audycie konkretnego przypadku, aby lepiej zrozumieć i interpretować, dlaczego model dokonał dokładnej lub niedokładnej predykcji.
+Składnik Ważność cech na pulpicie nawigacyjnym RAI pomaga debugować model i kompleksowo zrozumieć, w jaki sposób generuje przewidywania. Jest także przydatnym narzędziem dla specjalistów uczenia maszynowego i osób podejmujących decyzje, które chcą wyjaśnić i przedstawić dowody na to, jakie cechy wpływają na działanie modelu, aby zapewnić zgodność z przepisami. Użytkownicy mogą następnie zapoznać się z wyjaśnieniami globalnymi i lokalnymi, aby sprawdzić, które cechy wpływają na przewidywania modelu. Wyjaśnienia globalne przedstawiają najważniejsze cechy wpływające na ogólne przewidywania modelu. Wyjaśnienia lokalne pokazują, które cechy doprowadziły do przewidywania modelu w konkretnym przypadku. Możliwość analizowania wyjaśnień lokalnych pomaga również debugować lub audytować konkretny przypadek, aby lepiej zrozumieć, dlaczego model wygenerował poprawne lub błędne przewidywanie. 
 
-![Komponent Ważności cech na pulpicie RAI](../../../../translated_images/pl/9-feature-importance.cd3193b4bba3fd4b.webp)
+![Składnik Ważność cech na pulpicie nawigacyjnym RAI](../../../../translated_images/pl/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Wyjaśnienia globalne: Na przykład, które cechy wpływają na całkowite zachowanie modelu przewidującego ponowne przyjęcie do szpitala pacjentów z cukrzycą?
-* Wyjaśnienia lokalne: Na przykład, dlaczego pacjent diabetyk powyżej 60 lat z wcześniejszymi hospitalizacjami został przewidziany jako ponownie przyjęty lub nieprzyjęty do szpitala w ciągu 30 dni?
+* Wyjaśnienia globalne: Na przykład, które cechy wpływają na ogólne działanie modelu przewidującego ponowną hospitalizację pacjentów z cukrzycą?
+* Wyjaśnienia lokalne: Na przykład, dlaczego przewidziano, że pacjent z cukrzycą w wieku powyżej 60 lat i z wcześniejszymi hospitalizacjami zostanie ponownie przyjęty do szpitala w ciągu 30 dni lub nie?
 
-W procesie debugowania, podczas badania wydajności modelu w różnych kohortach, Ważność cech pokazuje, jaki wpływ ma dana cecha w ramach kohort. Pomaga ujawnić anomalie przy porównywaniu poziomu wpływu cechy na błędne predykcje modelu. Komponent Ważności cech może pokazać, które wartości w cechach pozytywnie lub negatywnie wpłynęły na wynik modelu. Na przykład, jeśli model dokonał niedokładnej predykcji, komponent umożliwia dogłębne zbadanie i wskazanie, które cechy lub wartości cech wpłynęły na predykcję. Poziom szczegółowości pomaga nie tylko w debugowaniu, ale również zapewnia przejrzystość i rozliczalność w sytuacjach audytu. Wreszcie komponent może pomóc zidentyfikować problemy ze sprawiedliwością. Na przykład, jeśli wrażliwa cecha, taka jak pochodzenie etniczne lub płeć, ma duży wpływ na predykcję modelu, może to być sygnał uprzedzeń rasowych lub płciowych w modelu.
+Podczas debugowania polegającego na analizowaniu wydajności modelu w różnych kohortach Ważność cech pokazuje, jak duży wpływ dana cecha ma w poszczególnych kohortach. Pomaga wykrywać anomalie przez porównywanie siły wpływu cechy na błędne przewidywania modelu. Składnik Ważność cech może pokazać, które wartości cechy wpływają pozytywnie lub negatywnie na wynik modelu. Jeśli na przykład model wygenerował błędne przewidywanie, składnik ten umożliwia dokładne sprawdzenie, które cechy lub ich wartości wpłynęły na ten wynik. Taki poziom szczegółowości pomaga nie tylko w debugowaniu, ale także zapewnia przejrzystość i rozliczalność podczas audytów. Składnik ten może również pomóc w identyfikowaniu problemów ze sprawiedliwością. Jeśli na przykład wrażliwa cecha, taka jak pochodzenie etniczne lub płeć, ma duży wpływ na przewidywania modelu, może to wskazywać na uprzedzenia związane z rasą lub płcią.
 
-![Znaczenie cech](../../../../translated_images/pl/9-features-influence.3ead3d3f68a84029.webp)
+![Ważność cech](../../../../translated_images/pl/9-features-influence.3ead3d3f68a84029.webp)
 
-Korzystaj z interpretowalności, gdy potrzebujesz:
+Korzystaj z interpretowalności, gdy chcesz:
 
-* Określić, jak wiarygodne są predykcje twojego systemu AI, rozumiejąc, które cechy są najważniejsze dla tych predykcji.
-* Podejść do debugowania modelu przez jego lepsze zrozumienie i zidentyfikowanie, czy model używa zdrowych cech, czy jedynie fałszywych korelacji.
-* Odkryć potencjalne źródła niesprawiedliwości, rozumiejąc, czy model opiera predykcje na cechach wrażliwych lub na cechach silnie z nimi skorelowanych.
-* Budować zaufanie użytkowników do decyzji modelu, generując wyjaśnienia lokalne ilustrujące ich wyniki.
-* Przeprowadzić audyt regulacyjny systemu AI, aby zweryfikować modele i monitorować wpływ decyzji modelu na ludzi.
+* Ustalić, na ile wiarygodne są przewidywania systemu AI, dzięki zrozumieniu, które cechy mają na nie największy wpływ.
+* Podejść do debugowania modelu od zrozumienia jego działania i ustalić, czy wykorzystuje właściwe cechy, czy jedynie fałszywe korelacje.
+* Odkryć potencjalne źródła niesprawiedliwości, sprawdzając, czy model opiera przewidywania na cechach wrażliwych lub silnie z nimi skorelowanych.
+* Zbudować zaufanie użytkowników do decyzji modelu, generując wyjaśnienia lokalne, które je ilustrują.
+* Przeprowadzić audyt zgodności systemu AI z przepisami, aby zweryfikować modele i monitorować wpływ ich decyzji na ludzi.
 
 ## Podsumowanie
 
-Wszystkie komponenty pulpitu RAI są praktycznymi narzędziami pomagającymi budować modele uczenia maszynowego, które są mniej szkodliwe i bardziej wiarygodne dla społeczeństwa. Poprawiają zapobieganie zagrożeniom dla praw człowieka; dyskryminacji lub wykluczania pewnych grup z możliwości życiowych; oraz ryzyka urazów fizycznych lub psychicznych. Pomagają również budować zaufanie do decyzji modelu, generując wyjaśnienia lokalne obrazujące ich wyniki. Niektóre potencjalne szkody można sklasyfikować jako:
+Wszystkie składniki pulpitu nawigacyjnego RAI to praktyczne narzędzia, które pomagają tworzyć modele uczenia maszynowego mniej szkodliwe i bardziej godne zaufania społecznego. Pomagają zapobiegać zagrożeniom dla praw człowieka, dyskryminowaniu lub wykluczaniu określonych grup z dostępu do możliwości życiowych oraz ryzyku urazów fizycznych lub psychicznych. Ułatwiają również budowanie zaufania do decyzji modelu poprzez generowanie wyjaśnień lokalnych, które je ilustrują. Potencjalne szkody można podzielić na następujące kategorie:
 
-- **Przydział**, jeśli np. płeć lub pochodzenie etniczne są faworyzowane względem innych.
-- **Jakość usług**. Jeśli dane są trenowane dla jednego specyficznego scenariusza, a rzeczywistość jest znacznie bardziej złożona, prowadzi to do słabo działającej usługi.
-- **Stereotypowanie**. Kojarzenie danej grupy z przypisanymi z góry cechami.
+- **Przydział**, na przykład faworyzowanie jednej płci lub grupy etnicznej kosztem innej.
+- **Jakość usług**. Jeśli trenujesz model dla jednego konkretnego scenariusza, podczas gdy rzeczywistość jest znacznie bardziej złożona, usługa będzie działać słabo.
+- **Stereotypizacja**. Przypisywanie określonej grupie z góry ustalonych cech.
+- **Oczernianie**. Niesprawiedliwe krytykowanie i etykietowanie czegoś lub kogoś.
+- **Nadmierna lub niedostateczna reprezentacja**. Chodzi o sytuację, w której dana grupa nie jest reprezentowana w określonym zawodzie, a każda usługa lub funkcja, która nadal to promuje, przyczynia się do wyrządzania szkód.
 
-- **Oszkalowanie**. Niesprawiedliwa krytyka i określanie czegoś lub kogoś.
-- **Nad- lub niedoreprezentowanie**. Chodzi o to, że pewna grupa nie jest widoczna w danym zawodzie, a każda usługa lub funkcja, która to promuje, przyczynia się do szkody.
-
-### Panel Azure RAI
+### Pulpit nawigacyjny Azure RAI
  
-[Panel Azure RAI](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) jest zbudowany na narzędziach open-source opracowanych przez wiodące instytucje akademickie i organizacje, w tym Microsoft, które są niezbędne dla data scientistów i deweloperów AI, aby lepiej zrozumieć zachowanie modelu, wykrywać i łagodzić niepożądane problemy z modelami AI.
+[Pulpit nawigacyjny Azure RAI](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) opiera się na narzędziach open source opracowanych przez czołowe instytucje akademickie i organizacje, w tym Microsoft, które pomagają analitykom danych i programistom AI lepiej rozumieć zachowanie modeli oraz wykrywać i ograniczać niepożądane problemy związane z modelami AI.
 
-- Naucz się korzystać z różnych komponentów, sprawdzając dokumentację panelu RAI [docs.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
+- Dowiedz się, jak korzystać z różnych składników, sprawdzając [dokumentację pulpitu nawigacyjnego RAI.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Sprawdź przykładowe notatniki panelu RAI [sample notebooks](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) do debugowania bardziej odpowiedzialnych scenariuszy AI w Azure Machine Learning. 
+- Zobacz kilka [przykładowych notebooków pulpitu nawigacyjnego RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) do debugowania bardziej odpowiedzialnych scenariuszy AI w usłudze Azure Machine Learning. 
   
 ---
 ## 🚀 Wyzwanie 
  
-Aby zapobiec wprowadzeniu uprzedzeń statystycznych lub danych, powinniśmy: 
+Aby zapobiec wprowadzaniu uprzedzeń statystycznych lub związanych z danymi już na samym początku, powinniśmy: 
 
-- mieć różnorodność pochodzenia i perspektyw wśród osób pracujących nad systemami 
+- zadbać o różnorodność doświadczeń i perspektyw osób pracujących nad systemami 
 - inwestować w zbiory danych odzwierciedlające różnorodność naszego społeczeństwa 
-- rozwijać lepsze metody wykrywania i korekty uprzedzeń, gdy się pojawią 
+- opracowywać lepsze metody wykrywania i korygowania uprzedzeń, gdy się pojawią 
 
-Pomyśl o scenariuszach z życia codziennego, gdzie niesprawiedliwość jest widoczna w budowaniu i korzystaniu z modeli. Co jeszcze powinniśmy wziąć pod uwagę? 
+Zastanów się nad rzeczywistymi sytuacjami, w których niesprawiedliwość jest widoczna podczas tworzenia i używania modeli. Co jeszcze powinniśmy wziąć pod uwagę? 
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
-## Przegląd & Samokształcenie 
+## [Test po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## Powtórka i samodzielna nauka 
  
-W tej lekcji nauczyłeś się niektórych praktycznych narzędzi włączania odpowiedzialnej AI w uczenie maszynowe.  
+W tej lekcji poznaliśmy praktyczne narzędzia służące uwzględnianiu zasad odpowiedzialnej AI w uczeniu maszynowym.  
 
-Obejrzyj ten warsztat, aby zagłębić się w tematy: 
+Obejrzyj te warsztaty, aby zgłębić omawiane tematy: 
 
-- Panel Responsible AI: kompleksowe miejsce do operacjonalizacji RAI w praktyce, prowadzone przez Besmirę Nushi i Mehrnoosh Sameki
+- Pulpit nawigacyjny odpowiedzialnej AI: kompleksowe rozwiązanie do wdrażania RAI w praktyce — Besmira Nushi i Mehrnoosh Sameki
 
-[![Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
+[![Pulpit nawigacyjny odpowiedzialnej AI: kompleksowe rozwiązanie do wdrażania RAI w praktyce](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-> 🎥 Kliknij powyższy obraz, aby obejrzeć wideo: Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice prowadzone przez Besmirę Nushi i Mehrnoosh Sameki
+> 🎥 Kliknij powyższy obraz, aby obejrzeć film: „Pulpit nawigacyjny odpowiedzialnej AI: kompleksowe rozwiązanie do wdrażania RAI w praktyce” — Besmira Nushi i Mehrnoosh Sameki
  
-Skorzystaj z następujących materiałów, aby dowiedzieć się więcej o odpowiedzialnej AI i jak budować bardziej godne zaufania modele: 
+Zapoznaj się z poniższymi materiałami, aby dowiedzieć się więcej o odpowiedzialnej AI i tworzeniu modeli, którym można bardziej zaufać: 
 
-- Narzędzia panelu RAI Microsoft do debugowania modeli ML: [Responsible AI tools resources](https://aka.ms/rai-dashboard)
+- Narzędzia pulpitu nawigacyjnego RAI firmy Microsoft do debugowania modeli ML: [Materiały dotyczące narzędzi odpowiedzialnej AI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-- Poznaj zestaw narzędzi Responsible AI: [Github](https://github.com/microsoft/responsible-ai-toolbox)
+- Poznaj zestaw narzędzi odpowiedzialnej AI: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-- Centrum zasobów Microsoft dotyczące RAI: [Responsible AI Resources – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Centrum zasobów RAI firmy Microsoft: [Zasoby dotyczące odpowiedzialnej AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Grupa badawcza FATE Microsoft: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
+- Grupa badawcza FATE firmy Microsoft: [FATE: uczciwość, rozliczalność, przejrzystość i etyka w AI – Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Zadanie
 
-[Zbadaj panel RAI](assignment.md)
+[Poznaj pulpit nawigacyjny RAI](assignment.md)
 
 ---
 

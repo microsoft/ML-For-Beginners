@@ -1,16 +1,18 @@
-# Parametry w akcji
+# Eksperymentowanie z parametrami
 
 ## Instrukcje
 
-Istnieje wiele parametrów, które są domyślnie ustawione podczas pracy z tymi klasyfikatorami. Intellisense w VS Code może pomóc Ci je zgłębić. Wybierz jedną z technik klasyfikacji ML przedstawionych w tej lekcji i ponownie wytrenuj modele, zmieniając różne wartości parametrów. Stwórz notatnik, w którym wyjaśnisz, dlaczego niektóre zmiany poprawiają jakość modelu, a inne ją pogarszają. Bądź szczegółowy w swojej odpowiedzi.
+Podczas pracy z tymi klasyfikatorami wiele parametrów jest ustawionych domyślnie. Funkcja IntelliSense w VS Code może pomóc w ich poznaniu. Wybierz jedną z technik klasyfikacji ML przedstawionych w tej lekcji i ponownie wytrenuj modele, modyfikując różne wartości parametrów. Przygotuj notatnik wyjaśniający, dlaczego niektóre zmiany poprawiają jakość modelu, a inne ją pogarszają. Odpowiedź powinna być szczegółowa.
 
 ## Kryteria oceny
 
-| Kryterium | Wzorowe                                                                                                               | Adekwatne                                             | Wymaga poprawy                |
-| --------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------- |
-|           | Przedstawiono notatnik z w pełni zbudowanym klasyfikatorem, zmienionymi parametrami i wyjaśnieniami w polach tekstowych | Przedstawiono notatnik częściowo lub słabo wyjaśniony | Notatnik zawiera błędy lub wady |
+| Kryteria | Wzorowo                                                                                                              | Zadowalająco                                              | Wymaga poprawy             |
+| -------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ----------------------------- |
+|          | Przedstawiono notatnik z w pełni opracowanym klasyfikatorem, dostosowanymi parametrami i zmianami wyjaśnionymi w polach tekstowych | Notatnik przedstawiono tylko częściowo lub jego wyjaśnienia są niewystarczające | Notatnik zawiera błędy lub jest wadliwy |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby zapewnić dokładność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

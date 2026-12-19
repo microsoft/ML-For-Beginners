@@ -1,15 +1,16 @@
-# Przestudiuj rozwiązania
+# Poznaj solvery
 ## Instrukcje
 
-W tej lekcji dowiedziałeś się o różnych rozwiązaniach, które łączą algorytmy z procesem uczenia maszynowego, aby stworzyć dokładny model. Przejrzyj rozwiązania wymienione w lekcji i wybierz dwa. Własnymi słowami porównaj i skontrastuj te dwa rozwiązania. Jakiego rodzaju problemy rozwiązują? Jak współpracują z różnymi strukturami danych? Dlaczego wybrałbyś jedno z nich zamiast drugiego? 
-
+W tej lekcji poznano różne solvery, które łączą algorytmy z procesem uczenia maszynowego, aby tworzyć dokładny model. Przejrzyj solvery wymienione w lekcji i wybierz dwa. Porównaj je i wskaż różnice między nimi, używając własnych słów. Jakiego rodzaju problemy rozwiązują? Jak działają z różnymi strukturami danych? Dlaczego warto wybrać jeden zamiast drugiego? 
 ## Kryteria oceny
 
-| Kryteria | Wzorowe                                                                                         | Wystarczające                                  | Wymaga poprawy               |
-| -------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- | ---------------------------- |
-|          | Plik .doc zawiera dwa akapity, każdy dotyczący jednego rozwiązania, z przemyślanym porównaniem. | Plik .doc zawiera tylko jeden akapit           | Zadanie jest niekompletne    |
+| Kryteria | Wzorowo                                                                                      | Zadowalająco                                         | Wymaga poprawy            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | Przedstawiono plik .doc zawierający dwa akapity, poświęcone po jednym każdemu solverowi, w których wnikliwie je porównano. | Przedstawiono plik .doc zawierający tylko jeden akapit | Praca jest niekompletna |
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczeniowej AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego rodzimym języku powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

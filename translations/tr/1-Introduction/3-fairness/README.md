@@ -1,46 +1,46 @@
-# Sorumlu AI ile Makine Öğrenimi çözümleri geliştirmek
+# Sorumlu yapay zekâyla makine öğrenimi çözümleri geliştirme
  
-![Makine Öğreniminde sorumlu AI'nın bir sketchnote özeti](../../../../translated_images/tr/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote [Tomomi Imura](https://www.twitter.com/girlie_mac) tarafından
+![Makine öğreniminde sorumlu yapay zekânın özeti — görsel not](../../../../translated_images/tr/ml-fairness.ef296ebec6afc98a.webp)
+> Görsel not: [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Ön-ders sınavı](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Giriş
 
-Bu müfredatta, makine öğrenmesinin nasıl ve günlük yaşamımızı nasıl etkilediğini keşfetmeye başlayacaksınız. Hatta şu anda bile, sistemler ve modeller sağlık teşhisleri, kredi onayları veya dolandırıcılık tespiti gibi günlük karar verme görevlerinde yer almaktadır. Bu nedenle, bu modellerin güvenilir sonuçlar sağlamak için iyi çalışması önemlidir. Herhangi bir yazılım uygulaması gibi, AI sistemleri de beklentileri karşılamayabilir veya istenmeyen bir sonuç verebilir. Bu yüzden bir AI modelinin davranışını anlayabilmek ve açıklayabilmek çok önemlidir.
+Bu müfredatta, makine öğreniminin gündelik hayatımızı nasıl etkilediğini ve etkileyebileceğini keşfetmeye başlayacaksınız. Sağlık hizmetlerindeki teşhisler, kredi başvurularının onaylanması veya dolandırıcılığın tespiti gibi günlük karar alma süreçlerinde sistemler ve modeller şimdiden rol oynuyor. Bu nedenle, güvenilir sonuçlar sunabilmeleri için bu modellerin iyi çalışması önemlidir. Her yazılım uygulaması gibi yapay zekâ sistemleri de beklentileri karşılamayabilir veya istenmeyen sonuçlar doğurabilir. Bu yüzden bir yapay zekâ modelinin davranışını anlayabilmek ve açıklayabilmek çok önemlidir. 
 
-Bu modelleri oluşturmak için kullandığınız veriler belirli demografik özelliklerden, örneğin ırk, cinsiyet, politik görüş, din gibi unsurlardan yoksunsa ya da bu demografikleri orantısız bir şekilde temsil ediyorsa ne olabilir? Modelin çıktısı bazı demografik grupları kayıracak şekilde yorumlanırsa ne olur? Uygulama için sonucu nedir? Ayrıca, model olumsuz bir sonuç verdiğinde ve insanlara zarar verdiğinde ne olur? AI sisteminin davranışından kim sorumludur? İşte bu müfredatta keşfedeceğimiz bazı sorular bunlardır.
+Bu modelleri oluştururken kullandığınız verilerde ırk, cinsiyet, siyasi görüş veya din gibi belirli demografik grupların yer almadığını ya da bu grupların orantısız biçimde temsil edildiğini düşünün. Modelin çıktısı bazı demografik grupları kayıracak şekilde yorumlanırsa ne olur? Bunun uygulama açısından sonuçları nelerdir? Ayrıca model olumsuz bir sonuç doğurup insanlara zarar verirse ne olur? Yapay zekâ sistemlerinin davranışından kim sorumludur? Bu müfredatta ele alacağımız sorulardan bazıları bunlardır. 
 
-Bu derste siz:
+Bu derste: 
 
-- Makine öğreniminde adaletin ve adaletle ilgili zararın önemine dair farkındalığınızı artıracaksınız.
-- Güvenilirlik ve güvenlik sağlamak için aykırı değerleri ve alışılmadık senaryoları keşfetme uygulaması ile tanışacaksınız.
+- Makine öğreniminde adaletin ve adaletsizlikle ilgili zararların önemine dair farkındalığınızı artıracaksınız.
+- Güvenilirliği ve güvenliği sağlamak için aykırı değerleri ve alışılmadık senaryoları inceleme uygulamasını öğreneceksiniz.
 - Kapsayıcı sistemler tasarlayarak herkesi güçlendirmenin gerekliliğini anlayacaksınız.
-- Verilerin ve insanların gizliliğini ve güvenliğini korumanın ne kadar hayati olduğunu keşfedeceksiniz.
-- AI modellerinin davranışını açıklamak için cam kutu yaklaşımının önemini göreceksiniz.
-- AI sistemlerinde güven yaratmak için hesap verebilirliğin ne kadar gerekli olduğunu göz önünde bulunduracaksınız.
+- Verilerin ve insanların gizliliğini ve güvenliğini korumanın ne kadar önemli olduğunu keşfedeceksiniz.
+- Yapay zekâ modellerinin davranışını açıklamak için şeffaf bir yaklaşım benimsemenin önemini göreceksiniz.
+- Yapay zekâ sistemlerine güven oluşturmak için hesap verebilirliğin ne kadar gerekli olduğunu göz önünde bulunduracaksınız.
 
-## Önkoşul
+## Ön koşul
 
-Ön koşul olarak, lütfen "Sorumlu AI İlkeleri" Öğrenme Yolunu tamamlayın ve aşağıdaki videoyu izleyin:
+Ön koşul olarak, lütfen "Sorumlu Yapay Zekâ İlkeleri" Öğrenme Yolunu tamamlayın ve aşağıdaki konuyla ilgili videoyu izleyin:
 
-Sorumlu AI hakkında daha fazla öğrenmek için bu [Öğrenme Yolunu](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott) takip edin
+Şu bağlantıyı izleyerek Sorumlu Yapay Zekâ hakkında daha fazla bilgi edinin: [Öğrenme Yolu](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Microsoft'un Sorumlu AI Yaklaşımı](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft'un Sorumlu AI Yaklaşımı")
+[![Microsoft'un Sorumlu Yapay Zekâ Yaklaşımı](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Yukarıdaki görsele tıklayarak video izleyin: Microsoft'un Sorumlu AI Yaklaşımı
+> 🎥 Video için yukarıdaki görsele tıklayın: Microsoft'un Sorumlu Yapay Zekâ Yaklaşımı
 
 ## Adalet
 
-AI sistemleri herkese adil davranmalı ve benzer insan gruplarını farklı şekillerde etkilemekten kaçınmalıdır. Örneğin, AI sistemleri tıbbi tedavi, kredi başvuruları veya işe alım konusunda rehberlik sağladığında, benzer belirtilere, finansal durumlara veya mesleki niteliklere sahip herkese aynı önerileri vermelidir. Hepimiz insan olarak kararlarımızı ve eylemlerimizi etkileyen kalıtsal önyargılar taşıyoruz. Bu önyargılar AI sistemlerini eğitmek için kullandığımız verilere de yansıyabilir. Bazen bu tür manipülasyonlar farkında olmadan gerçekleşebilir. Veriye kasten bilinçli şekilde önyargı katıldığını anlamak genellikle zordur.
+Yapay zekâ sistemleri herkese adil davranmalı ve benzer insan gruplarını farklı biçimlerde etkilemekten kaçınmalıdır. Örneğin, yapay zekâ sistemleri tıbbi tedavi, kredi başvuruları veya istihdam konusunda rehberlik sunarken benzer belirtilere, mali koşullara veya mesleki niteliklere sahip herkese aynı önerileri sunmalıdır. Her birimiz, kararlarımızı ve eylemlerimizi etkileyen kalıtsal önyargılar taşırız. Bu önyargılar, yapay zekâ sistemlerini eğitmek için kullandığımız verilerde belirgin olabilir. Bu tür bir yönlendirme bazen kasıtsız olarak gerçekleşebilir. Verilere ne zaman önyargı kattığınızı bilinçli olarak fark etmek çoğu zaman zordur. 
 
-**"Adaletsizlik"**, ırk, cinsiyet, yaş veya engellilik durumu gibi tanımlanan bir insan grubuna yönelik olumsuz etkileri veya "zararları" kapsar. Ana adaletle ilgili zararlar şu şekilde sınıflandırılabilir:
+**“Adaletsizlik”** ırk, cinsiyet, yaş veya engellilik durumu açısından tanımlananlar gibi bir grup insan üzerindeki olumsuz etkileri veya “zararları” kapsar. Adaletle ilgili başlıca zararlar şu şekilde sınıflandırılabilir: 
 
-- **Tahsis**, örneğin bir cinsiyetin veya etnik grubun diğerine kıyasla tercih edilmesi.
-- **Hizmet kalitesi**. Verileri belirli bir senaryo için eğitirseniz ancak gerçeklik çok daha karmaşıksa, zayıf performans gösteren bir hizmet ortaya çıkar. Örneğin, koyu tenli insanları algılayamayan bir el sabunu dağıtıcısı. [Referans](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Aşağılama**. Bir şeyi veya birini haksızca eleştirmek ve etiketlemek. Örneğin, görüntü etiketleme teknolojisi koyu tenli kişilerin resimlerini maymun olarak yanlış etiketlemesiyle kötü üne kavuştu.
-- **Aşırı veya yetersiz temsil**. Bazı grupların belirli mesleklerde görülmemesi durumu ve bunu teşvik eden herhangi bir hizmet veya fonksiyonun zarara katkıda bulunması.
-- **Stereotipleme**. Bir grubu önceden atanan özelliklerle ilişkilendirmek. Örneğin, İngilizce ve Türkçe arasında dil çeviri sistemlerinde, cinsiyetle ilgili stereotipik çağrışımlar içeren kelimeler nedeniyle doğruluk sorunları olabilir.
+- **Kaynakların dağıtımı**, örneğin bir cinsiyetin veya etnik kökenin diğerine tercih edilmesi.
+- **Hizmet kalitesi**. Verileri tek bir özel senaryo için eğitirseniz ancak gerçeklik çok daha karmaşıksa hizmetin performansı düşer. Örneğin, koyu tenli insanları algılayamayan bir sıvı sabunluk. [Kaynak](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Aşağılama**. Bir şeyi veya birini haksız yere eleştirmek ve etiketlemek. Örneğin, bir görüntü etiketleme teknolojisi, koyu tenli insanların görüntülerini yanlışlıkla goril olarak etiketlemesiyle kötü bir üne kavuştu.
+- **Aşırı veya yetersiz temsil**. Buradaki fikir, belirli bir grubun belli bir meslekte görülmemesidir. Bunu desteklemeyi sürdüren her hizmet veya işlev zarara katkıda bulunur.
+- **Kalıp yargılar**. Belirli bir grubu önceden belirlenmiş özelliklerle ilişkilendirmek. Örneğin, İngilizce ile Türkçe arasında çalışan bir dil çeviri sistemi, cinsiyetle ilgili kalıp yargılar içeren sözcükler nedeniyle hatalı çeviriler yapabilir.
 
 ![Türkçeye çeviri](../../../../translated_images/tr/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
 > Türkçeye çeviri
@@ -48,115 +48,115 @@ AI sistemleri herkese adil davranmalı ve benzer insan gruplarını farklı şek
 ![İngilizceye geri çeviri](../../../../translated_images/tr/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
 > İngilizceye geri çeviri
 
-AI sistemlerini tasarlarken ve test ederken, AI'nın adil olduğundan ve programlanmış olarak önyargılı ya da ayrımcı kararlar vermediğinden emin olmamız gerekir; çünkü insanlara da bu tür kararlar vermek yasaktır. AI ve makine öğreniminde adaleti garanti etmek karmaşık bir sosyo-teknik sorundur.
+Yapay zekâ sistemlerini tasarlarken ve test ederken, yapay zekânın adil olmasını ve insanlara da yasak olan önyargılı veya ayrımcı kararlar vermek üzere programlanmamasını sağlamalıyız. Yapay zekâ ve makine öğreniminde adaleti güvence altına almak, karmaşık bir sosyoteknik zorluk olmaya devam ediyor. 
 
-### Güvenilirlik ve güvenlik
+### Güvenilirlik ve emniyet
 
-Güven inşa etmek için AI sistemleri normal ve beklenmedik koşullar altında güvenilir, güvenli ve tutarlı olmalıdır. AI sistemlerinin çeşitli durumlarda, özellikle aykırı durumlarda nasıl davranacağını bilmek çok önemlidir. AI çözümleri geliştirilirken, AI'nın karşılaşacağı çok çeşitli koşulların nasıl ele alınacağına büyük önem verilmelidir. Örneğin, otonom bir araba insanların güvenliğini en üst düzeyde tutmalıdır. Buna bağlı olarak, arabayı çalıştıran AI, gece, fırtına veya kar fırtınası, sokaktan koşan çocuklar, evcil hayvanlar, yol çalışmaları gibi karşılaşabileceği tüm senaryoları göz önünde bulundurmalıdır. Bir AI sisteminin çok çeşitli koşulları güvenilir ve güvenli bir şekilde yönetebilme yeteneği, veri bilimcisi veya AI geliştiricisinin tasarım veya test aşamasında ne kadar öngörüde bulunduğunu yansıtır.
+Güven oluşturmak için yapay zekâ sistemlerinin olağan ve beklenmedik koşullarda güvenilir, emniyetli ve tutarlı olması gerekir. Özellikle aykırı durumlar olmak üzere, yapay zekâ sistemlerinin çeşitli koşullarda nasıl davranacağını bilmek önemlidir. Yapay zekâ çözümleri geliştirirken, bu çözümlerin karşılaşacağı çok çeşitli koşullarla nasıl başa çıkılacağına özellikle odaklanmak gerekir. Örneğin, sürücüsüz bir araç insanların güvenliğini en öncelikli konu olarak ele almalıdır. Bu nedenle araca güç veren yapay zekâ; gece, gök gürültülü fırtınalar veya tipi, yola fırlayan çocuklar, evcil hayvanlar, yol çalışmaları gibi aracın karşılaşabileceği tüm senaryoları hesaba katmalıdır. Bir yapay zekâ sisteminin çok çeşitli koşullarla güvenilir ve emniyetli biçimde başa çıkabilmesi, veri bilimcisinin veya yapay zekâ geliştiricisinin sistemi tasarlarken ya da test ederken ne ölçüde öngörüde bulunduğunu gösterir.  
 
-> [🎥 AI'da Güvenilirlik ve Güvenlik videosu için buraya tıklayın](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Video için buraya tıklayın: Yapay zekâda güvenilirlik ve emniyet](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
 ### Kapsayıcılık
 
-AI sistemleri herkesin katılımını sağlamalı ve herkesi güçlendirecek şekilde tasarlanmalıdır. AI sistemlerini tasarlayan ve uygulayan veri bilimciler ve AI geliştiriciler, insanların kazara dışlanmasına yol açabilecek potansiyel engelleri belirler ve çözüm üretir. Örneğin, dünya genelinde 1 milyar engelli kişi var. AI ilerledikçe, günlük hayatlarında çok çeşitli bilgi ve fırsatlara daha kolay erişebilirler. Engeller kaldırıldığında, herkese fayda sağlayan daha iyi deneyimler sunan AI ürünleri geliştirme ve yenilik yapma fırsatı ortaya çıkar.
+Yapay zekâ sistemleri herkesi sürece dahil edecek ve güçlendirecek şekilde tasarlanmalıdır. Veri bilimcileri ve yapay zekâ geliştiricileri, yapay zekâ sistemlerini tasarlarken ve uygularken, insanları istemeden dışlayabilecek olası engelleri belirleyip ortadan kaldırmalıdır. Örneğin, dünya genelinde 1 milyar engelli insan var. Yapay zekânın ilerlemesiyle bu kişiler gündelik yaşamlarında çok çeşitli bilgi ve fırsatlara daha kolay erişebilir. Engelleri ortadan kaldırmak, herkese yarar sağlayacak daha iyi deneyimler sunan yapay zekâ ürünlerini yenilemek ve geliştirmek için fırsatlar yaratır. 
 
-> [🎥 AI'da Kapsayıcılık videosu için buraya tıklayın](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Video için buraya tıklayın: Yapay zekâda kapsayıcılık](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Güvenlik ve gizlilik
+### Güvenlik ve gizlilik 
 
-AI sistemleri güvenli olmalı ve insanların gizliliğine saygı göstermelidir. İnsanlar, gizliliklerini, bilgilerini veya yaşamlarını riske atan sistemlere daha az güvenirler. Makine öğrenimi modellerini eğitirken, en iyi sonuçları almak için veriye dayanırız. Bu nedenle verinin kaynağı ve bütünlüğü göz önünde bulundurulmalıdır. Örneğin, veri kullanıcı tarafından mı gönderildi yoksa kamuya açık mı? Daha sonra, verilerle çalışırken gizli bilgileri koruyabilen ve saldırılara karşı dayanıklı AI sistemleri geliştirmek kritik önemdedir. AI yaygınlaştıkça, gizliliği korumak ve önemli kişisel ve ticari bilgileri güvence altına almak giderek daha karmaşık ve önemli hale geliyor. Gizlilik ve veri güvenliği sorunları, veri erişiminin AI sistemlerinin insanlar hakkında doğru ve bilinçli tahminler ve kararlar verebilmeleri için gerekli olması nedeniyle AI için özellikle dikkat gerektirir.
+Yapay zekâ sistemleri güvenli olmalı ve insanların gizliliğine saygı göstermelidir. Gizliliklerini, bilgilerini veya yaşamlarını riske atan sistemlere insanlar daha az güvenir. Makine öğrenimi modellerini eğitirken en iyi sonuçları elde etmek için verilere dayanırız. Bunu yaparken verilerin kaynağını ve bütünlüğünü göz önünde bulundurmalıyız. Örneğin, verileri kullanıcı mı gönderdi, yoksa veriler herkese açık mıydı? Ayrıca verilerle çalışırken, gizli bilgileri koruyabilen ve saldırılara karşı koyabilen yapay zekâ sistemleri geliştirmek çok önemlidir. Yapay zekâ yaygınlaştıkça gizliliği korumak ve önemli kişisel ve ticari bilgileri güvence altına almak daha kritik ve karmaşık hale geliyor. Yapay zekâ sistemlerinin insanlar hakkında doğru ve bilgilendirilmiş tahminlerde ve kararlarda bulunabilmesi için verilere erişim gerektiğinden, yapay zekâda gizlilik ve veri güvenliği konularına özellikle dikkat edilmelidir. 
 
-> [🎥 AI'da Güvenlik videosu için buraya tıklayın](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Video için buraya tıklayın: Yapay zekâda güvenlik](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Sektör olarak GDPR (Genel Veri Koruma Yönetmeliği) gibi düzenlemelerle önemli ilerlemeler kaydettik.
-- Ancak AI sistemlerinde, sistemleri daha kişisel ve etkili yapmak için daha fazla kişisel veriye duyulan ihtiyaç ile gizlilik arasındaki gerilimi kabul etmeliyiz.
-- İnternetle bağlantılı bilgisayarların doğuşunda olduğu gibi, AI ile ilgili güvenlik sorunlarının sayısında da büyük artışlar görüyoruz.
-- Aynı zamanda, AI'nın güvenliği artırmak için kullanıldığını da gördük. Örneğin, çoğu modern antivirüs tarayıcısı bugün AI sezgisel kurallarıyla çalışmaktadır.
-- Veri Bilimi süreçlerimizin en son gizlilik ve güvenlik uygulamalarıyla uyum içinde olduğundan emin olmamız gerekiyor.
+- Bir sektör olarak, büyük ölçüde GDPR gibi düzenlemelerin etkisiyle gizlilik ve güvenlik alanlarında önemli ilerlemeler kaydettik (Genel Veri Koruma Tüzüğü). 
+- Ancak yapay zekâ sistemleri söz konusu olduğunda, sistemleri daha kişisel ve etkili hale getirmek için daha fazla kişisel veriye duyulan ihtiyaç ile gizlilik arasındaki gerilimi kabul etmeliyiz. 
+- İnternete bağlı bilgisayarların ortaya çıkışında olduğu gibi, yapay zekâyla ilgili güvenlik sorunlarının sayısında da büyük bir artış görüyoruz. 
+- Aynı zamanda, yapay zekânın güvenliği artırmak için kullanıldığını da gördük. Örneğin, günümüzde modern antivirüs tarayıcılarının çoğu yapay zekâ sezgiselleriyle çalışıyor. 
+- Veri bilimi süreçlerimizin en güncel gizlilik ve güvenlik uygulamalarıyla uyum içinde olmasını sağlamalıyız. 
 
 
 ### Şeffaflık
-AI sistemleri anlaşılır olmalıdır. Şeffaflığın kritik bir parçası, AI sistemlerinin ve bileşenlerinin davranışlarını açıklamaktır. AI sistemlerinin anlaşılmasını geliştirmek, paydaşların bu sistemlerin nasıl ve neden çalıştığını anlamalarını gerektirir; böylece potansiyel performans sorunlarını, güvenlik ve gizlilik endişelerini, önyargıları, hariç tutucu uygulamaları veya istenmeyen sonuçları tanımlayabilirler. Ayrıca AI sistemlerini kullananların, ne zaman, neden ve nasıl kullandıklarını ve sistemlerin sınırlamalarını dürüstçe bildirmeleri gerektiğine inanıyoruz. Örneğin, bir banka tüketici kredi kararlarını desteklemek için AI sistemini kullanıyorsa, sonuçları incelemek ve sistemin önerilerini hangi verilerin etkilediğini anlamak önemlidir. Hükümetler AI'yı endüstrilerde düzenlemeye başladı, bu nedenle veri bilimciler ve kuruluşlar, özellikle istenmeyen bir sonuç olduğunda, AI sisteminin düzenleyici gereksinimleri karşılayıp karşılamadığını açıklamalıdır.
+Yapay zekâ sistemleri anlaşılabilir olmalıdır. Şeffaflığın temel bir parçası, yapay zekâ sistemlerinin ve bileşenlerinin davranışını açıklamaktır. Yapay zekâ sistemlerini daha iyi anlamak için paydaşların bu sistemlerin nasıl ve neden çalıştığını kavraması gerekir; böylece olası performans sorunlarını, güvenlik ve gizlilikle ilgili kaygıları, önyargıları, dışlayıcı uygulamaları veya istenmeyen sonuçları belirleyebilirler. Ayrıca yapay zekâ sistemlerini kullananların, bu sistemleri ne zaman, neden ve nasıl kullanmayı seçtikleri konusunda dürüst ve açık olmaları gerektiğine inanıyoruz. Kullandıkları sistemlerin kısıtlamalarını da açıklamalılar. Örneğin, bir banka tüketicilere kredi verme kararlarını desteklemek için bir yapay zekâ sistemi kullanıyorsa, sonuçları incelemek ve sistemin önerilerini hangi verilerin etkilediğini anlamak önemlidir. Hükümetler sektörler genelinde yapay zekâyı düzenlemeye başlıyor; bu nedenle veri bilimcileri ve kuruluşlar, özellikle istenmeyen bir sonuç ortaya çıktığında, bir yapay zekâ sisteminin düzenleyici gereklilikleri karşılayıp karşılamadığını açıklamalıdır. 
 
-> [🎥 AI'da Şeffaflık videosu için buraya tıklayın](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Video için buraya tıklayın: Yapay zekâda şeffaflık](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- AI sistemleri çok karmaşık olduğu için nasıl çalıştıklarını anlamak ve sonuçları yorumlamak zordur.
-- Bu anlayış eksikliği, bu sistemlerin nasıl yönetildiğini, işletildiğini ve belgelendiğini etkiler.
-- Daha da önemlisi, bu anlayış eksikliği, bu sistemlerin ürettiği sonuçlarla verilen kararları etkiler.
+- Yapay zekâ sistemleri çok karmaşık olduğundan, nasıl çalıştıklarını anlamak ve sonuçları yorumlamak zordur. 
+- Bu anlayış eksikliği, bu sistemlerin yönetilme, işletilme ve belgelenme biçimini etkiler. 
+- Daha da önemlisi, bu anlayış eksikliği bu sistemlerin ürettiği sonuçlara dayanılarak alınan kararları etkiler. 
 
-### Hesap verebilirlik
+### Hesap verebilirlik 
  
-AI sistemlerini tasarlayan ve kullanan kişiler sistemlerin nasıl çalıştığından sorumlu olmalıdır. Hesap verebilirlik özellikle yüz tanıma gibi hassas teknolojilerde kritik önemdedir. Son zamanlarda, özellikle kayıp çocukları bulma gibi kullanımlarda bu teknolojiye olan talep artmıştır. Ancak bu teknolojiler, örneğin belirli bireylerin sürekli gözetimini mümkün kılarak, bir hükümetin vatandaşlarının temel özgürlüklerini riske atmak için kullanabileceği potansiyel tehlikeler barındırır. Bu nedenle veri bilimciler ve kuruluşlar AI sistemlerinin bireyler veya toplum üzerindeki etkilerinden sorumlu olmalıdır.
+Yapay zekâ sistemlerini tasarlayan ve devreye alan kişiler, sistemlerinin nasıl çalıştığından sorumlu olmalıdır. Hesap verebilirlik ihtiyacı, yüz tanıma gibi hassas teknolojilerin kullanımında özellikle kritiktir. Son zamanlarda, özellikle kayıp çocukları bulmak gibi alanlarda teknolojinin potansiyelini gören kolluk kuvvetleri kuruluşlarının yüz tanıma teknolojisine yönelik talebi artıyor. Ancak bu teknolojiler, örneğin belirli kişilerin sürekli gözetlenmesini sağlayarak, bir hükümet tarafından vatandaşların temel özgürlüklerini tehlikeye atmak için kullanılabilir. Bu nedenle veri bilimcileri ve kuruluşlar, yapay zekâ sistemlerinin bireyler veya toplum üzerindeki etkilerinden sorumlu olmalıdır.
 
-[![Yüz Tanıma ile Kapsamlı Gözetim Konusunda Önde Gelen AI Araştırmacısından Uyarı](../../../../translated_images/tr/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft'un Sorumlu AI Yaklaşımı")
+[![Önde Gelen Yapay Zekâ Araştırmacısı Yüz Tanıma Yoluyla Kitlesel Gözetim Konusunda Uyarıyor](../../../../translated_images/tr/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Yukarıdaki görsele tıklayarak video izleyin: Yüz Tanıma ile Kapsamlı Gözetim Uyarıları
+> 🎥 Video için yukarıdaki görsele tıklayın: Yüz Tanıma Yoluyla Kitlesel Gözetim Uyarıları 
 
-Sonuç olarak, toplumla AI'yı tanıştıran ilk nesil olarak en büyük sorulardan biri, bilgisayarların insanlara karşı hesap verebilir kalmasını nasıl sağlayacağımız ve bilgisayarları tasarlayan insanların diğer herkes karşısında nasıl hesap verebilir olacağını sağlamaktır.
+Sonuçta, yapay zekâyı topluma kazandıran ilk nesil olarak kuşağımızın karşı karşıya olduğu en büyük sorulardan biri, bilgisayarların insanlara karşı hesap verebilir kalmasını ve bilgisayarları tasarlayan kişilerin diğer herkese karşı hesap verebilir olmasını nasıl sağlayacağımızdır.
 
-## Etki değerlendirmesi
+## Etki değerlendirmesi 
 
-Bir makine öğrenimi modeli eğitmeden önce, AI sisteminin amacını; kullanım şeklinin ne olduğunu; nerede uygulama yapılacağını; ve sistemle kimlerin etkileşimde bulunacağını anlamak için bir etki değerlendirmesi yapmak önemlidir. Bu, sistemi değerlendiren gözden geçirenler veya test edenler için potansiyel riskleri ve beklenen sonuçları belirlerken dikkate almaları gereken faktörleri bilmek açısından faydalıdır.
+Bir makine öğrenimi modelini eğitmeden önce, yapay zekâ sisteminin amacını, kullanım amacının ne olduğunu, nerede devreye alınacağını ve sistemle kimlerin etkileşim kuracağını anlamak için bir etki değerlendirmesi yapmak önemlidir. Bunlar, olası riskleri ve beklenen sonuçları belirlerken hangi faktörleri göz önünde bulundurmaları gerektiğini anlamaları için incelemeci(ler) veya test uzmanlarına yardımcı olur.
 
-Etki değerlendirmesi yaparken odaklanılan alanlar şunlardır:
+Etki değerlendirmesi yapılırken odaklanılacak alanlar şunlardır:
 
-* **Bireylere olumsuz etkiler**. Herhangi bir kısıtlama veya gereksinim, desteklenmeyen kullanım ya da bilinen sınırlamalar sistemin performansını engelliyorsa bunun farkında olmak ve sistemin bireylere zarar verecek şekilde kullanılmamasını sağlamak kritiktir.
-* **Veri gereksinimleri**. Sistemin veriyi nasıl ve nerede kullanacağını anlamak, gözden geçirenlerin dikkat etmesi gereken veri gereksinimlerini (örneğin GDPR veya HIPAA düzenlemeleri) anlamasını sağlar. Ayrıca, verinin kaynağı veya miktarının eğitim için yeterli olup olmadığını incelemek gerekir.
-* **Etki özeti**. Sistemin kullanımıyla ortaya çıkabilecek potansiyel zararları listeleyin. Makine öğrenimi yaşam döngüsü boyunca tespit edilen sorunların hafifletilip giderilip giderilmediğini gözden geçirin.
-* Altı temel prensibin her biri için **geçerli hedefler**. Her prensibin hedeflerinin karşılanıp karşılanmadığını ve varsa eksiklikleri değerlendirin.
-
-
-## Sorumlu AI ile hata ayıklama  
-
-Bir yazılım uygulamasında hata ayıklamak gibi, bir AI sisteminde hata ayıklamak da sistemdeki sorunları tanımlamak ve çözmek için gerekli bir süreçtir. Bir modelin beklendiği gibi veya sorumlu şekilde performans göstermemesini etkileyen birçok faktör olabilir. Geleneksel model performans ölçütlerinin çoğu modelin performansının sayısal özetleridir ve bir modelin sorumlu AI prensiplerine nasıl aykırı davrandığını analiz etmeye yetmez. Ayrıca, makine öğrenimi modeli bir kara kutudur ve çıktısını nelerin etkilediğini anlamayı veya hata yaptığında açıklama yapmayı zorlaştırır. Bu kursta daha sonra, AI sistemlerini hata ayıklamada yardımcı olan Sorumlu AI panosunu nasıl kullanacağımızı öğreneceğiz. Pano, veri bilimciler ve AI geliştiriciler için bütünsel bir araç sağlar:
-
-* **Hata analizi**. Sistemin adaletini veya güvenilirliğini etkileyebilecek hata dağılımını tanımlamak için.
-* **Model genel görünümü**. Modelin farklı veri kümeleri üzerindeki performansındaki farklılıkları keşfetmek için.
-* **Veri analizi**. Veri dağılımını anlamak ve adalet, kapsayıcılık ve güvenilirlik sorunlarına yol açabilecek önyargıları belirlemek için.
-* **Model yorumlanabilirliği**. Modelin tahminlerini neyin etkilediğini anlamak için. Bu, şeffaflık ve hesap verebilirlik açısından önemlidir.
+* **Bireyler üzerindeki olumsuz etkiler**.  Sistemin performansını engelleyen kısıtlamaların, gerekliliklerin, desteklenmeyen kullanım biçimlerinin veya bilinen sınırlamaların farkında olmak, sistemin bireylere zarar verebilecek şekilde kullanılmamasını sağlamak açısından hayati önem taşır.
+* **Veri gereksinimleri**.  Sistemin verileri nasıl ve nerede kullanacağını anlamak, incelemecilerin göz önünde bulundurmanız gereken veri gereksinimlerini araştırmasına olanak tanır (ör. GDPR veya HIPAA veri düzenlemeleri). Ayrıca, veri kaynağının veya miktarının eğitim için yeterli olup olmadığını inceleyin.
+* **Etkinin özeti**.  Sistemin kullanımından kaynaklanabilecek olası zararların bir listesini çıkarın. Makine öğrenimi yaşam döngüsü boyunca, belirlenen sorunların azaltılıp azaltılmadığını veya ele alınıp alınmadığını gözden geçirin.
+* **Uygulanabilir hedefler** altı temel ilkenin her biri için. Her ilkenin hedeflerine ulaşılıp ulaşılmadığını ve herhangi bir eksiklik olup olmadığını değerlendirin.
 
 
-## 🚀 Zorluk
+## Sorumlu yapay zekâyla hata ayıklama  
+
+Bir yazılım uygulamasında hata ayıklamaya benzer şekilde, bir yapay zekâ sisteminde hata ayıklamak da sistemdeki sorunları belirleyip çözmek için gerekli bir süreçtir. Bir modelin beklendiği gibi veya sorumlu biçimde çalışmamasına yol açabilecek pek çok etken vardır. Geleneksel model performansı ölçütlerinin çoğu, model performansını sayısal olarak özetler ve bu, bir modelin sorumlu yapay zekâ ilkelerini nasıl ihlal ettiğini incelemek için yeterli değildir. Ayrıca, makine öğrenimi modeli bir kara kutudur; bu nedenle modelin sonuçlarını neyin belirlediğini anlamak veya hata yaptığında açıklama sunmak zordur. Bu kursun ilerleyen bölümlerinde, yapay zekâ sistemlerinde hata ayıklamaya yardımcı olması için Sorumlu Yapay Zekâ panosunu nasıl kullanacağımızı öğreneceğiz. Pano, veri bilimcilerinin ve yapay zekâ geliştiricilerinin aşağıdaki işlemleri yapmasını sağlayan bütünsel bir araç sunar:
+
+* **Hata analizi**.  Sistemin adaletini veya güvenilirliğini etkileyebilecek model hata dağılımını belirlemek için.
+* **Modele genel bakış**. Veri grupları arasında model performansında hangi farklılıkların bulunduğunu keşfetmek için.
+* **Veri analizi**.  Veri dağılımını anlamak ve adalet, kapsayıcılık ve güvenilirlik sorunlarına yol açabilecek olası veri önyargılarını belirlemek için.
+* **Model yorumlanabilirliği**. Modelin tahminlerini nelerin etkilediğini anlamak için. Bu, şeffaflık ve hesap verebilirlik açısından önemli olan model davranışını açıklamaya yardımcı olur.
+
+
+## 🚀 Meydan okuma 
  
-Zararlara sebebiyet verilmesini önlemek için:
+Zararların en başta ortaya çıkmasını önlemek için şunları yapmalıyız: 
 
-- Sistemde çalışan kişiler arasında çeşitli geçmişler ve bakış açıları olmalı
-- Toplumun çeşitliliğini yansıtan veri setlerine yatırım yapılmalı
-- Makine öğrenimi yaşam döngüsü boyunca sorumsuz AI’yi tespit edip düzeltmek için daha iyi yöntemler geliştirilmelidir
+- sistemler üzerinde çalışan kişiler arasında farklı geçmişlere ve bakış açılarına yer vermek 
+- toplumumuzun çeşitliliğini yansıtan veri kümelerine yatırım yapmak 
+- sorumsuz yapay zekâ ortaya çıktığında onu tespit etmek ve düzeltmek için makine öğrenimi yaşam döngüsü boyunca daha iyi yöntemler geliştirmek 
 
-Bir modelin güvensizliğinin model oluşturma ve kullanımda belirgin olduğu gerçek hayat senaryolarını düşünün. Başka neleri göz önünde bulundurmalıyız?
+Bir modelin güvenilmezliğinin model geliştirme ve kullanım aşamalarında açıkça görüldüğü gerçek yaşam senaryolarını düşünün. Başka neleri göz önünde bulundurmalıyız? 
 
-## [Sonrasında sınav](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Tekrar ve Kendi Kendine Çalışma
+## Gözden geçirme ve bireysel çalışma 
  
-Bu derste, makine öğreniminde adalet ve adaletsizlik kavramları hakkında bazı temel bilgileri öğrendiniz.  
+Bu derste, makine öğreniminde adalet ve adaletsizlik kavramlarının bazı temel yönlerini öğrendiniz.  
  
 Konuları daha derinlemesine incelemek için bu atölyeyi izleyin: 
 
-- Sorumlu AI peşinde: İlkeleri uygulamaya dönüştürmek, Besmira Nushi, Mehrnoosh Sameki ve Amit Sharma tarafından
+- Sorumlu yapay zekâ arayışında: İlkeleri uygulamaya dönüştürmek — Besmira Nushi, Mehrnoosh Sameki ve Amit Sharma
 
-[![Sorumlu AI Araç Kutusu: Sorumlu AI oluşturmak için açık kaynaklı bir çerçeve](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: Sorumlu AI oluşturmak için açık kaynaklı bir çerçeve")
+[![Sorumlu Yapay Zekâ Araç Kutusu: Sorumlu yapay zekâ oluşturmak için açık kaynaklı bir çerçeve](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Yukarıdaki resme tıklayın: Besmira Nushi, Mehrnoosh Sameki ve Amit Sharma tarafından hazırlanan Sorumlu AI oluşturmak için açık kaynaklı bir çerçeve: RAI Toolbox videosu
+> 🎥 Video için yukarıdaki görsele tıklayın: Besmira Nushi, Mehrnoosh Sameki ve Amit Sharma tarafından hazırlanan Sorumlu Yapay Zekâ Araç Kutusu: Sorumlu yapay zekâ oluşturmak için açık kaynaklı bir çerçeve
 
-Ayrıca şunları okuyun: 
+Ayrıca okuyun: 
 
-- Microsoft’un RAI kaynak merkezi: [Sorumlu AI Kaynakları – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4) 
+- Microsoft’un RAI kaynak merkezi: [Sorumlu Yapay Zekâ Kaynakları – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Microsoft’un FATE araştırma grubu: [FATE: AI’da Adalet, Hesap Verebilirlik, Şeffaflık ve Etik - Microsoft Araştırma](https://www.microsoft.com/research/theme/fate/) 
+- Microsoft’un FATE araştırma grubu: [FATE: Yapay Zekâda Adalet, Hesap Verebilirlik, Şeffaflık ve Etik - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 RAI Toolbox: 
 
-- [Sorumlu AI Araç Kutusu GitHub deposu](https://github.com/microsoft/responsible-ai-toolbox)
+- [Sorumlu Yapay Zekâ Araç Kutusu GitHub deposu](https://github.com/microsoft/responsible-ai-toolbox)
 
-Adalet sağlamak için Azure Machine Learning araçları hakkında bilgi edinin:
+Adaleti sağlamak için Azure Machine Learning araçları hakkında bilgi edinin:
 
 - [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Ödev
 
-[RAI Toolbox'u Keşfet](assignment.md)
+[RAI Toolbox’ı keşfedin](assignment.md)
 
 ---
 

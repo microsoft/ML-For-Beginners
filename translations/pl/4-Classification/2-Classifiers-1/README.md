@@ -1,17 +1,17 @@
 # Klasyfikatory kuchni 1
 
-W tej lekcji użyjesz zestawu danych, który zapisałeś z poprzedniej lekcji, pełnego zrównoważonych, czystych danych dotyczących kuchni.
+W tej lekcji użyjesz zbioru danych zapisanego w poprzedniej lekcji, zawierającego czyste, niezrównoważone dane dotyczące kuchni.
 
-Użyjesz tego zestawu danych z różnymi klasyfikatorami, aby _przewidzieć daną kuchnię narodową na podstawie grupy składników_. Przy okazji dowiesz się więcej o różnych sposobach wykorzystywania algorytmów do zadań klasyfikacji.
+Użyjesz tego zbioru danych z różnymi klasyfikatorami, aby _przewidywać kuchnię danego kraju na podstawie zestawu składników_. Przy okazji dowiesz się więcej o tym, jak można wykorzystać algorytmy do zadań klasyfikacyjnych.
 
-## [Quiz przed wykładem](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz przed lekcją](https://ff-quizzes.netlify.app/en/ml/quiz/21)
 # Przygotowanie
 
-Zakładając, że ukończyłeś [Lekcję 1](../1-Introduction/README.md), upewnij się, że w głównym folderze `/data` na potrzeby tych czterech lekcji istnieje plik _cleaned_cuisines.csv_.
+Zakładając, że ukończono [Lekcję 1](../1-Introduction/README.md), upewnij się, że plik _oczyszczony_cuisines.csv_ znajduje się w głównym `/data` folderze tych czterech lekcji.
 
-## Ćwiczenie - przewidywanie kuchni narodowej
+## Ćwiczenie — przewidywanie kuchni danego kraju
 
-1. Pracując w folderze _notebook.ipynb_ z tej lekcji, zaimportuj ten plik wraz z biblioteką Pandas:
+1. W folderze _notebook.ipynb_ tej lekcji zaimportuj ten plik oraz bibliotekę Pandas:
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@ Zakładając, że ukończyłeś [Lekcję 1](../1-Introduction/README.md), upewni
     cuisines_df.head()
     ```
 
-    Dane wyglądają tak:
+    Dane wyglądają następująco:
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -30,24 +30,25 @@ Zakładając, że ukończyłeś [Lekcję 1](../1-Introduction/README.md), upewni
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Teraz zaimportuj kilka innych bibliotek:
+1. Teraz zaimportuj jeszcze kilka bibliotek:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Podziel współrzędne X i y na dwa dataframe’y do trenowania. `cuisine` może być dataframe’m etykiet:
+1. Podziel kolumny X i y na dwie ramki danych do trenowania. `cuisine` może być ramką danych z etykietami:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    Będzie wyglądać tak:
+    Będzie to wyglądać tak:
 
     ```output
     0    indian
@@ -58,14 +59,14 @@ Zakładając, że ukończyłeś [Lekcję 1](../1-Introduction/README.md), upewni
     Name: cuisine, dtype: object
     ```
 
-1. Usuń kolumnę `Unnamed: 0` oraz kolumnę `cuisine`, wywołując `drop()`. Resztę danych zapisz jako cechy do trenowania:
+1. Usuń `Unnamed: 0` kolumnę oraz `cuisine` kolumnę, wywołując `drop()`. Pozostałe dane zapisz jako cechy, na których będzie można trenować model:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Twoje cechy wyglądają tak:
+    Cechy wyglądają następująco:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,101 +76,108 @@ Zakładając, że ukończyłeś [Lekcję 1](../1-Introduction/README.md), upewni
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Teraz jesteś gotów do trenowania modelu!
+Teraz możesz przystąpić do trenowania modelu!
 
 ## Wybór klasyfikatora
 
-Po oczyszczeniu danych i przygotowaniu ich do trenowania musisz zdecydować, którego algorytmu użyć.
+Teraz, gdy dane są czyste i gotowe do trenowania, musisz zdecydować, którego algorytmu użyć. 
 
-Scikit-learn grupuje klasyfikację w ramach Uczenia Nadzorowanego (Supervised Learning), a w tej kategorii znajdziesz wiele sposobów klasyfikacji. [Różnorodność](https://scikit-learn.org/stable/supervised_learning.html) może na początku przytłaczać. Poniższe metody obejmują techniki klasyfikacyjne:
+Scikit-learn zalicza klasyfikację do uczenia nadzorowanego, a w tej kategorii znajdziesz wiele sposobów klasyfikowania. [Różnorodność](https://scikit-learn.org/stable/supervised_learning.html) na pierwszy rzut oka może być dość przytłaczająca. Wszystkie poniższe metody obejmują techniki klasyfikacji:
 
-- Model liniowy
-- Maszyny wektorów nośnych (Support Vector Machines)
-- Stoachastyczny spadek gradientu (Stochastic Gradient Descent)
-- Najbliżsi sąsiedzi (Nearest Neighbors)
-- Procesy Gaussowskie
+- Modele liniowe
+- Maszyny wektorów nośnych
+- Stochastyczny spadek gradientu
+- Najbliżsi sąsiedzi
+- Procesy Gaussa
 - Drzewa decyzyjne
-- Metody zespołowe (voting Classifier)
-- Algorytmy wieloklasowe i wielowyjściowe (wieloklasowa i wieloetykietowa klasyfikacja, wieloklasowa klasyfikacja wielowyjściowa)
+- Metody zespołowe (klasyfikator głosujący)
+- Algorytmy wieloklasowe i wielowyjściowe (klasyfikacja wieloklasowa i wieloetykietowa, klasyfikacja wieloklasowa i wielowyjściowa)
 
-> Możesz również użyć [sieci neuronowych do klasyfikacji danych](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ale to wykracza poza zakres tej lekcji.
+> Do klasyfikowania danych można też użyć [sieci neuronowych](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ale wykracza to poza zakres tej lekcji.
 
-### Który klasyfikator wybrać?
+### Jaki klasyfikator wybrać?
 
-Zatem, który klasyfikator wybrać? Często sposób polega na przetestowaniu kilku i poszukaniu dobrego wyniku. Scikit-learn oferuje [porównanie obok siebie](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na utworzonym zbiorze danych, porównując KNeighbors, SVC dwoma metodami, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB i QuadraticDiscrinationAnalysis, pokazując wyniki wizualizowane:
+Który klasyfikator wybrać? Często warto przetestować kilka i sprawdzić, który daje dobry wynik. Scikit-learn oferuje [porównanie obok siebie](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) na wygenerowanym zbiorze danych, porównujące KNeighbors, SVC w dwóch wariantach, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB i QuadraticDiscrinationAnalysis oraz przedstawiające wyniki w postaci wizualizacji: 
 
 ![porównanie klasyfikatorów](../../../../translated_images/pl/comparison.edfab56193a85e7f.webp)
-> Wykresy wygenerowane w dokumentacji Scikit-learn
+> Wykresy wygenerowane na podstawie dokumentacji Scikit-learn
 
-> AutoML rozwiązuje ten problem sprawnie, uruchamiając te porównania w chmurze i pozwalając na wybór najlepszego algorytmu dla twoich danych. Spróbuj [tutaj](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML rozwiązuje ten problem w prosty sposób, przeprowadzając te porównania w chmurze i pozwalając wybrać najlepszy algorytm dla danych. Wypróbuj [tutaj](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
 ### Lepsze podejście
 
-Lepszym, niż przypadkowe próby, jest zapoznanie się z ideami zawartymi w do pobrania [ściągawce ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Tutaj odkrywamy, że dla naszego problemu wieloklasowego mamy pewne opcje:
+Zamiast jednak zgadywać, lepiej skorzystać ze wskazówek zawartych w tej dostępnej do pobrania [ściągawce dotyczącej ML](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Dowiadujemy się z niej, że w przypadku naszego problemu wieloklasowego mamy kilka możliwości:
 
-![ściągawka dla problemów wieloklasowych](../../../../translated_images/pl/cheatsheet.07a475ea444d2223.webp)
-> Fragment ściągawki Microsoftu dotyczącej wyboru algorytmu, opisujący możliwości klasyfikacji wieloklasowej
+![ściągawka dotycząca problemów wieloklasowych](../../../../translated_images/pl/cheatsheet.07a475ea444d2223.webp)
+> Fragment ściągawki Microsoftu dotyczącej algorytmów, opisujący opcje klasyfikacji wieloklasowej
 
-✅ Pobierz tę ściągawkę, wydrukuj i powieś na ścianie!
+✅ Pobierz tę ściągawkę, wydrukuj ją i powieś na ścianie!
 
-### Rozumowanie
+### Uzasadnienie
 
-Zobaczmy, czy możemy rozumowo przeanalizować różne podejścia biorąc pod uwagę dostępne ograniczenia:
+Zobaczmy, czy możemy rozważyć różne podejścia, biorąc pod uwagę nasze ograniczenia:
 
-- **Sieci neuronowe są zbyt ciężkie**. Mając czysty, ale minimalny zestaw danych oraz fakt, że trening odbywa się lokalnie w notebookach, sieci neuronowe są zbyt zasobożerne do tego zadania.
-- **Brak klasyfikatora dwu-klasowego**. Nie korzystamy z klasyfikatora dwu-klasowego, więc wykluczamy one-vs-all.
-- **Drzewo decyzyjne lub regresja logistyczna mogą zadziałać**. Drzewo decyzyjne może się sprawdzić, lub regresja logistyczna dla danych wieloklasowych.
-- **Wieloklasowe Boosted Decision Trees rozwiązują inny problem**. Wieloklasowe zwiększane drzewa decyzyjne nadają się do zadań nieparametrycznych, np. budowania rankingów, więc nie są dla nas przydatne.
+- **Sieci neuronowe są zbyt zasobożerne**. Biorąc pod uwagę, że nasz zbiór danych jest czysty, ale niewielki, a trenowanie odbywa się lokalnie w notatnikach, sieci neuronowe są zbyt zasobożerne do tego zadania.
+- **Klasyfikator dwuklasowy wymaga strategii wieloklasowej**. Możemy użyć strategii jeden przeciwko reszcie, aby wytrenować binarny klasyfikator dla każdej kuchni w zestawieniu ze wszystkimi pozostałymi.
+- **Drzewo decyzyjne lub regresja logistyczna mogą się sprawdzić**. Może się sprawdzić drzewo decyzyjne albo regresja logistyczna dla danych wieloklasowych. 
+- **Wieloklasowe wzmacniane drzewa decyzyjne rozwiązują inny problem**. Wieloklasowe wzmacniane drzewo decyzyjne najlepiej nadaje się do zadań nieparametrycznych, np. zadań polegających na tworzeniu rankingów, więc nie będzie dla nas przydatne.
 
-### Używanie Scikit-learn
+### Korzystanie ze Scikit-learn 
 
-Będziemy używać Scikit-learn do analizy naszych danych. Jednak istnieje wiele sposobów użycia regresji logistycznej w Scikit-learn. Spójrz na [parametry, które można przekazać](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+Do analizy danych użyjemy Scikit-learn. W Scikit-learn istnieje jednak wiele sposobów użycia regresji logistycznej. Przyjrzyj się [parametrom, które należy przekazać](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Istotne są dwa parametry - `multi_class` i `solver` - które musimy określić, gdy prosimy Scikit-learn o regresję logistyczną. Wartość `multi_class` określa określone zachowanie. `solver` to wybrany algorytm. Nie wszystkie solvery mogą być łączone z wszystkimi wartościami `multi_class`.
+Musimy wybrać strategię wieloklasową oraz parametr `solver` podczas zlecania Scikit-learn wykonania regresji logistycznej. Solver określa algorytm używany do dopasowania modelu. Parametr `multi_class` został uznany za przestarzały w Scikit-learn 1.5, a następnie usunięty, dlatego używamy `OneVsRestClassifier` do jawnego wybrania strategii jeden przeciwko reszcie.
 
-Z dokumentacji wynika, że w przypadku wieloklasowym algorytm treningu:
+Zgodnie z dokumentacją, w przypadku wieloklasowym algorytm trenowania:
 
-- **używa schematu one-vs-rest (OvR)**, jeśli opcja `multi_class` jest ustawiona na `ovr`
-- **używa funkcji straty entropii krzyżowej**, jeśli opcja `multi_class` jest ustawiona na `multinomial`. (Obecnie opcja `multinomial` jest wspierana tylko przez solvery ‘lbfgs’, ‘sag’, ‘saga’ oraz ‘newton-cg’)."
+- **Używa strategii jeden przeciwko reszcie (OvR) wtedy,** gdy `LogisticRegression` jest opakowany w [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html). W ten sposób trenowany jest jeden binarny klasyfikator dla każdej klasy, co pozwala nam użyć solvera `liblinear` , który obsługuje wyłącznie klasyfikację binarną.
+- **Używa funkcji straty opartej na wieloklasowej entropii krzyżowej** gdy `LogisticRegression` jest używany bezpośrednio z solverem obsługującym klasyfikację wieloklasową, takim jak `lbfgs`, `sag`, `saga`, lub `newton-cg`.
 
-> 🎓 'Schemat' może być „ovr” (one-vs-rest) lub „multinomial”. Regresja logistyczna jest projektowana głównie do klasyfikacji binarnej, te schematy umożliwiają lepszą obsługę zadań klasyfikacji wieloklasowej. [źródło](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 „Strategia” może tu oznaczać „ovr” (jeden przeciwko reszcie) albo „multinomial”. Ponieważ regresja logistyczna została zaprojektowana głównie z myślą o klasyfikacji binarnej, te strategie pozwalają jej lepiej radzić sobie z zadaniami klasyfikacji wieloklasowej. [źródło](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'Solver' to „algorytm używany w problemie optymalizacji”. [źródło](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> 🎓 „Solver” jest zdefiniowany jako „algorytm stosowany w problemie optymalizacyjnym”. [źródło](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn oferuje tę tabelę wyjaśniającą, jak solvery radzą sobie z różnymi wyzwaniami wynikającymi z różnego rodzaju struktur danych:
+Scikit-learn udostępnia tę tabelę, która wyjaśnia, jak solvery radzą sobie z różnymi wyzwaniami związanymi z różnymi rodzajami struktur danych:
 
 ![solvery](../../../../translated_images/pl/solvers.5fc648618529e627.webp)
 
-## Ćwiczenie - podziel dane
+## Ćwiczenie — podział danych
 
-Możemy skupić się na regresji logistycznej jako naszym pierwszym próbnym treningu, ponieważ niedawno uczyłeś się o niej na poprzedniej lekcji.  
-Podziel dane na grupy treningowe i testowe, wywołując `train_test_split()`:
+W pierwszej próbie trenowania możemy skupić się na regresji logistycznej, ponieważ niedawno poznano ją w poprzedniej lekcji.
+Podziel dane na zbiory treningowy i testowy, wywołując `train_test_split()`, aby zachować proporcje klas przy użyciu `stratify`. Następnie zastosuj SMOTE wyłącznie do danych treningowych:
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Ćwiczenie - zastosuj regresję logistyczną
+Nigdy nie stosuj ponownego próbkowania do zbioru testowego: powinien on zawierać wyłącznie oryginalne przepisy z ich naturalnym rozkładem klas. Zastosowanie SMOTE przed podziałem powoduje wyciek informacji między zbiorami treningowym i testowym oraz może zawyżyć wyniki oceny.
 
-Ponieważ używasz przypadku wieloklasowego, musisz zdecydować, jaki _schemat_ zastosować i jaki _solver_ ustawić. Użyj LogisticRegression z ustawieniem wieloklasowym i solverem **liblinear** do treningu.
+## Ćwiczenie — zastosowanie regresji logistycznej
 
-1. Utwórz regresję logistyczną z multi_class ustawionym na `ovr` i solverem ustawionym na `liblinear`:
+Ponieważ masz do czynienia z przypadkiem wieloklasowym, musisz wybrać, jakiej _strategii_ użyć i jaki _solver_ ustawić. Opakuj LogisticRegression w OneVsRestClassifier i do trenowania użyj solvera **liblinear** .
+
+1. Utwórz regresję logistyczną w strategii jeden przeciwko reszcie i ustaw solver na `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Spróbuj innego solvera, np. `lbfgs`, który często jest ustawiony jako domyślny
+    ✅ Wypróbuj inny solver, na przykład `lbfgs`, który często jest ustawiany jako domyślny
 
-    > Uwaga, użyj funkcji Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) do spłaszczania danych, gdy jest to potrzebne.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Dokładność jest dobra, ponad **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Możesz zobaczyć działanie modelu, testując jeden wiersz danych (#50):
+1. Możesz zobaczyć ten model w akcji, testując jeden wiersz danych (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
@@ -179,12 +187,16 @@ Ponieważ używasz przypadku wieloklasowego, musisz zdecydować, jaki _schemat_ 
     Wynik jest wyświetlany:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Spróbuj innego numeru wiersza i sprawdź wyniki
-1. Zagłębiając się bardziej, możesz sprawdzić dokładność tej prognozy:
+   ✅ Spróbuj podać inny numer wiersza i sprawdź wyniki
+
+1. Przyglądając się dokładniej, możesz sprawdzić dokładność tej prognozy:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ Ponieważ używasz przypadku wieloklasowego, musisz zdecydować, jaki _schemat_ 
     topPrediction.head()
     ```
 
-    Wynik jest wydrukowany - kuchnia indyjska to najlepsze przypuszczenie, z dużym prawdopodobieństwem:
+    Wynik jest wyświetlany — najlepszym przypuszczeniem modelu jest kuchnia koreańska, z wysokim prawdopodobieństwem:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Czy możesz wyjaśnić, dlaczego model jest dość pewny, że to kuchnia indyjska?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Uzyskaj więcej szczegółów, drukując raport klasyfikacji, tak jak robiłeś to na lekcjach regresji:
+1. Więcej szczegółów uzyskasz, wyświetlając raport klasyfikacji, tak jak w lekcjach dotyczących regresji:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | precyzja | czułość | wynik F1 | liczebność |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | chińska      | 0.72      | 0.71   | 0.72     | 133     |
+    | indyjska       | 0.92      | 0.95   | 0.94     | 179     |
+    | japońska     | 0.62      | 0.68   | 0.65     | 96      |
+    | koreańska       | 0.85      | 0.77   | 0.81     | 240     |
+    | tajska         | 0.70      | 0.77   | 0.73     | 87      |
+    | dokładność     |           |        | 0.79     | 735     |
+    | średnia makro    | 0.76      | 0.78   | 0.77     | 735     |
+    | średnia ważona | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀Wyzwanie
 
-Na tej lekcji użyłeś swoich oczyszczonych danych do zbudowania modelu uczenia maszynowego, który potrafi przewidzieć narodową kuchnię na podstawie zestawu składników. Poświęć trochę czasu, aby zapoznać się z wieloma opcjami oferowanymi przez Scikit-learn do klasyfikacji danych. Zagłęb się w pojęcie 'solver', aby zrozumieć, co dzieje się za kulisami.
+W tej lekcji wykorzystano oczyszczone dane do zbudowania modelu uczenia maszynowego, który potrafi przewidywać kuchnię danego kraju na podstawie zestawu składników. Poświęć trochę czasu na zapoznanie się z wieloma opcjami klasyfikacji danych, które udostępnia Scikit-learn. Zgłęb pojęcie „solver”, aby zrozumieć, co dzieje się za kulisami.
 
-## [Quiz po wykładzie](https://ff-quizzes.netlify.app/en/ml/)
+## [Quiz po lekcji](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Przegląd i samodzielna nauka
+## Powtórka i samodzielna nauka
 
-Zagłęb się nieco bardziej w matematykę stojącą za regresją logistyczną w [tej lekcji](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+Dowiedz się nieco więcej o matematycznych podstawach regresji logistycznej w [tej lekcji](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
 ## Zadanie 
 
-[Przestudiuj solvery](assignment.md)
+[Zapoznaj się z solverami](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dążymy do dokładności, prosimy pamiętać, że tłumaczenia automatyczne mogą zawierać błędy lub niedokładności. Oryginalny dokument w języku źródłowym powinien być uważany za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,26 +1,28 @@
 ## Dla nauczycieli
 
-Chcesz używać tego programu nauczania na swoich zajęciach? Proszę bardzo!
+Chcesz wykorzystać ten program nauczania na swoich zajęciach? Śmiało!
 
-W rzeczywistości możesz go używać bezpośrednio na GitHubie, korzystając z GitHub Classroom.
+Możesz go wykorzystać bezpośrednio w GitHubie, korzystając z GitHub Classroom.
 
-Aby to zrobić, zrób fork tego repozytorium. Będziesz musiał stworzyć repozytorium dla każdej lekcji, więc trzeba będzie wyodrębnić każdy folder do osobnego repozytorium. W ten sposób [GitHub Classroom](https://classroom.github.com/classrooms) będzie mógł obsługiwać każdą lekcję oddzielnie.
+Aby to zrobić, utwórz fork tego repozytorium. Musisz utworzyć osobne repozytorium dla każdej lekcji, więc trzeba będzie przenieść każdy folder do oddzielnego repozytorium. Dzięki temu [GitHub Classroom](https://classroom.github.com/classrooms) może pobrać każdą lekcję osobno. 
 
-Te [pełne instrukcje](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pokażą Ci, jak skonfigurować Twoją klasę.
+Te [szczegółowe instrukcje](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) pomogą Ci skonfigurować klasę.
 
-## Używanie repozytorium takim, jakim jest
+## Korzystanie z repozytorium w obecnej postaci
 
-Jeśli chcesz używać tego repozytorium w jego obecnej formie, bez korzystania z GitHub Classroom, można to również zrobić. Musisz wtedy poinformować swoich uczniów, przez którą lekcję mają przechodzić razem.
+Możesz też korzystać z tego repozytorium w obecnej postaci, bez używania GitHub Classroom. Trzeba będzie ustalić z uczniami, którą lekcję wspólnie przerobicie.
 
-W formacie online (Zoom, Teams lub inny) możesz tworzyć pokoje breakout na quizy i mentorować uczniów, aby pomóc im przygotować się do nauki. Następnie zaproś uczniów do rozwiązywania quizów i przesyłania ich odpowiedzi jako 'issues' w określonym czasie. Możesz zrobić to samo z zadaniami, jeśli chcesz, aby uczniowie pracowali wspólnie, publicznie.
+W przypadku notatników Pythona poproś uczniów, aby używali Pythona 3.11 lub nowszego i zainstalowali pakiety kursu z katalogu głównego repozytorium, używając `python -m pip install -r requirements.txt`. W przypadku lekcji z R zainstaluj pakiety wymienione w `r-packages.txt` za pomocą `pak`; [Przewodnik dla początkujących](README.md#getting-started) zawiera polecenia dla obu środowisk. Niektóre lekcje wymagają również zbioru danych lub dodatkowego pakietu wymienionego w pliku README danej lekcji.
 
-Jeśli wolisz bardziej prywatny format, poproś uczniów, aby forknęli program nauczania, lekcję po lekcji, do swoich prywatnych repozytoriów na GitHubie i dali Ci dostęp. Wtedy mogą prywatnie ukończyć quizy i zadania i przesłać je do Ciebie poprzez issues na Twoim repozytorium klasy.
+W formacie online (Zoom, Teams lub inne) możesz tworzyć pokoje do pracy w grupach na potrzeby quizów i wspierać uczniów, pomagając im przygotować się do nauki. Następnie zaproś uczniów do rozwiązania quizów i przesłania odpowiedzi jako „issues” w określonym czasie. Możesz zrobić to samo z zadaniami, jeśli chcesz, aby uczniowie wspólnie pracowali nad nimi publicznie.
 
-Jest wiele sposobów, by to dobrze działało w formacie zajęć online. Daj nam znać, co działa najlepiej dla Ciebie!
+Jeśli wolisz bardziej prywatną formę pracy, poproś uczniów, aby utworzyli fork programu nauczania, lekcja po lekcji, we własnych prywatnych repozytoriach GitHub i udostępnili Ci do nich dostęp. Dzięki temu będą mogli prywatnie rozwiązywać quizy i zadania, a następnie przesyłać je do Ciebie jako issues w repozytorium klasowym.
 
-## Prosimy o Twoją opinię!
+Istnieje wiele sposobów prowadzenia zajęć online. Daj nam znać, co sprawdza się najlepiej w Twoim przypadku!
 
-Chcemy, aby ten program nauczania działał dla Ciebie i Twoich uczniów. Prosimy o [opinie](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Podziel się z nami swoimi uwagami!
+
+Chcemy, aby ten program nauczania dobrze służył Tobie i Twoim uczniom. Przekaż nam [swoją opinię](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

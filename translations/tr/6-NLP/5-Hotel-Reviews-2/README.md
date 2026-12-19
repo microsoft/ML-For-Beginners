@@ -1,24 +1,24 @@
-# Otel Yorumları ile Duygu Analizi
+# Otel yorumlarıyla duygu analizi
 
-Artık veri setini detaylı bir şekilde incelediğinize göre, sütunları filtreleme zamanı geldi. Daha sonra veri seti üzerinde NLP tekniklerini kullanarak oteller hakkında yeni içgörüler elde edeceksiniz.
+Veri kümesini ayrıntılı olarak incelediğinize göre artık sütunları filtreleme ve ardından oteller hakkında yeni bilgiler edinmek için veri kümesine NLP tekniklerini uygulama zamanı.
 
-## [Ders Öncesi Testi](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders öncesi testi](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
 ### Filtreleme ve Duygu Analizi İşlemleri
 
-Muhtemelen fark etmişsinizdir, veri setinde birkaç sorun var. Bazı sütunlar gereksiz bilgilerle dolu, diğerleri ise yanlış görünüyor. Doğru olsalar bile, nasıl hesaplandıkları belirsiz ve kendi hesaplamalarınızla bağımsız olarak doğrulanamıyor.
+Muhtemelen fark ettiğiniz gibi veri kümesinde birkaç sorun var. Bazı sütunlar işe yaramaz bilgilerle dolu, bazılarıysa yanlış görünüyor. Doğru olsalar bile nasıl hesaplandıkları belli değil ve kendi hesaplamalarınızla sonuçları bağımsız olarak doğrulamak mümkün değil.
 
-## Alıştırma: Biraz Daha Veri İşleme
+## Alıştırma: biraz daha veri işleme
 
-Veriyi biraz daha temizleyin. Daha sonra faydalı olacak sütunlar ekleyin, diğer sütunlardaki değerleri değiştirin ve bazı sütunları tamamen kaldırın.
+Verileri biraz daha temizleyin. Daha sonra işinize yarayacak sütunlar ekleyin, diğer sütunlardaki değerleri değiştirin ve bazı sütunları tamamen kaldırın.
 
-1. İlk sütun işlemleri
+1. İlk sütun işleme adımları
 
-   1. `lat` ve `lng` sütunlarını kaldırın.
+   1. Kaldır `lat` ve `lng`
 
-   2. `Hotel_Address` değerlerini aşağıdaki değerlere değiştirin (adres şehir ve ülke adını içeriyorsa, sadece şehir ve ülke olarak değiştirin).
+   2. Değerlerini aşağıdaki değerlerle değiştirin `Hotel_Address` değerleri (adres hem şehrin hem de ülkenin adını içeriyorsa bunu yalnızca şehir ve ülke olarak değiştirin).
 
-      Veri setindeki tek şehir ve ülkeler şunlardır:
+      Veri kümesinde bulunan tek şehir ve ülkeler şunlardır:
 
       Amsterdam, Hollanda
 
@@ -53,7 +53,7 @@ Veriyi biraz daha temizleyin. Daha sonra faydalı olacak sütunlar ekleyin, diğ
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Artık ülke düzeyinde veri sorgulayabilirsiniz:
+      Artık ülke düzeyinde verileri sorgulayabilirsiniz:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,64 +61,64 @@ Veriyi biraz daha temizleyin. Daha sonra faydalı olacak sütunlar ekleyin, diğ
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Hollanda    |    105     |
-      | Barselona, İspanya     |    211     |
+      | Amsterdam, Hollanda |    105     |
+      | Barselona, İspanya       |    211     |
       | Londra, Birleşik Krallık |    400     |
-      | Milano, İtalya         |    162     |
+      | Milano, İtalya           |    162     |
       | Paris, Fransa          |    458     |
-      | Viyana, Avusturya      |    158     |
+      | Viyana, Avusturya        |    158     |
 
-2. Otel Meta-yorum sütunlarını işleme
+2. Otel meta değerlendirme sütunlarını işleyin
 
-   1. `Additional_Number_of_Scoring` sütununu kaldırın.
+  1. Kaldır `Additional_Number_of_Scoring`
 
-   2. `Total_Number_of_Reviews` sütununu veri setinde gerçekten bulunan otel yorumlarının toplam sayısıyla değiştirin.
+  1. Değiştir `Total_Number_of_Reviews` bunu, söz konusu otel için veri kümesinde gerçekten bulunan toplam yorum sayısıyla 
 
-   3. `Average_Score` sütununu kendi hesapladığınız skorla değiştirin.
+  1. Değiştir `Average_Score` bunu, kendi hesapladığımız puanla
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
   ```
 
-3. Yorum sütunlarını işleme
+3. Yorum sütunlarını işleyin
 
-   1. `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` ve `days_since_review` sütunlarını kaldırın.
+   1. Kaldır `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` ve `days_since_review`
 
-   2. `Reviewer_Score`, `Negative_Review` ve `Positive_Review` sütunlarını olduğu gibi tutun.
+   2. Olduğu gibi tutun `Reviewer_Score`, `Negative_Review`, ve `Positive_Review` olduğu gibi,
+     
+   3. Tutun `Tags` şimdilik
 
-   3. `Tags` sütununu şimdilik tutun.
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-      - Bir sonraki bölümde etiketler üzerinde ek filtreleme işlemleri yapacağız ve ardından etiketler kaldırılacak.
+4. Yorumcu sütunlarını işleyin
 
-4. Yorumcu sütunlarını işleme
-
-   1. `Total_Number_of_Reviews_Reviewer_Has_Given` sütununu kaldırın.
+  1. Kaldır `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-   2. `Reviewer_Nationality` sütununu tutun.
+  2. Tutun `Reviewer_Nationality`
 
-### Etiket Sütunları
+### Etiket sütunları
 
-`Tag` sütunu sorunlu çünkü sütunda bir liste (metin biçiminde) saklanıyor. Ne yazık ki, bu sütundaki alt bölümlerin sırası ve sayısı her zaman aynı değil. 515.000 satır ve 1427 otel olduğu için, bir insanın ilgilenmesi gereken doğru ifadeleri belirlemesi zor. Her bir yorumcunun seçebileceği seçenekler biraz farklı. İşte burada NLP devreye giriyor. Metni tarayabilir, en yaygın ifadeleri bulabilir ve bunları sayabilirsiniz.
+Etiket `Tag` sütunu, bir liste olduğu için sorunlu (metin biçiminde) sütunda saklanıyor. Ne yazık ki bu sütundaki alt bölümlerin sırası ve sayısı her zaman aynı değil. İlgilenilecek doğru ifadeleri bir insanın belirlemesi zor; çünkü 515.000 satır ve 1427 otel var ve her otelde yorumcuların seçebileceği seçenekler biraz farklı. NLP'nin gücü burada ortaya çıkıyor. Metni tarayıp en yaygın ifadeleri bulabilir ve bunları sayabilirsiniz.
 
-Ne yazık ki, tek kelimelerle değil, çok kelimeli ifadelerle ilgileniyoruz (örneğin, *İş seyahati*). Bu kadar veri üzerinde çok kelimeli bir sıklık dağılım algoritması çalıştırmak (6762646 kelime) olağanüstü bir zaman alabilir, ancak veriye bakmadan bunun gerekli bir masraf olduğu düşünülebilir. İşte burada keşif veri analizi faydalı oluyor, çünkü etiketlerin bir örneğini gördünüz: `[' İş seyahati  ', ' Tek başına seyahat eden ', ' Tek kişilik oda ', ' 5 gece kaldı ', ' Mobil cihazdan gönderildi ']`. Bu, işlemi büyük ölçüde azaltmanın mümkün olup olmadığını sormaya başlamanızı sağlar. Neyse ki mümkün - ancak önce ilgilenilecek etiketleri belirlemek için birkaç adımı takip etmeniz gerekiyor.
+Ne yazık ki tek tek sözcüklerle değil, birden çok sözcükten oluşan ifadelerle ilgileniyoruz (ör. *İş seyahati*). Bu kadar veri üzerinde çok sözcüklü bir sıklık dağılımı algoritması çalıştırmak (6.762.646 sözcük) olağanüstü uzun sürebilir; verileri incelemeden bunun gerekli bir maliyet olduğu düşünülebilir. Ancak keşifsel veri analizi burada işe yarar; çünkü `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` gibi etiketlerden örnekler gördüğünüz için yapılması gereken işlemleri büyük ölçüde azaltmanın mümkün olup olmadığını sorgulamaya başlayabilirsiniz. Neyse ki mümkün; ancak önce hangi etiketlerin ilginizi çektiğini belirlemek için birkaç adım izlemeniz gerekiyor.
 
-### Etiketleri Filtreleme
+### Etiketleri filtreleme
 
-Unutmayın, veri setinin amacı duygu ve sütunlar ekleyerek en iyi oteli seçmenize yardımcı olmaktır (kendiniz için veya belki bir otel öneri botu oluşturmanızı isteyen bir müşteri için). Etiketlerin nihai veri setinde faydalı olup olmadığını kendinize sormanız gerekiyor. İşte bir yorum (veri setine başka nedenlerle ihtiyaç duyulursa farklı etiketler seçilebilir):
+Veri kümesinin amacının duygu ve en iyi oteli seçmenize yardımcı olacak sütunlar eklemek olduğunu unutmayın (kendiniz için ya da belki bir otel öneri botu hazırlamanızı isteyen bir müşteri için). Son veri kümesinde etiketlerin işe yarayıp yaramadığını kendinize sormalısınız. Bir yorum şöyle olabilir (veri kümesine başka amaçlarla ihtiyacınız olsaydı, farklı etiketler/seçime dahil edilebilir):
 
-1. Seyahat türü önemlidir ve kalmalıdır.
-2. Misafir grubunun türü önemlidir ve kalmalıdır.
-3. Misafirin kaldığı oda, süit veya stüdyo türü önemsizdir (tüm otellerde temelde aynı odalar vardır).
-4. Yorumun gönderildiği cihaz önemsizdir.
-5. Misafirin kaldığı gece sayısı *önemli* olabilir, eğer daha uzun süre kalanların oteli daha çok sevdiğini düşünürseniz, ancak bu zayıf bir bağlantıdır ve muhtemelen önemsizdir.
+1. Seyahat türü önemlidir ve tutulmalıdır
+2. Misafir grubunun türü önemlidir ve tutulmalıdır
+3. Misafirin kaldığı oda, süit veya stüdyo türü önemli değildir (bütün otellerde temelde aynı odalar bulunur)
+4. Yorumun gönderildiği cihaz önemli değildir
+5. Yorumcunun kaldığı gece sayısı *olabilir* önemli; daha uzun konaklamaları oteli daha çok beğenmiş olmalarıyla ilişkilendirebilirsiniz, ancak bu biraz zorlama olur ve muhtemelen önemsizdir
 
-Özetle, **2 tür etiketi tutun ve diğerlerini kaldırın**.
+Özetle, **iki tür etiketi tutun ve diğerlerini kaldırın**.
 
-İlk olarak, etiketleri daha iyi bir formata getirmeden saymak istemezsiniz, bu da köşeli parantezleri ve tırnak işaretlerini kaldırmak anlamına gelir. Bunu birkaç şekilde yapabilirsiniz, ancak en hızlı yöntemi seçmek istersiniz çünkü çok fazla veri işlemek uzun sürebilir. Neyse ki, pandas bu adımların her birini kolayca yapmanın bir yolunu sunar.
+Öncelikle etiketleri daha uygun bir biçime getirmeden saymak istemezsiniz; bunun için köşeli parantezleri ve tırnak işaretlerini kaldırmanız gerekir. Bunu birkaç şekilde yapabilirsiniz, ancak çok miktarda veriyi işlemek uzun sürebileceğinden en hızlı yöntemi seçmelisiniz. Neyse ki pandas bu adımların her birini kolayca yapmanızı sağlar.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Her bir etiket şu şekilde olur: `İş seyahati, Tek başına seyahat eden, Tek kişilik oda, 5 gece kaldı, Mobil cihazdan gönderildi`.
+Her etiket şu biçime dönüşür: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Sonra bir sorunla karşılaşıyoruz. Bazı yorumlar veya satırlar 5 sütuna, bazıları 3'e, bazıları 6'ya sahip. Bu, veri setinin nasıl oluşturulduğunun bir sonucu ve düzeltmesi zor. Her bir ifadeyi sıklıkla saymak istiyorsunuz, ancak her yorumda farklı sırada oldukları için sayım yanlış olabilir ve bir otel hak ettiği bir etiketi alamayabilir.
+Sonraki sorunumuz şu: Bazı yorumlarda veya satırlarda 5 sütun, bazılarında 3, bazılarındaysa 6 sütun bulunuyor. Bu, veri kümesinin oluşturulma biçiminden kaynaklanıyor ve düzeltmesi zor. Her ifadenin sıklığını saymak istiyorsunuz, ancak ifadeler her yorumda farklı sırada yer aldığından sayım hatalı olabilir ve bir otele hak ettiği bir etiket atanmayabilir.
 
-Bunun yerine, farklı sıralamayı avantajımıza kullanacağız çünkü her bir etiket çok kelimeli ancak aynı zamanda bir virgülle ayrılmış! Bunun en basit yolu, her bir etiketi sırasına karşılık gelen sütuna yerleştirerek 6 geçici sütun oluşturmaktır. Daha sonra bu 6 sütunu tek bir büyük sütunda birleştirip `value_counts()` yöntemini çalıştırabilirsiniz. Bunu yazdırdığınızda, 2428 benzersiz etiket olduğunu göreceksiniz. İşte küçük bir örnek:
+Bunun yerine, etiketlerin sırasındaki farklılığı kendi avantajınıza kullanabilirsiniz; çünkü her etiket birden çok sözcükten oluşur ve virgülle ayrılır! Bunu yapmanın en basit yolu, her etiketi etiketteki sırasına karşılık gelen sütuna yerleştirerek 6 geçici sütun oluşturmaktır. Ardından 6 sütunu tek bir büyük sütunda birleştirip `value_counts()` elde edilen sütuna yöntemini uygulayabilirsiniz. Sonucu yazdırdığınızda 2428 benzersiz etiket olduğunu göreceksiniz. İşte küçük bir örnek:
 
-| Etiket                          | Sayı   |
-| ------------------------------- | ------ |
-| Tatil seyahati                  | 417778 |
-| Mobil cihazdan gönderildi       | 307640 |
-| Çift                            | 252294 |
-| 1 gece kaldı                    | 193645 |
-| 2 gece kaldı                    | 133937 |
-| Tek başına seyahat eden         | 108545 |
-| 3 gece kaldı                    | 95821  |
-| İş seyahati                     | 82939  |
-| Grup                            | 65392  |
-| Küçük çocuklu aile              | 61015  |
-| 4 gece kaldı                    | 47817  |
-| Çift kişilik oda                | 35207  |
-| Standart çift kişilik oda       | 32248  |
-| Üst düzey çift kişilik oda      | 31393  |
-| Büyük çocuklu aile              | 26349  |
-| Lüks çift kişilik oda           | 24823  |
-| Çift veya ikiz kişilik oda      | 22393  |
-| 5 gece kaldı                    | 20845  |
-| Standart çift veya ikiz kişilik oda | 17483  |
-| Klasik çift kişilik oda         | 16989  |
-| Üst düzey çift veya ikiz kişilik oda | 13570 |
-| 2 oda                           | 12393  |
+| Etiket                            | Sayı  |
+| ------------------------------ | ------ |
+| Tatil gezisi                   | 417778 |
+| Mobil cihazdan gönderildi | 307640 |
+| Çift                         | 252294 |
+| 1 gece kaldı                 | 193645 |
+| 2 gece kaldı                | 133937 |
+| Yalnız seyahat eden                  | 108545 |
+| 3 gece kaldı                | 95821  |
+| İş seyahati                  | 82939  |
+| Grup                          | 65392  |
+| Küçük çocuklu aile     | 61015  |
+| 4 gece kaldı                | 47817  |
+| Çift Kişilik Oda                    | 35207  |
+| Standart Çift Kişilik Oda           | 32248  |
+| Üstün Çift Kişilik Oda           | 31393  |
+| Büyük çocuklu aile     | 26349  |
+| Delüks Çift Kişilik Oda             | 24823  |
+| Çift Kişilik veya İki Tek Kişilik Yataklı Oda            | 22393  |
+| 5 gece kaldı                | 20845  |
+| Standart Çift Kişilik veya İki Tek Kişilik Yataklı Oda   | 17483  |
+| Klasik Çift Kişilik Oda            | 16989  |
+| Üstün Çift Kişilik veya İki Tek Kişilik Yataklı Oda   | 13570  |
+| 2 oda                        | 12393  |
 
-`Mobil cihazdan gönderildi` gibi yaygın etiketler bizim için hiçbir işe yaramaz, bu yüzden bunları saymadan önce kaldırmak akıllıca olabilir, ancak bu kadar hızlı bir işlem olduğu için onları bırakabilir ve görmezden gelebilirsiniz.
+Şu tür yaygın etiketlerden bazıları `Submitted from a mobile device` bizim için işe yaramıyor; bu nedenle ifade sıklıklarını saymadan önce bunları kaldırmak akıllıca olabilir. Ancak bu işlem o kadar hızlı ki onları bırakıp görmezden gelebilirsiniz.
 
-### Kalış Süresi Etiketlerini Kaldırma
+### Konaklama süresi etiketlerini kaldırma
 
-Bu etiketleri kaldırmak ilk adımdır, dikkate alınacak toplam etiket sayısını biraz azaltır. Not: Bunları veri setinden kaldırmazsınız, sadece inceleme veri setinde değer olarak saymayı/dahil etmeyi seçmezsiniz.
+Bu etiketleri kaldırmak ilk adımdır ve dikkate alınacak toplam etiket sayısını biraz azaltır. Bunları veri kümesinden kaldırmayacağınızı, yalnızca/yorum veri kümesinde sayılacak değerler olarak dikkate almayacağınızı unutmayın.
 
-| Kalış süresi   | Sayı   |
-| -------------- | ------ |
+| Konaklama süresi   | Sayı  |
+| ---------------- | ------ |
 | 1 gece kaldı   | 193645 |
-| 2 gece kaldı   | 133937 |
-| 3 gece kaldı   | 95821  |
-| 4 gece kaldı   | 47817  |
-| 5 gece kaldı   | 20845  |
-| 6 gece kaldı   | 9776   |
-| 7 gece kaldı   | 7399   |
-| 8 gece kaldı   | 2502   |
-| 9 gece kaldı   | 1293   |
-| ...            | ...    |
+| 2 gece kaldı | 133937 |
+| 3 gece kaldı  | 95821  |
+| 4 gece kaldı | 47817  |
+| 5 gece kaldı  | 20845  |
+| 6 gece kaldı | 9776   |
+| 7 gece kaldı  | 7399   |
+| 8 gece kaldı | 2502   |
+| 9 gece kaldı  | 1293   |
+| ...              | ...    |
 
-Çok çeşitli odalar, süitler, stüdyolar, daireler vb. vardır. Hepsi kabaca aynı şeyi ifade eder ve sizin için önemli değildir, bu yüzden bunları dikkate almaktan çıkarın.
+Çok çeşitli odalar, süitler, stüdyolar, daireler ve benzeri seçenekler var. Hepsi aşağı yukarı aynı anlama geliyor ve sizin için önemli değil; bu nedenle bunları dikkate alınmayacaklar arasına ekleyin.
 
-| Oda türü                     | Sayı   |
-| ---------------------------- | ------ |
-| Çift kişilik oda             | 35207  |
-| Standart çift kişilik oda    | 32248  |
-| Üst düzey çift kişilik oda   | 31393  |
-| Lüks çift kişilik oda        | 24823  |
-| Çift veya ikiz kişilik oda   | 22393  |
-| Standart çift veya ikiz kişilik oda | 17483 |
-| Klasik çift kişilik oda      | 16989  |
-| Üst düzey çift veya ikiz kişilik oda | 13570 |
+| Oda türü                  | Sayı |
+| ----------------------------- | ----- |
+| Çift Kişilik Oda                   | 35207 |
+| Standart Çift Kişilik Oda         | 32248 |
+| Üstün Çift Kişilik Oda          | 31393 |
+| Delüks Çift Kişilik Oda           | 24823 |
+| Çift Kişilik veya İki Tek Kişilik Yataklı Oda           | 22393 |
+| Standart Çift Kişilik veya İki Tek Kişilik Yataklı Oda | 17483 |
+| Klasik Çift Kişilik Oda           | 16989 |
+| Üstün Çift Kişilik veya İki Tek Kişilik Yataklı Oda | 13570 |
 
-Son olarak, ve bu harika (çünkü çok fazla işlem gerektirmedi), aşağıdaki *faydalı* etiketlerle kalacaksınız:
+Son olarak, sevindirici bir şekilde (çünkü çok fazla işlem gerektirmedi), geriye aşağıdaki *yararlı* etiketler kalacak:
 
-| Etiket                                       | Sayı   |
-| ------------------------------------------- | ------ |
-| Tatil seyahati                              | 417778 |
+| Etiket                                           | Sayı  |
+| --------------------------------------------- | ------ |
+| Tatil gezisi                                  | 417778 |
 | Çift                                        | 252294 |
-| Tek başına seyahat eden                     | 108545 |
+| Yalnız seyahat eden                                | 108545 |
 | İş seyahati                                 | 82939  |
-| Grup (Arkadaşlarla seyahat edenlerle birleştirildi) | 67535  |
-| Küçük çocuklu aile                          | 61015  |
-| Büyük çocuklu aile                          | 26349  |
-| Evcil hayvanla                              | 1405   |
+| Grup (Arkadaşlarla seyahat edenlerle birleştirildiğinde) | 67535  |
+| Küçük çocuklu aile                    | 61015  |
+| Büyük çocuklu aile                   | 26349  |
+| Evcil hayvanla birlikte                                   | 1405   |
 
-`Arkadaşlarla seyahat edenler`in `Grup` ile aynı olduğu söylenebilir ve bu iki etiketin birleştirilmesi mantıklı olur. Doğru etiketleri belirlemek için kod [Etiketler not defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) dosyasındadır.
+Şunu öne sürebilirsiniz: `Travellers with friends` şununla aynı anlama geliyor `Group` aşağı yukarı; yukarıdaki gibi ikisini birleştirmek de makul olur. Doğru etiketleri belirlemeye yarayan kod [Tags not defterinde](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Son adım, bu etiketlerin her biri için yeni sütunlar oluşturmaktır. Daha sonra, her bir yorum satırı için, `Tag` sütunu yeni sütunlardan biriyle eşleşirse, 1 ekleyin, eşleşmezse 0 ekleyin. Sonuç olarak, bir oteli iş veya tatil için seçen yorumcuların toplam sayısını (toplamda) elde edeceksiniz veya bir evcil hayvanla seyahat edenler için ve bu, bir otel önerirken faydalı bir bilgi olacaktır.
+Son adım, bu etiketlerin her biri için yeni sütunlar oluşturmaktır. Ardından her yorum satırında, `Tag` sütunu yeni sütunlardan biriyle eşleşiyorsa 1, eşleşmiyorsa 0 ekleyin. Sonuçta, bu oteli seçen yorumcuların sayısını (toplam olarak) örneğin iş veya tatil amacıyla ya da evcil hayvan getirmek için görebilirsiniz. Bu, otel önerirken yararlı bir bilgidir.
 
 ```python
 # Process the Tags into new columns
@@ -223,12 +223,12 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Dosyanızı Kaydedin
+### Dosyanızı kaydedin
 
-Son olarak, veri setini şu anki haliyle yeni bir adla kaydedin.
+Son olarak veri kümesini mevcut haliyle yeni bir adla kaydedin.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Duygu Analizi İşlemleri
 
-Bu son bölümde, yorum sütunlarına duygu analizi uygulayacak ve sonuçları bir veri setinde kaydedeceksiniz.
+Bu son bölümde yorum sütunlarına duygu analizi uygulayacak ve sonuçları bir veri kümesine kaydedeceksiniz.
 
-## Alıştırma: Filtrelenmiş Veriyi Yükleyin ve Kaydedin
+## Alıştırma: filtrelenmiş verileri yükleme ve kaydetme
 
-Artık önceki bölümde kaydedilen filtrelenmiş veri setini, **orijinal veri setini değil**, yüklediğinizi unutmayın.
+Önceki bölümde kaydedilen filtrelenmiş veri kümesini yüklediğinizi unutmayın; **orijinal** veri kümesini değil.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Durdurma Kelimelerini Kaldırma
+### Durak sözcüklerini kaldırma
 
-Negatif ve Pozitif yorum sütunlarında Duygu Analizi çalıştıracak olsaydınız, bu uzun sürebilirdi. Hızlı bir CPU'ya sahip güçlü bir test dizüstü bilgisayarında test edildiğinde, kullanılan duygu kütüphanesine bağlı olarak 12 - 14 dakika sürdü. Bu (nispeten) uzun bir süre, bu yüzden hızlandırılıp hızlandırılamayacağını araştırmaya değer.
+Olumsuz ve olumlu yorum sütunlarında duygu analizi çalıştırmak uzun sürebilir. Hızlı CPU'ya sahip güçlü bir test dizüstü bilgisayarında yapılan denemede, kullanılan duygu analizi kitaplığına bağlı olarak 12-14 dakika sürdü. Bu (nispeten) uzun bir süre; bu nedenle işlemin hızlandırılıp hızlandırılamayacağını araştırmaya değer. 
 
-Durdurma kelimelerini, yani bir cümlenin duygusunu değiştirmeyen yaygın İngilizce kelimeleri kaldırmak ilk adımdır. Bunları kaldırarak, duygu analizi daha hızlı çalışmalı, ancak daha az doğru olmamalıdır (çünkü durdurma kelimeleri duyguya etki etmez, ancak analizi yavaşlatır). 
+Cümlenin duygusunu değiştirmeyen yaygın İngilizce sözcükleri, yani durak sözcüklerini kaldırmak ilk adımdır. Bunları kaldırmak duygu analizini hızlandırmalı, ancak doğruluğunu düşürmemelidir (çünkü durak sözcükleri duyguyu etkilemez, ancak analizi yavaşlatır). 
 
-En uzun negatif yorum 395 kelimeydi, ancak durdurma kelimeleri kaldırıldıktan sonra 195 kelimeye düştü.
+En uzun olumsuz yorum 395 sözcüktü; durak sözcükleri kaldırıldıktan sonra 195 sözcük kaldı.
 
-Durdurma kelimelerini kaldırmak da hızlı bir işlemdir; 515.000 satırda 2 yorum sütunundan durdurma kelimelerini kaldırmak test cihazında 3.3 saniye sürdü. Cihazınızın CPU hızı, RAM, SSD olup olmaması ve diğer bazı faktörlere bağlı olarak biraz daha fazla veya az sürebilir. İşlemin nispeten kısa olması, duygu analizi süresini iyileştiriyorsa yapmaya değer olduğu anlamına gelir.
+Durak sözcüklerini kaldırmak da hızlı bir işlemdir: test cihazında 515.000 satırlık iki yorum sütunundan bunları kaldırmak 3,3 saniye sürdü. Cihazınızın CPU hızına, RAM miktarına, SSD kullanıp kullanmadığınıza ve diğer bazı etkenlere bağlı olarak işlem sizin cihazınızda biraz daha kısa ya da uzun sürebilir. İşlemin görece kısa sürmesi, duygu analizi süresini iyileştiriyorsa bunu yapmaya değer olduğu anlamına gelir.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Duygu Analizi Yapma
+### Duygu analizi yapma
 
-Şimdi hem negatif hem de pozitif yorum sütunları için duygu analizini hesaplamalı ve sonucu 2 yeni sütunda saklamalısınız. Duygunun testi, aynı yorum için yorumcunun verdiği puanla karşılaştırmak olacaktır. Örneğin, duygu analizi negatif yorumun duygu puanını 1 (son derece olumlu duygu) ve pozitif yorumun duygu puanını 1 olarak hesaplıyorsa, ancak yorumcu otele mümkün olan en düşük puanı verdiyse, o zaman ya yorum metni puanla eşleşmiyor ya da duygu analizcisi duyguyu doğru bir şekilde tanıyamamış olabilir. Bazı duygu puanlarının tamamen yanlış olmasını beklemelisiniz ve genellikle bu açıklanabilir olacaktır, örneğin yorum son derece alaycı olabilir: "Tabii ki ısıtması olmayan bir odada uyumayı ÇOK SEVDİM" ve duygu analizcisi bunun olumlu bir duygu olduğunu düşünebilir, ancak bir insan bunu okuduğunda bunun alaycı olduğunu anlayacaktır.
-NLTK, farklı duygu analiz araçları sunar ve bunları değiştirerek duygu analizinin daha doğru olup olmadığını görebilirsiniz. Burada VADER duygu analizi kullanılmıştır.
+Şimdi hem olumsuz hem de olumlu yorum sütunları için duygu analizini hesaplamalı ve sonucu 2 yeni sütunda saklamalısınız. Duygu analizinin sonucu, aynı yoruma yorumcunun verdiği puanla karşılaştırılacaktır. Örneğin, duygu analizi olumsuz yorumun duygu puanını 1 olarak belirlerse (son derece olumlu duygu) ve olumlu yorumun duygu puanı da 1 ise, ancak yorumcu otele mümkün olan en düşük puanı vermişse yorum metni verilen puanla uyuşmuyor olabilir ya da duygu analiz aracı duyguyu doğru tanıyamamış olabilir. Bazı duygu puanlarının tamamen yanlış çıkmasını beklemelisiniz; çoğu zaman bunun açıklaması vardır. Örneğin yorum son derece alaycı olabilir: "Elbette ısıtması olmayan bir odada uyumaya BAYILDIM"; duygu analiz aracı bunu olumlu duygu olarak değerlendirebilir, ancak metni okuyan bir insan bunun alay olduğunu anlar. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Sosyal Medya Metinlerinin Duygu Analizi için Basit ve Kural Tabanlı Bir Model. Sekizinci Uluslararası Web Günlükleri ve Sosyal Medya Konferansı (ICWSM-14). Ann Arbor, MI, Haziran 2014.
+NLTK, üzerinde çalışabileceğiniz farklı duygu analiz araçları sunar. Bunları birbirinin yerine kullanıp duygu analizinin az ya da çok doğru olup olmadığını görebilirsiniz. Burada VADER duygu analizi kullanılıyor.
+
+> Hutto, C.J. ve Gilbert, E.E. (2014). VADER: Sosyal Medya Metinlerinin Duygu Analizi için Tutumlu, Kural Tabanlı Bir Model. Web Günlükleri ve Sosyal Medya üzerine Sekizinci Uluslararası Konferans (ICWSM-14). Ann Arbor, MI, Haziran 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Programınızda duygu analizi yapmaya hazır olduğunuzda, bunu her bir incelemeye şu şekilde uygulayabilirsiniz:
+Programınızın ilerleyen aşamalarında duygu analizini hesaplamaya hazır olduğunuzda, bunu her yoruma şu şekilde uygulayabilirsiniz:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Bu işlem bilgisayarımda yaklaşık 120 saniye sürüyor, ancak her bilgisayarda farklılık gösterebilir. Sonuçları yazdırmak ve duygu analizinin incelemeyle eşleşip eşleşmediğini görmek isterseniz:
+Bu işlem bilgisayarımda yaklaşık 120 saniye sürüyor, ancak süre her bilgisayarda değişebilir. Sonuçları yazdırıp duygu analizinin yorumla eşleşip eşleşmediğini görmek isterseniz:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Dosyayı zorlukta kullanmadan önce yapmanız gereken son şey, onu kaydetmektir! Ayrıca, yeni sütunlarınızı yeniden sıralamayı düşünmelisiniz, böylece çalışması daha kolay olur (insan için, bu sadece kozmetik bir değişikliktir).
+Dosyayı yarışmada kullanmadan önce yapılması gereken son şey, dosyayı kaydetmektir! Ayrıca, çalışmayı kolaylaştırmak için eklediğiniz tüm yeni sütunları yeniden sıralamayı da düşünebilirsiniz (bir insan için bu kozmetik bir değişikliktir).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-[Analiz defterinin](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) tüm kodunu çalıştırmalısınız (Hotel_Reviews_Filtered.csv dosyasını oluşturmak için [filtreleme defterinizi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) çalıştırdıktan sonra).
+Şu kodun tamamını çalıştırmalısınız: [analiz not defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (çalıştırdıktan sonra [filtreleme not defterinizi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) oluşturmak için Hotel_Reviews_Filtered.csv dosyasını).
 
-Adımları gözden geçirmek gerekirse:
+Özetlemek gerekirse, adımlar şunlardır:
 
-1. Orijinal veri seti dosyası **Hotel_Reviews.csv**, önceki derste [keşif defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb) ile incelenmiştir.
-2. Hotel_Reviews.csv, [filtreleme defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) tarafından filtrelenerek **Hotel_Reviews_Filtered.csv** dosyasına dönüştürülmüştür.
-3. Hotel_Reviews_Filtered.csv, [duygu analizi defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) tarafından işlenerek **Hotel_Reviews_NLP.csv** dosyasına dönüştürülmüştür.
-4. Aşağıdaki NLP Zorluğunda **Hotel_Reviews_NLP.csv** dosyasını kullanın.
+1. Orijinal veri kümesi dosyası **Hotel_Reviews.csv** önceki derste şu araçla incelenir: [veri keşfi not defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv şu araçla filtrelenir: [filtreleme not defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) ve sonuç olarak **Hotel_Reviews_Filtered.csv elde edilir**
+3. Hotel_Reviews_Filtered.csv şu araçla işlenir: [duygu analizi not defteri](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) ve sonuç olarak **Hotel_Reviews_NLP.csv elde edilir**
+4. Kullanım: Hotel_Reviews_NLPAşağıdaki NLP Yarışması'nda .csv dosyasını
 
 ### Sonuç
 
-Başladığınızda, sütunlar ve veriler içeren bir veri setiniz vardı, ancak bunların hepsi doğrulanabilir veya kullanılabilir değildi. Verileri incelediniz, ihtiyacınız olmayanları filtrelediniz, etiketleri işe yarar bir şeye dönüştürdünüz, kendi ortalamalarınızı hesapladınız, bazı duygu sütunları eklediniz ve umarım doğal metin işleme hakkında ilginç şeyler öğrendiniz.
+Başladığınızda, sütunları ve verileri olan ancak tamamı doğrulanamayan veya kullanılamayan bir veri kümeniz vardı. Verileri incelediniz, ihtiyacınız olmayanları filtrelediniz, etiketleri yararlı bir biçime dönüştürdünüz, kendi ortalamalarınızı hesapladınız, duygu analiziyle ilgili bazı sütunlar eklediniz ve umarız doğal metinleri işleme hakkında ilginç şeyler öğrendiniz.
 
-## [Ders sonrası test](https://ff-quizzes.netlify.app/en/ml/)
+## [Ders sonrası kısa sınav](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
-## Zorluk
+## Yarışma
 
-Artık veri setinizin duygu analizini yaptığınıza göre, bu müfredatta öğrendiğiniz stratejileri (belki kümeleme?) kullanarak duygu etrafındaki kalıpları belirlemeye çalışın.
+Artık veri kümenizin duygu analizini yaptığınıza göre, bu müfredatta öğrendiğiniz stratejileri kullanıp kullanamayacağınıza bakın (belki kümeleme?) duygu analizi etrafındaki örüntüleri belirlemek için. 
 
-## Gözden Geçirme ve Kendi Kendine Çalışma
+## Gözden Geçirme ve Bireysel Çalışma
 
-[Duygu analizi hakkında daha fazla bilgi edinmek ve metindeki duyguları keşfetmek için farklı araçlar kullanmak üzere bu Learn modülünü](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) alın.
-
+Şu modülü inceleyin: [bu Learn modülünü](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) metinlerde duygu analizini daha iyi anlamak ve farklı araçları kullanarak keşfetmek için.
 ## Ödev 
 
-[Farklı bir veri seti deneyin](assignment.md)
+[Farklı bir veri kümesini deneyin](assignment.md)
 
 ---
 
-**Feragatname**:  
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlamalar veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

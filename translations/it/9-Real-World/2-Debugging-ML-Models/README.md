@@ -1,62 +1,63 @@
-# Postscript: Debugging dei modelli di Machine Learning utilizzando i componenti della dashboard di AI responsabile
+# Postscript: debug dei modelli nell'apprendimento automatico con i componenti del dashboard Responsible AI
+ 
 
 ## [Quiz pre-lezione](https://ff-quizzes.netlify.app/en/ml/)
-
+ 
 ## Introduzione
 
-Il machine learning influenza la nostra vita quotidiana. L'AI sta trovando spazio in alcuni dei sistemi più importanti che ci riguardano come individui e come società, dalla sanità, alla finanza, all'istruzione e all'occupazione. Ad esempio, sistemi e modelli sono coinvolti in attività decisionali quotidiane, come diagnosi mediche o rilevamento di frodi. Di conseguenza, i progressi nell'AI, insieme alla sua adozione accelerata, stanno incontrando aspettative sociali in evoluzione e una crescente regolamentazione. Continuamente emergono aree in cui i sistemi di AI non soddisfano le aspettative; espongono nuove sfide; e i governi stanno iniziando a regolamentare le soluzioni di AI. È quindi fondamentale analizzare questi modelli per garantire risultati equi, affidabili, inclusivi, trasparenti e responsabili per tutti.
+L'apprendimento automatico influisce sulla nostra vita quotidiana. L'intelligenza artificiale si sta facendo strada in alcuni dei sistemi più importanti che incidono su di noi come individui e sulla società, dalla sanità alla finanza, dall'istruzione all'occupazione. Per esempio, sistemi e modelli partecipano alle decisioni quotidiane, come le diagnosi mediche o il rilevamento delle frodi. Di conseguenza, i progressi dell'IA e la sua adozione accelerata si accompagnano a aspettative sociali in evoluzione e a una regolamentazione sempre più ampia. Assistiamo continuamente a situazioni in cui i sistemi di IA non soddisfano le aspettative, fanno emergere nuove sfide e spingono i governi a iniziare a regolamentare le soluzioni di IA. È quindi importante analizzare questi modelli per garantire a tutti risultati equi, affidabili, inclusivi, trasparenti e responsabili.
 
-In questo curriculum, esamineremo strumenti pratici che possono essere utilizzati per valutare se un modello presenta problemi di AI responsabile. Le tecniche tradizionali di debugging del machine learning tendono a basarsi su calcoli quantitativi come l'accuratezza aggregata o la perdita media di errore. Immagina cosa può accadere quando i dati che utilizzi per costruire questi modelli mancano di determinate demografie, come razza, genere, opinione politica, religione, o rappresentano in modo sproporzionato tali demografie. E cosa succede quando l'output del modello favorisce alcune demografie? Questo può introdurre una sovra o sotto rappresentazione di questi gruppi sensibili, causando problemi di equità, inclusività o affidabilità nel modello. Un altro fattore è che i modelli di machine learning sono considerati "scatole nere", il che rende difficile comprendere e spiegare cosa guida le previsioni di un modello. Tutte queste sono sfide che i data scientist e gli sviluppatori di AI affrontano quando non dispongono di strumenti adeguati per analizzare e valutare l'equità o l'affidabilità di un modello.
+In questo percorso didattico esamineremo strumenti pratici che possono essere usati per valutare se un modello presenta problemi di IA responsabile. Le tecniche tradizionali di debug dell'apprendimento automatico si basano generalmente su calcoli quantitativi, come l'accuratezza aggregata o l'errore medio. Immaginate cosa può accadere quando i dati usati per creare questi modelli non includono determinati gruppi demografici, per esempio in base a razza, genere, opinioni politiche o religione, oppure li rappresentano in modo sproporzionato. E cosa succede quando l'output del modello viene interpretato in modo da favorire un gruppo demografico? Ciò può causare una sovra- o sottorappresentazione di questi gruppi di caratteristiche sensibili, con conseguenti problemi di equità, inclusività o affidabilità del modello. Un altro fattore è che i modelli di apprendimento automatico sono considerati scatole nere, il che rende difficile capire e spiegare cosa determina le previsioni di un modello. Queste sono tutte sfide che devono affrontare i data scientist e gli sviluppatori di IA quando non dispongono di strumenti adeguati per eseguire il debug e valutare l'equità o l'affidabilità di un modello.
 
-In questa lezione, imparerai a fare debugging dei tuoi modelli utilizzando:
+In questa lezione imparerai a eseguire il debug dei tuoi modelli usando:
 
-- **Analisi degli errori**: identificare dove nella distribuzione dei dati il modello presenta alti tassi di errore.
-- **Panoramica del modello**: eseguire analisi comparative tra diversi gruppi di dati per scoprire disparità nelle metriche di performance del modello.
-- **Analisi dei dati**: indagare dove potrebbe esserci una sovra o sotto rappresentazione dei dati che può influenzare il modello a favorire una demografia rispetto a un'altra.
-- **Importanza delle caratteristiche**: comprendere quali caratteristiche guidano le previsioni del modello a livello globale o locale.
+-	**Analisi degli errori**: individuare le aree della distribuzione dei dati in cui il modello presenta tassi di errore elevati.
+-	**Panoramica del modello**: eseguire analisi comparative su diverse coorti di dati per rilevare disparità nelle metriche delle prestazioni del modello.
+-	**Analisi dei dati**: esaminare le aree in cui i dati potrebbero essere sovra- o sottorappresentati, alterando il modello a favore di un gruppo demografico rispetto a un altro.
+-	**Importanza delle caratteristiche**: capire quali caratteristiche determinano le previsioni del modello a livello globale o locale.
 
-## Prerequisito
+## Prerequisiti
 
-Come prerequisito, ti invitiamo a consultare [Strumenti di AI responsabile per sviluppatori](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
+Come prerequisito, completa la lezione di ripasso [Strumenti di IA responsabile per sviluppatori](https://www.microsoft.com/ai/ai-lab-responsible-ai-dashboard)
 
-> ![Gif sugli strumenti di AI responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
+> ![GIF sugli strumenti di IA responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/rai-overview.gif)
 
 ## Analisi degli errori
 
-Le metriche tradizionali di performance dei modelli utilizzate per misurare l'accuratezza sono per lo più calcoli basati su previsioni corrette vs errate. Ad esempio, determinare che un modello è accurato l'89% delle volte con una perdita di errore di 0.001 può essere considerato una buona performance. Gli errori spesso non sono distribuiti uniformemente nel dataset sottostante. Potresti ottenere un punteggio di accuratezza del modello dell'89%, ma scoprire che ci sono regioni dei dati in cui il modello fallisce il 42% delle volte. Le conseguenze di questi schemi di fallimento con determinati gruppi di dati possono portare a problemi di equità o affidabilità. È essenziale comprendere le aree in cui il modello funziona bene o meno. Le regioni dei dati con un alto numero di inesattezze nel modello potrebbero rivelarsi un'importante demografia dei dati.
+Le metriche tradizionali delle prestazioni dei modelli usate per misurare l'accuratezza sono per lo più calcoli basati sulle previsioni corrette rispetto a quelle errate. Per esempio, stabilire che un modello è accurato nell'89% dei casi e ha una perdita di errore pari a 0,001 può essere considerato un buon risultato. Gli errori spesso non sono distribuiti in modo uniforme nel dataset sottostante. Potresti ottenere un'accuratezza del modello dell'89%, ma scoprire che in diverse aree dei dati il modello fallisce nel 42% dei casi. Le conseguenze di questi schemi di errore in determinati gruppi di dati possono comportare problemi di equità o affidabilità. È essenziale capire in quali aree il modello funziona bene e in quali no. Le aree dei dati in cui il modello presenta molti errori potrebbero corrispondere a un gruppo demografico importante.  
 
-![Analizza e correggi gli errori del modello](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-distribution.png)
+![Analizzare ed eseguire il debug degli errori del modello](../../../../translated_images/it/ea-error-distribution.117452e1177c1dd8.webp)
 
-Il componente di Analisi degli Errori nella dashboard di AI responsabile illustra come i fallimenti del modello sono distribuiti tra vari gruppi con una visualizzazione ad albero. Questo è utile per identificare caratteristiche o aree con un alto tasso di errore nel dataset. Osservando da dove provengono la maggior parte delle inesattezze del modello, puoi iniziare a indagare sulla causa principale. Puoi anche creare gruppi di dati per eseguire analisi. Questi gruppi di dati aiutano nel processo di debugging per determinare perché la performance del modello è buona in un gruppo, ma errata in un altro.
+Il componente Analisi degli errori del dashboard RAI mostra, tramite una visualizzazione ad albero, come i fallimenti del modello sono distribuiti tra le varie coorti. È utile per individuare le caratteristiche o le aree del dataset in cui il tasso di errore è elevato. Osservando da dove proviene la maggior parte delle inesattezze del modello, puoi iniziare a indagarne la causa principale. Puoi anche creare coorti di dati su cui svolgere analisi. Queste coorti agevolano il processo di debug, aiutando a capire perché le prestazioni del modello sono buone in una coorte ma errate in un'altra.   
 
-![Analisi degli errori](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-error-cohort.png)
+![Analisi degli errori](../../../../translated_images/it/ea-error-cohort.6886209ea5d438c4.webp)
 
-Gli indicatori visivi sulla mappa ad albero aiutano a individuare più rapidamente le aree problematiche. Ad esempio, più scuro è il colore rosso di un nodo dell'albero, maggiore è il tasso di errore.
+Gli indicatori visivi della mappa ad albero aiutano a individuare più rapidamente le aree problematiche. Per esempio, più la tonalità di rosso di un nodo dell'albero è scura, più alto è il tasso di errore.  
 
-La mappa di calore è un'altra funzionalità di visualizzazione che gli utenti possono utilizzare per indagare il tasso di errore utilizzando una o due caratteristiche per trovare un contributore agli errori del modello in tutto il dataset o nei gruppi.
+La mappa di calore è un'altra funzionalità di visualizzazione che gli utenti possono usare per esaminare il tasso di errore in base a una o due caratteristiche e individuare le cause degli errori del modello nell'intero dataset o nelle singole coorti.
 
-![Mappa di calore per l'analisi degli errori](../../../../9-Real-World/2-Debugging-ML-Models/images/ea-heatmap.png)
+![Mappa di calore dell'analisi degli errori](../../../../translated_images/it/ea-heatmap.8d27185e28cee383.webp)
 
-Usa l'analisi degli errori quando hai bisogno di:
+Usa l'analisi degli errori quando devi:
 
-* Comprendere a fondo come i fallimenti del modello sono distribuiti in un dataset e tra diverse dimensioni di input e caratteristiche.
-* Scomporre le metriche di performance aggregate per scoprire automaticamente gruppi errati e informare i tuoi passi di mitigazione mirati.
+* Comprendere a fondo come sono distribuiti gli errori del modello nel dataset e tra diverse dimensioni di input e caratteristiche.
+* Scomporre le metriche aggregate delle prestazioni per individuare automaticamente le coorti con errori e orientare gli interventi di mitigazione mirati.
 
 ## Panoramica del modello
 
-Valutare la performance di un modello di machine learning richiede una comprensione olistica del suo comportamento. Questo può essere ottenuto esaminando più di una metrica, come tasso di errore, accuratezza, richiamo, precisione o MAE (Errore Assoluto Medio) per trovare disparità tra le metriche di performance. Una metrica di performance può sembrare ottima, ma le inesattezze possono emergere in un'altra metrica. Inoltre, confrontare le metriche per disparità in tutto il dataset o nei gruppi aiuta a far luce su dove il modello funziona bene o meno. Questo è particolarmente importante per osservare la performance del modello tra caratteristiche sensibili e non sensibili (ad esempio, razza, genere o età del paziente) per scoprire potenziali problemi di equità nel modello. Ad esempio, scoprire che il modello è più errato in un gruppo che ha caratteristiche sensibili può rivelare potenziali problemi di equità.
+Valutare le prestazioni di un modello di apprendimento automatico richiede una comprensione olistica del suo comportamento. A tal fine, è possibile esaminare più metriche, come il tasso di errore, l'accuratezza, il richiamo, la precisione o l'MAE (errore assoluto medio) per individuare disparità tra le metriche delle prestazioni. Una metrica può sembrare ottima, ma un'altra può rivelare delle inesattezze. Inoltre, confrontare le metriche per rilevare disparità nell'intero dataset o tra le coorti aiuta a capire dove il modello funziona bene e dove no. Ciò è particolarmente importante per osservare le prestazioni del modello in relazione a caratteristiche sensibili e non sensibili (per esempio, razza, genere o età del paziente) e scoprire eventuali ingiustizie del modello. Per esempio, rilevare che il modello commette più errori in una coorte con caratteristiche sensibili può rivelare possibili ingiustizie.
 
-Il componente Panoramica del Modello della dashboard di AI responsabile aiuta non solo ad analizzare le metriche di performance della rappresentazione dei dati in un gruppo, ma offre agli utenti la possibilità di confrontare il comportamento del modello tra diversi gruppi.
+Il componente Panoramica del modello del dashboard RAI non si limita ad analizzare le metriche delle prestazioni della rappresentazione dei dati in una coorte, ma consente agli utenti di confrontare il comportamento del modello tra coorti diverse.
 
-![Gruppi di dataset - panoramica del modello nella dashboard di AI responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-dataset-cohorts.png)
+![Coorti del dataset: panoramica del modello nel dashboard RAI](../../../../translated_images/it/model-overview-dataset-cohorts.dfa463fb527a35a0.webp)
 
-La funzionalità di analisi basata sulle caratteristiche del componente consente agli utenti di restringere sottogruppi di dati all'interno di una particolare caratteristica per identificare anomalie a livello granulare. Ad esempio, la dashboard ha un'intelligenza integrata per generare automaticamente gruppi per una caratteristica selezionata dall'utente (es., *"time_in_hospital < 3"* o *"time_in_hospital >= 7"*). Questo consente a un utente di isolare una particolare caratteristica da un gruppo di dati più ampio per vedere se è un influenzatore chiave degli esiti errati del modello.
+La funzionalità di analisi basata sulle caratteristiche del componente consente agli utenti di restringere l'esame a sottogruppi di dati all'interno di una particolare caratteristica, per individuare anomalie a un livello più granulare. Per esempio, il dashboard dispone di funzionalità intelligenti integrate che generano automaticamente coorti per una caratteristica selezionata dall'utente (ad es., *"time_in_hospital < 3"* oppure *"time_in_hospital >= 7"*). Ciò consente all'utente di isolare una caratteristica specifica da un gruppo di dati più ampio e verificare se contribuisce in modo determinante ai risultati errati del modello.
 
-![Gruppi di caratteristiche - panoramica del modello nella dashboard di AI responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/model-overview-feature-cohorts.png)
+![Coorti di caratteristiche: panoramica del modello nel dashboard RAI](../../../../translated_images/it/model-overview-feature-cohorts.c5104d575ffd0c80.webp)
 
-Il componente Panoramica del Modello supporta due classi di metriche di disparità:
+Il componente Panoramica del modello supporta due classi di metriche di disparità:
 
-**Disparità nella performance del modello**: Questi set di metriche calcolano la disparità (differenza) nei valori della metrica di performance selezionata tra sottogruppi di dati. Ecco alcuni esempi:
+**Disparità nelle prestazioni del modello**: Questi gruppi di metriche calcolano la disparità (differenza) nei valori della metrica delle prestazioni selezionata tra sottogruppi di dati. Ecco alcuni esempi:
 
 * Disparità nel tasso di accuratezza
 * Disparità nel tasso di errore
@@ -64,105 +65,106 @@ Il componente Panoramica del Modello supporta due classi di metriche di disparit
 * Disparità nel richiamo
 * Disparità nell'errore assoluto medio (MAE)
 
-**Disparità nel tasso di selezione**: Questa metrica contiene la differenza nel tasso di selezione (previsione favorevole) tra sottogruppi. Un esempio di questo è la disparità nei tassi di approvazione dei prestiti. Il tasso di selezione indica la frazione di punti dati in ogni classe classificati come 1 (nella classificazione binaria) o la distribuzione dei valori di previsione (nella regressione).
+**Disparità nel tasso di selezione**: Questa metrica indica la differenza nel tasso di selezione (previsione favorevole) tra i sottogruppi. Un esempio è la disparità nei tassi di approvazione dei prestiti. Il tasso di selezione indica la frazione di punti dati di ciascuna classe classificati come 1 (nella classificazione binaria) oppure la distribuzione dei valori previsti (nella regressione).
 
 ## Analisi dei dati
 
-> "Se torturi i dati abbastanza a lungo, confesseranno qualsiasi cosa" - Ronald Coase
+> «Se torturerai i dati abbastanza a lungo, confesseranno qualsiasi cosa» - Ronald Coase
 
-Questa affermazione può sembrare estrema, ma è vero che i dati possono essere manipolati per supportare qualsiasi conclusione. Tale manipolazione può talvolta avvenire involontariamente. Come esseri umani, abbiamo tutti dei bias, ed è spesso difficile sapere consapevolmente quando stiamo introducendo bias nei dati. Garantire equità nell'AI e nel machine learning rimane una sfida complessa.
+Questa affermazione sembra estrema, ma è vero che i dati possono essere manipolati per sostenere qualsiasi conclusione. A volte questa manipolazione può avvenire involontariamente. In quanto esseri umani, abbiamo tutti dei pregiudizi, e spesso è difficile accorgersi consapevolmente di quando li stiamo introducendo nei dati. Garantire l'equità nell'IA e nell'apprendimento automatico resta una sfida complessa. 
 
-I dati rappresentano un grande punto cieco per le metriche tradizionali di performance dei modelli. Potresti avere punteggi di accuratezza elevati, ma questo non riflette sempre il bias sottostante che potrebbe essere presente nel tuo dataset. Ad esempio, se un dataset di dipendenti ha il 27% di donne in posizioni dirigenziali in un'azienda e il 73% di uomini nello stesso livello, un modello di AI per la pubblicità di lavoro addestrato su questi dati potrebbe indirizzare principalmente un pubblico maschile per posizioni di alto livello. Questo squilibrio nei dati ha influenzato la previsione del modello a favore di un genere. Questo rivela un problema di equità, dove c'è un bias di genere nel modello di AI.
+I dati sono un enorme punto cieco per le metriche tradizionali delle prestazioni dei modelli. Potresti avere punteggi di accuratezza elevati, ma ciò non rispecchia sempre i pregiudizi sottostanti presenti nel dataset. Per esempio, se in un'azienda il 27% delle posizioni dirigenziali è occupato da donne e il 73% da uomini, un modello di IA per gli annunci di lavoro addestrato su questi dati potrebbe rivolgersi soprattutto a un pubblico maschile per le posizioni senior. Questo squilibrio nei dati ha alterato le previsioni del modello a favore di un genere. Ciò evidenzia un problema di equità: il modello di IA è affetto da pregiudizi di genere.  
 
-Il componente Analisi dei Dati nella dashboard di AI responsabile aiuta a identificare aree in cui c'è una sovra o sotto rappresentazione nel dataset. Aiuta gli utenti a diagnosticare la causa principale degli errori e dei problemi di equità introdotti da squilibri nei dati o dalla mancanza di rappresentazione di un particolare gruppo di dati. Questo offre agli utenti la possibilità di visualizzare i dataset basati su risultati previsti e reali, gruppi di errori e caratteristiche specifiche. A volte scoprire un gruppo di dati sottorappresentato può anche rivelare che il modello non sta imparando bene, da cui le alte inesattezze. Avere un modello con bias nei dati non è solo un problema di equità, ma dimostra che il modello non è inclusivo o affidabile.
+Il componente Analisi dei dati del dashboard RAI aiuta a individuare le aree in cui il dataset presenta sovra- o sottorappresentazione. Aiuta gli utenti a diagnosticare le cause alla radice degli errori e dei problemi di equità dovuti a squilibri nei dati o alla mancata rappresentazione di un determinato gruppo di dati. Consente agli utenti di visualizzare i dataset in base ai risultati previsti ed effettivi, ai gruppi di errori e a caratteristiche specifiche. Talvolta, scoprire che un gruppo di dati è sottorappresentato può anche rivelare che il modello non sta apprendendo correttamente, da cui l'elevato numero di inesattezze. Un modello affetto da pregiudizi nei dati non pone soltanto un problema di equità, ma dimostra anche di non essere inclusivo o affidabile.
 
-![Componente Analisi dei Dati nella dashboard di AI responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/dataanalysis-cover.png)
+![Componente Analisi dei dati nel dashboard RAI](../../../../translated_images/it/dataanalysis-cover.8d6d0683a70a5c1e.webp)
 
-Usa l'analisi dei dati quando hai bisogno di:
 
-* Esplorare le statistiche del tuo dataset selezionando diversi filtri per suddividere i dati in diverse dimensioni (noti anche come gruppi).
-* Comprendere la distribuzione del tuo dataset tra diversi gruppi e caratteristiche.
-* Determinare se le tue scoperte relative a equità, analisi degli errori e causalità (derivate da altri componenti della dashboard) sono il risultato della distribuzione del tuo dataset.
-* Decidere in quali aree raccogliere più dati per mitigare errori derivanti da problemi di rappresentazione, rumore nelle etichette, rumore nelle caratteristiche, bias nelle etichette e fattori simili.
+Usa l'analisi dei dati quando devi:
+
+* Esplorare le statistiche del dataset selezionando filtri diversi per suddividere i dati secondo dimensioni diverse (note anche come coorti).
+* Comprendere la distribuzione del dataset tra diverse coorti e gruppi di caratteristiche.
+* Determinare se le conclusioni relative all'equità, all'analisi degli errori e alla causalità (ricavate da altri componenti del dashboard) dipendono dalla distribuzione del dataset.
+* Decidere in quali aree raccogliere altri dati per mitigare gli errori dovuti a problemi di rappresentazione, rumore nelle etichette, rumore nelle caratteristiche, pregiudizi nelle etichette e fattori simili.
 
 ## Interpretabilità del modello
 
-I modelli di machine learning tendono ad essere "scatole nere". Comprendere quali caratteristiche chiave dei dati guidano la previsione di un modello può essere una sfida. È importante fornire trasparenza sul motivo per cui un modello fa una certa previsione. Ad esempio, se un sistema di AI prevede che un paziente diabetico è a rischio di essere ricoverato nuovamente in ospedale entro 30 giorni, dovrebbe essere in grado di fornire dati di supporto che hanno portato alla sua previsione. Avere indicatori di supporto porta trasparenza per aiutare i medici o gli ospedali a prendere decisioni ben informate. Inoltre, essere in grado di spiegare perché un modello ha fatto una previsione per un singolo paziente consente responsabilità con le normative sanitarie. Quando utilizzi modelli di machine learning in modi che influenzano la vita delle persone, è cruciale comprendere e spiegare cosa influenza il comportamento di un modello. L'interpretabilità e la spiegabilità del modello aiutano a rispondere a domande in scenari come:
+I modelli di apprendimento automatico tendono a essere scatole nere. Può essere difficile capire quali caratteristiche chiave dei dati determinano le previsioni di un modello. È importante spiegare con trasparenza perché un modello formula una determinata previsione. Per esempio, se un sistema di IA prevede che un paziente diabetico rischi di essere ricoverato nuovamente in ospedale entro 30 giorni, dovrebbe poter fornire i dati a sostegno della previsione. Disporre di indicatori basati sui dati garantisce trasparenza e aiuta medici e ospedali a prendere decisioni consapevoli. Inoltre, poter spiegare perché un modello ha formulato una previsione per un singolo paziente rende possibile garantire la conformità alle normative sanitarie. Quando si usano modelli di apprendimento automatico in modi che influiscono sulla vita delle persone, è fondamentale capire e spiegare cosa influenza il comportamento del modello. La spiegabilità e l'interpretabilità del modello aiutano a rispondere a domande in scenari quali:
 
-* Debug del modello: Perché il mio modello ha commesso questo errore? Come posso migliorare il mio modello?
-* Collaborazione uomo-AI: Come posso comprendere e fidarmi delle decisioni del modello?
-* Conformità normativa: Il mio modello soddisfa i requisiti legali?
+* Debug del modello: perché il mio modello ha commesso questo errore? Come posso migliorarlo?
+* Collaborazione tra esseri umani e IA: come posso comprendere e considerare affidabili le decisioni del modello?
+* Conformità normativa: il mio modello soddisfa i requisiti di legge?
 
-Il componente Importanza delle Caratteristiche della dashboard di AI responsabile ti aiuta a fare debugging e ottenere una comprensione completa di come un modello fa previsioni. È anche uno strumento utile per i professionisti del machine learning e i decisori per spiegare e mostrare prove delle caratteristiche che influenzano il comportamento di un modello per la conformità normativa. Successivamente, gli utenti possono esplorare sia spiegazioni globali che locali per validare quali caratteristiche guidano la previsione di un modello. Le spiegazioni globali elencano le principali caratteristiche che hanno influenzato la previsione complessiva di un modello. Le spiegazioni locali mostrano quali caratteristiche hanno portato alla previsione di un modello per un caso individuale. La capacità di valutare spiegazioni locali è anche utile nel debugging o nell'auditing di un caso specifico per comprendere meglio e interpretare perché un modello ha fatto una previsione accurata o inaccurata.
+Il componente Importanza delle caratteristiche del dashboard RAI ti aiuta a eseguire il debug e a comprendere in modo approfondito come un modello formula le previsioni. È anche uno strumento utile per i professionisti dell'apprendimento automatico e per chi prende decisioni, perché consente di spiegare e dimostrare quali caratteristiche influenzano il comportamento del modello ai fini della conformità normativa. Gli utenti possono quindi esplorare le spiegazioni globali e locali per convalidare quali caratteristiche determinano le previsioni del modello. Le spiegazioni globali elencano le caratteristiche principali che hanno influito sulle previsioni complessive del modello. Le spiegazioni locali mostrano quali caratteristiche hanno determinato la previsione del modello per un singolo caso. La possibilità di valutare le spiegazioni locali è utile anche per eseguire il debug o verificare un caso specifico e capire e interpretare meglio perché il modello ha formulato una previsione corretta o errata. 
 
-![Componente Importanza delle Caratteristiche della dashboard di AI responsabile](../../../../9-Real-World/2-Debugging-ML-Models/images/9-feature-importance.png)
+![Componente Importanza delle caratteristiche del dashboard RAI](../../../../translated_images/it/9-feature-importance.cd3193b4bba3fd4b.webp)
 
-* Spiegazioni globali: Ad esempio, quali caratteristiche influenzano il comportamento complessivo di un modello di ricovero ospedaliero per diabete?
-* Spiegazioni locali: Ad esempio, perché un paziente diabetico di età superiore ai 60 anni con ricoveri precedenti è stato previsto come ricoverato o non ricoverato entro 30 giorni in ospedale?
+* Spiegazioni globali: per esempio, quali caratteristiche influiscono sul comportamento complessivo di un modello che prevede i ricoveri ospedalieri di pazienti diabetici?
+* Spiegazioni locali: per esempio, perché è stato previsto che un paziente diabetico di età superiore a 60 anni, con precedenti ricoveri, sarebbe stato ricoverato nuovamente in ospedale entro 30 giorni, oppure no?
 
-Nel processo di debugging per esaminare la performance di un modello tra diversi gruppi, Importanza delle Caratteristiche mostra il livello di impatto che una caratteristica ha tra i gruppi. Aiuta a rivelare anomalie quando si confronta il livello di influenza che la caratteristica ha nel guidare le previsioni errate di un modello. Il componente Importanza delle Caratteristiche può mostrare quali valori in una caratteristica hanno influenzato positivamente o negativamente l'esito del modello. Ad esempio, se un modello ha fatto una previsione inaccurata, il componente ti dà la possibilità di approfondire e individuare quali caratteristiche o valori delle caratteristiche hanno guidato la previsione. Questo livello di dettaglio aiuta non solo nel debugging ma fornisce trasparenza e responsabilità in situazioni di auditing. Infine, il componente può aiutarti a identificare problemi di equità. Per illustrare, se una caratteristica sensibile come etnia o genere è altamente influente nel guidare la previsione di un modello, questo potrebbe essere un segno di bias razziale o di genere nel modello.
+Nel processo di debug delle prestazioni di un modello tra coorti diverse, Importanza delle caratteristiche mostra il livello di impatto di una caratteristica nelle varie coorti. Aiuta a rivelare anomalie confrontando il livello di influenza che la caratteristica esercita sulle previsioni errate del modello. Il componente Importanza delle caratteristiche può mostrare quali valori di una caratteristica hanno influito positivamente o negativamente sul risultato del modello. Per esempio, se il modello formula una previsione inesatta, il componente consente di approfondire l'analisi e individuare le caratteristiche o i valori delle caratteristiche che l'hanno determinata. Questo livello di dettaglio è utile non solo per il debug, ma offre anche trasparenza e responsabilità durante le verifiche. Infine, il componente può aiutare a individuare problemi di equità. Per esempio, se una caratteristica sensibile come l'etnia o il genere influisce in modo significativo sulla previsione del modello, ciò potrebbe indicare un pregiudizio razziale o di genere.
 
-![Importanza delle caratteristiche](../../../../9-Real-World/2-Debugging-ML-Models/images/9-features-influence.png)
+![Importanza delle caratteristiche](../../../../translated_images/it/9-features-influence.3ead3d3f68a84029.webp)
 
-Usa l'interpretabilità quando hai bisogno di:
+Usa l'interpretabilità quando devi:
 
-* Determinare quanto sono affidabili le previsioni del tuo sistema di AI comprendendo quali caratteristiche sono più importanti per le previsioni.
-* Approcciare il debugging del tuo modello comprendendolo prima e identificando se il modello sta utilizzando caratteristiche valide o semplicemente false correlazioni.
-* Scoprire potenziali fonti di inequità comprendendo se il modello sta basando le previsioni su caratteristiche sensibili o su caratteristiche altamente correlate con esse.
-* Costruire fiducia degli utenti nelle decisioni del tuo modello generando spiegazioni locali per illustrare i loro risultati.
-* Completare un audit normativo di un sistema di AI per validare i modelli e monitorare l'impatto delle decisioni del modello sulle persone.
+* Determinare quanto siano affidabili le previsioni del sistema di IA, capendo quali caratteristiche sono più importanti per formularle.
+* Affrontare il debug del modello iniziando a comprenderlo e verificando se usa caratteristiche valide oppure semplicemente correlazioni spurie.
+* Scoprire possibili fonti di ingiustizia, verificando se il modello basa le previsioni su caratteristiche sensibili o su caratteristiche fortemente correlate a esse.
+* Accrescere la fiducia degli utenti nelle decisioni del modello generando spiegazioni locali che ne illustrino i risultati.
+* Completare una verifica normativa di un sistema di IA per convalidare i modelli e monitorare l'impatto delle decisioni del modello sulle persone.
 
 ## Conclusione
 
-Tutti i componenti della dashboard di AI responsabile sono strumenti pratici per aiutarti a costruire modelli di machine learning meno dannosi e più affidabili per la società. Migliorano la prevenzione di minacce ai diritti umani; discriminazione o esclusione di determinati gruppi dalle opportunità di vita; e il rischio di danni fisici o psicologici. Aiutano anche a costruire fiducia nelle decisioni del tuo modello generando spiegazioni locali per illustrare i loro risultati. Alcuni dei potenziali danni possono essere classificati come:
+Tutti i componenti del dashboard RAI sono strumenti pratici che ti aiutano a creare modelli di apprendimento automatico meno dannosi e più affidabili per la società. Contribuiscono a prevenire le minacce ai diritti umani, la discriminazione o l'esclusione di determinati gruppi dalle opportunità di vita e il rischio di danni fisici o psicologici. Aiutano anche a rafforzare la fiducia nelle decisioni del modello generando spiegazioni locali che ne illustrano i risultati. Alcuni dei possibili danni possono essere classificati come segue:
 
-- **Allocazione**, se un genere o un'etnia, ad esempio, è favorito rispetto a un altro.
-- **Qualità del servizio**. Se addestri i dati per uno scenario specifico ma la realtà è molto più complessa, si traduce in un servizio di scarsa qualità.
-- **Stereotipizzazione**. Associare un determinato gruppo a attributi preassegnati.
-- **Denigrazione**. Criticare ingiustamente e etichettare qualcosa o qualcuno.
-- **Sovra- o sotto-rappresentazione**. L'idea è che un determinato gruppo non sia rappresentato in una certa professione, e qualsiasi servizio o funzione che continui a promuovere questa situazione contribuisce a causare danni.
+- **Allocazione**, per esempio, quando un genere o un'etnia vengono favoriti rispetto a un altro gruppo.
+- **Qualità del servizio**. Se addestri il modello per uno scenario specifico, ma la realtà è molto più complessa, le prestazioni del servizio saranno scarse.
+- **Stereotipizzazione**. Associare a un determinato gruppo attributi prestabiliti.
+- **Denigrazione**. Criticare e definire ingiustamente qualcosa o qualcuno.
+- **Sovra- o sottorappresentazione**. L’idea è che un determinato gruppo non sia presente in una certa professione e che qualsiasi servizio o funzione che continui a promuovere questa situazione contribuisca a causare danni.
 
-### Dashboard di Azure RAI
+### Dashboard RAI di Azure
+ 
+[Dashboard RAI di Azure](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) è basata su strumenti open source sviluppati dalle principali istituzioni accademiche e organizzazioni, tra cui Microsoft, ed è fondamentale per consentire a data scientist e sviluppatori di IA di comprendere meglio il comportamento dei modelli e individuare e mitigare i problemi indesiderati dei modelli di IA.
 
-La [dashboard di Azure RAI](https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu) è basata su strumenti open-source sviluppati da istituzioni accademiche e organizzazioni leader, tra cui Microsoft. Questi strumenti sono fondamentali per i data scientist e gli sviluppatori di AI per comprendere meglio il comportamento dei modelli, individuare e mitigare problemi indesiderati nei modelli di AI.
+- Scopri come usare i diversi componenti consultando la [documentazione.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
 
-- Scopri come utilizzare i diversi componenti consultando la [documentazione della dashboard RAI.](https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-dashboard?WT.mc_id=aiml-90525-ruyakubu)
-
-- Dai un'occhiata ad alcuni [notebook di esempio della dashboard RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) per il debugging di scenari di AI più responsabili in Azure Machine Learning.
-
+- Dai un’occhiata ad alcuni [notebook di esempio della dashboard RAI](https://github.com/Azure/RAI-vNext-Preview/tree/main/examples/notebooks) per eseguire il debug di scenari di IA più responsabile in Azure Machine Learning. 
+  
 ---
-## 🚀 Sfida
+## 🚀 Sfida 
+ 
+Per evitare che vengano introdotti pregiudizi statistici o distorsioni nei dati, dovremmo: 
 
-Per evitare che si introducano bias statistici o nei dati fin dall'inizio, dovremmo:
+- garantire una varietà di esperienze e prospettive tra le persone che lavorano ai sistemi 
+- investire in set di dati che rispecchino la diversità della nostra società 
+- sviluppare metodi migliori per rilevare e correggere i pregiudizi quando si verificano 
 
-- garantire una diversità di background e prospettive tra le persone che lavorano sui sistemi
-- investire in dataset che riflettano la diversità della nostra società
-- sviluppare metodi migliori per rilevare e correggere i bias quando si verificano
+Pensa a scenari di vita reale in cui l’ingiustizia è evidente nella creazione e nell’uso dei modelli. Cos’altro dovremmo considerare? 
 
-Pensa a scenari reali in cui l'ingiustizia è evidente nella costruzione e nell'uso dei modelli. Cos'altro dovremmo considerare?
+## [Quiz di fine lezione](https://ff-quizzes.netlify.app/en/ml/)
+## Ripasso e studio autonomo 
+ 
+In questa lezione hai appreso alcuni strumenti pratici per integrare l’IA responsabile nell’apprendimento automatico.  
 
-## [Quiz post-lezione](https://ff-quizzes.netlify.app/en/ml/)
-## Revisione e Studio Autonomo
+Guarda questo workshop per approfondire gli argomenti: 
 
-In questa lezione, hai appreso alcuni strumenti pratici per integrare l'AI responsabile nel machine learning.
+- Dashboard Responsible AI: un unico punto di accesso per rendere operativa la RAI nella pratica, di Besmira Nushi e Mehrnoosh Sameki
 
-Guarda questo workshop per approfondire gli argomenti:
+[![Dashboard Responsible AI: un unico punto di accesso per rendere operativa la RAI nella pratica](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Responsible AI Dashboard: One-stop shop for operationalizing RAI in practice")
 
-- Dashboard di Responsible AI: Un punto di riferimento per mettere in pratica l'AI responsabile, a cura di Besmira Nushi e Mehrnoosh Sameki
+> 🎥 Fai clic sull’immagine qui sopra per guardare il video: Dashboard Responsible AI: un unico punto di accesso per rendere operativa la RAI nella pratica, di Besmira Nushi e Mehrnoosh Sameki
+ 
+Consulta i seguenti materiali per saperne di più sull’IA responsabile e su come creare modelli più affidabili: 
 
-[![Dashboard di Responsible AI: Un punto di riferimento per mettere in pratica l'AI responsabile](https://img.youtube.com/vi/f1oaDNl3djg/0.jpg)](https://www.youtube.com/watch?v=f1oaDNl3djg "Dashboard di Responsible AI: Un punto di riferimento per mettere in pratica l'AI responsabile")
+- Strumenti della dashboard RAI di Microsoft per il debug dei modelli di ML: [Risorse sugli strumenti Responsible AI](https://learn.microsoft.com/azure/machine-learning/concept-responsible-ai-dashboard?WT.mc_id=academic-77952-leestott)
 
-> 🎥 Clicca sull'immagine sopra per un video: Dashboard di Responsible AI: Un punto di riferimento per mettere in pratica l'AI responsabile, a cura di Besmira Nushi e Mehrnoosh Sameki
+- Esplora il toolkit Responsible AI: [GitHub](https://github.com/microsoft/responsible-ai-toolbox)
 
-Consulta i seguenti materiali per saperne di più sull'AI responsabile e su come costruire modelli più affidabili:
+- Centro risorse RAI di Microsoft: [Risorse Responsible AI – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Strumenti della dashboard RAI di Microsoft per il debugging dei modelli di ML: [Risorse sugli strumenti di Responsible AI](https://aka.ms/rai-dashboard)
-
-- Esplora il toolkit di Responsible AI: [Github](https://github.com/microsoft/responsible-ai-toolbox)
-
-- Centro risorse di RAI di Microsoft: [Risorse di Responsible AI – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
-
-- Gruppo di ricerca FATE di Microsoft: [FATE: Fairness, Accountability, Transparency, and Ethics in AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Gruppo di ricerca FATE di Microsoft: [FATE: equità, responsabilità, trasparenza ed etica nell’IA - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
 ## Compito
 
@@ -170,5 +172,7 @@ Consulta i seguenti materiali per saperne di più sull'AI responsabile e su come
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

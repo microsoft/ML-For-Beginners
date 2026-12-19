@@ -1,20 +1,24 @@
 # Destek
-## Sorunları nasıl bildirebilir ve yardım alabilirsiniz  
+## Sorunları bildirme ve yardım alma  
 
-Bir sorun bildirmeden önce, kurulum, ayar ve derslerin çalıştırılmasıyla ilgili yaygın sorunlara çözümler bulmak için [Sorun Giderme Kılavuzumuzu](TROUBLESHOOTING.md) kontrol edin.
+Bir sorun bildirmeden önce lütfen [Sorun Giderme Kılavuzumuza](TROUBLESHOOTING.md) kurulum, yapılandırma ve dersleri çalıştırmayla ilgili yaygın sorunların çözümleri için göz atın.
 
-Bu proje, hataları ve özellik isteklerini takip etmek için GitHub Issues kullanır. Yeni bir sorun bildirmeden önce mevcut sorunları arayarak tekrarları önleyin. Yeni sorunlar için, hatanızı veya özellik isteğinizi yeni bir Issue olarak bildirin.
+Bu proje, hataları ve özellik isteklerini takip etmek için GitHub Issues'ı kullanır. Lütfen mevcut 
+sorunları arayarak yeni bildirimlerin yinelenmesini önleyin. Yeni sorunlar için hata bildiriminizi veya 
+özellik isteğinizi yeni bir sorun olarak bildirin.
 
-Bu projeyi kullanma konusunda yardım ve sorular için ayrıca şunları yapabilirsiniz:
-- [Sorun Giderme Kılavuzunu](TROUBLESHOOTING.md) kontrol edin
-- [Discord Tartışmaları #ml-for-beginners kanalı](https://aka.ms/foundry/discord) ziyaret edin
+Bu projeyi kullanmayla ilgili yardım ve sorular için şunları da yapabilirsiniz:
+- Şuraya göz atın: [Sorun Giderme Kılavuzu](TROUBLESHOOTING.md)
+- Ziyaret edin: [Discord Tartışmaları #ml-for-beginners kanalı](https://aka.ms/foundry/discord)
 - Bir sorun bildirin
 
-## Microsoft Destek Politikası  
+## Microsoft Destek İlkesi  
 
-Bu depo için destek, yukarıda listelenen kaynaklarla sınırlıdır.
+Bu depoya yönelik destek, yukarıda listelenen kaynaklarla sınırlıdır.
 
 ---
 
-**Feragatname**:  
-Bu belge, [Co-op Translator](https://github.com/Azure/co-op-translator) adlı yapay zeka çeviri hizmeti kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hata veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dili, yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel bir insan çevirisi önerilir. Bu çevirinin kullanımından kaynaklanan yanlış anlama veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

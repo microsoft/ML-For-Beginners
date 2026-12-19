@@ -1,26 +1,28 @@
-# Zbuduj aplikację webową wykorzystującą Twój model ML
+# Zbuduj aplikację internetową do korzystania ze swojego modelu ML
 
-W tej części programu nauczania zostaniesz wprowadzony w praktyczny temat związany z uczeniem maszynowym: jak zapisać model Scikit-learn jako plik, który może być używany do przewidywań w aplikacji webowej. Po zapisaniu modelu nauczysz się, jak wykorzystać go w aplikacji webowej zbudowanej w Flask. Najpierw stworzysz model, korzystając z danych dotyczących obserwacji UFO! Następnie zbudujesz aplikację webową, która pozwoli Ci wprowadzić liczbę sekund, szerokość geograficzną i długość geograficzną, aby przewidzieć, który kraj zgłosił obserwację UFO.
+W tej części programu nauczania poznasz praktyczny temat związany z ML: jak zapisać model Scikit-learn jako plik, którego można używać do generowania predykcji w aplikacji internetowej. Po zapisaniu modelu dowiesz się, jak używać go w aplikacji internetowej zbudowanej we Flasku. Najpierw utworzysz model na podstawie danych dotyczących obserwacji UFO! Następnie zbudujesz aplikację internetową, która pozwoli wprowadzić liczbę sekund oraz wartości szerokości i długości geograficznej, aby przewidzieć, z którego kraju zgłoszono obserwację UFO.
 
-![UFO Parking](../../../translated_images/pl/ufo.9e787f5161da9d4d.webp)
+![Parking UFO](../../../translated_images/pl/ufo.9e787f5161da9d4d.webp)
 
-Zdjęcie autorstwa <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michaela Herrena</a> na <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+Zdjęcie autorstwa <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> w serwisie <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## Lekcje
 
-1. [Zbuduj aplikację webową](1-Web-App/README.md)
+1. [Zbuduj aplikację internetową](1-Web-App/README.md)
 
 ## Podziękowania
 
-"Zbuduj aplikację webową" zostało napisane z ♥️ przez [Jen Looper](https://twitter.com/jenlooper).
+„Zbuduj aplikację internetową” napisano z ♥️ przez [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ Quizy zostały napisane przez Rohana Raja.
+♥️ Quizy napisał Rohan Raj.
 
-Zbiór danych pochodzi z [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+Zbiór danych zawiera zgłoszenia obserwacji UFO przekazane do Krajowego Centrum Zgłoszeń UFO (NUFORC). Pierwotnie opublikowano go w serwisie [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) ((kopia archiwalna)), a to repozytorium zawiera go jako [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-Architektura aplikacji webowej została częściowo zasugerowana w [tym artykule](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) oraz [tym repozytorium](https://github.com/abhinavsagar/machine-learning-deployment) autorstwa Abhinava Sagara.
+Architektura aplikacji internetowej została częściowo zaproponowana na podstawie pracy [Abhinava Sagara](https://github.com/abhinavsagar).
 
 ---
 
-**Zastrzeżenie**:  
-Ten dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy wszelkich starań, aby tłumaczenie było precyzyjne, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w jego języku źródłowym powinien być uznawany za wiarygodne źródło. W przypadku informacji o kluczowym znaczeniu zaleca się skorzystanie z profesjonalnego tłumaczenia przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
