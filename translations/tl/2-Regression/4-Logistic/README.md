@@ -1,77 +1,77 @@
-# Logistic regression para sa pag-predict ng mga kategorya
+# Logistic regression upang mahulaan ang mga kategorya
 
-![Infographic ng Logistic vs. Linear Regression](../../../../2-Regression/4-Logistic/images/linear-vs-logistic.png)
+![Infographic tungkol sa logistic at linear regression](../../../../translated_images/tl/linear-vs-logistic.ba180bf95e7ee667.webp)
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ml/quiz/15)
 
-> ### [Ang araling ito ay available sa R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
+> ### [Available ang araling ito sa R!](../../../../2-Regression/4-Logistic/solution/R/lesson_4.html)
 
 ## Panimula
 
-Sa huling araling ito tungkol sa Regression, isa sa mga pangunahing _classic_ na teknik sa ML, tatalakayin natin ang Logistic Regression. Ginagamit ang teknik na ito upang matuklasan ang mga pattern para mag-predict ng binary categories. Ang candy ba ay chocolate o hindi? Ang sakit ba ay nakakahawa o hindi? Pipiliin ba ng customer ang produktong ito o hindi?
+Sa huling araling ito tungkol sa Regression, titingnan natin ang isa sa mga batayang _klasikong_ pamamaraan ng ML: Logistic Regression. Gagamitin mo ang pamamaraang ito upang tumuklas ng mga pattern at makahula ng mga binary na kategorya. Tsokolate ba ang kendi na ito o hindi? Nakakahawa ba ang sakit na ito o hindi? Pipiliin ba ng kostumer na ito ang produktong ito o hindi? 
 
-Sa araling ito, matututunan mo:
+Sa araling ito, matututuhan mo ang:
 
-- Isang bagong library para sa data visualization
-- Mga teknik para sa logistic regression
+- Isang bagong library para sa visualization ng data
+- Mga pamamaraan para sa logistic regression
 
-✅ Palalimin ang iyong kaalaman sa paggamit ng ganitong uri ng regression sa [Learn module](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
+✅ Palalimin ang iyong pag-unawa sa paggamit ng ganitong uri ng regression sa [module ng pagkatuto](https://docs.microsoft.com/learn/modules/train-evaluate-classification-models?WT.mc_id=academic-77952-leestott)
 
 ## Kinakailangan
 
-Dahil nagtrabaho na tayo sa pumpkin data, sapat na ang ating kaalaman upang mapansin na may isang binary category na maaari nating pag-aralan: `Color`.
+Matapos nating pag-aralan ang pumpkin data, sapat na ang alam natin dito upang matukoy na may isang binary na kategoryang maaari nating gamitin: `Color`.
 
-Gumawa tayo ng logistic regression model upang mag-predict kung, batay sa ilang variables, _anong kulay ang malamang na maging isang pumpkin_ (orange 🎃 o white 👻).
+Bumuo tayo ng logistic regression model upang mahulaan, batay sa ilang variable, _kung anong kulay malamang ang isang partikular na kalabasa_ (kahel 🎃 o puti 👻).
 
-> Bakit natin pinag-uusapan ang binary classification sa isang aralin tungkol sa regression? Para lamang sa linguistic convenience, dahil ang logistic regression ay [talagang isang classification method](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), bagamat linear-based. Matuto tungkol sa iba pang paraan ng pag-classify ng data sa susunod na grupo ng aralin.
+> Bakit natin pinag-uusapan ang binary classification sa isang pangkat ng mga aralin tungkol sa regression? Para lamang sa kaginhawahan sa pananalita, dahil ang logistic regression ay [talagang isang paraan ng classification](https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression), bagama't nakabatay ito sa linear regression. Alamin ang iba pang paraan ng pag-classify ng data sa susunod na pangkat ng mga aralin.
 
 ## Tukuyin ang tanong
 
-Para sa ating layunin, ipapahayag natin ito bilang binary: 'White' o 'Not White'. Mayroon ding 'striped' na kategorya sa ating dataset ngunit kakaunti ang instances nito, kaya hindi natin ito gagamitin. Nawawala rin ito kapag tinanggal natin ang mga null values mula sa dataset.
+Para sa ating layunin, ilalarawan natin ito bilang binary: 'Puti' o 'Hindi Puti'. Mayroon ding kategoryang 'may guhit' sa ating dataset, pero kakaunti lang ang mga halimbawa nito kaya hindi natin ito gagamitin. Mawawala rin ito kapag inalis natin ang mga null value sa dataset.
 
-> 🎃 Nakakatuwang kaalaman, minsan tinatawag natin ang mga white pumpkins na 'ghost' pumpkins. Hindi sila madaling i-carve, kaya hindi sila kasing popular ng mga orange pumpkins ngunit cool silang tingnan! Kaya maaari rin nating baguhin ang tanong bilang: 'Ghost' o 'Not Ghost'. 👻
+> 🎃 Nakakatuwang katotohanan: kung minsan, tinatawag nating 'multo' na kalabasa ang mga puting kalabasa. Hindi madaling ukitan ang mga ito kaya hindi sila kasing popular ng mga kulay kahel, pero maganda silang tingnan! Kaya maaari rin nating baguhin ang tanong bilang: 'Multo' o 'Hindi Multo'. 👻
 
 ## Tungkol sa logistic regression
 
-Ang logistic regression ay naiiba sa linear regression, na natutunan mo na dati, sa ilang mahahalagang aspeto.
+May ilang mahahalagang pagkakaiba ang logistic regression sa linear regression na natutuhan mo dati.
 
-[![ML para sa mga nagsisimula - Pag-unawa sa Logistic Regression para sa Machine Learning Classification](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML para sa mga nagsisimula - Pag-unawa sa Logistic Regression para sa Machine Learning Classification")
+[![ML para sa mga nagsisimula - Pag-unawa sa Logistic Regression para sa Machine Learning Classification](https://img.youtube.com/vi/KpeCT6nEpBY/0.jpg)](https://youtu.be/KpeCT6nEpBY "ML for beginners - Understanding Logistic Regression for Machine Learning Classification")
 
-> 🎥 I-click ang imahe sa itaas para sa maikling video overview ng logistic regression.
+> 🎥 I-click ang larawan sa itaas para manood ng maikling pangkalahatang video tungkol sa logistic regression.
 
 ### Binary classification
 
-Ang logistic regression ay hindi nag-aalok ng parehong features tulad ng linear regression. Ang una ay nagbibigay ng prediction tungkol sa binary category ("white o hindi white") samantalang ang huli ay may kakayahang mag-predict ng patuloy na values, halimbawa batay sa pinanggalingan ng pumpkin at oras ng pag-ani, _kung gaano tataas ang presyo nito_.
+Hindi nag-aalok ang logistic regression ng mga kaparehong feature ng linear regression. Nagbibigay ang una ng prediksyon tungkol sa isang binary na kategorya ("puti o hindi puti") samantalang kayang manghula ng huli ng mga tuloy-tuloy na value, halimbawa, batay sa pinagmulan ng kalabasa at panahon ng pag-aani, _kung gaano tataas ang presyo nito_.
 
-![Model ng Pumpkin Classification](../../../../2-Regression/4-Logistic/images/pumpkin-classifier.png)
+![Modelo ng pag-uuri ng kalabasa](../../../../translated_images/tl/pumpkin-classifier.562771f104ad5436.webp)
 > Infographic ni [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-### Iba pang classifications
+### Iba pang uri ng classification
 
 May iba pang uri ng logistic regression, kabilang ang multinomial at ordinal:
 
-- **Multinomial**, na may higit sa isang kategorya - "Orange, White, at Striped".
-- **Ordinal**, na may ordered categories, kapaki-pakinabang kung nais nating i-order ang ating outcomes nang lohikal, tulad ng ating pumpkins na naka-order batay sa finite na bilang ng sizes (mini, sm, med, lg, xl, xxl).
+- **Multinomial**, na kinabibilangan ng mahigit sa isang kategorya - "Kahel, Puti, at May Guhit".
+- **Ordinal**, na kinabibilangan ng mga kategoryang may pagkakasunod-sunod; kapaki-pakinabang ito kung gusto nating lohikal na ayusin ang mga resulta, gaya ng mga kalabasang inayos ayon sa takdang bilang ng mga laki (mini,sm,med,lg,xl,xxl).
 
-![Multinomial vs ordinal regression](../../../../2-Regression/4-Logistic/images/multinomial-vs-ordinal.png)
+![Multinomial kumpara sa ordinal regression](../../../../translated_images/tl/multinomial-vs-ordinal.36701b4850e37d86.webp)
 
-### Hindi kailangang mag-correlate ang mga variables
+### HINDI kailangang magkaugnay ang mga variable
 
-Tandaan kung paano mas gumagana ang linear regression sa mas correlated na variables? Ang logistic regression ay kabaligtaran - hindi kailangang mag-align ang mga variables. Angkop ito para sa data na may medyo mahina na correlations.
+Naalala mo ba kung paanong mas gumagana ang linear regression kapag mas magkakaugnay ang mga variable? Kabaligtaran nito ang logistic regression: hindi kailangang magkatugma ang mga variable. Angkop ito sa data na ito, na medyo mahina ang mga ugnayan.
 
 ### Kailangan mo ng maraming malinis na data
 
-Mas accurate ang resulta ng logistic regression kung mas maraming data ang ginagamit; ang maliit na dataset natin ay hindi optimal para sa task na ito, kaya tandaan ito.
+Magbibigay ng mas tumpak na resulta ang logistic regression kung mas marami kang gagamiting data; hindi pinakamainam ang maliit nating dataset para sa gawaing ito, kaya tandaan iyan.
 
-[![ML para sa mga nagsisimula - Data Analysis at Preparation para sa Logistic Regression](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML para sa mga nagsisimula - Data Analysis at Preparation para sa Logistic Regression")
+[![ML para sa mga nagsisimula - Pagsusuri at paghahanda ng data para sa Logistic Regression](https://img.youtube.com/vi/B2X4H9vcXTs/0.jpg)](https://youtu.be/B2X4H9vcXTs "ML for beginners - Data Analysis and Preparation for Logistic Regression")
 
-> 🎥 I-click ang imahe sa itaas para sa maikling video overview ng paghahanda ng data para sa linear regression
+> 🎥 I-click ang larawan sa itaas para manood ng maikling pangkalahatang video tungkol sa paghahanda ng data para sa linear regression
 
-✅ Pag-isipan ang mga uri ng data na angkop para sa logistic regression
+✅ Pag-isipan kung anong mga uri ng data ang angkop gamitin sa logistic regression
 
 ## Ehersisyo - ayusin ang data
 
-Una, linisin ang data nang kaunti, tanggalin ang mga null values at piliin lamang ang ilang mga column:
+Una, linisin nang kaunti ang data sa pamamagitan ng pag-aalis ng mga null value at pagpili lamang ng ilan sa mga column:
 
 1. Idagdag ang sumusunod na code:
 
@@ -80,10 +80,10 @@ Una, linisin ang data nang kaunti, tanggalin ang mga null values at piliin laman
     columns_to_select = ['City Name','Package','Variety', 'Origin','Item Size', 'Color']
     pumpkins = full_pumpkins.loc[:, columns_to_select]
 
-    pumpkins.dropna(inplace=True)
+    pumpkins = pumpkins.dropna()
     ```
 
-    Maaari mong tingnan ang iyong bagong dataframe:
+    Maaari mong silipin anumang oras ang bago mong dataframe:
 
     ```python
     pumpkins.info
@@ -91,11 +91,11 @@ Una, linisin ang data nang kaunti, tanggalin ang mga null values at piliin laman
 
 ### Visualization - categorical plot
 
-Sa puntong ito, na-load mo na ang [starter notebook](../../../../2-Regression/4-Logistic/notebook.ipynb) gamit ang pumpkin data at nilinis ito upang mapanatili ang dataset na naglalaman ng ilang variables, kabilang ang `Color`. I-visualize natin ang dataframe sa notebook gamit ang ibang library: [Seaborn](https://seaborn.pydata.org/index.html), na nakabatay sa Matplotlib na ginamit natin dati.
+Sa puntong ito, na-load mo na ang [notebook na panimula](./notebook.ipynb) na may pumpkin data, at nilinis mo itong muli upang mapanatili ang isang dataset na naglalaman ng ilang variable, kabilang ang `Color`. I-visualize natin ang dataframe sa notebook gamit ang ibang library: [Seaborn](https://seaborn.pydata.org/index.html), na binuo batay sa Matplotlib na ginamit natin kanina. 
 
-Nag-aalok ang Seaborn ng mga magagandang paraan upang i-visualize ang iyong data. Halimbawa, maaari mong ikumpara ang distributions ng data para sa bawat `Variety` at `Color` sa isang categorical plot.
+May ilang magagandang paraan ang Seaborn para i-visualize ang iyong data. Halimbawa, maaari mong paghambingin ang mga distribusyon ng data para sa bawat `Variety` at `Color` sa isang categorical plot.
 
-1. Gumawa ng ganitong plot gamit ang `catplot` function, gamit ang pumpkin data `pumpkins`, at tukuyin ang color mapping para sa bawat pumpkin category (orange o white):
+1. Gumawa ng ganitong plot gamit ang `catplot` function, at gamitin ang pumpkin data natin `pumpkins`, saka tumukoy ng color mapping para sa bawat kategorya ng kalabasa (kahel o puti):
 
     ```python
     import seaborn as sns
@@ -111,19 +111,18 @@ Nag-aalok ang Seaborn ng mga magagandang paraan upang i-visualize ang iyong data
     )
     ```
 
-    ![Grid ng visualized data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_1.png)
+    ![Isang grid ng na-visualize na data](../../../../translated_images/tl/pumpkins_catplot_1.c55c409b71fea2ec.webp)
 
-    Sa pag-obserba ng data, makikita mo kung paano nauugnay ang Color data sa Variety.
+    By observing the data, you can see how the Color data relates to Variety.
 
-    ✅ Batay sa categorical plot na ito, ano ang mga kawili-wiling explorations na maaari mong maisip?
+    ✅ Given this categorical plot, what are some interesting explorations you can envision?
 
-### Data pre-processing: feature at label encoding
+### Paunang pagproseso ng data: pag-encode ng feature at label
+May mga value na string ang lahat ng column sa ating pumpkins dataset. Madaling maunawaan ng mga tao ang categorical data, pero hindi ng mga makina. Mahusay gumana ang mga algorithm ng machine learning sa mga numero. Kaya napakahalagang hakbang ang encoding sa yugto ng paunang pagproseso ng data, dahil nagbibigay-daan ito na gawing numerikal na data ang categorical data nang walang nawawalang impormasyon. Nakatutulong ang mahusay na encoding sa pagbuo ng mahusay na modelo.
 
-Ang dataset ng pumpkins ay naglalaman ng string values para sa lahat ng mga column nito. Ang paggamit ng categorical data ay intuitive para sa mga tao ngunit hindi para sa mga makina. Ang machine learning algorithms ay mas mahusay gumana sa mga numero. Kaya't ang encoding ay isang napakahalagang hakbang sa data pre-processing phase, dahil pinapayagan tayo nitong gawing numerical data ang categorical data, nang hindi nawawala ang anumang impormasyon. Ang mahusay na encoding ay nagreresulta sa paggawa ng mahusay na modelo.
+May dalawang pangunahing uri ng encoder para sa pag-encode ng feature:
 
-Para sa feature encoding, may dalawang pangunahing uri ng encoders:
-
-1. Ordinal encoder: angkop ito para sa ordinal variables, na mga categorical variables kung saan ang kanilang data ay sumusunod sa lohikal na pagkakasunod-sunod, tulad ng `Item Size` column sa ating dataset. Gumagawa ito ng mapping kung saan ang bawat kategorya ay kinakatawan ng isang numero, na siyang pagkakasunod-sunod ng kategorya sa column.
+1. Ordinal encoder: angkop ito sa mga ordinal na variable, na mga categorical variable kung saan sumusunod sa lohikal na pagkakasunod-sunod ang data, gaya ng `Item Size` column sa dataset natin. Gumagawa ito ng mapping kung saan kinakatawan ang bawat kategorya ng isang numero, na nagpapakita ng pagkakasunod-sunod ng kategorya sa column.
 
     ```python
     from sklearn.preprocessing import OrdinalEncoder
@@ -133,7 +132,7 @@ Para sa feature encoding, may dalawang pangunahing uri ng encoders:
     ordinal_encoder = OrdinalEncoder(categories=item_size_categories)
     ```
 
-2. Categorical encoder: angkop ito para sa nominal variables, na mga categorical variables kung saan ang kanilang data ay hindi sumusunod sa lohikal na pagkakasunod-sunod, tulad ng lahat ng features maliban sa `Item Size` sa ating dataset. Ito ay isang one-hot encoding, na nangangahulugang ang bawat kategorya ay kinakatawan ng isang binary column: ang encoded variable ay katumbas ng 1 kung ang pumpkin ay kabilang sa Variety na iyon at 0 kung hindi.
+2. Categorical encoder: angkop ito sa mga nominal na variable, na mga categorical variable kung saan walang lohikal na pagkakasunod-sunod ang data, gaya ng lahat ng feature maliban sa `Item Size` sa dataset natin. One-hot encoding ito, ibig sabihin, kinakatawan ang bawat kategorya ng binary column: katumbas ng 1 ang naka-encode na variable kung kabilang ang kalabasa sa Variety na iyon, at 0 naman kung hindi.
 
     ```python
     from sklearn.preprocessing import OneHotEncoder
@@ -141,8 +140,7 @@ Para sa feature encoding, may dalawang pangunahing uri ng encoders:
     categorical_features = ['City Name', 'Package', 'Variety', 'Origin']
     categorical_encoder = OneHotEncoder(sparse_output=False)
     ```
-
-Pagkatapos, ginagamit ang `ColumnTransformer` upang pagsamahin ang maraming encoders sa isang hakbang at i-apply ang mga ito sa tamang mga column.
+Pagkatapos, `ColumnTransformer` ang ginagamit para pagsamahin ang maraming encoder sa iisang hakbang at ilapat ang mga ito sa naaangkop na mga column.
 
 ```python
     from sklearn.compose import ColumnTransformer
@@ -155,8 +153,7 @@ Pagkatapos, ginagamit ang `ColumnTransformer` upang pagsamahin ang maraming enco
     ct.set_output(transform='pandas')
     encoded_features = ct.fit_transform(pumpkins)
 ```
-
-Sa kabilang banda, para i-encode ang label, ginagamit natin ang scikit-learn `LabelEncoder` class, na isang utility class upang gawing normal ang labels upang maglaman lamang ng mga values sa pagitan ng 0 at n_classes-1 (dito, 0 at 1).
+Sa kabilang banda, para i-encode ang label, ginagamit natin ang scikit-learn `LabelEncoder` class, isang utility class na tumutulong sa pag-normalize ng mga label upang mga value lamang sa pagitan ng 0 at n_classes-1 (dito, 0 at 1).
 
 ```python
     from sklearn.preprocessing import LabelEncoder
@@ -164,18 +161,17 @@ Sa kabilang banda, para i-encode ang label, ginagamit natin ang scikit-learn `La
     label_encoder = LabelEncoder()
     encoded_label = label_encoder.fit_transform(pumpkins['Color'])
 ```
-
-Kapag na-encode na natin ang features at label, maaari natin itong pagsamahin sa isang bagong dataframe `encoded_pumpkins`.
+Kapag na-encode na natin ang mga feature at label, maaari natin silang pagsamahin sa isang bagong dataframe `encoded_pumpkins`.
 
 ```python
     encoded_pumpkins = encoded_features.assign(Color=encoded_label)
 ```
+✅ Ano ang mga pakinabang ng paggamit ng ordinal encoder para sa `Item Size` column?
 
-✅ Ano ang mga benepisyo ng paggamit ng ordinal encoder para sa `Item Size` column?
+### Suriin ang mga ugnayan sa pagitan ng mga variable
 
-### Suriin ang relasyon sa pagitan ng mga variables
-
-Ngayon na na-pre-process na natin ang data, maaari nating suriin ang relasyon sa pagitan ng features at label upang magkaroon ng ideya kung gaano kahusay ang modelo sa pag-predict ng label batay sa features. Ang pinakamahusay na paraan upang gawin ang ganitong uri ng pagsusuri ay ang pag-plot ng data. Gagamitin natin muli ang Seaborn `catplot` function, upang i-visualize ang relasyon sa pagitan ng `Item Size`, `Variety`, at `Color` sa isang categorical plot. Para mas maayos ang pag-plot ng data, gagamitin natin ang encoded `Item Size` column at ang unencoded `Variety` column.
+Ngayong nauna na nating naproseso ang data, masusuri na natin ang mga ugnayan sa pagitan ng mga feature at label upang magkaroon ng ideya kung gaano kahusay mahuhulaan ng modelo ang label batay sa mga feature.
+Pinakamainam na paraan para gawin ang ganitong pagsusuri ang pag-plot ng data. Gagamitin nating muli ang Seaborn `catplot` function upang i-visualize ang mga ugnayan sa pagitan ng `Item Size`,  `Variety` at `Color` sa isang categorical plot. Para mas maayos na ma-plot ang data, gagamitin natin ang naka-encode na `Item Size` column at ang hindi naka-encode na `Variety` column.
 
 ```python
     palette = {
@@ -194,16 +190,15 @@ Ngayon na na-pre-process na natin ang data, maaari nating suriin ang relasyon sa
     g.set(xlabel="Item Size", ylabel="").set(xlim=(0,6))
     g.set_titles(row_template="{row_name}")
 ```
-
-![Catplot ng visualized data](../../../../2-Regression/4-Logistic/images/pumpkins_catplot_2.png)
+![Catplot ng na-visualize na data](../../../../translated_images/tl/pumpkins_catplot_2.87a354447880b388.webp)
 
 ### Gumamit ng swarm plot
 
-Dahil ang Color ay isang binary category (White o Not), kailangan nito ng 'isang [specialized approach](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) sa visualization'. May iba pang paraan upang i-visualize ang relasyon ng kategoryang ito sa ibang variables.
+Dahil binary na kategorya ang Color (Puti o Hindi), kailangan nito ng ' [espesyalisadong paraan](https://seaborn.pydata.org/tutorial/categorical.html?highlight=bar) ng visualization'. May iba pang paraan para i-visualize ang ugnayan ng kategoryang ito sa iba pang variable. 
 
-Maaari mong i-visualize ang mga variables nang magkatabi gamit ang Seaborn plots.
+Maaari mong i-visualize ang mga variable nang magkakatabi gamit ang mga Seaborn plot.
 
-1. Subukan ang 'swarm' plot upang ipakita ang distribution ng values:
+1. Subukan ang 'swarm' plot upang ipakita ang distribusyon ng mga value:
 
     ```python
     palette = {
@@ -213,27 +208,28 @@ Maaari mong i-visualize ang mga variables nang magkatabi gamit ang Seaborn plots
     sns.swarmplot(x="Color", y="ord__Item Size", data=encoded_pumpkins, palette=palette)
     ```
 
-    ![Swarm ng visualized data](../../../../2-Regression/4-Logistic/images/swarm_2.png)
+    ![Isang pangkat ng na-visualize na data](../../../../translated_images/tl/swarm_2.efeacfca536c2b57.webp)
 
-**Mag-ingat**: ang code sa itaas ay maaaring mag-generate ng warning, dahil hindi maipapakita ng seaborn ang ganitong dami ng datapoints sa isang swarm plot. Ang posibleng solusyon ay bawasan ang laki ng marker, gamit ang 'size' parameter. Gayunpaman, tandaan na maaapektuhan nito ang readability ng plot.
+**Babala**: maaaring maglabas ng babala ang code sa itaas dahil hindi kayang katawanin ng seaborn sa swarm plot ang napakaraming datapoint. Ang isang posibleng solusyon ay paliitin ang marker gamit ang parameter na 'size'. Gayunman, tandaan na maaapektuhan nito ang pagiging madaling basahin ng plot.
 
-> **🧮 Ipakita ang Math**
+
+> **🧮 Ipakita sa Akin ang Matematika**
 >
-> Ang logistic regression ay nakabatay sa konsepto ng 'maximum likelihood' gamit ang [sigmoid functions](https://wikipedia.org/wiki/Sigmoid_function). Ang 'Sigmoid Function' sa isang plot ay mukhang hugis 'S'. Kinukuha nito ang isang value at ina-map ito sa pagitan ng 0 at 1. Ang curve nito ay tinatawag ding 'logistic curve'. Ang formula nito ay ganito:
+> Nakabatay ang logistic regression sa konsepto ng 'maximum likelihood' gamit ang [mga sigmoid function](https://wikipedia.org/wiki/Sigmoid_function). Mukhang 'S' ang hugis ng 'Sigmoid Function' sa isang plot. Kumuha ito ng value at iniaayon iyon sa isang value sa pagitan ng 0 at 1. Tinatawag ding 'logistic curve' ang kurba nito. Ganito ang pormula nito:
 >
-> ![logistic function](../../../../2-Regression/4-Logistic/images/sigmoid.png)
+> ![logistic function](../../../../translated_images/tl/sigmoid.8b7ba9d095c789cf.webp)
 >
-> kung saan ang midpoint ng sigmoid ay nasa x's 0 point, L ang maximum value ng curve, at k ang steepness ng curve. Kung ang resulta ng function ay higit sa 0.5, ang label ay bibigyan ng class '1' ng binary choice. Kung hindi, ito ay ikakategorya bilang '0'.
+> kung saan nasa x=0 ang midpoint ng sigmoid, ang L ang pinakamataas na value ng kurba, at ang k ang tarik ng kurba. Kung higit sa 0.5 ang kinalabasan ng function, itatalaga ang label na pinag-uusapan sa class na '1' ng binary na pagpipilian. Kung hindi, ikaklasipika ito bilang '0'.
 
-## Bumuo ng iyong modelo
+## Buuin ang iyong modelo
 
-Ang paggawa ng modelo upang mahanap ang mga binary classification ay nakakagulat na simple sa Scikit-learn.
+Nakakagulat na simple ang pagbuo ng modelo para hanapin ang mga binary classification na ito sa Scikit-learn.
 
-[![ML para sa mga nagsisimula - Logistic Regression para sa classification ng data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML para sa mga nagsisimula - Logistic Regression para sa classification ng data")
+[![ML para sa mga nagsisimula - Logistic Regression para sa classification ng data](https://img.youtube.com/vi/MmZS2otPrQ8/0.jpg)](https://youtu.be/MmZS2otPrQ8 "ML for beginners - Logistic Regression for classification of data")
 
-> 🎥 I-click ang imahe sa itaas para sa maikling video overview ng paggawa ng linear regression model
+> 🎥 I-click ang larawan sa itaas para manood ng maikling pangkalahatang video tungkol sa pagbuo ng linear regression model
 
-1. Piliin ang mga variables na nais mong gamitin sa iyong classification model at hatiin ang training at test sets gamit ang `train_test_split()`:
+1. Piliin ang mga variable na gusto mong gamitin sa classification model at hatiin ang training at test set sa pamamagitan ng pagtawag sa `train_test_split()`:
 
     ```python
     from sklearn.model_selection import train_test_split
@@ -245,7 +241,7 @@ Ang paggawa ng modelo upang mahanap ang mga binary classification ay nakakagulat
     
     ```
 
-2. Ngayon maaari mong i-train ang iyong modelo, gamit ang `fit()` sa iyong training data, at i-print ang resulta nito:
+2. Ngayon ay maaari mo nang sanayin ang iyong modelo sa pamamagitan ng pagtawag sa `fit()` gamit ang iyong training data, at ilabas ang resulta nito:
 
     ```python
     from sklearn.metrics import f1_score, classification_report 
@@ -260,7 +256,7 @@ Ang paggawa ng modelo upang mahanap ang mga binary classification ay nakakagulat
     print('F1-score: ', f1_score(y_test, predictions))
     ```
 
-    Tingnan ang scoreboard ng iyong modelo. Hindi masama, isinasaalang-alang na mayroon ka lamang humigit-kumulang 1000 rows ng data:
+    Tingnan ang talaan ng resulta ng iyong modelo. Hindi ito masama, kung isasaalang-alang na mga 1000 row lang ng data ang mayroon ka:
 
     ```output
                        precision    recall  f1-score   support
@@ -281,13 +277,13 @@ Ang paggawa ng modelo upang mahanap ang mga binary classification ay nakakagulat
         F1-score:  0.7457627118644068
     ```
 
-## Mas mahusay na pag-unawa gamit ang confusion matrix
+## Mas madaling makaunawa gamit ang confusion matrix
 
-Habang maaari kang makakuha ng scoreboard report [terms](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) sa pamamagitan ng pag-print ng mga items sa itaas, mas mauunawaan mo ang iyong modelo gamit ang [confusion matrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) upang matulungan tayong maunawaan kung paano gumagana ang modelo.
+Bagama't maaari kang makakuha ng ulat ng talaan ng resulta [terms](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html?highlight=classification_report#sklearn.metrics.classification_report) sa pamamagitan ng pag-print sa mga item sa itaas, maaaring mas madali mong maunawaan ang modelo mo gamit ang [confusion matrix](https://scikit-learn.org/stable/modules/model_evaluation.html#confusion-matrix) upang matulungan tayong maunawaan kung kumusta ang performance ng modelo.
 
-> 🎓 Ang '[confusion matrix](https://wikipedia.org/wiki/Confusion_matrix)' (o 'error matrix') ay isang table na nagpapakita ng true vs. false positives at negatives ng iyong modelo, kaya't nasusukat ang accuracy ng predictions.
+> 🎓 Ang isang '[confusion matrix](https://wikipedia.org/wiki/Confusion_matrix)' (o 'error matrix') ay isang talahanayang nagpapakita ng mga true at false positive at negative ng iyong modelo, at sa gayon ay nasusukat ang katumpakan ng mga prediksyon.
 
-1. Upang gumamit ng confusion matrix, tawagin ang `confusion_matrix()`:
+1. Para gumamit ng confusion metrics, tawagin ang `confusion_matrix()`:
 
     ```python
     from sklearn.metrics import confusion_matrix
@@ -301,62 +297,55 @@ Habang maaari kang makakuha ng scoreboard report [terms](https://scikit-learn.or
            [ 11,  22]])
     ```
 
-Sa Scikit-learn, ang Rows (axis 0) ay actual labels at ang columns (axis 1) ay predicted labels.
+Sa Scikit-learn, ang mga row sa (axis 0) ay mga aktuwal na label at ang mga column sa (axis 1) ay mga hinulaang label.
 
 |       |   0   |   1   |
 | :---: | :---: | :---: |
 |   0   |  TN   |  FP   |
 |   1   |  FN   |  TP   |
 
-Ano ang nangyayari dito? Sabihin nating ang modelo natin ay tinanong upang i-classify ang pumpkins sa pagitan ng dalawang binary categories, category 'white' at category 'not-white'.
+Ano ang nangyayari rito? Ipagpalagay nating hinihiling sa ating modelo na uriin ang mga kalabasa sa dalawang binary na kategorya: 'puti' at 'hindi puti'.
 
-- Kung ang modelo mo ay nag-predict ng pumpkin bilang hindi white at ito ay kabilang sa category 'not-white' sa realidad, tinatawag natin itong true negative, na ipinapakita ng numero sa kaliwang itaas.
-- Kung ang modelo mo ay nag-predict ng pumpkin bilang white at ito ay kabilang sa category 'not-white' sa realidad, tinatawag natin itong false negative, na ipinapakita ng numero sa kaliwang ibaba.
-- Kung ang modelo mo ay nag-predict ng pumpkin bilang hindi white at ito ay kabilang sa category 'white' sa realidad, tinatawag natin itong false positive, na ipinapakita ng numero sa kanang itaas.
-- Kung ang modelo mo ay nag-predict ng pumpkin bilang white at ito ay kabilang sa category 'white' sa realidad, tinatawag natin itong true positive, na ipinapakita ng numero sa kanang ibaba.
+- Kung hinulaan ng modelo mo na hindi puti ang kalabasa at kabilang talaga ito sa kategoryang 'hindi puti', tinatawag natin itong true negative, na ipinapakita ng numero sa kaliwang itaas.
+- Kung hinulaan ng modelo mo na puti ang kalabasa pero kabilang talaga ito sa kategoryang 'hindi puti', tinatawag natin itong false negative, na ipinapakita ng numero sa kaliwang ibaba. 
+- Kung hinulaan ng modelo mo na hindi puti ang kalabasa pero kabilang talaga ito sa kategoryang 'puti', tinatawag natin itong false positive, na ipinapakita ng numero sa kanang itaas. 
+- Kung hinulaan ng modelo mo na puti ang kalabasa at kabilang talaga ito sa kategoryang 'puti', tinatawag natin itong true positive, na ipinapakita ng numero sa kanang ibaba.
 
-Tulad ng inaasahan mo, mas mainam na magkaroon ng mas malaking bilang ng true positives at true negatives at mas mababang bilang ng false positives at false negatives, na nagpapahiwatig na mas mahusay ang performance ng modelo.
-Paano nauugnay ang confusion matrix sa precision at recall? Tandaan, ang classification report na ipinakita sa itaas ay nagpakita ng precision (0.85) at recall (0.67).
+Gaya ng nahulaan mo, mas mainam kung mas marami ang true positive at true negative at mas kaunti ang false positive at false negative, na nagpapahiwatig na mas mahusay ang performance ng modelo.
+
+Paano nauugnay ang confusion matrix sa precision at recall? Tandaan na ipinakita ng classification report na inilabas sa itaas ang precision (0.85) at recall (0.67).
 
 Precision = tp / (tp + fp) = 22 / (22 + 4) = 0.8461538461538461
 
 Recall = tp / (tp + fn) = 22 / (22 + 11) = 0.6666666666666666
 
-✅ Q: Ayon sa confusion matrix, paano ang performance ng modelo?  
-A: Hindi masama; may magandang bilang ng true negatives ngunit mayroon ding ilang false negatives.
+✅ T: Batay sa confusion matrix, kumusta ang naging resulta ng modelo? S: Hindi naman masama; maraming true negative pero mayroon ding ilang false negative. 
 
-Balikan natin ang mga terminong nakita natin kanina gamit ang mapping ng TP/TN at FP/FN sa confusion matrix:
+Balikan natin ang mga terminong nakita natin kanina sa tulong ng pagtutumbas ng confusion matrix ng TP/TN at FP/FN:
 
-🎓 Precision: TP/(TP + FP)  
-Ang bahagi ng mga tamang instance sa mga nakuha na instance (hal. aling mga label ang maayos na na-label)
+🎓 Precision: TP/(TP + FP) Ang bahagi ng mga kaugnay na instance sa mga nakuha na instance (hal., kung aling mga label ang nalagyan ng tamang label)
 
-🎓 Recall: TP/(TP + FN)  
-Ang bahagi ng mga tamang instance na nakuha, maayos man ang pagkaka-label o hindi
+🎓 Recall: TP/(TP + FN) Ang bahagi ng mga kaugnay na instance na nakuha, nalagyan man ng tamang label o hindi
 
-🎓 f1-score: (2 * precision * recall)/(precision + recall)  
-Isang weighted average ng precision at recall, kung saan ang pinakamaganda ay 1 at ang pinakamasama ay 0
+🎓 f1-score: (2 * precision * recall)/(precision + recall) Isang weighted average ng precision at recall; pinakamaganda ang 1 at pinakamahina ang 0
 
-🎓 Support:  
-Ang bilang ng mga paglitaw ng bawat label na nakuha
+🎓 Support: Ang bilang ng paglitaw ng bawat nakuhang label
 
-🎓 Accuracy: (TP + TN)/(TP + TN + FP + FN)  
-Ang porsyento ng mga label na tama ang prediksyon para sa isang sample.
+🎓 Accuracy: (TP + TN)/(TP + TN + FP + FN) Ang porsiyento ng mga label sa isang sample na naihula nang tama.
 
-🎓 Macro Avg:  
-Ang kalkulasyon ng unweighted mean metrics para sa bawat label, hindi isinasaalang-alang ang imbalance ng label.
+🎓 Macro Avg: Pagkuwenta ng hindi naka-weight na mean ng mga metric para sa bawat label, nang hindi isinasaalang-alang ang hindi pagkakapantay-pantay ng mga label.
 
-🎓 Weighted Avg:  
-Ang kalkulasyon ng mean metrics para sa bawat label, isinasaalang-alang ang imbalance ng label sa pamamagitan ng pag-weight base sa kanilang support (ang bilang ng tamang instance para sa bawat label).
+🎓 Weighted Avg: Pagkuwenta ng mean ng mga metric para sa bawat label, na isinasaalang-alang ang hindi pagkakapantay-pantay ng mga label sa pamamagitan ng pag-weight sa mga ito ayon sa support ng mga ito (ang bilang ng mga tunay na instance para sa bawat label).
 
-✅ Maaari mo bang isipin kung aling metric ang dapat mong bantayan kung gusto mong bawasan ang bilang ng false negatives?
+✅ Naiisip mo ba kung aling metric ang dapat mong bantayan kung gusto mong mabawasan ng iyong modelo ang bilang ng mga false negative?
 
 ## I-visualize ang ROC curve ng modelong ito
 
-[![ML para sa mga nagsisimula - Pagsusuri ng Performance ng Logistic Regression gamit ang ROC Curves](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML para sa mga nagsisimula - Pagsusuri ng Performance ng Logistic Regression gamit ang ROC Curves")
+[![ML para sa mga nagsisimula - Pagsusuri sa Performance ng Logistic Regression gamit ang ROC Curves](https://img.youtube.com/vi/GApO575jTA0/0.jpg)](https://youtu.be/GApO575jTA0 "ML for beginners - Analyzing Logistic Regression Performance with ROC Curves")
 
-> 🎥 I-click ang imahe sa itaas para sa isang maikling video overview ng ROC curves
+> 🎥 I-click ang larawan sa itaas para sa maikling pangkalahatang-ideya ng mga ROC curve sa video
 
-Gumawa tayo ng isa pang visualization upang makita ang tinatawag na 'ROC' curve:
+Gumawa pa tayo ng isang visualization para makita ang tinatawag na 'ROC' curve:
 
 ```python
 from sklearn.metrics import roc_curve, roc_auc_score
@@ -376,36 +365,38 @@ plt.title('ROC Curve')
 plt.show()
 ```
 
-Gamit ang Matplotlib, i-plot ang [Receiving Operating Characteristic](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) o ROC ng modelo. Ang ROC curves ay madalas gamitin upang makita ang output ng isang classifier sa mga aspeto ng true vs. false positives. "Ang ROC curves ay karaniwang may true positive rate sa Y axis, at false positive rate sa X axis." Kaya, mahalaga ang steepness ng curve at ang espasyo sa pagitan ng midpoint line at ng curve: gusto mo ng curve na mabilis na tumataas at lumalampas sa linya. Sa ating kaso, may false positives sa simula, at pagkatapos ay ang linya ay tumataas at lumalampas nang maayos:
+Gamit ang Matplotlib, iguhit ang [Katangiang Pang-operasyon ng Pagtanggap](https://scikit-learn.org/stable/auto_examples/model_selection/plot_roc.html?highlight=roc) ng modelo, o ROC. Madalas gamitin ang mga ROC curve upang makita ang output ng isang classifier batay sa mga true positive at false positive nito. “Karaniwang ipinapakita sa mga ROC curve ang true positive rate sa Y axis at ang false positive rate sa X axis.” Kaya mahalaga ang tarik ng curve at ang pagitan nito at ng gitnang linya: gusto mo ng curve na mabilis na pataas at lumampas sa linya. Sa kaso natin, may mga false positive sa simula, at pagkatapos ay maayos na pataas at lumampas sa linya:
 
-![ROC](../../../../2-Regression/4-Logistic/images/ROC_2.png)
+![ROC](../../../../translated_images/tl/ROC_2.777f20cdfc4988ca.webp)
 
-Sa huli, gamitin ang [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) ng Scikit-learn upang kalkulahin ang aktwal na 'Area Under the Curve' (AUC):
+Panghuli, gamitin ang [`roc_auc_score` API](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html?highlight=roc_auc#sklearn.metrics.roc_auc_score) ng Scikit-learn upang kalkulahin ang aktuwal na 'Area Under the Curve' (AUC):
 
 ```python
 auc = roc_auc_score(y_test,y_scores[:,1])
 print(auc)
-```  
-Ang resulta ay `0.9749908725812341`. Dahil ang AUC ay nasa saklaw na 0 hanggang 1, gusto mo ng mataas na score, dahil ang isang modelo na 100% tama sa mga prediksyon nito ay magkakaroon ng AUC na 1; sa kasong ito, ang modelo ay _medyo magaling_.
+```
+Ang resulta ay `0.9749908725812341`. Dahil nasa pagitan ng 0 at 1 ang AUC, gusto mo ng mataas na score, dahil magkakaroon ng AUC na 1 ang modelong 100% tama sa mga hula nito; sa kasong ito, ang modelo ay _medyo mahusay_. 
 
-Sa mga susunod na aralin tungkol sa classifications, matututo ka kung paano mag-iterate upang mapabuti ang mga score ng iyong modelo. Ngunit sa ngayon, binabati kita! Natapos mo na ang mga regression lessons!
-
----
-## 🚀Hamunin
-
-Marami pang dapat tuklasin tungkol sa logistic regression! Ngunit ang pinakamagandang paraan upang matuto ay ang mag-eksperimento. Maghanap ng dataset na angkop para sa ganitong uri ng pagsusuri at bumuo ng modelo gamit ito. Ano ang natutunan mo? Tip: subukan ang [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) para sa mga kawili-wiling dataset.
-
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
-## Review at Pag-aaral sa Sarili
-
-Basahin ang unang ilang pahina ng [papel na ito mula sa Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) tungkol sa ilang praktikal na gamit ng logistic regression. Pag-isipan ang mga gawain na mas angkop para sa isa o sa ibang uri ng regression na pinag-aralan natin hanggang sa puntong ito. Ano ang mas angkop?
-
-## Takdang-Aralin
-
-[Subukang muli ang regression na ito](assignment.md)
+Sa mga susunod na aralin tungkol sa classification, matututuhan mo kung paano paulit-ulit na pagbutihin ang mga score ng iyong modelo. Pero sa ngayon, binabati kita! Natapos mo na ang mga araling ito tungkol sa regression!
 
 ---
+## 🚀Hamon
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na pinagmulan. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+Marami pang dapat talakayin tungkol sa logistic regression! Pero pinakamainam matuto sa pamamagitan ng pag-eeksperimento. Humanap ng dataset na angkop sa ganitong uri ng pagsusuri at bumuo ng modelo gamit ito. Ano ang matututuhan mo? Pahiwatig: subukan ang [Kaggle](https://www.kaggle.com/search?q=logistic+regression+datasets) para sa mga kawili-wiling dataset.
+
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ml/quiz/16)
+
+## Pagbabalik-aral at Sariling Pag-aaral
+
+Basahin ang unang ilang pahina ng [papel na ito mula sa Stanford](https://web.stanford.edu/~jurafsky/slp3/5.pdf) tungkol sa ilang praktikal na gamit ng logistic regression. Pag-isipan kung aling mga gawain ang mas angkop sa isa o sa iba pang uri ng regression task na napag-aralan natin hanggang ngayon. Alin ang pinakamainam gamitin?
+
+## Takdang-aralin 
+
+[Ulitin ang regression na ito](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

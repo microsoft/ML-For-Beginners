@@ -2,15 +2,17 @@
 
 ## Arahan
 
-Sekarang setelah anda membina satu aplikasi web menggunakan model Regresi yang telah dilatih, gunakan salah satu model daripada pelajaran Regresi sebelumnya untuk membuat semula aplikasi web ini. Anda boleh mengekalkan gaya atau mereka bentuknya secara berbeza untuk mencerminkan data labu. Berhati-hati untuk menukar input agar sesuai dengan kaedah latihan model anda.
+Sekarang anda telah membina satu aplikasi web menggunakan model Regresi terlatih, gunakan salah satu model daripada pelajaran Regresi terdahulu untuk membina semula aplikasi web ini. Anda boleh mengekalkan gayanya atau mereka bentuknya secara berbeza agar mencerminkan data labu. Pastikan anda menukar input supaya sesuai dengan kaedah latihan model anda.
 
 ## Rubrik
 
-| Kriteria                   | Cemerlang                                                 | Memadai                                                  | Perlu Penambahbaikan                  |
+| Kriteria                   | Cemerlang                                                 | Memadai                                                  | Perlu Penambahbaikan                      |
 | -------------------------- | --------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------- |
-| | Aplikasi web berfungsi seperti yang diharapkan dan telah diterbitkan ke awan | Aplikasi web mengandungi kekurangan atau menunjukkan hasil yang tidak dijangka | Aplikasi web tidak berfungsi dengan baik |
+| | Aplikasi web berjalan seperti yang dijangkakan dan digunakan di awan | Aplikasi web mengandungi kelemahan atau menunjukkan hasil yang tidak dijangka | Aplikasi web tidak berfungsi dengan betul |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

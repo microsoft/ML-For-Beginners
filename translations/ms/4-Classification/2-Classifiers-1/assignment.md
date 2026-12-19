@@ -1,14 +1,16 @@
-# Kajian tentang penyelesai masalah
+# Kaji penyelesai
 ## Arahan
 
-Dalam pelajaran ini, anda telah mempelajari tentang pelbagai penyelesai masalah yang menggabungkan algoritma dengan proses pembelajaran mesin untuk mencipta model yang tepat. Teliti penyelesai masalah yang disenaraikan dalam pelajaran dan pilih dua daripadanya. Dengan kata-kata anda sendiri, bandingkan dan bezakan kedua-dua penyelesai masalah ini. Masalah jenis apa yang mereka selesaikan? Bagaimana mereka berfungsi dengan pelbagai struktur data? Mengapa anda memilih satu berbanding yang lain? 
+Dalam pelajaran ini, anda telah mempelajari pelbagai penyelesai yang menggabungkan algoritma dengan proses pembelajaran mesin untuk menghasilkan model yang tepat. Teliti penyelesai yang disenaraikan dalam pelajaran ini dan pilih dua. Dengan menggunakan kata-kata anda sendiri, bandingkan dan bezakan kedua-dua penyelesai ini. Apakah jenis masalah yang ditangani oleh penyelesai tersebut? Bagaimanakah penyelesai tersebut berfungsi dengan pelbagai struktur data? Mengapakah anda memilih satu berbanding yang lain? 
 ## Rubrik
 
-| Kriteria | Cemerlang                                                                                      | Memadai                                         | Perlu Penambahbaikan         |
+| Kriteria | Cemerlang                                                                                      | Memadai                                         | Perlu Penambahbaikan            |
 | -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
-|          | Fail .doc disediakan dengan dua perenggan, satu untuk setiap penyelesai masalah, membandingkan mereka dengan teliti. | Fail .doc disediakan dengan hanya satu perenggan | Tugasan tidak lengkap        |
+|          | Fail .doc dikemukakan dengan dua perenggan, satu bagi setiap penyelesai, yang membandingkan kedua-duanya dengan teliti. | Fail .doc dikemukakan dengan hanya satu perenggan | Tugasan tidak lengkap |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

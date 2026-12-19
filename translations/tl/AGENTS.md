@@ -1,336 +1,148 @@
 # AGENTS.md
 
-## Pangkalahatang-ideya ng Proyekto
+Mga tagubilin para sa mga coding agent na nagtatrabaho sa **Machine Learning for Beginners**. Para sa panimulang gabay para sa mga tao, basahin ang [README.md](README.md). Nasa [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) at [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
-Ito ay **Machine Learning para sa mga Baguhan**, isang komprehensibong kurikulum na tumatagal ng 12 linggo at may 26 na aralin na sumasaklaw sa mga klasikong konsepto ng machine learning gamit ang Python (pangunahing gamit ang Scikit-learn) at R. Ang repositoryo ay idinisenyo bilang isang self-paced na mapagkukunan ng pag-aaral na may mga hands-on na proyekto, pagsusulit, at mga takdang-aralin. Ang bawat aralin ay nag-eeksplora ng mga konsepto ng ML gamit ang mga totoong datos mula sa iba't ibang kultura at rehiyon sa buong mundo.
+## Huwag galawin ang mga salin
 
-Mga pangunahing bahagi:
-- **Nilalaman Pang-edukasyon**: 26 na aralin na sumasaklaw sa pagpapakilala sa ML, regression, classification, clustering, NLP, time series, at reinforcement learning
-- **Quiz Application**: Vue.js-based na quiz app na may pre- at post-lesson assessments
-- **Suporta sa Multi-language**: Awtomatikong pagsasalin sa mahigit 40 wika gamit ang GitHub Actions
-- **Suporta sa Dalawang Wika**: Mga aralin na magagamit sa Python (Jupyter notebooks) at R (R Markdown files)
-- **Pag-aaral Batay sa Proyekto**: Ang bawat paksa ay may kasamang praktikal na proyekto at mga takdang-aralin
+`translations/`, `translated_images/` at anumang nakapugad na folder na pinangalanang `translations` o `translated_images` ay awtomatikong ginagawa ng Co-op Translator.
 
-## Istruktura ng Repositoryo
+- Huwag kailanman mag-edit, mag-lint, magpatakbo, mag-validate, magsuri ng mga link, magpalit ng pangalan, maglipat o mag-delete ng mga file sa mga path na ito.
+- Huwag magsalin ng nilalaman nang mano-mano. English source lamang ang i-edit; kukunin ito ng pipeline ng pagsasalin.
+- Huwag isama ang mga path na ito sa anumang script, paghahanap, path filter ng workflow o ulat na idaragdag mo.
+- Hilinging alisin ng mga pull request na mano-manong nag-edit ng mga isinaling file ang mga pagbabagong iyon.
+- Nalalapat din ang tuntuning ito sa mga nakapugad na folder na ginagamit ng mga application, kabilang ang `quiz-app/src/assets/translations/`. Huwag siyasatin o patakbuhin ang mga command na nagbabasa ng mga file sa mga folder na ito; ituring ang mga ito bilang hindi maa-access at iulat kung dahil dito ay hindi mo maisagawa ang hinihinging pagsusuri.
 
-```
-ML-For-Beginners/
-├── 1-Introduction/         # ML basics, history, fairness, techniques
-├── 2-Regression/          # Regression models with Python/R
-├── 3-Web-App/            # Flask web app for ML model deployment
-├── 4-Classification/      # Classification algorithms
-├── 5-Clustering/         # Clustering techniques
-├── 6-NLP/               # Natural Language Processing
-├── 7-TimeSeries/        # Time series forecasting
-├── 8-Reinforcement/     # Reinforcement learning
-├── 9-Real-World/        # Real-world ML applications
-├── quiz-app/           # Vue.js quiz application
-├── translations/       # Auto-generated translations
-└── sketchnotes/       # Visual learning aids
-```
+## Pangkalahatang-ideya ng proyekto
 
-Ang bawat folder ng aralin ay karaniwang naglalaman ng:
-- `README.md` - Pangunahing nilalaman ng aralin
-- `notebook.ipynb` - Python Jupyter notebook
-- `solution/` - Solution code (Python at R na bersyon)
-- `assignment.md` - Mga pagsasanay na gawain
-- `images/` - Mga visual na mapagkukunan
+Isang libre at 12-linggong kurso sa klasikong machine learning na may 26 na aralin para sa mga baguhan. Gumagamit ang bawat aralin ng totoong datos mula sa mga kultura sa buong mundo, kaya panatilihin ang temang “paglalakbay sa buong mundo,” ang pagkakasunod-sunod ng mga aralin at ang palakaibigang tono.
 
-## Mga Setup na Utos
+| Folder | Paksa |
+| --- | --- |
+| `1-Introduction/` | Mga batayan ng ML, kasaysayan, pagiging patas, mga pamamaraan |
+| `2-Regression/` | Regression gamit ang Python at R |
+| `3-Web-App/` | Flask app na naghahatid ng naka-pickle na modelo |
+| `4-Classification/` | Mga classifier, pati ang ONNX app sa `4-Applied/` |
+| `5-Clustering/` | Clustering |
+| `6-NLP/` | Pagproseso ng natural na wika |
+| `7-TimeSeries/` | Pagtataya gamit ang ARIMA at SVR |
+| `8-Reinforcement/` | Q-learning at Gymnasium |
+| `9-Real-World/` | Mga aplikasyon at responsableng AI |
+| `quiz-app/` | Quiz app gamit ang Vue 3 at Vite (52 quiz) |
+| `index.html` | Docsify site (walang hakbang sa build) |
 
-### Para sa Mga Aralin sa Python
+Karaniwang naglalaman ang folder ng aralin ng `README.md`, `notebook.ipynb`, `solution/` (notebook ng Python at `solution/R/*.rmd`), `assignment.md` at `images/`. Panatilihin ang scikit-learn bilang pangunahing library. Para sa deep learning, gamitin ang AI-for-Beginners, hindi ang kursong ito.
 
-Karamihan sa mga aralin ay gumagamit ng Jupyter notebooks. I-install ang mga kinakailangang dependencies:
+## Mga command sa pag-setup
+
+Kunin lamang ang English source (sparse checkout; patakbuhin ito nang isang beses pagkatapos mag-clone):
 
 ```bash
-# Install Python 3.8+ if not already installed
-python --version
-
-# Install Jupyter
-pip install jupyter
-
-# Install common ML libraries
-pip install scikit-learn pandas numpy matplotlib seaborn
-
-# For specific lessons, check lesson-specific requirements
-# Example: Web App lesson
-pip install flask
+git sparse-checkout set --no-cone '/*' '!translations/' '!translated_images/'
 ```
 
-### Para sa Mga Aralin sa R
-
-Ang mga aralin sa R ay nasa `solution/R/` na mga folder bilang `.rmd` o `.ipynb` na mga file:
+Kapaligiran ng Python (Python 3.11 o mas bago):
 
 ```bash
-# Install R and required packages
-# In R console:
-install.packages(c("tidyverse", "tidymodels", "caret"))
+python -m venv .venv
+source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m ipykernel install --user --name python3
+jupyter lab
 ```
 
-### Para sa Quiz Application
+Kapaligiran ng R (buksan ang `.rmd` mga file sa RStudio o VS Code):
 
-Ang quiz app ay isang Vue.js application na matatagpuan sa `quiz-app/` na direktoryo:
+```r
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
+```
+
+Quiz app (Node.js 22.12 o mas bago). Ayon sa pagbubukod sa pagsasalin, huwag simulan ang app o patakbuhin ang mga pagsusuri sa quiz/o ang build nito: nilo-load ng mga ito ang nakapugad na `quiz-app/src/assets/translations/` folder. Nag-i-install ng mga dependency ang CI at nagli-lint lamang ito ng mga source file na hindi salin.
 
 ```bash
 cd quiz-app
-npm install
+npm ci
+npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
 ```
 
-### Para sa Documentation Site
-
-Upang patakbuhin ang dokumentasyon nang lokal:
+Docsify site:
 
 ```bash
-# Install Docsify
-npm install -g docsify-cli
-
-# Serve from repository root
-docsify serve
-
-# Access at http://localhost:3000
+npx docsify-cli serve              # http://localhost:3000
 ```
 
-## Workflow ng Pag-develop
-
-### Paggawa gamit ang Lesson Notebooks
-
-1. Pumunta sa direktoryo ng aralin (hal., `2-Regression/1-Tools/`)
-2. Buksan ang Jupyter notebook:
-   ```bash
-   jupyter notebook notebook.ipynb
-   ```
-3. Dumaan sa nilalaman ng aralin at mga pagsasanay
-4. Tingnan ang mga solusyon sa `solution/` na folder kung kinakailangan
-
-### Pag-develop gamit ang Python
-
-- Ang mga aralin ay gumagamit ng karaniwang Python data science libraries
-- Jupyter notebooks para sa interactive na pag-aaral
-- Ang solution code ay magagamit sa `solution/` na folder ng bawat aralin
-
-### Pag-develop gamit ang R
-
-- Ang mga aralin sa R ay nasa `.rmd` na format (R Markdown)
-- Ang mga solusyon ay matatagpuan sa `solution/R/` na subdirectories
-- Gumamit ng RStudio o Jupyter na may R kernel upang patakbuhin ang R notebooks
-
-### Pag-develop ng Quiz Application
+Pag-export ng PDF (Node.js 22 o mas bago, kasama ang Google Chrome o Microsoft Edge). `export-pdf.mjs` ginagawang `docs/_sidebar.md` mula sa mga araling nakalista sa `pdf/readme.pdf`. Hindi nito kailanman binabasa, nilalagyan ng link o hinihiling ang mga folder ng salin, at mga lokal na English image lamang ang maaaring i-load ng browser. Pinoproseso at nililinis ang HTML ng aralin upang alisin ang mga script at iba pang aktibong nilalaman, at nire-render ang pahina nang naka-disable ang JavaScript. Itakda ang `PDF_BROWSER_PATH` upang gumamit ng ibang browser na nakabatay sa Chromium. `pdf/readme.pdf` ang inilathalang kopya, kaya huwag mag-commit ng muling ginawang PDF na may mga walang kaugnayang pagbabago.
 
 ```bash
-cd quiz-app
-
-# Start development server
-npm run serve
-# Access at http://localhost:8080
-
-# Build for production
-npm run build
-
-# Lint and fix files
-npm run lint
-```
-
-## Mga Tagubilin sa Pagsubok
-
-### Pagsubok ng Quiz Application
-
-```bash
-cd quiz-app
-
-# Lint code
-npm run lint
-
-# Build to verify no errors
-npm run build
-```
-
-**Tandaan**: Pangunahing pang-edukasyon na kurikulum ang repositoryo na ito. Walang awtomatikong pagsubok para sa nilalaman ng aralin. Ang validation ay ginagawa sa pamamagitan ng:
-- Pagtatapos ng mga pagsasanay sa aralin
-- Matagumpay na pagpapatakbo ng mga notebook cells
-- Pagsusuri ng output laban sa inaasahang resulta sa mga solusyon
-
-## Mga Alituntunin sa Estilo ng Code
-
-### Python Code
-- Sundin ang PEP 8 na mga alituntunin sa estilo
-- Gumamit ng malinaw at deskriptibong mga pangalan ng variable
-- Maglagay ng mga komento para sa mga kumplikadong operasyon
-- Ang Jupyter notebooks ay dapat may markdown cells na nagpapaliwanag ng mga konsepto
-
-### JavaScript/Vue.js (Quiz App)
-- Sundin ang Vue.js na gabay sa estilo
-- ESLint configuration sa `quiz-app/package.json`
-- Patakbuhin ang `npm run lint` upang suriin at awtomatikong ayusin ang mga isyu
-
-### Dokumentasyon
-- Ang mga markdown files ay dapat malinaw at maayos ang istruktura
-- Maglagay ng mga halimbawa ng code sa fenced code blocks
-- Gumamit ng mga relative links para sa internal na mga reference
-- Sundin ang umiiral na mga convention sa formatting
-
-## Build at Deployment
-
-### Deployment ng Quiz Application
-
-Ang quiz app ay maaaring i-deploy sa Azure Static Web Apps:
-
-1. **Mga Kinakailangan**:
-   - Azure account
-   - GitHub repository (na na-fork na)
-
-2. **I-deploy sa Azure**:
-   - Gumawa ng Azure Static Web App resource
-   - Ikonekta sa GitHub repository
-   - Itakda ang lokasyon ng app: `/quiz-app`
-   - Itakda ang lokasyon ng output: `dist`
-   - Awtomatikong gagawa ang Azure ng GitHub Actions workflow
-
-3. **GitHub Actions Workflow**:
-   - Ang workflow file ay gagawin sa `.github/workflows/azure-static-web-apps-*.yml`
-   - Awtomatikong magbi-build at magde-deploy kapag may push sa main branch
-
-### PDF ng Dokumentasyon
-
-Gumawa ng PDF mula sa dokumentasyon:
-
-```bash
-npm install
+npm ci
 npm run convert
 ```
 
-## Workflow ng Pagsasalin
+Codespaces at mga dev container: buksan ang repository sa isang Codespace. `.devcontainer/` Nagbibigay ito ng Python at Node. Patakbuhin ang mga command ng Python sa itaas kapag nagsimula na ito.
 
-**Mahalaga**: Ang mga pagsasalin ay awtomatikong ginagawa gamit ang GitHub Actions gamit ang Co-op Translator.
+## Mga command para sa build at pagsubok
 
-- Ang mga pagsasalin ay awtomatikong ginagawa kapag may mga pagbabago sa `main` branch
-- **HUWAG mano-manong isalin ang nilalaman** - ang sistema ang bahala dito
-- Ang workflow ay tinukoy sa `.github/workflows/co-op-translator.yml`
-- Gumagamit ng Azure AI/OpenAI services para sa pagsasalin
-- Sinusuportahan ang mahigit 40 wika
-
-## Mga Alituntunin sa Pag-aambag
-
-### Para sa Mga Contributor ng Nilalaman
-
-1. **I-fork ang repositoryo** at gumawa ng feature branch
-2. **Gumawa ng mga pagbabago sa nilalaman ng aralin** kung magdadagdag o mag-a-update ng mga aralin
-3. **Huwag baguhin ang mga isinaling file** - awtomatikong ginagawa ang mga ito
-4. **Subukan ang iyong code** - tiyaking lahat ng notebook cells ay tumatakbo nang matagumpay
-5. **Suriin ang mga link at imahe** kung gumagana nang tama
-6. **Mag-submit ng pull request** na may malinaw na deskripsyon
-
-### Mga Alituntunin sa Pull Request
-
-- **Format ng Pamagat**: `[Section] Maikling deskripsyon ng mga pagbabago`
-  - Halimbawa: `[Regression] Ayusin ang typo sa lesson 5`
-  - Halimbawa: `[Quiz-App] I-update ang dependencies`
-- **Bago mag-submit**:
-  - Tiyaking lahat ng notebook cells ay tumatakbo nang walang error
-  - Patakbuhin ang `npm run lint` kung magbabago sa quiz-app
-  - Suriin ang formatting ng markdown
-  - Subukan ang anumang bagong halimbawa ng code
-- **Dapat kasama sa PR**:
-  - Deskripsyon ng mga pagbabago
-  - Dahilan ng mga pagbabago
-  - Mga screenshot kung may pagbabago sa UI
-- **Code of Conduct**: Sundin ang [Microsoft Open Source Code of Conduct](CODE_OF_CONDUCT.md)
-- **CLA**: Kailangan mong pumirma sa Contributor License Agreement
-
-## Istruktura ng Aralin
-
-Ang bawat aralin ay sumusunod sa pare-parehong pattern:
-
-1. **Pre-lecture quiz** - Subukan ang baseline na kaalaman
-2. **Nilalaman ng aralin** - Nakasaad na mga tagubilin at paliwanag
-3. **Mga demonstrasyon ng code** - Mga hands-on na halimbawa sa notebooks
-4. **Mga pagsusuri ng kaalaman** - Suriin ang pag-unawa sa buong aralin
-5. **Hamunin** - I-apply ang mga konsepto nang mag-isa
-6. **Takdang-aralin** - Pinalawak na pagsasanay
-7. **Post-lecture quiz** - Suriin ang mga natutunan
-
-## Karaniwang Mga Utos na Sanggunian
+Patakbuhin ang mga naaangkop sa iyong pagbabago bago ka matapos. Parehong mga command ang ginagamit ng CI.
 
 ```bash
-# Python/Jupyter
-jupyter notebook                    # Start Jupyter server
-jupyter notebook notebook.ipynb     # Open specific notebook
-pip install -r requirements.txt     # Install dependencies (where available)
+# Run every English notebook and check stored outputs
+python .github/scripts/run_notebooks.py --timeout 300
+# Fast check of stored outputs only (no execution)
+python .github/scripts/run_notebooks.py --check-only
 
-# Quiz App
-cd quiz-app
-npm install                        # Install dependencies
-npm run serve                      # Development server
-npm run build                      # Production build
-npm run lint                       # Lint and fix
+# Flask app: trains the model, then tests the home page and a prediction
+python -m unittest discover -s 3-Web-App/1-Web-App/solution/web-app -p test_app.py -v
 
-# Documentation
-docsify serve                      # Serve documentation locally
-npm run convert                    # Generate PDF
+# ONNX app: model loads and makes one prediction
+python -m pip install -r requirements-onnx.txt
+python .github/scripts/smoke_onnx.py
 
-# Git workflow
-git checkout -b feature/my-change  # Create feature branch
-git add .                         # Stage changes
-git commit -m "Description"       # Commit changes
-git push origin feature/my-change # Push to remote
+# Quiz-app source lint only; do not run tests/build because they load excluded locale data
+cd quiz-app && npm ci && npm run lint -- --ignore-pattern '**/translations/**' --ignore-pattern '**/translated_images/**'
+
+# PDF export: sidebar order, link and image rewriting, and translation exclusions (run from the root)
+npm ci && node --test .github/tests/pdf-export.test.mjs
 ```
 
-## Karagdagang Mga Mapagkukunan
+- **Mga aralin sa R:** mag-install ng mga package mula sa `r-packages.txt` gamit ang `pak`, pagkatapos ay mag-render ng isa gamit ang `Rscript -e 'rmarkdown::render("path/to/file.Rmd")'`.
+- **Mga link:** `lychee` nagsusuri ng English Markdown. Ipinapakita ng workflow sa `.github/workflows/validate-content.yml` ang eksaktong mga argumento at pagbubukod. Ayusin o palitan ang mga sirang link. Magdagdag lamang ng eksaktong URL sa `.lycheeignore` pagkatapos makumpirmang aktibo ang pahina ngunit hinaharangan nito ang mga awtomatikong checker. Maglagay ng anchor sa bawat eksepsiyon upang patuloy na masuri ang ibang pahina sa parehong host.
+- **Mga nilalaktawang notebook:** `.github/scripts/run_notebooks.py` naglilista ng mga sample na hindi mapapatakbo nang walang gabay dahil panimula pa lamang ang mga ito o nangangailangan ng mga panlabas na dataset o package. Pinapawalang-bisa ng mga pagkabigo sa bawat naipatupad na notebook ang validation; alisin ang paglaktaw kapag natugunan na ang kinakailangan nito. Nagbibigay ang talahanayan nitong `LONG_RUNNING` ng solusyon para sa Gymnasium, na tumatagal nang humigit-kumulang 5 hanggang 7 minuto sa pagsasanay, ng mas mahabang timeout para sa bawat cell.
 
-- **Microsoft Learn Collection**: [ML para sa mga Baguhan na modules](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **Quiz App**: [Online quizzes](https://ff-quizzes.netlify.app/en/ml/)
-- **Discussion Board**: [GitHub Discussions](https://github.com/microsoft/ML-For-Beginners/discussions)
-- **Mga Video Walkthroughs**: [YouTube Playlist](https://aka.ms/ml-beginners-videos)
+## Estilo ng code at mga kumbensiyon sa nilalaman
 
-## Mga Pangunahing Teknolohiya
+- Isulat ang Python ayon sa PEP 8, gamit ang malinaw na mga pangalan at maiikling komento para sa mahihirap na hakbang.
+- Gumamit ng mga kasalukuyang API: `OneHotEncoder(sparse_output=...)`, `get_feature_names_out`, `ConfusionMatrixDisplay`, `pd.concat` sa halip na `append`, assignment sa halip na `inplace=True`, `gymnasium` sa halip na `gym`, at huwag gumamit ng mga inalis nang NumPy alias gaya ng `np.float` o `np.int`.
+- Sa mga notebook: burahin o muling patakbuhin ang mga output upang walang traceback o babala tungkol sa pag-deprecate. Itakda ang `random_state` para sa anumang random upang paulit-ulit na makuha ang parehong resulta. Huwag kailanman mag-imbak ng mga lihim, token o personal na path.
+- Pagsulat: madaling maunawaan ng mga baguhan, magiliw at nakapagpapasigla. Ipaliwanag ang bawat termino sa unang paglitaw nito, at buuin ang code mula sa simple tungo sa mas komplikado.
+- Panatilihin ang istruktura ng aralin: README, notebook, solusyon, takdang-aralin at mga quiz. Panatilihing hindi nagbabago ang mga numero ng aralin, ID ng quiz, pangalan ng dataset at mga link. Kung kailangan mong magpalit ng pangalan, i-update ang bawat pagtukoy rito sa English.
+- Accessibility: makabuluhang alt text, mapaglarawang teksto ng link (huwag kailanman “dito”), at sunod-sunod na antas ng heading.
+- Panatilihing kapareho ng code sa notebook o solusyon na inilalarawan ng mga ito ang mga snippet ng code sa README.
 
-- **Python**: Pangunahing wika para sa mga aralin sa ML (Scikit-learn, Pandas, NumPy, Matplotlib)
-- **R**: Alternatibong implementasyon gamit ang tidyverse, tidymodels, caret
-- **Jupyter**: Interactive notebooks para sa mga aralin sa Python
-- **R Markdown**: Mga dokumento para sa mga aralin sa R
-- **Vue.js 3**: Framework para sa quiz application
-- **Flask**: Framework para sa web application ng ML model deployment
-- **Docsify**: Generator para sa documentation site
-- **GitHub Actions**: CI/CD at awtomatikong pagsasalin
+## Mga dependency at seguridad
 
-## Mga Pagsasaalang-alang sa Seguridad
+- Nasa `requirements.txt` (mga mag-aaral), `requirements-dev.txt` (mga tagapangasiwa), at `requirements-onnx.txt` (ang opsyonal na dependency para sa smoke test ng ONNX Runtime). Mayroon ding `3-Web-App/1-Web-App/solution/web-app/requirements.txt`.
+- Nasa `package.json` (ang mga Node package sa root para sa pag-export ng PDF: `marked`, `parse5`, na nagpoproseso ng HTML ng aralin upang maalis ang aktibong nilalaman, at `playwright-core`, na kumokontrol sa naka-install na browser at walang dina-download na) at `quiz-app/package.json`, na bawat isa ay may `package-lock.json`. Dapat gumamit ang mga lockfile ng mga pampublikong URL ng registry.
+- Hanapin ang mga kasalukuyang bersyon sa PyPI, npm at mga release note ng proyekto kapag pinapatakbo ito. Huwag umasa sa mga bersyong natatandaan mo, at itala ang pinagmulan kapag binago mo ang pinakamababang bersyon o eksaktong bersyon.
+- I-update ang isang tema sa bawat pagkakataon, patakbuhin ang mga naaangkop na command sa itaas, at panatilihing `npm audit` walang mga natuklasang may mataas o kritikal na antas.
+- Huwag kailanman mag-commit ng mga lihim, API key, token o pribadong URL.
+- Gumagamit ang mga workflow ng `permissions: contents: read` maliban kung nangangailangan ng higit pa ang isang job, at i-pin ang mga action sa buong commit SHA kasama ang bersyon sa isang komento.
+- Nagbubukas ang Dependabot ng pinagsama-samang lingguhang update para sa pip, npm, devcontainers, Docker at GitHub Actions (`.github/dependabot.yml`). Pagsamahin lamang ang pull request ng Dependabot kapag pumasa ang mga pagsusuri at minor o patch update ang pagbabago. Ipaalam sa tagapangasiwa ang mga major update.
+- Hindi ligtas ang pickle para sa mga hindi pinagkakatiwalaang file. I-load lamang ang mga modelong ikaw mismo ang nagsanay, at panatilihin ang mga web app bilang mga lokal na demo para sa pag-aaral.
 
-- **Walang mga lihim sa code**: Huwag kailanman mag-commit ng API keys o mga kredensyal
-- **Mga Dependencies**: Panatilihing updated ang npm at pip packages
-- **Input ng User**: Ang mga halimbawa ng Flask web app ay may kasamang basic input validation
-- **Sensitibong datos**: Ang mga dataset na ginamit ay pampubliko at hindi sensitibo
+## Mga tagubilin para sa pull request
 
-## Pag-troubleshoot
-
-### Jupyter Notebooks
-
-- **Mga isyu sa Kernel**: I-restart ang kernel kung mag-hang ang mga cells: Kernel → Restart
-- **Mga error sa Import**: Tiyaking lahat ng kinakailangang packages ay naka-install gamit ang pip
-- **Mga isyu sa Path**: Patakbuhin ang notebooks mula sa kanilang containing directory
-
-### Quiz Application
-
-- **npm install fails**: I-clear ang npm cache: `npm cache clean --force`
-- **Mga conflict sa Port**: Palitan ang port gamit ang: `npm run serve -- --port 8081`
-- **Mga error sa Build**: Tanggalin ang `node_modules` at i-reinstall: `rm -rf node_modules && npm install`
-
-### Mga Aralin sa R
-
-- **Package not found**: I-install gamit ang: `install.packages("package-name")`
-- **RMarkdown rendering**: Tiyaking naka-install ang rmarkdown package
-- **Mga isyu sa Kernel**: Maaaring kailangang i-install ang IRkernel para sa Jupyter
-
-## Mga Tala Tungkol sa Proyekto
-
-- Pangunahing **kurikulum sa pag-aaral** ito, hindi production code
-- Ang pokus ay sa **pag-unawa sa mga konsepto ng ML** sa pamamagitan ng hands-on na pagsasanay
-- Ang mga halimbawa ng code ay inuuna ang **kalinawan kaysa sa optimization**
-- Karamihan sa mga aralin ay **self-contained** at maaaring tapusin nang mag-isa
-- **May mga solusyon** ngunit dapat subukan muna ng mga mag-aaral ang mga pagsasanay
-- Ang repositoryo ay gumagamit ng **Docsify** para sa web documentation nang walang build step
-- Ang **Sketchnotes** ay nagbibigay ng visual na buod ng mga konsepto
-- Ang **Suporta sa Multi-language** ay ginagawang globally accessible ang nilalaman
+- Gumawa ng branch mula sa `main` na may maikling pangalan gaya ng `fix/regression-lesson-3-typo`. Huwag kailanman mag-force-push sa `main` o umiwas sa proteksiyon ng branch.
+- Format ng pamagat: `[Section] Brief description`, halimbawa `[Regression] Fix typo in lesson 5`.
+- Panatilihing maliit at nakatuon sa iisang tema ang bawat pull request.
+- Sa paglalarawan, sabihin kung ano ang binago at bakit. I-link ang mga isyu gamit ang `Fixes #123`. Kilalanin ang mga contributor na pinaghanguan mo ng trabaho.
+- Bago ito buksan: patakbuhin ang mga naaangkop na command sa itaas, tiyaking gumagana ang mga link at larawan, at kumpirmahing walang binagong path ng pagsasalin.
+- Lagdaan ang Microsoft Contributor License Agreement at sundin ang [Kodigo ng Asal](CODE_OF_CONDUCT.md).
+- Kailangang suriin ng isang taong tagapangasiwa ang mga pagbabago sa `.github/`, `AGENTS.md`, `LICENSE`, `SECURITY.md` at `CONTRIBUTING.md` .
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, mangyaring tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

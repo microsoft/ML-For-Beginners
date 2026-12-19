@@ -1,18 +1,20 @@
 # Isang ML Scavenger Hunt
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Sa araling ito, natutunan mo ang tungkol sa maraming totoong buhay na mga kaso na nalutas gamit ang klasikong ML. Bagamat ang paggamit ng deep learning, mga bagong teknolohiya at kasangkapan sa AI, at ang paggamit ng neural networks ay nakatulong sa pagpapabilis ng paggawa ng mga kasangkapan para sa mga sektor na ito, ang klasikong ML gamit ang mga teknik sa kurikulum na ito ay nananatiling mahalaga.
+Sa araling ito, natutuhan mo ang tungkol sa maraming gamit ng klasikong ML sa totoong buhay. Bagama't nakatulong ang paggamit ng deep learning, mga bagong pamamaraan at tool sa AI, at mga neural network upang mapabilis ang pagbuo ng mga tool na makatutulong sa mga sektor na ito, mahalaga pa rin ang klasikong ML na gumagamit ng mga pamamaraang nasa kurikulum na ito.
 
-Sa gawaing ito, isipin na ikaw ay sumasali sa isang hackathon. Gamitin ang natutunan mo sa kurikulum upang magmungkahi ng solusyon gamit ang klasikong ML upang malutas ang isang problema sa isa sa mga sektor na tinalakay sa araling ito. Gumawa ng isang presentasyon kung saan tatalakayin mo kung paano mo ipapatupad ang iyong ideya. May dagdag na puntos kung makakakuha ka ng sample na datos at makakabuo ng isang ML model upang suportahan ang iyong konsepto!
+Sa takdang-araling ito, isipin na kalahok ka sa isang hackathon. Gamitin ang mga natutuhan mo sa kurikulum upang magmungkahi ng solusyong gumagamit ng klasikong ML para malutas ang isang problema sa isa sa mga sektor na tinalakay sa araling ito. Gumawa ng presentasyon kung saan tatalakayin mo kung paano mo isasakatuparan ang iyong ideya. May dagdag na puntos kung makakakalap ka ng sample na datos at makakabuo ng ML model bilang suporta sa konsepto mo!
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Natatangi                                                           | Katanggap-tanggap                                  | Kailangan ng Pagpapabuti |
-| ---------- | ------------------------------------------------------------------- | ------------------------------------------------- | ------------------------- |
-|            | Isang PowerPoint presentation ang ipinakita - dagdag puntos para sa paggawa ng modelo | Isang hindi makabago, simpleng presentasyon ang ipinakita | Hindi kumpleto ang gawain |
+| Pamantayan | Napakahusay                                                           | Sapat                                          | Nangangailangan ng Pagpapahusay      |
+| -------- | ------------------------------------------------------------------- | ------------------------------------------------- | ---------------------- |
+|          | Naglahad ng presentasyong PowerPoint — may dagdag na puntos kung bumuo ng modelo | Naglahad ng payak at hindi makabagong presentasyon | Hindi kumpleto ang gawain |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

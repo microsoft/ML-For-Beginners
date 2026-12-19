@@ -1,162 +1,162 @@
-# Membangun solusi Pembelajaran Mesin dengan AI yang bertanggungjawab
+# Membina penyelesaian Pembelajaran Mesin dengan AI yang bertanggungjawab
  
-![Ringkasan AI bertanggungjawab dalam Pembelajaran Mesin dalam sketchnote](../../../../translated_images/ms/ml-fairness.ef296ebec6afc98a.webp)
-> Sketchnote oleh [Tomomi Imura](https://www.twitter.com/girlie_mac)
+![Ringkasan AI bertanggungjawab dalam Pembelajaran Mesin dalam bentuk nota lakaran](../../../../translated_images/ms/ml-fairness.ef296ebec6afc98a.webp)
+> Nota lakaran oleh [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Kuiz pra-ceramah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz prakuliah](https://ff-quizzes.netlify.app/en/ml/quiz/5)
  
 ## Pengenalan
 
-Dalam kurikulum ini, anda akan mula menemui bagaimana pembelajaran mesin boleh dan sedang memberi impak kepada kehidupan seharian kita. Malah sekarang, sistem dan model terlibat dalam tugas membuat keputusan harian, seperti diagnosis penjagaan kesihatan, kelulusan pinjaman atau pengesanan penipuan. Oleh itu, adalah penting supaya model-model ini berfungsi dengan baik untuk memberikan hasil yang boleh dipercayai. Sama seperti mana-mana aplikasi perisian, sistem AI mungkin gagal mencapai jangkaan atau memberikan hasil yang tidak diingini. Oleh itu, adalah penting untuk dapat memahami dan menjelaskan tingkah laku model AI.
+Dalam kurikulum ini, anda akan mula meneroka cara pembelajaran mesin memberi dan boleh memberi kesan kepada kehidupan seharian kita. Pada masa ini pun, sistem dan model terlibat dalam tugasan membuat keputusan harian seperti diagnosis penjagaan kesihatan, kelulusan pinjaman atau pengesanan penipuan. Oleh itu, penting untuk model ini berfungsi dengan baik bagi menghasilkan keputusan yang boleh dipercayai. Seperti mana-mana aplikasi perisian, sistem AI mungkin tidak memenuhi jangkaan atau menghasilkan keputusan yang tidak diingini. Itulah sebabnya kita perlu memahami dan menerangkan tingkah laku model AI. 
 
-Bayangkan apa yang boleh berlaku apabila data yang anda gunakan untuk membina model ini tidak mempunyai sesetengah demografi, seperti bangsa, jantina, pandangan politik, agama, atau mewakili demografi tersebut secara tidak seimbang. Bagaimana pula apabila output model ditafsirkan untuk memihak kepada sesetengah demografi? Apakah akibatnya kepada aplikasi? Selain itu, apa yang berlaku apabila model mempunyai hasil negatif dan membahayakan orang? Siapakah yang bertanggungjawab ke atas tingkah laku sistem AI? Ini adalah beberapa soalan yang akan kita terokai dalam kurikulum ini.
+Bayangkan perkara yang mungkin berlaku apabila data yang anda gunakan untuk membina model ini tidak merangkumi demografi tertentu, seperti kaum, jantina, pandangan politik atau agama, atau mewakili demografi tersebut secara tidak seimbang. Bagaimana pula jika output model ditafsirkan sehingga memihak kepada demografi tertentu? Apakah akibatnya terhadap aplikasi itu? Selain itu, apakah yang berlaku apabila model menghasilkan keputusan buruk yang memudaratkan orang ramai? Siapakah yang bertanggungjawab terhadap tingkah laku sistem AI? Inilah antara soalan yang akan kita terokai dalam kurikulum ini. 
 
-Dalam pelajaran ini, anda akan:
+Dalam pelajaran ini, anda akan: 
 
-- Meningkatkan kesedaran anda tentang kepentingan keadilan dalam pembelajaran mesin dan bahaya berkaitan keadilan.
-- Membiasakan diri dengan amalan meneroka outlier dan senario luar biasa untuk memastikan kebolehpercayaan dan keselamatan.
-- Memahami keperluan untuk memberdayakan semua orang dengan mereka bentuk sistem inklusif.
-- Meneroka betapa pentingnya melindungi privasi dan keselamatan data serta orang.
-- Melihat betapa pentingnya pendekatan kotak kaca untuk menjelaskan tingkah laku model AI.
-- Berhati-hati tentang bagaimana akauntabiliti adalah penting untuk membina kepercayaan dalam sistem AI.
+- Meningkatkan kesedaran tentang kepentingan keadilan dalam pembelajaran mesin dan kemudaratan berkaitan keadilan.
+- Membiasakan diri dengan amalan meneroka pencilan dan senario luar biasa bagi memastikan kebolehpercayaan dan keselamatan
+- Memahami keperluan untuk memperkasakan semua orang dengan mereka bentuk sistem inklusif
+- Meneroka betapa pentingnya melindungi privasi dan keselamatan data serta orang ramai
+- Melihat kepentingan pendekatan kotak kaca untuk menerangkan tingkah laku model AI
+- Menyedari bahawa akauntabiliti penting untuk membina kepercayaan terhadap sistem AI
 
 ## Prasyarat
 
-Sebagai prasyarat, sila ambil Jejak Pembelajaran "Prinsip AI Bertanggungjawab" dan tonton video di bawah mengenai topik ini:
+Sebagai prasyarat, sila ikuti Laluan Pembelajaran "Prinsip AI Bertanggungjawab" dan tonton video di bawah tentang topik ini:
 
-Ketahui lebih lanjut tentang AI Bertanggungjawab dengan mengikuti [Jalur Pembelajaran](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
+Ketahui lebih lanjut tentang AI Bertanggungjawab dengan mengikuti [Laluan Pembelajaran](https://docs.microsoft.com/learn/modules/responsible-ai-principles/?WT.mc_id=academic-77952-leestott)
 
-[![Pendekatan Microsoft terhadap AI Bertanggungjawab](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Pendekatan Microsoft terhadap AI Bertanggungjawab")
+[![Pendekatan Microsoft terhadap AI Bertanggungjawab](https://img.youtube.com/vi/dnC8-uUZXSc/0.jpg)](https://youtu.be/dnC8-uUZXSc "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klik imej di atas untuk video: Pendekatan Microsoft terhadap AI Bertanggungjawab
+> 🎥 Klik imej di atas untuk menonton video: Pendekatan Microsoft terhadap AI Bertanggungjawab
 
 ## Keadilan
 
-Sistem AI harus melayan semua orang dengan adil dan mengelak memberi kesan berbeza kepada kumpulan orang yang serupa. Sebagai contoh, apabila sistem AI memberikan panduan mengenai rawatan perubatan, permohonan pinjaman, atau pekerjaan, ia harus membuat cadangan yang sama kepada semua orang dengan simptom, keadaan kewangan, atau kelayakan profesional yang serupa. Setiap kita sebagai manusia membawa bias yang diwarisi yang mempengaruhi keputusan dan tindakan kita. Bias ini boleh jelas dalam data yang kita gunakan untuk melatih sistem AI. Manipulasi sebegini kadangkala berlaku tanpa sengaja. Selalunya sukar untuk sedar bila anda memperkenalkan bias dalam data.
+Sistem AI harus melayan semua orang dengan adil dan mengelakkan kesan yang berbeza terhadap kumpulan orang yang serupa. Contohnya, apabila sistem AI memberikan panduan tentang rawatan perubatan, permohonan pinjaman atau pekerjaan, sistem tersebut harus memberikan saranan yang sama kepada semua orang yang mempunyai simptom, keadaan kewangan atau kelayakan profesional yang serupa. Setiap daripada kita membawa bias yang diwarisi dan mempengaruhi keputusan serta tindakan kita. Bias ini boleh terserlah dalam data yang kita gunakan untuk melatih sistem AI. Manipulasi sebegini kadangkala berlaku tanpa disengajakan. Selalunya sukar untuk menyedari bahawa kita sedang memperkenalkan bias ke dalam data. 
 
-**“Ketidakadilan”** merangkumi kesan negatif, atau “bahaya”, kepada kumpulan orang, seperti yang ditakrifkan dari segi bangsa, jantina, umur, atau status ketidakupayaan. Bahaya berkaitan keadilan utama boleh diklasifikasikan sebagai:
+**“Ketidakadilan”** merangkumi kesan negatif atau “kemudaratan” terhadap sekumpulan orang, seperti kumpulan yang ditakrifkan berdasarkan kaum, jantina, umur atau status ketidakupayaan. Kemudaratan utama yang berkaitan dengan keadilan boleh dikelaskan sebagai: 
 
-- **Peruntukan**, jika jantina atau etnik contohnya diutamakan berbanding yang lain.
-- **Kualiti perkhidmatan**. Jika anda melatih data untuk satu senario tertentu tetapi realitinya jauh lebih kompleks, ia membawa kepada perkhidmatan yang berkualiti rendah. Contohnya, dispenser sabun tangan yang tidak dapat mengesan orang dengan kulit gelap. [Rujukan](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
-- **Penghinaan**. Mengkritik dan melabel sesuatu atau seseorang secara tidak adil. Sebagai contoh, teknologi pelabelan imej terkenal kerana melabel imej orang berkulit gelap sebagai gorila.
-- **Representasi berlebihan atau kurang**. Idea ialah bahawa kumpulan tertentu tidak dilihat dalam profesion tertentu, dan mana-mana perkhidmatan atau fungsi yang terus mempromosikan itu menyumbang kepada bahaya.
-- **Pengstereotipan**. Mengaitkan satu kumpulan dengan atribut yang telah ditetapkan. Sebagai contoh, sistem terjemahan bahasa antara Inggeris dan Turki mungkin mempunyai ketidaktepatan disebabkan perkataan dengan asosiasi stereotaip kepada jantina.
+- **Peruntukan**, contohnya, jika satu jantina atau etnik diberi keutamaan berbanding yang lain.
+- **Kualiti perkhidmatan**. Jika anda melatih data untuk satu senario tertentu sahaja sedangkan realitinya jauh lebih kompleks, perkhidmatan yang dihasilkan akan berprestasi rendah. Contohnya, dispenser sabun tangan yang nampaknya tidak dapat mengesan orang berkulit gelap. [Rujukan](https://gizmodo.com/why-cant-this-soap-dispenser-identify-dark-skin-1797931773)
+- **Pencelaan**. Mengkritik dan melabel sesuatu atau seseorang secara tidak adil. Contohnya, teknologi pelabelan imej pernah terkenal kerana tersalah melabel imej orang berkulit gelap sebagai gorila.
+- **Perwakilan berlebihan atau kurang**. Maksudnya, kumpulan tertentu tidak dilihat dalam profesion tertentu, dan mana-mana perkhidmatan atau fungsi yang terus menggalakkan keadaan itu menyumbang kepada kemudaratan.
+- **Stereotaip**. Mengaitkan sesuatu kumpulan dengan sifat yang telah ditetapkan. Contohnya, sistem terjemahan bahasa antara bahasa Inggeris dengan bahasa Turki mungkin tidak tepat disebabkan perkataan yang dikaitkan dengan stereotaip jantina.
 
-![terjemahan ke Turki](../../../../translated_images/ms/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
-> terjemahan ke Turki
+![terjemahan ke bahasa Turki](../../../../translated_images/ms/gender-bias-translate-en-tr.f185fd8822c2d437.webp)
+> terjemahan ke bahasa Turki
 
-![terjemahan kembali ke Inggeris](../../../../translated_images/ms/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
-> terjemahan kembali ke Inggeris
+![terjemahan semula ke bahasa Inggeris](../../../../translated_images/ms/gender-bias-translate-tr-en.4eee7e3cecb8c70e.webp)
+> terjemahan semula ke bahasa Inggeris
 
-Apabila mereka bentuk dan menguji sistem AI, kita perlu memastikan bahawa AI adalah adil dan tidak diprogramkan untuk membuat keputusan berat sebelah atau diskriminasi, yang juga dilarang kepada manusia. Menjamin keadilan dalam AI dan pembelajaran mesin masih merupakan cabaran sosio-teknikal yang kompleks.
+Semasa mereka bentuk dan menguji sistem AI, kita perlu memastikan AI itu adil dan tidak diprogramkan untuk membuat keputusan berat sebelah atau diskriminasi, yang juga dilarang bagi manusia. Memastikan keadilan dalam AI dan pembelajaran mesin kekal sebagai cabaran sosioteknikal yang kompleks. 
 
 ### Kebolehpercayaan dan keselamatan
 
-Untuk membina kepercayaan, sistem AI perlu boleh dipercayai, selamat, dan konsisten dalam keadaan biasa dan tidak dijangka. Penting untuk mengetahui bagaimana sistem AI akan berkelakuan dalam pelbagai situasi, terutamanya apabila mereka adalah outlier. Apabila membina solusi AI, perlu ada tumpuan yang ketara bagaimana untuk menangani pelbagai keadaan yang bakal ditemui oleh solusi AI tersebut. Contohnya, kereta memandu sendiri perlu meletakkan keselamatan orang sebagai keutamaan utama. Oleh itu, AI yang menggerakkan kereta perlu mempertimbangkan semua senario yang mungkin dihadapi oleh kereta seperti malam, ribut petir atau ribut salji, kanak-kanak berlari melintasi jalan, haiwan peliharaan, pembinaan jalan dan lain-lain. Seberapa baik sistem AI dapat menangani pelbagai keadaan dengan boleh dipercayai dan selamat mencerminkan tahap ramalan yang dipertimbangkan oleh saintis data atau pembangun AI semasa mereka bentuk atau menguji sistem tersebut.
+Untuk membina kepercayaan, sistem AI perlu boleh dipercayai, selamat dan konsisten dalam keadaan biasa mahupun tidak dijangka. Penting untuk mengetahui tingkah laku sistem AI dalam pelbagai situasi, terutamanya apabila berdepan pencilan. Semasa membina penyelesaian AI, kita perlu memberikan tumpuan yang besar kepada cara mengendalikan pelbagai keadaan yang mungkin dihadapi oleh penyelesaian AI tersebut. Contohnya, kereta pandu sendiri perlu mengutamakan keselamatan orang ramai. Oleh itu, AI yang menggerakkan kereta itu perlu mengambil kira semua senario yang mungkin dihadapi, seperti waktu malam, ribut petir atau ribut salji, kanak-kanak yang berlari melintas jalan, haiwan peliharaan, kerja pembinaan jalan dan sebagainya. Keupayaan sistem AI mengendalikan pelbagai keadaan dengan boleh dipercayai dan selamat mencerminkan sejauh mana saintis data atau pembangun AI menjangkakan keadaan tersebut semasa mereka bentuk atau menguji sistem.  
 
-> [🎥 Klik di sini untuk video: Kebolehpercayaan dan keselamatan dalam AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
+> [🎥 Klik di sini untuk menonton video: Kebolehpercayaan dan keselamatan dalam AI](https://www.microsoft.com/videoplayer/embed/RE4vvIl)
 
-### Inklusif
+### Keterangkuman
 
-Sistem AI harus direka untuk melibatkan dan memberdayakan semua orang. Apabila mereka bentuk dan melaksanakan sistem AI, saintis data dan pembangun AI mengenal pasti dan mengatasi halangan dalam sistem yang boleh secara tidak sengaja mengecualikan orang. Contohnya, terdapat 1 bilion orang dengan kecacatan di seluruh dunia. Dengan kemajuan AI, mereka dapat mengakses pelbagai maklumat dan peluang dengan lebih mudah dalam kehidupan seharian mereka. Dengan mengatasi halangan tersebut, ia mencipta peluang untuk berinovasi dan membangunkan produk AI dengan pengalaman yang lebih baik yang memberi manfaat kepada semua orang.
+Sistem AI harus direka bentuk untuk melibatkan dan memperkasakan semua orang. Semasa mereka bentuk dan melaksanakan sistem AI, saintis data dan pembangun AI mengenal pasti serta menangani halangan berpotensi dalam sistem yang mungkin secara tidak sengaja mengecualikan orang. Contohnya, terdapat 1 bilion orang kurang upaya di seluruh dunia. Dengan kemajuan AI, mereka boleh mengakses pelbagai maklumat dan peluang dengan lebih mudah dalam kehidupan seharian. Dengan menangani halangan ini, kita mewujudkan peluang untuk berinovasi dan membangunkan produk AI dengan pengalaman lebih baik yang memberi manfaat kepada semua orang. 
 
-> [🎥 Klik di sini untuk video: Inklusif dalam AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
+> [🎥 Klik di sini untuk menonton video: Keterangkuman dalam AI](https://www.microsoft.com/videoplayer/embed/RE4vl9v)
 
-### Keselamatan dan privasi
+### Keselamatan dan privasi 
 
-Sistem AI harus selamat dan menghormati privasi orang. Orang kurang percaya pada sistem yang meletakkan privasi, maklumat, atau nyawa mereka berisiko. Apabila melatih model pembelajaran mesin, kita bergantung pada data untuk menghasilkan keputusan terbaik. Dalam melakukannya, asal usul data dan integritinya mesti dipertimbangkan. Contohnya, adakah data dihantar oleh pengguna atau tersedia secara umum? Seterusnya, semasa bekerja dengan data, adalah penting untuk membangunkan sistem AI yang dapat melindungi maklumat sulit dan menahan serangan. Apabila AI menjadi lebih meluas, melindungi privasi dan mengamankan maklumat penting peribadi dan perniagaan menjadi semakin kritikal dan kompleks. Isu privasi dan keselamatan data memerlukan perhatian yang sangat khusus kerana akses kepada data adalah penting untuk sistem AI membuat ramalan dan keputusan yang tepat dan bermaklumat mengenai orang.
+Sistem AI harus selamat dan menghormati privasi orang ramai. Orang ramai kurang mempercayai sistem yang membahayakan privasi, maklumat atau nyawa mereka. Semasa melatih model pembelajaran mesin, kita bergantung pada data untuk menghasilkan keputusan terbaik. Dalam proses ini, asal usul dan integriti data perlu dipertimbangkan. Contohnya, adakah data itu diserahkan oleh pengguna atau tersedia secara umum? Seterusnya, semasa mengendalikan data, penting untuk membangunkan sistem AI yang dapat melindungi maklumat sulit dan menahan serangan. Apabila AI semakin meluas digunakan, perlindungan privasi serta keselamatan maklumat peribadi dan perniagaan yang penting menjadi semakin kritikal dan kompleks. Isu privasi dan keselamatan data memerlukan perhatian yang khusus dalam AI kerana akses kepada data penting agar sistem AI dapat membuat ramalan dan keputusan yang tepat serta bermaklumat tentang orang ramai. 
 
-> [🎥 Klik di sini untuk video: Keselamatan dalam AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klik di sini untuk menonton video: Keselamatan dalam AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Sebagai sebuah industri, kita telah membuat kemajuan ketara dalam Privasi & keselamatan, yang secara signifikan dipacu oleh peraturan seperti GDPR (Peraturan Perlindungan Data Umum).
-- Namun dengan sistem AI, kita mesti mengakui ketegangan antara keperluan untuk lebih banyak data peribadi untuk menjadikan sistem lebih peribadi dan berkesan – dan privasi.
-- Sama seperti apabila komputer bersambung dengan internet diperkenalkan, kita juga menyaksikan peningkatan besar dalam bilangan isu keselamatan yang berkaitan dengan AI.
-- Pada masa yang sama, kita telah melihat AI digunakan untuk meningkatkan keselamatan. Contohnya, kebanyakan pengimbas anti-virus moden hari ini dikuasakan oleh heuristik AI.
-- Kita perlu memastikan bahawa proses Sains Data kita bersatu padu secara harmoni dengan amalan privasi dan keselamatan terkini.
+- Sebagai sebuah industri, kita telah mencapai kemajuan yang ketara dalam privasi dan keselamatan, yang banyak didorong oleh peraturan seperti GDPR (Peraturan Perlindungan Data Umum). 
+- Namun begitu, dengan sistem AI kita perlu mengakui wujudnya ketegangan antara keperluan untuk mendapatkan lebih banyak data peribadi demi menjadikan sistem lebih peribadi dan berkesan dengan privasi. 
+- Seperti yang berlaku ketika komputer bersambung dengan internet mula diperkenalkan, kita juga menyaksikan peningkatan besar dalam bilangan isu keselamatan yang berkaitan dengan AI. 
+- Pada masa yang sama, kita melihat AI digunakan untuk meningkatkan keselamatan. Contohnya, kebanyakan pengimbas antivirus moden kini menggunakan heuristik AI. 
+- Kita perlu memastikan proses Sains Data kita diselaraskan secara harmoni dengan amalan privasi dan keselamatan terkini. 
 
 
 ### Ketelusan
-Sistem AI harus boleh difahami. Bahagian penting dalam ketelusan adalah menerangkan tingkah laku sistem AI dan komponennya. Meningkatkan pemahaman tentang sistem AI memerlukan agar pihak berkepentingan memahami bagaimana dan mengapa sistem berfungsi supaya mereka boleh mengenalpasti isu prestasi, kebimbangan keselamatan dan privasi, bias, amalan pengecualian, atau hasil yang tidak diingini. Kami juga percaya bahawa mereka yang menggunakan sistem AI harus jujur dan terbuka tentang bila, mengapa, dan bagaimana mereka memilih untuk menggunakannya. Serta had sistem yang mereka gunakan. Contohnya, jika sebuah bank menggunakan sistem AI untuk menyokong keputusan pinjaman pengguna, adalah penting untuk meneliti hasil dan memahami data mana yang mempengaruhi cadangan sistem. Kerajaan mula mengawal AI merentasi industri, jadi saintis data dan organisasi mesti menjelaskan sama ada sistem AI memenuhi keperluan peraturan, terutamanya apabila terdapat hasil yang tidak diingini.
+Sistem AI harus mudah difahami. Bahagian penting dalam ketelusan ialah menerangkan tingkah laku sistem AI dan komponennya. Untuk meningkatkan pemahaman tentang sistem AI, pihak berkepentingan perlu memahami cara dan sebab sistem itu berfungsi supaya mereka dapat mengenal pasti kemungkinan isu prestasi, kebimbangan keselamatan dan privasi, bias, amalan pengecualian atau hasil yang tidak diingini. Kami juga percaya bahawa pengguna sistem AI harus berterus terang dan memberikan maklumat yang jelas tentang masa, sebab dan cara mereka memilih untuk menggunakannya, serta batasan sistem yang digunakan. Contohnya, jika bank menggunakan sistem AI untuk membantu membuat keputusan pemberian pinjaman kepada pengguna, penting untuk meneliti hasilnya dan memahami data yang mempengaruhi saranan sistem tersebut. Kerajaan mula mengawal selia AI merentas industri, jadi saintis data dan organisasi mesti menjelaskan sama ada sistem AI memenuhi keperluan kawal selia, terutamanya apabila hasilnya tidak diingini. 
 
-> [🎥 Klik di sini untuk video: Ketelusan dalam AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
+> [🎥 Klik di sini untuk menonton video: Ketelusan dalam AI](https://www.microsoft.com/videoplayer/embed/RE4voJF)
 
-- Kerana sistem AI sangat kompleks, sukar untuk memahami bagaimana ia berfungsi dan mentafsirkan hasilnya.
-- Kekurangan pemahaman ini mempengaruhi cara sistem ini diurus, dioperasikan, dan didokumentasikan.
-- Kekurangan pemahaman ini yang lebih penting mempengaruhi keputusan yang dibuat menggunakan hasil yang dihasilkan oleh sistem ini.
+- Oleh sebab sistem AI begitu kompleks, sukar untuk memahami cara sistem itu berfungsi dan mentafsir hasilnya. 
+- Kekurangan pemahaman ini mempengaruhi cara sistem tersebut diurus, dioperasikan dan didokumenkan. 
+- Lebih penting lagi, kekurangan pemahaman ini mempengaruhi keputusan yang dibuat berdasarkan hasil yang dihasilkan oleh sistem tersebut. 
 
-### Akauntabiliti
+### Akauntabiliti 
  
-Orang yang mereka bentuk dan melaksanakan sistem AI mesti bertanggungjawab terhadap bagaimana sistem mereka beroperasi. Keperluan akauntabiliti adalah sangat penting terutamanya dengan teknologi penggunaan sensitif seperti pengecaman wajah. Baru-baru ini, terdapat permintaan yang semakin meningkat untuk teknologi pengecaman wajah, terutamanya daripada organisasi penguatkuasaan undang-undang yang melihat potensi teknologi tersebut dalam kegunaan seperti mencari kanak-kanak hilang. Walau bagaimanapun, teknologi ini berpotensi digunakan oleh kerajaan untuk meletakkan kebebasan asas warganegara mereka berisiko dengan, sebagai contoh, membenarkan pengawasan berterusan individu tertentu. Oleh itu, saintis data dan organisasi perlu bertanggungjawab terhadap bagaimana sistem AI mereka memberi impak kepada individu atau masyarakat.
+Pihak yang mereka bentuk dan menggunakan sistem AI mesti bertanggungjawab terhadap cara sistem mereka beroperasi. Keperluan akauntabiliti amat penting bagi teknologi yang digunakan dalam situasi sensitif seperti pengecaman wajah. Baru-baru ini, permintaan terhadap teknologi pengecaman wajah semakin meningkat, terutamanya daripada organisasi penguatkuasaan undang-undang yang melihat potensi teknologi ini untuk kegunaan seperti mencari kanak-kanak yang hilang. Namun, teknologi ini berpotensi digunakan oleh kerajaan untuk membahayakan kebebasan asasi rakyatnya, contohnya dengan membolehkan pengawasan berterusan terhadap individu tertentu. Oleh itu, saintis data dan organisasi perlu bertanggungjawab terhadap kesan sistem AI mereka terhadap individu atau masyarakat.
 
-[![Penyelidik AI Terkemuka Memberi Amaran tentang Pengawasan Massa Melalui Pengecaman Wajah](../../../../translated_images/ms/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Pendekatan Microsoft terhadap AI Bertanggungjawab")
+[![Penyelidik AI Terkemuka Memberi Amaran tentang Pengawasan Besar-besaran melalui Pengecaman Wajah](../../../../translated_images/ms/accountability.41d8c0f4b85b6231.webp)](https://www.youtube.com/watch?v=Wldt8P5V6D0 "Microsoft's Approach to Responsible AI")
 
-> 🎥 Klik imej di atas untuk video: Amaran pengawasan massa melalui pengecaman wajah
+> 🎥 Klik imej di atas untuk menonton video: Amaran tentang Pengawasan Besar-besaran melalui Pengecaman Wajah 
 
-Akhirnya salah satu soalan terbesar untuk generasi kita, sebagai generasi pertama yang membawa AI ke masyarakat, adalah bagaimana memastikan komputer akan kekal bertanggungjawab kepada manusia dan bagaimana memastikan orang yang mereka bentuk komputer kekal bertanggungjawab kepada semua orang lain.
+Akhir sekali, antara persoalan terbesar bagi generasi kita—generasi pertama yang membawa AI ke dalam masyarakat—ialah cara memastikan komputer terus bertanggungjawab kepada manusia dan cara memastikan mereka yang mereka bentuk komputer bertanggungjawab kepada orang lain.
 
-## Penilaian impak
+## Penilaian impak 
 
-Sebelum melatih model pembelajaran mesin, adalah penting untuk menjalankan penilaian impak untuk memahami tujuan sistem AI; apa kegunaan yang dimaksudkan; di mana ia akan digunakan; dan siapa yang akan berinteraksi dengan sistem tersebut. Ini membantu penilai atau penguji sistem untuk mengetahui faktor yang perlu diambil kira apabila mengenal pasti potensi risiko dan akibat yang dijangkakan.
+Sebelum melatih model pembelajaran mesin, penting untuk menjalankan penilaian impak bagi memahami tujuan sistem AI; kegunaan yang dimaksudkan; tempat sistem itu akan digunakan; dan pihak yang akan berinteraksi dengannya. Perkara ini berguna untuk membantu penilai(atau) penguji yang menilai sistem memahami faktor yang perlu dipertimbangkan semasa mengenal pasti potensi risiko dan kesan yang dijangkakan.
 
-Berikut adalah kawasan tumpuan apabila menjalankan penilaian impak:
+Berikut ialah bidang yang perlu ditumpukan semasa menjalankan penilaian impak:
 
-* **Kesan buruk kepada individu**. Menyedari sebarang sekatan atau keperluan, penggunaan tidak disokong atau sebarang had yang diketahui yang menghalang prestasi sistem adalah penting untuk memastikan sistem tidak digunakan dengan cara yang boleh membahayakan individu.
-* **Keperluan data**. Memperoleh pemahaman tentang bagaimana dan di mana sistem akan menggunakan data membenarkan penilai meneroka sebarang keperluan data yang perlu diambil perhatian (contohnya, peraturan data GDPR atau HIPAA). Selain itu, periksa sama ada sumber atau kuantiti data mencukupi untuk latihan.
-* **Ringkasan impak**. Kumpul senarai potensi bahaya yang boleh timbul daripada menggunakan sistem. Sepanjang kitaran hayat ML, semak sama ada isu yang dikenal pasti telah dikurangkan atau diatasi.
-* **Matlamat yang terpakai** untuk setiap enam prinsip teras. Nilai sama ada matlamat dari setiap prinsip tercapai dan jika terdapat sebarang kekurangan.
-
-
-## Pengesan ralat dengan AI bertanggungjawab
-
-Serupa dengan mengesan ralat aplikasi perisian, mengesan ralat sistem AI adalah proses perlu untuk mengenal pasti dan menyelesaikan isu dalam sistem. Terdapat banyak faktor yang boleh menyebabkan model tidak berprestasi seperti yang dijangka atau bertanggungjawab. Kebanyakan metrik prestasi model tradisional adalah agregat kuantitatif bagi prestasi model, yang tidak mencukupi untuk menganalisis bagaimana model melanggar prinsip AI bertanggungjawab. Selain itu, model pembelajaran mesin adalah kotak hitam yang menyukarkan untuk memahami apa yang mendorong hasilnya atau memberikan penjelasan apabila ia melakukan kesilapan. Kemudian dalam kursus ini, kita akan belajar bagaimana menggunakan papan pemuka AI Bertanggungjawab untuk membantu mengesan ralat sistem AI. Papan pemuka memberikan alat holistik untuk saintis data dan pembangun AI untuk melaksanakan:
-
-* **Analisis ralat**. Untuk mengenal pasti taburan ralat model yang boleh menjejaskan keadilan atau kebolehpercayaan sistem.
-* **Gambaran keseluruhan model**. Untuk menemui di mana terdapat perbezaan dalam prestasi model merentasi kohort data.
-* **Analisis data**. Untuk memahami taburan data dan mengenal pasti sebarang bias potensi dalam data yang boleh membawa kepada isu keadilan, inklusif, dan kebolehpercayaan.
-* **Interpretabiliti model**. Untuk memahami apa yang mempengaruhi atau memberi kesan kepada ramalan model. Ini membantu menjelaskan tingkah laku model, yang penting untuk ketelusan dan akauntabiliti.
+* **Kesan buruk terhadap individu**.  Kesedaran tentang sebarang sekatan atau keperluan, penggunaan yang tidak disokong atau batasan diketahui yang menjejaskan prestasi sistem amat penting bagi memastikan sistem itu tidak digunakan dengan cara yang boleh memudaratkan individu.
+* **Keperluan data**.  Memahami cara dan tempat sistem akan menggunakan data membolehkan penilai meneliti sebarang keperluan data yang perlu anda ambil kira (cth., peraturan data GDPR atau HIPAA). Selain itu, teliti sama ada sumber atau jumlah data mencukupi untuk latihan.
+* **Ringkasan impak**.  Kumpulkan senarai potensi kemudaratan yang mungkin timbul daripada penggunaan sistem. Sepanjang kitar hayat ML, semak sama ada isu yang dikenal pasti telah dikurangkan atau ditangani.
+* **Matlamat yang berkenaan** bagi setiap satu daripada enam prinsip teras. Nilai sama ada matlamat setiap prinsip telah dicapai dan sama ada terdapat jurang.
 
 
-## 🚀 Cabaran
+## Penyahpepijatan dengan AI bertanggungjawab  
+
+Seperti penyahpepijatan aplikasi perisian, penyahpepijatan sistem AI ialah proses yang perlu dilakukan untuk mengenal pasti dan menyelesaikan isu dalam sistem. Terdapat banyak faktor yang boleh menyebabkan model tidak berprestasi seperti yang dijangkakan atau tidak beroperasi secara bertanggungjawab. Kebanyakan metrik prestasi model tradisional ialah agregat kuantitatif prestasi model, yang tidak mencukupi untuk menganalisis cara model melanggar prinsip AI bertanggungjawab. Selain itu, model pembelajaran mesin ialah kotak hitam yang menyukarkan kita memahami perkara yang mendorong hasilnya atau memberikan penjelasan apabila model melakukan kesilapan. Kemudian dalam kursus ini, kita akan mempelajari cara menggunakan papan pemuka AI Bertanggungjawab untuk membantu menyahpepijat sistem AI. Papan pemuka ini menyediakan alat menyeluruh untuk saintis data dan pembangun AI melaksanakan:
+
+* **Analisis ralat**.  Mengenal pasti taburan ralat model yang boleh menjejaskan keadilan atau kebolehpercayaan sistem.
+* **Gambaran keseluruhan model**. Menemui jurang prestasi model merentas kelompok data.
+* **Analisis data**.  Memahami taburan data dan mengenal pasti sebarang potensi bias dalam data yang boleh menyebabkan isu keadilan, keterangkuman dan kebolehpercayaan.
+* **Kebolehjelasan model**. Memahami perkara yang mempengaruhi ramalan model. Ini membantu menerangkan tingkah laku model, yang penting untuk ketelusan dan akauntabiliti.
+
+
+## 🚀 Cabaran 
  
-Untuk mengelakkan bahaya daripada diperkenalkan pada mulanya, kita harus:
+Untuk mengelakkan kemudaratan daripada berlaku sejak awal, kita harus: 
 
-- mempunyai kepelbagaian latar belakang dan perspektif dalam kalangan orang yang bekerja pada sistem
-- melabur dalam set data yang mencerminkan kepelbagaian masyarakat kita
-- membangunkan kaedah yang lebih baik sepanjang kitaran hayat pembelajaran mesin untuk mengesan dan membetulkan AI yang tidak bertanggungjawab apabila ia berlaku
+- memastikan orang yang mengusahakan sistem mempunyai latar belakang dan perspektif yang pelbagai 
+- melabur dalam set data yang mencerminkan kepelbagaian masyarakat kita 
+- membangunkan kaedah yang lebih baik sepanjang kitar hayat pembelajaran mesin untuk mengesan dan membetulkan AI yang tidak bertanggungjawab apabila perkara itu berlaku 
 
-Fikirkan tentang senario kehidupan sebenar di mana ketidakpercayaan model jelas semasa pembinaan model dan penggunaannya. Apa lagi yang harus kita pertimbangkan?
+Fikirkan senario kehidupan sebenar yang menunjukkan ketidakbolehpercayaan model semasa pembinaan dan penggunaan model. Apakah lagi yang patut kita pertimbangkan? 
 
-## [Kuiz pasca-ceramah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz pascakuliahan](https://ff-quizzes.netlify.app/en/ml/quiz/6)
 
-## Ulasan & Kajian Kendiri
+## Ulasan dan Pembelajaran Kendiri 
  
-Dalam pelajaran ini, anda telah mempelajari beberapa asas konsep keadilan dan ketidakadilan dalam pembelajaran mesin.
+Dalam pelajaran ini, anda telah mempelajari beberapa asas konsep keadilan dan ketidakadilan dalam pembelajaran mesin.  
  
-Tonton bengkel ini untuk menyelami lebih dalam topik:
+Tonton bengkel ini untuk mendalami topik tersebut: 
 
-- Dalam mengejar AI bertanggungjawab: Membawa prinsip ke amalan oleh Besmira Nushi, Mehrnoosh Sameki dan Amit Sharma
+- Usaha mencapai AI bertanggungjawab: Menerapkan prinsip dalam amalan oleh Besmira Nushi, Mehrnoosh Sameki dan Amit Sharma
 
-[![Kotak Alat AI Bertanggungjawab: Rangka kerja sumber terbuka untuk membina AI bertanggungjawab](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "Kotak Alat RAI: Rangka kerja sumber terbuka untuk membina AI bertanggungjawab")
+[![Responsible AI Toolbox: Rangka kerja sumber terbuka untuk membina AI yang bertanggungjawab](https://img.youtube.com/vi/tGgJCrA-MZU/0.jpg)](https://www.youtube.com/watch?v=tGgJCrA-MZU "RAI Toolbox: An open-source framework for building responsible AI")
 
-> 🎥 Klik imej di atas untuk video: Kotak Alat RAI: Rangka kerja sumber terbuka untuk membina AI bertanggungjawab oleh Besmira Nushi, Mehrnoosh Sameki, dan Amit Sharma
+> 🎥 Klik imej di atas untuk menonton video: RAI Toolbox: Rangka kerja sumber terbuka untuk membina AI yang bertanggungjawab oleh Besmira Nushi, Mehrnoosh Sameki dan Amit Sharma
 
-Juga, baca:
+Baca juga: 
 
-- Pusat sumber RAI Microsoft: [Sumber AI Bertanggungjawab – Microsoft AI](https://www.microsoft.com/ai/responsible-ai-resources?activetab=pivot1%3aprimaryr4)
+- Pusat sumber RAI Microsoft: [Sumber AI yang Bertanggungjawab – Microsoft AI](https://www.microsoft.com/en-us/ai/tools-practices)
 
-- Kumpulan penyelidikan FATE Microsoft: [FATE: Keadilan, Akauntabiliti, Ketelusan, dan Etika dalam AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/)
+- Kumpulan penyelidikan FATE Microsoft: [FATE: Keadilan, Akauntabiliti, Ketelusan dan Etika dalam AI - Microsoft Research](https://www.microsoft.com/research/theme/fate/) 
 
-Kotak Alat RAI:
+RAI Toolbox: 
 
-- [Repositori GitHub Kotak Alat AI Bertanggungjawab](https://github.com/microsoft/responsible-ai-toolbox)
+- [Repositori GitHub Responsible AI Toolbox](https://github.com/microsoft/responsible-ai-toolbox)
 
-Baca mengenai alat Azure Machine Learning untuk memastikan keadilan:
+Baca tentang alatan Azure Machine Learning untuk memastikan keadilan:
 
-- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott)
+- [Azure Machine Learning](https://docs.microsoft.com/azure/machine-learning/concept-fairness-ml?WT.mc_id=academic-77952-leestott) 
 
 ## Tugasan
 
-[Terokai Kotak Alat RAI](assignment.md)
+[Terokai RAI Toolbox](assignment.md)
 
 ---
 

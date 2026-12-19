@@ -1,59 +1,59 @@
-# Pengenalan kepada klasifikasi
+# Pengenalan kepada pengelasan
 
-Dalam empat pelajaran ini, anda akan meneroka fokus asas pembelajaran mesin klasik - _klasifikasi_. Kita akan menggunakan pelbagai algoritma klasifikasi dengan dataset tentang semua masakan hebat dari Asia dan India. Semoga anda lapar!
+Dalam empat pelajaran ini, anda akan meneroka fokus asas pembelajaran mesin klasik - _pengelasan_. Kita akan membincangkan penggunaan pelbagai algoritma pengelasan dengan set data tentang pelbagai masakan hebat dari Asia dan India. Semoga anda berselera!
 
-![hanya secubit!](../../../../4-Classification/1-Introduction/images/pinch.png)
+![secubit sahaja!](../../../../translated_images/ms/pinch.1b035ec9ba7e0d40.webp)
 
 > Raikan masakan pan-Asia dalam pelajaran ini! Imej oleh [Jen Looper](https://twitter.com/jenlooper)
 
-Klasifikasi adalah satu bentuk [pembelajaran terkawal](https://wikipedia.org/wiki/Supervised_learning) yang mempunyai banyak persamaan dengan teknik regresi. Jika pembelajaran mesin berkaitan dengan meramalkan nilai atau nama sesuatu menggunakan dataset, maka klasifikasi biasanya terbahagi kepada dua kumpulan: _klasifikasi binari_ dan _klasifikasi pelbagai kelas_.
+Pengelasan ialah satu bentuk [pembelajaran terselia](https://wikipedia.org/wiki/Supervised_learning) yang mempunyai banyak persamaan dengan teknik regresi. Jika pembelajaran mesin berkaitan dengan ramalan nilai atau nama bagi sesuatu menggunakan set data, pengelasan biasanya terbahagi kepada dua kumpulan: _pengelasan binari_ dan _pengelasan berbilang kelas_.
 
-[![Pengenalan kepada klasifikasi](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Pengenalan kepada klasifikasi")
+[![Pengenalan kepada pengelasan](https://img.youtube.com/vi/eg8DJYwdMyg/0.jpg)](https://youtu.be/eg8DJYwdMyg "Introduction to classification")
 
-> 🎥 Klik imej di atas untuk video: John Guttag dari MIT memperkenalkan klasifikasi
+> 🎥 Klik imej di atas untuk menonton video: John Guttag dari MIT memperkenalkan pengelasan
 
 Ingat:
 
-- **Regresi linear** membantu anda meramalkan hubungan antara pemboleh ubah dan membuat ramalan tepat tentang di mana titik data baru akan berada dalam hubungan dengan garis tersebut. Sebagai contoh, anda boleh meramalkan _berapa harga labu pada bulan September berbanding Disember_.
-- **Regresi logistik** membantu anda menemui "kategori binari": pada titik harga ini, _adakah labu ini berwarna oren atau tidak-oren_?
+- **Regresi linear** membantu anda meramalkan hubungan antara pemboleh ubah dan membuat ramalan tepat tentang kedudukan titik data baharu berbanding garis tersebut. Jadi, anda boleh meramalkan _berapa harga labu pada bulan September berbanding bulan Disember_, sebagai contoh.
+- **Regresi logistik** membantu anda mengenal pasti “kategori binari”: pada titik harga ini, _adakah labu ini berwarna jingga atau bukan jingga_?
 
-Klasifikasi menggunakan pelbagai algoritma untuk menentukan cara lain dalam menentukan label atau kelas titik data. Mari kita bekerja dengan data masakan ini untuk melihat sama ada, dengan memerhatikan sekumpulan bahan, kita boleh menentukan asal-usul masakannya.
+Pengelasan menggunakan pelbagai algoritma untuk menentukan cara lain bagi mengenal pasti label atau kelas sesuatu titik data. Mari kita gunakan data masakan ini untuk melihat sama ada kita boleh menentukan asal masakannya dengan memerhatikan sekumpulan bahan.
 
-## [Kuiz pra-pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/19)
 
 > ### [Pelajaran ini tersedia dalam R!](../../../../4-Classification/1-Introduction/solution/R/lesson_10.html)
 
 ### Pengenalan
 
-Klasifikasi adalah salah satu aktiviti asas bagi penyelidik pembelajaran mesin dan saintis data. Daripada klasifikasi asas nilai binari ("adakah e-mel ini spam atau tidak?"), kepada klasifikasi imej kompleks dan segmentasi menggunakan penglihatan komputer, sentiasa berguna untuk dapat menyusun data ke dalam kelas dan bertanya soalan mengenainya.
+Pengelasan ialah salah satu aktiviti asas penyelidik pembelajaran mesin dan saintis data. Daripada pengelasan nilai binari yang ringkas (“adakah e-mel ini spam atau bukan?”), hingga pengelasan dan pembahagian imej yang kompleks menggunakan penglihatan komputer, keupayaan mengisih data ke dalam kelas dan mengajukan soalan mengenainya sentiasa berguna.
 
-Untuk menyatakan proses ini dengan cara yang lebih saintifik, kaedah klasifikasi anda mencipta model ramalan yang membolehkan anda memetakan hubungan antara pemboleh ubah input kepada pemboleh ubah output.
+Secara lebih saintifik, kaedah pengelasan anda mencipta model ramalan yang membolehkan anda memetakan hubungan antara pemboleh ubah input dengan pemboleh ubah output.
 
-![klasifikasi binari vs. pelbagai kelas](../../../../4-Classification/1-Introduction/images/binary-multiclass.png)
+![pengelasan binari berbanding berbilang kelas](../../../../translated_images/ms/binary-multiclass.b56d0c86c81105a6.webp)
 
-> Masalah binari vs. pelbagai kelas untuk algoritma klasifikasi. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
+> Masalah binari berbanding berbilang kelas yang perlu ditangani oleh algoritma pengelasan. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
 
-Sebelum memulakan proses membersihkan data, memvisualisasikannya, dan menyediakan data untuk tugas ML kita, mari kita belajar sedikit tentang pelbagai cara pembelajaran mesin boleh digunakan untuk mengklasifikasikan data.
+Sebelum memulakan proses membersihkan, menggambarkan dan menyediakan data kita untuk tugasan pembelajaran mesin, mari kita pelajari sedikit tentang pelbagai cara pembelajaran mesin boleh digunakan untuk mengelaskan data.
 
-Berasal daripada [statistik](https://wikipedia.org/wiki/Statistical_classification), klasifikasi menggunakan pembelajaran mesin klasik menggunakan ciri-ciri seperti `smoker`, `weight`, dan `age` untuk menentukan _kemungkinan menghidap penyakit X_. Sebagai teknik pembelajaran terkawal yang serupa dengan latihan regresi yang anda lakukan sebelum ini, data anda dilabelkan dan algoritma ML menggunakan label tersebut untuk mengklasifikasikan dan meramalkan kelas (atau 'ciri') dataset dan menetapkannya kepada kumpulan atau hasil.
+Berasaskan [statistik](https://wikipedia.org/wiki/Statistical_classification), pengelasan menggunakan pembelajaran mesin klasik menggunakan ciri-ciri seperti `smoker`, `weight`, dan `age` untuk menentukan _kemungkinan menghidap penyakit X_. Sebagai teknik pembelajaran terselia yang serupa dengan latihan regresi yang anda lakukan sebelum ini, data anda dilabelkan dan algoritma pembelajaran mesin menggunakan label tersebut untuk mengelaskan serta meramalkan kelas (atau 'ciri') dalam set data dan menetapkannya kepada kumpulan atau hasil.
 
-✅ Luangkan masa untuk membayangkan dataset tentang masakan. Apakah yang boleh dijawab oleh model pelbagai kelas? Apakah yang boleh dijawab oleh model binari? Bagaimana jika anda ingin menentukan sama ada sesuatu masakan cenderung menggunakan fenugreek? Bagaimana jika anda ingin melihat sama ada, dengan kehadiran beg runcit penuh dengan bunga lawang, artichoke, kembang kol, dan lobak pedas, anda boleh mencipta hidangan India yang tipikal?
+✅ Luangkan masa untuk membayangkan set data tentang masakan. Apakah yang boleh dijawab oleh model berbilang kelas? Apakah yang boleh dijawab oleh model binari? Bagaimana pula jika anda ingin menentukan sama ada sesuatu masakan berkemungkinan menggunakan halba? Bagaimana jika anda ingin melihat sama ada anda boleh menyediakan hidangan tipikal India dengan sebungkus barangan runcit berisi bunga lawang, articok, kubis bunga dan lobak pedas?
 
-[![Bakul misteri yang gila](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Bakul misteri yang gila")
+[![Bakul misteri yang mengelirukan](https://img.youtube.com/vi/GuTeDbaNoEU/0.jpg)](https://youtu.be/GuTeDbaNoEU "Crazy mystery baskets")
 
-> 🎥 Klik imej di atas untuk video. Premis utama rancangan 'Chopped' adalah 'bakul misteri' di mana chef perlu membuat hidangan daripada pilihan bahan yang rawak. Pasti model ML akan membantu!
+> 🎥 Klik imej di atas untuk menonton video. Keseluruhan konsep rancangan 'Chopped' ialah 'bakul misteri', yang mengharuskan cef menyediakan hidangan daripada pilihan bahan yang rawak. Tentu sekali model pembelajaran mesin dapat membantu!
 
-## Hello 'classifier'
+## Helo, “pengelas”
 
-Soalan yang ingin kita tanyakan kepada dataset masakan ini sebenarnya adalah soalan **pelbagai kelas**, kerana kita mempunyai beberapa kemungkinan masakan kebangsaan untuk diterokai. Berdasarkan sekumpulan bahan, kelas mana daripada banyak kelas ini yang sesuai dengan data?
+Soalan yang ingin kita ajukan tentang set data masakan ini sebenarnya ialah soalan **berbilang kelas**, kerana kita mempunyai beberapa masakan kebangsaan yang berpotensi untuk digunakan. Dengan sekumpulan bahan, kelas manakah antara kelas yang ada ini sepadan dengan data tersebut?
 
-Scikit-learn menawarkan beberapa algoritma berbeza untuk digunakan bagi mengklasifikasikan data, bergantung kepada jenis masalah yang ingin anda selesaikan. Dalam dua pelajaran seterusnya, anda akan belajar tentang beberapa algoritma ini.
+Scikit-learn menawarkan beberapa algoritma berbeza untuk mengelaskan data, bergantung pada jenis masalah yang ingin anda selesaikan. Dalam dua pelajaran seterusnya, anda akan mempelajari beberapa algoritma ini.
 
 ## Latihan - bersihkan dan seimbangkan data anda
 
-Tugas pertama sebelum memulakan projek ini adalah membersihkan dan **menyeimbangkan** data anda untuk mendapatkan hasil yang lebih baik. Mulakan dengan fail kosong _notebook.ipynb_ dalam root folder ini.
+Tugas pertama sebelum memulakan projek ini ialah membersihkan data anda dan meneroka cara **mengimbangkannya** Mulakan dengan fail kosong _notebook.ipynb_ dalam folder akar ini.
 
-Perkara pertama yang perlu dipasang ialah [imblearn](https://imbalanced-learn.org/stable/). Ini adalah pakej Scikit-learn yang akan membolehkan anda menyeimbangkan data dengan lebih baik (anda akan belajar lebih lanjut tentang tugas ini sebentar lagi).
+Perkara pertama yang perlu dipasang ialah [imblearn](https://imbalanced-learn.org/stable/). Ini ialah pakej Scikit-learn yang membolehkan anda mengimbangkan data dengan lebih baik (anda akan mempelajari lebih lanjut tentang tugas ini sebentar lagi).
 
 1. Untuk memasang `imblearn`, jalankan `pip install`, seperti berikut:
 
@@ -61,7 +61,7 @@ Perkara pertama yang perlu dipasang ialah [imblearn](https://imbalanced-learn.or
     pip install imblearn
     ```
 
-1. Import pakej yang anda perlukan untuk mengimport data anda dan memvisualisasikannya, juga import `SMOTE` daripada `imblearn`.
+1. Import pakej yang diperlukan untuk mengimport dan menggambarkan data anda; import juga `SMOTE` daripada `imblearn`.
 
     ```python
     import pandas as pd
@@ -71,17 +71,17 @@ Perkara pertama yang perlu dipasang ialah [imblearn](https://imbalanced-learn.or
     from imblearn.over_sampling import SMOTE
     ```
 
-    Sekarang anda sudah bersedia untuk membaca dan mengimport data seterusnya.
+    Kini anda sudah bersedia untuk membaca dan mengimport data seterusnya.
 
-1. Tugas seterusnya adalah mengimport data:
+1. Tugas seterusnya ialah mengimport data:
 
     ```python
     df  = pd.read_csv('../data/cuisines.csv')
     ```
 
-   Menggunakan `read_csv()` akan membaca kandungan fail csv _cusines.csv_ dan meletakkannya dalam pemboleh ubah `df`.
+   Dengan menggunakan `read_csv()` anda akan membaca kandungan fail csv _cusines.csv_ dan meletakkannya dalam pemboleh ubah `df`.
 
-1. Periksa bentuk data:
+1. Semak bentuk data:
 
     ```python
     df.head()
@@ -105,7 +105,7 @@ Perkara pertama yang perlu dipasang ialah [imblearn](https://imbalanced-learn.or
     df.info()
     ```
 
-    Output anda menyerupai:
+    Output anda kelihatan seperti ini:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -115,21 +115,21 @@ Perkara pertama yang perlu dipasang ialah [imblearn](https://imbalanced-learn.or
     memory usage: 7.2+ MB
     ```
 
-## Latihan - belajar tentang masakan
+## Latihan - pelajari tentang masakan
 
-Sekarang kerja mula menjadi lebih menarik. Mari kita temui pengagihan data, mengikut masakan.
+Sekarang kerja ini mula menjadi lebih menarik. Mari kita ketahui taburan data bagi setiap masakan 
 
-1. Plot data sebagai bar dengan memanggil `barh()`:
+1. Plotkan data sebagai bar dengan memanggil `barh()`:
 
     ```python
     df.cuisine.value_counts().plot.barh()
     ```
 
-    ![pengagihan data masakan](../../../../4-Classification/1-Introduction/images/cuisine-dist.png)
+    ![taburan data masakan](../../../../translated_images/ms/cuisine-dist.d0cc2d551abe5c25.webp)
 
-    Terdapat bilangan masakan yang terhad, tetapi pengagihan data tidak sekata. Anda boleh membetulkannya! Sebelum melakukannya, terokai sedikit lagi.
+    There are a finite number of cuisines, but the distribution of data is uneven. You can fix that! Before doing so, explore a little more. 
 
-1. Ketahui berapa banyak data yang tersedia bagi setiap masakan dan cetak:
+1. Ketahui jumlah data yang tersedia bagi setiap masakan dan cetakkannya:
 
     ```python
     thai_df = df[(df.cuisine == "thai")]
@@ -145,7 +145,7 @@ Sekarang kerja mula menjadi lebih menarik. Mari kita temui pengagihan data, meng
     print(f'korean df: {korean_df.shape}')
     ```
 
-    Output kelihatan seperti ini:
+    output kelihatan seperti berikut:
 
     ```output
     thai df: (289, 385)
@@ -155,11 +155,11 @@ Sekarang kerja mula menjadi lebih menarik. Mari kita temui pengagihan data, meng
     korean df: (799, 385)
     ```
 
-## Menemui bahan-bahan
+## Meneliti bahan-bahan
 
-Sekarang anda boleh menyelami data dengan lebih mendalam dan mengetahui apakah bahan-bahan tipikal bagi setiap masakan. Anda harus membersihkan data berulang yang mencipta kekeliruan antara masakan, jadi mari kita belajar tentang masalah ini.
+Kini anda boleh menyelami data dengan lebih mendalam dan mengetahui bahan-bahan lazim bagi setiap masakan. Anda patut membuang data berulang yang mengelirukan antara masakan, jadi mari kita pelajari masalah ini.
 
-1. Cipta fungsi `create_ingredient()` dalam Python untuk mencipta dataframe bahan. Fungsi ini akan bermula dengan membuang lajur yang tidak membantu dan menyusun bahan mengikut kiraannya:
+1. Cipta fungsi `create_ingredient()` dalam Python untuk mencipta rangka data bahan. Fungsi ini akan bermula dengan menggugurkan lajur yang tidak membantu dan mengisih bahan mengikut bilangannya:
 
     ```python
     def create_ingredient_df(df):
@@ -170,16 +170,16 @@ Sekarang anda boleh menyelami data dengan lebih mendalam dan mengetahui apakah b
         return ingredient_df
     ```
 
-   Sekarang anda boleh menggunakan fungsi itu untuk mendapatkan idea tentang sepuluh bahan paling popular mengikut masakan.
+   Kini anda boleh menggunakan fungsi itu untuk mengetahui sepuluh bahan paling popular bagi setiap masakan.
 
-1. Panggil `create_ingredient()` dan plot dengan memanggil `barh()`:
+1. Panggil `create_ingredient()` dan plotkannya dengan memanggil `barh()`:
 
     ```python
     thai_ingredient_df = create_ingredient_df(thai_df)
     thai_ingredient_df.head(10).plot.barh()
     ```
 
-    ![thai](../../../../4-Classification/1-Introduction/images/thai.png)
+    ![Thai](../../../../translated_images/ms/thai.0269dbab2e78bd38.webp)
 
 1. Lakukan perkara yang sama untuk data Jepun:
 
@@ -188,36 +188,36 @@ Sekarang anda boleh menyelami data dengan lebih mendalam dan mengetahui apakah b
     japanese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![jepun](../../../../4-Classification/1-Introduction/images/japanese.png)
+    ![Jepun](../../../../translated_images/ms/japanese.30260486f2a05c46.webp)
 
-1. Sekarang untuk bahan Cina:
+1. Seterusnya, bahan-bahan Cina:
 
     ```python
     chinese_ingredient_df = create_ingredient_df(chinese_df)
     chinese_ingredient_df.head(10).plot.barh()
     ```
 
-    ![cina](../../../../4-Classification/1-Introduction/images/chinese.png)
+    ![Cina](../../../../translated_images/ms/chinese.e62cafa5309f111a.webp)
 
-1. Plot bahan India:
+1. Plotkan bahan-bahan India:
 
     ```python
     indian_ingredient_df = create_ingredient_df(indian_df)
     indian_ingredient_df.head(10).plot.barh()
     ```
 
-    ![india](../../../../4-Classification/1-Introduction/images/indian.png)
+    ![India](../../../../translated_images/ms/indian.2c4292002af1a1f9.webp)
 
-1. Akhir sekali, plot bahan Korea:
+1. Akhir sekali, plotkan bahan-bahan Korea:
 
     ```python
     korean_ingredient_df = create_ingredient_df(korean_df)
     korean_ingredient_df.head(10).plot.barh()
     ```
 
-    ![korea](../../../../4-Classification/1-Introduction/images/korean.png)
+    ![Korea](../../../../translated_images/ms/korean.4a4f0274f3d9805a.webp)
 
-1. Sekarang, buang bahan yang paling biasa yang mencipta kekeliruan antara masakan yang berbeza, dengan memanggil `drop()`:
+1. Sekarang, gugurkan bahan yang paling lazim dan menyebabkan kekeliruan antara masakan yang berbeza dengan memanggil `drop()`: 
 
    Semua orang suka nasi, bawang putih dan halia!
 
@@ -227,27 +227,29 @@ Sekarang anda boleh menyelami data dengan lebih mendalam dan mengetahui apakah b
     feature_df.head()
     ```
 
-## Seimbangkan dataset
+## Seimbangkan set data
 
-Sekarang setelah anda membersihkan data, gunakan [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - "Teknik Pengambilan Sampel Lebihan Minoriti Sintetik" - untuk menyeimbangkannya.
+Sekarang setelah anda membersihkan data, gunakan [SMOTE](https://imbalanced-learn.org/dev/references/generated/imblearn.over_sampling.SMOTE.html) - “Teknik Pensampelan Lebih bagi Kelas Minoriti Sintetik” - untuk mengimbangkannya.
 
-1. Panggil `fit_resample()`, strategi ini menjana sampel baru melalui interpolasi.
+Ini hanyalah demonstrasi: kita akan menyimpan data asal yang telah dibersihkan, bukannya sampel sintetik ini. Dalam pelajaran seterusnya, bahagikan data terlebih dahulu dan gunakan SMOTE hanya pada set latihan. Pensampelan semula sebelum pembahagian menyebabkan maklumat daripada sampel latihan bocor ke sampel ujian dan boleh meningkatkan skor penilaian secara buatan. Set ujian sepatutnya mengandungi sampel asal sahaja dengan taburan kelas semula jadinya. Untuk pengesahan silang, gunakan `imblearn` saluran paip supaya SMOTE hanya dijalankan dalam setiap lipatan latihan.
+
+1. Panggil `fit_resample()`, strategi ini menjana sampel baharu melalui interpolasi.
 
     ```python
     oversample = SMOTE()
     transformed_feature_df, transformed_label_df = oversample.fit_resample(feature_df, labels_df)
     ```
 
-    Dengan menyeimbangkan data anda, anda akan mendapat hasil yang lebih baik semasa mengklasifikasikannya. Fikirkan tentang klasifikasi binari. Jika kebanyakan data anda adalah satu kelas, model ML akan meramalkan kelas itu lebih kerap, hanya kerana terdapat lebih banyak data untuknya. Menyeimbangkan data mengambil data yang berat sebelah dan membantu menghapuskan ketidakseimbangan ini.
+    Dengan mengimbangkan data, anda akan mendapat hasil yang lebih baik semasa mengelaskannya. Fikirkan tentang pengelasan binari. Jika kebanyakan data anda tergolong dalam satu kelas, model pembelajaran mesin akan meramalkan kelas itu dengan lebih kerap, semata-mata kerana terdapat lebih banyak data untuknya. Pengimbangan data membantu mengurangkan kecondongan dan ketidakseimbangan data. 
 
-1. Sekarang anda boleh memeriksa bilangan label bagi setiap bahan:
+1. Kini anda boleh menyemak bilangan label bagi setiap bahan:
 
     ```python
     print(f'new label count: {transformed_label_df.value_counts()}')
     print(f'old label count: {df.cuisine.value_counts()}')
     ```
 
-    Output anda kelihatan seperti ini:
+    Output anda kelihatan seperti berikut:
 
     ```output
     new label count: korean      799
@@ -264,41 +266,43 @@ Sekarang setelah anda membersihkan data, gunakan [SMOTE](https://imbalanced-lear
     Name: cuisine, dtype: int64
     ```
 
-    Data kini bersih, seimbang, dan sangat lazat!
+    Data ini sudah bersih, seimbang dan sangat menyelerakan! 
 
-1. Langkah terakhir adalah menyimpan data yang seimbang, termasuk label dan ciri, ke dalam dataframe baru yang boleh dieksport ke fail:
-
-    ```python
-    transformed_df = pd.concat([transformed_label_df,transformed_feature_df],axis=1, join='outer')
-    ```
-
-1. Anda boleh melihat data sekali lagi menggunakan `transformed_df.head()` dan `transformed_df.info()`. Simpan salinan data ini untuk digunakan dalam pelajaran masa depan:
+1. Langkah terakhir ialah menggabungkan label asal dengan ciri yang telah dibersihkan, sambil mengekalkan data tidak seimbang untuk pelajaran akan datang:
 
     ```python
-    transformed_df.head()
-    transformed_df.info()
-    transformed_df.to_csv("../data/cleaned_cuisines.csv")
+    cleaned_df = pd.concat([labels_df,feature_df],axis=1, join='outer')
     ```
 
-    CSV segar ini kini boleh didapati dalam folder data root.
+1. Anda boleh melihat data sekali lagi menggunakan `cleaned_df.head()` dan `cleaned_df.info()`. Simpan salinan data ini untuk digunakan dalam pelajaran akan datang:
+
+    ```python
+    cleaned_df.head()
+    cleaned_df.info()
+    cleaned_df.to_csv("../data/cleaned_cuisines.csv")
+    ```
+
+    Fail CSV baharu ini kini boleh ditemukan dalam folder data akar.
 
 ---
 
 ## 🚀Cabaran
 
-Kurikulum ini mengandungi beberapa dataset yang menarik. Terokai folder `data` dan lihat sama ada terdapat dataset yang sesuai untuk klasifikasi binari atau pelbagai kelas? Apakah soalan yang akan anda tanyakan kepada dataset ini?
+Kurikulum ini mengandungi beberapa set data yang menarik. Teliti `data` folder dan lihat sama ada terdapat set data yang sesuai untuk pengelasan binari atau berbilang kelas. Apakah soalan yang akan anda ajukan tentang set data ini?
 
-## [Kuiz pasca-pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/20)
 
-## Kajian & Pembelajaran Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Terokai API SMOTE. Apakah kes penggunaan yang paling sesuai untuknya? Apakah masalah yang diselesaikannya?
+Terokai API SMOTE. Untuk kes penggunaan apakah API ini paling sesuai? Apakah masalah yang diselesaikannya?
 
 ## Tugasan 
 
-[Terokai kaedah klasifikasi](assignment.md)
+[Terokai kaedah pengelasan](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

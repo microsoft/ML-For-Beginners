@@ -1,115 +1,115 @@
 # Pengantar clustering
 
-Clustering adalah salah satu jenis [Pembelajaran Tak Terawasi](https://wikipedia.org/wiki/Unsupervised_learning) yang mengasumsikan bahwa sebuah dataset tidak berlabel atau bahwa inputnya tidak dipasangkan dengan output yang telah ditentukan. Ia menggunakan berbagai algoritma untuk menyortir data yang tidak berlabel dan memberikan pengelompokan sesuai pola yang ia temukan dalam data tersebut. 
+Clustering adalah jenis [Pembelajaran Tanpa Pengawasan](https://wikipedia.org/wiki/Unsupervised_learning) yang mengasumsikan bahwa suatu kumpulan data tidak berlabel atau inputnya tidak dipasangkan dengan output yang telah ditentukan. Clustering menggunakan berbagai algoritme untuk memilah data tanpa label dan mengelompokkannya berdasarkan pola yang ditemukan dalam data. 
 
-[![No One Like You by PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
+[![No One Like You oleh PSquare](https://img.youtube.com/vi/ty2advRiWJM/0.jpg)](https://youtu.be/ty2advRiWJM "No One Like You by PSquare")
 
-> 🎥 Klik gambar di atas untuk video. Saat Anda belajar pembelajaran mesin dengan clustering, nikmati beberapa lagu Dance Hall Nigeria - ini adalah lagu yang sangat populer dari 2014 oleh PSquare.
+> 🎥 Klik gambar di atas untuk menonton video. Sambil mempelajari machine learning dengan clustering, nikmati lagu-lagu Nigerian Dance Hall—ini adalah lagu PSquare yang mendapat rating tinggi pada tahun 2014.
 
-## [Kuis pra-lecture](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/27)
 
 ### Pengantar
 
-[Clustering](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_124) sangat berguna untuk eksplorasi data. Mari kita lihat apakah ini bisa membantu menemukan tren dan pola dalam cara audiens Nigeria mengonsumsi musik.
+[Clustering](https://doi.org/10.1007/978-0-387-30164-8_124) sangat berguna untuk eksplorasi data. Mari kita lihat apakah clustering dapat membantu menemukan tren dan pola dalam cara audiens Nigeria menikmati musik.
 
-✅ Luangkan waktu sebentar untuk memikirkan kegunaan clustering. Dalam kehidupan nyata, clustering terjadi setiap kali Anda memiliki tumpukan cucian dan perlu menyortir pakaian anggota keluarga Anda 🧦👕👖🩲. Dalam ilmu data, clustering terjadi ketika mencoba menganalisis preferensi pengguna, atau menentukan karakteristik dari dataset yang tidak berlabel. Clustering, dalam suatu cara, membantu mengerti kekacauan, seperti laci kaus kaki.
+✅ Luangkan waktu sejenak untuk memikirkan kegunaan clustering. Dalam kehidupan nyata, clustering terjadi setiap kali Anda memiliki setumpuk cucian dan perlu memilah pakaian anggota keluarga 🧦👕👖🩲. Dalam ilmu data, clustering dilakukan saat mencoba menganalisis preferensi pengguna atau menentukan karakteristik kumpulan data yang tidak berlabel. Clustering membantu memahami kekacauan, seperti laci kaus kaki.
 
-[![Introduction to ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
+[![Pengantar ML](https://img.youtube.com/vi/esmzYhuFnds/0.jpg)](https://youtu.be/esmzYhuFnds "Introduction to Clustering")
 
-> 🎥 Klik gambar di atas untuk video: John Guttag dari MIT memperkenalkan clustering
+> 🎥 Klik gambar di atas untuk menonton video: John Guttag dari MIT memperkenalkan clustering
 
-Dalam lingkungan profesional, clustering dapat digunakan untuk menentukan hal-hal seperti segmentasi pasar, menentukan kelompok usia mana yang membeli barang apa, misalnya. Penggunaan lain adalah deteksi anomali, misalnya untuk mendeteksi penipuan dari kumpulan data transaksi kartu kredit. Atau Anda bisa menggunakan clustering untuk menentukan tumor dalam sekumpulan scan medis.
+Dalam lingkungan profesional, clustering dapat digunakan untuk menentukan hal-hal seperti segmentasi pasar, misalnya menentukan kelompok usia yang membeli barang tertentu. Kegunaan lainnya adalah mendeteksi anomali, misalnya mendeteksi penipuan dari kumpulan data transaksi kartu kredit. Anda juga dapat menggunakan clustering untuk menemukan tumor dalam sekumpulan hasil pemindaian medis. 
 
-✅ Pikirkan sesaat bagaimana Anda mungkin pernah menjumpai clustering 'di lapangan', dalam perbankan, e-commerce, atau lingkungan bisnis.
+✅ Luangkan waktu sejenak untuk memikirkan bagaimana Anda mungkin pernah menjumpai clustering 'di dunia nyata', dalam konteks perbankan, e-commerce, atau bisnis.
 
-> 🎓 Menariknya, analisis cluster berasal dari bidang Antropologi dan Psikologi pada tahun 1930-an. Bisakah Anda membayangkan bagaimana penggunaannya?
+> 🎓 Menariknya, analisis cluster bermula dari bidang Antropologi dan Psikologi pada tahun 1930-an. Bisakah Anda membayangkan bagaimana analisis ini mungkin digunakan?
 
-Sebagai alternatif, Anda bisa menggunakannya untuk mengelompokkan hasil pencarian - berdasarkan tautan belanja, gambar, atau ulasan, misalnya. Clustering berguna ketika Anda memiliki dataset besar yang ingin Anda kurangi dan pada dataset tersebut ingin melakukan analisis yang lebih mendetail, sehingga teknik ini dapat digunakan untuk mengenal data sebelum model lain dibangun.
+Sebagai alternatif, Anda dapat menggunakannya untuk mengelompokkan hasil pencarian—misalnya berdasarkan tautan belanja, gambar, atau ulasan. Clustering berguna saat Anda memiliki kumpulan data besar yang ingin diperkecil dan dianalisis secara lebih terperinci. Karena itu, teknik ini dapat digunakan untuk mempelajari data sebelum model lain dibuat.
 
-✅ Setelah data Anda terorganisir dalam cluster, Anda menetapkan id cluster padanya, dan teknik ini bisa berguna saat menjaga privasi dataset; Anda dapat merujuk ke titik data dengan id cluster, bukan dengan data yang lebih mengungkapkan identitas. Bisakah Anda memikirkan alasan lain mengapa Anda akan merujuk id cluster daripada elemen lain dari cluster untuk mengidentifikasinya?
+✅ Setelah data Anda diatur ke dalam cluster, Anda memberinya ID cluster. Teknik ini dapat berguna untuk menjaga privasi kumpulan data; Anda dapat merujuk ke suatu titik data menggunakan ID clusternya, bukan dengan data pengenal lain yang lebih mengungkapkan identitas. Dapatkah Anda memikirkan alasan lain untuk merujuk ke ID cluster alih-alih elemen lain dalam cluster saat mengidentifikasinya?
 
-Perdalam pemahaman Anda tentang teknik clustering di [modul Learn ini](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
+Perdalam pemahaman Anda tentang teknik clustering dalam [Modul Pembelajaran](https://docs.microsoft.com/learn/modules/train-evaluate-cluster-models?WT.mc_id=academic-77952-leestott)
 ## Memulai dengan clustering
 
-[Scikit-learn menawarkan banyak metode](https://scikit-learn.org/stable/modules/clustering.html) untuk melakukan clustering. Jenis yang Anda pilih akan tergantung pada kasus penggunaan Anda. Menurut dokumentasi, setiap metode memiliki berbagai manfaat. Berikut tabel sederhana dari metode yang didukung oleh Scikit-learn dan kasus penggunaan yang sesuai:
+[Scikit-learn menawarkan beragam pilihan](https://scikit-learn.org/stable/modules/clustering.html) metode untuk melakukan clustering. Jenis yang Anda pilih bergantung pada kasus penggunaan Anda. Menurut dokumentasi, setiap metode memiliki beragam manfaat. Berikut tabel sederhana tentang metode yang didukung Scikit-learn dan kasus penggunaannya yang sesuai:
 
-| Nama Metode                  | Kasus Penggunaan                                                       |
-| :--------------------------- | :-------------------------------------------------------------------- |
-| K-Means                      | tujuan umum, induktif                                                 |
-| Propagasi afinitas           | banyak, cluster tidak merata, induktif                                |
-| Mean-shift                   | banyak, cluster tidak merata, induktif                                |
-| Clustering spektral          | sedikit, cluster merata, transduktif                                 |
-| Clustering hierarki Ward     | banyak, cluster terbatas, transduktif                                 |
-| Agglomerative clustering     | banyak, terbatas, jarak non Euclidean, transduktif                    |
-| DBSCAN                       | geometri tidak datar, cluster tidak rata, transduktif                |
-| OPTICS                       | geometri tidak datar, cluster tidak rata dengan kerapatan variabel, transduktif |
-| Gaussian mixtures            | geometri datar, induktif                                              |
-| BIRCH                        | dataset besar dengan outlier, induktif                                |
+| Nama metode                  | Kasus penggunaan                                                               |
+| :--------------------------- | :--------------------------------------------------------------------- |
+| K-Means                      | serbaguna, induktif                                             |
+| Propagasi afinitas         | banyak cluster dengan ukuran tidak merata, induktif                                       |
+| Mean-shift                   | banyak cluster dengan ukuran tidak merata, induktif                                       |
+| Clustering spektral          | sedikit cluster dengan ukuran merata, transduktif                                       |
+| Clustering hierarkis Ward | banyak cluster dengan batasan, transduktif                               |
+| Clustering aglomeratif     | banyak cluster dengan batasan, jarak non-Euclidean, transduktif               |
+| DBSCAN                       | geometri non-datar, cluster dengan ukuran tidak merata, transduktif                       |
+| OPTICS                       | geometri non-datar, cluster dengan ukuran tidak merata dan kepadatan bervariasi, transduktif |
+| Campuran Gaussian            | geometri datar, induktif                                               |
+| BIRCH                        | kumpulan data besar dengan pencilan, induktif                                 |
 
-> 🎓 Cara kita membuat cluster sangat berkaitan dengan bagaimana kita mengumpulkan titik data ke dalam kelompok. Mari kita uraikan beberapa kosakata:
+> 🎓 Cara kita membuat cluster sangat berkaitan dengan cara mengumpulkan titik data ke dalam kelompok. Mari kita bahas beberapa istilah:
 >
 > 🎓 ['Transduktif' vs. 'induktif'](https://wikipedia.org/wiki/Transduction_(machine_learning))
 > 
-> Inferensi transduktif berasal dari kasus pelatihan yang diamati yang memetakan ke kasus uji tertentu. Inferensi induktif berasal dari kasus pelatihan yang memetakan ke aturan umum yang baru kemudian diterapkan pada kasus uji.
+> Inferensi transduktif berasal dari kasus pelatihan yang diamati dan dipetakan ke kasus pengujian tertentu. Inferensi induktif berasal dari kasus pelatihan yang dipetakan ke aturan umum, yang kemudian diterapkan ke kasus pengujian. 
 > 
-> Contoh: Bayangkan Anda memiliki dataset yang hanya sebagian berlabel. Beberapa adalah 'rekaman', beberapa 'cd', dan beberapa kosong. Tugas Anda adalah memberikan label pada bagian kosong tersebut. Jika Anda memilih pendekatan induktif, Anda melatih model untuk mencari 'rekaman' dan 'cd', kemudian menerapkan label tersebut pada data yang tidak berlabel. Pendekatan ini akan kesulitan mengklasifikasikan sesuatu yang sebenarnya adalah 'kaset'. Sebaliknya pendekatan transduktif menangani data yang tidak dikenal ini lebih efektif karena bekerja untuk mengelompokkan item yang serupa bersama dan kemudian menerapkan label pada kelompok tersebut. Dalam kasus ini, cluster mungkin mencerminkan 'benda musik bulat' dan 'benda musik kotak'.
+> Contoh: Bayangkan Anda memiliki kumpulan data yang hanya diberi label sebagian. Beberapa hal adalah 'rekaman piringan hitam', beberapa 'CD', dan beberapa tidak berlabel. Tugas Anda adalah memberi label pada bagian yang kosong. Jika memilih pendekatan induktif, Anda akan melatih model untuk mengenali 'rekaman piringan hitam' dan 'CD', lalu menerapkan label tersebut ke data yang tidak berlabel. Pendekatan ini akan kesulitan mengklasifikasikan benda yang sebenarnya adalah 'kaset'. Sebaliknya, pendekatan transduktif menangani data yang tidak dikenal ini dengan lebih efektif karena pendekatan tersebut mengelompokkan benda-benda serupa, lalu memberikan label pada kelompoknya. Dalam kasus ini, cluster mungkin mencerminkan 'benda musik berbentuk bulat' dan 'benda musik berbentuk persegi'. 
 > 
-> 🎓 ['Geometri tidak datar' vs. 'datar'](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
+> 🎓 ['Geometri non-datar' vs. 'datar'](https://datascience.stackexchange.com/questions/52260/terminology-flat-geometry-in-the-context-of-clustering)
 > 
-> Berasal dari terminologi matematika, geometri tidak datar vs. datar mengacu pada pengukuran jarak antara titik dengan menggunakan metode geometris 'datar' ([Euclidean](https://wikipedia.org/wiki/Euclidean_geometry)) atau 'tidak datar' (non-Euclidean).
+> Berasal dari terminologi matematika, geometri non-datar vs. datar mengacu pada pengukuran jarak antara titik-titik dengan metode 'datar' ([Euclidean](https://wikipedia.org/wiki/Euclidean_geometry)) atau 'non-datar' (non-Euclidean) geometris. 
 >
->'Datar' dalam konteks ini mengacu pada geometri Euclidean (bagian-bagiannya diajarkan sebagai geometri 'bidang'), dan tidak datar mengacu pada geometri non-Euclidean. Apa hubungannya geometri dengan pembelajaran mesin? Sebagai dua bidang yang berakar pada matematika, harus ada cara umum mengukur jarak antara titik dalam cluster, dan itu bisa dilakukan secara 'datar' atau 'tidak datar', tergantung sifat data. [Jarak Euclidean](https://wikipedia.org/wiki/Euclidean_distance) diukur sebagai panjang segmen garis antara dua titik. [Jarak non-Euclidean](https://wikipedia.org/wiki/Non-Euclidean_geometry) diukur sepanjang kurva. Jika data Anda, bila divisualisasikan, tampak tidak berada pada bidang datar, Anda mungkin perlu menggunakan algoritma khusus untuk menanganinya.
+>'Datar' dalam konteks ini mengacu pada geometri Euclidean (yang sebagian materinya diajarkan sebagai geometri 'bidang datar'), sedangkan non-datar mengacu pada geometri non-Euclidean. Apa kaitan geometri dengan machine learning? Karena keduanya berakar pada matematika, tentu ada cara yang sama untuk mengukur jarak antara titik-titik dalam cluster. Pengukuran itu dapat dilakukan dengan cara 'datar' atau 'non-datar', bergantung pada sifat datanya. [Jarak Euclidean](https://wikipedia.org/wiki/Euclidean_distance) diukur sebagai panjang ruas garis antara dua titik. [Jarak non-Euclidean](https://wikipedia.org/wiki/Non-Euclidean_geometry) diukur sepanjang kurva. Jika data Anda, setelah divisualisasikan, tampaknya tidak berada pada bidang datar, Anda mungkin perlu menggunakan algoritme khusus untuk menanganinya.
 >
-![Flat vs Nonflat Geometry Infographic](../../../../translated_images/id/flat-nonflat.d1c8c6e2a96110c1.webp)
-> Infografis oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
+![Infografik Geometri Datar vs. Non-datar](../../../../translated_images/id/flat-nonflat.d1c8c6e2a96110c1.webp)
+> Infografik oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
 > 
 > 🎓 ['Jarak'](https://web.stanford.edu/class/cs345a/slides/12-clustering.pdf)
 > 
-> Cluster didefinisikan oleh matriks jaraknya, misalnya jarak antar titik. Jarak ini bisa diukur dalam beberapa cara. Cluster Euclidean didefinisikan oleh rata-rata nilai titik, dan mengandung 'centroid' atau titik pusat. Jarak diukur dari titik ke centroid tersebut. Jarak non-Euclidean mengacu pada 'clustroid', titik yang paling dekat dengan titik lainnya. Clustroid sendiri dapat didefinisikan dengan berbagai cara.
+> Cluster ditentukan oleh matriks jaraknya, misalnya jarak antara titik-titik. Jarak ini dapat diukur dengan beberapa cara. Cluster Euclidean ditentukan berdasarkan nilai rata-rata titik-titiknya dan memiliki 'centroid' atau titik pusat. Jadi, jarak diukur berdasarkan jarak ke centroid tersebut. Jarak non-Euclidean merujuk pada 'clustroid', yaitu titik yang paling dekat dengan titik-titik lainnya. Clustroid dapat ditentukan dengan berbagai cara.
 > 
-> 🎓 ['Terbatas'](https://wikipedia.org/wiki/Constrained_clustering)
+> 🎓 ['Berbatasan'](https://wikipedia.org/wiki/Constrained_clustering)
 > 
-> [Clustering Terbatas](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) memperkenalkan pembelajaran 'semi-terawasi' ke dalam metode tak terawasi ini. Hubungan antar titik diberi label 'tidak dapat terhubung' atau 'harus-terhubung' sehingga beberapa aturan dipaksakan pada dataset.
+> [Clustering dengan batasan](https://web.cs.ucdavis.edu/~davidson/Publications/ICDMTutorial.pdf) memperkenalkan pembelajaran 'semi-supervised' ke dalam metode unsupervised ini. Hubungan antartitik ditandai sebagai 'tidak boleh dihubungkan' atau 'harus dihubungkan', sehingga beberapa aturan diterapkan pada kumpulan data.
 >
->Contoh: Jika algoritma dibiarkan bebas pada sekumpulan data yang tidak berlabel atau semi-berlabel, cluster yang dihasilkannya mungkin berkualitas rendah. Dalam contoh di atas, cluster mungkin mengelompokkan 'benda musik bulat', 'benda musik kotak', 'benda segitiga', dan 'kue'. Jika diberikan beberapa batasan, atau aturan untuk diikuti ("item harus terbuat dari plastik", "item harus bisa menghasilkan musik") hal ini dapat membantu 'membatasi' algoritma untuk membuat pilihan yang lebih baik.
+>Contoh: Jika suatu algoritme dibiarkan bekerja bebas pada sekumpulan data tanpa label atau dengan label sebagian, cluster yang dihasilkan mungkin berkualitas rendah. Pada contoh di atas, cluster mungkin mengelompokkan 'benda musik berbentuk bulat', 'benda musik berbentuk persegi', 'benda berbentuk segitiga', dan 'kue'. Jika diberi beberapa batasan atau aturan yang harus diikuti ("benda harus terbuat dari plastik", "benda harus bisa menghasilkan musik") hal ini dapat membantu 'membatasi' algoritme agar menghasilkan pilihan yang lebih baik.
 > 
 > 🎓 'Kepadatan'
 > 
-> Data yang 'bising' dianggap 'padat'. Jarak antara titik dalam masing-masing cluster dapat terbukti, setelah pemeriksaan, lebih atau kurang padat, atau 'ramai', sehingga data ini perlu dianalisa dengan metode clustering yang tepat. [Artikel ini](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) menunjukkan perbedaan antara menggunakan clustering K-Means vs. algoritma HDBSCAN untuk menjelajah dataset yang berisik dengan kepadatan cluster tidak rata.
+> Data yang 'bising' dianggap 'padat'. Setelah diperiksa, jarak antara titik-titik di setiap clusternya mungkin menunjukkan tingkat kepadatan yang berbeda-beda, atau 'keramaian'. Karena itu, data ini perlu dianalisis dengan metode clustering yang sesuai. [Artikel ini](https://www.kdnuggets.com/2020/02/understanding-density-based-clustering.html) menunjukkan perbedaan penggunaan algoritme clustering K-Means dan HDBSCAN untuk mengeksplorasi kumpulan data bising dengan kepadatan cluster yang tidak merata.
 
-## Algoritma clustering
+## Algoritme clustering
 
-Ada lebih dari 100 algoritma clustering, dan penggunaannya bergantung pada sifat data yang tersedia. Mari kita bahas beberapa yang utama:
+Ada lebih dari 100 algoritme clustering, dan penggunaannya bergantung pada sifat data yang tersedia. Mari kita bahas beberapa algoritme utama:
 
-- **Clustering hierarki**. Jika sebuah objek diklasifikasikan berdasarkan kedekatannya dengan objek terdekat, bukan dengan yang lebih jauh, cluster terbentuk berdasarkan jarak anggota mereka ke dan dari objek lain. Agglomerative clustering di Scikit-learn bersifat hierarki.
+- **Clustering hierarkis**. Jika suatu objek diklasifikasikan berdasarkan kedekatannya dengan objek lain yang berada di dekatnya, bukan dengan objek yang lebih jauh, cluster dibentuk berdasarkan jarak antaranggotanya. Clustering aglomeratif Scikit-learn bersifat hierarkis.
 
-   ![Hierarchical clustering Infographic](../../../../translated_images/id/hierarchical.bf59403aa43c8c47.webp)
-   > Infografis oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografik clustering hierarkis](../../../../translated_images/id/hierarchical.bf59403aa43c8c47.webp)
+   > Infografik oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Clustering centroid**. Algoritma populer ini memerlukan pemilihan 'k', atau jumlah cluster yang akan dibentuk, setelah itu algoritma menentukan titik pusat cluster dan mengumpulkan data di sekitarnya. [K-means clustering](https://wikipedia.org/wiki/K-means_clustering) adalah versi populer dari clustering centroid. Titik pusat ditentukan oleh rata-rata terdekat, jadi namanya demikian. Jarak kuadrat dari cluster diminimalkan.
+- **Clustering centroid**. Algoritme populer ini mengharuskan Anda memilih 'k', atau jumlah cluster yang akan dibentuk. Setelah itu, algoritme menentukan titik pusat cluster dan mengumpulkan data di sekitarnya. [Clustering K-means](https://wikipedia.org/wiki/K-means_clustering) adalah jenis clustering centroid yang populer. Pusatnya ditentukan berdasarkan nilai rata-rata terdekat, sesuai namanya. Jarak kuadrat dari cluster diminimalkan.
 
-   ![Centroid clustering Infographic](../../../../translated_images/id/centroid.097fde836cf6c918.webp)
-   > Infografis oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
+   ![Infografik clustering centroid](../../../../translated_images/id/centroid.097fde836cf6c918.webp)
+   > Infografik oleh [Dasani Madipalli](https://twitter.com/dasani_decoded)
 
-- **Clustering berbasis distribusi**. Berdasarkan pemodelan statistik, clustering berbasis distribusi berfokus pada menentukan probabilitas bahwa sebuah titik data termasuk dalam cluster, dan menetapkannya sesuai. Metode campuran Gaussian termasuk tipe ini.
+- **Clustering berbasis distribusi**. Berlandaskan pemodelan statistik, clustering berbasis distribusi berfokus pada penentuan probabilitas bahwa suatu titik data termasuk dalam sebuah cluster, lalu mengelompokkannya sesuai probabilitas tersebut. Metode campuran Gaussian termasuk jenis ini.
 
-- **Clustering berbasis kepadatan**. Titik data ditetapkan ke cluster berdasarkan kepadatannya, atau pengelompokan mereka satu sama lain. Titik data yang jauh dari kelompok dianggap outlier atau noise. DBSCAN, Mean-shift, dan OPTICS adalah jenis clustering ini.
+- **Clustering berbasis kepadatan**. Titik data dikelompokkan berdasarkan kepadatannya, atau berdasarkan pengelompokannya di sekitar titik-titik lain. Titik data yang jauh dari kelompok dianggap sebagai pencilan atau derau. DBSCAN, Mean-shift, dan OPTICS termasuk jenis clustering ini.
 
-- **Clustering berbasis grid**. Untuk dataset multi-dimensi, dibuat sebuah grid dan data dibagi ke dalam sel-sel grid tersebut, sehingga membentuk cluster.
+- **Clustering berbasis grid**. Untuk kumpulan data multidimensi, grid dibuat dan data dibagi ke dalam sel-sel grid, sehingga terbentuk cluster.
 
-## Latihan - cluster data Anda
+## Latihan - kelompokkan data Anda
 
-Clustering sebagai teknik sangat terbantu oleh visualisasi yang tepat, jadi mari kita mulai dengan memvisualisasikan data musik kita. Latihan ini akan membantu kita memutuskan metode clustering mana yang paling efektif digunakan untuk sifat data ini.
+Clustering sebagai teknik sangat terbantu oleh visualisasi yang tepat. Jadi, mari mulai dengan memvisualisasikan data musik kita. Latihan ini akan membantu kita menentukan metode clustering mana yang paling sesuai dengan sifat data ini.
 
-1. Buka file [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) di folder ini.
+1. Buka [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/1-Visualize/notebook.ipynb) file di folder ini.
 
-1. Impor paket `Seaborn` untuk visualisasi data yang baik.
+1. Impor `Seaborn` paket untuk visualisasi data yang baik.
 
     ```python
     !pip install seaborn
     ```
 
-1. Tambahkan data lagu dari [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Buat dataframe dengan beberapa data tentang lagu-lagu tersebut. Bersiaplah untuk mengeksplorasi data ini dengan mengimpor pustaka dan menampilkan data:
+1. Tambahkan data lagu dari [_nigerian-songs.csv_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/data/nigerian-songs.csv). Muat dataframe dengan beberapa data tentang lagu-lagu tersebut. Bersiaplah untuk mengeksplorasi data ini dengan mengimpor pustaka dan menampilkan datanya:
 
     ```python
     import matplotlib.pyplot as plt
@@ -129,13 +129,13 @@ Clustering sebagai teknik sangat terbantu oleh visualisasi yang tepat, jadi mari
     | 3   | Confident / Feeling Cool | Enjoy Your Life              | Lady Donli          | nigerian pop     | 2019         | 175135 | 14         | 0.894        | 0.798        | 0.611  | 0.000187         | 0.0964   | -4.961   | 0.113       | 111.087 | 4              |
     | 4   | wanted you               | rare.                        | Odunsi (The Engine) | afropop          | 2018         | 152049 | 25         | 0.702        | 0.116        | 0.833  | 0.91             | 0.348    | -6.044   | 0.0447      | 105.115 | 4              |
 
-1. Dapatkan beberapa informasi tentang dataframe, dengan memanggil `info()`:
+1. Dapatkan beberapa informasi tentang dataframe dengan memanggil `info()`:
 
     ```python
     df.info()
     ```
 
-   Outputnya terlihat seperti ini:
+   Hasilnya terlihat seperti ini:
 
     ```output
     <class 'pandas.core.frame.DataFrame'>
@@ -163,13 +163,13 @@ Clustering sebagai teknik sangat terbantu oleh visualisasi yang tepat, jadi mari
     memory usage: 66.4+ KB
     ```
 
-1. Periksa kembali nilai null, dengan memanggil `isnull()` dan memverifikasi jumlahnya adalah 0:
+1. Periksa kembali nilai null dengan memanggil `isnull()` dan memastikan jumlahnya 0:
 
     ```python
     df.isnull().sum()
     ```
 
-    Terlihat baik:
+    Terlihat bagus:
 
     ```output
     name                0
@@ -191,7 +191,7 @@ Clustering sebagai teknik sangat terbantu oleh visualisasi yang tepat, jadi mari
     dtype: int64
     ```
 
-1. Deskripsikan data:
+1. Deskripsikan datanya:
 
     ```python
     df.describe()
@@ -208,9 +208,9 @@ Clustering sebagai teknik sangat terbantu oleh visualisasi yang tepat, jadi mari
     | 75%   | 2017         | 242098.5    | 31         | 0.8295       | 0.403        | 0.87575  | 0.000234         | 0.164    | -3.331    | 0.177       | 125.03925  | 4              |
     | max   | 2020         | 511738      | 73         | 0.966        | 0.954        | 0.995    | 0.91             | 0.811    | 0.582     | 0.514       | 206.007    | 5              |
 
-> 🤔 Jika kita bekerja dengan clustering, sebuah metode tanpa pengawasan yang tidak memerlukan data berlabel, mengapa kita menunjukkan data ini dengan label? Dalam fase eksplorasi data, label ini sangat berguna, tetapi mereka tidak diperlukan agar algoritma clustering dapat bekerja. Kamu juga bisa menghapus header kolom dan merujuk data berdasarkan nomor kolom.
+> 🤔 Jika kita bekerja dengan clustering, metode tanpa supervisi yang tidak memerlukan data berlabel, mengapa kita menampilkan data ini dengan label? Dalam fase eksplorasi data, label-label ini berguna, tetapi tidak diperlukan agar algoritme clustering dapat bekerja. Anda juga bisa menghapus header kolom dan merujuk data berdasarkan nomor kolom. 
 
-Lihat nilai umum dari data. Perhatikan bahwa popularitas dapat bernilai '0', yang menunjukkan lagu yang tidak memiliki peringkat. Mari kita hapus nilai-nilai tersebut sebentar lagi.
+Perhatikan nilai umum datanya. Perhatikan bahwa popularity bisa bernilai '0', yang menunjukkan lagu-lagu yang tidak memiliki peringkat. Sebentar lagi kita akan menghapusnya.
 
 1. Gunakan barplot untuk mengetahui genre yang paling populer:
 
@@ -224,13 +224,13 @@ Lihat nilai umum dari data. Perhatikan bahwa popularitas dapat bernilai '0', yan
     plt.title('Top genres',color = 'blue')
     ```
 
-    ![most popular](../../../../translated_images/id/popular.9c48d84b3386705f.webp)
+    ![paling populer](../../../../translated_images/id/popular.9c48d84b3386705f.webp)
 
-✅ Jika kamu ingin melihat nilai teratas lainnya, ubah jumlah `[:5]` ke nilai yang lebih besar, atau hapus agar bisa melihat semuanya.
+✅ Jika Anda ingin melihat lebih banyak nilai teratas, ubah nilai top `[:5]` menjadi lebih besar, atau hapus agar semua nilai terlihat.
 
-Catatan, ketika genre teratas disebut sebagai 'Missing', itu berarti Spotify tidak mengklasifikasikannya, jadi mari kita hapus data tersebut.
+Perhatikan, jika genre teratas ditulis sebagai 'Missing', artinya Spotify tidak mengklasifikasikannya, jadi mari kita hapus.
 
-1. Hilangkan data yang hilang dengan memfilternya
+1. Hapus data yang hilang dengan memfilternya
 
     ```python
     df = df[df['artist_top_genre'] != 'Missing']
@@ -241,15 +241,17 @@ Catatan, ketika genre teratas disebut sebagai 'Missing', itu berarti Spotify tid
     plt.title('Top genres',color = 'blue')
     ```
 
-    Sekarang periksa kembali genre:
+    Sekarang periksa kembali genre-genre tersebut:
 
     ![most popular](../../../../translated_images/id/all-genres.1d56ef06cefbfcd6.webp)
 
-1. Jauh lebih dominan tiga genre teratas dalam dataset ini. Mari kita fokus pada `afro dancehall`, `afropop`, dan `nigerian pop`, serta memfilter dataset untuk menghapus data dengan nilai popularitas 0 (artinya tidak diklasifikasikan dengan popularitas dalam dataset dan bisa dianggap sebagai noise untuk keperluan kita):
+1. Tiga genre teratas sangat mendominasi dataset ini. Mari kita fokus pada `afro dancehall`, `afropop`, dan `nigerian pop`, sekaligus menyaring dataset untuk menghapus apa pun yang memiliki nilai popularity 0 (yang berarti data tersebut tidak diberi klasifikasi popularity dalam dataset dan dapat dianggap sebagai noise untuk keperluan kita):
 
     ```python
-    df = df[(df['artist_top_genre'] == 'afro dancehall') | (df['artist_top_genre'] == 'afropop') | (df['artist_top_genre'] == 'nigerian pop')]
-    df = df[(df['popularity'] > 0)]
+    # value_counts() lists genres from most to least common; keep the names of the top three
+    top_genres = df['artist_top_genre'].value_counts().index[:3]
+    # Keep rows in one of those genres (isin) that also have a popularity above 0
+    df = df[df['artist_top_genre'].isin(top_genres) & (df['popularity'] > 0)]
     top = df['artist_top_genre'].value_counts()
     plt.figure(figsize=(10,7))
     sns.barplot(x=top.index,y=top.values)
@@ -257,7 +259,7 @@ Catatan, ketika genre teratas disebut sebagai 'Missing', itu berarti Spotify tid
     plt.title('Top genres',color = 'blue')
     ```
 
-1. Lakukan tes cepat untuk melihat apakah data berkorelasi dengan cara yang sangat kuat:
+1. Lakukan pengujian singkat untuk melihat apakah data memiliki korelasi yang sangat kuat dalam cara tertentu:
 
     ```python
     corrmat = df.corr(numeric_only=True)
@@ -265,21 +267,21 @@ Catatan, ketika genre teratas disebut sebagai 'Missing', itu berarti Spotify tid
     sns.heatmap(corrmat, vmax=.8, square=True)
     ```
 
-    ![correlations](../../../../translated_images/id/correlation.a9356bb798f5eea5.webp)
+    ![korelasi](../../../../translated_images/id/correlation.a9356bb798f5eea5.webp)
 
-    Korelasi yang kuat hanya antara `energy` dan `loudness`, yang tidak mengherankan, mengingat musik keras biasanya cukup energik. Selain itu, korelasinya relatif lemah. Akan menarik untuk melihat apa yang bisa dibuat algoritma clustering dari data ini.
+    The only strong correlation is between `energy` and `loudness`, which is not too surprising, given that loud music is usually pretty energetic. Otherwise, the correlations are relatively weak. It will be interesting to see what a clustering algorithm can make of this data.
 
-    > 🎓 Perlu dicatat bahwa korelasi tidak berarti sebab-akibat! Kita memiliki bukti korelasi tetapi bukan bukti sebab-akibat. Sebuah [situs web yang lucu](https://tylervigen.com/spurious-correlations) menampilkan visual yang menekankan poin ini.
+    > 🎓 Note that correlation does not imply causation! We have proof of correlation but no proof of causation. An [amusing web site](https://tylervigen.com/spurious-correlations) has some visuals that emphasize this point.
 
-Apakah ada konvergensi dalam dataset ini terkait persepsi popularitas lagu dan danceability? FacetGrid menunjukkan lingkaran konsentris yang sejajar, terlepas dari genre. Mungkinkah selera masyarakat Nigeria berkumpul pada tingkat tertentu dari danceability untuk genre ini?
+Apakah ada konvergensi dalam dataset ini terkait persepsi popularitas dan danceability sebuah lagu? FacetGrid menunjukkan bahwa ada lingkaran-lingkaran konsentris yang sejajar, apa pun genrenya. Mungkinkah selera warga Nigeria bertemu pada tingkat danceability tertentu untuk genre ini?  
 
-✅ Coba titik data yang berbeda (energy, loudness, speechiness) dan genre musik yang lebih banyak atau berbeda. Apa yang bisa kamu temukan? Lihat tabel `df.describe()` untuk mengetahui penyebaran umum titik data.
+✅ Coba titik data yang berbeda (energy, loudness, speechiness) serta genre musik lain atau lebih banyak genre. Apa yang bisa Anda temukan? Lihat `df.describe()` tabel untuk mengetahui sebaran umum titik-titik data tersebut.
 
 ### Latihan - distribusi data
 
-Apakah ketiga genre ini secara signifikan berbeda dalam persepsi danceability mereka, berdasarkan popularitasnya?
+Apakah ketiga genre ini berbeda secara signifikan dalam persepsi danceability berdasarkan popularitasnya?
 
-1. Periksa distribusi data dari tiga genre teratas untuk popularitas dan danceability pada sumbu x dan y tertentu.
+1. Periksa distribusi data tiga genre teratas kita untuk popularitas dan danceability pada sumbu x dan y tertentu.
 
     ```python
     sns.set_theme(style="ticks")
@@ -291,11 +293,11 @@ Apakah ketiga genre ini secara signifikan berbeda dalam persepsi danceability me
     )
     ```
 
-    Kamu bisa menemukan lingkaran konsentris di sekitar titik konvergensi umum, yang menunjukkan distribusi titik.
+    Anda dapat menemukan lingkaran-lingkaran konsentris di sekitar titik konvergensi umum, yang menunjukkan sebaran titik-titik data.
 
-    > 🎓 Perlu diketahui, contoh ini menggunakan grafik KDE (Kernel Density Estimate) yang mewakili data menggunakan kurva kepadatan probabilitas kontinu. Ini memungkinkan kita menginterpretasikan data ketika bekerja dengan berbagai distribusi.
+    > 🎓 Note that this example uses a KDE (Kernel Density Estimate) graph that represents the data using a continuous probability density curve. This allows us to interpret data when working with multiple distributions.
 
-    Secara umum, ketiga genre tersebut sejajar longgar dalam hal popularitas dan danceability. Menentukan klaster dalam data yang longgar sejajar ini akan menjadi tantangan:
+    In general, the three genres align loosely in terms of their popularity and danceability. Determining clusters in this loosely-aligned data will be a challenge:
 
     ![distribution](../../../../translated_images/id/distribution.9be11df42356ca95.webp)
 
@@ -307,25 +309,25 @@ Apakah ketiga genre ini secara signifikan berbeda dalam persepsi danceability me
        .add_legend()
     ```
 
-    Scatterplot pada sumbu yang sama menunjukkan pola konvergensi yang serupa
+    Scatterplot dengan sumbu yang sama menunjukkan pola konvergensi serupa
 
     ![Facetgrid](../../../../translated_images/id/facetgrid.9b2e65ce707eba1f.webp)
 
-Secara umum, untuk clustering, kamu bisa menggunakan scatterplot untuk menunjukkan klaster data, jadi menguasai jenis visualisasi ini sangat berguna. Pada pelajaran berikutnya, kita akan menggunakan data yang sudah difilter ini dan menggunakan clustering k-means untuk menemukan kelompok dalam data yang tampak tumpang tindih dengan cara yang menarik.
+Secara umum, untuk clustering, Anda dapat menggunakan scatterplot untuk menampilkan klaster data, jadi menguasai jenis visualisasi ini sangat berguna. Pada pelajaran berikutnya, kita akan menggunakan data yang telah difilter ini dan menerapkan k-means clustering untuk menemukan kelompok-kelompok dalam data yang tampaknya saling tumpang tindih dengan cara yang menarik.
 
 ---
 
-## 🚀Tantangan
+## 🚀 Tantangan
 
-Sebagai persiapan untuk pelajaran berikutnya, buatlah bagan tentang berbagai algoritma clustering yang mungkin kamu temukan dan gunakan dalam lingkungan produksi. Masalah seperti apa yang coba diatasi oleh clustering?
+Sebagai persiapan untuk pelajaran berikutnya, buatlah bagan tentang berbagai algoritme clustering yang mungkin Anda temukan dan gunakan di lingkungan produksi. Jenis masalah apa yang ingin ditangani oleh clustering?
 
-## [Kuis pasca kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/28)
 
 ## Tinjauan & Belajar Mandiri
 
-Sebelum kamu menerapkan algoritma clustering, seperti yang telah kita pelajari, ada baiknya memahami sifat datasetmu. Baca lebih lanjut tentang topik ini [di sini](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
+Sebelum menerapkan algoritme clustering, seperti yang telah kita pelajari, sebaiknya pahami karakteristik dataset Anda. Baca lebih lanjut tentang topik ini [di sini](https://www.kdnuggets.com/2019/10/right-clustering-algorithm.html)
 
-[Artikel yang berguna ini](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) memandu kamu melalui berbagai cara bagaimana algoritma clustering berbeda berperilaku, mengingat bentuk data yang berbeda.
+[Artikel yang bermanfaat ini](https://www.freecodecamp.org/news/8-clustering-algorithms-in-machine-learning-that-all-data-scientists-should-know/) menjelaskan berbagai cara kerja algoritme clustering yang berbeda berdasarkan bentuk data yang berbeda pula.
 
 ## Tugas
 

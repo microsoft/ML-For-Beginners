@@ -1,30 +1,30 @@
 # Ramalan Siri Masa dengan Support Vector Regressor
 
-Dalam pelajaran sebelumnya, anda telah belajar cara menggunakan model ARIMA untuk membuat ramalan siri masa. Kini anda akan melihat model Support Vector Regressor, iaitu model regresi yang digunakan untuk meramalkan data berterusan.
+Dalam pelajaran sebelumnya, anda telah belajar cara menggunakan model ARIMA untuk membuat ramalan siri masa. Kini, anda akan melihat model Support Vector Regressor, iaitu model regresi yang digunakan untuk meramalkan data berterusan.
 
-## [Kuiz pra-pelajaran](https://ff-quizzes.netlify.app/en/ml/) 
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Pengenalan
 
-Dalam pelajaran ini, anda akan meneroka cara khusus untuk membina model dengan [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) untuk regresi, atau **SVR: Support Vector Regressor**. 
+Dalam pelajaran ini, anda akan mengetahui cara khusus untuk membina model dengan [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) untuk regresi, atau **SVR: Support Vector Regressor**. 
 
 ### SVR dalam konteks siri masa [^1]
 
-Sebelum memahami kepentingan SVR dalam ramalan siri masa, berikut adalah beberapa konsep penting yang perlu anda ketahui:
+Sebelum memahami kepentingan SVR dalam ramalan siri masa, berikut ialah beberapa konsep penting yang perlu anda ketahui:
 
-- **Regresi:** Teknik pembelajaran terarah untuk meramalkan nilai berterusan daripada set input yang diberikan. Idea utamanya adalah untuk memadankan lengkung (atau garis) dalam ruang ciri yang mempunyai bilangan titik data maksimum. [Klik di sini](https://en.wikipedia.org/wiki/Regression_analysis) untuk maklumat lanjut.
-- **Support Vector Machine (SVM):** Jenis model pembelajaran mesin terarah yang digunakan untuk klasifikasi, regresi dan pengesanan pencilan. Model ini adalah hyperplane dalam ruang ciri, yang dalam kes klasifikasi bertindak sebagai sempadan, dan dalam kes regresi bertindak sebagai garis terbaik. Dalam SVM, fungsi Kernel biasanya digunakan untuk mengubah dataset ke ruang dengan bilangan dimensi yang lebih tinggi supaya ia mudah dipisahkan. [Klik di sini](https://en.wikipedia.org/wiki/Support-vector_machine) untuk maklumat lanjut tentang SVM.
-- **Support Vector Regressor (SVR):** Jenis SVM, untuk mencari garis terbaik (yang dalam kes SVM adalah hyperplane) yang mempunyai bilangan titik data maksimum.
+- **Regresi:** Teknik pembelajaran terselia untuk meramalkan nilai berterusan daripada set input yang diberikan. Ideanya adalah untuk memadankan lengkung (atau garis) dalam ruang ciri yang mempunyai bilangan titik data maksimum. [Klik di sini](https://en.wikipedia.org/wiki/Regression_analysis) untuk mendapatkan maklumat lanjut.
+- **Mesin Vektor Sokongan (SVM):** Sejenis model pembelajaran mesin terselia yang digunakan untuk pengelasan, regresi dan pengesanan pencilan. Model ini ialah hiper satah dalam ruang ciri yang bertindak sebagai sempadan dalam kes pengelasan dan sebagai garis padanan terbaik dalam kes regresi. Dalam SVM, fungsi Kernel biasanya digunakan untuk mengubah set data kepada ruang dengan bilangan dimensi yang lebih tinggi supaya data dapat dipisahkan dengan mudah. [Klik di sini](https://en.wikipedia.org/wiki/Support-vector_machine) untuk mendapatkan maklumat lanjut tentang SVM.
+- **Support Vector Regressor (SVR):** Sejenis SVM untuk mencari garis padanan terbaik (yang dalam kes SVM ialah hiper satah) yang mempunyai bilangan titik data maksimum.
 
 ### Mengapa SVR? [^1]
 
-Dalam pelajaran sebelumnya, anda telah belajar tentang ARIMA, yang merupakan kaedah linear statistik yang sangat berjaya untuk meramalkan data siri masa. Walau bagaimanapun, dalam banyak kes, data siri masa mempunyai *ketidaklinearan*, yang tidak dapat dipetakan oleh model linear. Dalam kes sebegini, keupayaan SVM untuk mempertimbangkan ketidaklinearan dalam data untuk tugas regresi menjadikan SVR berjaya dalam ramalan siri masa.
+Dalam pelajaran terakhir, anda telah belajar tentang ARIMA, iaitu kaedah linear statistik yang sangat berkesan untuk meramalkan data siri masa. Walau bagaimanapun, dalam banyak kes, data siri masa mempunyai *ketaklinearan*, yang tidak dapat dipetakan oleh model linear. Dalam kes sedemikian, keupayaan SVM untuk mengambil kira ketaklinearan dalam data bagi tugasan regresi menjadikan SVR berkesan dalam ramalan siri masa.
 
 ## Latihan - bina model SVR
 
-Langkah-langkah awal untuk penyediaan data adalah sama seperti pelajaran sebelumnya tentang [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Beberapa langkah pertama untuk penyediaan data adalah sama seperti dalam pelajaran sebelumnya tentang [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) dalam pelajaran ini dan cari fail [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb).[^2]
+Buka [_/kerja_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) folder dalam pelajaran ini dan cari [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) fail.[^2]
 
 1. Jalankan notebook dan import pustaka yang diperlukan:  [^2]
 
@@ -47,7 +47,7 @@ Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
    from common.utils import load_data, mape
    ```
 
-2. Muatkan data dari fail `/data/energy.csv` ke dalam dataframe Pandas dan lihat:  [^2]
+2. Muatkan data daripada `/data/energy.csv` fail ke dalam dataframe Pandas dan lihat datanya:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
@@ -62,22 +62,22 @@ Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
    plt.show()
    ```
 
-   ![data penuh](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![data penuh](../../../../translated_images/ms/full-data.a82ec9957e580e97.webp)
 
-   Sekarang, mari kita bina model SVR kita.
+   Sekarang, mari bina model SVR kita.
 
-### Cipta dataset latihan dan ujian
+### Cipta set data latihan dan ujian
 
-Sekarang data anda telah dimuatkan, anda boleh memisahkannya kepada set latihan dan ujian. Kemudian anda akan mengubah bentuk data untuk mencipta dataset berdasarkan langkah masa yang diperlukan untuk SVR. Anda akan melatih model anda pada set latihan. Selepas model selesai dilatih, anda akan menilai ketepatannya pada set latihan, set ujian dan kemudian dataset penuh untuk melihat prestasi keseluruhan. Anda perlu memastikan bahawa set ujian merangkumi tempoh masa yang lebih lewat daripada set latihan untuk memastikan model tidak mendapat maklumat daripada tempoh masa akan datang [^2] (situasi yang dikenali sebagai *Overfitting*).
+Pisahkan bacaan setiap jam mengikut masa sebelum mencipta tetingkap input. Latih menggunakan bacaan yang lebih awal dan uji menggunakan bacaan yang lebih kemudian. Jika bacaan diacak sebelum pemisahan, model mungkin belajar daripada tarikh yang masih berada pada masa hadapan ketika ramalan sepatutnya dibuat. [^2]
 
-1. Peruntukkan tempoh dua bulan dari 1 September hingga 31 Oktober 2014 kepada set latihan. Set ujian akan merangkumi tempoh dua bulan dari 1 November hingga 31 Disember 2014: [^2]
+1. Gunakan tempoh 1 November hingga 29 Disember 2014 untuk latihan. Simpan 48 jam terakhir, iaitu 30 dan 31 Disember, untuk ujian: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. Visualisasikan perbezaan: [^2]
+2. Gambarkan perbezaannya: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Sekarang data anda telah dimuatkan, anda boleh memisahkannya kepada set latihan 
    plt.show()
    ```
 
-   ![data latihan dan ujian](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![data latihan dan ujian](../../../../translated_images/ms/train-test.ead0cecbfc341921.webp)
+
+
 
 ### Sediakan data untuk latihan
 
-Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan dan penskalaan data anda. Tapis dataset anda untuk hanya memasukkan tempoh masa dan lajur yang diperlukan, serta penskalaan untuk memastikan data diproyeksikan dalam julat 0,1.
+Kini, anda perlu menyediakan data untuk latihan dengan menapis dan menskalakan data. Tapis set data anda supaya hanya merangkumi tempoh masa dan lajur yang diperlukan, kemudian skalakan data untuk memastikan nilainya dipetakan dalam julat 0 hingga 1.
 
-1. Tapis dataset asal untuk hanya memasukkan tempoh masa yang disebutkan bagi setiap set dan hanya memasukkan lajur 'load' yang diperlukan serta tarikh: [^2]
+1. Tapis set data asal supaya hanya merangkumi tempoh masa yang dinyatakan di atas bagi setiap set dan lajur 'load' yang diperlukan serta tarikh: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,14 +111,14 @@ Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan d
    Test data shape:  (48, 1)
    ```
    
-2. Skala data latihan untuk berada dalam julat (0, 1): [^2]
+2. Skalakan data latihan supaya berada dalam julat (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Sekarang, skala data ujian: [^2]
+4. Sekarang, skalakan data ujian: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
@@ -124,7 +126,7 @@ Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan d
 
 ### Cipta data dengan langkah masa [^1]
 
-Untuk SVR, anda mengubah data input supaya berbentuk `[batch, timesteps]`. Jadi, anda mengubah bentuk `train_data` dan `test_data` yang sedia ada supaya terdapat dimensi baharu yang merujuk kepada langkah masa. 
+Bagi SVR, anda mengubah data input kepada bentuk `[batch, timesteps]`. Jadi, anda membentuk semula data sedia ada `train_data` dan `test_data` supaya terdapat dimensi baharu yang merujuk kepada langkah masa. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Untuk contoh ini, kita ambil `timesteps = 5`. Jadi, input kepada model adalah data untuk 4 langkah masa pertama, dan output akan menjadi data untuk langkah masa ke-5.
+Dalam contoh ini, kita mengambil `timesteps = 5`. Jadi, input kepada model ialah data bagi 4 langkah masa pertama, dan outputnya ialah data bagi langkah masa ke-5.
 
 ```python
 timesteps=5
 ```
 
-Menukar data latihan kepada tensor 2D menggunakan list comprehension bersarang:
+Menukar data latihan kepada tensor 2D menggunakan pemahaman senarai bersarang:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Memilih input dan output daripada data latihan dan ujian:
+ Memilih input dan output daripada data latihan dan ujian:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### Laksanakan SVR [^1]
 
-Sekarang, tiba masanya untuk melaksanakan SVR. Untuk membaca lebih lanjut tentang pelaksanaan ini, anda boleh merujuk kepada [dokumentasi ini](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Untuk pelaksanaan kita, kita ikuti langkah-langkah ini:
+Kini, tiba masanya untuk melaksanakan SVR. Untuk membaca lebih lanjut tentang pelaksanaan ini, anda boleh merujuk kepada [dokumentasi ini](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Untuk pelaksanaan kita, kita ikuti langkah-langkah berikut:
 
-  1. Tentukan model dengan memanggil `SVR()` dan memasukkan hyperparameter model: kernel, gamma, c dan epsilon
-  2. Sediakan model untuk data latihan dengan memanggil fungsi `fit()`
-  3. Buat ramalan dengan memanggil fungsi `predict()`
+  1. Takrifkan model dengan memanggil `SVR()` dan menetapkan hiperparameter model: kernel, gamma, c dan epsilon
+  2. Sediakan model untuk data latihan dengan memanggil `fit()` fungsi
+  3. Buat ramalan dengan memanggil `predict()` fungsi
 
-Sekarang kita cipta model SVR. Di sini kita gunakan [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), dan tetapkan hyperparameter gamma, C dan epsilon sebagai 0.5, 10 dan 0.05 masing-masing.
+Sekarang kita mencipta model SVR. Di sini kita menggunakan [kernel RBF](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), dan menetapkan hiperparameter gamma, C dan epsilon masing-masing kepada 0.5, 10 dan 0.05.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### Fit model pada data latihan [^1]
+#### Padankan model dengan data latihan [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Anda telah membina SVR anda! Sekarang kita perlu menilainya.
+`y_train_pred` mengandungi nilai terpadan: ramalan bagi tetingkap yang sama yang digunakan oleh model untuk belajar. `y_test_pred` mengandungi 44 ramalan berasingan untuk satu jam ke hadapan. Setiap ramalan menggunakan empat nilai **yang diperhatikan** sebelumnya, jadi ini bukan satu ramalan untuk 44 jam.
 
 ### Nilai model anda [^1]
 
-Untuk penilaian, pertama kita akan skala semula data kepada skala asal kita. Kemudian, untuk memeriksa prestasi, kita akan plot siri masa asal dan yang diramalkan, serta mencetak hasil MAPE.
+Untuk penilaian, mula-mula kita akan mengembalikan skala data kepada skala asal. Kemudian, untuk menyemak prestasi, kita akan memplot siri masa asal dan yang diramalkan, serta mencetak nilai MAPE.
 
-Skala semula output yang diramalkan dan asal:
+Skalakan output yang diramalkan dan output asal:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Periksa prestasi model pada data latihan dan ujian [^1]
+#### Semak prestasi model pada data latihan dan ujian [^1]
 
-Kita ekstrak cap masa daripada dataset untuk ditunjukkan pada paksi-x plot kita. Perhatikan bahawa kita menggunakan ```timesteps-1``` nilai pertama sebagai input untuk output pertama, jadi cap masa untuk output akan bermula selepas itu.
+Kita mengambil cap masa daripada set data untuk dipaparkan pada paksi x plot. Harap maklum bahawa kita menggunakan nilai pertama ```timesteps-1``` sebagai input bagi output pertama, jadi cap masa untuk output bermula selepas itu.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-Plot ramalan untuk data latihan:
+Plot ramalan bagi data latihan:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![ramalan data latihan](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![ramalan data latihan](../../../../translated_images/ms/train-data-predict.3c4ef4e78553104f.webp)
 
-Cetak MAPE untuk data latihan
+Cetak MAPE bagi data latihan
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-Plot ramalan untuk data ujian
+Plot ramalan bagi data ujian
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![ramalan data ujian](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![ramalan data ujian](../../../../translated_images/ms/test-data-predict.8afc47ee7e52874f.webp)
 
-Cetak MAPE untuk data ujian
+Cetak MAPE bagi data ujian
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,9 +301,9 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Anda mendapat keputusan yang sangat baik pada dataset ujian!
+Adakah meramalkan nilai beban terkini sahaja memberikan hasil yang sama baik? Bagi setiap tetingkap ujian, gunakan nilai beban keempat untuk meramalkan nilai kelima. Bandingkan MAPE garis dasar ini dengan MAPE SVR untuk 44 jam ujian yang sama, menggunakan unit beban asal.
 
-### Periksa prestasi model pada dataset penuh [^1]
+### Semak prestasi model pada set data penuh [^1]
 
 ```python
 # Extracting load values as numpy array
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![ramalan data penuh](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![ramalan data penuh](../../../../translated_images/ms/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Plot yang sangat bagus, menunjukkan model dengan ketepatan yang baik. Syabas!
+
+
+Plot siri penuh membantu anda mengenal pasti tempoh apabila model gagal mengesan perubahan beban. MAPE-nya merangkumi data latihan, jadi gunakan skor ujian berasingan untuk menilai sejauh mana model meramalkan jam-jam seterusnya.
 
 ---
 
 ## 🚀Cabaran
 
-- Cuba ubah hyperparameter (gamma, C, epsilon) semasa mencipta model dan nilai pada data untuk melihat set hyperparameter mana yang memberikan keputusan terbaik pada data ujian. Untuk mengetahui lebih lanjut tentang hyperparameter ini, anda boleh merujuk kepada dokumen [di sini](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Cuba gunakan fungsi kernel yang berbeza untuk model dan analisis prestasi mereka pada dataset. Dokumen yang berguna boleh didapati [di sini](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Cuba gunakan nilai yang berbeza untuk `timesteps` untuk model melihat ke belakang untuk membuat ramalan.
+- Untuk mencuba tetapan yang berbeza, asingkan bahagian terakhir tempoh latihan untuk pengesahan. Latih menggunakan bahagian yang lebih awal dan gunakan jam pengesahan untuk memilih gamma, C dan epsilon. Simpan tempoh ujian untuk semakan akhir selepas memilih tetapan. [Ketahui lebih lanjut tentang hiperparameter ini](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Cuba gunakan fungsi kernel yang berbeza untuk model dan analisis prestasinya pada set data. Dokumen yang berguna boleh didapati [di sini](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Cuba gunakan nilai yang berbeza untuk `timesteps` model melihat semula data sebelum membuat ramalan.
 
-## [Kuiz pasca-pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Ulasan & Kajian Kendiri
+## Ulang Kaji & Pembelajaran Kendiri
 
-Pelajaran ini bertujuan untuk memperkenalkan aplikasi SVR untuk Ramalan Siri Masa. Untuk membaca lebih lanjut tentang SVR, anda boleh merujuk kepada [blog ini](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). [Dokumentasi ini pada scikit-learn](https://scikit-learn.org/stable/modules/svm.html) menyediakan penjelasan yang lebih komprehensif tentang SVM secara umum, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression) dan juga butiran pelaksanaan lain seperti [fungsi kernel](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) yang berbeza yang boleh digunakan, dan parameternya.
+Pelajaran ini memperkenalkan penggunaan SVR untuk Ramalan Siri Masa. Untuk membaca lebih lanjut tentang SVR, anda boleh merujuk kepada [blog ini](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). [Dokumentasi tentang scikit-learn](https://scikit-learn.org/stable/modules/svm.html) memberikan penjelasan yang lebih menyeluruh tentang SVM secara umum, [SVR](https://scikit-learn.org/stable/modules/svm.html#regression) serta butiran pelaksanaan lain seperti pelbagai [fungsi kernel](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) yang boleh digunakan dan parameternya.
 
 ## Tugasan
 
 [Model SVR baharu](assignment.md)
 
-## Kredit
+
+
+## Penghargaan
+
 
 [^1]: Teks, kod dan output dalam bahagian ini disumbangkan oleh [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
 [^2]: Teks, kod dan output dalam bahagian ini diambil daripada [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

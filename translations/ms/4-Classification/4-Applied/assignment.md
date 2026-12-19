@@ -1,16 +1,18 @@
-# Bina sistem cadangan
+# Bina sistem pengesyor
 
 ## Arahan
 
-Berdasarkan latihan anda dalam pelajaran ini, anda kini tahu cara membina aplikasi web berasaskan JavaScript menggunakan Onnx Runtime dan model Onnx yang telah ditukar. Cuba bina sistem cadangan baharu menggunakan data daripada pelajaran ini atau sumber lain (sila beri kredit). Anda mungkin mencipta sistem cadangan haiwan peliharaan berdasarkan pelbagai atribut personaliti, atau sistem cadangan genre muzik berdasarkan mood seseorang. Jadilah kreatif!
+Berdasarkan latihan anda dalam pelajaran ini, kini anda tahu cara membina aplikasi web berasaskan JavaScript menggunakan Onnx Runtime dan model Onnx yang telah ditukar. Cuba bina sistem pengesyor baharu menggunakan data daripada pelajaran ini atau daripada sumber lain (sila berikan kredit). Anda boleh mencipta sistem pengesyor haiwan peliharaan berdasarkan pelbagai ciri personaliti, atau sistem pengesyor genre muzik berdasarkan suasana hati seseorang. Jadilah kreatif!
 
 ## Rubrik
 
-| Kriteria | Cemerlang                                                              | Memadai                              | Perlu Penambahbaikan              |
+| Kriteria | Cemerlang                                                              | Memadai                              | Perlu Penambahbaikan                 |
 | -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|          | Aplikasi web dan notebook disediakan, kedua-duanya didokumentasikan dengan baik dan berfungsi | Salah satu daripadanya hilang atau mempunyai kekurangan | Kedua-duanya sama ada hilang atau mempunyai kekurangan |
+|          | Aplikasi web dan buku nota disediakan, kedua-duanya didokumentasikan dengan baik dan berfungsi | Salah satu daripadanya tiada atau mempunyai kekurangan | Kedua-duanya tiada atau mempunyai kekurangan |
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,85 +1,99 @@
 # Kuis
 
-Kuis ini adalah kuis sebelum dan sesudah kuliah untuk kurikulum ML di https://aka.ms/ml-beginners
+Kuis-kuis ini adalah kuis sebelum dan sesudah kuliah untuk kurikulum ML di https://aka.ms/ml-beginners
 
-## Pengaturan Proyek
+## Penyiapan proyek
 
 ```
-npm install
+npm ci
 ```
 
-### Kompilasi dan pemuatan ulang untuk pengembangan
+Gunakan Node.js 22.12 atau yang lebih baru. Aplikasi ini menggunakan Vue 3, Vue Router 4, Vue I18n 11,
+dan Vite. Hasil build produksinya tetap berada di `dist`.
+
+### Mengompilasi dan memuat ulang secara langsung untuk pengembangan
 
 ```
 npm run serve
 ```
 
-### Kompilasi dan minimisasi untuk produksi
+### Mengompilasi dan memperkecil ukuran untuk produksi
 
 ```
 npm run build
 ```
 
-### Linting dan perbaikan file
+### Memeriksa lint berkas
 
 ```
 npm run lint
 ```
 
+Gunakan `npm run lint -- --fix` untuk menerapkan perbaikan otomatis.
+
+### Memeriksa data kuis dan fallback lokal
+
+```
+npm test
+```
+
+Alur kerja GitHub Actions menggunakan Node 26.
+
 ### Sesuaikan konfigurasi
 
-Lihat [Referensi Konfigurasi](https://cli.vuejs.org/config/).
+Lihat [referensi konfigurasi Vite](https://vite.dev/config/). Untuk penerapan
+di bawah subdirektori, lakukan build dengan `npm run build -- --base=/your-path/` dan konfigurasi
+host Anda untuk menyajikan `index.html` untuk rute sisi klien seperti `/quiz/1`.
 
-Kredit: Terima kasih kepada versi asli dari aplikasi kuis ini: https://github.com/arpan45/simple-quiz-vue
+Kredit: Terima kasih kepada versi asli aplikasi kuis ini: https://github.com/arpan45/simple-quiz-vue
 
-## Penerapan ke Azure
+## Menerapkan ke Azure
 
 Berikut panduan langkah demi langkah untuk membantu Anda memulai:
 
-1. Fork Repository GitHub  
-Pastikan kode aplikasi web statis Anda ada di repository GitHub Anda. Fork repository ini.
+1. Fork repositori GitHub
+Pastikan kode aplikasi web statis Anda berada di repositori GitHub. Fork repositori ini.
 
-2. Buat Azure Static Web App  
-- Buat [akun Azure](http://azure.microsoft.com)  
-- Pergi ke [portal Azure](https://portal.azure.com)  
-- Klik “Create a resource” dan cari “Static Web App”.  
-- Klik “Create”.  
+2. Buat Azure Static Web App
+- Buat [akun Azure](https://azure.microsoft.com/)
+- Buka [portal Azure](https://portal.azure.com) 
+- Klik “Create a resource” dan cari “Static Web App”.
+- Klik “Create”.
 
-3. Konfigurasi Static Web App  
-- Dasar:  
-  - Subscription: Pilih langganan Azure Anda.  
-  - Resource Group: Buat grup sumber daya baru atau gunakan yang sudah ada.  
-  - Name: Berikan nama untuk aplikasi web statis Anda.  
-  - Region: Pilih wilayah yang paling dekat dengan pengguna Anda.  
+3. Konfigurasikan Static Web App
+- Dasar: Langganan: Pilih langganan Azure Anda.
+- Grup Sumber Daya: Buat grup sumber daya baru atau gunakan yang sudah ada.
+- Nama: Berikan nama untuk aplikasi web statis Anda.
+- Wilayah: Pilih wilayah yang paling dekat dengan pengguna Anda.
 
-- #### Detail Penerapan:  
-  - Source: Pilih “GitHub”.  
-  - GitHub Account: Otorisasi Azure untuk mengakses akun GitHub Anda.  
-  - Organization: Pilih organisasi GitHub Anda.  
-  - Repository: Pilih repository yang berisi aplikasi web statis Anda.  
-  - Branch: Pilih cabang yang ingin Anda gunakan untuk penerapan.  
+- #### Detail Penerapan:
+- Sumber: Pilih “GitHub”.
+- Akun GitHub: Beri otorisasi kepada Azure untuk mengakses akun GitHub Anda.
+- Organisasi: Pilih organisasi GitHub Anda.
+- Repositori: Pilih repositori yang berisi aplikasi web statis Anda.
+- Cabang: Pilih cabang yang ingin Anda gunakan untuk penerapan.
 
-- #### Detail Build:  
-  - Build Presets: Pilih framework yang digunakan untuk membangun aplikasi Anda (misalnya, React, Angular, Vue, dll.).  
-  - App Location: Tentukan folder yang berisi kode aplikasi Anda (misalnya, / jika berada di root).  
-  - API Location: Jika Anda memiliki API, tentukan lokasinya (opsional).  
-  - Output Location: Tentukan folder tempat output build dihasilkan (misalnya, build atau dist).  
+- #### Detail Build:
+- Preset Build: Pilih kerangka kerja yang digunakan untuk membuat aplikasi Anda (misalnya, React, Angular, Vue, dll.).
+- Lokasi Aplikasi: Tentukan folder yang berisi kode aplikasi Anda (misalnya, / jika berada di root).
+- Lokasi API: Jika Anda memiliki API, tentukan lokasinya (opsional).
+- Lokasi Output: Tentukan folder tempat output build dihasilkan (misalnya, build atau dist).
 
-4. Tinjau dan Buat  
-Tinjau pengaturan Anda dan klik “Create”. Azure akan menyiapkan sumber daya yang diperlukan dan membuat file workflow GitHub Actions di repository Anda.
+4. Tinjau dan Buat
+Tinjau pengaturan Anda lalu klik “Create”. Azure akan menyiapkan sumber daya yang diperlukan dan membuat alur kerja GitHub Actions di repositori Anda.
 
-5. Workflow GitHub Actions  
-Azure akan secara otomatis membuat file workflow GitHub Actions di repository Anda (.github/workflows/azure-static-web-apps-<name>.yml). Workflow ini akan menangani proses build dan penerapan.
+5. Alur Kerja GitHub Actions
+Azure akan otomatis membuat berkas alur kerja GitHub Actions di repositori Anda (.github/workflows/azure-static-web-apps-<name>.yml). Alur kerja ini akan menangani proses build dan penerapan.
 
-6. Pantau Penerapan  
-Pergi ke tab “Actions” di repository GitHub Anda.  
-Anda akan melihat workflow yang sedang berjalan. Workflow ini akan membangun dan menerapkan aplikasi web statis Anda ke Azure.  
-Setelah workflow selesai, aplikasi Anda akan aktif di URL Azure yang diberikan.
+6. Pantau Penerapan
+Buka tab “Actions” di repositori GitHub Anda.
+Anda akan melihat alur kerja yang sedang berjalan. Alur kerja ini akan melakukan build dan menerapkan aplikasi web statis Anda ke Azure.
+Setelah alur kerja selesai, aplikasi Anda akan aktif di URL Azure yang diberikan.
 
-### Contoh File Workflow
+### Contoh Berkas Alur Kerja
 
-Berikut adalah contoh file workflow GitHub Actions:  
-name: Azure Static Web Apps CI/CD  
+Berikut contoh tampilan berkas alur kerja GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -108,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Sumber Daya Tambahan  
-- [Dokumentasi Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [Dokumentasi GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Sumber Daya Tambahan
+- [Dokumentasi Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Dokumentasi GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

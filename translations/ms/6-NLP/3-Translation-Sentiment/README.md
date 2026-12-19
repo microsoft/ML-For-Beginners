@@ -1,109 +1,124 @@
 # Terjemahan dan analisis sentimen dengan ML
 
-Dalam pelajaran sebelumnya, anda telah belajar cara membina bot asas menggunakan `TextBlob`, sebuah perpustakaan yang menggabungkan ML di belakang tabir untuk melaksanakan tugas NLP asas seperti pengekstrakan frasa kata nama. Satu lagi cabaran penting dalam linguistik komputer ialah _terjemahan_ yang tepat bagi ayat daripada satu bahasa lisan atau tulisan kepada bahasa lain.
+Dalam pelajaran terdahulu, anda telah belajar cara membina bot asas menggunakan `TextBlob`, sebuah pustaka yang menggunakan ML di sebalik tabir untuk melaksanakan tugas NLP asas seperti pengekstrakan frasa nama. Satu lagi cabaran penting dalam linguistik komputasi ialah _terjemahan yang tepat_ ayat daripada satu bahasa lisan atau tulisan kepada bahasa yang lain.
 
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-Terjemahan adalah masalah yang sangat sukar kerana terdapat ribuan bahasa dan setiap satu mempunyai peraturan tatabahasa yang sangat berbeza. Satu pendekatan ialah menukar peraturan tatabahasa formal untuk satu bahasa, seperti Bahasa Inggeris, kepada struktur yang tidak bergantung kepada bahasa, dan kemudian menterjemahkannya dengan menukar kembali kepada bahasa lain. Pendekatan ini bermaksud anda akan mengambil langkah berikut:
+Terjemahan ialah masalah yang sangat sukar, ditambah pula dengan hakikat bahawa terdapat beribu-ribu bahasa dan setiap satunya mungkin mempunyai peraturan tatabahasa yang sangat berbeza. Satu pendekatan adalah dengan menukar peraturan tatabahasa formal untuk satu bahasa, seperti bahasa Inggeris, kepada struktur yang tidak bergantung pada mana-mana bahasa, kemudian menterjemahkannya dengan menukarkannya semula kepada bahasa lain. Pendekatan ini bermakna anda akan mengambil langkah-langkah berikut:
 
-1. **Pengenalpastian**. Kenal pasti atau tag perkataan dalam bahasa input sebagai kata nama, kata kerja, dan sebagainya.
-2. **Buat terjemahan**. Hasilkan terjemahan langsung bagi setiap perkataan dalam format bahasa sasaran.
+1. **Pengenalpastian**. Kenal pasti atau tandakan perkataan dalam bahasa input sebagai kata nama, kata kerja dan sebagainya.
+2. **Hasilkan terjemahan**. Hasilkan terjemahan langsung bagi setiap perkataan dalam format bahasa sasaran.
 
-### Contoh ayat, Bahasa Inggeris ke Bahasa Ireland
+### Contoh ayat, daripada bahasa Inggeris kepada bahasa Ireland
 
-Dalam 'Bahasa Inggeris', ayat _I feel happy_ terdiri daripada tiga perkataan dalam susunan:
+Dalam bahasa Inggeris, ayat _Saya berasa gembira_ terdiri daripada tiga perkataan mengikut susunan:
 
-- **subjek** (I)
-- **kata kerja** (feel)
-- **kata sifat** (happy)
+- **subjek** (saya)
+- **kata kerja** (berasa)
+- **kata adjektif** (gembira)
 
-Namun, dalam bahasa 'Ireland', ayat yang sama mempunyai struktur tatabahasa yang sangat berbeza - emosi seperti "*happy*" atau "*sad*" dinyatakan sebagai sesuatu yang *berada pada* anda.
+Walau bagaimanapun, dalam bahasa Ireland, ayat yang sama mempunyai struktur tatabahasa yang sangat berbeza — emosi seperti "*gembira*" atau "*sedih*" dinyatakan sebagai berada *pada* diri anda.
 
-Frasa Bahasa Inggeris `I feel happy` dalam Bahasa Ireland akan menjadi `Tá athas orm`. Terjemahan *literal* adalah `Happy is upon me`.
+Frasa bahasa Inggeris `I feel happy` dalam bahasa Ireland ialah `Tá athas orm`. Terjemahan *harfiah* ialah `Happy is upon me`.
 
-Seorang penutur Bahasa Ireland yang menterjemah ke Bahasa Inggeris akan mengatakan `I feel happy`, bukan `Happy is upon me`, kerana mereka memahami maksud ayat tersebut, walaupun perkataan dan struktur ayatnya berbeza.
+Penutur bahasa Ireland yang menterjemah ke bahasa Inggeris akan berkata `I feel happy`, bukannya `Happy is upon me`, kerana mereka memahami maksud ayat tersebut, walaupun perkataan dan struktur ayatnya berbeza.
 
-Susunan formal untuk ayat dalam Bahasa Ireland adalah:
+Susunan formal ayat dalam bahasa Ireland ialah:
 
 - **kata kerja** (Tá atau is)
-- **kata sifat** (athas, atau happy)
-- **subjek** (orm, atau upon me)
+- **kata adjektif** (athas, atau gembira)
+- **subjek** (orm, atau pada saya)
 
 ## Terjemahan
 
-Program terjemahan yang naif mungkin hanya menterjemah perkataan, tanpa mengambil kira struktur ayat.
+Program terjemahan naif mungkin hanya menterjemahkan perkataan, tanpa menghiraukan struktur ayat.
 
-✅ Jika anda telah belajar bahasa kedua (atau ketiga atau lebih) sebagai orang dewasa, anda mungkin bermula dengan berfikir dalam bahasa asal anda, menterjemah konsep perkataan demi perkataan dalam kepala anda kepada bahasa kedua, dan kemudian menyebut terjemahan anda. Ini serupa dengan apa yang dilakukan oleh program terjemahan komputer yang naif. Penting untuk melepasi fasa ini untuk mencapai kefasihan!
+✅ Jika anda mempelajari bahasa kedua (atau bahasa ketiga dan seterusnya) semasa dewasa, anda mungkin bermula dengan berfikir dalam bahasa ibunda, menterjemahkan sesuatu konsep perkataan demi perkataan dalam fikiran ke bahasa kedua, kemudian menyebut terjemahan anda. Program komputer terjemahan naif melakukan sesuatu yang serupa. Penting untuk melepasi fasa ini supaya anda dapat menguasai bahasa dengan lancar.!
 
-Terjemahan naif membawa kepada terjemahan yang buruk (dan kadang-kadang lucu): `I feel happy` diterjemahkan secara literal kepada `Mise bhraitheann athas` dalam Bahasa Ireland. Ini bermaksud (secara literal) `me feel happy` dan bukan ayat Bahasa Ireland yang sah. Walaupun Bahasa Inggeris dan Bahasa Ireland adalah bahasa yang dituturkan di dua pulau yang berdekatan, mereka adalah bahasa yang sangat berbeza dengan struktur tatabahasa yang berbeza.
+Terjemahan naif menghasilkan terjemahan yang buruk (dan kadangkala melucukan) : `I feel happy` diterjemahkan secara harfiah menjadi `Mise bhraitheann athas` dalam bahasa Ireland. Ini bermaksud (secara harfiah) `me feel happy` dan bukan ayat bahasa Ireland yang betul. Walaupun bahasa Inggeris dan bahasa Ireland dituturkan di dua pulau yang berjiran rapat, kedua-duanya ialah bahasa yang sangat berbeza dengan struktur tatabahasa yang berlainan.
 
-> Anda boleh menonton beberapa video tentang tradisi linguistik Ireland seperti [yang ini](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> Anda boleh menonton beberapa video tentang tradisi linguistik Ireland seperti [video ini](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### Pendekatan pembelajaran mesin
 
-Setakat ini, anda telah belajar tentang pendekatan peraturan formal untuk pemprosesan bahasa semula jadi. Satu lagi pendekatan ialah mengabaikan maksud perkataan, dan _sebaliknya menggunakan pembelajaran mesin untuk mengesan corak_. Ini boleh berfungsi dalam terjemahan jika anda mempunyai banyak teks (sebuah *corpus*) atau teks (*corpora*) dalam kedua-dua bahasa asal dan sasaran.
+Setakat ini, anda telah mempelajari pendekatan pemprosesan bahasa semula jadi yang menggunakan peraturan formal. Pendekatan lain ialah mengabaikan makna perkataan dan _sebaliknya menggunakan pembelajaran mesin untuk mengesan corak_. Kaedah ini boleh berkesan untuk terjemahan jika anda mempunyai banyak teks (sebuah *korpus*) atau teks (*korpus-korpus*) dalam kedua-dua bahasa sumber dan bahasa sasaran.
 
-Sebagai contoh, pertimbangkan kes *Pride and Prejudice*, sebuah novel Bahasa Inggeris terkenal yang ditulis oleh Jane Austen pada tahun 1813. Jika anda merujuk buku itu dalam Bahasa Inggeris dan terjemahan manusia bagi buku itu dalam *Bahasa Perancis*, anda boleh mengesan frasa dalam satu yang diterjemahkan secara _idiomatik_ ke dalam yang lain. Anda akan melakukannya sebentar lagi.
+Sebagai contoh, pertimbangkan *Pride and Prejudice*, sebuah novel Inggeris terkenal yang ditulis oleh Jane Austen pada tahun 1813. Jika anda merujuk buku itu dalam bahasa Inggeris dan terjemahan manusia buku tersebut dalam bahasa *Perancis*, anda boleh mengesan frasa dalam satu bahasa yang _diterjemahkan secara idiomatik_ ke bahasa yang satu lagi. Anda akan melakukannya sebentar lagi.
 
-Sebagai contoh, apabila frasa Bahasa Inggeris seperti `I have no money` diterjemahkan secara literal ke Bahasa Perancis, ia mungkin menjadi `Je n'ai pas de monnaie`. "Monnaie" adalah 'false cognate' Bahasa Perancis yang rumit, kerana 'money' dan 'monnaie' bukan sinonim. Terjemahan yang lebih baik yang mungkin dibuat oleh manusia adalah `Je n'ai pas d'argent`, kerana ia lebih baik menyampaikan maksud bahawa anda tidak mempunyai wang (daripada 'duit syiling' yang merupakan maksud 'monnaie').
+Sebagai contoh, apabila frasa bahasa Inggeris seperti `I have no money` diterjemahkan secara harfiah ke bahasa Perancis, hasilnya mungkin `Je n'ai pas de monnaie`. “Monnaie” ialah kata palsu rakan yang mengelirukan dalam bahasa Perancis, kerana “money” dan “monnaie” tidak sinonim. Terjemahan yang lebih baik, yang mungkin dibuat oleh manusia, ialah `Je n'ai pas d'argent`, kerana terjemahan itu lebih tepat menyampaikan maksud bahawa anda tidak mempunyai wang (dan bukannya “wang kecil” yang merupakan maksud “monnaie”).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/ms/monnaie.606c5fa8369d5c3b.webp)
 
 > Imej oleh [Jen Looper](https://twitter.com/jenlooper)
 
-Jika model ML mempunyai cukup terjemahan manusia untuk membina model, ia boleh meningkatkan ketepatan terjemahan dengan mengenal pasti corak biasa dalam teks yang telah diterjemahkan sebelum ini oleh penutur manusia pakar kedua-dua bahasa.
+Jika model ML mempunyai cukup banyak terjemahan manusia untuk dijadikan asas, model itu boleh meningkatkan ketepatan terjemahan dengan mengenal pasti corak lazim dalam teks yang pernah diterjemahkan oleh penutur pakar kedua-dua bahasa.
 
-### Latihan - terjemahan
+### Latihan pilihan - terjemahan mesin
 
-Anda boleh menggunakan `TextBlob` untuk menterjemah ayat. Cuba baris pertama yang terkenal dari **Pride and Prejudice**:
+`TextBlob.translate()` telah dialih keluar dalam TextBlob 0.18.0. Latihan sentimen setempat di bawah menggunakan `TextBlob` dan tidak memerlukan perkhidmatan terjemahan. Jika anda ingin meneroka terjemahan mesin, anda boleh memilih untuk menggunakan `GoogleTranslator` daripada pustaka `deep-translator` .
+
+Terjemahan langsung adalah pilihan. Jika anda mempunyai akses internet dan Google Translate tersedia, pasang pustaka dalam persekitaran Python aktif anda:
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+Cuba baris pertama yang terkenal daripada **Pride and Prejudice**. Menjalankan contoh ini akan menghantar ayat tersebut kepada perkhidmatan terjemahan luaran Google, jadi gunakan hanya teks Jane Austen yang telah diterbitkan ini, dan jangan sekali-kali menggunakan teks peribadi, sulit atau sensitif:
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` melakukan kerja yang cukup baik dalam terjemahan: "C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!". 
+Google Translate boleh menghasilkan terjemahan seperti: “C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!”. Ini ialah contoh untuk tujuan ilustrasi, bukannya output daripada larian semasa anda; output tepat mungkin berubah apabila perkhidmatan dikemas kini.
 
-Boleh dikatakan bahawa terjemahan TextBlob jauh lebih tepat, sebenarnya, daripada terjemahan Bahasa Perancis tahun 1932 bagi buku itu oleh V. Leconte dan Ch. Pressoir:
+Bandingkannya dengan terjemahan bahasa Perancis buku itu pada tahun 1932 oleh V. Leconte dan Ch. Pressoir:
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+“C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles.”
 
-Dalam kes ini, terjemahan yang dimaklumkan oleh ML melakukan kerja yang lebih baik daripada penterjemah manusia yang secara tidak perlu meletakkan kata-kata dalam mulut pengarang asal untuk 'kejelasan'.
+Versi tahun 1932 mengandungi butiran yang tiada dalam ayat asal. Gunakan contoh-contoh ini untuk mempertimbangkan bagaimana pilihan terjemahan boleh mempengaruhi makna dan konteks; terjemahan mesin mahupun manusia tidak semestinya sentiasa lebih baik.
 
-> Apa yang sedang berlaku di sini? dan mengapa TextBlob begitu baik dalam terjemahan? Sebenarnya, ia menggunakan Google Translate di belakang tabir, AI yang canggih yang mampu menganalisis berjuta-juta frasa untuk meramalkan rentetan terbaik untuk tugas yang diberikan. Tiada apa-apa yang manual berlaku di sini dan anda memerlukan sambungan internet untuk menggunakan `blob.translate`.
+> Apakah yang berlaku di sini? Di sebalik tabir, `GoogleTranslator` menggunakan Google Translate, AI canggih yang mampu menghuraikan berjuta-juta frasa untuk meramalkan rangkaian perkataan yang terbaik bagi tugasan tersebut. Contoh ini memerlukan sambungan internet tetapi tidak memerlukan kunci API. Teks akan dihantar kepada perkhidmatan luaran, jadi jangan gunakan teks sensitif atau peribadi. Ketersediaan perkhidmatan dan had kadar penggunaan boleh menjejaskan latihan ini.
 
-✅ Cuba beberapa ayat lagi. Mana yang lebih baik, terjemahan ML atau manusia? Dalam kes mana?
+Jika anda tidak dapat mengakses Google Translate, atau perkhidmatan itu tidak tersedia atau had kadar penggunaan telah dicapai, langkau contoh langsung ini dan gunakan dua contoh di atas. Anda tidak perlu tahu bahasa Perancis atau memasang pustaka: ayat bahasa Inggeris itu menyatakan bahawa seorang lelaki kaya yang belum berkahwin dijangka menginginkan seorang isteri. Petikan tahun 1932 seterusnya menggambarkan jiran-jiran yang menganggapnya sebagai bakal suami untuk anak perempuan mereka. Konteks ini membantu anda membincangkan makna, tetapi panjang teks sahaja tidak menunjukkan ketepatan atau nada. Kemudian, fikirkan soalan berikut:
+
+- Idea manakah daripada ayat bahasa Inggeris yang terdapat dalam setiap contoh? Idea tambahan apakah yang terdapat dalam petikan tahun 1932?
+- Bagaimanakah konteks tambahan itu mempengaruhi makna dan ketepatan?
+- Apakah yang dapat anda perhatikan tentang panjang dan frasa? Pertimbangan manakah tentang makna atau nada yang tepat memerlukan pengetahuan bahasa Perancis?
+- Adakah penambahan butiran secara automatik menjadikan terjemahan lebih baik? Mengapa atau mengapa tidak?
+
+✅ Jika terjemahan langsung tersedia, cuba terjemahkan beberapa ayat lagi. Bandingkan hasilnya dengan contoh yang diberikan dan bincangkan keadaan apabila pilihan terjemahan yang berbeza mungkin berguna.
 
 ## Analisis sentimen
 
-Satu lagi bidang di mana pembelajaran mesin boleh berfungsi dengan sangat baik ialah analisis sentimen. Pendekatan bukan ML untuk sentimen adalah dengan mengenal pasti perkataan dan frasa yang 'positif' dan 'negatif'. Kemudian, diberikan teks baharu, hitung nilai keseluruhan perkataan positif, negatif dan neutral untuk mengenal pasti sentimen keseluruhan. 
+Satu lagi bidang yang boleh berfungsi dengan sangat baik menggunakan pembelajaran mesin ialah analisis sentimen. Pendekatan sentimen tanpa ML adalah dengan mengenal pasti perkataan dan frasa yang “positif” dan “negatif”. Kemudian, apabila diberikan teks baharu, kira jumlah nilai perkataan positif, negatif dan neutral untuk mengenal pasti sentimen keseluruhan. 
 
-Pendekatan ini mudah ditipu seperti yang mungkin anda lihat dalam tugas Marvin - ayat `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` adalah ayat sentimen negatif yang sarkastik, tetapi algoritma mudah mengesan 'great', 'wonderful', 'glad' sebagai positif dan 'waste', 'lost' dan 'dark' sebagai negatif. Sentimen keseluruhan dipengaruhi oleh perkataan yang bercanggah ini.
+Pendekatan ini mudah diperdaya, seperti yang mungkin anda lihat dalam tugasan Marvin — ayat `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` ini menyampaikan sentimen sarkastik dan negatif, tetapi algoritma ringkas mengesan “great”, “wonderful” dan “glad” sebagai positif serta “waste”, “lost” dan “dark” sebagai negatif. Sentimen keseluruhan dipengaruhi oleh perkataan-perkataan yang saling bercanggah ini.
 
-✅ Berhenti sejenak dan fikirkan bagaimana kita menyampaikan sarkasme sebagai penutur manusia. Nada suara memainkan peranan besar. Cuba ucapkan frasa "Well, that film was awesome" dengan cara yang berbeza untuk mengetahui bagaimana suara anda menyampaikan maksud.
+✅ Berhenti sebentar dan fikirkan cara kita menyampaikan sindiran sebagai penutur. Intonasi memainkan peranan yang besar. Cuba sebut frasa “Wah, filem itu memang hebat” dengan cara yang berbeza untuk mengetahui bagaimana suara anda menyampaikan maksud.
 
 ### Pendekatan ML
 
-Pendekatan ML adalah dengan mengumpulkan secara manual teks negatif dan positif - tweet, ulasan filem, atau apa sahaja di mana manusia telah memberikan skor *dan* pendapat bertulis. Kemudian teknik NLP boleh digunakan pada pendapat dan skor, supaya corak muncul (contohnya, ulasan filem positif cenderung mempunyai frasa 'Oscar worthy' lebih daripada ulasan filem negatif, atau ulasan restoran positif mengatakan 'gourmet' jauh lebih banyak daripada 'disgusting').
+Pendekatan ML adalah dengan mengumpulkan sendiri teks negatif dan positif — ciapan, ulasan filem atau apa-apa sahaja yang telah diberikan skor oleh manusia *serta* pendapat bertulis. Kemudian teknik NLP boleh digunakan pada pendapat dan skor tersebut supaya corak dapat dikenal pasti (contohnya, ulasan filem positif cenderung mengandungi frasa “layak menerima Oscar” lebih kerap berbanding ulasan filem negatif, atau ulasan restoran positif lebih kerap menyebut “gourmet” berbanding “menjijikkan”).
 
-> ⚖️ **Contoh**: Jika anda bekerja di pejabat seorang ahli politik dan terdapat undang-undang baharu yang sedang dibahaskan, pengundi mungkin menulis kepada pejabat dengan e-mel yang menyokong atau menentang undang-undang baharu tertentu. Katakan anda ditugaskan membaca e-mel dan menyusunnya dalam 2 timbunan, *menyokong* dan *menentang*. Jika terdapat banyak e-mel, anda mungkin berasa terbeban untuk membaca semuanya. Bukankah lebih baik jika bot boleh membaca semuanya untuk anda, memahaminya dan memberitahu anda dalam timbunan mana setiap e-mel patut diletakkan? 
+> ⚖️ **Contoh**: Jika anda bekerja di pejabat ahli politik dan terdapat undang-undang baharu yang sedang dibahaskan, para pengundi mungkin menghantar e-mel kepada pejabat itu untuk menyokong atau membantah undang-undang tersebut. Katakan anda ditugaskan membaca e-mel dan mengasingkannya kepada 2 kumpulan, *menyokong* dan *membantah*. Jika terdapat banyak e-mel, anda mungkin berasa terbeban untuk membaca semuanya. Alangkah baiknya jika bot boleh membaca semuanya untuk anda, memahaminya dan memberitahu anda kumpulan yang sepatutnya bagi setiap e-mel. 
 > 
-> Satu cara untuk mencapai itu adalah dengan menggunakan Pembelajaran Mesin. Anda akan melatih model dengan sebahagian daripada e-mel *menentang* dan sebahagian daripada e-mel *menyokong*. Model akan cenderung mengaitkan frasa dan perkataan dengan pihak menentang dan pihak menyokong, *tetapi ia tidak akan memahami sebarang kandungan*, hanya bahawa perkataan dan corak tertentu lebih cenderung muncul dalam e-mel *menentang* atau *menyokong*. Anda boleh mengujinya dengan beberapa e-mel yang anda tidak gunakan untuk melatih model, dan lihat jika ia sampai kepada kesimpulan yang sama seperti anda. Kemudian, setelah anda berpuas hati dengan ketepatan model, anda boleh memproses e-mel masa depan tanpa perlu membaca setiap satu.
+> Satu cara untuk melakukannya adalah dengan menggunakan Pembelajaran Mesin. Anda akan melatih model dengan sebahagian daripada e-mel yang *membantah* dan sebahagian daripada e-mel yang *menyokong* . Model itu cenderung mengaitkan frasa dan perkataan dengan pihak yang membantah dan pihak yang menyokong, *tetapi model itu tidak memahami kandungannya*, sebaliknya hanya mengetahui bahawa perkataan dan corak tertentu lebih berkemungkinan muncul dalam e-mel yang *membantah* atau yang *menyokong* . Anda boleh mengujinya dengan beberapa e-mel yang tidak digunakan untuk melatih model, kemudian lihat sama ada model itu membuat kesimpulan yang sama seperti anda. Selepas anda berpuas hati dengan ketepatan model, anda boleh memproses e-mel seterusnya tanpa perlu membaca satu demi satu.
 
-✅ Adakah proses ini terdengar seperti proses yang telah anda gunakan dalam pelajaran sebelumnya?
+✅ Adakah proses ini kedengaran serupa dengan proses yang pernah anda gunakan dalam pelajaran terdahulu?
 
-## Latihan - ayat sentimental
+## Latihan - ayat sentimen
 
-Sentimen diukur dengan *polarity* dari -1 hingga 1, bermaksud -1 adalah sentimen paling negatif, dan 1 adalah sentimen paling positif. Sentimen juga diukur dengan skor 0 - 1 untuk objektiviti (0) dan subjektiviti (1).
+Sentimen diukur dengan nilai *polariti* dari -1 hingga 1; -1 bermaksud sentimen paling negatif dan 1 bermaksud sentimen paling positif. Sentimen juga diukur dengan skor objektiviti antara 0 hingga 1 (0) dan subjektiviti. (1).
 
-Lihat semula *Pride and Prejudice* oleh Jane Austen. Teks tersedia di sini di [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Contoh di bawah menunjukkan program pendek yang menganalisis sentimen ayat pertama dan terakhir dari buku tersebut dan memaparkan skor polariti dan subjektiviti/objektiviti sentimennya.
+Lihat semula novel Jane Austen *Pride and Prejudice*. Teksnya tersedia di sini di [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm). Contoh di bawah menunjukkan program ringkas yang menganalisis sentimen ayat pertama dan terakhir daripada buku itu serta memaparkan skor polariti sentimen dan subjektivitinya/serta skor objektiviti.
 
-Anda harus menggunakan perpustakaan `TextBlob` (dijelaskan di atas) untuk menentukan `sentiment` (anda tidak perlu menulis kalkulator sentimen anda sendiri) dalam tugas berikut.
+Latihan ini dijalankan secara setempat menggunakan TextBlob, yang disertakan dalam [keperluan kursus](../../../../requirements.txt). Jika anda hanya melakukan latihan ini, pasangkannya dengan `python -m pip install textblob` dalam persekitaran aktif anda. Anda tidak memerlukan muat turun buku atau `deep-translator` untuk memberikan skor kepada kedua-dua ayat ini.
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-Anda melihat output berikut:
+Baca nilai `polarity` dan `subjectivity` yang dicetak di sebelah setiap ayat. Ayat manakah yang diberikan skor lebih positif oleh TextBlob? Bandingkan pilihannya dengan tafsiran anda terhadap perkataan *nasib baik* dan *rasa terima kasih yang paling mendalam*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## Cabaran - semak polariti sentimen
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
-
-## Cabaran - periksa polariti sentimen
-
-Tugas anda adalah untuk menentukan, menggunakan polariti sentimen, sama ada *Pride and Prejudice* mempunyai lebih banyak ayat yang benar-benar positif daripada yang benar-benar negatif. Untuk tugas ini, anda boleh menganggap bahawa skor polariti 1 atau -1 adalah benar-benar positif atau negatif masing-masing.
+Tugas anda adalah untuk menentukan, menggunakan polariti sentimen, sama ada *Pride and Prejudice* mempunyai lebih banyak ayat yang benar-benar positif berbanding ayat yang benar-benar negatif. Untuk tugas ini, anda boleh menganggap skor polariti 1 atau -1 masing-masing sebagai benar-benar positif atau negatif.
 
 **Langkah-langkah:**
 
-1. Muat turun salinan [Pride and Prejudice](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) dari Project Gutenberg sebagai fail .txt. Buang metadata di awal dan akhir fail, tinggalkan hanya teks asal
-2. Buka fail dalam Python dan ekstrak kandungannya sebagai string
-3. Buat TextBlob menggunakan string buku
-4. Analisis setiap ayat dalam buku dalam gelung
-   1. Jika polariti adalah 1 atau -1 simpan ayat dalam array atau senarai mesej positif atau negatif
-5. Pada akhirnya, cetak semua ayat positif dan negatif (secara berasingan) dan jumlah setiap satu.
+1. Pilih **Teks Biasa UTF-8** di [halaman buku Project Gutenberg](https://www.gutenberg.org/ebooks/1342). Simpannya sebagai `pride.txt` di sebelah buku nota yang akan anda jalankan. Buang metadata pada bahagian awal dan akhir supaya hanya teks buku yang tinggal. Untuk latihan keseluruhan buku ini, TextBlob juga memerlukan tokenisasi ayat bahasa Inggeris NLTK: jalankan `python -m nltk.downloader punkt_tab` sekali dalam persekitaran aktif anda.
+2. Buka fail dalam Python dan ekstrak kandungannya sebagai rentetan
+3. Cipta TextBlob menggunakan rentetan buku tersebut
+4. Analisis setiap ayat dalam buku menggunakan gelung
+   1. Jika polaritinya 1 atau -1, simpan ayat itu dalam tatasusunan atau senarai mesej positif atau negatif
+5. Pada akhirnya, cetak semua ayat positif dan negatif (secara berasingan) serta bilangan setiap satunya.
 
-Berikut adalah [penyelesaian](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb) sebagai contoh.
+Berikut ialah contoh [penyelesaian](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
-✅ Pemeriksaan Pengetahuan
+✅ Semakan Pengetahuan
 
-1. Sentimen berdasarkan perkataan yang digunakan dalam ayat, tetapi adakah kod *memahami* perkataan tersebut?
-2. Adakah anda fikir polariti sentimen adalah tepat, atau dengan kata lain, adakah anda *bersetuju* dengan skor tersebut?
-   1. Khususnya, adakah anda bersetuju atau tidak bersetuju dengan polariti **positif** mutlak bagi ayat berikut?
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. Sentimen ditentukan berdasarkan perkataan yang digunakan dalam ayat, tetapi adakah kod itu *memahami* perkataan tersebut?
+2. Adakah anda fikir polariti sentimen itu tepat, atau dengan kata lain, adakah anda *bersetuju* dengan skor tersebut?
+   1. Khususnya, adakah anda bersetuju atau tidak bersetuju dengan polariti yang benar-benar **positif** bagi ayat-ayat berikut?
+      * “Alangkah baiknya seorang bapa yang anda miliki, anak-anak perempuan!,” katanya selepas pintu ditutup.
+      * “Saya andaikan anda sudah selesai menilai Encik Darcy,” kata Cik Bingley; “dan, boleh saya tahu, apakah hasilnya?” “Saya benar-benar yakin bahawa Encik Darcy tidak mempunyai sebarang kekurangan.
+      * Alangkah menakjubkannya perkara-perkara seperti ini berlaku!
+      * Saya amat tidak menyukai perkara seperti itu.
+      * Charlotte memang seorang pengurus yang cemerlang, saya berani mengatakan demikian.
+      * “Ini memang sungguh menggembirakan”!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. Tiga ayat berikut telah diberi skor dengan sentimen positif mutlak, tetapi setelah dibaca dengan teliti, mereka bukan ayat positif. Mengapa analisis sentimen menganggap mereka ayat positif?
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. Adakah anda bersetuju atau tidak bersetuju dengan polariti **negatif** mutlak bagi ayat berikut?
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. Tiga ayat seterusnya diberi skor sentimen positif mutlak, tetapi apabila dibaca dengan teliti, ayat-ayat ini sebenarnya bukan ayat positif. Mengapakah analisis sentimen menganggap ayat-ayat ini positif?
+      * Saya akan sangat gembira apabila dia selesai menetap di Netherfield!” “Saya harap saya dapat mengatakan sesuatu untuk menghiburkan hati anda,” jawab Elizabeth; “tetapi hal itu langsung di luar kemampuan saya.
+      * Kalaulah saya dapat melihat anda sebahagia itu!
+      * Kesusahan yang kami alami, Lizzy tersayang, amat besar.
+   3. Adakah anda bersetuju atau tidak bersetuju dengan polariti mutlak yang **negatif** dalam ayat-ayat berikut?
+      - Semua orang berasa jijik dengan keangkuhannya.
+      - “Saya ingin tahu bagaimana kelakuannya dalam kalangan orang yang tidak dikenalinya.” “Kalau begitu, nanti kamu akan tahu—tetapi bersedialah untuk sesuatu yang sangat mengerikan.”
+      - Penangguhan itu amat mengerikan bagi perasaan Elizabeth.
+      - Hal itu pasti mengerikan!
 
-✅ Mana-mana peminat Jane Austen akan memahami bahawa dia sering menggunakan bukunya untuk mengkritik aspek yang lebih tidak masuk akal dalam masyarakat Inggeris Regency. Elizabeth Bennett, watak utama dalam *Pride and Prejudice*, adalah pemerhati sosial yang tajam (seperti pengarangnya) dan bahasanya sering sangat bernuansa. Malah Mr. Darcy (watak cinta dalam cerita) mencatatkan penggunaan bahasa Elizabeth yang suka bermain dan menggoda: "I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ Mana-mana peminat Jane Austen pasti tahu bahawa beliau sering menggunakan buku-bukunya untuk mengkritik aspek masyarakat Zaman Regensi Inggeris yang lebih tidak masuk akal. Elizabeth Bennett, watak utama dalam *Pride and Prejudice*, ialah pemerhati sosial yang tajam (seperti pengarangnya) dan bahasanya sering sarat dengan nuansa. Malah, Encik Darcy (watak yang dicintai dalam cerita itu) menyedari penggunaan bahasa Elizabeth yang berseloroh dan mengusik: "Saya sudah cukup lama berkenalan dengan anda untuk tahu bahawa anda sangat gemar sesekali mengemukakan pendapat yang sebenarnya bukan pendapat anda sendiri."
 
 ---
 
 ## 🚀Cabaran
 
-Bolehkah anda menjadikan Marvin lebih baik dengan mengekstrak ciri lain daripada input pengguna?
+Bolehkah anda menjadikan Marvin lebih baik lagi dengan mengekstrak ciri-ciri lain daripada input pengguna?
 
-## [Kuiz pasca-kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## Ulasan & Kajian Kendiri
-Terdapat banyak cara untuk mengekstrak sentimen daripada teks. Fikirkan tentang aplikasi perniagaan yang mungkin menggunakan teknik ini. Fikirkan bagaimana ia boleh menjadi tidak tepat. Baca lebih lanjut mengenai sistem perusahaan canggih yang menganalisis sentimen seperti [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott). Uji beberapa ayat daripada Pride and Prejudice di atas dan lihat sama ada ia dapat mengesan nuansa.
+## Ulang Kaji & Pembelajaran Kendiri
+
+Terdapat banyak cara untuk menganggarkan sentimen daripada teks. Fikirkan aplikasi perniagaan yang mungkin menggunakan teknik ini dan bagaimana hasilnya boleh tersasar. Teliti semula contoh-contoh daripada *Pride and Prejudice* di atas: konteks atau nuansa apakah yang terlepas daripada skor berasaskan perkataan?
 
 ## Tugasan 
 
-[Lesen puitis](assignment.md)
+[Kebebasan puitis](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

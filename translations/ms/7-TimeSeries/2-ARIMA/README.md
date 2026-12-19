@@ -1,46 +1,46 @@
 # Ramalan siri masa dengan ARIMA
 
-Dalam pelajaran sebelumnya, anda telah mempelajari sedikit tentang ramalan siri masa dan memuatkan dataset yang menunjukkan turun naik beban elektrik sepanjang tempoh masa.
+Dalam pelajaran terdahulu, anda telah mempelajari sedikit tentang ramalan siri masa dan memuatkan set data yang menunjukkan turun naik beban elektrik sepanjang suatu tempoh masa.
 
-[![Pengenalan kepada ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Pengenalan kepada ARIMA")
+[![Pengenalan kepada ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 Klik imej di atas untuk video: Pengenalan ringkas kepada model ARIMA. Contoh dilakukan dalam R, tetapi konsepnya adalah universal.
+> 🎥 Klik imej di atas untuk menonton video: Pengenalan ringkas kepada model ARIMA. Contoh ini menggunakan R, tetapi konsepnya boleh digunakan secara umum.
 
-## [Kuiz pra-pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Pengenalan
 
-Dalam pelajaran ini, anda akan meneroka cara khusus untuk membina model dengan [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Model ARIMA sangat sesuai untuk data yang menunjukkan [ketidakstasioner](https://wikipedia.org/wiki/Stationary_process).
+Dalam pelajaran ini, anda akan mengetahui satu cara khusus untuk membina model menggunakan [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Model ARIMA amat sesuai untuk memadankan data yang menunjukkan [ketakpegunan](https://wikipedia.org/wiki/Stationary_process).
 
 ## Konsep umum
 
-Untuk bekerja dengan ARIMA, terdapat beberapa konsep yang perlu anda ketahui:
+Untuk menggunakan ARIMA, terdapat beberapa konsep yang perlu anda ketahui:
 
-- 🎓 **Stasioneriti**. Dalam konteks statistik, stasioneriti merujuk kepada data yang taburannya tidak berubah apabila dialihkan dalam masa. Data yang tidak stasioner menunjukkan turun naik akibat trend yang perlu diubah untuk dianalisis. Musim, sebagai contoh, boleh memperkenalkan turun naik dalam data dan boleh dihapuskan melalui proses 'seasonal-differencing'.
+- 🎓 **Kepegunan**. Dari sudut statistik, kepegunan merujuk kepada data yang taburannya tidak berubah apabila dialihkan mengikut masa. Oleh itu, data tak pegun menunjukkan turun naik disebabkan oleh arah aliran yang perlu ditransformasikan untuk dianalisis. Contohnya, kemusiman boleh menyebabkan turun naik dalam data dan boleh dihapuskan melalui proses 'pembezaan bermusim'.
 
-- 🎓 **[Differencing](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Differencing data, sekali lagi dalam konteks statistik, merujuk kepada proses mengubah data yang tidak stasioner untuk menjadikannya stasioner dengan menghapuskan trend yang tidak tetap. "Differencing menghapuskan perubahan dalam tahap siri masa, menghapuskan trend dan musim, dan seterusnya menstabilkan purata siri masa." [Kertas oleh Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Pembezaan](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Pembezaan data, juga dari sudut statistik, merujuk kepada proses mentransformasikan data tak pegun supaya menjadi pegun dengan menghapuskan arah aliran yang tidak malar. "Pembezaan menghapuskan perubahan pada aras siri masa, sekali gus menyingkirkan arah aliran dan kemusiman serta menstabilkan min siri masa." [Kertas kerja oleh Shixiong et al](https://arxiv.org/abs/1904.07632)
 
 ## ARIMA dalam konteks siri masa
 
-Mari kita pecahkan bahagian ARIMA untuk memahami dengan lebih baik bagaimana ia membantu kita memodelkan siri masa dan membuat ramalan terhadapnya.
+Mari kita huraikan bahagian-bahagian ARIMA agar lebih memahami cara ia membantu kita memodelkan siri masa dan membuat ramalan mengenainya.
 
-- **AR - untuk AutoRegressive**. Model autoregressive, seperti namanya, melihat 'ke belakang' dalam masa untuk menganalisis nilai sebelumnya dalam data anda dan membuat andaian mengenainya. Nilai sebelumnya ini dipanggil 'lags'. Contohnya ialah data yang menunjukkan jualan bulanan pensel. Jumlah jualan setiap bulan akan dianggap sebagai 'pembolehubah yang berkembang' dalam dataset. Model ini dibina sebagai "pembolehubah yang berkembang diregreskan pada nilai lagged (iaitu, sebelumnya) sendiri." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR — untuk AutoRegressive**. Seperti yang tersirat pada namanya, model autoregresif melihat kembali ke masa lalu untuk menganalisis nilai terdahulu dalam data anda dan membuat andaian tentangnya. Nilai terdahulu ini dipanggil 'lag'. Contohnya, data yang menunjukkan jualan pensel bulanan. Jumlah jualan setiap bulan dianggap sebagai 'pemboleh ubah yang berkembang' dalam set data. Model ini dibina dengan cara "pemboleh ubah berkembang yang menjadi tumpuan diregresikan terhadap nilai lagnya sendiri yang terdahulu (iaitu nilai terdahulu) ." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - untuk Integrated**. Berbeza dengan model 'ARMA' yang serupa, 'I' dalam ARIMA merujuk kepada aspek *[integrated](https://wikipedia.org/wiki/Order_of_integration)*. Data 'diintegrasikan' apabila langkah-langkah differencing digunakan untuk menghapuskan ketidakstasioner.
+- **I — untuk Integrated**. Berbeza dengan model 'ARMA' yang serupa, huruf 'I' dalam ARIMA merujuk kepada aspek *[bersepadu](https://wikipedia.org/wiki/Order_of_integration)* model ini. Data menjadi 'bersepadu' apabila langkah pembezaan digunakan untuk menghapuskan ketakpegunan.
 
-- **MA - untuk Moving Average**. Aspek [moving-average](https://wikipedia.org/wiki/Moving-average_model) model ini merujuk kepada pembolehubah output yang ditentukan dengan memerhatikan nilai lag semasa dan sebelumnya.
+- **MA — untuk Moving Average**. Aspek [purata bergerak](https://wikipedia.org/wiki/Moving-average_model) model ini merujuk kepada pemboleh ubah output yang ditentukan dengan memerhatikan nilai lag semasa dan terdahulu.
 
-Kesimpulan: ARIMA digunakan untuk membuat model sesuai dengan bentuk khas data siri masa sebaik mungkin.
+Kesimpulannya: ARIMA digunakan untuk memadankan model dengan bentuk khas data siri masa sebaik mungkin.
 
-## Latihan - bina model ARIMA
+## Latihan — bina model ARIMA
 
-Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) dalam pelajaran ini dan cari fail [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb).
+Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) dalam pelajaran ini dan cari fail [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) .
 
-1. Jalankan notebook untuk memuatkan pustaka Python `statsmodels`; anda akan memerlukan ini untuk model ARIMA.
+1. Jalankan notebook untuk memuatkan pustaka `statsmodels` Python; anda memerlukannya untuk model ARIMA.
 
-1. Muatkan pustaka yang diperlukan.
+1. Muatkan pustaka yang diperlukan
 
-1. Sekarang, muatkan beberapa pustaka lagi yang berguna untuk memplot data:
+1. Sekarang, muatkan beberapa lagi pustaka yang berguna untuk memplot data:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. Muatkan data dari fail `/data/energy.csv` ke dalam dataframe Pandas dan lihat:
+1. Muatkan data daripada fail `/data/energy.csv` ke dalam dataframe Pandas dan lihat kandungannya:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. Plot semua data tenaga yang tersedia dari Januari 2012 hingga Disember 2014. Tidak ada kejutan kerana kita telah melihat data ini dalam pelajaran terakhir:
+1. Plot semua data tenaga yang tersedia dari Januari 2012 hingga Disember 2014. Tiada perkara yang mengejutkan kerana kita telah melihat data ini dalam pelajaran lepas:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,22 +79,20 @@ Buka folder [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main
     plt.show()
     ```
 
-    Sekarang, mari kita bina model!
+    Sekarang, mari bina model!
 
-### Cipta dataset latihan dan ujian
+### Cipta set data latihan dan ujian
 
-Sekarang data anda telah dimuatkan, anda boleh memisahkannya kepada set latihan dan ujian. Anda akan melatih model anda pada set latihan. Seperti biasa, selepas model selesai dilatih, anda akan menilai ketepatannya menggunakan set ujian. Anda perlu memastikan bahawa set ujian meliputi tempoh masa yang lebih lewat daripada set latihan untuk memastikan model tidak mendapat maklumat daripada tempoh masa akan datang.
+Bahagikan bacaan setiap jam mengikut masa, tanpa mengacak susunannya. Mulakan dengan bacaan yang lebih awal untuk latihan, kemudian semak ramalan berbanding bacaan kemudian yang belum tersedia ketika setiap ramalan dibuat.
 
-1. Peruntukkan tempoh dua bulan dari 1 September hingga 31 Oktober 2014 kepada set latihan. Set ujian akan merangkumi tempoh dua bulan dari 1 November hingga 31 Disember 2014:
+1. Gunakan tempoh 1 November hingga 29 Disember 2014 untuk latihan. Simpan 48 jam terakhir, iaitu 30 dan 31 Disember, untuk ujian:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
 
-    Oleh kerana data ini mencerminkan penggunaan tenaga harian, terdapat corak bermusim yang kuat, tetapi penggunaan paling serupa dengan penggunaan pada hari-hari yang lebih baru.
-
-1. Visualisasikan perbezaan:
+1. Gambarkan perbezaannya:
 
     ```python
     energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -105,17 +103,13 @@ Sekarang data anda telah dimuatkan, anda boleh memisahkannya kepada set latihan 
     plt.show()
     ```
 
-    ![data latihan dan ujian](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
-
-    Oleh itu, menggunakan tetingkap masa yang agak kecil untuk melatih data sepatutnya mencukupi.
-
-    > Nota: Oleh kerana fungsi yang kita gunakan untuk memuatkan model ARIMA menggunakan pengesahan dalam-sampel semasa pemuatan, kita akan mengabaikan data pengesahan.
+    ![data latihan dan ujian](../../../../translated_images/ms/train-test.8928d14e5b91fc94.webp)
 
 ### Sediakan data untuk latihan
 
-Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan dan penskalaan data anda. Tapis dataset anda untuk hanya memasukkan tempoh masa dan lajur yang diperlukan, dan skala untuk memastikan data diproyeksikan dalam selang 0,1.
+Sekarang, anda perlu menyediakan data untuk latihan dengan menapis dan menskalakan data anda. Tapis set data supaya hanya merangkumi tempoh masa dan lajur yang diperlukan, dan skalakan data supaya nilainya berada dalam julat 0 hingga 1.
 
-1. Tapis dataset asal untuk hanya memasukkan tempoh masa yang disebutkan sebelum ini bagi setiap set dan hanya memasukkan lajur 'load' yang diperlukan serta tarikh:
+1. Tapis set data asal supaya setiap set hanya merangkumi tempoh masa yang dinyatakan di atas dan hanya lajur 'load' yang diperlukan, serta tarikh:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -132,7 +126,7 @@ Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan d
     Test data shape:  (48, 1)
     ```
 
-1. Skala data untuk berada dalam julat (0, 1).
+1. Skalakan data supaya berada dalam julat (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan d
     train.head(10)
     ```
 
-1. Visualisasikan data asal vs. data yang telah diskala:
+1. Gambarkan data asal berbanding data yang diskalakan:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,15 +142,15 @@ Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan d
     plt.show()
     ```
 
-    ![asal](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![asal](../../../../translated_images/ms/original.b2b15efe0ce92b87.webp)
 
-    > Data asal
+    > The original data
 
-    ![diskala](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/ms/scaled.e35258ca5cd3d43f.webp)
 
-    > Data yang telah diskala
+    > The scaled data
 
-1. Sekarang setelah anda menentukur data yang telah diskala, anda boleh menskalakan data ujian:
+1. Sekarang setelah anda menentukur data yang diskalakan, anda boleh menskalakan data ujian:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -165,21 +159,21 @@ Sekarang, anda perlu menyediakan data untuk latihan dengan melakukan penapisan d
 
 ### Laksanakan ARIMA
 
-Sudah tiba masanya untuk melaksanakan ARIMA! Anda kini akan menggunakan pustaka `statsmodels` yang telah anda pasang sebelum ini.
+Tiba masanya untuk melaksanakan ARIMA! Kini anda akan menggunakan pustaka `statsmodels` yang anda pasang tadi.
 
-Sekarang anda perlu mengikuti beberapa langkah:
+Sekarang, anda perlu mengikuti beberapa langkah
 
-   1. Tentukan model dengan memanggil `SARIMAX()` dan memasukkan parameter model: parameter p, d, dan q, serta parameter P, D, dan Q.
-   2. Sediakan model untuk data latihan dengan memanggil fungsi fit().
-   3. Buat ramalan dengan memanggil fungsi `forecast()` dan menentukan bilangan langkah (horizon) untuk diramalkan.
+   1. Tentukan model dengan memanggil `SARIMAX()` dan memberikan parameter model: parameter p, d dan q, serta parameter P, D dan Q.
+   2. Sediakan model untuk data latihan dengan memanggil fungsi fit() .
+   3. Buat ramalan dengan memanggil fungsi `forecast()` dan menentukan bilangan langkah (yang `horizon`) hendak diramalkan.
 
-> 🎓 Apakah semua parameter ini? Dalam model ARIMA terdapat 3 parameter yang digunakan untuk membantu memodelkan aspek utama siri masa: musim, trend, dan bunyi. Parameter ini adalah:
+> 🎓 Apakah kegunaan semua parameter ini? Dalam model ARIMA, terdapat 3 parameter yang digunakan untuk membantu memodelkan aspek utama siri masa: kemusiman, arah aliran dan hingar. Parameter tersebut ialah:
 
-`p`: parameter yang berkaitan dengan aspek auto-regressive model, yang menggabungkan nilai *masa lalu*.
-`d`: parameter yang berkaitan dengan bahagian integrated model, yang mempengaruhi jumlah *differencing* (🎓 ingat differencing 👆?) yang digunakan pada siri masa.
-`q`: parameter yang berkaitan dengan bahagian moving-average model.
+`p`: parameter yang berkaitan dengan aspek autoregresif model, yang menggabungkan nilai *terdahulu* .
+`d`: parameter yang berkaitan dengan bahagian bersepadu model, yang mempengaruhi jumlah *pembezaan* (🎓 ingat pembezaan 👆?) yang perlu digunakan pada siri masa.
+`q`: parameter yang berkaitan dengan bahagian purata bergerak model.
 
-> Nota: Jika data anda mempunyai aspek bermusim - seperti data ini -, kita menggunakan model ARIMA bermusim (SARIMA). Dalam kes ini, anda perlu menggunakan satu set parameter lain: `P`, `D`, dan `Q` yang menerangkan hubungan yang sama seperti `p`, `d`, dan `q`, tetapi berkaitan dengan komponen bermusim model.
+> Nota: Jika data anda mempunyai aspek bermusim — seperti data ini — kita menggunakan model ARIMA bermusim (SARIMA). Dalam kes itu, anda perlu menggunakan satu lagi set parameter: `P`, `D`, dan `Q` yang menerangkan perkaitan yang sama seperti `p`, `d`, dan `q`, tetapi sepadan dengan komponen bermusim model.
 
 1. Mulakan dengan menetapkan nilai horizon pilihan anda. Mari cuba 3 jam:
 
@@ -189,9 +183,9 @@ Sekarang anda perlu mengikuti beberapa langkah:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Memilih nilai terbaik untuk parameter model ARIMA boleh menjadi cabaran kerana ia agak subjektif dan memakan masa. Anda mungkin mempertimbangkan untuk menggunakan fungsi `auto_arima()` daripada pustaka [`pyramid`](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Memilih nilai terbaik untuk parameter model ARIMA boleh menjadi sukar kerana prosesnya agak subjektif dan memakan masa. Anda boleh mempertimbangkan penggunaan fungsi `auto_arima()` daripada pustaka [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Buat masa ini cuba beberapa pilihan manual untuk mencari model yang baik.
+1. Buat masa ini, cuba beberapa pilihan secara manual untuk mencari model yang baik.
 
     ```python
     order = (4, 1, 0)
@@ -203,35 +197,29 @@ Sekarang anda perlu mengikuti beberapa langkah:
     print(results.summary())
     ```
 
-    Jadual hasil dicetak.
+    Jadual keputusan akan dipaparkan.
 
 Anda telah membina model pertama anda! Sekarang kita perlu mencari cara untuk menilainya.
 
 ### Nilai model anda
 
-Untuk menilai model anda, anda boleh melakukan pengesahan `walk forward`. Dalam praktiknya, model siri masa dilatih semula setiap kali data baru tersedia. Ini membolehkan model membuat ramalan terbaik pada setiap langkah masa.
+Ringkasan di atas menerangkan pemadanan pada data latihan. Untuk melihat sejauh mana model meramalkan jam-jam kemudian, gunakan **penilaian langkah ke hadapan**. Gelung di bawah memadankan model dengan 720 bacaan setiap jam yang terkini dan meramalkan tiga jam seterusnya sebelum melihat nilai bebannya.
 
-Bermula dari awal siri masa menggunakan teknik ini, latih model pada set data latihan. Kemudian buat ramalan pada langkah masa seterusnya. Ramalan dinilai terhadap nilai yang diketahui. Set latihan kemudian diperluaskan untuk memasukkan nilai yang diketahui dan proses diulang.
+Selepas setiap ramalan, tambahkan hanya nilai beban baharu pertama yang diperhatikan dan gugurkan bacaan yang paling lama. Ramalan seterusnya bermula sejam kemudian, bukannya tiga jam kemudian. Ini mengekalkan saiz tetingkap latihan yang sama, walaupun pemadanan semula pada setiap langkah mengambil masa.
 
-> Nota: Anda harus mengekalkan tetingkap set latihan tetap untuk latihan yang lebih cekap supaya setiap kali anda menambah pemerhatian baru ke set latihan, anda menghapuskan pemerhatian dari permulaan set.
-
-Proses ini memberikan anggaran yang lebih kukuh tentang bagaimana model akan berfungsi dalam praktik. Walau bagaimanapun, ia datang dengan kos pengiraan untuk mencipta begitu banyak model. Ini boleh diterima jika data kecil atau jika model mudah, tetapi boleh menjadi isu pada skala besar.
-
-Pengesahan walk-forward adalah standard emas untuk penilaian model siri masa dan disyorkan untuk projek anda sendiri.
-
-1. Pertama, cipta titik data ujian untuk setiap langkah HORIZON.
+1. Mula-mula, cipta satu titik data ujian bagi setiap langkah HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
     test_shifted.head(5)
     ```
 
-    |            |          | load | load+1 | load+2 |
+    |            |          | beban | beban+1 | beban+2 |
     | ---------- | -------- | ---- | ------ | ------ |
     | 2014-12-30 | 00:00:00 | 0.33 | 0.29   | 0.27   |
     | 2014-12-30 | 01:00:00 | 0.29 | 0.27   | 0.27   |
@@ -239,9 +227,9 @@ Pengesahan walk-forward adalah standard emas untuk penilaian model siri masa dan
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Data dialihkan secara mendatar mengikut titik horizon.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Buat ramalan pada data ujian anda menggunakan pendekatan tetingkap gelongsor dalam gelung sepanjang panjang data ujian:
+1. Buat ramalan pada data ujian anda menggunakan pendekatan tetingkap gelongsor ini dalam gelung yang bilangannya bersamaan dengan panjang data ujian:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Pengesahan walk-forward adalah standard emas untuk penilaian model siri masa dan
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Anda boleh melihat latihan berlaku:
+    Anda boleh melihat proses latihan berlangsung:
 
     ```output
     2014-12-30 00:00:00
@@ -296,7 +284,7 @@ Pengesahan walk-forward adalah standard emas untuk penilaian model siri masa dan
     ```
 
     Output
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | cap masa | j   | ramalan | sebenar   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,21 +292,20 @@ Pengesahan walk-forward adalah standard emas untuk penilaian model siri masa dan
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Perhatikan ramalan data setiap jam, dibandingkan dengan beban sebenar. Seberapa tepatkah ini?
 
-### Periksa ketepatan model
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
-Periksa ketepatan model anda dengan menguji ralat peratusan mutlak purata (MAPE) model tersebut ke atas semua ramalan.
-> **🧮 Tunjukkan matematik**
+### Semak ketepatan model
+
+Semak ketepatan model anda dengan menguji ralat peratusan mutlak minnya (MAPE) bagi semua ramalan.
+
+> **🧮 Tunjukkan pengiraannya**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/ms/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) digunakan untuk menunjukkan ketepatan ramalan sebagai nisbah yang ditakrifkan oleh formula di atas. Perbezaan antara nilai sebenar 
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) digunakan untuk menunjukkan ketepatan ramalan sebagai nisbah yang ditakrifkan oleh formula di atas. Perbezaan antara nilai sebenar<sub>t</sub> dengan nilai ramalan<sub>t</sub> dibahagikan dengan nilai sebenar<sub>t</sub>. "Nilai mutlak dalam pengiraan ini dijumlahkan bagi setiap titik masa yang diramalkan dan dibahagikan dengan bilangan titik yang dipadankan, n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
 
-dan nilai ramalan 
-
-dibahagikan dengan nilai sebenar. "Nilai mutlak dalam pengiraan ini dijumlahkan untuk setiap titik ramalan dalam masa dan dibahagikan dengan bilangan titik yang sesuai n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Ungkapkan persamaan dalam kod:
+1. Nyatakan persamaan dalam kod:
 
     ```python
     if(HORIZON > 1):
@@ -326,7 +313,7 @@ dibahagikan dengan nilai sebenar. "Nilai mutlak dalam pengiraan ini dijumlahkan 
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Kira MAPE untuk satu langkah:
+1. Kira MAPE bagi satu langkah:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
@@ -344,12 +331,12 @@ dibahagikan dengan nilai sebenar. "Nilai mutlak dalam pengiraan ini dijumlahkan 
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Nombor yang rendah adalah terbaik: pertimbangkan bahawa ramalan dengan MAPE 10 adalah tersasar sebanyak 10%.
+    MAPE yang lebih rendah adalah lebih baik. Sebagai garis asas, cuba meramalkan beban terakhir yang diperhatikan bagi ketiga-tiga jam dalam setiap ramalan. Bandingkan ralatnya dengan ralat model bagi jam ujian yang sama, satu horizon ramalan pada satu masa.
 
-1. Tetapi seperti biasa, lebih mudah untuk melihat ukuran ketepatan seperti ini secara visual, jadi mari kita plotkan:
+1. Namun seperti biasa, ukuran ketepatan seperti ini lebih mudah dilihat secara visual, jadi mari plotkannya:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -360,8 +347,8 @@ dibahagikan dengan nilai sebenar. "Nilai mutlak dalam pengiraan ini dijumlahkan 
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -374,21 +361,21 @@ dibahagikan dengan nilai sebenar. "Nilai mutlak dalam pengiraan ini dijumlahkan 
     plt.show()
     ```
 
-    ![model siri masa](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![model siri masa](../../../../translated_images/ms/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Plot yang sangat baik, menunjukkan model dengan ketepatan yang bagus. Syabas!
+Di manakah ramalan menjejaki beban dengan rapat, dan di manakah ia terlepas daripada puncak?
 
 ---
 
 ## 🚀Cabaran
 
-Selidiki cara-cara untuk menguji ketepatan Model Siri Masa. Kita menyentuh tentang MAPE dalam pelajaran ini, tetapi adakah kaedah lain yang boleh digunakan? Lakukan penyelidikan dan buat anotasi. Dokumen yang berguna boleh didapati [di sini](https://otexts.com/fpp2/accuracy.html)
+Teliti cara-cara menguji ketepatan Model Siri Masa. Dalam pelajaran ini kita membincangkan MAPE, tetapi adakah kaedah lain yang boleh digunakan? Kaji kaedah tersebut dan buat anotasi. Anda boleh mendapatkan dokumen yang berguna [di sini](https://otexts.com/fpp2/accuracy.html)
 
-## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/44)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-Pelajaran ini hanya menyentuh asas Peramalan Siri Masa dengan ARIMA. Luangkan masa untuk mendalami pengetahuan anda dengan menyelidiki [repositori ini](https://microsoft.github.io/forecasting/) dan pelbagai jenis modelnya untuk mempelajari cara lain membina model Siri Masa.
+Pelajaran ini hanya menyentuh asas Peramalan Siri Masa dengan ARIMA. Luangkan masa untuk mendalami pengetahuan anda dengan meneroka [repositori ini](https://microsoft.github.io/forecasting/) serta pelbagai jenis modelnya untuk mempelajari cara lain membina model Siri Masa.
 
 ## Tugasan
 
@@ -396,5 +383,7 @@ Pelajaran ini hanya menyentuh asas Peramalan Siri Masa dengan ARIMA. Luangkan ma
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,17 +1,17 @@
-# Cuisine classifiers 1
+# Mga classifier ng lutuin 1
 
-Sa leksiyong ito, gagamitin mo ang dataset na iyong in-save mula sa nakaraang leksiyon na puno ng balanseng, malinis na datos tungkol sa mga lutuin.
+Sa araling ito, gagamitin mo ang dataset na na-save mo mula sa nakaraang aralin, na puno ng malinis at hindi balanseng datos tungkol sa mga lutuin.
 
-Gagamitin mo ang dataset na ito sa iba't ibang classifiers upang _hulaan ang isang pambansang lutuin batay sa isang grupo ng mga sangkap_. Habang ginagawa ito, matututo ka pa tungkol sa ilang paraan kung paano magagamit ang mga algorithm para sa mga classification na gawain.
+Gagamitin mo ang dataset na ito kasama ng iba't ibang classifier upang _mahulaan ang isang pambansang lutuin batay sa pangkat ng mga sangkap_. Habang ginagawa ito, matututuhan mo pa ang ilan sa mga paraan kung paano magagamit ang mga algorithm para sa mga gawain sa pag-uuri.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-# Preparation
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/21)
+# Paghahanda
 
-Kung natapos mo na ang [Lesson 1](../1-Introduction/README.md), siguraduhing may _cleaned_cuisines.csv_ na file sa root `/data` folder para sa apat na leksiyon na ito.
+Ipagpalagay na natapos mo ang [Aralin 1](../1-Introduction/README.md), tiyaking may _nilinis na_cuisines.csv_ file sa root `/data` folder para sa apat na araling ito.
 
-## Exercise - hulaan ang isang pambansang lutuin
+## Ehersisyo - hulaan ang pambansang lutuin
 
-1. Sa paglulunsad ng leksiyon na ito sa _notebook.ipynb_ folder, i-import ang file kasama ng Pandas library:
+1. Habang nagtatrabaho sa _notebook.ipynb_ folder ng araling ito, i-import ang file na iyon kasama ng library ng Pandas:
 
     ```python
     import pandas as pd
@@ -30,17 +30,18 @@ Kung natapos mo na ang [Lesson 1](../1-Introduction/README.md), siguraduhing may
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. Ngayon, mag-import ng ilan pang mga library:
+1. Ngayon, mag-import pa ng ilang library:
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. Hatiin ang X at y coordinates sa dalawang dataframes para sa training. Ang `cuisine` ay pwedeng gawing labels dataframe:
+1. Hatiin ang mga coordinate na X at y sa dalawang dataframe para sa pagsasanay. `cuisine` ay maaaring maging dataframe ng mga label:
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
@@ -58,14 +59,14 @@ Kung natapos mo na ang [Lesson 1](../1-Introduction/README.md), siguraduhing may
     Name: cuisine, dtype: object
     ```
 
-1. I-drop ang `Unnamed: 0` na column at ang `cuisine` na column gamit ang `drop()`. I-save ang natitirang data bilang trainable features:
+1. Alisin ang column na iyon na `Unnamed: 0` at ang `cuisine` column, at pangalanan ang mga ito `drop()`. I-save ang natitirang datos bilang mga feature na magagamit sa pagsasanay:
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    Ganito ang hitsura ng iyong mga features:
+    Ganito ang hitsura ng iyong mga feature:
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,116 +76,127 @@ Kung natapos mo na ang [Lesson 1](../1-Introduction/README.md), siguraduhing may
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-Handa ka nang i-train ang iyong modelo!
+Handa ka na ngayong sanayin ang iyong modelo!
 
 ## Pagpili ng iyong classifier
 
-Ngayon na malinis at handa na ang iyong datos para sa training, kailangan mong pumili kung anong algorithm ang gagamitin para sa gawain. 
+Ngayong malinis na at handa nang gamitin sa pagsasanay ang iyong datos, kailangan mong magpasya kung aling algorithm ang gagamitin sa gawaing ito. 
 
-Pinasasaklaw ng Scikit-learn ang classification sa ilalim ng Supervised Learning, at sa kategoryang iyon makikita mo ang maraming paraan upang magklasipika. [Ang iba't ibang uri](https://scikit-learn.org/stable/supervised_learning.html) ay nakakahilo sa unang tingin. Kasama sa mga sumusunod na paraan ang iba’t ibang teknik para sa classification:
+Inilalagay ng Scikit-learn ang pag-uuri sa ilalim ng Supervised Learning, at maraming paraan ng pag-uuri ang makikita mo sa kategoryang iyon. [Napakarami ng](https://scikit-learn.org/stable/supervised_learning.html) iba't ibang pagpipilian kaya nakalilito ito sa unang tingin. Kasama sa mga sumusunod na pamamaraan ang mga teknik sa pag-uuri:
 
-- Linear Models
-- Support Vector Machines
+- Mga linear na modelo
+- Mga support vector machine
 - Stochastic Gradient Descent
-- Nearest Neighbors
-- Gaussian Processes
-- Decision Trees
-- Ensemble methods (voting Classifier)
-- Multiclass at multioutput algorithms (multiclass at multilabel classification, multiclass-multioutput classification)
+- Mga pinakamalapit na kapitbahay
+- Mga Gaussian process
+- Mga puno ng pagpapasya
+- Mga paraang ensemble (voting Classifier)
+- Mga algorithm na multiclass at multioutput (pag-uuring multiclass at multilabel, pag-uuring multiclass-multioutput)
 
-> Maaari mo ring gamitin ang [neural networks para magklasipika ng datos](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), ngunit ito ay lampas sa saklaw ng leksiyong ito.
+> Maaari ka ring gumamit ng [mga neural network para uriin ang datos](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification), pero hindi saklaw ng araling ito ang paksang iyon.
 
-### Alin ang classifier na pipiliin?
+### Aling classifier ang dapat piliin?
 
-Kaya, alin nga ba ang classifier na pipiliin mo? Madalas, ang pagtakbo ng ilan at paghahanap ng magandang resulta ay isang paraan ng pagsubok. Nagbibigay ang Scikit-learn ng [side-by-side comparison](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) sa isang ginawa na dataset, na ikinukumpara ang KNeighbors, SVC sa dalawang paraan, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB at QuadraticDiscrinationAnalysis, na ipinapakita ang mga resulta na na-visualize:
+Kung gayon, aling classifier ang dapat mong piliin? Kadalasan, isang paraan ng pagsubok ang patakbuhin ang ilan sa mga ito at hanapin ang magandang resulta. Nag-aalok ang Scikit-learn ng [paghahambing nang magkatabi](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) sa isang ginawang dataset, kung saan inihahambing ang KNeighbors, SVC sa dalawang paraan, GaussianProcessClassifier, DecisionTreeClassifier, RandomForestClassifier, MLPClassifier, AdaBoostClassifier, GaussianNB at QuadraticDiscrinationAnalysis, at ipinakikita nang biswal ang mga resulta: 
 
-![comparison of classifiers](../../../../translated_images/tl/comparison.edfab56193a85e7f.webp)
+![paghahambing ng mga classifier](../../../../translated_images/tl/comparison.edfab56193a85e7f.webp)
 > Mga plot na ginawa mula sa dokumentasyon ng Scikit-learn
 
-> Nilulutas ng AutoML ang problemang ito nang maayos sa pamamagitan ng pagpapatakbo ng mga paghahambing na ito sa cloud, na nagbibigay-daan sa iyo upang piliin ang pinakamahusay na algorithm para sa iyong datos. Subukan ito [dito](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> Maayos na nilulutas ng AutoML ang problemang ito sa pamamagitan ng pagpapatakbo ng mga paghahambing na ito sa cloud, at hinahayaan kang piliin ang pinakamahusay na algorithm para sa iyong datos. Subukan ito [dito](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### Isang mas mabuting pamamaraan
+### Isang mas mahusay na paraan
 
-Isang mas mabuting paraan, kaysa sa bulag na paghuhula, ay ang sundin ang mga ideya sa nai-download na [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Dito, natuklasan natin na, para sa ating multiclass na problema, may ilang pagpipilian tayo:
+Gayunman, sa halip na basta manghula, mas mabuting sundin ang mga ideya sa nada-download na [ML Cheat sheet](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott). Dito, makikita natin na para sa ating problemang multiclass, mayroon tayong ilang mapagpipilian:
 
-![cheatsheet for multiclass problems](../../../../translated_images/tl/cheatsheet.07a475ea444d2223.webp)
-> Isang bahagi ng Microsoft's Algorithm Cheat Sheet, na nagpapaliwanag ng mga pagpipilian para sa multiclass classification
+![cheat sheet para sa mga problemang multiclass](../../../../translated_images/tl/cheatsheet.07a475ea444d2223.webp)
+> Isang bahagi ng Algorithm Cheat Sheet ng Microsoft na nagdedetalye sa mga opsyon sa pag-uuring multiclass
 
-✅ I-download ang cheat sheet na ito, i-print at idikit sa iyong dingding!
+✅ I-download ang cheat sheet na ito, i-print at isabit sa dingding!
 
 ### Pangangatwiran
 
-Subukan nating hasain ang ating pag-iisip sa iba't ibang pamamaraan sa ibinigay na mga limitasyon natin:
+Tingnan natin kung mapangangatuwiranan natin ang iba't ibang paraan batay sa mga limitasyong kinakaharap natin:
 
-- **Masyadong mabigat ang neural networks**. Dahil sa malinis ngunit minimal na dataset, at sapagkat nagpapatakbo tayo ng training nang lokal sa pamamagitan ng mga notebook, masyadong mabigat para sa gawain ito ang neural networks.
-- **Walang two-class classifier**. Hindi natin ginagamit ang two-class classifier, kaya hindi nito kasama ang one-vs-all.
-- **Maaaring gumana ang decision tree o logistic regression**. Maaaring gumana ang decision tree, o logistic regression para sa multiclass na datos.
-- **Iba ang nilulutas ng Multiclass Boosted Decision Trees**. Ang multiclass boosted decision tree ay mas angkop para sa mga nonparametric na gawain, hal. gawain na nilalayong bumuo ng mga ranggo, kaya hindi ito kapaki-pakinabang para sa atin.
+- **Masyadong mabibigat ang mga neural network**. Dahil malinis ngunit kakaunti ang ating datos, at lokal nating pinapatakbo ang pagsasanay gamit ang mga notebook, masyadong mabigat para sa gawaing ito ang mga neural network.
+- **Nangangailangan ng estratehiyang multiclass ang classifier na may dalawang klase**. Maaari tayong gumamit ng one-vs-rest upang magsanay ng binary classifier para sa bawat lutuin laban sa lahat ng iba pa.
+- **Maaaring gumana ang decision tree o logistic regression**. Maaaring gumana ang isang decision tree, o kaya ay logistic regression para sa datos na multiclass. 
+- **Iba ang problemang nilulutas ng mga multiclass boosted decision tree**. Pinakaangkop ang multiclass boosted decision tree sa mga di-parametrikong gawain, halimbawa, mga gawaing idinisenyo upang bumuo ng mga ranggo, kaya hindi ito kapaki-pakinabang para sa atin.
 
-### Paggamit ng Scikit-learn
+### Paggamit ng Scikit-learn 
 
-Gagamitin natin ang Scikit-learn para suriin ang ating datos. Gayunpaman, maraming paraan upang gamitin ang logistic regression sa Scikit-learn. Tingnan ang [mga parameter na ipapasa](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
+Gagamitin natin ang Scikit-learn upang suriin ang ating datos. Gayunman, maraming paraan para gamitin ang logistic regression sa Scikit-learn. Tingnan ang [mga parameter na ipapasa](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-Sa pangkalahatan may dalawang mahahalagang parameter - `multi_class` at `solver` - na kailangang tukuyin kapag hilingin natin sa Scikit-learn na magsagawa ng logistic regression. Ang halaga ng `multi_class` ay nag-aaplay ng isang tiyak na pag-uugali. Ang halaga ng solver ay kung anong algorithm ang gagamitin. Hindi lahat ng solvers ay maaaring gamitin sa lahat ng `multi_class` na halaga.
+Kailangan nating pumili ng estratehiyang multiclass at isang `solver` kapag hiniling natin sa Scikit-learn na magsagawa ng logistic regression. Tinutukoy ng solver kung aling algorithm ang gagamitin sa pag-aakma ng modelo. Hindi na ginagamit ang parameter na `multi_class` sa Scikit-learn 1.5 at inalis na ito mula noon, kaya ginagamit natin ang `OneVsRestClassifier` upang tahasang piliin ang estratehiyang one-vs-rest.
 
-Ayon sa dokumentasyon, sa multiclass na kaso, ang training algorithm:
+Ayon sa dokumentasyon, sa kasong multiclass, ang algorithm ng pagsasanay ay:
 
-- **Gumagamit ng one-vs-rest (OvR) scheme**, kung ang `multi_class` ay naka-set sa `ovr`
-- **Gumagamit ng cross-entropy loss**, kung ang `multi_class` ay naka-set sa `multinomial`. (Sa kasalukuyan, ang `multinomial` ay sinusuportahan lamang ng ‘lbfgs’, ‘sag’, ‘saga’ at ‘newton-cg’ na solvers.)"
+- **Gumagamit ng iskema na one-vs-rest (OvR) kapag** binalot sa `LogisticRegression` ito. Nagsasanay ito ng isang binary classifier para sa bawat klase at nagbibigay-daan sa atin na gamitin ang [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)solver, na sumusuporta lamang sa binary classification. `liblinear` Gumagamit ng multinomial cross-entropy loss
+- **kapag** ginagamit ito nang direkta kasama ng solver na sumusuporta sa pag-uuring multiclass, gaya ng `LogisticRegression` , o `lbfgs`, `sag`, `saga`🎓 Ang 'scheme' dito ay maaaring 'ovr' `newton-cg`.
 
-> 🎓 Ang 'scheme' dito ay maaaring 'ovr' (one-vs-rest) o 'multinomial'. Dahil ang logistic regression ay dinisenyo talaga para sa binary classification, pinahihintulutan ng mga scheme na ito na mas mahusay itong makayanan ang multiclass classification tasks. [source](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> one-vs-rest (o 'multinomial'. Dahil talagang idinisenyo ang logistic regression upang suportahan ang binary classification, nakatutulong ang mga iskema na ito para mas mahusay nitong mapangasiwaan ang mga gawain sa pag-uuring multiclass.) pinagmulan [🎓 Itinatakda ang 'solver' bilang "ang algorithm na gagamitin sa problema sa pag-optimize".](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 Ang 'solver' ay tinukoy bilang "ang algorithm na gagamitin sa optimization problem". [source](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
+> pinagmulan [Inilalahad ng Scikit-learn ang talahanayang ito upang ipaliwanag kung paano hinaharap ng mga solver ang iba't ibang hamong dulot ng iba't ibang uri ng istruktura ng datos:](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Nag-aalok ang Scikit-learn ng talahanayan upang ipaliwanag kung paano hinahandle ng mga solvers ang iba't ibang hamon na dala ng iba't ibang uri ng istruktura ng datos:
+mga solver
 
-![solvers](../../../../translated_images/tl/solvers.5fc648618529e627.webp)
+![Ehersisyo - hatiin ang datos](../../../../translated_images/tl/solvers.5fc648618529e627.webp)
 
-## Exercise - hatiin ang datos
+## Maaari tayong tumuon sa logistic regression para sa unang pagsubok natin sa pagsasanay, dahil kamakailan mo lang natutuhan ang paksang ito sa nakaraang aralin.
 
-Maaari tayong magpokus sa logistic regression para sa ating unang trial ng training dahil kamakailan mo lang itong natutunan sa isang naunang leksiyon.
-Hatiin ang iyong datos sa training at testing na mga grupo gamit ang `train_test_split()`:
+Hatiin ang iyong datos sa mga pangkat ng pagsasanay at pagsubok sa pamamagitan ng pagtawag sa
+, habang pinananatili ang mga proporsyon ng mga klase gamit ang `train_test_split()`. Pagkatapos, ilapat ang SMOTE sa datos ng pagsasanay lamang: `stratify`Huwag kailanman mag-resample ng set ng pagsubok: dapat itong maglaman lamang ng mga orihinal na recipe na may natural na distribusyon ng mga klase. Kapag inilapat ang SMOTE bago hatiin ang datos, tumatagas ang impormasyon sa pagitan ng mga set ng pagsasanay at pagsubok at maaaring tumaas nang artipisyal ang mga marka ng pagsusuri.
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## Exercise - ilapat ang logistic regression
+Ehersisyo - ilapat ang logistic regression
 
-Dahil ginagamit mo ang multiclass na kaso, kailangan mong pumili kung anong _scheme_ ang gagamitin at anong _solver_ ang ise-set. Gamitin ang LogisticRegression na may multiclass setting at ang **liblinear** solver para mag-train.
+## Dahil ginagamit mo ang kasong multiclass, kailangan mong piliin kung aling
 
-1. Gumawa ng logistic regression na naka-set ang multi_class sa `ovr` at ang solver sa `liblinear`:
+iskema _ang gagamitin at kung aling_ solver _ang itatakda. Ibalot ang LogisticRegression sa OneVsRestClassifier at gamitin ang_ liblinear **solver upang magsanay.** Gumawa ng one-vs-rest logistic regression na nakatakda ang solver sa
+
+1. ✅ Subukan ang ibang solver gaya ng `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ Subukan ang ibang solver tulad ng `lbfgs`, na madalas na default na ginagamit
+    , na kadalasang nakatakda bilang default `lbfgs`.
 
-    > Tandaan, gamitin ang Pandas [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) function para i-flatten ang iyong datos kapag kailangan.
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    Maganda ang accuracy, higit sa **80%**!
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. Maaari mong makita ang modelong ito na gumagana sa pamamagitan ng pag-test ng isang row ng datos (#50):
+1. Makikita mo ang modelong ito sa pagkilos sa pamamagitan ng pagsubok sa isang hilera ng datos (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    Ang resulta ay ipi-print:
+    Ipinapakita ang resulta:
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ Subukan ang ibang bilang ng row at suriin ang mga resulta
-1. Masusing suriin, maaari mong tingnan ang katumpakan ng prediksyon na ito:
+   ✅ Subukan ang ibang numero ng hilera at tingnan ang mga resulta
+
+1. Para mas masuri pa ito, maaari mong tingnan ang katumpakan ng prediksiyong ito:
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ Dahil ginagamit mo ang multiclass na kaso, kailangan mong pumili kung anong _sch
     topPrediction.head()
     ```
 
-    Ipinapakita ang resulta - ang Indian na lutuing pagkain ang pinakamalapit na hula, na may magandang probabilidad:
+    Ipinapakita ang resulta—pagkaing Koreano ang pinakamahusay nitong hula, na may mataas na posibilidad:
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ Maaari mo bang ipaliwanag kung bakit medyo sigurado ang modelo na ito ay isang Indian na lutuing pagkain?
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. Kunin ang mas detalyadong impormasyon sa pamamagitan ng pagprint ng classification report, tulad ng ginawa mo sa mga aralin sa regression:
+1. Kumuha ng mas maraming detalye sa pamamagitan ng pag-print ng ulat ng klasipikasyon, gaya ng ginawa mo sa mga aralin tungkol sa regression:
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | presisyon | recall | f1-score | suporta |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | Intsik      | 0.72      | 0.71   | 0.72     | 133     |
+    | Indian       | 0.92      | 0.95   | 0.94     | 179     |
+    | Hapones     | 0.62      | 0.68   | 0.65     | 96      |
+    | Koreano       | 0.85      | 0.77   | 0.81     | 240     |
+    | Thai         | 0.70      | 0.77   | 0.73     | 87      |
+    | katumpakan     |           |        | 0.79     | 735     |
+    | karaniwang average    | 0.76      | 0.78   | 0.77     | 735     |
+    | weighted average | 0.80      | 0.79   | 0.79     | 735     |
 
-## 🚀Hamunin
+## 🚀Hamunin ang sarili
 
-Sa araling ito, ginamit mo ang malinis mong data upang bumuo ng machine learning model na maaaring hulaan ang isang pambansang lutuing pagkain base sa serye ng mga sangkap. Maglaan ng oras upang basahin ang maraming opsyon na inaalok ng Scikit-learn para mag-classify ng data. Masusing pag-aralan ang konsepto ng 'solver' upang maunawaan kung ano ang nangyayari sa likod ng mga tagpo.
+Sa araling ito, ginamit mo ang nilinis mong datos para bumuo ng modelo ng machine learning na makapaghuhula ng pambansang uri ng lutuin batay sa isang serye ng mga sangkap. Maglaan ng oras upang basahin ang maraming opsyong ibinibigay ng Scikit-learn para sa pagkaklasipika ng datos. Suriin pa nang mabuti ang konsepto ng 'solver' upang maunawaan kung ano ang nangyayari sa likod ng mga eksena.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng lektura](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
-## Review & Pag-aaral sa Sarili
+## Pagrepaso at sariling pag-aaral
 
-Suriin pa nang mas malalim ang matematika sa likod ng logistic regression sa [araling ito](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
-## Takdang Aralin 
+Suriin pa nang kaunti ang matematikang nasa likod ng logistic regression sa [araling ito](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+## Takdang-aralin 
 
-[Pag-aralan ang mga solvers](assignment.md)
+[Pag-aralan ang mga solver](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Pagsusuri**:
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Habang nagsusumikap kami para sa katumpakan, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o di pagkakatugma. Ang orihinal na dokumento sa kanyang sariling wika ang dapat ituring na opisyal na sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na salin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

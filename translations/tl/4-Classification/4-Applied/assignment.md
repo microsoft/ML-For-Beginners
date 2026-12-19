@@ -1,16 +1,18 @@
-# Gumawa ng Recommender
+# Bumuo ng sistema ng rekomendasyon
 
-## Mga Instruksyon
+## Mga tagubilin
 
-Batay sa mga aralin mo sa leksyong ito, alam mo na kung paano gumawa ng web app gamit ang JavaScript, Onnx Runtime, at isang na-convert na Onnx model. Subukan mong gumawa ng bagong recommender gamit ang datos mula sa mga araling ito o mula sa ibang mapagkukunan (siguraduhing magbigay ng kredito). Maaari kang lumikha ng isang pet recommender batay sa iba't ibang katangian ng personalidad, o isang music genre recommender batay sa mood ng isang tao. Maging malikhain!
+Batay sa mga pagsasanay mo sa araling ito, alam mo na ngayon kung paano bumuo ng web app na nakabatay sa JavaScript gamit ang Onnx Runtime at isang na-convert na Onnx model. Mag-eksperimento sa pagbuo ng bagong sistema ng rekomendasyon gamit ang datos mula sa mga araling ito o kinuha sa ibang lugar (pakibanggit ang pinagmulan, pakiusap). Maaari kang gumawa ng sistema ng rekomendasyon ng alagang hayop batay sa iba't ibang katangian ng personalidad, o sistema ng rekomendasyon ng genre ng musika batay sa mood ng isang tao. Maging malikhain!
 
-## Rubric
+## Pamantayan sa pagmamarka
 
-| Pamantayan | Natatangi                                                              | Katanggap-tanggap                      | Kailangan ng Pagpapabuti          |
-| ---------- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
-|            | May web app at notebook na parehong maayos ang dokumentasyon at gumagana | Isa sa dalawa ang nawawala o may depekto | Parehong nawawala o may depekto   |
+| Pamantayan | Napakahusay                                                              | Katamtaman                              | Kailangan pang pagbutihin                 |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------- |
+|          | Naipakita ang isang web app at notebook, at parehong may mahusay na dokumentasyon at gumagana | Wala o may depekto ang isa sa dalawang iyon | Wala o may depekto ang dalawa |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

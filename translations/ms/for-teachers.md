@@ -1,26 +1,28 @@
 ## Untuk Pendidik
 
-Adakah anda ingin menggunakan kurikulum ini di dalam kelas anda? Sila teruskan!
+Adakah anda ingin menggunakan kurikulum ini di dalam kelas anda? Silakan!
 
 Malah, anda boleh menggunakannya terus dalam GitHub dengan menggunakan GitHub Classroom.
 
-Untuk berbuat demikian, buatlah fork repositori ini. Anda perlu mencipta repositori untuk setiap pelajaran, jadi anda perlu mengeluarkan setiap folder ke dalam repositori berasingan. Dengan cara itu, [GitHub Classroom](https://classroom.github.com/classrooms) boleh mengesan setiap pelajaran secara berasingan.
+Untuk berbuat demikian, fork repo ini. Anda perlu membuat repo untuk setiap pelajaran, jadi anda perlu mengekstrak setiap folder ke dalam repo yang berasingan. Dengan cara itu, [GitHub Classroom](https://classroom.github.com/classrooms) boleh mengambil setiap pelajaran secara berasingan. 
 
-[Arahan penuh](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) ini akan memberi anda idea bagaimana untuk menyediakan kelas anda.
+Arahan [lengkap ini](https://github.blog/2020-03-18-set-up-your-digital-classroom-with-github-classroom/) akan memberi anda gambaran tentang cara menyediakan bilik darjah anda.
 
-## Menggunakan repositori seperti sedia ada
+## Menggunakan repo seadanya
 
-Jika anda ingin menggunakan repositori ini seperti sekarang, tanpa menggunakan GitHub Classroom, itu juga boleh dilakukan. Anda perlu berkomunikasi dengan pelajar anda pelajaran mana yang akan diikuti bersama.
+Anda juga boleh menggunakan repo ini dalam keadaan sedia ada, tanpa menggunakan GitHub Classroom. Anda perlu memaklumkan kepada pelajar pelajaran yang mana perlu dipelajari bersama-sama.
 
-Dalam format dalam talian (Zoom, Teams, atau lain-lain) anda mungkin membentuk bilik pecahan untuk kuiz, dan membimbing pelajar untuk membantu mereka bersedia belajar. Kemudian jemput pelajar untuk mengambil kuiz dan menghantar jawapan mereka sebagai 'isu' pada masa tertentu. Anda juga boleh melakukan perkara yang sama dengan tugasan, jika anda mahu pelajar bekerja secara kolaboratif secara terbuka.
+Untuk buku nota Python, minta pelajar menggunakan Python 3.11 atau lebih baharu dan memasang pakej kursus dari akar repo dengan `python -m pip install -r requirements.txt`. Untuk pelajaran R, pasang pakej yang disenaraikan dalam `r-packages.txt` dengan `pak`; [Panduan Bermula](README.md#getting-started) menyertakan arahan untuk kedua-dua persekitaran. Sesetengah pelajaran juga memerlukan set data atau pakej tambahan yang disenaraikan dalam README pelajaran tersebut.
 
-Jika anda lebih suka format yang lebih peribadi, minta pelajar anda untuk membuat fork kurikulum, pelajaran demi pelajaran, ke repositori GitHub mereka sendiri sebagai repositori peribadi, dan beri anda akses. Kemudian mereka boleh menyiapkan kuiz dan tugasan secara peribadi dan menghantarnya kepada anda melalui isu pada repositori kelas anda.
+Dalam format dalam talian ((Zoom, Teams atau platform lain)) anda boleh membentuk bilik perbincangan kecil untuk kuiz dan membimbing pelajar supaya mereka bersedia untuk belajar. Kemudian, jemput pelajar menjawab kuiz dan menghantar jawapan mereka sebagai 'issues' pada waktu tertentu. Anda boleh melakukan perkara yang sama dengan tugasan jika anda mahu pelajar bekerjasama secara terbuka.
 
-Terdapat banyak cara untuk menjadikan ini berfungsi dalam format kelas dalam talian. Sila beritahu kami apa yang paling berkesan untuk anda!
+Jika anda lebih suka format yang lebih peribadi, minta pelajar anda membuat fork kurikulum ini, pelajaran demi pelajaran, ke dalam repo GitHub peribadi mereka sendiri dan memberikan anda akses. Kemudian mereka boleh melengkapkan kuiz dan tugasan secara peribadi serta menghantarnya kepada anda melalui issues dalam repo bilik darjah anda.
 
-## Sila berikan pendapat anda!
+Terdapat banyak cara untuk menjayakannya dalam format bilik darjah dalam talian. Beritahu kami cara yang paling sesuai untuk anda!
 
-Kami ingin menjadikan kurikulum ini berkesan untuk anda dan pelajar anda. Sila berikan [maklum balas](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
+## Sila berikan pandangan anda!!
+
+Kami mahu kurikulum ini sesuai untuk anda dan pelajar anda. Sila berikan [maklum balas](https://forms.microsoft.com/Pages/ResponsePage.aspx?id=v4j5cvGGr0GRqy180BHbR2humCsRZhxNuI79cm6n0hRUQzRVVU9VVlU5UlFLWTRLWlkyQUxORTg5WS4u).
 
 ---
 

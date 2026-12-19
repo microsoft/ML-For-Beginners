@@ -1,118 +1,118 @@
-# Sentiment analysis gamit ang mga review ng hotel - pagproseso ng data
+# Pagsusuri ng damdamin gamit ang mga review ng hotel - pagproseso ng data
 
-Sa seksyong ito, gagamitin mo ang mga teknik na natutunan sa mga nakaraang aralin upang magsagawa ng exploratory data analysis sa isang malaking dataset. Kapag nagkaroon ka ng mas malalim na pag-unawa sa kahalagahan ng iba't ibang column, matutunan mo:
+Sa seksiyong ito, gagamitin mo ang mga teknik mula sa mga naunang aralin para magsagawa ng paunang pagsusuri ng data sa isang malaking dataset. Kapag naunawaan mo na nang mabuti ang gamit ng iba't ibang column, matututuhan mo ang mga sumusunod: 
 
-- kung paano alisin ang mga hindi kinakailangang column
-- kung paano kalkulahin ang bagong data batay sa mga umiiral na column
-- kung paano i-save ang resulta ng dataset para magamit sa huling hamon
+- kung paano alisin ang mga hindi kailangang column
+- kung paano magkalkula ng bagong data batay sa mga umiiral na column
+- kung paano i-save ang resultang dataset para magamit sa panghuling hamon
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/37)
 
 ### Panimula
 
-Sa ngayon, natutunan mo na ang text data ay lubos na naiiba sa numerical data. Kung ito ay text na isinulat o sinabi ng tao, maaari itong suriin upang matukoy ang mga pattern, dalas, damdamin, at kahulugan. Ang araling ito ay magdadala sa iyo sa isang tunay na dataset na may tunay na hamon: **[515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** na may kasamang [CC0: Public Domain license](https://creativecommons.org/publicdomain/zero/1.0/). Ang data ay kinuha mula sa Booking.com mula sa mga pampublikong mapagkukunan. Ang tagalikha ng dataset ay si Jiashen Liu.
+Sa ngayon, natutuhan mo na kung gaano kaiba ang text data sa mga numerikal na uri ng data. Kung isinulat o binigkas ito ng isang tao, maaari itong suriin upang makahanap ng mga pattern at dalas, damdamin at kahulugan. Sa araling ito, haharap ka sa isang totoong dataset at isang tunay na hamon: **[Data ng 515K Review ng Hotel sa Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe)** at may lisensiyang [CC0: Pampublikong Domain](https://creativecommons.org/publicdomain/zero/1.0/). Kinuha ito mula sa mga pampublikong source ng Booking.com. Si Jiashen Liu ang gumawa ng dataset.
 
 ### Paghahanda
 
-Kakailanganin mo:
+Kakailanganin mo ang:
 
-* Kakayahang magpatakbo ng .ipynb notebooks gamit ang Python 3
+* Kakayahang magpatakbo ng mga .ipynb notebook gamit ang Python 3
 * pandas
 * NLTK, [na dapat mong i-install nang lokal](https://www.nltk.org/install.html)
-* Ang dataset na makukuha sa Kaggle [515K Hotel Reviews Data in Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Ang laki nito ay humigit-kumulang 230 MB kapag na-unzip. I-download ito sa root `/data` folder na nauugnay sa mga araling NLP na ito.
+* Ang dataset na makukuha sa Kaggle [Data ng 515K Review ng Hotel sa Europe](https://www.kaggle.com/jiashenliu/515k-hotel-reviews-data-in-europe). Humigit-kumulang 230 MB ito kapag in-unzip. I-download ito sa root `/data` folder na kaugnay ng mga araling NLP na ito.
 
-## Exploratory data analysis
+## Paunang pagsusuri ng data
 
-Ang hamon na ito ay nagpapalagay na ikaw ay bumubuo ng isang hotel recommendation bot gamit ang sentiment analysis at mga score ng review ng mga bisita. Ang dataset na gagamitin mo ay naglalaman ng mga review ng 1493 iba't ibang hotel sa 6 na lungsod.
+Ipinapalagay sa hamong ito na gumagawa ka ng bot para magrekomenda ng hotel gamit ang pagsusuri ng damdamin at mga marka sa review ng mga bisita. Kasama sa gagamitin mong dataset ang mga review ng 1493 iba't ibang hotel sa 6 na lungsod. 
 
-Gamit ang Python, isang dataset ng mga review ng hotel, at ang sentiment analysis ng NLTK, maaari mong tukuyin:
+Gamit ang Python, isang dataset ng mga review ng hotel, at pagsusuri ng damdamin ng NLTK, malalaman mo ang mga sumusunod:
 
-* Ano ang mga pinakaginagamit na salita at parirala sa mga review?
-* Ang mga opisyal na *tags* ba na naglalarawan sa hotel ay may kaugnayan sa mga score ng review (halimbawa, mas negatibo ba ang mga review para sa isang partikular na hotel mula sa *Family with young children* kaysa sa *Solo traveller*, na maaaring magpahiwatig na mas angkop ito para sa *Solo travellers*?)
-* Ang mga sentiment score ng NLTK ba ay "sumasang-ayon" sa numerical score ng reviewer ng hotel?
+* Ano ang mga salitang at pariralang pinakamadalas gamitin sa mga review?
+* May kaugnayan ba ang mga opisyal na *tag* na naglalarawan sa isang hotel sa mga marka ng review (hal., mas maraming negatibong review ba para sa isang partikular na hotel mula sa  *Pamilyang may maliliit na anak* kaysa sa mga *Nag-iisang biyahero*, na maaaring magpahiwatig na mas angkop ito para sa mga *Nag-iisang biyahero*?)
+* 'Sumasang-ayon' ba ang mga marka ng damdamin ng NLTK sa numerikal na marka ng reviewer ng hotel?
 
 #### Dataset
 
-Suriin natin ang dataset na na-download mo at na-save nang lokal. Buksan ang file sa isang editor tulad ng VS Code o kahit Excel.
+Suriin natin ang dataset na na-download at na-save mo nang lokal. Buksan ang file sa isang editor gaya ng VS Code o maging sa Excel.
 
-Ang mga header sa dataset ay ang mga sumusunod:
+Narito ang mga header ng dataset:
 
 *Hotel_Address, Additional_Number_of_Scoring, Review_Date, Average_Score, Hotel_Name, Reviewer_Nationality, Negative_Review, Review_Total_Negative_Word_Counts, Total_Number_of_Reviews, Positive_Review, Review_Total_Positive_Word_Counts, Total_Number_of_Reviews_Reviewer_Has_Given, Reviewer_Score, Tags, days_since_review, lat, lng*
 
-Narito ang mga ito na naka-grupo sa paraang mas madaling suriin:  
+Pinangkat ang mga ito rito sa paraang maaaring mas madaling suriin: 
 ##### Mga column ng hotel
 
 * `Hotel_Name`, `Hotel_Address`, `lat` (latitude), `lng` (longitude)
-  * Gamit ang *lat* at *lng*, maaari kang mag-plot ng mapa gamit ang Python na nagpapakita ng mga lokasyon ng hotel (maaaring naka-color code para sa mga negatibo at positibong review)
-  * Ang Hotel_Address ay hindi mukhang kapaki-pakinabang sa atin, at malamang na papalitan natin ito ng bansa para sa mas madaling pag-uuri at paghahanap
+  * Gamit ang *lat* at *lng* maaari kang gumawa ng mapa gamit ang Python na nagpapakita ng mga lokasyon ng hotel (marahil ay kinukulayan ayon sa mga negatibo at positibong review)
+  * Hotel_Address ay hindi gaanong kapaki-pakinabang sa atin, at malamang na papalitan natin iyon ng bansa para mas madaling pagbukud-bukurin at hanapin
 
 **Mga column ng meta-review ng hotel**
 
 * `Average_Score`
-  * Ayon sa tagalikha ng dataset, ang column na ito ay ang *Average Score ng hotel, na kinakalkula batay sa pinakabagong komento sa nakaraang taon*. Mukhang hindi pangkaraniwang paraan ito ng pagkalkula ng score, ngunit ito ang data na nakuha kaya maaaring tanggapin natin ito sa ngayon.
-
-  ✅ Batay sa iba pang column sa data na ito, makakaisip ka ba ng ibang paraan upang kalkulahin ang average score?
+  * Ayon sa gumawa ng dataset, ang column na ito ang *Average Score ng hotel, na kinuwenta batay sa pinakabagong komento sa nakalipas na taon*. Kakaiba ang ganitong paraan ng pagkalkula ng marka, ngunit ito ang data na kinuha natin, kaya sa ngayon ay maaari na lamang natin itong tanggapin ayon sa nakasaad. 
+  
+  ✅ Batay sa iba pang column ng data na ito, may naiisip ka bang ibang paraan para kalkulahin ang average na marka?
 
 * `Total_Number_of_Reviews`
-  * Ang kabuuang bilang ng mga review na natanggap ng hotel na ito - hindi malinaw (nang hindi nagsusulat ng code) kung ito ay tumutukoy sa mga review sa dataset.
+  * Kabuuang bilang ng review na natanggap ng hotel na ito—hindi malinaw (kung hindi magsusulat ng kaunting code) kung tumutukoy ito sa mga review sa dataset.
 * `Additional_Number_of_Scoring`
-  * Nangangahulugan ito na may score na ibinigay ngunit walang positibo o negatibong review na isinulat ng reviewer.
+  * Ibig sabihin nito, may ibinigay na marka sa review pero walang isinulat na positibo o negatibong review ang reviewer
 
 **Mga column ng review**
 
 - `Reviewer_Score`
-  - Ito ay isang numerical value na may pinakamataas na 1 decimal place sa pagitan ng minimum at maximum na halaga na 2.5 at 10
-  - Hindi ipinaliwanag kung bakit 2.5 ang pinakamababang posibleng score
+  - Numerikal na value ito na may hindi hihigit sa isang decimal place, na nasa pagitan ng pinakamababa at pinakamataas na value na 2.5 at 10
+  - Hindi ipinaliwanag kung bakit 2.5 ang pinakamababang posibleng marka
 - `Negative_Review`
-  - Kung walang isinulat ang reviewer, ang field na ito ay magkakaroon ng "**No Negative**"
-  - Tandaan na maaaring magsulat ang reviewer ng positibong review sa Negative review column (halimbawa, "walang masama sa hotel na ito")
+  - Kung walang isinulat ang reviewer, lalabas sa field na ito ang "**Walang Negatibo**"
+  - Tandaan na maaaring magsulat ang reviewer ng positibong review sa column ng Negative review (hal., "walang masama sa hotel na ito")
 - `Review_Total_Negative_Word_Counts`
-  - Mas mataas na bilang ng negatibong salita ang nagpapahiwatig ng mas mababang score (nang hindi sinusuri ang damdamin)
+  - Mas mataas na bilang ng negatibong salita ang nagpapahiwatig ng mas mababang marka (nang hindi sinusuri ang damdamin)
 - `Positive_Review`
-  - Kung walang isinulat ang reviewer, ang field na ito ay magkakaroon ng "**No Positive**"
-  - Tandaan na maaaring magsulat ang reviewer ng negatibong review sa Positive review column (halimbawa, "walang maganda sa hotel na ito")
+  - Kung walang isinulat ang reviewer, lalabas sa field na ito ang "**Walang Positibo**"
+  - Tandaan na maaaring magsulat ang reviewer ng negatibong review sa column ng Positive review (hal., "wala talagang magandang bagay sa hotel na ito")
 - `Review_Total_Positive_Word_Counts`
-  - Mas mataas na bilang ng positibong salita ang nagpapahiwatig ng mas mataas na score (nang hindi sinusuri ang damdamin)
+  - Mas mataas na bilang ng positibong salita ang nagpapahiwatig ng mas mataas na marka (nang hindi sinusuri ang damdamin)
 - `Review_Date` at `days_since_review`
-  - Maaaring mag-apply ng freshness o staleness measure sa isang review (ang mas lumang review ay maaaring hindi kasing-accurate ng mas bago dahil nagbago ang pamamahala ng hotel, may mga renovation, o may idinagdag na pool, atbp.)
+  - Maaaring ilapat sa review ang panukat ng pagiging bago o katagalan nito (maaaring hindi kasingtumpak ng mga bago ang mga lumang review dahil nagbago na ang pamunuan ng hotel, nagkaroon ng renobasyon, o nagdagdag ng swimming pool, at iba pa.)
 - `Tags`
-  - Ito ay mga maikling descriptor na maaaring piliin ng reviewer upang ilarawan ang uri ng bisita sila (halimbawa, solo o pamilya), ang uri ng kuwarto na kanilang tinirhan, ang haba ng pananatili, at kung paano naisumite ang review.
-  - Sa kasamaang-palad, ang paggamit ng mga tag na ito ay may problema, tingnan ang seksyon sa ibaba na naglalarawan ng kanilang kahalagahan.
+  - Maiikling paglalarawan ito na maaaring piliin ng reviewer upang ilarawan ang uri ng bisitang siya (hal., mag-isa o pamilya), ang uri ng kuwartong tinuluyan niya, ang tagal ng pananatili, at kung paano isinumite ang review. 
+  - Sa kasamaang-palad, may problema sa paggamit ng mga tag na ito. Tingnan ang seksiyon sa ibaba na tumatalakay sa pagiging kapaki-pakinabang ng mga ito
 
 **Mga column ng reviewer**
 
 - `Total_Number_of_Reviews_Reviewer_Has_Given`
-  - Maaaring maging salik ito sa isang recommendation model, halimbawa, kung matutukoy mo na ang mas prolific na reviewer na may daan-daang review ay mas malamang na maging negatibo kaysa positibo. Gayunpaman, ang reviewer ng anumang partikular na review ay hindi nakilala gamit ang isang natatanging code, kaya't hindi ito maaaring maiugnay sa isang set ng mga review. Mayroong 30 reviewer na may 100 o higit pang review, ngunit mahirap makita kung paano ito makakatulong sa recommendation model.
+  - Maaaring maging salik ito sa isang modelong rekomendasyon; halimbawa, kung matutukoy mo na mas malamang maging negatibo kaysa positibo ang mga reviewer na mas maraming review ang naisulat at umabot na sa daan-daan. Gayunman, hindi tinutukoy ang reviewer ng bawat review gamit ang natatanging code, kaya hindi ito maiuugnay sa isang hanay ng mga review. May 30 reviewer na may 100 o higit pang review, pero mahirap makita kung paano ito makatutulong sa modelong rekomendasyon.
 - `Reviewer_Nationality`
-  - Ang ilang tao ay maaaring mag-isip na ang ilang nasyonalidad ay mas malamang na magbigay ng positibo o negatibong review dahil sa isang pambansang hilig. Mag-ingat sa pagbuo ng ganitong anecdotal na pananaw sa iyong mga modelo. Ito ay mga pambansa (at kung minsan ay lahi) na stereotype, at ang bawat reviewer ay isang indibidwal na nagsulat ng review batay sa kanilang karanasan. Maaaring na-filter ito sa maraming lens tulad ng kanilang mga nakaraang pananatili sa hotel, ang distansya ng kanilang paglalakbay, at ang kanilang personal na ugali. Mahirap patunayan na ang kanilang nasyonalidad ang dahilan ng score ng review.
+  - Maaaring isipin ng ilan na mas malamang magbigay ng positibo o negatibong review ang mga taong may partikular na nasyonalidad dahil sa pambansang pagkiling. Mag-ingat na huwag isama sa mga modelo mo ang ganitong mga pananaw na batay lamang sa anekdota. Mga pambansang (at kung minsan ay panlahi) na estereotipo ang mga ito, at bawat reviewer ay isang indibidwal na sumulat ng review batay sa kanyang karanasan. Maaaring naimpluwensiyahan ito ng maraming salik, gaya ng mga dati niyang pananatili sa hotel, layo ng biyahe, at personal na ugali. Mahirap bigyang-katwiran ang palagay na nasyonalidad niya ang dahilan ng ibinigay niyang marka sa review.
 
-##### Mga Halimbawa
+##### Mga halimbawa
 
-| Average  Score | Total Number   Reviews | Reviewer   Score | Negative <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positive   Review                 | Tags                                                                                      |
+| Average na Marka | Kabuuang Bilang ng mga Review | Marka ng Reviewer | Negatibong <br />Review                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Positibong Review                 | Mga Tag                                                                                      |
 | -------------- | ---------------------- | ---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| 7.8            | 1945                   | 2.5              | Ito ay kasalukuyang hindi isang hotel kundi isang construction site Ako ay ginising mula sa maagang umaga at buong araw ng hindi katanggap-tanggap na ingay ng konstruksyon habang nagpapahinga pagkatapos ng mahabang biyahe at nagtatrabaho sa kuwarto Ang mga tao ay nagtatrabaho buong araw gamit ang jackhammers sa mga katabing kuwarto Humiling ako ng palit ng kuwarto ngunit walang tahimik na kuwarto na magagamit Upang gawing mas masama, ako ay siningil ng sobra Nag-check out ako sa gabi dahil kailangan kong umalis para sa maagang flight at nakatanggap ng tamang bill Isang araw pagkatapos, ang hotel ay gumawa ng karagdagang singil nang walang pahintulot na mas mataas sa nakabook na presyo Napakasamang lugar Huwag parusahan ang sarili mo sa pag-book dito | Wala  Napakasamang lugar Lumayo | Business trip                                Couple Standard Double  Room Stayed 2 nights |
+| 7.8            | 1945                   | 2.5              | Kasalukuyan itong hindi hotel kundi isang lugar ng konstruksiyon. Mula pa madaling-araw at buong araw ay tinakot ako ng di-katanggap-tanggap na ingay ng konstruksiyon habang nagpapahinga ako matapos ang mahabang biyahe at nagtatrabaho sa kuwarto. Buong araw na nagtatrabaho ang mga tao, hal., gumagamit ng jackhammer sa mga katabing kuwarto. Humiling ako na ilipat ng kuwarto pero walang bakanteng tahimik na kuwarto. Lalo pang lumala ang mga bagay dahil sobra ang siningil sa akin. Nag-check out ako kinagabihan dahil kailangan kong sumakay sa napakaagang flight at nakatanggap ako ng tamang bill. Makalipas ang isang araw, naningil muli ang hotel nang walang pahintulot ko at lumampas pa sa presyong na-book ko. Napakasamang lugar nito. Huwag mong pahirapan ang sarili mo sa pag-book dito | Wala. Napakasamang lugar. Lumayo rito | Biyahe para sa trabaho                                Magkapareha Karaniwang Double Room Nanatili nang 2 gabi |
 
-Makikita mo, ang bisitang ito ay hindi nagkaroon ng masayang pananatili sa hotel na ito. Ang hotel ay may magandang average score na 7.8 at 1945 review, ngunit binigyan ito ng reviewer ng 2.5 at nagsulat ng 115 salita tungkol sa kung gaano ka-negatibo ang kanilang pananatili. Kung wala silang isinulat sa Positive_Review column, maaari mong ipalagay na walang positibo, ngunit isinulat nila ang 7 salita ng babala. Kung bibilangin lang natin ang mga salita sa halip na ang kahulugan o damdamin ng mga salita, maaaring magkaroon tayo ng maling pananaw sa intensyon ng reviewer. Nakakagulat, ang kanilang score na 2.5 ay nakakalito, dahil kung napakasama ng pananatili sa hotel, bakit pa magbigay ng anumang puntos? Sa pagsisiyasat sa dataset nang malapitan, makikita mo na ang pinakamababang posibleng score ay 2.5, hindi 0. Ang pinakamataas na posibleng score ay 10.
+Gaya ng nakikita mo, hindi naging masaya ang pananatili ng bisitang ito sa hotel. Maganda ang average na marka ng hotel na 7.8 at mayroon itong 1945 review, pero 2.5 ang ibinigay ng reviewer na ito at sumulat siya ng 115 salita tungkol sa pagiging negatibo ng kanyang pananatili. Kung wala siyang isinulat sa Positive_Review column, maaari mong isipin na walang anumang positibo, pero sa kasamaang-palad ay sumulat siya ng 7 salitang babala. Kung binilang lang natin ang mga salita sa halip na unawain ang kahulugan o damdamin ng mga ito, maaaring magkaroon tayo ng maling pagkaunawa sa layunin ng reviewer. Kakaiba at nakalilito ang markang 2.5 na ibinigay niya, dahil kung ganoon kasama ang pananatili niya sa hotel, bakit pa siya nagbigay ng anumang puntos? Kapag sinuri mong mabuti ang dataset, makikita mong 2.5, hindi 0, ang pinakamababang posibleng marka. 10 naman ang pinakamataas na posibleng marka.
 
-##### Tags
+##### Mga tag
 
-Tulad ng nabanggit sa itaas, sa unang tingin, ang ideya na gamitin ang `Tags` upang i-categorize ang data ay may katuturan. Sa kasamaang-palad, ang mga tag na ito ay hindi standardized, na nangangahulugan na sa isang hotel, ang mga opsyon ay maaaring *Single room*, *Twin room*, at *Double room*, ngunit sa susunod na hotel, ang mga ito ay *Deluxe Single Room*, *Classic Queen Room*, at *Executive King Room*. Maaaring pareho ang mga ito, ngunit napakaraming variation na ang pagpipilian ay:
+Gaya ng nabanggit sa itaas, sa unang tingin ay makatuwiran ang ideyang gamitin ang `Tags` upang ikategorya ang data. Sa kasamaang-palad, hindi pare-pareho ang mga tag na ito, kaya maaaring *Isahang kuwarto*, *Kuwartong may dalawang magkahiwalay na kama*, at *Kuwartong may double bed*, ang mga opsyon sa isang hotel, pero sa susunod na hotel ay *Deluxe na Isahang Kuwarto*, *Klasikong Queen Room*, at *Executive King Room*. Maaaring pareho ang ibig sabihin ng mga ito, pero napakaraming pagkakaiba-iba kaya ang mga pagpipilian ay:
 
-1. Subukang baguhin ang lahat ng termino sa isang pamantayan, na napakahirap, dahil hindi malinaw kung ano ang conversion path sa bawat kaso (halimbawa, *Classic single room* ay tumutugma sa *Single room* ngunit *Superior Queen Room with Courtyard Garden or City View* ay mas mahirap i-map)
+1. Subukang gawing iisang pamantayan ang lahat ng termino. Napakahirap nito dahil hindi malinaw kung ano ang dapat na paraan ng pag-convert sa bawat kaso (hal., *Klasikong isahang kuwarto* itinatapat sa *Isahang kuwarto* pero *Superior Queen Room na may Tanawin ng Hardin sa Looban o Tanawin ng Lungsod* ay mas mahirap itapat)
 
-1. Maaari tayong gumamit ng NLP approach at sukatin ang dalas ng ilang termino tulad ng *Solo*, *Business Traveller*, o *Family with young kids* habang ito ay naaangkop sa bawat hotel, at isama ito sa rekomendasyon.
+1. Maaari tayong gumamit ng paraang NLP at sukatin ang dalas ng ilang termino gaya ng *Mag-isa*, *Biyaherong Pangnegosyo*, o *Pamilyang may maliliit na anak* ayon sa pagkakagamit ng mga ito sa bawat hotel, at isama iyon sa rekomendasyon  
 
-Ang mga tag ay karaniwang (ngunit hindi palaging) isang field na naglalaman ng listahan ng 5 hanggang 6 na comma-separated values na tumutugma sa *Uri ng biyahe*, *Uri ng bisita*, *Uri ng kuwarto*, *Bilang ng gabi*, at *Uri ng device kung saan naisumite ang review*. Gayunpaman, dahil ang ilang reviewer ay hindi pinupunan ang bawat field (maaaring iwanan nila ang isa na blangko), ang mga value ay hindi palaging nasa parehong pagkakasunod-sunod.
+Karaniwang (ngunit hindi palaging) iisang field ang mga tag na naglalaman ng listahan ng 5 hanggang 6 na value na pinaghihiwalay ng kuwit, na tumutugma sa *Uri ng biyahe*, *Uri ng mga bisita*, *Uri ng kuwarto*, *Bilang ng mga gabi*, at *Uri ng device na ginamit sa pagsusumite ng review*. Gayunman, dahil may ilang reviewer na hindi pinupunan ang bawat field (maaaring may iwan silang blangko), kaya hindi palaging pare-pareho ang pagkakasunod-sunod ng mga value.
 
-Halimbawa, kunin ang *Uri ng grupo*. Mayroong 1025 natatanging posibilidad sa field na ito sa `Tags` column, at sa kasamaang-palad, ilan lamang sa mga ito ang tumutukoy sa isang grupo (ang ilan ay uri ng kuwarto, atbp.). Kung i-filter mo lamang ang mga nagbabanggit ng pamilya, ang mga resulta ay naglalaman ng maraming *Family room* na uri ng resulta. Kung isasama mo ang terminong *with*, i.e. bilangin ang *Family with* values, mas maganda ang mga resulta, na may higit sa 80,000 sa 515,000 resulta na naglalaman ng pariralang "Family with young children" o "Family with older children".
+Bilang halimbawa, tingnan ang *Uri ng grupo*. May 1025 natatanging posibilidad sa field na ito sa `Tags` column, at sa kasamaang-palad, ilan lamang sa mga ito ang tumutukoy sa isang grupo (ang ilan ay tumutukoy sa uri ng kuwarto, at iba pa). Kung sasalain mo ang mga bumabanggit lamang sa pamilya, maraming resulta ang *Family room* na uri. Kung isasama mo ang terminong *may*, ibig sabihin, bibilangin ang mga value na *Pamilyang may* mas maganda ang mga resulta: mahigit 80,000 sa 515,000 resulta ang naglalaman ng pariralang "Pamilyang may maliliit na anak" o "Pamilyang may mas nakatatandang anak".
 
-Ibig sabihin, ang tags column ay hindi ganap na walang silbi sa atin, ngunit kakailanganin ng kaunting trabaho upang maging kapaki-pakinabang ito.
+Ibig sabihin nito, hindi lubusang walang silbi sa atin ang column ng mga tag, pero kakailanganin itong pagtrabahuhan para maging kapaki-pakinabang.
 
-##### Average hotel score
+##### Average na marka ng hotel
 
-Mayroong ilang mga kakaibang bagay o hindi pagkakapare-pareho sa dataset na hindi ko maipaliwanag, ngunit inilalarawan dito upang malaman mo ang mga ito kapag bumubuo ng iyong mga modelo. Kung ma-figure out mo ito, mangyaring ipaalam sa amin sa discussion section!
+May ilang kakaiba o hindi pagkakatugma sa dataset na hindi ko maipaliwanag, pero inilalarawan dito ang mga ito para malaman mo habang ginagawa ang mga modelo mo. Kung malutas mo ito, ipaalam sa amin sa seksiyon ng talakayan!
 
-Ang dataset ay may mga sumusunod na column na nauugnay sa average score at bilang ng mga review:
+May mga sumusunod na column ang dataset na may kaugnayan sa average na marka at bilang ng mga review: 
 
 1. Hotel_Name
 2. Additional_Number_of_Scoring
@@ -120,24 +120,26 @@ Ang dataset ay may mga sumusunod na column na nauugnay sa average score at bilan
 4. Total_Number_of_Reviews
 5. Reviewer_Score  
 
-Ang hotel na may pinakamaraming review sa dataset na ito ay *Britannia International Hotel Canary Wharf* na may 4789 review mula sa 515,000. Ngunit kung titingnan natin ang `Total_Number_of_Reviews` value para sa hotel na ito, ito ay 9086. Maaari mong ipalagay na may mas maraming score na walang review, kaya marahil dapat nating idagdag ang `Additional_Number_of_Scoring` column value. Ang value na iyon ay 2682, at kapag idinagdag sa 4789, makakakuha tayo ng 7,471 na kulang pa rin ng 1615 sa `Total_Number_of_Reviews`.
+Ang nag-iisang hotel na may pinakamaraming review sa dataset na ito ay ang *Britannia International Hotel Canary Wharf* na may 4789 review mula sa 515,000. Pero kung titingnan natin ang value ng `Total_Number_of_Reviews` para sa hotel na ito, 9086 ito. Maaari mong isipin na marami pang marka na walang review, kaya marahil ay dapat nating idagdag ang value ng column `Additional_Number_of_Scoring` . Ang value na iyon ay 2682, at kapag idinagdag ito sa 4789, 7,471 ang makukuha natin—kulang pa rin ng 1615 sa `Total_Number_of_Reviews`. 
 
-Kung kukunin mo ang `Average_Score` column, maaari mong ipalagay na ito ang average ng mga review sa dataset, ngunit ang paglalarawan mula sa Kaggle ay "*Average Score ng hotel, na kinakalkula batay sa pinakabagong komento sa nakaraang taon*". Mukhang hindi ito kapaki-pakinabang, ngunit maaari nating kalkulahin ang sarili nating average batay sa mga review score sa dataset. Gamit ang parehong hotel bilang halimbawa, ang average hotel score ay ibinigay bilang 7.1 ngunit ang calculated score (average reviewer score *sa* dataset) ay 6.8. Malapit ito, ngunit hindi pareho ang value, at maaari lamang nating ipalagay na ang mga score na ibinigay sa `Additional_Number_of_Scoring` reviews ay nagtaas ng average sa 7.1. Sa kasamaang-palad, nang walang paraan upang subukan o patunayan ang assertion na iyon, mahirap gamitin o pagkatiwalaan ang `Average_Score`, `Additional_Number_of_Scoring`, at `Total_Number_of_Reviews` kapag ang mga ito ay batay sa, o tumutukoy sa, data na wala tayo.
+Kung kukunin mo ang mga `Average_Score` column, maaari mong isipin na ito ang average ng mga review sa dataset, pero ganito ang paglalarawan sa Kaggle: "*Average Score ng hotel, na kinuwenta batay sa pinakabagong komento sa nakalipas na taon*". Mukhang hindi ito gaanong kapaki-pakinabang, pero maaari nating kalkulahin ang sarili nating average batay sa mga marka ng review sa dataset. Gamit ang parehong hotel bilang halimbawa, 7.1 ang nakasaad na average na marka ng hotel, pero ang kinuwentang marka (average na marka ng reviewer *sa* dataset) ay 6.8. Malapit ito pero hindi pareho, at maaari lamang nating hulaan na nagtaas ng average sa 7.1 ang mga markang ibinigay sa mga `Additional_Number_of_Scoring` review. Sa kasamaang-palad, dahil walang paraan para subukan o patunayan ang pahayag na iyon, mahirap gamitin o pagkatiwalaan ang mga ito `Average_Score`, `Additional_Number_of_Scoring` at `Total_Number_of_Reviews` kapag nakabatay ang mga ito sa data na wala sa atin o tumutukoy rito.
 
-Upang gawing mas kumplikado ang mga bagay, ang hotel na may pangalawang pinakamataas na bilang ng mga review ay may calculated average score na 8.12 at ang dataset `Average_Score` ay 8.1. Coincidence ba ang tamang score na ito o discrepancy ang unang hotel?
+Lalo pang nagpapakomplikado sa mga bagay-bagay, ang hotel na may ikalawang pinakamaraming review ay may kinuwentang average na marka na 8.12, at ang dataset `Average_Score` ay 8.1. Nagkataon lamang ba ang tamang markang ito, o may hindi pagkakatugma sa unang hotel? 
 
-Sa posibilidad na ang mga hotel na ito ay maaaring isang outlier, at na marahil ang karamihan sa mga value ay tumutugma (ngunit ang ilan ay hindi sa ilang kadahilanan), magsusulat tayo ng maikling programa sa susunod upang suriin ang mga value sa dataset at tukuyin ang tamang paggamit (o hindi paggamit) ng mga value.
-> 🚨 Isang paalala ng pag-iingat  
->  
-> Kapag nagtatrabaho sa dataset na ito, magsusulat ka ng code na nagkakalkula ng isang bagay mula sa teksto nang hindi kinakailangang basahin o suriin ang teksto mismo. Ito ang diwa ng NLP, ang pag-unawa sa kahulugan o damdamin nang hindi kinakailangang gawin ito ng tao. Gayunpaman, posible na mabasa mo ang ilan sa mga negatibong review. Hinihikayat kita na huwag gawin ito, dahil hindi mo naman kailangan. Ang ilan sa mga ito ay walang saysay, o hindi mahalagang negatibong review ng hotel, tulad ng "Hindi maganda ang panahon," isang bagay na wala sa kontrol ng hotel, o kahit sino. Ngunit may madilim na bahagi rin sa ilang review. Minsan ang mga negatibong review ay rasista, seksista, o may diskriminasyon sa edad. Ito ay nakakalungkot ngunit inaasahan sa isang dataset na kinuha mula sa isang pampublikong website. Ang ilang mga reviewer ay nag-iiwan ng mga review na maaaring makita mong hindi kaaya-aya, hindi komportable, o nakakagambala. Mas mabuting hayaan ang code na sukatin ang damdamin kaysa basahin mo ang mga ito at maapektuhan. Gayunpaman, ito ay isang maliit na bahagi lamang na nagsusulat ng ganitong mga bagay, ngunit umiiral pa rin sila.
-## Ehersisyo - Paggalugad ng Data
-### I-load ang data
+Kung sakaling eksepsiyon ang mga hotel na ito, at marahil ay nagtutugma naman ang karamihan sa mga value (pero may ilan na hindi sa hindi malamang dahilan) susulat tayo sa susunod ng maikling programa upang suriin ang mga value sa dataset at tukuyin kung paano dapat gamitin ang mga ito (o hindi gamitin) ang mga value.
 
-Tama na ang pagsusuri ng data nang biswal, oras na para magsulat ng code at makakuha ng mga sagot! Ang seksyong ito ay gumagamit ng pandas library. Ang iyong unang gawain ay tiyaking ma-load at mabasa mo ang CSV data. Ang pandas library ay may mabilis na CSV loader, at ang resulta ay inilalagay sa isang dataframe, tulad ng sa mga nakaraang aralin. Ang CSV na ating ilo-load ay may higit sa kalahating milyong rows, ngunit may 17 columns lamang. Ang pandas ay nagbibigay ng maraming makapangyarihang paraan upang makipag-ugnayan sa isang dataframe, kabilang ang kakayahang magsagawa ng mga operasyon sa bawat row.
+> 🚨 Isang paalala ng pag-iingat
+>
+> Kapag ginagamit ang dataset na ito, magsusulat ka ng code na nagkakalkula ng isang bagay mula sa teksto nang hindi mo kailangang basahin o suriin mismo ang teksto. Ito ang diwa ng NLP: pagbibigay-kahulugan sa kahulugan o damdamin nang hindi kailangang ipagawa ito sa isang tao. Gayunman, posibleng mabasa mo ang ilan sa mga negatibong review. Hinihimok kitang huwag gawin iyon, dahil hindi naman kailangan. May ilan sa mga ito na katawa-tawa o walang-kaugnayang negatibong review tungkol sa hotel, gaya ng “Hindi maganda ang panahon”—isang bagay na hindi kontrolado ng hotel o, sa katunayan, ng kahit sino. Ngunit may madilim ding bahagi ang ilang review. Minsan, rasista, seksista, o diskriminatoryo batay sa edad ang mga negatibong review. Nakalulungkot ito, ngunit dapat asahan sa isang dataset na kinuha mula sa isang pampublikong website. May mga reviewer na nag-iiwan ng mga review na maaaring kasuklaman mo, hindi ka komportable, o makasama sa iyong damdamin. Mas mabuting hayaang sukatin ng code ang damdamin kaysa basahin mo mismo ang mga ito at malungkot. Gayunman, minorya lamang ang mga nagsusulat ng gayong mga bagay, pero naroroon pa rin ang mga ito. 
 
-Mula dito sa araling ito, magkakaroon ng mga code snippets, ilang paliwanag tungkol sa code, at talakayan tungkol sa kahulugan ng mga resulta. Gamitin ang kasamang _notebook.ipynb_ para sa iyong code.
+## Ehersisyo - Paggalugad ng datos
+### I-load ang datos
 
-Simulan natin sa pag-load ng data file na gagamitin mo:
+Sapat na ang biswal na pagsusuri sa datos; ngayon ay magsusulat ka ng code at kukuha ng ilang sagot! Ginagamit sa seksiyong ito ang library na pandas. Ang una mong gawain ay tiyaking kaya mong i-load at basahin ang datos ng CSV. May mabilis na CSV loader ang library na pandas, at inilalagay ang resulta sa isang dataframe, gaya ng mga nakaraang aralin. Mahigit kalahating milyong row ang CSV na ilo-load natin, pero 17 column lamang. Maraming makapangyarihang paraan ang pandas para makipag-ugnayan sa isang dataframe, kabilang ang kakayahang magsagawa ng mga operasyon sa bawat row. 
+
+Mula rito hanggang sa katapusan ng araling ito, magkakaroon ng mga snippet ng code, ilang paliwanag tungkol sa code, at talakayan tungkol sa kahulugan ng mga resulta. Gamitin ang kalakip na _notebook.ipynb_ para sa iyong code.
+
+Magsimula tayo sa paglo-load ng data file na gagamitin mo:
 
 ```python
 # Load the hotel reviews from CSV
@@ -152,51 +154,50 @@ end = time.time()
 print("Loading took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Ngayon na na-load na ang data, maaari na tayong magsagawa ng ilang operasyon dito. Panatilihin ang code na ito sa itaas ng iyong programa para sa susunod na bahagi.
+Ngayong na-load na ang datos, maaari na tayong magsagawa rito ng ilang operasyon. Panatilihin ang code na ito sa itaas ng iyong programa para sa susunod na bahagi.
 
-## Galugarin ang data
+## Galugarin ang datos
 
-Sa kasong ito, ang data ay *malinis* na, ibig sabihin handa na itong gamitin, at walang mga karakter sa ibang wika na maaaring magdulot ng problema sa mga algorithm na inaasahan lamang ang mga karakter sa Ingles.
+Sa kasong ito, malinis na *ang datos*, ibig sabihin, handa na itong gamitin at wala itong mga karakter sa ibang wika na maaaring makagulo sa mga algorithm na umaasa lamang sa mga karakter sa Ingles. 
 
-✅ Maaaring kailanganin mong magtrabaho sa data na nangangailangan ng paunang pagproseso upang ma-format ito bago mag-apply ng mga teknik sa NLP, ngunit hindi sa pagkakataong ito. Kung kailangan mo, paano mo haharapin ang mga karakter na hindi Ingles?
+✅ Maaaring kailanganin mong gumamit ng datos na nangangailangan ng paunang pagproseso para maihanda ang format nito bago ilapat ang mga teknik ng NLP, pero hindi sa pagkakataong ito. Kung kinailangan mo itong gawin, paano mo hahawakan ang mga karakter na hindi Ingles?
 
-Maglaan ng sandali upang tiyakin na kapag na-load na ang data, magagawa mo itong galugarin gamit ang code. Napakadaling mag-focus sa mga column na `Negative_Review` at `Positive_Review`. Ang mga ito ay puno ng natural na teksto para sa iyong NLP algorithms na iproseso. Ngunit sandali! Bago ka sumabak sa NLP at sentiment analysis, sundin mo ang code sa ibaba upang matiyak kung ang mga halaga sa dataset ay tumutugma sa mga halagang kinakalkula mo gamit ang pandas.
+Maglaan ng sandali para tiyaking kapag na-load na ang datos, kaya mo itong galugarin gamit ang code. Napakadaling gustuhing magtuon sa mga `Negative_Review` at `Positive_Review` na mga kolum. Puno ang mga ito ng natural na teksto na ipoproseso ng iyong mga algorithm ng NLP. Pero teka! Bago ka dumiretso sa NLP at pagsusuri ng damdamin, sundin muna ang code sa ibaba para alamin kung tumutugma ang mga halagang nasa dataset sa mga halagang kinukuwenta mo gamit ang pandas.
 
-## Mga operasyon sa Dataframe
+## Mga operasyon sa dataframe
 
-Ang unang gawain sa araling ito ay suriin kung tama ang mga sumusunod na assertions sa pamamagitan ng pagsulat ng code na sinusuri ang dataframe (nang hindi ito binabago).
+Ang unang gawain sa araling ito ay tiyaking tama ang mga sumusunod na pahayag sa pamamagitan ng pagsulat ng code na sumusuri sa dataframe (nang hindi ito binabago).
 
-> Tulad ng maraming gawain sa programming, may iba't ibang paraan upang makumpleto ito, ngunit ang magandang payo ay gawin ito sa pinakasimple at pinakamadaling paraan na maaari mong gawin, lalo na kung mas madali itong maunawaan kapag binalikan mo ang code na ito sa hinaharap. Sa mga dataframe, mayroong komprehensibong API na madalas may paraan upang gawin ang gusto mo nang mahusay.
+> Gaya ng maraming gawain sa programming, may ilang paraan para matapos ito, pero magandang payo na piliin ang pinakasimple at pinakamadaling paraan, lalo na kung mas madali mo itong mauunawaan kapag binalikan mo ang code sa hinaharap. Para sa mga dataframe, may komprehensibong API na kadalasang may mahusay na paraan para gawin ang gusto mo.
 
-Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin ang mga ito nang hindi tinitingnan ang solusyon.
+Ituring ang mga sumusunod na tanong bilang mga gawain sa pagko-code at subukang sagutin ang mga ito nang hindi tinitingnan ang solusyon. 
 
-1. I-print ang *shape* ng dataframe na kakaload mo lang (ang shape ay ang bilang ng rows at columns).
-2. Kalkulahin ang frequency count para sa mga nationality ng reviewer:
-   1. Ilan ang mga natatanging halaga para sa column na `Reviewer_Nationality` at ano ang mga ito?
-   2. Anong nationality ng reviewer ang pinakakaraniwan sa dataset (i-print ang bansa at bilang ng mga review)?
-   3. Ano ang susunod na nangungunang 10 pinakakaraniwang nationality, at ang kanilang frequency count?
-3. Ano ang pinakamaraming na-review na hotel para sa bawat isa sa nangungunang 10 nationality ng reviewer?
-4. Ilan ang mga review bawat hotel (frequency count ng hotel) sa dataset?
-5. Bagama't may column na `Average_Score` para sa bawat hotel sa dataset, maaari mo ring kalkulahin ang average score (kinukuha ang average ng lahat ng reviewer scores sa dataset para sa bawat hotel). Magdagdag ng bagong column sa iyong dataframe na may header na `Calc_Average_Score` na naglalaman ng calculated average. 
-6. Mayroon bang mga hotel na may parehong (rounded to 1 decimal place) `Average_Score` at `Calc_Average_Score`?
-   1. Subukang magsulat ng Python function na tumatanggap ng Series (row) bilang argumento at ikinukumpara ang mga halaga, nagpi-print ng mensahe kapag ang mga halaga ay hindi magkapareho. Pagkatapos gamitin ang `.apply()` method upang iproseso ang bawat row gamit ang function.
-7. Kalkulahin at i-print kung ilang rows ang may column na `Negative_Review` na may halagang "No Negative".
-8. Kalkulahin at i-print kung ilang rows ang may column na `Positive_Review` na may halagang "No Positive".
-9. Kalkulahin at i-print kung ilang rows ang may column na `Positive_Review` na may halagang "No Positive" **at** `Negative_Review` na may halagang "No Negative".
-
+1. I-print ang *hugis* ng dataframe na kaka-load mo lang (ang hugis ay ang bilang ng mga row at column)
+2. Kuwentahin ang dalas ng mga nasyonalidad ng mga reviewer:
+   1. Ilang magkakaibang halaga ang nasa column na `Reviewer_Nationality` at anu-ano ang mga ito?
+   2. Aling nasyonalidad ng reviewer ang pinakakaraniwan sa dataset (i-print ang bansa at bilang ng mga review)?
+   3. Ano ang susunod na 10 pinakakaraniwang nasyonalidad, at ano ang bilang ng mga ito?
+3. Aling hotel ang may pinakamaraming review para sa bawat isa sa 10 pinakakaraniwang nasyonalidad ng mga reviewer?
+4. Ilang review ang mayroon para sa bawat hotel (bilang ng mga review ng hotel) sa dataset?
+5. Bagama't may `Average_Score` column para sa bawat hotel sa dataset, maaari mo ring kuwentahin ang isang karaniwang marka (sa pamamagitan ng pagkuha ng average ng lahat ng marka ng mga reviewer sa dataset para sa bawat hotel). Magdagdag ng bagong column sa iyong dataframe na may header na `Calc_Average_Score` na naglalaman ng nakuwentang average na iyon. 
+6. Mayroon bang mga hotel na magkapareho ang (ni-round sa 1 decimal place) `Average_Score` at `Calc_Average_Score`?
+   1. Subukang magsulat ng Python function na tumatanggap ng Series (row) bilang argumento at naghahambing sa mga halaga, at nagpi-print ng mensahe kapag hindi magkapantay ang mga ito. Pagkatapos, gamitin ang paraang `.apply()` ito para iproseso ang bawat row gamit ang function.
+7. Kuwentahin at i-print kung ilang row ang may halagang `Negative_Review` "No Negative" sa column 
+8. Kuwentahin at i-print kung ilang row ang may halagang `Positive_Review` "No Positive" sa column
+9. Kuwentahin at i-print kung ilang row ang may halagang `Positive_Review` "No Positive" sa column **at** `Negative_Review` "No Negative" sa column
 ### Mga sagot sa code
 
-1. I-print ang *shape* ng dataframe na kakaload mo lang (ang shape ay ang bilang ng rows at columns).
+1. I-print ang *hugis* ng dataframe na kaka-load mo lang (ang hugis ay ang bilang ng mga row at column)
 
    ```python
    print("The shape of the data (rows, cols) is " + str(df.shape))
    > The shape of the data (rows, cols) is (515738, 17)
    ```
 
-2. Kalkulahin ang frequency count para sa mga nationality ng reviewer:
+2. Kuwentahin ang dalas ng mga nasyonalidad ng mga reviewer:
 
-   1. Ilan ang mga natatanging halaga para sa column na `Reviewer_Nationality` at ano ang mga ito?
-   2. Anong nationality ng reviewer ang pinakakaraniwan sa dataset (i-print ang bansa at bilang ng mga review)?
+   1. Ilang magkakaibang halaga ang nasa column na `Reviewer_Nationality` at anu-ano ang mga ito?
+   2. Aling nasyonalidad ng reviewer ang pinakakaraniwan sa dataset (i-print ang bansa at bilang ng mga review)?
 
    ```python
    # value_counts() creates a Series object that has index and values in this case, the country and the frequency they occur in reviewer nationality
@@ -220,7 +221,7 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
    Name: Reviewer_Nationality, Length: 227, dtype: int64
    ```
 
-   3. Ano ang susunod na nangungunang 10 pinakakaraniwang nationality, at ang kanilang frequency count?
+   3. Ano ang susunod na 10 pinakakaraniwang nasyonalidad, at ano ang bilang ng mga ito?
 
       ```python
       print("The highest frequency reviewer nationality is " + str(nationality_freq.index[0]).strip() + " with " + str(nationality_freq[0]) + " reviews.")
@@ -243,7 +244,7 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
        France                        7296
       ```
 
-3. Ano ang pinakamaraming na-review na hotel para sa bawat isa sa nangungunang 10 nationality ng reviewer?
+3. Aling hotel ang may pinakamaraming review para sa bawat isa sa 10 pinakakaraniwang nasyonalidad ng mga reviewer?
 
    ```python
    # What was the most frequently reviewed hotel for the top 10 nationalities
@@ -267,7 +268,7 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
    The most reviewed hotel for Canada was St James Court A Taj Hotel London with 61 reviews.
    ```
 
-4. Ilan ang mga review bawat hotel (frequency count ng hotel) sa dataset?
+4. Ilang review ang mayroon para sa bawat hotel (bilang ng mga review ng hotel) sa dataset?
 
    ```python
    # First create a new dataframe based on the old one, removing the uneeded columns
@@ -290,9 +291,9 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
    |                Hotel Wagner                |           135           |         10          |
    |            Hotel Gallitzinberg             |           173           |          8          |
    
-   Mapapansin mo na ang *counted in the dataset* na resulta ay hindi tumutugma sa halaga sa `Total_Number_of_Reviews`. Hindi malinaw kung ang halagang ito sa dataset ay kumakatawan sa kabuuang bilang ng mga review na mayroon ang hotel, ngunit hindi lahat ay na-scrape, o iba pang kalkulasyon. Ang `Total_Number_of_Reviews` ay hindi ginagamit sa model dahil sa kawalang-linaw na ito.
+   Maaaring mapansin mong ang bilang na *nasa dataset* ng mga review ay hindi tumutugma sa halagang nasa `Total_Number_of_Reviews`. Hindi malinaw kung kinakatawan ng halagang ito sa dataset ang kabuuang bilang ng mga review ng hotel na iyon kahit hindi lahat ay nakuha, o kung ibang pagkukuwenta ito. `Total_Number_of_Reviews` Dahil dito, hindi ginagamit ang
 
-5. Bagama't may column na `Average_Score` para sa bawat hotel sa dataset, maaari mo ring kalkulahin ang average score (kinukuha ang average ng lahat ng reviewer scores sa dataset para sa bawat hotel). Magdagdag ng bagong column sa iyong dataframe na may header na `Calc_Average_Score` na naglalaman ng calculated average. I-print ang mga column na `Hotel_Name`, `Average_Score`, at `Calc_Average_Score`.
+5. Bagama't may `Average_Score` column para sa bawat hotel sa dataset, maaari mo ring kuwentahin ang isang karaniwang marka (sa pamamagitan ng pagkuha ng average ng lahat ng marka ng mga reviewer sa dataset para sa bawat hotel). Magdagdag ng bagong column sa iyong dataframe na may header na `Calc_Average_Score` na naglalaman ng nakuwentang average na iyon. I-print ang mga column na `Hotel_Name`, `Average_Score`at `Calc_Average_Score`.
 
    ```python
    # define a function that takes a row and performs some calculation with it
@@ -314,7 +315,7 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
    display(review_scores_df[["Average_Score_Difference", "Average_Score", "Calc_Average_Score", "Hotel_Name"]])
    ```
 
-   Maaaring magtaka ka rin tungkol sa halaga ng `Average_Score` at kung bakit ito minsan ay naiiba sa calculated average score. Dahil hindi natin alam kung bakit ang ilang mga halaga ay tumutugma, ngunit ang iba ay may pagkakaiba, pinakaligtas sa kasong ito na gamitin ang mga review scores na mayroon tayo upang kalkulahin ang average mismo. Gayunpaman, ang mga pagkakaiba ay karaniwang napakaliit, narito ang mga hotel na may pinakamalaking deviation mula sa dataset average at sa calculated average:
+   Maaari mo ring itanong kung bakit minsan ay naiiba ang halagang `Average_Score` at sa nakuwentang average na marka. Hindi natin malalaman kung bakit nagtutugma ang ilan sa mga halaga pero may pagkakaiba ang iba, kaya pinakaligtas sa kasong ito na gamitin ang mga marka ng review na mayroon tayo para tayo mismo ang magkalkula ng average. Gayunman, karaniwang napakaliit ng mga pagkakaiba. Narito ang mga hotel na may pinakamalaking paglihis sa pagitan ng average ng dataset at ng nakuwentang average:
 
    | Average_Score_Difference | Average_Score | Calc_Average_Score |                                  Hotel_Name |
    | :----------------------: | :-----------: | :----------------: | ------------------------------------------: |
@@ -330,13 +331,13 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
    |           0.9            |      8.6      |        7.7         |   MARQUIS Faubourg St Honor Relais Ch teaux |
    |           1.3            |      7.2      |        5.9         |                          Kube Hotel Ice Bar |
 
-   Sa iisang hotel lamang na may pagkakaiba ng score na higit sa 1, nangangahulugan ito na maaari nating balewalain ang pagkakaiba at gamitin ang calculated average score.
+   Dahil iisang hotel lang ang may pagkakaiba sa marka na higit sa 1, malamang na maaari nating balewalain ang pagkakaibang ito at gamitin ang nakuwentang average na marka.
 
-6. Kalkulahin at i-print kung ilang rows ang may column na `Negative_Review` na may halagang "No Negative".
+6. Kuwentahin at i-print kung ilang row ang may halagang `Negative_Review` "No Negative" sa column 
 
-7. Kalkulahin at i-print kung ilang rows ang may column na `Positive_Review` na may halagang "No Positive".
+7. Kuwentahin at i-print kung ilang row ang may halagang `Positive_Review` "No Positive" sa column
 
-8. Kalkulahin at i-print kung ilang rows ang may column na `Positive_Review` na may halagang "No Positive" **at** `Negative_Review` na may halagang "No Negative".
+8. Kuwentahin at i-print kung ilang row ang may halagang `Positive_Review` "No Positive" sa column **at** `Negative_Review` "No Negative" sa column
 
    ```python
    # with lambdas:
@@ -360,7 +361,7 @@ Ituring ang mga sumusunod na tanong bilang mga coding task at subukang sagutin a
 
 ## Isa pang paraan
 
-Isa pang paraan upang magbilang ng mga item nang walang Lambdas, at gamitin ang sum upang bilangin ang mga rows:
+Isa pang paraan para magbilang ng mga item nang walang Lambda ay gamitin ang sum para bilangin ang mga row:
 
    ```python
    # without lambdas (using a mixture of notations to show you can use both)
@@ -383,26 +384,28 @@ Isa pang paraan upang magbilang ng mga item nang walang Lambdas, at gamitin ang 
    Sum took 0.19 seconds
    ```
 
-   Mapapansin mo na mayroong 127 rows na may parehong "No Negative" at "No Positive" na mga halaga para sa mga column na `Negative_Review` at `Positive_Review` ayon sa pagkakabanggit. Nangangahulugan ito na ang reviewer ay nagbigay ng numerical score sa hotel, ngunit tumangging magsulat ng positibo o negatibong review. Sa kabutihang palad, ito ay maliit na bilang ng rows (127 sa 515738, o 0.02%), kaya malamang na hindi nito maapektuhan ang ating model o mga resulta sa anumang partikular na direksyon, ngunit maaaring hindi mo inaasahan na ang isang dataset ng mga review ay may mga rows na walang review, kaya't sulit na galugarin ang data upang matuklasan ang mga ganitong rows.
+   Maaaring napansin mong may 127 row na parehong may halagang "No Negative" at "No Positive" sa mga column na `Negative_Review` at `Positive_Review` ayon sa pagkakasunod. Ibig sabihin, nagbigay ang reviewer ng numerikal na marka sa hotel pero hindi siya sumulat ng positibo o negatibong review. Mabuti na lang at kakaunti lamang ang mga row na ito (127 sa 515738, o 0.02%), kaya malamang na hindi nito babaluktutin ang ating modelo o mga resulta sa anumang partikular na direksiyon. Maaaring hindi mo inaasahan na magkakaroon ng mga row na walang review sa isang dataset ng mga review, kaya sulit na galugarin ang datos para matuklasan ang mga ganitong row.
 
-Ngayon na na-explore mo na ang dataset, sa susunod na aralin ay ifi-filter mo ang data at magdadagdag ng sentiment analysis.
+Ngayong nagalugad mo na ang dataset, sasalain mo ang datos at magdaragdag ng pagsusuri ng damdamin sa susunod na aralin.
 
 ---
-## 🚀Hamunin
+## 🚀Hamon
 
-Ipinapakita ng araling ito, tulad ng nakita natin sa mga nakaraang aralin, kung gaano kahalaga ang maunawaan ang iyong data at ang mga kahinaan nito bago magsagawa ng mga operasyon dito. Ang data na batay sa teksto, partikular, ay nangangailangan ng maingat na pagsusuri. Maghukay sa iba't ibang text-heavy datasets at tingnan kung makakahanap ka ng mga lugar na maaaring magpakilala ng bias o skewed sentiment sa isang model.
+Ipinakikita ng araling ito, gaya ng nakita natin sa mga nakaraang aralin, kung gaano kahalaga ang lubos na pag-unawa sa iyong datos at sa mga kapintasan nito bago magsagawa ng mga operasyon dito. Lalo nang kailangang suriing mabuti ang datos na batay sa teksto. Siyasatin ang iba't ibang dataset na maraming teksto at tingnan kung may matutuklasan kang mga bagay na maaaring magdulot ng pagkiling o magbaluktot sa damdaming ipinahihiwatig ng modelo. 
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/38)
 
-## Review at Pag-aaral sa Sarili
+## Pagrepaso at Sariling Pag-aaral
 
-Kunin ang [Learning Path na ito sa NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) upang matuklasan ang mga tool na maaaring subukan kapag gumagawa ng mga model na batay sa speech at text.
+Sundan ang [Learning Path na ito tungkol sa NLP](https://docs.microsoft.com/learn/paths/explore-natural-language-processing/?WT.mc_id=academic-77952-leestott) para tumuklas ng mga tool na maaari mong subukan sa pagbuo ng mga modelong gumagamit ng pananalita at maraming teksto.
 
-## Takdang Aralin
+## Takdang-aralin 
 
 [NLTK](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

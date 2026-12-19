@@ -1,83 +1,98 @@
 # Kuiz
 
-Kuiz-kuiz ini adalah kuiz sebelum dan selepas kuliah untuk kurikulum ML di https://aka.ms/ml-beginners
+Kuiz ini ialah kuiz sebelum dan selepas kuliah untuk kurikulum ML di https://aka.ms/ml-beginners
 
-## Persediaan Projek
+## Persediaan projek
 
 ```
-npm install
+npm ci
 ```
 
-### Kompilasi dan muat semula secara langsung untuk pembangunan
+Gunakan Node.js 22.12 atau yang lebih baharu. Aplikasi ini menggunakan Vue 3, Vue Router 4, Vue I18n 11,
+dan Vite. Output pengeluarannya kekal dalam `dist`.
+
+### Kompil dan muat semula secara langsung untuk pembangunan
 
 ```
 npm run serve
 ```
 
-### Kompilasi dan minimisasi untuk pengeluaran
+### Kompil dan minifikasikan untuk pengeluaran
 
 ```
 npm run build
 ```
 
-### Lint dan pembaikan fail
+### Lint fail
 
 ```
 npm run lint
 ```
 
+Gunakan `npm run lint -- --fix` untuk menggunakan pembaikan automatik.
+
+### Semak data kuiz dan sandaran lokal
+
+```
+npm test
+```
+
+Aliran kerja GitHub Actions menggunakan Node 26.
+
 ### Sesuaikan konfigurasi
 
-Lihat [Rujukan Konfigurasi](https://cli.vuejs.org/config/).
+Lihat [rujukan konfigurasi Vite](https://vite.dev/config/). Untuk penggunaan
+di bawah subdirektori, bina dengan `npm run build -- --base=/your-path/` dan konfigurasikan
+hos anda untuk menyediakan `index.html` bagi laluan sisi klien seperti `/quiz/1`.
 
-Kredit: Terima kasih kepada versi asal aplikasi kuiz ini: https://github.com/arpan45/simple-quiz-vue
+Penghargaan: Terima kasih kepada versi asal aplikasi kuiz ini: https://github.com/arpan45/simple-quiz-vue
 
-## Penerapan ke Azure
+## Pengedaran ke Azure
 
-Berikut adalah panduan langkah demi langkah untuk membantu anda bermula:
+Berikut ialah panduan langkah demi langkah untuk membantu anda bermula:
 
-1. Fork Repositori GitHub
+1. Fork repositori GitHub
 Pastikan kod aplikasi web statik anda berada dalam repositori GitHub anda. Fork repositori ini.
 
-2. Buat Aplikasi Web Statik Azure
-- Buat [akaun Azure](http://azure.microsoft.com)
+2. Cipta Azure Static Web App
+- Cipta [akaun Azure](https://azure.microsoft.com/)
 - Pergi ke [portal Azure](https://portal.azure.com) 
 - Klik “Create a resource” dan cari “Static Web App”.
 - Klik “Create”.
 
-3. Konfigurasi Aplikasi Web Statik
+3. Konfigurasikan Static Web App
 - Asas: Langganan: Pilih langganan Azure anda.
-- Kumpulan Sumber: Buat kumpulan sumber baru atau gunakan yang sedia ada.
+- Kumpulan Sumber: Cipta kumpulan sumber baharu atau gunakan yang sedia ada.
 - Nama: Berikan nama untuk aplikasi web statik anda.
-- Wilayah: Pilih wilayah yang paling dekat dengan pengguna anda.
+- Rantau: Pilih rantau yang paling hampir dengan pengguna anda.
 
-- #### Butiran Penerapan:
+- #### Butiran Pengedaran:
 - Sumber: Pilih “GitHub”.
-- Akaun GitHub: Benarkan Azure mengakses akaun GitHub anda.
+- Akaun GitHub: Berikan kebenaran kepada Azure untuk mengakses akaun GitHub anda.
 - Organisasi: Pilih organisasi GitHub anda.
 - Repositori: Pilih repositori yang mengandungi aplikasi web statik anda.
-- Cawangan: Pilih cawangan yang anda ingin terapkan.
+- Cawangan: Pilih cawangan yang ingin anda gunakan untuk pengedaran.
 
-- #### Butiran Pembinaan:
-- Preset Pembinaan: Pilih kerangka kerja yang digunakan oleh aplikasi anda (contoh: React, Angular, Vue, dll.).
-- Lokasi Aplikasi: Nyatakan folder yang mengandungi kod aplikasi anda (contoh: / jika berada di root).
-- Lokasi API: Jika anda mempunyai API, nyatakan lokasinya (pilihan).
-- Lokasi Output: Nyatakan folder di mana output pembinaan dihasilkan (contoh: build atau dist).
+- #### Butiran Binaan:
+- Pratetap Binaan: Pilih rangka kerja yang digunakan untuk membina aplikasi anda (contohnya, React, Angular, Vue dan sebagainya.).
+- Lokasi Aplikasi: Tentukan folder yang mengandungi kod aplikasi anda (contohnya, / jika ia berada di direktori akar).
+- Lokasi API: Jika anda mempunyai API, tentukan lokasinya (pilihan).
+- Lokasi Output: Tentukan folder tempat output binaan dijana (contohnya, build atau dist).
 
-4. Semak dan Buat
-Semak tetapan anda dan klik “Create”. Azure akan menyediakan sumber yang diperlukan dan membuat fail alur kerja GitHub Actions dalam repositori anda.
+4. Semak dan Cipta
+Semak tetapan anda dan klik “Create”. Azure akan menyediakan sumber yang diperlukan dan mencipta aliran kerja GitHub Actions dalam repositori anda.
 
-5. Alur Kerja GitHub Actions
-Azure akan secara automatik membuat fail alur kerja GitHub Actions dalam repositori anda (.github/workflows/azure-static-web-apps-<name>.yml). Alur kerja ini akan mengendalikan proses pembinaan dan penerapan.
+5. Aliran Kerja GitHub Actions
+Azure akan mencipta fail aliran kerja GitHub Actions secara automatik dalam repositori anda (.github/workflows/azure-static-web-apps-<name>.yml). Aliran kerja ini akan mengendalikan proses binaan dan pengedaran.
 
-6. Pantau Penerapan
+6. Pantau Pengedaran
 Pergi ke tab “Actions” dalam repositori GitHub anda.
-Anda sepatutnya melihat alur kerja sedang berjalan. Alur kerja ini akan membina dan menerapkan aplikasi web statik anda ke Azure.
-Setelah alur kerja selesai, aplikasi anda akan tersedia secara langsung pada URL Azure yang disediakan.
+Anda sepatutnya melihat aliran kerja sedang berjalan. Aliran kerja ini akan membina dan mengedarkan aplikasi web statik anda ke Azure.
+Setelah aliran kerja selesai, aplikasi anda akan tersedia pada URL Azure yang diberikan.
 
-### Contoh Fail Alur Kerja
+### Contoh Fail Aliran Kerja
 
-Berikut adalah contoh bagaimana fail alur kerja GitHub Actions mungkin kelihatan:
+Berikut ialah contoh rupa fail aliran kerja GitHub Actions:
 name: Azure Static Web Apps CI/CD
 ```
 on:
@@ -113,5 +128,7 @@ jobs:
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

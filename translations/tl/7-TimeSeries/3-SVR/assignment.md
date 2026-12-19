@@ -1,18 +1,21 @@
 # Isang bagong modelo ng SVR
 
-## Mga Instruksyon [^1]
+## Mga Tagubilin [^1]
 
-Ngayon na nakagawa ka na ng modelo ng SVR, gumawa ng bago gamit ang sariwang datos (subukan ang isa sa [mga dataset mula sa Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). I-dokumenta ang iyong trabaho sa isang notebook, i-visualize ang datos at ang iyong modelo, at subukan ang katumpakan nito gamit ang angkop na mga graph at MAPE. Subukan din ang pag-adjust ng iba't ibang hyperparameters at paggamit ng iba't ibang halaga para sa timesteps.
+Ngayong nakabuo ka na ng modelo ng SVR, bumuo ng bago gamit ang sariwang datos (subukan ang isa sa [mga dataset na ito mula sa Duke](http://www2.stat.duke.edu/~mw/ts_data_sets.html)). Itala ang iyong ginawa sa isang notebook, isalarawan ang datos at ang iyong modelo, at subukan ang katumpakan nito gamit ang mga angkop na graph at MAPE. Subukan ding baguhin ang iba't ibang hyperparameter at gumamit ng iba't ibang value para sa mga timestep.
+## Rubrik [^1]
 
-## Rubric [^1]
+| Pamantayan | Napakahusay                                                    | Katamtaman                                                  | Nangangailangan ng Pagpapahusay                   |
+| -------- | ------------------------------------------------------------ | --------------------------------------------------------- | ----------------------------------- |
+|          | Inilalahad sa isang notebook ang modelong SVR na binuo, sinubukan, at ipinaliwanag gamit ang mga visualization, at nakasaad ang katumpakan nito. | Walang mga anotasyon ang inilahad na notebook o kaya ay may mga bug ito. | Hindi kumpleto ang inilahad na notebook |
 
-| Pamantayan | Napakahusay                                                | Katamtaman                                               | Kailangan ng Pagpapabuti           |
-| ---------- | ---------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------- |
-|            | Ang isang notebook ay ipinakita na may modelo ng SVR na ginawa, nasubukan, at ipinaliwanag gamit ang mga visualisasyon at nakasaad ang katumpakan. | Ang notebook na ipinakita ay hindi dokumentado o may mga bug. | Isang hindi kumpletong notebook ang ipinakita |
 
-[^1]: Ang teksto sa seksyong ito ay batay sa [assignment mula sa ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
+
+[^1]:Ang teksto sa seksiyong ito ay batay sa [takdang-aralin tungkol sa ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

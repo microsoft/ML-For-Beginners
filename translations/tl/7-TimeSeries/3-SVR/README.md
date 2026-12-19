@@ -1,32 +1,32 @@
-# Pagtataya ng Time Series gamit ang Support Vector Regressor
+# Pagtataya ng Serye ng Oras gamit ang Support Vector Regressor
 
-Sa nakaraang aralin, natutunan mo kung paano gamitin ang ARIMA model para gumawa ng mga prediksyon sa time series. Ngayon, titingnan natin ang Support Vector Regressor model, isang regressor model na ginagamit para magpredikta ng tuloy-tuloy na data.
+Sa nakaraang aralin, natutuhan mo kung paano gamitin ang modelong ARIMA para gumawa ng mga prediksyon sa serye ng oras. Ngayon, titingnan mo naman ang modelong Support Vector Regressor, isang modelong pang-regresyon na ginagamit upang magpredik ng tuloy-tuloy na datos.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/) 
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/51)
 
 ## Panimula
 
-Sa araling ito, matutuklasan mo ang isang partikular na paraan ng paggawa ng mga modelo gamit ang [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) para sa regression, o **SVR: Support Vector Regressor**. 
+Sa araling ito, matutuklasan mo ang isang partikular na paraan ng pagbuo ng mga modelo gamit ang [**SVM**: **S**upport **V**ector **M**achine](https://en.wikipedia.org/wiki/Support-vector_machine) para sa regresyon, o **SVR: Support Vector Regressor**. 
 
-### SVR sa konteksto ng time series [^1]
+### SVR sa konteksto ng serye ng oras [^1]
 
-Bago maunawaan ang kahalagahan ng SVR sa prediksyon ng time series, narito ang ilang mahahalagang konsepto na kailangan mong malaman:
+Bago maunawaan ang kahalagahan ng SVR sa paghula ng serye ng oras, narito ang ilan sa mahahalagang konseptong kailangan mong malaman:
 
-- **Regression:** Isang supervised learning technique para magpredikta ng tuloy-tuloy na mga halaga mula sa isang set ng inputs. Ang ideya ay mag-fit ng kurba (o linya) sa feature space na may pinakamaraming data points. [I-click dito](https://en.wikipedia.org/wiki/Regression_analysis) para sa karagdagang impormasyon.
-- **Support Vector Machine (SVM):** Isang uri ng supervised machine learning model na ginagamit para sa classification, regression, at outliers detection. Ang modelo ay isang hyperplane sa feature space, na sa kaso ng classification ay nagsisilbing boundary, at sa kaso ng regression ay nagsisilbing best-fit line. Sa SVM, karaniwang ginagamit ang Kernel function para i-transform ang dataset sa mas mataas na dimensional space upang mas madaling maihiwalay ang mga ito. [I-click dito](https://en.wikipedia.org/wiki/Support-vector_machine) para sa karagdagang impormasyon tungkol sa SVMs.
-- **Support Vector Regressor (SVR):** Isang uri ng SVM na naglalayong hanapin ang best-fit line (na sa kaso ng SVM ay isang hyperplane) na may pinakamaraming data points.
+- **Regresyon:** Isang teknik ng supervised learning para magpredik ng mga tuloy-tuloy na value mula sa ibinigay na hanay ng mga input. Layunin nitong iangkop ang isang kurba (o linya) sa espasyo ng mga feature na naglalaman ng pinakamaraming data point. [Mag-click dito](https://en.wikipedia.org/wiki/Regression_analysis) para sa higit pang impormasyon.
+- **Support Vector Machine (SVM):** Isang uri ng modelo ng supervised machine learning na ginagamit para sa klasipikasyon, regresyon, at pagtukoy ng mga outlier. Isang hyperplane sa espasyo ng mga feature ang modelo; sa klasipikasyon, nagsisilbi itong hangganan, at sa regresyon, nagsisilbi itong linyang pinakamainam ang pagkakaangkop. Sa SVM, karaniwang ginagamit ang isang Kernel function upang ilipat ang dataset sa espasyong may mas maraming dimensyon, para madali itong mapaghiwa-hiwalay. [Mag-click dito](https://en.wikipedia.org/wiki/Support-vector_machine) para sa higit pang impormasyon tungkol sa mga SVM.
+- **Support Vector Regressor (SVR):** Isang uri ng SVM na ginagamit upang hanapin ang linyang may pinakamainam na pagkakaangkop (na sa SVM ay isang hyperplane) na naglalaman ng pinakamaraming data point.
 
 ### Bakit SVR? [^1]
 
-Sa nakaraang aralin, natutunan mo ang tungkol sa ARIMA, isang napaka-epektibong statistical linear method para mag-forecast ng time series data. Gayunpaman, sa maraming kaso, ang time series data ay may *non-linearity*, na hindi maipapakita ng linear models. Sa ganitong mga kaso, ang kakayahan ng SVM na isaalang-alang ang non-linearity sa data para sa regression tasks ay nagiging dahilan kung bakit matagumpay ang SVR sa time series forecasting.
+Sa nakaraang aralin, natutuhan mo ang tungkol sa ARIMA, isang napakabisang linear na pamamaraang pang-estadistika para magtaya ng datos ng serye ng oras. Gayunman, sa maraming pagkakataon, ang datos ng serye ng oras ay may *di-linearity*, na hindi maimomodelo ng mga linear na modelo. Sa ganitong mga sitwasyon, nagiging mabisa ang SVR sa pagtataya ng serye ng oras dahil kayang isaalang-alang ng SVM ang di-linearity ng datos sa mga gawaing regresyon.
 
-## Ehersisyo - gumawa ng SVR model
+## Ehersisyo - bumuo ng modelong SVR
 
-Ang unang ilang hakbang para sa paghahanda ng data ay pareho sa nakaraang aralin tungkol sa [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
+Kapareho ng sa nakaraang aralin tungkol sa [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA). 
 
-Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) folder sa araling ito at hanapin ang [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) file.[^2]
+Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/3-SVR/working) na folder sa araling ito at hanapin ang [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/3-SVR/working/notebook.ipynb) na file.[^2]
 
-1. Patakbuhin ang notebook at i-import ang mga kinakailangang library: [^2]
+1. Patakbuhin ang notebook at i-import ang mga kinakailangang library:  [^2]
 
    ```python
    import sys
@@ -47,13 +47,13 @@ Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/
    from common.utils import load_data, mape
    ```
 
-2. I-load ang data mula sa `/data/energy.csv` file papunta sa isang Pandas dataframe at tingnan ito: [^2]
+2. I-load ang datos mula sa `/data/energy.csv` file papunta sa isang Pandas dataframe at tingnan ito:  [^2]
 
    ```python
    energy = load_data('../../data')[['load']]
    ```
 
-3. I-plot ang lahat ng available na energy data mula Enero 2012 hanggang Disyembre 2014: [^2]
+3. I-plot ang lahat ng makukuhang datos tungkol sa enerhiya mula Enero 2012 hanggang Disyembre 2014: [^2]
 
    ```python
    energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -62,22 +62,22 @@ Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/
    plt.show()
    ```
 
-   ![full data](../../../../7-TimeSeries/3-SVR/images/full-data.png)
+   ![buong datos](../../../../translated_images/tl/full-data.a82ec9957e580e97.webp)
 
-   Ngayon, gumawa tayo ng SVR model.
+   Ngayon, buuin natin ang ating modelong SVR.
 
-### Gumawa ng training at testing datasets
+### Gumawa ng mga dataset para sa training at testing
 
-Ngayon na na-load mo na ang data, maaari mo na itong hatiin sa train at test sets. Pagkatapos, i-reshape ang data upang makagawa ng time-step based dataset na kakailanganin para sa SVR. Ite-train mo ang iyong modelo sa train set. Pagkatapos ng training, susuriin mo ang accuracy nito sa training set, testing set, at sa buong dataset upang makita ang kabuuang performance. Siguraduhin na ang test set ay sumasaklaw sa mas huling panahon kumpara sa training set upang matiyak na ang modelo ay hindi makakakuha ng impormasyon mula sa mga hinaharap na panahon [^2] (isang sitwasyon na tinatawag na *Overfitting*).
+Hatiin ang mga oras-oras na reading ayon sa oras bago gumawa ng mga input window. Gamitin ang mas naunang mga reading para sa training at ang mas huling mga reading para sa testing. Kung isa-shuffle ang mga reading bago hatiin, maaaring matuto ang modelo mula sa mga petsang nasa hinaharap pa sana noong gagawin ang prediksyon. [^2]
 
-1. Maglaan ng dalawang buwang panahon mula Setyembre 1 hanggang Oktubre 31, 2014 para sa training set. Ang test set ay magsasama ng dalawang buwang panahon mula Nobyembre 1 hanggang Disyembre 31, 2014: [^2]
+1. Gamitin ang Nobyembre 1 hanggang Disyembre 29, 2014 para sa training. Ilaan ang huling 48 oras—Disyembre 30 at 31—para sa testing: [^2]
 
    ```python
    train_start_dt = '2014-11-01 00:00:00'
    test_start_dt = '2014-12-30 00:00:00'
    ```
 
-2. I-visualize ang mga pagkakaiba: [^2]
+2. Ilarawan sa biswal ang mga pagkakaiba: [^2]
 
    ```python
    energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)][['load']].rename(columns={'load':'train'}) \
@@ -88,13 +88,15 @@ Ngayon na na-load mo na ang data, maaari mo na itong hatiin sa train at test set
    plt.show()
    ```
 
-   ![training and testing data](../../../../7-TimeSeries/3-SVR/images/train-test.png)
+   ![datos para sa training at testing](../../../../translated_images/tl/train-test.ead0cecbfc341921.webp)
 
-### Ihanda ang data para sa training
 
-Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-filter at pag-scale ng iyong data. I-filter ang dataset upang isama lamang ang mga kinakailangang panahon at column, at i-scale upang matiyak na ang data ay nasa interval na 0,1.
 
-1. I-filter ang orihinal na dataset upang isama lamang ang mga nabanggit na panahon bawat set at ang kinakailangang column na 'load' kasama ang petsa: [^2]
+### Ihanda ang datos para sa training
+
+Ngayon, ihanda ang datos para sa training sa pamamagitan ng pagsasala at pag-scale nito. Salain ang dataset upang isama lamang ang mga panahong at column na kailangan mo, at i-scale ito upang matiyak na mailalagay ang datos sa pagitan ng 0 at 1.
+
+1. Salain ang orihinal na dataset upang isama lamang ang mga nabanggit na panahon para sa bawat set at ang kinakailangang column na 'load' kasama ang petsa: [^2]
 
    ```python
    train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -109,22 +111,22 @@ Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-fi
    Test data shape:  (48, 1)
    ```
    
-2. I-scale ang training data upang ito ay nasa saklaw na (0, 1): [^2]
+2. I-scale ang datos para sa training upang mapabilang ito sa saklaw na (0, 1): [^2]
 
    ```python
    scaler = MinMaxScaler()
    train['load'] = scaler.fit_transform(train)
    ```
    
-4. Ngayon, i-scale ang testing data: [^2]
+4. Ngayon, i-scale ang datos para sa testing: [^2]
 
    ```python
    test['load'] = scaler.transform(test)
    ```
 
-### Gumawa ng data gamit ang time-steps [^1]
+### Gumawa ng datos na may mga time-step [^1]
 
-Para sa SVR, i-transform ang input data upang maging anyo ng `[batch, timesteps]`. Kaya, i-reshape ang umiiral na `train_data` at `test_data` upang magkaroon ng bagong dimensyon na tumutukoy sa timesteps.
+Para sa SVR, babaguhin mo ang anyo ng input data upang maging `[batch, timesteps]`. Kaya, babaguhin mo ang hugis ng kasalukuyang `train_data` at `test_data` nang sa gayon ay magkaroon ng bagong dimensyon na tumutukoy sa mga time-step. 
 
 ```python
 # Converting to numpy arrays
@@ -132,13 +134,13 @@ train_data = train.values
 test_data = test.values
 ```
 
-Para sa halimbawang ito, kukunin natin ang `timesteps = 5`. Kaya, ang inputs sa modelo ay ang data para sa unang 4 na timesteps, at ang output ay ang data para sa ika-5 timestep.
+Para sa halimbawang ito, gagamitin natin ang `timesteps = 5`. Kaya, ang mga input sa modelo ay ang datos para sa unang 4 na time-step, at ang output naman ay ang datos para sa ika-5 time-step.
 
 ```python
 timesteps=5
 ```
 
-Pag-convert ng training data sa 2D tensor gamit ang nested list comprehension:
+I-convert ang datos para sa training bilang 2D tensor gamit ang nested list comprehension:
 
 ```python
 train_data_timesteps=np.array([[j for j in train_data[i:i+timesteps]] for i in range(0,len(train_data)-timesteps+1)])[:,:,0]
@@ -149,7 +151,7 @@ train_data_timesteps.shape
 (1412, 5)
 ```
 
-Pag-convert ng testing data sa 2D tensor:
+I-convert ang datos para sa testing bilang 2D tensor:
 
 ```python
 test_data_timesteps=np.array([[j for j in test_data[i:i+timesteps]] for i in range(0,len(test_data)-timesteps+1)])[:,:,0]
@@ -160,7 +162,7 @@ test_data_timesteps.shape
 (44, 5)
 ```
 
-Pagpili ng inputs at outputs mula sa training at testing data:
+ Piliin ang mga input at output mula sa datos para sa training at testing:
 
 ```python
 x_train, y_train = train_data_timesteps[:,:timesteps-1],train_data_timesteps[:,[timesteps-1]]
@@ -177,19 +179,19 @@ print(x_test.shape, y_test.shape)
 
 ### Ipatupad ang SVR [^1]
 
-Ngayon, oras na para ipatupad ang SVR. Para sa karagdagang impormasyon tungkol sa implementasyong ito, maaari kang sumangguni sa [dokumentasyong ito](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Para sa ating implementasyon, sundin ang mga hakbang na ito:
+Ngayon, oras na para ipatupad ang SVR. Para magbasa pa tungkol sa implementasyong ito, sumangguni sa [dokumentasyong ito](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html). Para sa implementasyon natin, susundin natin ang mga hakbang na ito:
 
-  1. Tukuyin ang modelo sa pamamagitan ng pagtawag sa `SVR()` at paglalagay ng mga hyperparameters ng modelo: kernel, gamma, c, at epsilon
-  2. Ihanda ang modelo para sa training data sa pamamagitan ng pagtawag sa `fit()` function
-  3. Gumawa ng prediksyon gamit ang `predict()` function
+  1. Tukuyin ang modelo sa pamamagitan ng pagtawag sa `SVR()` at pagpasa rito ng mga hyperparameter ng modelo: kernel, gamma, c at epsilon
+  2. Ihanda ang modelo para sa datos ng training sa pamamagitan ng pagtawag sa `fit()` function
+  3. Gumawa ng mga prediksyon sa pamamagitan ng pagtawag sa `predict()` function
 
-Ngayon, gumawa tayo ng SVR model. Dito, gagamit tayo ng [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), at itatakda ang mga hyperparameters gamma, C, at epsilon bilang 0.5, 10, at 0.05 ayon sa pagkakasunod.
+Ngayon, gagawa tayo ng modelong SVR. Dito, gagamitin natin ang [RBF kernel](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel), at itatakda ang mga hyperparameter na gamma, C at epsilon sa 0.5, 10 at 0.05, ayon sa pagkakasunod-sunod.
 
 ```python
 model = SVR(kernel='rbf',gamma=0.5, C=10, epsilon = 0.05)
 ```
 
-#### I-fit ang modelo sa training data [^1]
+#### I-fit ang modelo sa datos para sa training [^1]
 
 ```python
 model.fit(x_train, y_train[:,0])
@@ -200,7 +202,7 @@ SVR(C=10, cache_size=200, coef0=0.0, degree=3, epsilon=0.05, gamma=0.5,
     kernel='rbf', max_iter=-1, shrinking=True, tol=0.001, verbose=False)
 ```
 
-#### Gumawa ng prediksyon gamit ang modelo [^1]
+#### Gumawa ng mga prediksyon gamit ang modelo [^1]
 
 ```python
 y_train_pred = model.predict(x_train).reshape(-1,1)
@@ -213,13 +215,13 @@ print(y_train_pred.shape, y_test_pred.shape)
 (1412, 1) (44, 1)
 ```
 
-Nagawa mo na ang iyong SVR! Ngayon, kailangan natin itong suriin.
+`y_train_pred` ay naglalaman ng mga value na na-fit: mga prediksyon para sa mismong mga window na pinagkunan ng pagkatuto ng modelo. `y_test_pred` ay naglalaman ng 44 magkakahiwalay na isang-oras-maagang prediksyon. Ginagamit ng bawat isa ang apat na naunang **naobserbahang** load, kaya hindi ito iisang prediksyon para sa 44 na oras.
 
 ### Suriin ang iyong modelo [^1]
 
-Para sa pagsusuri, una nating i-scale pabalik ang data sa orihinal na scale. Pagkatapos, upang suriin ang performance, i-plot ang orihinal at predicted time series plot, at i-print ang resulta ng MAPE.
+Para sa pagsusuri, ibabalik muna natin ang datos sa orihinal nitong scale. Pagkatapos, upang tingnan ang performance, i-plot natin ang orihinal at hinulaang serye ng oras, at ipi-print din natin ang resulta ng MAPE.
 
-I-scale ang predicted at orihinal na output:
+Ibalik sa orihinal na scale ang hinulaang output at ang orihinal na output:
 
 ```python
 # Scaling the predictions
@@ -237,9 +239,9 @@ y_test = scaler.inverse_transform(y_test)
 print(len(y_train), len(y_test))
 ```
 
-#### Suriin ang performance ng modelo sa training at testing data [^1]
+#### Suriin ang performance ng modelo sa datos para sa training at testing [^1]
 
-Kunin ang timestamps mula sa dataset upang ipakita sa x-axis ng ating plot. Tandaan na ginagamit natin ang unang ```timesteps-1``` na mga halaga bilang input para sa unang output, kaya ang timestamps para sa output ay magsisimula pagkatapos nito.
+Kinukuha natin ang mga timestamp mula sa dataset upang ipakita ang mga ito sa x-axis ng ating plot. Tandaan na ginagamit natin ang unang ```timesteps-1``` mga value bilang input para sa unang output, kaya magsisimula ang mga timestamp para sa output pagkatapos ng mga iyon.
 
 ```python
 train_timestamps = energy[(energy.index < test_start_dt) & (energy.index >= train_start_dt)].index[timesteps-1:]
@@ -252,7 +254,7 @@ print(len(train_timestamps), len(test_timestamps))
 1412 44
 ```
 
-I-plot ang prediksyon para sa training data:
+I-plot ang mga prediksyon para sa datos ng training:
 
 ```python
 plt.figure(figsize=(25,6))
@@ -264,9 +266,9 @@ plt.title("Training data prediction")
 plt.show()
 ```
 
-![training data prediction](../../../../7-TimeSeries/3-SVR/images/train-data-predict.png)
+![prediksyon para sa datos ng training](../../../../translated_images/tl/train-data-predict.3c4ef4e78553104f.webp)
 
-I-print ang MAPE para sa training data
+I-print ang MAPE para sa datos ng training
 
 ```python
 print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
@@ -276,7 +278,7 @@ print('MAPE for training data: ', mape(y_train_pred, y_train)*100, '%')
 MAPE for training data: 1.7195710200875551 %
 ```
 
-I-plot ang prediksyon para sa testing data
+I-plot ang mga prediksyon para sa datos ng testing
 
 ```python
 plt.figure(figsize=(10,3))
@@ -287,9 +289,9 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![testing data prediction](../../../../7-TimeSeries/3-SVR/images/test-data-predict.png)
+![prediksyon para sa datos ng testing](../../../../translated_images/tl/test-data-predict.8afc47ee7e52874f.webp)
 
-I-print ang MAPE para sa testing data
+I-print ang MAPE para sa datos ng testing
 
 ```python
 print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
@@ -299,7 +301,7 @@ print('MAPE for testing data: ', mape(y_test_pred, y_test)*100, '%')
 MAPE for testing data:  1.2623790187854018 %
 ```
 
-🏆 Napakagandang resulta sa testing dataset!
+Maganda rin kaya ang resulta kung ang pinakahuling load lang ang gagamitin sa prediksyon? Para sa bawat test window, gamitin ang ikaapat nitong load upang predikahin ang ikalima. Ihambing ang MAPE ng baseline na ito sa MAPE ng SVR sa parehong 44 na oras ng testing, gamit ang orihinal na unit ng load.
 
 ### Suriin ang performance ng modelo sa buong dataset [^1]
 
@@ -343,7 +345,7 @@ plt.xlabel('Timestamp')
 plt.show()
 ```
 
-![full data prediction](../../../../7-TimeSeries/3-SVR/images/full-data-predict.png)
+![prediksyon para sa buong datos](../../../../translated_images/tl/full-data-predict.4f0fed16a131c8f3.webp)
 
 ```python
 print('MAPE: ', mape(Y_pred, Y)*100, '%')
@@ -353,32 +355,39 @@ print('MAPE: ', mape(Y_pred, Y)*100, '%')
 MAPE:  2.0572089029888656 %
 ```
 
-🏆 Napakagandang mga plot, nagpapakita ng modelo na may mahusay na accuracy. Magaling!
+
+
+Makakatulong ang plot ng buong serye upang matukoy ang mga panahong hindi nasusundan ng modelo ang mga pagbabago sa load. Kasama sa MAPE nito ang datos ng training, kaya gamitin ang hiwalay na score ng testing upang malaman kung gaano kahusay na nahulaan ng modelo ang mga susunod na oras.
 
 ---
 
-## 🚀Hamunin
+## 🚀Hamon
 
-- Subukang baguhin ang mga hyperparameters (gamma, C, epsilon) habang gumagawa ng modelo at suriin sa data upang makita kung aling set ng hyperparameters ang nagbibigay ng pinakamahusay na resulta sa testing data. Para sa karagdagang impormasyon tungkol sa mga hyperparameters, maaari kang sumangguni sa dokumento [dito](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel). 
-- Subukang gumamit ng iba't ibang kernel functions para sa modelo at suriin ang kanilang performance sa dataset. Makakatulong ang dokumento [dito](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
-- Subukang gumamit ng iba't ibang halaga para sa `timesteps` para sa modelo upang mag-look back para gumawa ng prediksyon.
+- Para subukan ang iba't ibang setting, ilaan ang huling bahagi ng panahon ng training para sa validation. I-fit ang modelo sa mas naunang bahagi at gamitin ang mga oras ng validation upang piliin ang gamma, C at epsilon. Itabi ang panahon ng testing para sa huling pagsusuri pagkatapos piliin ang mga setting. [Matuto pa tungkol sa mga hyperparameter na ito](https://scikit-learn.org/stable/modules/svm.html#parameters-of-the-rbf-kernel).
+- Subukang gumamit ng iba't ibang kernel function para sa modelo at suriin ang performance ng mga ito sa dataset. May makakatulong na dokumento [dito](https://scikit-learn.org/stable/modules/svm.html#kernel-functions).
+- Subukang gumamit ng iba't ibang value para sa `timesteps` upang magamit ng modelo ang iba't ibang haba ng nakaraang datos sa paggawa ng prediksyon.
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/52)
 
-## Review & Self Study
+## Pagbabalik-aral at Sariling Pag-aaral
 
-Ang araling ito ay nagpakilala sa aplikasyon ng SVR para sa Time Series Forecasting. Para sa karagdagang impormasyon tungkol sa SVR, maaari kang sumangguni sa [blog na ito](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Ang [dokumentasyong ito sa scikit-learn](https://scikit-learn.org/stable/modules/svm.html) ay nagbibigay ng mas komprehensibong paliwanag tungkol sa SVMs sa pangkalahatan, [SVRs](https://scikit-learn.org/stable/modules/svm.html#regression), at iba pang detalye ng implementasyon tulad ng iba't ibang [kernel functions](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) na maaaring gamitin, at ang kanilang mga parameters.
+Ipinakilala sa araling ito ang paggamit ng SVR para sa pagtataya ng serye ng oras. Para magbasa pa tungkol sa SVR, sumangguni sa [blog na ito](https://www.analyticsvidhya.com/blog/2020/03/support-vector-regression-tutorial-for-machine-learning/). Nagbibigay ang [dokumentasyong ito tungkol sa scikit-learn](https://scikit-learn.org/stable/modules/svm.html) ng mas komprehensibong paliwanag tungkol sa mga SVM sa pangkalahatan, [mga SVR](https://scikit-learn.org/stable/modules/svm.html#regression) at iba pang detalye sa implementasyon, gaya ng iba't ibang [kernel function](https://scikit-learn.org/stable/modules/svm.html#kernel-functions) na maaaring gamitin, pati na ang mga parameter ng mga ito.
 
-## Takdang-Aralin
+## Takdang-aralin
 
-[Isang bagong SVR model](assignment.md)
+[Isang bagong modelong SVR](assignment.md)
 
-## Credits
 
-[^1]: Ang teksto, code, at output sa seksyong ito ay kontribusyon ni [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
-[^2]: Ang teksto, code, at output sa seksyong ito ay kinuha mula sa [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
+
+## Mga Kredito
+
+
+[^1]: Ang teksto, code at output sa seksiyong ito ay iniambag ni [@AnirbanMukherjeeXD](https://github.com/AnirbanMukherjeeXD)
+[^2]: Ang teksto, code at output sa seksiyong ito ay kinuha mula sa [ARIMA](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

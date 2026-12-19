@@ -1,47 +1,47 @@
 # Pengantar Pembelajaran Penguatan dan Q-Learning
 
-![Ringkasan reinforcement dalam pembelajaran mesin dalam bentuk sketchnote](../../../../translated_images/id/ml-reinforcement.94024374d63348db.webp)
+![Ringkasan pembelajaran penguatan dalam pembelajaran mesin dalam bentuk sketchnote](../../../../translated_images/id/ml-reinforcement.94024374d63348db.webp)
 > Sketchnote oleh [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Pembelajaran penguatan melibatkan tiga konsep penting: agen, beberapa keadaan, dan seperangkat tindakan per keadaan. Dengan mengeksekusi sebuah tindakan di keadaan tertentu, agen diberikan hadiah. Bayangkan lagi permainan komputer Super Mario. Anda adalah Mario, Anda berada di sebuah level permainan, berdiri di tepi jurang. Di atas Anda ada sebuah koin. Anda sebagai Mario, dalam level permainan, pada posisi tertentu ... itulah keadaan Anda. Melangkah satu langkah ke kanan (sebuah tindakan) akan membuat Anda jatuh dari tepi, dan itu akan memberikan skor numerik rendah. Namun, menekan tombol lompat akan membuat Anda mendapatkan satu poin dan Anda akan tetap hidup. Itu adalah hasil positif dan harus memberikan skor numerik positif.
+Pembelajaran penguatan melibatkan tiga konsep penting: agen, beberapa keadaan, dan sekumpulan tindakan untuk setiap keadaan. Dengan menjalankan suatu tindakan dalam keadaan tertentu, agen akan menerima imbalan. Bayangkan kembali permainan komputer Super Mario. Kamu adalah Mario, berada di sebuah level permainan, berdiri di dekat tepi jurang. Di atasmu ada koin. Kamu sebagai Mario, berada di suatu level permainan, pada posisi tertentu ... itulah keadaanmu. Bergerak satu langkah ke kanan (sebuah tindakan) akan membuatmu jatuh ke jurang, dan itu akan memberimu skor numerik yang rendah. Namun, menekan tombol lompat akan memberimu satu poin dan membuatmu tetap hidup. Itu adalah hasil yang positif dan seharusnya memberimu skor numerik positif.
 
-Dengan menggunakan pembelajaran penguatan dan sebuah simulator (permainan), Anda bisa belajar cara bermain permainan untuk memaksimalkan hadiah yaitu tetap hidup dan mengumpulkan poin sebanyak mungkin.
+Dengan menggunakan pembelajaran penguatan dan simulator (permainan), kamu dapat belajar memainkan permainan tersebut untuk memaksimalkan imbalan, yaitu tetap hidup dan meraih poin sebanyak mungkin.
 
 [![Pengantar Pembelajaran Penguatan](https://img.youtube.com/vi/lDq_en8RNOo/0.jpg)](https://www.youtube.com/watch?v=lDq_en8RNOo)
 
 > 🎥 Klik gambar di atas untuk mendengarkan Dmitry membahas Pembelajaran Penguatan
 
-## [Kuis pra-perkuliahan](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/45)
 
-## Prasyarat dan Pengaturan
+## Prasyarat dan Penyiapan
 
-Dalam pelajaran ini, kita akan bereksperimen dengan beberapa kode dalam Python. Anda harus bisa menjalankan kode Jupyter Notebook dari pelajaran ini, baik di komputer Anda atau di cloud.
+Dalam pelajaran ini, kita akan bereksperimen dengan kode Python. Kamu seharusnya dapat menjalankan kode Jupyter Notebook dari pelajaran ini, baik di komputer maupun di cloud.
 
-Anda dapat membuka [notebook pelajaran](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) dan mengikuti pelajaran ini untuk membangun.
+Kamu dapat membuka [notebook pelajaran](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/notebook.ipynb) dan mengikuti pelajaran ini untuk membuatnya.
 
-> **Catatan:** Jika Anda membuka kode ini dari cloud, Anda juga perlu mengambil file [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), yang digunakan dalam kode notebook. Tambahkan ke direktori yang sama dengan notebook.
+> **Catatan:** Jika kamu membuka kode ini dari cloud, kamu juga perlu mengambil [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py) file, yang digunakan dalam kode notebook. Tambahkan file itu ke direktori yang sama dengan notebook. Pastikan `numpy`, `matplotlib`, dan `opencv-python` sudah terpasang (`pip install numpy matplotlib opencv-python`), karena `rlboard.py` menggunakan OpenCV (`cv2`) untuk merender papan.
 
-## Pengantar
+## Pendahuluan
 
-Dalam pelajaran ini, kita akan menjelajahi dunia **[Peter dan Serigala](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, terinspirasi oleh dongeng musikal dari komposer Rusia, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Kita akan menggunakan **Pembelajaran Penguatan** untuk membiarkan Peter menjelajahi lingkungannya, mengumpulkan apel lezat dan menghindari bertemu dengan serigala.
+Dalam pelajaran ini, kita akan menjelajahi dunia **[Peter dan Serigala](https://en.wikipedia.org/wiki/Peter_and_the_Wolf)**, yang terinspirasi oleh dongeng musikal karya komponis Rusia, [Sergei Prokofiev](https://en.wikipedia.org/wiki/Sergei_Prokofiev). Kita akan menggunakan **Pembelajaran Penguatan** agar Peter dapat menjelajahi lingkungannya, mengumpulkan apel yang lezat, dan menghindari pertemuan dengan serigala.
 
-**Pembelajaran Penguatan** (RL) adalah teknik pembelajaran yang memungkinkan kita belajar perilaku optimal dari sebuah **agen** dalam beberapa **lingkungan** dengan menjalankan banyak eksperimen. Agen dalam lingkungan ini harus memiliki beberapa **tujuan**, yang didefinisikan oleh **fungsi hadiah**.
+**Pembelajaran Penguatan** (RL) adalah teknik pembelajaran yang memungkinkan kita mempelajari perilaku optimal dari suatu **agen** dalam suatu **lingkungan** dengan melakukan banyak eksperimen. Agen dalam lingkungan ini harus memiliki suatu **tujuan**, yang ditentukan oleh sebuah **fungsi imbalan**.
 
 ## Lingkungan
 
-Untuk kesederhanaan, mari kita anggap dunia Peter sebagai papan persegi berukuran `width` x `height`, seperti ini:
+Demi kesederhanaan, anggap dunia Peter sebagai papan persegi berukuran `width` x `height`, seperti ini:
 
 ![Lingkungan Peter](../../../../translated_images/id/environment.40ba3cb66256c93f.webp)
 
-Setiap sel di papan ini bisa berupa:
+Setiap sel pada papan ini dapat berupa:
 
-* **tanah**, tempat Peter dan makhluk lain bisa berjalan.
-* **air**, yang jelas Anda tidak bisa berjalan di atasnya.
-* sebuah **pohon** atau **rumput**, tempat Anda bisa beristirahat.
-* sebuah **apel**, yang mewakili sesuatu yang akan menyenangkan Peter untuk ditemukan agar bisa memberi makan dirinya.
-* sebuah **serigala**, yang berbahaya dan harus dihindari.
+* **tanah**, tempat Peter dan makhluk lain dapat berjalan.
+* **air**, yang jelas tidak dapat dilewati.
+* sebuah **pohon** atau **rumput**, tempat untuk beristirahat.
+* sebuah **apel**, yang melambangkan sesuatu yang akan senang ditemukan Peter untuk dimakan.
+* seekor **serigala**, yang berbahaya dan harus dihindari.
 
-Ada modul Python terpisah, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), yang berisi kode untuk bekerja dengan lingkungan ini. Karena kode ini tidak penting untuk memahami konsep kita, kita akan mengimpor modul tersebut dan menggunakannya untuk membuat papan sampel (blok kode 1):
+Ada modul Python terpisah, [`rlboard.py`](https://github.com/microsoft/ML-For-Beginners/blob/main/8-Reinforcement/1-QLearning/rlboard.py), yang berisi kode untuk bekerja dengan lingkungan ini. Karena kode ini tidak penting untuk memahami konsep kita, kita akan mengimpor modul tersebut dan menggunakannya untuk membuat papan contoh (blok kode 1):
 
 ```python
 from rlboard import *
@@ -52,63 +52,63 @@ m.randomize(seed=13)
 m.plot()
 ```
 
-Kode ini harus mencetak gambar lingkungan yang mirip dengan yang di atas.
+Kode ini seharusnya mencetak gambar lingkungan yang mirip dengan gambar di atas.
 
 ## Tindakan dan kebijakan
 
-Dalam contoh kita, tujuan Peter adalah bisa menemukan apel, sambil menghindari serigala dan rintangan lainnya. Untuk melakukan ini, dia pada dasarnya bisa berjalan sampai menemukan apel.
+Dalam contoh kita, tujuan Peter adalah menemukan apel sambil menghindari serigala dan rintangan lainnya. Untuk melakukannya, pada dasarnya ia dapat berjalan ke sana kemari sampai menemukan apel.
 
-Oleh karena itu, di posisi manapun, dia dapat memilih salah satu dari tindakan berikut: ke atas, ke bawah, ke kiri dan ke kanan.
+Karena itu, pada posisi mana pun, ia dapat memilih salah satu tindakan berikut: atas, bawah, kiri, dan kanan.
 
-Kita akan mendefinisikan tindakan-tindakan tersebut sebagai sebuah kamus, dan memetakannya ke pasangan perubahan koordinat yang sesuai. Misalnya, bergerak ke kanan (`R`) akan sesuai dengan pasangan `(1,0)`. (blok kode 2):
+Kita akan mendefinisikan tindakan tersebut sebagai kamus, lalu memetakannya ke pasangan perubahan koordinat yang sesuai. Misalnya, bergerak ke kanan (`R`) akan berpadanan dengan pasangan `(1,0)`. (blok kode 2):
 
 ```python
 actions = { "U" : (0,-1), "D" : (0,1), "L" : (-1,0), "R" : (1,0) }
 action_idx = { a : i for i,a in enumerate(actions.keys()) }
 ```
 
-Untuk menyimpulkan, strategi dan tujuan skenario ini adalah sebagai berikut:
+Singkatnya, strategi dan tujuan skenario ini adalah sebagai berikut:
 
-- **Strategi**, agen kita (Peter) didefinisikan oleh yang disebut **kebijakan**. Kebijakan adalah fungsi yang mengembalikan tindakan pada keadaan tertentu. Dalam kasus kita, keadaan masalah direpresentasikan oleh papan, termasuk posisi pemain saat ini.
+- **Strategi**, agen kita (Peter) ditentukan oleh sesuatu yang disebut **kebijakan**. Kebijakan adalah fungsi yang mengembalikan tindakan pada keadaan tertentu. Dalam kasus kita, keadaan masalah direpresentasikan oleh papan, termasuk posisi pemain saat ini.
 
-- **Tujuan**, pembelajaran penguatan adalah pada akhirnya mempelajari kebijakan yang baik yang memungkinkan kita menyelesaikan masalah secara efisien. Namun, sebagai baseline, mari kita pertimbangkan kebijakan paling sederhana yang disebut **random walk**.
+- **Tujuan**, pembelajaran penguatan adalah mempelajari kebijakan yang baik agar kita dapat menyelesaikan masalah secara efisien. Namun, sebagai acuan dasar, mari kita pertimbangkan kebijakan paling sederhana yang disebut **jalan acak**.
 
-## Random walk
+## Jalan acak
 
-Mari kita selesaikan masalah kita dengan menerapkan strategi random walk. Dengan random walk, kita akan memilih tindakan berikutnya secara acak dari tindakan yang diperbolehkan, sampai kita mencapai apel (blok kode 3).
+Pertama, mari kita selesaikan masalah dengan menerapkan strategi jalan acak. Dengan jalan acak, kita akan memilih tindakan berikutnya secara acak dari tindakan yang diizinkan sampai mencapai apel (blok kode 3).
 
-1. Implementasikan random walk dengan kode berikut:
+1. Terapkan jalan acak dengan kode berikut:
 
     ```python
     def random_policy(m):
         return random.choice(list(actions))
     
     def walk(m,policy,start_position=None):
-        n = 0 # jumlah langkah
-        # atur posisi awal
+        n = 0 # number of steps
+        # set initial position
         if start_position:
             m.human = start_position 
         else:
             m.random_start()
         while True:
             if m.at() == Board.Cell.apple:
-                return n # berhasil!
+                return n # success!
             if m.at() in [Board.Cell.wolf, Board.Cell.water]:
-                return -1 # dimakan serigala atau tenggelam
+                return -1 # eaten by wolf or drowned
             while True:
                 a = actions[policy(m)]
                 new_pos = m.move_pos(m.human,a)
                 if m.is_valid(new_pos) and m.at(new_pos)!=Board.Cell.water:
-                    m.move(a) # lakukan perpindahan sebenarnya
+                    m.move(a) # do the actual move
                     break
             n+=1
     
     walk(m,random_policy)
     ```
 
-    Panggilan ke `walk` harus mengembalikan panjang jalur yang sesuai, yang bisa berbeda dari satu percobaan ke percobaan lain.
+    Pemanggilan `walk` seharusnya mengembalikan panjang jalur terkait, yang dapat berbeda dari satu eksekusi ke eksekusi lainnya. 
 
-1. Jalankan eksperimen walk beberapa kali (misalnya, 100), dan cetak statistik hasilnya (blok kode 4):
+1. Jalankan eksperimen berjalan beberapa kali (misalnya, 100 kali), lalu cetak statistik yang dihasilkan (blok kode 4):
 
     ```python
     def print_statistics(policy):
@@ -125,17 +125,17 @@ Mari kita selesaikan masalah kita dengan menerapkan strategi random walk. Dengan
     print_statistics(random_policy)
     ```
 
-    Perhatikan bahwa panjang rata-rata jalur sekitar 30-40 langkah, yang cukup banyak, mengingat jarak rata-rata ke apel terdekat sekitar 5-6 langkah.
+    Perhatikan bahwa panjang rata-rata jalur sekitar 30–40 langkah, cukup banyak jika dibandingkan dengan jarak rata-rata ke apel terdekat yang sekitar 5–6 langkah.
 
-    Anda juga dapat melihat bagaimana gerakan Peter selama random walk:
+    You can also see what Peter's movement looks like during the random walk:
 
-    ![Random Walk Peter](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
+    ![Peter's Random Walk](../../../../8-Reinforcement/1-QLearning/images/random_walk.gif)
 
-## Fungsi hadiah
+## Fungsi imbalan
 
-Untuk membuat kebijakan kita lebih cerdas, kita perlu memahami gerakan mana yang "lebih baik" daripada yang lain. Untuk melakukan ini, kita perlu mendefinisikan tujuan kita.
+Agar kebijakan kita lebih cerdas, kita perlu memahami tindakan mana yang "lebih baik" daripada tindakan lainnya. Untuk melakukannya, kita perlu menentukan tujuan kita.
 
-Tujuan dapat didefinisikan dalam bentuk **fungsi hadiah**, yang akan mengembalikan nilai skor untuk setiap keadaan. Semakin tinggi angkanya, semakin baik fungsi hadiah tersebut. (blok kode 5)
+Tujuan dapat ditentukan melalui **fungsi imbalan**, yang akan mengembalikan nilai skor untuk setiap keadaan. Semakin tinggi angkanya, semakin baik imbalannya. (blok kode 5)
 
 ```python
 move_reward = -0.1
@@ -154,68 +154,68 @@ def reward(m,pos=None):
     return move_reward
 ```
 
-Hal menarik tentang fungsi hadiah adalah bahwa dalam kebanyakan kasus, *kita hanya diberikan hadiah substansial pada akhir permainan*. Ini berarti algoritma kita harus somehow mengingat langkah "baik" yang mengarah pada hadiah positif di akhir, dan meningkatkan pentingnya. Demikian pula, semua gerakan yang mengarah ke hasil buruk harus dihindari.
+Hal menarik tentang fungsi imbalan adalah bahwa dalam kebanyakan kasus, *kita hanya menerima imbalan yang berarti pada akhir permainan*. Artinya, algoritme kita harus mengingat langkah-langkah "baik" yang menghasilkan imbalan positif di akhir, lalu meningkatkan bobotnya. Sebaliknya, semua tindakan yang menghasilkan hal buruk harus dihindari.
 
 ## Q-Learning
 
-Algoritma yang akan kita bahas di sini disebut **Q-Learning**. Dalam algoritma ini, kebijakan didefinisikan oleh fungsi (atau struktur data) yang disebut **Q-Table**. Ini merekam "kebaikan" dari masing-masing tindakan dalam suatu keadaan tertentu.
+Algoritme yang akan kita bahas di sini disebut **Q-Learning**. Dalam algoritme ini, kebijakan ditentukan oleh sebuah fungsi (atau struktur data) yang disebut **Tabel-Q**. Tabel ini mencatat "nilai kebaikan" setiap tindakan pada keadaan tertentu.
 
-Disebut Q-Table karena seringkali mudah merepresentasikannya sebagai tabel, atau array multi-dimensi. Karena papan kita memiliki dimensi `width` x `height`, kita dapat merepresentasikan Q-Table menggunakan array numpy dengan bentuk `width` x `height` x `len(actions)`: (blok kode 6)
+Disebut Tabel-Q karena tabel ini sering kali lebih mudah direpresentasikan sebagai tabel atau larik multidimensi. Karena papan kita memiliki dimensi `width` x `height`, kita dapat merepresentasikan Tabel-Q menggunakan larik numpy dengan bentuk `width` x `height` x `len(actions)`: (blok kode 6)
 
 ```python
-Q = np.ones((width,height,len(actions)),dtype=np.float)*1.0/len(actions)
+Q = np.ones((width,height,len(actions)),dtype=float)*1.0/len(actions)
 ```
 
-Perhatikan bahwa kita menginisialisasi semua nilai Q-Table dengan nilai yang sama, dalam kasus kita - 0.25. Ini sesuai dengan kebijakan "random walk", karena semua gerakan pada setiap keadaan memiliki nilai sama. Kita dapat memberikan Q-Table ke fungsi `plot` untuk memvisualisasikan tabel di papan: `m.plot(Q)`.
+Perhatikan bahwa kita menginisialisasi semua nilai Tabel-Q dengan nilai yang sama, dalam kasus kita - 0.25. Ini sesuai dengan kebijakan "jalan acak", karena semua tindakan pada setiap keadaan sama baiknya. Kita dapat meneruskan Tabel-Q ke `plot` fungsi untuk memvisualisasikan tabel pada papan: `m.plot(Q)`.
 
 ![Lingkungan Peter](../../../../translated_images/id/env_init.04e8f26d2d60089e.webp)
 
-Di tengah setiap sel terdapat "panah" yang menunjukkan arah gerak yang diinginkan. Karena semua arah sama, sebuah titik ditampilkan.
+Di tengah setiap sel terdapat "panah" yang menunjukkan arah gerak yang diutamakan. Karena semua arah memiliki nilai yang sama, sebuah titik ditampilkan.
 
-Sekarang kita perlu menjalankan simulasi, menjelajahi lingkungan kita, dan mempelajari distribusi nilai Q-Table yang lebih baik, yang akan memungkinkan kita menemukan jalur ke apel lebih cepat.
+Sekarang kita perlu menjalankan simulasi, menjelajahi lingkungan, dan mempelajari distribusi nilai Tabel-Q yang lebih baik, sehingga kita dapat menemukan jalur menuju apel dengan jauh lebih cepat.
 
 ## Inti Q-Learning: Persamaan Bellman
 
-Setelah kita mulai bergerak, setiap aksi akan memiliki hadiah yang sesuai, yaitu secara teoritis kita dapat memilih aksi berikutnya berdasarkan hadiah langsung tertinggi. Namun, di kebanyakan keadaan, gerakan itu tidak akan mencapai tujuan kita untuk mendapatkan apel, sehingga kita tidak bisa segera memutuskan arah mana yang lebih baik.
+Begitu kita mulai bergerak, setiap tindakan akan memiliki imbalan terkait, yaitu secara teori kita dapat memilih tindakan berikutnya berdasarkan imbalan langsung tertinggi. Namun, di sebagian besar keadaan, tindakan tersebut tidak akan mencapai tujuan kita untuk menemukan apel, sehingga kita tidak dapat langsung menentukan arah mana yang lebih baik.
 
-> Ingatlah bahwa hasil langsung bukanlah yang penting, melainkan hasil akhir yang akan kita peroleh di akhir simulasi.
+> Ingat, yang penting bukanlah hasil langsung, melainkan hasil akhir yang akan kita peroleh pada akhir simulasi.
 
-Untuk memperhitungkan hadiah yang tertunda ini, kita perlu menggunakan prinsip **[pemrograman dinamis](https://en.wikipedia.org/wiki/Dynamic_programming)**, yang memungkinkan kita berpikir secara rekursif tentang masalah kita.
+Untuk memperhitungkan imbalan yang tertunda ini, kita perlu menggunakan prinsip **[pemrograman dinamis](https://en.wikipedia.org/wiki/Dynamic_programming)**, yang memungkinkan kita berpikir tentang masalah kita secara rekursif.
 
-Misal kita sekarang berada di keadaan *s*, dan ingin pindah ke keadaan berikutnya *s'*. Dengan melakukan itu, kita akan menerima hadiah langsung *r(s,a)*, yang didefinisikan oleh fungsi hadiah, plus beberapa hadiah di masa depan. Jika kita menganggap Q-Table kita mencerminkan "daya tarik" dari setiap tindakan dengan benar, maka di keadaan *s'* kita akan memilih sebuah tindakan *a* yang sesuai dengan nilai maksimum dari *Q(s',a')*. Jadi, hadiah masa depan terbaik yang bisa kita dapatkan di keadaan *s* didefinisikan sebagai `max`<sub>a'</sub>*Q(s',a')* (maksimum di sini dihitung untuk semua tindakan *a'* yang mungkin di keadaan *s'*).
+Misalkan kita sekarang berada dalam keadaan *s*, dan ingin berpindah ke keadaan berikutnya *s'*. Dengan demikian, kita akan menerima imbalan langsung *r(s,a)*, yang ditentukan oleh fungsi imbalan, ditambah sejumlah imbalan di masa depan. Jika kita menganggap Tabel-Q mencerminkan "daya tarik" setiap tindakan dengan benar, maka pada keadaan *s'* kita akan memilih tindakan *a* yang memiliki nilai maksimum *Q(s',a')*. Dengan demikian, imbalan masa depan terbaik yang dapat kita peroleh pada keadaan *s* akan ditentukan sebagai `max`<sub>a'</sub>*Q(s',a')* (maksimum di sini dihitung atas semua kemungkinan tindakan *a'* pada keadaan *s'*).
 
-Ini memberikan **rumus Bellman** untuk menghitung nilai Q-Table di keadaan *s*, dengan tindakan *a*:
+Ini menghasilkan **rumus Bellman** untuk menghitung nilai Tabel-Q pada keadaan *s*, dengan tindakan *a*:
 
-<img src="../../../../translated_images/id/bellman-equation.7c0c4c722e5a6b7c.webp"/>
+<img src="../../../../translated_images/id/bellman-equation.7c0c4c722e5a6b7c.webp" alt="Bellman equation showing a Q-value as the immediate reward plus the discounted best future Q-value."/>
 
-Di sini γ adalah yang disebut **faktor diskon** yang menentukan seberapa besar Anda harus lebih mengutamakan hadiah sekarang dibanding hadiah di masa depan dan sebaliknya.
+Di sini γ adalah apa yang disebut **faktor diskonto** yang menentukan sejauh mana kita sebaiknya mengutamakan imbalan saat ini dibandingkan imbalan di masa depan, dan sebaliknya.
 
-## Algoritma Pembelajaran
+## Algoritme Pembelajaran
 
-Berdasarkan persamaan di atas, kita sekarang bisa menulis pseudo-code untuk algoritma pembelajaran kita:
+Berdasarkan persamaan di atas, sekarang kita dapat menulis pseudokode untuk algoritme pembelajaran kita:
 
-* Inisialisasi Q-Table Q dengan angka sama untuk semua keadaan dan tindakan
+* Inisialisasi Tabel-Q Q dengan angka yang sama untuk semua keadaan dan tindakan
 * Tetapkan laju pembelajaran α ← 1
 * Ulangi simulasi berkali-kali
    1. Mulai dari posisi acak
    1. Ulangi
-        1. Pilih tindakan *a* di keadaan *s*
-        2. Eksekusi tindakan dengan pindah ke keadaan baru *s'*
-        3. Jika kita menemui kondisi akhir permainan, atau total hadiah terlalu kecil - keluar dari simulasi  
-        4. Hitung hadiah *r* di keadaan baru
-        5. Update Fungsi Q sesuai persamaan Bellman: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
+        1. Pilih tindakan *a* pada keadaan *s*
+        2. Jalankan tindakan dengan berpindah ke keadaan baru *s'*
+        3. Jika kondisi akhir permainan tercapai, atau imbalan total terlalu kecil, akhiri simulasi  
+        4. Hitung imbalan *r* pada keadaan baru
+        5. Perbarui Fungsi-Q sesuai dengan persamaan Bellman: *Q(s,a)* ← *(1-α)Q(s,a)+α(r+γ max<sub>a'</sub>Q(s',a'))*
         6. *s* ← *s'*
-        7. Update total hadiah dan turunkan α.
+        7. Perbarui imbalan total dan kurangi α.
 
 ## Eksploitasi vs. eksplorasi
 
-Dalam algoritma di atas, kita tidak menentukan bagaimana tepatnya kita memilih tindakan pada langkah 2.1. Jika kita memilih tindakan secara acak, kita akan secara acak **mengeksplorasi** lingkungan, dan kita juga cukup mungkin mati sering serta menjelajahi area yang biasanya tidak kita kunjungi. Pendekatan alternatif adalah **mengeksploitasi** nilai-nilai Q-Table yang sudah kita ketahui, dan memilih tindakan terbaik (dengan nilai Q-Table lebih tinggi) di keadaan *s*. Namun, ini akan mencegah kita mengeksplorasi keadaan lain, dan kemungkinan kita tidak akan menemukan solusi optimal.
+Dalam algoritme di atas, kita tidak menentukan secara persis cara memilih tindakan pada langkah 2.1. Jika kita memilih tindakan secara acak, kita akan **menjelajahi** lingkungan secara acak, dan kemungkinan besar kita juga akan sering mati serta menjelajahi area yang biasanya tidak akan kita kunjungi. Pendekatan alternatifnya adalah **mengeksploitasi** nilai Tabel-Q yang sudah kita ketahui, lalu memilih tindakan terbaik (dengan nilai Tabel-Q yang lebih tinggi) pada keadaan *s*. Namun, hal ini akan mencegah kita menjelajahi keadaan lain, dan kemungkinan besar kita tidak akan menemukan solusi optimal.
 
-Oleh karena itu, pendekatan terbaik adalah menyeimbangkan eksplorasi dan eksploitasi. Ini dapat dilakukan dengan memilih tindakan di keadaan *s* dengan probabilitas yang proporsional terhadap nilai-nilai di Q-Table. Pada awalnya, ketika nilai Q-Table semua sama, ini akan sama dengan pilihan acak, tapi seiring kita belajar lebih banyak tentang lingkungan, kita lebih cenderung mengikuti rute optimal sekaligus membiarkan agen memilih jalur yang belum dijelajahi sesekali.
+Jadi, pendekatan terbaik adalah menyeimbangkan eksplorasi dan eksploitasi. Caranya, tindakan pada keadaan *s* dipilih dengan probabilitas yang sebanding dengan nilai dalam Tabel-Q. Pada awalnya, ketika semua nilai Tabel-Q sama, tindakan akan dipilih secara acak. Namun, seiring kita mempelajari lingkungan, kita akan lebih mungkin mengikuti rute optimal sambil sesekali membiarkan agen memilih jalur yang belum dijelajahi.
 
 ## Implementasi Python
 
-Sekarang kita siap mengimplementasikan algoritma pembelajaran. Sebelum itu, kita juga perlu fungsi yang akan mengubah angka-angka sembarang dalam Q-Table menjadi vektor probabilitas untuk tindakan yang sesuai.
+Sekarang kita siap menerapkan algoritme pembelajaran. Sebelum melakukannya, kita juga memerlukan fungsi untuk mengubah angka sembarang dalam Tabel-Q menjadi vektor probabilitas untuk tindakan terkait.
 
 1. Buat fungsi `probs()`:
 
@@ -226,43 +226,43 @@ Sekarang kita siap mengimplementasikan algoritma pembelajaran. Sebelum itu, kita
         return v
     ```
 
-    Kita menambahkan beberapa `eps` ke vektor asli agar terhindar dari pembagian dengan 0 pada kasus awal, ketika semua komponen vektor identik.
+    Kita menambahkan beberapa `eps` ke vektor asli untuk menghindari pembagian dengan 0 pada kasus awal, ketika semua komponen vektor sama.
 
-Jalankan algoritma pembelajaran melalui 5000 eksperimen, yang juga disebut **epoch**: (blok kode 8)
+Jalankan algoritme pembelajaran selama 5000 eksperimen, yang juga disebut **epoch**: (blok kode 8)
 ```python
-    for epoch in range(5000):
-    
-        # Pilih titik awal
-        m.random_start()
-        
-        # Mulai perjalanan
-        n=0
-        cum_reward = 0
-        while True:
-            x,y = m.human
-            v = probs(Q[x,y])
-            a = random.choices(list(actions),weights=v)[0]
-            dpos = actions[a]
-            m.move(dpos,check_correctness=False) # kami mengizinkan pemain bergerak di luar papan, yang mengakhiri episode
-            r = reward(m)
-            cum_reward += r
-            if r==end_reward or cum_reward < -1000:
-                lpath.append(n)
-                break
-            alpha = np.exp(-n / 10e5)
-            gamma = 0.5
-            ai = action_idx[a]
-            Q[x,y,ai] = (1 - alpha) * Q[x,y,ai] + alpha * (r + gamma * Q[x+dpos[0], y+dpos[1]].max())
-            n+=1
+for epoch in range(5000):
+
+    # Pick initial point
+    m.random_start()
+
+    # Start travelling
+    n = 0
+    cum_reward = 0
+    while True:
+        x, y = m.human
+        v = probs(Q[x, y])
+        a = random.choices(list(actions), weights=v)[0]
+        dpos = actions[a]
+        m.move(dpos, check_correctness=False) # we allow player to move outside the board, which terminates episode
+        r = reward(m)
+        cum_reward += r
+        if r == end_reward or cum_reward < -1000:
+            lpath.append(n)
+            break
+        alpha = np.exp(-n / 10e5)
+        gamma = 0.5
+        ai = action_idx[a]
+        Q[x, y, ai] = (1 - alpha) * Q[x, y, ai] + alpha * (r + gamma * Q[x + dpos[0], y + dpos[1]].max())
+        n += 1
 ```
 
-Setelah menjalankan algoritma ini, Q-Table harus diperbarui dengan nilai yang mendefinisikan daya tarik tindakan berbeda di setiap langkah. Kita bisa mencoba memvisualisasikan Q-Table dengan menggambar vektor di setiap sel yang mengarah ke arah gerak yang diinginkan. Demi kesederhanaan, kita gambar lingkaran kecil sebagai pengganti ujung panah.
+Setelah menjalankan algoritme ini, Tabel-Q seharusnya diperbarui dengan nilai-nilai yang menentukan daya tarik berbagai tindakan pada setiap langkah. Kita dapat mencoba memvisualisasikan Tabel-Q dengan menggambar vektor pada setiap sel yang menunjuk ke arah gerakan yang diinginkan. Demi kesederhanaan, kita menggambar lingkaran kecil, bukan ujung panah.
 
-<img src="../../../../translated_images/id/learned.ed28bcd8484b5287.webp"/>
+<img src="../../../../translated_images/id/learned.ed28bcd8484b5287.webp" alt="Grid of states with a marker in each cell showing the learned action for that state."/>
 
 ## Memeriksa kebijakan
 
-Karena Q-Table mencantumkan "daya tarik" setiap tindakan di setiap keadaan, cukup mudah menggunakannya untuk mendefinisikan navigasi efisien di dunia kita. Dalam kasus paling sederhana, kita bisa memilih tindakan yang sesuai dengan nilai tertinggi di Q-Table: (blok kode 9)
+Karena Q-Table mencantumkan "daya tarik" setiap tindakan pada setiap keadaan, kita dapat dengan mudah menggunakannya untuk menentukan navigasi yang efisien di dunia kita. Dalam kasus paling sederhana, kita dapat memilih tindakan yang sesuai dengan nilai tertinggi di Q-Table: (blok kode 9)
 
 ```python
 def qpolicy_strict(m):
@@ -274,18 +274,17 @@ def qpolicy_strict(m):
 walk(m,qpolicy_strict)
 ```
 
-
-> Jika Anda mencoba kode di atas beberapa kali, Anda mungkin memperhatikan bahwa terkadang kode tersebut "terhenti", dan Anda perlu menekan tombol STOP di notebook untuk menghentikannya. Ini terjadi karena mungkin ada situasi di mana dua status "mengarah" satu sama lain dalam hal nilai Q optimal, sehingga agen berakhir bergerak antara status tersebut tanpa henti.
+> Jika Anda mencoba kode di atas beberapa kali, Anda mungkin menyadari bahwa terkadang kode tersebut "macet", dan Anda perlu menekan tombol STOP di notebook untuk menghentikannya. Ini terjadi karena mungkin ada situasi ketika dua keadaan "menunjuk" satu sama lain dalam hal Nilai-Q optimal, sehingga agen akhirnya bergerak di antara kedua keadaan itu tanpa batas.
 
 ## 🚀Tantangan
 
-> **Tugas 1:** Modifikasi fungsi `walk` untuk membatasi panjang jalur maksimum dengan sejumlah langkah tertentu (misalnya, 100), dan perhatikan kode di atas mengembalikan nilai ini dari waktu ke waktu.
+> **Tugas 1:** Ubah `walk` fungsi untuk membatasi panjang maksimum jalur hingga jumlah langkah tertentu (misalnya, 100), lalu amati kode di atas sesekali mengembalikan nilai ini.
 
-> **Tugas 2:** Modifikasi fungsi `walk` sehingga tidak kembali ke tempat-tempat yang sudah pernah dikunjunginya sebelumnya. Ini akan mencegah `walk` berputar tanpa henti, namun, agen masih bisa terjebak di suatu lokasi yang tidak bisa ia tinggalkan.
+> **Tugas 2:** Ubah `walk` fungsi agar tidak kembali ke tempat-tempat yang sebelumnya sudah dikunjungi. Ini akan mencegah `walk` terjebak dalam perulangan, tetapi agen masih bisa "terjebak" di lokasi yang tidak dapat ditinggalkannya.
 
 ## Navigasi
 
-Kebijakan navigasi yang lebih baik adalah yang kita gunakan selama pelatihan, yaitu menggabungkan eksploitasi dan eksplorasi. Dalam kebijakan ini, kita akan memilih setiap tindakan dengan probabilitas tertentu, berbanding lurus dengan nilai-nilai dalam Q-Table. Strategi ini mungkin masih menyebabkan agen kembali ke posisi yang sudah dijelajahi, tetapi, seperti yang Anda lihat dari kode di bawah ini, hasilnya adalah jalur rata-rata yang sangat pendek ke lokasi yang diinginkan (ingat bahwa `print_statistics` menjalankan simulasi 100 kali): (blok kode 10)
+Kebijakan navigasi yang lebih baik adalah kebijakan yang kita gunakan selama pelatihan, yang memadukan eksploitasi dan eksplorasi. Dengan kebijakan ini, kita akan memilih setiap tindakan dengan probabilitas tertentu yang sebanding dengan nilai-nilai dalam Q-Table. Strategi ini masih dapat menyebabkan agen kembali ke posisi yang sudah dijelajahinya, tetapi, seperti yang dapat Anda lihat dari kode di bawah, strategi ini menghasilkan rata-rata jalur yang sangat pendek menuju lokasi yang diinginkan (ingat bahwa `print_statistics` menjalankan simulasi sebanyak 100 kali): (blok kode 10)
 
 ```python
 def qpolicy(m):
@@ -297,25 +296,25 @@ def qpolicy(m):
 print_statistics(qpolicy)
 ```
 
-Setelah menjalankan kode ini, Anda seharusnya mendapatkan panjang jalur rata-rata yang jauh lebih kecil dari sebelumnya, dalam rentang 3-6.
+Setelah menjalankan kode ini, Anda seharusnya mendapatkan rata-rata panjang jalur yang jauh lebih pendek daripada sebelumnya, yakni sekitar 3–6.
 
 ## Menyelidiki proses pembelajaran
 
-Seperti yang telah kami sebutkan, proses pembelajaran adalah keseimbangan antara eksplorasi dan eksploitasi pengetahuan yang didapat tentang struktur ruang masalah. Kami telah melihat bahwa hasil pembelajaran (kemampuan untuk membantu agen menemukan jalur pendek ke tujuan) telah meningkat, tetapi juga menarik untuk mengamati bagaimana panjang jalur rata-rata berperilaku selama proses pembelajaran:
+Seperti yang telah kita sebutkan, proses pembelajaran merupakan keseimbangan antara eksplorasi dan eksploitasi pengetahuan yang diperoleh tentang struktur ruang masalah. Kita telah melihat bahwa hasil pembelajaran (kemampuan untuk membantu agen menemukan jalur pendek menuju tujuan) telah meningkat, tetapi menarik juga untuk mengamati perilaku rata-rata panjang jalur selama proses pembelajaran:
 
-<img src="../../../../translated_images/id/lpathlen1.0534784add58d4eb.webp"/>
+<img src="../../../../translated_images/id/lpathlen1.0534784add58d4eb.webp" alt="Line chart showing average path length changing as the agent learns."/>
 
-Pembelajaran ini dapat dirangkum sebagai berikut:
+Hasil pembelajaran dapat dirangkum sebagai berikut:
 
-- **Panjang jalur rata-rata meningkat**. Apa yang kita lihat di sini adalah pertama-tama, panjang jalur rata-rata meningkat. Ini mungkin disebabkan oleh fakta bahwa ketika kita tidak tahu apa pun tentang lingkungan, kita cenderung terjebak di status buruk, air atau serigala. Saat kita belajar lebih banyak dan mulai menggunakan pengetahuan ini, kita dapat menjelajahi lingkungan lebih lama, tetapi kita masih belum tahu dengan baik di mana letak apel.
+- **Rata-rata panjang jalur meningkat**. Yang kita lihat di sini adalah bahwa pada awalnya, rata-rata panjang jalur meningkat. Hal ini mungkin terjadi karena ketika kita belum mengetahui apa pun tentang lingkungan, kita cenderung terjebak dalam keadaan buruk, seperti air atau serigala. Seiring bertambahnya pengetahuan dan mulai digunakannya pengetahuan tersebut, kita dapat menjelajahi lingkungan lebih lama, tetapi kita masih belum tahu dengan baik di mana letak apel.
 
-- **Panjang jalur menurun, seiring kita mempelajari lebih banyak.** Setelah kita belajar cukup banyak, menjadi lebih mudah bagi agen mencapai tujuan, dan panjang jalur mulai menurun. Namun, kita masih terbuka untuk eksplorasi, jadi kita sering menyimpang dari jalur terbaik, dan menjelajahi opsi baru, membuat jalur lebih panjang dari yang optimal.
+- **Panjang jalur berkurang seiring bertambahnya pengetahuan**. Setelah kita belajar cukup banyak, agen lebih mudah mencapai tujuan, dan panjang jalur mulai berkurang. Namun, kita masih tetap melakukan eksplorasi, sehingga kita sering menyimpang dari jalur terbaik dan menjelajahi pilihan baru, yang membuat jalur menjadi lebih panjang daripada jalur optimal.
 
-- **Panjang meningkat secara tiba-tiba.** Yang juga kami amati pada grafik ini adalah bahwa pada titik tertentu, panjang tiba-tiba meningkat. Ini menunjukkan sifat stokastik dari proses tersebut, dan bahwa kita dapat pada suatu titik "merusak" koefisien dalam Q-Table dengan menimpanya dengan nilai baru. Hal ini idealnya harus diminimalkan dengan mengurangi laju pembelajaran (misalnya, menjelang akhir pelatihan, kita hanya menyesuaikan nilai Q-Table dengan nilai kecil).
+- **Panjang meningkat secara tiba-tiba**. Yang juga kita amati pada grafik ini adalah bahwa pada suatu titik, panjang jalur meningkat secara tiba-tiba. Ini menunjukkan sifat stokastik proses tersebut, serta kemungkinan bahwa pada suatu titik kita dapat "merusak" koefisien Q-Table dengan menimpanya menggunakan nilai-nilai baru. Idealnya, hal ini diminimalkan dengan menurunkan laju pembelajaran (misalnya, menjelang akhir pelatihan, kita hanya menyesuaikan nilai-nilai Q-Table dengan nilai yang kecil).
 
-Secara keseluruhan, penting untuk diingat bahwa keberhasilan dan kualitas proses pembelajaran sangat bergantung pada parameter, seperti laju pembelajaran, penurunan laju pembelajaran, dan faktor diskonto. Parameter tersebut sering disebut **hiperparameter**, untuk membedakannya dari **parameter**, yang kita optimalkan selama pelatihan (misalnya, koefisien Q-Table). Proses menemukan nilai hiperparameter terbaik disebut **optimasi hiperparameter**, dan ini layak menjadi topik terpisah.
+Secara keseluruhan, penting untuk diingat bahwa keberhasilan dan kualitas proses pembelajaran sangat bergantung pada parameter seperti laju pembelajaran, peluruhan laju pembelajaran, dan faktor diskonto. Parameter-parameter ini sering disebut **hiperparameter**, untuk membedakannya dari **parameter**, yang kita optimalkan selama pelatihan (misalnya, koefisien Q-Table). Proses untuk menemukan nilai hiperparameter terbaik disebut **optimasi hiperparameter**, dan layak dibahas dalam topik tersendiri.
 
-## [Kuis pasca kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis pascakelas](https://ff-quizzes.netlify.app/en/ml/quiz/46)
 
 ## Tugas 
 [Dunia yang Lebih Realistis](assignment.md)

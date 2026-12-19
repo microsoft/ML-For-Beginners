@@ -1,150 +1,153 @@
-# Postscript: Pembelajaran Mesin di Dunia Sebenar
+# Nota penutup: Pembelajaran mesin dalam dunia sebenar
 
-![Ringkasan pembelajaran mesin di dunia sebenar dalam sketchnote](../../../../sketchnotes/ml-realworld.png)
-> Sketchnote oleh [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Dalam kurikulum ini, anda telah mempelajari pelbagai cara untuk menyediakan data bagi latihan dan mencipta model pembelajaran mesin. Anda telah membina siri model regresi klasik, pengelompokan, klasifikasi, pemprosesan bahasa semula jadi, dan siri masa. Tahniah! Kini, anda mungkin tertanya-tanya apa tujuan semua ini... apakah aplikasi dunia sebenar untuk model-model ini?
+![Ringkasan pembelajaran mesin dalam dunia sebenar dalam bentuk nota visual](../../../../translated_images/ms/ml-realworld.26ee274671615577.webp)
+> Nota visual oleh [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Walaupun AI yang biasanya menggunakan pembelajaran mendalam telah menarik banyak perhatian dalam industri, masih terdapat aplikasi yang bernilai untuk model pembelajaran mesin klasik. Anda mungkin sudah menggunakan beberapa aplikasi ini hari ini! Dalam pelajaran ini, anda akan meneroka bagaimana lapan industri dan domain subjek yang berbeza menggunakan jenis model ini untuk menjadikan aplikasi mereka lebih berprestasi, boleh dipercayai, pintar, dan bernilai kepada pengguna.
+Dalam kurikulum ini, anda telah mempelajari pelbagai cara untuk menyediakan data bagi latihan dan membina model pembelajaran mesin. Anda telah membina beberapa model regresi klasik, pengelompokan, pengelasan, pemprosesan bahasa semula jadi dan siri masa. Tahniah! Sekarang, anda mungkin tertanya-tanya untuk apa semua ini... apakah aplikasi sebenar model-model ini?
 
-## [Kuiz pra-kuliah](https://ff-quizzes.netlify.app/en/ml/)
+Walaupun AI telah menarik banyak minat dalam industri, dan biasanya memanfaatkan pembelajaran mendalam, model pembelajaran mesin klasik masih mempunyai aplikasi yang bernilai. Anda mungkin menggunakan beberapa aplikasi ini hari ini! Dalam pelajaran ini, anda akan meneroka cara lapan industri dan bidang khusus yang berbeza menggunakan jenis model ini untuk menjadikan aplikasi mereka lebih berprestasi, boleh dipercayai, pintar dan bernilai kepada pengguna.
+
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/49)
 
 ## 💰 Kewangan
 
-Sektor kewangan menawarkan banyak peluang untuk pembelajaran mesin. Banyak masalah dalam bidang ini sesuai untuk dimodelkan dan diselesaikan menggunakan ML.
+Sektor kewangan menawarkan banyak peluang untuk pembelajaran mesin. Banyak masalah dalam bidang ini sesuai dimodelkan dan diselesaikan menggunakan ML.
 
 ### Pengesanan penipuan kad kredit
 
-Kami telah mempelajari tentang [k-means clustering](../../5-Clustering/2-K-Means/README.md) sebelum ini dalam kursus, tetapi bagaimana ia boleh digunakan untuk menyelesaikan masalah berkaitan penipuan kad kredit?
+Kita telah mempelajari tentang [pengelompokan k-means](../../5-Clustering/2-K-Means/README.md) sebelum ini dalam kursus ini, tetapi bagaimana ia boleh digunakan untuk menyelesaikan masalah berkaitan penipuan kad kredit?
 
-K-means clustering berguna dalam teknik pengesanan penipuan kad kredit yang dipanggil **pengesanan outlier**. Outlier, atau penyimpangan dalam pemerhatian tentang satu set data, boleh memberitahu kita sama ada kad kredit sedang digunakan secara normal atau jika terdapat sesuatu yang luar biasa. Seperti yang ditunjukkan dalam kertas kerja yang dipautkan di bawah, anda boleh menyusun data kad kredit menggunakan algoritma k-means clustering dan menetapkan setiap transaksi kepada kelompok berdasarkan sejauh mana ia kelihatan sebagai outlier. Kemudian, anda boleh menilai kelompok yang paling berisiko untuk transaksi penipuan berbanding transaksi sah.
-[Rujukan](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.680.1195&rep=rep1&type=pdf)
+Pengelompokan k-means berguna dalam teknik pengesanan penipuan kad kredit yang dipanggil **pengesanan pencilan**. Pencilan, atau penyimpangan dalam pemerhatian terhadap set data, boleh menunjukkan sama ada kad kredit digunakan secara normal atau jika sesuatu yang luar biasa sedang berlaku. Seperti yang ditunjukkan dalam makalah yang dipautkan di bawah, anda boleh mengisih data kad kredit menggunakan algoritma pengelompokan k-means dan menetapkan setiap transaksi kepada kelompok berdasarkan tahap pencilan transaksi itu. Kemudian, anda boleh menilai kelompok yang paling berisiko untuk mengenal pasti transaksi penipuan berbanding transaksi yang sah.
+[Rujukan](https://ijariie.com/manuscript/4783)
 
 ### Pengurusan kekayaan
 
-Dalam pengurusan kekayaan, individu atau firma mengendalikan pelaburan bagi pihak pelanggan mereka. Tugas mereka adalah untuk mengekalkan dan meningkatkan kekayaan dalam jangka masa panjang, jadi adalah penting untuk memilih pelaburan yang berprestasi baik.
+Dalam pengurusan kekayaan, individu atau firma mengurus pelaburan bagi pihak pelanggan mereka. Tugas mereka adalah untuk mengekalkan dan mengembangkan kekayaan dalam jangka panjang, jadi penting untuk memilih pelaburan yang memberikan prestasi baik.
 
-Salah satu cara untuk menilai bagaimana sesuatu pelaburan berprestasi adalah melalui regresi statistik. [Regresi linear](../../2-Regression/1-Tools/README.md) adalah alat yang berguna untuk memahami bagaimana sesuatu dana berprestasi berbanding penanda aras tertentu. Kita juga boleh membuat kesimpulan sama ada hasil regresi itu signifikan secara statistik, atau sejauh mana ia akan mempengaruhi pelaburan pelanggan. Anda juga boleh memperluaskan analisis anda menggunakan regresi berganda, di mana faktor risiko tambahan boleh diambil kira. Untuk contoh bagaimana ini berfungsi untuk dana tertentu, lihat kertas kerja di bawah tentang menilai prestasi dana menggunakan regresi.
+Salah satu cara untuk menilai prestasi sesuatu pelaburan ialah melalui regresi statistik. [Regresi linear](../../2-Regression/1-Tools/README.md) ialah alat yang berguna untuk memahami prestasi dana berbanding suatu penanda aras. Kita juga boleh menentukan sama ada hasil regresi itu signifikan secara statistik atau sejauh mana hasil itu akan mempengaruhi pelaburan pelanggan. Anda juga boleh mengembangkan analisis dengan menggunakan regresi berbilang, yang mengambil kira faktor risiko tambahan. Untuk melihat contoh cara pendekatan ini berfungsi bagi dana tertentu, rujuk makalah di bawah tentang penilaian prestasi dana menggunakan regresi.
 [Rujukan](http://www.brightwoodventures.com/evaluating-fund-performance-using-regression/)
 
 ## 🎓 Pendidikan
 
-Sektor pendidikan juga merupakan bidang yang sangat menarik di mana ML boleh digunakan. Terdapat masalah menarik untuk ditangani seperti mengesan penipuan dalam ujian atau esei atau menguruskan bias, sama ada sengaja atau tidak, dalam proses pembetulan.
+Sektor pendidikan juga merupakan bidang yang sangat menarik untuk penerapan ML. Terdapat masalah menarik yang boleh ditangani, seperti mengesan penipuan dalam ujian atau esei, atau mengurus bias, sama ada disengajakan atau tidak, dalam proses pemarkahan.
 
 ### Meramalkan tingkah laku pelajar
 
-[Coursera](https://coursera.com), penyedia kursus terbuka dalam talian, mempunyai blog teknologi yang hebat di mana mereka membincangkan banyak keputusan kejuruteraan. Dalam kajian kes ini, mereka memplotkan garis regresi untuk cuba meneroka sebarang korelasi antara penilaian NPS (Net Promoter Score) yang rendah dan pengekalan atau penurunan kursus.
+[Coursera](https://www.coursera.org/), penyedia kursus terbuka dalam talian, mempunyai blog teknologi yang hebat yang membincangkan pelbagai keputusan kejuruteraan. Dalam kajian kes ini, mereka memplot garis regresi untuk menyiasat sebarang korelasi antara NPS yang rendah (Skor Promoter Bersih) dengan pengekalan atau keciciran kursus.
 [Rujukan](https://medium.com/coursera-engineering/controlled-regression-quantifying-the-impact-of-course-quality-on-learner-retention-31f956bd592a)
 
 ### Mengurangkan bias
 
-[Grammarly](https://grammarly.com), pembantu penulisan yang memeriksa kesalahan ejaan dan tatabahasa, menggunakan sistem [pemprosesan bahasa semula jadi](../../6-NLP/README.md) yang canggih dalam produknya. Mereka menerbitkan kajian kes yang menarik dalam blog teknologi mereka tentang bagaimana mereka menangani bias jantina dalam pembelajaran mesin, yang anda pelajari dalam [pelajaran pengenalan tentang keadilan](../../1-Introduction/3-fairness/README.md).
+[Grammarly](https://grammarly.com), pembantu penulisan yang menyemak kesalahan ejaan dan tatabahasa, menggunakan sistem [pemprosesan bahasa semula jadi](../../6-NLP/README.md) yang canggih dalam produknya. Mereka menerbitkan kajian kes menarik di blog teknologi mereka tentang cara mereka menangani bias jantina dalam pembelajaran mesin, yang telah anda pelajari dalam pelajaran kami tentang [keadilan pengenalan](../../1-Introduction/3-fairness/README.md).
 [Rujukan](https://www.grammarly.com/blog/engineering/mitigating-gender-bias-in-autocorrect/)
 
-## 👜 Runcit
+## 👜 Peruncitan
 
-Sektor runcit sememangnya boleh mendapat manfaat daripada penggunaan ML, dengan segala-galanya daripada mencipta perjalanan pelanggan yang lebih baik kepada pengurusan inventori secara optimum.
+Sektor peruncitan sememangnya boleh mendapat manfaat daripada penggunaan ML, daripada mencipta perjalanan pelanggan yang lebih baik hinggalah menyimpan inventori secara optimum.
 
 ### Memperibadikan perjalanan pelanggan
 
-Di Wayfair, sebuah syarikat yang menjual barangan rumah seperti perabot, membantu pelanggan mencari produk yang sesuai dengan citarasa dan keperluan mereka adalah sangat penting. Dalam artikel ini, jurutera dari syarikat tersebut menerangkan bagaimana mereka menggunakan ML dan NLP untuk "menampilkan hasil yang tepat untuk pelanggan". Khususnya, Query Intent Engine mereka telah dibina untuk menggunakan pengekstrakan entiti, latihan pengklasifikasi, pengekstrakan aset dan pendapat, serta penandaan sentimen pada ulasan pelanggan. Ini adalah contoh klasik bagaimana NLP berfungsi dalam runcit dalam talian.
+Di Wayfair, sebuah syarikat yang menjual barangan rumah seperti perabot, membantu pelanggan mencari produk yang sesuai dengan cita rasa dan keperluan mereka amat penting. Dalam artikel ini, jurutera syarikat tersebut menerangkan cara mereka menggunakan ML dan NLP untuk “memaparkan hasil yang tepat kepada pelanggan”. Yang ketara, Query Intent Engine mereka dibina untuk menggunakan pengekstrakan entiti, latihan pengelas, pengekstrakan aset dan pendapat, serta penandaan sentimen pada ulasan pelanggan. Ini ialah contoh klasik cara NLP berfungsi dalam peruncitan dalam talian.
 [Rujukan](https://www.aboutwayfair.com/tech-innovation/how-we-use-machine-learning-and-natural-language-processing-to-empower-search)
 
 ### Pengurusan inventori
 
-Syarikat inovatif dan tangkas seperti [StitchFix](https://stitchfix.com), perkhidmatan kotak yang menghantar pakaian kepada pengguna, sangat bergantung pada ML untuk cadangan dan pengurusan inventori. Pasukan penggayaan mereka bekerjasama dengan pasukan merchandising mereka, sebenarnya: "salah seorang saintis data kami bermain-main dengan algoritma genetik dan menerapkannya pada pakaian untuk meramalkan apa yang akan menjadi pakaian yang berjaya yang tidak wujud hari ini. Kami membawa itu kepada pasukan merchandise dan kini mereka boleh menggunakannya sebagai alat."
+Syarikat inovatif dan tangkas seperti [StitchFix](https://stitchfix.com), perkhidmatan kotak yang menghantar pakaian kepada pengguna, sangat bergantung pada ML untuk cadangan dan pengurusan inventori. Pasukan penggayaan mereka bekerjasama dengan pasukan dagangan: “salah seorang saintis data kami mencuba algoritma genetik dan menggunakannya pada pakaian untuk meramalkan jenis pakaian yang belum wujud hari ini tetapi berpotensi berjaya. Kami membawanya kepada pasukan dagangan dan kini mereka boleh menggunakannya sebagai alat.”
 [Rujukan](https://www.zdnet.com/article/how-stitch-fix-uses-machine-learning-to-master-the-science-of-styling/)
 
-## 🏥 Penjagaan Kesihatan
+## 🏥 Penjagaan kesihatan
 
-Sektor penjagaan kesihatan boleh memanfaatkan ML untuk mengoptimumkan tugas penyelidikan dan juga masalah logistik seperti kemasukan semula pesakit atau menghentikan penyebaran penyakit.
+Sektor penjagaan kesihatan boleh memanfaatkan ML untuk mengoptimumkan tugas penyelidikan serta masalah logistik, seperti kemasukan semula pesakit atau mencegah penyebaran penyakit.
 
-### Pengurusan ujian klinikal
+### Mengurus ujian klinikal
 
-Ketoksikan dalam ujian klinikal adalah kebimbangan utama kepada pembuat ubat. Berapa banyak ketoksikan yang boleh diterima? Dalam kajian ini, menganalisis pelbagai kaedah ujian klinikal membawa kepada pembangunan pendekatan baharu untuk meramalkan kemungkinan hasil ujian klinikal. Khususnya, mereka dapat menggunakan random forest untuk menghasilkan [pengklasifikasi](../../4-Classification/README.md) yang mampu membezakan antara kumpulan ubat.
+Ketoksikan dalam ujian klinikal merupakan kebimbangan utama bagi pengeluar ubat. Berapakah tahap ketoksikan yang boleh diterima? Dalam kajian ini, analisis pelbagai kaedah ujian klinikal membawa kepada pembangunan pendekatan baharu untuk meramalkan kebarangkalian hasil ujian klinikal. Secara khusus, mereka dapat menggunakan random forest untuk menghasilkan [pengelas](../../4-Classification/README.md) yang dapat membezakan kumpulan ubat.
 [Rujukan](https://www.sciencedirect.com/science/article/pii/S2451945616302914)
 
-### Pengurusan kemasukan semula hospital
+### Pengurusan kemasukan semula ke hospital
 
-Penjagaan hospital adalah mahal, terutamanya apabila pesakit perlu dimasukkan semula. Kertas kerja ini membincangkan sebuah syarikat yang menggunakan ML untuk meramalkan potensi kemasukan semula menggunakan algoritma [pengelompokan](../../5-Clustering/README.md). Kelompok ini membantu penganalisis untuk "menemui kumpulan kemasukan semula yang mungkin berkongsi punca yang sama".
+Penjagaan hospital menelan belanja yang tinggi, terutamanya apabila pesakit perlu dimasukkan semula. Makalah ini membincangkan sebuah syarikat yang menggunakan ML untuk meramalkan kemungkinan kemasukan semula menggunakan algoritma [pengelompokan](../../5-Clustering/README.md) . Kelompok ini membantu penganalisis “menemui kumpulan kemasukan semula yang mungkin mempunyai punca yang sama”.
 [Rujukan](https://healthmanagement.org/c/healthmanagement/issuearticle/hospital-readmissions-and-machine-learning)
 
 ### Pengurusan penyakit
 
-Pandemik baru-baru ini telah menonjolkan cara pembelajaran mesin boleh membantu menghentikan penyebaran penyakit. Dalam artikel ini, anda akan mengenali penggunaan ARIMA, lengkung logistik, regresi linear, dan SARIMA. "Kerja ini adalah usaha untuk mengira kadar penyebaran virus ini dan dengan itu meramalkan kematian, pemulihan, dan kes yang disahkan, supaya ia dapat membantu kita untuk bersedia dengan lebih baik dan bertahan."
-[Rujukan](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7979218/)
+Semasa pandemik COVID-19, para penyelidik membandingkan model SIR, regresi linear, fungsi logistik dan ARIMA untuk meramalkan kes.
+[Rujukan](https://www.aimspress.com/article/id/612750e1ba35de5c028ecb19)
 
-## 🌲 Ekologi dan Teknologi Hijau
+## 🌲 Ekologi dan teknologi hijau
 
-Alam semula jadi dan ekologi terdiri daripada banyak sistem sensitif di mana interaksi antara haiwan dan alam semula jadi menjadi fokus. Adalah penting untuk dapat mengukur sistem ini dengan tepat dan bertindak dengan sewajarnya jika sesuatu berlaku, seperti kebakaran hutan atau penurunan populasi haiwan.
+Alam semula jadi dan ekologi terdiri daripada banyak sistem sensitif yang menumpukan pada hubungan antara haiwan dengan alam. Penting untuk mengukur sistem ini dengan tepat dan mengambil tindakan sewajarnya jika sesuatu berlaku, seperti kebakaran hutan atau penurunan populasi haiwan.
 
 ### Pengurusan hutan
 
-Anda telah mempelajari tentang [Pembelajaran Pengukuhan](../../8-Reinforcement/README.md) dalam pelajaran sebelumnya. Ia boleh sangat berguna apabila cuba meramalkan corak dalam alam semula jadi. Khususnya, ia boleh digunakan untuk menjejaki masalah ekologi seperti kebakaran hutan dan penyebaran spesies invasif. Di Kanada, sekumpulan penyelidik menggunakan Pembelajaran Pengukuhan untuk membina model dinamik kebakaran hutan daripada imej satelit. Menggunakan "proses penyebaran spatial (SSP)" yang inovatif, mereka membayangkan kebakaran hutan sebagai "agen di mana-mana sel dalam landskap." "Set tindakan yang boleh diambil oleh kebakaran dari lokasi pada bila-bila masa termasuk menyebar ke utara, selatan, timur, atau barat atau tidak menyebar.
+Anda telah mempelajari tentang [Pembelajaran Pengukuhan](../../8-Reinforcement/README.md) dalam pelajaran terdahulu. Kaedah ini amat berguna untuk meramalkan corak alam semula jadi. Khususnya, kaedah ini boleh digunakan untuk menjejaki masalah ekologi seperti kebakaran hutan dan penyebaran spesies invasif. Di Kanada, sekumpulan penyelidik menggunakan Pembelajaran Pengukuhan untuk membina model dinamik kebakaran hutan daripada imej satelit. Dengan menggunakan “proses penyebaran ruang” yang inovatif (SSP)”, mereka membayangkan kebakaran hutan sebagai “agen di mana-mana sel dalam landskap”. “Set tindakan yang boleh diambil oleh api dari sesuatu lokasi pada bila-bila masa termasuk merebak ke utara, selatan, timur atau barat, atau tidak merebak.
 
-Pendekatan ini membalikkan persediaan RL biasa kerana dinamik Proses Keputusan Markov (MDP) yang sepadan adalah fungsi yang diketahui untuk penyebaran kebakaran segera." Baca lebih lanjut tentang algoritma klasik yang digunakan oleh kumpulan ini di pautan di bawah.
+Pendekatan ini membalikkan persediaan RL yang lazim kerana dinamik Proses Keputusan Markov yang berkaitan (MDP) ialah fungsi yang diketahui bagi penyebaran kebakaran hutan serta-merta.” Baca lebih lanjut tentang algoritma klasik yang digunakan oleh kumpulan ini melalui pautan di bawah.
 [Rujukan](https://www.frontiersin.org/articles/10.3389/fict.2018.00006/full)
 
-### Pengesanan pergerakan haiwan
+### Pengesanan gerakan haiwan
 
-Walaupun pembelajaran mendalam telah mencipta revolusi dalam menjejaki pergerakan haiwan secara visual (anda boleh membina [penjejak beruang kutub](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) anda sendiri di sini), ML klasik masih mempunyai tempat dalam tugas ini.
+Walaupun pembelajaran mendalam telah mencetuskan revolusi dalam penjejakan pergerakan haiwan secara visual (anda boleh membina sendiri [penjejak beruang kutub](https://docs.microsoft.com/learn/modules/build-ml-model-with-azure-stream-analytics/?WT.mc_id=academic-77952-leestott) di sini), ML klasik masih berguna untuk tugas ini.
 
-Sensor untuk menjejaki pergerakan haiwan ternakan dan IoT menggunakan jenis pemprosesan visual ini, tetapi teknik ML yang lebih asas berguna untuk memproses data awal. Sebagai contoh, dalam kertas kerja ini, postur kambing biri-biri dipantau dan dianalisis menggunakan pelbagai algoritma pengklasifikasi. Anda mungkin mengenali lengkung ROC pada halaman 335.
+Penderia untuk menjejaki pergerakan haiwan ternakan dan IoT menggunakan pemprosesan visual jenis ini, tetapi teknik ML yang lebih asas juga berguna untuk prapemprosesan data. Contohnya, dalam makalah ini, postur biri-biri dipantau dan dianalisis menggunakan pelbagai algoritma pengelas. Anda mungkin mengenali lengkung ROC pada halaman 335.
 [Rujukan](https://druckhaus-hofmann.de/gallery/31-wj-feb-2020.pdf)
 
-### ⚡️ Pengurusan Tenaga
-
-Dalam pelajaran kami tentang [ramalan siri masa](../../7-TimeSeries/README.md), kami menyebut konsep meter parkir pintar untuk menjana pendapatan bagi sebuah bandar berdasarkan pemahaman tentang penawaran dan permintaan. Artikel ini membincangkan secara terperinci bagaimana pengelompokan, regresi, dan ramalan siri masa digabungkan untuk membantu meramalkan penggunaan tenaga masa depan di Ireland, berdasarkan meter pintar.
-[Rujukan](https://www-cdn.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
+### ⚡️ Pengurusan tenaga
+  
+Dalam pelajaran kami tentang [ramalan siri masa](../../7-TimeSeries/README.md), kita menggunakan konsep meter parkir pintar untuk menjana pendapatan bagi sebuah bandar dengan memahami penawaran dan permintaan. Artikel ini membincangkan secara terperinci bagaimana pengelompokan, regresi dan ramalan siri masa digabungkan untuk membantu meramalkan penggunaan tenaga pada masa hadapan di Ireland berdasarkan pemeteran pintar.
+[Rujukan](https://www.knime.com/sites/default/files/inline-images/knime_bigdata_energy_timeseries_whitepaper.pdf)
 
 ## 💼 Insurans
 
-Sektor insurans adalah satu lagi sektor yang menggunakan ML untuk membina dan mengoptimumkan model kewangan dan aktuari yang berdaya maju.
+Sektor insurans ialah satu lagi sektor yang menggunakan ML untuk membina dan mengoptimumkan model kewangan dan aktuari yang berdaya maju. 
 
-### Pengurusan Volatiliti
+### Pengurusan kemeruapan
 
-MetLife, penyedia insurans hayat, terbuka dengan cara mereka menganalisis dan mengurangkan volatiliti dalam model kewangan mereka. Dalam artikel ini, anda akan melihat visualisasi klasifikasi binari dan ordinal. Anda juga akan menemui visualisasi ramalan.
-[Rujukan](https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf)
+MetLife, penyedia insurans hayat, menjelaskan cara mereka menganalisis dan mengurangkan kemeruapan dalam model kewangan mereka. Dalam artikel ini, anda akan melihat visualisasi pengelasan binari dan ordinal. Anda juga akan menemui visualisasi ramalan.
+[Rujukan](https://web.archive.org/web/20260420150821/https://investments.metlife.com/content/dam/metlifecom/us/investments/insights/research-topics/macro-strategy/pdf/MetLifeInvestmentManagement_MachineLearnedRanking_070920.pdf) (salinan arkib)
 
-## 🎨 Seni, Budaya, dan Kesusasteraan
+## 🎨 Seni, budaya dan kesusasteraan
 
-Dalam seni, contohnya dalam kewartawanan, terdapat banyak masalah menarik. Mengesan berita palsu adalah masalah besar kerana ia telah terbukti mempengaruhi pendapat orang ramai dan bahkan menjatuhkan demokrasi. Muzium juga boleh mendapat manfaat daripada menggunakan ML dalam segala-galanya daripada mencari hubungan antara artifak kepada perancangan sumber.
+Dalam bidang seni, contohnya kewartawanan, terdapat banyak masalah menarik. Pengesanan berita palsu merupakan masalah besar kerana terbukti mempengaruhi pendapat orang ramai malah menggulingkan demokrasi. Muzium juga boleh mendapat manfaat daripada penggunaan ML untuk pelbagai perkara, daripada mencari hubungan antara artifak hinggalah perancangan sumber.
 
 ### Pengesanan berita palsu
 
-Mengesan berita palsu telah menjadi permainan kucing dan tikus dalam media hari ini. Dalam artikel ini, penyelidik mencadangkan bahawa sistem yang menggabungkan beberapa teknik ML yang telah kami pelajari boleh diuji dan model terbaik digunakan: "Sistem ini berdasarkan pemprosesan bahasa semula jadi untuk mengekstrak ciri daripada data dan kemudian ciri-ciri ini digunakan untuk latihan pengklasifikasi pembelajaran mesin seperti Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD), dan Logistic Regression (LR)."
+Mengesan berita palsu telah menjadi permainan kucing dan tikus dalam media masa kini. Dalam artikel ini, para penyelidik mencadangkan agar sistem yang menggabungkan beberapa teknik ML yang telah kita pelajari diuji dan model terbaik digunakan: “Sistem ini berasaskan pemprosesan bahasa semula jadi untuk mengekstrak ciri daripada data, kemudian ciri-ciri ini digunakan untuk melatih pengelas pembelajaran mesin seperti Naive Bayes, Support Vector Machine (SVM), Random Forest (RF), Stochastic Gradient Descent (SGD)dan Logistic Regression(LR)."
 [Rujukan](https://www.irjet.net/archives/V7/i6/IRJET-V7I6688.pdf)
 
-Artikel ini menunjukkan bagaimana menggabungkan pelbagai domain ML boleh menghasilkan hasil menarik yang boleh membantu menghentikan penyebaran berita palsu dan mencipta kerosakan sebenar; dalam kes ini, dorongan adalah penyebaran khabar angin tentang rawatan COVID yang mencetuskan keganasan massa.
+Artikel ini menunjukkan bagaimana penggabungan pelbagai bidang ML boleh menghasilkan dapatan menarik yang membantu menghentikan penyebaran berita palsu dan mengelakkan kemudaratan sebenar; dalam kes ini, pencetusnya ialah penyebaran khabar angin tentang rawatan COVID yang mencetuskan keganasan kumpulan.
 
-### ML Muzium
+### ML muzium
 
-Muzium berada di ambang revolusi AI di mana katalog dan pendigitalan koleksi serta mencari hubungan antara artifak menjadi lebih mudah apabila teknologi maju. Projek seperti [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) membantu membuka misteri koleksi yang tidak dapat diakses seperti Arkib Vatican. Tetapi, aspek perniagaan muzium mendapat manfaat daripada model ML juga.
+Muzium berada di ambang revolusi AI yang menjadikan pengkatalogan dan pendigitalan koleksi serta pencarian hubungan antara artifak semakin mudah seiring kemajuan teknologi. Projek seperti [In Codice Ratio](https://www.sciencedirect.com/science/article/abs/pii/S0306457321001035#:~:text=1.,studies%20over%20large%20historical%20sources.) membantu membuka rahsia koleksi yang sukar diakses seperti Arkib Vatican. Namun, aspek perniagaan muzium juga mendapat manfaat daripada model ML.
 
-Sebagai contoh, Art Institute of Chicago membina model untuk meramalkan apa yang penonton minati dan bila mereka akan menghadiri pameran. Matlamatnya adalah untuk mencipta pengalaman pelawat yang diperibadikan dan dioptimumkan setiap kali pengguna melawat muzium. "Semasa tahun fiskal 2017, model itu meramalkan kehadiran dan kemasukan dengan ketepatan dalam 1 peratus, kata Andrew Simnick, naib presiden kanan di Art Institute."
+Contohnya, Art Institute of Chicago membina model untuk meramalkan perkara yang diminati pengunjung dan masa mereka akan menghadiri pameran. Matlamatnya adalah untuk mencipta pengalaman pengunjung yang diperibadikan dan dioptimumkan setiap kali mereka melawat muzium. “Dalam tahun fiskal 2017, model ini meramalkan jumlah kehadiran dan kemasukan dengan ketepatan dalam lingkungan 1 peratus,” kata Andrew Simnick, naib presiden kanan di Art Institute.
 [Rujukan](https://www.chicagobusiness.com/article/20180518/ISSUE01/180519840/art-institute-of-chicago-uses-data-to-make-exhibit-choices)
 
 ## 🏷 Pemasaran
 
 ### Segmentasi pelanggan
 
-Strategi pemasaran yang paling berkesan menyasarkan pelanggan dengan cara yang berbeza berdasarkan pelbagai kumpulan. Dalam artikel ini, penggunaan algoritma pengelompokan dibincangkan untuk menyokong pemasaran yang berbeza. Pemasaran yang berbeza membantu syarikat meningkatkan pengiktirafan jenama, mencapai lebih ramai pelanggan, dan menjana lebih banyak wang.
-[Rujukan](https://ai.inqline.com/machine-learning-for-marketing-customer-segmentation/)
+Strategi pemasaran yang paling berkesan menyasarkan pelanggan dengan cara yang berbeza berdasarkan pelbagai pengelompokan. Analisis kelompok boleh membantu mengenal pasti kumpulan pelanggan untuk pemasaran yang lebih bersasar. Ketahui lebih lanjut dalam [gambaran keseluruhan analisis kelompok dalam pemasaran](https://business.adobe.com/blog/basics/cluster-analysis).
 
 ## 🚀 Cabaran
 
-Kenal pasti sektor lain yang mendapat manfaat daripada beberapa teknik yang anda pelajari dalam kurikulum ini, dan temui bagaimana ia menggunakan ML.
-## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/)
+Kenal pasti sektor lain yang mendapat manfaat daripada beberapa teknik yang anda pelajari dalam kurikulum ini, dan ketahui cara sektor itu menggunakan ML.
 
-## Ulasan & Kajian Kendiri
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/50)
 
-Pasukan sains data Wayfair mempunyai beberapa video menarik tentang bagaimana mereka menggunakan ML di syarikat mereka. Ia berbaloi untuk [dilihat](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
+## Ulasan & kajian kendiri
+
+Pasukan sains data Wayfair mempunyai beberapa video menarik tentang cara mereka menggunakan ML di syarikat mereka. Anda patut [menontonnya](https://www.youtube.com/channel/UCe2PjkQXqOuwkW1gw6Ameuw/videos)!
 
 ## Tugasan
 
-[Perburuan ML](assignment.md)
+[Pemburuan ML](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

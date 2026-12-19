@@ -1,46 +1,46 @@
-# Time series forecasting gamit ang ARIMA
+# Pagtataya ng serye ng panahon gamit ang ARIMA
 
-Sa nakaraang aralin, natutunan mo ang tungkol sa time series forecasting at nag-load ng dataset na nagpapakita ng pagbabago-bago ng electrical load sa loob ng isang panahon.
+Sa nakaraang aralin, may natutuhan ka tungkol sa pagtataya ng serye ng panahon at nag-load ka ng dataset na nagpapakita ng mga pagbabago sa electrical load sa loob ng isang yugto ng panahon.
 
-[![Panimula sa ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Panimula sa ARIMA")
+[![Panimula sa ARIMA](https://img.youtube.com/vi/IUSk-YDau10/0.jpg)](https://youtu.be/IUSk-YDau10 "Introduction to ARIMA")
 
-> 🎥 I-click ang imahe sa itaas para sa isang video: Maikling pagpapakilala sa ARIMA models. Ang halimbawa ay ginawa sa R, ngunit ang mga konsepto ay pangkalahatan.
+> 🎥 I-click ang larawan sa itaas para sa video: Maikling panimula sa mga modelong ARIMA. Ginawa ang halimbawa sa R, pero pangkalahatan ang mga konsepto.
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/43)
 
 ## Panimula
 
-Sa araling ito, matutuklasan mo ang isang partikular na paraan ng paggawa ng mga modelo gamit ang [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Ang mga ARIMA model ay partikular na angkop para sa data na nagpapakita ng [non-stationarity](https://wikipedia.org/wiki/Stationary_process).
+Sa araling ito, matutuklasan mo ang isang partikular na paraan ng pagbuo ng mga modelo gamit ang [ARIMA: *A*uto*R*egressive *I*ntegrated *M*oving *A*verage](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average). Ang mga modelong ARIMA ay partikular na angkop sa pag-aakma sa datos na nagpapakita ng [hindi-istasyonaryo](https://wikipedia.org/wiki/Stationary_process).
 
-## Mga Pangunahing Konsepto
+## Mga pangkalahatang konsepto
 
-Upang magamit ang ARIMA, may ilang mga konsepto na kailangan mong malaman:
+Para magamit ang ARIMA, may ilang konseptong kailangan mong malaman:
 
-- 🎓 **Stationarity**. Sa konteksto ng estadistika, ang stationarity ay tumutukoy sa data na ang distribusyon ay hindi nagbabago kapag inilipat sa oras. Ang non-stationary na data, samakatuwid, ay nagpapakita ng pagbabago-bago dahil sa mga trend na kailangang baguhin upang ma-analisa. Ang seasonality, halimbawa, ay maaaring magpakilala ng pagbabago-bago sa data at maaaring alisin sa pamamagitan ng proseso ng 'seasonal-differencing'.
+- 🎓 **Istasyonaryo**. Sa kontekstong estadistikal, tumutukoy ang pagiging istasyonaryo sa datos na hindi nagbabago ang distribusyon kapag inilipat sa panahon. Samakatuwid, nagpapakita ng mga pagbabago dahil sa mga trend ang hindi-istasyonaryong datos, at kailangang baguhin ito upang masuri. Halimbawa, maaaring magdulot ng mga pagbabago sa datos ang seasonality, na maaaring alisin sa pamamagitan ng prosesong tinatawag na “seasonal differencing.”
 
-- 🎓 **[Differencing](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Ang differencing ng data, mula sa konteksto ng estadistika, ay tumutukoy sa proseso ng pagbabago ng non-stationary na data upang gawing stationary sa pamamagitan ng pag-aalis ng non-constant trend nito. "Ang differencing ay nag-aalis ng mga pagbabago sa antas ng isang time series, inaalis ang trend at seasonality, at sa gayon ay pinapatatag ang mean ng time series." [Paper ni Shixiong et al](https://arxiv.org/abs/1904.07632)
+- 🎓 **[Differencing](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average#Differencing)**. Sa kontekstong estadistikal, tumutukoy ang differencing ng datos sa prosesong binabago ang hindi-istasyonaryong datos upang maging istasyonaryo ito sa pamamagitan ng pag-aalis sa hindi palagiang trend nito. “Inaalis ng differencing ang mga pagbabago sa antas ng isang serye ng panahon, kaya nawawala ang trend at seasonality at nagiging matatag ang mean ng serye ng panahon.” [Papel nina Shixiong at mga kasama](https://arxiv.org/abs/1904.07632)
 
-## ARIMA sa konteksto ng time series
+## Ang ARIMA sa konteksto ng serye ng panahon
 
-Tuklasin natin ang mga bahagi ng ARIMA upang mas maunawaan kung paano ito nakakatulong sa pagmomodelo ng time series at sa paggawa ng mga prediksyon.
+Himayin natin ang mga bahagi ng ARIMA para mas maunawaan kung paano ito nakatutulong sa pagmomodelo ng serye ng panahon at paggawa ng mga prediksyon batay rito.
 
-- **AR - para sa AutoRegressive**. Ang autoregressive models, gaya ng ipinahihiwatig ng pangalan, ay tumitingin 'pabalik' sa oras upang suriin ang mga nakaraang halaga sa iyong data at gumawa ng mga palagay tungkol dito. Ang mga nakaraang halaga na ito ay tinatawag na 'lags'. Halimbawa, ang data na nagpapakita ng buwanang benta ng mga lapis. Ang kabuuang benta bawat buwan ay itinuturing na isang 'evolving variable' sa dataset. Ang modelong ito ay binuo kung saan ang "evolving variable of interest ay nireregres sa sarili nitong lagged (i.e., prior) values." [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
+- **AR — para sa AutoRegressive**. Gaya ng ipinahihiwatig ng pangalan, tumitingin ang mga autoregressive model sa nakaraan upang suriin ang mga naunang value sa datos mo at gumawa ng mga palagay tungkol sa mga ito. Tinatawag na “lags” ang mga naunang value na ito. Halimbawa, maaaring datos ito na nagpapakita ng buwanang benta ng mga lapis. Ituturing na “nagbabagong baryabol” sa dataset ang kabuuang benta sa bawat buwan. Binubuo ang modelong ito sa pamamagitan ng pagregresa sa “nagbabagong baryabol na kinaiinteresan batay sa sarili nitong mga naantalang (ibig sabihin, mga nauna) value.” [wikipedia](https://wikipedia.org/wiki/Autoregressive_integrated_moving_average)
 
-- **I - para sa Integrated**. Sa halip na ang katulad na 'ARMA' models, ang 'I' sa ARIMA ay tumutukoy sa *[integrated](https://wikipedia.org/wiki/Order_of_integration)* na aspeto nito. Ang data ay 'integrated' kapag ang mga hakbang sa differencing ay inilapat upang alisin ang non-stationarity.
+- **I — para sa Integrated**. Di-gaya ng kahawig na mga modelong “ARMA,” tumutukoy ang “I” sa ARIMA sa *[integrated](https://wikipedia.org/wiki/Order_of_integration)* na bahagi nito. “Integrated” ang datos kapag inilapat ang mga hakbang na differencing upang alisin ang pagiging hindi-istasyonaryo.
 
-- **MA - para sa Moving Average**. Ang [moving-average](https://wikipedia.org/wiki/Moving-average_model) na aspeto ng modelong ito ay tumutukoy sa output variable na natutukoy sa pamamagitan ng pagmamasid sa kasalukuyan at nakaraang mga halaga ng lags.
+- **MA — para sa Moving Average**. Ang [moving average na](https://wikipedia.org/wiki/Moving-average_model) bahagi ng modelong ito ay tumutukoy sa output variable na tinutukoy sa pamamagitan ng pagmamasid sa kasalukuyan at mga nakaraang value ng mga lag.
 
-Bottom line: Ang ARIMA ay ginagamit upang gawing akma ang modelo sa espesyal na anyo ng time series data nang mas malapit hangga't maaari.
+Sa madaling salita: ginagamit ang ARIMA upang maiakma ang isang modelo hangga't maaari sa natatanging anyo ng datos ng serye ng panahon.
 
-## Ehersisyo - gumawa ng ARIMA model
+## Ehersisyo — bumuo ng modelong ARIMA
 
 Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/7-TimeSeries/2-ARIMA/working) folder sa araling ito at hanapin ang [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/7-TimeSeries/2-ARIMA/working/notebook.ipynb) file.
 
-1. Patakbuhin ang notebook upang i-load ang `statsmodels` Python library; kakailanganin mo ito para sa ARIMA models.
+1. Patakbuhin ang notebook upang i-load ang `statsmodels` library ng Python; kakailanganin mo ito para sa mga modelong ARIMA.
 
-1. I-load ang mga kinakailangang library.
+1. I-load ang mga kinakailangang library
 
-1. Ngayon, mag-load ng ilang karagdagang library na kapaki-pakinabang para sa pag-plot ng data:
+1. Ngayon, mag-load pa ng ilang library na kapaki-pakinabang sa pag-plot ng datos:
 
     ```python
     import os
@@ -63,14 +63,14 @@ Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/
     warnings.filterwarnings("ignore") # specify to ignore warning messages
     ```
 
-1. I-load ang data mula sa `/data/energy.csv` file sa isang Pandas dataframe at tingnan ito:
+1. I-load ang datos mula sa `/data/energy.csv` file papunta sa isang Pandas dataframe at tingnan ito:
 
     ```python
     energy = load_data('./data')[['load']]
     energy.head(10)
     ```
 
-1. I-plot ang lahat ng available na energy data mula Enero 2012 hanggang Disyembre 2014. Walang dapat ikagulat dahil nakita na natin ang data na ito sa nakaraang aralin:
+1. I-plot ang lahat ng available na datos ng enerhiya mula Enero 2012 hanggang Disyembre 2014. Hindi ito dapat ikagulat dahil nakita na natin ang datos na ito sa nakaraang aralin:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -79,20 +79,18 @@ Buksan ang [_/working_](https://github.com/microsoft/ML-For-Beginners/tree/main/
     plt.show()
     ```
 
-    Ngayon, gumawa tayo ng modelo!
+    Ngayon, bumuo tayo ng modelo!
 
-### Gumawa ng training at testing datasets
+### Gumawa ng mga dataset para sa training at testing
 
-Ngayon na na-load mo na ang data, maaari mo itong hatiin sa train at test sets. Ite-train mo ang iyong modelo sa train set. Gaya ng dati, pagkatapos ng training ng modelo, susuriin mo ang katumpakan nito gamit ang test set. Kailangan mong tiyakin na ang test set ay sumasaklaw sa mas huling panahon kumpara sa training set upang matiyak na ang modelo ay hindi makakakuha ng impormasyon mula sa mga hinaharap na panahon.
+Hatiin ang mga orasang reading ayon sa oras, nang hindi pinagha-halo ang mga ito. Gamitin muna sa training ang mga naunang reading, saka ihambing ang mga forecast sa mga susunod na reading na hindi pa available noong ginawa ang bawat forecast.
 
-1. Maglaan ng dalawang buwang panahon mula Setyembre 1 hanggang Oktubre 31, 2014 para sa training set. Ang test set ay magsasama ng dalawang buwang panahon mula Nobyembre 1 hanggang Disyembre 31, 2014:
+1. Gamitin sa training ang datos mula Nobyembre 1 hanggang Disyembre 29, 2014. Itabi ang huling 48 oras—Disyembre 30 at 31—para sa testing:
 
     ```python
     train_start_dt = '2014-11-01 00:00:00'
     test_start_dt = '2014-12-30 00:00:00'
     ```
-
-    Dahil ang data na ito ay sumasalamin sa pang-araw-araw na konsumo ng enerhiya, mayroong malakas na pattern ng seasonality, ngunit ang konsumo ay pinaka-katulad sa konsumo sa mas kamakailang mga araw.
 
 1. I-visualize ang mga pagkakaiba:
 
@@ -105,17 +103,13 @@ Ngayon na na-load mo na ang data, maaari mo itong hatiin sa train at test sets. 
     plt.show()
     ```
 
-    ![training at testing data](../../../../7-TimeSeries/2-ARIMA/images/train-test.png)
+    ![datos para sa training at testing](../../../../translated_images/tl/train-test.8928d14e5b91fc94.webp)
 
-    Samakatuwid, ang paggamit ng medyo maliit na window ng oras para sa training ng data ay dapat na sapat.
+### Ihanda ang datos para sa training
 
-    > Tandaan: Dahil ang function na ginagamit natin upang i-fit ang ARIMA model ay gumagamit ng in-sample validation sa panahon ng fitting, hindi na natin gagamitin ang validation data.
+Ngayon, kailangan mong ihanda ang datos para sa training sa pamamagitan ng pag-filter at pag-scale nito. I-filter ang dataset para isama lamang ang mga panahong at column na kailangan mo, at i-scale ito upang matiyak na mailalagay ang datos sa pagitan ng 0 at 1.
 
-### Ihanda ang data para sa training
-
-Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-filter at pag-scale ng iyong data. I-filter ang iyong dataset upang isama lamang ang mga kinakailangang panahon at mga column, at i-scale upang matiyak na ang data ay naka-project sa interval na 0,1.
-
-1. I-filter ang orihinal na dataset upang isama lamang ang mga nabanggit na panahon bawat set at isama lamang ang kinakailangang column na 'load' kasama ang petsa:
+1. I-filter ang orihinal na dataset para isama lamang ang mga nabanggit na panahon para sa bawat set, at ang kinakailangang column na “load” kasama ang petsa:
 
     ```python
     train = energy.copy()[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']]
@@ -125,14 +119,14 @@ Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-fi
     print('Test data shape: ', test.shape)
     ```
 
-    Makikita mo ang hugis ng data:
+    Makikita mo ang hugis ng datos:
 
     ```output
     Training data shape:  (1416, 1)
     Test data shape:  (48, 1)
     ```
 
-1. I-scale ang data upang mapunta sa saklaw (0, 1).
+1. I-scale ang datos upang mapabilang ito sa saklaw na (0, 1).
 
     ```python
     scaler = MinMaxScaler()
@@ -140,7 +134,7 @@ Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-fi
     train.head(10)
     ```
 
-1. I-visualize ang orihinal kumpara sa scaled na data:
+1. I-visualize ang orihinal at naka-scale na datos:
 
     ```python
     energy[(energy.index >= train_start_dt) & (energy.index < test_start_dt)][['load']].rename(columns={'load':'original load'}).plot.hist(bins=100, fontsize=12)
@@ -148,15 +142,15 @@ Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-fi
     plt.show()
     ```
 
-    ![orihinal](../../../../7-TimeSeries/2-ARIMA/images/original.png)
+    ![orihinal](../../../../translated_images/tl/original.b2b15efe0ce92b87.webp)
 
-    > Ang orihinal na data
+    > The original data
 
-    ![scaled](../../../../7-TimeSeries/2-ARIMA/images/scaled.png)
+    ![scaled](../../../../translated_images/tl/scaled.e35258ca5cd3d43f.webp)
 
-    > Ang scaled na data
+    > The scaled data
 
-1. Ngayon na na-calibrate mo na ang scaled na data, maaari mong i-scale ang test data:
+1. Ngayong na-calibrate mo na ang naka-scale na datos, maaari mo nang i-scale ang datos para sa test:
 
     ```python
     test['load'] = scaler.transform(test)
@@ -165,23 +159,23 @@ Ngayon, kailangan mong ihanda ang data para sa training sa pamamagitan ng pag-fi
 
 ### Ipatupad ang ARIMA
 
-Panahon na upang ipatupad ang ARIMA! Gagamitin mo na ngayon ang `statsmodels` library na na-install mo kanina.
+Panahon na para ipatupad ang ARIMA! Gagamitin mo na ngayon ang `statsmodels` library na na-install mo kanina.
 
-Kailangan mong sundin ang ilang hakbang:
+Ngayon, kailangan mong sundin ang ilang hakbang
 
-   1. Tukuyin ang modelo sa pamamagitan ng pagtawag sa `SARIMAX()` at paglalagay ng mga parameter ng modelo: p, d, at q parameters, at P, D, at Q parameters.
-   2. Ihanda ang modelo para sa training data sa pamamagitan ng pagtawag sa fit() function.
-   3. Gumawa ng mga prediksyon sa pamamagitan ng pagtawag sa `forecast()` function at pagtukoy sa bilang ng mga hakbang (ang `horizon`) para sa forecast.
+   1. Tukuyin ang modelo sa pamamagitan ng pagtawag sa `SARIMAX()` at pagpasa rito ng mga parameter ng modelo: mga parameter na p, d, at q, at mga parameter na P, D, at Q.
+   2. Ihanda ang modelo para sa datos ng training sa pamamagitan ng pagtawag sa function na fit() function.
+   3. Gumawa ng mga prediksyon sa pamamagitan ng pagtawag sa `forecast()` function at pagtukoy sa bilang ng mga hakbang (na `horizon`) itataya.
 
-> 🎓 Ano ang mga parameter na ito? Sa isang ARIMA model, mayroong 3 parameter na ginagamit upang makatulong sa pagmomodelo ng mga pangunahing aspeto ng isang time series: seasonality, trend, at noise. Ang mga parameter na ito ay:
+> 🎓 Para saan ang lahat ng parameter na ito? Sa modelong ARIMA, may 3 parameter na ginagamit upang makatulong sa pagmomodelo ng mga pangunahing aspeto ng serye ng panahon: seasonality, trend, at ingay. Ang mga parameter na ito ay:
 
-`p`: ang parameter na nauugnay sa auto-regressive na aspeto ng modelo, na naglalaman ng *nakaraang* mga halaga.
-`d`: ang parameter na nauugnay sa integrated na bahagi ng modelo, na nakakaapekto sa dami ng *differencing* (🎓 tandaan ang differencing 👆?) na ilalapat sa isang time series.
+`p`: ang parameter na nauugnay sa autoregressive na bahagi ng modelo, na nagsasama ng *mga nakaraang* value.
+`d`: ang parameter na nauugnay sa integrated na bahagi ng modelo, na nakaaapekto sa dami ng *differencing* (🎓 tandaan ang differencing 👆?) na ilalapat sa isang serye ng panahon.
 `q`: ang parameter na nauugnay sa moving-average na bahagi ng modelo.
 
-> Tandaan: Kung ang iyong data ay may seasonal na aspeto - na mayroon ang data na ito - , gumagamit tayo ng seasonal ARIMA model (SARIMA). Sa kasong iyon, kailangan mong gumamit ng isa pang set ng mga parameter: `P`, `D`, at `Q` na naglalarawan ng parehong mga asosasyon tulad ng `p`, `d`, at `q`, ngunit tumutukoy sa mga seasonal na bahagi ng modelo.
+> Tandaan: Kung may seasonal na aspeto ang datos mo—gaya ng datos na ito—gumagamit tayo ng seasonal na modelong ARIMA (SARIMA). Kung gayon, kailangan mong gumamit ng isa pang hanay ng mga parameter: `P`, `D`, at `Q` na naglalarawan ng mga kaparehong ugnayan gaya ng `p`, `d`, at `q`, pero tumutugma sa mga seasonal na bahagi ng modelo.
 
-1. Magsimula sa pamamagitan ng pagtatakda ng iyong preferred na horizon value. Subukan natin ang 3 oras:
+1. Magsimula sa pagtatakda ng gusto mong halaga ng horizon. Subukan natin ang 3 oras:
 
     ```python
     # Specify the number of steps to forecast ahead
@@ -189,9 +183,9 @@ Kailangan mong sundin ang ilang hakbang:
     print('Forecasting horizon:', HORIZON, 'hours')
     ```
 
-    Ang pagpili ng pinakamahusay na mga halaga para sa mga parameter ng ARIMA model ay maaaring maging hamon dahil ito ay medyo subjective at nakakaubos ng oras. Maaari mong isaalang-alang ang paggamit ng `auto_arima()` function mula sa [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html).
+    Maaaring maging mahirap pumili ng pinakamahuhusay na halaga para sa mga parameter ng modelong ARIMA dahil medyo nakabatay ito sa pansariling pagpapasya at nangangailangan ng maraming oras. Maaari mong subukang gumamit ng `auto_arima()` function mula sa [`pyramid` library](https://alkaline-ml.com/pmdarima/0.9.0/modules/generated/pyramid.arima.auto_arima.html),
 
-1. Sa ngayon, subukan ang ilang manual na pagpipilian upang makahanap ng magandang modelo.
+1. Sa ngayon, subukan ang ilang manu-manong pagpili upang makahanap ng mahusay na modelo.
 
     ```python
     order = (4, 1, 0)
@@ -203,28 +197,22 @@ Kailangan mong sundin ang ilang hakbang:
     print(results.summary())
     ```
 
-    Isang table ng mga resulta ang naka-print.
+    May ipi-print na talahanayan ng mga resulta.
 
-Nagawa mo na ang iyong unang modelo! Ngayon kailangan nating maghanap ng paraan upang suriin ito.
+Nabuo mo na ang una mong modelo! Ngayon, kailangan nating humanap ng paraan para suriin ito.
 
 ### Suriin ang iyong modelo
 
-Upang suriin ang iyong modelo, maaari mong isagawa ang tinatawag na `walk forward` validation. Sa praktika, ang mga time series model ay muling tina-train tuwing may bagong data na magagamit. Pinapayagan nito ang modelo na gumawa ng pinakamahusay na forecast sa bawat time step.
+Inilalarawan ng buod sa itaas ang pag-aakma sa datos ng training. Para malaman kung gaano kahusay mag-forecast ang modelo para sa mga susunod na oras, gamitin ang **walk-forward evaluation**. Inaakma ng loop sa ibaba ang isang modelo sa pinakahuling 720 orasang reading at nagfo-forecast ng susunod na tatlong oras bago makita ang load ng mga oras na iyon.
 
-Simula sa simula ng time series gamit ang teknik na ito, i-train ang modelo sa train data set. Pagkatapos ay gumawa ng prediksyon sa susunod na time step. Ang prediksyon ay sinusuri laban sa kilalang halaga. Ang training set ay pagkatapos ay pinalawak upang isama ang kilalang halaga at ang proseso ay inuulit.
+Pagkatapos ng bawat forecast, idagdag lamang ang unang bagong naobserbahang load at alisin ang pinakalumang reading. Magsisimula ang susunod na forecast makalipas ang isang oras, hindi tatlong oras. Dahil dito, nananatiling magkakapareho ang laki ng training window, bagaman nangangailangan ng oras ang muling pag-aakma sa bawat hakbang.
 
-> Tandaan: Dapat mong panatilihing nakapirmi ang window ng training set para sa mas mahusay na training upang sa tuwing magdadagdag ka ng bagong obserbasyon sa training set, aalisin mo ang obserbasyon mula sa simula ng set.
-
-Ang prosesong ito ay nagbibigay ng mas matibay na pagtatantya kung paano gagana ang modelo sa praktika. Gayunpaman, ito ay may computation cost ng paggawa ng napakaraming modelo. Katanggap-tanggap ito kung maliit ang data o kung simple ang modelo, ngunit maaaring maging isyu sa mas malaking sukat.
-
-Ang walk-forward validation ay ang gold standard ng pagsusuri ng time series model at inirerekomenda para sa iyong sariling mga proyekto.
-
-1. Una, gumawa ng test data point para sa bawat HORIZON step.
+1. Una, gumawa ng test data point para sa bawat hakbang ng HORIZON.
 
     ```python
     test_shifted = test.copy()
 
-    for t in range(1, HORIZON+1):
+    for t in range(1, HORIZON):
         test_shifted['load+'+str(t)] = test_shifted['load'].shift(-t, freq='H')
 
     test_shifted = test_shifted.dropna(how='any')
@@ -239,9 +227,9 @@ Ang walk-forward validation ay ang gold standard ng pagsusuri ng time series mod
     | 2014-12-30 | 03:00:00 | 0.27 | 0.30   | 0.41   |
     | 2014-12-30 | 04:00:00 | 0.30 | 0.41   | 0.57   |
 
-    Ang data ay inilipat nang pahalang ayon sa horizon point nito.
+    The data is shifted horizontally according to its horizon point. Since `load` is already the first forecast target, shift only the remaining `HORIZON - 1` steps. For `HORIZON = 3`, the targets are `load`, `load+1`, and `load+2`.
 
-1. Gumawa ng mga prediksyon sa iyong test data gamit ang sliding window approach sa isang loop na kasing laki ng haba ng test data:
+1. Gumawa ng mga prediksyon sa test data gamit ang paraang sliding window na ito, sa isang loop na kasinghaba ng test data:
 
     ```python
     %%time
@@ -271,7 +259,7 @@ Ang walk-forward validation ay ang gold standard ng pagsusuri ng time series mod
         print(t+1, ': predicted =', yhat, 'expected =', obs)
     ```
 
-    Mapapanood mo ang training na nagaganap:
+    Mapapanood mo ang proseso ng training:
 
     ```output
     2014-12-30 00:00:00
@@ -284,7 +272,7 @@ Ang walk-forward validation ay ang gold standard ng pagsusuri ng time series mod
     3 : predicted = [0.27 0.28 0.32] expected = [0.2739480752014323, 0.26812891674127126, 0.3025962399283795]
     ```
 
-1. Ihambing ang mga prediksyon sa aktwal na load:
+1. Ihambing ang mga prediksyon sa aktuwal na load:
 
     ```python
     eval_df = pd.DataFrame(predictions, columns=['t+'+str(t) for t in range(1, HORIZON+1)])
@@ -296,7 +284,7 @@ Ang walk-forward validation ay ang gold standard ng pagsusuri ng time series mod
     ```
 
     Output
-    |     |            | timestamp | h   | prediction | actual   |
+    |     |            | timestamp | h   | prediksyon | aktuwal   |
     | --- | ---------- | --------- | --- | ---------- | -------- |
     | 0   | 2014-12-30 | 00:00:00  | t+1 | 3,008.74   | 3,023.00 |
     | 1   | 2014-12-30 | 01:00:00  | t+1 | 2,955.53   | 2,935.00 |
@@ -304,20 +292,20 @@ Ang walk-forward validation ay ang gold standard ng pagsusuri ng time series mod
     | 3   | 2014-12-30 | 03:00:00  | t+1 | 2,917.69   | 2,886.00 |
     | 4   | 2014-12-30 | 04:00:00  | t+1 | 2,946.99   | 2,963.00 |
 
-    Obserbahan ang prediksyon ng hourly data, kumpara sa aktwal na load. Gaano ito katumpak?
+
+    Observe the hourly data's prediction, compared to the actual load. How accurate is this?
 
 ### Suriin ang katumpakan ng modelo
 
-Suriin ang katumpakan ng iyong modelo sa pamamagitan ng pagsubok sa mean absolute percentage error (MAPE) nito sa lahat ng prediksyon.
-> **🧮 Ipakita ang matematika**
+Suriin ang katumpakan ng modelo sa pamamagitan ng pagsubok sa mean absolute percentage error nito (MAPE) para sa lahat ng prediksyon.
+
+> **🧮 Ipakita sa akin ang matematika**
 >
-> ![MAPE](../../../../7-TimeSeries/2-ARIMA/images/mape.png)
+> ![MAPE](../../../../translated_images/tl/mape.fd87bbaf4d346846.webp)
 >
-> [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) ay ginagamit upang ipakita ang katumpakan ng prediksyon bilang isang ratio na tinukoy ng formula sa itaas. Ang pagkakaiba sa pagitan ng aktwal  
-at hinulaang  
-ay hinati sa aktwal.  
-"Ang absolute value sa kalkulasyong ito ay iniipon para sa bawat forecasted na punto sa oras at hinati sa bilang ng mga fitted na puntos n." [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
-1. Ipakita ang equation sa code:
+>  [MAPE](https://www.linkedin.com/pulse/what-mape-mad-msd-time-series-allameh-statistics/) ay ginagamit upang ipakita ang katumpakan ng prediksyon bilang ratio na inilalarawan ng pormula sa itaas. Hinahati ang pagkakaiba ng aktuwal na<sub>t</sub> at hinulaang<sub>t</sub> sa aktuwal na<sub>t</sub>. “Pinagsasama ang absolute value sa kalkulasyong ito para sa bawat oras na na-forecast at hinahati sa bilang ng mga naakmang punto na n.” [wikipedia](https://wikipedia.org/wiki/Mean_absolute_percentage_error)
+
+1. Isulat ang equation sa code:
 
     ```python
     if(HORIZON > 1):
@@ -325,15 +313,15 @@ ay hinati sa aktwal.
         print(eval_df.groupby('h')['APE'].mean())
     ```
 
-1. Kalkulahin ang MAPE ng isang hakbang:
+1. Kalkulahin ang MAPE para sa isang hakbang:
 
     ```python
     print('One step forecast MAPE: ', (mape(eval_df[eval_df['h'] == 't+1']['prediction'], eval_df[eval_df['h'] == 't+1']['actual']))*100, '%')
     ```
 
-    MAPE ng isang hakbang na forecast:  0.5570581332313952 %
+    MAPE ng isang-hakbang na forecast:  0.5570581332313952 %
 
-1. I-print ang MAPE ng multi-step forecast:
+1. I-print ang MAPE ng multi-step na forecast:
 
     ```python
     print('Multi-step forecast MAPE: ', mape(eval_df['prediction'], eval_df['actual'])*100, '%')
@@ -343,12 +331,12 @@ ay hinati sa aktwal.
     Multi-step forecast MAPE:  1.1460048657704118 %
     ```
 
-    Mas mababa ang numero, mas maganda: isipin na ang forecast na may MAPE na 10 ay may pagkakamali ng 10%.
+    Mas maganda ang mas mababang MAPE. Bilang baseline, subukang hulaan ang huling naobserbahang load para sa lahat ng tatlong oras sa bawat forecast. Ihambing ang error nito sa error ng modelo para sa magkakatulad na oras ng test, nang paisa-isa ayon sa forecast horizon.
 
-1. Ngunit gaya ng dati, mas madali itong makita ang ganitong uri ng sukat ng katumpakan sa biswal, kaya't i-plot natin ito:
+1. Pero gaya ng dati, mas madaling makita ang ganitong sukat ng katumpakan kapag biswal, kaya i-plot natin ito:
 
     ```python
-     if(HORIZON == 1):
+    if(HORIZON == 1):
         ## Plotting single step forecast
         eval_df.plot(x='timestamp', y=['actual', 'prediction'], style=['r', 'b'], figsize=(15, 8))
 
@@ -359,8 +347,8 @@ ay hinati sa aktwal.
             plot_df['t+'+str(t)] = eval_df[(eval_df.h=='t+'+str(t))]['prediction'].values
 
         fig = plt.figure(figsize=(15, 8))
-        ax = plt.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         ax = fig.add_subplot(111)
+        ax.plot(plot_df['timestamp'], plot_df['actual'], color='red', linewidth=4.0)
         for t in range(1, HORIZON+1):
             x = plot_df['timestamp'][(t-1):]
             y = plot_df['t+'+str(t)][0:len(x)]
@@ -373,27 +361,29 @@ ay hinati sa aktwal.
     plt.show()
     ```
 
-    ![isang time series model](../../../../7-TimeSeries/2-ARIMA/images/accuracy.png)
+    ![isang modelo ng serye ng panahon](../../../../translated_images/tl/accuracy.2c47fe1bf15f44b3.webp)
 
-🏆 Isang napakagandang plot, nagpapakita ng model na may mahusay na katumpakan. Magaling!
-
----
-
-## 🚀Hamunin
-
-Pag-aralan ang iba't ibang paraan para subukan ang katumpakan ng isang Time Series Model. Tinalakay natin ang MAPE sa araling ito, ngunit may iba pa bang mga pamamaraan na maaari mong gamitin? Saliksikin ang mga ito at magbigay ng anotasyon. Isang kapaki-pakinabang na dokumento ay matatagpuan [dito](https://otexts.com/fpp2/accuracy.html)
-
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
-## Review at Pag-aaral ng Sarili
-
-Ang araling ito ay tumatalakay lamang sa mga pangunahing kaalaman ng Time Series Forecasting gamit ang ARIMA. Maglaan ng oras upang palalimin ang iyong kaalaman sa pamamagitan ng pagsaliksik sa [repositoryong ito](https://microsoft.github.io/forecasting/) at sa iba't ibang uri ng modelo nito upang matutunan ang iba pang paraan ng paggawa ng Time Series models.
-
-## Takdang-Aralin
-
-[Isang bagong ARIMA model](assignment.md)
+Saang bahagi malapit na sinusundan ng forecast ang load, at saang bahagi nito hindi natatantiyahan ang isang peak?
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na dulot ng paggamit ng pagsasaling ito.
+## 🚀Hamon
+
+Magsaliksik tungkol sa mga paraan ng pagsubok sa katumpakan ng isang Modelong Serye ng Panahon. Tinalakay natin ang MAPE sa araling ito, pero may iba pa bang paraang magagamit mo? Magsaliksik at magdagdag ng mga paliwanag tungkol sa mga ito. Makakakita ka ng kapaki-pakinabang na dokumento [dito](https://otexts.com/fpp2/accuracy.html)
+
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/44)
+
+## Pagbabalik-aral at sariling pag-aaral
+
+Sinasaklaw lang ng araling ito ang mga pangunahing kaalaman sa Pagtataya ng Serye ng Panahon gamit ang ARIMA. Maglaan ng oras upang palalimin ang iyong kaalaman sa pamamagitan ng pagsisiyasat sa [repositoryong ito](https://microsoft.github.io/forecasting/) at sa iba't ibang uri ng modelo nito upang matutuhan ang iba pang paraan ng pagbuo ng mga modelo ng Serye ng Panahon.
+
+## Takdang-aralin
+
+[Isang bagong modelo ng ARIMA](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

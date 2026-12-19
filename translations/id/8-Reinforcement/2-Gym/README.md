@@ -1,40 +1,40 @@
-# CartPole Skating
+# Seluncur CartPole
 
-Masalah yang telah kita selesaikan dalam pelajaran sebelumnya mungkin tampak seperti masalah mainan, tidak benar-benar berlaku untuk skenario kehidupan nyata. Ini bukanlah kasusnya, karena banyak masalah dunia nyata juga berbagi skenario ini - termasuk bermain Catur atau Go. Mereka serupa, karena kita juga memiliki papan dengan aturan tertentu dan **state diskrit**.
+Masalah yang kita selesaikan pada pelajaran sebelumnya mungkin tampak seperti masalah mainan, yang tidak benar-benar berlaku untuk skenario dunia nyata. Bukan demikian, karena banyak masalah dunia nyata juga memiliki skenario serupa—termasuk bermain catur atau Go. Masalah-masalah itu serupa karena kita juga memiliki papan dengan aturan tertentu dan **keadaan diskret**.
 
-## [Kuis Pra-lecture](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis prapelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## Pendahuluan
 
-Dalam pelajaran ini kita akan menerapkan prinsip yang sama dari Q-Learning untuk sebuah masalah dengan **state kontinu**, yaitu state yang diberikan oleh satu atau lebih angka riil. Kita akan menangani masalah berikut:
+Dalam pelajaran ini, kita akan menerapkan prinsip Q-Learning yang sama pada masalah dengan **keadaan kontinu**, yaitu keadaan yang dinyatakan dengan satu atau beberapa bilangan riil. Kita akan menangani masalah berikut:
 
-> **Masalah**: Jika Peter ingin melarikan diri dari serigala, ia harus bisa bergerak lebih cepat. Kita akan melihat bagaimana Peter dapat belajar bermain skating, khususnya, menjaga keseimbangan, menggunakan Q-Learning.
+> **Masalah**: Jika Peter ingin melarikan diri dari serigala, ia harus bisa bergerak lebih cepat. Kita akan melihat bagaimana Peter bisa belajar berseluncur, khususnya menjaga keseimbangan, menggunakan Q-Learning.
 
-![The great escape!](../../../../translated_images/id/escape.18862db9930337e3.webp)
+![Pelarian besar!](../../../../translated_images/id/escape.18862db9930337e3.webp)
 
-> Peter dan teman-temannya menjadi kreatif untuk melarikan diri dari serigala! Gambar oleh [Jen Looper](https://twitter.com/jenlooper)
+> Peter dan teman-temannya berkreasi untuk melarikan diri dari serigala! Gambar oleh [Jen Looper](https://twitter.com/jenlooper)
 
-Kita akan menggunakan versi sederhana dari keseimbangan yang dikenal sebagai masalah **CartPole**. Dalam dunia cartpole, kita memiliki sebuah slider horizontal yang dapat bergerak ke kiri atau kanan, dan tujuannya adalah menyeimbangkan tiang vertikal di atas slider.
+Kita akan menggunakan versi sederhana dari masalah menjaga keseimbangan yang dikenal sebagai masalah **CartPole** . Dalam dunia cartpole, terdapat penggeser horizontal yang dapat bergerak ke kiri atau ke kanan, dan tujuannya adalah menyeimbangkan tiang vertikal di atas penggeser tersebut.
 
 <img alt="a cartpole" src="../../../../translated_images/id/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
 ## Prasyarat
 
-Dalam pelajaran ini, kita akan menggunakan sebuah pustaka bernama **OpenAI Gym** untuk mensimulasikan berbagai **lingkungan**. Kamu dapat menjalankan kode pelajaran ini secara lokal (misalnya dari Visual Studio Code), dalam hal ini simulasi akan terbuka di jendela baru. Saat menjalankan kode secara online, kamu mungkin perlu melakukan beberapa penyesuaian pada kode, seperti yang dijelaskan [di sini](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7).
+Dalam pelajaran ini, kita akan menggunakan **Gymnasium** (penerus OpenAI Gym lama yang kini dikelola) untuk menyimulasikan berbagai **lingkungan**. Anda dapat menjalankan kode pelajaran ini secara lokal (misalnya, dari Visual Studio Code atau Jupyter Notebook), yang dalam hal ini membuat lingkungan dengan `render_mode="human"` akan membuka simulasi di jendela baru. Saat menjalankannya di lingkungan tanpa antarmuka grafis atau di cloud, hilangkan `render_mode` selama pelatihan atau gunakan `render_mode="rgb_array"` untuk merekam bingkai sebagai gambar.
 
-## OpenAI Gym
+## Gymnasium
 
-Dalam pelajaran sebelumnya, aturan permainan dan state diberikan oleh kelas `Board` yang kita definisikan sendiri. Di sini kita akan menggunakan **lingkungan simulasi** khusus, yang akan mensimulasikan fisika di balik tiang yang seimbang. Salah satu lingkungan simulasi paling populer untuk melatih algoritma reinforcement learning disebut [Gym](https://gym.openai.com/), yang dikelola oleh [OpenAI](https://openai.com/). Dengan menggunakan gym ini kita dapat membuat berbagai **lingkungan** mulai dari simulasi cartpole hingga permainan Atari.
+Pada pelajaran sebelumnya, aturan permainan dan keadaan ditentukan oleh `Board` kelas yang kita definisikan sendiri. Di sini kita akan menggunakan sebuah **lingkungan simulasi**, yang akan menyimulasikan fisika di balik tiang penyeimbang. Salah satu pustaka simulasi paling populer untuk melatih algoritme pembelajaran penguatan adalah [Gymnasium](https://gymnasium.farama.org/), yang dikelola oleh [Farama Foundation](https://farama.org/). Dengan Gymnasium, kita dapat membuat berbagai **lingkungan**, dari masalah kendali klasik seperti CartPole hingga permainan Atari.
 
-> **Catatan**: Kamu dapat melihat lingkungan lain yang tersedia dari OpenAI Gym [di sini](https://gym.openai.com/envs/#classic_control). 
+> **Catatan**: Anda dapat menjelajahi lingkungan kendali klasik lainnya di [dokumentasi Gymnasium](https://gymnasium.farama.org/environments/classic_control/).
 
-Pertama, mari kita instal gym dan impor pustaka yang dibutuhkan (blok kode 1):
+Pertama, mari instal Gymnasium (termasuk `classic-control` ekstra untuk rendering CartPole) dan impor pustaka yang diperlukan (blok kode 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
@@ -42,54 +42,59 @@ import random
 
 ## Latihan - inisialisasi lingkungan cartpole
 
-Untuk bekerja dengan masalah keseimbangan cartpole, kita perlu menginisialisasi lingkungan yang sesuai. Setiap lingkungan terkait dengan:
+Untuk menangani masalah keseimbangan cartpole, kita perlu menginisialisasi lingkungan yang sesuai. Setiap lingkungan memiliki:
 
-- **Ruang observasi** yang mendefinisikan struktur informasi yang kita terima dari lingkungan. Untuk masalah cartpole, kita menerima posisi tiang, kecepatan dan beberapa nilai lainnya.
+- **Ruang observasi** yang menentukan struktur informasi yang kita terima dari lingkungan. Untuk masalah cartpole, kita menerima posisi tiang, kecepatan, dan beberapa nilai lainnya.
 
-- **Ruang aksi** yang mendefinisikan kemungkinan tindakan. Dalam kasus kita ruang aksi bersifat diskrit, dan terdiri dari dua tindakan - **kiri** dan **kanan**. (blok kode 2)
+- **Ruang aksi** yang menentukan aksi yang mungkin dilakukan. Dalam kasus kita, ruang aksinya diskret dan terdiri dari dua aksi: **kiri** dan **kanan**. (blok kode 2)
 
-1. Untuk menginisialisasi, ketik kode berikut:
+1. Untuk menginisialisasi lingkungan dengan jendela tampilan lokal, berikan `render_mode="human"` ke `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-Untuk melihat bagaimana lingkungan bekerja, mari jalankan simulasi singkat selama 100 langkah. Pada setiap langkah, kita memberikan salah satu tindakan yang akan diambil - dalam simulasi ini kita hanya memilih tindakan secara acak dari `action_space`. 
+Untuk melihat cara kerja lingkungan, mari jalankan simulasi singkat selama 100 langkah. Pada setiap langkah, kita memberikan salah satu aksi yang akan dilakukan—dalam simulasi ini, kita hanya memilih aksi secara acak dari `action_space`. 
 
-1. Jalankan kode di bawah dan lihat hasilnya.
+1. Jalankan kode di bawah ini dan lihat hasilnya. Karena lingkungan dibuat dengan `render_mode="human"`, Gymnasium merender setiap langkah secara otomatis—kita tidak perlu memanggil `env.render()` secara manual. Atur ulang lingkungan setiap kali sebuah episode berakhir (`terminated or truncated`).
 
     ✅ Ingat, sebaiknya jalankan kode ini pada instalasi Python lokal! (blok kode 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    Kamu akan melihat sesuatu yang mirip dengan gambar ini:
+    Anda akan melihat sesuatu yang mirip dengan gambar ini:
 
     ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. Selama simulasi, kita perlu mendapatkan observasi untuk memutuskan bagaimana bertindak. Faktanya, fungsi step mengembalikan observasi saat ini, fungsi reward, dan flag done yang menunjukkan apakah simulasi harus diteruskan atau tidak: (blok kode 4)
+1. Selama simulasi, kita perlu mendapatkan observasi untuk menentukan tindakan. Di Gymnasium, `reset()` mengembalikan `(observation, info)`, dan `step()` mengembalikan lima nilai: observasi saat ini, reward, sebuah `terminated` bendera (tiang terjatuh atau kereta keluar dari batas), sebuah `truncated` bendera (episode mencapai batas langkah maksimum), dan sebuah `info` kamus. Episode berakhir jika salah satu dari `terminated` atau `truncated` bernilai `True`: (blok kode 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    Kamu akan melihat sesuatu seperti ini di output notebook:
+    Hasil yang terlihat pada keluaran notebook akan kurang lebih seperti ini:
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -103,243 +108,266 @@ Untuk melihat bagaimana lingkungan bekerja, mari jalankan simulasi singkat selam
     ```
 
     Vektor observasi yang dikembalikan pada setiap langkah simulasi berisi nilai-nilai berikut:
-    - Posisi cart
-    - Kecepatan cart
+    - Posisi kereta
+    - Kecepatan kereta
     - Sudut tiang
     - Laju rotasi tiang
 
-1. Dapatkan nilai minimum dan maksimum dari angka-angka tersebut: (blok kode 5)
+1. Dapatkan nilai minimum dan maksimum angka-angka tersebut: (blok kode 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    Kamu mungkin juga menyadari bahwa nilai reward pada setiap langkah simulasi selalu 1. Ini karena tujuan kita adalah bertahan selama mungkin, yaitu menjaga tiang dalam posisi yang relatif vertikal selama periode waktu terpanjang.
+    Anda mungkin juga memperhatikan bahwa nilai reward pada setiap langkah simulasi selalu 1. Ini karena tujuan kita adalah bertahan selama mungkin, yaitu menjaga tiang tetap cukup tegak selama mungkin.
 
-    ✅ Faktanya, simulasi CartPole dianggap berhasil jika kita berhasil mendapatkan rata-rata reward 195 selama 100 percobaan berturut-turut.
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
-## Diskretisasi State
+## Diskretisasi keadaan
 
-Dalam Q-Learning, kita perlu membangun Q-Table yang mendefinisikan apa yang harus dilakukan pada setiap state. Agar bisa melakukan ini, kita perlu agar state menjadi **diskrit**, lebih tepatnya, harus berisi jumlah nilai diskrit yang terbatas. Maka dari itu, kita perlu **mendiskretisasi** observasi kita, memetakan mereka ke sebuah himpunan nilai diskrit yang terbatas.
+Dalam Q-Learning, kita perlu membuat Q-Table yang menentukan tindakan pada setiap keadaan. Agar dapat melakukannya, keadaan harus **diskret**, lebih tepatnya, keadaan harus berisi sejumlah nilai diskret yang terbatas. Jadi, kita perlu **mendiskretisasi** observasi kita, dengan memetakannya ke sekumpulan keadaan yang jumlahnya terbatas.
 
-Ada beberapa cara untuk melakukan ini:
+Ada beberapa cara untuk melakukannya:
 
-- **Membagi ke dalam bins**. Jika kita mengetahui interval dari nilai tertentu, kita dapat membagi interval ini menjadi sejumlah **bins**, dan kemudian mengganti nilai dengan nomor bin yang sesuai. Ini dapat dilakukan menggunakan metode numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html). Dalam hal ini, kita akan tahu dengan tepat ukuran state karena tergantung pada jumlah bins yang kita pilih untuk digitalisasi.
+- **Bagi menjadi bin**. Jika kita mengetahui rentang suatu nilai, kita dapat membagi rentang tersebut menjadi sejumlah **bin**, lalu mengganti nilai tersebut dengan nomor bin tempat nilai itu berada. Ini dapat dilakukan menggunakan metode numpy [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) . Dalam kasus ini, kita akan mengetahui dengan pasti ukuran keadaan, karena ukurannya bergantung pada jumlah bin yang kita pilih untuk diskretisasi.
   
-✅ Kita dapat menggunakan interpolasi linier untuk membawa nilai ke interval terbatas (misalnya, dari -20 sampai 20), kemudian mengubah angka menjadi bilangan bulat dengan pembulatan. Ini memberi kita kendali yang sedikit kurang pada ukuran state, terutama jika kita tidak mengetahui rentang pasti nilai input. Misalnya, dalam kasus kita 2 dari 4 nilai tidak memiliki batas atas/bawah yang pasti, yang dapat menghasilkan jumlah state yang tak hingga.
+✅ Kita dapat menggunakan interpolasi linear untuk memetakan nilai ke suatu rentang terbatas (misalnya, dari -20 hingga 20), lalu mengubah angka menjadi bilangan bulat dengan pembulatan. Cara ini memberi kita kendali yang lebih kecil atas ukuran keadaan, terutama jika kita tidak mengetahui rentang nilai masukan secara pasti. Misalnya, dalam kasus kita, 2 dari 4 nilai tidak memiliki batas atas/maupun batas bawah, sehingga jumlah keadaannya bisa tak terbatas.
 
-Dalam contoh kita, kita akan menggunakan pendekatan kedua. Seperti yang akan kamu lihat nanti, meskipun batas atas/bawah tidak terdefinisi, nilai-nilai tersebut jarang mengambil nilai di luar interval tertentu yang terbatas, sehingga state dengan nilai ekstrim akan sangat jarang.
+Dalam contoh kita, kita akan menggunakan pendekatan kedua. Seperti yang mungkin Anda perhatikan nanti, meskipun tidak memiliki batas atas/maupun bawah yang ditentukan, nilai-nilai tersebut jarang berada di luar rentang terbatas tertentu. Karena itu, keadaan dengan nilai ekstrem akan sangat jarang terjadi.
 
-1. Berikut fungsi yang akan mengambil observasi dari model kita dan menghasilkan tuple dari 4 nilai bilangan bulat: (blok kode 6)
+1. Berikut fungsi yang mengambil observasi dari model kita dan menghasilkan tuple berisi 4 nilai bilangan bulat: (blok kode 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. Mari kita juga jelajahi metode diskretisasi lain menggunakan bins: (blok kode 7)
+1. Mari kita coba juga metode diskretisasi lain menggunakan bin: (blok kode 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # interval nilai untuk setiap parameter
-    nbins = [20,20,10,10] # jumlah bin untuk setiap parameter
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. Sekarang mari jalankan simulasi singkat dan perhatikan nilai lingkungan diskrit tersebut. Silakan coba kedua `discretize` dan `discretize_bins` dan lihat apakah ada perbedaan.
+1. Sekarang mari jalankan simulasi singkat dan amati nilai lingkungan diskret tersebut. Silakan coba keduanya, `discretize` dan `discretize_bins` lihat apakah ada perbedaan.
 
-    ✅ discretize_bins mengembalikan nomor bin yang berbasis 0. Jadi untuk nilai variabel input sekitar 0, ini mengembalikan nomor dari tengah interval (10). Dalam discretize, kita tidak memperhatikan rentang nilai output, mengizinkan nilai negatif, sehingga nilai state tidak bergeser, dan 0 sesuai dengan 0. (blok kode 8)
+    ✅ discretize_bins mengembalikan nomor bin, yang dimulai dari 0. Jadi, untuk nilai variabel masukan di sekitar 0, fungsi ini mengembalikan nomor dari bagian tengah rentang (10). Dalam discretize, kita tidak membatasi rentang nilai keluaran, sehingga nilainya boleh negatif. Dengan demikian, nilai keadaan tidak digeser dan 0 tetap bersesuaian dengan 0. (blok kode 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ Batalkan komentar baris yang diawali dengan env.render jika kamu ingin melihat bagaimana lingkungan mengeksekusi. Jika tidak, kamu dapat mengeksekusinya di latar belakang, yang lebih cepat. Kita akan menggunakan eksekusi "tidak terlihat" ini selama proses Q-Learning.
+    ✅ Karena kita tidak menyertakan `render_mode`, simulasi ini berjalan tanpa antarmuka grafis di latar belakang tanpa membuka jendela, sehingga jauh lebih cepat. Berikan `render_mode="human"` ke `gym.make` jika Anda ingin melihatnya berjalan. Kita akan menggunakan mode tanpa antarmuka grafis ini selama loop pelatihan Q-Learning.
 
 ## Struktur Q-Table
 
-Dalam pelajaran sebelumnya, state adalah pasangan angka sederhana dari 0 sampai 8, sehingga mudah merepresentasikan Q-Table dengan tensor numpy berbentuk 8x8x2. Jika kita menggunakan diskretisasi bins, ukuran vektor state juga diketahui, sehingga kita dapat menggunakan pendekatan yang sama dan merepresentasikan state dengan array berbentuk 20x20x10x10x2 (di sini 2 adalah dimensi ruang aksi, dan dimensi pertama sesuai dengan jumlah bins yang kita pilih untuk masing-masing parameter dalam ruang observasi).
+Pada pelajaran sebelumnya, keadaan berupa pasangan sederhana angka dari 0 hingga 8. Karena itu, Q-Table mudah direpresentasikan sebagai tensor numpy dengan bentuk 8x8x2. Jika kita menggunakan diskretisasi bin, ukuran vektor keadaan juga diketahui, sehingga kita dapat menggunakan pendekatan yang sama dan merepresentasikan keadaan sebagai larik berbentuk 20x20x10x10x2 (di sini, 2 adalah dimensi ruang aksi, dan dimensi pertama menunjukkan jumlah bin yang kita pilih untuk setiap parameter dalam ruang observasi).
 
-Namun, terkadang dimensi tepat dari ruang observasi tidak diketahui. Dalam kasus fungsi `discretize`, kita mungkin tidak pernah yakin state kita tetap dalam batas tertentu, karena beberapa nilai asli tidak dibatasi. Oleh karena itu, kita akan menggunakan pendekatan yang sedikit berbeda dan merepresentasikan Q-Table dengan dictionary.
+Namun, terkadang dimensi pasti ruang observasi tidak diketahui. Dalam kasus fungsi `discretize` , kita mungkin tidak pernah yakin bahwa keadaan kita tetap berada dalam batas tertentu, karena beberapa nilai asal tidak memiliki batas. Jadi, kita akan menggunakan pendekatan yang sedikit berbeda dan merepresentasikan Q-Table sebagai kamus. 
 
-1. Gunakan pasangan *(state, action)* sebagai kunci dictionary, dan nilainya akan sesuai dengan entri nilai Q-Table. (blok kode 9)
+1. Gunakan pasangan *(state,action)* sebagai kunci kamus, dan nilainya akan bersesuaian dengan nilai entri Q-Table. (blok kode 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    Di sini kita juga mendefinisikan fungsi `qvalues()`, yang mengembalikan daftar nilai Q-Table untuk state tertentu yang sesuai dengan semua aksi yang mungkin. Jika entri tidak ada di Q-Table, kita akan mengembalikan 0 sebagai default.
+    Di sini kita juga mendefinisikan fungsi `qvalues()`, yang mengembalikan daftar nilai Q-Table untuk keadaan tertentu, mencakup semua aksi yang mungkin. Jika entri tidak ada dalam Q-Table, kita akan mengembalikan 0 sebagai nilai default.
 
 ## Mari mulai Q-Learning
 
-Sekarang kita siap mengajarkan Peter untuk menjaga keseimbangan!
+Sekarang kita siap mengajari Peter menjaga keseimbangan!!
 
-1. Pertama, mari kita tetapkan beberapa hyperparameter: (blok kode 10)
+1. Pertama, mari tentukan beberapa hiperparameter: (blok kode 10)
 
     ```python
-    # hiperparameter
+    # hyperparameters
     alpha = 0.3
     gamma = 0.9
     epsilon = 0.90
     ```
 
-    Di sini, `alpha` adalah **laju pembelajaran** yang menentukan sejauh mana kita harus menyesuaikan nilai Q-Table saat ini di setiap langkah. Dalam pelajaran sebelumnya kita mulai dengan 1, kemudian menurunkan `alpha` ke nilai lebih rendah selama pelatihan. Dalam contoh ini kita akan mempertahankannya konstan untuk kesederhanaan, dan kamu bisa bereksperimen dengan mengubah nilai `alpha` nanti.
+    Di sini, `alpha` adalah **laju pembelajaran** yang menentukan sejauh mana kita perlu menyesuaikan nilai Q-Table saat ini pada setiap langkah. Pada pelajaran sebelumnya, kita memulai dengan 1, lalu mengurangi `alpha` menjadi nilai yang lebih rendah selama pelatihan. Dalam contoh ini, kita akan mempertahankannya tetap konstan demi kesederhanaan. Anda dapat bereksperimen dengan menyesuaikan nilai `alpha` nanti.
 
-    `gamma` adalah **faktor diskonto** yang menunjukkan sejauh mana kita harus memprioritaskan reward masa depan dibandingkan reward saat ini.
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` adalah **faktor eksplorasi/eksploitasi** yang menentukan apakah kita harus lebih memilih eksplorasi daripada eksploitasi atau sebaliknya. Dalam algoritma kita, `epsilon` persen dari kasus akan memilih aksi berikutnya sesuai nilai Q-Table, dan sisanya akan menjalankan aksi acak. Ini memungkinkan kita menjelajahi area ruang pencarian yang belum pernah kita lihat sebelumnya.
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ Dalam hal menjaga keseimbangan - memilih tindakan acak (eksplorasi) akan bertindak seperti pukulan acak ke arah yang salah, dan tiang harus belajar cara mengembalikan keseimbangan dari "kesalahan" tersebut.
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### Memperbaiki Algoritma
+### Meningkatkan algoritme
 
-Kita juga dapat membuat dua perbaikan pada algoritma dari pelajaran sebelumnya:
+Kita juga dapat melakukan dua peningkatan pada algoritme dari pelajaran sebelumnya:
 
-- **Menghitung rata-rata reward kumulatif**, selama sejumlah simulasi. Kita akan mencetak kemajuan setiap 5000 iterasi, dan kita akan mengambil rata-rata reward kumulatif selama periode waktu tersebut. Ini berarti jika kita mendapatkan lebih dari 195 poin - kita dapat menganggap masalah berhasil diselesaikan, dengan kualitas lebih tinggi dari yang diperlukan.
+- **Menghitung reward kumulatif rata-rata**, selama sejumlah simulasi. Kita akan mencetak progres setiap 5000 episode dan menghitung rata-rata reward kumulatif untuk setiap jendela 5000 episode. Di Gymnasium, `CartPole-v1`episode dapat berlangsung hingga 500 langkah, dan ambang reward yang terdaftar adalah **475**.
   
-- **Menghitung maksimum rata-rata hasil kumulatif**, `Qmax`, dan kita akan menyimpan Q-Table yang sesuai dengan hasil tersebut. Saat kamu menjalankan pelatihan, kamu akan melihat terkadang hasil rata-ratanya mulai turun, dan kita ingin menyimpan nilai Q-Table yang sesuai dengan model terbaik yang diamati selama pelatihan.
+- **Menghitung hasil kumulatif rata-rata maksimum**, `Qmax`, lalu menyimpan salinan Q-Table yang bersesuaian dengan hasil tersebut (`Qbest`). Saat menjalankan pelatihan, Anda akan melihat bahwa terkadang hasil kumulatif rata-rata mulai menurun. Kita ingin mempertahankan nilai Q-Table yang bersesuaian dengan model terbaik yang ditemukan selama pelatihan.
 
-1. Kumpulkan semua reward kumulatif pada setiap simulasi dalam vektor `rewards` untuk plotting lebih lanjut. (blok kode  11)
+1. Kumpulkan semua reward kumulatif dari setiap simulasi dalam `rewards` vektor untuk diplot nanti. (blok kode 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
-        # == lakukan simulasi ==
-        while not done:
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
+        # == do the simulation ==
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # eksploitasi - memilih aksi sesuai dengan probabilitas Q-Table
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # eksplorasi - memilih aksi secara acak
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
-        # == Secara berkala cetak hasil dan hitung rata-rata hadiah ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+
+        # == Periodically print results and calculate average reward ==
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-Apa yang mungkin kamu perhatikan dari hasil tersebut:
+Hal-hal yang mungkin Anda perhatikan dari hasil tersebut:
 
-- **Dekat dengan tujuan kita**. Kita sangat dekat dengan mencapai tujuan mendapatkan 195 reward kumulatif selama 100+ percobaan berturut-turut, atau mungkin kita sudah mencapainya! Bahkan jika nilainya lebih kecil, kita belum tahu pasti, karena kita mengambil rata-rata selama 5000 percobaan, dan hanya 100 percobaan yang diperlukan dalam kriteria formal.
+- **Membandingkan rata-rata pelatihan dengan ambang batas**. Selama pelatihan, kita masih melakukan eksplorasi secara acak (`1 - epsilon` sepanjang waktu) dan menghitung rata-rata dari 5000 episode. Karena itu, rata-rata pelatihan bisa lebih rendah daripada hasil evaluasi kebijakan yang telah dipelajari secara greedy. Untuk memeriksa apakah kebijakan mencapai `CartPole-v1`ambang reward Gymnasium sebesar **475** (dari maksimum 500 langkah), evaluasi `Qbest` selama 100 episode independen tanpa eksplorasi.
   
-- **Reward mulai turun**. Terkadang reward mulai turun, yang berarti kita dapat "menghancurkan" nilai yang telah dipelajari dalam Q-Table dengan nilai yang membuat situasi menjadi lebih buruk.
+- **Reward mulai menurun**. Terkadang reward mulai menurun, yang berarti kita dapat "merusak" nilai-nilai yang sudah dipelajari dalam Q-Table dengan nilai yang membuat situasi menjadi lebih buruk.
 
-Pengamatan ini lebih jelas jika kita plot kemajuan pelatihan.
+Pengamatan ini terlihat lebih jelas jika kita memplot progres pelatihan.
 
-## Memplot Kemajuan Pelatihan
+## Memplot Progres Pelatihan
 
-Selama pelatihan, kita mengumpulkan nilai reward kumulatif pada setiap iterasi di vektor `rewards`. Berikut adalah bagaimana tampilannya saat kita plot terhadap nomor iterasi:
+Selama pelatihan, kita mengumpulkan nilai reward kumulatif pada setiap iterasi ke dalam `rewards` vektor. Berikut tampilannya saat diplot terhadap nomor iterasi:
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![raw  progress](../../../../translated_images/id/train_progress_raw.2adfdf2daea09c59.webp)
+![progres mentah](../../../../translated_images/id/train_progress_raw.2adfdf2daea09c59.webp)
 
-Dari grafik ini, tidak mungkin menyimpulkan apa pun, karena sifat proses pelatihan stokastik, durasi sesi pelatihan sangat bervariasi. Untuk lebih memahami grafik ini, kita dapat menghitung **rata-rata berjalan** selama serangkaian eksperimen, misalnya 100. Ini dapat dilakukan dengan mudah menggunakan `np.convolve`: (blok kode 12)
+Dari grafik ini, kita tidak dapat mengetahui apa pun, karena sifat proses pelatihan stokastik membuat durasi sesi pelatihan sangat bervariasi. Agar grafik ini lebih bermakna, kita dapat menghitung **rata-rata bergerak** selama serangkaian eksperimen, misalnya 100. Ini dapat dilakukan dengan mudah menggunakan `np.convolve`: (blok kode 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
-![training progress](../../../../translated_images/id/train_progress_runav.c71694a8fa9ab359.webp)
+![progres pelatihan](../../../../translated_images/id/train_progress_runav.c71694a8fa9ab359.webp)
 
-## Mengubah Hyperparameter
+## Memvariasikan hiperparameter
 
-Untuk membuat pembelajaran lebih stabil, masuk akal mengubah beberapa hyperparameter selama pelatihan. Secara khusus:
+Agar pembelajaran lebih stabil, sebaiknya kita menyesuaikan beberapa hiperparameter selama pelatihan. Khususnya:
 
-- **Untuk laju pembelajaran**, `alpha`, kita dapat mulai dengan nilai mendekati 1, lalu terus menurunkan parameter. Seiring waktu, kita akan mendapatkan nilai probabilitas bagus dalam Q-Table, sehingga harus menyesuaikannya sedikit, dan tidak menimpa sepenuhnya dengan nilai baru.
+- **Untuk laju pembelajaran**, `alpha`, kita dapat memulai dengan nilai yang mendekati 1, lalu terus menurunkan parameter tersebut. Seiring waktu, kita akan memperoleh nilai probabilitas yang baik di Q-Table, sehingga kita sebaiknya menyesuaikannya sedikit demi sedikit, bukan menimpanya sepenuhnya dengan nilai baru.
 
-- **Meningkatkan epsilon**. Kita mungkin ingin meningkatkan `epsilon` secara perlahan, untuk mengurangi eksplorasi dan meningkatkan eksploitasi. Mungkin masuk akal mulai dengan nilai epsilon rendah, lalu naikkan mendekati 1.
+- **Tingkatkan epsilon**. Kita mungkin ingin meningkatkan `epsilon` secara perlahan, agar lebih sedikit melakukan eksplorasi dan lebih banyak melakukan eksploitasi. Mungkin sebaiknya kita memulai dengan nilai `epsilon`yang lebih rendah, lalu menaikkannya hingga hampir 1.
 
-> **Tugas 1**: Bermain dengan nilai hyperparameter dan lihat apakah kamu bisa mencapai reward kumulatif lebih tinggi. Apakah kamu mendapat lebih dari 195?
+> **Tugas 1**: Coba berbagai nilai hiperparameter dan lihat apakah Anda dapat memperoleh reward kumulatif yang lebih tinggi. Seberapa dekat Anda bisa mencapai `CartPole-v1` ambang reward 475 (maks. 500)?
 
+> **Tugas 2**: Evaluasi kebijakan yang telah Anda latih (`Qbest`) selama 100 episode independen (dengan eksplorasi dinonaktifkan) dan periksa apakah reward rata-ratanya mencapai `CartPole-v1` ambang 475!
 
-> **Tugas 2**: Untuk menyelesaikan masalah secara formal, Anda perlu mendapatkan rata-rata hadiah 195 selama 100 kali percobaan berturut-turut. Ukur itu selama pelatihan dan pastikan bahwa Anda benar-benar telah menyelesaikan masalah!
+## Melihat hasilnya secara langsung
 
-## Melihat hasil dalam aksi
-
-Akan menarik untuk benar-benar melihat bagaimana perilaku model yang sudah dilatih. Mari kita jalankan simulasi dan ikuti strategi pemilihan aksi yang sama seperti saat pelatihan, dengan sampling sesuai distribusi probabilitas di Q-Table: (blok kode 13)
+Akan menarik untuk melihat perilaku model yang telah dilatih. Mari jalankan simulasi dan ikuti strategi pemilihan tindakan yang sama seperti saat pelatihan, dengan mengambil sampel berdasarkan distribusi probabilitas di Q-Table: (blok kode 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
-Anda harus melihat sesuatu seperti ini:
+Anda akan melihat sesuatu seperti ini:
 
-![a balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![cart-pole yang seimbang](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀Tantangan
 
-> **Tugas 3**: Di sini, kami menggunakan salinan terakhir dari Q-Table, yang mungkin bukan yang terbaik. Ingat bahwa kami telah menyimpan Q-Table dengan performa terbaik ke dalam variabel `Qbest`! Cobalah contoh yang sama dengan Q-Table berperforma terbaik dengan menyalin `Qbest` ke `Q` dan lihat apakah Anda memperhatikan perbedaannya.
+> **Tugas 3**: Di sini, kita menggunakan salinan akhir Q-Table, yang mungkin bukan yang terbaik. Ingat bahwa kita telah menyimpan Q-Table dengan kinerja terbaik ke dalam `Qbest` variabel! Coba contoh yang sama dengan Q-Table berkinerja terbaik dengan menyalin `Qbest` ke `Q` dan lihat apakah Anda menyadari perbedaannya.
 
-> **Tugas 4**: Di sini kami tidak memilih aksi terbaik pada setiap langkah, tapi sampling sesuai distribusi probabilitas yang sesuai. Apakah lebih masuk akal untuk selalu memilih aksi terbaik, dengan nilai Q-Table tertinggi? Ini bisa dilakukan dengan menggunakan fungsi `np.argmax` untuk mencari nomor aksi yang sesuai dengan nilai Q-Table tertinggi. Implementasikan strategi ini dan lihat apakah itu meningkatkan keseimbangan.
+> **Tugas 4**: Di sini, kita tidak memilih tindakan terbaik pada setiap langkah, melainkan mengambil sampel berdasarkan distribusi probabilitas yang sesuai. Apakah akan lebih masuk akal jika kita selalu memilih tindakan terbaik, dengan nilai Q-Table tertinggi? Ini dapat dilakukan dengan menggunakan `np.argmax` fungsi untuk mengetahui nomor tindakan yang sesuai dengan nilai Q-Table tertinggi. Terapkan strategi ini dan lihat apakah keseimbangannya membaik.
 
-## [Kuis pasca kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## Tugas
-[Latih sebuah Mountain Car](assignment.md)
+[Latih Mountain Car](assignment.md)
 
 ## Kesimpulan
 
-Sekarang kita telah belajar bagaimana melatih agen untuk mencapai hasil yang baik hanya dengan memberikan fungsi hadiah yang mendefinisikan keadaan permainan yang diinginkan, dan dengan memberi mereka kesempatan untuk menjelajahi ruang pencarian secara cerdas. Kita telah berhasil menerapkan algoritma Q-Learning dalam kasus lingkungan diskrit dan kontinu, tetapi dengan aksi diskrit.
+Kita telah mempelajari cara melatih agen agar memperoleh hasil yang baik hanya dengan memberinya fungsi reward yang menentukan keadaan permainan yang diinginkan, serta memberinya kesempatan untuk menjelajahi ruang pencarian secara cerdas. Kita telah berhasil menerapkan algoritme Q-Learning pada lingkungan diskret dan kontinu, tetapi dengan tindakan diskret.
 
-Penting juga mempelajari situasi dimana ruang aksi juga kontinu, dan ketika ruang observasi jauh lebih kompleks, seperti gambar dari layar permainan Atari. Dalam masalah tersebut kita sering perlu menggunakan teknik pembelajaran mesin yang lebih kuat, seperti jaringan saraf, untuk mencapai hasil yang baik. Topik yang lebih lanjut tersebut adalah subjek dari kursus AI lanjutan kami yang akan datang.
+Penting juga untuk mempelajari situasi ketika keadaan tindakan bersifat kontinu, dan ketika ruang observasi jauh lebih kompleks, seperti gambar dari layar permainan Atari. Dalam masalah seperti itu, kita sering perlu menggunakan teknik pembelajaran mesin yang lebih canggih, seperti jaringan saraf, agar dapat memperoleh hasil yang baik. Topik-topik yang lebih lanjut tersebut akan dibahas dalam kursus AI tingkat lanjut kami yang akan datang.
 
 ---
 

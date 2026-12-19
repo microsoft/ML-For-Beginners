@@ -1,6 +1,4 @@
-Ang lahat ng sketchnotes ng kurikulum ay maaaring ma-download dito.
-
-🖨 Para sa pag-print sa mataas na resolusyon, ang mga bersyong TIFF ay makikita sa [repo na ito](https://github.com/girliemac/a-picture-is-worth-a-1000-words/tree/main/ml/tiff).
+Makikita ang mga sketchnote ng kurikulum sa [repositoryo ng artist para sa mga sketnote tungkol sa machine learning](https://github.com/girliemac/a-picture-is-worth-a-1000-words/tree/main/ml).
 
 🎨 Ginawa ni: [Tomomi Imura](https://github.com/girliemac) (Twitter: [@girlie_mac](https://twitter.com/girlie_mac))
 
@@ -8,5 +6,7 @@ Ang lahat ng sketchnotes ng kurikulum ay maaaring ma-download dito.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,84 +1,99 @@
 # Mga Pagsusulit
 
-Ang mga pagsusulit na ito ay pre- at post-lecture quizzes para sa ML curriculum sa https://aka.ms/ml-beginners
+Ang mga pagsusulit na ito ay ang mga pagsusulit bago at pagkatapos ng lektura para sa kurikulum ng ML sa https://aka.ms/ml-beginners
 
-## Pag-set up ng Proyekto
+## Pagse-set up ng proyekto
 
 ```
-npm install
+npm ci
 ```
 
-### Nagko-compile at nagre-reload para sa development
+Gumamit ng Node.js 22.12 o mas bago. Ginagamit ng app ang Vue 3, Vue Router 4, Vue I18n 11,
+at Vite. Nananatili sa `dist`.
+
+### Nagko-compile at nagre-reload nang mabilis para sa development
 
 ```
 npm run serve
 ```
 
-### Nagko-compile at nagmi-minify para sa production
+### Nagko-compile at nagpapaliit ng output para sa production
 
 ```
 npm run build
 ```
 
-### Nagli-lint at nag-aayos ng mga file
+### Sinusuri ang mga file gamit ang lint
 
 ```
 npm run lint
 ```
 
+Gamitin ang `npm run lint -- --fix` upang awtomatikong maglapat ng mga pag-aayos.
+
+### Sinusuri ang data ng pagsusulit at fallback ng locale
+
+```
+npm test
+```
+
+Ginagamit ng workflow ng GitHub Actions ang Node 26.
+
 ### I-customize ang configuration
 
-Tingnan ang [Configuration Reference](https://cli.vuejs.org/config/).
+Tingnan ang [Sanggunian sa configuration ng Vite](https://vite.dev/config/). Para sa pag-deploy
+sa isang subdirectory, buuin gamit ang `npm run build -- --base=/your-path/` at i-configure
+ang iyong host para ihatid ang `index.html` para sa mga ruta sa panig ng kliyente gaya ng `/quiz/1`.
 
-Credits: Salamat sa orihinal na bersyon ng app na ito ng pagsusulit: https://github.com/arpan45/simple-quiz-vue
+Mga Pasasalamat: Salamat sa orihinal na bersyon ng quiz app na ito: https://github.com/arpan45/simple-quiz-vue
 
 ## Pag-deploy sa Azure
 
-Narito ang step-by-step na gabay para makapagsimula:
+Narito ang sunud-sunod na gabay para makapagsimula ka:
 
-1. I-fork ang isang GitHub Repository  
-Siguraduhing nasa iyong GitHub repository ang code ng iyong static web app. I-fork ang repository na ito.
+1. I-fork ang isang GitHub repository
+Tiyaking nasa iyong GitHub repository ang code ng static web app mo. I-fork ang repository na ito.
 
-2. Gumawa ng Azure Static Web App  
-- Gumawa ng [Azure account](http://azure.microsoft.com)  
-- Pumunta sa [Azure portal](https://portal.azure.com)  
-- I-click ang “Create a resource” at hanapin ang “Static Web App”.  
+2. Gumawa ng Azure Static Web App
+- Gumawa ng [Azure account](https://azure.microsoft.com/)
+- Pumunta sa [Azure portal](https://portal.azure.com) 
+- I-click ang “Create a resource” at hanapin ang “Static Web App”.
 - I-click ang “Create”.
 
-3. I-configure ang Static Web App  
-- Basics: Subscription: Piliin ang iyong Azure subscription.  
-- Resource Group: Gumawa ng bagong resource group o gumamit ng umiiral na.  
-- Name: Magbigay ng pangalan para sa iyong static web app.  
-- Region: Piliin ang rehiyon na pinakamalapit sa iyong mga user.
+3. I-configure ang Static Web App
+- Mga Pangunahing Kaalaman: Subscription: Piliin ang iyong subscription sa Azure.
+- Resource Group: Gumawa ng bagong resource group o gumamit ng dati nang isa.
+- Pangalan: Magbigay ng pangalan para sa iyong static web app.
+- Rehiyon: Piliin ang rehiyong pinakamalapit sa iyong mga user.
 
-- #### Deployment Details:  
-- Source: Piliin ang “GitHub”.  
-- GitHub Account: I-authorize ang Azure na ma-access ang iyong GitHub account.  
-- Organization: Piliin ang iyong GitHub organization.  
-- Repository: Piliin ang repository na naglalaman ng iyong static web app.  
-- Branch: Piliin ang branch na gusto mong i-deploy.
+- #### Mga Detalye ng Deployment:
+- Pinagmulan: Piliin ang “GitHub”.
+- GitHub Account: Pahintulutan ang Azure na i-access ang iyong GitHub account.
+- Organization: Piliin ang iyong organisasyon sa GitHub.
+- Repository: Piliin ang repository na naglalaman ng iyong static web app.
+- Branch: Piliin ang branch kung saan mo gustong mag-deploy.
 
-- #### Build Details:  
-- Build Presets: Piliin ang framework na ginamit sa iyong app (hal., React, Angular, Vue, atbp.).  
-- App Location: Tukuyin ang folder na naglalaman ng code ng iyong app (hal., / kung nasa root ito).  
-- API Location: Kung may API ka, tukuyin ang lokasyon nito (opsyonal).  
-- Output Location: Tukuyin ang folder kung saan nabuo ang build output (hal., build o dist).
+- #### Mga Detalye ng Build:
+- Mga Build Preset: Piliin ang framework na ginamit sa paggawa ng iyong app (hal., React, Angular, Vue, atbp.).
+- Lokasyon ng App: Tukuyin ang folder na naglalaman ng code ng iyong app (hal., / kung nasa root ito).
+- Lokasyon ng API: Kung mayroon kang API, tukuyin ang lokasyon nito (opsyonal).
+- Lokasyon ng Output: Tukuyin ang folder kung saan ginagawa ang output ng build (hal., build o dist).
 
-4. I-review at I-create  
-I-review ang iyong mga settings at i-click ang “Create”. Ise-set up ng Azure ang mga kinakailangang resources at gagawa ng GitHub Actions workflow sa iyong repository.
+4. Suriin at Gumawa
+Suriin ang iyong mga setting at i-click ang “Create”. Ise-set up ng Azure ang mga kinakailangang resource at gagawa ng workflow ng GitHub Actions sa iyong repository.
 
-5. GitHub Actions Workflow  
-Awtomatikong gagawa ang Azure ng GitHub Actions workflow file sa iyong repository (.github/workflows/azure-static-web-apps-<name>.yml). Ang workflow na ito ang magha-handle ng proseso ng build at deployment.
+5. Workflow ng GitHub Actions
+Awtomatikong gagawa ang Azure ng file ng workflow ng GitHub Actions sa iyong repository (.github/workflows/azure-static-web-apps-<name>.yml). Hahawakan ng workflow na ito ang proseso ng build at deployment.
 
-6. I-monitor ang Deployment  
-Pumunta sa “Actions” tab sa iyong GitHub repository.  
-Makikita mo ang isang workflow na tumatakbo. Ang workflow na ito ang magbuo at magde-deploy ng iyong static web app sa Azure.  
-Kapag natapos ang workflow, live na ang iyong app sa ibinigay na Azure URL.
+6. Subaybayan ang Deployment
+Pumunta sa tab na “Actions” sa iyong GitHub repository.
+Dapat may makita kang tumatakbong workflow. Bubuuin at ide-deploy ng workflow na ito ang iyong static web app sa Azure.
+Kapag nakumpleto na ang workflow, magiging live ang iyong app sa ibinigay na Azure URL.
 
-### Halimbawa ng Workflow File
+### Halimbawang Workflow File
 
-Narito ang halimbawa ng GitHub Actions workflow file:  
-name: Azure Static Web Apps CI/CD  
+Narito ang halimbawa ng maaaring hitsura ng file ng workflow ng GitHub Actions:
+name: Azure Static Web Apps CI/CD
 ```
 on:
   push:
@@ -107,11 +122,13 @@ jobs:
           output_location: "dist" #Built app content directory - optional
 ```
 
-### Karagdagang Resources  
-- [Azure Static Web Apps Documentation](https://learn.microsoft.com/azure/static-web-apps/getting-started)  
-- [GitHub Actions Documentation](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)  
+### Karagdagang Mga Mapagkukunan
+- [Dokumentasyon ng Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/getting-started)
+- [Dokumentasyon ng GitHub Actions](https://docs.github.com/actions/use-cases-and-examples/deploying/deploying-to-azure-static-web-app)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,60 +1,60 @@
-# Panimula sa Pagtataya ng Time Series
+# Panimula sa pagtataya ng seryeng pang-oras
 
-![Buod ng time series sa isang sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Buod ng seryeng pang-oras sa isang sketchnote](../../../../translated_images/tl/ml-timeseries.fb98d25f1013fc0c.webp)
 
 > Sketchnote ni [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Sa araling ito at sa susunod, matututo ka ng kaunti tungkol sa pagtataya ng time series, isang kawili-wili at mahalagang bahagi ng repertoire ng isang ML scientist na medyo hindi gaanong kilala kumpara sa ibang mga paksa. Ang pagtataya ng time series ay parang 'crystal ball': batay sa nakaraang performance ng isang variable tulad ng presyo, maaari mong hulaan ang potensyal na halaga nito sa hinaharap.
+Sa araling ito at sa susunod, matututo ka nang kaunti tungkol sa pagtataya ng seryeng pang-oras, isang kawili-wili at mahalagang bahagi ng kasanayan ng isang siyentista sa ML na hindi gaanong kilala kumpara sa ibang paksa. Para itong isang “bolang kristal”: batay sa nakaraang takbo ng isang baryabol gaya ng presyo, mahuhulaan mo ang posibleng halaga nito sa hinaharap.
 
-[![Panimula sa pagtataya ng time series](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Panimula sa pagtataya ng time series")
+[![Panimula sa pagtataya ng seryeng pang-oras](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 I-click ang imahe sa itaas para sa isang video tungkol sa pagtataya ng time series
+> 🎥 I-click ang larawan sa itaas para sa isang video tungkol sa pagtataya ng seryeng pang-oras
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang leksiyon](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Ito ay isang kapaki-pakinabang at kawili-wiling larangan na may tunay na halaga sa negosyo, dahil sa direktang aplikasyon nito sa mga problema ng pagpepresyo, imbentaryo, at mga isyu sa supply chain. Habang ang mga deep learning techniques ay nagsisimula nang gamitin upang makakuha ng mas maraming insight para sa mas mahusay na pagtataya ng performance sa hinaharap, nananatiling isang larangan ang pagtataya ng time series na lubos na naaapektuhan ng mga klasikong ML techniques.
+Isa itong kapaki-pakinabang at kawili-wiling larangan na may tunay na halaga para sa negosyo, dahil tuwiran itong magagamit sa mga usapin ng pagtatakda ng presyo, imbentaryo, at supply chain. Nagsimula nang gamitin ang mga teknik ng deep learning upang makakuha ng higit pang kaalaman at mas mahusay na mahulaan ang magiging takbo sa hinaharap, ngunit lubos pa ring nakabatay ang pagtataya ng seryeng pang-oras sa mga klasikong teknik ng ML.
 
-> Ang kapaki-pakinabang na kurikulum ng time series ng Penn State ay matatagpuan [dito](https://online.stat.psu.edu/stat510/lesson/1)
+> Makikita [dito](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Panimula
 
-Ipagpalagay na pinapanatili mo ang isang array ng mga smart parking meter na nagbibigay ng data tungkol sa kung gaano kadalas sila ginagamit at kung gaano katagal sa paglipas ng panahon.
+Ipagpalagay na namamahala ka ng hanay ng mga smart parking meter na nagbibigay ng datos tungkol sa dalas at tagal ng paggamit sa mga ito sa paglipas ng panahon.
 
-> Paano kung mahuhulaan mo, batay sa nakaraang performance ng metro, ang halaga nito sa hinaharap ayon sa mga batas ng supply at demand?
+> Paano kung mahuhulaan mo ang magiging halaga ng metro sa hinaharap batay sa nakaraang takbo nito at sa mga batas ng supply at demand?
 
-Ang tumpak na pagtataya kung kailan dapat kumilos upang makamit ang iyong layunin ay isang hamon na maaaring matugunan ng pagtataya ng time series. Hindi magiging masaya ang mga tao na singilin ng mas mataas sa abalang oras kapag naghahanap sila ng parking spot, ngunit ito ay tiyak na isang paraan upang makabuo ng kita para linisin ang mga kalsada!
+Isang hamon ang tumpak na paghula kung kailan kikilos upang makamit ang iyong layunin; makatutulong dito ang pagtataya ng seryeng pang-oras. Hindi matutuwa ang mga tao kung sisingilin sila nang mas mahal sa mga oras na matao at naghahanap sila ng paradahan, pero tiyak na paraan ito upang kumita sa paglilinis ng mga kalye!
 
-Tuklasin natin ang ilang uri ng mga algorithm ng time series at magsimula ng isang notebook upang linisin at ihanda ang ilang data. Ang data na iyong susuriin ay kinuha mula sa kumpetisyon sa pagtataya ng GEFCom2014. Binubuo ito ng 3 taon ng oras-oras na halaga ng kuryente at temperatura mula 2012 hanggang 2014. Batay sa mga makasaysayang pattern ng kuryente at temperatura, maaari mong hulaan ang mga halaga ng kuryente sa hinaharap.
+Tuklasin natin ang ilang uri ng mga algorithm para sa seryeng pang-oras at magsimula ng notebook upang linisin at ihanda ang ilang datos. Kinuha ang datos na susuriin mo mula sa paligsahan sa pagtataya ng GEFCom2014. Binubuo ito ng tatlong taon ng oras-oras na datos ng karga sa kuryente at temperatura mula 2012 hanggang 2014. Batay sa mga makasaysayang padron ng karga sa kuryente at temperatura, mahuhulaan mo ang mga halaga ng karga sa kuryente sa hinaharap.
 
-Sa halimbawang ito, matututo kang magtaya ng isang hakbang sa hinaharap, gamit lamang ang makasaysayang load data. Gayunpaman, bago magsimula, kapaki-pakinabang na maunawaan kung ano ang nangyayari sa likod ng mga eksena.
+Sa araling ito, iguguhit mo ang makasaysayang karga sa halip na gumawa ng pagtataya. Para sa simpleng pagtataya nang isang oras sa hinaharap, maaari mong gamitin ang karga sa kasalukuyang oras bilang hula mo para sa susunod na oras. Nagbibigay ito ng **batayang pagtataya**: isang payak na pagtataya na paghahambingan ng isang modelo.
 
-## Ilang mga kahulugan
+## Ilang depinisyon
 
-Kapag naririnig ang terminong 'time series', kailangan mong maunawaan ang paggamit nito sa iba't ibang konteksto.
+Kapag nakita mo ang terminong “time series,” dapat mong maunawaan ang paggamit nito sa ilang magkakaibang konteksto.
 
-🎓 **Time series**
+🎓 **Seryeng pang-oras**
 
-Sa matematika, "ang time series ay isang serye ng mga data point na naka-index (o nakalista o naka-graph) sa pagkakasunod-sunod ng oras. Kadalasan, ang time series ay isang pagkakasunod-sunod na kinuha sa magkakasunod na pantay na agwat ng oras." Isang halimbawa ng time series ay ang pang-araw-araw na closing value ng [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Ang paggamit ng mga time series plot at statistical modeling ay madalas na nakikita sa signal processing, pagtataya ng panahon, prediksyon ng lindol, at iba pang larangan kung saan nagaganap ang mga kaganapan at maaaring i-plot ang mga data point sa paglipas ng panahon.
+Sa matematika, “ang seryeng pang-oras ay isang serye ng mga punto ng datos na iniindise (o inililista o ginuguhit) ayon sa pagkakasunod-sunod ng oras. Karaniwan, ang seryeng pang-oras ay isang sunod-sunod na datos na kinukuha sa magkakasunod at magkakapantay ang agwat na mga punto sa oras.” Halimbawa ng seryeng pang-oras ang pang-araw-araw na pangwakas na halaga ng [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Madalas gamitin ang mga grap ng seryeng pang-oras at estadistikal na pagmomodelo sa pagproseso ng signal, pagtataya ng lagay ng panahon, paghula ng lindol, at iba pang larangang nagaganap ang mga pangyayari at nagagrap ang mga punto ng datos sa paglipas ng panahon.
 
-🎓 **Pagsusuri ng time series**
+🎓 **Pagsusuri ng seryeng pang-oras**
 
-Ang pagsusuri ng time series ay ang pagsusuri ng nabanggit na time series data. Ang time series data ay maaaring kumuha ng iba't ibang anyo, kabilang ang 'interrupted time series' na tumutukoy sa mga pattern sa ebolusyon ng time series bago at pagkatapos ng isang interrupting event. Ang uri ng pagsusuri na kinakailangan para sa time series ay nakadepende sa likas na katangian ng data. Ang time series data mismo ay maaaring kumuha ng anyo ng serye ng mga numero o karakter.
+Ang pagsusuri ng seryeng pang-oras ay ang pagsusuri sa nabanggit na datos ng seryeng pang-oras. Maaaring magkaroon ng iba't ibang anyo ang datos na ito, kabilang ang “interrupted time series,” na tumutukoy sa mga padron sa pagbabago ng seryeng pang-oras bago at pagkatapos ng isang nakagagambalang pangyayari. Nakabatay sa katangian ng datos ang uri ng pagsusuring kailangan para sa seryeng pang-oras. Maaaring binubuo ang datos ng seryeng pang-oras ng mga sunod-sunod na numero o karakter.
 
-Ang pagsusuri na gagawin ay gumagamit ng iba't ibang mga pamamaraan, kabilang ang frequency-domain at time-domain, linear at nonlinear, at iba pa. [Matuto pa](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) tungkol sa maraming paraan upang suriin ang ganitong uri ng data.
+Gumagamit ang pagsusuring isasagawa ng iba't ibang pamamaraan, kabilang ang frequency-domain at time-domain, linear at nonlinear, at iba pa. [Matuto pa](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) tungkol sa maraming paraan ng pagsusuri sa ganitong uri ng datos.
 
-🎓 **Pagtataya ng time series**
+🎓 **Pagtataya ng seryeng pang-oras**
 
-Ang pagtataya ng time series ay ang paggamit ng isang modelo upang hulaan ang mga halaga sa hinaharap batay sa mga pattern na ipinakita ng mga nakalap na data sa nakaraan. Bagaman posible na gumamit ng mga regression model upang suriin ang time series data, na may mga time indices bilang x variables sa isang plot, ang ganitong data ay pinakamahusay na sinusuri gamit ang mga espesyal na uri ng mga modelo.
+Ang pagtataya ng seryeng pang-oras ay paggamit ng isang modelo upang hulaan ang mga halaga sa hinaharap batay sa mga padron na ipinakita ng datos na nakalap noon. Bagama't maaaring gumamit ng mga regression model upang suriin ang datos ng seryeng pang-oras, kung saan mga indeks ng oras ang mga baryabol na x sa grap, pinakamainam na suriin ang ganitong datos gamit ang mga espesyal na uri ng modelo.
 
-Ang time series data ay isang listahan ng mga ordered observations, hindi tulad ng data na maaaring suriin ng linear regression. Ang pinaka-karaniwang modelo ay ang ARIMA, isang acronym para sa "Autoregressive Integrated Moving Average".
+Listahan ng mga obserbasyong nakaayos ayon sa pagkakasunod-sunod ang datos ng seryeng pang-oras, di-gaya ng datos na masusuri sa pamamagitan ng linear regression. Ang pinakakaraniwang uri nito ay ARIMA, daglat ng “Autoregressive Integrated Moving Average.”
 
-[ARIMA models](https://online.stat.psu.edu/stat510/lesson/1/1.1) "nag-uugnay sa kasalukuyang halaga ng isang serye sa mga nakaraang halaga at mga nakaraang prediction errors." Ang mga ito ay pinaka-angkop para sa pagsusuri ng time-domain data, kung saan ang data ay nakaayos sa paglipas ng panahon.
+[Mga ARIMA model](https://online.stat.psu.edu/stat510/Lesson01) “na nag-uugnay sa kasalukuyang halaga ng isang serye sa mga nakaraang halaga at mga dating error sa pagtataya.” Pinakaangkop ang mga ito sa pagsusuri ng datos na time-domain, kung saan nakaayos ang datos ayon sa panahon.
 
-> Mayroong ilang mga uri ng ARIMA models, na maaari mong matutunan [dito](https://people.duke.edu/~rnau/411arim.htm) at na iyong matutuklasan sa susunod na aralin.
+> May ilang uri ng ARIMA model na maaari mong matutuhan [dito](https://people.duke.edu/~rnau/411arim.htm) at tatalakayin mo sa susunod na aralin.
 
-Sa susunod na aralin, gagawa ka ng isang ARIMA model gamit ang [Univariate Time Series](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), na nakatuon sa isang variable na nagbabago ng halaga nito sa paglipas ng panahon. Isang halimbawa ng ganitong uri ng data ay [ang dataset na ito](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) na nagtatala ng buwanang konsentrasyon ng CO2 sa Mauna Loa Observatory:
+Sa susunod na aralin, gagawa ka ng ARIMA model gamit ang [Univariate Time Series](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), na nakatuon sa iisang baryabol na nagbabago ang halaga sa paglipas ng panahon. Halimbawa ng ganitong uri ng datos ang [dataset na ito](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) na nagtatala ng buwanang konsentrasyon ng CO2 sa Mauna Loa Observatory:
 
-|  CO2   | YearMonth | Year  | Month |
+|  CO2   | TaonBuwan | Taon  | Buwan |
 | :----: | :-------: | :---: | :---: |
 | 330.62 |  1975.04  | 1975  |   1   |
 | 331.40 |  1975.13  | 1975  |   2   |
@@ -69,51 +69,51 @@ Sa susunod na aralin, gagawa ka ng isang ARIMA model gamit ang [Univariate Time 
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Tukuyin ang variable na nagbabago sa paglipas ng panahon sa dataset na ito.
+✅ Tukuyin ang baryabol na nagbabago sa paglipas ng panahon sa dataset na ito
 
-## Mga Katangian ng Time Series Data na Dapat Isaalang-alang
+## Mga katangian ng datos ng seryeng pang-oras na dapat isaalang-alang
 
-Kapag tinitingnan ang time series data, maaaring mapansin mo na mayroon itong [mga tiyak na katangian](https://online.stat.psu.edu/stat510/lesson/1/1.1) na kailangan mong isaalang-alang at bawasan upang mas maunawaan ang mga pattern nito. Kung ituturing mo ang time series data bilang potensyal na nagbibigay ng 'signal' na nais mong suriin, ang mga katangiang ito ay maaaring ituring bilang 'ingay'. Kadalasan, kailangan mong bawasan ang 'ingay' na ito sa pamamagitan ng pag-offset ng ilan sa mga katangiang ito gamit ang ilang mga statistical techniques.
+Kapag tiningnan mo ang datos ng seryeng pang-oras, maaaring mapansin mong mayroon itong [ilang partikular na katangian](https://online.stat.psu.edu/stat510/Lesson01) na kailangan mong isaalang-alang at tugunan upang mas maunawaan ang mga padron nito. Kung ituturing mo ang datos ng seryeng pang-oras bilang posibleng “signal” na nais mong suriin, maituturing na “ingay” ang mga katangiang ito. Kadalasan, kakailanganin mong bawasan ang “ingay” na ito sa pamamagitan ng pagtugon sa ilan sa mga katangiang ito gamit ang mga estadistikal na teknik.
 
-Narito ang ilang mga konsepto na dapat mong malaman upang magamit ang time series:
+Narito ang ilang konseptong dapat mong malaman upang makapagtrabaho sa seryeng pang-oras:
 
-🎓 **Mga Trend**
+🎓 **Mga trend**
 
-Ang mga trend ay tinutukoy bilang mga nasusukat na pagtaas at pagbaba sa paglipas ng panahon. [Magbasa pa](https://machinelearningmastery.com/time-series-trends-in-python). Sa konteksto ng time series, ito ay tungkol sa kung paano gamitin at, kung kinakailangan, alisin ang mga trend mula sa iyong time series.
+Ang mga trend ay mga masusukat na pagtaas at pagbaba sa paglipas ng panahon. [Magbasa pa](https://machinelearningmastery.com/time-series-trends-in-python). Sa konteksto ng seryeng pang-oras, tungkol ito sa kung paano gamitin at, kung kinakailangan, alisin ang mga trend sa iyong seryeng pang-oras.
 
-🎓 **[Seasonality](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
+🎓 **[Pamanahon](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Ang seasonality ay tinutukoy bilang mga periodic fluctuations, tulad ng holiday rushes na maaaring makaapekto sa benta, halimbawa. [Tingnan](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) kung paano ipinapakita ng iba't ibang uri ng mga plot ang seasonality sa data.
+Ang pamanahon ay mga panaka-nakang pagbabago, gaya ng dagsa ng mga mamimili tuwing kapaskuhan na maaaring makaapekto sa benta. [Tingnan](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) kung paano ipinakikita ng iba't ibang uri ng grap ang pamanahon sa datos.
 
-🎓 **Mga Outlier**
+🎓 **Mga outlier**
 
-Ang mga outlier ay malayo sa karaniwang variance ng data.
+Malayo ang mga outlier sa karaniwang baryasyon ng datos.
 
-🎓 **Long-run cycle**
+🎓 **Pangmatagalang siklo**
 
-Maliban sa seasonality, maaaring magpakita ang data ng long-run cycle tulad ng isang economic down-turn na tumatagal ng higit sa isang taon.
+Hiwalay sa pamanahon, maaaring magpakita ang datos ng pangmatagalang siklo, gaya ng pagbagsak ng ekonomiya na tumatagal nang mahigit isang taon.
 
-🎓 **Constant variance**
+🎓 **Palagiang baryasyon**
 
-Sa paglipas ng panahon, ang ilang data ay nagpapakita ng constant fluctuations, tulad ng paggamit ng enerhiya sa araw at gabi.
+Sa paglipas ng panahon, may datos na nagpapakita ng palagiang pagbabagu-bago, gaya ng paggamit ng enerhiya sa araw at gabi.
 
-🎓 **Abrupt changes**
+🎓 **Biglaang pagbabago**
 
-Ang data ay maaaring magpakita ng biglaang pagbabago na maaaring mangailangan ng karagdagang pagsusuri. Halimbawa, ang biglaang pagsasara ng mga negosyo dahil sa COVID ay nagdulot ng mga pagbabago sa data.
+Maaaring magpakita ang datos ng biglaang pagbabago na nangangailangan ng higit pang pagsusuri. Halimbawa, nagdulot ng mga pagbabago sa datos ang biglaang pagsasara ng mga negosyo dahil sa COVID.
 
-✅ Narito ang isang [sample time series plot](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) na nagpapakita ng pang-araw-araw na paggastos ng in-game currency sa loob ng ilang taon. Maaari mo bang tukuyin ang alinman sa mga katangiang nakalista sa itaas sa data na ito?
+✅ Narito ang isang [halimbawang grap ng seryeng pang-oras](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) na nagpapakita ng ginastos na salaping panglaro bawat araw sa loob ng ilang taon. Matutukoy mo ba sa datos na ito ang alinman sa mga katangiang nakalista sa itaas?
 
-![In-game currency spend](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Paggastos ng salaping panglaro](../../../../translated_images/tl/currency.e7429812bfc8c608.webp)
 
-## Ehersisyo - Pagsisimula sa Data ng Paggamit ng Kuryente
+## Ehersisyo - pagsisimula sa datos ng paggamit ng kuryente
 
-Magsimula tayo sa paggawa ng isang time series model upang hulaan ang paggamit ng kuryente sa hinaharap batay sa nakaraang paggamit.
+Hanapin natin ang mga padron sa nagdaang paggamit ng kuryente na maaaring makatulong sa paghula sa paggamit nito sa hinaharap.
 
-> Ang data sa halimbawang ito ay kinuha mula sa kumpetisyon sa pagtataya ng GEFCom2014. Binubuo ito ng 3 taon ng oras-oras na halaga ng kuryente at temperatura mula 2012 hanggang 2014.
+> Kinuha ang datos sa halimbawang ito mula sa paligsahan sa pagtataya ng GEFCom2014. Binubuo ito ng tatlong taon ng oras-oras na datos ng karga sa kuryente at temperatura mula 2012 hanggang 2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli at Rob J. Hyndman, "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond", International Journal of Forecasting, vol.32, no.3, pp 896-913, July-September, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli at Rob J. Hyndman, “Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond”, International Journal of Forecasting, tomo 32, blg. 3, pp 896-913, Hulyo-Setyembre, 2016.
 
-1. Sa folder na `working` ng araling ito, buksan ang file na _notebook.ipynb_. Magsimula sa pagdaragdag ng mga library na makakatulong sa iyo na mag-load at mag-visualize ng data.
+1. Sa `working` folder ng araling ito, buksan ang _notebook.ipynb_ file. Magsimula sa pagdaragdag ng mga library na tutulong sa pagkarga at pagguniguni ng datos
 
     ```python
     import os
@@ -122,9 +122,9 @@ Magsimula tayo sa paggawa ng isang time series model upang hulaan ang paggamit n
     %matplotlib inline
     ```
 
-    Tandaan, ginagamit mo ang mga file mula sa kasamang `common` folder na nagse-set up ng iyong environment at humahawak sa pag-download ng data.
+    Paalala: ginagamit mo ang mga file mula sa kasamang `common` folder na nagse-set up ng iyong kapaligiran at namamahala sa pag-download ng datos.
 
-2. Susunod, suriin ang data bilang isang dataframe sa pamamagitan ng pagtawag sa `load_data()` at `head()`:
+2. Susunod, suriin ang datos bilang dataframe sa pamamagitan ng pagtawag sa `load_data()` at `head()`:
 
     ```python
     data_dir = './data'
@@ -132,7 +132,7 @@ Magsimula tayo sa paggawa ng isang time series model upang hulaan ang paggamit n
     energy.head()
     ```
 
-    Makikita mo na mayroong dalawang column na kumakatawan sa petsa at load:
+    Makikita mong may dalawang kolum na kumakatawan sa petsa at karga:
 
     |                     |  load  |
     | :-----------------: | :----: |
@@ -142,7 +142,7 @@ Magsimula tayo sa paggawa ng isang time series model upang hulaan ang paggamit n
     | 2012-01-01 03:00:00 | 2402.0 |
     | 2012-01-01 04:00:00 | 2403.0 |
 
-3. Ngayon, i-plot ang data sa pamamagitan ng pagtawag sa `plot()`:
+3. Ngayon, iguhit ang datos sa pamamagitan ng pagtawag sa `plot()`:
 
     ```python
     energy.plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -151,9 +151,9 @@ Magsimula tayo sa paggawa ng isang time series model upang hulaan ang paggamit n
     plt.show()
     ```
 
-    ![energy plot](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![grap ng enerhiya](../../../../translated_images/tl/energy-plot.5fdac3f397a910bc.webp)
 
-4. Ngayon, i-plot ang unang linggo ng Hulyo 2014, sa pamamagitan ng pagbibigay nito bilang input sa `energy` sa pattern na `[mula sa petsa]: [hanggang petsa]`:
+4. Ngayon, iguhit ang unang linggo ng Hulyo 2014 sa pamamagitan ng pagbibigay nito bilang input sa `energy` sa `[from date]: [to date]` padron:
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,29 +162,31 @@ Magsimula tayo sa paggawa ng isang time series model upang hulaan ang paggamit n
     plt.show()
     ```
 
-    ![july](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![Hulyo](../../../../translated_images/tl/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Isang magandang plot! Tingnan ang mga plot na ito at suriin kung maaari mong matukoy ang alinman sa mga katangiang nakalista sa itaas. Ano ang maaari nating masabi sa pamamagitan ng pag-visualize ng data?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-Sa susunod na aralin, gagawa ka ng isang ARIMA model upang lumikha ng ilang mga forecast.
-
----
-
-## 🚀Hamunin
-
-Gumawa ng listahan ng lahat ng mga industriya at larangan ng pag-aaral na sa tingin mo ay makikinabang mula sa pagtataya ng time series. Maaari ka bang mag-isip ng aplikasyon ng mga teknik na ito sa sining? Sa Econometrics? Ekolohiya? Retail? Industriya? Pananalapi? Saan pa?
-
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
-
-## Review at Pag-aaral ng Sarili
-
-Bagaman hindi natin ito tatalakayin dito, ang mga neural network ay minsan ginagamit upang mapahusay ang mga klasikong pamamaraan ng pagtataya ng time series. Magbasa pa tungkol dito [sa artikulong ito](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
-
-## Takdang-Aralin
-
-[Mag-visualize ng mas maraming time series](assignment.md)
+Sa susunod na aralin, gagawa ka ng ARIMA model upang makalikha ng ilang pagtataya.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+## 🚀Hamon
+
+Gumawa ng listahan ng lahat ng industriya at larangang maiisip mong makikinabang sa pagtataya ng seryeng pang-oras. May naiisip ka bang aplikasyon ng mga teknik na ito sa sining? Sa ekonometriya? Ekolohiya? Pagtitingi? Industriya? Pananalapi? Saan pa?
+
+## [Pagsusulit pagkatapos ng leksiyon](https://ff-quizzes.netlify.app/en/ml/quiz/42)
+
+## Pagbabalik-aral at sariling pag-aaral
+
+Bagama't hindi natin tatalakayin dito, minsan ay ginagamit ang mga neural network upang pahusayin ang mga klasikong pamamaraan ng pagtataya ng seryeng pang-oras. Magbasa pa tungkol sa mga ito [sa artikulong ito](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+
+## Takdang-aralin
+
+[Gumuniguni pa ng ilang seryeng pang-oras](assignment.md)
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

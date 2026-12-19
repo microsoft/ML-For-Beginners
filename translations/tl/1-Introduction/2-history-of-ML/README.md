@@ -1,147 +1,147 @@
 # Kasaysayan ng machine learning
 
-![Buod ng Kasaysayan ng machine learning sa isang sketchnote](../../../../translated_images/tl/ml-history.a1bdfd4ce1f464d9.webp)
+![Buod ng kasaysayan ng machine learning sa isang sketchnote](../../../../translated_images/tl/ml-history.a1bdfd4ce1f464d9.webp)
 > Sketchnote ni [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-## [Pre-lektura na pagsusulit](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/3)
 
 ---
 
-[![ML para sa mga baguhan - Kasaysayan ng Machine Learning](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML para sa mga baguhan - Kasaysayan ng Machine Learning")
+[![Machine learning para sa mga nagsisimula - Kasaysayan ng Machine Learning](https://img.youtube.com/vi/N6wxM4wZ7V0/0.jpg)](https://youtu.be/N6wxM4wZ7V0 "ML for beginners - History of Machine Learning")
 
-> 🎥 I-click ang larawan sa itaas para sa isang maikling video na tumatalakay sa leksyong ito.
+> 🎥 I-click ang larawan sa itaas para sa maikling bidyo na tumatalakay sa araling ito.
 
-Sa leksyon na ito, tatalakayin natin ang mga pangunahing milestones sa kasaysayan ng machine learning at artificial intelligence.
+Sa araling ito, tatalakayin natin ang mahahalagang yugto sa kasaysayan ng machine learning at artificial intelligence.
 
-Ang kasaysayan ng artificial intelligence (AI) bilang isang larangan ay magkaugnay sa kasaysayan ng machine learning, dahil ang mga algorithm at pag-unlad sa komputasyon na sumusuporta sa ML ay nakaambag sa pagbuo ng AI. Magandang tandaan na, habang ang mga larangang ito bilang hiwalay na mga lugar ng pagsisiyasat ay nagsimulang maging malinaw noong 1950s, mga mahahalagang [algorithmic, statistical, mathematical, computational at technical na pagtuklas](https://wikipedia.org/wiki/Timeline_of_machine_learning) ay nauna at sumalubong sa panahong iyon. Sa katunayan, ang mga tao ay nag-iisip tungkol sa mga tanong na ito sa loob ng [daang taon](https://wikipedia.org/wiki/History_of_artificial_intelligence): tinalakay sa artikulong ito ang mga makasaysayang intelektwal na pundasyon ng ideya ng 'nagmumuni-muni na makina.'
-
----
-## Mga kilalang pagtuklas
-
-- 1763, 1812 [Teorema ni Bayes](https://wikipedia.org/wiki/Bayes%27_theorem) at ang mga nauna nito. Ang teoremang ito at ang mga aplikasyon nito ang pundasyon ng inference, na naglalarawan ng posibilidad ng isang pangyayari batay sa naunang kaalaman.
-- 1805 [Teorya ng Least Square](https://wikipedia.org/wiki/Least_squares) ng Pranses na matematiko na si Adrien-Marie Legendre. Ang teoryang ito, na matututuhan mo sa ating yunit ng Regression, ay tumutulong sa pag-angkop ng datos.
-- 1913 [Markov Chains](https://wikipedia.org/wiki/Markov_chain), na ipinangalan sa Ruso na matematiko na si Andrey Markov, ay ginagamit upang ilarawan ang magkakasunod na posibleng pangyayari batay sa nakaraang estado.
-- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) ay isang uri ng linear classifier na nilikha ng Amerikanong sikologo na si Frank Rosenblatt na nagsilbing pundasyon sa pag-unlad ng deep learning.
+Ang kasaysayan ng artificial intelligence (AI) bilang isang larangan ay magkaugnay sa kasaysayan ng machine learning, dahil nag-ambag sa pag-unlad ng AI ang mga algorithm at pagsulong sa komputasyon na siyang saligan ng ML. Mahalagang tandaan na bagaman nagsimulang malinaw na mabuo bilang magkakahiwalay na larangan ng pag-aaral ang mga larangang ito noong dekada 1950, marami nang mahahalagang [natuklasang pang-algorithm, pang-estadistika, pangmatematika, pangkomputasyon at teknikal](https://wikipedia.org/wiki/Timeline_of_machine_learning) bago at kasabay ng panahong ito. Sa katunayan, pinag-iisipan na ng mga tao ang mga tanong na ito sa loob ng [daan-daang taon](https://wikipedia.org/wiki/History_of_artificial_intelligence): tinatalakay ng artikulong ito ang mga makasaysayang intelektuwal na saligan ng ideya ng isang “makinang nag-iisip.”
 
 ---
+## Mahahalagang tuklas
 
-- 1967 [Nearest Neighbor](https://wikipedia.org/wiki/Nearest_neighbor) ay isang algorithm na orihinal na dinisenyo para sa pagsasaayos ng mga ruta. Sa konteksto ng ML, ginagamit ito upang matukoy ang mga pattern.
-- 1970 [Backpropagation](https://wikipedia.org/wiki/Backpropagation) ay ginagamit upang sanayin ang mga [feedforward neural networks](https://wikipedia.org/wiki/Feedforward_neural_network).
-- 1982 [Recurrent Neural Networks](https://wikipedia.org/wiki/Recurrent_neural_network) ay mga artipisyal na neural networks na hinango mula sa feedforward neural networks na lumilikha ng temporal na mga grap.
+- 1763, 1812 [Teorema ni Bayes](https://wikipedia.org/wiki/Bayes%27_theorem) at mga nauna rito. Pinagbabatayan ng teoremang ito at ng mga aplikasyon nito ang paghihinuha; inilalarawan nito ang posibilidad na mangyari ang isang kaganapan batay sa dating kaalaman.
+- 1805 [Teorya ng Least Squares](https://wikipedia.org/wiki/Least_squares) na binuo ng Pranses na matematikong si Adrien-Marie Legendre. Nakakatulong ang teoryang ito sa pag-aangkop ng datos; matututuhan mo ito sa yunit natin tungkol sa Regression.
+- 1913 [Mga Kadena ni Markov](https://wikipedia.org/wiki/Markov_chain), na ipinangalan sa matematikong Ruso na si Andrey Markov, ay ginagamit upang ilarawan ang pagkakasunod-sunod ng mga posibleng kaganapan batay sa naunang estado.
+- 1957 [Perceptron](https://wikipedia.org/wiki/Perceptron) ay isang uri ng linear classifier na inimbento ng Amerikanong sikologong si Frank Rosenblatt, at naging saligan ng mga pagsulong sa deep learning.
 
-✅ Magsaliksik nang kaunti. Anong iba pang mga petsa ang kapansin-pansin bilang mahalaga sa kasaysayan ng ML at AI?
+---
+
+- 1967 [Pinakamalapit na Kapitbahay](https://wikipedia.org/wiki/Nearest_neighbor) ay isang algorithm na orihinal na idinisenyo upang magmapa ng mga ruta. Sa konteksto ng ML, ginagamit ito upang tumukoy ng mga padron.
+- 1970 [Backpropagation](https://wikipedia.org/wiki/Backpropagation) ay ginagamit upang sanayin ang [mga feedforward neural network](https://wikipedia.org/wiki/Feedforward_neural_network).
+- 1982 [Mga Recurrent Neural Network](https://wikipedia.org/wiki/Recurrent_neural_network) ay mga artificial neural network na hinango sa mga feedforward neural network at lumilikha ng mga temporal na graph.
+
+✅ Magsaliksik nang kaunti. Anu-ano pang petsa ang namumukod-tangi bilang mahahalagang yugto sa kasaysayan ng ML at AI?
 
 ---
 ## 1950: Mga makinang nag-iisip
 
-Si Alan Turing, isang tunay na kahanga-hangang tao na pinili [ng publiko noong 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) bilang pinakamahalagang siyentipiko ng ika-20 siglo, ay kinikilala sa pagtulong sa paglalatag ng pundasyon para sa konsepto ng 'makinang maaaring mag-isip.' Nakipaglaban siya sa mga nagtatalo at sa kanyang sariling pangangailangan para sa ebidensyang empirikal ng konseptong ito sa pamamagitan ng paglikha ng [Turing Test](https://www.bbc.com/news/technology-18475646), na iyong susuriin sa mga leksyon ng NLP.
+Si Alan Turing, isang tunay na kahanga-hangang tao na binoto ng publiko bilang [pinakadakilang siyentipiko noong ika-20 siglo noong 2019](https://wikipedia.org/wiki/Icons:_The_Greatest_Person_of_the_20th_Century) ay kinikilalang tumulong maglatag ng pundasyon para sa konsepto ng “makinang kayang mag-isip.” Hinarap niya ang mga tutol at ang sarili niyang pangangailangan ng empirikal na ebidensiya para sa konseptong ito, at bahagi nito ang paglikha niya sa [Pagsubok ni Turing](https://www.bbc.com/news/technology-18475646), na tatalakayin mo sa mga aralin natin tungkol sa NLP.
 
 ---
-## 1956: Dartmouth Summer Research Project
+## 1956: Proyektong Pananaliksik sa Tag-init ng Dartmouth
 
-"Ang Dartmouth Summer Research Project sa artificial intelligence ay isang mahalagang kaganapan para sa artificial intelligence bilang isang larangan," at dito nilikha ang terminong 'artificial intelligence' ([pinagmulan](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
+“Isang mahalagang pangyayari para sa artificial intelligence bilang isang larangan ang Proyektong Pananaliksik sa Tag-init ng Dartmouth tungkol sa artificial intelligence,” at dito nabuo ang katawagang “artificial intelligence” ([pinagmulan](https://250.dartmouth.edu/highlights/artificial-intelligence-ai-coined-dartmouth)).
 
-> Ang bawat aspeto ng pagkatuto o anumang iba pang katangian ng katalinuhan ay maaaring ganap na mailarawan nang eksakto upang ang isang makina ay magawa upang gayahin ito.
-
----
-
-Ang nanguna sa pananaliksik, propesor ng matematika na si John McCarthy, ay umaasa na "magpatuloy batay sa haka-haka na ang bawat aspeto ng pagkatuto o anumang iba pang katangian ng katalinuhan ay maaaring ganap na mailarawan nang eksakto upang ang isang makina ay magawa upang gayahin ito." Kabilang sa mga kalahok ay ang isa pang kilalang tao sa larangan, si Marvin Minsky.
-
-Ang workshop ay kinilala sa pagsisimula at pagpapasigla ng ilang mga talakayan kabilang ang "pag-usbong ng mga simbolikong pamamaraan, mga sistemang nakatuon sa limitadong mga domain (maagang mga expert system), at mga deductive systems laban sa inductive systems." ([pinagmulan](https://wikipedia.org/wiki/Dartmouth_workshop)).
-
----
-## 1956 - 1974: "Ang gintong mga taon"
-
-Mula 1950s hanggang kalagitnaan ng '70s, mataas ang pag-asa na malulutas ng AI ang maraming problema. Noong 1967, sinabi ni Marvin Minsky nang may kumpiyansa na "Sa loob ng isang henerasyon ... ang problema ng paglikha ng 'artificial intelligence' ay malaki nang malulutas." (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
-
-Yumabong ang pananaliksik sa natural language processing, pinino at pinalakas ang paghahanap, at nilikha ang konsepto ng 'micro-worlds,' kung saan natatapos ang mga simpleng gawain gamit ang mga direktang tagubiling ginagamit ang ordinaryong wika.
+> Sa prinsipyo, maaaring ilarawan nang napakatiyak ang bawat aspekto ng pagkatuto o anumang iba pang katangian ng katalinuhan, upang magawa ng isang makina na gayahin ito.
 
 ---
 
-Magandang pinondohan ang pananaliksik ng mga ahensiya ng gobyerno, may mga pag-unlad sa komputasyon at mga algorithm, at nakabuo ng mga prototype ng matatalinong makina. Ilan sa mga makinaryang ito ay:
+Umaasa ang pinuno ng pananaliksik na si John McCarthy, isang propesor ng matematika, “na magpatuloy batay sa palagay na maaaring ilarawan nang napakatiyak ang bawat aspekto ng pagkatuto o anumang iba pang katangian ng katalinuhan, upang magawa ng isang makina na gayahin ito.” Kabilang sa mga kalahok ang isa pang tanyag na tao sa larangan, si Marvin Minsky.
 
-* [Shakey the robot](https://wikipedia.org/wiki/Shakey_the_robot), na kayang magmaniobra at magpasya kung paano tutuparin ang mga gawain nang 'matatalino'.
+Kinikilalang nagpasimula at nagpasigla ang workshop ng ilang talakayan, kabilang ang “pag-usbong ng mga simbolikong pamamaraan, mga sistemang nakatuon sa limitadong mga larangan (mga naunang expert system), at mga sistemang deduktibo laban sa mga sistemang induktibo.” ([pinagmulan](https://wikipedia.org/wiki/Dartmouth_workshop)).
 
-    ![Shakey, isang matalinong robot](../../../../translated_images/tl/shakey.4dc17819c447c05b.webp)
-    > Shakey noong 1972
+---
+## 1956 - 1974: “Mga ginintuang taon”
+
+Mula dekada 1950 hanggang kalagitnaan ng dekada 1970, mataas ang optimismo at pag-asang kayang lutasin ng AI ang maraming problema. Noong 1967, buong tiwalang sinabi ni Marvin Minsky na “Sa loob ng isang henerasyon ... lubos nang malulutas ang problema ng paglikha ng ‘artificial intelligence.’” (Minsky, Marvin (1967), Computation: Finite and Infinite Machines, Englewood Cliffs, N.J.: Prentice-Hall)
+
+Sumigla ang pananaliksik sa natural language processing, pinahusay at pinalakas ang paghahanap, at nabuo ang konsepto ng “mga mikromundo,” kung saan isinasagawa ang mga simpleng gawain gamit ang mga tagubiling nasa payak na wika.
 
 ---
 
-* Eliza, isang maagang 'chatterbot', ay kayang makipag-usap sa mga tao at kumilos bilang isang primitibong 'terapista'. Malalaman mo ang higit pa tungkol kay Eliza sa mga leksyon sa NLP.
+Malaki ang pondong inilaan ng mga ahensiya ng pamahalaan sa pananaliksik, sumulong ang komputasyon at mga algorithm, at gumawa ng mga prototype ng matatalinong makina. Kabilang sa mga makinang ito ang:
+
+* [Robot na Shakey](https://wikipedia.org/wiki/Shakey_the_robot), na kayang gumalaw at magpasya kung paano “matalinong” isasagawa ang mga gawain.
+
+    ![Si Shakey, isang matalinong robot](../../../../translated_images/tl/shakey.4dc17819c447c05b.webp)
+    > Si Shakey noong 1972
+
+---
+
+* Nakakakuwentuhan ni Eliza, isang naunang “chatterbot,” ang mga tao at kumikilos ito na parang payak na “therapist.” Matututuhan mo pa ang tungkol kay Eliza sa mga aralin natin tungkol sa NLP.
 
     ![Eliza, isang bot](../../../../translated_images/tl/eliza.84397454cda9559b.webp)
-    > Isang bersyon ng Eliza, isang chatbot
+    > Isang bersiyon ng Eliza, isang chatbot
 
 ---
 
-* Ang "Blocks world" ay isang halimbawa ng micro-world kung saan maaaring itambak at ayusin ang mga bloke, at mga eksperimento sa pagtuturo sa mga makina na gumawa ng mga desisyon ay maaaring subukan. Ang mga pag-unlad na ginawa gamit ang mga aklatan tulad ng [SHRDLU](https://wikipedia.org/wiki/SHRDLU) ay nagpasulong ng language processing.
+* Halimbawa ng mikromundo ang “mundo ng mga bloke,” kung saan maaaring patung-patungin at pagbukud-bukurin ang mga bloke, at masubukan ang mga eksperimento sa pagtuturo sa mga makina na magpasya. Nakatulong ang mga pagsulong na ginawa gamit ang mga library tulad ng [SHRDLU](https://wikipedia.org/wiki/SHRDLU) upang mapasulong ang pagproseso ng wika.
 
-    [![blocks world with SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
+    [![Mundo ng mga bloke gamit ang SHRDLU](https://img.youtube.com/vi/QAJz4YKUwqw/0.jpg)](https://www.youtube.com/watch?v=QAJz4YKUwqw "blocks world with SHRDLU")
 
-    > 🎥 I-click ang larawan sa itaas para sa isang video: Blocks world with SHRDLU
-
----
-## 1974 - 1980: "AI Winter"
-
-Sa kalagitnaan ng 1970s, naging malinaw na ang kahirapan sa paggawa ng 'matatalinong makina' ay naibawas nang malaki at ang pangako nito, dahil sa limitadong lakas-kompyut, ay na-exaggerate. Mga pondo ay humina at bumagal ang kumpiyansa sa larangan. Ilang isyung nakaapekto sa kumpiyansa ay:
----
-- **Mga limitasyon**. Napakaliit ng compute power.
-- **Combinatorial explosion**. Ang dami ng mga parameter na kailangang sanayin ay lumaki nang eksponensyal habang mas maraming inaasahan mula sa mga kompyuter, nang walang kasabay na pag-unlad ng compute power at kakayahan.
-- **Kakulangan ng datos**. May kakulangan sa datos na pumigil sa proseso ng pagsusuri, pagbuo, at pagpapahusay ng mga algorithm.
-- **Tama ba ang mga tanong na tinatanong natin?**. Ang mismong mga tanong na tinatanong ay sinimulang kuwestiyunin. Nagsimulang makatanggap ng kritisismo ang mga mananaliksik tungkol sa kanilang mga pamamaraan:
-  - Ang Turing tests ay nakatakdang pagdudahan sa pamamagitan ng, bukod sa iba pang mga ideya, ang 'chinese room theory' na nagsasabing, "ang pagprograma ng digital na kompyuter ay maaaring magmukhang nakaintindi ng wika ngunit hindi makagawa ng tunay na pag-unawa." ([pinagmulan](https://plato.stanford.edu/entries/chinese-room/))
-  - Ang etika ng pagpapakilala ng mga artipisyal na intelihensiya tulad ng "terapistang" ELIZA sa lipunan ay hinamon.
+    > 🎥 I-click ang larawan sa itaas para sa bidyo: Mundo ng mga bloke gamit ang SHRDLU
 
 ---
+## 1974 - 1980: “Taglamig ng AI”
 
-Kasabay nito, nagsimulang mabuo ang iba't ibang mga paaralan ng pananaw sa AI. Naitatag ang dikotomya sa pagitan ng ["scruffy" vs. "neat AI"](https://wikipedia.org/wiki/Neats_and_scruffies) na mga pamamaraan. Ang mga _Scruffy_ na laborator ay nag-aayos ng mga programa nang maraming oras hanggang makamit ang nais na resulta. Ang mga _Neat_ na laborator ay "nakatuon sa lohika at pormal na paglutas ng problema." Ang ELIZA at SHRDLU ay kilalang _scruffy_ na mga sistema. Noong 1980s, habang lumitaw ang pangangailangan na gawing reproducible ang mga ML system, unti-unting nanguna ang _neat_ na pamamaraan dahil mas malinaw ang mga resulta nito.
+Pagsapit ng kalagitnaan ng dekada 1970, naging malinaw na minamaliit ang pagiging masalimuot ng paglikha ng “mga matatalinong makina” at pinalalaki ang mga ipinangakong kakayahan ng mga ito, batay sa magagamit na lakas ng komputasyon. Natuyo ang pondo at humina ang tiwala sa larangan. Kabilang sa mga isyung nagpahina sa tiwala ang:
+---
+- **Mga limitasyon**. Masyadong limitado ang lakas ng komputasyon.
+- **Pagsabog ng kombinasyon**. Lalong dumami nang husto ang mga parameter na kailangang sanayin habang dumarami ang hinihingi sa mga computer, ngunit hindi sumabay dito ang paglago ng lakas at kakayahan ng komputasyon.
+- **Kakulangan ng datos**. Kulang ang datos, kaya nahadlangan ang proseso ng pagsubok, pagbuo at pagpino ng mga algorithm.
+- **Tama ba ang mga tanong na itinatanong natin?**. Nagsimulang kuwestiyunin ang mismong mga tanong na itinatanong. Nagsimulang makatanggap ng puna ang mga mananaliksik tungkol sa kanilang mga pamamaraan:
+  - Kinuwestiyon ang mga pagsubok ni Turing, bukod sa iba pang paraan, sa pamamagitan ng “teorya ng silid na Tsino,” na nagsasabing “maaaring magmukhang nakauunawa ng wika ang isang digital computer kapag naprograma ito, ngunit hindi ito makalilikha ng tunay na pag-unawa.” ([pinagmulan](https://plato.stanford.edu/entries/chinese-room/))
+  - Kinuwestiyon ang etika ng pagpapasok sa lipunan ng mga artificial intelligence gaya ng “therapist” na ELIZA.
 
 ---
-## 1980s Expert systems
 
-Habang lumalaki ang larangan, naging mas malinaw ang benepisyo nito sa negosyo, at noong 1980s dumami ang 'expert systems'. "Ang mga expert systems ay kabilang sa mga unang tunay na matagumpay na anyo ng software ng artificial intelligence (AI)." ([pinagmulan](https://wikipedia.org/wiki/Expert_system)).
-
-Ang ganitong uri ng sistema ay actually _hybrid_, na binubuo ng isang bahagi ng rules engine na nagtatalaga ng mga pangangailangan sa negosyo, at isang inference engine na naggamit ng rules system upang maghinuha ng mga bagong katotohanan.
-
-Sa panahong ito, tumaas din ang atensyon sa mga neural networks.
+Kasabay nito, nagsimulang mabuo ang iba’t ibang pananaw tungkol sa AI. Nabuo ang pagkakahati sa pagitan ng mga [“magaspang” at “maayos” na AI](https://wikipedia.org/wiki/Neats_and_scruffies) na pamamaraan. _Magaspang_ ang mga laboratoryo ay ilang oras na nag-aayos ng mga programa hanggang makuha ang ninanais na resulta. _Maayos_ ang mga laboratoryo ay “nakatuon sa lohika at pormal na paglutas ng problema.” Kilalang mga sistemang _magaspang_ ang ELIZA at SHRDLU. Noong dekada 1980, nang lumitaw ang pangangailangang gawing mauulit ang mga resulta ng mga ML system, unti-unting nangibabaw ang _maayos_ na pamamaraan dahil mas madaling maipaliwanag ang mga resulta nito.
 
 ---
-## 1987 - 1993: AI 'Chill'
+## Dekada 1980: Mga expert system
 
-Ang pagdami ng espesyalisadong hardware para sa expert systems ay nagkaroon ng negatibong epekto dahil naging sobra itong espesyalisado. Ang pag-usbong ng personal na kompyuter ay naging kompetensya rin sa mga malaki, espesyalista, at sentralisadong sistema. Nagsimula ang demokrasya sa kompyutasyon, at sa kalaunan ay nagbigay-daan ito sa modernong pagsabog ng big data.
+Habang lumalawak ang larangan, mas naging malinaw ang pakinabang nito sa negosyo; gayundin, lumaganap ang mga “expert system” noong dekada 1980. “Kabilang ang mga expert system sa mga unang tunay na matagumpay na anyo ng software na (AI) .” ([pinagmulan](https://wikipedia.org/wiki/Expert_system)).
+
+Ang ganitong uri ng sistema ay _hybrid_, sa katunayan: bahagyang binubuo ito ng rules engine na nagtatakda ng mga kinakailangan ng negosyo, at ng inference engine na gumagamit sa sistema ng mga tuntunin upang makahinuha ng mga bagong katotohanan.
+
+Naging higit ding pokus ang mga neural network sa panahong ito.
+
+---
+## 1987 - 1993: “Paglamig” ng AI
+
+Nagkaroon ng di-kanais-nais na epekto ang paglaganap ng espesyal na hardware para sa mga expert system: naging napakaespesyalista nito. Nakipagkompetensiya rin sa malalaki, espesyalista at sentralisadong sistemang ito ang pag-usbong ng mga personal computer. Nagsimula na ang pagpapalawak ng kompyutasyon sa mas maraming tao, at kalaunan, nagbigay-daan ito sa makabagong pagsabog ng big data.
 
 ---
 ## 1993 - 2011
 
-Sa panahong ito, nagsimulang matugunan ng ML at AI ang ilan sa mga suliraning sanhi noon ng kakulangan sa datos at compute power. Ang dami ng datos ay mabilis na tumaas at naging mas malawak ang pagkakaroon nito, para sa mabuti at masama, lalung-lalo na sa pagdating ng smartphone noong bandang 2007. Ang compute power ay lumago nang eksponensyal, at kasabay nito ay umunlad ang mga algorithm. Nagsimula nang tumanda ang larangan habang ang mga malayang araw ng nakaraan ay nagsimulang maging isang tunay na disiplinang pang-agham.
+Nagbukas ang panahong ito ng bagong yugto para sa ML at AI upang malutas ang ilan sa mga problemang dulot noon ng kakulangan sa datos at lakas ng komputasyon. Nagsimulang mabilis na dumami at mas malawak na makuha ang datos, mabuti man o masama ang mga bunga nito, lalo na nang lumaganap ang smartphone noong bandang 2007. Lumawak nang husto ang lakas ng komputasyon, at kasabay nito ang pag-unlad ng mga algorithm. Nagsimulang maging ganap na larangan ang ML habang unti-unting nabuo ang mga panuntunan nito mula sa malayang panahong nagdaan.
 
 ---
 ## Ngayon
 
-Sa kasalukuyan, ang machine learning at AI ay halos sumasakop sa bawat bahagi ng ating buhay. Ang panahong ito ay nangangailangan ng maingat na pag-unawa sa mga panganib at posibleng epekto ng mga algorithm na ito sa buhay ng tao. Gaya ng sinabi ni Brad Smith ng Microsoft, "Ang teknolohiya ng impormasyon ay nagtataas ng mga isyung nauugnay sa mga batayang proteksyon ng karapatang pantao tulad ng privacy at kalayaan sa pagpapahayag. Ang mga isyung ito ay nagpapataas ng responsibilidad para sa mga kumpanyang tech na lumilikha ng mga produktong ito. Sa aming pananaw, tinatawag din nila ang maingat na regulasyon ng gobyerno at ang pagbuo ng mga pamantayan tungkol sa katanggap-tanggap na mga gamit" ([pinagmulan](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
+Bahagi na ng halos lahat ng aspekto ng buhay natin ang machine learning at AI. Sa panahong ito, kailangang maingat na unawain ang mga panganib at posibleng epekto ng mga algorithm na ito sa buhay ng mga tao. Gaya ng sinabi ni Brad Smith ng Microsoft, “Nagdudulot ang teknolohiya ng impormasyon ng mga isyung tuwirang tumatama sa mga pangunahing proteksiyon ng karapatang pantao, gaya ng pagkapribado at kalayaan sa pagpapahayag. Dahil sa mga isyung ito, mas mabigat ang pananagutan ng mga kompanyang teknolohiya na lumilikha ng mga produktong ito. Sa aming pananaw, kailangan din dito ang maingat na regulasyon ng pamahalaan at pagbuo ng mga pamantayan para sa mga katanggap-tanggap na paggamit.” ([pinagmulan](https://www.technologyreview.com/2019/12/18/102365/the-future-of-ais-impact-on-society/)).
 
 ---
 
-Hindi pa tiyak kung ano ang dala ng hinaharap, ngunit mahalagang maunawaan ang mga sistemang pangkompyuter na ito pati na rin ang software at mga algorithm na nagpapatakbo sa kanila. Sana makatulong ang kursong ito upang mas maunawaan mo ito nang husto upang ikaw ang makapili para sa iyong sarili.
+Hindi pa natin alam kung ano ang naghihintay sa hinaharap, ngunit mahalagang maunawaan ang mga computer system na ito pati ang software at mga algorithm na pinatatakbo ng mga ito. Umaasa kaming makatutulong sa iyo ang kurikulum na ito na higit na maunawaan ang mga ito, upang makapagpasya ka para sa iyong sarili.
 
-[![Kasaysayan ng deep learning](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "Kasaysayan ng deep learning")
-> 🎥 I-click ang larawan sa itaas para sa isang video: Tinalakay ni Yann LeCun ang kasaysayan ng deep learning sa leksyong ito
-
----
-## 🚀Hamón
-
-Siyasatin ang isa sa mga makasaysayang sandaling ito at alamin pa ang mga tao sa likod nito. May mga kawili-wiling mga karakter, at walang pang-agham na pagtuklas ang nilikha sa isang kultural na vacuum. Ano ang iyong natuklasan?
-
-## [Post-lektura na pagsusulit](https://ff-quizzes.netlify.app/en/ml/)
+[![Kasaysayan ng deep learning](https://img.youtube.com/vi/mTtDfKgLm54/0.jpg)](https://www.youtube.com/watch?v=mTtDfKgLm54 "The history of deep learning")
+> 🎥 I-click ang larawan sa itaas para sa bidyo: Tinatalakay ni Yann LeCun ang kasaysayan ng deep learning sa lekturang ito
 
 ---
-## Review at Sariling Pag-aaral
+## 🚀Hamon
 
-Narito ang mga bagay na panuorin at pakinggan:
+Siyasatin nang mabuti ang isa sa mga makasaysayang pangyayaring ito at alamin pa ang tungkol sa mga taong nasa likod nito. Napakakaakit-akit ng mga tauhang ito, at walang natuklasang siyentipiko ang nabuo sa isang kultural na vacuum. Ano ang matutuklasan mo?
 
-[Ang podcast na ito kung saan tinalakay ni Amy Boyd ang ebolusyon ng AI](http://runasradio.com/Shows/Show/739)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/4)
 
-[![Kasaysayan ng AI ni Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "Kasaysayan ng AI ni Amy Boyd")
+---
+## Pagbabalik-aral at Sariling Pag-aaral
+
+Narito ang mga mapapanood at mapakikinggan:
+
+[Ang podcast na ito kung saan tinatalakay ni Amy Boyd ang ebolusyon ng AI](http://runasradio.com/Shows/Show/739)
+
+[![Ang kasaysayan ng AI ayon kay Amy Boyd](https://img.youtube.com/vi/EJt3_bFYKss/0.jpg)](https://www.youtube.com/watch?v=EJt3_bFYKss "The history of AI by Amy Boyd")
 
 ---
 

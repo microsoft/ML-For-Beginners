@@ -1,58 +1,58 @@
-# Pengantar Peramalan Deret Waktu
+# Pengantar peramalan deret waktu
 
-![Ringkasan deret waktu dalam sketchnote](../../../../sketchnotes/ml-timeseries.png)
+![Ringkasan deret waktu dalam sketchnote](../../../../translated_images/id/ml-timeseries.fb98d25f1013fc0c.webp)
 
 > Sketchnote oleh [Tomomi Imura](https://www.twitter.com/girlie_mac)
 
-Dalam pelajaran ini dan pelajaran berikutnya, Anda akan mempelajari sedikit tentang peramalan deret waktu, bagian yang menarik dan berharga dari repertoar seorang ilmuwan ML yang mungkin kurang dikenal dibandingkan topik lainnya. Peramalan deret waktu adalah semacam 'bola kristal': berdasarkan kinerja masa lalu dari suatu variabel seperti harga, Anda dapat memprediksi nilai potensialnya di masa depan.
+Dalam pelajaran ini dan pelajaran berikutnya, Anda akan mempelajari sedikit tentang peramalan deret waktu, bagian menarik dan berguna dari keahlian ilmuwan ML yang tidak sepopuler topik lainnya. Peramalan deret waktu ibarat “bola kristal”: berdasarkan kinerja masa lalu suatu variabel seperti harga, Anda dapat memprediksi potensi nilainya di masa depan.
 
-[![Pengantar peramalan deret waktu](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Pengantar peramalan deret waktu")
+[![Pengantar peramalan deret waktu](https://img.youtube.com/vi/cBojo1hsHiI/0.jpg)](https://youtu.be/cBojo1hsHiI "Introduction to time series forecasting")
 
-> 🎥 Klik gambar di atas untuk video tentang peramalan deret waktu
+> 🎥 Klik gambar di atas untuk menonton video tentang peramalan deret waktu
 
-## [Kuis pra-pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis prapelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/41)
 
-Ini adalah bidang yang berguna dan menarik dengan nilai nyata bagi bisnis, mengingat penerapannya langsung pada masalah harga, inventaris, dan rantai pasokan. Meskipun teknik pembelajaran mendalam mulai digunakan untuk mendapatkan wawasan lebih baik dalam memprediksi kinerja masa depan, peramalan deret waktu tetap menjadi bidang yang sangat dipengaruhi oleh teknik ML klasik.
+Ini adalah bidang yang berguna dan menarik serta memiliki nilai nyata bagi bisnis, mengingat penerapannya secara langsung pada masalah penetapan harga, inventaris, dan rantai pasokan. Meskipun teknik deep learning mulai digunakan untuk memperoleh lebih banyak wawasan dan memprediksi kinerja masa depan dengan lebih baik, peramalan deret waktu tetap merupakan bidang yang banyak memanfaatkan teknik ML klasik.
 
-> Kurikulum deret waktu yang berguna dari Penn State dapat ditemukan [di sini](https://online.stat.psu.edu/stat510/lesson/1)
+> Kurikulum deret waktu yang bermanfaat dari Penn State dapat ditemukan [di sini](https://online.stat.psu.edu/stat510/Lesson01)
 
 ## Pengantar
 
-Misalkan Anda mengelola serangkaian meteran parkir pintar yang menyediakan data tentang seberapa sering mereka digunakan dan berapa lama selama periode waktu tertentu.
+Misalkan Anda mengelola serangkaian meteran parkir pintar yang menyediakan data tentang seberapa sering dan berapa lama meteran tersebut digunakan dari waktu ke waktu.
 
-> Bagaimana jika Anda dapat memprediksi, berdasarkan kinerja masa lalu meteran tersebut, nilai masa depannya sesuai dengan hukum penawaran dan permintaan?
+> Bagaimana jika, berdasarkan kinerja meteran di masa lalu, Anda dapat memprediksi nilainya di masa depan berdasarkan hukum penawaran dan permintaan?
 
-Memprediksi dengan akurat kapan harus bertindak untuk mencapai tujuan Anda adalah tantangan yang dapat diatasi dengan peramalan deret waktu. Meskipun mungkin tidak menyenangkan bagi orang-orang untuk dikenakan biaya lebih tinggi pada waktu sibuk saat mereka mencari tempat parkir, itu akan menjadi cara yang pasti untuk menghasilkan pendapatan guna membersihkan jalanan!
+Memprediksi dengan akurat kapan harus bertindak demi mencapai tujuan Anda merupakan tantangan yang dapat diatasi dengan peramalan deret waktu. Orang-orang tentu tidak senang jika dikenai biaya lebih tinggi saat jalanan ramai dan mereka sedang mencari tempat parkir, tetapi cara ini pasti dapat menghasilkan pendapatan untuk membersihkan jalanan!
 
-Mari kita eksplorasi beberapa jenis algoritma deret waktu dan mulai membuat notebook untuk membersihkan dan mempersiapkan data. Data yang akan Anda analisis diambil dari kompetisi peramalan GEFCom2014. Data ini terdiri dari 3 tahun nilai beban listrik dan suhu per jam antara tahun 2012 dan 2014. Berdasarkan pola historis beban listrik dan suhu, Anda dapat memprediksi nilai beban listrik di masa depan.
+Mari kita jelajahi beberapa jenis algoritme deret waktu dan mulai membuat notebook untuk membersihkan serta menyiapkan data. Data yang akan Anda analisis diambil dari kompetisi peramalan GEFCom2014. Data ini mencakup nilai beban listrik dan suhu per jam selama 3 tahun, antara 2012 dan 2014. Berdasarkan pola historis beban listrik dan suhu, Anda dapat memprediksi nilai beban listrik di masa depan.
 
-Dalam contoh ini, Anda akan belajar bagaimana meramalkan satu langkah waktu ke depan, hanya menggunakan data beban historis. Namun sebelum memulai, ada baiknya memahami apa yang terjadi di balik layar.
+Dalam pelajaran ini, Anda akan memplot beban historis alih-alih membuat prakiraan. Untuk prakiraan sederhana satu jam ke depan, Anda dapat menggunakan beban pada jam ini sebagai prediksi untuk jam berikutnya. Ini memberikan **acuan dasar**: prakiraan sederhana untuk dibandingkan dengan suatu model.
 
 ## Beberapa definisi
 
-Saat menemukan istilah 'deret waktu', Anda perlu memahami penggunaannya dalam beberapa konteks berbeda.
+Saat menjumpai istilah “deret waktu”, Anda perlu memahami penggunaannya dalam beberapa konteks yang berbeda.
 
 🎓 **Deret waktu**
 
-Dalam matematika, "deret waktu adalah serangkaian titik data yang diindeks (atau dicantumkan atau digrafikkan) dalam urutan waktu. Paling umum, deret waktu adalah urutan yang diambil pada titik-titik waktu yang berjarak sama secara berturut-turut." Contoh deret waktu adalah nilai penutupan harian [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Penggunaan plot deret waktu dan pemodelan statistik sering ditemukan dalam pemrosesan sinyal, peramalan cuaca, prediksi gempa bumi, dan bidang lain di mana peristiwa terjadi dan titik data dapat digrafikkan dari waktu ke waktu.
+Dalam matematika, “deret waktu adalah rangkaian titik data yang diindeks (atau dicantumkan maupun digambarkan) menurut urutan waktu. Umumnya, deret waktu adalah rangkaian yang diambil pada titik-titik waktu berturut-turut dengan jarak yang sama.” Salah satu contoh deret waktu adalah nilai penutupan harian [Dow Jones Industrial Average](https://wikipedia.org/wiki/Time_series). Plot deret waktu dan pemodelan statistik sering digunakan dalam pemrosesan sinyal, peramalan cuaca, prediksi gempa bumi, serta bidang lain yang melibatkan peristiwa dan titik data yang dapat diplot dari waktu ke waktu.
 
 🎓 **Analisis deret waktu**
 
-Analisis deret waktu adalah analisis data deret waktu yang disebutkan di atas. Data deret waktu dapat berbentuk berbeda, termasuk 'deret waktu terputus' yang mendeteksi pola dalam evolusi deret waktu sebelum dan setelah peristiwa yang mengganggu. Jenis analisis yang diperlukan untuk deret waktu bergantung pada sifat data. Data deret waktu itu sendiri dapat berupa serangkaian angka atau karakter.
+Analisis deret waktu adalah analisis atas data deret waktu yang disebutkan di atas. Data deret waktu dapat memiliki bentuk yang berbeda, termasuk “deret waktu terputus” yang mendeteksi pola dalam evolusi deret waktu sebelum dan sesudah suatu peristiwa yang menginterupsi. Jenis analisis yang diperlukan untuk deret waktu bergantung pada sifat datanya. Data deret waktu sendiri dapat berupa rangkaian angka atau karakter.
 
-Analisis yang dilakukan menggunakan berbagai metode, termasuk domain frekuensi dan domain waktu, linear dan non-linear, dan lainnya. [Pelajari lebih lanjut](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) tentang berbagai cara menganalisis jenis data ini.
+Analisis yang dilakukan menggunakan berbagai metode, termasuk ranah frekuensi dan ranah waktu, linear dan nonlinear, serta metode lainnya. [Pelajari selengkapnya](https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc4.htm) tentang berbagai cara untuk menganalisis jenis data ini.
 
 🎓 **Peramalan deret waktu**
 
-Peramalan deret waktu adalah penggunaan model untuk memprediksi nilai masa depan berdasarkan pola yang ditampilkan oleh data yang dikumpulkan sebelumnya saat terjadi di masa lalu. Meskipun dimungkinkan untuk menggunakan model regresi untuk mengeksplorasi data deret waktu, dengan indeks waktu sebagai variabel x pada plot, data semacam itu paling baik dianalisis menggunakan jenis model khusus.
+Peramalan deret waktu adalah penggunaan model untuk memprediksi nilai masa depan berdasarkan pola yang ditunjukkan oleh data yang dikumpulkan sebelumnya. Meskipun model regresi dapat digunakan untuk menjelajahi data deret waktu dengan indeks waktu sebagai variabel x pada plot, data seperti ini paling baik dianalisis menggunakan jenis model khusus.
 
-Data deret waktu adalah daftar pengamatan yang terurut, berbeda dengan data yang dapat dianalisis dengan regresi linear. Model yang paling umum adalah ARIMA, singkatan dari "Autoregressive Integrated Moving Average".
+Data deret waktu adalah daftar pengamatan yang berurutan, berbeda dengan data yang dapat dianalisis menggunakan regresi linear. Metode yang paling umum adalah ARIMA, singkatan dari “Autoregressive Integrated Moving Average”.
 
-[Model ARIMA](https://online.stat.psu.edu/stat510/lesson/1/1.1) "menghubungkan nilai saat ini dari suatu deret dengan nilai masa lalu dan kesalahan prediksi masa lalu." Model ini paling cocok untuk menganalisis data domain waktu, di mana data diurutkan berdasarkan waktu.
+[Model ARIMA](https://online.stat.psu.edu/stat510/Lesson01) “menghubungkan nilai saat ini dalam suatu deret dengan nilai-nilai masa lalu dan galat prediksi masa lalu.” Model ini paling sesuai untuk menganalisis data ranah waktu, yang datanya diurutkan berdasarkan waktu.
 
-> Ada beberapa jenis model ARIMA, yang dapat Anda pelajari [di sini](https://people.duke.edu/~rnau/411arim.htm) dan yang akan Anda bahas dalam pelajaran berikutnya.
+> Ada beberapa jenis model ARIMA yang dapat Anda pelajari [di sini](https://people.duke.edu/~rnau/411arim.htm) dan yang akan Anda bahas sekilas dalam pelajaran berikutnya.
 
-Dalam pelajaran berikutnya, Anda akan membangun model ARIMA menggunakan [Deret Waktu Univariat](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), yang berfokus pada satu variabel yang nilainya berubah dari waktu ke waktu. Contoh jenis data ini adalah [dataset ini](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) yang mencatat konsentrasi CO2 bulanan di Observatorium Mauna Loa:
+Dalam pelajaran berikutnya, Anda akan membuat model ARIMA menggunakan [Deret Waktu Univariat](https://itl.nist.gov/div898/handbook/pmc/section4/pmc44.htm), yang berfokus pada satu variabel yang nilainya berubah seiring waktu. Contoh data jenis ini adalah [kumpulan data ini](https://itl.nist.gov/div898/handbook/pmc/section4/pmc4411.htm) yang mencatat konsentrasi C02 bulanan di Observatorium Mauna Loa:
 
 |  CO2   | YearMonth | Year  | Month |
 | :----: | :-------: | :---: | :---: |
@@ -69,51 +69,51 @@ Dalam pelajaran berikutnya, Anda akan membangun model ARIMA menggunakan [Deret W
 | 329.25 |  1975.88  | 1975  |  11   |
 | 330.97 |  1975.96  | 1975  |  12   |
 
-✅ Identifikasi variabel yang berubah dari waktu ke waktu dalam dataset ini
+✅ Identifikasi variabel yang berubah seiring waktu dalam kumpulan data ini
 
 ## Karakteristik data deret waktu yang perlu dipertimbangkan
 
-Saat melihat data deret waktu, Anda mungkin memperhatikan bahwa data tersebut memiliki [karakteristik tertentu](https://online.stat.psu.edu/stat510/lesson/1/1.1) yang perlu Anda perhatikan dan kurangi untuk lebih memahami polanya. Jika Anda menganggap data deret waktu sebagai potensi memberikan 'sinyal' yang ingin Anda analisis, karakteristik ini dapat dianggap sebagai 'gangguan'. Anda sering kali perlu mengurangi 'gangguan' ini dengan mengimbangi beberapa karakteristik ini menggunakan teknik statistik tertentu.
+Saat mengamati data deret waktu, Anda mungkin menyadari bahwa data tersebut memiliki [karakteristik tertentu](https://online.stat.psu.edu/stat510/Lesson01) yang perlu diperhitungkan dan dikendalikan agar polanya lebih mudah dipahami. Jika Anda menganggap data deret waktu berpotensi memberikan “sinyal” yang ingin dianalisis, karakteristik ini dapat dianggap sebagai “derau”. Anda sering kali perlu mengurangi “derau” ini dengan mengimbangi beberapa karakteristik tersebut menggunakan teknik statistik.
 
-Berikut adalah beberapa konsep yang perlu Anda ketahui untuk dapat bekerja dengan deret waktu:
+Berikut beberapa konsep yang perlu Anda ketahui agar dapat bekerja dengan deret waktu:
 
 🎓 **Tren**
 
-Tren didefinisikan sebagai peningkatan dan penurunan yang dapat diukur dari waktu ke waktu. [Baca lebih lanjut](https://machinelearningmastery.com/time-series-trends-in-python). Dalam konteks deret waktu, ini tentang bagaimana menggunakan dan, jika perlu, menghilangkan tren dari deret waktu Anda.
+Tren didefinisikan sebagai peningkatan dan penurunan yang dapat diukur dari waktu ke waktu. [Baca selengkapnya](https://machinelearningmastery.com/time-series-trends-in-python). Dalam konteks deret waktu, hal ini membahas cara menggunakan dan, jika perlu, menghilangkan tren dari deret waktu Anda.
 
 🎓 **[Musiman](https://machinelearningmastery.com/time-series-seasonality-with-python/)**
 
-Musiman didefinisikan sebagai fluktuasi periodik, seperti lonjakan liburan yang mungkin memengaruhi penjualan, misalnya. [Lihat](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) bagaimana berbagai jenis plot menampilkan musiman dalam data.
+Musiman didefinisikan sebagai fluktuasi berkala, seperti lonjakan saat hari libur yang dapat memengaruhi penjualan, misalnya. [Lihat](https://itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm) bagaimana berbagai jenis plot menampilkan pola musiman dalam data.
 
 🎓 **Pencilan**
 
-Pencilan adalah data yang jauh dari variansi standar.
+Pencilan berada jauh di luar varians data yang umum.
 
 🎓 **Siklus jangka panjang**
 
-Terlepas dari musiman, data mungkin menunjukkan siklus jangka panjang seperti penurunan ekonomi yang berlangsung lebih dari satu tahun.
+Terlepas dari pola musiman, data mungkin menunjukkan siklus jangka panjang, seperti kemerosotan ekonomi yang berlangsung lebih dari setahun.
 
-🎓 **Variansi konstan**
+🎓 **Varians konstan**
 
-Seiring waktu, beberapa data menunjukkan fluktuasi konstan, seperti penggunaan energi per hari dan malam.
+Seiring waktu, sebagian data menunjukkan fluktuasi yang konstan, seperti penggunaan energi pada siang dan malam hari.
 
 🎓 **Perubahan mendadak**
 
-Data mungkin menunjukkan perubahan mendadak yang mungkin memerlukan analisis lebih lanjut. Penutupan bisnis secara tiba-tiba akibat COVID, misalnya, menyebabkan perubahan dalam data.
+Data mungkin menunjukkan perubahan mendadak yang perlu dianalisis lebih lanjut. Misalnya, penutupan bisnis secara tiba-tiba akibat COVID menyebabkan perubahan pada data.
 
-✅ Berikut adalah [contoh plot deret waktu](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) yang menunjukkan pengeluaran mata uang dalam game harian selama beberapa tahun. Bisakah Anda mengidentifikasi salah satu karakteristik yang tercantum di atas dalam data ini?
+✅ Berikut adalah [contoh plot deret waktu](https://www.kaggle.com/kashnitsky/topic-9-part-1-time-series-analysis-in-python) yang menunjukkan jumlah mata uang dalam game yang dibelanjakan setiap hari selama beberapa tahun. Dapatkah Anda mengidentifikasi karakteristik yang tercantum di atas dalam data ini?
 
-![Pengeluaran mata uang dalam game](../../../../7-TimeSeries/1-Introduction/images/currency.png)
+![Pengeluaran mata uang dalam game](../../../../translated_images/id/currency.e7429812bfc8c608.webp)
 
-## Latihan - memulai dengan data penggunaan daya
+## Latihan - memulai dengan data penggunaan listrik
 
-Mari kita mulai membuat model deret waktu untuk memprediksi penggunaan daya di masa depan berdasarkan penggunaan masa lalu.
+Mari kita cari pola dalam penggunaan listrik di masa lalu yang mungkin membantu kita memprediksi penggunaan di masa depan.
 
-> Data dalam contoh ini diambil dari kompetisi peramalan GEFCom2014. Data ini terdiri dari 3 tahun nilai beban listrik dan suhu per jam antara tahun 2012 dan 2014.
+> Data dalam contoh ini diambil dari kompetisi peramalan GEFCom2014. Data ini mencakup nilai beban listrik dan suhu per jam selama 3 tahun, antara 2012 dan 2014.
 >
-> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli dan Rob J. Hyndman, "Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond", International Journal of Forecasting, vol.32, no.3, pp 896-913, Juli-September, 2016.
+> Tao Hong, Pierre Pinson, Shu Fan, Hamidreza Zareipour, Alberto Troccoli, dan Rob J. Hyndman, “Probabilistic energy forecasting: Global Energy Forecasting Competition 2014 and beyond”, International Journal of Forecasting, vol.32, no.3, hlm. 896-913, Juli-September 2016.
 
-1. Di folder `working` pelajaran ini, buka file _notebook.ipynb_. Mulailah dengan menambahkan pustaka yang akan membantu Anda memuat dan memvisualisasikan data
+1. Di dalam `working` folder pelajaran ini, buka _notebook.ipynb_ file. Mulailah dengan menambahkan pustaka yang akan membantu Anda memuat dan memvisualisasikan data
 
     ```python
     import os
@@ -122,7 +122,7 @@ Mari kita mulai membuat model deret waktu untuk memprediksi penggunaan daya di m
     %matplotlib inline
     ```
 
-    Perhatikan, Anda menggunakan file dari folder `common` yang disertakan yang mengatur lingkungan Anda dan menangani pengunduhan data.
+    Perhatikan, Anda menggunakan berkas dari `common` folder yang disertakan, yang menyiapkan lingkungan Anda dan menangani pengunduhan data.
 
 2. Selanjutnya, periksa data sebagai dataframe dengan memanggil `load_data()` dan `head()`:
 
@@ -151,9 +151,9 @@ Mari kita mulai membuat model deret waktu untuk memprediksi penggunaan daya di m
     plt.show()
     ```
 
-    ![plot energi](../../../../7-TimeSeries/1-Introduction/images/energy-plot.png)
+    ![plot energi](../../../../translated_images/id/energy-plot.5fdac3f397a910bc.webp)
 
-4. Sekarang, plot minggu pertama Juli 2014, dengan memberikannya sebagai input ke `energy` dalam pola `[dari tanggal]: [ke tanggal]`:
+4. Sekarang, plot minggu pertama bulan Juli 2014 dengan memasukkannya sebagai input ke `energy` dengan pola `[from date]: [to date]` :
 
     ```python
     energy['2014-07-01':'2014-07-07'].plot(y='load', subplots=True, figsize=(15, 8), fontsize=12)
@@ -162,29 +162,31 @@ Mari kita mulai membuat model deret waktu untuk memprediksi penggunaan daya di m
     plt.show()
     ```
 
-    ![juli](../../../../7-TimeSeries/1-Introduction/images/july-2014.png)
+    ![juli](../../../../translated_images/id/july-2014.9e1f7c318ec6d5b3.webp)
 
-    Plot yang indah! Lihatlah plot ini dan lihat apakah Anda dapat menentukan salah satu karakteristik yang tercantum di atas. Apa yang dapat kita simpulkan dengan memvisualisasikan data?
+    A beautiful plot! Take a look at these plots and see if you can determine any of the characteristics listed above. What can we surmise by visualizing the data?
 
-Dalam pelajaran berikutnya, Anda akan membuat model ARIMA untuk membuat beberapa prediksi.
+Dalam pelajaran berikutnya, Anda akan membuat model ARIMA untuk menghasilkan beberapa prakiraan.
 
 ---
 
-## 🚀Tantangan
+## 🚀 Tantangan
 
-Buat daftar semua industri dan bidang penyelidikan yang dapat Anda pikirkan yang akan mendapat manfaat dari peramalan deret waktu. Bisakah Anda memikirkan penerapan teknik ini dalam seni? Dalam Ekonometrika? Ekologi? Ritel? Industri? Keuangan? Di mana lagi?
+Buat daftar semua industri dan bidang kajian yang menurut Anda akan mendapat manfaat dari peramalan deret waktu. Dapatkah Anda memikirkan penerapan teknik ini dalam seni? Ekonometrika? Ekologi? Ritel? Industri? Keuangan? Bidang lainnya?
 
-## [Kuis pasca-pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis pascapelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/42)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Meskipun kami tidak akan membahasnya di sini, jaringan saraf terkadang digunakan untuk meningkatkan metode klasik peramalan deret waktu. Baca lebih lanjut tentang mereka [dalam artikel ini](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
+Meskipun tidak akan dibahas di sini, jaringan saraf terkadang digunakan untuk meningkatkan metode klasik peramalan deret waktu. Baca selengkapnya tentangnya [di artikel ini](https://medium.com/microsoftazure/neural-networks-for-forecasting-financial-and-economic-time-series-6aca370ff412)
 
 ## Tugas
 
-[Visualisasikan lebih banyak deret waktu](assignment.md)
+[Visualisasikan beberapa deret waktu lainnya](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

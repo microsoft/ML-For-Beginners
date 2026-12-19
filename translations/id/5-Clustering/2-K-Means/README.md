@@ -1,44 +1,44 @@
-# K-Means clustering
+# Pengelompokan K-Means
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis sebelum pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Dalam pelajaran ini, Anda akan belajar cara membuat klaster menggunakan Scikit-learn dan dataset musik Nigeria yang telah Anda impor sebelumnya. Kita akan membahas dasar-dasar K-Means untuk Klasterisasi. Ingatlah bahwa, seperti yang Anda pelajari di pelajaran sebelumnya, ada banyak cara untuk bekerja dengan klaster, dan metode yang Anda gunakan bergantung pada data Anda. Kita akan mencoba K-Means karena ini adalah teknik klasterisasi yang paling umum. Mari kita mulai!
+Dalam pelajaran ini, Anda akan belajar cara membuat klaster menggunakan Scikit-learn dan dataset musik Nigeria yang telah diimpor sebelumnya. Kita akan membahas dasar-dasar K-Means untuk pengelompokan. Ingat, seperti yang telah Anda pelajari pada pelajaran sebelumnya, ada banyak cara untuk bekerja dengan klaster dan metode yang Anda gunakan bergantung pada data Anda. Kita akan mencoba K-Means karena ini adalah teknik pengelompokan yang paling umum. Mari kita mulai!
 
 Istilah yang akan Anda pelajari:
 
-- Skor Silhouette
-- Metode Elbow
+- Skor siluet
+- Metode siku
 - Inersia
-- Variansi
+- Varians
 
-## Pengantar
+## Pendahuluan
 
-[K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) adalah metode yang berasal dari domain pemrosesan sinyal. Metode ini digunakan untuk membagi dan mengelompokkan data ke dalam 'k' klaster menggunakan serangkaian observasi. Setiap observasi bekerja untuk mengelompokkan titik data tertentu ke 'mean' terdekatnya, atau titik pusat dari sebuah klaster.
+[Pengelompokan K-Means](https://wikipedia.org/wiki/K-means_clustering) adalah metode yang berasal dari bidang pemrosesan sinyal. Metode ini digunakan untuk membagi dan mengelompokkan sekumpulan data menjadi klaster 'k' menggunakan serangkaian observasi. Setiap observasi digunakan untuk mengelompokkan titik data tertentu ke 'rata-rata' terdekatnya, atau titik pusat suatu klaster.
 
-Klaster dapat divisualisasikan sebagai [diagram Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), yang mencakup sebuah titik (atau 'seed') dan wilayah yang sesuai dengannya.
+Klaster dapat divisualisasikan sebagai [diagram Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), yang mencakup sebuah titik (atau 'benih') beserta wilayah yang sesuai dengannya. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![diagram Voronoi](../../../../translated_images/id/voronoi.1dc1613fb0439b95.webp)
 
-> Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
+> infografik oleh [Jen Looper](https://twitter.com/jenlooper)
 
-Proses klasterisasi K-Means [dijalankan dalam tiga langkah](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Proses pengelompokan K-Means [berlangsung dalam tiga tahap](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Algoritma memilih sejumlah titik pusat (k) dengan mengambil sampel dari dataset. Setelah itu, algoritma akan berulang:
-    1. Menugaskan setiap sampel ke centroid terdekat.
-    2. Membuat centroid baru dengan mengambil nilai rata-rata dari semua sampel yang ditugaskan ke centroid sebelumnya.
-    3. Kemudian, menghitung perbedaan antara centroid baru dan lama, dan mengulangi hingga centroid stabil.
+1. Algoritme memilih sejumlah k titik pusat dengan mengambil sampel dari dataset. Setelah itu, prosesnya berulang:
+    1. Algoritme menetapkan setiap sampel ke centroid terdekat.
+    2. Algoritme membuat centroid baru dengan menghitung nilai rata-rata semua sampel yang ditetapkan ke centroid sebelumnya.
+    3. Kemudian, algoritme menghitung selisih antara centroid baru dan lama, lalu mengulanginya sampai centroid stabil.
 
-Salah satu kelemahan menggunakan K-Means adalah Anda perlu menentukan 'k', yaitu jumlah centroid. Untungnya, 'metode elbow' membantu memperkirakan nilai awal yang baik untuk 'k'. Anda akan mencobanya sebentar lagi.
+Salah satu kelemahan K-Means adalah Anda perlu menentukan 'k', yaitu jumlah centroid. Untungnya, 'metode siku' membantu memperkirakan nilai awal 'k' yang baik. Anda akan mencobanya sebentar lagi.
 
 ## Prasyarat
 
-Anda akan bekerja di file [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) pelajaran ini yang mencakup impor data dan pembersihan awal yang Anda lakukan di pelajaran sebelumnya.
+Dalam pelajaran ini, Anda akan menggunakan [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) file yang mencakup impor data dan pembersihan awal yang Anda lakukan pada pelajaran sebelumnya.
 
 ## Latihan - persiapan
 
 Mulailah dengan melihat kembali data lagu.
 
-1. Buat boxplot dengan memanggil `boxplot()` untuk setiap kolom:
+1. Buat plot kotak dengan memanggil `boxplot()` untuk setiap kolom:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Mulailah dengan melihat kembali data lagu.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Data ini cukup berisik: dengan mengamati setiap kolom sebagai boxplot, Anda dapat melihat outlier.
+    Data ini agak bising: dengan mengamati setiap kolom sebagai plot kotak, Anda dapat melihat pencilan.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/id/boxplots.8228c29dabd0f292.webp)
 
-Anda bisa menelusuri dataset dan menghapus outlier ini, tetapi itu akan membuat data menjadi sangat minimal.
+Anda dapat menelusuri dataset dan menghapus pencilan tersebut, tetapi itu akan membuat data menjadi sangat sedikit.
 
-1. Untuk saat ini, pilih kolom mana yang akan Anda gunakan untuk latihan klasterisasi. Pilih kolom dengan rentang yang serupa dan encode kolom `artist_top_genre` sebagai data numerik:
+1. Untuk saat ini, pilih kolom yang akan Anda gunakan untuk latihan pengelompokan. Pilih kolom dengan rentang serupa dan enkode kolom `artist_top_genre` sebagai data numerik:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Anda bisa menelusuri dataset dan menghapus outlier ini, tetapi itu akan membuat 
     y = le.transform(y)
     ```
 
-1. Sekarang Anda perlu memilih berapa banyak klaster yang akan ditargetkan. Anda tahu ada 3 genre lagu yang kita ambil dari dataset, jadi mari kita coba 3:
+1. Sekarang Anda perlu memilih jumlah klaster yang ditargetkan. Anda tahu ada 3 genre lagu yang kita pisahkan dari dataset, jadi mari kita coba 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Anda bisa menelusuri dataset dan menghapus outlier ini, tetapi itu akan membuat 
     y_cluster_kmeans
     ```
 
-Anda akan melihat array yang dicetak dengan klaster yang diprediksi (0, 1, atau 2) untuk setiap baris dalam dataframe.
+Anda akan melihat larik yang dicetak dengan prediksi klaster (0, 1, atau 2) untuk setiap baris dataframe.
 
-1. Gunakan array ini untuk menghitung 'skor silhouette':
+1. Gunakan larik ini untuk menghitung 'skor siluet':
 
     ```python
     from sklearn import metrics
@@ -128,15 +128,15 @@ Anda akan melihat array yang dicetak dengan klaster yang diprediksi (0, 1, atau 
     score
     ```
 
-## Skor Silhouette
+## Skor siluet
 
-Carilah skor silhouette yang mendekati 1. Skor ini bervariasi dari -1 hingga 1, dan jika skornya 1, klaster tersebut padat dan terpisah dengan baik dari klaster lainnya. Nilai mendekati 0 menunjukkan klaster yang saling tumpang tindih dengan sampel yang sangat dekat dengan batas keputusan klaster tetangga. [(Sumber)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Carilah skor siluet yang mendekati 1. Skor ini berkisar dari -1 hingga 1. Jika skornya 1, klaster tersebut padat dan terpisah dengan baik dari klaster lain. Nilai yang mendekati 0 menunjukkan klaster yang tumpang tindih, dengan sampel yang sangat dekat dengan batas keputusan klaster tetangga. [(Sumber)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Skor kita adalah **0.53**, jadi berada di tengah-tengah. Ini menunjukkan bahwa data kita tidak terlalu cocok untuk jenis klasterisasi ini, tetapi mari kita lanjutkan.
+Skor kita adalah **.53**, jadi tepat di tengah. Ini menunjukkan bahwa data kita tidak terlalu cocok untuk jenis pengelompokan ini, tetapi mari kita lanjutkan.
 
 ### Latihan - membangun model
 
-1. Impor `KMeans` dan mulai proses klasterisasi.
+1. Impor `KMeans` dan mulai proses pengelompokan.
 
     ```python
     from sklearn.cluster import KMeans
@@ -151,21 +151,21 @@ Skor kita adalah **0.53**, jadi berada di tengah-tengah. Ini menunjukkan bahwa d
 
     Ada beberapa bagian di sini yang perlu dijelaskan.
 
-    > 🎓 range: Ini adalah iterasi dari proses klasterisasi.
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Menentukan pengacakan angka untuk inisialisasi centroid." [Sumber](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "jumlah kuadrat dalam klaster" mengukur jarak rata-rata kuadrat dari semua titik dalam klaster ke centroid klaster. [Sumber](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce).
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inersia: Algoritma K-Means mencoba memilih centroid untuk meminimalkan 'inersia', "ukuran seberapa koheren klaster secara internal." [Sumber](https://scikit-learn.org/stable/modules/clustering.html). Nilai ini ditambahkan ke variabel wcss pada setiap iterasi.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: Dalam [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means), Anda dapat menggunakan optimasi 'k-means++', yang "menginisialisasi centroid agar (umumnya) berjauhan satu sama lain, menghasilkan hasil yang mungkin lebih baik daripada inisialisasi acak."
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Metode Elbow
+### Metode siku
 
-Sebelumnya, Anda menyimpulkan bahwa karena Anda menargetkan 3 genre lagu, Anda harus memilih 3 klaster. Tetapi apakah itu benar?
+Sebelumnya, Anda menyimpulkan bahwa karena menargetkan 3 genre lagu, Anda harus memilih 3 klaster. Namun, benarkah demikian?
 
-1. Gunakan 'metode elbow' untuk memastikan.
+1. Gunakan 'metode siku' untuk memastikannya.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Sebelumnya, Anda menyimpulkan bahwa karena Anda menargetkan 3 genre lagu, Anda h
     plt.show()
     ```
 
-    Gunakan variabel `wcss` yang Anda bangun di langkah sebelumnya untuk membuat grafik yang menunjukkan di mana 'tikungan' pada elbow berada, yang menunjukkan jumlah klaster yang optimal. Mungkin memang **3**!
+    Gunakan variabel `wcss` yang Anda buat pada langkah sebelumnya untuk membuat diagram yang menunjukkan letak 'tekukan' pada siku, yang menandakan jumlah klaster optimal. Mungkin nilainya **adalah** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/id/elbow.72676169eed744ff.webp)
 
-## Latihan - menampilkan klaster
+## 3!
 
-1. Coba prosesnya lagi, kali ini menetapkan tiga klaster, dan tampilkan klaster sebagai scatterplot:
+1. Coba prosesnya lagi, kali ini tetapkan tiga klaster dan tampilkan klaster sebagai diagram sebar:
 
     ```python
     from sklearn.cluster import KMeans
@@ -207,46 +207,48 @@ Sebelumnya, Anda menyimpulkan bahwa karena Anda menargetkan 3 genre lagu, Anda h
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Akurasi model ini tidak terlalu baik, dan bentuk klaster memberikan petunjuk mengapa.
+    Akurasi model ini tidak terlalu baik, dan bentuk klasternya memberi petunjuk alasannya. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/id/clusters.b635354640d8e4fd.webp)
 
-    Data ini terlalu tidak seimbang, terlalu sedikit berkorelasi, dan terdapat terlalu banyak variansi antara nilai kolom untuk dapat dikelompokkan dengan baik. Faktanya, klaster yang terbentuk mungkin sangat dipengaruhi atau bias oleh tiga kategori genre yang kita definisikan di atas. Itu adalah proses pembelajaran!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Dalam dokumentasi Scikit-learn, Anda dapat melihat bahwa model seperti ini, dengan klaster yang tidak terlalu terpisah dengan baik, memiliki masalah 'variansi':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infografik dari Scikit-learn
+    ![problem models](../../../../translated_images/id/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
-## Variansi
+## Varians
 
-Variansi didefinisikan sebagai "rata-rata dari kuadrat perbedaan dari Mean" [(Sumber)](https://www.mathsisfun.com/data/standard-deviation.html). Dalam konteks masalah klasterisasi ini, variansi mengacu pada data di mana angka-angka dalam dataset cenderung menyimpang terlalu jauh dari mean.
+Varians didefinisikan sebagai "rata-rata selisih kuadrat dari nilai rata-rata" [(Sumber)](https://www.mathsisfun.com/data/standard-deviation.html). Dalam konteks masalah pengelompokan ini, istilah tersebut merujuk pada data yang angkanya cenderung menyimpang terlalu jauh dari rata-rata. 
 
-✅ Ini adalah momen yang tepat untuk memikirkan semua cara yang dapat Anda lakukan untuk memperbaiki masalah ini. Mengubah data sedikit lebih banyak? Menggunakan kolom yang berbeda? Menggunakan algoritma yang berbeda? Petunjuk: Cobalah [menskalakan data Anda](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) untuk menormalkannya dan menguji kolom lainnya.
+✅ Inilah saat yang tepat untuk memikirkan semua cara yang dapat Anda lakukan untuk mengatasi masalah ini. Ubah datanya sedikit lagi? Gunakan kolom yang berbeda? Gunakan algoritme lain? Petunjuk: Cobalah [melakukan penskalaan pada data](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) untuk menormalkannya dan menguji kolom lain.
 
-> Cobalah '[kalkulator variansi](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' untuk memahami konsep ini lebih lanjut.
+> Coba '[kalkulator varians](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' ini untuk lebih memahami konsepnya.
 
 ---
 
 ## 🚀Tantangan
 
-Habiskan waktu dengan notebook ini, mengubah parameter. Bisakah Anda meningkatkan akurasi model dengan membersihkan data lebih banyak (misalnya, menghapus outlier)? Anda dapat menggunakan bobot untuk memberikan lebih banyak bobot pada sampel data tertentu. Apa lagi yang dapat Anda lakukan untuk membuat klaster yang lebih baik?
+Luangkan waktu untuk mengutak-atik parameter pada notebook ini. Dapatkah Anda meningkatkan akurasi model dengan membersihkan data lebih lanjut (misalnya, dengan menghapus pencilan)? Anda dapat menggunakan bobot untuk memberi bobot lebih besar pada sampel data tertentu. Apa lagi yang dapat Anda lakukan untuk membuat klaster yang lebih baik?
 
-Petunjuk: Cobalah menskalakan data Anda. Ada kode yang dikomentari di notebook yang menambahkan skala standar untuk membuat kolom data lebih mirip satu sama lain dalam hal rentang. Anda akan menemukan bahwa meskipun skor silhouette turun, 'tikungan' pada grafik elbow menjadi lebih halus. Hal ini terjadi karena membiarkan data tidak diskalakan memungkinkan data dengan variansi lebih kecil memiliki bobot lebih besar. Baca lebih lanjut tentang masalah ini [di sini](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Petunjuk: Cobalah melakukan penskalaan pada data. Ada kode yang dikomentari dalam notebook yang menambahkan penskalaan standar agar rentang kolom data menjadi lebih serupa. Anda akan melihat bahwa meskipun skor siluet menurun, 'tekukan' pada diagram siku menjadi lebih halus. Ini karena membiarkan data tanpa penskalaan membuat data dengan varians lebih kecil memiliki bobot lebih besar. Baca lebih lanjut tentang masalah ini [di sini](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Lihatlah Simulator K-Means [seperti ini](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Anda dapat menggunakan alat ini untuk memvisualisasikan titik data sampel dan menentukan centroidnya. Anda dapat mengedit tingkat keacakan data, jumlah klaster, dan jumlah centroid. Apakah ini membantu Anda mendapatkan gambaran tentang bagaimana data dapat dikelompokkan?
+Lihat Simulator K-Means [seperti yang ini](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Anda dapat menggunakan alat ini untuk memvisualisasikan titik data sampel dan menentukan centroid-nya. Anda dapat mengubah keacakan data, jumlah klaster, dan jumlah centroid. Apakah ini membantu Anda memahami cara data dapat dikelompokkan?
 
-Selain itu, lihat [handout tentang K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) dari Stanford.
+Selain itu, lihat juga [handout tentang K-Means ini](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) dari Stanford.
 
 ## Tugas
 
-[Cobalah metode klasterisasi yang berbeda](assignment.md)
+[Cobalah berbagai metode pengelompokan](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diperhatikan bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

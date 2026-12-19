@@ -1,46 +1,46 @@
-# Tugas Pemprosesan Bahasa Semula Jadi dan Teknik-Tekniknya
+# Tugas dan teknik pemprosesan bahasa semula jadi
 
-Untuk kebanyakan *tugas pemprosesan bahasa semula jadi*, teks yang akan diproses mesti dipecahkan, diperiksa, dan hasilnya disimpan atau dirujuk silang dengan peraturan dan set data. Tugas-tugas ini membolehkan pengaturcara mendapatkan _makna_ atau _niat_ atau hanya _kekerapan_ istilah dan perkataan dalam teks.
+Bagi kebanyakan *pemprosesan bahasa semula jadi* tugas, teks yang akan diproses perlu dipecahkan, diperiksa, dan hasilnya disimpan atau dirujuk silang dengan peraturan dan set data. Tugas-tugas ini membolehkan pengatur cara memperoleh _makna_ atau _niat_ atau hanya _kekerapan_ istilah dan perkataan dalam sesuatu teks.
 
-## [Kuiz Pra-Kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/33)
 
-Mari kita terokai teknik-teknik biasa yang digunakan dalam pemprosesan teks. Digabungkan dengan pembelajaran mesin, teknik-teknik ini membantu anda menganalisis sejumlah besar teks dengan cekap. Sebelum menerapkan ML kepada tugas-tugas ini, mari kita fahami masalah yang dihadapi oleh pakar NLP.
+Mari kita terokai teknik lazim yang digunakan dalam pemprosesan teks. Apabila digabungkan dengan pembelajaran mesin, teknik ini membantu anda menganalisis sejumlah besar teks dengan cekap. Namun, sebelum menggunakan ML untuk tugas ini, mari kita fahami masalah yang dihadapi oleh pakar NLP.
 
-## Tugas-Tugas Biasa dalam NLP
+## Tugas lazim dalam NLP
 
-Terdapat pelbagai cara untuk menganalisis teks yang sedang anda kerjakan. Terdapat tugas-tugas yang boleh anda laksanakan dan melalui tugas-tugas ini anda dapat memahami teks dan membuat kesimpulan. Biasanya, anda melaksanakan tugas-tugas ini secara berurutan.
+Terdapat pelbagai cara untuk menganalisis teks yang sedang anda usahakan. Ada tugas yang boleh anda lakukan, dan melalui tugas ini anda dapat memahami teks serta membuat kesimpulan. Biasanya, anda melaksanakan tugas-tugas ini mengikut urutan.
 
 ### Tokenisasi
 
-Kemungkinan besar perkara pertama yang perlu dilakukan oleh kebanyakan algoritma NLP ialah memecahkan teks kepada token, atau perkataan. Walaupun ini kedengaran mudah, mengambil kira tanda baca dan pemisah perkataan serta ayat dalam pelbagai bahasa boleh menjadi rumit. Anda mungkin perlu menggunakan pelbagai kaedah untuk menentukan sempadan.
+Perkara pertama yang perlu dilakukan oleh kebanyakan algoritma NLP mungkin ialah memecahkan teks kepada token atau perkataan. Walaupun perkara ini kelihatan mudah, mengambil kira tanda baca serta pemisah perkataan dan ayat dalam pelbagai bahasa boleh menyukarkannya. Anda mungkin perlu menggunakan pelbagai kaedah untuk menentukan sempadan.
 
-![tokenization](../../../../6-NLP/2-Tasks/images/tokenization.png)
+![tokenisasi](../../../../translated_images/ms/tokenization.1641a160c66cd2d9.webp)
 > Tokenisasi ayat daripada **Pride and Prejudice**. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
 
-### Embedding
+### Pembenaman
 
-[Word embeddings](https://wikipedia.org/wiki/Word_embedding) adalah cara untuk menukar data teks anda kepada bentuk numerik. Embedding dilakukan dengan cara supaya perkataan yang mempunyai makna serupa atau perkataan yang digunakan bersama-sama berkumpul bersama.
+[Pembenaman perkataan](https://wikipedia.org/wiki/Word_embedding) ialah cara menukarkan data teks anda kepada bentuk berangka. Pembenaman dilakukan supaya perkataan yang mempunyai makna serupa atau digunakan bersama akan berkumpul.
 
-![word embeddings](../../../../6-NLP/2-Tasks/images/embedding.png)
-> "I have the highest respect for your nerves, they are my old friends." - Word embeddings untuk ayat dalam **Pride and Prejudice**. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
+![pembenaman perkataan](../../../../translated_images/ms/embedding.2cf8953c4b3101d1.webp)
+> “Saya amat menghormati kegugupan anda; ia sahabat lama saya.” - Pembenaman perkataan bagi ayat daripada **Pride and Prejudice**. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
 
-✅ Cuba [alat menarik ini](https://projector.tensorflow.org/) untuk bereksperimen dengan word embeddings. Klik pada satu perkataan menunjukkan kumpulan perkataan serupa: 'toy' berkumpul dengan 'disney', 'lego', 'playstation', dan 'console'.
+✅ Cuba [alat menarik ini](https://projector.tensorflow.org/) untuk bereksperimen dengan pembenaman perkataan. Mengklik satu perkataan akan memaparkan kelompok perkataan yang serupa: 'mainan' berkelompok dengan 'Disney', 'Lego', 'PlayStation' dan 'konsol'.
 
-### Parsing & Tagging Bahagian Ucapan
+### Penghuraian & Penandaan Kelas Kata
 
-Setiap perkataan yang telah ditokenkan boleh ditandai sebagai bahagian ucapan - kata nama, kata kerja, atau kata sifat. Ayat `the quick red fox jumped over the lazy brown dog` mungkin ditandai POS sebagai fox = kata nama, jumped = kata kerja.
+Setiap perkataan yang telah ditokenkan boleh ditandai sebagai kelas kata—kata nama, kata kerja atau kata adjektif. Ayat `the quick red fox jumped over the lazy brown dog` mungkin ditandai mengikut kelas kata seperti fox = kata nama, jumped = kata kerja.
 
-![parsing](../../../../6-NLP/2-Tasks/images/parse.png)
+![penghuraian](../../../../translated_images/ms/parse.d0c5bbe1106eae8f.webp)
 
-> Parsing ayat daripada **Pride and Prejudice**. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
+> Menghuraikan ayat daripada **Pride and Prejudice**. Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
 
-Parsing ialah mengenal pasti perkataan yang berkaitan antara satu sama lain dalam ayat - contohnya `the quick red fox jumped` ialah urutan kata sifat-kata nama-kata kerja yang berasingan daripada urutan `lazy brown dog`.
+Penghuraian ialah mengenal pasti perkataan yang saling berkaitan dalam ayat—contohnya `the quick red fox jumped` ialah jujukan kata adjektif-kata nama-kata kerja yang berbeza daripada jujukan `lazy brown dog` .  
 
 ### Kekerapan Perkataan dan Frasa
 
-Prosedur yang berguna semasa menganalisis sejumlah besar teks ialah membina kamus setiap perkataan atau frasa yang menarik dan berapa kerap ia muncul. Frasa `the quick red fox jumped over the lazy brown dog` mempunyai kekerapan perkataan sebanyak 2 untuk the.
+Satu proses yang berguna ketika menganalisis korpus teks yang besar ialah membina kamus bagi setiap perkataan atau frasa yang diminati serta kekerapan kemunculannya. Frasa `the quick red fox jumped over the lazy brown dog` mempunyai kekerapan perkataan sebanyak 2 untuk perkataan “the”.
 
-Mari kita lihat contoh teks di mana kita mengira kekerapan perkataan. Puisi Rudyard Kipling, The Winners, mengandungi ayat berikut:
+Mari kita lihat contoh teks yang mengira kekerapan perkataan. Puisi The Winners karya Rudyard Kipling mengandungi rangkap berikut:
 
 ```output
 What the moral? Who rides may read.
@@ -51,80 +51,82 @@ Down to Gehenna or up to the Throne,
 He travels the fastest who travels alone.
 ```
 
-Oleh kerana kekerapan frasa boleh sensitif huruf besar atau tidak sensitif huruf besar seperti yang diperlukan, frasa `a friend` mempunyai kekerapan sebanyak 2 dan `the` mempunyai kekerapan sebanyak 6, dan `travels` ialah 2.
+Oleh sebab kekerapan frasa boleh dikira tanpa mengira huruf besar atau kecil, atau dengan mengambil kira huruf besar dan kecil, frasa `a friend` mempunyai kekerapan 2 dan `the` mempunyai kekerapan 6, manakala `travels` ialah 2.
 
-### N-grams
+### N-gram
 
-Teks boleh dipecahkan kepada urutan perkataan dengan panjang tertentu, satu perkataan (unigram), dua perkataan (bigram), tiga perkataan (trigram) atau sebarang bilangan perkataan (n-grams).
+Teks boleh dipecahkan kepada jujukan perkataan dengan panjang tertentu: satu perkataan (unigram), dua perkataan (bigram), tiga perkataan (trigram) atau sebarang bilangan perkataan (n-gram).
 
-Sebagai contoh, `the quick red fox jumped over the lazy brown dog` dengan skor n-gram sebanyak 2 menghasilkan n-grams berikut:
+Contohnya `the quick red fox jumped over the lazy brown dog` dengan skor n-gram 2 menghasilkan n-gram berikut:
 
-1. the quick 
-2. quick red 
-3. red fox
-4. fox jumped 
-5. jumped over 
-6. over the 
-7. the lazy 
-8. lazy brown 
-9. brown dog
+1. si 
+2. si musang 
+3. musang merah
+4. merah melompat 
+5. melompat melepasi 
+6. melepasi si 
+7. si malas 
+8. malas coklat 
+9. coklat itu
 
-Ia mungkin lebih mudah untuk menggambarkannya sebagai kotak gelongsor di atas ayat. Berikut ialah n-grams untuk 3 perkataan, n-gram ditunjukkan dalam huruf tebal dalam setiap ayat:
+Mungkin lebih mudah untuk membayangkannya sebagai kotak gelongsor di atas ayat. Berikut ialah contoh n-gram 3 perkataan; n-gram ditebalkan dalam setiap ayat:
 
-1.   <u>**the quick red**</u> fox jumped over the lazy brown dog
-2.   the **<u>quick red fox</u>** jumped over the lazy brown dog
-3.   the quick **<u>red fox jumped</u>** over the lazy brown dog
-4.   the quick red **<u>fox jumped over</u>** the lazy brown dog
-5.   the quick red fox **<u>jumped over the</u>** lazy brown dog
-6.   the quick red fox jumped **<u>over the lazy</u>** brown dog
-7.   the quick red fox jumped over <u>**the lazy brown**</u> dog
-8.   the quick red fox jumped over the **<u>lazy brown dog</u>**
+1.   <u>**si musang merah**</u> melompat melepasi si malas coklat itu
+2.   si **<u>musang merah melompat</u>** melepasi si malas coklat itu
+3.   si musang **<u>merah melompat melepasi</u>** si malas coklat itu
+4.   si musang merah **<u>melompat melepasi si</u>** malas coklat itu
+5.   si musang merah melompat **<u>melepasi si malas</u>** coklat itu
+6.   si musang merah melompat melepasi **<u>si malas coklat</u>** itu
+7.   si musang merah melompat melepasi si <u>**malas coklat itu**</u> —
+8.   si musang merah melompat melepasi si malas **<u>coklat itu</u>**
 
-![n-grams sliding window](../../../../6-NLP/2-Tasks/images/n-grams.gif)
+![Tetingkap gelongsor n-gram](../../../../6-NLP/2-Tasks/images/n-grams.gif)
 
-> Nilai N-gram sebanyak 3: Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
+> Nilai n-gram 3: Infografik oleh [Jen Looper](https://twitter.com/jenlooper)
 
-### Ekstraksi Frasa Kata Nama
+### Pengekstrakan Frasa Nama
 
-Dalam kebanyakan ayat, terdapat kata nama yang menjadi subjek atau objek ayat. Dalam bahasa Inggeris, ia sering dapat dikenalpasti dengan 'a', 'an', atau 'the' yang mendahuluinya. Mengenalpasti subjek atau objek ayat dengan 'mengekstrak frasa kata nama' adalah tugas biasa dalam NLP apabila cuba memahami makna ayat.
+Dalam kebanyakan ayat, terdapat kata nama yang menjadi subjek atau objek ayat tersebut. Dalam bahasa Inggeris, kata nama itu sering dikenal pasti melalui perkataan 'a', 'an' atau 'the' yang mendahuluinya. Mengenal pasti subjek atau objek ayat dengan 'mengekstrak frasa nama' ialah tugas lazim dalam NLP apabila cuba memahami makna ayat.
 
-✅ Dalam ayat "I cannot fix on the hour, or the spot, or the look or the words, which laid the foundation. It is too long ago. I was in the middle before I knew that I had begun.", bolehkah anda mengenalpasti frasa kata nama?
+✅ Dalam ayat “Saya tidak dapat menentukan waktunya, tempatnya, rupanya atau kata-katanya yang menjadi asas kepada perkara itu. Sudah terlalu lama berlalu. Saya sudah berada di tengah-tengahnya sebelum menyedari bahawa saya telah pun memulakannya.”, dapatkah anda mengenal pasti frasa namanya?
 
-Dalam ayat `the quick red fox jumped over the lazy brown dog` terdapat 2 frasa kata nama: **quick red fox** dan **lazy brown dog**.
+Dalam ayat `the quick red fox jumped over the lazy brown dog` terdapat 2 frasa nama: **musang merah yang pantas** dan **anjing coklat yang malas**.
 
-### Analisis Sentimen
+### Analisis sentimen
 
-Satu ayat atau teks boleh dianalisis untuk sentimen, atau betapa *positif* atau *negatif*nya ia. Sentimen diukur dalam *polariti* dan *objektiviti/subjektiviti*. Polariti diukur dari -1.0 hingga 1.0 (negatif ke positif) dan 0.0 hingga 1.0 (paling objektif ke paling subjektif).
+Ayat atau teks boleh dianalisis untuk menentukan sentimen, atau sejauh mana ia *positif* atau *negatif* . Sentimen diukur berdasarkan *polariti* dan *objektiviti/subjektiviti*. Polariti diukur daripada -1.0 hingga 1.0 (daripada negatif hingga positif) dan 0.0 hingga 1.0 (daripada paling objektif hingga paling subjektif).
 
-✅ Nanti anda akan belajar bahawa terdapat pelbagai cara untuk menentukan sentimen menggunakan pembelajaran mesin, tetapi satu cara ialah mempunyai senarai perkataan dan frasa yang dikategorikan sebagai positif atau negatif oleh pakar manusia dan menerapkan model itu kepada teks untuk mengira skor polariti. Bolehkah anda melihat bagaimana ini berfungsi dalam beberapa keadaan dan kurang berfungsi dalam keadaan lain?
+✅ Kemudian, anda akan belajar bahawa terdapat pelbagai cara untuk menentukan sentimen menggunakan pembelajaran mesin. Salah satu caranya ialah menyediakan senarai perkataan dan frasa yang dikategorikan oleh pakar manusia sebagai positif atau negatif, kemudian menggunakan model itu pada teks untuk mengira skor polariti. Dapatkah anda lihat bagaimana cara ini boleh berfungsi dalam sesetengah keadaan tetapi kurang berkesan dalam keadaan lain?
+
+Alat NLP mempelajari corak daripada teks yang digunakan untuk membinanya, maka alat tersebut mungkin berfungsi secara berbeza mengikut bahasa, dialek dan konteks budaya. Skor sentimen mungkin terlepas sarkasme, simpulan bahasa, penafian atau konteks perbualan. Anggap skor itu sebagai petunjuk untuk diterokai, bukan sebagai penilaian terhadap seseorang.
 
 ### Infleksi
 
-Infleksi membolehkan anda mengambil satu perkataan dan mendapatkan bentuk tunggal atau jamak perkataan tersebut.
+Infleksi membolehkan anda mengambil sesuatu perkataan dan mendapatkan bentuk tunggal atau jamaknya.
 
 ### Lematisasi
 
-*Lemma* ialah akar atau kata dasar untuk satu set perkataan, contohnya *flew*, *flies*, *flying* mempunyai lemma kata kerja *fly*.
+Sesuatu *lema* ialah kata dasar atau kata entri bagi sekumpulan perkataan, contohnya *terbang*, *terbang*, *sedang terbang* mempunyai lema kata kerja *terbang*.
 
-Terdapat juga pangkalan data berguna yang tersedia untuk penyelidik NLP, terutamanya:
+Terdapat juga pangkalan data berguna untuk penyelidik NLP, khususnya:
 
 ### WordNet
 
-[WordNet](https://wordnet.princeton.edu/) ialah pangkalan data perkataan, sinonim, antonim dan banyak butiran lain untuk setiap perkataan dalam pelbagai bahasa. Ia sangat berguna apabila cuba membina terjemahan, pemeriksa ejaan, atau alat bahasa dari sebarang jenis.
+[WordNet](https://wordnet.princeton.edu/) ialah pangkalan data perkataan, sinonim, antonim dan banyak lagi butiran bagi setiap perkataan dalam pelbagai bahasa. Pangkalan data ini amat berguna apabila cuba membina terjemahan, penyemak ejaan atau sebarang jenis alat bahasa.
 
-## Perpustakaan NLP
+## Pustaka NLP
 
-Nasib baik, anda tidak perlu membina semua teknik ini sendiri, kerana terdapat perpustakaan Python yang sangat baik tersedia yang menjadikannya lebih mudah diakses oleh pembangun yang tidak pakar dalam pemprosesan bahasa semula jadi atau pembelajaran mesin. Pelajaran seterusnya termasuk lebih banyak contoh ini, tetapi di sini anda akan belajar beberapa contoh berguna untuk membantu anda dengan tugas seterusnya.
+Nasib baik, anda tidak perlu membina sendiri semua teknik ini kerana terdapat pustaka Python yang sangat baik dan memudahkan pembangun yang tidak mengkhusus dalam pemprosesan bahasa semula jadi atau pembelajaran mesin untuk menggunakannya. Pelajaran seterusnya merangkumi lebih banyak contoh, tetapi di sini anda akan mempelajari beberapa contoh berguna untuk membantu anda dengan tugasan seterusnya.
 
-### Latihan - menggunakan perpustakaan `TextBlob`
+### Latihan - menggunakan `TextBlob` pustaka
 
-Mari gunakan perpustakaan bernama TextBlob kerana ia mengandungi API yang berguna untuk menangani jenis tugas ini. TextBlob "berdiri di atas bahu gergasi [NLTK](https://nltk.org) dan [pattern](https://github.com/clips/pattern), dan berfungsi dengan baik dengan kedua-duanya." Ia mempunyai sejumlah besar ML yang tertanam dalam API-nya.
+Mari kita gunakan pustaka bernama TextBlob kerana pustaka ini mengandungi API berguna untuk melaksanakan tugas-tugas sebegini. TextBlob “berdiri di atas bahu gergasi [NLTK](https://nltk.org) dan [pattern](https://github.com/clips/pattern), serta serasi dengan kedua-duanya.” API ini turut merangkumi sejumlah besar ML.
 
-> Nota: Panduan [Quick Start](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) yang berguna tersedia untuk TextBlob yang disyorkan untuk pembangun Python berpengalaman 
+> Nota: Panduan [Mula Pantas](https://textblob.readthedocs.io/en/dev/quickstart.html#quickstart) yang berguna tersedia untuk TextBlob dan disyorkan kepada pembangun Python yang berpengalaman 
 
-Apabila cuba mengenalpasti *noun phrases*, TextBlob menawarkan beberapa pilihan ekstraktor untuk mencari frasa kata nama. 
+Apabila cuba mengenal pasti *frasa nama*, TextBlob menyediakan beberapa pilihan pengekstrak untuk mencari frasa nama. 
 
-1. Lihat `ConllExtractor`.
+1. Lihatlah `ConllExtractor`.
 
     ```python
     from textblob import TextBlob
@@ -138,24 +140,24 @@ Apabila cuba mengenalpasti *noun phrases*, TextBlob menawarkan beberapa pilihan 
     np = user_input_blob.noun_phrases                                    
     ```
 
-    > Apa yang sedang berlaku di sini? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ialah "Ekstraktor frasa kata nama yang menggunakan chunk parsing yang dilatih dengan korpus latihan ConLL-2000." ConLL-2000 merujuk kepada Persidangan Pembelajaran Bahasa Semula Jadi Komputasi pada tahun 2000. Setiap tahun persidangan itu mengadakan bengkel untuk menangani masalah NLP yang sukar, dan pada tahun 2000 ia adalah noun chunking. Model dilatih pada Wall Street Journal, dengan "bahagian 15-18 sebagai data latihan (211727 token) dan bahagian 20 sebagai data ujian (47377 token)". Anda boleh melihat prosedur yang digunakan [di sini](https://www.clips.uantwerpen.be/conll2000/chunking/) dan [hasilnya](https://ifarm.nl/erikt/research/np-chunking.html).
+    > Apa yang sedang berlaku di sini? [ConllExtractor](https://textblob.readthedocs.io/en/dev/api_reference.html?highlight=Conll#textblob.en.np_extractors.ConllExtractor) ialah “Pengekstrak frasa nama yang menggunakan penghuraian cebisan yang dilatih dengan korpus latihan ConLL-2000.” ConLL-2000 merujuk kepada Persidangan Pembelajaran Bahasa Semula Jadi Pengiraan tahun 2000. Setiap tahun, persidangan itu menganjurkan bengkel untuk menangani masalah NLP yang sukar; pada tahun 2000, masalahnya ialah pengelompokan kata nama. Model dilatih menggunakan Wall Street Journal, dengan “bahagian 15–18 sebagai data latihan (211727 token) dan bahagian 20 sebagai data ujian (47377 token)”. Anda boleh membaca [kertas kerja tugasan bersama](https://aclanthology.org/W00-0726/) dan [hasilnya](https://ifarm.nl/erikt/research/np-chunking.html).
 
-### Cabaran - meningkatkan bot anda dengan NLP
+### Cabaran - menambah baik bot anda dengan NLP
 
-Dalam pelajaran sebelumnya anda telah membina bot Q&A yang sangat ringkas. Sekarang, anda akan menjadikan Marvin lebih bersimpati dengan menganalisis input anda untuk sentimen dan mencetak respons yang sesuai dengan sentimen tersebut. Anda juga perlu mengenalpasti `noun_phrase` dan bertanya mengenainya.
+Dalam pelajaran sebelumnya, anda membina bot soal jawab yang sangat ringkas. Kini, anda akan menjadikan Marvin lebih bersimpati dengan menganalisis sentimen input anda dan memaparkan respons yang sepadan dengan sentimen itu. Anda juga perlu mengenal pasti satu `noun_phrase` dan bertanya tentangnya.
 
-Langkah-langkah anda semasa membina bot perbualan yang lebih baik:
+Langkah-langkah untuk membina bot perbualan yang lebih baik:
 
-1. Cetak arahan yang menasihati pengguna cara berinteraksi dengan bot
+1. Paparkan arahan yang menerangkan cara pengguna berinteraksi dengan bot
 2. Mulakan gelung 
    1. Terima input pengguna
-   2. Jika pengguna meminta untuk keluar, maka keluar
+   2. Jika pengguna meminta untuk keluar, keluar
    3. Proses input pengguna dan tentukan respons sentimen yang sesuai
-   4. Jika frasa kata nama dikesan dalam sentimen, jadikan ia bentuk jamak dan minta input lanjut mengenai topik tersebut
-   5. Cetak respons
-3. Kembali ke langkah 2
+   4. Jika frasa nama dikesan dalam sentimen, jadikannya bentuk jamak dan minta input lanjut tentang topik itu
+   5. Paparkan respons
+3. kembali ke langkah 2
 
-Berikut ialah petikan kod untuk menentukan sentimen menggunakan TextBlob. Perhatikan bahawa terdapat hanya empat *gradien* respons sentimen (anda boleh mempunyai lebih banyak jika anda mahu):
+Berikut ialah cebisan kod untuk menentukan sentimen menggunakan TextBlob. Perhatikan bahawa hanya terdapat empat *tahap* respons sentimen (anda boleh menambah lagi jika mahu):
 
 ```python
 if user_input_blob.polarity <= -0.5:
@@ -168,7 +170,7 @@ elif user_input_blob.polarity <= 1:
   response = "Wow, that sounds great. "
 ```
 
-Berikut ialah beberapa output contoh untuk panduan anda (input pengguna berada pada baris yang bermula dengan >):
+Berikut ialah contoh output untuk panduan anda (input pengguna terdapat pada baris yang bermula dengan >):
 
 ```output
 Hello, I am Marvin, the friendly robot.
@@ -187,33 +189,35 @@ Hmm, that's not great. Can you tell me more about old hounddogs?
 It was nice talking to you, goodbye!
 ```
 
-Satu penyelesaian yang mungkin untuk tugas ini adalah [di sini](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
+Satu penyelesaian yang mungkin untuk tugasan ini ialah [di sini](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/2-Tasks/solution/bot.py)
 
-✅ Pemeriksaan Pengetahuan
+✅ Semakan Pengetahuan
 
-1. Adakah anda fikir respons yang bersimpati akan 'menipu' seseorang untuk berfikir bahawa bot itu benar-benar memahami mereka?
-2. Adakah mengenalpasti frasa kata nama menjadikan bot lebih 'boleh dipercayai'?
-3. Mengapa mengekstrak 'frasa kata nama' daripada ayat adalah perkara yang berguna untuk dilakukan?
+1. Adakah anda rasa respons yang bersimpati itu akan “memperdaya” seseorang sehingga menyangka bot tersebut benar-benar memahaminya?
+2. Adakah mengenal pasti frasa nama menjadikan bot lebih “meyakinkan”?
+3. Mengapakah mengekstrak “frasa nama” daripada ayat berguna?
 
 ---
 
-Laksanakan bot dalam pemeriksaan pengetahuan sebelumnya dan uji pada rakan. Bolehkah ia menipu mereka? Bolehkah anda menjadikan bot anda lebih 'boleh dipercayai'?
+Laksanakan bot dalam semakan pengetahuan sebelumnya dan uji pada seorang rakan. Bolehkah bot itu memperdaya mereka? Bolehkah anda menjadikan bot anda lebih “meyakinkan”?
 
 ## 🚀Cabaran
 
-Ambil satu tugas dalam pemeriksaan pengetahuan sebelumnya dan cuba laksanakannya. Uji bot pada rakan. Bolehkah ia menipu mereka? Bolehkah anda menjadikan bot anda lebih 'boleh dipercayai'?
+Pilih satu tugasan dalam semakan pengetahuan sebelumnya dan cuba laksanakannya. Uji bot itu pada seorang rakan. Bolehkah bot itu memperdaya mereka? Bolehkah anda menjadikan bot anda lebih “meyakinkan”?
 
-## [Kuiz Pasca-Kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuiz selepas kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/34)
 
-## Ulasan & Kajian Kendiri
+## Ulasan & Pembelajaran Kendiri
 
-Dalam beberapa pelajaran seterusnya anda akan belajar lebih lanjut tentang analisis sentimen. Kajilah teknik menarik ini dalam artikel seperti di [KDNuggets](https://www.kdnuggets.com/tag/nlp)
+Dalam beberapa pelajaran seterusnya, anda akan belajar lebih lanjut tentang analisis sentimen. Kaji teknik menarik ini melalui artikel seperti yang berikut di [KDNuggets](https://www.kdnuggets.com/tag/nlp)
 
 ## Tugasan 
 
-[Make a bot talk back](assignment.md)
+[Jadikan bot membalas](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

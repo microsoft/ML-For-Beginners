@@ -1,36 +1,36 @@
-# Analisis Sentimen dengan Ulasan Hotel
+# Analisis sentimen ulasan hotel
 
-Setelah Anda menjelajahi dataset secara mendetail, sekarang saatnya untuk memfilter kolom dan menggunakan teknik NLP pada dataset untuk mendapatkan wawasan baru tentang hotel.
+Setelah menjelajahi dataset secara mendetail, kini saatnya memfilter kolom, lalu menggunakan teknik NLP pada dataset untuk mendapatkan wawasan baru tentang hotel.
 
-## [Kuis Pra-Kuliah](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis sebelum kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/39)
 
 ### Operasi Pemfilteran & Analisis Sentimen
 
-Seperti yang mungkin sudah Anda perhatikan, dataset memiliki beberapa masalah. Beberapa kolom diisi dengan informasi yang tidak berguna, sementara yang lain tampak tidak benar. Jika benar, tidak jelas bagaimana mereka dihitung, dan jawabannya tidak dapat diverifikasi secara independen melalui perhitungan Anda sendiri.
+Seperti yang mungkin sudah Anda perhatikan, dataset ini memiliki beberapa masalah. Sebagian kolom berisi informasi yang tidak berguna, sementara kolom lainnya tampaknya tidak benar. Jika nilainya benar, tidak jelas bagaimana nilai tersebut dihitung, dan jawabannya tidak dapat diverifikasi secara independen dengan perhitungan Anda sendiri.
 
-## Latihan: Pemrosesan Data Lebih Lanjut
+## Latihan: sedikit pemrosesan data tambahan
 
-Bersihkan data sedikit lebih banyak. Tambahkan kolom yang akan berguna nanti, ubah nilai di kolom lain, dan hapus beberapa kolom sepenuhnya.
+Bersihkan data sedikit lagi. Tambahkan kolom yang akan berguna nanti, ubah nilai di kolom lain, dan hapus beberapa kolom sepenuhnya.
 
 1. Pemrosesan kolom awal
 
    1. Hapus `lat` dan `lng`
 
-   2. Ganti nilai `Hotel_Address` dengan nilai berikut (jika alamat mengandung nama kota dan negara yang sama, ubah menjadi hanya kota dan negara).
+   2. Ganti `Hotel_Address` nilai dengan nilai berikut (jika alamat mencantumkan nama kota dan negara yang sama, ubah menjadi hanya kota dan negara).
 
       Berikut adalah satu-satunya kota dan negara dalam dataset:
 
-      Amsterdam, Netherlands
+      Amsterdam, Belanda
 
-      Barcelona, Spain
+      Barcelona, Spanyol
 
-      London, United Kingdom
+      London, Britania Raya
 
-      Milan, Italy
+      Milan, Italia
 
-      Paris, France
+      Paris, Prancis
 
-      Vienna, Austria 
+      Wina, Austria 
 
       ```python
       def replace_address(row):
@@ -53,7 +53,7 @@ Bersihkan data sedikit lebih banyak. Tambahkan kolom yang akan berguna nanti, ub
       print(df["Hotel_Address"].value_counts())
       ```
 
-      Sekarang Anda dapat melakukan query data tingkat negara:
+      Kini Anda dapat membuat kueri untuk data tingkat negara:
 
       ```python
       display(df.groupby("Hotel_Address").agg({"Hotel_Name": "nunique"}))
@@ -61,24 +61,24 @@ Bersihkan data sedikit lebih banyak. Tambahkan kolom yang akan berguna nanti, ub
 
       | Hotel_Address          | Hotel_Name |
       | :--------------------- | :--------: |
-      | Amsterdam, Netherlands |    105     |
-      | Barcelona, Spain       |    211     |
-      | London, United Kingdom |    400     |
-      | Milan, Italy           |    162     |
-      | Paris, France          |    458     |
-      | Vienna, Austria        |    158     |
+      | Amsterdam, Belanda |    105     |
+      | Barcelona, Spanyol       |    211     |
+      | London, Britania Raya |    400     |
+      | Milan, Italia           |    162     |
+      | Paris, Prancis          |    458     |
+      | Wina, Austria        |    158     |
 
-2. Proses kolom Meta-review Hotel
+2. Proses kolom metaulasan hotel
 
-   1. Hapus `Additional_Number_of_Scoring`
+  1. Hapus `Additional_Number_of_Scoring`
 
-   2. Ganti `Total_Number_of_Reviews` dengan jumlah total ulasan untuk hotel tersebut yang benar-benar ada dalam dataset 
+  1. Ganti `Total_Number_of_Reviews` dengan jumlah total ulasan hotel tersebut yang benar-benar ada dalam dataset 
 
-   3. Ganti `Average_Score` dengan skor yang dihitung sendiri
+  1. Ganti `Average_Score` dengan skor yang kita hitung sendiri
 
-   ```python
+  ```python
   # Drop `Additional_Number_of_Scoring`
-  df.drop(["Additional_Number_of_Scoring"], axis = 1, inplace=True)
+  df = df.drop(["Additional_Number_of_Scoring"], axis = 1)
   # Replace `Total_Number_of_Reviews` and `Average_Score` with our own calculated values
   df.Total_Number_of_Reviews = df.groupby('Hotel_Name').transform('count')
   df.Average_Score = round(df.groupby('Hotel_Name').Reviewer_Score.transform('mean'), 1)
@@ -86,39 +86,39 @@ Bersihkan data sedikit lebih banyak. Tambahkan kolom yang akan berguna nanti, ub
 
 3. Proses kolom ulasan
 
-   1. Hapus `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date`, dan `days_since_review`
+   1. Hapus `Review_Total_Negative_Word_Counts`, `Review_Total_Positive_Word_Counts`, `Review_Date` dan `days_since_review`
 
-   2. Biarkan `Reviewer_Score`, `Negative_Review`, dan `Positive_Review` seperti apa adanya
+   2. Pertahankan `Reviewer_Score`, `Negative_Review`, dan `Positive_Review` sebagaimana adanya,
      
-   3. Biarkan `Tags` untuk sementara waktu
+   3. Pertahankan `Tags` untuk saat ini
 
-     - Kita akan melakukan beberapa operasi pemfilteran tambahan pada tag di bagian berikutnya, lalu tag akan dihapus
+     - We'll be doing some additional filtering operations on the tags in the next section and then tags will be dropped
 
-4. Proses kolom reviewer
+4. Proses kolom pengulas
 
-   1. Hapus `Total_Number_of_Reviews_Reviewer_Has_Given`
+  1. Hapus `Total_Number_of_Reviews_Reviewer_Has_Given`
   
-   2. Biarkan `Reviewer_Nationality`
+  2. Pertahankan `Reviewer_Nationality`
 
-### Kolom Tag
+### Kolom tag
 
-Kolom `Tag` bermasalah karena merupakan daftar (dalam bentuk teks) yang disimpan di kolom. Sayangnya, urutan dan jumlah sub bagian dalam kolom ini tidak selalu sama. Sulit bagi manusia untuk mengidentifikasi frasa yang benar untuk diperhatikan, karena ada 515.000 baris, dan 1427 hotel, dan masing-masing memiliki opsi yang sedikit berbeda yang dapat dipilih oleh seorang reviewer. Di sinilah NLP sangat berguna. Anda dapat memindai teks dan menemukan frasa yang paling umum, lalu menghitungnya.
+Kolom `Tag` bermasalah karena merupakan daftar (dalam bentuk teks) yang disimpan di kolom tersebut. Sayangnya, urutan dan jumlah subbagian di kolom ini tidak selalu sama. Sulit bagi manusia untuk mengidentifikasi frasa yang tepat untuk diperhatikan, karena ada 515.000 baris dan 1.427 hotel, dan setiap hotel memiliki sedikit perbedaan dalam pilihan yang dapat dipilih pengulas. Di sinilah NLP unggul. Anda dapat memindai teks, menemukan frasa yang paling umum, dan menghitungnya.
 
-Sayangnya, kita tidak tertarik pada kata tunggal, tetapi frasa multi-kata (misalnya *Perjalanan bisnis*). Menjalankan algoritma distribusi frekuensi multi-kata pada data sebanyak itu (6762646 kata) bisa memakan waktu yang luar biasa lama, tetapi tanpa melihat data, tampaknya itu adalah pengeluaran yang diperlukan. Di sinilah analisis data eksplorasi menjadi berguna, karena Anda telah melihat sampel tag seperti `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']`, Anda dapat mulai bertanya apakah mungkin untuk sangat mengurangi pemrosesan yang harus Anda lakukan. Untungnya, itu mungkin - tetapi pertama-tama Anda perlu mengikuti beberapa langkah untuk memastikan tag yang relevan.
+Sayangnya, kita tidak tertarik pada kata tunggal, melainkan frasa yang terdiri dari beberapa kata (misalnya, *Perjalanan bisnis*). Menjalankan algoritma distribusi frekuensi frasa yang terdiri dari beberapa kata pada data sebanyak itu (6.762.646 kata) bisa memakan waktu yang sangat lama, tetapi tanpa melihat datanya, tampaknya biaya waktu tersebut memang diperlukan. Di sinilah analisis data eksploratif berguna, karena Anda sudah melihat contoh tag seperti `[' Business trip  ', ' Solo traveler ', ' Single Room ', ' Stayed 5 nights ', ' Submitted from  a mobile device ']` , Anda bisa mulai mempertimbangkan apakah pemrosesan yang perlu dilakukan dapat dikurangi secara drastis. Untungnya, bisa—tetapi pertama-tama Anda perlu mengikuti beberapa langkah untuk menentukan tag yang relevan.
 
-### Memfilter Tag
+### Memfilter tag
 
-Ingatlah bahwa tujuan dataset adalah untuk menambahkan sentimen dan kolom yang akan membantu Anda memilih hotel terbaik (untuk diri sendiri atau mungkin untuk klien yang meminta Anda membuat bot rekomendasi hotel). Anda perlu bertanya pada diri sendiri apakah tag tersebut berguna atau tidak dalam dataset akhir. Berikut adalah satu interpretasi (jika Anda membutuhkan dataset untuk alasan lain, tag yang berbeda mungkin tetap masuk/keluar dari seleksi):
+Ingat bahwa tujuan dataset ini adalah menambahkan sentimen dan kolom yang akan membantu Anda memilih hotel terbaik (untuk diri sendiri atau mungkin untuk klien yang meminta Anda membuat bot rekomendasi hotel). Anda perlu bertanya pada diri sendiri apakah tag berguna atau tidak dalam dataset akhir. Berikut salah satu interpretasinya (jika Anda membutuhkan dataset untuk keperluan lain, tag yang berbeda mungkin tetap/atau dikeluarkan dari pilihan):
 
-1. Jenis perjalanan relevan, dan itu harus tetap
-2. Jenis grup tamu penting, dan itu harus tetap
-3. Jenis kamar, suite, atau studio tempat tamu menginap tidak relevan (semua hotel pada dasarnya memiliki kamar yang sama)
-4. Perangkat tempat ulasan dikirimkan tidak relevan
-5. Jumlah malam tamu menginap *mungkin* relevan jika Anda mengaitkan masa tinggal yang lebih lama dengan mereka menyukai hotel lebih banyak, tetapi itu agak dipaksakan, dan mungkin tidak relevan
+1. Jenis perjalanan relevan, jadi sebaiknya dipertahankan
+2. Jenis kelompok tamu penting, jadi sebaiknya dipertahankan
+3. Jenis kamar, suite, atau studio tempat tamu menginap tidak relevan (pada dasarnya semua hotel memiliki kamar yang sama)
+4. Perangkat yang digunakan untuk mengirim ulasan tidak relevan
+5. Jumlah malam pengulas menginap *bisa* relevan jika Anda mengaitkan masa inap yang lebih lama dengan tingkat kesukaan mereka terhadap hotel, tetapi kaitannya agak dipaksakan dan mungkin tidak relevan
 
 Singkatnya, **pertahankan 2 jenis tag dan hapus yang lainnya**.
 
-Pertama, Anda tidak ingin menghitung tag sampai mereka dalam format yang lebih baik, jadi itu berarti menghapus tanda kurung siku dan tanda kutip. Anda dapat melakukan ini dengan beberapa cara, tetapi Anda ingin yang tercepat karena ini bisa memakan waktu lama untuk memproses banyak data. Untungnya, pandas memiliki cara mudah untuk melakukan setiap langkah ini.
+Pertama, Anda tidak ingin menghitung tag sebelum formatnya diperbaiki, jadi tanda kurung siku dan tanda kutip perlu dihapus. Ada beberapa cara untuk melakukannya, tetapi Anda sebaiknya memilih cara tercepat karena pemrosesan data dalam jumlah besar bisa memakan waktu lama. Untungnya, pandas menyediakan cara mudah untuk melakukan setiap langkah ini.
 
 ```Python
 # Remove opening and closing brackets
@@ -127,85 +127,85 @@ df.Tags = df.Tags.str.strip("[']")
 df.Tags = df.Tags.str.replace(" ', '", ",", regex = False)
 ```
 
-Setiap tag menjadi seperti: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
+Setiap tag akan menjadi seperti: `Business trip, Solo traveler, Single Room, Stayed 5 nights, Submitted from a mobile device`. 
 
-Selanjutnya kita menemukan masalah. Beberapa ulasan, atau baris, memiliki 5 kolom, beberapa 3, beberapa 6. Ini adalah hasil dari bagaimana dataset dibuat, dan sulit untuk diperbaiki. Anda ingin mendapatkan hitungan frekuensi dari setiap frasa, tetapi mereka berada dalam urutan yang berbeda di setiap ulasan, sehingga hitungan mungkin salah, dan sebuah hotel mungkin tidak mendapatkan tag yang layak untuknya.
+Selanjutnya, kita menemukan masalah. Beberapa ulasan, atau baris, memiliki 5 kolom, beberapa 3, dan beberapa 6. Ini akibat cara dataset dibuat dan sulit diperbaiki. Anda ingin menghitung frekuensi setiap frasa, tetapi urutannya berbeda-beda pada setiap ulasan, sehingga hasil hitungan bisa meleset dan sebuah hotel mungkin tidak mendapatkan tag yang semestinya.
 
-Sebaliknya, Anda akan menggunakan urutan yang berbeda untuk keuntungan kita, karena setiap tag adalah multi-kata tetapi juga dipisahkan oleh koma! Cara termudah untuk melakukan ini adalah dengan membuat 6 kolom sementara dengan setiap tag dimasukkan ke dalam kolom yang sesuai dengan urutannya dalam tag. Anda kemudian dapat menggabungkan 6 kolom menjadi satu kolom besar dan menjalankan metode `value_counts()` pada kolom yang dihasilkan. Dengan mencetaknya, Anda akan melihat ada 2428 tag unik. Berikut adalah sampel kecil:
+Sebaliknya, Anda akan memanfaatkan urutan yang berbeda itu, karena setiap tag terdiri dari beberapa kata dan dipisahkan oleh koma! Cara paling sederhana adalah membuat 6 kolom sementara yang masing-masing berisi tag pada kolom yang sesuai dengan urutan tag tersebut. Anda kemudian dapat menggabungkan 6 kolom itu menjadi satu kolom besar dan menjalankan metode `value_counts()` pada kolom hasilnya. Jika dicetak, Anda akan melihat ada 2.428 tag unik. Berikut contoh kecilnya:
 
-| Tag                            | Count  |
+| Tag                            | Jumlah  |
 | ------------------------------ | ------ |
-| Leisure trip                   | 417778 |
-| Submitted from a mobile device | 307640 |
-| Couple                         | 252294 |
-| Stayed 1 night                 | 193645 |
-| Stayed 2 nights                | 133937 |
-| Solo traveler                  | 108545 |
-| Stayed 3 nights                | 95821  |
-| Business trip                  | 82939  |
-| Group                          | 65392  |
-| Family with young children     | 61015  |
-| Stayed 4 nights                | 47817  |
-| Double Room                    | 35207  |
-| Standard Double Room           | 32248  |
-| Superior Double Room           | 31393  |
-| Family with older children     | 26349  |
-| Deluxe Double Room             | 24823  |
-| Double or Twin Room            | 22393  |
-| Stayed 5 nights                | 20845  |
-| Standard Double or Twin Room   | 17483  |
-| Classic Double Room            | 16989  |
-| Superior Double or Twin Room   | 13570  |
-| 2 rooms                        | 12393  |
+| Perjalanan rekreasi                   | 417778 |
+| Dikirim dari perangkat seluler | 307640 |
+| Pasangan                         | 252294 |
+| Menginap 1 malam                 | 193645 |
+| Menginap 2 malam                | 133937 |
+| Pelancong tunggal                  | 108545 |
+| Menginap 3 malam                | 95821  |
+| Perjalanan bisnis                  | 82939  |
+| Rombongan                          | 65392  |
+| Keluarga dengan anak kecil     | 61015  |
+| Menginap 4 malam                | 47817  |
+| Kamar Double                    | 35207  |
+| Kamar Double Standar           | 32248  |
+| Kamar Double Superior           | 31393  |
+| Keluarga dengan anak yang lebih besar     | 26349  |
+| Kamar Double Deluxe             | 24823  |
+| Kamar Double atau Twin            | 22393  |
+| Menginap 5 malam                | 20845  |
+| Kamar Double atau Twin Standar   | 17483  |
+| Kamar Double Klasik            | 16989  |
+| Kamar Double atau Twin Superior   | 13570  |
+| 2 kamar                        | 12393  |
 
-Beberapa tag umum seperti `Submitted from a mobile device` tidak berguna bagi kita, jadi mungkin bijaksana untuk menghapusnya sebelum menghitung kemunculan frasa, tetapi ini adalah operasi yang sangat cepat sehingga Anda dapat membiarkannya dan mengabaikannya.
+Beberapa tag umum seperti `Submitted from a mobile device` tidak berguna bagi kita, jadi mungkin sebaiknya tag tersebut dihapus sebelum menghitung kemunculan frasa. Namun, proses ini sangat cepat sehingga Anda dapat membiarkannya dan mengabaikannya.
 
-### Menghapus Tag Durasi Menginap
+### Menghapus tag lama menginap
 
-Menghapus tag ini adalah langkah pertama, ini sedikit mengurangi jumlah total tag yang harus dipertimbangkan. Perhatikan bahwa Anda tidak menghapusnya dari dataset, hanya memilih untuk menghapusnya dari pertimbangan sebagai nilai untuk dihitung/disimpan dalam dataset ulasan.
+Menghapus tag ini adalah langkah 1; tindakan ini sedikit mengurangi jumlah total tag yang perlu dipertimbangkan. Perhatikan bahwa tag tidak dihapus dari dataset, melainkan hanya dikeluarkan dari pertimbangan sebagai nilai yang dihitung/dan dipertahankan dalam dataset ulasan.
 
-| Durasi menginap | Count  |
+| Lama menginap   | Jumlah  |
 | ---------------- | ------ |
-| Stayed 1 night   | 193645 |
-| Stayed  2 nights | 133937 |
-| Stayed 3 nights  | 95821  |
-| Stayed  4 nights | 47817  |
-| Stayed 5 nights  | 20845  |
-| Stayed  6 nights | 9776   |
-| Stayed 7 nights  | 7399   |
-| Stayed  8 nights | 2502   |
-| Stayed 9 nights  | 1293   |
+| Menginap 1 malam   | 193645 |
+| Menginap 2 malam | 133937 |
+| Menginap 3 malam  | 95821  |
+| Menginap 4 malam | 47817  |
+| Menginap 5 malam  | 20845  |
+| Menginap 6 malam | 9776   |
+| Menginap 7 malam  | 7399   |
+| Menginap 8 malam | 2502   |
+| Menginap 9 malam  | 1293   |
 | ...              | ...    |
 
-Ada berbagai macam kamar, suite, studio, apartemen, dan sebagainya. Semuanya memiliki arti yang kurang lebih sama dan tidak relevan bagi Anda, jadi hapus dari pertimbangan.
+Ada sangat banyak jenis kamar, suite, studio, apartemen, dan sebagainya. Semuanya kurang lebih memiliki arti yang sama dan tidak relevan bagi Anda, jadi keluarkan dari pertimbangan.
 
-| Jenis kamar                  | Count |
+| Jenis kamar                  | Jumlah |
 | ----------------------------- | ----- |
-| Double Room                   | 35207 |
-| Standard  Double Room         | 32248 |
-| Superior Double Room          | 31393 |
-| Deluxe  Double Room           | 24823 |
-| Double or Twin Room           | 22393 |
-| Standard  Double or Twin Room | 17483 |
-| Classic Double Room           | 16989 |
-| Superior  Double or Twin Room | 13570 |
+| Kamar Double                   | 35207 |
+| Kamar Double Standar         | 32248 |
+| Kamar Double Superior          | 31393 |
+| Kamar Double Deluxe           | 24823 |
+| Kamar Double atau Twin           | 22393 |
+| Kamar Double atau Twin Standar | 17483 |
+| Kamar Double Klasik           | 16989 |
+| Kamar Double atau Twin Superior | 13570 |
 
-Akhirnya, dan ini menyenangkan (karena tidak memerlukan banyak pemrosesan sama sekali), Anda akan mendapatkan tag *berguna* berikut:
+Terakhir, dan ini menyenangkan, (karena pemrosesannya tidak banyak), Anda akan mendapatkan *tag* berguna berikut:
 
-| Tag                                           | Count  |
+| Tag                                           | Jumlah  |
 | --------------------------------------------- | ------ |
-| Leisure trip                                  | 417778 |
-| Couple                                        | 252294 |
-| Solo  traveler                                | 108545 |
-| Business trip                                 | 82939  |
-| Group (combined with Travellers with friends) | 67535  |
-| Family with young children                    | 61015  |
-| Family  with older children                   | 26349  |
-| With a  pet                                   | 1405   |
+| Perjalanan rekreasi                                  | 417778 |
+| Pasangan                                        | 252294 |
+| Pelancong tunggal                                | 108545 |
+| Perjalanan bisnis                                 | 82939  |
+| Rombongan (digabung dengan Pelancong bersama teman) | 67535  |
+| Keluarga dengan anak kecil                    | 61015  |
+| Keluarga dengan anak yang lebih besar                   | 26349  |
+| Bersama hewan peliharaan                                   | 1405   |
 
-Anda bisa berargumen bahwa `Travellers with friends` kurang lebih sama dengan `Group`, dan itu adil untuk menggabungkan keduanya seperti di atas. Kode untuk mengidentifikasi tag yang benar ada di [notebook Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
+Anda bisa berpendapat bahwa `Travellers with friends` sama dengan `Group` kurang lebih, dan wajar saja jika keduanya digabungkan seperti di atas. Kode untuk mengidentifikasi tag yang tepat ada di [notebook Tags](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb).
 
-Langkah terakhir adalah membuat kolom baru untuk masing-masing tag ini. Kemudian, untuk setiap baris ulasan, jika kolom `Tag` cocok dengan salah satu kolom baru, tambahkan 1, jika tidak, tambahkan 0. Hasil akhirnya adalah hitungan berapa banyak reviewer yang memilih hotel ini (secara agregat) untuk, misalnya, bisnis vs rekreasi, atau untuk membawa hewan peliharaan, dan ini adalah informasi yang berguna saat merekomendasikan hotel.
+Langkah terakhir adalah membuat kolom baru untuk setiap tag ini. Kemudian, untuk setiap baris ulasan, jika kolom `Tag` cocok dengan salah satu kolom baru, tambahkan 1; jika tidak, tambahkan 0. Hasil akhirnya akan menunjukkan jumlah pengulas yang memilih hotel ini (secara keseluruhan) misalnya, untuk perjalanan bisnis dibandingkan rekreasi, atau untuk membawa hewan peliharaan; ini merupakan informasi berguna saat merekomendasikan hotel.
 
 ```python
 # Process the Tags into new columns
@@ -223,12 +223,12 @@ df["With_a_pet"] = df.Tags.apply(lambda tag: 1 if "With a pet" in tag else 0)
 
 ```
 
-### Simpan File Anda
+### Simpan file Anda
 
-Akhirnya, simpan dataset seperti sekarang dengan nama baru.
+Terakhir, simpan dataset dalam kondisinya saat ini dengan nama baru.
 
 ```python
-df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1, inplace=True)
+df = df.drop(["Review_Total_Negative_Word_Counts", "Review_Total_Positive_Word_Counts", "days_since_review", "Total_Number_of_Reviews_Reviewer_Has_Given"], axis = 1)
 
 # Saving new data file with calculated columns
 print("Saving results to Hotel_Reviews_Filtered.csv")
@@ -237,11 +237,11 @@ df.to_csv(r'../data/Hotel_Reviews_Filtered.csv', index = False)
 
 ## Operasi Analisis Sentimen
 
-Di bagian terakhir ini, Anda akan menerapkan analisis sentimen pada kolom ulasan dan menyimpan hasilnya dalam dataset.
+Di bagian terakhir ini, Anda akan menerapkan analisis sentimen pada kolom ulasan dan menyimpan hasilnya dalam sebuah dataset.
 
 ## Latihan: memuat dan menyimpan data yang telah difilter
 
-Perhatikan bahwa sekarang Anda memuat dataset yang telah difilter yang disimpan di bagian sebelumnya, **bukan** dataset asli.
+Perhatikan bahwa sekarang Anda memuat dataset yang telah difilter dan disimpan di bagian sebelumnya, **bukan** dataset asli.
 
 ```python
 import time
@@ -262,15 +262,15 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r'../data/Hotel_Reviews_NLP.csv', index = False)
 ```
 
-### Menghapus Stop Words
+### Menghapus kata henti
 
-Jika Anda menjalankan Analisis Sentimen pada kolom ulasan Negatif dan Positif, itu bisa memakan waktu lama. Diuji pada laptop uji yang kuat dengan CPU cepat, itu memakan waktu 12 - 14 menit tergantung pada perpustakaan sentimen yang digunakan. Itu adalah waktu yang (relatif) lama, jadi layak untuk diselidiki apakah itu bisa dipercepat. 
+Jika Anda menjalankan Analisis Sentimen pada kolom ulasan Negatif dan Positif, prosesnya bisa memakan waktu lama. Pengujian pada laptop uji yang bertenaga dengan CPU cepat membutuhkan waktu 12–14 menit, bergantung pada pustaka sentimen yang digunakan. Itu (tergolong) lama, jadi ada baiknya menyelidiki apakah prosesnya dapat dipercepat. 
 
-Menghapus stop words, atau kata-kata umum dalam bahasa Inggris yang tidak mengubah sentimen sebuah kalimat, adalah langkah pertama. Dengan menghapusnya, analisis sentimen harus berjalan lebih cepat, tetapi tidak menjadi kurang akurat (karena stop words tidak memengaruhi sentimen, tetapi mereka memperlambat analisis). 
+Menghapus kata henti, atau kata-kata umum dalam bahasa Inggris yang tidak mengubah sentimen kalimat, adalah langkah pertama. Dengan menghapusnya, analisis sentimen seharusnya berjalan lebih cepat tanpa mengurangi akurasinya (karena kata henti tidak memengaruhi sentimen, tetapi memperlambat analisis). 
 
-Ulasan negatif terpanjang adalah 395 kata, tetapi setelah menghapus stop words, menjadi 195 kata.
+Ulasan negatif terpanjang terdiri dari 395 kata, tetapi setelah kata henti dihapus, panjangnya menjadi 195 kata.
 
-Menghapus stop words juga merupakan operasi yang cepat, menghapus stop words dari 2 kolom ulasan di lebih dari 515.000 baris memakan waktu 3,3 detik pada perangkat uji. Itu bisa memakan waktu sedikit lebih lama atau lebih cepat tergantung pada kecepatan CPU perangkat Anda, RAM, apakah Anda memiliki SSD atau tidak, dan beberapa faktor lainnya. Relatif singkatnya operasi berarti bahwa jika itu meningkatkan waktu analisis sentimen, maka itu layak dilakukan.
+Menghapus kata henti juga merupakan operasi yang cepat; menghapus kata henti dari 2 kolom ulasan dengan lebih dari 515.000 baris memerlukan waktu 3,3 detik pada perangkat uji. Waktu yang dibutuhkan mungkin sedikit lebih lama atau lebih singkat bagi Anda, bergantung pada kecepatan CPU perangkat, RAM, apakah perangkat memiliki SSD, dan faktor lainnya. Karena operasi ini relatif singkat, jika langkah ini mempercepat analisis sentimen, maka layak dilakukan.
 
 ```python
 from nltk.corpus import stopwords
@@ -292,12 +292,13 @@ df.Negative_Review = df.Negative_Review.apply(remove_stopwords)
 df.Positive_Review = df.Positive_Review.apply(remove_stopwords)
 ```
 
-### Melakukan Analisis Sentimen
+### Melakukan analisis sentimen
 
-Sekarang Anda harus menghitung analisis sentimen untuk kolom ulasan negatif dan positif, dan menyimpan hasilnya dalam 2 kolom baru. Uji sentimen adalah membandingkannya dengan skor reviewer untuk ulasan yang sama. Misalnya, jika sentimen menganggap ulasan negatif memiliki sentimen 1 (sentimen sangat positif) dan sentimen ulasan positif 1, tetapi reviewer memberikan hotel skor terendah yang mungkin, maka teks ulasan tidak sesuai dengan skor, atau analis sentimen tidak dapat mengenali sentimen dengan benar. Anda harus mengharapkan beberapa skor sentimen benar-benar salah, dan sering kali itu dapat dijelaskan, misalnya ulasan bisa sangat sarkastik "Tentu saja saya SUKA tidur di kamar tanpa pemanas" dan analis sentimen menganggap itu sentimen positif, meskipun manusia yang membacanya akan tahu itu adalah sarkasme.
-NLTK menyediakan berbagai analyzer sentimen untuk dipelajari, dan Anda dapat menggantinya serta melihat apakah analisis sentimen menjadi lebih atau kurang akurat. Analisis sentimen VADER digunakan di sini.
+Sekarang Anda sebaiknya menghitung analisis sentimen untuk kolom ulasan negatif dan positif, lalu menyimpan hasilnya di 2 kolom baru. Pengujian sentimen dilakukan dengan membandingkannya dengan skor pengulas untuk ulasan yang sama. Misalnya, jika analisis sentimen menilai bahwa ulasan negatif memiliki sentimen 1 (sentimen yang sangat positif) dan ulasan positif memiliki sentimen 1, tetapi pengulas memberikan skor terendah yang mungkin untuk hotel tersebut, berarti teks ulasan tidak sesuai dengan skornya atau penganalisis sentimen tidak dapat mengenali sentimen dengan benar. Anda sebaiknya mengantisipasi bahwa beberapa skor sentimen akan sepenuhnya keliru, dan sering kali ada penjelasannya; misalnya, ulasannya mungkin sangat sarkastis, "Tentu saja saya SUKA tidur di kamar tanpa pemanas", dan penganalisis sentimen menganggapnya sebagai sentimen positif, meskipun manusia yang membacanya akan memahami bahwa itu sarkasme. 
 
-> Hutto, C.J. & Gilbert, E.E. (2014). VADER: A Parsimonious Rule-based Model for Sentiment Analysis of Social Media Text. Eighth International Conference on Weblogs and Social Media (ICWSM-14). Ann Arbor, MI, Juni 2014.
+NLTK menyediakan berbagai penganalisis sentimen untuk dipelajari; Anda dapat menggantinya dan melihat apakah hasil analisis sentimennya lebih atau kurang akurat. Analisis sentimen VADER digunakan di sini.
+
+> Hutto, C.J. & Gilbert, E.E. (2014). VADER: Model Berbasis Aturan yang Ringkas untuk Analisis Sentimen Teks Media Sosial. Konferensi Internasional Kedelapan tentang Weblog dan Media Sosial (ICWSM-14). Ann Arbor, MI, Juni 2014.
 
 ```python
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
@@ -316,7 +317,7 @@ def calc_sentiment(review):
     return vader_sentiment.polarity_scores(review)["compound"]    
 ```
 
-Nantinya dalam program Anda, ketika Anda siap untuk menghitung sentimen, Anda dapat menerapkannya pada setiap ulasan seperti berikut:
+Nanti, saat program Anda siap menghitung sentimen, Anda dapat menerapkannya pada setiap ulasan sebagai berikut:
 
 ```python
 # Add a negative sentiment and positive sentiment column
@@ -328,7 +329,7 @@ end = time.time()
 print("Calculating sentiment took " + str(round(end - start, 2)) + " seconds")
 ```
 
-Proses ini memakan waktu sekitar 120 detik di komputer saya, tetapi akan bervariasi di setiap komputer. Jika Anda ingin mencetak hasilnya dan melihat apakah sentimen sesuai dengan ulasan:
+Proses ini memerlukan sekitar 120 detik di komputer saya, tetapi waktunya akan berbeda di setiap komputer. Jika Anda ingin mencetak hasilnya dan melihat apakah sentimennya sesuai dengan ulasan:
 
 ```python
 df = df.sort_values(by=["Negative_Sentiment"], ascending=True)
@@ -337,7 +338,7 @@ df = df.sort_values(by=["Positive_Sentiment"], ascending=True)
 print(df[["Positive_Review", "Positive_Sentiment"]])
 ```
 
-Hal terakhir yang harus dilakukan dengan file sebelum menggunakannya dalam tantangan adalah menyimpannya! Anda juga sebaiknya mempertimbangkan untuk mengatur ulang semua kolom baru Anda agar lebih mudah digunakan (untuk manusia, ini adalah perubahan kosmetik).
+Hal terakhir yang perlu dilakukan pada berkas sebelum menggunakannya dalam tantangan adalah menyimpannya! Anda juga sebaiknya mempertimbangkan untuk mengurutkan ulang semua kolom baru agar mudah digunakan (bagi manusia, ini hanya perubahan kosmetik).
 
 ```python
 # Reorder the columns (This is cosmetic, but to make it easier to explore the data later)
@@ -347,34 +348,35 @@ print("Saving results to Hotel_Reviews_NLP.csv")
 df.to_csv(r"../data/Hotel_Reviews_NLP.csv", index = False)
 ```
 
-Anda harus menjalankan seluruh kode untuk [notebook analisis](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (setelah Anda menjalankan [notebook penyaringan](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) untuk menghasilkan file Hotel_Reviews_Filtered.csv).
+Anda harus menjalankan seluruh kode untuk [notebook analisis](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) (setelah Anda menjalankan [notebook pemfilteran Anda](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) untuk menghasilkan berkas Hotel_Reviews_Filtered.csv).
 
-Untuk merangkum, langkah-langkahnya adalah:
+Sebagai tinjauan, langkah-langkahnya adalah:
 
-1. File dataset asli **Hotel_Reviews.csv** dieksplorasi dalam pelajaran sebelumnya dengan [notebook eksplorasi](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
-2. Hotel_Reviews.csv disaring oleh [notebook penyaringan](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) menghasilkan **Hotel_Reviews_Filtered.csv**
-3. Hotel_Reviews_Filtered.csv diproses oleh [notebook analisis sentimen](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) menghasilkan **Hotel_Reviews_NLP.csv**
+1. Berkas set data asli **Hotel_Reviews.csv** dibahas pada pelajaran sebelumnya menggunakan [notebook penjelajah](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/4-Hotel-Reviews-1/solution/notebook.ipynb)
+2. Hotel_Reviews.csv difilter oleh [notebook pemfilteran](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/1-notebook.ipynb) sehingga menghasilkan **Hotel_Reviews_Filtered.csv**
+3. Hotel_Reviews_Filtered.csv diproses oleh [notebook analisis sentimen](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/5-Hotel-Reviews-2/solution/3-notebook.ipynb) sehingga menghasilkan **Hotel_Reviews_NLP.csv**
 4. Gunakan Hotel_Reviews_NLP.csv dalam Tantangan NLP di bawah ini
 
 ### Kesimpulan
 
-Ketika Anda memulai, Anda memiliki dataset dengan kolom dan data tetapi tidak semuanya dapat diverifikasi atau digunakan. Anda telah mengeksplorasi data, menyaring apa yang tidak Anda perlukan, mengubah tag menjadi sesuatu yang berguna, menghitung rata-rata Anda sendiri, menambahkan beberapa kolom sentimen, dan semoga, mempelajari beberapa hal menarik tentang pemrosesan teks alami.
+Saat memulai, Anda memiliki set data dengan kolom dan data, tetapi tidak semuanya dapat diverifikasi atau digunakan. Anda telah menjelajahi data, menyaring hal-hal yang tidak diperlukan, mengubah tag menjadi sesuatu yang berguna, menghitung rata-rata sendiri, menambahkan beberapa kolom sentimen, dan semoga mempelajari beberapa hal menarik tentang pemrosesan teks alami.
 
-## [Kuis setelah pelajaran](https://ff-quizzes.netlify.app/en/ml/)
+## [Kuis setelah kuliah](https://ff-quizzes.netlify.app/en/ml/quiz/40)
 
 ## Tantangan
 
-Sekarang setelah dataset Anda dianalisis untuk sentimen, coba gunakan strategi yang telah Anda pelajari dalam kurikulum ini (mungkin clustering?) untuk menentukan pola terkait sentimen.
+Setelah set data Anda dianalisis untuk sentimennya, lihat apakah Anda dapat menggunakan strategi yang telah dipelajari dalam kurikulum ini (mungkin pengelompokan?) untuk menemukan pola terkait sentimen. 
 
-## Tinjauan & Studi Mandiri
+## Tinjauan & Belajar Mandiri
 
-Ambil [modul Learn ini](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) untuk mempelajari lebih lanjut dan menggunakan alat yang berbeda untuk mengeksplorasi sentimen dalam teks.
-
+Ikuti [modul Learn ini](https://docs.microsoft.com/en-us/learn/modules/classify-user-feedback-with-the-text-analytics-api/?WT.mc_id=academic-77952-leestott) untuk mempelajari lebih lanjut dan menggunakan berbagai alat untuk menjelajahi sentimen dalam teks.
 ## Tugas 
 
-[Coba dataset yang berbeda](assignment.md)
+[Cobalah set data yang berbeda](assignment.md)
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

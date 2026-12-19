@@ -1,44 +1,44 @@
-# K-Means clustering
+# Pagkakumpol gamit ang K-Means
 
-## [Pre-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit bago ang aralin](https://ff-quizzes.netlify.app/en/ml/quiz/29)
 
-Sa araling ito, matututunan mo kung paano gumawa ng mga cluster gamit ang Scikit-learn at ang dataset ng Nigerian music na na-import mo noong nakaraan. Tatalakayin natin ang mga pangunahing kaalaman ng K-Means para sa Clustering. Tandaan na, tulad ng natutunan mo sa nakaraang aralin, maraming paraan upang magtrabaho gamit ang mga cluster at ang pamamaraan na gagamitin mo ay nakadepende sa iyong data. Subukan natin ang K-Means dahil ito ang pinakakaraniwang clustering technique. Simulan na natin!
+Sa araling ito, matututuhan mo kung paano gumawa ng mga kumpol gamit ang Scikit-learn at ang dataset ng musikang Nigerian na in-import mo kanina. Tatalakayin natin ang mga pangunahing kaalaman sa K-Means para sa pagkakumpol. Tandaan na, gaya ng natutuhan mo sa naunang aralin, maraming paraan para gumawa ng mga kumpol, at nakadepende sa iyong data ang paraang gagamitin mo. Susubukan natin ang K-Means dahil ito ang pinakakaraniwang pamamaraan ng pagkakumpol. Magsimula na tayo!
 
-Mga terminong matututunan mo:
+Mga terminong matututuhan mo:
 
-- Silhouette scoring
-- Elbow method
+- Pagmamarka ng silhouette
+- Pamamaraang elbow
 - Inertia
 - Variance
 
 ## Panimula
 
-Ang [K-Means Clustering](https://wikipedia.org/wiki/K-means_clustering) ay isang pamamaraan na nagmula sa larangan ng signal processing. Ginagamit ito upang hatiin at i-partition ang mga grupo ng data sa 'k' clusters gamit ang serye ng mga obserbasyon. Ang bawat obserbasyon ay naglalayong i-grupo ang isang datapoint sa pinakamalapit na 'mean', o ang sentro ng isang cluster.
+[Pagkakumpol gamit ang K-Means](https://wikipedia.org/wiki/K-means_clustering) ay isang pamamaraang nagmula sa larangan ng pagpoproseso ng signal. Ginagamit ito upang hatiin at pangkatin ang mga grupo ng data sa 'k' na kumpol gamit ang sunod-sunod na obserbasyon. Sa bawat obserbasyon, ipinapangkat ang isang partikular na datapoint sa pinakamalapit nitong 'mean', o gitnang punto ng isang kumpol.
 
-Ang mga cluster ay maaaring i-visualize bilang [Voronoi diagrams](https://wikipedia.org/wiki/Voronoi_diagram), na naglalaman ng isang punto (o 'seed') at ang kaukulang rehiyon nito.
+Maaaring ilarawan sa biswal ang mga kumpol bilang [mga diagramang Voronoi](https://wikipedia.org/wiki/Voronoi_diagram), na kinabibilangan ng isang punto (o 'seed') at ang katumbas nitong rehiyon. 
 
-![voronoi diagram](../../../../5-Clustering/2-K-Means/images/voronoi.png)
+![diagramang Voronoi](../../../../translated_images/tl/voronoi.1dc1613fb0439b95.webp)
 
-> infographic ni [Jen Looper](https://twitter.com/jenlooper)
+> infograpiko ni [Jen Looper](https://twitter.com/jenlooper)
 
-Ang proseso ng K-Means clustering ay [ginagawa sa tatlong hakbang](https://scikit-learn.org/stable/modules/clustering.html#k-means):
+Ang proseso ng pagkakumpol gamit ang K-Means [ay isinasagawa sa tatlong hakbang](https://scikit-learn.org/stable/modules/clustering.html#k-means):
 
-1. Ang algorithm ay pumipili ng k-bilang ng mga sentro ng punto sa pamamagitan ng pag-sample mula sa dataset. Pagkatapos nito, inuulit ang proseso:
-    1. Ina-assign ang bawat sample sa pinakamalapit na centroid.
-    2. Gumagawa ng mga bagong centroid sa pamamagitan ng pagkuha ng mean value ng lahat ng sample na na-assign sa mga naunang centroid.
-    3. Pagkatapos, kinakalkula ang pagkakaiba sa pagitan ng mga bagong centroid at lumang centroid at inuulit ang proseso hanggang sa maging stable ang mga centroid.
+1. Pumipili ang algorithm ng k na bilang ng mga sentrong punto sa pamamagitan ng pagsasample mula sa dataset. Pagkatapos nito, paulit-ulit nitong ginagawa ang mga sumusunod:
+    1. Itinatalaga nito ang bawat sample sa pinakamalapit na centroid.
+    2. Gumagawa ito ng mga bagong centroid sa pamamagitan ng pagkuha sa mean ng lahat ng sample na itinalaga sa mga naunang centroid.
+    3. Pagkatapos, kinakalkula nito ang pagkakaiba ng mga bago at lumang centroid at inuulit ito hanggang maging matatag ang mga centroid.
 
-Isang kahinaan ng paggamit ng K-Means ay kailangan mong tukuyin ang 'k', ang bilang ng mga centroid. Sa kabutihang-palad, ang 'elbow method' ay tumutulong upang tantyahin ang magandang panimulang halaga para sa 'k'. Subukan mo ito sa ilang sandali.
+Isa sa mga disbentahe ng paggamit ng K-Means ay kailangan mong itakda ang 'k', ibig sabihin, ang bilang ng mga centroid. Mabuti na lang at nakatutulong ang 'pamamaraang elbow' na tantiyahin ang magandang panimulang halaga para sa 'k'. Susubukan mo ito maya-maya.
 
 ## Kinakailangan
 
-Magtrabaho ka sa file na [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) na naglalaman ng data import at preliminary cleaning na ginawa mo sa nakaraang aralin.
+Gagamitin mo sa araling ito ang [_notebook.ipynb_](https://github.com/microsoft/ML-For-Beginners/blob/main/5-Clustering/2-K-Means/notebook.ipynb) file na naglalaman ng pag-import ng data at paunang paglilinis na ginawa mo sa nakaraang aralin.
 
-## Ehersisyo - paghahanda
+## Pagsasanay - paghahanda
 
-Simulan sa pamamagitan ng muling pagtingin sa data ng mga kanta.
+Magsimula sa muling pagtingin sa data ng mga kanta.
 
-1. Gumawa ng boxplot, tawagin ang `boxplot()` para sa bawat column:
+1. Gumawa ng boxplot, gamit ang `boxplot()` para sa bawat column:
 
     ```python
     plt.figure(figsize=(20,20), dpi=200)
@@ -80,13 +80,13 @@ Simulan sa pamamagitan ng muling pagtingin sa data ng mga kanta.
     sns.boxplot(x = 'release_date', data = df)
     ```
 
-    Medyo maingay ang data na ito: sa pamamagitan ng pag-obserba sa bawat column bilang boxplot, makikita mo ang mga outlier.
+    Medyo maingay ang data na ito: kapag tiningnan mo ang bawat column bilang boxplot, makikita mo ang mga outlier.
 
-    ![outliers](../../../../5-Clustering/2-K-Means/images/boxplots.png)
+    ![outliers](../../../../translated_images/tl/boxplots.8228c29dabd0f292.webp)
 
-Maaari mong suriin ang dataset at alisin ang mga outlier na ito, ngunit magiging minimal ang data.
+Maaari mong suriin ang dataset at alisin ang mga outlier na ito, pero magiging napakakaunti naman ng matitirang data.
 
-1. Sa ngayon, piliin kung aling mga column ang gagamitin mo para sa clustering exercise. Pumili ng mga may magkatulad na saklaw at i-encode ang column na `artist_top_genre` bilang numeric data:
+1. Sa ngayon, piliin kung aling mga column ang gagamitin mo sa pagsasanay sa pagkakumpol. Pumili ng mga column na may magkakahawig na range at i-encode ang `artist_top_genre` column bilang numerikong data:
 
     ```python
     from sklearn.preprocessing import LabelEncoder
@@ -101,7 +101,7 @@ Maaari mong suriin ang dataset at alisin ang mga outlier na ito, ngunit magiging
     y = le.transform(y)
     ```
 
-1. Ngayon kailangan mong pumili kung ilang cluster ang targetin. Alam mo na mayroong 3 genre ng kanta na kinuha mula sa dataset, kaya subukan natin ang 3:
+1. Ngayon, kailangan mong piliin kung ilang kumpol ang gagamitin. Alam mong may 3 genre ng kanta na pinili natin mula sa dataset, kaya subukan natin ang 3:
 
     ```python
     from sklearn.cluster import KMeans
@@ -118,9 +118,9 @@ Maaari mong suriin ang dataset at alisin ang mga outlier na ito, ngunit magiging
     y_cluster_kmeans
     ```
 
-Makikita mo ang isang array na naka-print na may mga predicted cluster (0, 1, o 2) para sa bawat row ng dataframe.
+Makakakita ka ng naka-print na array na may mga hinulaang kumpol (0, 1, o 2) para sa bawat row ng dataframe.
 
-1. Gamitin ang array na ito upang kalkulahin ang 'silhouette score':
+1. Gamitin ang array na ito para kalkulahin ang 'silhouette score':
 
     ```python
     from sklearn import metrics
@@ -130,13 +130,13 @@ Makikita mo ang isang array na naka-print na may mga predicted cluster (0, 1, o 
 
 ## Silhouette score
 
-Hanapin ang silhouette score na mas malapit sa 1. Ang score na ito ay nag-iiba mula -1 hanggang 1, at kung ang score ay 1, ang cluster ay dense at mahusay na naihiwalay mula sa ibang mga cluster. Ang halaga na malapit sa 0 ay kumakatawan sa mga overlapping cluster na may mga sample na napakalapit sa decision boundary ng mga kalapit na cluster. [(Source)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
+Humanap ng silhouette score na mas malapit sa 1. Nag-iiba ang score na ito mula -1 hanggang 1. Kung 1 ang score, siksik ang kumpol at malinaw ang pagkakahiwalay nito sa ibang mga kumpol. Ang halagang malapit sa 0 ay kumakatawan sa magkakapatong na mga kumpol, kung saan napakalapit ng mga sample sa hangganan ng pagpapasya ng mga katabing kumpol. [(Pinagmulan)](https://dzone.com/articles/kmeans-silhouette-score-explained-with-python-exam)
 
-Ang score natin ay **.53**, kaya nasa gitna. Ipinapakita nito na ang data natin ay hindi masyadong angkop para sa ganitong uri ng clustering, ngunit magpatuloy tayo.
+Ang score natin ay **.53**, kaya nasa gitna ito. Ipinahihiwatig nito na hindi gaanong angkop ang data natin sa ganitong uri ng pagkakumpol, pero magpatuloy tayo.
 
-### Ehersisyo - gumawa ng modelo
+### Pagsasanay - bumuo ng modelo
 
-1. I-import ang `KMeans` at simulan ang clustering process.
+1. I-import ang `KMeans` at simulan ang proseso ng pagkakumpol.
 
     ```python
     from sklearn.cluster import KMeans
@@ -149,23 +149,23 @@ Ang score natin ay **.53**, kaya nasa gitna. Ipinapakita nito na ang data natin 
     
     ```
 
-    May ilang bahagi dito na nangangailangan ng paliwanag.
+    May ilang bahagi rito na kailangang ipaliwanag.
 
-    > 🎓 range: Ito ang mga iteration ng clustering process
+    > 🎓 range: These are the iterations of the clustering process
 
-    > 🎓 random_state: "Tinutukoy ang random number generation para sa centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
+    > 🎓 random_state: "Determines random number generation for centroid initialization." [Source](https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html#sklearn.cluster.KMeans)
 
-    > 🎓 WCSS: "within-cluster sums of squares" ay sumusukat sa squared average distance ng lahat ng mga punto sa loob ng isang cluster sa cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
+    > 🎓 WCSS: "within-cluster sums of squares" measures the squared average distance of all the points within a cluster to the cluster centroid. [Source](https://medium.com/@ODSC/unsupervised-learning-evaluating-clusters-bd47eed175ce). 
 
-    > 🎓 Inertia: Ang K-Means algorithm ay sinusubukang pumili ng mga centroid upang mabawasan ang 'inertia', "isang sukatan kung gaano ka-coherent ang mga cluster sa loob." [Source](https://scikit-learn.org/stable/modules/clustering.html). Ang halaga ay idinadagdag sa wcss variable sa bawat iteration.
+    > 🎓 Inertia: K-Means algorithms attempt to choose centroids to minimize 'inertia', "a measure of how internally coherent clusters are." [Source](https://scikit-learn.org/stable/modules/clustering.html). The value is appended to the wcss variable on each iteration.
 
-    > 🎓 k-means++: Sa [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) maaari mong gamitin ang 'k-means++' optimization, na "nag-i-initialize ng mga centroid upang maging (karaniwang) malayo sa isa't isa, na nagreresulta sa mas magagandang resulta kaysa sa random initialization.
+    > 🎓 k-means++: In [Scikit-learn](https://scikit-learn.org/stable/modules/clustering.html#k-means) you can use the 'k-means++' optimization, which "initializes the centroids to be (generally) distant from each other, leading to probably better results than random initialization.
 
-### Elbow method
+### Pamamaraang elbow
 
-Noong una, inakala mo na, dahil nag-target ka ng 3 genre ng kanta, dapat kang pumili ng 3 cluster. Ngunit tama ba iyon?
+Kanina, ipinalagay mo na dahil 3 genre ng kanta ang pinili mo, dapat kang pumili ng 3 kumpol. Pero ganoon nga ba?
 
-1. Gamitin ang 'elbow method' upang makasiguro.
+1. Gamitin ang 'pamamaraang elbow' para makatiyak.
 
     ```python
     plt.figure(figsize=(10,5))
@@ -176,13 +176,13 @@ Noong una, inakala mo na, dahil nag-target ka ng 3 genre ng kanta, dapat kang pu
     plt.show()
     ```
 
-    Gamitin ang `wcss` variable na ginawa mo sa nakaraang hakbang upang gumawa ng chart na nagpapakita kung saan ang 'bend' sa elbow, na nagpapahiwatig ng optimum na bilang ng mga cluster. Marahil ay **3** nga!
+    Gamitin ang `wcss` baryabol na ginawa mo sa nakaraang hakbang para gumawa ng chart na nagpapakita kung saan ang 'liko' ng elbow, na nagpapahiwatig ng pinakamainam na bilang ng mga kumpol. Baka **nga** 3!
 
-    ![elbow method](../../../../5-Clustering/2-K-Means/images/elbow.png)
+    ![elbow method](../../../../translated_images/tl/elbow.72676169eed744ff.webp)
 
-## Ehersisyo - ipakita ang mga cluster
+## Pagsasanay - ipakita ang mga kumpol
 
-1. Subukan muli ang proseso, sa pagkakataong ito ay mag-set ng tatlong cluster, at ipakita ang mga cluster bilang scatterplot:
+1. Subukan muli ang proseso, sa pagkakataong ito ay magtakda ng tatlong kumpol at ipakita ang mga ito bilang scatterplot:
 
     ```python
     from sklearn.cluster import KMeans
@@ -195,7 +195,7 @@ Noong una, inakala mo na, dahil nag-target ka ng 3 genre ng kanta, dapat kang pu
     plt.show()
     ```
 
-1. Suriin ang accuracy ng modelo:
+1. Suriin ang katumpakan ng modelo:
 
     ```python
     labels = kmeans.labels_
@@ -207,46 +207,48 @@ Noong una, inakala mo na, dahil nag-target ka ng 3 genre ng kanta, dapat kang pu
     print('Accuracy score: {0:0.2f}'. format(correct_labels/float(y.size)))
     ```
 
-    Hindi masyadong maganda ang accuracy ng modelong ito, at ang hugis ng mga cluster ay nagbibigay ng pahiwatig kung bakit.
+    Hindi gaanong maganda ang katumpakan ng modelong ito, at ipinahihiwatig ng hugis ng mga kumpol kung bakit. 
 
-    ![clusters](../../../../5-Clustering/2-K-Means/images/clusters.png)
+    ![clusters](../../../../translated_images/tl/clusters.b635354640d8e4fd.webp)
 
-    Ang data na ito ay masyadong imbalanced, masyadong kaunti ang correlation, at masyadong malaki ang variance sa pagitan ng mga column values upang ma-cluster nang maayos. Sa katunayan, ang mga cluster na nabuo ay malamang na malaki ang impluwensya o skewed ng tatlong genre categories na tinukoy natin sa itaas. Isa itong proseso ng pagkatuto!
+    This data is too imbalanced, too little correlated and there is too much variance between the column values to cluster well. In fact, the clusters that form are probably heavily influenced or skewed by the three genre categories we defined above. That was a learning process!
 
-    Sa dokumentasyon ng Scikit-learn, makikita mo na ang isang modelo tulad nito, na may mga cluster na hindi masyadong mahusay na naihiwalay, ay may problema sa 'variance':
+    In Scikit-learn's documentation, you can see that a model like this one, with clusters not very well demarcated, has a 'variance' problem:
 
-    ![problem models](../../../../5-Clustering/2-K-Means/images/problems.png)
-    > Infographic mula sa Scikit-learn
+    ![problem models](../../../../translated_images/tl/problems.f7fb539ccd80608e.webp)
+    > Infographic from Scikit-learn
 
 ## Variance
 
-Ang variance ay tinutukoy bilang "ang average ng squared differences mula sa Mean" [(Source)](https://www.mathsisfun.com/data/standard-deviation.html). Sa konteksto ng clustering problem na ito, tumutukoy ito sa data kung saan ang mga numero ng dataset natin ay may tendensiyang lumayo nang masyado mula sa mean.
+Ang variance ay binibigyang-kahulugan bilang “ang karaniwang halaga ng mga squared na pagkakaiba mula sa Mean” [(Pinagmulan)](https://www.mathsisfun.com/data/standard-deviation.html). Sa konteksto ng problemang ito sa pagkakumpol, tumutukoy ito sa data kung saan malaki-laki ang paglihis ng mga numero sa dataset natin mula sa mean. 
 
-✅ Ito ay isang magandang pagkakataon upang pag-isipan ang lahat ng paraan kung paano mo maaayos ang isyung ito. Ayusin pa ang data? Gumamit ng ibang mga column? Gumamit ng ibang algorithm? Hint: Subukan ang [scaling ng iyong data](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) upang i-normalize ito at subukan ang ibang mga column.
+✅ Magandang pagkakataon ito para pag-isipan ang lahat ng paraang maaari mong gamitin para itama ang isyung ito. Baguhin pa nang kaunti ang data? Gumamit ng ibang mga column? Gumamit ng ibang algorithm? Pahiwatig: Subukan ang [pag-scale ng iyong data](https://www.mygreatlearning.com/blog/learning-data-science-with-k-means-clustering/) para i-normalize ito at subukan ang iba pang mga column.
 
-> Subukan ang '[variance calculator](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' upang mas maunawaan ang konsepto.
+> Subukan ang '[calculator ng variance](https://www.calculatorsoup.com/calculators/statistics/variance-calculator.php)' para mas maunawaan pa ang konsepto.
 
 ---
 
-## 🚀Hamunin
+## 🚀Hamon
 
-Maglaan ng oras sa notebook na ito, i-tweak ang mga parameter. Mapapabuti mo ba ang accuracy ng modelo sa pamamagitan ng mas maayos na paglilinis ng data (halimbawa, pag-aalis ng mga outlier)? Maaari kang gumamit ng weights upang magbigay ng mas malaking timbang sa ilang data samples. Ano pa ang magagawa mo upang makagawa ng mas magagandang cluster?
+Maglaan ng ilang oras sa notebook na ito at baguhin ang mga parameter. Mapagbubuti mo ba ang katumpakan ng modelo sa pamamagitan ng higit pang paglilinis sa data (halimbawa, sa pag-aalis ng mga outlier)? Maaari kang gumamit ng mga weight para bigyan ng mas malaking bigat ang ilang partikular na sample ng data. Ano pa ang maaari mong gawin para makabuo ng mas mahusay na mga kumpol?
 
-Hint: Subukan ang pag-scale ng iyong data. Mayroong commented code sa notebook na nagdadagdag ng standard scaling upang gawing mas magkatulad ang mga column ng data sa isa't isa sa mga tuntunin ng saklaw. Mapapansin mo na habang bumababa ang silhouette score, ang 'kink' sa elbow graph ay nagiging mas maayos. Ito ay dahil ang hindi pag-scale ng data ay nagpapahintulot sa data na may mas kaunting variance na magkaroon ng mas malaking timbang. Basahin pa ang tungkol sa problemang ito [dito](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
+Pahiwatig: Subukang i-scale ang iyong data. May naka-komentong code sa notebook na nagdaragdag ng standard scaling para mas magkalapit ang mga range ng mga column ng data. Mapapansin mong bababa man ang silhouette score, mas magiging makinis naman ang 'liko' sa elbow graph. Ito ay dahil kapag hindi naka-scale ang data, mas nagkakaroon ng bigat ang data na may mas mababang variance. Magbasa pa tungkol sa problemang ito [dito](https://stats.stackexchange.com/questions/21222/are-mean-normalization-and-feature-scaling-needed-for-k-means-clustering/21226#21226).
 
-## [Post-lecture quiz](https://ff-quizzes.netlify.app/en/ml/)
+## [Pagsusulit pagkatapos ng aralin](https://ff-quizzes.netlify.app/en/ml/quiz/30)
 
-## Review at Pag-aaral sa Sarili
+## Pagbabalik-aral at sariling pag-aaral
 
-Tingnan ang isang K-Means Simulator [tulad nito](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Maaari mong gamitin ang tool na ito upang i-visualize ang mga sample data points at tukuyin ang mga centroid nito. Maaari mong i-edit ang randomness ng data, bilang ng mga cluster, at bilang ng mga centroid. Nakakatulong ba ito upang magkaroon ka ng ideya kung paano maaaring i-grupo ang data?
+Tingnan ang isang K-Means Simulator [gaya nito](https://user.ceng.metu.edu.tr/~akifakkus/courses/ceng574/k-means/). Magagamit mo ang tool na ito para makita sa biswal ang mga sample na punto ng data at matukoy ang mga centroid ng mga ito. Maaari mong baguhin ang randomness ng data, ang bilang ng mga kumpol, at ang bilang ng mga centroid. Nakakatulong ba ito para maunawaan mo kung paano mapapangkat ang data?
 
 Tingnan din ang [handout na ito tungkol sa K-Means](https://stanford.edu/~cpiech/cs221/handouts/kmeans.html) mula sa Stanford.
 
-## Takdang-Aralin
+## Takdang-aralin
 
-[Subukan ang iba't ibang clustering methods](assignment.md)
+[Subukan ang iba't ibang pamamaraan ng pagkakumpol](assignment.md)
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

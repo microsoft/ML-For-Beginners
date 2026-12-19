@@ -1,26 +1,28 @@
-# Gumawa ng web app para magamit ang iyong ML model
+# Bumuo ng web app para magamit ang iyong ML model
 
-Sa seksyong ito ng kurikulum, ipapakilala sa iyo ang isang praktikal na paksa sa ML: kung paano i-save ang iyong Scikit-learn model bilang isang file na magagamit para gumawa ng mga prediksyon sa loob ng isang web application. Kapag na-save na ang model, matutunan mo kung paano ito gamitin sa isang web app na ginawa gamit ang Flask. Una, gagawa ka ng model gamit ang ilang data na may kaugnayan sa mga sightings ng UFO! Pagkatapos, gagawa ka ng isang web app na magbibigay-daan sa iyo na mag-input ng bilang ng mga segundo kasama ang latitude at longitude value upang hulaan kung aling bansa ang nag-ulat ng pag-sighting ng UFO.
+Sa bahaging ito ng kurikulum, ipakikilala sa iyo ang isang paksang may praktikal na aplikasyon sa ML: kung paano i-save bilang file ang iyong Scikit-learn model na magagamit sa paggawa ng mga prediksyon sa isang web application. Kapag na-save na ang model, matututuhan mo kung paano ito gamitin sa isang web app na binuo gamit ang Flask. Gagawa ka muna ng model gamit ang ilang data tungkol sa mga naiulat na pagkakita ng UFO! Pagkatapos, bubuo ka ng web app na magbibigay-daan sa iyong maglagay ng bilang ng mga segundo, kasama ang latitude at longitude, upang mahulaan kung aling bansa ang nag-ulat na may nakakitang UFO.
 
-![UFO Parking](../../../translated_images/tl/ufo.9e787f5161da9d4d.webp)
+![Paradahan ng UFO](../../../translated_images/tl/ufo.9e787f5161da9d4d.webp)
 
 Larawan ni <a href="https://unsplash.com/@mdherren?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Michael Herren</a> sa <a href="https://unsplash.com/s/photos/ufo?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
 
 ## Mga Aralin
 
-1. [Gumawa ng Web App](1-Web-App/README.md)
+1. [Bumuo ng Web App](1-Web-App/README.md)
 
-## Mga Kredito
+## Mga Pagkilala
 
-"Gumawa ng Web App" ay isinulat nang may ♥️ ni [Jen Looper](https://twitter.com/jenlooper).
+Isinulat ang “Bumuo ng Web App” nang may ♥️ ni [Jen Looper](https://twitter.com/jenlooper).
 
-♥️ Ang mga pagsusulit ay isinulat ni Rohan Raj.
+♥️ Isinulat ni Rohan Raj ang mga pagsusulit.
 
-Ang dataset ay mula sa [Kaggle](https://www.kaggle.com/NUFORC/ufo-sightings).
+Nilalaman ng dataset ang mga pagkakita ng UFO na iniulat sa National UFO Reporting Center (NUFORC). Orihinal itong inilathala sa [Kaggle](https://web.archive.org/web/20230715233251/https://www.kaggle.com/NUFORC/ufo-sightings) (naka-archive na kopya), at kasama sa repositoryong ito bilang [ufos.csv](../../../3-Web-App/1-Web-App/data/ufos.csv).
 
-Ang arkitektura ng web app ay bahagyang iminungkahi ng [artikulong ito](https://towardsdatascience.com/how-to-easily-deploy-machine-learning-models-using-flask-b95af8fe34d4) at [repo na ito](https://github.com/abhinavsagar/machine-learning-deployment) ni Abhinav Sagar.
+Iminungkahi ang arkitektura ng web app, sa isang bahagi, ng [gawa ni Abhinav Sagar](https://github.com/abhinavsagar).
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, tandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,16 +1,18 @@
-# Gumawa ng Timeline
+# Gumawa ng timeline
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Gamitin ang [repo na ito](https://github.com/Digital-Humanities-Toolkit/timeline-builder) upang gumawa ng timeline tungkol sa isang aspeto ng kasaysayan ng mga algorithm, matematika, estadistika, AI, o ML, o kombinasyon ng mga ito. Maaari kang magpokus sa isang tao, isang ideya, o mahabang panahon ng pag-iisip. Siguraduhing magdagdag ng mga multimedia na elemento.
+Gamit ang [repositoryong ito](https://github.com/Digital-Humanities-Toolkit/timeline-builder), gumawa ng timeline tungkol sa isang aspeto ng kasaysayan ng mga algorithm, matematika, estadistika, AI o ML, o kombinasyon ng mga ito. Maaari kang tumuon sa isang tao, isang ideya, o sa mahabang panahon ng pag-unlad ng kaisipan. Tiyaking magdagdag ng mga elementong multimedia.
 
 ## Rubrik
 
-| Pamantayan | Natatangi                                         | Katanggap-tanggap                        | Kailangan ng Pagpapabuti                                         |
-| ---------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
-|            | Isang na-deploy na timeline ang ipinakita bilang GitHub page | Hindi kumpleto ang code at hindi na-deploy | Hindi kumpleto ang timeline, hindi masusing sinaliksik, at hindi na-deploy |
+| Pamantayan | Napakahusay                                         | Sapat                                | Kailangang Pagbutihin                                                |
+| -------- | ------------------------------------------------- | --------------------------------------- | ---------------------------------------------------------------- |
+|          | Ipinakita ang isang naka-deploy na timeline bilang pahina sa GitHub | Hindi kumpleto ang code at hindi ito naka-deploy | Hindi kumpleto ang timeline, kulang sa pananaliksik, at hindi naka-deploy |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

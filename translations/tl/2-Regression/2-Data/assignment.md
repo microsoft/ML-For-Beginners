@@ -1,14 +1,15 @@
-# Paggalugad sa mga Visualisasyon
+# Paggalugad sa mga Biswalisasyon
 
-Mayroong iba't ibang mga library na magagamit para sa data visualization. Gumawa ng ilang mga visualisasyon gamit ang Pumpkin data sa araling ito gamit ang matplotlib at seaborn sa isang sample notebook. Aling mga library ang mas madaling gamitin?
+May ilang magkakaibang library na magagamit para sa biswalisasyon ng datos. Gumawa ng ilang biswalisasyon gamit ang datos ng Pumpkin sa araling ito, gamit ang matplotlib at seaborn sa isang sample na notebook. Aling mga library ang mas madaling gamitin?
+## Rubrik
 
-## Rubric
-
-| Pamantayan | Napakahusay | Katamtaman | Kailangan ng Pagpapabuti |
-| ---------- | ----------- | ---------- | ------------------------ |
-|            | Isinumite ang isang notebook na may dalawang eksplorasyon/visualisasyon | Isinumite ang isang notebook na may isang eksplorasyon/visualisasyon | Hindi isinumite ang isang notebook |
+| Pamantayan | Napakahusay | Sapat | Nangangailangan ng Pagpapahusay |
+| -------- | --------- | -------- | ----------------- |
+|          | Nagsumite ng notebook na may dalawang paggalugad/biswalisasyon         |   Nagsumite ng notebook na may isang paggalugad/biswalisasyon       |  Hindi nagsumite ng notebook                 |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,15 +1,16 @@
-# Pag-aralan ang mga solvers
-## Mga Instruksyon
+# Pag-aralan ang mga solver
+## Mga tagubilin
 
-Sa araling ito, natutunan mo ang tungkol sa iba't ibang solvers na pinagsasama ang mga algorithm sa proseso ng machine learning upang makabuo ng isang tumpak na modelo. Balikan ang mga solvers na nakalista sa aralin at pumili ng dalawa. Sa sarili mong mga salita, ihambing at itapat ang dalawang solvers na ito. Anong uri ng problema ang kanilang tinutugunan? Paano sila gumagana sa iba't ibang istruktura ng datos? Bakit mo pipiliin ang isa kaysa sa isa pa?
+Sa araling ito, natutuhan mo ang tungkol sa iba't ibang solver na pinagtatambal ang mga algorithm at proseso ng machine learning upang makabuo ng tumpak na modelo. Suriin ang mga solver na nakalista sa aralin at pumili ng dalawa. Sa sarili mong pananalita, ihambing ang dalawang solver na ito at ipaliwanag ang kanilang pagkakaiba. Anong uri ng problema ang tinutugunan ng mga ito? Paano gumagana ang mga ito sa iba't ibang istruktura ng datos? Bakit mo pipiliin ang isa kaysa sa isa pa? 
+## Rubrik
 
-## Rubric
-
-| Pamantayan | Natatangi                                                                                     | Katanggap-tanggap                                 | Kailangan ng Pagpapabuti    |
-| -----------| --------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
-|            | Ang isang .doc file ay ipinasa na may dalawang talata, isa para sa bawat solver, na may maingat na paghahambing. | Ang isang .doc file ay ipinasa na may isang talata lamang | Hindi kumpleto ang gawain   |
+| Pamantayan | Napakahusay                                                                                      | Sapat                                         | Kailangan pang pagbutihin            |
+| -------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
+|          | May ipinasa na .doc file na may dalawang talata, tig-isa para sa bawat solver, na maingat na naghahambing sa mga ito. | May ipinasa na .doc file na iisa lamang ang talata. | Hindi kumpleto ang takdang-aralin |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang orihinal na wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

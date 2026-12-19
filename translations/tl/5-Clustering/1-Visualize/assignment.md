@@ -1,16 +1,18 @@
-# Mag-research ng iba pang visualizations para sa clustering
+# Magsaliksik ng Iba Pang Visualization para sa Clustering
 
-## Mga Instruksyon
+## Mga Tagubilin
 
-Sa araling ito, gumamit ka ng ilang mga teknik sa visualization upang maunawaan ang pag-plot ng iyong data bilang paghahanda sa clustering nito. Ang scatterplots, partikular, ay kapaki-pakinabang sa paghahanap ng mga grupo ng mga bagay. Mag-research ng iba't ibang paraan at iba't ibang libraries para gumawa ng scatterplots at i-dokumento ang iyong trabaho sa isang notebook. Maaari mong gamitin ang data mula sa araling ito, iba pang mga aralin, o data na ikaw mismo ang nag-source (siguraduhing banggitin ang pinagmulan nito, gayunpaman, sa iyong notebook). Mag-plot ng ilang data gamit ang scatterplots at ipaliwanag kung ano ang iyong natuklasan.
+Sa araling ito, gumamit ka ng ilang teknik sa visualization upang maunawaan kung paano i-plot ang iyong datos bilang paghahanda sa pagbuo ng mga cluster. Partikular na kapaki-pakinabang ang mga scatterplot sa pagtukoy ng mga pangkat ng mga bagay. Magsaliksik ng iba’t ibang paraan at library para gumawa ng mga scatterplot at idokumento ang iyong ginawa sa isang notebook. Maaari mong gamitin ang datos mula sa araling ito, sa iba pang mga aralin, o datos na ikaw mismo ang kumuha (pakibigay-kredito sa pinagmulan nito, gayunman, sa iyong notebook). Mag-plot ng ilang datos gamit ang mga scatterplot at ipaliwanag ang iyong mga natuklasan.
 
-## Rubric
+## Rubrik
 
-| Pamantayan | Natatangi                                                      | Katanggap-tanggap                                                                                 | Kailangan ng Pagpapabuti                   |
-| ----------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
-|             | Isang notebook ang ipinakita na may limang maayos na na-dokumentong scatterplots | Isang notebook ang ipinakita na may mas kaunti sa limang scatterplots at hindi gaanong maayos ang dokumentasyon | Isang hindi kumpletong notebook ang ipinakita |
+| Pamantayan | Napakahusay                                                      | Sapat                                                                                 | Nangangailangan ng Pagpapahusay                   |
+| -------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------- |
+|          | May iniharap na notebook na naglalaman ng limang scatterplot na mahusay na naidokumento | May iniharap na notebook na naglalaman ng wala pang limang scatterplot at hindi gaanong mahusay ang pagkakadokumento | May iniharap na hindi kumpletong notebook |
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
