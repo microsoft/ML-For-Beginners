@@ -1,93 +1,100 @@
-# CartPole 滑行
+# 滑板上的 CartPole
 
-在上一課中我們解決的問題可能看起來像是一個玩具問題，似乎與現實生活場景無關。但事實並非如此，因為許多現實世界的問題也具有類似的情境——包括下棋或圍棋。它們是相似的，因為我們也有一個具有特定規則的棋盤和一個**離散狀態**。
+我們在上一課中解決的問題可能看起來像是玩具問題，不太適用於真實生活情境。其實並非如此，因為許多真實世界的問題也有相同的情境，包括下棋或玩圍棋。它們之所以類似，是因為我們也有一個具備指定規則的棋盤，以及一個 <strong>離散狀態</strong>.
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/47)
 
 ## 簡介
 
-在本課中，我們將把 Q-Learning 的相同原則應用於具有**連續狀態**的問題，也就是由一個或多個實數表示的狀態。我們將處理以下問題：
+在本課中，我們會將相同的 Q-Learning 原則應用於具有 <strong>連續狀態</strong>, 的問題，也就是狀態由一個或多個實數表示。我們要處理的問題如下：
 
-> **問題**：如果彼得想要逃離狼的追捕，他需要能夠移動得更快。我們將看看彼得如何學會滑行，特別是通過 Q-Learning 學會保持平衡。
+> <strong>問題</strong>: 如果 Peter 想逃離狼群，就必須能夠移動得更快。我們將了解 Peter 如何學會滑冰，尤其是如何運用 Q-Learning 保持平衡。
 
-![大逃亡！](../../../../8-Reinforcement/2-Gym/images/escape.png)
+![大逃亡!](../../../../translated_images/zh-TW/escape.18862db9930337e3.webp)
 
-> 彼得和他的朋友們發揮創意來逃離狼的追捕！圖片由 [Jen Looper](https://twitter.com/jenlooper) 提供
+> Peter 和朋友們發揮創意逃離狼群! 圖片來源： [Jen Looper](https://twitter.com/jenlooper)
 
-我們將使用一個簡化的平衡問題，稱為 **CartPole** 問題。在 CartPole 世界中，我們有一個可以左右移動的水平滑塊，目標是讓滑塊上的垂直桿保持平衡。
+我們將使用一種簡化的平衡問題版本，稱為 **CartPole** 問題。在 CartPole 的世界中，我們有一個可以向左或向右移動的水平滑台，目標是在滑台上方平衡一根垂直的桿子。
 
-## 前置知識
+<img alt="a cartpole" src="../../../../translated_images/zh-TW/cartpole.b5609cc0494a14f7.webp" width="200"/>
 
-在本課中，我們將使用一個名為 **OpenAI Gym** 的庫來模擬不同的**環境**。你可以在本地運行本課的代碼（例如，通過 Visual Studio Code），此時模擬將在新窗口中打開。如果在線運行代碼，可能需要對代碼進行一些調整，具體請參考[這裡](https://towardsdatascience.com/rendering-openai-gym-envs-on-binder-and-google-colab-536f99391cc7)。
+## 先備知識
 
-## OpenAI Gym
+在本課中，我們會使用 **Gymnasium** (這是舊版 OpenAI Gym 的後續維護版本) 來模擬不同的 <strong>環境</strong>. 你可以在本機執行本課程的程式碼 (例如，透過 Visual Studio Code 或 Jupyter Notebook)；在這種情況下，使用 `render_mode="human"` 會在新視窗中開啟模擬。如果在沒有顯示器的無頭或雲端環境中執行訓練，請省略 `render_mode` ，或使用 `render_mode="rgb_array"` 將畫面擷取為圖片。
 
-在上一課中，遊戲的規則和狀態由我們自己定義的 `Board` 類提供。在這裡，我們將使用一個特殊的**模擬環境**，它將模擬平衡桿背後的物理原理。最受歡迎的用於訓練強化學習算法的模擬環境之一是 [Gym](https://gym.openai.com/)，由 [OpenAI](https://openai.com/) 維護。通過使用這個 Gym，我們可以創建從 CartPole 模擬到 Atari 遊戲的不同**環境**。
+## Gymnasium
 
-> **注意**：你可以在 [這裡](https://gym.openai.com/envs/#classic_control) 查看 OpenAI Gym 提供的其他環境。
+在上一課中，遊戲規則和狀態是由我們自行定義的 `Board` 類別提供的。在這裡，我們會使用一個特殊的 <strong>模擬環境</strong>, 來模擬平衡桿背後的物理現象。用於訓練強化學習演算法的模擬函式庫中，最受歡迎的其中一個是 [Gymnasium](https://gymnasium.farama.org/)，由 [Farama Foundation](https://farama.org/)維護。使用 Gymnasium，我們可以建立不同的 <strong>環境</strong>, ，從 CartPole 等經典控制問題到 Atari 遊戲皆可。
 
-首先，讓我們安裝 Gym 並導入所需的庫（代碼塊 1）：
+> <strong>注意</strong>: 你可以在 [Gymnasium 文件](https://gymnasium.farama.org/environments/classic_control/).
+
+中探索其他經典控制環境。 (首先，讓我們安裝 Gymnasium `classic-control` 以及 CartPole 畫面呈現所需的額外套件) ，並匯入所需的函式庫 (程式碼區塊 1):
 
 ```python
 import sys
-!{sys.executable} -m pip install gym 
+!{sys.executable} -m pip install -q "gymnasium[classic-control]"
 
-import gym
+import gymnasium as gym
 import matplotlib.pyplot as plt
 import numpy as np
 import random
 ```
 
-## 練習 - 初始化一個 CartPole 環境
+## 練習：初始化 CartPole 環境
 
-為了處理 CartPole 平衡問題，我們需要初始化相應的環境。每個環境都與以下內容相關聯：
+若要處理 CartPole 平衡問題，我們需要初始化對應的環境。每個環境都包含：
 
-- **觀察空間**：定義我們從環境中接收到的信息結構。對於 CartPole 問題，我們接收到桿的位置、速度以及其他一些值。
+- <strong>觀察空間</strong> 用來定義我們從環境接收的資訊結構。對於 CartPole 問題，我們會取得桿子的位置、速度及其他一些數值。
 
-- **行動空間**：定義可能的行動。在我們的情況下，行動空間是離散的，包括兩個行動——**左**和**右**。（代碼塊 2）
+- <strong>動作空間</strong> 用來定義可執行的動作。在我們的案例中，動作空間是離散的，包含兩個動作： <strong>向左</strong> 和 <strong>向右</strong>. (程式碼區塊 2)
 
-1. 要初始化，輸入以下代碼：
+1. 若要在本機顯示視窗中初始化環境，請傳入 `render_mode="human"` 。 `gym.make`:
 
     ```python
-    env = gym.make("CartPole-v1")
+    env = gym.make("CartPole-v1", render_mode="human")
     print(env.action_space)
     print(env.observation_space)
     print(env.action_space.sample())
     ```
 
-為了了解環境如何運作，讓我們運行一個 100 步的簡短模擬。在每一步中，我們提供一個行動——在這個模擬中，我們只是隨機從 `action_space` 中選擇一個行動。
+為了了解環境的運作方式，讓我們執行一段 100 步的短模擬。每一步都會提供一個要執行的動作；在這次模擬中，我們只會隨機選取動作 `action_space`. 
 
-1. 運行以下代碼，看看會產生什麼結果。
+1. 執行以下程式碼，看看會發生什麼事。由於建立環境時使用了 `render_mode="human"`，Gymnasium 會自動呈現每一步，因此不需要手動呼叫 `env.render()` 。每個回合結束時，請重設環境。 (`terminated or truncated`).
 
-    ✅ 請記住，建議在本地 Python 安裝中運行此代碼！（代碼塊 3）
+    ✅ 請記住，建議在本機安裝的 Python 環境中執行這段程式碼! (程式碼區塊 3)
 
     ```python
-    env.reset()
-    
-    for i in range(100):
-       env.render()
-       env.step(env.action_space.sample())
+    obs, info = env.reset()
+
+    for _ in range(100):
+        action = env.action_space.sample()
+        obs, rew, terminated, truncated, info = env.step(action)
+        if terminated or truncated:
+            obs, info = env.reset()
+
     env.close()
     ```
 
-    你應該會看到類似於以下圖片的內容：
+    你應該會看到類似這張圖片的畫面：
 
-    ![未平衡的 CartPole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
+    ![non-balancing cartpole](../../../../8-Reinforcement/2-Gym/images/cartpole-nobalance.gif)
 
-1. 在模擬過程中，我們需要獲取觀察值以決定如何行動。事實上，`step` 函數返回當前的觀察值、一個獎勵函數，以及一個表示是否應繼續模擬的 `done` 標誌：（代碼塊 4）
+1. 模擬期間，我們需要取得觀察結果，才能決定如何採取行動。在 Gymnasium 中， `reset()` 會傳回 `(observation, info)`，而 `step()` 會傳回五個值：目前的觀察結果、獎勵、 `terminated` 旗標 (表示桿子倒下或推車超出邊界)、一個 `truncated` 旗標 (表示回合已達到最大步數限制)，以及一個 `info` 字典。當 `terminated` 或 `truncated` 為 `True`: (程式碼區塊 4)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       print(f"{obs} -> {rew}")
+    env = gym.make("CartPole-v1", render_mode="human")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        print(f"{obs} -> {rew}")
+
     env.close()
     ```
 
-    你最終會在筆記本輸出中看到類似以下的內容：
+    你最終會在筆記本輸出中看到類似這樣的內容：
 
     ```text
     [ 0.03403272 -0.24301182  0.02669811  0.2895829 ] -> 1.0
@@ -100,99 +107,101 @@ import random
     [ 0.17617249  0.35602306 -0.21873684 -0.90998894] -> 1.0
     ```
 
-    在模擬的每一步中返回的觀察向量包含以下值：
-    - 小車的位置
-    - 小車的速度
-    - 桿的角度
-    - 桿的旋轉速率
+    模擬的每一步都會傳回觀察向量，其中包含以下數值：
+    - 推車位置
+    - 推車速度
+    - 桿子角度
+    - 桿子旋轉速率
 
-1. 獲取這些數字的最小值和最大值：（代碼塊 5）
+1. 取得這些數值的最小值和最大值： (程式碼區塊 5)
 
     ```python
     print(env.observation_space.low)
     print(env.observation_space.high)
     ```
 
-    你可能還會注意到，在每次模擬步驟中，獎勵值始終為 1。這是因為我們的目標是生存得越久越好，也就是說，讓桿在最長時間內保持在合理的垂直位置。
+    你可能也會注意到，每個模擬步驟的獎勵值永遠是 1。這是因為我們的目標是盡可能長時間存活，也就是讓桿子在最長時間內保持在合理的垂直位置。
 
-    ✅ 實際上，如果我們能在 100 次連續試驗中獲得平均獎勵 195，則認為 CartPole 模擬已經解決。
+    ✅ In Gymnasium's `CartPole-v1`, episodes run up to 500 steps (`truncated=True` at step 500), and the registered reward threshold is **475** (`gym.spec("CartPole-v1").reward_threshold`), typically evaluated as the average reward over 100 consecutive episodes.
 
 ## 狀態離散化
 
-在 Q-Learning 中，我們需要構建 Q-表，定義在每個狀態下該做什麼。為了做到這一點，我們需要讓狀態是**離散的**，更準確地說，它應該包含有限數量的離散值。因此，我們需要以某種方式**離散化**我們的觀察值，將它們映射到有限的狀態集合。
+在 Q-Learning 中，我們需要建立 Q 表，定義每個狀態下該採取的動作。為了做到這一點，狀態必須是 <strong>離散的</strong>, 更精確地說，它應該包含有限個離散值。因此，我們需要以某種方式將觀察結果 <strong>離散化</strong> ，並將它們映射到有限個狀態。
 
-有幾種方法可以做到這一點：
+我們可以透過幾種方式做到這一點：
 
-- **分割成區間**。如果我們知道某個值的範圍，我們可以將該範圍分割成若干**區間**，然後用該值所屬的區間編號替代該值。這可以使用 numpy 的 [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) 方法來完成。在這種情況下，我們將精確知道狀態的大小，因為它將取決於我們為離散化選擇的區間數量。
+- <strong>劃分區間</strong>. 如果我們知道某個值的範圍，就可以將此範圍劃分為多個 <strong>區間</strong>, ，然後以該值所屬的區間編號取代原值。這可以使用 numpy 的 [`digitize`](https://numpy.org/doc/stable/reference/generated/numpy.digitize.html) 方法完成。在這種情況下，我們可以明確知道狀態大小，因為它取決於我們選擇的離散化區間數量。
+  
+✅ 我們可以使用線性插值，將數值轉換到某個有限區間 (例如，從 -20 到 20)，然後將數值四捨五入為整數。這樣一來，我們對狀態大小的掌控會稍微少一些，尤其是在不知道輸入值確切範圍的情況下。例如，在我們的案例中，4 個值中有 2 個沒有上限/或下限，這可能導致狀態數量無限。
 
-✅ 我們可以使用線性插值將值映射到某個有限範圍（例如，從 -20 到 20），然後通過四捨五入將數字轉換為整數。這樣我們對狀態大小的控制會稍弱一些，特別是如果我們不知道輸入值的確切範圍。例如，在我們的情況下，4 個值中的 2 個沒有上下界，這可能導致無限多的狀態。
+在我們的範例中，會採用第二種方法。你稍後會注意到，儘管沒有定義上限/或下限，這些值很少超出某些有限範圍，因此具有極端值的狀態會非常少見。
 
-在我們的例子中，我們將採用第二種方法。正如你稍後可能注意到的，儘管某些值沒有明確的上下界，但這些值很少超出某些有限範圍，因此具有極端值的狀態將非常罕見。
-
-1. 以下是將模型的觀察值轉換為 4 個整數值元組的函數：（代碼塊 6）
+1. 以下函式會取得模型的觀察結果，並產生由 4 個整數值組成的 tuple： (程式碼區塊 6)
 
     ```python
     def discretize(x):
-        return tuple((x/np.array([0.25, 0.25, 0.01, 0.1])).astype(np.int))
+        return tuple((x / np.array([0.25, 0.25, 0.01, 0.1])).astype(int).tolist())
     ```
 
-1. 我們還可以探索另一種使用區間的離散化方法：（代碼塊 7）
+1. 我們也來看看另一種使用區間的離散化方法： (程式碼區塊 7)
 
     ```python
-    def create_bins(i,num):
-        return np.arange(num+1)*(i[1]-i[0])/num+i[0]
-    
-    print("Sample bins for interval (-5,5) with 10 bins\n",create_bins((-5,5),10))
-    
-    ints = [(-5,5),(-2,2),(-0.5,0.5),(-2,2)] # intervals of values for each parameter
-    nbins = [20,20,10,10] # number of bins for each parameter
-    bins = [create_bins(ints[i],nbins[i]) for i in range(4)]
-    
+    def create_bins(i, num):
+        return np.arange(num + 1) * (i[1] - i[0]) / num + i[0]
+
+    print("Sample bins for interval (-5,5) with 10 bins\n", create_bins((-5, 5), 10))
+
+    ints = [(-5, 5), (-2, 2), (-0.5, 0.5), (-2, 2)]  # intervals of values for each parameter
+    nbins = [20, 20, 10, 10]  # number of bins for each parameter
+    bins = [create_bins(ints[i], nbins[i]) for i in range(4)]
+
     def discretize_bins(x):
-        return tuple(np.digitize(x[i],bins[i]) for i in range(4))
+        return tuple(int(np.digitize(x[i], bins[i])) for i in range(4))
     ```
 
-1. 現在讓我們運行一個簡短的模擬，觀察這些離散化的環境值。隨意嘗試 `discretize` 和 `discretize_bins`，看看是否有差異。
+1. 現在，讓我們執行一段短模擬並觀察這些離散環境值。你可以試試看 `discretize` 和 `discretize_bins` ，看看是否有所不同。
 
-    ✅ `discretize_bins` 返回的是區間編號，從 0 開始。因此，對於接近 0 的輸入變量值，它返回的是區間中間的數字（10）。在 `discretize` 中，我們不關心輸出值的範圍，允許它們為負，因此狀態值未偏移，0 對應於 0。（代碼塊 8）
+    ✅ discretize_bins 會傳回區間編號，從 0 開始。因此，對於接近 0 的輸入變數值，它會傳回區間中間的編號 (10)。在 discretize 中，我們不在意輸出值的範圍，因此允許它們為負值；如此一來，狀態值不會平移，而 0 仍對應到 0。 (程式碼區塊 8)
 
     ```python
-    env.reset()
-    
-    done = False
-    while not done:
-       #env.render()
-       obs, rew, done, info = env.step(env.action_space.sample())
-       #print(discretize_bins(obs))
-       print(discretize(obs))
+    env = gym.make("CartPole-v1")
+    obs, info = env.reset()
+
+    terminated = False
+    truncated = False
+    while not (terminated or truncated):
+        obs, rew, terminated, truncated, info = env.step(env.action_space.sample())
+        # print(discretize_bins(obs))
+        print(discretize(obs))
+
     env.close()
     ```
 
-    ✅ 如果你想查看環境的執行過程，可以取消註釋以 `env.render` 開頭的那一行。否則，你可以在後台執行，這樣速度更快。在我們的 Q-Learning 過程中，我們將使用這種“隱形”執行方式。
+    ✅ 由於我們省略了 `render_mode`，這段模擬會在背景中以無頭模式執行，不會開啟視窗，因此速度快得多。傳入 `render_mode="human"` 即可 `gym.make` 在執行時觀看畫面。我們會在 Q-Learning 訓練迴圈中使用這種無頭模式。
 
-## Q-表結構
+## Q 表的結構
 
-在上一課中，狀態是一對簡單的數字，範圍從 0 到 8，因此用形狀為 8x8x2 的 numpy 張量來表示 Q-表非常方便。如果我們使用區間離散化，狀態向量的大小也是已知的，因此我們可以使用相同的方法，將狀態表示為形狀為 20x20x10x10x2 的數組（其中 2 是行動空間的維度，前幾個維度對應於我們為觀察空間中每個參數選擇的區間數量）。
+在上一課中，狀態是由 0 到 8 的一組簡單數值所組成，因此以形狀為 8x8x2 的 numpy 張量表示 Q 表很方便。如果使用區間離散化，狀態向量的大小也已知，因此可以採用相同方法，並以形狀為 20x20x10x10x2 的陣列表示狀態 (其中 2 是動作空間的維度，前面的維度則對應到我們為觀察空間中各參數所選用的區間數量).
 
-然而，有時觀察空間的精確維度是未知的。在使用 `discretize` 函數的情況下，我們無法確定狀態是否保持在某些限制範圍內，因為某些原始值是無界的。因此，我們將使用稍微不同的方法，用字典來表示 Q-表。
+然而，有時候觀察空間的確切維度並不明確。對於 `discretize` 函式，我們可能無法確定狀態會維持在特定範圍內，因為部分原始值沒有界限。因此，我們會採用稍微不同的方法，使用字典表示 Q 表。 
 
-1. 使用 *(state, action)* 作為字典鍵，值對應於 Q-表的條目值。（代碼塊 9）
+1. 使用這一組 *(狀態、動作)* 作為字典鍵，而對應的值就是 Q 表項目的值。 (程式碼區塊 9)
 
     ```python
     Q = {}
-    actions = (0,1)
-    
+    actions = (0, 1)
+
     def qvalues(state):
-        return [Q.get((state,a),0) for a in actions]
+        return [Q.get((state, a), 0) for a in actions]
     ```
 
-    在這裡，我們還定義了一個函數 `qvalues()`，它返回對應於給定狀態的所有可能行動的 Q-表值列表。如果 Q-表中沒有該條目，我們將默認返回 0。
+    在這裡，我們也定義了一個函式 `qvalues()`，它會傳回指定狀態下所有可能動作的 Q 表值清單。如果 Q 表中沒有該項目，我們就會傳回 0 作為預設值。
 
-## 開始 Q-Learning
+## 開始進行 Q-Learning
 
-現在我們準備教彼得如何保持平衡了！
+現在，我們已準備好教 Peter 保持平衡!
 
-1. 首先，設置一些超參數：（代碼塊 10）
+1. 首先，設定一些超參數： (程式碼區塊 10)
 
     ```python
     # hyperparameters
@@ -201,142 +210,168 @@ import random
     epsilon = 0.90
     ```
 
-    其中，`alpha` 是**學習率**，定義了我們在每一步中應該在多大程度上調整 Q-表的當前值。在上一課中，我們從 1 開始，然後在訓練過程中將 `alpha` 降低到較低的值。在本例中，為了簡化，我們將保持其恆定，你可以稍後嘗試調整 `alpha` 的值。
+    這裡的 `alpha` 是 <strong>學習率</strong> ，用來定義每一步調整 Q 表目前值的幅度。在上一課中，我們從 1 開始，接著在訓練期間逐漸降低 `alpha` 。在這個範例中，為了簡化起見，我們會讓它維持固定值；稍後你可以試著調整 `alpha` 的值。
 
-    `gamma` 是**折扣因子**，表示我們應該在多大程度上優先考慮未來的獎勵而非當前的獎勵。
+    `gamma` is the **discount factor** that shows to which extent we should prioritize future reward over current reward.
 
-    `epsilon` 是**探索/利用因子**，決定我們應該偏向於探索還是利用。在我們的算法中，我們將在 `epsilon` 百分比的情況下根據 Q-表值選擇下一個行動，而在剩餘的情況下執行隨機行動。這將允許我們探索以前從未見過的搜索空間區域。
+    `epsilon` is the **exploration/exploitation factor** that determines whether we should prefer exploration to exploitation or vice versa. In our algorithm, we will in `epsilon` percent of the cases select the next action according to Q-Table values, and in the remaining number of cases we will execute a random action. This will allow us to explore areas of the search space that we have never seen before. 
 
-    ✅ 就平衡而言，選擇隨機行動（探索）就像是一個隨機的錯誤方向的推動，桿子需要學會如何從這些“錯誤”中恢復平衡。
+    ✅ In terms of balancing - choosing random action (exploration) would act as a random punch in the wrong direction, and the pole would have to learn how to recover the balance from those "mistakes"
 
-### 改進算法
+### 改進演算法
 
-我們還可以對上一課的算法進行兩項改進：
+我們還可以對上一課的演算法進行兩項改進：
 
-- **計算平均累積獎勵**，在多次模擬中取平均值。我們將每 5000 次迭代打印一次進度，並將累積獎勵取平均值。這意味著如果我們獲得超過 195 分——我們可以認為問題已經解決，並且質量甚至高於要求。
+- <strong>計算累積獎勵平均值</strong>, ，以涵蓋多次模擬。我們每 5000 個回合列印一次進度，並計算每 5000 個回合區間的累積獎勵平均值。在 Gymnasium 的 `CartPole-v1`中，每個回合最多可執行 500 步，註冊的獎勵門檻為 **475**.
+  
+- <strong>計算最高累積獎勵平均值</strong>, `Qmax`，並儲存對應於該結果的 Q 表副本 (`Qbest`)。執行訓練時，你會注意到累積獎勵平均值有時會開始下降；我們希望保留訓練期間觀察到的最佳模型所對應的 Q 表值。
 
-- **計算最大平均累積結果**，`Qmax`，並存儲對應於該結果的 Q-表值。當你運行訓練時，你會注意到有時平均累積結果開始下降，我們希望保留對應於訓練過程中觀察到的最佳模型的 Q-表值。
-
-1. 在每次模擬中收集所有累積獎勵到 `rewards` 向量中，以便進一步繪圖。（代碼塊 11）
+1. 在每次模擬的 `rewards` 向量中收集所有累積獎勵，以便之後繪圖。 (程式碼區塊 11)
 
     ```python
-    def probs(v,eps=1e-4):
-        v = v-v.min()+eps
-        v = v/v.sum()
+    def probs(v, eps=1e-4):
+        v = v - v.min() + eps
+        v = v / v.sum()
         return v
-    
+
+    env = gym.make("CartPole-v1")
     Qmax = 0
+    Qbest = {}
     cum_rewards = []
     rewards = []
+
     for epoch in range(100000):
-        obs = env.reset()
-        done = False
-        cum_reward=0
+        obs, info = env.reset()
+        terminated = False
+        truncated = False
+        cum_reward = 0
+
         # == do the simulation ==
-        while not done:
+        while not (terminated or truncated):
             s = discretize(obs)
-            if random.random()<epsilon:
-                # exploitation - chose the action according to Q-Table probabilities
+            if random.random() < epsilon:
+                # exploitation - choose an action according to Q-Table probabilities
                 v = probs(np.array(qvalues(s)))
-                a = random.choices(actions,weights=v)[0]
+                a = random.choices(actions, weights=v)[0]
             else:
-                # exploration - randomly chose the action
-                a = np.random.randint(env.action_space.n)
-    
-            obs, rew, done, info = env.step(a)
-            cum_reward+=rew
+                # exploration - choose a random action
+                a = random.choice(actions)
+
+            obs, rew, terminated, truncated, info = env.step(a)
+            cum_reward += rew
             ns = discretize(obs)
-            Q[(s,a)] = (1 - alpha) * Q.get((s,a),0) + alpha * (rew + gamma * max(qvalues(ns)))
+            future_q = 0 if terminated else max(qvalues(ns))
+            Q[(s, a)] = (1 - alpha) * Q.get((s, a), 0) + alpha * (rew + gamma * future_q)
+
         cum_rewards.append(cum_reward)
         rewards.append(cum_reward)
+
         # == Periodically print results and calculate average reward ==
-        if epoch%5000==0:
-            print(f"{epoch}: {np.average(cum_rewards)}, alpha={alpha}, epsilon={epsilon}")
-            if np.average(cum_rewards) > Qmax:
-                Qmax = np.average(cum_rewards)
-                Qbest = Q
-            cum_rewards=[]
+        if (epoch + 1) % 5000 == 0:
+            avg_reward = np.mean(cum_rewards)
+            print(f"{epoch + 1}: {avg_reward:.2f}, alpha={alpha}, epsilon={epsilon}")
+            if avg_reward > Qmax:
+                Qmax = avg_reward
+                Qbest = Q.copy()
+            cum_rewards = []
+
+    env.close()
     ```
 
-從這些結果中你可能注意到：
+從這些結果中，你可能會注意到：
 
-- **接近目標**。我們非常接近實現目標，即在 100 次以上的連續模擬中獲得 195 的累積獎勵，或者我們可能已經實現了目標！即使我們獲得較小的數字，我們仍然無法確定，因為我們是對 5000 次運行取平均值，而正式標準僅要求 100 次運行。
+- <strong>將訓練平均值與門檻比較</strong>. 訓練期間仍會進行隨機探索 (`1 - epsilon` 的時間) ，而且會計算 5000 個回合的平均值，因此訓練平均值可能低於以貪婪方式評估學得策略的結果。若要確認策略是否達到 `CartPole-v1`的獎勵門檻，即 **475** (最高 500 步中的)，請在 100 個獨立回合中 `Qbest` 進行評估，且不進行探索。
+  
+- <strong>獎勵開始下降</strong>. 獎勵有時會開始下降，這表示我們可能會用較差的值「破壞」Q 表中已學會的值，讓情況變得更糟。
 
-- **獎勵開始下降**。有時獎勵開始下降，這意味著我們可能用更糟糕的值覆蓋了 Q-表中已經學到的值。
-
-這一觀察在我們繪製訓練進度時會更加明顯。
+如果將訓練進度繪製成圖表，就能更清楚地看到這個現象。
 
 ## 繪製訓練進度
 
-在訓練過程中，我們將每次迭代的累積獎勵值收集到 `rewards` 向量中。以下是將其與迭代次數繪製在一起的圖表：
+訓練期間，我們將每次迭代的累積獎勵值收集到 `rewards` 向量中。以下是將它對照迭代次數繪圖後的結果：
 
 ```python
 plt.plot(rewards)
+plt.xlabel("Episode")
+plt.ylabel("Cumulative Reward")
+plt.title("Training Progress (Raw)")
+plt.show()
 ```
 
-![原始進度](../../../../8-Reinforcement/2-Gym/images/train_progress_raw.png)
+![原始進度](../../../../translated_images/zh-TW/train_progress_raw.2adfdf2daea09c59.webp)
 
-從這個圖表中無法看出任何信息，因為由於隨機訓練過程的特性，訓練會話的長度變化很大。為了讓這個圖表更有意義，我們可以計算一系列實驗的**移動平均值**，比如 100 次。這可以方便地使用 `np.convolve` 完成：（代碼塊 12）
+從這張圖中無法看出任何結論，因為隨機訓練過程的特性使得訓練階段的長度差異很大。若要更清楚地解讀這張圖，我們可以計算 <strong>移動平均值</strong> 在一系列實驗中，例如 100 次。使用 `np.convolve`: (程式碼區塊 12)
 
 ```python
-def running_average(x,window):
-    return np.convolve(x,np.ones(window)/window,mode='valid')
+def running_average(x, window):
+    return np.convolve(x, np.ones(window) / window, mode="valid")
 
-plt.plot(running_average(rewards,100))
+plt.plot(running_average(rewards, 100))
+plt.xlabel("Episode")
+plt.ylabel("Average Reward (100-episode window)")
+plt.title("Training Progress (Running Average)")
+plt.show()
 ```
 
-![訓練進度](../../../../8-Reinforcement/2-Gym/images/train_progress_runav.png)
+![訓練進度](../../../../translated_images/zh-TW/train_progress_runav.c71694a8fa9ab359.webp)
 
 ## 調整超參數
 
-為了使學習更加穩定，我們可以在訓練過程中調整一些超參數。特別是：
+為了讓學習過程更穩定，在訓練期間調整一些超參數是合理的。特別是：
 
-- **對於學習率**，`alpha`，我們可以從接近 1 的值開始，然後逐漸減小該參數。隨著時間的推移，我們會在 Q-表中獲得較好的概率值，因此我們應該稍微調整它們，而不是完全用新值覆蓋。
+- <strong>學習率</strong>, `alpha`，我們可以從接近 1 的值開始，然後持續降低這個參數。隨著時間過去，我們會在 Q-Table 中得到良好的機率值，因此應該稍微調整這些值，而不是用新值完全覆蓋它們。
 
-- **增加 epsilon**。我們可能希望慢慢增加 `epsilon`，以便減少探索，增加利用。這可能意味著從較低的 `epsilon` 值開始，然後逐漸增加到接近 1。
-> **任務 1**：嘗試調整超參數的值，看看是否能獲得更高的累積回報。你的回報是否超過 195？
-> **任務 2**：為了正式解決這個問題，你需要在連續 100 次運行中獲得 195 的平均獎勵。在訓練過程中測量這一點，並確保你已經正式解決了這個問題！
+- **提高 epsilon**. 我們可能會想要提高 `epsilon` ，以便逐漸減少探索、增加利用。從較低的 `epsilon`值開始，然後逐步提高到接近 1，可能比較合理。
 
-## 查看結果的實際效果
+> **任務 1**: 嘗試不同的超參數值，看看能否獲得更高的累積獎勵。你能接近 `CartPole-v1` 475 的獎勵門檻 (最高 500)?
 
-實際觀察訓練後的模型行為會很有趣。我們來運行模擬，並遵循與訓練時相同的動作選擇策略，根據 Q-Table 中的概率分佈進行採樣：（代碼塊 13）
+> **任務 2**: 評估你訓練好的策略 (`Qbest`) 在 100 個互相獨立的回合中 (並關閉探索) ，檢查平均獎勵是否達到 `CartPole-v1` 475 的門檻!
+
+## 實際觀察結果
+
+實際看看訓練好的模型如何運作，會很有意思。讓我們執行模擬，並遵循與訓練期間相同的動作選擇策略，依照 Q-Table 中的機率分布進行取樣： (程式碼區塊 13)
 
 ```python
-obs = env.reset()
-done = False
-while not done:
-   s = discretize(obs)
-   env.render()
-   v = probs(np.array(qvalues(s)))
-   a = random.choices(actions,weights=v)[0]
-   obs,_,done,_ = env.step(a)
+env = gym.make("CartPole-v1", render_mode="human")
+obs, info = env.reset()
+terminated = False
+truncated = False
+
+while not (terminated or truncated):
+    s = discretize(obs)
+    v = probs(np.array(qvalues(s)))
+    a = random.choices(actions, weights=v)[0]
+    obs, _, terminated, truncated, info = env.step(a)
+
 env.close()
 ```
 
 你應該會看到類似這樣的畫面：
 
-![一個保持平衡的平衡車](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
+![保持平衡的倒立擺小車](../../../../8-Reinforcement/2-Gym/images/cartpole-balance.gif)
 
 ---
 
 ## 🚀挑戰
 
-> **任務 3**：在這裡，我們使用的是 Q-Table 的最終版本，但這可能不是表現最好的版本。記住，我們已經將表現最好的 Q-Table 存儲在 `Qbest` 變數中！嘗試將 `Qbest` 複製到 `Q` 中，並使用表現最好的 Q-Table 來運行相同的例子，看看是否能發現差異。
+> **任務 3**: 在這裡，我們使用的是 Q-Table 的最後一個副本，但它可能不是最好的那個。還記得我們把表現最佳的 Q-Table 存進 `Qbest` 變數! 試著將表現最佳的 Q-Table 複製 `Qbest` 到 `Q` ，再執行相同的範例，看看是否能察覺差異。
 
-> **任務 4**：在這裡，我們並不是每一步都選擇最佳動作，而是根據相應的概率分佈進行採樣。是否更有意義每次都選擇 Q-Table 值最高的最佳動作？這可以通過使用 `np.argmax` 函數來找到對應於最高 Q-Table 值的動作編號。實現這種策略，看看是否能改進平衡效果。
+> **任務 4**: 在這裡，我們並沒有在每一步都選擇最佳動作，而是依照相應的機率分布進行取樣。每次都選擇 Q-Table 值最高的最佳動作，會不會更合理？我們可以使用 `np.argmax` 函式來找出對應於最高 Q-Table 值的動作編號。實作這個策略，看看它是否能改善平衡效果。
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/48)
 
 ## 作業
-[訓練一輛山地車](assignment.md)
+[訓練 Mountain Car](assignment.md)
 
 ## 結論
 
-我們現在已經學會如何通過提供定義遊戲期望狀態的獎勵函數，並讓代理智能地探索搜索空間，來訓練代理以獲得良好的結果。我們已成功將 Q-Learning 演算法應用於離散和連續環境中的情況，但動作是離散的。
+我們現在已經學會如何訓練代理程式，只要提供一個定義遊戲期望狀態的獎勵函式，並讓代理程式有機會智慧地探索搜尋空間，就能讓它達成良好的結果。我們已成功將 Q-Learning 演算法應用於離散和連續環境，但動作皆為離散的情況。
 
-同樣重要的是研究動作狀態也是連續的情況，以及觀察空間更加複雜的情況，例如來自 Atari 遊戲畫面的圖像。在這些問題中，我們通常需要使用更強大的機器學習技術，例如神經網絡，來獲得良好的結果。這些更高級的主題將是我們即將推出的更高級 AI 課程的內容。
+同樣重要的是，也要研究動作狀態為連續的情況，以及觀察空間複雜得多的情況，例如 Atari 遊戲畫面。在這些問題中，為了取得良好的結果，我們通常需要使用更強大的機器學習技術，例如神經網路。這些更進階的主題，將在我們即將推出的進階 AI 課程中介紹。
 
 ---
 
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而產生的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

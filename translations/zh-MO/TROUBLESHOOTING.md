@@ -1,18 +1,18 @@
 # 疑難排解指南
 
-本指南旨在幫助您解決使用「機器學習初學者課程」時常見的問題。如果您在此未找到解決方案，請查看我們的 [Discord 討論區](https://aka.ms/foundry/discord) 或 [提交問題](https://github.com/microsoft/ML-For-Beginners/issues)。
+本指南有助你解決使用「初學者機器學習」課程時遇到的常見問題。如果在此找不到解決方法，請查看我們的 [Discord 討論區](https://aka.ms/foundry/discord) 或 [提交問題](https://github.com/microsoft/ML-For-Beginners/issues).
 
 ## 目錄
 
-- [安裝問題](../..)
-- [Jupyter Notebook 問題](../..)
-- [Python 套件問題](../..)
-- [R 環境問題](../..)
-- [測驗應用程式問題](../..)
-- [數據與檔案路徑問題](../..)
-- [常見錯誤訊息](../..)
-- [效能問題](../..)
-- [環境與配置](../..)
+- [安裝問題](#installation-issues)
+- [Jupyter Notebook 問題](#jupyter-notebook-issues)
+- [Python 套件問題](#python-package-issues)
+- [R 環境問題](#r-environment-issues)
+- [測驗應用程式問題](#quiz-application-issues)
+- [資料及檔案路徑問題](#data-and-file-path-issues)
+- [常見錯誤訊息](#common-error-messages)
+- [效能問題](#performance-issues)
+- [環境及設定](#environment-and-configuration)
 
 ---
 
@@ -20,16 +20,16 @@
 
 ### Python 安裝
 
-**問題**: `python: command not found`
+<strong>問題</strong>: `python: command not found`
 
-**解決方案**:
-1. 從 [python.org](https://www.python.org/downloads/) 安裝 Python 3.8 或更高版本
-2. 驗證安裝: `python --version` 或 `python3 --version`
+<strong>解決方法</strong>:
+1. 從以下網站安裝 Python 3.11 或以上版本： [python.org](https://www.python.org/downloads/)
+2. 確認安裝： `python --version` 或 `python3 --version`
 3. 在 macOS/Linux 上，可能需要使用 `python3` 而非 `python`
 
-**問題**: 多個 Python 版本導致衝突
+<strong>問題</strong>: 多個 Python 版本造成衝突
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Use virtual environments to isolate projects
 python -m venv ml-env
@@ -43,23 +43,23 @@ source ml-env/bin/activate
 
 ### Jupyter 安裝
 
-**問題**: `jupyter: command not found`
+<strong>問題</strong>: `jupyter: command not found`
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
-# Install Jupyter
-pip install jupyter
+# From the repository root, install the course packages
+python -m pip install -r requirements.txt
 
-# Or with pip3
-pip3 install jupyter
+# Or with Python 3 explicitly
+python3 -m pip install -r requirements.txt
 
 # Verify installation
 jupyter --version
 ```
 
-**問題**: Jupyter 無法在瀏覽器中啟動
+<strong>問題</strong>: Jupyter 無法在瀏覽器中啟動
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Try specifying the browser
 jupyter notebook --browser=chrome
@@ -70,21 +70,22 @@ jupyter notebook --browser=chrome
 
 ### R 安裝
 
-**問題**: R 套件無法安裝
+<strong>問題</strong>: R 套件無法安裝
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```r
-# Ensure you have the latest R version
-# Install packages with dependencies
-install.packages(c("tidyverse", "tidymodels", "caret"), dependencies = TRUE)
+# From the repository root, install the packages used by the R lessons
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 
 # If compilation fails, try installing binary versions
 install.packages("package-name", type = "binary")
 ```
 
-**問題**: IRkernel 無法在 Jupyter 中使用
+<strong>問題</strong>: Jupyter 中無法使用 IRkernel
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```r
 # In R console
 install.packages('IRkernel')
@@ -97,52 +98,52 @@ IRkernel::installspec(user = TRUE)
 
 ### 核心問題
 
-**問題**: 核心持續崩潰或重啟
+<strong>問題</strong>: 核心持續停止運作或重新啟動
 
-**解決方案**:
-1. 重啟核心: `Kernel → Restart`
-2. 清除輸出並重啟: `Kernel → Restart & Clear Output`
-3. 檢查記憶體問題 (請參閱 [效能問題](../..))
-4. 嘗試逐個執行程式碼單元以找出問題程式碼
+<strong>解決方法</strong>:
+1. 重新啟動核心： `Kernel → Restart`
+2. 清除輸出並重新啟動： `Kernel → Restart & Clear Output`
+3. 檢查是否有記憶體問題 (請參閱 [效能問題](#performance-issues))
+4. 嘗試逐一執行儲存格，以找出有問題的程式碼
 
-**問題**: 選擇了錯誤的 Python 核心
+<strong>問題</strong>: 選取了錯誤的 Python 核心
 
-**解決方案**:
-1. 檢查當前核心: `Kernel → Change Kernel`
-2. 選擇正確的 Python 版本
-3. 如果核心缺失，請建立它:
+<strong>解決方法</strong>:
+1. 檢查目前的核心： `Kernel → Change Kernel`
+2. 選取正確的 Python 版本
+3. 如果找不到核心，請建立一個：
 ```bash
 python -m ipykernel install --user --name=ml-env
 ```
 
-**問題**: 核心無法啟動
+<strong>問題</strong>: 核心無法啟動
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Reinstall ipykernel
-pip uninstall ipykernel
-pip install ipykernel
+python -m pip uninstall ipykernel
+python -m pip install ipykernel
 
 # Register the kernel again
 python -m ipykernel install --user
 ```
 
-### Notebook 程式碼單元問題
+### Notebook 儲存格問題
 
-**問題**: 程式碼單元正在執行但未顯示輸出
+<strong>問題</strong>: 儲存格正在執行，但沒有顯示輸出
 
-**解決方案**:
-1. 檢查程式碼單元是否仍在執行 (查看 `[*]` 指示器)
-2. 重啟核心並執行所有程式碼單元: `Kernel → Restart & Run All`
-3. 檢查瀏覽器主控台是否有 JavaScript 錯誤 (按 F12)
+<strong>解決方法</strong>:
+1. 檢查儲存格是否仍在執行 (留意 `[*]` 指示標記)
+2. 重新啟動核心並執行所有儲存格： `Kernel → Restart & Run All`
+3. 檢查瀏覽器主控台是否有 JavaScript 錯誤 (F12)
 
-**問題**: 無法執行程式碼單元 - 點擊「執行」無反應
+<strong>問題</strong>: 無法執行儲存格——按一下「執行」後沒有反應
 
-**解決方案**:
-1. 檢查 Jupyter 伺服器是否仍在終端機中運行
-2. 刷新瀏覽器頁面
-3. 關閉並重新打開 Notebook
-4. 重啟 Jupyter 伺服器
+<strong>解決方法</strong>:
+1. 檢查 Jupyter 伺服器是否仍在終端機中執行
+2. 重新整理瀏覽器頁面
+3. 關閉並重新開啟 Notebook
+4. 重新啟動 Jupyter 伺服器
 
 ---
 
@@ -150,22 +151,22 @@ python -m ipykernel install --user
 
 ### 匯入錯誤
 
-**問題**: `ModuleNotFoundError: No module named 'sklearn'`
+<strong>問題</strong>: `ModuleNotFoundError: No module named 'sklearn'`
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
-pip install scikit-learn
+python -m pip install scikit-learn
 
-# Common ML packages for this course
-pip install scikit-learn pandas numpy matplotlib seaborn
+# If you only need the core packages in a separate environment
+python -m pip install scikit-learn pandas numpy matplotlib seaborn
 ```
 
-**問題**: `ImportError: cannot import name 'X' from 'sklearn'`
+<strong>問題</strong>: `ImportError: cannot import name 'X' from 'sklearn'`
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Update scikit-learn to latest version
-pip install --upgrade scikit-learn
+python -m pip install --upgrade scikit-learn
 
 # Check version
 python -c "import sklearn; print(sklearn.__version__)"
@@ -173,39 +174,41 @@ python -c "import sklearn; print(sklearn.__version__)"
 
 ### 版本衝突
 
-**問題**: 套件版本不相容錯誤
+<strong>問題</strong>: 套件版本不相容錯誤
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Create a new virtual environment
 python -m venv fresh-env
 source fresh-env/bin/activate  # or fresh-env\Scripts\activate on Windows
 
-# Install packages fresh
-pip install jupyter scikit-learn pandas numpy matplotlib seaborn
+# From the repository root, install the supported package ranges
+python -m pip install -r requirements.txt
 
-# If specific version needed
-pip install scikit-learn==1.3.0
+# For validation tools used by maintainers
+python -m pip install -r requirements-dev.txt
+# Only for the ONNX Runtime smoke test (not supported on every Python release)
+python -m pip install -r requirements-onnx.txt
 ```
 
-**問題**: `pip install` 因權限錯誤而失敗
+<strong>問題</strong>: `pip install` 執行時出現權限錯誤
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
-# Install for current user only
-pip install --user package-name
-
-# Or use virtual environment (recommended)
+# Use a virtual environment (recommended)
 python -m venv venv
+# Windows PowerShell:
+venv\Scripts\Activate.ps1
+# macOS or Linux:
 source venv/bin/activate
-pip install package-name
+python -m pip install package-name
 ```
 
-### 數據載入問題
+### 載入資料問題
 
-**問題**: 載入 CSV 檔案時出現 `FileNotFoundError`
+<strong>問題</strong>: `FileNotFoundError` 載入 CSV 檔案時
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 import os
 # Check current working directory
@@ -224,9 +227,9 @@ df = pd.read_csv('/full/path/to/data/filename.csv')
 
 ### 套件安裝
 
-**問題**: 套件安裝因編譯錯誤而失敗
+<strong>問題</strong>: 套件安裝因編譯錯誤而失敗
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```r
 # Install binary version (Windows/macOS)
 install.packages("package-name", type = "binary")
@@ -240,33 +243,29 @@ R.version.string
 # sudo apt-get install r-base-dev
 ```
 
-**問題**: `tidyverse` 無法安裝
+<strong>問題</strong>: `tidyverse` 無法安裝
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```r
-# Install dependencies first
-install.packages(c("rlang", "vctrs", "pillar"))
-
-# Then install tidyverse
-install.packages("tidyverse")
-
-# Or install components individually
-install.packages(c("dplyr", "ggplot2", "tidyr", "readr"))
+# From the repository root, install the maintained course package list
+install.packages("pak")
+packages <- trimws(readLines("r-packages.txt"))
+pak::pkg_install(packages[nzchar(packages) & !startsWith(packages, "#")])
 ```
 
 ### RMarkdown 問題
 
-**問題**: RMarkdown 無法渲染
+<strong>問題</strong>: RMarkdown 無法轉譯
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```r
-# Install/update rmarkdown
-install.packages("rmarkdown")
+# rmarkdown and knitr are installed from r-packages.txt
 
-# Install pandoc if needed
-install.packages("pandoc")
+# RStudio includes Pandoc. For another editor, install it using:
+# https://pandoc.org/installing.html
+rmarkdown::pandoc_available()
 
-# For PDF output, install tinytex
+# TinyTeX is only needed when rendering to PDF
 install.packages("tinytex")
 tinytex::install_tinytex()
 ```
@@ -275,11 +274,11 @@ tinytex::install_tinytex()
 
 ## 測驗應用程式問題
 
-### 建置與安裝
+### 建置及安裝
 
-**問題**: `npm install` 失敗
+<strong>問題</strong>: `npm install` 執行失敗
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Clear npm cache
 npm cache clean --force
@@ -294,9 +293,9 @@ npm install
 npm install --legacy-peer-deps
 ```
 
-**問題**: 8080 埠已被佔用
+<strong>問題</strong>: 連接埠 8080 已在使用中
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Use different port
 npm run serve -- --port 8081
@@ -312,9 +311,9 @@ taskkill /PID <PID> /F
 
 ### 建置錯誤
 
-**問題**: `npm run build` 失敗
+<strong>問題</strong>: `npm run build` 執行失敗
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Check Node.js version (should be 14+)
 node --version
@@ -326,9 +325,9 @@ npm install
 npm run build
 ```
 
-**問題**: Linting 錯誤阻止建置
+<strong>問題</strong>: Linting 錯誤導致無法建置
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Fix auto-fixable issues
 npm run lint -- --fix
@@ -339,20 +338,20 @@ npm run lint -- --fix
 
 ---
 
-## 數據與檔案路徑問題
+## 資料及檔案路徑問題
 
 ### 路徑問題
 
-**問題**: 執行 Notebook 時找不到數據檔案
+<strong>問題</strong>: 執行 Notebook 時找不到資料檔案
 
-**解決方案**:
-1. **始終從 Notebook 所在目錄執行**
+<strong>解決方法</strong>:
+1. **請務必在 Notebook 所在的目錄中執行**
    ```bash
    cd /path/to/lesson/folder
    jupyter notebook
    ```
 
-2. **檢查程式碼中的相對路徑**
+2. <strong>檢查程式碼中的相對路徑</strong>
    ```python
    # Correct path from notebook location
    df = pd.read_csv('../data/filename.csv')
@@ -360,21 +359,21 @@ npm run lint -- --fix
    # Not from your terminal location
    ```
 
-3. **必要時使用絕對路徑**
+3. **如有需要，請使用絕對路徑**
    ```python
    import os
    base_path = os.path.dirname(os.path.abspath(__file__))
    data_path = os.path.join(base_path, 'data', 'filename.csv')
    ```
 
-### 缺少數據檔案
+### 缺少資料檔案
 
-**問題**: 數據集檔案缺失
+<strong>問題</strong>: 缺少資料集檔案
 
-**解決方案**:
-1. 檢查數據是否應包含在存儲庫中 - 大多數數據集已包含
-2. 某些課程可能需要下載數據 - 請查看課程 README
-3. 確保您已拉取最新的更改:
+<strong>解決方法</strong>:
+1. 檢查資料是否應存放於存放庫中——大部分資料集均已包含在內
+2. 部分課程可能需要下載資料，請查看課程 README
+3. 確保已取得最新變更：
    ```bash
    git pull origin main
    ```
@@ -385,9 +384,9 @@ npm run lint -- --fix
 
 ### 記憶體錯誤
 
-**錯誤**: `MemoryError` 或核心在處理數據時崩潰
+<strong>錯誤</strong>: `MemoryError` 或處理資料時核心停止運作
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 # Load data in chunks
 for chunk in pd.read_csv('large_file.csv', chunksize=10000):
@@ -404,9 +403,9 @@ gc.collect()
 
 ### 收斂警告
 
-**警告**: `ConvergenceWarning: Maximum number of iterations reached`
+<strong>警告</strong>: `ConvergenceWarning: Maximum number of iterations reached`
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 from sklearn.linear_model import LogisticRegression
 
@@ -421,9 +420,9 @@ X_scaled = scaler.fit_transform(X)
 
 ### 繪圖問題
 
-**問題**: Jupyter 中未顯示繪圖
+<strong>問題</strong>: Jupyter 中未顯示圖表
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 # Enable inline plotting
 %matplotlib inline
@@ -436,22 +435,22 @@ plt.plot(data)
 plt.show()
 ```
 
-**問題**: Seaborn 繪圖顯示不同或出現錯誤
+<strong>問題</strong>: Seaborn 圖表顯示不同或出現錯誤
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 import warnings
 warnings.filterwarnings('ignore', category=UserWarning)
 
-# Update to compatible version
-# pip install --upgrade seaborn matplotlib
+# From the repository root, reinstall the course's supported package ranges
+# python -m pip install -r requirements.txt
 ```
 
 ### Unicode/編碼錯誤
 
-**問題**: 讀取檔案時出現 `UnicodeDecodeError`
+<strong>問題</strong>: `UnicodeDecodeError` 讀取檔案時
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 # Specify encoding explicitly
 df = pd.read_csv('file.csv', encoding='utf-8')
@@ -467,29 +466,29 @@ df = pd.read_csv('file.csv', encoding='utf-8', errors='ignore')
 
 ## 效能問題
 
-### Notebook 執行速度慢
+### Notebook 執行緩慢
 
-**問題**: Notebook 執行速度非常慢
+<strong>問題</strong>: Notebook 執行速度非常慢
 
-**解決方案**:
-1. **重啟核心以釋放記憶體**: `Kernel → Restart`
+<strong>解決方法</strong>:
+1. <strong>重新啟動核心以釋放記憶體</strong>: `Kernel → Restart`
 2. **關閉未使用的 Notebook** 以釋放資源
-3. **使用較小的數據樣本進行測試**:
+3. <strong>測試時使用較小的資料樣本</strong>:
    ```python
    # Work with subset during development
    df_sample = df.sample(n=1000)
    ```
-4. **分析程式碼效能**以找出瓶頸:
+4. <strong>分析程式碼效能</strong> 以找出效能瓶頸：
    ```python
    %time operation()  # Time single operation
    %timeit operation()  # Time with multiple runs
    ```
 
-### 高記憶體使用率
+### 記憶體使用量過高
 
-**問題**: 系統記憶體不足
+<strong>問題</strong>: 系統記憶體不足
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```python
 # Check memory usage
 df.info(memory_usage='deep')
@@ -507,13 +506,13 @@ for batch in np.array_split(df, 10):
 
 ---
 
-## 環境與配置
+## 環境及設定
 
 ### 虛擬環境問題
 
-**問題**: 虛擬環境無法啟動
+<strong>問題</strong>: 虛擬環境未能啟動
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Windows
 python -m venv venv
@@ -527,13 +526,13 @@ source venv/bin/activate
 which python  # Should point to venv python
 ```
 
-**問題**: 套件已安裝但在 Notebook 中找不到
+<strong>問題</strong>: 已安裝套件，但在 Notebook 中找不到
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Ensure notebook uses the correct kernel
 # Install ipykernel in your venv
-pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)"
 
 # In Jupyter: Kernel → Change Kernel → Python (ml-env)
@@ -541,9 +540,9 @@ python -m ipykernel install --user --name=ml-env --display-name="Python (ml-env)
 
 ### Git 問題
 
-**問題**: 無法拉取最新更改 - 合併衝突
+<strong>問題</strong>: 無法取得最新變更——合併衝突
 
-**解決方案**:
+<strong>解決方法</strong>:
 ```bash
 # Stash your changes
 git stash
@@ -561,41 +560,43 @@ git checkout --ours path/to/file    # Keep your version
 
 ### VS Code 整合
 
-**問題**: Jupyter Notebook 無法在 VS Code 中打開
+<strong>問題</strong>: 無法在 VS Code 中開啟 Jupyter Notebook
 
-**解決方案**:
-1. 在 VS Code 中安裝 Python 擴展
-2. 在 VS Code 中安裝 Jupyter 擴展
-3. 選擇正確的 Python 解釋器: `Ctrl+Shift+P` → "Python: Select Interpreter"
-4. 重啟 VS Code
+<strong>解決方法</strong>:
+1. 在 VS Code 中安裝 Python 擴充功能
+2. 在 VS Code 中安裝 Jupyter 擴充功能
+3. 選取正確的 Python 解譯器： `Ctrl+Shift+P` →「Python: Select Interpreter」
+4. 重新啟動 VS Code
 
 ---
 
 ## 其他資源
 
-- **Discord 討論區**: [在 #ml-for-beginners 頻道中提問並分享解決方案](https://aka.ms/foundry/discord)
-- **Microsoft Learn**: [機器學習初學者模組](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
-- **影片教程**: [YouTube 播放列表](https://aka.ms/ml-beginners-videos)
-- **問題追蹤器**: [回報錯誤](https://github.com/microsoft/ML-For-Beginners/issues)
+- **Discord 討論區**: [在以下位置提問及分享解決方法： #ml-for-beginners 頻道](https://aka.ms/foundry/discord)
+- **Microsoft Learn**: [初學者機器學習模組](https://learn.microsoft.com/en-us/collections/qrqzamz1nn2wx3?WT.mc_id=academic-77952-bethanycheum)
+- <strong>影片教學</strong>: [YouTube 播放清單](https://aka.ms/ml-beginners-videos)
+- <strong>問題追蹤器</strong>: [回報錯誤](https://github.com/microsoft/ML-For-Beginners/issues)
 
 ---
 
-## 仍有問題？
+## 仍然遇到問題？
 
-如果您已嘗試上述解決方案但仍遇到問題：
+如果你已嘗試以上解決方法，但問題仍未解決：
 
-1. **搜尋現有問題**: [GitHub Issues](https://github.com/microsoft/ML-For-Beginners/issues)
-2. **查看 Discord 討論**: [Discord Discussions](https://aka.ms/foundry/discord)
-3. **提交新問題**: 包括以下內容：
-   - 您的操作系統及版本
+1. <strong>搜尋現有問題</strong>: [GitHub 問題](https://github.com/microsoft/ML-For-Beginners/issues)
+2. **查看 Discord 討論**: [Discord 討論區](https://aka.ms/foundry/discord)
+3. <strong>提交新問題</strong>: 請提供：
+   - 你的作業系統及版本
    - Python/R 版本
-   - 錯誤訊息 (完整回溯)
+   - 錯誤訊息 (完整的追蹤記錄)
    - 重現問題的步驟
-   - 您已嘗試的解決方法
+   - 你已嘗試過的方法
 
-我們隨時為您提供幫助！🚀
+我們樂意提供協助! 🚀
 
 ---
 
-**免責聲明**：  
-本文檔已使用AI翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。我們致力於提供準確的翻譯，但請注意，自動化翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵信息，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或誤釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議尋求專業人工翻譯。我們不對因使用本翻譯而引起的任何誤解或曲解承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

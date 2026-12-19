@@ -1,109 +1,124 @@
-# 翻譯與情感分析使用機器學習
+# 使用機器學習進行翻譯和情感分析
 
-在之前的課程中，你學習了如何使用 `TextBlob` 建立一個基本的機器人。`TextBlob` 是一個嵌入了機器學習的庫，能執行基本的自然語言處理任務，例如名詞短語提取。計算語言學中的另一個重要挑戰是準確地將句子從一種語言翻譯到另一種語言。
+在之前的課堂中，你學會了如何使用 `TextBlob`，這是一個在幕後嵌入機器學習的程式庫，用來執行抽取名詞短語等基本自然語言處理工作。計算語言學的另一個重要挑戰，是準確地 _翻譯_ 句子，從一種口語或書面語言轉換成另一種語言。
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/35)
 
-翻譯是一個非常困難的問題，因為世界上有數千種語言，每種語言的語法規則可能非常不同。一種方法是將一種語言（例如英語）的正式語法規則轉換為一種不依賴語言的結構，然後通過轉換回另一種語言來完成翻譯。這種方法的步驟如下：
+翻譯是一個非常困難的問題，而數以千計的語言，以及每種語言截然不同的文法規則，令問題更加複雜。一種方法是把某種語言（例如英文）的正式文法規則，轉換成不依賴特定語言的結構，然後再透過轉換回另一種語言來進行翻譯。這種方法需要你採取以下步驟：
 
-1. **識別**：識別或標記輸入語言中的詞語，例如名詞、動詞等。
-2. **創建翻譯**：生成目標語言格式中每個詞的直接翻譯。
+1. <strong>識別</strong>. 識別或標記輸入語言中的詞語，例如名詞、動詞等。
+2. <strong>建立翻譯</strong>. 按照目標語言的格式，直接翻譯每個詞語。
 
-### 英語到愛爾蘭語的例句
+### 例句：由英文翻譯成愛爾蘭文
 
-在「英語」中，句子 _I feel happy_ 是三個詞，順序為：
+在「英文」中，句子 _我感到快樂_ 由三個詞語按以下次序組成：
 
-- **主語** (I)
-- **動詞** (feel)
-- **形容詞** (happy)
+- <strong>主語</strong> (我)
+- <strong>動詞</strong> (感到)
+- <strong>形容詞</strong> (快樂)
 
-然而，在「愛爾蘭語」中，同一句子有非常不同的語法結構——像 "*happy*" 或 "*sad*" 這樣的情感被表達為「在你身上」。
+然而，在「愛爾蘭文」中，同一個句子的文法結構截然不同——像 "<em>快樂</em>" 或 "<em>悲傷</em>" 這類情緒，會表達為 <em>在你身上</em> 。
 
-英語短語 `I feel happy` 在愛爾蘭語中是 `Tá athas orm`。*字面*翻譯是 `Happy is upon me`。
+英文短語 `I feel happy` 用愛爾蘭文來說是 `Tá athas orm`。一個 <em>字面</em> 翻譯會是 `Happy is upon me`.
 
-一位愛爾蘭語使用者翻譯成英語時會說 `I feel happy`，而不是 `Happy is upon me`，因為他們理解句子的意思，即使詞語和句子結構不同。
+愛爾蘭人翻譯成英文時會說 `I feel happy`，而不是 `Happy is upon me`，因為他們理解句子的意思，即使詞語和句子結構並不相同。
 
-在愛爾蘭語中，句子的正式順序是：
+愛爾蘭文句子的正式語序如下：
 
-- **動詞** (Tá 或 is)
-- **形容詞** (athas 或 happy)
-- **主語** (orm 或 upon me)
+- <strong>動詞</strong> (Tá，即「是」)
+- <strong>形容詞</strong> (áthas，即「快樂」)
+- <strong>主語</strong> (orm，即「在我身上」)
 
 ## 翻譯
 
-一個簡單的翻譯程式可能只翻譯詞語，忽略句子結構。
+一個簡單的翻譯程式可能只會翻譯詞語，而忽略句子結構。
 
-✅ 如果你作為成年人學習了第二（或第三甚至更多）語言，你可能一開始會用母語思考，然後在腦海中逐字翻譯概念到第二語言，最後說出翻譯的內容。這類似於簡單翻譯程式的工作方式。要達到流利程度，重要的是要超越這個階段！
+✅ 如果你成年後學過第二種 (或第三種，甚至更多語言) ，你可能一開始會用母語思考，在腦海中逐字把某個概念翻譯成第二種語言，然後再說出翻譯結果。簡單的電腦翻譯程式所做的事情也差不多。要達到流利程度，重要的是要超越這個階段。!
 
-簡單翻譯會導致糟糕（有時甚至是搞笑）的錯誤翻譯：`I feel happy` 字面翻譯成愛爾蘭語是 `Mise bhraitheann athas`。這字面意思是 `me feel happy`，並不是一個有效的愛爾蘭語句子。即使英語和愛爾蘭語是兩個相鄰島嶼上使用的語言，它們的語法結構仍然非常不同。
+簡單翻譯會造成錯誤 (有時甚至令人捧腹的) 誤譯： `I feel happy` 直譯成 `Mise bhraitheann athas` 愛爾蘭文。這表示 (字面上) `me feel happy` ，而且並不是合乎語法的愛爾蘭文句子。雖然英文和愛爾蘭文是在兩個相鄰島嶼上使用的語言，但兩者截然不同，文法結構也各異。
 
-> 你可以觀看一些關於愛爾蘭語言傳統的影片，例如 [這個](https://www.youtube.com/watch?v=mRIaLSdRMMs)
+> 你可以觀看一些介紹愛爾蘭語言傳統的影片，例如 [這段影片](https://www.youtube.com/watch?v=mRIaLSdRMMs)
 
 ### 機器學習方法
 
-到目前為止，你已經學習了基於正式規則的自然語言處理方法。另一種方法是忽略詞語的意思，而是使用機器學習來檢測模式。如果你擁有大量文本（*語料庫*）或文本集（*語料集*），這種方法在翻譯中可能有效。
+到目前為止，你已學過自然語言處理的正式規則方法。另一種方法是忽略詞語的意思，並 _改用機器學習來偵測模式_. 如果你有大量文本，這種方法也可以用於翻譯 (一個 <em>語料庫</em>) 或文本 (<em>語料庫</em>) ，而且兩種語言都要有語料庫：原文語言和目標語言。
 
-例如，考慮 *Pride and Prejudice* 的情況，這是 Jane Austen 在 1813 年寫的一本著名英語小說。如果你查看英語版本和人類翻譯的 *法語* 版本，你可以檢測到某些短語在一種語言中被*慣用地*翻譯成另一種語言。你將在稍後進行這個操作。
+舉例來說，請想想 *《傲慢與偏見》*, 這部由 Jane Austen 於 1813 年寫成的著名英文小說。如果你查閱英文版，以及這本書的人工翻譯版本 <em>法文</em>, 就可以找出某個語言中的詞句如何 _按慣用語的方式_ 翻譯成另一種語言。你很快就會試試看。
 
-例如，當英語短語 `I have no money` 被字面翻譯成法語時，可能會變成 `Je n'ai pas de monnaie`。「Monnaie」是一個棘手的法語「假同源詞」，因為「money」和「monnaie」並不是同義詞。一個人類可能會做出更好的翻譯 `Je n'ai pas d'argent`，因為它更好地傳達了你沒有錢的意思（而不是「零錢」，這是「monnaie」的意思）。
+例如，當一個英文短語，例如 `I have no money` 被逐字翻譯成法文時，可能會變成 `Je n'ai pas de monnaie`。「Monnaie」是法文中容易令人混淆的「假同源詞」；「money」和「monnaie」並非同義詞。人類可能會作出更好的翻譯，例如 `Je n'ai pas d'argent`，因為這樣更能表達你身無分文的意思 (而不是「零錢」；「零錢」才是「monnaie」的意思).
 
-![monnaie](../../../../6-NLP/3-Translation-Sentiment/images/monnaie.png)
+![monnaie](../../../../translated_images/zh-HK/monnaie.606c5fa8369d5c3b.webp)
 
-> 圖片由 [Jen Looper](https://twitter.com/jenlooper) 提供
+> 圖片由 [Jen Looper 提供](https://twitter.com/jenlooper)
 
-如果一個機器學習模型擁有足夠多的人類翻譯文本來建立模型，它可以通過識別之前由專家翻譯的文本中的常見模式來提高翻譯的準確性。
+如果機器學習模型有足夠的人類翻譯作為訓練資料，就能透過識別由精通兩種語言的人類譯者翻譯過的文本中常見的模式，提高翻譯的準確度。
 
-### 練習 - 翻譯
+### 選做練習——機器翻譯
 
-你可以使用 `TextBlob` 來翻譯句子。試試 **Pride and Prejudice** 的著名第一句：
+`TextBlob.translate()` 已在 TextBlob 0.18.0 中移除。以下的本機情感分析練習會使用 `TextBlob` ，而且不需要翻譯服務。如果你想探索機器翻譯，也可以選擇使用 `GoogleTranslator` 這個程式庫中的 `deep-translator` 。
+
+即時翻譯是選做項目。如果你可以連線上網，而且 Google Translate 可供使用，請在目前使用的 Python 環境中安裝相關程式庫：
+
+```bash
+python -m pip install deep-translator textblob
+```
+
+試試看《 <strong>傲慢與偏見</strong>. 》著名的第一句。執行這個例子會把句子傳送至 Google 的外部翻譯服務，因此只可使用這段已公開的 Jane Austen 作品文本，切勿傳送個人、私人或敏感文本：
 
 ```python
-from textblob import TextBlob
+from deep_translator import GoogleTranslator
 
-blob = TextBlob(
+text = (
     "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife!"
 )
-print(blob.translate(to="fr"))
+print(GoogleTranslator(source="en", target="fr").translate(text))
 
 ```
 
-`TextBlob` 的翻譯效果相當不錯："C'est une vérité universellement reconnue, qu'un homme célibataire en possession d'une bonne fortune doit avoir besoin d'une femme!"。
+Google Translate 可能會產生以下翻譯：「人們普遍認為，家財萬貫的單身漢必定需要一位妻子!」。這只是示例，並非你目前執行程式所得的結果；服務更新後，實際輸出可能會有所不同。
 
-事實上，可以說 `TextBlob` 的翻譯比 1932 年由 V. Leconte 和 Ch. Pressoir 的法語翻譯更精確：
+把它與 V. Leconte 和 Ch. Pressoir 於 1932 年翻譯的法文版本比較：
 
-"C'est une vérité universelle qu'un célibataire pourvu d'une belle fortune doit avoir envie de se marier, et, si peu que l'on sache de son sentiment à cet egard, lorsqu'il arrive dans une nouvelle résidence, cette idée est si bien fixée dans l'esprit de ses voisins qu'ils le considèrent sur-le-champ comme la propriété légitime de l'une ou l'autre de leurs filles."
+「人們普遍認為，家境富裕的單身漢必定想結婚；而且，即使大家對他的想法所知甚少，當他遷入新居時，鄰居們也會立即認定他是她們其中一位女兒的理想對象。」
 
-在這種情況下，基於機器學習的翻譯比人類翻譯更好，因為人類翻譯者為了「清晰」而不必要地添加了原作者未表達的內容。
+1932 年的版本加入了原句以外的細節。利用這些例子思考翻譯選擇如何影響意思和語境；機器翻譯和人工翻譯並非總有一方較好。
 
-> 這是怎麼回事？為什麼 `TextBlob` 的翻譯如此出色？事實上，它背後使用了 Google Translate，一個能解析數百萬短語並預測最佳字串的高級人工智能。這裡沒有任何手動操作，並且你需要網絡連接才能使用 `blob.translate`。
+> 這是怎麼一回事？在幕後， `GoogleTranslator` 會使用 Google Translate。這是一種先進的人工智能，能分析數以百萬計的詞句，並預測最適合當前工作的字串。這個例子需要連接互聯網，但不需要 API 金鑰。它會把文本傳送至外部服務，因此請勿使用敏感或私人文本。服務供應情況和使用頻率限制可能會影響這項練習。
 
-✅ 試試更多句子。哪種翻譯更好，機器學習還是人類翻譯？在哪些情況下？
+如果你無法使用 Google Translate，或服務無法使用、受到使用頻率限制，請略過即時示例，改用上面的兩個示例。你不需要懂法文或安裝程式庫：英文句子的意思是，一個富有的未婚男子預期會想娶妻。1932 年的段落接着描述鄰居如何把他視為女兒們可能的丈夫。這些語境有助你討論意思，但篇幅長短本身並不能反映準確度或語氣。然後思考以下問題：
+
+- 英文句子中的哪些意思出現在兩個示例中？1932 年的段落又多了甚麼意思？
+- 新增的語境如何影響意思和準確度？
+- 你對篇幅和措辭有甚麼觀察？要判斷確切意思或語氣，哪些方面需要懂法文？
+- 加入細節是否一定會令翻譯更好？為甚麼？
+
+✅ 如果可以使用即時翻譯，不妨多試幾個句子。把結果與提供的示例比較，並討論不同的翻譯選擇在甚麼情況下可能有用。
 
 ## 情感分析
 
-機器學習在情感分析方面也非常有效。一種非機器學習的方法是識別「正面」和「負面」的詞語和短語。然後，給定一段新的文本，計算正面、負面和中性詞語的總值，以識別整體情感。
+機器學習另一個非常適用的領域是情感分析。非機器學習的情感分析方法，是找出「正面」和「負面」的詞語和短語。然後，給定一段新文本，計算正面、負面和中性詞語的總值，以識別整體情感。 
 
-這種方法很容易被欺騙，就像你在 Marvin 任務中看到的那樣——句子 `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` 是一個諷刺的負面情感句子，但簡單的算法會檢測到「great」、「wonderful」、「glad」是正面的，而「waste」、「lost」和「dark」是負面的。整體情感被這些矛盾的詞語所影響。
+正如你在 Marvin 練習中可能看到，這種方法很容易被誤導——句子 `Great, that was a wonderful waste of time, I'm glad we are lost on this dark road` 帶有諷刺意味，情感也偏向負面，但簡單的演算法會把「出色」、「精彩」、「高興」判定為正面，把「浪費」、「失去」和「黑暗」判定為負面。這些互相矛盾的詞語左右了整體情感判斷。
 
-✅ 停下來想一想，作為人類說話者，我們如何表達諷刺。語調的變化起著重要作用。試著用不同的方式說「Well, that film was awesome」，看看你的聲音如何傳達意思。
+✅ 停一停，想想我們人類如何表達諷刺。語調起伏扮演重要角色。試着用不同方式說出「嗯，那齣電影真棒」這句話，看看你的聲音如何傳達意思。
 
 ### 機器學習方法
 
-機器學習的方法是手動收集負面和正面的文本——例如推文、電影評論，或任何人類給出分數*以及*書面意見的文本。然後可以將自然語言處理技術應用於意見和分數，使模式浮現（例如，正面的電影評論比負面的電影評論更常出現「Oscar worthy」，或者正面的餐廳評論比負面的餐廳評論更常出現「gourmet」而不是「disgusting」）。
+機器學習方法會手動收集正面和負面的文本——例如推文、影評，或任何由人類評分的內容， <em>以及</em> 書面意見。然後可以對意見和評分應用自然語言處理技術，從中找出模式 (例如，正面的影評比負面的影評更常出現「奧斯卡級」這個詞；正面的餐廳評論也比負面評論更常寫「美食」，而不是「難吃」).
 
-> ⚖️ **例子**：如果你在一位政治家的辦公室工作，並且有一項新法律正在辯論，選民可能會寫信給辦公室，支持或反對這項新法律。假設你的任務是閱讀這些電子郵件並將它們分成兩堆，*支持*和*反對*。如果有很多電子郵件，你可能會因為試圖閱讀所有電子郵件而感到不堪重負。如果有一個機器人能幫你閱讀所有電子郵件，理解它們並告訴你每封電子郵件屬於哪一堆，那不是很好嗎？
+> ⚖️ <strong>例子</strong>: 假設你在一位政治人物的辦事處工作，正好有一項新法例正在辯論，市民可能會用電郵寫信到辦事處，表示支持或反對這項法例。假設你的任務是閱讀電郵，並把它們分成兩堆： <em>支持</em> 及 <em>反對</em>. 如果電郵數量很多，你可能會覺得逐封閱讀很吃力。如果有個聊天機械人可以替你讀完所有電郵、理解內容，並告訴你每封電郵應該歸入哪一堆，豈不是很好嗎？ 
 > 
-> 一種實現方法是使用機器學習。你可以用部分*反對*的電子郵件和部分*支持*的電子郵件來訓練模型。模型會傾向於將某些短語和詞語與反對方和支持方相關聯，*但它不會理解任何內容*，只會知道某些詞語和模式更可能出現在反對或支持的電子郵件中。你可以用一些未用於訓練模型的電子郵件進行測試，看看它是否得出了與你相同的結論。然後，一旦你對模型的準確性感到滿意，你就可以處理未來的電子郵件，而不必逐一閱讀。
+> 其中一種方法是使用機器學習。你可以用部分 <em>反對</em> 電郵，以及部分 <em>支持</em> 電郵來訓練模型。模型會傾向把某些短語和詞語與反對或支持一方聯繫起來， <em>但它並不會理解任何內容</em>, 它只會知道某些詞語和模式較常出現在 <em>反對</em> 或 <em>支持</em> 的電郵中。你可以用一些未曾用來訓練模型的電郵測試它，看看它得出的結論是否和你相同。之後，當你對模型的準確度感到滿意，就可以處理日後收到的電郵，而不必逐封閱讀。
 
-✅ 這個過程是否與你在之前的課程中使用的過程相似？
+✅ 這個過程聽起來像不像你在之前的課堂中用過的方法？
 
-## 練習 - 情感句子
+## 練習——情感句子
 
-情感以 *極性* -1 到 1 來衡量，-1 表示最負面的情感，1 表示最正面的情感。情感還以 0 到 1 的分數衡量客觀性（0）和主觀性（1）。
+情感以 <em>極性</em> 評分，範圍由 -1 至 1；-1 代表最負面的情感，1 代表最正面的情感。客觀性 (0) 和主觀性 (1).
 
-再看看 Jane Austen 的 *Pride and Prejudice*。該文本可在 [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) 找到。以下示例展示了一個短程式，它分析了書中的第一句和最後一句的情感，並顯示其情感極性和主觀性/客觀性分數。
+再看看 Jane Austen 的 *《傲慢與偏見》*. 文本可在這裏找到： [Project Gutenberg](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm)。以下示例展示一個簡短程式，分析書中首句和末句的情感，並顯示其情感極性及主觀性/／客觀性分數。
 
-你應該使用 `TextBlob` 庫（如上所述）來確定 `sentiment`（你不需要自己編寫情感計算器）來完成以下任務。
+這項練習會在本機使用 TextBlob；它已包含在 [課程所需套件](../../../../requirements.txt)之中。如果你只做這項練習，請在 `python -m pip install textblob` 目前使用的環境中安裝它。你不需要下載整本書，亦不需要 `deep-translator` 為這兩個句子評分。
 
 ```python
 from textblob import TextBlob
@@ -119,73 +134,67 @@ print(quote1 + " has a sentiment of " + str(sentiment1))
 print(quote2 + " has a sentiment of " + str(sentiment2))
 ```
 
-你會看到以下輸出：
+閱讀 `polarity` 和 `subjectivity` 各句旁邊顯示的數值。TextBlob 認為哪一句較正面？把它的判斷與你對「好運」 *good fortune* 和 *「最誠摯的感謝」*.
 
-```output
-It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want # of a wife. has a sentiment of Sentiment(polarity=0.20952380952380953, subjectivity=0.27142857142857146)
+## 挑戰——檢查情感極性
 
-Darcy, as well as Elizabeth, really loved them; and they were
-     both ever sensible of the warmest gratitude towards the persons
-      who, by bringing her into Derbyshire, had been the means of
-      uniting them. has a sentiment of Sentiment(polarity=0.7, subjectivity=0.8)
-```
+你的任務是使用情感極性判斷 *《傲慢與偏見》* 中絕對正面的句子是否比絕對負面的句子多。此處可假設，極性分數為 1 或 -1 分別代表絕對正面或絕對負面。
 
-## 挑戰 - 檢查情感極性
+**步驟:**
 
-你的任務是使用情感極性來判斷 *Pride and Prejudice* 是否有更多絕對正面的句子，而不是絕對負面的句子。對於此任務，你可以假設極性分數為 1 或 -1 分別表示絕對正面或負面。
+1. 選擇 **純文字 UTF-8** 格式，前往 [Project Gutenberg 書籍頁面](https://www.gutenberg.org/ebooks/1342)。把檔案儲存到 `pride.txt` 你要執行的筆記本所在位置。移除開頭和結尾的中繼資料，只保留書籍正文。進行這項全書練習時，TextBlob 也需要 NLTK 的英文句子分詞器：在目前使用的環境中執行 `python -m nltk.downloader punkt_tab` 一次。
+2. 在 Python 中開啟檔案，並把內容擷取成字串
+3. 使用書籍字串建立 TextBlob
+4. 用迴圈分析書中的每個句子
+   1. 如果極性為 1 或 -1，就把句子儲存在正面或負面訊息的陣列或清單中
+5. 最後，列印所有正面和負面句子 (並分開列出) 兩者的數量。
 
-**步驟：**
-
-1. 從 Project Gutenberg 下載 [Pride and Prejudice 的副本](https://www.gutenberg.org/files/1342/1342-h/1342-h.htm) 作為 .txt 文件。刪除文件開頭和結尾的元數據，只保留原始文本。
-2. 在 Python 中打開文件並將內容提取為字符串。
-3. 使用書的字符串創建一個 TextBlob。
-4. 在循環中分析書中的每個句子：
-   1. 如果極性為 1 或 -1，將句子存儲在正面或負面消息的數組或列表中。
-5. 最後，分別打印出所有正面句子和負面句子，以及每個的數量。
-
-這裡是一個 [示例解決方案](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb)。
+以下是示例 [解答](https://github.com/microsoft/ML-For-Beginners/blob/main/6-NLP/3-Translation-Sentiment/solution/notebook.ipynb).
 
 ✅ 知識檢查
 
-1. 情感是基於句子中使用的詞語，但程式是否*理解*這些詞語？
-2. 你認為情感極性準確嗎？換句話說，你是否*同意*這些分數？
-   1. 特別是，你是否同意或不同意以下句子的絕對**正面**極性：
-      * “What an excellent father you have, girls!” said she, when the door was shut.
-      * “Your examination of Mr. Darcy is over, I presume,” said Miss Bingley; “and pray what is the result?” “I am perfectly convinced by it that Mr. Darcy has no defect.
-      * How wonderfully these sort of things occur!
-      * I have the greatest dislike in the world to that sort of thing.
-      * Charlotte is an excellent manager, I dare say.
-      * “This is delightful indeed!
+1. 情感分析是根據句子中使用的詞語，但程式碼是否 <em>理解</em> 這些詞語？
+2. 你認為情感極性準確嗎？換句話說，你是否 <em>認同</em> 這些分數？
+   1. 尤其是，你是否同意以下句子的絕對 <strong>正面</strong> 極性判斷？
+      * 「姑娘們，你們有一位多麼出色的父親啊!。」她在門關上後說。
+      * 「我想，你對 Darcy 先生的考察已經結束了吧，」Bingley 小姐說；「請問結果如何？」——「我完全相信 Darcy 先生毫無缺點。」
+      * 這類事情發生得真奇妙!
+      * 我最討厭這類事情了。
+      * Charlotte 肯定是位出色的管家。
+      * 「這實在太愉快了」!
       * I am so happy!
       * Your idea of the ponies is delightful.
-   2. 以下三個句子被評為絕對正面情感，但仔細閱讀後，它們並不是正面句子。為什麼情感分析認為它們是正面句子？
-      * Happy shall I be, when his stay at Netherfield is over!” “I wish I could say anything to comfort you,” replied Elizabeth; “but it is wholly out of my power.
-      * If I could but see you as happy!
-      * Our distress, my dear Lizzy, is very great.
-   3. 你是否同意或不同意以下句子的絕對**負面**極性：
-      - Everybody is disgusted with his pride.
-      - “I should like to know how he behaves among strangers.” “You shall hear then—but prepare yourself for something very dreadful.
-      - The pause was to Elizabeth’s feelings dreadful.
-      - It would be dreadful!
+   2. 以下 3 個句子被評為絕對正面情感，但仔細閱讀後，會發現它們並非正面句子。為甚麼情感分析會認為它們是正面句子？
+      * 待他在尼日斐花園的逗留結束時，我就會很高興!」 「我真希望能說些甚麼來安慰你，」伊麗莎白回答；「但這完全超出我的能力範圍。」
+      * 要是我能看見你有多快樂就好了!
+      * 親愛的麗茲，我們實在非常苦惱。
+   3. 你是否同意以下句子的絕對 <strong>負面</strong> 極性？
+      - 人人都厭惡他的傲慢。
+      - 「我倒想知道他在陌生人面前是怎樣的。」 「那你就聽好了——不過要有心理準備，接下來的事會非常可怕。」
+      - 這段停頓令伊麗莎白感到可怕。
+      - 那會很可怕!
 
-✅ 任何 Jane Austen 的愛好者都會理解，她經常在書中批判英國攝政時期社會中更荒謬的方面。*Pride and Prejudice* 的主角 Elizabeth Bennett 是一位敏銳的社會觀察者（就像作者一樣），她的語言通常充滿微妙的含義。甚至故事中的愛情對象 Mr. Darcy 也注意到 Elizabeth 的俏皮和戲謔的語言使用："I have had the pleasure of your acquaintance long enough to know that you find great enjoyment in occasionally professing opinions which in fact are not your own."
+✅ 珍奧斯汀的任何愛好者都會明白，她經常藉著作品批評英國攝政時代社會中較荒謬的一面。《 <em>傲慢與偏見</em>, 中的主角伊麗莎白・班納特是個敏銳的社會觀察者 (就像作者一樣) 而她的用語往往意味深長。甚至故事中的愛慕對象達西先生 (故事中的愛慕對象) 也注意到伊麗莎白俏皮而帶點戲謔的用語：「我認識你已經夠久，知道你偶爾假裝表達一些其實並非你本意的看法，會令你樂在其中。」
 
 ---
 
 ## 🚀挑戰
 
-你能否通過從用戶輸入中提取其他特徵來使 Marvin 更加出色？
+你能否透過從使用者輸入中擷取其他特徵，讓 Marvin 變得更出色？
 
-## [課後測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/36)
 
-## 回顧與自學
-有很多方法可以從文本中提取情感。想想可能使用這項技術的商業應用。再想想它可能出錯的情況。了解更多關於分析情感的高級企業級系統，例如 [Azure Text Analysis](https://docs.microsoft.com/azure/cognitive-services/Text-Analytics/how-tos/text-analytics-how-to-sentiment-analysis?tabs=version-3-1?WT.mc_id=academic-77952-leestott)。測試一些《傲慢與偏見》中的句子，看看它是否能夠檢測出細微差別。
+## 複習與自學
 
-## 作業
+從文字估算情感有很多方法。想想哪些商業應用可能會用到這項技術，以及這些應用可能會在哪些方面出錯。重看上面的 <em>傲慢與偏見</em> 例子：以詞語為基礎的評分會忽略甚麼語境或言外之意？
 
-[Poetic license](assignment.md)
+## 作業 
+
+[詩意自由](assignment.md)
 
 ---
 
-**免責聲明**：  
-此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。我們致力於提供準確的翻譯，但請注意，自動翻譯可能包含錯誤或不準確之處。應以原始語言的文件作為權威來源。對於關鍵資訊，建議尋求專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解讀概不負責。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,121 +1,121 @@
-# 使用 Python 和 Scikit-learn 開始回歸模型
+# 使用 Python 和 Scikit-learn 開始建立迴歸模型
 
-![回歸模型概要手繪筆記](../../../../translated_images/zh-MO/ml-regression.4e4f70e3b3ed446e.webp)
+![迴歸概念圖摘要](../../../../translated_images/zh-MO/ml-regression.4e4f70e3b3ed446e.webp)
 
-> 手繪筆記由 [Tomomi Imura](https://www.twitter.com/girlie_mac) 製作
+> 概念圖由 [Tomomi Imura 繪製](https://www.twitter.com/girlie_mac)
 
-## [課前小測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/9)
 
-> ### [本課程亦提供 R 版本！](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
+> ### [本課程亦提供 R 版本!](../../../../2-Regression/1-Tools/solution/R/lesson_1.html)
 
-## 介紹
+## 簡介
 
-在這四課中，您將學習如何建立回歸模型。我們稍後會討論其用途。但在您開始之前，請確保您已備妥適用的工具來展開此流程！
+在這四節課中，你將會了解如何建立迴歸模型。我們稍後會討論這些模型的用途。不過，在開始之前，請先確保已備妥所需工具!
 
-在本課中，您將學會：
+在本課程中，你將學會如何：
 
-- 為本地機器學習任務配置您的電腦。
-- 使用 Jupyter 筆記本。
+- 設定電腦，以便在本機執行機器學習工作。
+- 使用 Jupyter Notebook。
 - 使用 Scikit-learn，包括安裝。
-- 透過實作活動探索線性回歸。
+- 透過實作練習探索線性迴歸。
 
-## 安裝與設定
+## 安裝和設定
 
-[![適合初學者的機器學習 - 準備好您的工具以建構機器學習模型](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "適合初學者的機器學習 - 準備好您的工具以建構機器學習模型")
+[![機器學習初學者－設定工具，準備建立機器學習模型](https://img.youtube.com/vi/-DfeD2k2Kj0/0.jpg)](https://youtu.be/-DfeD2k2Kj0 "ML for beginners -Setup your tools ready to build Machine Learning models")
 
-> 🎥 點擊上方圖片觀看設定電腦進行機器學習的短片。
+> 🎥 按一下上方圖片，觀看短片了解如何設定電腦以進行機器學習。
 
-1. **安裝 Python**。確保您的電腦已安裝 [Python](https://www.python.org/downloads/)。Python 被廣泛用於資料科學與機器學習工作。大多數作業系統已預裝 Python。部分用戶也可以使用有助安裝的 [Python 程式包](https://code.visualstudio.com/learn/educators/installers?WT.mc_id=academic-77952-leestott)。
+1. **安裝 Python**. 請確保 [Python](https://www.python.org/downloads/) 已安裝在你的電腦上。你會在許多資料科學和機器學習工作中使用 Python。大部分電腦系統已預先安裝 Python。如需安裝指引，請參閱 [Visual Studio Code 的 Python 教學課程](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   然而，Python 的某些用法需要特定版本，因此建議在 [虛擬環境](https://docs.python.org/3/library/venv.html) 中工作。
+   不過，某些 Python 用法需要使用特定版本的軟件，其他用法則需要不同版本。因此，最好在 [虛擬環境](https://docs.python.org/3/library/venv.html).
 
-2. **安裝 Visual Studio Code**。請確保您已在電腦上安裝 Visual Studio Code。請遵循[安裝 Visual Studio Code 指引](https://code.visualstudio.com/)完成基本安裝。此課程將在 Visual Studio Code 中使用 Python，您也可參考如何[設定 Visual Studio Code](https://docs.microsoft.com/learn/modules/python-install-vscode?WT.mc_id=academic-77952-leestott)以便 Python 開發。
+2. **安裝 Visual Studio Code**. 請確保已在電腦上安裝 Visual Studio Code。請按照以下指示 [安裝 Visual Studio Code](https://code.visualstudio.com/) 以完成基本安裝。本課程會在 Visual Studio Code 中使用 Python，因此你可能也想了解如何 [在 Visual Studio Code 中使用 Python](https://code.visualstudio.com/docs/python/python-tutorial).
 
-   > 藉由此[學習模組](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)練習熟悉 Python。
+   > 透過這一系列的 [學習模組](https://docs.microsoft.com/users/jenlooper-2911/collections/mp1pagggd5qrq7?WT.mc_id=academic-77952-leestott)
    >
-   > [![用 Visual Studio Code 設定 Python](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "用 Visual Studio Code 設定 Python")
+   > [![在 Visual Studio Code 中設定 Python](https://img.youtube.com/vi/yyQM70vi7V8/0.jpg)](https://youtu.be/yyQM70vi7V8 "Setup Python with Visual Studio Code")
    >
-   > 🎥 點擊上方圖片觀看在 VS Code 中使用 Python 的教學影片。
+   > 🎥 按一下上方圖片，觀看如何在 VS Code 中使用 Python 的影片。
 
-3. **安裝 Scikit-learn**，請依照[此處的指引](https://scikit-learn.org/stable/install.html)進行。請確認使用 Python 3，建議搭配虛擬環境。若您在 M1 Mac 安裝，鏈結頁面有特別說明。
+3. **安裝 Scikit-learn**, 請按照 [這些指示](https://scikit-learn.org/stable/install.html)操作。由於你需要確保使用 Python 3，因此建議使用虛擬環境。請注意，如果你在 M1 Mac 上安裝此程式庫，請參閱上方連結頁面中的特別指示。
 
-1. **安裝 Jupyter Notebook**。您需要[安裝 Jupyter 套件](https://pypi.org/project/jupyter/)。
+1. **安裝 Jupyter Notebook**. 你需要 [安裝 Jupyter 套件](https://pypi.org/project/jupyter/).
 
-## 您的機器學習開發環境
+## 你的機器學習編寫環境
 
-您將使用 <strong>筆記本</strong> 來開發 Python 程式碼並建立機器學習模型。這類檔案是資料科學常用工具，副檔名為 `.ipynb`。
+你將會使用 <strong>筆記本</strong> 來編寫 Python 程式碼和建立機器學習模型。這類檔案是資料科學家常用的工具，可透過其後綴或副檔名辨認 `.ipynb`.
 
-筆記本提供互動式環境，允許開發者同時撰寫程式碼及相關備註和說明，對實驗或研究導向專案非常有幫助。
+筆記本是一種互動式環境，讓開發人員除了編寫程式碼，還可以在程式碼周圍加入備註和文件，對實驗或研究類專案非常有幫助。
 
-[![適合初學者的機器學習 - 設定 Jupyter 筆記本開始建立回歸模型](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "適合初學者的機器學習 - 設定 Jupyter 筆記本開始建立回歸模型")
+[![機器學習初學者－設定 Jupyter Notebook，開始建立迴歸模型](https://img.youtube.com/vi/7E-jC8FLA2E/0.jpg)](https://youtu.be/7E-jC8FLA2E "ML for beginners - Set up Jupyter Notebooks to start building regression models")
 
-> 🎥 點擊上方圖片觀看本練習的簡短影片。
+> 🎥 按一下上方圖片，觀看短片了解如何完成此練習。
 
-### 練習 - 操作筆記本
+### 練習－使用筆記本
 
-您會在此資料夾中找到 _notebook.ipynb_ 檔案。
+在此資料夾中，你會找到檔案 _notebook.ipynb_.
 
-1. 在 Visual Studio Code 中開啟 _notebook.ipynb_。
+1. 在 Visual Studio Code 中 _開啟 notebook.ipynb_ 。
 
-   Jupyter 伺服器將啟動並使用 Python 3+。您會發現筆記本中有可 `執行` 的程式碼區塊。您可點擊像播放按鈕的圖示來執行程式碼。
+   Jupyter 伺服器將會啟動，並使用 Python 3 或更新版本。筆記本中有些區域可以 `run`，即程式碼區塊。選取看起來像播放按鈕的圖示，即可執行程式碼區塊。
 
-1. 選擇 `md` 圖示，新增一些 markdown，並加入文字 **# 歡迎使用您的筆記本**。
+1. 選取 `md` 圖示並加入一些 Markdown，然後輸入以下文字 **# 歡迎使用你的筆記本**.
 
-   接著，添加一些 Python 程式碼。
+   接下來，加入一些 Python 程式碼。
 
-1. 在程式碼區塊中輸入 **print('hello notebook')**。
-1. 點擊箭頭執行程式碼。
+1. 輸入 **print('hello notebook')** 到程式碼區塊中。
+1. 選取箭頭以執行程式碼。
 
-   您應該會看到印出的訊息：
+   你應該會看到輸出的陳述式：
 
     ```output
     hello notebook
     ```
 
-![在 VS Code 打開的筆記本畫面](../../../../translated_images/zh-MO/notebook.4a3ee31f396b8832.webp)
+![開啟了筆記本的 VS Code](../../../../translated_images/zh-MO/notebook.4a3ee31f396b8832.webp)
 
-您可穿插程式碼與註解，為筆記本自我撰寫文件。
+你可以在程式碼之間加入註解，為筆記本撰寫自我說明。
 
-✅ 想想網頁開發者的工作環境與資料科學家有何不同。
+✅ 想一想，網頁開發人員的工作環境與資料科學家的工作環境有甚麼不同。
 
-## 使用 Scikit-learn 起步
+## 開始使用 Scikit-learn
 
-現在 Python 已在本地環境設定完成，並熟悉了 Jupyter 筆記本，我們來熟悉 Scikit-learn（唸作 `sci`，像科學 science 的發音）。Scikit-learn 提供[豐富的 API](https://scikit-learn.org/stable/modules/classes.html#api-ref)輔助機器學習工作。
+現在已在本機環境設定好 Python，也熟悉了 Jupyter Notebook，接下來讓我們同樣熟悉 Scikit-learn (讀作 `sci` 如同 `science`)。Scikit-learn 提供了 [豐富的 API](https://scikit-learn.org/stable/modules/classes.html#api-ref) 協助你執行機器學習工作。
 
-根據其 [官方網站](https://scikit-learn.org/stable/getting_started.html)："Scikit-learn 是一個開源機器學習函式庫，支持監督式與非監督式學習，並提供模型擬合、資料預處理、模型選擇與評估等多種工具。"
+根據其 [網站](https://scikit-learn.org/stable/getting_started.html)所述：「Scikit-learn 是一個支援監督式和非監督式學習的開源機器學習程式庫。它亦提供各種工具，用於模型擬合、資料前處理、模型選擇與評估，以及許多其他用途。」
 
-在本課程中，您將使用 Scikit-learn 及其他工具來建立傳統機器學習模型。我們故意避開神經網絡與深度學習，因其將在即將推出的「初學者 AI 課程」中詳述。
+在本課程中，你將使用 Scikit-learn 和其他工具建立機器學習模型，以執行我們所稱的「傳統機器學習」工作。我們刻意不採用神經網絡和深度學習，因為這些內容更適合在我們即將推出的「AI 初學者」課程中深入學習。
 
-Scikit-learn 使模型建立與評估簡單直接，主要針對數值資料，並包含數個準備好的資料集供學習使用，也附帶可供學生嘗試的預建模型。我們來探索以內建資料與預設估計器，如何用 Scikit-learn 建立第一個機器學習模型。
+Scikit-learn 讓建立模型和評估模型是否適用變得簡單。它主要用於數值資料，並包含多個可供學習使用的現成資料集，也提供預先建置的模型供學生嘗試。讓我們探索如何載入預先封裝的資料，並使用內建的估算器，透過一些基本資料建立你的第一個 Scikit-learn 機器學習模型。
 
-## 練習 - 您的第一個 Scikit-learn 筆記本
+## 練習－你的第一個 Scikit-learn 筆記本
 
-> 本指南靈感來自 Scikit-learn 網站上的[線性回歸示範](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py)。
+> 本教學參考了 [線性迴歸範例](https://scikit-learn.org/stable/auto_examples/linear_model/plot_ols.html#sphx-glr-auto-examples-linear-model-plot-ols-py) ，該範例刊載於 Scikit-learn 網站。
 
 
-[![適合初學者的機器學習 - 您的第一個 Python 線性回歸專案](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "適合初學者的機器學習 - 您的第一個 Python 線性回歸專案")
+[![機器學習初學者－使用 Python 建立你的第一個線性迴歸專案](https://img.youtube.com/vi/2xkXL5EUpS0/0.jpg)](https://youtu.be/2xkXL5EUpS0 "ML for beginners - Your First Linear Regression Project in Python")
 
-> 🎥 點擊上方圖片觀看本練習的簡短影片。
+> 🎥 按一下上方圖片，觀看短片了解如何完成此練習。
 
-在此課程相關的 _notebook.ipynb_ 檔中，按下「垃圾桶」圖示清除所有儲存格。
+在與本課程相關的 _notebook.ipynb_ 檔案中，按一下「垃圾桶」圖示，清除所有儲存格。
 
-本節將使用 Scikit-learn 內建的小型糖尿病資料集。假設您想測試糖尿病患者的療法，機器學習模型有助判斷哪些患者基於變數組合會較好反應。即使是最基本的回歸模型，經視覺化後，也可呈現關於有助安排臨床試驗的變數資訊。
+在本節中，你將使用 Scikit-learn 內建、供學習用途的小型糖尿病資料集。假設你想測試一種糖尿病患者治療方法。機器學習模型或許能根據不同變數的組合，協助你判斷哪些患者對治療的反應較好。即使是非常基本的迴歸模型，將它視覺化後也可能顯示有助於規劃理論臨床試驗的變數資訊。
 
-✅ 回歸方法有多種，選用取決於您想要的答案。若您想預測某年齡者的可能身高，會用線性回歸，因為您在尋求一個<strong>數值</strong>。若您想辨別一種料理是否為素食，您正尋求<strong>類別判定</strong>，會使用邏輯回歸；稍後會學到更多。思考您能從資料問些什麼問題，哪種方法較適合。
+✅ 迴歸方法有很多種，選用哪一種取決於你想找出甚麼答案。如果你想預測某個年齡人士可能的身高，就會使用線性迴歸，因為你要預測的是一個 <strong>數值</strong>. 如果你想了解某種菜式應否歸類為純素食品，你要找的是 <strong>類別分類</strong> ，因此會使用邏輯迴歸。稍後你會進一步了解邏輯迴歸。想一想可以從資料中提出甚麼問題，以及哪種方法比較合適。
 
-讓我們開始進行這個任務。
+讓我們開始這項工作。
 
-### 匯入函式庫
+### 匯入程式庫
 
-本任務將匯入以下函式庫：
+在這項工作中，我們會匯入一些程式庫：
 
-- **matplotlib**。這是一個實用的[繪圖工具](https://matplotlib.org/)，我們會用來繪製線圖。
-- **numpy**。[numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) 在 Python 中處理數值資料非常有用。
-- **sklearn**。這是 [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) 函式庫。
+- **matplotlib**. 這是一個實用的 [繪圖工具](https://matplotlib.org/) ，我們會用它來建立折線圖。
+- **numpy**. [numpy](https://numpy.org/doc/stable/user/whatisnumpy.html) 是用於處理 Python 數值資料的實用程式庫。
+- **sklearn**. 這就是 [Scikit-learn](https://scikit-learn.org/stable/user_guide.html) 程式庫。
 
-匯入這些函式庫協助您的任務。
+匯入一些程式庫，以協助你完成工作。
 
-1. 輸入以下程式碼以加入匯入：
+1. 輸入以下程式碼以加入匯入指令：
 
    ```python
    import matplotlib.pyplot as plt
@@ -123,26 +123,26 @@ Scikit-learn 使模型建立與評估簡單直接，主要針對數值資料，�
    from sklearn import datasets, linear_model, model_selection
    ```
 
-   上述程式碼匯入了 `matplotlib`、`numpy`，以及從 `sklearn` 匯入 `datasets`、`linear_model` 和 `model_selection`。`model_selection` 用於將資料分割為訓練與測試集。
+   上方的程式碼匯入了 `matplotlib`, `numpy` 並且匯入了 `datasets`, `linear_model` 和 `model_selection` 自 `sklearn`. `model_selection` 用於將資料分割成訓練集和測試集。
 
 ### 糖尿病資料集
 
-內建的[糖尿病資料集](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset)包含 442 筆糖尿病相關資料，含 10 個特徵變數，部分如下：
+內建的 [糖尿病資料集](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) 包含 442 個與糖尿病相關的資料樣本，以及 10 個特徵變數，其中包括：
 
-- age：年齡（歲）
+- age：年齡，以年計
 - bmi：身體質量指數
 - bp：平均血壓
-- s1 tc：T 細胞（一種白血球）
+- s1 tc：T 細胞 (一種白血球)
 
-✅ 此資料集包含名為「性別」的特徵變數，對糖尿病研究至關重要。許多醫學資料集包含此類二元分類。想想此類分類如何可能令部分族群無法接受治療。
+✅ 此資料集將「性別」視為一項特徵變數，這對糖尿病研究很重要。許多醫學資料集都包含這類二元分類。想一想，這類分類方式可能會如何令某些群體無法接受治療。
 
 現在，載入 X 和 y 資料。
 
-> 🎓 記住，這是監督式學習，需要標記為 y 的目標。
+> 🎓 請記住，這是監督式學習，因此我們需要一個命名為「y」的目標變數。
 
-在新程式碼儲存格中，藉由呼叫 `load_diabetes()` 載入糖尿病資料集。參數 `return_X_y=True` 表示 `X` 是資料矩陣，`y` 是回歸目標。
+在新的程式碼儲存格中，呼叫 `load_diabetes()`來載入糖尿病資料集。輸入 `return_X_y=True` 表示 `X` 會是一個資料矩陣，而 `y` 會是迴歸目標。
 
-1. 添加列印指令以顯示資料矩陣形狀及第一筆數據：
+1. 加入一些 print 指令，以顯示資料矩陣的形狀及其第一個元素：
 
     ```python
     X, y = datasets.load_diabetes(return_X_y=True)
@@ -150,9 +150,9 @@ Scikit-learn 使模型建立與評估簡單直接，主要針對數值資料，�
     print(X[0])
     ```
 
-    您的回傳結果是一個元組。賦值將元組的前兩個值分別給 `X` 和 `y`。更多資訊參見[元組介紹](https://wikipedia.org/wiki/Tuple)。
+    回傳的結果是一個 tuple。你要將 tuple 的前兩個值分別指定給 `X` 和 `y` 。深入了解 [tuple](https://wikipedia.org/wiki/Tuple).
 
-    可見此資料集有 442 筆資料，每筆為包含 10 個元素的陣列：
+    You can see that this data has 442 items shaped in arrays of 10 elements:
 
     ```text
     (442, 10)
@@ -160,39 +160,39 @@ Scikit-learn 使模型建立與評估簡單直接，主要針對數值資料，�
     -0.04340085 -0.00259226  0.01990842 -0.01764613]
     ```
 
-    ✅ 思考資料與回歸目標的關係。線性回歸預測特徵 X 與目標變數 y 的關聯。在文件中能找到糖尿病資料集的[目標](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset)嗎？以此目標，此資料集展示了什麼？
+    ✅ 想一想資料與迴歸目標之間的關係。線性迴歸會預測特徵 X 與目標變數 y 之間的關係。你能否在文件中找到糖尿病資料集的 [目標變數](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) ？根據該目標變數，此資料集展示了甚麼？
 
-2. 接著，從資料集中選擇部分資料繪圖，選擇第 3 欄資料。透過 `:` 選擇所有列，使用索引 (2) 選取第 3 欄。使用 `reshape(n_rows, n_columns)` 將資料重塑為 2D 陣列以利繪圖。若參數為 -1，對應維度將自動計算。
+2. 接下來，選取資料集的第 3 欄，取出部分資料來繪圖。你可以使用 `:` 運算子選取所有列，然後使用索引選取第 3 欄 (2)。你亦可以使用 `reshape(n_rows, n_columns)`將資料重新塑造成 2D 陣列，以符合繪圖所需。如果其中一個參數是 -1，系統會自動計算相應的維度。
 
    ```python
    X = X[:, 2]
    X = X.reshape((-1,1))
    ```
 
-   ✅ 隨時印出資料確認其形狀。
+   ✅ 隨時輸出資料，檢查其形狀。
 
-3. 現有資料可供繪製，您看看機器能否幫助找出資料的合適劃分。為此，需將資料 (X) 與目標 (y) 分割為測試與訓練集。Scikit-learn 提供簡單方法於指定點分割測試資料。
+3. 現在已有可供繪圖的資料，你可以看看機器能否協助找出此資料集數字之間合理的分界。要做到這一點，你需要將資料 (X) 和目標變數 (y) 分成測試集和訓練集。Scikit-learn 提供簡單的方法來完成此操作；你可以在指定位置分割測試資料。
 
    ```python
    X_train, X_test, y_train, y_test = model_selection.train_test_split(X, y, test_size=0.33)
    ```
 
-4. 之後，您可訓練模型！載入線性回歸模型，並以 `model.fit()` 透過訓練集 X 和 y 訓練模型：
+4. 現在可以訓練模型了! 載入線性迴歸模型，並使用 X 和 y 訓練集進行訓練，方法是使用 `model.fit()`:
 
     ```python
     model = linear_model.LinearRegression()
     model.fit(X_train, y_train)
     ```
 
-    ✅ `model.fit()` 是許多機器學習函式庫如 TensorFlow 中常見的函式。
+    ✅ `model.fit()` 是許多機器學習程式庫（例如 TensorFlow）中都會用到的函數
 
-5. 接著，使用測試資料利用 `predict()` 產生預測。此預測用於繪製資料組間的分界線。
+5. 接著，使用測試資料呼叫函數 `predict()`，建立預測結果。這將用來繪製資料群組之間的線
 
     ```python
     y_pred = model.predict(X_test)
     ```
 
-6. 現在來展示資料的繪圖。Matplotlib 是實用工具。繪製測試集 X 和 y 的散點圖，並根據預測在最合適位置繪出模型資料分群間線條。
+6. 現在可以在圖表中顯示資料了。Matplotlib 是完成這項工作的實用工具。為所有 X 和 y 測試資料建立散佈圖，並使用預測結果，在模型資料群組之間最合適的位置繪製一條線。
 
     ```python
     plt.scatter(X_test, y_test,  color='black')
@@ -203,27 +203,27 @@ Scikit-learn 使模型建立與評估簡單直接，主要針對數值資料，�
     plt.show()
     ```
 
-   ![顯示糖尿病資料點的散點圖](../../../../translated_images/zh-MO/scatterplot.ad8b356bcbb33be6.webp)
+   ![顯示糖尿病資料點的散佈圖](../../../../translated_images/zh-MO/scatterplot.ad8b356bcbb33be6.webp)
 
-   ✅ 想想這在做什麼。一條直線穿過眾多小資料點，但實際作用是？您是否能利用這條線預測新資料點在繪圖 y 軸上的位置？嘗試用語言描述此模型的實用意義。
+   ✅ 想一想這裡發生了甚麼事。一條直線穿過許多小型資料點，但它具體代表甚麼？你能否看出如何利用這條線，預測一個新的、未曾見過的資料點在圖表 y 軸上的位置？試着用文字說明此模型的實際用途。
 
-恭喜，您建立了第一個線性回歸模型，並以其產生預測，最後顯示於圖表中！
+恭喜你，你已建立第一個線性迴歸模型，使用它作出預測，並在圖表中顯示結果!
 
 ---
 ## 🚀挑戰
 
-繪製此資料集中的另一個變數。提示：編輯此行：`X = X[:,2]`。考慮此資料集目標，您能發現糖尿病作為疾病的進展情形？
-## [課後小測驗](https://ff-quizzes.netlify.app/en/ml/)
+在此資料集中繪製另一個變數。提示：編輯這一行： `X = X[:,2]`。根據此資料集的目標變數，你可以找出糖尿病這種疾病的發展情況嗎？
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/10)
 
-## 複習與自學
+## 複習及自學
 
-在本教學中，您接觸的是簡單線性回歸，而非單變量或多變量線性回歸。稍微閱讀這些方法間的差異，或觀看[此影片](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)。
+在本教學中，你使用的是簡單線性迴歸，而非單變量或多元線性迴歸。閱讀一下這些方法之間的差異，或觀看 [這段影片](https://www.coursera.org/lecture/quantifying-relationships-regression-models/linear-vs-nonlinear-categorical-variables-ai2Ef)
 
-詳細了解回歸的概念，並思考這種技術可以解答哪些類型的問題。進行這個 [教程](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) 以深化你的理解。
+進一步了解迴歸的概念，並思考這種技術可以回答哪些類型的問題。閱讀這份 [教學](https://docs.microsoft.com/learn/modules/train-evaluate-regression-models?WT.mc_id=academic-77952-leestott) 以加深你的理解。
 
 ## 作業
 
-[另一個數據集](assignment.md)
+[另一個資料集](assignment.md)
 
 ---
 

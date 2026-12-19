@@ -1,18 +1,18 @@
-# 探索負責任 AI 工具箱
+# 探索 Responsible AI Toolbox
 
 ## 指示
 
-在本課程中，您學習了負責任 AI 工具箱，即一個「開放原始碼、社群驅動的專案，幫助資料科學家分析和改進 AI 系統。」在此作業中，請探索 RAI 工具箱的其中一個[筆記本](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb)，並在報告或簡報中報告您的發現。
+在本課中，你已了解 Responsible AI Toolbox，這是一個「由社群推動的開源專案，旨在協助數據科學家分析和改善 AI 系統」。在這項作業中，請探索 RAI Toolbox 的其中一個 [筆記本](https://github.com/microsoft/responsible-ai-toolbox/blob/main/notebooks/responsibleaidashboard/tabular/getting-started.ipynb) 並在論文或簡報中報告你的發現。
 
-## 評分標準
+## 評分準則
 
-| 標準 | 優異 | 適當 | 需要改進 |
+| 準則 | 優秀 | 合格 | 有待改進 |
 | -------- | --------- | -------- | ----------------- |
-|          |  提出一篇論文或簡報，討論 Fairlearn 的系統、所執行的筆記本，以及從執行中得出的結論        |   提出一篇沒有結論的論文       |  未提出論文                 |
+|          |  提交一份論文或 PowerPoint 簡報，討論 Fairlearn 的系統、執行的筆記本，以及執行後得出的結論        |   提交論文，但沒有結論       |  沒有提交論文                 |
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件經由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保翻譯的準確性，但請注意，自動翻譯可能存在錯誤或不準確之處。原文件的母語版本應被視為權威來源。對於重要資訊，建議聘請專業人工翻譯。我們不對因使用此翻譯而引致的任何誤解或誤釋負責。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

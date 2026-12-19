@@ -1,17 +1,17 @@
-# Cuisine classifiers 1
+# 菜系分類器 1
 
-在本課程中，您將使用上一課保存的平衡且乾淨的關於不同料理類型的數據集。
+在本課中，你會使用上節課儲存的資料集，當中包含經過清理、未平衡且與菜系相關的資料。
 
-您將使用該數據集搭配各種分類器，_根據一組食材預測指定的國家料理_。在此過程中，您將了解更多算法如何用於分類任務的方法。
+你會將此資料集配合多種分類器，用來 _根據一組食材預測指定國家的菜系_. 在此過程中，你會進一步了解如何運用演算法執行分類工作。
 
-## [課前測驗](https://ff-quizzes.netlify.app/en/ml/)
-# 準備工作
+## [課前測驗](https://ff-quizzes.netlify.app/en/ml/quiz/21)
+# 準備
 
-假設您已完成[課程 1](../1-Introduction/README.md)，請確認在這四課的根目錄 `/data` 資料夾中存在一個名為 _cleaned_cuisines.csv_ 的檔案。
+假設你已完成 [第 1 課](../1-Introduction/README.md)，請確保有一個 _已清理的_cuisines.csv_ 檔案位於這四節課的根目錄 `/data` 資料夾中。
 
-## 練習 - 預測一個國家料理
+## 練習：預測國家的菜系
 
-1. 在本課的 _notebook.ipynb_ 中，導入該文件以及 Pandas 函式庫：
+1. 在本課的 _notebook.ipynb_ 資料夾中，匯入該檔案及 Pandas 程式庫：
 
     ```python
     import pandas as pd
@@ -19,7 +19,7 @@
     cuisines_df.head()
     ```
 
-    數據看起來如下：
+    資料如下：
 
 |     | Unnamed: 0 | cuisine | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood | yam | yeast | yogurt | zucchini |
 | --- | ---------- | ------- | ------ | -------- | ----- | ---------- | ----- | ------------ | ------- | -------- | --- | ------- | ----------- | ---------- | ----------------------- | ---- | ---- | --- | ----- | ------ | -------- |
@@ -30,24 +30,25 @@
 | 4   | 4          | indian  | 0      | 0        | 0     | 0          | 0     | 0            | 0       | 0        | ... | 0       | 0           | 0          | 0                       | 0    | 0    | 0   | 0     | 1      | 0        |
   
 
-1. 現在，導入更多函式庫：
+1. 現在，再匯入幾個程式庫：
 
     ```python
     from sklearn.linear_model import LogisticRegression
+    from sklearn.multiclass import OneVsRestClassifier
     from sklearn.model_selection import train_test_split, cross_val_score
     from sklearn.metrics import accuracy_score,precision_score,confusion_matrix,classification_report, precision_recall_curve
     from sklearn.svm import SVC
     import numpy as np
     ```
 
-1. 將 X 和 y 分別劃分成兩個資料框，用於訓練。`cuisine` 可作為標籤資料框：
+1. 將 X 和 y 座標分成兩個資料框，以供訓練使用。 `cuisine` 可以是標籤資料框：
 
     ```python
     cuisines_label_df = cuisines_df['cuisine']
     cuisines_label_df.head()
     ```
 
-    看起來將會是這樣：
+    結果如下：
 
     ```output
     0    indian
@@ -58,14 +59,14 @@
     Name: cuisine, dtype: object
     ```
 
-1. 丟棄 `Unnamed: 0` 欄位和 `cuisine` 欄位，呼叫 `drop()`。將剩餘資料作為可訓練特徵：
+1. 刪除該 `Unnamed: 0` 欄和 `cuisine` 欄，並將其命名為 `drop()`。將其餘資料儲存為可供訓練的特徵：
 
     ```python
     cuisines_feature_df = cuisines_df.drop(['Unnamed: 0', 'cuisine'], axis=1)
     cuisines_feature_df.head()
     ```
 
-    您的特徵看起來像這樣：
+    你的特徵如下：
 
 |      | almond | angelica | anise | anise_seed | apple | apple_brandy | apricot | armagnac | artemisia | artichoke |  ... | whiskey | white_bread | white_wine | whole_grain_wheat_flour | wine | wood |  yam | yeast | yogurt | zucchini |
 | ---: | -----: | -------: | ----: | ---------: | ----: | -----------: | ------: | -------: | --------: | --------: | ---: | ------: | ----------: | ---------: | ----------------------: | ---: | ---: | ---: | ----: | -----: | -------: |
@@ -75,13 +76,13 @@
 |    3 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      0 |        0 | 0 |
 |    4 |      0 |        0 |     0 |          0 |     0 |            0 |       0 |        0 |         0 |         0 |  ... |       0 |           0 |          0 |                       0 |    0 |    0 |    0 |     0 |      1 |        0 | 0 |
 
-現在，您已準備好訓練模型！
+現在，你已準備好訓練模型了!
 
-## 選擇你的分類器
+## 選擇分類器
 
-既然資料已乾淨且準備好做訓練，您得決定用哪個算法來執行這個任務。
+現在資料已清理妥當並準備好進行訓練，你需要決定使用哪種演算法。 
 
-Scikit-learn 將分類歸類於監督學習，您會在該類別下看到多種分類方法。[種類](https://scikit-learn.org/stable/supervised_learning.html)乍看之下令人眼花繚亂。以下方法都包含分類技術：
+Scikit-learn 將分類歸類為監督式學習，而在此類別中，你會找到多種分類方法。 [種類之多](https://scikit-learn.org/stable/supervised_learning.html) 乍看之下相當令人眼花撩亂。以下方法都包含分類技術：
 
 - 線性模型
 - 支援向量機
@@ -89,102 +90,113 @@ Scikit-learn 將分類歸類於監督學習，您會在該類別下看到多種�
 - 最近鄰居
 - 高斯過程
 - 決策樹
-- 集成方法（投票分類器）
-- 多類與多輸出算法（多類與多標籤分類，多類多輸出分類）
+- 集成方法 (投票分類器)
+- 多類別及多輸出演算法 (多類別及多標籤分類、多類別多輸出分類)
 
-> 你也可以使用[神經網絡來對數據分類](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)，但那超出本課範圍。
+> 你亦可以使用 [神經網絡分類資料](https://scikit-learn.org/stable/modules/neural_networks_supervised.html#classification)，但這超出本課的範圍。
 
-### 選擇哪個分類器？
+### 應該選用哪種分類器？
 
-那麼，應該選哪個分類器呢？通常，可以嘗試多個方法，看看哪個結果最好是檢測的好方法。Scikit-learn 提供了一個對比[範例](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html)，在一個自己製作的數據集上比較 KNeighbors、SVC 兩種方式、GaussianProcessClassifier、DecisionTreeClassifier、RandomForestClassifier、MLPClassifier、AdaBoostClassifier、GaussianNB 及 QuadraticDiscrinationAnalysis，並以視覺化展示結果：
+那麼，你應該選擇哪種分類器？通常，可以逐一試用多種分類器並找出效果理想的一種。Scikit-learn 提供 [並排比較](https://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html) 功能，可在建立的資料集上比較 KNeighbors、兩種 SVC、GaussianProcessClassifier、DecisionTreeClassifier、RandomForestClassifier、MLPClassifier、AdaBoostClassifier、GaussianNB 和 QuadraticDiscrinationAnalysis，並以圖表顯示結果： 
 
-![comparison of classifiers](../../../../translated_images/zh-HK/comparison.edfab56193a85e7f.webp)
-> 由 Scikit-learn 文件生成的圖表
+![分類器比較](../../../../translated_images/zh-HK/comparison.edfab56193a85e7f.webp)
+> Scikit-learn 文件中產生的圖表
 
-> AutoML 通過在雲端運行這些比較來巧妙解決此問題，讓您可選擇最適合自己數據的算法。試試看[這裡](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
+> AutoML 可透過在雲端執行這些比較，妥善地解決這個問題，讓你為資料選擇最佳演算法。試試 [這裏](https://docs.microsoft.com/learn/modules/automate-model-selection-with-azure-automl/?WT.mc_id=academic-77952-leestott)
 
-### 一個更好的方法
+### 更好的方法
 
-比起盲目猜測，跟隨這個可下載的 [ML 速查表](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott) 的想法會更好。在這裏，我們發現針對我們的多類問題，有以下幾種選擇：
+不過，與其胡亂猜測，更好的方法是參考這份可下載的 [機器學習速查表](https://docs.microsoft.com/azure/machine-learning/algorithm-cheat-sheet?WT.mc_id=academic-77952-leestott)。從中可知，對於我們的多類別問題，有幾種選擇：
 
-![cheatsheet for multiclass problems](../../../../translated_images/zh-HK/cheatsheet.07a475ea444d2223.webp)
-> 微軟算法速查表的其中一部分，詳列多類分類的選項
+![多類別問題速查表](../../../../translated_images/zh-HK/cheatsheet.07a475ea444d2223.webp)
+> Microsoft 演算法速查表中的一部分，詳細列出多類別分類選項
 
-✅ 下載這張速查表，列印出來，並掛在桌旁！
+✅ 下載這份速查表，列印出來並掛在牆上!
 
-### 推理分析
+### 推理
 
-讓我們看看能否依照我們的限制條件，推斷出不同方法的合理性：
+讓我們根據目前的限制，推理一下不同的方法是否可行：
 
-- <strong>神經網絡太重</strong>。基於我們潔淨但有限的資料集，以及我們在筆記本中本地訓練的事實，神經網絡對此任務來說過於龐大。
-- <strong>沒有雙類分類器</strong>。我們沒有使用雙類分類器，因此排除 one-vs-all 的方法。
-- <strong>決策樹或邏輯迴歸可能奏效</strong>。決策樹可能有效，或者使用適合多類資料的邏輯迴歸。
-- <strong>多類提升決策樹解決不同問題</strong>。多類提升決策樹適合非參數任務，例如用來建立排序的任務，因此對我們無用。
+- <strong>神經網絡太過繁重</strong>. 考慮到我們的資料集已清理但規模有限，而且我們會透過筆記本在本機訓練，神經網絡對這項工作來說過於繁重。
+- <strong>二元分類器需要多類別策略</strong>. 我們可以使用一對多方法，為每種菜系訓練一個二元分類器，並將其他所有菜系視為另一類。
+- <strong>決策樹或邏輯迴歸都可行</strong>. 決策樹或用於多類別資料的邏輯迴歸，可能都可行。 
+- <strong>多類別提升決策樹用於解決不同問題</strong>. 多類別提升決策樹最適合非參數任務，例如旨在建立排名的任務，因此不適合我們。
 
-### 使用 Scikit-learn
+### 使用 Scikit-learn 
 
-我們將使用 Scikit-learn 來分析資料。但 Scikit-learn 中有許多使用邏輯迴歸的方法。看看[必須傳入的參數](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)。
+我們會使用 Scikit-learn 分析資料。不過，在 Scikit-learn 中使用邏輯迴歸的方法有很多。請參閱 [要傳入的參數](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).  
 
-主要有兩個重要參數 - `multi_class` 和 `solver` - 需要指定，當您要求 Scikit-learn 執行邏輯迴歸時。`multi_class` 設定套用特定行為。`solver` 定義使用的算法。並非所有 solver 都能搭配所有 `multi_class` 參數。
+我們需要選擇一種多類別策略，以及一個 `solver` ，以便要求 Scikit-learn 執行邏輯迴歸。solver 會決定用來擬合模型的演算法。 `multi_class` 參數已在 Scikit-learn 1.5 中棄用，之後亦已移除，因此我們會使用 `OneVsRestClassifier` 明確選擇一對多策略。
 
-根據文件，對多類情況而言，訓練算法：
+根據文件，在多類別情況下，訓練演算法會：
 
-- **使用 one-vs-rest (OvR) 機制**，當 `multi_class` 選項設定為 `ovr`
-- <strong>使用交叉熵損失</strong>，當 `multi_class` 選項設定為 `multinomial`。（目前 `multinomial` 僅支援 ‘lbfgs’, ‘sag’, ‘saga’ 和 ‘newton-cg’ solver。)"
+- **使用一對多 (OvR) 方案** 當 `LogisticRegression` 包裝在 [`OneVsRestClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.multiclass.OneVsRestClassifier.html)之中時。這會為每個類別訓練一個二元分類器，並讓我們使用 `liblinear` solver，而它只支援二元分類。
+- <strong>使用多項式交叉熵損失</strong> 當 `LogisticRegression` 直接搭配支援多類別分類的 solver 使用時，例如 `lbfgs`, `sag`, `saga`，或 `newton-cg`.
 
-> 🎓 此處的 'scheme' 可設為 'ovr'（一對多）或 'multinomial'（多項式）。因邏輯迴歸本質設計為二分類，這些機制幫助其更好地處理多類分類任務。 [來源](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
+> 🎓 此處的「方案」可以是「ovr」（ (一對多) ）或「multinomial」。由於邏輯迴歸實際上是為支援二元分類而設計，這些方案可讓它更妥善地處理多類別分類工作。 [來源](https://machinelearningmastery.com/one-vs-rest-and-one-vs-one-for-multi-class-classification/)
 
-> 🎓 'solver' 定義為「優化問題中所用的算法」。[來源](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression)
+> 🎓「solver」的定義是「最佳化問題中要使用的演算法」。 [來源](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html?highlight=logistic%20regressio#sklearn.linear_model.LogisticRegression).
 
-Scikit-learn 以此表格解釋不同 solver 如何處理不同數據結構的挑戰：
+Scikit-learn 提供以下表格，說明各種 solver 如何處理不同資料結構所帶來的挑戰：
 
-![solvers](../../../../translated_images/zh-HK/solvers.5fc648618529e627.webp)
+![solver](../../../../translated_images/zh-HK/solvers.5fc648618529e627.webp)
 
-## 練習 - 分割數據
+## 練習：分割資料
 
-我們可聚焦於邏輯迴歸，作為首次訓練嘗試，因為您之前課程中剛學習過它。
-呼叫 `train_test_split()` 將資料分割為訓練組和測試組：
+由於你最近在之前的課堂學過邏輯迴歸，我們可以先以它進行首次訓練。
+呼叫以下方法，將資料分成訓練集和測試集 `train_test_split()`，並保留各類別的比例 `stratify`。然後只對訓練資料套用 SMOTE：
 
 ```python
-X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisines_label_df, test_size=0.3)
+from imblearn.over_sampling import SMOTE
+
+X_train, X_test, y_train, y_test = train_test_split(
+    cuisines_feature_df, cuisines_label_df, test_size=0.3,
+    stratify=cuisines_label_df, random_state=42)
+X_train, y_train = SMOTE(random_state=42).fit_resample(X_train, y_train)
 ```
 
-## 練習 - 應用邏輯迴歸
+切勿對測試集重新取樣：測試集應只包含原始食譜，並保留其自然類別分佈。在分割資料前套用 SMOTE，會令訓練集和測試集之間洩漏資訊，並可能令評估分數虛高。
 
-因為您使用多類情況，您需要選擇使用的 _機制_ 與設定的 _solver_。用 multi_class 設為 `ovr` 且 solver 設為 **liblinear** 的 LogisticRegression 做訓練。
+## 練習：套用邏輯迴歸
 
-1. 建立一個 multi_class 設為 `ovr` 且 solver 是 `liblinear` 的邏輯迴歸：
+由於你要處理多類別情況，因此需要選擇要使用的 _方案_ 以及要設定的 _solver_ 。將 LogisticRegression 包裝在 OneVsRestClassifier 中，並使用 **liblinear** solver 進行訓練。
+
+1. 建立一個一對多邏輯迴歸模型，並將 solver 設定為 `liblinear`:
 
     ```python
-    lr = LogisticRegression(multi_class='ovr',solver='liblinear')
+    lr = OneVsRestClassifier(LogisticRegression(solver='liblinear'))
     model = lr.fit(X_train, np.ravel(y_train))
     
     accuracy = model.score(X_test, y_test)
     print ("Accuracy is {}".format(accuracy))
     ```
 
-    ✅ 試試其他 solver，例如經常作為預設的 `lbfgs`
+    ✅ 試試另一種 solver，例如 `lbfgs`，它通常是預設值
 
-    > 注意，如有需要，請使用 Pandas 的 [`ravel`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.ravel.html) 函式來壓平資料。
+    > Note, use NumPy's [`ravel`](https://numpy.org/doc/stable/reference/generated/numpy.ravel.html) function to flatten your data when needed.
 
-    準確率相當好，超過 **80%**！
+    The test accuracy is about **79%**. Results can vary with library versions.
 
-1. 透過測試一筆資料（第 50 行）來看看此模型在運作時的表現：
+1. 你可以透過測試一筆資料，看看這個模型的實際運作情況 (#50):
 
     ```python
     print(f'ingredients: {X_test.iloc[50][X_test.iloc[50]!=0].keys()}')
     print(f'cuisine: {y_test.iloc[50]}')
     ```
 
-    列印輸出結果：
+    結果會列印出來：
 
    ```output
-   ingredients: Index(['cilantro', 'onion', 'pea', 'potato', 'tomato', 'vegetable_oil'], dtype='object')
-   cuisine: indian
+   ingredients: Index(['beef', 'beef_broth', 'cayenne', 'chinese_cabbage', 'egg', 'fish',
+          'onion', 'roasted_sesame_seed', 'scallion', 'seaweed', 'shrimp',
+          'soy_sauce', 'vegetable'],
+         dtype='object')
+   cuisine: korean
    ```
 
-   ✅ 更換不同的行號來檢查結果
-1. 挖得更深，你可以檢查這個預測的準確性：
+   ✅ 試試另一個資料列編號，並查看結果
+
+1. 深入探究一下，你可以檢查這項預測的準確度：
 
     ```python
     test= X_test.iloc[50].values.reshape(-1, 1).T
@@ -196,52 +208,52 @@ X_train, X_test, y_train, y_test = train_test_split(cuisines_feature_df, cuisine
     topPrediction.head()
     ```
 
-    結果列印出來 - 印度料理是其最佳猜測，且機率相當高：
+    結果會列印出來——模型最可能判斷為韓國菜，而且機率相當高：
 
     |          |        0 |
     | -------: | -------: |
-    |   indian | 0.715851 |
-    |  chinese | 0.229475 |
-    | japanese | 0.029763 |
-    |   korean | 0.017277 |
-    |     thai | 0.007634 |
+    |   korean | 0.978346 |
+    | japanese | 0.021337 |
+    |  chinese | 0.000217 |
+    |     thai | 0.000071 |
+    |   indian | 0.000029 |
 
-    ✅ 你能解釋為什麼模型相當確定這是印度料理嗎？
+    ✅ Can you explain why the model is pretty sure this is a Korean cuisine?
 
-1. 如同迴歸課程一樣，透過列印分類報告取得更多細節：
+1. 如同你在迴歸課堂中所做的一樣，列印分類報告以取得更多詳細資料：
 
     ```python
     y_pred = model.predict(X_test)
     print(classification_report(y_test,y_pred))
     ```
 
-    |              | precision | recall | f1-score | support |
+    |              | 精確率 | 召回率 | F1 分數 | 支援度 |
     | ------------ | --------- | ------ | -------- | ------- |
-    | chinese      | 0.73      | 0.71   | 0.72     | 229     |
-    | indian       | 0.91      | 0.93   | 0.92     | 254     |
-    | japanese     | 0.70      | 0.75   | 0.72     | 220     |
-    | korean       | 0.86      | 0.76   | 0.81     | 242     |
-    | thai         | 0.79      | 0.85   | 0.82     | 254     |
-    | accuracy     |           |        | 0.80     | 1199    |
-    | macro avg    | 0.80      | 0.80   | 0.80     | 1199    |
-    | weighted avg | 0.80      | 0.80   | 0.80     | 1199    |
+    | 中菜      | 0.72      | 0.71   | 0.72     | 133     |
+    | 印度菜       | 0.92      | 0.95   | 0.94     | 179     |
+    | 日本菜     | 0.62      | 0.68   | 0.65     | 96      |
+    | 韓國菜       | 0.85      | 0.77   | 0.81     | 240     |
+    | 泰國菜         | 0.70      | 0.77   | 0.73     | 87      |
+    | 準確率     |           |        | 0.79     | 735     |
+    | 宏平均    | 0.76      | 0.78   | 0.77     | 735     |
+    | 加權平均 | 0.80      | 0.79   | 0.79     | 735     |
 
 ## 🚀挑戰
 
-在本課程中，你使用清理過的資料建構了一個機器學習模型，可以根據一系列的食材預測國家料理。花點時間閱讀 Scikit-learn 提供的多種資料分類選項。深入了解「solver」的概念，以理解幕後的運作原理。
+在本課中，你使用清理過的資料建立了一個機器學習模型，能根據一系列食材預測菜式所屬的國家或地區。花點時間閱讀 Scikit-learn 提供的各種資料分類選項。深入了解「solver」的概念，理解幕後的運作原理。
 
-## [課後小測驗](https://ff-quizzes.netlify.app/en/ml/)
+## [課後測驗](https://ff-quizzes.netlify.app/en/ml/quiz/22)
 
 ## 複習與自學
 
-深入探究邏輯斯迴歸背後的數學原理，請參閱[此課程](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
+進一步了解邏輯迴歸背後的數學原理，請參閱 [本課](https://people.eecs.berkeley.edu/~russell/classes/cs194/f11/lectures/CS194%20Fall%202011%20Lecture%2006.pdf)
 ## 作業 
 
-[研究 solver](assignment.md)
+[研習各種求解器](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免責聲明**：  
-本文件使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們致力於準確性，但請注意，自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於重要資訊，建議採用專業人工翻譯。我們不承擔因使用此翻譯而引起的任何誤解或曲解之責任。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

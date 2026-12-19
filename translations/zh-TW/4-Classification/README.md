@@ -1,32 +1,34 @@
-# 開始學習分類
+# 開始使用分類
 
-## 地區主題：美味的亞洲和印度料理 🍜
+## 區域主題：美味的亞洲與印度料理 🍜
 
-在亞洲和印度，飲食文化非常多樣化，而且非常美味！讓我們來看看有關地區料理的數據，試著了解它們的食材。
+在亞洲和印度，各地的飲食傳統千差萬別，而且美味無比! 讓我們看看各地料理的資料，試著了解其中的食材。
 
-![泰國街頭小吃](../../../translated_images/zh-TW/thai-food.c47a7a7f9f05c218.webp)
-> 照片由 <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> 提供，來自 <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
+![泰國美食攤販](../../../translated_images/zh-TW/thai-food.c47a7a7f9f05c218.webp)
+> 照片由 <a href="https://unsplash.com/@changlisheng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Lisheng Chang</a> 刊載於 <a href="https://unsplash.com/s/photos/asian-food?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>
   
-## 你將學到什麼
+## 你將學到的內容
 
-在本章節中，你將基於之前對回歸的學習，進一步了解其他分類器，幫助你更好地理解數據。
+在本節中，你將以先前學過的迴歸為基礎，並認識其他可用來深入了解資料的分類器。
 
-> 有一些低代碼工具可以幫助你學習如何使用分類模型。試試 [Azure ML 完成這項任務](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
+> 有一些實用的低程式碼工具可以協助你學習如何使用分類模型。不妨試試 [Azure ML，完成這項任務](https://docs.microsoft.com/learn/modules/create-classification-model-azure-machine-learning-designer/?WT.mc_id=academic-77952-leestott)
 
 ## 課程
 
-1. [分類介紹](1-Introduction/README.md)
+1. [分類簡介](1-Introduction/README.md)
 2. [更多分類器](2-Classifiers-1/README.md)
 3. [其他分類器](3-Classifiers-2/README.md)
-4. [應用機器學習：建立網頁應用](4-Applied/README.md)
+4. [應用機器學習：打造網頁應用程式](4-Applied/README.md)
 
 ## 致謝
 
-"開始學習分類" 由 [Cassie Breviu](https://www.twitter.com/cassiebreviu) 和 [Jen Looper](https://www.twitter.com/jenlooper) 用 ♥️ 撰寫。
+〈開始使用分類〉由以下作者撰寫，並獻上 ♥️ [Cassie Breviu](https://www.twitter.com/cassiebreviu) 和 [Jen Looper](https://www.twitter.com/jenlooper)
 
-美味料理數據集來源於 [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines)。
+美味料理資料集取自 [Kaggle](https://www.kaggle.com/hoandan/asian-and-indian-cuisines).
 
 ---
 
-**免責聲明**：  
-本文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。儘管我們致力於提供準確的翻譯，請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於關鍵資訊，建議使用專業人工翻譯。我們對因使用此翻譯而引起的任何誤解或錯誤解釋不承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
