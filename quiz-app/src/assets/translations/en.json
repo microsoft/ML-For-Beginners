@@ -3,17 +3,6 @@
     "title": "Machine Learning for Beginners: Quizzes",
     "complete": "Congratulations, you completed the quiz!",
     "error": "Sorry, try again",
-    "progress": "Question {current} of {total}",
-    "correct": "Correct!",
-    "incorrect": "Not quite",
-    "correctAnswer": "Correct answer",
-    "yourAnswer": "Your answer",
-    "next": "Next question",
-    "results": "Quiz results",
-    "score": "You answered {correct} of {total} correctly",
-    "reviewMissed": "Questions to review",
-    "retryMissed": "Retry missed questions",
-    "restart": "Restart quiz",
     "quizzes": [
       {
         "id": 1,

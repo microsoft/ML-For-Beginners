@@ -5,36 +5,32 @@
         <h2>{{ q.title }}</h2>
         <hr />
         <div v-if="session.done" class="results">
-          <h2>{{ $t("results") }}</h2>
+          <h2>{{ copy.results }}</h2>
           <p v-if="summary.missed === 0" class="message">{{ $t("complete") }}</p>
-          <p class="score">
-            {{ $t("score", { correct: summary.correct, total: summary.total }) }}
-          </p>
+          <p class="score">{{ scoreText }}</p>
           <div v-if="missed.length" class="review">
-            <h3>{{ $t("reviewMissed") }}</h3>
+            <h3>{{ copy.review }}</h3>
             <ol>
               <li v-for="item in missed" :key="item.index">
                 <p class="review-question">{{ item.question.questionText }}</p>
                 <p class="review-answer review-wrong">
-                  {{ $t("yourAnswer") }}: {{ item.chosenText }}
+                  {{ copy.yourAnswer }}: {{ item.chosenText }}
                 </p>
                 <p class="review-answer review-right">
-                  {{ $t("correctAnswer") }}: {{ item.correctText }}
+                  {{ copy.correctAnswer }}: {{ item.correctText }}
                 </p>
               </li>
             </ol>
           </div>
           <div class="actions">
             <button v-if="missed.length" class="btn" @click="retryMissed">
-              {{ $t("retryMissed") }}
+              {{ copy.retryMissed }}
             </button>
-            <button class="btn" @click="restart">{{ $t("restart") }}</button>
+            <button class="btn" @click="restart">{{ copy.restart }}</button>
           </div>
         </div>
         <div v-else-if="current">
-          <p class="progress">
-            {{ $t("progress", { current: session.index + 1, total: total }) }}
-          </p>
+          <p class="progress">{{ progressText }}</p>
           <h2>
             {{ current.questionText }}
           </h2>
@@ -50,14 +46,11 @@
               {{ option.answerText }}
             </button>
           </div>
-          <p v-if="record" class="feedback" :class="record.correct ? 'ok' : 'bad'">
-            {{ record.correct ? $t("correct") : $t("incorrect") }}
-            <span v-if="!record.correct">
-              {{ $t("correctAnswer") }}: {{ current.answerOptions[record.correctIndex].answerText }}
-            </span>
+          <p class="feedback" role="status" aria-live="polite" :class="feedbackClass">
+            {{ feedbackText }}
           </p>
           <div v-if="record" class="actions">
-            <button class="btn" @click="next">{{ $t("next") }}</button>
+            <button class="btn" @click="next">{{ nextLabel }}</button>
           </div>
         </div>
       </div>
@@ -67,12 +60,14 @@
 
 <script>
 import { getQuizzes } from "@/assets/translations";
+import { quizCopy } from "@/utils/quizCopy";
 import {
   answerCurrent,
   buildMissedQuiz,
   createSession,
   currentRecord,
   goToNext,
+  isLastQuestion,
   missedIndexes,
   summarize,
 } from "@/utils/quizSession";
@@ -89,8 +84,14 @@ export default {
     };
   },
   computed: {
+    copy() {
+      return quizCopy;
+    },
     questions() {
       return getQuizzes(this.$i18n.locale);
+    },
+    currentLocale() {
+      return this.$i18n.locale;
     },
     quiz() {
       return this.questions.find((q) => String(q.id) === String(this.route));
@@ -113,6 +114,27 @@ export default {
     summary() {
       return summarize(this.session);
     },
+    progressText() {
+      return quizCopy.progress(this.session.index + 1, this.total);
+    },
+    scoreText() {
+      return quizCopy.score(this.summary.correct, this.summary.total);
+    },
+    feedbackText() {
+      const answer = this.record;
+      if (!answer || !this.current) return "";
+      const options = this.current.answerOptions;
+      const chosen = options[answer.chosen];
+      if (answer.correct) return `✓ ${chosen.answerText}`;
+      return `✗ ${quizCopy.incorrect}. ${quizCopy.correctAnswer}: ${options[answer.correctIndex].answerText}`;
+    },
+    feedbackClass() {
+      if (!this.record) return "";
+      return this.record.correct ? "ok" : "bad";
+    },
+    nextLabel() {
+      return isLastQuestion(this.session) ? quizCopy.seeResults : quizCopy.next;
+    },
     missed() {
       return missedIndexes(this.session).map((index) => {
         const question = this.activeQuestions[index];
@@ -126,6 +148,13 @@ export default {
       });
     },
   },
+  watch: {
+    currentLocale() {
+      // A new language brings a different question set (and quiz count), so the
+      // in-flight session and any retry subset must start over.
+      this.resetQuiz();
+    },
+  },
   methods: {
     handleAnswerClick(optionIndex) {
       if (!this.current) return;
@@ -135,6 +164,9 @@ export default {
       this.session = goToNext(this.session);
     },
     restart() {
+      this.resetQuiz();
+    },
+    resetQuiz() {
       this.quizOverride = null;
       this.session = createSession(this.quiz ? this.quiz.quiz.length : 0);
     },

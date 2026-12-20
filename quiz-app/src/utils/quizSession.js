@@ -5,6 +5,8 @@
 //   { index: number, records: Array<Record>, total: number, done: boolean }
 //   Record = { chosen: number, correctIndex: number, correct: boolean }
 // `records` always holds one entry per answered question, in order.
+// `done` only flips to true when the learner leaves the last question, so the
+// feedback for the final answer stays on screen until they continue.
 
 export function isCorrectOption(option) {
 	return option?.isCorrect === 'true' || option?.isCorrect === true;
@@ -22,6 +24,10 @@ export function isAnswered(session) {
 	return session.records.length > session.index;
 }
 
+export function isLastQuestion(session) {
+	return session.index >= session.total - 1;
+}
+
 export function currentRecord(session) {
 	return session.records[session.index] || null;
 }
@@ -36,12 +42,16 @@ export function answerCurrent(session, question, optionIndex) {
 		correct: optionIndex === correctIndex,
 	};
 	const records = [...session.records, record];
-	return { ...session, records, done: records.length >= session.total };
+	return { ...session, records };
 }
 
-/** Advance to the next question once the current one has been answered. */
+/**
+ * Move on once the current question has been answered. On the last question
+ * this opens the results view (done) instead of skipping past the feedback.
+ */
 export function goToNext(session) {
 	if (!isAnswered(session) || session.done) return session;
+	if (isLastQuestion(session)) return { ...session, done: true };
 	return { ...session, index: session.index + 1 };
 }
 
